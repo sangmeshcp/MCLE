@@ -586,7 +586,11 @@ dependencies = [
  "mcle-svc-aws-secretsmanager",
  "mcle-svc-aws-sts",
  "mcle-svc-azure-arm",
+ "mcle-svc-gcp-iamcredentials",
+ "mcle-svc-gcp-metadata",
+ "mcle-svc-gcp-oauth2",
  "mcle-svc-gcp-secretmanager",
+ "mcle-svc-gcp-sts",
  "mcle-svc-ibm-iamidentity",
  "mcle-svc-ibm-resourcecontroller",
  "mcle-svc-oci-objectstorage",
@@ -650,6 +654,7 @@ dependencies = [
  "mcle-core",
  "mcle-identity",
  "mcle-sdk",
+ "serde",
  "serde_json",
  "time",
  "uuid",
@@ -838,6 +843,51 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-gcp-iamcredentials"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-identity",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-metadata"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-identity",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-oauth2"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-identity",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-gcp-secretmanager"
 version = "0.1.0"
 dependencies = [
@@ -848,6 +898,21 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-sts"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-identity",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 

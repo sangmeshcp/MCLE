@@ -1,0 +1,27 @@
+[service]
+cloud = "gcp"
+name = "oauth2"
+display = "OAuth 2.0 token endpoint"
+tier = "T0"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "MCLE-authored (Google OAuth 2.0 server-to-server)"
+format = "openapi"
+spec = "specs/gcp/api/oauth2.json"
+version = "v1"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.token]
+custom = true
+
+[ops.tokeninfo]
+custom = true
+
+[ops.tokeninfoPost]
+custom = true

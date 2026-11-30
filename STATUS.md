@@ -14,7 +14,11 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | generic | 26 | 21 | 5 | 0 | 0 | 26/26 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 12 | 8 | 0 | 4 | 0 | 12/12 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 47 | 28 | 19 | 0 | 0 | 47/47 |
+| gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
+| gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
+| gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | generic | 36 | 26 | 10 | 0 | 0 | 36/36 |
+| gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | generic | 9 | 4 | 5 | 0 | 0 | 9/9 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
@@ -148,6 +152,48 @@ Resource Manager (generic ARM) — `mcle-svc-azure-arm` — spec `specs/azure/ap
 | `Tenants_List` | L0 | — | `Microsoft.Resources/tenants/read` | — | none | control |
 | `checkResourceName` | L0 | — | `Microsoft.Resources/checkResourceName/action` | — | none | control |
 
+### gcp-iamcredentials
+
+IAM Service Account Credentials — `mcle-svc-gcp-iamcredentials` — spec `specs/gcp/api/iamcredentials.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (iamcredentials/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `locations.workforcePools.getAllowedLocations` | L0 | — | `iamcredentials.workforcePools.getAllowedLocations` | — | none | control |
+| `projects.locations.workloadIdentityPools.getAllowedLocations` | L0 | — | `iamcredentials.workloadIdentityPools.getAllowedLocations` | — | none | control |
+| `projects.serviceAccounts.generateAccessToken` | L2 | ✔ | `iam.serviceAccounts.getAccessToken` | custom | none | control |
+| `projects.serviceAccounts.generateIdToken` | L2 | ✔ | `iam.serviceAccounts.getOpenIdToken` | custom | none | control |
+| `projects.serviceAccounts.getAllowedLocations` | L0 | — | `iamcredentials.serviceAccounts.getAllowedLocations` | — | none | control |
+| `projects.serviceAccounts.signBlob` | L0 | — | `iam.serviceAccounts.signBlob` | — | none | control |
+| `projects.serviceAccounts.signJwt` | L0 | — | `iam.serviceAccounts.signJwt` | — | none | control |
+
+### gcp-metadata
+
+Compute Engine metadata server — `mcle-svc-gcp-metadata` — spec `specs/gcp/api/metadata.json` (openapi, MCLE-authored (Compute Engine VM metadata) @ v1), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `instanceId` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `listServiceAccounts` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `numericProjectId` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `ping` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `projectId` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `serviceAccount` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `serviceAccountEmail` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `serviceAccountIdentity` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `serviceAccountScopes` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `serviceAccountToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `zone` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### gcp-oauth2
+
+OAuth 2.0 token endpoint — `mcle-svc-gcp-oauth2` — spec `specs/gcp/api/oauth2.json` (openapi, MCLE-authored (Google OAuth 2.0 server-to-server) @ v1), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `tokeninfo` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `tokeninfoPost` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
 ### gcp-secretmanager
 
 Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretmanager.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (secretmanager/v1) @ v1), protocol `gcpRest`
@@ -190,6 +236,18 @@ Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretma
 | `projects.secrets.versions.enable` | L0 | — | `secretmanager.versions.enable` | — | none | control |
 | `projects.secrets.versions.get` | L0 | — | `secretmanager.versions.get` | — | none | control |
 | `projects.secrets.versions.list` | L0 | — | `secretmanager.versions.list` | — | none | control |
+
+### gcp-sts
+
+Security Token Service (workload identity federation) — `mcle-svc-gcp-sts` — spec `specs/gcp/api/sts.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (sts/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `organizations.locations.workloadIdentityPools.openid.getJwks` | L0 | — | `sts.openid.getJwks` | — | none | control |
+| `organizations.locations.workloadIdentityPools.well-known.getOpenid-configuration` | L0 | — | `sts.well-known.getOpenid-configuration` | — | none | control |
+| `projects.locations.workloadIdentityPools.openid.getJwks` | L0 | — | `sts.openid.getJwks` | — | none | control |
+| `projects.locations.workloadIdentityPools.well-known.getOpenid-configuration` | L0 | — | `sts.well-known.getOpenid-configuration` | — | none | control |
+| `token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
 ### ibm-iamidentity
 

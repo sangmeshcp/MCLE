@@ -7,7 +7,11 @@
 /services/aws/secretsmanager/ @mcle/aws
 /services/aws/sts/ @mcle/aws
 /services/azure/arm/ @mcle/azure
+/services/gcp/iamcredentials/ @mcle/gcp
+/services/gcp/metadata/ @mcle/gcp
+/services/gcp/oauth2/ @mcle/gcp
 /services/gcp/secretmanager/ @mcle/gcp
+/services/gcp/sts/ @mcle/gcp
 /services/ibm/iamidentity/ @mcle/ibm
 /services/ibm/resourcecontroller/ @mcle/ibm
 /services/oci/objectstorage/ @mcle/oci

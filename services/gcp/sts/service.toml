@@ -1,0 +1,22 @@
+[service]
+cloud = "gcp"
+name = "sts"
+display = "Security Token Service (workload identity federation)"
+tier = "T0"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (sts/v1)"
+format = "discovery"
+spec = "specs/gcp/api/sts.v1.json"
+version = "v1"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.token]
+custom = true
+iam_action = "none:unauthenticated"

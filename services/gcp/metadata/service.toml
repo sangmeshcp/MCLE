@@ -1,0 +1,51 @@
+[service]
+cloud = "gcp"
+name = "metadata"
+display = "Compute Engine metadata server"
+tier = "T0"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "MCLE-authored (Compute Engine VM metadata)"
+format = "openapi"
+spec = "specs/gcp/api/metadata.json"
+version = "v1"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.ping]
+custom = true
+
+[ops.projectId]
+custom = true
+
+[ops.numericProjectId]
+custom = true
+
+[ops.instanceId]
+custom = true
+
+[ops.zone]
+custom = true
+
+[ops.listServiceAccounts]
+custom = true
+
+[ops.serviceAccount]
+custom = true
+
+[ops.serviceAccountEmail]
+custom = true
+
+[ops.serviceAccountScopes]
+custom = true
+
+[ops.serviceAccountToken]
+custom = true
+
+[ops.serviceAccountIdentity]
+custom = true

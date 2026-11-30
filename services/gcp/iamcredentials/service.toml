@@ -1,0 +1,27 @@
+[service]
+cloud = "gcp"
+name = "iamcredentials"
+display = "IAM Service Account Credentials"
+tier = "T0"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (iamcredentials/v1)"
+format = "discovery"
+spec = "specs/gcp/api/iamcredentials.v1.json"
+version = "v1"
+iam_catalog = "specs/gcp/iam/iamcredentials.json"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops."projects.serviceAccounts.generateAccessToken"]
+custom = true
+resource = "path:serviceAccountsId"
+
+[ops."projects.serviceAccounts.generateIdToken"]
+custom = true
+resource = "path:serviceAccountsId"

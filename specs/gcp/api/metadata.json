@@ -1,0 +1,76 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Compute Engine metadata server",
+    "version": "v1"
+  },
+  "x-mcle-excerpt": "MCLE-authored: the metadata server has no discovery document. Paths follow the Compute Engine 'About VM metadata' docs and the requests google-auth's compute_engine credentials make.",
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "ping",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/computeMetadata/v1/project/project-id": {
+      "get": {
+        "operationId": "projectId",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/computeMetadata/v1/project/numeric-project-id": {
+      "get": {
+        "operationId": "numericProjectId",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/computeMetadata/v1/instance/id": {
+      "get": {
+        "operationId": "instanceId",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/computeMetadata/v1/instance/zone": {
+      "get": {
+        "operationId": "zone",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/computeMetadata/v1/instance/service-accounts/": {
+      "get": {
+        "operationId": "listServiceAccounts",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/computeMetadata/v1/instance/service-accounts/{account}/": {
+      "get": {
+        "operationId": "serviceAccount",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/computeMetadata/v1/instance/service-accounts/{account}/email": {
+      "get": {
+        "operationId": "serviceAccountEmail",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/computeMetadata/v1/instance/service-accounts/{account}/scopes": {
+      "get": {
+        "operationId": "serviceAccountScopes",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/computeMetadata/v1/instance/service-accounts/{account}/token": {
+      "get": {
+        "operationId": "serviceAccountToken",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/computeMetadata/v1/instance/service-accounts/{account}/identity": {
+      "get": {
+        "operationId": "serviceAccountIdentity",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    }
+  }
+}

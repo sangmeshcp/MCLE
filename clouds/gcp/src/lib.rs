@@ -1,5 +1,7 @@
 #![forbid(unsafe_code)]
 
+pub mod tokens;
+
 use bytes::Bytes;
 use mcle_identity::{bearer, jwt_claims};
 use mcle_sdk::crud::CrudResult;
@@ -33,6 +35,11 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v2/projects/"),
     DetectionRule::PathPrefix("/storage/v1/"),
     DetectionRule::PathPrefix("/v1/operations"),
+    DetectionRule::Header("metadata-flavor"),
+    DetectionRule::PathPrefix("/computeMetadata/"),
+    DetectionRule::PathPrefix("/v1/token"),
+    DetectionRule::PathPrefix("/token"),
+    DetectionRule::PathPrefix("/tokeninfo"),
 ];
 
 pub fn canonical(kind: ErrorKind) -> (u16, &'static str) {
@@ -72,9 +79,22 @@ impl CloudAdapter for GcpAdapter {
         RULES
     }
 
-    fn parse_body(&self, _head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
+    fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
         if raw.is_empty() {
             return Ok(Value::Null);
+        }
+        if head
+            .header("content-type")
+            .unwrap_or("")
+            .starts_with("application/x-www-form-urlencoded")
+        {
+            let s = String::from_utf8_lossy(raw);
+            return Ok(Value::Object(
+                mcle_sdk::util::parse_query(&s)
+                    .into_iter()
+                    .map(|(k, v)| (k, Value::String(v)))
+                    .collect(),
+            ));
         }
         serde_json::from_slice(raw)
             .map_err(|e| CloudError::invalid(format!("Invalid JSON payload received. {e}")))
@@ -82,6 +102,19 @@ impl CloudAdapter for GcpAdapter {
 
     fn principal(&self, head: &RequestHead) -> Principal {
         let tok = head.header("authorization").and_then(bearer);
+        if let Some(t) = tok.and_then(|t| tokens::lookup(&self.host, t)) {
+            return Principal {
+                cloud: Some(CloudId::GCP),
+                kind: if t.subject.starts_with("principal://") {
+                    "federated".into()
+                } else {
+                    "serviceAccount".into()
+                },
+                id: tokens::member(&t.subject),
+                claims: serde_json::json!({"email": t.subject, "scope": t.scope}),
+                ..Default::default()
+            };
+        }
         let claims = tok.and_then(jwt_claims);
         let id = claims
             .as_ref()
@@ -165,6 +198,8 @@ impl CloudAdapter for GcpAdapter {
             ("GOOGLE_CLOUD_PROJECT".into(), DEFAULT_PROJECT.into()),
             ("CLOUDSDK_CORE_PROJECT".into(), DEFAULT_PROJECT.into()),
             ("STORAGE_EMULATOR_HOST".into(), base_url.into()),
+            ("GCE_METADATA_HOST".into(), hostport.clone()),
+            ("GCE_METADATA_IP".into(), hostport.clone()),
             ("PUBSUB_EMULATOR_HOST".into(), hostport),
             (
                 "CLOUDSDK_API_ENDPOINT_OVERRIDES_SECRETMANAGER".into(),
