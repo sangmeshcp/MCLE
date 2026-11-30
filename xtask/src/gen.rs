@@ -64,7 +64,10 @@ pub fn render(entry: &ServiceEntry, r: &Resolved) -> Result<String> {
         "pub static MANIFEST: ServiceManifest = ServiceManifest {{ cloud: {}, name: {:?}, display: {:?}, tier: Tier::{}, engines: &[{}], protocol: {:?}, signing_name: {:?} }};\n",
         cloud_expr(&s.cloud), s.name, s.display, s.tier, engines.join(", "), r.protocol, r.signing_name
     )?;
-    writeln!(o, "pub mod op {{\n    use mcle_sdk::OpId;")?;
+    writeln!(o, "pub mod op {{")?;
+    if !r.ops.is_empty() {
+        writeln!(o, "    use mcle_sdk::OpId;")?;
+    }
     for (i, op) in r.ops.iter().enumerate() {
         writeln!(
             o,
