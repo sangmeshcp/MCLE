@@ -91,3 +91,14 @@ jobs:
           curl -sf localhost:4700/_mcle/info | grep -q '"clouds"'
           test "$(docker inspect --format '{{.Config.Healthcheck.Test}}' mcle)" != ""
           docker stop -t 2 mcle
+
+  # P0 exit criterion: a new service scaffolds, compiles and passes its tests with the repo checks.
+  scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo xtask new-service --cloud gcp --service scaffold-check --tier T2
+      - run: cargo test -p mcle-svc-gcp-scaffold-check
+      - run: cargo xtask ci

@@ -287,3 +287,59 @@ async fn bundle_conformance() {
     let host = mcle_core::build_host(&CoreOptions::default()).unwrap();
     mcle_testkit::conformance::metadata(&mcle_bundle::plugins(&host, &[]).services);
 }
+
+// Snapshots written by older releases must keep loading (docs/decisions/0006).
+#[tokio::test]
+async fn golden_v1_snapshot_still_loads() {
+    let fixture = include_str!("../../mcle-persist/tests/fixtures/state-v1.json");
+    let snap: Value = serde_json::from_str(fixture).unwrap();
+    let s = all(IamMode::Off).await;
+    assert_eq!(
+        s.json("POST", "/_mcle/state/import", &[], &snap)
+            .await
+            .status,
+        200
+    );
+
+    let d = s
+        .request(
+            "POST",
+            "/",
+            &[("x-amz-target", "secretsmanager.DescribeSecret"), JSON11],
+            r#"{"SecretId":"golden"}"#,
+        )
+        .await;
+    assert_eq!(
+        (d.status, d.json()["Description"].clone()),
+        (200, json!("v1"))
+    );
+
+    let sub = "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/golden";
+    let kv = s
+        .json(
+            "GET",
+            &format!("{sub}/providers/Microsoft.KeyVault/vaults/kv?api-version=2023-07-01"),
+            &[],
+            &Value::Null,
+        )
+        .await;
+    assert_eq!(kv.json()["properties"]["sku"]["name"], "standard");
+
+    let g = s
+        .json("GET", "/v1/projects/golden/secrets/s1", &[], &Value::Null)
+        .await;
+    assert_eq!(g.json()["labels"]["v"], "1");
+
+    assert_eq!(
+        s.json("GET", "/n/mcle/b/golden/", &[], &Value::Null)
+            .await
+            .status,
+        200
+    );
+
+    let ibm = s
+        .json("GET", "/v2/resource_instances", &[], &Value::Null)
+        .await
+        .json();
+    assert_eq!(ibm["resources"][0]["name"], "golden");
+}

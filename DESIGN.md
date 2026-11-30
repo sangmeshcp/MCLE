@@ -765,7 +765,7 @@ See `AGENTS.md` at the repo root (`CLAUDE.md` imports it).
 4. **Relational/cache data planes** — sidecar containers + external-URL mode (proposed) vs. embedded engines (e.g. PGlite-style) for no-Docker CI.
 5. **Default IAM mode** — `audit` (proposed) vs. `enforce`.
 6. **Plugin ABI beyond Rust** — out-of-process HTTP/gRPC in 1.0 (proposed); WASM components post-1.0?
-7. **Persistence backend** — `redb` vs. serde snapshot files.
+7. ~~**Persistence backend**~~ — **Decided:** versioned snapshot files; optional `redb` backend later on concrete need (docs/decisions/0006-persistence-snapshots.md).
 8. **Release scope** — single 1.0 for all five clouds vs. per-cloud 1.0s (e.g. AWS + Azure + GCP first, OCI + IBM as 1.1).
 9. **Repo/org names** for marketplace integrations and BCR module.
 10. ~~**Windows runners**~~ — **Decided:** no Windows binaries or runners until requested in a GitHub issue (docs/decisions/0005-release-pipeline.md).

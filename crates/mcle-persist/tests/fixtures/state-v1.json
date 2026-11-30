@@ -1,0 +1,132 @@
+{
+    "format": "mcle-state/v1",
+    "mcle_version": "0.1.0",
+    "partitions": [
+        {
+            "entries": {
+                "bucket|mcle/golden": {
+                    "body": {
+                        "autoTiering": "Disabled",
+                        "compartmentId": "ocid1.compartment.oc1..golden",
+                        "createdBy": "anonymous",
+                        "definedTags": {},
+                        "freeformTags": {},
+                        "id": "ocid1.bucket.oc1.us-ashburn-1.78fc8ed71cedba1c3b7c5545677eeb4f6d6633340f263f55abbe18334ae8",
+                        "isReadOnly": false,
+                        "metadata": {},
+                        "name": "golden",
+                        "namespace": "mcle",
+                        "objectEventsEnabled": false,
+                        "publicAccessType": "NoPublicAccess",
+                        "replicationEnabled": false,
+                        "storageTier": "Standard",
+                        "versioning": "Disabled"
+                    },
+                    "created": "2026-01-01T00:00:00Z",
+                    "generation": 1,
+                    "id": "mcle/golden",
+                    "name": "golden",
+                    "parent": "mcle/ocid1.compartment.oc1..golden/",
+                    "resource_type": "bucket",
+                    "updated": "2026-01-01T00:00:00Z"
+                },
+                "resource_instance|899d7b73-0406-4c4e-8fb3-ebf18f78018f": {
+                    "body": {
+                        "account_id": "mcleaccount0000000000000000000",
+                        "created_by": "anonymous",
+                        "crn": "crn:v1:bluemix:public:resource-controller:us-south:a/mcleaccount0000000000000000000:899d7b73-0406-4c4e-8fb3-ebf18f78018f::",
+                        "guid": "899d7b73-0406-4c4e-8fb3-ebf18f78018f",
+                        "id": "crn:v1:bluemix:public:resource-controller:us-south:a/mcleaccount0000000000000000000:899d7b73-0406-4c4e-8fb3-ebf18f78018f::",
+                        "last_operation": {
+                            "async": false,
+                            "state": "succeeded",
+                            "type": "create"
+                        },
+                        "locked": false,
+                        "name": "golden",
+                        "region_id": "us-south",
+                        "resource_group_id": "g",
+                        "resource_plan_id": "p",
+                        "state": "active",
+                        "type": "service_instance",
+                        "url": "/v2/resource_instances/899d7b73-0406-4c4e-8fb3-ebf18f78018f"
+                    },
+                    "created": "2026-01-01T00:00:00Z",
+                    "generation": 1,
+                    "id": "899d7b73-0406-4c4e-8fb3-ebf18f78018f",
+                    "name": "golden",
+                    "parent": "mcleaccount0000000000000000000/",
+                    "resource_type": "resource_instance",
+                    "updated": "2026-01-01T00:00:00Z"
+                },
+                "resourcegroup|/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/golden": {
+                    "body": {
+                        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/golden",
+                        "location": "westus",
+                        "name": "golden",
+                        "tags": {},
+                        "type": "Microsoft.Resources/resourceGroups"
+                    },
+                    "created": "2026-01-01T00:00:00Z",
+                    "generation": 1,
+                    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/golden",
+                    "name": "golden",
+                    "parent": "/subscriptions/00000000-0000-0000-0000-000000000000/",
+                    "resource_type": "resourcegroup",
+                    "updated": "2026-01-01T00:00:00Z"
+                },
+                "resource|/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/golden/providers/microsoft.keyvault/vaults/kv": {
+                    "body": {
+                        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/golden/providers/Microsoft.KeyVault/vaults/kv",
+                        "location": "westus",
+                        "name": "kv",
+                        "properties": {
+                            "sku": {
+                                "name": "standard"
+                            }
+                        },
+                        "tags": {},
+                        "type": "Microsoft.KeyVault/vaults"
+                    },
+                    "created": "2026-01-01T00:00:00Z",
+                    "generation": 1,
+                    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/golden/providers/microsoft.keyvault/vaults/kv",
+                    "name": "kv",
+                    "parent": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/golden/",
+                    "resource_type": "resource",
+                    "updated": "2026-01-01T00:00:00Z"
+                },
+                "secret|000000000000/us-east-1/golden": {
+                    "body": {
+                        "ARN": "arn:aws:secretsmanager:us-east-1:000000000000:secret:golden-8rk2Re",
+                        "Description": "v1",
+                        "Name": "golden"
+                    },
+                    "created": "2026-01-01T00:00:00Z",
+                    "generation": 1,
+                    "id": "000000000000/us-east-1/golden",
+                    "name": "golden",
+                    "parent": "000000000000/us-east-1",
+                    "resource_type": "secret",
+                    "updated": "2026-01-01T00:00:00Z"
+                },
+                "secret|projects/golden/secrets/s1": {
+                    "body": {
+                        "labels": {
+                            "v": "1"
+                        }
+                    },
+                    "created": "2026-01-01T00:00:00Z",
+                    "generation": 1,
+                    "id": "projects/golden/secrets/s1",
+                    "name": "s1",
+                    "parent": "projects/golden/secrets/",
+                    "resource_type": "secret",
+                    "updated": "2026-01-01T00:00:00Z"
+                }
+            },
+            "ns": "crud",
+            "sandbox": "default"
+        }
+    ]
+}
