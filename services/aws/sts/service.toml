@@ -1,0 +1,35 @@
+[service]
+cloud = "aws"
+name = "sts"
+display = "Security Token Service"
+tier = "T0"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/sts.json"
+version = "2011-06-15"
+iam_catalog = "specs/aws/iam/sts.json"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.GetCallerIdentity]
+custom = true
+iam_action = "none:unauthenticated"
+
+[ops.AssumeRole]
+custom = true
+resource = "body:RoleArn"
+
+[ops.AssumeRoleWithWebIdentity]
+custom = true
+resource = "body:RoleArn"
+iam_action = "none:unauthenticated"
+
+[ops.GetSessionToken]
+custom = true

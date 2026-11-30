@@ -3,7 +3,9 @@
 /crates/                @mcle/core
 /engines/               @mcle/core
 /xtask/                 @mcle/core
+/services/aws/imds/ @mcle/aws
 /services/aws/secretsmanager/ @mcle/aws
+/services/aws/sts/ @mcle/aws
 /services/azure/arm/ @mcle/azure
 /services/gcp/secretmanager/ @mcle/gcp
 /services/ibm/iamidentity/ @mcle/ibm

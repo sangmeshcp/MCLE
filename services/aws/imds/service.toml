@@ -1,0 +1,43 @@
+[service]
+cloud = "aws"
+name = "imds"
+display = "EC2 Instance Metadata Service (IMDSv2)"
+tier = "T0"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+protocol = "imds"
+
+[service.api]
+source = "MCLE-authored (EC2 user guide: instance metadata)"
+format = "openapi"
+spec = "specs/aws/api/imds.json"
+version = "latest"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.PutToken]
+custom = true
+
+[ops.ListRoles]
+custom = true
+
+[ops.GetRoleCredentials]
+custom = true
+
+[ops.GetIamInfo]
+custom = true
+
+[ops.GetInstanceId]
+custom = true
+
+[ops.GetRegion]
+custom = true
+
+[ops.GetAvailabilityZone]
+custom = true
+
+[ops.GetIdentityDocument]
+custom = true

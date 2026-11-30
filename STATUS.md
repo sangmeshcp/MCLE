@@ -10,7 +10,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
+| aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | generic | 26 | 21 | 5 | 0 | 0 | 26/26 |
+| aws | [Security Token Service](#aws-sts) | T0 | custom | 12 | 8 | 0 | 4 | 0 | 12/12 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 47 | 28 | 19 | 0 | 0 | 47/47 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | generic | 36 | 26 | 10 | 0 | 0 | 36/36 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
@@ -24,6 +26,21 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 - **P3:** CI/build integrations, `mcle tf`, seeding.
 
 ## Services
+
+### aws-imds
+
+EC2 Instance Metadata Service (IMDSv2) — `mcle-svc-aws-imds` — spec `specs/aws/api/imds.json` (openapi, MCLE-authored (EC2 user guide: instance metadata) @ latest), protocol `imds`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `GetAvailabilityZone` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `GetIamInfo` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `GetIdentityDocument` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `GetInstanceId` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `GetRegion` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `GetRoleCredentials` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `ListRoles` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `PutToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
 ### aws-secretsmanager
 
@@ -57,6 +74,25 @@ Secrets Manager — `mcle-svc-aws-secretsmanager` — spec `specs/aws/api/secret
 | `UpdateSecret` | L1 | ✔ | `secretsmanager:UpdateSecret` | secret:Update | none | control |
 | `UpdateSecretVersionStage` | L0 | — | `secretsmanager:UpdateSecretVersionStage` | — | none | control |
 | `ValidateResourcePolicy` | L0 | — | `secretsmanager:ValidateResourcePolicy` | — | none | control |
+
+### aws-sts
+
+Security Token Service — `mcle-svc-aws-sts` — spec `specs/aws/api/sts.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2011-06-15), protocol `awsQuery`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssumeRole` | L2 | ✔ | `sts:AssumeRole` | custom | none | control |
+| `AssumeRoleWithSAML` | L0 | — | `sts:AssumeRoleWithSAML` | — | none | control |
+| `AssumeRoleWithWebIdentity` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `AssumeRoot` | L0 | — | `sts:AssumeRoot` | — | none | control |
+| `DecodeAuthorizationMessage` | L0 | — | `sts:DecodeAuthorizationMessage` | — | none | control |
+| `GetAccessKeyInfo` | L0 | — | `sts:GetAccessKeyInfo` | — | none | control |
+| `GetCallerIdentity` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `GetDelegatedAccessToken` | L0 | — | `sts:GetDelegatedAccessToken` | — | none | control |
+| `GetFederationToken` | L0 | — | `sts:GetFederationToken` | — | none | control |
+| `GetScopedCredentials` | L0 | — | `sts:GetScopedCredentials` | — | none | control |
+| `GetSessionToken` | L2 | ✔ | `sts:GetSessionToken` | custom | none | control |
+| `GetWebIdentityToken` | L0 | — | `sts:GetWebIdentityToken` | — | none | control |
 
 ### azure-arm
 

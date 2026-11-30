@@ -4,7 +4,9 @@ use mcle_gateway::Plugins;
 use mcle_sdk::Host;
 
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
+    ("aws", "imds", "aws-imds"),
     ("aws", "secretsmanager", "aws-secretsmanager"),
+    ("aws", "sts", "aws-sts"),
     ("azure", "arm", "azure-arm"),
     ("gcp", "secretmanager", "gcp-secretmanager"),
     ("ibm", "iamidentity", "ibm-iamidentity"),
@@ -19,9 +21,13 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-aws")]
     if on("aws") {
         let adapter = mcle_cloud_aws::adapter(host);
+        #[cfg(feature = "aws-imds")]
+        p.services.push(mcle_svc_aws_imds::facade(host, &*adapter));
         #[cfg(feature = "aws-secretsmanager")]
         p.services
             .push(mcle_svc_aws_secretsmanager::facade(host, &*adapter));
+        #[cfg(feature = "aws-sts")]
+        p.services.push(mcle_svc_aws_sts::facade(host, &*adapter));
         p.adapters.push(adapter);
     }
     #[cfg(feature = "cloud-azure")]

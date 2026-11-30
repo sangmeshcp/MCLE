@@ -1,0 +1,15 @@
+{
+  "source": "AWS Service Authorization Reference — AWS Security Token Service (excerpt)",
+  "status": "excerpt",
+  "actions": [
+    "sts:AssumeRole",
+    "sts:AssumeRoleWithSAML",
+    "sts:AssumeRoleWithWebIdentity",
+    "sts:DecodeAuthorizationMessage",
+    "sts:GetAccessKeyInfo",
+    "sts:GetFederationToken",
+    "sts:GetSessionToken",
+    "sts:TagSession"
+  ],
+  "operations": {}
+}

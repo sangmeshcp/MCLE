@@ -1,0 +1,160 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+use mcle_cloud_aws::{query, sessions};
+use mcle_sdk::{
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    Scope, ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Value};
+use std::sync::Arc;
+
+const XMLNS: &str = "https://sts.amazonaws.com/doc/2011-06-15/";
+
+pub struct Sts {
+    host: Host,
+}
+
+pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    Arc::new(Sts { host: host.clone() })
+}
+
+fn account(ctx: &RequestContext) -> String {
+    match &ctx.scope {
+        Scope::Aws { account, .. } => account.clone(),
+        _ => "000000000000".into(),
+    }
+}
+
+fn validation(msg: impl Into<String>) -> CloudError {
+    CloudError::invalid(msg).with_code("ValidationError")
+}
+
+fn duration(input: &OpInput) -> Result<i64, CloudError> {
+    match input.body_str("DurationSeconds") {
+        None => Ok(3600),
+        Some(d) => d
+            .parse::<i64>()
+            .ok()
+            .filter(|d| (900..=43200).contains(d))
+            .ok_or_else(|| validation("DurationSeconds must be between 900 and 43200")),
+    }
+}
+
+// `arn:aws:iam::<acct>:role/<path>/<name>` → (account, name).
+fn role_parts(arn: &str) -> Result<(String, String), CloudError> {
+    let p: Vec<&str> = arn.splitn(6, ':').collect();
+    match (p.get(4), p.get(5).and_then(|r| r.strip_prefix("role/"))) {
+        (Some(acct), Some(path)) if p.first() == Some(&"arn") => Ok((
+            acct.to_string(),
+            path.rsplit('/').next().unwrap_or(path).to_string(),
+        )),
+        _ => Err(validation(format!("{arn} is invalid"))),
+    }
+}
+
+fn credentials(s: &sessions::Session) -> Value {
+    json!({
+        "AccessKeyId": s.access_key_id,
+        "SecretAccessKey": s.secret_access_key,
+        "SessionToken": s.session_token,
+        "Expiration": s.expiration,
+    })
+}
+
+impl Sts {
+    fn assume(&self, input: &OpInput, web_identity: bool) -> Result<Value, CloudError> {
+        let role_arn = input
+            .body_str("RoleArn")
+            .ok_or_else(|| validation("RoleArn is required"))?;
+        let session = input
+            .body_str("RoleSessionName")
+            .ok_or_else(|| validation("RoleSessionName is required"))?;
+        let (acct, role) = role_parts(role_arn)?;
+        let role_id = format!(
+            "AROA{}",
+            self.host
+                .ids
+                .pick_alphabet(17, b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567")
+        );
+        let arn = format!("arn:aws:sts::{acct}:assumed-role/{role}/{session}");
+        let user_id = format!("{role_id}:{session}");
+        let s = sessions::mint(&self.host, &acct, &arn, &user_id, duration(input)?);
+        let mut out = json!({
+            "Credentials": credentials(&s),
+            "AssumedRoleUser": {"AssumedRoleId": user_id, "Arn": arn},
+        });
+        if web_identity {
+            let token = input
+                .body_str("WebIdentityToken")
+                .ok_or_else(|| validation("WebIdentityToken is required"))?;
+            let claims = mcle_identity::jwt_claims(token).ok_or_else(|| {
+                CloudError::invalid(
+                    "The web identity token that was passed could not be validated by AWS.",
+                )
+                .with_code("InvalidIdentityToken")
+            })?;
+            let aud = match &claims["aud"] {
+                Value::Array(a) => a.first().cloned().unwrap_or(Value::Null),
+                other => other.clone(),
+            };
+            out["SubjectFromWebIdentityToken"] = claims["sub"].clone();
+            out["Audience"] = aud;
+            out["Provider"] = claims["iss"].clone();
+        }
+        Ok(out)
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Sts {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        use gen::op::*;
+        let result = match op {
+            GET_CALLER_IDENTITY => {
+                let acct = account(ctx);
+                let user_id = ctx.principal.claims["user_id"]
+                    .as_str()
+                    .map(str::to_string)
+                    .unwrap_or_else(|| acct.clone());
+                json!({"UserId": user_id, "Account": acct, "Arn": ctx.principal.id})
+            }
+            ASSUME_ROLE => self.assume(&input, false)?,
+            ASSUME_ROLE_WITH_WEB_IDENTITY => self.assume(&input, true)?,
+            GET_SESSION_TOKEN => {
+                let acct = account(ctx);
+                let user_id = ctx.principal.claims["user_id"]
+                    .as_str()
+                    .unwrap_or(&acct)
+                    .to_string();
+                let s = sessions::mint(
+                    &self.host,
+                    &acct,
+                    &ctx.principal.id,
+                    &user_id,
+                    duration(&input)?,
+                );
+                json!({"Credentials": credentials(&s)})
+            }
+            _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
+        };
+        Ok(query::render(&ctx.op, XMLNS, &ctx.request_id, &result))
+    }
+}
