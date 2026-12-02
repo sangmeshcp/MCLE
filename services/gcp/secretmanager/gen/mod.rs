@@ -81,7 +81,9 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.addVersion",
         iam_action: IamAction("secretmanager.secrets.addVersion"),
-        resource: ResourceExtractor::PathParam("secretsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -106,7 +108,9 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.delete",
         iam_action: IamAction("secretmanager.secrets.delete"),
-        resource: ResourceExtractor::PathParam("secretsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -131,7 +135,9 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.get",
         iam_action: IamAction("secretmanager.secrets.get"),
-        resource: ResourceExtractor::PathParam("secretsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -145,8 +151,10 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.getIamPolicy",
         iam_action: IamAction("secretmanager.secrets.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("secretsId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -170,7 +178,9 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.patch",
         iam_action: IamAction("secretmanager.secrets.update"),
-        resource: ResourceExtractor::PathParam("secretsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -195,8 +205,10 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.setIamPolicy",
         iam_action: IamAction("secretmanager.secrets.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("secretsId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -205,9 +217,11 @@ pub static OPS: [OpMeta; 36] = [
     },
     OpMeta {
         name: "projects.locations.secrets.testIamPermissions",
-        iam_action: IamAction("secretmanager.secrets.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("secretsId"),
-        level: FidelityLevel::L0,
+        iam_action: IamAction("none:testIamPermissions"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -217,7 +231,9 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.versions.access",
         iam_action: IamAction("secretmanager.versions.access"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -228,7 +244,9 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.versions.destroy",
         iam_action: IamAction("secretmanager.versions.destroy"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -239,7 +257,9 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.versions.disable",
         iam_action: IamAction("secretmanager.versions.disable"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -250,7 +270,9 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.versions.enable",
         iam_action: IamAction("secretmanager.versions.enable"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -261,7 +283,9 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.versions.get",
         iam_action: IamAction("secretmanager.versions.get"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -272,7 +296,9 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.locations.secrets.versions.list",
         iam_action: IamAction("secretmanager.versions.list"),
-        resource: ResourceExtractor::PathParam("secretsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -283,7 +309,7 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.addVersion",
         iam_action: IamAction("secretmanager.versions.add"),
-        resource: ResourceExtractor::PathParam("secretsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -308,7 +334,7 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.delete",
         iam_action: IamAction("secretmanager.secrets.delete"),
-        resource: ResourceExtractor::PathParam("secretsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -333,7 +359,7 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.get",
         iam_action: IamAction("secretmanager.secrets.get"),
-        resource: ResourceExtractor::PathParam("secretsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -347,8 +373,8 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.getIamPolicy",
         iam_action: IamAction("secretmanager.secrets.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("secretsId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -372,7 +398,7 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.patch",
         iam_action: IamAction("secretmanager.secrets.update"),
-        resource: ResourceExtractor::PathParam("secretsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -397,8 +423,8 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.setIamPolicy",
         iam_action: IamAction("secretmanager.secrets.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("secretsId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -407,9 +433,9 @@ pub static OPS: [OpMeta; 36] = [
     },
     OpMeta {
         name: "projects.secrets.testIamPermissions",
-        iam_action: IamAction("secretmanager.secrets.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("secretsId"),
-        level: FidelityLevel::L0,
+        iam_action: IamAction("none:testIamPermissions"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -419,7 +445,7 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.versions.access",
         iam_action: IamAction("secretmanager.versions.access"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -430,7 +456,7 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.versions.destroy",
         iam_action: IamAction("secretmanager.versions.destroy"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -441,7 +467,7 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.versions.disable",
         iam_action: IamAction("secretmanager.versions.disable"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -452,7 +478,7 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.versions.enable",
         iam_action: IamAction("secretmanager.versions.enable"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -463,7 +489,7 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.versions.get",
         iam_action: IamAction("secretmanager.versions.get"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -474,7 +500,7 @@ pub static OPS: [OpMeta; 36] = [
     OpMeta {
         name: "projects.secrets.versions.list",
         iam_action: IamAction("secretmanager.versions.list"),
-        resource: ResourceExtractor::PathParam("secretsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/secrets/{secretsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

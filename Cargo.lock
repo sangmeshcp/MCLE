@@ -833,6 +833,8 @@ dependencies = [
  "mcle-svc-azure-authorization",
  "mcle-svc-azure-entra",
  "mcle-svc-azure-managedidentity",
+ "mcle-svc-gcp-cloudresourcemanager",
+ "mcle-svc-gcp-iam",
  "mcle-svc-gcp-iamcredentials",
  "mcle-svc-gcp-metadata",
  "mcle-svc-gcp-oauth2",
@@ -902,6 +904,7 @@ dependencies = [
 name = "mcle-cloud-gcp"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "bytes",
  "mcle-core",
  "mcle-identity",
@@ -1210,6 +1213,31 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-cloudresourcemanager"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-gcp-iam"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "rsa",
+ "serde",
+ "serde_json",
+ "time",
 ]
 
 [[package]]

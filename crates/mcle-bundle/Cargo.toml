@@ -27,6 +27,8 @@ mcle-svc-azure-arm = { path = "../../services/azure/arm", optional = true }
 mcle-svc-azure-authorization = { path = "../../services/azure/authorization", optional = true }
 mcle-svc-azure-entra = { path = "../../services/azure/entra", optional = true }
 mcle-svc-azure-managedidentity = { path = "../../services/azure/managedidentity", optional = true }
+mcle-svc-gcp-cloudresourcemanager = { path = "../../services/gcp/cloudresourcemanager", optional = true }
+mcle-svc-gcp-iam = { path = "../../services/gcp/iam", optional = true }
 mcle-svc-gcp-iamcredentials = { path = "../../services/gcp/iamcredentials", optional = true }
 mcle-svc-gcp-metadata = { path = "../../services/gcp/metadata", optional = true }
 mcle-svc-gcp-oauth2 = { path = "../../services/gcp/oauth2", optional = true }
@@ -57,6 +59,8 @@ azure-arm = ["cloud-azure", "dep:mcle-svc-azure-arm"]
 azure-authorization = ["cloud-azure", "dep:mcle-svc-azure-authorization"]
 azure-entra = ["cloud-azure", "dep:mcle-svc-azure-entra"]
 azure-managedidentity = ["cloud-azure", "dep:mcle-svc-azure-managedidentity"]
+gcp-cloudresourcemanager = ["cloud-gcp", "dep:mcle-svc-gcp-cloudresourcemanager"]
+gcp-iam = ["cloud-gcp", "dep:mcle-svc-gcp-iam"]
 gcp-iamcredentials = ["cloud-gcp", "dep:mcle-svc-gcp-iamcredentials"]
 gcp-metadata = ["cloud-gcp", "dep:mcle-svc-gcp-metadata"]
 gcp-oauth2 = ["cloud-gcp", "dep:mcle-svc-gcp-oauth2"]
@@ -70,7 +74,7 @@ oci-imds = ["cloud-oci", "dep:mcle-svc-oci-imds"]
 oci-objectstorage = ["cloud-oci", "dep:mcle-svc-oci-objectstorage"]
 all-aws = ["cloud-aws", "aws-ec2", "aws-iam", "aws-imds", "aws-lambda", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sts"]
 all-azure = ["cloud-azure", "azure-arm", "azure-authorization", "azure-entra", "azure-managedidentity"]
-all-gcp = ["cloud-gcp", "gcp-iamcredentials", "gcp-metadata", "gcp-oauth2", "gcp-secretmanager", "gcp-sts"]
+all-gcp = ["cloud-gcp", "gcp-cloudresourcemanager", "gcp-iam", "gcp-iamcredentials", "gcp-metadata", "gcp-oauth2", "gcp-secretmanager", "gcp-sts"]
 all-ibm = ["cloud-ibm", "ibm-iamidentity", "ibm-resourcecontroller", "ibm-vpcmetadata"]
 all-oci = ["cloud-oci", "oci-auth", "oci-imds", "oci-objectstorage"]
 all = ["all-aws", "all-azure", "all-gcp", "all-ibm", "all-oci"]

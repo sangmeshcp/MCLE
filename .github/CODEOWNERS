@@ -15,6 +15,8 @@
 /services/azure/authorization/ @mcle/azure
 /services/azure/entra/ @mcle/azure
 /services/azure/managedidentity/ @mcle/azure
+/services/gcp/cloudresourcemanager/ @mcle/gcp
+/services/gcp/iam/ @mcle/gcp
 /services/gcp/iamcredentials/ @mcle/gcp
 /services/gcp/metadata/ @mcle/gcp
 /services/gcp/oauth2/ @mcle/gcp

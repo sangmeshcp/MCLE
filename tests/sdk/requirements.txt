@@ -8,5 +8,6 @@ azure-identity
 azure-mgmt-authorization
 google-auth
 google-cloud-secret-manager
+google-cloud-resource-manager
 oci
 ibm-platform-services

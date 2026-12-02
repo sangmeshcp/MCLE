@@ -22,10 +22,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 16 | 6 | 0 | 10 | 0 | 16/16 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
+| gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
+| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 125 | 0 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| gcp | [Secret Manager](#gcp-secretmanager) | T0 | generic | 36 | 26 | 10 | 0 | 0 | 36/36 |
+| gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 36 | 20 | 10 | 6 | 0 | 36/36 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | generic | 9 | 4 | 5 | 0 | 0 | 9/9 |
@@ -1498,6 +1500,199 @@ Managed identity (IMDS and App Service) — `mcle-svc-azure-managedidentity` —
 | `appServiceToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `imdsToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### gcp-cloudresourcemanager
+
+Resource Manager (projects and project IAM policy) — `mcle-svc-gcp-cloudresourcemanager` — spec `specs/gcp/api/cloudresourcemanager.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (cloudresourcemanager/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `folders.clearOrgPolicy` | L0 | — | `cloudresourcemanager.clearOrgPolicy` | — | none | control |
+| `folders.getEffectiveOrgPolicy` | L0 | — | `cloudresourcemanager.getEffectiveOrgPolicy` | — | none | control |
+| `folders.getOrgPolicy` | L0 | — | `cloudresourcemanager.getOrgPolicy` | — | none | control |
+| `folders.listAvailableOrgPolicyConstraints` | L0 | — | `cloudresourcemanager.listAvailableOrgPolicyConstraints` | — | none | control |
+| `folders.listOrgPolicies` | L0 | — | `cloudresourcemanager.listOrgPolicies` | — | none | control |
+| `folders.setOrgPolicy` | L0 | — | `cloudresourcemanager.setOrgPolicy` | — | none | control |
+| `liens.create` | L0 | — | `cloudresourcemanager.liens.create` | — | none | control |
+| `liens.delete` | L0 | — | `cloudresourcemanager.liens.delete` | — | none | control |
+| `liens.get` | L0 | — | `cloudresourcemanager.liens.get` | — | none | control |
+| `liens.list` | L0 | — | `cloudresourcemanager.liens.list` | — | none | control |
+| `operations.get` | L0 | — | `cloudresourcemanager.operations.get` | — | action | control |
+| `organizations.clearOrgPolicy` | L0 | — | `cloudresourcemanager.clearOrgPolicy` | — | none | control |
+| `organizations.get` | L0 | — | `cloudresourcemanager.get` | — | none | control |
+| `organizations.getEffectiveOrgPolicy` | L0 | — | `cloudresourcemanager.getEffectiveOrgPolicy` | — | none | control |
+| `organizations.getIamPolicy` | L0 | — | `cloudresourcemanager.getIamPolicy` | — | none | control |
+| `organizations.getOrgPolicy` | L0 | — | `cloudresourcemanager.getOrgPolicy` | — | none | control |
+| `organizations.listAvailableOrgPolicyConstraints` | L0 | — | `cloudresourcemanager.listAvailableOrgPolicyConstraints` | — | none | control |
+| `organizations.listOrgPolicies` | L0 | — | `cloudresourcemanager.listOrgPolicies` | — | none | control |
+| `organizations.search` | L0 | — | `cloudresourcemanager.search` | — | none | control |
+| `organizations.setIamPolicy` | L0 | — | `cloudresourcemanager.setIamPolicy` | — | none | control |
+| `organizations.setOrgPolicy` | L0 | — | `cloudresourcemanager.setOrgPolicy` | — | none | control |
+| `organizations.testIamPermissions` | L0 | — | `cloudresourcemanager.testIamPermissions` | — | none | control |
+| `projects.clearOrgPolicy` | L0 | — | `cloudresourcemanager.clearOrgPolicy` | — | none | control |
+| `projects.create` | L0 | — | `cloudresourcemanager.create` | — | create | control |
+| `projects.delete` | L0 | — | `cloudresourcemanager.delete` | — | none | control |
+| `projects.get` | L2 | ✔ | `cloudresourcemanager.get` | custom | none | control |
+| `projects.getAncestry` | L0 | — | `cloudresourcemanager.getAncestry` | — | none | control |
+| `projects.getEffectiveOrgPolicy` | L0 | — | `cloudresourcemanager.getEffectiveOrgPolicy` | — | none | control |
+| `projects.getIamPolicy` | L2 | ✔ | `cloudresourcemanager.getIamPolicy` | custom | none | control |
+| `projects.getOrgPolicy` | L0 | — | `cloudresourcemanager.getOrgPolicy` | — | none | control |
+| `projects.list` | L0 | — | `cloudresourcemanager.list` | — | none | control |
+| `projects.listAvailableOrgPolicyConstraints` | L0 | — | `cloudresourcemanager.listAvailableOrgPolicyConstraints` | — | none | control |
+| `projects.listOrgPolicies` | L0 | — | `cloudresourcemanager.listOrgPolicies` | — | none | control |
+| `projects.setIamPolicy` | L2 | ✔ | `cloudresourcemanager.setIamPolicy` | custom | none | control |
+| `projects.setOrgPolicy` | L0 | — | `cloudresourcemanager.setOrgPolicy` | — | none | control |
+| `projects.testIamPermissions` | L2 | ✔ | `cloudresourcemanager.testIamPermissions` | custom | none | control |
+| `projects.undelete` | L0 | — | `cloudresourcemanager.undelete` | — | none | control |
+| `projects.update` | L0 | — | `cloudresourcemanager.update` | — | none | control |
+| `v3.projects.get` | L2 | ✔ | `resourcemanager.projects.get` | custom | none | control |
+| `v3.projects.getIamPolicy` | L2 | ✔ | `resourcemanager.projects.getIamPolicy` | custom | none | control |
+| `v3.projects.setIamPolicy` | L2 | ✔ | `resourcemanager.projects.setIamPolicy` | custom | none | control |
+| `v3.projects.testIamPermissions` | L2 | ✔ | `resourcemanager.projects.testIamPermissions` | custom | none | control |
+
+### gcp-iam
+
+IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/iam.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (iam/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `iamPolicies.lintPolicy` | L0 | — | `iam.iamPolicies.lintPolicy` | — | none | control |
+| `iamPolicies.queryAuditableServices` | L0 | — | `iam.iamPolicies.queryAuditableServices` | — | none | control |
+| `locations.workforcePools.create` | L0 | — | `iam.workforcePools.create` | — | create | control |
+| `locations.workforcePools.delete` | L0 | — | `iam.workforcePools.delete` | — | delete | control |
+| `locations.workforcePools.get` | L0 | — | `iam.workforcePools.get` | — | none | control |
+| `locations.workforcePools.getIamPolicy` | L0 | — | `iam.workforcePools.getIamPolicy` | — | none | control |
+| `locations.workforcePools.list` | L0 | — | `iam.workforcePools.list` | — | none | control |
+| `locations.workforcePools.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
+| `locations.workforcePools.patch` | L0 | — | `iam.workforcePools.update` | — | update | control |
+| `locations.workforcePools.providers.create` | L0 | — | `iam.providers.create` | — | create | control |
+| `locations.workforcePools.providers.delete` | L0 | — | `iam.providers.delete` | — | delete | control |
+| `locations.workforcePools.providers.get` | L0 | — | `iam.providers.get` | — | none | control |
+| `locations.workforcePools.providers.keys.create` | L0 | — | `iam.keys.create` | — | create | control |
+| `locations.workforcePools.providers.keys.delete` | L0 | — | `iam.keys.delete` | — | delete | control |
+| `locations.workforcePools.providers.keys.get` | L0 | — | `iam.keys.get` | — | none | control |
+| `locations.workforcePools.providers.keys.list` | L0 | — | `iam.keys.list` | — | none | control |
+| `locations.workforcePools.providers.keys.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
+| `locations.workforcePools.providers.keys.undelete` | L0 | — | `iam.keys.undelete` | — | action | control |
+| `locations.workforcePools.providers.list` | L0 | — | `iam.providers.list` | — | none | control |
+| `locations.workforcePools.providers.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
+| `locations.workforcePools.providers.patch` | L0 | — | `iam.providers.update` | — | update | control |
+| `locations.workforcePools.providers.scimTenants.create` | L0 | — | `iam.scimTenants.create` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.delete` | L0 | — | `iam.scimTenants.delete` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.get` | L0 | — | `iam.scimTenants.get` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.getIamPolicy` | L0 | — | `iam.scimTenants.getIamPolicy` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.list` | L0 | — | `iam.scimTenants.list` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.patch` | L0 | — | `iam.scimTenants.update` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.setIamPolicy` | L0 | — | `iam.scimTenants.setIamPolicy` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.testIamPermissions` | L0 | — | `iam.scimTenants.testIamPermissions` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.tokens.create` | L0 | — | `iam.tokens.create` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.tokens.delete` | L0 | — | `iam.tokens.delete` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.tokens.get` | L0 | — | `iam.tokens.get` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.tokens.list` | L0 | — | `iam.tokens.list` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.tokens.patch` | L0 | — | `iam.tokens.update` | — | none | control |
+| `locations.workforcePools.providers.scimTenants.undelete` | L0 | — | `iam.scimTenants.undelete` | — | none | control |
+| `locations.workforcePools.providers.undelete` | L0 | — | `iam.providers.undelete` | — | action | control |
+| `locations.workforcePools.setIamPolicy` | L0 | — | `iam.workforcePools.setIamPolicy` | — | none | control |
+| `locations.workforcePools.subjects.delete` | L0 | — | `iam.subjects.delete` | — | delete | control |
+| `locations.workforcePools.subjects.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
+| `locations.workforcePools.subjects.revokeSessions` | L0 | — | `iam.subjects.revokeSessions` | — | action | control |
+| `locations.workforcePools.subjects.undelete` | L0 | — | `iam.subjects.undelete` | — | action | control |
+| `locations.workforcePools.testIamPermissions` | L0 | — | `iam.workforcePools.testIamPermissions` | — | none | control |
+| `locations.workforcePools.undelete` | L0 | — | `iam.workforcePools.undelete` | — | action | control |
+| `organizations.roles.create` | L0 | — | `iam.roles.create` | — | none | control |
+| `organizations.roles.delete` | L0 | — | `iam.roles.delete` | — | none | control |
+| `organizations.roles.get` | L0 | — | `iam.roles.get` | — | none | control |
+| `organizations.roles.list` | L0 | — | `iam.roles.list` | — | none | control |
+| `organizations.roles.patch` | L0 | — | `iam.roles.update` | — | none | control |
+| `organizations.roles.undelete` | L0 | — | `iam.roles.undelete` | — | none | control |
+| `permissions.queryTestablePermissions` | L0 | — | `iam.permissions.queryTestablePermissions` | — | none | control |
+| `projects.locations.oauthClients.create` | L0 | — | `iam.oauthClients.create` | — | none | control |
+| `projects.locations.oauthClients.credentials.create` | L0 | — | `iam.credentials.create` | — | none | control |
+| `projects.locations.oauthClients.credentials.delete` | L0 | — | `iam.credentials.delete` | — | none | control |
+| `projects.locations.oauthClients.credentials.get` | L0 | — | `iam.credentials.get` | — | none | control |
+| `projects.locations.oauthClients.credentials.list` | L0 | — | `iam.credentials.list` | — | none | control |
+| `projects.locations.oauthClients.credentials.patch` | L0 | — | `iam.credentials.update` | — | none | control |
+| `projects.locations.oauthClients.delete` | L0 | — | `iam.oauthClients.delete` | — | none | control |
+| `projects.locations.oauthClients.get` | L0 | — | `iam.oauthClients.get` | — | none | control |
+| `projects.locations.oauthClients.list` | L0 | — | `iam.oauthClients.list` | — | none | control |
+| `projects.locations.oauthClients.patch` | L0 | — | `iam.oauthClients.update` | — | none | control |
+| `projects.locations.oauthClients.undelete` | L0 | — | `iam.oauthClients.undelete` | — | none | control |
+| `projects.locations.workloadIdentityPools.addAttestationRule` | L0 | — | `iam.workloadIdentityPools.addAttestationRule` | — | action | control |
+| `projects.locations.workloadIdentityPools.create` | L0 | — | `iam.workloadIdentityPools.create` | — | create | control |
+| `projects.locations.workloadIdentityPools.delete` | L0 | — | `iam.workloadIdentityPools.delete` | — | delete | control |
+| `projects.locations.workloadIdentityPools.get` | L0 | — | `iam.workloadIdentityPools.get` | — | none | control |
+| `projects.locations.workloadIdentityPools.getIamPolicy` | L0 | — | `iam.workloadIdentityPools.getIamPolicy` | — | none | control |
+| `projects.locations.workloadIdentityPools.list` | L0 | — | `iam.workloadIdentityPools.list` | — | none | control |
+| `projects.locations.workloadIdentityPools.listAttestationRules` | L0 | — | `iam.workloadIdentityPools.listAttestationRules` | — | none | control |
+| `projects.locations.workloadIdentityPools.namespaces.create` | L0 | — | `iam.namespaces.create` | — | create | control |
+| `projects.locations.workloadIdentityPools.namespaces.delete` | L0 | — | `iam.namespaces.delete` | — | delete | control |
+| `projects.locations.workloadIdentityPools.namespaces.get` | L0 | — | `iam.namespaces.get` | — | none | control |
+| `projects.locations.workloadIdentityPools.namespaces.list` | L0 | — | `iam.namespaces.list` | — | none | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.addAttestationRule` | L0 | — | `iam.managedIdentities.addAttestationRule` | — | action | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.create` | L0 | — | `iam.managedIdentities.create` | — | create | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.delete` | L0 | — | `iam.managedIdentities.delete` | — | delete | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.get` | L0 | — | `iam.managedIdentities.get` | — | none | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.list` | L0 | — | `iam.managedIdentities.list` | — | none | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.listAttestationRules` | L0 | — | `iam.managedIdentities.listAttestationRules` | — | none | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.patch` | L0 | — | `iam.managedIdentities.update` | — | update | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.removeAttestationRule` | L0 | — | `iam.managedIdentities.removeAttestationRule` | — | action | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.setAttestationRules` | L0 | — | `iam.managedIdentities.setAttestationRules` | — | action | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.undelete` | L0 | — | `iam.managedIdentities.undelete` | — | action | control |
+| `projects.locations.workloadIdentityPools.namespaces.managedIdentities.workloadSources.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
+| `projects.locations.workloadIdentityPools.namespaces.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
+| `projects.locations.workloadIdentityPools.namespaces.patch` | L0 | — | `iam.namespaces.update` | — | update | control |
+| `projects.locations.workloadIdentityPools.namespaces.undelete` | L0 | — | `iam.namespaces.undelete` | — | action | control |
+| `projects.locations.workloadIdentityPools.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
+| `projects.locations.workloadIdentityPools.patch` | L0 | — | `iam.workloadIdentityPools.update` | — | update | control |
+| `projects.locations.workloadIdentityPools.providers.create` | L0 | — | `iam.providers.create` | — | create | control |
+| `projects.locations.workloadIdentityPools.providers.delete` | L0 | — | `iam.providers.delete` | — | delete | control |
+| `projects.locations.workloadIdentityPools.providers.get` | L0 | — | `iam.providers.get` | — | none | control |
+| `projects.locations.workloadIdentityPools.providers.keys.create` | L0 | — | `iam.keys.create` | — | create | control |
+| `projects.locations.workloadIdentityPools.providers.keys.delete` | L0 | — | `iam.keys.delete` | — | delete | control |
+| `projects.locations.workloadIdentityPools.providers.keys.get` | L0 | — | `iam.keys.get` | — | none | control |
+| `projects.locations.workloadIdentityPools.providers.keys.list` | L0 | — | `iam.keys.list` | — | none | control |
+| `projects.locations.workloadIdentityPools.providers.keys.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
+| `projects.locations.workloadIdentityPools.providers.keys.undelete` | L0 | — | `iam.keys.undelete` | — | action | control |
+| `projects.locations.workloadIdentityPools.providers.list` | L0 | — | `iam.providers.list` | — | none | control |
+| `projects.locations.workloadIdentityPools.providers.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
+| `projects.locations.workloadIdentityPools.providers.patch` | L0 | — | `iam.providers.update` | — | update | control |
+| `projects.locations.workloadIdentityPools.providers.undelete` | L0 | — | `iam.providers.undelete` | — | action | control |
+| `projects.locations.workloadIdentityPools.removeAttestationRule` | L0 | — | `iam.workloadIdentityPools.removeAttestationRule` | — | action | control |
+| `projects.locations.workloadIdentityPools.setAttestationRules` | L0 | — | `iam.workloadIdentityPools.setAttestationRules` | — | action | control |
+| `projects.locations.workloadIdentityPools.setIamPolicy` | L0 | — | `iam.workloadIdentityPools.setIamPolicy` | — | none | control |
+| `projects.locations.workloadIdentityPools.testIamPermissions` | L0 | — | `iam.workloadIdentityPools.testIamPermissions` | — | none | control |
+| `projects.locations.workloadIdentityPools.undelete` | L0 | — | `iam.workloadIdentityPools.undelete` | — | action | control |
+| `projects.roles.create` | L0 | — | `iam.roles.create` | — | none | control |
+| `projects.roles.delete` | L0 | — | `iam.roles.delete` | — | none | control |
+| `projects.roles.get` | L0 | — | `iam.roles.get` | — | none | control |
+| `projects.roles.list` | L0 | — | `iam.roles.list` | — | none | control |
+| `projects.roles.patch` | L0 | — | `iam.roles.update` | — | none | control |
+| `projects.roles.undelete` | L0 | — | `iam.roles.undelete` | — | none | control |
+| `projects.serviceAccounts.create` | L2 | ✔ | `iam.serviceAccounts.create` | custom | none | control |
+| `projects.serviceAccounts.delete` | L2 | ✔ | `iam.serviceAccounts.delete` | custom | none | control |
+| `projects.serviceAccounts.disable` | L0 | — | `iam.serviceAccounts.disable` | — | none | control |
+| `projects.serviceAccounts.enable` | L0 | — | `iam.serviceAccounts.enable` | — | none | control |
+| `projects.serviceAccounts.get` | L2 | ✔ | `iam.serviceAccounts.get` | custom | none | control |
+| `projects.serviceAccounts.getIamPolicy` | L2 | ✔ | `iam.serviceAccounts.getIamPolicy` | custom | none | control |
+| `projects.serviceAccounts.keys.create` | L2 | ✔ | `iam.keys.create` | custom | none | control |
+| `projects.serviceAccounts.keys.delete` | L2 | ✔ | `iam.keys.delete` | custom | none | control |
+| `projects.serviceAccounts.keys.disable` | L0 | — | `iam.keys.disable` | — | none | control |
+| `projects.serviceAccounts.keys.enable` | L0 | — | `iam.keys.enable` | — | none | control |
+| `projects.serviceAccounts.keys.get` | L2 | ✔ | `iam.keys.get` | custom | none | control |
+| `projects.serviceAccounts.keys.list` | L2 | ✔ | `iam.keys.list` | custom | none | control |
+| `projects.serviceAccounts.keys.upload` | L0 | — | `iam.keys.upload` | — | none | control |
+| `projects.serviceAccounts.list` | L2 | ✔ | `iam.serviceAccounts.list` | custom | none | control |
+| `projects.serviceAccounts.patch` | L2 | ✔ | `iam.serviceAccounts.update` | custom | none | control |
+| `projects.serviceAccounts.setIamPolicy` | L2 | ✔ | `iam.serviceAccounts.setIamPolicy` | custom | none | control |
+| `projects.serviceAccounts.signBlob` | L0 | — | `iam.serviceAccounts.signBlob` | — | none | control |
+| `projects.serviceAccounts.signJwt` | L0 | — | `iam.serviceAccounts.signJwt` | — | none | control |
+| `projects.serviceAccounts.testIamPermissions` | L2 | ✔ | `iam.serviceAccounts.testIamPermissions` | custom | none | control |
+| `projects.serviceAccounts.undelete` | L0 | — | `iam.serviceAccounts.undelete` | — | none | control |
+| `projects.serviceAccounts.update` | L0 | — | `iam.serviceAccounts.update` | — | none | control |
+| `roles.get` | L0 | — | `iam.roles.get` | — | none | control |
+| `roles.list` | L0 | — | `iam.roles.list` | — | none | control |
+| `roles.queryGrantableRoles` | L0 | — | `iam.roles.queryGrantableRoles` | — | none | control |
+
 ### gcp-iamcredentials
 
 IAM Service Account Credentials — `mcle-svc-gcp-iamcredentials` — spec `specs/gcp/api/iamcredentials.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (iamcredentials/v1) @ v1), protocol `gcpRest`
@@ -1553,12 +1748,12 @@ Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretma
 | `projects.locations.secrets.delete` | L1 | ✔ | `secretmanager.secrets.delete` | location_secret:Delete | none | control |
 | `projects.locations.secrets.enableManagedRotation` | L0 | — | `secretmanager.secrets.enableManagedRotation` | — | none | control |
 | `projects.locations.secrets.get` | L1 | ✔ | `secretmanager.secrets.get` | location_secret:Read | none | control |
-| `projects.locations.secrets.getIamPolicy` | L0 | — | `secretmanager.secrets.getIamPolicy` | — | none | control |
+| `projects.locations.secrets.getIamPolicy` | L2 | ✔ | `secretmanager.secrets.getIamPolicy` | custom | none | control |
 | `projects.locations.secrets.list` | L1 | ✔ | `secretmanager.secrets.list` | location_secret:List | none | control |
 | `projects.locations.secrets.patch` | L1 | ✔ | `secretmanager.secrets.update` | location_secret:Update | none | control |
 | `projects.locations.secrets.rotateSecret` | L0 | — | `secretmanager.secrets.rotateSecret` | — | none | control |
-| `projects.locations.secrets.setIamPolicy` | L0 | — | `secretmanager.secrets.setIamPolicy` | — | none | control |
-| `projects.locations.secrets.testIamPermissions` | L0 | — | `secretmanager.secrets.testIamPermissions` | — | none | control |
+| `projects.locations.secrets.setIamPolicy` | L2 | ✔ | `secretmanager.secrets.setIamPolicy` | custom | none | control |
+| `projects.locations.secrets.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 | `projects.locations.secrets.versions.access` | L0 | — | `secretmanager.versions.access` | — | none | data |
 | `projects.locations.secrets.versions.destroy` | L0 | — | `secretmanager.versions.destroy` | — | none | control |
 | `projects.locations.secrets.versions.disable` | L0 | — | `secretmanager.versions.disable` | — | none | control |
@@ -1570,12 +1765,12 @@ Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretma
 | `projects.secrets.delete` | L1 | ✔ | `secretmanager.secrets.delete` | secret:Delete | none | control |
 | `projects.secrets.enableManagedRotation` | L0 | — | `secretmanager.secrets.enableManagedRotation` | — | none | control |
 | `projects.secrets.get` | L1 | ✔ | `secretmanager.secrets.get` | secret:Read | none | control |
-| `projects.secrets.getIamPolicy` | L0 | — | `secretmanager.secrets.getIamPolicy` | — | none | control |
+| `projects.secrets.getIamPolicy` | L2 | ✔ | `secretmanager.secrets.getIamPolicy` | custom | none | control |
 | `projects.secrets.list` | L1 | ✔ | `secretmanager.secrets.list` | secret:List | none | control |
 | `projects.secrets.patch` | L1 | ✔ | `secretmanager.secrets.update` | secret:Update | none | control |
 | `projects.secrets.rotateSecret` | L0 | — | `secretmanager.secrets.rotateSecret` | — | none | control |
-| `projects.secrets.setIamPolicy` | L0 | — | `secretmanager.secrets.setIamPolicy` | — | none | control |
-| `projects.secrets.testIamPermissions` | L0 | — | `secretmanager.secrets.testIamPermissions` | — | none | control |
+| `projects.secrets.setIamPolicy` | L2 | ✔ | `secretmanager.secrets.setIamPolicy` | custom | none | control |
+| `projects.secrets.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
 | `projects.secrets.versions.access` | L0 | — | `secretmanager.versions.access` | — | none | data |
 | `projects.secrets.versions.destroy` | L0 | — | `secretmanager.versions.destroy` | — | none | control |
 | `projects.secrets.versions.disable` | L0 | — | `secretmanager.versions.disable` | — | none | control |

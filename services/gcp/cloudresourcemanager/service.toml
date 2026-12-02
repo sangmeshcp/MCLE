@@ -1,0 +1,62 @@
+[service]
+cloud = "gcp"
+name = "cloudresourcemanager"
+display = "Resource Manager (projects and project IAM policy)"
+tier = "T0"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (cloudresourcemanager/v1)"
+format = "discovery"
+spec = "specs/gcp/api/cloudresourcemanager.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.get"]
+custom = true
+level = "L2"
+[ops."projects.getIamPolicy"]
+custom = true
+level = "L2"
+[ops."projects.setIamPolicy"]
+custom = true
+level = "L2"
+[ops."projects.testIamPermissions"]
+custom = true
+level = "L2"
+
+# v3 equivalents used by the google-cloud-resource-manager client library.
+[extra_ops."v3.projects.get"]
+method = "GET"
+path = "/v3/projects/{projectsId}"
+iam_action = "resourcemanager.projects.get"
+[extra_ops."v3.projects.getIamPolicy"]
+method = "POST"
+path = "/v3/projects/{projectsId}:getIamPolicy"
+iam_action = "resourcemanager.projects.getIamPolicy"
+[extra_ops."v3.projects.setIamPolicy"]
+method = "POST"
+path = "/v3/projects/{projectsId}:setIamPolicy"
+iam_action = "resourcemanager.projects.setIamPolicy"
+[extra_ops."v3.projects.testIamPermissions"]
+method = "POST"
+path = "/v3/projects/{projectsId}:testIamPermissions"
+iam_action = "resourcemanager.projects.testIamPermissions"
+
+[ops."v3.projects.get"]
+custom = true
+level = "L2"
+[ops."v3.projects.getIamPolicy"]
+custom = true
+level = "L2"
+[ops."v3.projects.setIamPolicy"]
+custom = true
+level = "L2"
+[ops."v3.projects.testIamPermissions"]
+custom = true
+level = "L2"

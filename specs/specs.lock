@@ -186,6 +186,24 @@ license = "BSD-3-Clause"
 license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"
 
+
+[[spec]]
+path = "specs/gcp/api/cloudresourcemanager.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/cloudresourcemanager/v1/cloudresourcemanager-api.json"
+format = "discovery"
+ref = "1be593613920c8bef887e96e1a82e9a97398628c"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/iam.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/iam/v1/iam-api.json"
+format = "discovery"
+ref = "1be593613920c8bef887e96e1a82e9a97398628c"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
 [[spec]]
 path = "specs/oci/api/objectstorage.json"
 source = "https://docs.oracle.com/en-us/iaas/api/specs/c69b18d689f4a8981c8e382754fcdec5e5724348bd146172f4c0d20fe94f0a0d.yaml (verified against, not vendored)"
