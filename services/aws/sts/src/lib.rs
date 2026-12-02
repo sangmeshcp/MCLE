@@ -90,12 +90,14 @@ impl Sts {
             let token = input
                 .body_str("WebIdentityToken")
                 .ok_or_else(|| validation("WebIdentityToken is required"))?;
-            let claims = mcle_identity::jwt_claims(token).ok_or_else(|| {
-                CloudError::invalid(
-                    "The web identity token that was passed could not be validated by AWS.",
-                )
-                .with_code("InvalidIdentityToken")
-            })?;
+            let claims =
+                mcle_identity::federated_claims(token, self.host.clock.now().unix_timestamp())
+                    .map_err(|_| {
+                        CloudError::invalid(
+                            "The web identity token that was passed could not be validated by AWS.",
+                        )
+                        .with_code("InvalidIdentityToken")
+                    })?;
             let aud = match &claims["aud"] {
                 Value::Array(a) => a.first().cloned().unwrap_or(Value::Null),
                 other => other.clone(),

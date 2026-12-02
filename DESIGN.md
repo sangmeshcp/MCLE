@@ -369,10 +369,10 @@ Typed `CloudEvent { id, source: ResourceId, kind, time, data, sandbox }` over an
 
 | Cloud | Fake endpoints | Notes |
 |---|---|---|
-| AWS | STS (`GetCallerIdentity`, `AssumeRole`, `AssumeRoleWithWebIdentity`, `GetSessionToken`), IMDSv2 | `AWS_EC2_METADATA_SERVICE_ENDPOINT` `[VERIFY]` |
-| Azure | Entra OIDC discovery + `/oauth2/v2.0/token` (client credentials, federated assertion), IMDS, App-Service MSI (`IDENTITY_ENDPOINT`/`IDENTITY_HEADER`) | `DefaultAzureCredential` must succeed `[VERIFY authority override]` |
-| GCP | `oauth2.googleapis.com/token`, metadata server, STS `sts.googleapis.com/v1/token` (WIF), `iamcredentials` `generateAccessToken` (impersonation) | `GCE_METADATA_HOST` `[VERIFY]` |
-| OCI | HTTP-signature parsing; instance/resource principal endpoints; session tokens | `[VERIFY]` principal flows |
+| AWS | STS (`GetCallerIdentity`, `AssumeRole`, `AssumeRoleWithWebIdentity`, `GetSessionToken`), IMDSv2 | `AWS_EC2_METADATA_SERVICE_ENDPOINT` (verified: docs/decisions/0008) |
+| Azure | Entra OIDC discovery + `/oauth2/v2.0/token` (client credentials, federated assertion), IMDS, App-Service MSI (`IDENTITY_ENDPOINT`/`IDENTITY_HEADER`) | `DefaultAzureCredential` must succeed (verified: docs/decisions/0008) |
+| GCP | `oauth2.googleapis.com/token`, metadata server, STS `sts.googleapis.com/v1/token` (WIF), `iamcredentials` `generateAccessToken` (impersonation) | `GCE_METADATA_HOST` (verified: docs/decisions/0008) |
+| OCI | HTTP-signature parsing; instance/resource principal endpoints; session tokens | (verified: docs/decisions/0008) principal flows |
 | IBM | IAM `/identity/token` (API key, trusted profile, CR token) | `[VERIFY claim names]` |
 
 **CI federation (day-1):** accept external OIDC JWTs (GitHub Actions, Buildkite, CircleCI, GitLab) for `AssumeRoleWithWebIdentity`, Azure federated credentials, GCP WIF, IBM trusted profiles — optionally verified offline against a supplied JWKS. Lets teams test their real CI auth wiring.

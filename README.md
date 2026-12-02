@@ -56,6 +56,12 @@ writes the CA for anything else. Azure credentials (MSAL) need HTTPS.
 | AWS | STS (`AssumeRole`, `AssumeRoleWithWebIdentity`, `GetCallerIdentity`, …), IMDSv2 |
 | Azure | Entra ID token/OIDC endpoints (client secret, federated assertion, v1 `resource=`), managed identity (IMDS, App Service) |
 | GCP | OAuth2 token/tokeninfo, metadata server, STS (workload identity federation), IAM Credentials |
+| OCI | Instance principals (IMDS v2 + X.509 federation, `OCI_METADATA_BASE_URL`), resource principals and session tokens (`ST$` key ids) |
+| IBM | IAM token (API key, trusted profile assume, CR token), VPC instance identity |
+
+CI OIDC tokens (GitHub Actions, GitLab, …) are accepted by every federation endpoint. Set
+`MCLE_OIDC_JWKS` to a JSON file `{"<issuer>": <JWKS or path to one>}` to require tokens from
+those issuers with valid RS256/ES256 signatures.
 
 ## Development
 

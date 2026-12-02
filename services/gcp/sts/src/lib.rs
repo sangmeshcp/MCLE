@@ -49,9 +49,22 @@ impl Sts {
         };
         // OIDC subject tokens carry `sub`; other credential sources (e.g. AWS signed
         // requests) are opaque, so fall back to a stable placeholder subject.
-        let sub = mcle_identity::jwt_claims(subject_token)
-            .and_then(|c| c["sub"].as_str().map(str::to_string))
-            .unwrap_or_else(|| "external".into());
+        let sub = if mcle_identity::jwt_claims(subject_token).is_some() {
+            match mcle_identity::federated_claims(
+                subject_token,
+                self.host.clock.now().unix_timestamp(),
+            ) {
+                Ok(c) => c["sub"].as_str().unwrap_or("external").to_string(),
+                Err(e) => {
+                    return tokens::oauth_error(
+                        "invalid_grant",
+                        &format!("The subject token is invalid: {e}"),
+                    );
+                }
+            }
+        } else {
+            "external".into()
+        };
         let (tok, _) = tokens::issue(
             &self.host,
             &federated_principal(audience, &sub),

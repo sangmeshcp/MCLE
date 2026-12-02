@@ -62,14 +62,16 @@ impl Entra {
             Some("client_credentials") => match (f("client_secret"), f("client_assertion")) {
                 (Some(s), _) if !s.is_empty() => Value::Null,
                 (_, Some(a)) if f("client_assertion_type") == Some(ASSERTION_TYPE) => {
-                    let claims = mcle_identity::jwt_claims(a).ok_or_else(|| {
-                        oauth_error(
-                            400,
-                            "invalid_client",
-                            50027,
-                            "JWT token is invalid or malformed.",
-                        )
-                    })?;
+                    let claims =
+                        mcle_identity::federated_claims(a, self.host.clock.now().unix_timestamp())
+                            .map_err(|_| {
+                                oauth_error(
+                                    400,
+                                    "invalid_client",
+                                    50027,
+                                    "JWT token is invalid or malformed.",
+                                )
+                            })?;
                     json!({"fed_iss": claims["iss"], "fed_sub": claims["sub"]})
                 }
                 _ => {

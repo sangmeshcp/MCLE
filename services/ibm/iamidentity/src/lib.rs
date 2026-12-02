@@ -67,8 +67,11 @@ impl ServiceFacade for IamIdentity {
             "urn:ibm:params:oauth:grant-type:cr-token" => {
                 let cr = input
                     .body_str("cr_token")
-                    .and_then(mcle_identity::jwt_claims)
-                    .ok_or_else(|| {
+                    .ok_or_else(|| "missing".to_string())
+                    .and_then(|t| {
+                        mcle_identity::federated_claims(t, self.host.clock.now().unix_timestamp())
+                    })
+                    .map_err(|_| {
                         CloudError::invalid("Provided CR token is invalid.").with_code("BXNIM0438E")
                     })?;
                 (
