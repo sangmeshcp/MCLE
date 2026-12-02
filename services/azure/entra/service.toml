@@ -1,0 +1,34 @@
+[service]
+cloud = "azure"
+name = "entra"
+display = "Entra ID (token and discovery endpoints)"
+tier = "T0"
+engines = []
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "rest"
+
+[service.api]
+source = "MCLE-authored"
+format = "openapi"
+spec = "specs/azure/api/entra.json"
+version = "2.0"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.openidConfiguration]
+custom = true
+
+[ops.openidConfigurationV1]
+custom = true
+
+[ops.instanceDiscovery]
+custom = true
+
+[ops.token]
+custom = true
+
+[ops.tokenV1]
+custom = true

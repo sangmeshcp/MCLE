@@ -14,6 +14,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | generic | 26 | 21 | 5 | 0 | 0 | 26/26 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 12 | 8 | 0 | 4 | 0 | 12/12 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 47 | 28 | 19 | 0 | 0 | 47/47 |
+| azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
+| azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
@@ -151,6 +153,27 @@ Resource Manager (generic ARM) — `mcle-svc-azure-arm` — spec `specs/azure/ap
 | `Tags_UpdateAtScope` | L0 | — | `Microsoft.Resources/tags/write` | — | none | control |
 | `Tenants_List` | L0 | — | `Microsoft.Resources/tenants/read` | — | none | control |
 | `checkResourceName` | L0 | — | `Microsoft.Resources/checkResourceName/action` | — | none | control |
+
+### azure-entra
+
+Entra ID (token and discovery endpoints) — `mcle-svc-azure-entra` — spec `specs/azure/api/entra.json` (openapi, MCLE-authored @ 2.0), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `instanceDiscovery` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `openidConfiguration` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `openidConfigurationV1` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `tokenV1` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### azure-managedidentity
+
+Managed identity (IMDS and App Service) — `mcle-svc-azure-managedidentity` — spec `specs/azure/api/managedidentity.json` (openapi, MCLE-authored @ 2.0), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `appServiceToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `imdsToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
 ### gcp-iamcredentials
 

@@ -1,0 +1,40 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Microsoft identity platform (Entra ID) token and discovery endpoints",
+    "version": "2.0"
+  },
+  "x-mcle-excerpt": "MCLE-authored: Entra ID publishes no OpenAPI for these endpoints. Paths and grants follow the Microsoft identity platform OAuth 2.0 client credentials and OIDC discovery docs, and the requests MSAL/azure-identity make.",
+  "paths": {
+    "/{tenant}/v2.0/.well-known/openid-configuration": {
+      "get": {
+        "operationId": "openidConfiguration",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/{tenant}/.well-known/openid-configuration": {
+      "get": {
+        "operationId": "openidConfigurationV1",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/{tenant}/discovery/instance": {
+      "get": {
+        "operationId": "instanceDiscovery",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/{tenant}/oauth2/v2.0/token": {
+      "post": {
+        "operationId": "token",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/{tenant}/oauth2/token": {
+      "post": {
+        "operationId": "tokenV1",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    }
+  }
+}

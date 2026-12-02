@@ -8,6 +8,8 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "secretsmanager", "aws-secretsmanager"),
     ("aws", "sts", "aws-sts"),
     ("azure", "arm", "azure-arm"),
+    ("azure", "entra", "azure-entra"),
+    ("azure", "managedidentity", "azure-managedidentity"),
     ("gcp", "iamcredentials", "gcp-iamcredentials"),
     ("gcp", "metadata", "gcp-metadata"),
     ("gcp", "oauth2", "gcp-oauth2"),
@@ -39,6 +41,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         let adapter = mcle_cloud_azure::adapter(host);
         #[cfg(feature = "azure-arm")]
         p.services.push(mcle_svc_azure_arm::facade(host, &*adapter));
+        #[cfg(feature = "azure-entra")]
+        p.services
+            .push(mcle_svc_azure_entra::facade(host, &*adapter));
+        #[cfg(feature = "azure-managedidentity")]
+        p.services
+            .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
         p.adapters.push(adapter);
     }
     #[cfg(feature = "cloud-gcp")]
