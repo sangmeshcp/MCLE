@@ -844,6 +844,7 @@ dependencies = [
  "mcle-svc-ibm-resourcecontroller",
  "mcle-svc-ibm-vpcmetadata",
  "mcle-svc-oci-auth",
+ "mcle-svc-oci-identity",
  "mcle-svc-oci-imds",
  "mcle-svc-oci-objectstorage",
 ]
@@ -1365,6 +1366,18 @@ dependencies = [
  "mcle-sdk",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-oci-identity"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
 ]
 
 [[package]]

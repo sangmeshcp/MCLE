@@ -106,6 +106,13 @@ source = "MCLE-authored (see x-mcle-excerpt in the file)"
 format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
+
+[[spec]]
+path = "specs/oci/api/identity.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
 [[spec]]
 path = "specs/aws/api/sns.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/sns/service/2010-03-31/sns-2010-03-31.json"

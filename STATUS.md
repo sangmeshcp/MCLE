@@ -33,6 +33,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | generic | 9 | 4 | 5 | 0 | 0 | 9/9 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| oci | [Identity and Access Management](#oci-identity) | T0 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
 
@@ -1832,6 +1833,42 @@ Auth Service (X.509 federation) — `mcle-svc-oci-auth` — spec `specs/oci/api/
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `FederateX509` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### oci-identity
+
+Identity and Access Management — `mcle-svc-oci-identity` — spec `specs/oci/api/identity.json` (openapi, MCLE-authored excerpt (OCI Identity API 20160918) @ 20160918), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddUserToGroup` | L2 | ✔ | `GROUP_MEMBERSHIP_CREATE` | custom | none | control |
+| `CreateCompartment` | L2 | ✔ | `COMPARTMENT_CREATE` | custom | none | control |
+| `CreateDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_CREATE` | custom | none | control |
+| `CreateGroup` | L2 | ✔ | `GROUP_CREATE` | custom | none | control |
+| `CreatePolicy` | L2 | ✔ | `POLICY_CREATE` | custom | none | control |
+| `CreateUser` | L2 | ✔ | `USER_CREATE` | custom | none | control |
+| `DeleteCompartment` | L2 | ✔ | `COMPARTMENT_DELETE` | custom | none | control |
+| `DeleteDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_DELETE` | custom | none | control |
+| `DeleteGroup` | L2 | ✔ | `GROUP_DELETE` | custom | none | control |
+| `DeletePolicy` | L2 | ✔ | `POLICY_DELETE` | custom | none | control |
+| `DeleteUser` | L2 | ✔ | `USER_DELETE` | custom | none | control |
+| `GetCompartment` | L2 | ✔ | `COMPARTMENT_READ` | custom | none | control |
+| `GetDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_READ` | custom | none | control |
+| `GetGroup` | L2 | ✔ | `GROUP_READ` | custom | none | control |
+| `GetPolicy` | L2 | ✔ | `POLICY_READ` | custom | none | control |
+| `GetUser` | L2 | ✔ | `USER_READ` | custom | none | control |
+| `GetUserGroupMembership` | L2 | ✔ | `GROUP_MEMBERSHIP_READ` | custom | none | control |
+| `ListCompartments` | L2 | ✔ | `COMPARTMENT_INSPECT` | custom | none | control |
+| `ListDynamicGroups` | L2 | ✔ | `DYNAMIC_GROUP_INSPECT` | custom | none | control |
+| `ListGroups` | L2 | ✔ | `GROUP_INSPECT` | custom | none | control |
+| `ListPolicies` | L2 | ✔ | `POLICY_INSPECT` | custom | none | control |
+| `ListUserGroupMemberships` | L2 | ✔ | `GROUP_MEMBERSHIP_INSPECT` | custom | none | control |
+| `ListUsers` | L2 | ✔ | `USER_INSPECT` | custom | none | control |
+| `RemoveUserFromGroup` | L2 | ✔ | `GROUP_MEMBERSHIP_DELETE` | custom | none | control |
+| `UpdateCompartment` | L2 | ✔ | `COMPARTMENT_UPDATE` | custom | none | control |
+| `UpdateDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_UPDATE` | custom | none | control |
+| `UpdateGroup` | L2 | ✔ | `GROUP_UPDATE` | custom | none | control |
+| `UpdatePolicy` | L2 | ✔ | `POLICY_UPDATE` | custom | none | control |
+| `UpdateUser` | L2 | ✔ | `USER_UPDATE` | custom | none | control |
 
 ### oci-imds
 
