@@ -1,0 +1,176 @@
+[service]
+cloud = "aws"
+name = "iam"
+display = "IAM"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/iam.json"
+version = "2010-05-08"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.role]
+display = "IAM"
+global = "1"
+name_field = "RoleName"
+id_field = "RoleName"
+arn_template = "arn:{partition}:iam::{account}:role{Path}{name}"
+arn_output = "Arn"
+name_output = "RoleName"
+generate = "RoleId=AROA{rand17}"
+defaults = '{"Path":"/","MaxSessionDuration":3600}'
+created_field = "CreateDate"
+list_field = "Roles"
+wrap = "Role"
+returns = "record"
+"returns.DeleteRole" = "empty"
+"returns.UpdateRole" = "empty"
+not_found_code = "NoSuchEntity"
+exists_code = "EntityAlreadyExists"
+
+[crud.resources.user]
+display = "IAM"
+global = "1"
+name_field = "UserName"
+id_field = "UserName"
+arn_template = "arn:{partition}:iam::{account}:user{Path}{name}"
+arn_output = "Arn"
+name_output = "UserName"
+generate = "UserId=AIDA{rand17}"
+defaults = '{"Path":"/"}'
+created_field = "CreateDate"
+list_field = "Users"
+wrap = "User"
+returns = "record"
+"returns.DeleteUser" = "empty"
+not_found_code = "NoSuchEntity"
+exists_code = "EntityAlreadyExists"
+
+[crud.resources.policy]
+display = "IAM"
+global = "1"
+name_field = "PolicyName"
+id_field = "PolicyArn"
+arn_template = "arn:{partition}:iam::{account}:policy/{name}"
+arn_output = "Arn"
+name_output = "PolicyName"
+generate = "PolicyId=ANPA{rand17}"
+internal = "PolicyDocument"
+defaults = '{"Path":"/","DefaultVersionId":"v1","AttachmentCount":0,"PermissionsBoundaryUsageCount":0,"IsAttachable":true}'
+created_field = "CreateDate"
+updated_field = "UpdateDate"
+list_field = "Policies"
+wrap = "Policy"
+returns = "record"
+"returns.DeletePolicy" = "empty"
+not_found_code = "NoSuchEntity"
+exists_code = "EntityAlreadyExists"
+
+[ops.CreateRole]
+crud = "role:create"
+level = "L2"
+[ops.GetRole]
+crud = "role:read"
+level = "L2"
+[ops.ListRoles]
+crud = "role:list"
+level = "L2"
+[ops.UpdateRole]
+crud = "role:update"
+level = "L2"
+[ops.DeleteRole]
+crud = "role:delete"
+level = "L2"
+
+[ops.CreateUser]
+crud = "user:create"
+level = "L2"
+[ops.GetUser]
+crud = "user:read"
+level = "L2"
+[ops.ListUsers]
+crud = "user:list"
+level = "L2"
+[ops.DeleteUser]
+crud = "user:delete"
+level = "L2"
+
+[ops.CreatePolicy]
+crud = "policy:create"
+level = "L2"
+[ops.GetPolicy]
+crud = "policy:read"
+level = "L2"
+[ops.ListPolicies]
+crud = "policy:list"
+level = "L2"
+[ops.DeletePolicy]
+crud = "policy:delete"
+level = "L2"
+
+[ops.GetPolicyVersion]
+custom = true
+level = "L2"
+[ops.AttachRolePolicy]
+custom = true
+level = "L2"
+[ops.DetachRolePolicy]
+custom = true
+level = "L2"
+[ops.ListAttachedRolePolicies]
+custom = true
+level = "L2"
+[ops.PutRolePolicy]
+custom = true
+level = "L2"
+[ops.GetRolePolicy]
+custom = true
+level = "L2"
+[ops.DeleteRolePolicy]
+custom = true
+level = "L2"
+[ops.ListRolePolicies]
+custom = true
+level = "L2"
+[ops.AttachUserPolicy]
+custom = true
+level = "L2"
+[ops.DetachUserPolicy]
+custom = true
+level = "L2"
+[ops.ListAttachedUserPolicies]
+custom = true
+level = "L2"
+[ops.PutUserPolicy]
+custom = true
+level = "L2"
+[ops.GetUserPolicy]
+custom = true
+level = "L2"
+[ops.DeleteUserPolicy]
+custom = true
+level = "L2"
+[ops.ListUserPolicies]
+custom = true
+level = "L2"
+[ops.CreateAccessKey]
+custom = true
+level = "L2"
+[ops.ListAccessKeys]
+custom = true
+level = "L2"
+[ops.DeleteAccessKey]
+custom = true
+level = "L2"
+
+# Renames the user (NewUserName/NewPath), which the generic update does not model.
+[ops.UpdateUser]
+crud = "none"

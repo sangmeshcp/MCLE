@@ -7,7 +7,10 @@
 //! `created_field`, `updated_field`, `deleted_field`, `redact`, `defaults` (JSON object),
 //! `returns` (`ident` | `record` | `empty`), `wrap` (nest the view under a member),
 //! `read_map` (fold scalar fields into a map member), `time_format` (`epoch` | `iso`),
-//! `not_found_code`, `exists_code`, `display`.
+//! `not_found_code`, `exists_code`, `display`, `global` (account-wide, e.g. IAM),
+//! `generate` (`Field=template,…` for server-generated members), `internal` (input members
+//! stored as `_<Member>` and never returned). Members starting with `_` are never rendered.
+//! ARN and id templates can use any string member of the stored body (`{Path}`).
 
 use crate::{query, template, xml};
 use mcle_sdk::crud::CrudResult;
@@ -103,6 +106,7 @@ impl AwsShaper {
     fn view(&self, res: &CrudResource, ctx: &RequestContext, rec: &CrudRecord) -> Value {
         let mut out = rec.body.clone();
         if let Some(o) = out.as_object_mut() {
+            o.retain(|k, _| !k.starts_with('_'));
             if let Some(f) = hint(res, ctx, "created_field") {
                 o.insert(f.into(), self.time(res, ctx, rec.created));
             }
@@ -250,7 +254,11 @@ impl CrudShaper for AwsShaper {
         input: &OpInput,
     ) -> Result<CrudTarget, CloudError> {
         let (account, region) = scope_parts(ctx);
-        let parent = format!("{account}/{region}");
+        let parent = if res.hint("global").is_some() {
+            account
+        } else {
+            format!("{account}/{region}")
+        };
         if verb == CrudVerb::List {
             return Ok(CrudTarget {
                 id: String::new(),
@@ -321,27 +329,43 @@ impl CrudShaper for AwsShaper {
         input: &OpInput,
     ) -> Result<Value, CloudError> {
         let (account, region) = scope_parts(ctx);
-        let mut vars = BTreeMap::new();
+        let redact = list_hint(res, ctx, "redact");
+        let internal = list_hint(res, ctx, "internal");
+        let mut body: Map<String, Value> = res
+            .hint("defaults")
+            .and_then(|d| serde_json::from_str::<Map<String, Value>>(d).ok())
+            .unwrap_or_default();
+        for (k, v) in self.fields(input) {
+            if internal.contains(&k.as_str()) {
+                body.insert(format!("_{k}"), v);
+            } else if !redact.contains(&k.as_str()) {
+                body.insert(k, v);
+            }
+        }
+        let mut vars: BTreeMap<&str, String> = body
+            .iter()
+            .filter_map(|(k, v)| v.as_str().map(|s| (k.as_str(), s.to_string())))
+            .collect();
         vars.insert("partition", "aws".to_string());
         vars.insert("region", region);
         vars.insert("account", account);
         vars.insert("name", target.name.clone());
         let ids = self.host.ids.clone();
+        let rand = |n| ids.pick_alphabet(n, b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567");
         let arn = template::expand(
             res.hint("arn_template")
                 .unwrap_or("arn:{partition}:unknown:{region}:{account}:{name}"),
             &vars,
             &|n| ids.alnum(n),
         );
-        let redact = list_hint(res, ctx, "redact");
-        let mut body: Map<String, Value> = res
-            .hint("defaults")
-            .and_then(|d| serde_json::from_str::<Map<String, Value>>(d).ok())
-            .unwrap_or_default();
-        for (k, v) in self.fields(input) {
-            if !redact.contains(&k.as_str()) {
-                body.insert(k, v);
+        let mut generated = Vec::new();
+        for spec in list_hint(res, ctx, "generate") {
+            if let Some((field, t)) = spec.split_once('=') {
+                generated.push((field.to_string(), template::expand(t, &vars, &rand)));
             }
+        }
+        for (k, v) in generated {
+            body.insert(k, Value::String(v));
         }
         body.insert(
             res.hint("arn_output").unwrap_or("Arn").into(),

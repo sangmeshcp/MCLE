@@ -16,6 +16,7 @@ mcle-cloud-gcp = { workspace = true, optional = true }
 mcle-cloud-ibm = { workspace = true, optional = true }
 mcle-cloud-oci = { workspace = true, optional = true }
 mcle-svc-aws-ec2 = { path = "../../services/aws/ec2", optional = true }
+mcle-svc-aws-iam = { path = "../../services/aws/iam", optional = true }
 mcle-svc-aws-imds = { path = "../../services/aws/imds", optional = true }
 mcle-svc-aws-lambda = { path = "../../services/aws/lambda", optional = true }
 mcle-svc-aws-s3 = { path = "../../services/aws/s3", optional = true }
@@ -44,6 +45,7 @@ cloud-gcp = ["dep:mcle-cloud-gcp"]
 cloud-ibm = ["dep:mcle-cloud-ibm"]
 cloud-oci = ["dep:mcle-cloud-oci"]
 aws-ec2 = ["cloud-aws", "dep:mcle-svc-aws-ec2"]
+aws-iam = ["cloud-aws", "dep:mcle-svc-aws-iam"]
 aws-imds = ["cloud-aws", "dep:mcle-svc-aws-imds"]
 aws-lambda = ["cloud-aws", "dep:mcle-svc-aws-lambda"]
 aws-s3 = ["cloud-aws", "dep:mcle-svc-aws-s3"]
@@ -64,7 +66,7 @@ ibm-vpcmetadata = ["cloud-ibm", "dep:mcle-svc-ibm-vpcmetadata"]
 oci-auth = ["cloud-oci", "dep:mcle-svc-oci-auth"]
 oci-imds = ["cloud-oci", "dep:mcle-svc-oci-imds"]
 oci-objectstorage = ["cloud-oci", "dep:mcle-svc-oci-objectstorage"]
-all-aws = ["cloud-aws", "aws-ec2", "aws-imds", "aws-lambda", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sts"]
+all-aws = ["cloud-aws", "aws-ec2", "aws-iam", "aws-imds", "aws-lambda", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sts"]
 all-azure = ["cloud-azure", "azure-arm", "azure-entra", "azure-managedidentity"]
 all-gcp = ["cloud-gcp", "gcp-iamcredentials", "gcp-metadata", "gcp-oauth2", "gcp-secretmanager", "gcp-sts"]
 all-ibm = ["cloud-ibm", "ibm-iamidentity", "ibm-resourcecontroller", "ibm-vpcmetadata"]

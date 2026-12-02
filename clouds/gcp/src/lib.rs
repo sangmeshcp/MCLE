@@ -23,6 +23,11 @@ pub struct GcpAdapter {
     host: Host,
 }
 
+/// Authorization evaluators this cloud contributes (see `mcle-bundle`); none yet.
+pub fn evaluators(_host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
+    Vec::new()
+}
+
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
     Arc::new(GcpAdapter { host: host.clone() })
 }

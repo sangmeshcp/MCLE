@@ -1,5 +1,7 @@
 #![forbid(unsafe_code)]
 
+pub mod authz;
+pub mod keys;
 pub mod query;
 pub mod sessions;
 mod shaper;
@@ -23,6 +25,11 @@ pub use shaper::AwsShaper;
 
 pub struct AwsAdapter {
     host: Host,
+}
+
+/// Authorization evaluators this cloud contributes (see `mcle-bundle`).
+pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
+    vec![Arc::new(authz::AwsEvaluator::new(host))]
 }
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
@@ -109,17 +116,26 @@ impl CloudAdapter for AwsAdapter {
         let account = self.host.config().aws_account;
         match head.header("authorization").and_then(parse_sigv4) {
             Some(s) => {
-                let session = sessions::lookup(&self.host, &s.access_key);
+                let session = sessions::lookup(&self.host, &s.access_key).or_else(|| {
+                    keys::lookup(&self.host, &s.access_key).map(|k| sessions::Session {
+                        access_key_id: k.access_key_id,
+                        secret_access_key: k.secret_access_key,
+                        session_token: String::new(),
+                        arn: k.arn,
+                        user_id: k.user_id,
+                        account: k.account,
+                        expiration: String::new(),
+                    })
+                });
                 Principal {
                     cloud: Some(CloudId::AWS),
                     id: session
                         .as_ref()
                         .map(|x| x.arn.clone())
                         .unwrap_or_else(|| format!("arn:aws:iam::{account}:root")),
-                    kind: if session.is_some() {
-                        "assumed-role".into()
-                    } else {
-                        "user".into()
+                    kind: match &session {
+                        Some(x) if x.arn.contains(":assumed-role/") => "assumed-role".into(),
+                        _ => "user".into(),
                     },
                     access_key: Some(s.access_key),
                     account: Some(

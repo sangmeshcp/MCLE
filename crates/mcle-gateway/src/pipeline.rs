@@ -277,7 +277,12 @@ pub(crate) async fn handle(
                 action: meta.iam_action.0.to_string(),
                 resource: resource.clone(),
                 scope,
-                context: Default::default(),
+                context: [
+                    ("mcle:sandbox".to_string(), sandbox.0.clone()),
+                    ("mcle:service".to_string(), manifest.name.to_string()),
+                ]
+                .into_iter()
+                .collect(),
             },
         )
     };

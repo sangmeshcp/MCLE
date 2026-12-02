@@ -1,0 +1,358 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+use mcle_cloud_aws::{authz, keys, query};
+use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_sdk::error::ErrorKind;
+use mcle_sdk::{
+    CloudAdapter, CloudError, CrudRecord, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
+    RouteTable, Scope, ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Map, Value};
+use std::sync::Arc;
+use time::format_description::well_known::Rfc3339;
+
+const NS: &str = "https://iam.amazonaws.com/doc/2010-05-08/";
+
+pub struct Iam {
+    generic: GenericCrudFacade,
+    host: Host,
+}
+
+pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    let shaper = adapter
+        .crud_shaper(gen::MANIFEST.protocol)
+        .unwrap_or_else(|| Arc::new(NoShaper));
+    Arc::new(Iam {
+        generic: GenericCrudFacade::new(
+            host,
+            &gen::MANIFEST,
+            &gen::ROUTES,
+            &gen::OPS,
+            &gen::CRUD_RESOURCES,
+            shaper,
+        ),
+        host: host.clone(),
+    })
+}
+
+fn no_such_entity(msg: String) -> CloudError {
+    CloudError::new(ErrorKind::NotFound, msg).with_code("NoSuchEntity")
+}
+
+fn required<'a>(input: &'a OpInput, field: &str) -> Result<&'a str, CloudError> {
+    input.body_str(field).ok_or_else(|| {
+        CloudError::invalid(format!("1 validation error detected: Value null at '{field}' failed to satisfy constraint: Member must not be null"))
+            .with_code("ValidationError")
+    })
+}
+
+/// IAM returns policy documents URL-encoded.
+fn url_encode(s: &str) -> String {
+    s.bytes()
+        .map(|b| match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
+                (b as char).to_string()
+            }
+            _ => format!("%{b:02X}"),
+        })
+        .collect()
+}
+
+fn account(ctx: &RequestContext) -> String {
+    match &ctx.scope {
+        Scope::Aws { account, .. } => account.clone(),
+        _ => "000000000000".into(),
+    }
+}
+
+/// `(kind, name member)` for an operation acting on a role or a user.
+fn principal_kind(op: &str) -> (&'static str, &'static str) {
+    if op.contains("User") || op.contains("AccessKey") {
+        ("user", "UserName")
+    } else {
+        ("role", "RoleName")
+    }
+}
+
+impl Iam {
+    fn load(&self, ctx: &RequestContext, kind: &str, name: &str) -> Result<CrudRecord, CloudError> {
+        self.generic
+            .engine()
+            .get(&ctx.sandbox, kind, &format!("{}/{name}", account(ctx)))
+            .ok_or_else(|| no_such_entity(format!("The {kind} with name {name} cannot be found.")))
+    }
+
+    fn save(&self, ctx: &RequestContext, rec: CrudRecord, body: Value) -> Result<(), CloudError> {
+        self.generic
+            .engine()
+            .replace(&ctx.sandbox, rec, body)
+            .map(|_| ())
+    }
+
+    fn policy(&self, ctx: &RequestContext, arn: &str) -> Result<Option<CrudRecord>, CloudError> {
+        let name = arn.rsplit('/').next().unwrap_or_default();
+        if arn.contains(":iam::aws:policy/") {
+            return authz::managed_policy(name).map(|_| None).ok_or_else(|| {
+                no_such_entity(format!("Policy {arn} does not exist or is not attachable."))
+            });
+        }
+        self.generic
+            .engine()
+            .get(&ctx.sandbox, "policy", &format!("{}/{name}", account(ctx)))
+            .map(Some)
+            .ok_or_else(|| {
+                no_such_entity(format!("Policy {arn} does not exist or is not attachable."))
+            })
+    }
+
+    fn bump_attachments(
+        &self,
+        ctx: &RequestContext,
+        rec: Option<CrudRecord>,
+        delta: i64,
+    ) -> Result<(), CloudError> {
+        if let Some(p) = rec {
+            let mut body = p.body.clone();
+            let n = body
+                .get("AttachmentCount")
+                .and_then(Value::as_i64)
+                .unwrap_or(0)
+                + delta;
+            body["AttachmentCount"] = json!(n.max(0));
+            self.save(ctx, p, body)?;
+        }
+        Ok(())
+    }
+
+    fn custom(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
+        let (kind, name_field) = principal_kind(op);
+        Ok(match op {
+            "GetPolicyVersion" => {
+                let arn = required(input, "PolicyArn")?;
+                let version = input.body_str("VersionId").unwrap_or("v1");
+                let (doc, created) = match self.policy(ctx, arn)? {
+                    Some(p) => (
+                        p.body
+                            .get("_PolicyDocument")
+                            .and_then(Value::as_str)
+                            .unwrap_or("{}")
+                            .to_string(),
+                        p.created,
+                    ),
+                    None => (
+                        authz::managed_policy(arn.rsplit('/').next().unwrap_or_default())
+                            .unwrap_or_default()
+                            .to_string(),
+                        time::OffsetDateTime::UNIX_EPOCH,
+                    ),
+                };
+                if version != "v1" {
+                    return Err(no_such_entity(format!(
+                        "Policy {arn} version {version} does not exist."
+                    )));
+                }
+                json!({"PolicyVersion": {
+                    "Document": url_encode(&doc),
+                    "VersionId": "v1",
+                    "IsDefaultVersion": true,
+                    "CreateDate": created.format(&Rfc3339).unwrap_or_default(),
+                }})
+            }
+            "AttachRolePolicy" | "AttachUserPolicy" | "DetachRolePolicy" | "DetachUserPolicy" => {
+                let name = required(input, name_field)?;
+                let arn = required(input, "PolicyArn")?;
+                let rec = self.load(ctx, kind, name)?;
+                let policy = self.policy(ctx, arn)?;
+                let mut body = rec.body.clone();
+                let mut attached: Vec<Value> = body
+                    .get("_attached")
+                    .and_then(Value::as_array)
+                    .cloned()
+                    .unwrap_or_default();
+                let present = attached.iter().any(|a| a == arn);
+                if op.starts_with("Attach") {
+                    if !present {
+                        attached.push(json!(arn));
+                        self.bump_attachments(ctx, policy, 1)?;
+                    }
+                } else if present {
+                    attached.retain(|a| a != arn);
+                    self.bump_attachments(ctx, policy, -1)?;
+                } else {
+                    return Err(no_such_entity(format!("Policy {arn} was not found.")));
+                }
+                body["_attached"] = Value::Array(attached);
+                self.save(ctx, rec, body)?;
+                json!({})
+            }
+            "ListAttachedRolePolicies" | "ListAttachedUserPolicies" => {
+                let rec = self.load(ctx, kind, required(input, name_field)?)?;
+                let items: Vec<Value> = rec
+                    .body
+                    .get("_attached")
+                    .and_then(Value::as_array)
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .map(|a| json!({"PolicyName": a.rsplit('/').next().unwrap_or_default(), "PolicyArn": a}))
+                    .collect();
+                json!({"AttachedPolicies": items, "IsTruncated": false})
+            }
+            "PutRolePolicy" | "PutUserPolicy" => {
+                let name = required(input, name_field)?;
+                let pname = required(input, "PolicyName")?;
+                let doc = required(input, "PolicyDocument")?;
+                if serde_json::from_str::<Value>(doc).is_err() {
+                    return Err(CloudError::invalid("Syntax errors in policy.")
+                        .with_code("MalformedPolicyDocument"));
+                }
+                let rec = self.load(ctx, kind, name)?;
+                let mut body = rec.body.clone();
+                let mut inline = body
+                    .get("_inline")
+                    .and_then(Value::as_object)
+                    .cloned()
+                    .unwrap_or_default();
+                inline.insert(pname.to_string(), json!(doc));
+                body["_inline"] = Value::Object(inline);
+                self.save(ctx, rec, body)?;
+                json!({})
+            }
+            "GetRolePolicy" | "GetUserPolicy" => {
+                let name = required(input, name_field)?;
+                let pname = required(input, "PolicyName")?;
+                let rec = self.load(ctx, kind, name)?;
+                let doc = rec
+                    .body
+                    .pointer(&format!("/_inline/{pname}"))
+                    .and_then(Value::as_str)
+                    .ok_or_else(|| {
+                        no_such_entity(format!(
+                            "The {kind} policy with name {pname} cannot be found."
+                        ))
+                    })?;
+                let mut out = Map::new();
+                out.insert(name_field.into(), json!(name));
+                out.insert("PolicyName".into(), json!(pname));
+                out.insert("PolicyDocument".into(), json!(url_encode(doc)));
+                Value::Object(out)
+            }
+            "DeleteRolePolicy" | "DeleteUserPolicy" => {
+                let name = required(input, name_field)?;
+                let pname = required(input, "PolicyName")?;
+                let rec = self.load(ctx, kind, name)?;
+                let mut body = rec.body.clone();
+                let removed = body
+                    .get_mut("_inline")
+                    .and_then(Value::as_object_mut)
+                    .and_then(|m| m.remove(pname));
+                if removed.is_none() {
+                    return Err(no_such_entity(format!(
+                        "The {kind} policy with name {pname} cannot be found."
+                    )));
+                }
+                self.save(ctx, rec, body)?;
+                json!({})
+            }
+            "ListRolePolicies" | "ListUserPolicies" => {
+                let rec = self.load(ctx, kind, required(input, name_field)?)?;
+                let names: Vec<&String> = rec
+                    .body
+                    .get("_inline")
+                    .and_then(Value::as_object)
+                    .map(|m| m.keys().collect())
+                    .unwrap_or_default();
+                json!({"PolicyNames": names, "IsTruncated": false})
+            }
+            "CreateAccessKey" => {
+                let name = required(input, "UserName")?;
+                let rec = self.load(ctx, "user", name)?;
+                let ids = &self.host.ids;
+                let key = keys::AccessKey {
+                    access_key_id: format!(
+                        "AKIA{}",
+                        ids.pick_alphabet(16, b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567")
+                    ),
+                    secret_access_key: ids.alnum(40),
+                    user_name: name.to_string(),
+                    arn: rec
+                        .body
+                        .get("Arn")
+                        .and_then(Value::as_str)
+                        .unwrap_or_default()
+                        .to_string(),
+                    user_id: rec
+                        .body
+                        .get("UserId")
+                        .and_then(Value::as_str)
+                        .unwrap_or_default()
+                        .to_string(),
+                    account: account(ctx),
+                    status: "Active".into(),
+                    create_date: self.host.clock.now().format(&Rfc3339).unwrap_or_default(),
+                };
+                keys::put(&self.host, &key);
+                json!({"AccessKey": {
+                    "UserName": key.user_name, "AccessKeyId": key.access_key_id, "Status": key.status,
+                    "SecretAccessKey": key.secret_access_key, "CreateDate": key.create_date,
+                }})
+            }
+            "ListAccessKeys" => {
+                let name = required(input, "UserName")?;
+                self.load(ctx, "user", name)?;
+                let items: Vec<Value> = keys::for_user(&self.host, &account(ctx), name)
+                    .into_iter()
+                    .map(|k| json!({"UserName": k.user_name, "AccessKeyId": k.access_key_id, "Status": k.status, "CreateDate": k.create_date}))
+                    .collect();
+                json!({"AccessKeyMetadata": items, "IsTruncated": false})
+            }
+            "DeleteAccessKey" => {
+                let id = required(input, "AccessKeyId")?;
+                match keys::lookup(&self.host, id) {
+                    Some(k) if k.account == account(ctx) => {
+                        keys::delete(&self.host, id);
+                    }
+                    _ => {
+                        return Err(no_such_entity(format!(
+                            "The Access Key with id {id} cannot be found."
+                        )))
+                    }
+                }
+                json!({})
+            }
+            _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
+        })
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Iam {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if meta.crud.is_some() {
+            return self.generic.serve(ctx, meta, input).await;
+        }
+        let value = self.custom(ctx, meta.name, &input)?;
+        Ok(query::render(meta.name, NS, &ctx.request_id, &value))
+    }
+}

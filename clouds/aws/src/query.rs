@@ -98,12 +98,11 @@ pub fn render_with(
     style: &xml::Style<'_>,
 ) -> OpOutput {
     let mut out = format!("<{op}Response xmlns=\"{}\">", escape(xmlns));
-    if result.as_object().is_some_and(|o| !o.is_empty()) {
-        out.push_str(&format!(
-            "<{op}Result>{}</{op}Result>",
-            xml::members(result, style)
-        ));
-    }
+    // botocore requires the result element whenever the op declares an output, even an empty one.
+    out.push_str(&format!(
+        "<{op}Result>{}</{op}Result>",
+        xml::members(result, style)
+    ));
     out.push_str(&format!(
         "<ResponseMetadata><RequestId>{}</RequestId></ResponseMetadata></{op}Response>",
         escape(request_id)
@@ -184,6 +183,6 @@ mod tests {
         let Body::Text { data, .. } = render("Noop", "ns", "r2", &json!({})).body else {
             panic!()
         };
-        assert!(!data.contains("NoopResult"));
+        assert!(data.contains("<NoopResult></NoopResult>"));
     }
 }

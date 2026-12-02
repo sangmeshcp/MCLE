@@ -107,6 +107,10 @@ fn files() -> Result<Vec<(std::path::PathBuf, String)>> {
                 s.crate_name().replace('-', "_")
             )?;
         }
+        writeln!(
+            reg,
+            "        p.evaluators.extend(mcle_cloud_{cc}::evaluators(host));"
+        )?;
         writeln!(reg, "        p.adapters.push(adapter);\n    }}")?;
     }
     writeln!(reg, "    p\n}}")?;

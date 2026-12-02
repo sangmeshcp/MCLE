@@ -822,6 +822,7 @@ dependencies = [
  "mcle-gateway",
  "mcle-sdk",
  "mcle-svc-aws-ec2",
+ "mcle-svc-aws-iam",
  "mcle-svc-aws-imds",
  "mcle-svc-aws-lambda",
  "mcle-svc-aws-s3",
@@ -873,6 +874,7 @@ version = "0.1.0"
 dependencies = [
  "bytes",
  "mcle-core",
+ "mcle-engine-crud",
  "mcle-identity",
  "mcle-sdk",
  "quick-xml",
@@ -1050,6 +1052,21 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-iam"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 
