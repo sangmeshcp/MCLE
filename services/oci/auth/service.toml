@@ -1,0 +1,22 @@
+[service]
+cloud = "oci"
+name = "auth"
+display = "Auth Service (X.509 federation)"
+tier = "T0"
+engines = []
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored"
+format = "openapi"
+spec = "specs/oci/api/auth.json"
+version = "v1"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.FederateX509]
+custom = true

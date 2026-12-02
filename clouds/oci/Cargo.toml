@@ -10,10 +10,13 @@ bytes.workspace = true
 serde_json.workspace = true
 mcle-identity.workspace = true
 mcle-sdk.workspace = true
+rcgen.workspace = true
+rsa.workspace = true
 time.workspace = true
 uuid.workspace = true
 
 [dev-dependencies]
+base64.workspace = true
 mcle-core.workspace = true
 
 [lints]

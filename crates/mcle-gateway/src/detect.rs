@@ -25,8 +25,8 @@ pub fn detect(
             _ => false,
         }),
         Box::new(|r| matches!(r, DetectionRule::AuthPrefix(p) if auth.starts_with(p))),
-        Box::new(|r| matches!(r, DetectionRule::Header(h) if head.header(h).is_some())),
         Box::new(|r| matches!(r, DetectionRule::PathPrefix(p) if head.path.starts_with(p))),
+        Box::new(|r| matches!(r, DetectionRule::Header(h) if head.header(h).is_some())),
     ];
     for pass in &passes {
         if let Some(a) = adapters

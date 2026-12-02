@@ -1,0 +1,34 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "IBM Cloud VPC Instance Metadata (instance identity)",
+    "version": "2022-03-01"
+  },
+  "x-mcle-excerpt": "MCLE-authored excerpt of the VPC Instance Metadata API (cloud.ibm.com/apidocs/vpc-metadata): create_access_token and create_iam_token, v1 and 2025-08-26 paths as used by ibm-cloud-sdk-core's VPCInstanceAuthenticator.",
+  "paths": {
+    "/instance_identity/v1/token": {
+      "put": {
+        "operationId": "create_access_token",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/instance_identity/v1/iam_token": {
+      "post": {
+        "operationId": "create_iam_token",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/identity/v1/token": {
+      "put": {
+        "operationId": "create_access_token_v2",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/identity/v1/iam_tokens": {
+      "post": {
+        "operationId": "create_iam_token_v2",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    }
+  }
+}

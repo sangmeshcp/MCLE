@@ -17,12 +17,12 @@ def _binary():
     return path
 
 
-@pytest.fixture(scope="session")
-def mcle():
-    """Starts one emulator on a random port; yields its base URL."""
+def start(env=None):
+    """Starts an emulator on a random port; yields its base URL."""
     with tempfile.TemporaryDirectory() as d:
         port_file = os.path.join(d, "port.json")
-        proc = subprocess.Popen([_binary(), "start", "--port", "0", "--port-file", port_file, "--seed", "7"])
+        proc = subprocess.Popen([_binary(), "start", "--port", "0", "--port-file", port_file, "--seed", "7"],
+                                env={**os.environ, **(env or {})})
         deadline = time.time() + 10
         while not os.path.exists(port_file) or os.path.getsize(port_file) == 0:
             if time.time() > deadline or proc.poll() is not None:
@@ -34,6 +34,11 @@ def mcle():
         yield url
         proc.terminate()
         proc.wait(timeout=5)
+
+
+@pytest.fixture(scope="session")
+def mcle():
+    yield from start()
 
 
 @pytest.fixture

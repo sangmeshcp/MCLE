@@ -1,0 +1,37 @@
+[service]
+cloud = "oci"
+name = "imds"
+display = "Instance Metadata Service (v2)"
+tier = "T0"
+engines = []
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "imds"
+
+[service.api]
+source = "MCLE-authored"
+format = "openapi"
+spec = "specs/oci/api/imds.json"
+version = "v1"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.GetInstance]
+custom = true
+
+[ops.GetRegion]
+custom = true
+
+[ops.GetCanonicalRegionName]
+custom = true
+
+[ops.GetLeafCertificate]
+custom = true
+
+[ops.GetLeafKey]
+custom = true
+
+[ops.GetIntermediateCertificate]
+custom = true

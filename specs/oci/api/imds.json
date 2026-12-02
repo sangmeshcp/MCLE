@@ -1,0 +1,46 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "OCI Instance Metadata Service (v2)",
+    "version": "v2"
+  },
+  "x-mcle-excerpt": "MCLE-authored: OCI publishes no OpenAPI for IMDS. Paths follow the OCI instance metadata docs and the requests the OCI SDK instance principal signer makes (Authorization: Bearer Oracle).",
+  "paths": {
+    "/opc/v2/instance/": {
+      "get": {
+        "operationId": "GetInstance",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/opc/v2/instance/region": {
+      "get": {
+        "operationId": "GetRegion",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/opc/v2/instance/canonicalRegionName": {
+      "get": {
+        "operationId": "GetCanonicalRegionName",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/opc/v2/identity/cert.pem": {
+      "get": {
+        "operationId": "GetLeafCertificate",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/opc/v2/identity/key.pem": {
+      "get": {
+        "operationId": "GetLeafKey",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/opc/v2/identity/intermediate.pem": {
+      "get": {
+        "operationId": "GetIntermediateCertificate",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    }
+  }
+}

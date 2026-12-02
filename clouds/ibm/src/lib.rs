@@ -14,6 +14,8 @@ use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
+pub mod tokens;
+
 pub const DEFAULT_ACCOUNT: &str = "mcleaccount0000000000000000000";
 pub const DEFAULT_RESOURCE_GROUP: &str = "mcledefaultresourcegroup00000";
 pub const DEFAULT_REGION: &str = "us-south";
@@ -31,7 +33,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains("bluemix"),
     DetectionRule::PathPrefix("/v2/resource_instances"),
     DetectionRule::PathPrefix("/v2/resource_keys"),
-    DetectionRule::PathPrefix("/identity/token"),
+    DetectionRule::PathPrefix("/identity/"),
+    DetectionRule::PathPrefix("/instance_identity/"),
 ];
 
 pub fn default_code(kind: ErrorKind) -> &'static str {
