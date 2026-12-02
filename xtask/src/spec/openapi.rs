@@ -50,6 +50,24 @@ fn azure_action(path: &str, method: &str) -> Option<String> {
     None
 }
 
+/// ARM extension resources start with a multi-segment scope (`/{scope}/providers/…`); make that
+/// leading parameter greedy (RFC 0002). A bare `/{resourceId}` stays a single segment.
+fn greedy_scope(path: &str) -> String {
+    const SCOPES: &[&str] = &[
+        "scope",
+        "resourceId",
+        "roleAssignmentId",
+        "roleDefinitionId",
+    ];
+    for s in SCOPES {
+        let lead = format!("/{{{s}}}/");
+        if let Some(rest) = path.strip_prefix(&lead) {
+            return format!("/{{{s}+}}/{rest}");
+        }
+    }
+    path.to_string()
+}
+
 pub fn parse(doc: &Value) -> Result<IrService> {
     let paths = doc
         .get("paths")
@@ -70,7 +88,7 @@ pub fn parse(doc: &Value) -> Result<IrService> {
             let Some(id) = op.get("operationId").and_then(Value::as_str) else {
                 continue;
             };
-            let full = format!("{base}{path}");
+            let full = greedy_scope(&format!("{base}{path}"));
             let lro = if op
                 .get("x-ms-long-running-operation")
                 .and_then(Value::as_bool)

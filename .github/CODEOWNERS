@@ -12,6 +12,7 @@
 /services/aws/sns/ @mcle/aws
 /services/aws/sts/ @mcle/aws
 /services/azure/arm/ @mcle/azure
+/services/azure/authorization/ @mcle/azure
 /services/azure/entra/ @mcle/azure
 /services/azure/managedidentity/ @mcle/azure
 /services/gcp/iamcredentials/ @mcle/gcp

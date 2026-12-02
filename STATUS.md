@@ -19,6 +19,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 38 | 4 | 0 | 0 | 42/42 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 12 | 8 | 0 | 4 | 0 | 12/12 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 47 | 28 | 19 | 0 | 0 | 47/47 |
+| azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 16 | 6 | 0 | 10 | 0 | 16/16 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
@@ -1452,6 +1453,29 @@ Resource Manager (generic ARM) — `mcle-svc-azure-arm` — spec `specs/azure/ap
 | `Tags_UpdateAtScope` | L0 | — | `Microsoft.Resources/tags/write` | — | none | control |
 | `Tenants_List` | L0 | — | `Microsoft.Resources/tenants/read` | — | none | control |
 | `checkResourceName` | L0 | — | `Microsoft.Resources/checkResourceName/action` | — | none | control |
+
+### azure-authorization
+
+Authorization (RBAC role assignments and definitions) — `mcle-svc-azure-authorization` — spec `specs/azure/api/authorization-roleassignments.json` (openapi, Azure/azure-rest-api-specs@a4cb6169f575877aabf70fd232d610d118b938e9 (Microsoft.Authorization 2022-04-01) @ 2022-04-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Permissions_ListForResource` | L0 | — | `Microsoft.Authorization/permissions/read` | — | none | control |
+| `Permissions_ListForResourceGroup` | L0 | — | `Microsoft.Authorization/permissions/read` | — | none | control |
+| `RoleAssignments_Create` | L2 | ✔ | `Microsoft.Authorization/roleAssignments/write` | custom | none | control |
+| `RoleAssignments_CreateById` | L0 | — | `Microsoft.Authorization/roleAssignments/write` | — | none | control |
+| `RoleAssignments_Delete` | L2 | ✔ | `Microsoft.Authorization/roleAssignments/delete` | custom | none | control |
+| `RoleAssignments_DeleteById` | L0 | — | `Microsoft.Authorization/roleAssignments/delete` | — | none | control |
+| `RoleAssignments_Get` | L2 | ✔ | `Microsoft.Authorization/roleAssignments/read` | custom | none | control |
+| `RoleAssignments_GetById` | L0 | — | `Microsoft.Authorization/roleAssignments/read` | — | none | control |
+| `RoleAssignments_ListForResource` | L0 | — | `Microsoft.Authorization/roleAssignments/read` | — | none | control |
+| `RoleAssignments_ListForResourceGroup` | L2 | ✔ | `Microsoft.Authorization/roleAssignments/read` | custom | none | control |
+| `RoleAssignments_ListForScope` | L2 | ✔ | `Microsoft.Authorization/roleAssignments/read` | custom | none | control |
+| `RoleAssignments_ListForSubscription` | L2 | ✔ | `Microsoft.Authorization/roleAssignments/read` | custom | none | control |
+| `RoleDefinitions_CreateOrUpdate` | L2 | ✔ | `Microsoft.Authorization/roleDefinitions/write` | custom | none | control |
+| `RoleDefinitions_Delete` | L2 | ✔ | `Microsoft.Authorization/roleDefinitions/delete` | custom | none | control |
+| `RoleDefinitions_Get` | L2 | ✔ | `Microsoft.Authorization/roleDefinitions/read` | custom | none | control |
+| `RoleDefinitions_List` | L2 | ✔ | `Microsoft.Authorization/roleDefinitions/read` | custom | none | control |
 
 ### azure-entra
 
