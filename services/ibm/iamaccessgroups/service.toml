@@ -1,0 +1,46 @@
+[service]
+cloud = "ibm"
+name = "iamaccessgroups"
+display = "IAM Access Groups"
+tier = "T0"
+engines = []
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+
+[service.api]
+source = "MCLE-authored excerpt"
+format = "openapi"
+spec = "specs/ibm/api/iamaccessgroups.json"
+version = "1"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.create_access_group]
+custom = true
+
+[ops.list_access_groups]
+custom = true
+
+[ops.get_access_group]
+custom = true
+
+[ops.update_access_group]
+custom = true
+
+[ops.delete_access_group]
+custom = true
+
+[ops.add_members_to_access_group]
+custom = true
+
+[ops.list_access_group_members]
+custom = true
+
+[ops.is_member_of_access_group]
+custom = true
+
+[ops.remove_member_from_access_group]
+custom = true

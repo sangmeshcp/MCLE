@@ -1,0 +1,169 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+use mcle_cloud_ibm::access::{self, not_found};
+use mcle_sdk::{
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Value};
+use std::sync::Arc;
+
+pub struct AccessGroups {
+    host: Host,
+}
+
+pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    Arc::new(AccessGroups { host: host.clone() })
+}
+
+fn member_key(group: &str, iam_id: &str) -> String {
+    format!("{group}/{iam_id}")
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for AccessGroups {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let (h, sb) = (&self.host, &ctx.sandbox);
+        let gid = input
+            .param("access_group_id")
+            .unwrap_or_default()
+            .to_string();
+        let group =
+            || access::get(h, sb, "group", &gid).ok_or_else(|| not_found("Access group", &gid));
+        let href = |id: &str| format!("{}/v2/groups/{id}", ctx.public_base_url);
+        Ok(match meta.name {
+            "create_access_group" => {
+                let account = input.query("account_id").unwrap_or_default();
+                let name = input.body_str("name").unwrap_or_default();
+                if access::all(h, sb, "group")
+                    .iter()
+                    .any(|g| g["account_id"] == account && g["name"] == name)
+                {
+                    return Err(CloudError::new(
+                        mcle_sdk::error::ErrorKind::Conflict,
+                        format!("Access group {name} already exists."),
+                    )
+                    .with_code("conflict"));
+                }
+                let id = format!("AccessGroupId-{}", h.ids.uuid());
+                let now = access::now(h);
+                let g = json!({
+                    "id": id, "name": name, "description": input.body.get("description").cloned().unwrap_or(json!("")),
+                    "account_id": account, "created_at": now, "created_by_id": ctx.principal.id,
+                    "last_modified_at": now, "last_modified_by_id": ctx.principal.id, "href": href(&id), "is_federated": false,
+                });
+                access::put(h, sb, "group", &id, &g)?;
+                OpOutput::json_status(201, g)
+            }
+            "list_access_groups" => {
+                let account = input.query("account_id").unwrap_or_default();
+                let groups: Vec<Value> = access::all(h, sb, "group")
+                    .into_iter()
+                    .filter(|g| g["account_id"] == account)
+                    .collect();
+                OpOutput::json(
+                    json!({"limit": 100, "offset": 0, "total_count": groups.len(), "groups": groups}),
+                )
+            }
+            "get_access_group" => OpOutput::json(group()?).with_header("etag", "1"),
+            "update_access_group" => {
+                let mut g = group()?;
+                for k in ["name", "description"] {
+                    if let Some(v) = input.body.get(k) {
+                        g[k] = v.clone();
+                    }
+                }
+                g["last_modified_at"] = json!(access::now(h));
+                access::put(h, sb, "group", &gid, &g)?;
+                OpOutput::json(g)
+            }
+            "delete_access_group" => {
+                group()?;
+                let members = access::all(h, sb, "member")
+                    .into_iter()
+                    .filter(|m| m["group_id"] == gid.as_str())
+                    .collect::<Vec<_>>();
+                if !members.is_empty() && input.query("force") != Some("true") {
+                    return Err(CloudError::new(
+                        mcle_sdk::error::ErrorKind::Conflict,
+                        "Access group has members; use force=true.",
+                    )
+                    .with_code("conflict"));
+                }
+                for m in members {
+                    access::delete(
+                        h,
+                        sb,
+                        "member",
+                        &member_key(&gid, m["iam_id"].as_str().unwrap_or_default()),
+                    );
+                }
+                access::delete(h, sb, "group", &gid);
+                OpOutput::empty(204)
+            }
+            "add_members_to_access_group" => {
+                group()?;
+                let now = access::now(h);
+                let mut out = Vec::new();
+                for m in input
+                    .body
+                    .get("members")
+                    .and_then(Value::as_array)
+                    .into_iter()
+                    .flatten()
+                {
+                    let iam_id = m["iam_id"].as_str().unwrap_or_default();
+                    let rec = json!({"group_id": gid, "iam_id": iam_id, "type": m["type"], "created_at": now, "created_by_id": ctx.principal.id});
+                    access::put(h, sb, "member", &member_key(&gid, iam_id), &rec)?;
+                    out.push(json!({"iam_id": iam_id, "type": m["type"], "created_at": now, "created_by_id": ctx.principal.id, "status_code": 200}));
+                }
+                OpOutput::json_status(207, json!({ "members": out }))
+            }
+            "list_access_group_members" => {
+                group()?;
+                let members: Vec<Value> = access::all(h, sb, "member")
+                    .into_iter()
+                    .filter(|m| m["group_id"] == gid.as_str())
+                    .map(|m| json!({"iam_id": m["iam_id"], "type": m["type"], "created_at": m["created_at"], "created_by_id": m["created_by_id"]}))
+                    .collect();
+                OpOutput::json(
+                    json!({"limit": 100, "offset": 0, "total_count": members.len(), "members": members}),
+                )
+            }
+            "is_member_of_access_group" | "remove_member_from_access_group" => {
+                group()?;
+                let iam_id = input.param("iam_id").unwrap_or_default();
+                let key = member_key(&gid, iam_id);
+                let found = if meta.name.starts_with("is_") {
+                    access::get(h, sb, "member", &key)
+                } else {
+                    access::delete(h, sb, "member", &key)
+                };
+                found.ok_or_else(|| not_found("Member", iam_id))?;
+                OpOutput::empty(204)
+            }
+            _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
+        })
+    }
+}

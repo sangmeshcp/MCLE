@@ -3,7 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_cloud_ibm::tokens;
+use mcle_cloud_ibm::access::{self, not_found};
+use mcle_cloud_ibm::{tokens, DEFAULT_ACCOUNT};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -17,6 +18,101 @@ pub struct IamIdentity {
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(IamIdentity { host: host.clone() })
+}
+
+impl IamIdentity {
+    /// Service IDs, API keys and trusted profiles.
+    fn manage(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let (h, sb) = (&self.host, &ctx.sandbox);
+        // `(record kind, id prefix, crn type, list field)`
+        let (kind, prefix, crn_ty, list) = match meta.name {
+            n if n.contains("service_id") => ("serviceid", "ServiceId", "serviceid", "serviceids"),
+            n if n.contains("api_key") => ("apikey", "ApiKey", "apikey", "apikeys"),
+            _ => ("profile", "Profile", "profile", "profiles"),
+        };
+        let id = input
+            .param("id")
+            .or(input.param("profile_id"))
+            .unwrap_or_default()
+            .to_string();
+        let get = || access::get(h, sb, kind, &id).ok_or_else(|| not_found(prefix, &id));
+        let public = |mut v: Value| {
+            if let Some(o) = v.as_object_mut() {
+                o.remove("apikey");
+            }
+            v
+        };
+        let now = access::now(h);
+        Ok(match meta.name.split('_').next().unwrap_or_default() {
+            "create" => {
+                let account = input
+                    .body_str("account_id")
+                    .unwrap_or(DEFAULT_ACCOUNT)
+                    .to_string();
+                let uuid = h.ids.uuid().to_string();
+                let new_id = format!("{prefix}-{uuid}");
+                let mut v = json!({
+                    "id": new_id, "entity_tag": "1-mcle", "locked": false,
+                    "crn": format!("crn:v1:bluemix:public:iam-identity::a/{account}::{crn_ty}:{new_id}"),
+                    "created_at": now, "modified_at": now, "account_id": account,
+                    "name": input.body.get("name").cloned().unwrap_or(json!("")),
+                    "description": input.body.get("description").cloned().unwrap_or(json!("")),
+                });
+                match kind {
+                    "apikey" => {
+                        let owner = input.body_str("iam_id").unwrap_or_default();
+                        v["iam_id"] = json!(owner);
+                        v["created_by"] = json!(ctx.principal.id);
+                        v["apikey"] = json!(h.ids.alnum(44));
+                    }
+                    _ => v["iam_id"] = json!(format!("iam-{new_id}")),
+                }
+                access::put(h, sb, kind, &new_id, &v)?;
+                OpOutput::json_status(201, v)
+            }
+            "list" => {
+                let account = input.query("account_id");
+                let iam_id = input.query("iam_id");
+                let items: Vec<Value> = access::all(h, sb, kind)
+                    .into_iter()
+                    .filter(|r| {
+                        account.is_none_or(|a| r["account_id"] == a)
+                            && iam_id.is_none_or(|i| r["iam_id"] == i)
+                    })
+                    .map(public)
+                    .collect();
+                let mut out = json!({"offset": 0, "limit": 20});
+                out[list] = Value::Array(items);
+                OpOutput::json(out)
+            }
+            "get" => OpOutput::json(public(get()?)).with_header("etag", "1-mcle"),
+            "update" => {
+                let mut v = get()?;
+                for k in ["name", "description"] {
+                    if let Some(x) = input.body.get(k) {
+                        v[k] = x.clone();
+                    }
+                }
+                v["modified_at"] = json!(now);
+                access::put(h, sb, kind, &id, &v)?;
+                OpOutput::json(public(v))
+            }
+            "delete" => {
+                get()?;
+                access::delete(h, sb, kind, &id);
+                OpOutput::empty(204)
+            }
+            _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
+        })
+    }
 }
 
 #[async_trait::async_trait]
@@ -37,7 +133,7 @@ impl ServiceFacade for IamIdentity {
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         if op != gen::op::GET_TOKEN {
-            return Err(CloudError::not_implemented(&ctx.service, &ctx.op));
+            return self.manage(ctx, op, &input);
         }
         let grant = input.body_str("grant_type").unwrap_or("");
         let profile = || {
@@ -61,7 +157,11 @@ impl ServiceFacade for IamIdentity {
                         CloudError::invalid("Provided API key could not be found.")
                             .with_code("BXNIM0415E")
                     })?;
-                (tokens::service_id(key), Value::Null)
+                let owner = access::apikey_owner(&self.host, key);
+                (
+                    owner.unwrap_or_else(|| tokens::service_id(key)),
+                    Value::Null,
+                )
             }
             // Compute-resource token (e.g. a Kubernetes or CI OIDC token) exchanged for a trusted profile.
             "urn:ibm:params:oauth:grant-type:cr-token" => {

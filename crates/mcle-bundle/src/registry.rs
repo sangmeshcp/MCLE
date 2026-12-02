@@ -23,7 +23,9 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "oauth2", "gcp-oauth2"),
     ("gcp", "secretmanager", "gcp-secretmanager"),
     ("gcp", "sts", "gcp-sts"),
+    ("ibm", "iamaccessgroups", "ibm-iamaccessgroups"),
     ("ibm", "iamidentity", "ibm-iamidentity"),
+    ("ibm", "iampolicymanagement", "ibm-iampolicymanagement"),
     ("ibm", "resourcecontroller", "ibm-resourcecontroller"),
     ("ibm", "vpcmetadata", "ibm-vpcmetadata"),
     ("oci", "auth", "oci-auth"),
@@ -105,9 +107,15 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-ibm")]
     if on("ibm") {
         let adapter = mcle_cloud_ibm::adapter(host);
+        #[cfg(feature = "ibm-iamaccessgroups")]
+        p.services
+            .push(mcle_svc_ibm_iamaccessgroups::facade(host, &*adapter));
         #[cfg(feature = "ibm-iamidentity")]
         p.services
             .push(mcle_svc_ibm_iamidentity::facade(host, &*adapter));
+        #[cfg(feature = "ibm-iampolicymanagement")]
+        p.services
+            .push(mcle_svc_ibm_iampolicymanagement::facade(host, &*adapter));
         #[cfg(feature = "ibm-resourcecontroller")]
         p.services
             .push(mcle_svc_ibm_resourcecontroller::facade(host, &*adapter));

@@ -1,0 +1,34 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "IBM Cloud IAM Policy Management (excerpt)",
+    "version": "1"
+  },
+  "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/iam-policy-management and the ibm-platform-services Python SDK.",
+  "paths": {
+    "/v1/policies": {
+      "post": {
+        "operationId": "create_policy",
+        "x-mcle-iam-action": "iam.policy.create"
+      },
+      "get": {
+        "operationId": "list_policies",
+        "x-mcle-iam-action": "iam.policy.read"
+      }
+    },
+    "/v1/policies/{policy_id}": {
+      "get": {
+        "operationId": "get_policy",
+        "x-mcle-iam-action": "iam.policy.read"
+      },
+      "put": {
+        "operationId": "replace_policy",
+        "x-mcle-iam-action": "iam.policy.update"
+      },
+      "delete": {
+        "operationId": "delete_policy",
+        "x-mcle-iam-action": "iam.policy.delete"
+      }
+    }
+  }
+}

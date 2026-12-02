@@ -29,7 +29,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 36 | 20 | 10 | 6 | 0 | 36/36 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
-| ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
+| ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
+| ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | generic | 9 | 4 | 5 | 0 | 0 | 9/9 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
@@ -1791,13 +1793,55 @@ Security Token Service (workload identity federation) — `mcle-svc-gcp-sts` —
 | `projects.locations.workloadIdentityPools.well-known.getOpenid-configuration` | L0 | — | `sts.well-known.getOpenid-configuration` | — | none | control |
 | `token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### ibm-iamaccessgroups
+
+IAM Access Groups — `mcle-svc-ibm-iamaccessgroups` — spec `specs/ibm/api/iamaccessgroups.json` (openapi, MCLE-authored excerpt @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `add_members_to_access_group` | L2 | ✔ | `iam-groups.members.add` | custom | none | control |
+| `create_access_group` | L2 | ✔ | `iam-groups.groups.create` | custom | none | control |
+| `delete_access_group` | L2 | ✔ | `iam-groups.groups.delete` | custom | none | control |
+| `get_access_group` | L2 | ✔ | `iam-groups.groups.read` | custom | none | control |
+| `is_member_of_access_group` | L2 | ✔ | `iam-groups.members.read` | custom | none | control |
+| `list_access_group_members` | L2 | ✔ | `iam-groups.members.list` | custom | none | control |
+| `list_access_groups` | L2 | ✔ | `iam-groups.groups.list` | custom | none | control |
+| `remove_member_from_access_group` | L2 | ✔ | `iam-groups.members.remove` | custom | none | control |
+| `update_access_group` | L2 | ✔ | `iam-groups.groups.update` | custom | none | control |
+
 ### ibm-iamidentity
 
 IAM Identity (token endpoint) — `mcle-svc-ibm-iamidentity` — spec `specs/ibm/api/iamidentity.json` (openapi, IBM Cloud IAM Identity @ 1), protocol `ibmRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `create_api_key` | L2 | ✔ | `iam-identity.apikey.create` | custom | none | control |
+| `create_profile` | L2 | ✔ | `iam-identity.profile.create` | custom | none | control |
+| `create_service_id` | L2 | ✔ | `iam-identity.serviceid.create` | custom | none | control |
+| `delete_api_key` | L2 | ✔ | `iam-identity.apikey.delete` | custom | none | control |
+| `delete_profile` | L2 | ✔ | `iam-identity.profile.delete` | custom | none | control |
+| `delete_service_id` | L2 | ✔ | `iam-identity.serviceid.delete` | custom | none | control |
+| `get_api_key` | L2 | ✔ | `iam-identity.apikey.get` | custom | none | control |
+| `get_profile` | L2 | ✔ | `iam-identity.profile.get` | custom | none | control |
+| `get_service_id` | L2 | ✔ | `iam-identity.serviceid.get` | custom | none | control |
 | `get_token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `list_api_keys` | L2 | ✔ | `iam-identity.apikey.list` | custom | none | control |
+| `list_profiles` | L2 | ✔ | `iam-identity.profile.list` | custom | none | control |
+| `list_service_ids` | L2 | ✔ | `iam-identity.serviceid.list` | custom | none | control |
+| `update_profile` | L2 | ✔ | `iam-identity.profile.update` | custom | none | control |
+| `update_service_id` | L2 | ✔ | `iam-identity.serviceid.update` | custom | none | control |
+
+### ibm-iampolicymanagement
+
+IAM Policy Management — `mcle-svc-ibm-iampolicymanagement` — spec `specs/ibm/api/iampolicymanagement.json` (openapi, MCLE-authored excerpt @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_policy` | L2 | ✔ | `iam.policy.create` | custom | none | control |
+| `delete_policy` | L2 | ✔ | `iam.policy.delete` | custom | none | control |
+| `get_policy` | L2 | ✔ | `iam.policy.read` | custom | none | control |
+| `list_policies` | L2 | ✔ | `iam.policy.read` | custom | none | control |
+| `replace_policy` | L2 | ✔ | `iam.policy.update` | custom | none | control |
 
 ### ibm-resourcecontroller
 

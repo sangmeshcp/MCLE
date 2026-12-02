@@ -1,0 +1,54 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "IBM Cloud IAM Access Groups (excerpt)",
+    "version": "1"
+  },
+  "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/iam-access-groups and the ibm-platform-services Python SDK.",
+  "paths": {
+    "/v2/groups": {
+      "post": {
+        "operationId": "create_access_group",
+        "x-mcle-iam-action": "iam-groups.groups.create"
+      },
+      "get": {
+        "operationId": "list_access_groups",
+        "x-mcle-iam-action": "iam-groups.groups.list"
+      }
+    },
+    "/v2/groups/{access_group_id}": {
+      "get": {
+        "operationId": "get_access_group",
+        "x-mcle-iam-action": "iam-groups.groups.read"
+      },
+      "patch": {
+        "operationId": "update_access_group",
+        "x-mcle-iam-action": "iam-groups.groups.update"
+      },
+      "delete": {
+        "operationId": "delete_access_group",
+        "x-mcle-iam-action": "iam-groups.groups.delete"
+      }
+    },
+    "/v2/groups/{access_group_id}/members": {
+      "put": {
+        "operationId": "add_members_to_access_group",
+        "x-mcle-iam-action": "iam-groups.members.add"
+      },
+      "get": {
+        "operationId": "list_access_group_members",
+        "x-mcle-iam-action": "iam-groups.members.list"
+      }
+    },
+    "/v2/groups/{access_group_id}/members/{iam_id}": {
+      "head": {
+        "operationId": "is_member_of_access_group",
+        "x-mcle-iam-action": "iam-groups.members.read"
+      },
+      "delete": {
+        "operationId": "remove_member_from_access_group",
+        "x-mcle-iam-action": "iam-groups.members.remove"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+[service]
+cloud = "ibm"
+name = "iampolicymanagement"
+display = "IAM Policy Management"
+tier = "T0"
+engines = []
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+
+[service.api]
+source = "MCLE-authored excerpt"
+format = "openapi"
+spec = "specs/ibm/api/iampolicymanagement.json"
+version = "1"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.create_policy]
+custom = true
+
+[ops.list_policies]
+custom = true
+
+[ops.get_policy]
+custom = true
+
+[ops.replace_policy]
+custom = true
+
+[ops.delete_policy]
+custom = true

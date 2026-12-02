@@ -12,7 +12,105 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn create_api_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_profile(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_service_id(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_api_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_profile(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_service_id(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_api_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_profile(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_service_id(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_token(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_api_keys(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_profiles(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_service_ids(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_profile(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_service_id(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -43,9 +141,95 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CREATE_API_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_api_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_PROFILE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_profile(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_SERVICE_ID => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_service_id(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_API_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_api_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_PROFILE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_profile(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_SERVICE_ID => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_service_id(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_API_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_api_key(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_PROFILE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_profile(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_SERVICE_ID => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_service_id(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_TOKEN => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_token(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_API_KEYS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_api_keys(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_PROFILES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_profiles(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_SERVICE_IDS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_service_ids(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_PROFILE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_profile(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_SERVICE_ID => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_service_id(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

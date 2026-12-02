@@ -22,7 +22,9 @@
 /services/gcp/oauth2/ @mcle/gcp
 /services/gcp/secretmanager/ @mcle/gcp
 /services/gcp/sts/ @mcle/gcp
+/services/ibm/iamaccessgroups/ @mcle/ibm
 /services/ibm/iamidentity/ @mcle/ibm
+/services/ibm/iampolicymanagement/ @mcle/ibm
 /services/ibm/resourcecontroller/ @mcle/ibm
 /services/ibm/vpcmetadata/ @mcle/ibm
 /services/oci/auth/ @mcle/oci
