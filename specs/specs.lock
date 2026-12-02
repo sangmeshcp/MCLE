@@ -245,3 +245,19 @@ paths = [
 ]
 ref = "UNPINNED"
 status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/iamaccessgroups.json"
+source = "https://cloud.ibm.com/apidocs/iam-access-groups (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/iampolicymanagement.json"
+source = "https://cloud.ibm.com/apidocs/iam-policy-management (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
