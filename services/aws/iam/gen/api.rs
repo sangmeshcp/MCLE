@@ -239,7 +239,7 @@ pub trait Api: Send + Sync {
     async fn delete_login_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteLoginProfileRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -540,8 +540,8 @@ pub trait Api: Send + Sync {
     async fn get_login_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetLoginProfileRequest>,
+    ) -> Result<GetLoginProfileResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_mfa_device(
@@ -708,8 +708,8 @@ pub trait Api: Send + Sync {
     async fn list_entities_for_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListEntitiesForPolicyRequest>,
+    ) -> Result<ListEntitiesForPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_group_policies(
@@ -729,8 +729,8 @@ pub trait Api: Send + Sync {
     async fn list_groups_for_user(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListGroupsForUserRequest>,
+    ) -> Result<ListGroupsForUserResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_instance_profile_tags(
@@ -764,8 +764,8 @@ pub trait Api: Send + Sync {
     async fn list_mfa_devices(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListMFADevicesRequest>,
+    ) -> Result<ListMFADevicesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_open_id_connect_provider_tags(
@@ -813,8 +813,8 @@ pub trait Api: Send + Sync {
     async fn list_policy_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListPolicyVersionsRequest>,
+    ) -> Result<ListPolicyVersionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_role_policies(
@@ -855,8 +855,8 @@ pub trait Api: Send + Sync {
     async fn list_ssh_public_keys(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListSSHPublicKeysRequest>,
+    ) -> Result<ListSSHPublicKeysResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_server_certificate_tags(
@@ -876,15 +876,15 @@ pub trait Api: Send + Sync {
     async fn list_service_specific_credentials(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListServiceSpecificCredentialsRequest>,
+    ) -> Result<ListServiceSpecificCredentialsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_signing_certificates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListSigningCertificatesRequest>,
+    ) -> Result<ListSigningCertificatesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_user_policies(
@@ -1510,7 +1510,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_LOGIN_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteLoginProfileRequest = decode(&input.body)?;
             encode(
                 api.delete_login_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -1805,7 +1805,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_LOGIN_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetLoginProfileRequest = decode(&input.body)?;
             encode(
                 api.get_login_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -1967,7 +1967,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ENTITIES_FOR_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListEntitiesForPolicyRequest = decode(&input.body)?;
             encode(
                 api.list_entities_for_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1985,7 +1985,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_groups(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_GROUPS_FOR_USER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListGroupsForUserRequest = decode(&input.body)?;
             encode(
                 api.list_groups_for_user(ctx, Request { body, raw: input })
                     .await?,
@@ -2020,7 +2020,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_MFA_DEVICES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListMFADevicesRequest = decode(&input.body)?;
             encode(
                 api.list_mfa_devices(ctx, Request { body, raw: input })
                     .await?,
@@ -2066,7 +2066,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_POLICY_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListPolicyVersionsRequest = decode(&input.body)?;
             encode(
                 api.list_policy_versions(ctx, Request { body, raw: input })
                     .await?,
@@ -2105,7 +2105,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_SSH_PUBLIC_KEYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListSSHPublicKeysRequest = decode(&input.body)?;
             encode(
                 api.list_ssh_public_keys(ctx, Request { body, raw: input })
                     .await?,
@@ -2126,14 +2126,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_SERVICE_SPECIFIC_CREDENTIALS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListServiceSpecificCredentialsRequest = decode(&input.body)?;
             encode(
                 api.list_service_specific_credentials(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_SIGNING_CERTIFICATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListSigningCertificatesRequest = decode(&input.body)?;
             encode(
                 api.list_signing_certificates(ctx, Request { body, raw: input })
                     .await?,

@@ -2,7 +2,15 @@
   "cloud": "aws",
   "results": [
     {
+      "resource": "aws_iam_access_key",
+      "ok": true
+    },
+    {
       "resource": "aws_iam_instance_profile",
+      "ok": true
+    },
+    {
+      "resource": "aws_iam_policy",
       "ok": true
     },
     {
@@ -10,7 +18,39 @@
       "ok": true
     },
     {
+      "resource": "aws_iam_role_policy",
+      "ok": true
+    },
+    {
+      "resource": "aws_iam_role_policy_attachment",
+      "ok": true
+    },
+    {
+      "resource": "aws_iam_user",
+      "ok": true
+    },
+    {
+      "resource": "aws_iam_user_policy_attachment",
+      "ok": true
+    },
+    {
       "resource": "aws_s3_bucket",
+      "ok": true
+    },
+    {
+      "resource": "aws_s3_bucket_policy",
+      "ok": true
+    },
+    {
+      "resource": "aws_s3_bucket_public_access_block",
+      "ok": true
+    },
+    {
+      "resource": "aws_s3_bucket_server_side_encryption_configuration",
+      "ok": true
+    },
+    {
+      "resource": "aws_s3_bucket_versioning",
       "ok": true
     },
     {

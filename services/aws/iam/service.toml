@@ -214,3 +214,30 @@ level = "L2"
 [ops.ListInstanceProfilesForRole]
 custom = true
 level = "L2"
+[ops.ListPolicyVersions]
+custom = true
+level = "L2"
+[ops.ListEntitiesForPolicy]
+custom = true
+level = "L2"
+[ops.ListGroupsForUser]
+custom = true
+level = "L2"
+[ops.ListSSHPublicKeys]
+custom = true
+level = "L2"
+[ops.ListServiceSpecificCredentials]
+custom = true
+level = "L2"
+[ops.ListSigningCertificates]
+custom = true
+level = "L2"
+[ops.ListMFADevices]
+custom = true
+level = "L2"
+[ops.GetLoginProfile]
+custom = true
+level = "L2"
+[ops.DeleteLoginProfile]
+custom = true
+level = "L2"

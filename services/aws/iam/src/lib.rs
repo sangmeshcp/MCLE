@@ -298,6 +298,64 @@ impl Iam {
                     .unwrap_or_default();
                 json!({"PolicyNames": names, "IsTruncated": false})
             }
+            "ListPolicyVersions" => {
+                let arn = required(input, "PolicyArn")?;
+                let created = match self.policy(ctx, arn)? {
+                    Some(p) => p.created,
+                    None => time::OffsetDateTime::UNIX_EPOCH,
+                };
+                json!({"Versions": [{"VersionId": "v1", "IsDefaultVersion": true, "CreateDate": created.format(&Rfc3339).unwrap_or_default()}], "IsTruncated": false})
+            }
+            "ListEntitiesForPolicy" => {
+                let arn = required(input, "PolicyArn")?;
+                self.policy(ctx, arn)?;
+                let mut roles = Vec::new();
+                let mut users = Vec::new();
+                for (kind, out, field) in [
+                    ("role", &mut roles, "RoleName"),
+                    ("user", &mut users, "UserName"),
+                ] {
+                    for r in self
+                        .generic
+                        .engine()
+                        .list(&ctx.sandbox, kind, &account(ctx))
+                    {
+                        if r.body
+                            .get("_attached")
+                            .and_then(Value::as_array)
+                            .is_some_and(|a| a.iter().any(|x| x == arn))
+                        {
+                            out.push(json!({ field: r.name, field.replace("Name", "Id"): r.body.get(field.replace("Name", "Id")).cloned().unwrap_or(Value::Null) }));
+                        }
+                    }
+                }
+                json!({"PolicyRoles": roles, "PolicyUsers": users, "PolicyGroups": [], "IsTruncated": false})
+            }
+            // Users here have no groups, SSH keys, certificates, MFA devices or console passwords.
+            "ListGroupsForUser"
+            | "ListSSHPublicKeys"
+            | "ListServiceSpecificCredentials"
+            | "ListSigningCertificates"
+            | "ListMFADevices" => {
+                self.load(ctx, "user", required(input, "UserName")?)?;
+                let member = match op {
+                    "ListGroupsForUser" => "Groups",
+                    "ListSSHPublicKeys" => "SSHPublicKeys",
+                    "ListServiceSpecificCredentials" => {
+                        return Ok(json!({"ServiceSpecificCredentials": []}))
+                    }
+                    "ListSigningCertificates" => "Certificates",
+                    _ => "MFADevices",
+                };
+                json!({ member: [], "IsTruncated": false })
+            }
+            "GetLoginProfile" | "DeleteLoginProfile" => {
+                let name = required(input, "UserName")?;
+                self.load(ctx, "user", name)?;
+                return Err(no_such_entity(format!(
+                    "Login Profile for User {name} cannot be found."
+                )));
+            }
             "GetInstanceProfile" => {
                 let name = required(input, "InstanceProfileName")?;
                 json!({ "InstanceProfile": self.profile_view(ctx, &self.load(ctx, "instance_profile", name)?) })

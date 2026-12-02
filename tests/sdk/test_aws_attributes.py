@@ -9,6 +9,7 @@
 # verifies(L1): aws/s3: PutBucketAcl, GetBucketAcl, GetBucketLocation
 # verifies(L1): aws/sns: SetTopicAttributes, TagResource, ListTagsForResource
 # verifies(L1): aws/secretsmanager: PutResourcePolicy, GetResourcePolicy, DeleteResourcePolicy
+# verifies(L2): aws/iam: ListPolicyVersions, ListEntitiesForPolicy, ListGroupsForUser, ListSSHPublicKeys, ListServiceSpecificCredentials, ListSigningCertificates, ListMFADevices, GetLoginProfile, DeleteLoginProfile
 # verifies(L2): aws/iam: CreateInstanceProfile, GetInstanceProfile, ListInstanceProfiles, DeleteInstanceProfile, AddRoleToInstanceProfile, RemoveRoleFromInstanceProfile, ListInstanceProfilesForRole
 import json
 
@@ -148,3 +149,24 @@ def test_sns_secrets_and_instance_profiles(sandbox):
     assert iam.list_instance_profiles_for_role(RoleName="ip-role")["InstanceProfiles"] == []
     iam.delete_instance_profile(InstanceProfileName="ip")
     assert code(iam.get_instance_profile, InstanceProfileName="ip") == "NoSuchEntity"
+
+
+def test_iam_cleanup_listings(sandbox):
+    url, sb = sandbox
+    iam = client(url, "iam", sb["access_key"])
+    iam.create_user(UserName="u")
+    iam.create_role(RoleName="r", AssumeRolePolicyDocument="{}")
+    arn = iam.create_policy(PolicyName="p", PolicyDocument='{"Version":"2012-10-17","Statement":[]}')["Policy"]["Arn"]
+    iam.attach_role_policy(RoleName="r", PolicyArn=arn)
+    iam.attach_user_policy(UserName="u", PolicyArn=arn)
+    versions = iam.list_policy_versions(PolicyArn=arn)["Versions"]
+    assert [(v["VersionId"], v["IsDefaultVersion"]) for v in versions] == [("v1", True)]
+    ents = iam.list_entities_for_policy(PolicyArn=arn)
+    assert [r["RoleName"] for r in ents["PolicyRoles"]] == ["r"] and [u["UserName"] for u in ents["PolicyUsers"]] == ["u"]
+    assert iam.list_groups_for_user(UserName="u")["Groups"] == []
+    assert iam.list_ssh_public_keys(UserName="u")["SSHPublicKeys"] == []
+    assert iam.list_service_specific_credentials(UserName="u")["ServiceSpecificCredentials"] == []
+    assert iam.list_signing_certificates(UserName="u")["Certificates"] == []
+    assert iam.list_mfa_devices(UserName="u")["MFADevices"] == []
+    assert code(iam.get_login_profile, UserName="u") == "NoSuchEntity"
+    assert code(iam.delete_login_profile, UserName="u") == "NoSuchEntity"

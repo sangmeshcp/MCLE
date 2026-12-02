@@ -11,7 +11,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
 | aws | [EC2](#aws-ec2) | T0 | generic | 830 | 827 | 3 | 0 | 0 | 830/830 |
-| aws | [IAM](#aws-iam) | T0 | custom | 181 | 143 | 0 | 38 | 0 | 181/181 |
+| aws | [IAM](#aws-iam) | T0 | custom | 181 | 134 | 0 | 47 | 0 | 181/181 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Lambda](#aws-lambda) | T0 | generic | 91 | 85 | 6 | 0 | 0 | 91/91 |
 | aws | [S3](#aws-s3) | T0 | generic | 112 | 68 | 44 | 0 | 0 | 112/112 |
@@ -922,7 +922,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DeleteGroup` | L0 | — | `iam:DeleteGroup` | — | none | control |
 | `DeleteGroupPolicy` | L0 | — | `iam:DeleteGroupPolicy` | — | none | control |
 | `DeleteInstanceProfile` | L2 | ✔ | `iam:DeleteInstanceProfile` | instance_profile:Delete | none | control |
-| `DeleteLoginProfile` | L0 | — | `iam:DeleteLoginProfile` | — | none | control |
+| `DeleteLoginProfile` | L2 | ✔ | `iam:DeleteLoginProfile` | custom | none | control |
 | `DeleteOpenIDConnectProvider` | L0 | — | `iam:DeleteOpenIDConnectProvider` | — | none | control |
 | `DeletePolicy` | L2 | ✔ | `iam:DeletePolicy` | policy:Delete | none | control |
 | `DeletePolicyVersion` | L0 | — | `iam:DeletePolicyVersion` | — | none | control |
@@ -965,7 +965,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `GetGroupPolicy` | L0 | — | `iam:GetGroupPolicy` | — | none | control |
 | `GetHumanReadableSummary` | L0 | — | `iam:GetHumanReadableSummary` | — | none | control |
 | `GetInstanceProfile` | L2 | ✔ | `iam:GetInstanceProfile` | custom | none | control |
-| `GetLoginProfile` | L0 | — | `iam:GetLoginProfile` | — | none | control |
+| `GetLoginProfile` | L2 | ✔ | `iam:GetLoginProfile` | custom | none | control |
 | `GetMFADevice` | L0 | — | `iam:GetMFADevice` | — | none | control |
 | `GetOpenIDConnectProvider` | L0 | — | `iam:GetOpenIDConnectProvider` | — | none | control |
 | `GetOrganizationsAccessReport` | L0 | — | `iam:GetOrganizationsAccessReport` | — | none | control |
@@ -989,32 +989,32 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListAttachedRolePolicies` | L2 | ✔ | `iam:ListAttachedRolePolicies` | custom | none | control |
 | `ListAttachedUserPolicies` | L2 | ✔ | `iam:ListAttachedUserPolicies` | custom | none | control |
 | `ListDelegationRequests` | L0 | — | `iam:ListDelegationRequests` | — | none | control |
-| `ListEntitiesForPolicy` | L0 | — | `iam:ListEntitiesForPolicy` | — | none | control |
+| `ListEntitiesForPolicy` | L2 | ✔ | `iam:ListEntitiesForPolicy` | custom | none | control |
 | `ListGroupPolicies` | L0 | — | `iam:ListGroupPolicies` | — | none | control |
 | `ListGroups` | L0 | — | `iam:ListGroups` | — | none | control |
-| `ListGroupsForUser` | L0 | — | `iam:ListGroupsForUser` | — | none | control |
+| `ListGroupsForUser` | L2 | ✔ | `iam:ListGroupsForUser` | custom | none | control |
 | `ListInstanceProfileTags` | L0 | — | `iam:ListInstanceProfileTags` | — | none | control |
 | `ListInstanceProfiles` | L2 | ✔ | `iam:ListInstanceProfiles` | instance_profile:List | none | control |
 | `ListInstanceProfilesForRole` | L2 | ✔ | `iam:ListInstanceProfilesForRole` | custom | none | control |
 | `ListMFADeviceTags` | L0 | — | `iam:ListMFADeviceTags` | — | none | control |
-| `ListMFADevices` | L0 | — | `iam:ListMFADevices` | — | none | control |
+| `ListMFADevices` | L2 | ✔ | `iam:ListMFADevices` | custom | none | control |
 | `ListOpenIDConnectProviderTags` | L0 | — | `iam:ListOpenIDConnectProviderTags` | — | none | control |
 | `ListOpenIDConnectProviders` | L0 | — | `iam:ListOpenIDConnectProviders` | — | none | control |
 | `ListOrganizationsFeatures` | L0 | — | `iam:ListOrganizationsFeatures` | — | none | control |
 | `ListPolicies` | L2 | ✔ | `iam:ListPolicies` | policy:List | none | control |
 | `ListPoliciesGrantingServiceAccess` | L0 | — | `iam:ListPoliciesGrantingServiceAccess` | — | none | control |
 | `ListPolicyTags` | L0 | — | `iam:ListPolicyTags` | — | none | control |
-| `ListPolicyVersions` | L0 | — | `iam:ListPolicyVersions` | — | none | control |
+| `ListPolicyVersions` | L2 | ✔ | `iam:ListPolicyVersions` | custom | none | control |
 | `ListRolePolicies` | L2 | ✔ | `iam:ListRolePolicies` | custom | none | control |
 | `ListRoleTags` | L0 | — | `iam:ListRoleTags` | — | none | control |
 | `ListRoles` | L2 | ✔ | `iam:ListRoles` | role:List | none | control |
 | `ListSAMLProviderTags` | L0 | — | `iam:ListSAMLProviderTags` | — | none | control |
 | `ListSAMLProviders` | L0 | — | `iam:ListSAMLProviders` | — | none | control |
-| `ListSSHPublicKeys` | L0 | — | `iam:ListSSHPublicKeys` | — | none | control |
+| `ListSSHPublicKeys` | L2 | ✔ | `iam:ListSSHPublicKeys` | custom | none | control |
 | `ListServerCertificateTags` | L0 | — | `iam:ListServerCertificateTags` | — | none | control |
 | `ListServerCertificates` | L0 | — | `iam:ListServerCertificates` | — | none | control |
-| `ListServiceSpecificCredentials` | L0 | — | `iam:ListServiceSpecificCredentials` | — | none | control |
-| `ListSigningCertificates` | L0 | — | `iam:ListSigningCertificates` | — | none | control |
+| `ListServiceSpecificCredentials` | L2 | ✔ | `iam:ListServiceSpecificCredentials` | custom | none | control |
+| `ListSigningCertificates` | L2 | ✔ | `iam:ListSigningCertificates` | custom | none | control |
 | `ListUserPolicies` | L2 | ✔ | `iam:ListUserPolicies` | custom | none | control |
 | `ListUserTags` | L0 | — | `iam:ListUserTags` | — | none | control |
 | `ListUsers` | L2 | ✔ | `iam:ListUsers` | user:List | none | control |
