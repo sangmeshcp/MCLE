@@ -1,0 +1,49 @@
+[service]
+cloud = "aws"
+name = "s3"
+display = "S3"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/s3.json"
+version = "2006-03-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.bucket]
+display = "S3"
+name_field = "Bucket"
+id_field = "Bucket"
+arn_template = "arn:{partition}:s3:::{name}"
+arn_output = "BucketArn"
+name_output = "Name"
+list_field = "Buckets"
+list_item_fields = "Name,CreationDate,BucketRegion"
+created_field = "CreationDate"
+redact = "CreateBucketConfiguration,ACL"
+returns = "empty"
+not_found_code = "NoSuchBucket"
+exists_code = "BucketAlreadyOwnedByYou"
+
+[ops.CreateBucket]
+crud = "bucket:create"
+level = "L1"
+
+[ops.HeadBucket]
+crud = "bucket:read"
+level = "L1"
+
+[ops.ListBuckets]
+crud = "bucket:list"
+level = "L1"
+
+[ops.DeleteBucket]
+crud = "bucket:delete"
+level = "L1"

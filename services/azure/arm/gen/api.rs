@@ -16,14 +16,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<OperationListResult, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn provider_resource_types_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<ProviderResourceTypeListResult, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn providers_get(
@@ -37,7 +37,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<Provider, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn providers_list(
@@ -51,14 +51,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<ProviderListResult, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn providers_provider_permissions(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<ProviderPermissionListResult, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn providers_register(
@@ -79,7 +79,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<Provider, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn resource_groups_check_existence(
@@ -106,8 +106,8 @@ pub trait Api: Send + Sync {
     async fn resource_groups_export_template(
         &self,
         ctx: &RequestContext,
-        req: Request<ExportTemplateRequest>,
-    ) -> Result<ResourceGroupExportResult, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn resource_groups_get(
@@ -155,8 +155,8 @@ pub trait Api: Send + Sync {
     async fn resources_create_or_update_by_id(
         &self,
         ctx: &RequestContext,
-        req: Request<GenericResource>,
-    ) -> Result<GenericResource, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn resources_delete(
@@ -184,7 +184,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<GenericResource, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn resources_list(
@@ -211,7 +211,7 @@ pub trait Api: Send + Sync {
     async fn resources_move_resources(
         &self,
         ctx: &RequestContext,
-        req: Request<ResourcesMoveInfo>,
+        req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -225,22 +225,22 @@ pub trait Api: Send + Sync {
     async fn resources_update_by_id(
         &self,
         ctx: &RequestContext,
-        req: Request<GenericResource>,
-    ) -> Result<GenericResource, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn resources_validate_move_resources(
         &self,
         ctx: &RequestContext,
-        req: Request<ResourcesMoveInfo>,
+        req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn subscriptions_check_zone_peers(
         &self,
         ctx: &RequestContext,
-        req: Request<CheckZonePeersRequest>,
-    ) -> Result<CheckZonePeersResult, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn subscriptions_get(
@@ -261,28 +261,28 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<LocationListResult, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tags_create_or_update(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<TagDetails, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tags_create_or_update_at_scope(
         &self,
         ctx: &RequestContext,
-        req: Request<TagsResource>,
-    ) -> Result<TagsResource, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tags_create_or_update_value(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<TagValue, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tags_delete(
@@ -310,35 +310,35 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<TagsResource, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tags_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<TagsListResult, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tags_update_at_scope(
         &self,
         ctx: &RequestContext,
-        req: Request<TagsPatchResource>,
-    ) -> Result<TagsResource, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tenants_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<TenantListResult, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn check_resource_name(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<CheckResourceNameResult, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -454,7 +454,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESOURCE_GROUPS_EXPORT_TEMPLATE => {
-            let body: ExportTemplateRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.resource_groups_export_template(ctx, Request { body, raw: input })
                     .await?,
@@ -503,7 +503,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESOURCES_CREATE_OR_UPDATE_BY_ID => {
-            let body: GenericResource = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.resources_create_or_update_by_id(ctx, Request { body, raw: input })
                     .await?,
@@ -556,7 +556,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESOURCES_MOVE_RESOURCES => {
-            let body: ResourcesMoveInfo = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.resources_move_resources(ctx, Request { body, raw: input })
                     .await?,
@@ -570,21 +570,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESOURCES_UPDATE_BY_ID => {
-            let body: GenericResource = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.resources_update_by_id(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::RESOURCES_VALIDATE_MOVE_RESOURCES => {
-            let body: ResourcesMoveInfo = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.resources_validate_move_resources(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SUBSCRIPTIONS_CHECK_ZONE_PEERS => {
-            let body: CheckZonePeersRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.subscriptions_check_zone_peers(ctx, Request { body, raw: input })
                     .await?,
@@ -619,7 +619,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TAGS_CREATE_OR_UPDATE_AT_SCOPE => {
-            let body: TagsResource = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.tags_create_or_update_at_scope(ctx, Request { body, raw: input })
                     .await?,
@@ -662,7 +662,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tags_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::TAGS_UPDATE_AT_SCOPE => {
-            let body: TagsPatchResource = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.tags_update_at_scope(ctx, Request { body, raw: input })
                     .await?,

@@ -1,0 +1,45 @@
+[service]
+cloud = "aws"
+name = "ec2"
+display = "EC2"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/ec2.json"
+version = "2016-11-15"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.vpc]
+display = "EC2"
+id_template = "vpc-{rand17}"
+id_output = "VpcId"
+id_field = "VpcId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:vpc/{name}"
+name_output = ""
+list_field = "Vpcs"
+redact = "TagSpecifications,DryRun,AmazonProvidedIpv6CidrBlock"
+defaults = '{"State":"available","IsDefault":false,"InstanceTenancy":"default","DhcpOptionsId":"dopt-00000000"}'
+returns = "record"
+"wrap.CreateVpc" = "Vpc"
+"returns.DeleteVpc" = "empty"
+not_found_code = "InvalidVpcID.NotFound"
+
+[ops.CreateVpc]
+crud = "vpc:create"
+level = "L1"
+
+[ops.DescribeVpcs]
+crud = "vpc:list"
+level = "L1"
+
+[ops.DeleteVpc]
+crud = "vpc:delete"
+level = "L1"

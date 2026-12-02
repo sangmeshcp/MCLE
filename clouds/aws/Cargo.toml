@@ -8,6 +8,7 @@ publish.workspace = true
 [dependencies]
 bytes.workspace = true
 serde.workspace = true
+quick-xml.workspace = true
 serde_json.workspace = true
 mcle-identity.workspace = true
 mcle-sdk.workspace = true

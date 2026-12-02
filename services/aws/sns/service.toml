@@ -1,0 +1,44 @@
+[service]
+cloud = "aws"
+name = "sns"
+display = "Simple Notification Service"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/sns.json"
+version = "2010-03-31"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.topic]
+display = "SNS"
+name_field = "Name"
+id_field = "TopicArn"
+arn_template = "arn:{partition}:sns:{region}:{account}:{name}"
+arn_output = "TopicArn"
+name_output = ""
+list_field = "Topics"
+list_item_fields = "TopicArn"
+read_map = "Attributes"
+redact = "Tags,DataProtectionPolicy"
+not_found_code = "NotFound"
+"returns.DeleteTopic" = "empty"
+
+[ops.CreateTopic]
+crud = "topic:create"
+
+[ops.GetTopicAttributes]
+crud = "topic:read"
+
+[ops.ListTopics]
+crud = "topic:list"
+
+[ops.DeleteTopic]
+crud = "topic:delete"

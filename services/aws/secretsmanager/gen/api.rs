@@ -15,22 +15,22 @@ pub trait Api: Send + Sync {
     async fn associate_cross_account_replica(
         &self,
         ctx: &RequestContext,
-        req: Request<AssociateCrossAccountReplicaRequest>,
-    ) -> Result<AssociateCrossAccountReplicaResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn batch_get_secret_value(
         &self,
         ctx: &RequestContext,
-        req: Request<BatchGetSecretValueRequest>,
-    ) -> Result<BatchGetSecretValueResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cancel_rotate_secret(
         &self,
         ctx: &RequestContext,
-        req: Request<CancelRotateSecretRequest>,
-    ) -> Result<CancelRotateSecretResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_secret(
@@ -43,8 +43,8 @@ pub trait Api: Send + Sync {
     async fn delete_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<DeleteResourcePolicyRequest>,
-    ) -> Result<DeleteResourcePolicyResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_secret(
@@ -64,43 +64,43 @@ pub trait Api: Send + Sync {
     async fn disassociate_cross_account_replica(
         &self,
         ctx: &RequestContext,
-        req: Request<DisassociateCrossAccountReplicaRequest>,
-    ) -> Result<DisassociateCrossAccountReplicaResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_random_password(
         &self,
         ctx: &RequestContext,
-        req: Request<GetRandomPasswordRequest>,
-    ) -> Result<GetRandomPasswordResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<GetResourcePolicyRequest>,
-    ) -> Result<GetResourcePolicyResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_secret_value(
         &self,
         ctx: &RequestContext,
-        req: Request<GetSecretValueRequest>,
-    ) -> Result<GetSecretValueResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_resource_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<ListResourcePoliciesRequest>,
-    ) -> Result<ListResourcePoliciesResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_secret_version_ids(
         &self,
         ctx: &RequestContext,
-        req: Request<ListSecretVersionIdsRequest>,
-    ) -> Result<ListSecretVersionIdsResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_secrets(
@@ -113,63 +113,63 @@ pub trait Api: Send + Sync {
     async fn put_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<PutResourcePolicyRequest>,
-    ) -> Result<PutResourcePolicyResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_secret_value(
         &self,
         ctx: &RequestContext,
-        req: Request<PutSecretValueRequest>,
-    ) -> Result<PutSecretValueResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_regions_from_replication(
         &self,
         ctx: &RequestContext,
-        req: Request<RemoveRegionsFromReplicationRequest>,
-    ) -> Result<RemoveRegionsFromReplicationResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn replicate_secret_to_regions(
         &self,
         ctx: &RequestContext,
-        req: Request<ReplicateSecretToRegionsRequest>,
-    ) -> Result<ReplicateSecretToRegionsResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn restore_secret(
         &self,
         ctx: &RequestContext,
-        req: Request<RestoreSecretRequest>,
-    ) -> Result<RestoreSecretResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn rotate_secret(
         &self,
         ctx: &RequestContext,
-        req: Request<RotateSecretRequest>,
-    ) -> Result<RotateSecretResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn stop_replication_to_replica(
         &self,
         ctx: &RequestContext,
-        req: Request<StopReplicationToReplicaRequest>,
-    ) -> Result<StopReplicationToReplicaResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<TagResourceRequest>,
+        req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<UntagResourceRequest>,
+        req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -183,15 +183,15 @@ pub trait Api: Send + Sync {
     async fn update_secret_version_stage(
         &self,
         ctx: &RequestContext,
-        req: Request<UpdateSecretVersionStageRequest>,
-    ) -> Result<UpdateSecretVersionStageResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn validate_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<ValidateResourcePolicyRequest>,
-    ) -> Result<ValidateResourcePolicyResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -219,21 +219,21 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::ASSOCIATE_CROSS_ACCOUNT_REPLICA => {
-            let body: AssociateCrossAccountReplicaRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.associate_cross_account_replica(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::BATCH_GET_SECRET_VALUE => {
-            let body: BatchGetSecretValueRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.batch_get_secret_value(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CANCEL_ROTATE_SECRET => {
-            let body: CancelRotateSecretRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.cancel_rotate_secret(ctx, Request { body, raw: input })
                     .await?,
@@ -244,7 +244,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_secret(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_RESOURCE_POLICY => {
-            let body: DeleteResourcePolicyRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_resource_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -262,42 +262,42 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISASSOCIATE_CROSS_ACCOUNT_REPLICA => {
-            let body: DisassociateCrossAccountReplicaRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.disassociate_cross_account_replica(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_RANDOM_PASSWORD => {
-            let body: GetRandomPasswordRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_random_password(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_RESOURCE_POLICY => {
-            let body: GetResourcePolicyRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_resource_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_SECRET_VALUE => {
-            let body: GetSecretValueRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_secret_value(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_RESOURCE_POLICIES => {
-            let body: ListResourcePoliciesRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_resource_policies(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_SECRET_VERSION_IDS => {
-            let body: ListSecretVersionIdsRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_secret_version_ids(ctx, Request { body, raw: input })
                     .await?,
@@ -308,57 +308,57 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_secrets(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_RESOURCE_POLICY => {
-            let body: PutResourcePolicyRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.put_resource_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_SECRET_VALUE => {
-            let body: PutSecretValueRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.put_secret_value(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REMOVE_REGIONS_FROM_REPLICATION => {
-            let body: RemoveRegionsFromReplicationRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.remove_regions_from_replication(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REPLICATE_SECRET_TO_REGIONS => {
-            let body: ReplicateSecretToRegionsRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.replicate_secret_to_regions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::RESTORE_SECRET => {
-            let body: RestoreSecretRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.restore_secret(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ROTATE_SECRET => {
-            let body: RotateSecretRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(api.rotate_secret(ctx, Request { body, raw: input }).await?)
         }
         super::op::STOP_REPLICATION_TO_REPLICA => {
-            let body: StopReplicationToReplicaRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.stop_replication_to_replica(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::TAG_RESOURCE => {
-            let body: TagResourceRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
-            let body: UntagResourceRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -369,14 +369,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.update_secret(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_SECRET_VERSION_STAGE => {
-            let body: UpdateSecretVersionStageRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_secret_version_stage(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::VALIDATE_RESOURCE_POLICY => {
-            let body: ValidateResourcePolicyRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.validate_resource_policy(ctx, Request { body, raw: input })
                     .await?,

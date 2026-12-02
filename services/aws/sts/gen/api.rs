@@ -22,8 +22,8 @@ pub trait Api: Send + Sync {
     async fn assume_role_with_saml(
         &self,
         ctx: &RequestContext,
-        req: Request<AssumeRoleWithSAMLRequest>,
-    ) -> Result<AssumeRoleWithSAMLResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn assume_role_with_web_identity(
@@ -36,22 +36,22 @@ pub trait Api: Send + Sync {
     async fn assume_root(
         &self,
         ctx: &RequestContext,
-        req: Request<AssumeRootRequest>,
-    ) -> Result<AssumeRootResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn decode_authorization_message(
         &self,
         ctx: &RequestContext,
-        req: Request<DecodeAuthorizationMessageRequest>,
-    ) -> Result<DecodeAuthorizationMessageResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_access_key_info(
         &self,
         ctx: &RequestContext,
-        req: Request<GetAccessKeyInfoRequest>,
-    ) -> Result<GetAccessKeyInfoResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_caller_identity(
@@ -64,22 +64,22 @@ pub trait Api: Send + Sync {
     async fn get_delegated_access_token(
         &self,
         ctx: &RequestContext,
-        req: Request<GetDelegatedAccessTokenRequest>,
-    ) -> Result<GetDelegatedAccessTokenResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_federation_token(
         &self,
         ctx: &RequestContext,
-        req: Request<GetFederationTokenRequest>,
-    ) -> Result<GetFederationTokenResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_scoped_credentials(
         &self,
         ctx: &RequestContext,
-        req: Request<GetScopedCredentialsRequest>,
-    ) -> Result<GetScopedCredentialsResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_session_token(
@@ -92,8 +92,8 @@ pub trait Api: Send + Sync {
     async fn get_web_identity_token(
         &self,
         ctx: &RequestContext,
-        req: Request<GetWebIdentityTokenRequest>,
-    ) -> Result<GetWebIdentityTokenResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -125,7 +125,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.assume_role(ctx, Request { body, raw: input }).await?)
         }
         super::op::ASSUME_ROLE_WITH_SAML => {
-            let body: AssumeRoleWithSAMLRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.assume_role_with_saml(ctx, Request { body, raw: input })
                     .await?,
@@ -139,18 +139,18 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ASSUME_ROOT => {
-            let body: AssumeRootRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(api.assume_root(ctx, Request { body, raw: input }).await?)
         }
         super::op::DECODE_AUTHORIZATION_MESSAGE => {
-            let body: DecodeAuthorizationMessageRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.decode_authorization_message(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_ACCESS_KEY_INFO => {
-            let body: GetAccessKeyInfoRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_access_key_info(ctx, Request { body, raw: input })
                     .await?,
@@ -164,21 +164,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_DELEGATED_ACCESS_TOKEN => {
-            let body: GetDelegatedAccessTokenRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_delegated_access_token(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_FEDERATION_TOKEN => {
-            let body: GetFederationTokenRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_federation_token(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_SCOPED_CREDENTIALS => {
-            let body: GetScopedCredentialsRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_scoped_credentials(ctx, Request { body, raw: input })
                     .await?,
@@ -192,7 +192,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_WEB_IDENTITY_TOKEN => {
-            let body: GetWebIdentityTokenRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_web_identity_token(ctx, Request { body, raw: input })
                     .await?,

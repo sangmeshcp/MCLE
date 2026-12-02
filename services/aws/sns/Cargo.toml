@@ -1,0 +1,24 @@
+[package]
+name = "mcle-svc-aws-sns"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+mcle-cloud-aws.workspace = true
+mcle-engine-crud.workspace = true
+mcle-sdk.workspace = true
+async-trait.workspace = true
+
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+mcle-testkit.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

@@ -3,8 +3,12 @@
 /crates/                @mcle/core
 /engines/               @mcle/core
 /xtask/                 @mcle/core
+/services/aws/ec2/ @mcle/aws
 /services/aws/imds/ @mcle/aws
+/services/aws/lambda/ @mcle/aws
+/services/aws/s3/ @mcle/aws
 /services/aws/secretsmanager/ @mcle/aws
+/services/aws/sns/ @mcle/aws
 /services/aws/sts/ @mcle/aws
 /services/azure/arm/ @mcle/azure
 /services/azure/entra/ @mcle/azure

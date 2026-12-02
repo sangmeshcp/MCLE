@@ -4,6 +4,7 @@ pub mod query;
 pub mod sessions;
 mod shaper;
 pub mod template;
+pub mod xml;
 
 use bytes::Bytes;
 use mcle_identity::parse_sigv4;
@@ -18,7 +19,7 @@ use mcle_sdk::{
 use serde_json::{json, Value};
 use std::sync::Arc;
 
-pub use shaper::AwsJsonShaper;
+pub use shaper::AwsShaper;
 
 pub struct AwsAdapter {
     host: Host,
@@ -77,6 +78,12 @@ impl CloudAdapter for AwsAdapter {
         if ct.starts_with("application/x-www-form-urlencoded") {
             let s = String::from_utf8_lossy(raw);
             return Ok(query::decode(parse_query(&s)));
+        }
+        if ct.contains("xml") || (!ct.contains("json") && raw.first() == Some(&b'<')) {
+            return xml::parse(raw).map_err(|e| {
+                CloudError::invalid(format!("The XML you provided was not well-formed: {e}"))
+                    .with_code("MalformedXML")
+            });
         }
         if ct.contains("json") || head.header("x-amz-target").is_some() {
             return serde_json::from_slice(raw).map_err(|e| {
@@ -175,7 +182,12 @@ impl CloudAdapter for AwsAdapter {
                 } else {
                     "Receiver"
                 };
-                let xml = if protocol == "restXml" {
+                let xml = if protocol == "ec2Query" {
+                    format!(
+                        "<Response><Errors><Error><Code>{}</Code><Message>{}</Message></Error></Errors><RequestID>{}</RequestID></Response>",
+                        xml_escape(code), xml_escape(&err.message), ctx.request_id
+                    )
+                } else if protocol == "restXml" {
                     format!(
                         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>{}</Code><Message>{}</Message><RequestId>{}</RequestId></Error>",
                         xml_escape(code), xml_escape(&err.message), ctx.request_id
@@ -215,7 +227,12 @@ impl CloudAdapter for AwsAdapter {
 
     fn crud_shaper(&self, protocol: &str) -> Option<Arc<dyn CrudShaper>> {
         match protocol {
-            "awsJson1_0" | "awsJson1_1" => Some(Arc::new(AwsJsonShaper::new(&self.host))),
+            "awsJson1_0" => Some(Arc::new(AwsShaper::new(&self.host, "awsJson1_0"))),
+            "awsJson1_1" => Some(Arc::new(AwsShaper::new(&self.host, "awsJson1_1"))),
+            "awsQuery" => Some(Arc::new(AwsShaper::new(&self.host, "awsQuery"))),
+            "ec2Query" => Some(Arc::new(AwsShaper::new(&self.host, "ec2Query"))),
+            "restJson1" => Some(Arc::new(AwsShaper::new(&self.host, "restJson1"))),
+            "restXml" => Some(Arc::new(AwsShaper::new(&self.host, "restXml"))),
             _ => None,
         }
     }

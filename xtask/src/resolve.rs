@@ -26,6 +26,8 @@ pub struct Resolved {
     pub ops: Vec<ResolvedOp>,
     pub catalog: Option<Catalog>,
     pub unknown_overrides: Vec<String>,
+    /// Per CRUD resource type, hints derived from the spec (manual hints override them).
+    pub auto_hints: BTreeMap<String, BTreeMap<String, String>>,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -230,11 +232,47 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
         .filter(|k| !ir.ops.iter().any(|o| &o.name == *k))
         .cloned()
         .collect();
+    let auto_hints = auto_hints(entry, &ir.protocol, &ops)?;
     Ok(Resolved {
+        auto_hints,
         protocol: ir.protocol,
         signing_name: ir.signing_name,
         ops,
         catalog,
         unknown_overrides,
     })
+}
+
+fn auto_hints(
+    entry: &ServiceEntry,
+    protocol: &str,
+    ops: &[ResolvedOp],
+) -> Result<BTreeMap<String, BTreeMap<String, String>>> {
+    let api = &entry.toml.service.api;
+    let mut out = BTreeMap::new();
+    if api.format != "smithy" {
+        return Ok(out);
+    }
+    let doc: Value = serde_json::from_str(&std::fs::read_to_string(root().join(&api.spec))?)?;
+    for ty in entry.toml.crud.resources.keys() {
+        let bound: Vec<&ResolvedOp> = ops
+            .iter()
+            .filter(|o| o.crud.as_ref().is_some_and(|(t, _)| t == ty))
+            .collect();
+        let names: Vec<String> = bound.iter().map(|o| o.name.clone()).collect();
+        let mut h = if matches!(protocol, "awsQuery" | "ec2Query" | "restXml") {
+            crate::spec::smithy::xml_hints(&doc, &names)
+        } else {
+            BTreeMap::new()
+        };
+        // Non-200 success codes from the http trait, per operation.
+        for o in &bound {
+            if let Some(code) = crate::spec::smithy::http_code(&doc, &o.name).filter(|c| *c != 200)
+            {
+                h.insert(format!("status.{}", o.name), code.to_string());
+            }
+        }
+        out.insert(ty.clone(), h);
+    }
+    Ok(out)
 }
