@@ -4,12 +4,80 @@
     "title": "IBM Cloud IAM Identity \u2014 token endpoint",
     "version": "1.0"
   },
-  "x-mcle-excerpt": "IAM token endpoint. Grant type and response fields (access_token, refresh_token, token_type, expires_in, expiration) verified against cloud.ibm.com/docs/apis/iam-identity-token-api on 2026-11-26.",
+  "x-mcle-excerpt": "IAM token endpoint. Grant type and response fields (access_token, refresh_token, token_type, expires_in, expiration) verified against cloud.ibm.com/docs/apis/iam-identity-token-api on 2026-11-26. Service IDs, API keys and trusted profiles follow cloud.ibm.com/apidocs/iam-identity-token-api and the ibm-platform-services IamIdentityV1 client.",
   "paths": {
     "/identity/token": {
       "post": {
         "operationId": "get_token",
         "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/v1/serviceids": {
+      "post": {
+        "operationId": "create_service_id",
+        "x-mcle-iam-action": "iam-identity.serviceid.create"
+      },
+      "get": {
+        "operationId": "list_service_ids",
+        "x-mcle-iam-action": "iam-identity.serviceid.list"
+      }
+    },
+    "/v1/serviceids/{id}": {
+      "get": {
+        "operationId": "get_service_id",
+        "x-mcle-iam-action": "iam-identity.serviceid.get"
+      },
+      "put": {
+        "operationId": "update_service_id",
+        "x-mcle-iam-action": "iam-identity.serviceid.update"
+      },
+      "delete": {
+        "operationId": "delete_service_id",
+        "x-mcle-iam-action": "iam-identity.serviceid.delete"
+      }
+    },
+    "/v1/apikeys": {
+      "post": {
+        "operationId": "create_api_key",
+        "x-mcle-iam-action": "iam-identity.apikey.create"
+      },
+      "get": {
+        "operationId": "list_api_keys",
+        "x-mcle-iam-action": "iam-identity.apikey.list"
+      }
+    },
+    "/v1/apikeys/{id}": {
+      "get": {
+        "operationId": "get_api_key",
+        "x-mcle-iam-action": "iam-identity.apikey.get"
+      },
+      "delete": {
+        "operationId": "delete_api_key",
+        "x-mcle-iam-action": "iam-identity.apikey.delete"
+      }
+    },
+    "/v1/profiles": {
+      "post": {
+        "operationId": "create_profile",
+        "x-mcle-iam-action": "iam-identity.profile.create"
+      },
+      "get": {
+        "operationId": "list_profiles",
+        "x-mcle-iam-action": "iam-identity.profile.list"
+      }
+    },
+    "/v1/profiles/{profile_id}": {
+      "get": {
+        "operationId": "get_profile",
+        "x-mcle-iam-action": "iam-identity.profile.get"
+      },
+      "put": {
+        "operationId": "update_profile",
+        "x-mcle-iam-action": "iam-identity.profile.update"
+      },
+      "delete": {
+        "operationId": "delete_profile",
+        "x-mcle-iam-action": "iam-identity.profile.delete"
       }
     }
   }

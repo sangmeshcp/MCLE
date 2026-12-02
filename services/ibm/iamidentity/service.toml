@@ -20,3 +20,45 @@ plane = "control"
 
 [ops.get_token]
 custom = true
+
+[ops.create_service_id]
+custom = true
+
+[ops.list_service_ids]
+custom = true
+
+[ops.get_service_id]
+custom = true
+
+[ops.update_service_id]
+custom = true
+
+[ops.delete_service_id]
+custom = true
+
+[ops.create_api_key]
+custom = true
+
+[ops.list_api_keys]
+custom = true
+
+[ops.get_api_key]
+custom = true
+
+[ops.delete_api_key]
+custom = true
+
+[ops.create_profile]
+custom = true
+
+[ops.list_profiles]
+custom = true
+
+[ops.get_profile]
+custom = true
+
+[ops.update_profile]
+custom = true
+
+[ops.delete_profile]
+custom = true

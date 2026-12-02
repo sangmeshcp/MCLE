@@ -1,0 +1,60 @@
+[service]
+cloud = "azure"
+name = "authorization"
+display = "Authorization (RBAC role assignments and definitions)"
+tier = "T0"
+engines = []
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@a4cb6169f575877aabf70fd232d610d118b938e9 (Microsoft.Authorization 2022-04-01)"
+format = "openapi"
+spec = "specs/azure/api/authorization-roleassignments.json"
+extra_specs = ["specs/azure/api/authorization-roledefinitions.json"]
+version = "2022-04-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.RoleAssignments_Create]
+custom = true
+level = "L2"
+[ops.RoleAssignments_Get]
+custom = true
+level = "L2"
+[ops.RoleAssignments_Delete]
+custom = true
+level = "L2"
+[ops.RoleAssignments_ListForScope]
+custom = true
+level = "L2"
+[ops.RoleAssignments_ListForSubscription]
+custom = true
+level = "L2"
+[ops.RoleAssignments_ListForResourceGroup]
+custom = true
+level = "L2"
+[ops.RoleDefinitions_Get]
+custom = true
+level = "L2"
+[ops.RoleDefinitions_List]
+custom = true
+level = "L2"
+[ops.RoleDefinitions_CreateOrUpdate]
+custom = true
+level = "L2"
+[ops.RoleDefinitions_Delete]
+custom = true
+level = "L2"
+
+# `/{roleAssignmentId}` carries no provider segment, so the action can't be derived from the path.
+[ops.RoleAssignments_GetById]
+iam_action = "Microsoft.Authorization/roleAssignments/read"
+[ops.RoleAssignments_CreateById]
+iam_action = "Microsoft.Authorization/roleAssignments/write"
+[ops.RoleAssignments_DeleteById]
+iam_action = "Microsoft.Authorization/roleAssignments/delete"

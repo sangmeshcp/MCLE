@@ -63,65 +63,6 @@ pub struct ApiProfile {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct AvailabilityZonePeers {
-    #[serde(rename = "availabilityZone", skip_serializing_if = "Option::is_none")]
-    pub availability_zone: Option<String>,
-    #[serde(rename = "peers", skip_serializing_if = "Option::is_none")]
-    pub peers: Option<Vec<Peers>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct CheckResourceNameResult {
-    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
-    pub status: Option<String>,
-    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct CheckZonePeersRequest {
-    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
-    pub location: Option<String>,
-    #[serde(rename = "subscriptionIds", skip_serializing_if = "Option::is_none")]
-    pub subscription_ids: Option<Vec<String>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct CheckZonePeersResult {
-    #[serde(
-        rename = "availabilityZonePeers",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub availability_zone_peers: Option<Vec<AvailabilityZonePeers>>,
-    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
-    pub location: Option<String>,
-    #[serde(rename = "subscriptionId", skip_serializing_if = "Option::is_none")]
-    pub subscription_id: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct CloudError {
-    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
-    pub error: Option<serde_json::Value>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct ExportTemplateRequest {
-    #[serde(rename = "options", skip_serializing_if = "Option::is_none")]
-    pub options: Option<String>,
-    #[serde(rename = "resources", skip_serializing_if = "Option::is_none")]
-    pub resources: Option<Vec<String>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct ExtendedLocation {
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -195,17 +136,6 @@ pub struct GenericResourceExpanded {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct GenericResourceFilter {
-    #[serde(rename = "resourceType", skip_serializing_if = "Option::is_none")]
-    pub resource_type: Option<String>,
-    #[serde(rename = "tagname", skip_serializing_if = "Option::is_none")]
-    pub tagname: Option<String>,
-    #[serde(rename = "tagvalue", skip_serializing_if = "Option::is_none")]
-    pub tagvalue: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct Identity {
     #[serde(rename = "principalId", skip_serializing_if = "Option::is_none")]
     pub principal_id: Option<String>,
@@ -222,110 +152,9 @@ pub struct Identity {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct Location {
-    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
-    pub display_name: Option<String>,
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
-    pub metadata: Option<Box<LocationMetadata>>,
-    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(
-        rename = "regionalDisplayName",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub regional_display_name: Option<String>,
-    #[serde(rename = "subscriptionId", skip_serializing_if = "Option::is_none")]
-    pub subscription_id: Option<String>,
-    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct LocationListResult {
-    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
-    pub value: Option<Vec<Location>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct LocationMetadata {
-    #[serde(rename = "geographyGroup", skip_serializing_if = "Option::is_none")]
-    pub geography_group: Option<String>,
-    #[serde(rename = "homeLocation", skip_serializing_if = "Option::is_none")]
-    pub home_location: Option<String>,
-    #[serde(rename = "latitude", skip_serializing_if = "Option::is_none")]
-    pub latitude: Option<String>,
-    #[serde(rename = "longitude", skip_serializing_if = "Option::is_none")]
-    pub longitude: Option<String>,
-    #[serde(rename = "pairedRegion", skip_serializing_if = "Option::is_none")]
-    pub paired_region: Option<Vec<PairedRegion>>,
-    #[serde(rename = "physicalLocation", skip_serializing_if = "Option::is_none")]
-    pub physical_location: Option<String>,
-    #[serde(rename = "regionCategory", skip_serializing_if = "Option::is_none")]
-    pub region_category: Option<String>,
-    #[serde(rename = "regionType", skip_serializing_if = "Option::is_none")]
-    pub region_type: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct ManagedByTenant {
     #[serde(rename = "tenantId", skip_serializing_if = "Option::is_none")]
     pub tenant_id: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct Operation {
-    #[serde(rename = "display", skip_serializing_if = "Option::is_none")]
-    pub display: Option<serde_json::Value>,
-    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct OperationListResult {
-    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
-    pub next_link: Option<String>,
-    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
-    pub value: Option<Vec<Operation>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct PairedRegion {
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(rename = "subscriptionId", skip_serializing_if = "Option::is_none")]
-    pub subscription_id: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct Peers {
-    #[serde(rename = "availabilityZone", skip_serializing_if = "Option::is_none")]
-    pub availability_zone: Option<String>,
-    #[serde(rename = "subscriptionId", skip_serializing_if = "Option::is_none")]
-    pub subscription_id: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct Permission {
-    #[serde(rename = "actions", skip_serializing_if = "Option::is_none")]
-    pub actions: Option<Vec<String>>,
-    #[serde(rename = "dataActions", skip_serializing_if = "Option::is_none")]
-    pub data_actions: Option<Vec<String>>,
-    #[serde(rename = "notActions", skip_serializing_if = "Option::is_none")]
-    pub not_actions: Option<Vec<String>>,
-    #[serde(rename = "notDataActions", skip_serializing_if = "Option::is_none")]
-    pub not_data_actions: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -395,34 +224,6 @@ pub struct ProviderListResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct ProviderPermission {
-    #[serde(rename = "applicationId", skip_serializing_if = "Option::is_none")]
-    pub application_id: Option<String>,
-    #[serde(
-        rename = "managedByRoleDefinition",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub managed_by_role_definition: Option<Box<RoleDefinition>>,
-    #[serde(
-        rename = "providerAuthorizationConsentState",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub provider_authorization_consent_state: Option<String>,
-    #[serde(rename = "roleDefinition", skip_serializing_if = "Option::is_none")]
-    pub role_definition: Option<Box<RoleDefinition>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct ProviderPermissionListResult {
-    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
-    pub next_link: Option<String>,
-    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
-    pub value: Option<Vec<ProviderPermission>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct ProviderRegistrationRequest {
     #[serde(
         rename = "thirdPartyProviderConsent",
@@ -458,32 +259,6 @@ pub struct ProviderResourceType {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct ProviderResourceTypeListResult {
-    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
-    pub next_link: Option<String>,
-    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
-    pub value: Option<Vec<ProviderResourceType>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct Resource {
-    #[serde(rename = "extendedLocation", skip_serializing_if = "Option::is_none")]
-    pub extended_location: Option<Box<ExtendedLocation>>,
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
-    pub location: Option<String>,
-    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
-    pub tags: Option<std::collections::BTreeMap<String, String>>,
-    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct ResourceGroup {
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -499,24 +274,6 @@ pub struct ResourceGroup {
     pub tags: Option<std::collections::BTreeMap<String, String>>,
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct ResourceGroupExportResult {
-    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
-    pub error: Option<serde_json::Value>,
-    #[serde(rename = "template", skip_serializing_if = "Option::is_none")]
-    pub template: Option<serde_json::Value>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct ResourceGroupFilter {
-    #[serde(rename = "tagName", skip_serializing_if = "Option::is_none")]
-    pub tag_name: Option<String>,
-    #[serde(rename = "tagValue", skip_serializing_if = "Option::is_none")]
-    pub tag_value: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -559,57 +316,6 @@ pub struct ResourceListResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct ResourceName {
-    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct ResourceProviderOperationDisplayProperties {
-    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
-    #[serde(rename = "operation", skip_serializing_if = "Option::is_none")]
-    pub operation: Option<String>,
-    #[serde(rename = "provider", skip_serializing_if = "Option::is_none")]
-    pub provider: Option<String>,
-    #[serde(rename = "publisher", skip_serializing_if = "Option::is_none")]
-    pub publisher: Option<String>,
-    #[serde(rename = "resource", skip_serializing_if = "Option::is_none")]
-    pub resource: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct ResourcesMoveInfo {
-    #[serde(rename = "resources", skip_serializing_if = "Option::is_none")]
-    pub resources: Option<Vec<String>>,
-    #[serde(
-        rename = "targetResourceGroup",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub target_resource_group: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct RoleDefinition {
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[serde(rename = "isServiceRole", skip_serializing_if = "Option::is_none")]
-    pub is_service_role: Option<bool>,
-    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(rename = "permissions", skip_serializing_if = "Option::is_none")]
-    pub permissions: Option<Vec<Permission>>,
-    #[serde(rename = "scopes", skip_serializing_if = "Option::is_none")]
-    pub scopes: Option<Vec<String>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct Sku {
     #[serde(rename = "capacity", skip_serializing_if = "Option::is_none")]
     pub capacity: Option<i64>,
@@ -623,13 +329,6 @@ pub struct Sku {
     pub size: Option<String>,
     #[serde(rename = "tier", skip_serializing_if = "Option::is_none")]
     pub tier: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct SubResource {
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -682,114 +381,6 @@ pub struct SubscriptionPolicies {
     pub quota_id: Option<String>,
     #[serde(rename = "spendingLimit", skip_serializing_if = "Option::is_none")]
     pub spending_limit: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct TagCount {
-    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<String>,
-    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
-    pub value: Option<i64>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct TagDetails {
-    #[serde(rename = "count", skip_serializing_if = "Option::is_none")]
-    pub count: Option<Box<TagCount>>,
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[serde(rename = "tagName", skip_serializing_if = "Option::is_none")]
-    pub tag_name: Option<String>,
-    #[serde(rename = "values", skip_serializing_if = "Option::is_none")]
-    pub values: Option<Vec<TagValue>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct TagValue {
-    #[serde(rename = "count", skip_serializing_if = "Option::is_none")]
-    pub count: Option<Box<TagCount>>,
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[serde(rename = "tagValue", skip_serializing_if = "Option::is_none")]
-    pub tag_value: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct Tags {
-    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
-    pub tags: Option<std::collections::BTreeMap<String, String>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct TagsListResult {
-    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
-    pub next_link: Option<String>,
-    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
-    pub value: Option<Vec<TagDetails>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct TagsPatchResource {
-    #[serde(rename = "operation", skip_serializing_if = "Option::is_none")]
-    pub operation: Option<String>,
-    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
-    pub properties: Option<Box<Tags>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct TagsResource {
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
-    pub properties: Option<Box<Tags>>,
-    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct TenantIdDescription {
-    #[serde(rename = "country", skip_serializing_if = "Option::is_none")]
-    pub country: Option<String>,
-    #[serde(rename = "countryCode", skip_serializing_if = "Option::is_none")]
-    pub country_code: Option<String>,
-    #[serde(rename = "defaultDomain", skip_serializing_if = "Option::is_none")]
-    pub default_domain: Option<String>,
-    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
-    pub display_name: Option<String>,
-    #[serde(rename = "domains", skip_serializing_if = "Option::is_none")]
-    pub domains: Option<Vec<String>>,
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
-    #[serde(
-        rename = "tenantBrandingLogoUrl",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub tenant_branding_logo_url: Option<String>,
-    #[serde(rename = "tenantCategory", skip_serializing_if = "Option::is_none")]
-    pub tenant_category: Option<String>,
-    #[serde(rename = "tenantId", skip_serializing_if = "Option::is_none")]
-    pub tenant_id: Option<String>,
-    #[serde(rename = "tenantType", skip_serializing_if = "Option::is_none")]
-    pub tenant_type: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct TenantListResult {
-    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
-    pub next_link: Option<String>,
-    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
-    pub value: Option<Vec<TenantIdDescription>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

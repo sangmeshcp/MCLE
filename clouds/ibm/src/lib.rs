@@ -14,6 +14,7 @@ use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
+pub mod access;
 pub mod tokens;
 
 pub const DEFAULT_ACCOUNT: &str = "mcleaccount0000000000000000000";
@@ -22,6 +23,11 @@ pub const DEFAULT_REGION: &str = "us-south";
 
 pub struct IbmAdapter {
     host: Host,
+}
+
+/// Authorization evaluators this cloud contributes (see `mcle-bundle`).
+pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
+    vec![Arc::new(access::IbmEvaluator::new(host))]
 }
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
@@ -33,6 +39,11 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains("bluemix"),
     DetectionRule::PathPrefix("/v2/resource_instances"),
     DetectionRule::PathPrefix("/v2/resource_keys"),
+    DetectionRule::PathPrefix("/v1/serviceids"),
+    DetectionRule::PathPrefix("/v1/apikeys"),
+    DetectionRule::PathPrefix("/v1/profiles"),
+    DetectionRule::PathPrefix("/v2/groups"),
+    DetectionRule::PathPrefix("/v1/policies"),
     DetectionRule::PathPrefix("/identity/"),
     DetectionRule::PathPrefix("/instance_identity/"),
 ];

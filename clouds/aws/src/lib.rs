@@ -1,9 +1,12 @@
 #![forbid(unsafe_code)]
 
+pub mod authz;
+pub mod keys;
 pub mod query;
 pub mod sessions;
 mod shaper;
 pub mod template;
+pub mod xml;
 
 use bytes::Bytes;
 use mcle_identity::parse_sigv4;
@@ -18,10 +21,15 @@ use mcle_sdk::{
 use serde_json::{json, Value};
 use std::sync::Arc;
 
-pub use shaper::AwsJsonShaper;
+pub use shaper::AwsShaper;
 
 pub struct AwsAdapter {
     host: Host,
+}
+
+/// Authorization evaluators this cloud contributes (see `mcle-bundle`).
+pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
+    vec![Arc::new(authz::AwsEvaluator::new(host))]
 }
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
@@ -78,6 +86,12 @@ impl CloudAdapter for AwsAdapter {
             let s = String::from_utf8_lossy(raw);
             return Ok(query::decode(parse_query(&s)));
         }
+        if ct.contains("xml") || (!ct.contains("json") && raw.first() == Some(&b'<')) {
+            return xml::parse(raw).map_err(|e| {
+                CloudError::invalid(format!("The XML you provided was not well-formed: {e}"))
+                    .with_code("MalformedXML")
+            });
+        }
         if ct.contains("json") || head.header("x-amz-target").is_some() {
             return serde_json::from_slice(raw).map_err(|e| {
                 CloudError::invalid(format!("malformed JSON body: {e}"))
@@ -94,6 +108,7 @@ impl CloudAdapter for AwsAdapter {
             query_keys: Vec::new(),
             target: head.header("x-amz-target"),
             action: body.get("Action").and_then(Value::as_str),
+            service_hint: signing_service(head),
         }
     }
 
@@ -101,17 +116,26 @@ impl CloudAdapter for AwsAdapter {
         let account = self.host.config().aws_account;
         match head.header("authorization").and_then(parse_sigv4) {
             Some(s) => {
-                let session = sessions::lookup(&self.host, &s.access_key);
+                let session = sessions::lookup(&self.host, &s.access_key).or_else(|| {
+                    keys::lookup(&self.host, &s.access_key).map(|k| sessions::Session {
+                        access_key_id: k.access_key_id,
+                        secret_access_key: k.secret_access_key,
+                        session_token: String::new(),
+                        arn: k.arn,
+                        user_id: k.user_id,
+                        account: k.account,
+                        expiration: String::new(),
+                    })
+                });
                 Principal {
                     cloud: Some(CloudId::AWS),
                     id: session
                         .as_ref()
                         .map(|x| x.arn.clone())
                         .unwrap_or_else(|| format!("arn:aws:iam::{account}:root")),
-                    kind: if session.is_some() {
-                        "assumed-role".into()
-                    } else {
-                        "user".into()
+                    kind: match &session {
+                        Some(x) if x.arn.contains(":assumed-role/") => "assumed-role".into(),
+                        _ => "user".into(),
                     },
                     access_key: Some(s.access_key),
                     account: Some(
@@ -174,7 +198,12 @@ impl CloudAdapter for AwsAdapter {
                 } else {
                     "Receiver"
                 };
-                let xml = if protocol == "restXml" {
+                let xml = if protocol == "ec2Query" {
+                    format!(
+                        "<Response><Errors><Error><Code>{}</Code><Message>{}</Message></Error></Errors><RequestID>{}</RequestID></Response>",
+                        xml_escape(code), xml_escape(&err.message), ctx.request_id
+                    )
+                } else if protocol == "restXml" {
                     format!(
                         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>{}</Code><Message>{}</Message><RequestId>{}</RequestId></Error>",
                         xml_escape(code), xml_escape(&err.message), ctx.request_id
@@ -214,7 +243,12 @@ impl CloudAdapter for AwsAdapter {
 
     fn crud_shaper(&self, protocol: &str) -> Option<Arc<dyn CrudShaper>> {
         match protocol {
-            "awsJson1_0" | "awsJson1_1" => Some(Arc::new(AwsJsonShaper::new(&self.host))),
+            "awsJson1_0" => Some(Arc::new(AwsShaper::new(&self.host, "awsJson1_0"))),
+            "awsJson1_1" => Some(Arc::new(AwsShaper::new(&self.host, "awsJson1_1"))),
+            "awsQuery" => Some(Arc::new(AwsShaper::new(&self.host, "awsQuery"))),
+            "ec2Query" => Some(Arc::new(AwsShaper::new(&self.host, "ec2Query"))),
+            "restJson1" => Some(Arc::new(AwsShaper::new(&self.host, "restJson1"))),
+            "restXml" => Some(Arc::new(AwsShaper::new(&self.host, "restXml"))),
             _ => None,
         }
     }
@@ -232,11 +266,59 @@ impl CloudAdapter for AwsAdapter {
     }
 }
 
+/// SigV4 signing name from the `Authorization` header or a presigned URL's `X-Amz-Credential`
+/// (`AKID/date/region/<service>/aws4_request`).
+fn signing_service(head: &RequestHead) -> Option<&str> {
+    let cred = match head.header("authorization") {
+        Some(a) => a.split("Credential=").nth(1)?,
+        None => head
+            .query
+            .split('&')
+            .find_map(|kv| kv.strip_prefix("X-Amz-Credential="))?,
+    };
+    let mut parts = cred.split(['/', ',']).skip(3);
+    parts
+        .next()
+        .or_else(|| {
+            // Presigned credentials are percent-encoded (`%2F`).
+            cred.split("%2F").nth(3)
+        })
+        .filter(|s| !s.is_empty() && !s.contains('%'))
+}
+
 fn json_content_type(protocol: &str) -> Option<&'static str> {
     match protocol {
         "awsJson1_0" => Some("application/x-amz-json-1.0"),
         "awsJson1_1" => Some("application/x-amz-json-1.1"),
         "restJson1" => Some("application/json"),
         _ => None,
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::expect_used)]
+mod tests {
+    use super::*;
+
+    fn head(auth: Option<&str>, query: &str) -> RequestHead {
+        RequestHead {
+            method: "GET".into(),
+            path: "/".into(),
+            query: query.into(),
+            host: "localhost".into(),
+            headers: auth
+                .map(|a| vec![("authorization".into(), a.into())])
+                .unwrap_or_default(),
+        }
+    }
+
+    #[test]
+    fn signing_service_from_header_and_presigned_url() {
+        let h = head(Some("AWS4-HMAC-SHA256 Credential=AKID/20261202/us-east-1/s3/aws4_request, SignedHeaders=host, Signature=x"), "");
+        assert_eq!(signing_service(&h), Some("s3"));
+        let q = head(None, "X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID%2F20261202%2Fus-east-1%2Fsqs%2Faws4_request");
+        assert_eq!(signing_service(&q), Some("sqs"));
+        assert_eq!(signing_service(&head(Some("Bearer x"), "")), None);
+        assert_eq!(signing_service(&head(None, "")), None);
     }
 }

@@ -14,6 +14,7 @@ use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
+pub mod identity;
 pub mod principals;
 
 pub const DEFAULT_TENANCY: &str = "ocid1.tenancy.oc1..mcle";
@@ -22,6 +23,11 @@ pub const DEFAULT_NAMESPACE: &str = "mcle";
 
 pub struct OciAdapter {
     host: Host,
+}
+
+/// Authorization evaluators this cloud contributes (see `mcle-bundle`).
+pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
+    vec![Arc::new(identity::OciEvaluator::new(host))]
 }
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {

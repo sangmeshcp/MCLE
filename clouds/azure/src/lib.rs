@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod rbac;
 pub mod tokens;
 
 use bytes::Bytes;
@@ -21,6 +22,11 @@ pub const DEFAULT_SUBSCRIPTION: &str = "00000000-0000-0000-0000-000000000000";
 
 pub struct AzureAdapter {
     _host: Host,
+}
+
+/// Authorization evaluators this cloud contributes (see `mcle-bundle`).
+pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
+    vec![Arc::new(rbac::AzureEvaluator::new(host))]
 }
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {

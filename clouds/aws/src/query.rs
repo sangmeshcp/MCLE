@@ -3,12 +3,7 @@
 use mcle_sdk::{Body, OpOutput};
 use serde_json::{Map, Value};
 
-fn escape(s: &str) -> String {
-    s.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-        .replace('"', "&quot;")
-}
+use crate::xml::{self, escape};
 
 fn insert(node: &mut Value, tokens: &[&str], value: String) {
     let Some((head, rest)) = tokens.split_first() else {
@@ -40,8 +35,7 @@ fn insert(node: &mut Value, tokens: &[&str], value: String) {
 }
 
 /// Rebuilds nested input from flattened query keys:
-/// `Tags.member.1.Key=a` → `{"Tags": [{"Key": "a"}]}`; `entry.N.key/value` pairs become
-/// `[{"key": .., "value": ..}]`.
+/// `Tags.member.1.Key=a` → `{"Tags": [{"Key": "a"}]}`; `X.entry.N.key/value` → `{"X": {k: v}}`.
 pub fn decode(pairs: Vec<(String, String)>) -> Value {
     let mut root = Value::Object(Map::new());
     for (k, v) in pairs {
@@ -51,57 +45,97 @@ pub fn decode(pairs: Vec<(String, String)>) -> Value {
             .collect();
         insert(&mut root, &tokens, v);
     }
+    maps(&mut root);
     root
 }
 
-fn encode_value(v: &Value, out: &mut String) {
+// `X.entry.N.key/value` pairs decode to `[{"key", "value"}]`; turn those into objects.
+fn maps(v: &mut Value) {
     match v {
-        Value::Null => {}
-        Value::String(s) => out.push_str(&escape(s)),
-        Value::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
-        Value::Number(n) => out.push_str(&n.to_string()),
         Value::Array(items) => {
-            for i in items {
-                out.push_str("<member>");
-                encode_value(i, out);
-                out.push_str("</member>");
+            let is_map = !items.is_empty()
+                && items.iter().all(|i| {
+                    i.as_object().is_some_and(|o| {
+                        o.contains_key("key") && o.keys().all(|k| k == "key" || k == "value")
+                    })
+                });
+            if is_map {
+                let m: Map<String, Value> = items
+                    .iter_mut()
+                    .filter_map(|i| {
+                        let k = i.get("key")?.as_str()?.to_string();
+                        Some((
+                            k,
+                            i.get_mut("value").map(Value::take).unwrap_or(Value::Null),
+                        ))
+                    })
+                    .collect();
+                *v = Value::Object(m);
+            } else {
+                items.iter_mut().for_each(maps);
             }
         }
-        Value::Object(m) => {
-            for (k, v) in m {
-                if v.is_null() {
-                    continue;
-                }
-                out.push('<');
-                out.push_str(k);
-                out.push('>');
-                encode_value(v, out);
-                out.push_str("</");
-                out.push_str(k);
-                out.push('>');
-            }
-        }
+        Value::Object(o) => o.values_mut().for_each(maps),
+        _ => {}
     }
 }
 
 /// Renders `<{op}Response xmlns=ns><{op}Result>…</{op}Result><ResponseMetadata>…`.
 pub fn render(op: &str, xmlns: &str, request_id: &str, result: &Value) -> OpOutput {
-    let mut xml = format!("<{op}Response xmlns=\"{}\">", escape(xmlns));
-    if !result.is_null() && result.as_object().is_none_or(|o| !o.is_empty()) {
-        xml.push_str(&format!("<{op}Result>"));
-        encode_value(result, &mut xml);
-        xml.push_str(&format!("</{op}Result>"));
-    }
-    xml.push_str(&format!(
+    let style = xml::Style {
+        default_item: "member",
+        hint: &|_| None,
+        rename: xml::same,
+    };
+    render_with(op, xmlns, request_id, result, &style)
+}
+
+pub fn render_with(
+    op: &str,
+    xmlns: &str,
+    request_id: &str,
+    result: &Value,
+    style: &xml::Style<'_>,
+) -> OpOutput {
+    let mut out = format!("<{op}Response xmlns=\"{}\">", escape(xmlns));
+    // botocore requires the result element whenever the op declares an output, even an empty one.
+    out.push_str(&format!(
+        "<{op}Result>{}</{op}Result>",
+        xml::members(result, style)
+    ));
+    out.push_str(&format!(
         "<ResponseMetadata><RequestId>{}</RequestId></ResponseMetadata></{op}Response>",
         escape(request_id)
     ));
+    xml_output(200, out)
+}
+
+/// ec2Query: `<{op}Response xmlns=ns><requestId>…</requestId>{members}</{op}Response>`.
+pub fn render_ec2(
+    op: &str,
+    xmlns: &str,
+    request_id: &str,
+    result: &Value,
+    style: &xml::Style<'_>,
+) -> OpOutput {
+    xml_output(
+        200,
+        format!(
+            "<{op}Response xmlns=\"{}\"><requestId>{}</requestId>{}</{op}Response>",
+            escape(xmlns),
+            escape(request_id),
+            xml::members(result, style)
+        ),
+    )
+}
+
+pub fn xml_output(status: u16, data: String) -> OpOutput {
     OpOutput {
-        status: 200,
+        status,
         headers: vec![],
         body: Body::Text {
             content_type: "text/xml".into(),
-            data: xml,
+            data,
         },
     }
 }
@@ -129,7 +163,7 @@ mod tests {
                 "Action": "AssumeRole",
                 "RoleArn": "arn:aws:iam::1:role/r",
                 "Tags": [{"Key": "a", "Value": "1"}, {"Key": "b"}],
-                "Attributes": [{"key": "k", "value": "v"}]
+                "Attributes": {"k": "v"}
             })
         );
     }
@@ -149,6 +183,6 @@ mod tests {
         let Body::Text { data, .. } = render("Noop", "ns", "r2", &json!({})).body else {
             panic!()
         };
-        assert!(!data.contains("NoopResult"));
+        assert!(data.contains("<NoopResult></NoopResult>"));
     }
 }

@@ -5,7 +5,7 @@ display = "Secret Manager"
 tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/gcp"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (secretmanager/v1)"
@@ -42,25 +42,107 @@ total_size = "true"
 crud = "location_secret:create"
 
 [ops."projects.locations.secrets.get"]
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 crud = "location_secret:read"
 
 [ops."projects.locations.secrets.list"]
 crud = "location_secret:list"
 
 [ops."projects.locations.secrets.patch"]
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 crud = "location_secret:update"
 
 [ops."projects.locations.secrets.delete"]
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 crud = "location_secret:delete"
 
 [ops."projects.locations.secrets.addVersion"]
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 plane = "data"
 
 [ops."projects.locations.secrets.versions.access"]
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 plane = "data"
 
 [ops."projects.secrets.addVersion"]
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
 plane = "data"
 
 [ops."projects.secrets.versions.access"]
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
 plane = "data"
+
+# Full resource names for IAM evaluation (policies bind to secrets or their project).
+
+[ops."projects.secrets.get"]
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
+
+[ops."projects.secrets.delete"]
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
+
+[ops."projects.secrets.patch"]
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
+
+[ops."projects.secrets.versions.get"]
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
+
+[ops."projects.locations.secrets.versions.get"]
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
+
+[ops."projects.secrets.versions.list"]
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
+
+[ops."projects.locations.secrets.versions.list"]
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
+
+[ops."projects.secrets.versions.destroy"]
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
+
+[ops."projects.locations.secrets.versions.destroy"]
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
+
+[ops."projects.secrets.versions.disable"]
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
+
+[ops."projects.locations.secrets.versions.disable"]
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
+
+[ops."projects.secrets.versions.enable"]
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
+
+[ops."projects.locations.secrets.versions.enable"]
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
+
+[ops."projects.secrets.getIamPolicy"]
+custom = true
+level = "L2"
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
+
+[ops."projects.secrets.setIamPolicy"]
+custom = true
+level = "L2"
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
+
+[ops."projects.secrets.testIamPermissions"]
+# GCP checks no permission for testIamPermissions.
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+resource = "template:projects/{projectsId}/secrets/{secretsId}"
+
+[ops."projects.locations.secrets.getIamPolicy"]
+custom = true
+level = "L2"
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
+
+[ops."projects.locations.secrets.setIamPolicy"]
+custom = true
+level = "L2"
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
+
+[ops."projects.locations.secrets.testIamPermissions"]
+# GCP checks no permission for testIamPermissions.
+iam_action = "none:testIamPermissions"
+custom = true
+level = "L2"
+resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"

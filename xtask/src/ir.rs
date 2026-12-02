@@ -137,11 +137,17 @@ pub fn snake(s: &str) -> String {
 }
 
 pub fn last_path_param(path: &str) -> Option<String> {
-    path.split('/').rev().find_map(|seg| {
+    let segs: Vec<&str> = path.split('/').filter(|s| !s.is_empty()).collect();
+    segs.iter().enumerate().rev().find_map(|(i, seg)| {
         let s = seg.find('{')?;
         let e = seg.find('}')?;
         let name = &seg[s + 1..e];
-        (!name.ends_with('+')).then(|| name.to_string())
+        // A leading greedy scope (`/{scope+}/providers/…`, RFC 0002) names the resource.
+        match name.strip_suffix('+') {
+            Some(n) if i == 0 && segs.len() > 1 => Some(n.to_string()),
+            Some(_) => None,
+            None => Some(name.to_string()),
+        }
     })
 }
 

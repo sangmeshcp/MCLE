@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod iam;
 pub mod tokens;
 
 use bytes::Bytes;
@@ -21,6 +22,11 @@ pub const DEFAULT_PROJECT: &str = "mcle-project";
 
 pub struct GcpAdapter {
     host: Host,
+}
+
+/// Authorization evaluators this cloud contributes (see `mcle-bundle`).
+pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
+    vec![Arc::new(iam::GcpEvaluator::new(host))]
 }
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {

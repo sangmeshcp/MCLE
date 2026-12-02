@@ -1,0 +1,150 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "OCI Identity and Access Management (excerpt)",
+    "version": "20160918"
+  },
+  "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published Identity spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI Identity API reference (docs.oracle.com/iaas/api/#/en/identity/20160918/) and the OCI SDK IdentityClient.",
+  "paths": {
+    "/20160918/compartments": {
+      "post": {
+        "operationId": "CreateCompartment",
+        "x-mcle-iam-action": "COMPARTMENT_CREATE"
+      },
+      "get": {
+        "operationId": "ListCompartments",
+        "x-mcle-iam-action": "COMPARTMENT_INSPECT"
+      }
+    },
+    "/20160918/compartments/{compartmentId}": {
+      "get": {
+        "operationId": "GetCompartment",
+        "x-mcle-iam-action": "COMPARTMENT_READ"
+      },
+      "delete": {
+        "operationId": "DeleteCompartment",
+        "x-mcle-iam-action": "COMPARTMENT_DELETE"
+      },
+      "put": {
+        "operationId": "UpdateCompartment",
+        "x-mcle-iam-action": "COMPARTMENT_UPDATE"
+      }
+    },
+    "/20160918/users": {
+      "post": {
+        "operationId": "CreateUser",
+        "x-mcle-iam-action": "USER_CREATE"
+      },
+      "get": {
+        "operationId": "ListUsers",
+        "x-mcle-iam-action": "USER_INSPECT"
+      }
+    },
+    "/20160918/users/{userId}": {
+      "get": {
+        "operationId": "GetUser",
+        "x-mcle-iam-action": "USER_READ"
+      },
+      "delete": {
+        "operationId": "DeleteUser",
+        "x-mcle-iam-action": "USER_DELETE"
+      },
+      "put": {
+        "operationId": "UpdateUser",
+        "x-mcle-iam-action": "USER_UPDATE"
+      }
+    },
+    "/20160918/groups": {
+      "post": {
+        "operationId": "CreateGroup",
+        "x-mcle-iam-action": "GROUP_CREATE"
+      },
+      "get": {
+        "operationId": "ListGroups",
+        "x-mcle-iam-action": "GROUP_INSPECT"
+      }
+    },
+    "/20160918/groups/{groupId}": {
+      "get": {
+        "operationId": "GetGroup",
+        "x-mcle-iam-action": "GROUP_READ"
+      },
+      "delete": {
+        "operationId": "DeleteGroup",
+        "x-mcle-iam-action": "GROUP_DELETE"
+      },
+      "put": {
+        "operationId": "UpdateGroup",
+        "x-mcle-iam-action": "GROUP_UPDATE"
+      }
+    },
+    "/20160918/dynamicGroups": {
+      "post": {
+        "operationId": "CreateDynamicGroup",
+        "x-mcle-iam-action": "DYNAMIC_GROUP_CREATE"
+      },
+      "get": {
+        "operationId": "ListDynamicGroups",
+        "x-mcle-iam-action": "DYNAMIC_GROUP_INSPECT"
+      }
+    },
+    "/20160918/dynamicGroups/{dynamicGroupId}": {
+      "get": {
+        "operationId": "GetDynamicGroup",
+        "x-mcle-iam-action": "DYNAMIC_GROUP_READ"
+      },
+      "delete": {
+        "operationId": "DeleteDynamicGroup",
+        "x-mcle-iam-action": "DYNAMIC_GROUP_DELETE"
+      },
+      "put": {
+        "operationId": "UpdateDynamicGroup",
+        "x-mcle-iam-action": "DYNAMIC_GROUP_UPDATE"
+      }
+    },
+    "/20160918/policies": {
+      "post": {
+        "operationId": "CreatePolicy",
+        "x-mcle-iam-action": "POLICY_CREATE"
+      },
+      "get": {
+        "operationId": "ListPolicies",
+        "x-mcle-iam-action": "POLICY_INSPECT"
+      }
+    },
+    "/20160918/policies/{policyId}": {
+      "get": {
+        "operationId": "GetPolicy",
+        "x-mcle-iam-action": "POLICY_READ"
+      },
+      "delete": {
+        "operationId": "DeletePolicy",
+        "x-mcle-iam-action": "POLICY_DELETE"
+      },
+      "put": {
+        "operationId": "UpdatePolicy",
+        "x-mcle-iam-action": "POLICY_UPDATE"
+      }
+    },
+    "/20160918/userGroupMemberships": {
+      "post": {
+        "operationId": "AddUserToGroup",
+        "x-mcle-iam-action": "GROUP_MEMBERSHIP_CREATE"
+      },
+      "get": {
+        "operationId": "ListUserGroupMemberships",
+        "x-mcle-iam-action": "GROUP_MEMBERSHIP_INSPECT"
+      }
+    },
+    "/20160918/userGroupMemberships/{userGroupMembershipId}": {
+      "get": {
+        "operationId": "GetUserGroupMembership",
+        "x-mcle-iam-action": "GROUP_MEMBERSHIP_READ"
+      },
+      "delete": {
+        "operationId": "RemoveUserFromGroup",
+        "x-mcle-iam-action": "GROUP_MEMBERSHIP_DELETE"
+      }
+    }
+  }
+}

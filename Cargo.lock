@@ -821,21 +821,32 @@ dependencies = [
  "mcle-cloud-oci",
  "mcle-gateway",
  "mcle-sdk",
+ "mcle-svc-aws-ec2",
+ "mcle-svc-aws-iam",
  "mcle-svc-aws-imds",
+ "mcle-svc-aws-lambda",
+ "mcle-svc-aws-s3",
  "mcle-svc-aws-secretsmanager",
+ "mcle-svc-aws-sns",
  "mcle-svc-aws-sts",
  "mcle-svc-azure-arm",
+ "mcle-svc-azure-authorization",
  "mcle-svc-azure-entra",
  "mcle-svc-azure-managedidentity",
+ "mcle-svc-gcp-cloudresourcemanager",
+ "mcle-svc-gcp-iam",
  "mcle-svc-gcp-iamcredentials",
  "mcle-svc-gcp-metadata",
  "mcle-svc-gcp-oauth2",
  "mcle-svc-gcp-secretmanager",
  "mcle-svc-gcp-sts",
+ "mcle-svc-ibm-iamaccessgroups",
  "mcle-svc-ibm-iamidentity",
+ "mcle-svc-ibm-iampolicymanagement",
  "mcle-svc-ibm-resourcecontroller",
  "mcle-svc-ibm-vpcmetadata",
  "mcle-svc-oci-auth",
+ "mcle-svc-oci-identity",
  "mcle-svc-oci-imds",
  "mcle-svc-oci-objectstorage",
 ]
@@ -869,8 +880,10 @@ version = "0.1.0"
 dependencies = [
  "bytes",
  "mcle-core",
+ "mcle-engine-crud",
  "mcle-identity",
  "mcle-sdk",
+ "quick-xml",
  "serde",
  "serde_json",
  "time",
@@ -894,6 +907,7 @@ dependencies = [
 name = "mcle-cloud-gcp"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "bytes",
  "mcle-core",
  "mcle-identity",
@@ -1035,6 +1049,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-ec2"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-iam"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-imds"
 version = "0.1.0"
 dependencies = [
@@ -1049,7 +1092,49 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-lambda"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-s3"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-secretsmanager"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-sns"
 version = "0.1.0"
 dependencies = [
  "async-trait",
@@ -1094,6 +1179,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-authorization"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+]
+
+[[package]]
 name = "mcle-svc-azure-entra"
 version = "0.1.0"
 dependencies = [
@@ -1119,6 +1216,31 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-cloudresourcemanager"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-gcp-iam"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-gcp",
+ "mcle-sdk",
+ "rsa",
+ "serde",
+ "serde_json",
+ "time",
 ]
 
 [[package]]
@@ -1196,6 +1318,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-ibm-iamaccessgroups"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-ibm",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "mcle-svc-ibm-iamidentity"
 version = "0.1.0"
 dependencies = [
@@ -1208,6 +1341,17 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-ibm-iampolicymanagement"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-ibm",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -1246,6 +1390,18 @@ dependencies = [
  "mcle-sdk",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-oci-identity"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
 ]
 
 [[package]]
@@ -1504,6 +1660,15 @@ name = "quick-error"
 version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a1d01941d82fa2ab50be1e79e6714289dd7cde78eba4c074bc5a4374f650dfe0"
+
+[[package]]
+name = "quick-xml"
+version = "0.42.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "41b1177fdf999d2321d3fb46ff47159d9c1fb9ad66a4879f8c50a0b504615e9b"
+dependencies = [
+ "memchr",
+]
 
 [[package]]
 name = "quote"

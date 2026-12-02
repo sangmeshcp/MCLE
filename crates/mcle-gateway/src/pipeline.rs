@@ -187,11 +187,20 @@ pub(crate) async fn handle(
         rreq.query_keys
             .extend(query.iter().map(|(k, _)| k.as_str()));
         let mut best: Option<(Arc<dyn ServiceFacade>, mcle_sdk::route::RouteHit)> = None;
-        for svc in gw
+        let cloud_services: Vec<_> = gw
             .plugins
             .services
             .iter()
             .filter(|s| s.manifest().cloud == adapter.cloud())
+            .collect();
+        let hinted = rreq.service_hint.filter(|h| {
+            cloud_services
+                .iter()
+                .any(|s| s.manifest().signing_name.eq_ignore_ascii_case(h))
+        });
+        for svc in cloud_services
+            .into_iter()
+            .filter(|s| hinted.is_none_or(|h| s.manifest().signing_name.eq_ignore_ascii_case(h)))
         {
             if let Some(hit) = svc.routes().find(&rreq) {
                 if best.as_ref().is_none_or(|(_, b)| hit.score > b.score) {
@@ -268,7 +277,12 @@ pub(crate) async fn handle(
                 action: meta.iam_action.0.to_string(),
                 resource: resource.clone(),
                 scope,
-                context: Default::default(),
+                context: [
+                    ("mcle:sandbox".to_string(), sandbox.0.clone()),
+                    ("mcle:service".to_string(), manifest.name.to_string()),
+                ]
+                .into_iter()
+                .collect(),
             },
         )
     };

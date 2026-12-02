@@ -138,7 +138,9 @@ pub fn render(entry: &ServiceEntry, r: &Resolved) -> Result<String> {
         "pub static CRUD_RESOURCES: [CrudResource; {}] = [",
         t.crud.resources.len()
     )?;
-    for (ty, hints) in &t.crud.resources {
+    for (ty, manual) in &t.crud.resources {
+        let mut hints = r.auto_hints.get(ty).cloned().unwrap_or_default();
+        hints.extend(manual.clone());
         let h: Vec<String> = hints
             .iter()
             .map(|(k, v)| format!("({k:?}, {v:?})"))

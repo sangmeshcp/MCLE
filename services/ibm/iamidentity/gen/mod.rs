@@ -17,31 +17,315 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const GET_TOKEN: OpId = OpId(0);
+    pub const CREATE_API_KEY: OpId = OpId(0);
+    pub const CREATE_PROFILE: OpId = OpId(1);
+    pub const CREATE_SERVICE_ID: OpId = OpId(2);
+    pub const DELETE_API_KEY: OpId = OpId(3);
+    pub const DELETE_PROFILE: OpId = OpId(4);
+    pub const DELETE_SERVICE_ID: OpId = OpId(5);
+    pub const GET_API_KEY: OpId = OpId(6);
+    pub const GET_PROFILE: OpId = OpId(7);
+    pub const GET_SERVICE_ID: OpId = OpId(8);
+    pub const GET_TOKEN: OpId = OpId(9);
+    pub const LIST_API_KEYS: OpId = OpId(10);
+    pub const LIST_PROFILES: OpId = OpId(11);
+    pub const LIST_SERVICE_IDS: OpId = OpId(12);
+    pub const UPDATE_PROFILE: OpId = OpId(13);
+    pub const UPDATE_SERVICE_ID: OpId = OpId(14);
 }
 
-pub static OPS: [OpMeta; 1] = [OpMeta {
-    name: "get_token",
-    iam_action: IamAction("none:unauthenticated"),
-    resource: ResourceExtractor::Scope,
-    level: FidelityLevel::L2,
-    lro: LroBehavior::None,
-    emits: &[],
-    idempotency: Idempotency::None,
-    plane: Plane::Control,
-    crud: None,
-}];
+pub static OPS: [OpMeta; 15] = [
+    OpMeta {
+        name: "create_api_key",
+        iam_action: IamAction("iam-identity.apikey.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "create_profile",
+        iam_action: IamAction("iam-identity.profile.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "create_service_id",
+        iam_action: IamAction("iam-identity.serviceid.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "delete_api_key",
+        iam_action: IamAction("iam-identity.apikey.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "delete_profile",
+        iam_action: IamAction("iam-identity.profile.delete"),
+        resource: ResourceExtractor::PathParam("profile_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "delete_service_id",
+        iam_action: IamAction("iam-identity.serviceid.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "get_api_key",
+        iam_action: IamAction("iam-identity.apikey.get"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "get_profile",
+        iam_action: IamAction("iam-identity.profile.get"),
+        resource: ResourceExtractor::PathParam("profile_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "get_service_id",
+        iam_action: IamAction("iam-identity.serviceid.get"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "get_token",
+        iam_action: IamAction("none:unauthenticated"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "list_api_keys",
+        iam_action: IamAction("iam-identity.apikey.list"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "list_profiles",
+        iam_action: IamAction("iam-identity.profile.list"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "list_service_ids",
+        iam_action: IamAction("iam-identity.serviceid.list"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "update_profile",
+        iam_action: IamAction("iam-identity.profile.update"),
+        resource: ResourceExtractor::PathParam("profile_id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "update_service_id",
+        iam_action: IamAction("iam-identity.serviceid.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+];
 
 pub static ROUTES: RouteTable = RouteTable {
     case_insensitive: false,
-    routes: &[Route {
-        op: OpId(0),
-        matcher: RouteMatch::Rest {
-            method: "POST",
-            path: "/identity/token",
-            query: &[],
+    routes: &[
+        Route {
+            op: OpId(0),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v1/apikeys",
+                query: &[],
+            },
         },
-    }],
+        Route {
+            op: OpId(1),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v1/profiles",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(2),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/v1/serviceids",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(3),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v1/apikeys/{id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(4),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v1/profiles/{profile_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(5),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/v1/serviceids/{id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/apikeys/{id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/profiles/{profile_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/serviceids/{id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/identity/token",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/apikeys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/profiles",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/serviceids",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/v1/profiles/{profile_id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/v1/serviceids/{id}",
+                query: &[],
+            },
+        },
+    ],
 };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

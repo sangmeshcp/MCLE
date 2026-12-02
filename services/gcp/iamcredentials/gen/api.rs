@@ -16,14 +16,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<WorkforcePoolAllowedLocations, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_get_allowed_locations(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<WorkloadIdentityPoolAllowedLocations, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_service_accounts_generate_access_token(
@@ -44,21 +44,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<ServiceAccountAllowedLocations, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_service_accounts_sign_blob(
         &self,
         ctx: &RequestContext,
-        req: Request<SignBlobRequest>,
-    ) -> Result<SignBlobResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_service_accounts_sign_jwt(
         &self,
         ctx: &RequestContext,
-        req: Request<SignJwtRequest>,
-    ) -> Result<SignJwtResponse, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -133,14 +133,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_SIGN_BLOB => {
-            let body: SignBlobRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_service_accounts_sign_blob(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SERVICE_ACCOUNTS_SIGN_JWT => {
-            let body: SignJwtRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_service_accounts_sign_jwt(ctx, Request { body, raw: input })
                     .await?,

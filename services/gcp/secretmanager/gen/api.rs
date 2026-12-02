@@ -16,21 +16,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<Location, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<ListLocationsResponse, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_secrets_add_version(
         &self,
         ctx: &RequestContext,
-        req: Request<AddSecretVersionRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_secrets_create(
@@ -50,8 +50,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_secrets_enable_managed_rotation(
         &self,
         ctx: &RequestContext,
-        req: Request<EnableManagedRotationRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_secrets_get(
@@ -85,8 +85,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_secrets_rotate_secret(
         &self,
         ctx: &RequestContext,
-        req: Request<RotateSecretRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_secrets_set_iam_policy(
@@ -107,49 +107,49 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<AccessSecretVersionResponse, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_secrets_versions_destroy(
         &self,
         ctx: &RequestContext,
-        req: Request<DestroySecretVersionRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_secrets_versions_disable(
         &self,
         ctx: &RequestContext,
-        req: Request<DisableSecretVersionRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_secrets_versions_enable(
         &self,
         ctx: &RequestContext,
-        req: Request<EnableSecretVersionRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_secrets_versions_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<SecretVersion, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_secrets_versions_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<ListSecretVersionsResponse, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_secrets_add_version(
         &self,
         ctx: &RequestContext,
-        req: Request<AddSecretVersionRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_secrets_create(
@@ -169,8 +169,8 @@ pub trait Api: Send + Sync {
     async fn projects_secrets_enable_managed_rotation(
         &self,
         ctx: &RequestContext,
-        req: Request<EnableManagedRotationRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_secrets_get(
@@ -204,8 +204,8 @@ pub trait Api: Send + Sync {
     async fn projects_secrets_rotate_secret(
         &self,
         ctx: &RequestContext,
-        req: Request<RotateSecretRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_secrets_set_iam_policy(
@@ -226,42 +226,42 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<AccessSecretVersionResponse, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_secrets_versions_destroy(
         &self,
         ctx: &RequestContext,
-        req: Request<DestroySecretVersionRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_secrets_versions_disable(
         &self,
         ctx: &RequestContext,
-        req: Request<DisableSecretVersionRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_secrets_versions_enable(
         &self,
         ctx: &RequestContext,
-        req: Request<EnableSecretVersionRequest>,
-    ) -> Result<SecretVersion, CloudError> {
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_secrets_versions_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<SecretVersion, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_secrets_versions_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<ListSecretVersionsResponse, CloudError> {
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -303,7 +303,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_SECRETS_ADD_VERSION => {
-            let body: AddSecretVersionRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_locations_secrets_add_version(ctx, Request { body, raw: input })
                     .await?,
@@ -324,7 +324,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_SECRETS_ENABLE_MANAGED_ROTATION => {
-            let body: EnableManagedRotationRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_locations_secrets_enable_managed_rotation(
                     ctx,
@@ -362,7 +362,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_SECRETS_ROTATE_SECRET => {
-            let body: RotateSecretRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_locations_secrets_rotate_secret(ctx, Request { body, raw: input })
                     .await?,
@@ -393,21 +393,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_SECRETS_VERSIONS_DESTROY => {
-            let body: DestroySecretVersionRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_locations_secrets_versions_destroy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_SECRETS_VERSIONS_DISABLE => {
-            let body: DisableSecretVersionRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_locations_secrets_versions_disable(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_SECRETS_VERSIONS_ENABLE => {
-            let body: EnableSecretVersionRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_locations_secrets_versions_enable(ctx, Request { body, raw: input })
                     .await?,
@@ -428,7 +428,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SECRETS_ADD_VERSION => {
-            let body: AddSecretVersionRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_secrets_add_version(ctx, Request { body, raw: input })
                     .await?,
@@ -449,7 +449,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SECRETS_ENABLE_MANAGED_ROTATION => {
-            let body: EnableManagedRotationRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_secrets_enable_managed_rotation(ctx, Request { body, raw: input })
                     .await?,
@@ -484,7 +484,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SECRETS_ROTATE_SECRET => {
-            let body: RotateSecretRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_secrets_rotate_secret(ctx, Request { body, raw: input })
                     .await?,
@@ -512,21 +512,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SECRETS_VERSIONS_DESTROY => {
-            let body: DestroySecretVersionRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_secrets_versions_destroy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SECRETS_VERSIONS_DISABLE => {
-            let body: DisableSecretVersionRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_secrets_versions_disable(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SECRETS_VERSIONS_ENABLE => {
-            let body: EnableSecretVersionRequest = decode(&input.body)?;
+            let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_secrets_versions_enable(ctx, Request { body, raw: input })
                     .await?,

@@ -1,0 +1,66 @@
+[service]
+cloud = "gcp"
+name = "iam"
+display = "IAM (service accounts and keys)"
+tier = "T0"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (iam/v1)"
+format = "discovery"
+spec = "specs/gcp/api/iam.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.serviceAccounts.create"]
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.get"]
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.list"]
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.delete"]
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.patch"]
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.getIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.setIamPolicy"]
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.testIamPermissions"]
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.keys.create"]
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.keys.get"]
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.keys.list"]
+custom = true
+level = "L2"
+
+[ops."projects.serviceAccounts.keys.delete"]
+custom = true
+level = "L2"

@@ -58,63 +58,6 @@ pub struct AssumeRoleResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct AssumeRoleWithSAMLRequest {
-    #[serde(rename = "DurationSeconds", skip_serializing_if = "Option::is_none")]
-    pub duration_seconds: Option<i64>,
-    #[serde(
-        rename = "MinimumSessionTokenSize",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub minimum_session_token_size: Option<i64>,
-    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
-    pub policy: Option<String>,
-    #[serde(rename = "PolicyArns", skip_serializing_if = "Option::is_none")]
-    pub policy_arns: Option<Vec<PolicyDescriptorType>>,
-    #[serde(rename = "PrincipalArn", skip_serializing_if = "Option::is_none")]
-    pub principal_arn: Option<String>,
-    #[serde(rename = "RoleArn", skip_serializing_if = "Option::is_none")]
-    pub role_arn: Option<String>,
-    #[serde(rename = "SAMLAssertion", skip_serializing_if = "Option::is_none")]
-    pub saml_assertion: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct AssumeRoleWithSAMLResponse {
-    #[serde(rename = "AssumedRoleUser", skip_serializing_if = "Option::is_none")]
-    pub assumed_role_user: Option<Box<AssumedRoleUser>>,
-    #[serde(rename = "Audience", skip_serializing_if = "Option::is_none")]
-    pub audience: Option<String>,
-    #[serde(rename = "Credentials", skip_serializing_if = "Option::is_none")]
-    pub credentials: Option<Box<Credentials>>,
-    #[serde(rename = "Issuer", skip_serializing_if = "Option::is_none")]
-    pub issuer: Option<String>,
-    #[serde(rename = "NameQualifier", skip_serializing_if = "Option::is_none")]
-    pub name_qualifier: Option<String>,
-    #[serde(rename = "PackedPolicySize", skip_serializing_if = "Option::is_none")]
-    pub packed_policy_size: Option<i64>,
-    #[serde(rename = "SessionTokenSize", skip_serializing_if = "Option::is_none")]
-    pub session_token_size: Option<i64>,
-    #[serde(
-        rename = "SessionTokenUtilization",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub session_token_utilization: Option<i64>,
-    #[serde(rename = "SourceIdentity", skip_serializing_if = "Option::is_none")]
-    pub source_identity: Option<String>,
-    #[serde(rename = "Subject", skip_serializing_if = "Option::is_none")]
-    pub subject: Option<String>,
-    #[serde(rename = "SubjectType", skip_serializing_if = "Option::is_none")]
-    pub subject_type: Option<String>,
-    #[serde(
-        rename = "TrustedIdentityPropagationContext",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub trusted_identity_propagation_context: Option<Box<TrustedIdentityPropagationContext>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct AssumeRoleWithWebIdentityRequest {
     #[serde(rename = "DurationSeconds", skip_serializing_if = "Option::is_none")]
     pub duration_seconds: Option<i64>,
@@ -173,38 +116,6 @@ pub struct AssumeRoleWithWebIdentityResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct AssumeRootRequest {
-    #[serde(rename = "DurationSeconds", skip_serializing_if = "Option::is_none")]
-    pub duration_seconds: Option<i64>,
-    #[serde(
-        rename = "MinimumSessionTokenSize",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub minimum_session_token_size: Option<i64>,
-    #[serde(rename = "TargetPrincipal", skip_serializing_if = "Option::is_none")]
-    pub target_principal: Option<String>,
-    #[serde(rename = "TaskPolicyArn", skip_serializing_if = "Option::is_none")]
-    pub task_policy_arn: Option<Box<PolicyDescriptorType>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct AssumeRootResponse {
-    #[serde(rename = "Credentials", skip_serializing_if = "Option::is_none")]
-    pub credentials: Option<Box<Credentials>>,
-    #[serde(rename = "SessionTokenSize", skip_serializing_if = "Option::is_none")]
-    pub session_token_size: Option<i64>,
-    #[serde(
-        rename = "SessionTokenUtilization",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub session_token_utilization: Option<i64>,
-    #[serde(rename = "SourceIdentity", skip_serializing_if = "Option::is_none")]
-    pub source_identity: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct AssumedRoleUser {
     #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
     pub arn: Option<String>,
@@ -227,57 +138,6 @@ pub struct Credentials {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct DecodeAuthorizationMessageRequest {
-    #[serde(rename = "EncodedMessage", skip_serializing_if = "Option::is_none")]
-    pub encoded_message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct DecodeAuthorizationMessageResponse {
-    #[serde(rename = "DecodedMessage", skip_serializing_if = "Option::is_none")]
-    pub decoded_message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct ExpiredTokenException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct ExpiredTradeInTokenException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct FederatedUser {
-    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
-    pub arn: Option<String>,
-    #[serde(rename = "FederatedUserId", skip_serializing_if = "Option::is_none")]
-    pub federated_user_id: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct GetAccessKeyInfoRequest {
-    #[serde(rename = "AccessKeyId", skip_serializing_if = "Option::is_none")]
-    pub access_key_id: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct GetAccessKeyInfoResponse {
-    #[serde(rename = "Account", skip_serializing_if = "Option::is_none")]
-    pub account: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct GetCallerIdentityRequest {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -289,104 +149,6 @@ pub struct GetCallerIdentityResponse {
     pub arn: Option<String>,
     #[serde(rename = "UserId", skip_serializing_if = "Option::is_none")]
     pub user_id: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct GetDelegatedAccessTokenRequest {
-    #[serde(rename = "TradeInToken", skip_serializing_if = "Option::is_none")]
-    pub trade_in_token: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct GetDelegatedAccessTokenResponse {
-    #[serde(rename = "AssumedPrincipal", skip_serializing_if = "Option::is_none")]
-    pub assumed_principal: Option<String>,
-    #[serde(rename = "Credentials", skip_serializing_if = "Option::is_none")]
-    pub credentials: Option<Box<Credentials>>,
-    #[serde(rename = "PackedPolicySize", skip_serializing_if = "Option::is_none")]
-    pub packed_policy_size: Option<i64>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct GetFederationTokenRequest {
-    #[serde(rename = "DurationSeconds", skip_serializing_if = "Option::is_none")]
-    pub duration_seconds: Option<i64>,
-    #[serde(
-        rename = "MinimumSessionTokenSize",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub minimum_session_token_size: Option<i64>,
-    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
-    pub policy: Option<String>,
-    #[serde(rename = "PolicyArns", skip_serializing_if = "Option::is_none")]
-    pub policy_arns: Option<Vec<PolicyDescriptorType>>,
-    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
-    pub tags: Option<Vec<Tag>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct GetFederationTokenResponse {
-    #[serde(rename = "Credentials", skip_serializing_if = "Option::is_none")]
-    pub credentials: Option<Box<Credentials>>,
-    #[serde(rename = "FederatedUser", skip_serializing_if = "Option::is_none")]
-    pub federated_user: Option<Box<FederatedUser>>,
-    #[serde(rename = "PackedPolicySize", skip_serializing_if = "Option::is_none")]
-    pub packed_policy_size: Option<i64>,
-    #[serde(rename = "SessionTokenSize", skip_serializing_if = "Option::is_none")]
-    pub session_token_size: Option<i64>,
-    #[serde(
-        rename = "SessionTokenUtilization",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub session_token_utilization: Option<i64>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct GetScopedCredentialsRequest {
-    #[serde(rename = "DurationSeconds", skip_serializing_if = "Option::is_none")]
-    pub duration_seconds: Option<i64>,
-    #[serde(
-        rename = "MinimumSessionTokenSize",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub minimum_session_token_size: Option<i64>,
-    #[serde(rename = "Policy", skip_serializing_if = "Option::is_none")]
-    pub policy: Option<String>,
-    #[serde(
-        rename = "ScopedSessionDescription",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub scoped_session_description: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct GetScopedCredentialsResponse {
-    #[serde(rename = "Credentials", skip_serializing_if = "Option::is_none")]
-    pub credentials: Option<Box<Credentials>>,
-    #[serde(
-        rename = "ScopedPoliciesCount",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub scoped_policies_count: Option<i64>,
-    #[serde(rename = "SessionInfo", skip_serializing_if = "Option::is_none")]
-    pub session_info: Option<Box<ScopedSession>>,
-    #[serde(rename = "SessionTokenSize", skip_serializing_if = "Option::is_none")]
-    pub session_token_size: Option<i64>,
-    #[serde(
-        rename = "SessionTokenUtilization",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub session_token_utilization: Option<i64>,
-    #[serde(rename = "SourceIdentity", skip_serializing_if = "Option::is_none")]
-    pub source_identity: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -421,95 +183,6 @@ pub struct GetSessionTokenResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct GetWebIdentityTokenRequest {
-    #[serde(rename = "Audience", skip_serializing_if = "Option::is_none")]
-    pub audience: Option<Vec<String>>,
-    #[serde(rename = "DurationSeconds", skip_serializing_if = "Option::is_none")]
-    pub duration_seconds: Option<i64>,
-    #[serde(rename = "Scope", skip_serializing_if = "Option::is_none")]
-    pub scope: Option<String>,
-    #[serde(rename = "SigningAlgorithm", skip_serializing_if = "Option::is_none")]
-    pub signing_algorithm: Option<String>,
-    #[serde(rename = "SubjectMode", skip_serializing_if = "Option::is_none")]
-    pub subject_mode: Option<String>,
-    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
-    pub tags: Option<Vec<Tag>>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct GetWebIdentityTokenResponse {
-    #[serde(rename = "Expiration", skip_serializing_if = "Option::is_none")]
-    pub expiration: Option<serde_json::Value>,
-    #[serde(rename = "WebIdentityToken", skip_serializing_if = "Option::is_none")]
-    pub web_identity_token: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct IDPCommunicationErrorException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct IDPRejectedClaimException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct InsufficientSessionLifetimeException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct InvalidAuthorizationMessageException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct InvalidContextAssertionException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct InvalidIdentityTokenException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct InvalidSubjectCredentialsException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct JWTPayloadSizeExceededException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct MalformedPolicyDocumentException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct OriginIdentity {
     #[serde(
         rename = "FederatedProviderArn",
@@ -526,20 +199,6 @@ pub struct OriginIdentity {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
-pub struct OutboundWebIdentityFederationDisabledException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct PackedPolicyTooLargeException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
 pub struct PolicyDescriptorType {
     #[serde(rename = "arn", skip_serializing_if = "Option::is_none")]
     pub arn: Option<String>,
@@ -552,29 +211,6 @@ pub struct ProvidedContext {
     pub context_assertion: Option<String>,
     #[serde(rename = "ProviderArn", skip_serializing_if = "Option::is_none")]
     pub provider_arn: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct RegionDisabledException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct ScopedSession {
-    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
-    pub arn: Option<String>,
-    #[serde(rename = "ScopedSessionId", skip_serializing_if = "Option::is_none")]
-    pub scoped_session_id: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct SessionDurationEscalationException {
-    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
-    pub message: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

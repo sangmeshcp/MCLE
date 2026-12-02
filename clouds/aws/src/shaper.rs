@@ -1,4 +1,18 @@
-use crate::template;
+//! Generic L1 CRUD shaping for AWS protocols. Service quirks come from `[crud.resources.*]`
+//! hints in `service.toml` (any hint may be scoped to one operation as `<hint>.<Op>`) and from
+//! spec-derived hints (`xml.*`, `status.<Op>`).
+//!
+//! Hints: `name_field`, `id_field`, `arn_template`, `arn_output`, `name_output` (empty to omit),
+//! `id_template`/`id_output` (server-generated ids), `list_field`, `list_item_fields`,
+//! `created_field`, `updated_field`, `deleted_field`, `redact`, `defaults` (JSON object),
+//! `returns` (`ident` | `record` | `empty`), `wrap` (nest the view under a member),
+//! `read_map` (fold scalar fields into a map member), `time_format` (`epoch` | `iso`),
+//! `not_found_code`, `exists_code`, `display`, `global` (account-wide, e.g. IAM),
+//! `generate` (`Field=template,…` for server-generated members), `internal` (input members
+//! stored as `_<Member>` and never returned). Members starting with `_` are never rendered.
+//! ARN and id templates can use any string member of the stored body (`{Path}`).
+
+use crate::{query, template, xml};
 use mcle_sdk::crud::CrudResult;
 use mcle_sdk::{
     CloudError, CrudRecord, CrudResource, CrudShaper, CrudTarget, CrudVerb, Host, OpInput,
@@ -6,14 +20,23 @@ use mcle_sdk::{
 };
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
+use time::format_description::well_known::Rfc3339;
 
-pub struct AwsJsonShaper {
+pub struct AwsShaper {
     host: Host,
+    protocol: &'static str,
 }
 
-impl AwsJsonShaper {
-    pub fn new(host: &Host) -> Self {
-        AwsJsonShaper { host: host.clone() }
+impl AwsShaper {
+    pub fn new(host: &Host, protocol: &'static str) -> Self {
+        AwsShaper {
+            host: host.clone(),
+            protocol,
+        }
+    }
+
+    fn rest(&self) -> bool {
+        matches!(self.protocol, "restJson1" | "restXml")
     }
 }
 
@@ -24,11 +47,53 @@ fn scope_parts(ctx: &RequestContext) -> (String, String) {
     }
 }
 
-fn epoch(t: time::OffsetDateTime) -> Value {
-    json!(t.unix_timestamp_nanos() as f64 / 1e9)
+/// Hint `key` scoped to the current operation first, then resource-wide.
+fn hint<'a>(res: &'a CrudResource, ctx: &RequestContext, key: &str) -> Option<&'a str> {
+    res.hint(&format!("{key}.{}", ctx.op))
+        .or_else(|| res.hint(key))
 }
 
-impl AwsJsonShaper {
+fn list_hint<'a>(res: &'a CrudResource, ctx: &RequestContext, key: &str) -> Vec<&'a str> {
+    hint(res, ctx, key)
+        .map(|r| {
+            r.split(',')
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+const PROTOCOL_FIELDS: &[&str] = &["Action", "Version"];
+
+impl AwsShaper {
+    /// Request members: body plus, for REST protocols, path labels and query parameters.
+    fn fields(&self, input: &OpInput) -> Map<String, Value> {
+        let mut m = input.body.as_object().cloned().unwrap_or_default();
+        if self.rest() {
+            for (k, v) in input.query.iter().chain(input.path_params.iter()) {
+                m.entry(k.clone())
+                    .or_insert_with(|| Value::String(v.clone()));
+            }
+        }
+        for f in PROTOCOL_FIELDS {
+            m.remove(*f);
+        }
+        m
+    }
+
+    fn time(&self, res: &CrudResource, ctx: &RequestContext, t: time::OffsetDateTime) -> Value {
+        let fmt = hint(res, ctx, "time_format").unwrap_or(match self.protocol {
+            "awsJson1_0" | "awsJson1_1" => "epoch",
+            _ => "iso",
+        });
+        if fmt == "epoch" {
+            json!(t.unix_timestamp_nanos() as f64 / 1e9)
+        } else {
+            Value::String(t.format(&Rfc3339).unwrap_or_default())
+        }
+    }
+
     fn arn_of(rec: &CrudRecord, res: &CrudResource) -> String {
         let f = res.hint("arn_output").unwrap_or("Arn");
         rec.body
@@ -38,34 +103,149 @@ impl AwsJsonShaper {
             .to_string()
     }
 
-    fn view(&self, rec: &CrudRecord, res: &CrudResource) -> Value {
+    fn view(&self, res: &CrudResource, ctx: &RequestContext, rec: &CrudRecord) -> Value {
         let mut out = rec.body.clone();
         if let Some(o) = out.as_object_mut() {
-            if let Some(f) = res.hint("created_field") {
-                o.insert(f.into(), epoch(rec.created));
+            o.retain(|k, _| !k.starts_with('_'));
+            if let Some(f) = hint(res, ctx, "created_field") {
+                o.insert(f.into(), self.time(res, ctx, rec.created));
             }
-            if let Some(f) = res.hint("updated_field") {
-                o.insert(f.into(), epoch(rec.updated));
+            if let Some(f) = hint(res, ctx, "updated_field") {
+                o.insert(f.into(), self.time(res, ctx, rec.updated));
             }
         }
         out
     }
 
-    fn ident(&self, rec: &CrudRecord, res: &CrudResource) -> Map<String, Value> {
+    fn ident(
+        &self,
+        res: &CrudResource,
+        ctx: &RequestContext,
+        rec: &CrudRecord,
+    ) -> Map<String, Value> {
         let mut m = Map::new();
-        m.insert(
-            res.hint("arn_output").unwrap_or("Arn").into(),
-            Value::String(Self::arn_of(rec, res)),
-        );
-        m.insert(
-            res.hint("name_output").unwrap_or("Name").into(),
-            Value::String(rec.name.clone()),
-        );
+        let arn = res.hint("arn_output").unwrap_or("Arn");
+        m.insert(arn.into(), Value::String(Self::arn_of(rec, res)));
+        if let Some(f) = res.hint("id_output") {
+            m.insert(
+                f.into(),
+                rec.body
+                    .get(f)
+                    .cloned()
+                    .unwrap_or(Value::String(rec.name.clone())),
+            );
+        }
+        match hint(res, ctx, "name_output") {
+            Some("") => {}
+            f => {
+                m.insert(f.unwrap_or("Name").into(), Value::String(rec.name.clone()));
+            }
+        }
         m
+    }
+
+    /// Shapes one record for the response of `verb`.
+    fn one(
+        &self,
+        res: &CrudResource,
+        ctx: &RequestContext,
+        verb: CrudVerb,
+        rec: &CrudRecord,
+    ) -> Value {
+        let default = if verb == CrudVerb::Read {
+            "record"
+        } else {
+            "ident"
+        };
+        let mut v = match hint(res, ctx, "returns").unwrap_or(default) {
+            "record" => self.view(res, ctx, rec),
+            "empty" => return json!({}),
+            _ => Value::Object(self.ident(res, ctx, rec)),
+        };
+        if let Some(map) = hint(res, ctx, "read_map").filter(|_| verb == CrudVerb::Read) {
+            let mut folded = Map::new();
+            if let Some(o) = v.as_object() {
+                for (k, val) in o {
+                    match (k == map, val) {
+                        (true, Value::Object(inner)) => folded.extend(inner.clone()),
+                        (false, Value::String(_) | Value::Number(_) | Value::Bool(_)) => {
+                            folded.insert(
+                                k.clone(),
+                                Value::String(
+                                    val.as_str()
+                                        .map(str::to_string)
+                                        .unwrap_or_else(|| val.to_string()),
+                                ),
+                            );
+                        }
+                        _ => {}
+                    }
+                }
+            }
+            v = json!({ map: folded });
+        }
+        match hint(res, ctx, "wrap") {
+            Some(w) => json!({ w: v }),
+            None => v,
+        }
+    }
+
+    fn encode(&self, res: &CrudResource, ctx: &RequestContext, value: Value) -> OpOutput {
+        let status = res
+            .hint(&format!("status.{}", ctx.op))
+            .and_then(|s| s.parse().ok())
+            .unwrap_or(200u16);
+        let lookup = |k: &str| res.hint(k);
+        let ns = res.hint("xml.ns").unwrap_or("");
+        let mut out = match self.protocol {
+            "awsQuery" => {
+                let style = xml::Style {
+                    default_item: "member",
+                    hint: &lookup,
+                    rename: xml::same,
+                };
+                query::render_with(&ctx.op, ns, &ctx.request_id, &value, &style)
+            }
+            "ec2Query" => {
+                let style = xml::Style {
+                    default_item: "item",
+                    hint: &lookup,
+                    rename: xml::lower_first,
+                };
+                query::render_ec2(&ctx.op, ns, &ctx.request_id, &value, &style)
+            }
+            "restXml" if value.as_object().is_some_and(|o| o.is_empty()) => OpOutput {
+                status,
+                headers: vec![],
+                body: mcle_sdk::io::Body::Empty,
+            },
+            "restXml" => {
+                let style = xml::Style {
+                    default_item: "member",
+                    hint: &lookup,
+                    rename: xml::same,
+                };
+                let root = hint(res, ctx, "xml_root").unwrap_or(&ctx.op);
+                let body = format!(
+                    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<{root} xmlns=\"{}\">{}</{root}>",
+                    xml::escape(ns),
+                    xml::members(&value, &style)
+                );
+                query::xml_output(status, body)
+            }
+            _ if status == 204 => OpOutput {
+                status,
+                headers: vec![],
+                body: mcle_sdk::io::Body::Empty,
+            },
+            _ => OpOutput::json_status(status, value),
+        };
+        out.status = status;
+        out
     }
 }
 
-impl CrudShaper for AwsJsonShaper {
+impl CrudShaper for AwsShaper {
     fn target(
         &self,
         ctx: &RequestContext,
@@ -74,7 +254,11 @@ impl CrudShaper for AwsJsonShaper {
         input: &OpInput,
     ) -> Result<CrudTarget, CloudError> {
         let (account, region) = scope_parts(ctx);
-        let parent = format!("{account}/{region}");
+        let parent = if res.hint("global").is_some() {
+            account
+        } else {
+            format!("{account}/{region}")
+        };
         if verb == CrudVerb::List {
             return Ok(CrudTarget {
                 id: String::new(),
@@ -82,25 +266,53 @@ impl CrudShaper for AwsJsonShaper {
                 parent,
             });
         }
+        if verb == CrudVerb::Create {
+            if let Some(t) = res.hint("id_template") {
+                let ids = self.host.ids.clone();
+                let name =
+                    template::expand(t, &BTreeMap::new(), &|n| ids.alnum(n).to_ascii_lowercase());
+                return Ok(CrudTarget {
+                    id: format!("{parent}/{name}"),
+                    name,
+                    parent,
+                });
+            }
+        }
         let field = if verb == CrudVerb::Create {
-            res.hint("name_field").unwrap_or("Name")
+            hint(res, ctx, "name_field").unwrap_or("Name")
         } else {
-            res.hint("id_field")
-                .or(res.hint("name_field"))
+            hint(res, ctx, "id_field")
+                .or(hint(res, ctx, "name_field"))
                 .unwrap_or("Name")
         };
-        let raw = input
-            .body_str(field)
-            .ok_or_else(|| CloudError::invalid(format!("1 validation error detected: Value null at '{field}' failed to satisfy constraint: Member must not be null")))?;
+        let fields = self.fields(input);
+        // Query protocols send single-element lists for ids (`VpcId.1`).
+        let raw = match fields.get(field) {
+            Some(Value::String(s)) => s.clone(),
+            Some(Value::Array(a)) if a.len() == 1 => a[0].as_str().unwrap_or_default().to_string(),
+            _ => {
+                return Err(CloudError::invalid(format!(
+                    "1 validation error detected: Value null at '{field}' failed to satisfy constraint: Member must not be null"
+                ))
+                .with_code(if self.rest() || self.protocol.starts_with("awsJson") { "ValidationException" } else { "ValidationError" }))
+            }
+        };
         let name = if raw.starts_with("arn:") {
             let t = res.hint("arn_template").unwrap_or("");
-            template::matches(t, raw)
+            template::matches(t, &raw)
                 .and_then(|m| m.get("name").cloned())
                 .ok_or_else(|| {
-                    CloudError::not_found(format!("{} {raw} not found", res.type_name))
+                    self.not_found(
+                        res,
+                        &CrudTarget {
+                            id: raw.clone(),
+                            name: raw.clone(),
+                            parent: parent.clone(),
+                        },
+                    )
                 })?
         } else {
-            raw.to_string()
+            raw
         };
         Ok(CrudTarget {
             id: format!("{parent}/{name}"),
@@ -117,58 +329,77 @@ impl CrudShaper for AwsJsonShaper {
         input: &OpInput,
     ) -> Result<Value, CloudError> {
         let (account, region) = scope_parts(ctx);
-        let mut vars = BTreeMap::new();
+        let redact = list_hint(res, ctx, "redact");
+        let internal = list_hint(res, ctx, "internal");
+        let mut body: Map<String, Value> = res
+            .hint("defaults")
+            .and_then(|d| serde_json::from_str::<Map<String, Value>>(d).ok())
+            .unwrap_or_default();
+        for (k, v) in self.fields(input) {
+            if internal.contains(&k.as_str()) {
+                body.insert(format!("_{k}"), v);
+            } else if !redact.contains(&k.as_str()) {
+                body.insert(k, v);
+            }
+        }
+        let mut vars: BTreeMap<&str, String> = body
+            .iter()
+            .filter_map(|(k, v)| v.as_str().map(|s| (k.as_str(), s.to_string())))
+            .collect();
         vars.insert("partition", "aws".to_string());
         vars.insert("region", region);
         vars.insert("account", account);
         vars.insert("name", target.name.clone());
         let ids = self.host.ids.clone();
+        let rand = |n| ids.pick_alphabet(n, b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567");
         let arn = template::expand(
             res.hint("arn_template")
                 .unwrap_or("arn:{partition}:unknown:{region}:{account}:{name}"),
             &vars,
             &|n| ids.alnum(n),
         );
-        let redact: Vec<&str> = res
-            .hint("redact")
-            .map(|r| r.split(',').map(str::trim).collect())
-            .unwrap_or_default();
-        let mut body = Map::new();
-        if let Some(o) = input.body.as_object() {
-            for (k, v) in o {
-                if !redact.contains(&k.as_str()) {
-                    body.insert(k.clone(), v.clone());
-                }
+        let mut generated = Vec::new();
+        for spec in list_hint(res, ctx, "generate") {
+            if let Some((field, t)) = spec.split_once('=') {
+                generated.push((field.to_string(), template::expand(t, &vars, &rand)));
             }
+        }
+        for (k, v) in generated {
+            body.insert(k, Value::String(v));
         }
         body.insert(
             res.hint("arn_output").unwrap_or("Arn").into(),
             Value::String(arn),
         );
-        body.insert(
-            res.hint("name_output").unwrap_or("Name").into(),
-            Value::String(target.name.clone()),
-        );
+        if let Some(f) = res.hint("id_output") {
+            body.insert(f.into(), Value::String(target.name.clone()));
+        }
+        match res.hint("name_output") {
+            Some("") => {}
+            f => {
+                body.insert(
+                    f.unwrap_or("Name").into(),
+                    Value::String(target.name.clone()),
+                );
+            }
+        }
         Ok(Value::Object(body))
     }
 
     fn update_body(
         &self,
-        _ctx: &RequestContext,
+        ctx: &RequestContext,
         res: &CrudResource,
         existing: &CrudRecord,
         input: &OpInput,
     ) -> Result<Value, CloudError> {
-        let redact: Vec<&str> = res
-            .hint("redact")
-            .map(|r| r.split(',').map(str::trim).collect())
-            .unwrap_or_default();
-        let id_field = res.hint("id_field").unwrap_or("");
+        let redact = list_hint(res, ctx, "redact");
+        let id_field = hint(res, ctx, "id_field").unwrap_or("");
         let mut body = existing.body.clone();
-        if let (Some(dst), Some(src)) = (body.as_object_mut(), input.body.as_object()) {
-            for (k, v) in src {
+        if let Some(dst) = body.as_object_mut() {
+            for (k, v) in self.fields(input) {
                 if !redact.contains(&k.as_str()) && k != id_field {
-                    dst.insert(k.clone(), v.clone());
+                    dst.insert(k, v);
                 }
             }
         }
@@ -177,28 +408,49 @@ impl CrudShaper for AwsJsonShaper {
 
     fn render(
         &self,
-        _ctx: &RequestContext,
+        ctx: &RequestContext,
         res: &CrudResource,
         verb: CrudVerb,
         result: CrudResult<'_>,
     ) -> Result<OpOutput, CloudError> {
-        Ok(match result {
-            CrudResult::One { record, .. } => match verb {
-                CrudVerb::Read => OpOutput::json(self.view(record, res)),
-                _ => OpOutput::json(Value::Object(self.ident(record, res))),
-            },
+        let value = match result {
+            CrudResult::One { record, .. } => self.one(res, ctx, verb, record),
             CrudResult::Many(recs) => {
-                let list: Vec<Value> = recs.iter().map(|r| self.view(r, res)).collect();
-                OpOutput::json(json!({ res.hint("list_field").unwrap_or("Items"): list }))
+                let keep = list_hint(res, ctx, "list_item_fields");
+                let items: Vec<Value> = recs
+                    .iter()
+                    .map(|r| {
+                        let v = self.view(res, ctx, r);
+                        if keep.is_empty() {
+                            return v;
+                        }
+                        Value::Object(
+                            v.as_object()
+                                .map(|o| {
+                                    o.iter()
+                                        .filter(|(k, _)| keep.contains(&k.as_str()))
+                                        .map(|(k, v)| (k.clone(), v.clone()))
+                                        .collect()
+                                })
+                                .unwrap_or_default(),
+                        )
+                    })
+                    .collect();
+                json!({ hint(res, ctx, "list_field").unwrap_or("Items"): items })
             }
             CrudResult::Deleted(rec) => {
-                let mut m = self.ident(rec, res);
-                if let Some(f) = res.hint("deleted_field") {
-                    m.insert(f.into(), epoch(self.host.clock.now()));
+                if hint(res, ctx, "returns") == Some("empty") {
+                    json!({})
+                } else {
+                    let mut m = self.ident(res, ctx, rec);
+                    if let Some(f) = hint(res, ctx, "deleted_field") {
+                        m.insert(f.into(), self.time(res, ctx, self.host.clock.now()));
+                    }
+                    Value::Object(m)
                 }
-                OpOutput::json(Value::Object(m))
             }
-        })
+        };
+        Ok(self.encode(res, ctx, value))
     }
 
     fn not_found(&self, res: &CrudResource, target: &CrudTarget) -> CloudError {

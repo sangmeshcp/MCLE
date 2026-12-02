@@ -1,0 +1,53 @@
+[service]
+cloud = "aws"
+name = "lambda"
+display = "Lambda"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/lambda.json"
+version = "2015-03-31"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.function]
+display = "Lambda"
+name_field = "FunctionName"
+id_field = "FunctionName"
+arn_template = "arn:{partition}:lambda:{region}:{account}:function:{name}"
+arn_output = "FunctionArn"
+name_output = "FunctionName"
+list_field = "Functions"
+updated_field = "LastModified"
+redact = "Code,Publish,Tags"
+defaults = '{"State":"Active","LastUpdateStatus":"Successful","PackageType":"Zip","Version":"$LATEST","Timeout":3,"MemorySize":128,"CodeSize":0}'
+returns = "record"
+"wrap.GetFunction" = "Configuration"
+"returns.DeleteFunction" = "empty"
+not_found_code = "ResourceNotFoundException"
+exists_code = "ResourceConflictException"
+
+[ops.CreateFunction]
+crud = "function:create"
+
+[ops.GetFunction]
+crud = "function:read"
+
+[ops.GetFunctionConfiguration]
+crud = "function:read"
+
+[ops.ListFunctions]
+crud = "function:list"
+
+[ops.UpdateFunctionConfiguration]
+crud = "function:update"
+
+[ops.DeleteFunction]
+crud = "function:delete"

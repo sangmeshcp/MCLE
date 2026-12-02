@@ -108,6 +108,8 @@ pub fn parse(doc: &Value) -> Result<IrService> {
                     .split('&')
                     .filter(|s| !s.is_empty())
                     .map(|kv| kv.split('=').next().unwrap_or(kv).to_string())
+                    // `x-id=<Op>` is sent by some SDKs only (not botocore), so it can't be required.
+                    .filter(|k| k != "x-id")
                     .collect();
                 Matcher::Rest {
                     method: method.into(),
@@ -156,4 +158,109 @@ pub fn parse(doc: &Value) -> Result<IrService> {
         signing_name: signing,
         ops: out,
     })
+}
+
+/// XML serialization hints for the outputs of `ops` (by short name): `xml.ns`,
+/// `xml.name.<Member>` (xmlName), `xml.item.<Member>` (list member xmlName),
+/// `xml.flat.<Member>` (xmlFlattened), `xml.map.<Member>` (map-typed member).
+pub fn xml_hints(doc: &Value, ops: &[String]) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    let Some(shapes) = doc.get("shapes").and_then(Value::as_object) else {
+        return out;
+    };
+    if let Some(ns) = shapes
+        .values()
+        .find(|s| s.get("type").and_then(Value::as_str) == Some("service"))
+        .and_then(|s| s.pointer("/traits/smithy.api#xmlNamespace/uri"))
+        .and_then(Value::as_str)
+    {
+        out.insert("xml.ns".into(), ns.to_string());
+    }
+    for (id, s) in shapes.iter().filter(|(id, s)| {
+        s.get("type").and_then(Value::as_str) == Some("operation")
+            && ops.iter().any(|o| o == short(id))
+    }) {
+        let root = s
+            .pointer("/output/target")
+            .and_then(Value::as_str)
+            .and_then(|t| shapes.get(t))
+            .and_then(|o| o.pointer("/traits/smithy.api#xmlName"))
+            .and_then(Value::as_str);
+        if let Some(r) = root {
+            out.insert(format!("xml_root.{}", short(id)), r.to_string());
+        }
+    }
+    let mut stack: Vec<String> = shapes
+        .iter()
+        .filter(|(id, s)| {
+            s.get("type").and_then(Value::as_str) == Some("operation")
+                && ops.iter().any(|o| o == short(id))
+        })
+        .filter_map(|(_, s)| s.pointer("/output/target").and_then(Value::as_str))
+        .map(str::to_string)
+        .collect();
+    let mut seen = std::collections::BTreeSet::new();
+    while let Some(id) = stack.pop() {
+        if !seen.insert(id.clone()) {
+            continue;
+        }
+        let Some(shape) = shapes.get(&id) else {
+            continue;
+        };
+        let Some(members) = shape.get("members").and_then(Value::as_object) else {
+            continue;
+        };
+        for (name, m) in members {
+            let target = m.get("target").and_then(Value::as_str).unwrap_or_default();
+            let traits = m.get("traits");
+            let tr = |k: &str| traits.and_then(|t| t.get(k));
+            if let Some(x) = tr("smithy.api#xmlName").and_then(Value::as_str) {
+                out.entry(format!("xml.name.{name}"))
+                    .or_insert_with(|| x.to_string());
+            }
+            if tr("smithy.api#xmlFlattened").is_some() {
+                out.entry(format!("xml.flat.{name}"))
+                    .or_insert_with(|| "1".into());
+            }
+            let Some(t) = shapes.get(target) else {
+                continue;
+            };
+            match t.get("type").and_then(Value::as_str) {
+                Some("list" | "set") => {
+                    if let Some(x) = t
+                        .pointer("/member/traits/smithy.api#xmlName")
+                        .and_then(Value::as_str)
+                    {
+                        out.entry(format!("xml.item.{name}"))
+                            .or_insert_with(|| x.to_string());
+                    }
+                    if let Some(inner) = t.pointer("/member/target").and_then(Value::as_str) {
+                        stack.push(inner.to_string());
+                    }
+                }
+                Some("map") => {
+                    out.entry(format!("xml.map.{name}"))
+                        .or_insert_with(|| "1".into());
+                    if let Some(inner) = t.pointer("/value/target").and_then(Value::as_str) {
+                        stack.push(inner.to_string());
+                    }
+                }
+                Some("structure" | "union") => stack.push(target.to_string()),
+                _ => {}
+            }
+        }
+    }
+    out
+}
+
+/// The `smithy.api#http` success code of operation `op` (short name), when declared.
+pub fn http_code(doc: &Value, op: &str) -> Option<u64> {
+    doc.get("shapes")?
+        .as_object()?
+        .iter()
+        .find(|(id, s)| {
+            short(id) == op && s.get("type").and_then(Value::as_str) == Some("operation")
+        })
+        .and_then(|(_, s)| s.pointer("/traits/smithy.api#http/code"))
+        .and_then(Value::as_u64)
 }

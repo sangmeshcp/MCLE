@@ -57,6 +57,7 @@ pub trait CloudAdapter: Send + Sync + 'static {
             query_keys: Vec::new(),
             target: head.header("x-amz-target"),
             action: None,
+            service_hint: None,
         }
     }
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {

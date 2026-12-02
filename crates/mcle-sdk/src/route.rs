@@ -33,6 +33,9 @@ pub struct RouteRequest<'a> {
     pub query_keys: Vec<&'a str>,
     pub target: Option<&'a str>,
     pub action: Option<&'a str>,
+    /// Service the client addressed, when the protocol says (AWS: SigV4 signing name).
+    /// The gateway routes only to services with that `signing_name` when any exist.
+    pub service_hint: Option<&'a str>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -97,9 +100,10 @@ fn split_path(p: &str) -> Vec<&str> {
     }
 }
 
-// Template segments: `literal`, `{name}`, `{name+}` (greedy rest of path), or
-// `prefix{name}suffix` (e.g. `{secret}:addVersion`). Returns decoded params and a
-// specificity score; literal characters score higher so exact routes win.
+// Template segments: `literal`, `{name}`, `{name+}` (greedy: one or more segments; at most
+// one per template, followed by any number of segments that match the end of the path), or
+// `prefix{name}suffix` (e.g. `{secret}:addVersion`). Returns decoded params and a specificity
+// score: each literal segment scores 10 plus its length, so exact and longer routes win.
 pub fn match_path(
     template: &str,
     path: &str,
@@ -116,18 +120,20 @@ pub fn match_path(
             a == b
         }
     };
-    let mut i = 0;
-    while i < t.len() {
-        let seg = t[i];
+    let (mut ti, mut pi) = (0, 0);
+    while ti < t.len() {
+        let seg = t[ti];
         if let (Some(open), Some(close)) = (seg.find('{'), seg.find('}')) {
             let prefix = &seg[..open];
             let suffix = &seg[close + 1..];
             let name = &seg[open + 1..close];
             if let Some(name) = name.strip_suffix('+') {
-                if i >= p.len() {
+                let after = t.len() - ti - 1;
+                let end = p.len().checked_sub(after)?;
+                if end <= pi {
                     return None;
                 }
-                let rest = p[i..].join("/");
+                let rest = p[pi..end].join("/");
                 let rest = rest.strip_prefix(prefix)?;
                 let rest = rest.strip_suffix(suffix)?;
                 if rest.is_empty() {
@@ -135,9 +141,11 @@ pub fn match_path(
                 }
                 params.push((name.to_string(), percent_decode(rest)));
                 score += 1;
-                return Some((params, score));
+                ti += 1;
+                pi = end;
+                continue;
             }
-            let actual = *p.get(i)?;
+            let actual = *p.get(pi)?;
             if actual.len() < prefix.len() + suffix.len() {
                 return None;
             }
@@ -150,14 +158,16 @@ pub fn match_path(
             score += 2 + (prefix.len() + suffix.len()) as u32 * 5;
             params.push((name.to_string(), percent_decode(val)));
         } else {
-            if !eq(seg, p.get(i)?) {
+            if !eq(seg, p.get(pi)?) {
                 return None;
             }
-            score += 10;
+            // Longer literals are more specific (`Microsoft.Authorization` beats a greedy prefix).
+            score += 10 + seg.len() as u32;
         }
-        i += 1;
+        ti += 1;
+        pi += 1;
     }
-    (t.len() == p.len()).then_some((params, score))
+    (pi == p.len()).then_some((params, score))
 }
 
 #[cfg(test)]
@@ -270,5 +280,41 @@ mod tests {
         assert!(match_path("/n/{ns}/b/", "/n/x/b", false).is_some());
         assert!(match_path("/Subscriptions/{s}", "/subscriptions/1", true).is_some());
         assert!(match_path("/Subscriptions/{s}", "/subscriptions/1", false).is_none());
+    }
+
+    #[test]
+    fn greedy_before_literals() {
+        let t = "/{scope+}/providers/Microsoft.Authorization/roleAssignments/{name}";
+        let (p, _) = match_path(t, "/subscriptions/s/resourceGroups/rg/providers/Microsoft.Authorization/roleAssignments/a1", false).unwrap();
+        assert_eq!(
+            p,
+            vec![
+                ("scope".into(), "subscriptions/s/resourceGroups/rg".into()),
+                ("name".into(), "a1".into())
+            ]
+        );
+        assert!(match_path(
+            t,
+            "/providers/Microsoft.Authorization/roleAssignments/a1",
+            false
+        )
+        .is_none());
+        assert!(match_path(
+            t,
+            "/subscriptions/s/providers/Microsoft.Other/roleAssignments/a1",
+            false
+        )
+        .is_none());
+        let (p, _) = match_path(
+            "/v1/{resource+}:getIamPolicy",
+            "/v1/projects/p/secrets/s:getIamPolicy",
+            false,
+        )
+        .unwrap();
+        assert_eq!(p[0].1, "projects/p/secrets/s");
+        assert_eq!(
+            match_path("/a/{rest+}", "/a/b/c", false).unwrap().0[0].1,
+            "b/c"
+        );
     }
 }

@@ -49,18 +49,23 @@ custom = true
 custom = true
 [ops.Resources_CreateOrUpdate]
 custom = true
+resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourcePath}"
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"
 [ops.Resources_Get]
 custom = true
+resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourcePath}"
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"
 [ops.Resources_CheckExistence]
 custom = true
+resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourcePath}"
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"
 [ops.Resources_Update]
 custom = true
+resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourcePath}"
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"
 [ops.Resources_Delete]
 custom = true
+resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourcePath}"
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"
 [ops.Resources_ListBySubscriptionAndType]
 custom = true
