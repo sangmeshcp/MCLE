@@ -530,9 +530,13 @@ impl CrudShaper for AwsShaper {
             let Some((dst, src)) = spec.split_once('=') else {
                 continue;
             };
+            let root = Value::Object(input_fields.clone());
             let found = src
                 .split('.')
-                .try_fold(&Value::Object(input_fields.clone()), |v, k| v.get(k))
+                .try_fold(&root, |v, k| match k.parse::<usize>() {
+                    Ok(i) => v.get(i),
+                    Err(_) => v.get(k),
+                })
                 .cloned();
             if let Some(v) = found {
                 let mut parts: Vec<&str> = dst.split('.').collect();

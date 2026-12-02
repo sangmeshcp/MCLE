@@ -85,8 +85,8 @@ pub trait Api: Send + Sync {
     async fn allocate_address(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AllocateAddressRequest>,
+    ) -> Result<AllocateAddressResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn allocate_hosts(
@@ -134,8 +134,8 @@ pub trait Api: Send + Sync {
     async fn associate_address(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AssociateAddressRequest>,
+    ) -> Result<AssociateAddressResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn associate_application_status_check(
@@ -232,8 +232,8 @@ pub trait Api: Send + Sync {
     async fn associate_route_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AssociateRouteTableRequest>,
+    ) -> Result<AssociateRouteTableResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn associate_security_group_vpc(
@@ -302,7 +302,7 @@ pub trait Api: Send + Sync {
     async fn attach_internet_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AttachInternetGatewayRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -344,15 +344,15 @@ pub trait Api: Send + Sync {
     async fn authorize_security_group_egress(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AuthorizeSecurityGroupEgressRequest>,
+    ) -> Result<AuthorizeSecurityGroupEgressResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn authorize_security_group_ingress(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AuthorizeSecurityGroupIngressRequest>,
+    ) -> Result<AuthorizeSecurityGroupIngressResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn batch_modify_ipam_routing_policy_registrations(
@@ -666,8 +666,8 @@ pub trait Api: Send + Sync {
     async fn create_internet_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateInternetGatewayRequest>,
+    ) -> Result<CreateInternetGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_interruptible_capacity_reservation_allocation(
@@ -834,15 +834,15 @@ pub trait Api: Send + Sync {
     async fn create_nat_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateNatGatewayRequest>,
+    ) -> Result<CreateNatGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_network_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateNetworkAclRequest>,
+    ) -> Result<CreateNetworkAclResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_network_acl_entry(
@@ -925,8 +925,8 @@ pub trait Api: Send + Sync {
     async fn create_route(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateRouteRequest>,
+    ) -> Result<CreateRouteResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_route_server(
@@ -953,8 +953,8 @@ pub trait Api: Send + Sync {
     async fn create_route_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateRouteTableRequest>,
+    ) -> Result<CreateRouteTableResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_secondary_network(
@@ -974,8 +974,8 @@ pub trait Api: Send + Sync {
     async fn create_security_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSecurityGroupRequest>,
+    ) -> Result<CreateSecurityGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_snapshot(
@@ -1009,8 +1009,8 @@ pub trait Api: Send + Sync {
     async fn create_subnet(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateSubnetRequest>,
+    ) -> Result<CreateSubnetResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_subnet_cidr_reservation(
@@ -1023,7 +1023,7 @@ pub trait Api: Send + Sync {
     async fn create_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<CreateTagsRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1394,7 +1394,7 @@ pub trait Api: Send + Sync {
     async fn delete_internet_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteInternetGatewayRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1548,14 +1548,14 @@ pub trait Api: Send + Sync {
     async fn delete_nat_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteNatGatewayRequest>,
+    ) -> Result<DeleteNatGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_network_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteNetworkAclRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1639,7 +1639,7 @@ pub trait Api: Send + Sync {
     async fn delete_route(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteRouteRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1667,7 +1667,7 @@ pub trait Api: Send + Sync {
     async fn delete_route_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteRouteTableRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1688,8 +1688,8 @@ pub trait Api: Send + Sync {
     async fn delete_security_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteSecurityGroupRequest>,
+    ) -> Result<DeleteSecurityGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_snapshot(
@@ -1709,7 +1709,7 @@ pub trait Api: Send + Sync {
     async fn delete_subnet(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteSubnetRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1723,7 +1723,7 @@ pub trait Api: Send + Sync {
     async fn delete_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteTagsRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -2059,15 +2059,15 @@ pub trait Api: Send + Sync {
     async fn describe_addresses(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAddressesRequest>,
+    ) -> Result<DescribeAddressesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_addresses_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAddressesAttributeRequest>,
+    ) -> Result<DescribeAddressesAttributeResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_aggregate_id_format(
@@ -2563,8 +2563,8 @@ pub trait Api: Send + Sync {
     async fn describe_internet_gateways(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeInternetGatewaysRequest>,
+    ) -> Result<DescribeInternetGatewaysResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_ipam_byoasn(
@@ -2766,15 +2766,15 @@ pub trait Api: Send + Sync {
     async fn describe_nat_gateways(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeNatGatewaysRequest>,
+    ) -> Result<DescribeNatGatewaysResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_network_acls(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeNetworkAclsRequest>,
+    ) -> Result<DescribeNetworkAclsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_network_insights_access_scope_analyses(
@@ -2822,8 +2822,8 @@ pub trait Api: Send + Sync {
     async fn describe_network_interfaces(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeNetworkInterfacesRequest>,
+    ) -> Result<DescribeNetworkInterfacesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_networking_flex_cost_allocation_policies(
@@ -2941,8 +2941,8 @@ pub trait Api: Send + Sync {
     async fn describe_route_tables(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeRouteTablesRequest>,
+    ) -> Result<DescribeRouteTablesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_scheduled_instance_availability(
@@ -2990,8 +2990,8 @@ pub trait Api: Send + Sync {
     async fn describe_security_group_rules(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSecurityGroupRulesRequest>,
+    ) -> Result<DescribeSecurityGroupRulesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_security_group_vpc_associations(
@@ -3004,8 +3004,8 @@ pub trait Api: Send + Sync {
     async fn describe_security_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSecurityGroupsRequest>,
+    ) -> Result<DescribeSecurityGroupsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_service_link_virtual_interfaces(
@@ -3095,15 +3095,15 @@ pub trait Api: Send + Sync {
     async fn describe_subnets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSubnetsRequest>,
+    ) -> Result<DescribeSubnetsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTagsRequest>,
+    ) -> Result<DescribeTagsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_traffic_mirror_filter_rules(
@@ -3291,8 +3291,8 @@ pub trait Api: Send + Sync {
     async fn describe_vpc_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVpcAttributeRequest>,
+    ) -> Result<DescribeVpcAttributeResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_vpc_block_public_access_exclusions(
@@ -3431,7 +3431,7 @@ pub trait Api: Send + Sync {
     async fn detach_internet_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DetachInternetGatewayRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -3620,7 +3620,7 @@ pub trait Api: Send + Sync {
     async fn disassociate_address(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DisassociateAddressRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -3711,7 +3711,7 @@ pub trait Api: Send + Sync {
     async fn disassociate_route_table(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DisassociateRouteTableRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -4992,7 +4992,7 @@ pub trait Api: Send + Sync {
     async fn modify_subnet_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ModifySubnetAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5139,7 +5139,7 @@ pub trait Api: Send + Sync {
     async fn modify_vpc_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ModifyVpcAttributeRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5426,7 +5426,7 @@ pub trait Api: Send + Sync {
     async fn release_address(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ReleaseAddressRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5482,7 +5482,7 @@ pub trait Api: Send + Sync {
     async fn replace_route(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ReplaceRouteRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -5629,15 +5629,15 @@ pub trait Api: Send + Sync {
     async fn revoke_security_group_egress(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RevokeSecurityGroupEgressRequest>,
+    ) -> Result<RevokeSecurityGroupEgressResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn revoke_security_group_ingress(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RevokeSecurityGroupIngressRequest>,
+    ) -> Result<RevokeSecurityGroupIngressResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn run_instances(
@@ -5923,7 +5923,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ALLOCATE_ADDRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AllocateAddressRequest = decode(&input.body)?;
             encode(
                 api.allocate_address(ctx, Request { body, raw: input })
                     .await?,
@@ -5975,7 +5975,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ASSOCIATE_ADDRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssociateAddressRequest = decode(&input.body)?;
             encode(
                 api.associate_address(ctx, Request { body, raw: input })
                     .await?,
@@ -6076,7 +6076,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ASSOCIATE_ROUTE_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssociateRouteTableRequest = decode(&input.body)?;
             encode(
                 api.associate_route_table(ctx, Request { body, raw: input })
                     .await?,
@@ -6146,7 +6146,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ATTACH_INTERNET_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AttachInternetGatewayRequest = decode(&input.body)?;
             encode(
                 api.attach_internet_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -6185,14 +6185,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::AUTHORIZE_SECURITY_GROUP_EGRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AuthorizeSecurityGroupEgressRequest = decode(&input.body)?;
             encode(
                 api.authorize_security_group_egress(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::AUTHORIZE_SECURITY_GROUP_INGRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AuthorizeSecurityGroupIngressRequest = decode(&input.body)?;
             encode(
                 api.authorize_security_group_ingress(ctx, Request { body, raw: input })
                     .await?,
@@ -6501,7 +6501,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_INTERNET_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateInternetGatewayRequest = decode(&input.body)?;
             encode(
                 api.create_internet_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -6681,14 +6681,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_NAT_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateNatGatewayRequest = decode(&input.body)?;
             encode(
                 api.create_nat_gateway(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_NETWORK_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateNetworkAclRequest = decode(&input.body)?;
             encode(
                 api.create_network_acl(ctx, Request { body, raw: input })
                     .await?,
@@ -6775,7 +6775,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_ROUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateRouteRequest = decode(&input.body)?;
             encode(api.create_route(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_ROUTE_SERVER => {
@@ -6800,7 +6800,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_ROUTE_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateRouteTableRequest = decode(&input.body)?;
             encode(
                 api.create_route_table(ctx, Request { body, raw: input })
                     .await?,
@@ -6821,7 +6821,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_SECURITY_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSecurityGroupRequest = decode(&input.body)?;
             encode(
                 api.create_security_group(ctx, Request { body, raw: input })
                     .await?,
@@ -6856,7 +6856,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_SUBNET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateSubnetRequest = decode(&input.body)?;
             encode(api.create_subnet(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_SUBNET_CIDR_RESERVATION => {
@@ -6867,7 +6867,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateTagsRequest = decode(&input.body)?;
             encode(api.create_tags(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_TRAFFIC_MIRROR_FILTER => {
@@ -7235,7 +7235,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_INTERNET_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteInternetGatewayRequest = decode(&input.body)?;
             encode(
                 api.delete_internet_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -7395,14 +7395,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_NAT_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteNatGatewayRequest = decode(&input.body)?;
             encode(
                 api.delete_nat_gateway(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_NETWORK_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteNetworkAclRequest = decode(&input.body)?;
             encode(
                 api.delete_network_acl(ctx, Request { body, raw: input })
                     .await?,
@@ -7492,7 +7492,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ROUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRouteRequest = decode(&input.body)?;
             encode(api.delete_route(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_ROUTE_SERVER => {
@@ -7517,7 +7517,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ROUTE_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRouteTableRequest = decode(&input.body)?;
             encode(
                 api.delete_route_table(ctx, Request { body, raw: input })
                     .await?,
@@ -7538,7 +7538,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SECURITY_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSecurityGroupRequest = decode(&input.body)?;
             encode(
                 api.delete_security_group(ctx, Request { body, raw: input })
                     .await?,
@@ -7559,7 +7559,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SUBNET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSubnetRequest = decode(&input.body)?;
             encode(api.delete_subnet(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_SUBNET_CIDR_RESERVATION => {
@@ -7570,7 +7570,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteTagsRequest = decode(&input.body)?;
             encode(api.delete_tags(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_TRAFFIC_MIRROR_FILTER => {
@@ -7912,14 +7912,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ADDRESSES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAddressesRequest = decode(&input.body)?;
             encode(
                 api.describe_addresses(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_ADDRESSES_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAddressesAttributeRequest = decode(&input.body)?;
             encode(
                 api.describe_addresses_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -8434,7 +8434,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_INTERNET_GATEWAYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeInternetGatewaysRequest = decode(&input.body)?;
             encode(
                 api.describe_internet_gateways(ctx, Request { body, raw: input })
                     .await?,
@@ -8652,14 +8652,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_NAT_GATEWAYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeNatGatewaysRequest = decode(&input.body)?;
             encode(
                 api.describe_nat_gateways(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_NETWORK_ACLS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeNetworkAclsRequest = decode(&input.body)?;
             encode(
                 api.describe_network_acls(ctx, Request { body, raw: input })
                     .await?,
@@ -8711,7 +8711,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_NETWORK_INTERFACES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeNetworkInterfacesRequest = decode(&input.body)?;
             encode(
                 api.describe_network_interfaces(ctx, Request { body, raw: input })
                     .await?,
@@ -8836,7 +8836,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ROUTE_TABLES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeRouteTablesRequest = decode(&input.body)?;
             encode(
                 api.describe_route_tables(ctx, Request { body, raw: input })
                     .await?,
@@ -8885,7 +8885,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SECURITY_GROUP_RULES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSecurityGroupRulesRequest = decode(&input.body)?;
             encode(
                 api.describe_security_group_rules(ctx, Request { body, raw: input })
                     .await?,
@@ -8899,7 +8899,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SECURITY_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSecurityGroupsRequest = decode(&input.body)?;
             encode(
                 api.describe_security_groups(ctx, Request { body, raw: input })
                     .await?,
@@ -8990,14 +8990,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SUBNETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSubnetsRequest = decode(&input.body)?;
             encode(
                 api.describe_subnets(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTagsRequest = decode(&input.body)?;
             encode(api.describe_tags(ctx, Request { body, raw: input }).await?)
         }
         super::op::DESCRIBE_TRAFFIC_MIRROR_FILTER_RULES => {
@@ -9192,7 +9192,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_VPC_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVpcAttributeRequest = decode(&input.body)?;
             encode(
                 api.describe_vpc_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -9332,7 +9332,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DETACH_INTERNET_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DetachInternetGatewayRequest = decode(&input.body)?;
             encode(
                 api.detach_internet_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -9521,7 +9521,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISASSOCIATE_ADDRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisassociateAddressRequest = decode(&input.body)?;
             encode(
                 api.disassociate_address(ctx, Request { body, raw: input })
                     .await?,
@@ -9618,7 +9618,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISASSOCIATE_ROUTE_TABLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisassociateRouteTableRequest = decode(&input.body)?;
             encode(
                 api.disassociate_route_table(ctx, Request { body, raw: input })
                     .await?,
@@ -10932,7 +10932,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_SUBNET_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifySubnetAttributeRequest = decode(&input.body)?;
             encode(
                 api.modify_subnet_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -11088,7 +11088,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_VPC_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyVpcAttributeRequest = decode(&input.body)?;
             encode(
                 api.modify_vpc_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -11393,7 +11393,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RELEASE_ADDRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReleaseAddressRequest = decode(&input.body)?;
             encode(
                 api.release_address(ctx, Request { body, raw: input })
                     .await?,
@@ -11449,7 +11449,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REPLACE_ROUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReplaceRouteRequest = decode(&input.body)?;
             encode(api.replace_route(ctx, Request { body, raw: input }).await?)
         }
         super::op::REPLACE_ROUTE_TABLE_ASSOCIATION => {
@@ -11593,14 +11593,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REVOKE_SECURITY_GROUP_EGRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RevokeSecurityGroupEgressRequest = decode(&input.body)?;
             encode(
                 api.revoke_security_group_egress(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REVOKE_SECURITY_GROUP_INGRESS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RevokeSecurityGroupIngressRequest = decode(&input.body)?;
             encode(
                 api.revoke_security_group_ingress(ctx, Request { body, raw: input })
                     .await?,
