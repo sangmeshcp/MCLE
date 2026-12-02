@@ -16,4 +16,7 @@
 /services/gcp/sts/ @mcle/gcp
 /services/ibm/iamidentity/ @mcle/ibm
 /services/ibm/resourcecontroller/ @mcle/ibm
+/services/ibm/vpcmetadata/ @mcle/ibm
+/services/oci/auth/ @mcle/oci
+/services/oci/imds/ @mcle/oci
 /services/oci/objectstorage/ @mcle/oci

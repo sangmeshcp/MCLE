@@ -23,6 +23,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | generic | 9 | 4 | 5 | 0 | 0 | 9/9 |
+| ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
+| oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
 
 ## Not yet implemented (by phase)
@@ -295,6 +298,38 @@ Resource Controller — `mcle-svc-ibm-resourcecontroller` — spec `specs/ibm/ap
 | `lock_resource_instance` | L0 | — | `resource-controller.instance.update` | — | none | control |
 | `unlock_resource_instance` | L0 | — | `resource-controller.instance.update` | — | none | control |
 | `update_resource_instance` | L1 | ✔ | `resource-controller.instance.update` | resource_instance:Update | none | control |
+
+### ibm-vpcmetadata
+
+VPC Instance Metadata (instance identity) — `mcle-svc-ibm-vpcmetadata` — spec `specs/ibm/api/vpcmetadata.json` (openapi, MCLE-authored (IBM Cloud VPC Instance Metadata API) @ 2022-03-01), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_access_token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `create_access_token_v2` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `create_iam_token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `create_iam_token_v2` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### oci-auth
+
+Auth Service (X.509 federation) — `mcle-svc-oci-auth` — spec `specs/oci/api/auth.json` (openapi, MCLE-authored @ v1), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `FederateX509` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### oci-imds
+
+Instance Metadata Service (v2) — `mcle-svc-oci-imds` — spec `specs/oci/api/imds.json` (openapi, MCLE-authored @ v1), protocol `imds`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `GetCanonicalRegionName` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `GetInstance` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `GetIntermediateCertificate` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `GetLeafCertificate` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `GetLeafKey` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+| `GetRegion` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
 ### oci-objectstorage
 

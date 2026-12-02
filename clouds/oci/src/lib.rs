@@ -14,6 +14,8 @@ use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
+pub mod principals;
+
 pub const DEFAULT_TENANCY: &str = "ocid1.tenancy.oc1..mcle";
 pub const DEFAULT_REGION: &str = "us-ashburn-1";
 pub const DEFAULT_NAMESPACE: &str = "mcle";
@@ -33,6 +35,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::Header("opc-client-info"),
     DetectionRule::PathPrefix("/n/"),
     DetectionRule::PathPrefix("/20160918/"),
+    DetectionRule::PathPrefix("/opc/"),
+    DetectionRule::PathPrefix("/v1/x509"),
 ];
 
 pub fn default_code(kind: ErrorKind) -> &'static str {
@@ -74,7 +78,23 @@ impl CloudAdapter for OciAdapter {
     }
 
     fn principal(&self, head: &RequestHead) -> Principal {
-        match head.header("authorization").and_then(parse_oci_signature) {
+        let key = head.header("authorization").and_then(parse_oci_signature);
+        if let Some((sub, tenancy, ptype)) = key
+            .as_ref()
+            .and_then(|k| k.tenancy.strip_prefix("ST$"))
+            .and_then(principals::from_security_token)
+        {
+            return Principal {
+                cloud: Some(CloudId::OCI),
+                id: sub,
+                kind: ptype,
+                access_key: None,
+                account: Some(tenancy),
+                region: None,
+                claims: Value::Null,
+            };
+        }
+        match key {
             Some(k) => Principal {
                 cloud: Some(CloudId::OCI),
                 id: if k.user.is_empty() {
@@ -149,6 +169,7 @@ impl CloudAdapter for OciAdapter {
             ("OCI_TENANCY".into(), DEFAULT_TENANCY.into()),
             ("OCI_REGION".into(), DEFAULT_REGION.into()),
             ("OCI_NAMESPACE".into(), DEFAULT_NAMESPACE.into()),
+            ("OCI_METADATA_BASE_URL".into(), format!("{base_url}/opc/v2")),
         ]
     }
 }

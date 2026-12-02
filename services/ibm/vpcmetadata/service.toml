@@ -1,0 +1,31 @@
+[service]
+cloud = "ibm"
+name = "vpcmetadata"
+display = "VPC Instance Metadata (instance identity)"
+tier = "T0"
+engines = []
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+
+[service.api]
+source = "MCLE-authored (IBM Cloud VPC Instance Metadata API)"
+format = "openapi"
+spec = "specs/ibm/api/vpcmetadata.json"
+version = "2022-03-01"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.create_access_token]
+custom = true
+
+[ops.create_iam_token]
+custom = true
+
+[ops.create_access_token_v2]
+custom = true
+
+[ops.create_iam_token_v2]
+custom = true

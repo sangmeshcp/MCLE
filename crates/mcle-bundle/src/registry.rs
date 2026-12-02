@@ -17,6 +17,9 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "sts", "gcp-sts"),
     ("ibm", "iamidentity", "ibm-iamidentity"),
     ("ibm", "resourcecontroller", "ibm-resourcecontroller"),
+    ("ibm", "vpcmetadata", "ibm-vpcmetadata"),
+    ("oci", "auth", "oci-auth"),
+    ("oci", "imds", "oci-imds"),
     ("oci", "objectstorage", "oci-objectstorage"),
 ];
 
@@ -77,11 +80,18 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "ibm-resourcecontroller")]
         p.services
             .push(mcle_svc_ibm_resourcecontroller::facade(host, &*adapter));
+        #[cfg(feature = "ibm-vpcmetadata")]
+        p.services
+            .push(mcle_svc_ibm_vpcmetadata::facade(host, &*adapter));
         p.adapters.push(adapter);
     }
     #[cfg(feature = "cloud-oci")]
     if on("oci") {
         let adapter = mcle_cloud_oci::adapter(host);
+        #[cfg(feature = "oci-auth")]
+        p.services.push(mcle_svc_oci_auth::facade(host, &*adapter));
+        #[cfg(feature = "oci-imds")]
+        p.services.push(mcle_svc_oci_imds::facade(host, &*adapter));
         #[cfg(feature = "oci-objectstorage")]
         p.services
             .push(mcle_svc_oci_objectstorage::facade(host, &*adapter));

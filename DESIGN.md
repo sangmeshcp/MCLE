@@ -300,7 +300,8 @@ Creates: `codegen.toml` entry → generated crate → facade skeleton (all ops L
 2. Host suffix patterns (`*.amazonaws.com.<local>`, `management.azure.<local>`, `<acct>.blob.core.azure.<local>`, `<svc>.googleapis.<local>`, `<svc>.<region>.oci.<local>`, `<svc>.cloud.ibm.<local>`).
 3. Auth header shape: `AWS4-HMAC-SHA256` → AWS; `Signature version="1",keyId="ocid1…"` → OCI; `Bearer <JWT>` → by our issuer `iss`.
 4. Path prefix: `/subscriptions/` → Azure ARM; `/v2/resource_instances` → IBM RC; `/storage/v1/` → GCS; `/n/{ns}/b/` → OCI OS; `/identity/token` → IBM IAM.
-5. Fallback: AWS.
+5. Header presence: SDK-specific headers (`x-amz-target`, `x-ms-client-request-id`, `metadata-flavor`, …) for requests to a bare path.
+6. Fallback: AWS.
 Detection rules are contributed by each `CloudAdapter` (principle 4).
 
 ### 7.3 DNS
