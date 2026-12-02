@@ -148,6 +148,8 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
                     Verb::parse(v).with_context(|| format!("{}: bad verb `{v}`", o.name))?,
                 ))
             }
+            // A custom op is served by the facade; never bind it by name guess.
+            None if ov.custom => None,
             None => o
                 .crud_guess
                 .clone()

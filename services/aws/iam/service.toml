@@ -74,6 +74,24 @@ returns = "record"
 not_found_code = "NoSuchEntity"
 exists_code = "EntityAlreadyExists"
 
+
+[crud.resources.instance_profile]
+display = "IAM"
+global = "1"
+name_field = "InstanceProfileName"
+id_field = "InstanceProfileName"
+arn_template = "arn:{partition}:iam::{account}:instance-profile{Path}{name}"
+arn_output = "Arn"
+name_output = "InstanceProfileName"
+generate = "InstanceProfileId=AIPA{rand17}"
+defaults = '{"Path":"/","Roles":[]}'
+created_field = "CreateDate"
+list_field = "InstanceProfiles"
+wrap = "InstanceProfile"
+returns = "record"
+"returns.DeleteInstanceProfile" = "empty"
+not_found_code = "NoSuchEntity"
+exists_code = "EntityAlreadyExists"
 [ops.CreateRole]
 crud = "role:create"
 level = "L2"
@@ -174,3 +192,25 @@ level = "L2"
 # Renames the user (NewUserName/NewPath), which the generic update does not model.
 [ops.UpdateUser]
 crud = "none"
+
+[ops.CreateInstanceProfile]
+crud = "instance_profile:create"
+level = "L2"
+[ops.GetInstanceProfile]
+custom = true
+level = "L2"
+[ops.ListInstanceProfiles]
+crud = "instance_profile:list"
+level = "L2"
+[ops.DeleteInstanceProfile]
+crud = "instance_profile:delete"
+level = "L2"
+[ops.AddRoleToInstanceProfile]
+custom = true
+level = "L2"
+[ops.RemoveRoleFromInstanceProfile]
+custom = true
+level = "L2"
+[ops.ListInstanceProfilesForRole]
+custom = true
+level = "L2"

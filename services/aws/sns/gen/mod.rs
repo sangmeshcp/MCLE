@@ -349,13 +349,16 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("sns:ListTagsForResource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("TopicArn"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "topic",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "ListTopics",
@@ -473,13 +476,16 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "SetTopicAttributes",
         iam_action: IamAction("sns:SetTopicAttributes"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("TopicArn"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "topic",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "Subscribe",
@@ -495,13 +501,16 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("sns:TagResource"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("TopicArn"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "topic",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "Unsubscribe",
@@ -712,25 +721,6 @@ pub static ROUTES: RouteTable = RouteTable {
     ],
 };
 
-pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {
-    type_name: "topic",
-    hints: &[
-        ("arn_output", "TopicArn"),
-        (
-            "arn_template",
-            "arn:{partition}:sns:{region}:{account}:{name}",
-        ),
-        ("display", "SNS"),
-        ("id_field", "TopicArn"),
-        ("list_field", "Topics"),
-        ("list_item_fields", "TopicArn"),
-        ("name_field", "Name"),
-        ("name_output", ""),
-        ("not_found_code", "NotFound"),
-        ("read_map", "Attributes"),
-        ("redact", "Tags,DataProtectionPolicy"),
-        ("returns.DeleteTopic", "empty"),
-        ("xml.map.Attributes", "1"),
-        ("xml.ns", "http://sns.amazonaws.com/doc/2010-03-31/"),
-    ],
-}];
+pub static CRUD_RESOURCES: [CrudResource; 1] = [
+    CrudResource { type_name: "topic", hints: &[("arn_output", "TopicArn"), ("arn_template", "arn:{partition}:sns:{region}:{account}:{name}"), ("default.ListTagsForResource", "{\"Tags\":[]}"), ("defaults", "{\"Attributes\":{\"Policy\":\"{\\\"Version\\\":\\\"2008-10-17\\\",\\\"Id\\\":\\\"__default_policy_ID\\\",\\\"Statement\\\":[]}\",\"DisplayName\":\"\",\"SubscriptionsConfirmed\":\"0\",\"SubscriptionsPending\":\"0\",\"SubscriptionsDeleted\":\"0\",\"EffectiveDeliveryPolicy\":\"{\\\"http\\\":{\\\"defaultHealthyRetryPolicy\\\":{\\\"minDelayTarget\\\":20,\\\"maxDelayTarget\\\":20,\\\"numRetries\\\":3}}}\"}}"), ("display", "SNS"), ("field.ListTagsForResource", "Tags"), ("field.TagResource", "Tags"), ("id_field", "TopicArn"), ("id_field.ListTagsForResource", "ResourceArn"), ("id_field.TagResource", "ResourceArn"), ("list_field", "Topics"), ("list_item_fields", "TopicArn"), ("name_field", "Name"), ("name_output", ""), ("not_found_code", "NotFound"), ("out.ListTagsForResource", "Tags"), ("read_map", "Attributes"), ("redact", "DataProtectionPolicy"), ("returns.DeleteTopic", "empty"), ("returns.SetTopicAttributes", "empty"), ("returns.TagResource", "empty"), ("set_map.SetTopicAttributes", "Attributes"), ("xml.map.Attributes", "1"), ("xml.ns", "http://sns.amazonaws.com/doc/2010-03-31/")] },
+];

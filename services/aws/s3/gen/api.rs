@@ -85,14 +85,14 @@ pub trait Api: Send + Sync {
     async fn delete_bucket_cors(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketCorsRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_bucket_encryption(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketEncryptionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -113,7 +113,7 @@ pub trait Api: Send + Sync {
     async fn delete_bucket_lifecycle(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketLifecycleRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -141,35 +141,35 @@ pub trait Api: Send + Sync {
     async fn delete_bucket_ownership_controls(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketOwnershipControlsRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_bucket_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_bucket_replication(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketReplicationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_bucket_tagging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketTaggingRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_bucket_website(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketWebsiteRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -204,7 +204,7 @@ pub trait Api: Send + Sync {
     async fn delete_public_access_block(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeletePublicAccessBlockRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -218,15 +218,15 @@ pub trait Api: Send + Sync {
     async fn get_bucket_accelerate_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketAccelerateConfigurationRequest>,
+    ) -> Result<GetBucketAccelerateConfigurationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketAclRequest>,
+    ) -> Result<GetBucketAclOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_analytics_configuration(
@@ -239,15 +239,15 @@ pub trait Api: Send + Sync {
     async fn get_bucket_cors(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketCorsRequest>,
+    ) -> Result<GetBucketCorsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_encryption(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketEncryptionRequest>,
+    ) -> Result<GetBucketEncryptionOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_intelligent_tiering_configuration(
@@ -267,22 +267,22 @@ pub trait Api: Send + Sync {
     async fn get_bucket_lifecycle_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketLifecycleConfigurationRequest>,
+    ) -> Result<GetBucketLifecycleConfigurationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_location(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketLocationRequest>,
+    ) -> Result<GetBucketLocationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_logging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketLoggingRequest>,
+    ) -> Result<GetBucketLoggingOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_metadata_configuration(
@@ -316,15 +316,15 @@ pub trait Api: Send + Sync {
     async fn get_bucket_ownership_controls(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketOwnershipControlsRequest>,
+    ) -> Result<GetBucketOwnershipControlsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketPolicyRequest>,
+    ) -> Result<GetBucketPolicyOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_policy_status(
@@ -337,36 +337,36 @@ pub trait Api: Send + Sync {
     async fn get_bucket_replication(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketReplicationRequest>,
+    ) -> Result<GetBucketReplicationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_request_payment(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketRequestPaymentRequest>,
+    ) -> Result<GetBucketRequestPaymentOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_tagging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketTaggingRequest>,
+    ) -> Result<GetBucketTaggingOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_versioning(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketVersioningRequest>,
+    ) -> Result<GetBucketVersioningOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_website(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketWebsiteRequest>,
+    ) -> Result<GetBucketWebsiteOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_object(
@@ -407,8 +407,8 @@ pub trait Api: Send + Sync {
     async fn get_object_lock_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetObjectLockConfigurationRequest>,
+    ) -> Result<GetObjectLockConfigurationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_object_retention(
@@ -435,8 +435,8 @@ pub trait Api: Send + Sync {
     async fn get_public_access_block(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetPublicAccessBlockRequest>,
+    ) -> Result<GetPublicAccessBlockOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn head_bucket(
@@ -547,14 +547,14 @@ pub trait Api: Send + Sync {
     async fn put_bucket_accelerate_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketAccelerateConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_bucket_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketAclRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -568,14 +568,14 @@ pub trait Api: Send + Sync {
     async fn put_bucket_cors(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketCorsRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_bucket_encryption(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketEncryptionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -596,14 +596,14 @@ pub trait Api: Send + Sync {
     async fn put_bucket_lifecycle_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutBucketLifecycleConfigurationRequest>,
+    ) -> Result<PutBucketLifecycleConfigurationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_bucket_logging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketLoggingRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -624,49 +624,49 @@ pub trait Api: Send + Sync {
     async fn put_bucket_ownership_controls(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketOwnershipControlsRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_bucket_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_bucket_replication(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketReplicationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_bucket_request_payment(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketRequestPaymentRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_bucket_tagging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketTaggingRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_bucket_versioning(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketVersioningRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_bucket_website(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketWebsiteRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -701,8 +701,8 @@ pub trait Api: Send + Sync {
     async fn put_object_lock_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutObjectLockConfigurationRequest>,
+    ) -> Result<PutObjectLockConfigurationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_object_retention(
@@ -722,7 +722,7 @@ pub trait Api: Send + Sync {
     async fn put_public_access_block(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutPublicAccessBlockRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -882,14 +882,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_BUCKET_CORS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketCorsRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_cors(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_BUCKET_ENCRYPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketEncryptionRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_encryption(ctx, Request { body, raw: input })
                     .await?,
@@ -913,7 +913,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_BUCKET_LIFECYCLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketLifecycleRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_lifecycle(ctx, Request { body, raw: input })
                     .await?,
@@ -941,35 +941,35 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_BUCKET_OWNERSHIP_CONTROLS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketOwnershipControlsRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_ownership_controls(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_BUCKET_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketPolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_BUCKET_REPLICATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketReplicationRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_replication(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_BUCKET_TAGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketTaggingRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_tagging(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_BUCKET_WEBSITE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketWebsiteRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_website(ctx, Request { body, raw: input })
                     .await?,
@@ -1001,7 +1001,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_PUBLIC_ACCESS_BLOCK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeletePublicAccessBlockRequest = decode(&input.body)?;
             encode(
                 api.delete_public_access_block(ctx, Request { body, raw: input })
                     .await?,
@@ -1015,14 +1015,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_ACCELERATE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketAccelerateConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_accelerate_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_BUCKET_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketAclRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_acl(ctx, Request { body, raw: input })
                     .await?,
@@ -1036,14 +1036,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_CORS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketCorsRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_cors(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_BUCKET_ENCRYPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketEncryptionRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_encryption(ctx, Request { body, raw: input })
                     .await?,
@@ -1064,21 +1064,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_LIFECYCLE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketLifecycleConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_lifecycle_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_BUCKET_LOCATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketLocationRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_location(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_BUCKET_LOGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketLoggingRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_logging(ctx, Request { body, raw: input })
                     .await?,
@@ -1113,14 +1113,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_OWNERSHIP_CONTROLS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketOwnershipControlsRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_ownership_controls(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_BUCKET_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketPolicyRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1134,35 +1134,35 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_REPLICATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketReplicationRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_replication(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_BUCKET_REQUEST_PAYMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketRequestPaymentRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_request_payment(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_BUCKET_TAGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketTaggingRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_tagging(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_BUCKET_VERSIONING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketVersioningRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_versioning(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_BUCKET_WEBSITE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketWebsiteRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_website(ctx, Request { body, raw: input })
                     .await?,
@@ -1201,7 +1201,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_OBJECT_LOCK_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetObjectLockConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_object_lock_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -1229,7 +1229,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_PUBLIC_ACCESS_BLOCK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetPublicAccessBlockRequest = decode(&input.body)?;
             encode(
                 api.get_public_access_block(ctx, Request { body, raw: input })
                     .await?,
@@ -1329,14 +1329,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_BUCKET_ACCELERATE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketAccelerateConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_accelerate_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_BUCKET_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketAclRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_acl(ctx, Request { body, raw: input })
                     .await?,
@@ -1350,14 +1350,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_BUCKET_CORS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketCorsRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_cors(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_BUCKET_ENCRYPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketEncryptionRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_encryption(ctx, Request { body, raw: input })
                     .await?,
@@ -1378,14 +1378,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_BUCKET_LIFECYCLE_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketLifecycleConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_lifecycle_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_BUCKET_LOGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketLoggingRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_logging(ctx, Request { body, raw: input })
                     .await?,
@@ -1406,49 +1406,49 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_BUCKET_OWNERSHIP_CONTROLS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketOwnershipControlsRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_ownership_controls(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_BUCKET_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketPolicyRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_BUCKET_REPLICATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketReplicationRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_replication(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_BUCKET_REQUEST_PAYMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketRequestPaymentRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_request_payment(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_BUCKET_TAGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketTaggingRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_tagging(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_BUCKET_VERSIONING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketVersioningRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_versioning(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_BUCKET_WEBSITE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketWebsiteRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_website(ctx, Request { body, raw: input })
                     .await?,
@@ -1480,7 +1480,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_OBJECT_LOCK_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutObjectLockConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_object_lock_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -1501,7 +1501,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_PUBLIC_ACCESS_BLOCK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutPublicAccessBlockRequest = decode(&input.body)?;
             encode(
                 api.put_public_access_block(ctx, Request { body, raw: input })
                     .await?,

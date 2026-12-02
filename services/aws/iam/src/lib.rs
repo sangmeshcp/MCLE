@@ -108,6 +108,37 @@ impl Iam {
             })
     }
 
+    /// An instance profile as IAM returns it, with its roles expanded.
+    fn profile_view(&self, ctx: &RequestContext, p: &CrudRecord) -> Value {
+        let mut v = p.body.clone();
+        let roles: Vec<Value> = p
+            .body
+            .get("_roles")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(|r| r.as_str())
+            .filter_map(|r| self.load(ctx, "role", r).ok())
+            .map(|r| {
+                let mut b = r.body.clone();
+                b["CreateDate"] = json!(r.created.format(&Rfc3339).unwrap_or_default());
+                if let Some(o) = b.as_object_mut() {
+                    o.retain(|k, _| !k.starts_with('_'));
+                }
+                b
+            })
+            .collect();
+        if let Some(o) = v.as_object_mut() {
+            o.retain(|k, _| !k.starts_with('_'));
+            o.insert("Roles".into(), Value::Array(roles));
+            o.insert(
+                "CreateDate".into(),
+                json!(p.created.format(&Rfc3339).unwrap_or_default()),
+            );
+        }
+        v
+    }
+
     fn bump_attachments(
         &self,
         ctx: &RequestContext,
@@ -266,6 +297,62 @@ impl Iam {
                     .map(|m| m.keys().collect())
                     .unwrap_or_default();
                 json!({"PolicyNames": names, "IsTruncated": false})
+            }
+            "GetInstanceProfile" => {
+                let name = required(input, "InstanceProfileName")?;
+                json!({ "InstanceProfile": self.profile_view(ctx, &self.load(ctx, "instance_profile", name)?) })
+            }
+            "AddRoleToInstanceProfile" | "RemoveRoleFromInstanceProfile" => {
+                let profile = self.load(
+                    ctx,
+                    "instance_profile",
+                    required(input, "InstanceProfileName")?,
+                )?;
+                let role = required(input, "RoleName")?;
+                self.load(ctx, "role", role)?;
+                let mut body = profile.body.clone();
+                let mut roles: Vec<Value> = body
+                    .get("_roles")
+                    .and_then(Value::as_array)
+                    .cloned()
+                    .unwrap_or_default();
+                if op.starts_with("Add") {
+                    if !roles.is_empty() {
+                        return Err(CloudError::new(
+                            ErrorKind::Conflict,
+                            "Cannot exceed quota for InstanceSessionsPerInstanceProfile: 1",
+                        )
+                        .with_code("LimitExceeded"));
+                    }
+                    roles.push(json!(role));
+                } else if roles.iter().any(|r| r == role) {
+                    roles.retain(|r| r != role);
+                } else {
+                    return Err(no_such_entity(format!(
+                        "The role with name {role} cannot be found in the instance profile."
+                    )));
+                }
+                body["_roles"] = Value::Array(roles);
+                self.save(ctx, profile, body)?;
+                json!({})
+            }
+            "ListInstanceProfilesForRole" => {
+                let role = required(input, "RoleName")?;
+                self.load(ctx, "role", role)?;
+                let items: Vec<Value> = self
+                    .generic
+                    .engine()
+                    .list(&ctx.sandbox, "instance_profile", &account(ctx))
+                    .iter()
+                    .filter(|p| {
+                        p.body
+                            .get("_roles")
+                            .and_then(Value::as_array)
+                            .is_some_and(|r| r.iter().any(|x| x == role))
+                    })
+                    .map(|p| self.profile_view(ctx, p))
+                    .collect();
+                json!({"InstanceProfiles": items, "IsTruncated": false})
             }
             "CreateAccessKey" => {
                 let name = required(input, "UserName")?;

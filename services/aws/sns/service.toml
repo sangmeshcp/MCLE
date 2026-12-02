@@ -27,9 +27,19 @@ name_output = ""
 list_field = "Topics"
 list_item_fields = "TopicArn"
 read_map = "Attributes"
-redact = "Tags,DataProtectionPolicy"
+redact = "DataProtectionPolicy"
 not_found_code = "NotFound"
 "returns.DeleteTopic" = "empty"
+"returns.SetTopicAttributes" = "empty"
+"set_map.SetTopicAttributes" = "Attributes"
+defaults = '{"Attributes":{"Policy":"{\"Version\":\"2008-10-17\",\"Id\":\"__default_policy_ID\",\"Statement\":[]}","DisplayName":"","SubscriptionsConfirmed":"0","SubscriptionsPending":"0","SubscriptionsDeleted":"0","EffectiveDeliveryPolicy":"{\"http\":{\"defaultHealthyRetryPolicy\":{\"minDelayTarget\":20,\"maxDelayTarget\":20,\"numRetries\":3}}}"}}'
+"id_field.ListTagsForResource" = "ResourceArn"
+"id_field.TagResource" = "ResourceArn"
+"field.ListTagsForResource" = "Tags"
+"out.ListTagsForResource" = "Tags"
+"default.ListTagsForResource" = '{"Tags":[]}'
+"field.TagResource" = "Tags"
+"returns.TagResource" = "empty"
 
 [ops.CreateTopic]
 crud = "topic:create"
@@ -42,3 +52,15 @@ crud = "topic:list"
 
 [ops.DeleteTopic]
 crud = "topic:delete"
+
+[ops.SetTopicAttributes]
+crud = "topic:update"
+level = "L1"
+
+[ops.ListTagsForResource]
+crud = "topic:read"
+level = "L1"
+
+[ops.TagResource]
+crud = "topic:update"
+level = "L1"

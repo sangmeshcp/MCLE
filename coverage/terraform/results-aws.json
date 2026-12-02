@@ -1,0 +1,25 @@
+{
+  "cloud": "aws",
+  "results": [
+    {
+      "resource": "aws_iam_instance_profile",
+      "ok": true
+    },
+    {
+      "resource": "aws_iam_role",
+      "ok": true
+    },
+    {
+      "resource": "aws_s3_bucket",
+      "ok": true
+    },
+    {
+      "resource": "aws_secretsmanager_secret",
+      "ok": true
+    },
+    {
+      "resource": "aws_sns_topic",
+      "ok": true
+    }
+  ]
+}

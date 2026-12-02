@@ -30,9 +30,24 @@ created_field = "CreatedDate"
 updated_field = "LastChangedDate"
 deleted_field = "DeletionDate"
 redact = "SecretString,SecretBinary,ClientRequestToken,ForceOverwriteReplicaSecret"
+"field.GetResourcePolicy" = "ResourcePolicy"
+"out.GetResourcePolicy" = "ResourcePolicy"
+"default.GetResourcePolicy" = '{}'
+"field.PutResourcePolicy" = "ResourcePolicy"
+"field.DeleteResourcePolicy" = "ResourcePolicy"
+"unset.DeleteResourcePolicy" = "1"
 
 [ops.GetSecretValue]
 plane = "data"
 
 [ops.PutSecretValue]
 plane = "data"
+
+[ops.GetResourcePolicy]
+crud = "secret:read"
+
+[ops.PutResourcePolicy]
+crud = "secret:update"
+
+[ops.DeleteResourcePolicy]
+crud = "secret:update"

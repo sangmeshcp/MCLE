@@ -7,6 +7,10 @@
 //! `created_field`, `updated_field`, `deleted_field`, `redact`, `defaults` (JSON object),
 //! `returns` (`ident` | `record` | `empty`), `wrap` (nest the view under a member),
 //! `read_map` (fold scalar fields into a map member), `time_format` (`epoch` | `iso`),
+//! Attribute ops on a resource (sub-documents such as a bucket policy), per operation:
+//! `field.<Op>` (stored member), `payload.<Op>` (store the raw request body), `unset.<Op>`,
+//! `set_map.<Op>` (`AttributeName`/`AttributeValue` into a map member), `out.<Op>`,
+//! `default.<Op>` (JSON output when unset), `missing.<Op>` (error code when unset).
 //! `not_found_code`, `exists_code`, `display`, `global` (account-wide, e.g. IAM),
 //! `generate` (`Field=template,…` for server-generated members), `internal` (input members
 //! stored as `_<Member>` and never returned). Members starting with `_` are never rendered.
@@ -190,7 +194,106 @@ impl AwsShaper {
         }
     }
 
+    /// Attribute writes (`field.<Op>` with `payload`/`unset`, or `set_map.<Op>`); `None` for
+    /// ordinary updates.
+    fn attribute_update(
+        &self,
+        res: &CrudResource,
+        ctx: &RequestContext,
+        existing: &CrudRecord,
+        input: &OpInput,
+    ) -> Option<Value> {
+        let op = &ctx.op;
+        let at = |k: &str| res.hint(&format!("{k}.{op}"));
+        let mut body = existing.body.clone();
+        let obj = body.as_object_mut()?;
+        if let Some(map) = at("set_map") {
+            let f = self.fields(input);
+            let name = f.get("AttributeName").and_then(Value::as_str)?.to_string();
+            let value = f.get("AttributeValue").cloned().unwrap_or(Value::Null);
+            let entry = obj.entry(map).or_insert_with(|| json!({}));
+            if let Some(m) = entry.as_object_mut() {
+                m.insert(name, value);
+            }
+            return Some(body);
+        }
+        let field = at("field")?;
+        if at("unset").is_some() {
+            obj.remove(field);
+        } else if at("payload").is_some() {
+            obj.insert(
+                field.into(),
+                Value::String(String::from_utf8_lossy(&input.raw).into_owned()),
+            );
+        } else {
+            obj.insert(
+                field.into(),
+                self.fields(input).remove(field).unwrap_or(Value::Null),
+            );
+        }
+        Some(body)
+    }
+
+    /// Attribute reads (`field.<Op>`): the stored member shaped by `out.<Op>` (`payload`,
+    /// `spread`, or a member name; default wraps under the field name), or `default.<Op>` /
+    /// `missing.<Op>` (error code, 404) when unset. `None` for ordinary reads.
+    fn attribute_read(
+        &self,
+        res: &CrudResource,
+        ctx: &RequestContext,
+        rec: &CrudRecord,
+    ) -> Result<Option<OpOutput>, CloudError> {
+        let op = &ctx.op;
+        let at = |k: &str| res.hint(&format!("{k}.{op}"));
+        let Some(field) = at("field") else {
+            return Ok(None);
+        };
+        let value = match rec.body.get(field).filter(|v| !v.is_null()) {
+            Some(v) => v.clone(),
+            None => match (at("default"), at("missing")) {
+                (Some(d), _) => {
+                    let v: Value = serde_json::from_str(d).unwrap_or_else(|_| json!({}));
+                    return Ok(Some(self.encode_with(res, ctx, v, true)));
+                }
+                (None, Some(code)) => {
+                    return Err(CloudError::not_found(format!(
+                        "The {field} does not exist for {}",
+                        rec.name
+                    ))
+                    .with_code(code));
+                }
+                (None, None) => return Ok(Some(self.encode(res, ctx, json!({})))),
+            },
+        };
+        Ok(Some(match at("out") {
+            Some("payload") => OpOutput {
+                status: 200,
+                headers: vec![],
+                body: mcle_sdk::io::Body::Text {
+                    content_type: "application/json".into(),
+                    data: value
+                        .as_str()
+                        .map(str::to_string)
+                        .unwrap_or_else(|| value.to_string()),
+                },
+            },
+            Some("spread") => self.encode_with(res, ctx, value, true),
+            name => self.encode(res, ctx, json!({ name.unwrap_or(field): value })),
+        }))
+    }
+
     fn encode(&self, res: &CrudResource, ctx: &RequestContext, value: Value) -> OpOutput {
+        self.encode_with(res, ctx, value, false)
+    }
+
+    /// `wire`: `value` is a document in wire form (parsed from XML, or a wire-form default).
+    fn encode_with(
+        &self,
+        res: &CrudResource,
+        ctx: &RequestContext,
+        value: Value,
+        wire: bool,
+    ) -> OpOutput {
         let status = res
             .hint(&format!("status.{}", ctx.op))
             .and_then(|s| s.parse().ok())
@@ -203,6 +306,7 @@ impl AwsShaper {
                     default_item: "member",
                     hint: &lookup,
                     rename: xml::same,
+                    wire: false,
                 };
                 query::render_with(&ctx.op, ns, &ctx.request_id, &value, &style)
             }
@@ -211,19 +315,26 @@ impl AwsShaper {
                     default_item: "item",
                     hint: &lookup,
                     rename: xml::lower_first,
+                    wire: false,
                 };
                 query::render_ec2(&ctx.op, ns, &ctx.request_id, &value, &style)
             }
-            "restXml" if value.as_object().is_some_and(|o| o.is_empty()) => OpOutput {
-                status,
-                headers: vec![],
-                body: mcle_sdk::io::Body::Empty,
-            },
+            "restXml"
+                if value.as_object().is_some_and(|o| o.is_empty())
+                    && hint(res, ctx, "xml_root").is_none() =>
+            {
+                OpOutput {
+                    status,
+                    headers: vec![],
+                    body: mcle_sdk::io::Body::Empty,
+                }
+            }
             "restXml" => {
                 let style = xml::Style {
                     default_item: "member",
                     hint: &lookup,
                     rename: xml::same,
+                    wire,
                 };
                 let root = hint(res, ctx, "xml_root").unwrap_or(&ctx.op);
                 let body = format!(
@@ -339,7 +450,39 @@ impl CrudShaper for AwsShaper {
             if internal.contains(&k.as_str()) {
                 body.insert(format!("_{k}"), v);
             } else if !redact.contains(&k.as_str()) {
-                body.insert(k, v);
+                // Default maps (e.g. SNS attributes) are merged with the caller's, not replaced.
+                match (body.get_mut(&k), v) {
+                    (Some(Value::Object(dst)), Value::Object(src)) => dst.extend(src),
+                    (_, v) => {
+                        body.insert(k, v);
+                    }
+                }
+            }
+        }
+        // `copy.<Op>` = `Dst.Path=Src.Path,…`: file nested input under another member at create.
+        let input_fields = self.fields(input);
+        for spec in list_hint(res, ctx, "copy") {
+            let Some((dst, src)) = spec.split_once('=') else {
+                continue;
+            };
+            let found = src
+                .split('.')
+                .try_fold(&Value::Object(input_fields.clone()), |v, k| v.get(k))
+                .cloned();
+            if let Some(v) = found {
+                let mut parts: Vec<&str> = dst.split('.').collect();
+                let last = parts.pop().unwrap_or_default();
+                let mut node = &mut body;
+                for p in parts {
+                    node = node
+                        .entry(p.to_string())
+                        .or_insert_with(|| json!({}))
+                        .as_object_mut()
+                        .ok_or_else(|| {
+                            CloudError::internal(format!("copy target {dst} is not an object"))
+                        })?;
+                }
+                node.insert(last.to_string(), v);
             }
         }
         let mut vars: BTreeMap<&str, String> = body
@@ -393,6 +536,9 @@ impl CrudShaper for AwsShaper {
         existing: &CrudRecord,
         input: &OpInput,
     ) -> Result<Value, CloudError> {
+        if let Some(body) = self.attribute_update(res, ctx, existing, input) {
+            return Ok(body);
+        }
         let redact = list_hint(res, ctx, "redact");
         let id_field = hint(res, ctx, "id_field").unwrap_or("");
         let mut body = existing.body.clone();
@@ -413,6 +559,11 @@ impl CrudShaper for AwsShaper {
         verb: CrudVerb,
         result: CrudResult<'_>,
     ) -> Result<OpOutput, CloudError> {
+        if let (CrudVerb::Read, CrudResult::One { record, .. }) = (verb, &result) {
+            if let Some(out) = self.attribute_read(res, ctx, record)? {
+                return Ok(out);
+            }
+        }
         let value = match result {
             CrudResult::One { record, .. } => self.one(res, ctx, verb, record),
             CrudResult::Many(recs) => {

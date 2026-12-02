@@ -11,12 +11,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
 | aws | [EC2](#aws-ec2) | T0 | generic | 830 | 827 | 3 | 0 | 0 | 830/830 |
-| aws | [IAM](#aws-iam) | T0 | custom | 181 | 150 | 0 | 31 | 0 | 181/181 |
+| aws | [IAM](#aws-iam) | T0 | custom | 181 | 143 | 0 | 38 | 0 | 181/181 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Lambda](#aws-lambda) | T0 | generic | 91 | 85 | 6 | 0 | 0 | 91/91 |
-| aws | [S3](#aws-s3) | T0 | generic | 112 | 108 | 4 | 0 | 0 | 112/112 |
-| aws | [Secrets Manager](#aws-secretsmanager) | T0 | generic | 26 | 21 | 5 | 0 | 0 | 26/26 |
-| aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 38 | 4 | 0 | 0 | 42/42 |
+| aws | [S3](#aws-s3) | T0 | generic | 112 | 68 | 44 | 0 | 0 | 112/112 |
+| aws | [Secrets Manager](#aws-secretsmanager) | T0 | generic | 26 | 18 | 8 | 0 | 0 | 26/26 |
+| aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 35 | 7 | 0 | 0 | 42/42 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 12 | 8 | 0 | 4 | 0 | 12/12 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 47 | 28 | 19 | 0 | 0 | 47/47 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 16 | 6 | 0 | 10 | 0 | 16/16 |
@@ -893,7 +893,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `AcceptDelegationRequest` | L0 | — | `iam:AcceptDelegationRequest` | — | none | control |
 | `AcquireRole` | L0 | — | `iam:AcquireRole` | — | none | control |
 | `AddClientIDToOpenIDConnectProvider` | L0 | — | `iam:AddClientIDToOpenIDConnectProvider` | — | none | control |
-| `AddRoleToInstanceProfile` | L0 | — | `iam:AddRoleToInstanceProfile` | — | none | control |
+| `AddRoleToInstanceProfile` | L2 | ✔ | `iam:AddRoleToInstanceProfile` | custom | none | control |
 | `AddUserToGroup` | L0 | — | `iam:AddUserToGroup` | — | none | control |
 | `AssociateDelegationRequest` | L0 | — | `iam:AssociateDelegationRequest` | — | none | control |
 | `AttachGroupPolicy` | L0 | — | `iam:AttachGroupPolicy` | — | none | control |
@@ -904,7 +904,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `CreateAccountAlias` | L0 | — | `iam:CreateAccountAlias` | — | none | control |
 | `CreateDelegationRequest` | L0 | — | `iam:CreateDelegationRequest` | — | none | control |
 | `CreateGroup` | L0 | — | `iam:CreateGroup` | — | none | control |
-| `CreateInstanceProfile` | L0 | — | `iam:CreateInstanceProfile` | — | none | control |
+| `CreateInstanceProfile` | L2 | ✔ | `iam:CreateInstanceProfile` | instance_profile:Create | none | control |
 | `CreateLoginProfile` | L0 | — | `iam:CreateLoginProfile` | — | none | control |
 | `CreateOpenIDConnectProvider` | L0 | — | `iam:CreateOpenIDConnectProvider` | — | none | control |
 | `CreatePolicy` | L2 | ✔ | `iam:CreatePolicy` | policy:Create | none | control |
@@ -921,7 +921,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DeleteAccountPasswordPolicy` | L0 | — | `iam:DeleteAccountPasswordPolicy` | — | none | control |
 | `DeleteGroup` | L0 | — | `iam:DeleteGroup` | — | none | control |
 | `DeleteGroupPolicy` | L0 | — | `iam:DeleteGroupPolicy` | — | none | control |
-| `DeleteInstanceProfile` | L0 | — | `iam:DeleteInstanceProfile` | — | none | control |
+| `DeleteInstanceProfile` | L2 | ✔ | `iam:DeleteInstanceProfile` | instance_profile:Delete | none | control |
 | `DeleteLoginProfile` | L0 | — | `iam:DeleteLoginProfile` | — | none | control |
 | `DeleteOpenIDConnectProvider` | L0 | — | `iam:DeleteOpenIDConnectProvider` | — | none | control |
 | `DeletePolicy` | L2 | ✔ | `iam:DeletePolicy` | policy:Delete | none | control |
@@ -964,7 +964,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `GetGroup` | L0 | — | `iam:GetGroup` | — | none | control |
 | `GetGroupPolicy` | L0 | — | `iam:GetGroupPolicy` | — | none | control |
 | `GetHumanReadableSummary` | L0 | — | `iam:GetHumanReadableSummary` | — | none | control |
-| `GetInstanceProfile` | L0 | — | `iam:GetInstanceProfile` | — | none | control |
+| `GetInstanceProfile` | L2 | ✔ | `iam:GetInstanceProfile` | custom | none | control |
 | `GetLoginProfile` | L0 | — | `iam:GetLoginProfile` | — | none | control |
 | `GetMFADevice` | L0 | — | `iam:GetMFADevice` | — | none | control |
 | `GetOpenIDConnectProvider` | L0 | — | `iam:GetOpenIDConnectProvider` | — | none | control |
@@ -994,8 +994,8 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListGroups` | L0 | — | `iam:ListGroups` | — | none | control |
 | `ListGroupsForUser` | L0 | — | `iam:ListGroupsForUser` | — | none | control |
 | `ListInstanceProfileTags` | L0 | — | `iam:ListInstanceProfileTags` | — | none | control |
-| `ListInstanceProfiles` | L0 | — | `iam:ListInstanceProfiles` | — | none | control |
-| `ListInstanceProfilesForRole` | L0 | — | `iam:ListInstanceProfilesForRole` | — | none | control |
+| `ListInstanceProfiles` | L2 | ✔ | `iam:ListInstanceProfiles` | instance_profile:List | none | control |
+| `ListInstanceProfilesForRole` | L2 | ✔ | `iam:ListInstanceProfilesForRole` | custom | none | control |
 | `ListMFADeviceTags` | L0 | — | `iam:ListMFADeviceTags` | — | none | control |
 | `ListMFADevices` | L0 | — | `iam:ListMFADevices` | — | none | control |
 | `ListOpenIDConnectProviderTags` | L0 | — | `iam:ListOpenIDConnectProviderTags` | — | none | control |
@@ -1027,7 +1027,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `PutUserPolicy` | L2 | ✔ | `iam:PutUserPolicy` | custom | none | control |
 | `RejectDelegationRequest` | L0 | — | `iam:RejectDelegationRequest` | — | none | control |
 | `RemoveClientIDFromOpenIDConnectProvider` | L0 | — | `iam:RemoveClientIDFromOpenIDConnectProvider` | — | none | control |
-| `RemoveRoleFromInstanceProfile` | L0 | — | `iam:RemoveRoleFromInstanceProfile` | — | none | control |
+| `RemoveRoleFromInstanceProfile` | L2 | ✔ | `iam:RemoveRoleFromInstanceProfile` | custom | none | control |
 | `RemoveUserFromGroup` | L0 | — | `iam:RemoveUserFromGroup` | — | none | control |
 | `ResetServiceSpecificCredential` | L0 | — | `iam:ResetServiceSpecificCredential` | — | none | control |
 | `ResyncMFADevice` | L0 | — | `iam:ResyncMFADevice` | — | none | control |
@@ -1201,57 +1201,57 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `CreateSession` | L0 | — | `s3:CreateSession` | — | none | control |
 | `DeleteBucket` | L1 | ✔ | `s3:DeleteBucket` | bucket:Delete | none | control |
 | `DeleteBucketAnalyticsConfiguration` | L0 | — | `s3:DeleteBucketAnalyticsConfiguration` | — | none | control |
-| `DeleteBucketCors` | L0 | — | `s3:DeleteBucketCors` | — | none | control |
-| `DeleteBucketEncryption` | L0 | — | `s3:DeleteBucketEncryption` | — | none | control |
+| `DeleteBucketCors` | L1 | ✔ | `s3:DeleteBucketCors` | bucket:Update | none | control |
+| `DeleteBucketEncryption` | L1 | ✔ | `s3:DeleteBucketEncryption` | bucket:Update | none | control |
 | `DeleteBucketIntelligentTieringConfiguration` | L0 | — | `s3:DeleteBucketIntelligentTieringConfiguration` | — | none | control |
 | `DeleteBucketInventoryConfiguration` | L0 | — | `s3:DeleteBucketInventoryConfiguration` | — | none | control |
-| `DeleteBucketLifecycle` | L0 | — | `s3:DeleteBucketLifecycle` | — | none | control |
+| `DeleteBucketLifecycle` | L1 | ✔ | `s3:DeleteBucketLifecycle` | bucket:Update | none | control |
 | `DeleteBucketMetadataConfiguration` | L0 | — | `s3:DeleteBucketMetadataConfiguration` | — | none | control |
 | `DeleteBucketMetadataTableConfiguration` | L0 | — | `s3:DeleteBucketMetadataTableConfiguration` | — | none | control |
 | `DeleteBucketMetricsConfiguration` | L0 | — | `s3:DeleteBucketMetricsConfiguration` | — | none | control |
-| `DeleteBucketOwnershipControls` | L0 | — | `s3:DeleteBucketOwnershipControls` | — | none | control |
-| `DeleteBucketPolicy` | L0 | — | `s3:DeleteBucketPolicy` | — | none | control |
-| `DeleteBucketReplication` | L0 | — | `s3:DeleteBucketReplication` | — | none | control |
-| `DeleteBucketTagging` | L0 | — | `s3:DeleteBucketTagging` | — | none | control |
-| `DeleteBucketWebsite` | L0 | — | `s3:DeleteBucketWebsite` | — | none | control |
+| `DeleteBucketOwnershipControls` | L1 | ✔ | `s3:DeleteBucketOwnershipControls` | bucket:Update | none | control |
+| `DeleteBucketPolicy` | L1 | ✔ | `s3:DeleteBucketPolicy` | bucket:Update | none | control |
+| `DeleteBucketReplication` | L1 | ✔ | `s3:DeleteBucketReplication` | bucket:Update | none | control |
+| `DeleteBucketTagging` | L1 | ✔ | `s3:DeleteBucketTagging` | bucket:Update | none | control |
+| `DeleteBucketWebsite` | L1 | ✔ | `s3:DeleteBucketWebsite` | bucket:Update | none | control |
 | `DeleteObject` | L0 | — | `s3:DeleteObject` | — | none | control |
 | `DeleteObjectAnnotation` | L0 | — | `s3:DeleteObjectAnnotation` | — | none | control |
 | `DeleteObjectTagging` | L0 | — | `s3:DeleteObjectTagging` | — | none | control |
 | `DeleteObjects` | L0 | — | `s3:DeleteObjects` | — | none | control |
-| `DeletePublicAccessBlock` | L0 | — | `s3:DeletePublicAccessBlock` | — | none | control |
+| `DeletePublicAccessBlock` | L1 | ✔ | `s3:DeletePublicAccessBlock` | bucket:Update | none | control |
 | `GetBucketAbac` | L0 | — | `s3:GetBucketAbac` | — | none | control |
-| `GetBucketAccelerateConfiguration` | L0 | — | `s3:GetBucketAccelerateConfiguration` | — | none | control |
-| `GetBucketAcl` | L0 | — | `s3:GetBucketAcl` | — | none | control |
+| `GetBucketAccelerateConfiguration` | L1 | ✔ | `s3:GetBucketAccelerateConfiguration` | bucket:Read | none | control |
+| `GetBucketAcl` | L1 | ✔ | `s3:GetBucketAcl` | bucket:Read | none | control |
 | `GetBucketAnalyticsConfiguration` | L0 | — | `s3:GetBucketAnalyticsConfiguration` | — | none | control |
-| `GetBucketCors` | L0 | — | `s3:GetBucketCors` | — | none | control |
-| `GetBucketEncryption` | L0 | — | `s3:GetBucketEncryption` | — | none | control |
+| `GetBucketCors` | L1 | ✔ | `s3:GetBucketCors` | bucket:Read | none | control |
+| `GetBucketEncryption` | L1 | ✔ | `s3:GetBucketEncryption` | bucket:Read | none | control |
 | `GetBucketIntelligentTieringConfiguration` | L0 | — | `s3:GetBucketIntelligentTieringConfiguration` | — | none | control |
 | `GetBucketInventoryConfiguration` | L0 | — | `s3:GetBucketInventoryConfiguration` | — | none | control |
-| `GetBucketLifecycleConfiguration` | L0 | — | `s3:GetBucketLifecycleConfiguration` | — | none | control |
-| `GetBucketLocation` | L0 | — | `s3:GetBucketLocation` | — | none | control |
-| `GetBucketLogging` | L0 | — | `s3:GetBucketLogging` | — | none | control |
+| `GetBucketLifecycleConfiguration` | L1 | ✔ | `s3:GetBucketLifecycleConfiguration` | bucket:Read | none | control |
+| `GetBucketLocation` | L1 | ✔ | `s3:GetBucketLocation` | bucket:Read | none | control |
+| `GetBucketLogging` | L1 | ✔ | `s3:GetBucketLogging` | bucket:Read | none | control |
 | `GetBucketMetadataConfiguration` | L0 | — | `s3:GetBucketMetadataConfiguration` | — | none | control |
 | `GetBucketMetadataTableConfiguration` | L0 | — | `s3:GetBucketMetadataTableConfiguration` | — | none | control |
 | `GetBucketMetricsConfiguration` | L0 | — | `s3:GetBucketMetricsConfiguration` | — | none | control |
 | `GetBucketNotificationConfiguration` | L0 | — | `s3:GetBucketNotificationConfiguration` | — | none | control |
-| `GetBucketOwnershipControls` | L0 | — | `s3:GetBucketOwnershipControls` | — | none | control |
-| `GetBucketPolicy` | L0 | — | `s3:GetBucketPolicy` | — | none | control |
+| `GetBucketOwnershipControls` | L1 | ✔ | `s3:GetBucketOwnershipControls` | bucket:Read | none | control |
+| `GetBucketPolicy` | L1 | ✔ | `s3:GetBucketPolicy` | bucket:Read | none | control |
 | `GetBucketPolicyStatus` | L0 | — | `s3:GetBucketPolicyStatus` | — | none | control |
-| `GetBucketReplication` | L0 | — | `s3:GetBucketReplication` | — | none | control |
-| `GetBucketRequestPayment` | L0 | — | `s3:GetBucketRequestPayment` | — | none | control |
-| `GetBucketTagging` | L0 | — | `s3:GetBucketTagging` | — | none | control |
-| `GetBucketVersioning` | L0 | — | `s3:GetBucketVersioning` | — | none | control |
-| `GetBucketWebsite` | L0 | — | `s3:GetBucketWebsite` | — | none | control |
+| `GetBucketReplication` | L1 | ✔ | `s3:GetBucketReplication` | bucket:Read | none | control |
+| `GetBucketRequestPayment` | L1 | ✔ | `s3:GetBucketRequestPayment` | bucket:Read | none | control |
+| `GetBucketTagging` | L1 | ✔ | `s3:GetBucketTagging` | bucket:Read | none | control |
+| `GetBucketVersioning` | L1 | ✔ | `s3:GetBucketVersioning` | bucket:Read | none | control |
+| `GetBucketWebsite` | L1 | ✔ | `s3:GetBucketWebsite` | bucket:Read | none | control |
 | `GetObject` | L0 | — | `s3:GetObject` | — | none | control |
 | `GetObjectAcl` | L0 | — | `s3:GetObjectAcl` | — | none | control |
 | `GetObjectAnnotation` | L0 | — | `s3:GetObjectAnnotation` | — | none | control |
 | `GetObjectAttributes` | L0 | — | `s3:GetObjectAttributes` | — | none | control |
 | `GetObjectLegalHold` | L0 | — | `s3:GetObjectLegalHold` | — | none | control |
-| `GetObjectLockConfiguration` | L0 | — | `s3:GetObjectLockConfiguration` | — | none | control |
+| `GetObjectLockConfiguration` | L1 | ✔ | `s3:GetObjectLockConfiguration` | bucket:Read | none | control |
 | `GetObjectRetention` | L0 | — | `s3:GetObjectRetention` | — | none | control |
 | `GetObjectTagging` | L0 | — | `s3:GetObjectTagging` | — | none | control |
 | `GetObjectTorrent` | L0 | — | `s3:GetObjectTorrent` | — | none | control |
-| `GetPublicAccessBlock` | L0 | — | `s3:GetPublicAccessBlock` | — | none | control |
+| `GetPublicAccessBlock` | L1 | ✔ | `s3:GetPublicAccessBlock` | bucket:Read | none | control |
 | `HeadBucket` | L1 | ✔ | `s3:HeadBucket` | bucket:Read | none | control |
 | `HeadObject` | L0 | — | `s3:HeadObject` | — | none | control |
 | `ListBucketAnalyticsConfigurations` | L0 | — | `s3:ListBucketAnalyticsConfigurations` | — | none | control |
@@ -1267,32 +1267,32 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `ListObjectsV2` | L0 | — | `s3:ListObjectsV2` | — | none | control |
 | `ListParts` | L0 | — | `s3:ListParts` | — | none | control |
 | `PutBucketAbac` | L0 | — | `s3:PutBucketAbac` | — | none | control |
-| `PutBucketAccelerateConfiguration` | L0 | — | `s3:PutBucketAccelerateConfiguration` | — | none | control |
-| `PutBucketAcl` | L0 | — | `s3:PutBucketAcl` | — | none | control |
+| `PutBucketAccelerateConfiguration` | L1 | ✔ | `s3:PutBucketAccelerateConfiguration` | bucket:Update | none | control |
+| `PutBucketAcl` | L1 | ✔ | `s3:PutBucketAcl` | bucket:Update | none | control |
 | `PutBucketAnalyticsConfiguration` | L0 | — | `s3:PutBucketAnalyticsConfiguration` | — | none | control |
-| `PutBucketCors` | L0 | — | `s3:PutBucketCors` | — | none | control |
-| `PutBucketEncryption` | L0 | — | `s3:PutBucketEncryption` | — | none | control |
+| `PutBucketCors` | L1 | ✔ | `s3:PutBucketCors` | bucket:Update | none | control |
+| `PutBucketEncryption` | L1 | ✔ | `s3:PutBucketEncryption` | bucket:Update | none | control |
 | `PutBucketIntelligentTieringConfiguration` | L0 | — | `s3:PutBucketIntelligentTieringConfiguration` | — | none | control |
 | `PutBucketInventoryConfiguration` | L0 | — | `s3:PutBucketInventoryConfiguration` | — | none | control |
-| `PutBucketLifecycleConfiguration` | L0 | — | `s3:PutBucketLifecycleConfiguration` | — | none | control |
-| `PutBucketLogging` | L0 | — | `s3:PutBucketLogging` | — | none | control |
+| `PutBucketLifecycleConfiguration` | L1 | ✔ | `s3:PutBucketLifecycleConfiguration` | bucket:Update | none | control |
+| `PutBucketLogging` | L1 | ✔ | `s3:PutBucketLogging` | bucket:Update | none | control |
 | `PutBucketMetricsConfiguration` | L0 | — | `s3:PutBucketMetricsConfiguration` | — | none | control |
 | `PutBucketNotificationConfiguration` | L0 | — | `s3:PutBucketNotificationConfiguration` | — | none | control |
-| `PutBucketOwnershipControls` | L0 | — | `s3:PutBucketOwnershipControls` | — | none | control |
-| `PutBucketPolicy` | L0 | — | `s3:PutBucketPolicy` | — | none | control |
-| `PutBucketReplication` | L0 | — | `s3:PutBucketReplication` | — | none | control |
-| `PutBucketRequestPayment` | L0 | — | `s3:PutBucketRequestPayment` | — | none | control |
-| `PutBucketTagging` | L0 | — | `s3:PutBucketTagging` | — | none | control |
-| `PutBucketVersioning` | L0 | — | `s3:PutBucketVersioning` | — | none | control |
-| `PutBucketWebsite` | L0 | — | `s3:PutBucketWebsite` | — | none | control |
+| `PutBucketOwnershipControls` | L1 | ✔ | `s3:PutBucketOwnershipControls` | bucket:Update | none | control |
+| `PutBucketPolicy` | L1 | ✔ | `s3:PutBucketPolicy` | bucket:Update | none | control |
+| `PutBucketReplication` | L1 | ✔ | `s3:PutBucketReplication` | bucket:Update | none | control |
+| `PutBucketRequestPayment` | L1 | ✔ | `s3:PutBucketRequestPayment` | bucket:Update | none | control |
+| `PutBucketTagging` | L1 | ✔ | `s3:PutBucketTagging` | bucket:Update | none | control |
+| `PutBucketVersioning` | L1 | ✔ | `s3:PutBucketVersioning` | bucket:Update | none | control |
+| `PutBucketWebsite` | L1 | ✔ | `s3:PutBucketWebsite` | bucket:Update | none | control |
 | `PutObject` | L0 | — | `s3:PutObject` | — | none | control |
 | `PutObjectAcl` | L0 | — | `s3:PutObjectAcl` | — | none | control |
 | `PutObjectAnnotation` | L0 | — | `s3:PutObjectAnnotation` | — | none | control |
 | `PutObjectLegalHold` | L0 | — | `s3:PutObjectLegalHold` | — | none | control |
-| `PutObjectLockConfiguration` | L0 | — | `s3:PutObjectLockConfiguration` | — | none | control |
+| `PutObjectLockConfiguration` | L1 | ✔ | `s3:PutObjectLockConfiguration` | bucket:Update | none | control |
 | `PutObjectRetention` | L0 | — | `s3:PutObjectRetention` | — | none | control |
 | `PutObjectTagging` | L0 | — | `s3:PutObjectTagging` | — | none | control |
-| `PutPublicAccessBlock` | L0 | — | `s3:PutPublicAccessBlock` | — | none | control |
+| `PutPublicAccessBlock` | L1 | ✔ | `s3:PutPublicAccessBlock` | bucket:Update | none | control |
 | `RenameObject` | L0 | — | `s3:RenameObject` | — | none | control |
 | `RestoreObject` | L0 | — | `s3:RestoreObject` | — | none | control |
 | `SelectObjectContent` | L0 | — | `s3:SelectObjectContent` | — | none | control |
@@ -1314,17 +1314,17 @@ Secrets Manager — `mcle-svc-aws-secretsmanager` — spec `specs/aws/api/secret
 | `BatchGetSecretValue` | L0 | — | `secretsmanager:BatchGetSecretValue` | — | none | control |
 | `CancelRotateSecret` | L0 | — | `secretsmanager:CancelRotateSecret` | — | none | control |
 | `CreateSecret` | L1 | ✔ | `secretsmanager:CreateSecret` | secret:Create | none | control |
-| `DeleteResourcePolicy` | L0 | — | `secretsmanager:DeleteResourcePolicy` | — | none | control |
+| `DeleteResourcePolicy` | L1 | ✔ | `secretsmanager:DeleteResourcePolicy` | secret:Update | none | control |
 | `DeleteSecret` | L1 | ✔ | `secretsmanager:DeleteSecret` | secret:Delete | none | control |
 | `DescribeSecret` | L1 | ✔ | `secretsmanager:DescribeSecret` | secret:Read | none | control |
 | `DisassociateCrossAccountReplica` | L0 | — | `secretsmanager:DisassociateCrossAccountReplica` | — | none | control |
 | `GetRandomPassword` | L0 | — | `secretsmanager:GetRandomPassword` | — | none | control |
-| `GetResourcePolicy` | L0 | — | `secretsmanager:GetResourcePolicy` | — | none | control |
+| `GetResourcePolicy` | L1 | ✔ | `secretsmanager:GetResourcePolicy` | secret:Read | none | control |
 | `GetSecretValue` | L0 | — | `secretsmanager:GetSecretValue` | — | none | data |
 | `ListResourcePolicies` | L0 | — | `secretsmanager:ListResourcePolicies` | — | none | control |
 | `ListSecretVersionIds` | L0 | — | `secretsmanager:ListSecretVersionIds` | — | none | control |
 | `ListSecrets` | L1 | ✔ | `secretsmanager:ListSecrets` | secret:List | none | control |
-| `PutResourcePolicy` | L0 | — | `secretsmanager:PutResourcePolicy` | — | none | control |
+| `PutResourcePolicy` | L1 | ✔ | `secretsmanager:PutResourcePolicy` | secret:Update | none | control |
 | `PutSecretValue` | L0 | — | `secretsmanager:PutSecretValue` | — | none | data |
 | `RemoveRegionsFromReplication` | L0 | — | `secretsmanager:RemoveRegionsFromReplication` | — | none | control |
 | `ReplicateSecretToRegions` | L0 | — | `secretsmanager:ReplicateSecretToRegions` | — | none | control |
@@ -1368,7 +1368,7 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `ListSMSSandboxPhoneNumbers` | L0 | — | `sns:ListSMSSandboxPhoneNumbers` | — | none | control |
 | `ListSubscriptions` | L0 | — | `sns:ListSubscriptions` | — | none | control |
 | `ListSubscriptionsByTopic` | L0 | — | `sns:ListSubscriptionsByTopic` | — | none | control |
-| `ListTagsForResource` | L0 | — | `sns:ListTagsForResource` | — | none | control |
+| `ListTagsForResource` | L1 | ✔ | `sns:ListTagsForResource` | topic:Read | none | control |
 | `ListTopics` | L1 | ✔ | `sns:ListTopics` | topic:List | none | control |
 | `OptInPhoneNumber` | L0 | — | `sns:OptInPhoneNumber` | — | none | control |
 | `Publish` | L0 | — | `sns:Publish` | — | none | control |
@@ -1379,9 +1379,9 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `SetPlatformApplicationAttributes` | L0 | — | `sns:SetPlatformApplicationAttributes` | — | none | control |
 | `SetSMSAttributes` | L0 | — | `sns:SetSMSAttributes` | — | none | control |
 | `SetSubscriptionAttributes` | L0 | — | `sns:SetSubscriptionAttributes` | — | none | control |
-| `SetTopicAttributes` | L0 | — | `sns:SetTopicAttributes` | — | none | control |
+| `SetTopicAttributes` | L1 | ✔ | `sns:SetTopicAttributes` | topic:Update | none | control |
 | `Subscribe` | L0 | — | `sns:Subscribe` | — | none | control |
-| `TagResource` | L0 | — | `sns:TagResource` | — | none | control |
+| `TagResource` | L1 | ✔ | `sns:TagResource` | topic:Update | none | control |
 | `Unsubscribe` | L0 | — | `sns:Unsubscribe` | — | none | control |
 | `UntagResource` | L0 | — | `sns:UntagResource` | — | none | control |
 | `VerifySMSSandboxPhoneNumber` | L0 | — | `sns:VerifySMSSandboxPhoneNumber` | — | none | control |

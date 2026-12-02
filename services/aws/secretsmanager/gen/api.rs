@@ -43,8 +43,8 @@ pub trait Api: Send + Sync {
     async fn delete_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteResourcePolicyRequest>,
+    ) -> Result<DeleteResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_secret(
@@ -78,8 +78,8 @@ pub trait Api: Send + Sync {
     async fn get_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetResourcePolicyRequest>,
+    ) -> Result<GetResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_secret_value(
@@ -113,8 +113,8 @@ pub trait Api: Send + Sync {
     async fn put_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutResourcePolicyRequest>,
+    ) -> Result<PutResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_secret_value(
@@ -244,7 +244,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_secret(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_resource_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -276,7 +276,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.get_resource_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -308,7 +308,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_secrets(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.put_resource_policy(ctx, Request { body, raw: input })
                     .await?,

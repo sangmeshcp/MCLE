@@ -1,0 +1,132 @@
+"""Runs Terraform fixtures against MCLE: init, apply, plan (must be empty), destroy.
+
+Usage: python tests/terraform/run.py [cloud] [resource ...]
+Env: TERRAFORM (binary, default `terraform`), TF_CLI_CONFIG_FILE (e.g. a provider mirror),
+     TF_PLUGIN_CACHE_DIR (shared provider cache; default a temp dir), MCLE_BIN,
+     TF_RESULTS (JSON results path, default coverage/terraform/results-<cloud>.json),
+     TF_KEEP (keep work dirs; by default only failing fixtures' logs are kept).
+Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+TF = os.environ.get("TERRAFORM", "terraform")
+
+PROVIDERS = {
+    "aws": '''
+terraform {
+  required_providers {
+    aws = { source = "hashicorp/aws" }
+  }
+}
+provider "aws" {
+  region                      = "us-east-1"
+  access_key                  = "{access_key}"
+  secret_key                  = "test"
+  skip_credentials_validation = true
+  skip_requesting_account_id  = true
+  skip_metadata_api_check     = true
+  s3_use_path_style           = true
+}
+''',
+}
+
+
+def start_mcle():
+    binary = os.environ.get("MCLE_BIN") or os.path.join(ROOT, "target", "debug", "mcle")
+    d = tempfile.mkdtemp()
+    port_file = os.path.join(d, "port.json")
+    proc = subprocess.Popen([binary, "start", "--port", "0", "--port-file", port_file],
+                            stdout=subprocess.DEVNULL, stderr=open(os.path.join(d, "mcle.log"), "w"))
+    deadline = time.time() + 10
+    while not os.path.exists(port_file) or os.path.getsize(port_file) == 0:
+        if time.time() > deadline or proc.poll() is not None:
+            raise RuntimeError("mcle did not start")
+        time.sleep(0.05)
+    with open(port_file) as f:
+        return proc, f"http://127.0.0.1:{json.load(f)['http']}", d
+
+
+def sandbox(url, name):
+    req = urllib.request.Request(f"{url}/_mcle/sandboxes", data=json.dumps({"id": name}).encode(), method="POST")
+    return json.load(urllib.request.urlopen(req))
+
+
+def tf(args, cwd, env, log):
+    r = subprocess.run([TF, *args, "-no-color"], cwd=cwd, env=env, capture_output=True, text=True)
+    log.write(f"$ terraform {' '.join(args)}\n{r.stdout}{r.stderr}\n")
+    return r.returncode
+
+
+def run_fixture(url, cloud, resource, workdir):
+    sb = sandbox(url, f"tf-{resource.replace('_', '-')}")
+    d = os.path.join(workdir, resource)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "provider.tf"), "w") as f:
+        f.write(PROVIDERS[cloud].replace("{access_key}", sb["access_key"]))
+    shutil.copy(os.path.join(HERE, cloud, f"{resource}.tf"), os.path.join(d, "main.tf"))
+    env = {**os.environ, **sb["env"], "AWS_ENDPOINT_URL": url, "TF_IN_AUTOMATION": "1", "CHECKPOINT_DISABLE": "1",
+           "TF_PLUGIN_CACHE_DIR": os.environ.get("TF_PLUGIN_CACHE_DIR") or os.path.join(workdir, ".plugins")}
+    os.makedirs(env["TF_PLUGIN_CACHE_DIR"], exist_ok=True)
+    log_path = os.path.join(d, "terraform.log")
+    with open(log_path, "w") as log:
+        steps = [
+            ("init", ["init", "-input=false"]),
+            ("apply", ["apply", "-auto-approve", "-input=false"]),
+            ("plan", ["plan", "-detailed-exitcode", "-input=false"]),
+            ("destroy", ["destroy", "-auto-approve", "-input=false"]),
+        ]
+        for name, args in steps:
+            code = tf(args, d, env, log)
+            if code != 0:
+                if name == "plan" and code == 2:
+                    name = "plan (not empty)"
+                if name in ("apply", "plan", "plan (not empty)"):
+                    tf(["destroy", "-auto-approve", "-input=false"], d, env, log)
+                cleanup(d, keep_log=True)
+                return {"resource": resource, "ok": False, "failed": name, "log": log_path}
+    cleanup(d, keep_log=False)
+    return {"resource": resource, "ok": True, "log": log_path}
+
+
+def cleanup(d, keep_log):
+    if os.environ.get("TF_KEEP"):
+        return
+    if keep_log:
+        shutil.rmtree(os.path.join(d, ".terraform"), ignore_errors=True)
+    else:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def main():
+    cloud = sys.argv[1] if len(sys.argv) > 1 else "aws"
+    wanted = sys.argv[2:] or sorted(f[:-3] for f in os.listdir(os.path.join(HERE, cloud)) if f.endswith(".tf"))
+    proc, url, d = start_mcle()
+    results = []
+    try:
+        for r in wanted:
+            res = run_fixture(url, cloud, r, d)
+            results.append(res)
+            print(("PASS " if res["ok"] else f"FAIL ({res['failed']}) ") + r + ("" if res["ok"] else f"  {res['log']}"), flush=True)
+    finally:
+        proc.terminate()
+        proc.wait(timeout=5)
+        shutil.rmtree(os.path.join(d, ".plugins"), ignore_errors=True)
+    out = os.environ.get("TF_RESULTS") or os.path.join(ROOT, "coverage", "terraform", f"results-{cloud}.json")
+    if not sys.argv[2:]:
+        with open(out, "w") as f:
+            json.dump({"cloud": cloud, "results": [{k: v for k, v in x.items() if k != "log"} for x in results]}, f, indent=2)
+            f.write("\n")
+    sys.exit(0 if all(x["ok"] for x in results) else 1)
+
+
+if __name__ == "__main__":
+    main()

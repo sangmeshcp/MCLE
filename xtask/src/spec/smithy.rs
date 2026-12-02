@@ -180,12 +180,36 @@ pub fn xml_hints(doc: &Value, ops: &[String]) -> BTreeMap<String, String> {
         s.get("type").and_then(Value::as_str) == Some("operation")
             && ops.iter().any(|o| o == short(id))
     }) {
-        let root = s
+        let output = s
             .pointer("/output/target")
             .and_then(Value::as_str)
-            .and_then(|t| shapes.get(t))
-            .and_then(|o| o.pointer("/traits/smithy.api#xmlName"))
-            .and_then(Value::as_str);
+            .and_then(|t| shapes.get(t));
+        // A structure `httpPayload` member is the document root (its xmlName, its target's, or its name).
+        let payload_root = output
+            .and_then(|o| o.get("members"))
+            .and_then(Value::as_object)
+            .and_then(|m| {
+                m.iter()
+                    .find(|(_, v)| v.pointer("/traits/smithy.api#httpPayload").is_some())
+            })
+            .and_then(|(name, m)| {
+                let target = m
+                    .get("target")
+                    .and_then(Value::as_str)
+                    .and_then(|t| shapes.get(t))?;
+                if target.get("type").and_then(Value::as_str) != Some("structure") {
+                    return None;
+                }
+                m.pointer("/traits/smithy.api#xmlName")
+                    .or_else(|| target.pointer("/traits/smithy.api#xmlName"))
+                    .and_then(Value::as_str)
+                    .or(Some(name.as_str()))
+            });
+        let root = payload_root.or_else(|| {
+            output
+                .and_then(|o| o.pointer("/traits/smithy.api#xmlName"))
+                .and_then(Value::as_str)
+        });
         if let Some(r) = root {
             out.insert(format!("xml_root.{}", short(id)), r.to_string());
         }

@@ -190,8 +190,8 @@ pub trait Api: Send + Sync {
     async fn list_tags_for_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTagsForResourceRequest>,
+    ) -> Result<ListTagsForResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_topics(
@@ -267,7 +267,7 @@ pub trait Api: Send + Sync {
     async fn set_topic_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<SetTopicAttributesInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -281,8 +281,8 @@ pub trait Api: Send + Sync {
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TagResourceRequest>,
+    ) -> Result<TagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn unsubscribe(
@@ -500,7 +500,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TAGS_FOR_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTagsForResourceRequest = decode(&input.body)?;
             encode(
                 api.list_tags_for_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -568,7 +568,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_TOPIC_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetTopicAttributesInput = decode(&input.body)?;
             encode(
                 api.set_topic_attributes(ctx, Request { body, raw: input })
                     .await?,
@@ -579,7 +579,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.subscribe(ctx, Request { body, raw: input }).await?)
         }
         super::op::TAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagResourceRequest = decode(&input.body)?;
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNSUBSCRIBE => {

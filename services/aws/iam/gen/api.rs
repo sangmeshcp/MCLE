@@ -36,7 +36,7 @@ pub trait Api: Send + Sync {
     async fn add_role_to_instance_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<AddRoleToInstanceProfileRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -113,8 +113,8 @@ pub trait Api: Send + Sync {
     async fn create_instance_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateInstanceProfileRequest>,
+    ) -> Result<CreateInstanceProfileResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_login_profile(
@@ -232,7 +232,7 @@ pub trait Api: Send + Sync {
     async fn delete_instance_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteInstanceProfileRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -533,8 +533,8 @@ pub trait Api: Send + Sync {
     async fn get_instance_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetInstanceProfileRequest>,
+    ) -> Result<GetInstanceProfileResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_login_profile(
@@ -743,15 +743,15 @@ pub trait Api: Send + Sync {
     async fn list_instance_profiles(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListInstanceProfilesRequest>,
+    ) -> Result<ListInstanceProfilesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_instance_profiles_for_role(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListInstanceProfilesForRoleRequest>,
+    ) -> Result<ListInstanceProfilesForRoleResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_mfa_device_tags(
@@ -974,7 +974,7 @@ pub trait Api: Send + Sync {
     async fn remove_role_from_instance_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RemoveRoleFromInstanceProfileRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1322,7 +1322,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ADD_ROLE_TO_INSTANCE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AddRoleToInstanceProfileRequest = decode(&input.body)?;
             encode(
                 api.add_role_to_instance_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -1396,7 +1396,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_INSTANCE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateInstanceProfileRequest = decode(&input.body)?;
             encode(
                 api.create_instance_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -1503,7 +1503,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_INSTANCE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteInstanceProfileRequest = decode(&input.body)?;
             encode(
                 api.delete_instance_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -1798,7 +1798,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_INSTANCE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetInstanceProfileRequest = decode(&input.body)?;
             encode(
                 api.get_instance_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -1999,14 +1999,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_INSTANCE_PROFILES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListInstanceProfilesRequest = decode(&input.body)?;
             encode(
                 api.list_instance_profiles(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_INSTANCE_PROFILES_FOR_ROLE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListInstanceProfilesForRoleRequest = decode(&input.body)?;
             encode(
                 api.list_instance_profiles_for_role(ctx, Request { body, raw: input })
                     .await?,
@@ -2224,7 +2224,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REMOVE_ROLE_FROM_INSTANCE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveRoleFromInstanceProfileRequest = decode(&input.body)?;
             encode(
                 api.remove_role_from_instance_profile(ctx, Request { body, raw: input })
                     .await?,

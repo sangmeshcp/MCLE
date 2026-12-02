@@ -86,6 +86,7 @@ pub fn render(op: &str, xmlns: &str, request_id: &str, result: &Value) -> OpOutp
         default_item: "member",
         hint: &|_| None,
         rename: xml::same,
+        wire: false,
     };
     render_with(op, xmlns, request_id, result, &style)
 }
