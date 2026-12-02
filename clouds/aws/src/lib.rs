@@ -94,6 +94,7 @@ impl CloudAdapter for AwsAdapter {
             query_keys: Vec::new(),
             target: head.header("x-amz-target"),
             action: body.get("Action").and_then(Value::as_str),
+            service_hint: signing_service(head),
         }
     }
 
@@ -232,11 +233,59 @@ impl CloudAdapter for AwsAdapter {
     }
 }
 
+/// SigV4 signing name from the `Authorization` header or a presigned URL's `X-Amz-Credential`
+/// (`AKID/date/region/<service>/aws4_request`).
+fn signing_service(head: &RequestHead) -> Option<&str> {
+    let cred = match head.header("authorization") {
+        Some(a) => a.split("Credential=").nth(1)?,
+        None => head
+            .query
+            .split('&')
+            .find_map(|kv| kv.strip_prefix("X-Amz-Credential="))?,
+    };
+    let mut parts = cred.split(['/', ',']).skip(3);
+    parts
+        .next()
+        .or_else(|| {
+            // Presigned credentials are percent-encoded (`%2F`).
+            cred.split("%2F").nth(3)
+        })
+        .filter(|s| !s.is_empty() && !s.contains('%'))
+}
+
 fn json_content_type(protocol: &str) -> Option<&'static str> {
     match protocol {
         "awsJson1_0" => Some("application/x-amz-json-1.0"),
         "awsJson1_1" => Some("application/x-amz-json-1.1"),
         "restJson1" => Some("application/json"),
         _ => None,
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::expect_used)]
+mod tests {
+    use super::*;
+
+    fn head(auth: Option<&str>, query: &str) -> RequestHead {
+        RequestHead {
+            method: "GET".into(),
+            path: "/".into(),
+            query: query.into(),
+            host: "localhost".into(),
+            headers: auth
+                .map(|a| vec![("authorization".into(), a.into())])
+                .unwrap_or_default(),
+        }
+    }
+
+    #[test]
+    fn signing_service_from_header_and_presigned_url() {
+        let h = head(Some("AWS4-HMAC-SHA256 Credential=AKID/20261202/us-east-1/s3/aws4_request, SignedHeaders=host, Signature=x"), "");
+        assert_eq!(signing_service(&h), Some("s3"));
+        let q = head(None, "X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID%2F20261202%2Fus-east-1%2Fsqs%2Faws4_request");
+        assert_eq!(signing_service(&q), Some("sqs"));
+        assert_eq!(signing_service(&head(Some("Bearer x"), "")), None);
+        assert_eq!(signing_service(&head(None, "")), None);
     }
 }

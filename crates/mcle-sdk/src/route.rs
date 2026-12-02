@@ -33,6 +33,9 @@ pub struct RouteRequest<'a> {
     pub query_keys: Vec<&'a str>,
     pub target: Option<&'a str>,
     pub action: Option<&'a str>,
+    /// Service the client addressed, when the protocol says (AWS: SigV4 signing name).
+    /// The gateway routes only to services with that `signing_name` when any exist.
+    pub service_hint: Option<&'a str>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
