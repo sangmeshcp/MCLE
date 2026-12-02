@@ -14,6 +14,89 @@ license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
 
 
+
+[[spec]]
+path = "specs/aws/api/sts.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/sts/service/2011-06-15/sts-2011-06-15.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/sts.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/sts/v1/sts-api.json"
+format = "discovery"
+ref = "1be593613920c8bef887e96e1a82e9a97398628c"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/iamcredentials.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/iamcredentials/v1/iamcredentials-api.json"
+format = "discovery"
+ref = "1be593613920c8bef887e96e1a82e9a97398628c"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/imds.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/azure/api/entra.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/azure/api/managedidentity.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/gcp/api/metadata.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/gcp/api/oauth2.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/vpcmetadata.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/oci/api/auth.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/oci/api/imds.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
 [[spec]]
 path = "specs/aws/api/sns.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/sns/service/2010-03-31/sns-2010-03-31.json"
