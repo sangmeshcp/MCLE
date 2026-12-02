@@ -127,8 +127,8 @@ pub trait Api: Send + Sync {
     async fn create_open_id_connect_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateOpenIDConnectProviderRequest>,
+    ) -> Result<CreateOpenIDConnectProviderResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_policy(
@@ -246,7 +246,7 @@ pub trait Api: Send + Sync {
     async fn delete_open_id_connect_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteOpenIDConnectProviderRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -554,8 +554,8 @@ pub trait Api: Send + Sync {
     async fn get_open_id_connect_provider(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetOpenIDConnectProviderRequest>,
+    ) -> Result<GetOpenIDConnectProviderResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_organizations_access_report(
@@ -771,15 +771,15 @@ pub trait Api: Send + Sync {
     async fn list_open_id_connect_provider_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListOpenIDConnectProviderTagsRequest>,
+    ) -> Result<ListOpenIDConnectProviderTagsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_open_id_connect_providers(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListOpenIDConnectProvidersRequest>,
+    ) -> Result<ListOpenIDConnectProvidersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_organizations_features(
@@ -1410,7 +1410,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_OPEN_ID_CONNECT_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateOpenIDConnectProviderRequest = decode(&input.body)?;
             encode(
                 api.create_open_id_connect_provider(ctx, Request { body, raw: input })
                     .await?,
@@ -1517,7 +1517,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_OPEN_ID_CONNECT_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteOpenIDConnectProviderRequest = decode(&input.body)?;
             encode(
                 api.delete_open_id_connect_provider(ctx, Request { body, raw: input })
                     .await?,
@@ -1819,7 +1819,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_OPEN_ID_CONNECT_PROVIDER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetOpenIDConnectProviderRequest = decode(&input.body)?;
             encode(
                 api.get_open_id_connect_provider(ctx, Request { body, raw: input })
                     .await?,
@@ -2027,14 +2027,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_OPEN_ID_CONNECT_PROVIDER_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListOpenIDConnectProviderTagsRequest = decode(&input.body)?;
             encode(
                 api.list_open_id_connect_provider_tags(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_OPEN_ID_CONNECT_PROVIDERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListOpenIDConnectProvidersRequest = decode(&input.body)?;
             encode(
                 api.list_open_id_connect_providers(ctx, Request { body, raw: input })
                     .await?,

@@ -17,6 +17,24 @@ status = "vendored"
 
 
 
+
+[[spec]]
+path = "specs/aws/api/dynamodb.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/events.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
 [[spec]]
 path = "specs/aws/api/sqs.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/sqs/service/2012-11-05/sqs-2012-11-05.json"

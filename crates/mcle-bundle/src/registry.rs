@@ -4,7 +4,9 @@ use mcle_gateway::Plugins;
 use mcle_sdk::Host;
 
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
+    ("aws", "dynamodb", "aws-dynamodb"),
     ("aws", "ec2", "aws-ec2"),
+    ("aws", "events", "aws-events"),
     ("aws", "iam", "aws-iam"),
     ("aws", "imds", "aws-imds"),
     ("aws", "kms", "aws-kms"),
@@ -45,8 +47,14 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-aws")]
     if on("aws") {
         let adapter = mcle_cloud_aws::adapter(host);
+        #[cfg(feature = "aws-dynamodb")]
+        p.services
+            .push(mcle_svc_aws_dynamodb::facade(host, &*adapter));
         #[cfg(feature = "aws-ec2")]
         p.services.push(mcle_svc_aws_ec2::facade(host, &*adapter));
+        #[cfg(feature = "aws-events")]
+        p.services
+            .push(mcle_svc_aws_events::facade(host, &*adapter));
         #[cfg(feature = "aws-iam")]
         p.services.push(mcle_svc_aws_iam::facade(host, &*adapter));
         #[cfg(feature = "aws-imds")]

@@ -104,6 +104,13 @@ pub struct CORSRule {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CommonPrefix {
+    #[serde(rename = "Prefix", skip_serializing_if = "Option::is_none")]
+    pub prefix: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Condition {
     #[serde(
         rename = "HttpErrorCodeReturnedEquals",
@@ -112,6 +119,229 @@ pub struct Condition {
     pub http_error_code_returned_equals: Option<String>,
     #[serde(rename = "KeyPrefixEquals", skip_serializing_if = "Option::is_none")]
     pub key_prefix_equals: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyObjectOutput {
+    #[serde(rename = "BucketKeyEnabled", skip_serializing_if = "Option::is_none")]
+    pub bucket_key_enabled: Option<bool>,
+    #[serde(rename = "CopyObjectResult", skip_serializing_if = "Option::is_none")]
+    pub copy_object_result: Option<Box<CopyObjectResult>>,
+    #[serde(
+        rename = "CopySourceVersionId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub copy_source_version_id: Option<String>,
+    #[serde(rename = "Expiration", skip_serializing_if = "Option::is_none")]
+    pub expiration: Option<String>,
+    #[serde(rename = "RequestCharged", skip_serializing_if = "Option::is_none")]
+    pub request_charged: Option<String>,
+    #[serde(
+        rename = "SSECustomerAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sse_customer_algorithm: Option<String>,
+    #[serde(rename = "SSECustomerKeyMD5", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key_md5: Option<String>,
+    #[serde(
+        rename = "SSEKMSEncryptionContext",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ssekms_encryption_context: Option<String>,
+    #[serde(rename = "SSEKMSKeyId", skip_serializing_if = "Option::is_none")]
+    pub ssekms_key_id: Option<String>,
+    #[serde(
+        rename = "ServerSideEncryption",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub server_side_encryption: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyObjectRequest {
+    #[serde(rename = "ACL", skip_serializing_if = "Option::is_none")]
+    pub acl: Option<String>,
+    #[serde(
+        rename = "AnnotationDirective",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub annotation_directive: Option<String>,
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "BucketKeyEnabled", skip_serializing_if = "Option::is_none")]
+    pub bucket_key_enabled: Option<bool>,
+    #[serde(rename = "CacheControl", skip_serializing_if = "Option::is_none")]
+    pub cache_control: Option<String>,
+    #[serde(rename = "ChecksumAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub checksum_algorithm: Option<String>,
+    #[serde(rename = "ContentDisposition", skip_serializing_if = "Option::is_none")]
+    pub content_disposition: Option<String>,
+    #[serde(rename = "ContentEncoding", skip_serializing_if = "Option::is_none")]
+    pub content_encoding: Option<String>,
+    #[serde(rename = "ContentLanguage", skip_serializing_if = "Option::is_none")]
+    pub content_language: Option<String>,
+    #[serde(rename = "ContentType", skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    #[serde(rename = "CopySource", skip_serializing_if = "Option::is_none")]
+    pub copy_source: Option<String>,
+    #[serde(rename = "CopySourceIfMatch", skip_serializing_if = "Option::is_none")]
+    pub copy_source_if_match: Option<String>,
+    #[serde(
+        rename = "CopySourceIfModifiedSince",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub copy_source_if_modified_since: Option<serde_json::Value>,
+    #[serde(
+        rename = "CopySourceIfNoneMatch",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub copy_source_if_none_match: Option<String>,
+    #[serde(
+        rename = "CopySourceIfUnmodifiedSince",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub copy_source_if_unmodified_since: Option<serde_json::Value>,
+    #[serde(
+        rename = "CopySourceSSECustomerAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub copy_source_sse_customer_algorithm: Option<String>,
+    #[serde(
+        rename = "CopySourceSSECustomerKey",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub copy_source_sse_customer_key: Option<String>,
+    #[serde(
+        rename = "CopySourceSSECustomerKeyMD5",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub copy_source_sse_customer_key_md5: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(
+        rename = "ExpectedSourceBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_source_bucket_owner: Option<String>,
+    #[serde(rename = "Expires", skip_serializing_if = "Option::is_none")]
+    pub expires: Option<String>,
+    #[serde(rename = "GrantFullControl", skip_serializing_if = "Option::is_none")]
+    pub grant_full_control: Option<String>,
+    #[serde(rename = "GrantRead", skip_serializing_if = "Option::is_none")]
+    pub grant_read: Option<String>,
+    #[serde(rename = "GrantReadACP", skip_serializing_if = "Option::is_none")]
+    pub grant_read_acp: Option<String>,
+    #[serde(rename = "GrantWriteACP", skip_serializing_if = "Option::is_none")]
+    pub grant_write_acp: Option<String>,
+    #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
+    pub if_match: Option<String>,
+    #[serde(rename = "IfNoneMatch", skip_serializing_if = "Option::is_none")]
+    pub if_none_match: Option<String>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "MetadataDirective", skip_serializing_if = "Option::is_none")]
+    pub metadata_directive: Option<String>,
+    #[serde(
+        rename = "ObjectLockEventHold",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold: Option<String>,
+    #[serde(
+        rename = "ObjectLockEventHoldDurationDays",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold_duration_days: Option<i64>,
+    #[serde(
+        rename = "ObjectLockEventHoldDurationYears",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold_duration_years: Option<i64>,
+    #[serde(
+        rename = "ObjectLockLegalHoldStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_legal_hold_status: Option<String>,
+    #[serde(rename = "ObjectLockMode", skip_serializing_if = "Option::is_none")]
+    pub object_lock_mode: Option<String>,
+    #[serde(
+        rename = "ObjectLockRetainUntilDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_retain_until_date: Option<serde_json::Value>,
+    #[serde(rename = "RequestPayer", skip_serializing_if = "Option::is_none")]
+    pub request_payer: Option<String>,
+    #[serde(
+        rename = "SSECustomerAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sse_customer_algorithm: Option<String>,
+    #[serde(rename = "SSECustomerKey", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key: Option<String>,
+    #[serde(rename = "SSECustomerKeyMD5", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key_md5: Option<String>,
+    #[serde(
+        rename = "SSEKMSEncryptionContext",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ssekms_encryption_context: Option<String>,
+    #[serde(rename = "SSEKMSKeyId", skip_serializing_if = "Option::is_none")]
+    pub ssekms_key_id: Option<String>,
+    #[serde(
+        rename = "ServerSideEncryption",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub server_side_encryption: Option<String>,
+    #[serde(rename = "StorageClass", skip_serializing_if = "Option::is_none")]
+    pub storage_class: Option<String>,
+    #[serde(rename = "Tagging", skip_serializing_if = "Option::is_none")]
+    pub tagging: Option<String>,
+    #[serde(rename = "TaggingDirective", skip_serializing_if = "Option::is_none")]
+    pub tagging_directive: Option<String>,
+    #[serde(
+        rename = "WebsiteRedirectLocation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub website_redirect_location: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CopyObjectResult {
+    #[serde(rename = "ChecksumCRC32", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc32: Option<String>,
+    #[serde(rename = "ChecksumCRC32C", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc32_c: Option<String>,
+    #[serde(rename = "ChecksumCRC64NVME", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc64_nvme: Option<String>,
+    #[serde(rename = "ChecksumMD5", skip_serializing_if = "Option::is_none")]
+    pub checksum_md5: Option<String>,
+    #[serde(rename = "ChecksumSHA1", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha1: Option<String>,
+    #[serde(rename = "ChecksumSHA256", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha256: Option<String>,
+    #[serde(rename = "ChecksumSHA512", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha512: Option<String>,
+    #[serde(rename = "ChecksumType", skip_serializing_if = "Option::is_none")]
+    pub checksum_type: Option<String>,
+    #[serde(rename = "ChecksumXXHASH128", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash128: Option<String>,
+    #[serde(rename = "ChecksumXXHASH3", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash3: Option<String>,
+    #[serde(rename = "ChecksumXXHASH64", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash64: Option<String>,
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "LastModified", skip_serializing_if = "Option::is_none")]
+    pub last_modified: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -295,6 +525,74 @@ pub struct DeleteBucketWebsiteRequest {
 pub struct DeleteMarkerReplication {
     #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteObjectOutput {
+    #[serde(rename = "DeleteMarker", skip_serializing_if = "Option::is_none")]
+    pub delete_marker: Option<bool>,
+    #[serde(rename = "RequestCharged", skip_serializing_if = "Option::is_none")]
+    pub request_charged: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteObjectRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(
+        rename = "BypassGovernanceRetention",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bypass_governance_retention: Option<bool>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
+    pub if_match: Option<String>,
+    #[serde(
+        rename = "IfMatchLastModifiedTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub if_match_last_modified_time: Option<serde_json::Value>,
+    #[serde(rename = "IfMatchSize", skip_serializing_if = "Option::is_none")]
+    pub if_match_size: Option<i64>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "MFA", skip_serializing_if = "Option::is_none")]
+    pub mfa: Option<String>,
+    #[serde(rename = "RequestPayer", skip_serializing_if = "Option::is_none")]
+    pub request_payer: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteObjectTaggingOutput {
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteObjectTaggingRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -687,6 +985,222 @@ pub struct GetObjectLockConfigurationRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct GetObjectOutput {
+    #[serde(rename = "AcceptRanges", skip_serializing_if = "Option::is_none")]
+    pub accept_ranges: Option<String>,
+    #[serde(rename = "Body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    #[serde(rename = "BucketKeyEnabled", skip_serializing_if = "Option::is_none")]
+    pub bucket_key_enabled: Option<bool>,
+    #[serde(rename = "CacheControl", skip_serializing_if = "Option::is_none")]
+    pub cache_control: Option<String>,
+    #[serde(rename = "ChecksumCRC32", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc32: Option<String>,
+    #[serde(rename = "ChecksumCRC32C", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc32_c: Option<String>,
+    #[serde(rename = "ChecksumCRC64NVME", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc64_nvme: Option<String>,
+    #[serde(rename = "ChecksumMD5", skip_serializing_if = "Option::is_none")]
+    pub checksum_md5: Option<String>,
+    #[serde(rename = "ChecksumSHA1", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha1: Option<String>,
+    #[serde(rename = "ChecksumSHA256", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha256: Option<String>,
+    #[serde(rename = "ChecksumSHA512", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha512: Option<String>,
+    #[serde(rename = "ChecksumType", skip_serializing_if = "Option::is_none")]
+    pub checksum_type: Option<String>,
+    #[serde(rename = "ChecksumXXHASH128", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash128: Option<String>,
+    #[serde(rename = "ChecksumXXHASH3", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash3: Option<String>,
+    #[serde(rename = "ChecksumXXHASH64", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash64: Option<String>,
+    #[serde(rename = "ContentDisposition", skip_serializing_if = "Option::is_none")]
+    pub content_disposition: Option<String>,
+    #[serde(rename = "ContentEncoding", skip_serializing_if = "Option::is_none")]
+    pub content_encoding: Option<String>,
+    #[serde(rename = "ContentLanguage", skip_serializing_if = "Option::is_none")]
+    pub content_language: Option<String>,
+    #[serde(rename = "ContentLength", skip_serializing_if = "Option::is_none")]
+    pub content_length: Option<i64>,
+    #[serde(rename = "ContentRange", skip_serializing_if = "Option::is_none")]
+    pub content_range: Option<String>,
+    #[serde(rename = "ContentType", skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    #[serde(rename = "DeleteMarker", skip_serializing_if = "Option::is_none")]
+    pub delete_marker: Option<bool>,
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "Expiration", skip_serializing_if = "Option::is_none")]
+    pub expiration: Option<String>,
+    #[serde(rename = "Expires", skip_serializing_if = "Option::is_none")]
+    pub expires: Option<String>,
+    #[serde(rename = "LastModified", skip_serializing_if = "Option::is_none")]
+    pub last_modified: Option<serde_json::Value>,
+    #[serde(rename = "Metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "MissingMeta", skip_serializing_if = "Option::is_none")]
+    pub missing_meta: Option<i64>,
+    #[serde(
+        rename = "ObjectLockEventHold",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold: Option<String>,
+    #[serde(
+        rename = "ObjectLockEventHoldDurationDays",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold_duration_days: Option<i64>,
+    #[serde(
+        rename = "ObjectLockEventHoldDurationYears",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold_duration_years: Option<i64>,
+    #[serde(
+        rename = "ObjectLockLegalHoldStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_legal_hold_status: Option<String>,
+    #[serde(rename = "ObjectLockMode", skip_serializing_if = "Option::is_none")]
+    pub object_lock_mode: Option<String>,
+    #[serde(
+        rename = "ObjectLockRetainUntilDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_retain_until_date: Option<serde_json::Value>,
+    #[serde(rename = "PartsCount", skip_serializing_if = "Option::is_none")]
+    pub parts_count: Option<i64>,
+    #[serde(rename = "ReplicationStatus", skip_serializing_if = "Option::is_none")]
+    pub replication_status: Option<String>,
+    #[serde(rename = "RequestCharged", skip_serializing_if = "Option::is_none")]
+    pub request_charged: Option<String>,
+    #[serde(rename = "Restore", skip_serializing_if = "Option::is_none")]
+    pub restore: Option<String>,
+    #[serde(
+        rename = "SSECustomerAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sse_customer_algorithm: Option<String>,
+    #[serde(rename = "SSECustomerKeyMD5", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key_md5: Option<String>,
+    #[serde(rename = "SSEKMSKeyId", skip_serializing_if = "Option::is_none")]
+    pub ssekms_key_id: Option<String>,
+    #[serde(
+        rename = "ServerSideEncryption",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub server_side_encryption: Option<String>,
+    #[serde(rename = "StorageClass", skip_serializing_if = "Option::is_none")]
+    pub storage_class: Option<String>,
+    #[serde(rename = "TagCount", skip_serializing_if = "Option::is_none")]
+    pub tag_count: Option<i64>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+    #[serde(
+        rename = "WebsiteRedirectLocation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub website_redirect_location: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetObjectRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "ChecksumMode", skip_serializing_if = "Option::is_none")]
+    pub checksum_mode: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
+    pub if_match: Option<String>,
+    #[serde(rename = "IfModifiedSince", skip_serializing_if = "Option::is_none")]
+    pub if_modified_since: Option<serde_json::Value>,
+    #[serde(rename = "IfNoneMatch", skip_serializing_if = "Option::is_none")]
+    pub if_none_match: Option<String>,
+    #[serde(rename = "IfUnmodifiedSince", skip_serializing_if = "Option::is_none")]
+    pub if_unmodified_since: Option<serde_json::Value>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "PartNumber", skip_serializing_if = "Option::is_none")]
+    pub part_number: Option<i64>,
+    #[serde(rename = "Range", skip_serializing_if = "Option::is_none")]
+    pub range: Option<String>,
+    #[serde(rename = "RequestPayer", skip_serializing_if = "Option::is_none")]
+    pub request_payer: Option<String>,
+    #[serde(
+        rename = "ResponseCacheControl",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_cache_control: Option<String>,
+    #[serde(
+        rename = "ResponseContentDisposition",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_content_disposition: Option<String>,
+    #[serde(
+        rename = "ResponseContentEncoding",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_content_encoding: Option<String>,
+    #[serde(
+        rename = "ResponseContentLanguage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_content_language: Option<String>,
+    #[serde(
+        rename = "ResponseContentType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_content_type: Option<String>,
+    #[serde(rename = "ResponseExpires", skip_serializing_if = "Option::is_none")]
+    pub response_expires: Option<serde_json::Value>,
+    #[serde(
+        rename = "SSECustomerAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sse_customer_algorithm: Option<String>,
+    #[serde(rename = "SSECustomerKey", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key: Option<String>,
+    #[serde(rename = "SSECustomerKeyMD5", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key_md5: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetObjectTaggingOutput {
+    #[serde(rename = "TagSet", skip_serializing_if = "Option::is_none")]
+    pub tag_set: Option<Vec<Tag>>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetObjectTaggingRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "RequestPayer", skip_serializing_if = "Option::is_none")]
+    pub request_payer: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GetPublicAccessBlockOutput {
     #[serde(
         rename = "PublicAccessBlockConfiguration",
@@ -756,6 +1270,195 @@ pub struct HeadBucketRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub expected_bucket_owner: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HeadObjectOutput {
+    #[serde(rename = "AcceptRanges", skip_serializing_if = "Option::is_none")]
+    pub accept_ranges: Option<String>,
+    #[serde(rename = "ArchiveStatus", skip_serializing_if = "Option::is_none")]
+    pub archive_status: Option<String>,
+    #[serde(rename = "BucketKeyEnabled", skip_serializing_if = "Option::is_none")]
+    pub bucket_key_enabled: Option<bool>,
+    #[serde(rename = "CacheControl", skip_serializing_if = "Option::is_none")]
+    pub cache_control: Option<String>,
+    #[serde(rename = "ChecksumCRC32", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc32: Option<String>,
+    #[serde(rename = "ChecksumCRC32C", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc32_c: Option<String>,
+    #[serde(rename = "ChecksumCRC64NVME", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc64_nvme: Option<String>,
+    #[serde(rename = "ChecksumMD5", skip_serializing_if = "Option::is_none")]
+    pub checksum_md5: Option<String>,
+    #[serde(rename = "ChecksumSHA1", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha1: Option<String>,
+    #[serde(rename = "ChecksumSHA256", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha256: Option<String>,
+    #[serde(rename = "ChecksumSHA512", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha512: Option<String>,
+    #[serde(rename = "ChecksumType", skip_serializing_if = "Option::is_none")]
+    pub checksum_type: Option<String>,
+    #[serde(rename = "ChecksumXXHASH128", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash128: Option<String>,
+    #[serde(rename = "ChecksumXXHASH3", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash3: Option<String>,
+    #[serde(rename = "ChecksumXXHASH64", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash64: Option<String>,
+    #[serde(rename = "ContentDisposition", skip_serializing_if = "Option::is_none")]
+    pub content_disposition: Option<String>,
+    #[serde(rename = "ContentEncoding", skip_serializing_if = "Option::is_none")]
+    pub content_encoding: Option<String>,
+    #[serde(rename = "ContentLanguage", skip_serializing_if = "Option::is_none")]
+    pub content_language: Option<String>,
+    #[serde(rename = "ContentLength", skip_serializing_if = "Option::is_none")]
+    pub content_length: Option<i64>,
+    #[serde(rename = "ContentRange", skip_serializing_if = "Option::is_none")]
+    pub content_range: Option<String>,
+    #[serde(rename = "ContentType", skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    #[serde(rename = "DeleteMarker", skip_serializing_if = "Option::is_none")]
+    pub delete_marker: Option<bool>,
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "Expiration", skip_serializing_if = "Option::is_none")]
+    pub expiration: Option<String>,
+    #[serde(rename = "Expires", skip_serializing_if = "Option::is_none")]
+    pub expires: Option<String>,
+    #[serde(rename = "LastModified", skip_serializing_if = "Option::is_none")]
+    pub last_modified: Option<serde_json::Value>,
+    #[serde(rename = "Metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "MissingMeta", skip_serializing_if = "Option::is_none")]
+    pub missing_meta: Option<i64>,
+    #[serde(
+        rename = "ObjectLockEventHold",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold: Option<String>,
+    #[serde(
+        rename = "ObjectLockEventHoldDurationDays",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold_duration_days: Option<i64>,
+    #[serde(
+        rename = "ObjectLockEventHoldDurationYears",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold_duration_years: Option<i64>,
+    #[serde(
+        rename = "ObjectLockLegalHoldStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_legal_hold_status: Option<String>,
+    #[serde(rename = "ObjectLockMode", skip_serializing_if = "Option::is_none")]
+    pub object_lock_mode: Option<String>,
+    #[serde(
+        rename = "ObjectLockRetainUntilDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_retain_until_date: Option<serde_json::Value>,
+    #[serde(rename = "PartsCount", skip_serializing_if = "Option::is_none")]
+    pub parts_count: Option<i64>,
+    #[serde(rename = "ReplicationStatus", skip_serializing_if = "Option::is_none")]
+    pub replication_status: Option<String>,
+    #[serde(rename = "RequestCharged", skip_serializing_if = "Option::is_none")]
+    pub request_charged: Option<String>,
+    #[serde(rename = "Restore", skip_serializing_if = "Option::is_none")]
+    pub restore: Option<String>,
+    #[serde(
+        rename = "SSECustomerAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sse_customer_algorithm: Option<String>,
+    #[serde(rename = "SSECustomerKeyMD5", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key_md5: Option<String>,
+    #[serde(rename = "SSEKMSKeyId", skip_serializing_if = "Option::is_none")]
+    pub ssekms_key_id: Option<String>,
+    #[serde(
+        rename = "ServerSideEncryption",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub server_side_encryption: Option<String>,
+    #[serde(rename = "StorageClass", skip_serializing_if = "Option::is_none")]
+    pub storage_class: Option<String>,
+    #[serde(rename = "TagCount", skip_serializing_if = "Option::is_none")]
+    pub tag_count: Option<i64>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+    #[serde(
+        rename = "WebsiteRedirectLocation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub website_redirect_location: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HeadObjectRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "ChecksumMode", skip_serializing_if = "Option::is_none")]
+    pub checksum_mode: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
+    pub if_match: Option<String>,
+    #[serde(rename = "IfModifiedSince", skip_serializing_if = "Option::is_none")]
+    pub if_modified_since: Option<serde_json::Value>,
+    #[serde(rename = "IfNoneMatch", skip_serializing_if = "Option::is_none")]
+    pub if_none_match: Option<String>,
+    #[serde(rename = "IfUnmodifiedSince", skip_serializing_if = "Option::is_none")]
+    pub if_unmodified_since: Option<serde_json::Value>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "PartNumber", skip_serializing_if = "Option::is_none")]
+    pub part_number: Option<i64>,
+    #[serde(rename = "Range", skip_serializing_if = "Option::is_none")]
+    pub range: Option<String>,
+    #[serde(rename = "RequestPayer", skip_serializing_if = "Option::is_none")]
+    pub request_payer: Option<String>,
+    #[serde(
+        rename = "ResponseCacheControl",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_cache_control: Option<String>,
+    #[serde(
+        rename = "ResponseContentDisposition",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_content_disposition: Option<String>,
+    #[serde(
+        rename = "ResponseContentEncoding",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_content_encoding: Option<String>,
+    #[serde(
+        rename = "ResponseContentLanguage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_content_language: Option<String>,
+    #[serde(
+        rename = "ResponseContentType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub response_content_type: Option<String>,
+    #[serde(rename = "ResponseExpires", skip_serializing_if = "Option::is_none")]
+    pub response_expires: Option<serde_json::Value>,
+    #[serde(
+        rename = "SSECustomerAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sse_customer_algorithm: Option<String>,
+    #[serde(rename = "SSECustomerKey", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key: Option<String>,
+    #[serde(rename = "SSECustomerKeyMD5", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key_md5: Option<String>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -873,6 +1576,129 @@ pub struct ListBucketsRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListObjectsOutput {
+    #[serde(rename = "CommonPrefixes", skip_serializing_if = "Option::is_none")]
+    pub common_prefixes: Option<Vec<CommonPrefix>>,
+    #[serde(rename = "Contents", skip_serializing_if = "Option::is_none")]
+    pub contents: Option<Vec<Object>>,
+    #[serde(rename = "Delimiter", skip_serializing_if = "Option::is_none")]
+    pub delimiter: Option<String>,
+    #[serde(rename = "EncodingType", skip_serializing_if = "Option::is_none")]
+    pub encoding_type: Option<String>,
+    #[serde(rename = "IsTruncated", skip_serializing_if = "Option::is_none")]
+    pub is_truncated: Option<bool>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxKeys", skip_serializing_if = "Option::is_none")]
+    pub max_keys: Option<i64>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(rename = "Prefix", skip_serializing_if = "Option::is_none")]
+    pub prefix: Option<String>,
+    #[serde(rename = "RequestCharged", skip_serializing_if = "Option::is_none")]
+    pub request_charged: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListObjectsRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "Delimiter", skip_serializing_if = "Option::is_none")]
+    pub delimiter: Option<String>,
+    #[serde(rename = "EncodingType", skip_serializing_if = "Option::is_none")]
+    pub encoding_type: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxKeys", skip_serializing_if = "Option::is_none")]
+    pub max_keys: Option<i64>,
+    #[serde(
+        rename = "OptionalObjectAttributes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub optional_object_attributes: Option<Vec<String>>,
+    #[serde(rename = "Prefix", skip_serializing_if = "Option::is_none")]
+    pub prefix: Option<String>,
+    #[serde(rename = "RequestPayer", skip_serializing_if = "Option::is_none")]
+    pub request_payer: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListObjectsV2Output {
+    #[serde(rename = "CommonPrefixes", skip_serializing_if = "Option::is_none")]
+    pub common_prefixes: Option<Vec<CommonPrefix>>,
+    #[serde(rename = "Contents", skip_serializing_if = "Option::is_none")]
+    pub contents: Option<Vec<Object>>,
+    #[serde(rename = "ContinuationToken", skip_serializing_if = "Option::is_none")]
+    pub continuation_token: Option<String>,
+    #[serde(rename = "Delimiter", skip_serializing_if = "Option::is_none")]
+    pub delimiter: Option<String>,
+    #[serde(rename = "EncodingType", skip_serializing_if = "Option::is_none")]
+    pub encoding_type: Option<String>,
+    #[serde(rename = "IsTruncated", skip_serializing_if = "Option::is_none")]
+    pub is_truncated: Option<bool>,
+    #[serde(rename = "KeyCount", skip_serializing_if = "Option::is_none")]
+    pub key_count: Option<i64>,
+    #[serde(rename = "MaxKeys", skip_serializing_if = "Option::is_none")]
+    pub max_keys: Option<i64>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "NextContinuationToken",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub next_continuation_token: Option<String>,
+    #[serde(rename = "Prefix", skip_serializing_if = "Option::is_none")]
+    pub prefix: Option<String>,
+    #[serde(rename = "RequestCharged", skip_serializing_if = "Option::is_none")]
+    pub request_charged: Option<String>,
+    #[serde(rename = "StartAfter", skip_serializing_if = "Option::is_none")]
+    pub start_after: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListObjectsV2Request {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "ContinuationToken", skip_serializing_if = "Option::is_none")]
+    pub continuation_token: Option<String>,
+    #[serde(rename = "Delimiter", skip_serializing_if = "Option::is_none")]
+    pub delimiter: Option<String>,
+    #[serde(rename = "EncodingType", skip_serializing_if = "Option::is_none")]
+    pub encoding_type: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(rename = "FetchOwner", skip_serializing_if = "Option::is_none")]
+    pub fetch_owner: Option<bool>,
+    #[serde(rename = "MaxKeys", skip_serializing_if = "Option::is_none")]
+    pub max_keys: Option<i64>,
+    #[serde(
+        rename = "OptionalObjectAttributes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub optional_object_attributes: Option<Vec<String>>,
+    #[serde(rename = "Prefix", skip_serializing_if = "Option::is_none")]
+    pub prefix: Option<String>,
+    #[serde(rename = "RequestPayer", skip_serializing_if = "Option::is_none")]
+    pub request_payer: Option<String>,
+    #[serde(rename = "StartAfter", skip_serializing_if = "Option::is_none")]
+    pub start_after: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LocationInfo {
     #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -927,6 +1753,29 @@ pub struct NoncurrentVersionTransition {
     pub newer_noncurrent_versions: Option<i64>,
     #[serde(rename = "NoncurrentDays", skip_serializing_if = "Option::is_none")]
     pub noncurrent_days: Option<i64>,
+    #[serde(rename = "StorageClass", skip_serializing_if = "Option::is_none")]
+    pub storage_class: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Object {
+    #[serde(rename = "ChecksumAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub checksum_algorithm: Option<Vec<String>>,
+    #[serde(rename = "ChecksumType", skip_serializing_if = "Option::is_none")]
+    pub checksum_type: Option<String>,
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "LastModified", skip_serializing_if = "Option::is_none")]
+    pub last_modified: Option<serde_json::Value>,
+    #[serde(rename = "Owner", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<Box<Owner>>,
+    #[serde(rename = "RestoreStatus", skip_serializing_if = "Option::is_none")]
+    pub restore_status: Option<Box<RestoreStatus>>,
+    #[serde(rename = "Size", skip_serializing_if = "Option::is_none")]
+    pub size: Option<i64>,
     #[serde(rename = "StorageClass", skip_serializing_if = "Option::is_none")]
     pub storage_class: Option<String>,
 }
@@ -1323,6 +2172,228 @@ pub struct PutObjectLockConfigurationRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PutObjectOutput {
+    #[serde(rename = "BucketKeyEnabled", skip_serializing_if = "Option::is_none")]
+    pub bucket_key_enabled: Option<bool>,
+    #[serde(rename = "ChecksumCRC32", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc32: Option<String>,
+    #[serde(rename = "ChecksumCRC32C", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc32_c: Option<String>,
+    #[serde(rename = "ChecksumCRC64NVME", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc64_nvme: Option<String>,
+    #[serde(rename = "ChecksumMD5", skip_serializing_if = "Option::is_none")]
+    pub checksum_md5: Option<String>,
+    #[serde(rename = "ChecksumSHA1", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha1: Option<String>,
+    #[serde(rename = "ChecksumSHA256", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha256: Option<String>,
+    #[serde(rename = "ChecksumSHA512", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha512: Option<String>,
+    #[serde(rename = "ChecksumType", skip_serializing_if = "Option::is_none")]
+    pub checksum_type: Option<String>,
+    #[serde(rename = "ChecksumXXHASH128", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash128: Option<String>,
+    #[serde(rename = "ChecksumXXHASH3", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash3: Option<String>,
+    #[serde(rename = "ChecksumXXHASH64", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash64: Option<String>,
+    #[serde(rename = "ETag", skip_serializing_if = "Option::is_none")]
+    pub e_tag: Option<String>,
+    #[serde(rename = "Expiration", skip_serializing_if = "Option::is_none")]
+    pub expiration: Option<String>,
+    #[serde(rename = "RequestCharged", skip_serializing_if = "Option::is_none")]
+    pub request_charged: Option<String>,
+    #[serde(
+        rename = "SSECustomerAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sse_customer_algorithm: Option<String>,
+    #[serde(rename = "SSECustomerKeyMD5", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key_md5: Option<String>,
+    #[serde(
+        rename = "SSEKMSEncryptionContext",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ssekms_encryption_context: Option<String>,
+    #[serde(rename = "SSEKMSKeyId", skip_serializing_if = "Option::is_none")]
+    pub ssekms_key_id: Option<String>,
+    #[serde(
+        rename = "ServerSideEncryption",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub server_side_encryption: Option<String>,
+    #[serde(rename = "Size", skip_serializing_if = "Option::is_none")]
+    pub size: Option<i64>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutObjectRequest {
+    #[serde(rename = "ACL", skip_serializing_if = "Option::is_none")]
+    pub acl: Option<String>,
+    #[serde(rename = "Body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "BucketKeyEnabled", skip_serializing_if = "Option::is_none")]
+    pub bucket_key_enabled: Option<bool>,
+    #[serde(rename = "CacheControl", skip_serializing_if = "Option::is_none")]
+    pub cache_control: Option<String>,
+    #[serde(rename = "ChecksumAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub checksum_algorithm: Option<String>,
+    #[serde(rename = "ChecksumCRC32", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc32: Option<String>,
+    #[serde(rename = "ChecksumCRC32C", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc32_c: Option<String>,
+    #[serde(rename = "ChecksumCRC64NVME", skip_serializing_if = "Option::is_none")]
+    pub checksum_crc64_nvme: Option<String>,
+    #[serde(rename = "ChecksumMD5", skip_serializing_if = "Option::is_none")]
+    pub checksum_md5: Option<String>,
+    #[serde(rename = "ChecksumSHA1", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha1: Option<String>,
+    #[serde(rename = "ChecksumSHA256", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha256: Option<String>,
+    #[serde(rename = "ChecksumSHA512", skip_serializing_if = "Option::is_none")]
+    pub checksum_sha512: Option<String>,
+    #[serde(rename = "ChecksumXXHASH128", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash128: Option<String>,
+    #[serde(rename = "ChecksumXXHASH3", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash3: Option<String>,
+    #[serde(rename = "ChecksumXXHASH64", skip_serializing_if = "Option::is_none")]
+    pub checksum_xxhash64: Option<String>,
+    #[serde(rename = "ContentDisposition", skip_serializing_if = "Option::is_none")]
+    pub content_disposition: Option<String>,
+    #[serde(rename = "ContentEncoding", skip_serializing_if = "Option::is_none")]
+    pub content_encoding: Option<String>,
+    #[serde(rename = "ContentLanguage", skip_serializing_if = "Option::is_none")]
+    pub content_language: Option<String>,
+    #[serde(rename = "ContentLength", skip_serializing_if = "Option::is_none")]
+    pub content_length: Option<i64>,
+    #[serde(rename = "ContentMD5", skip_serializing_if = "Option::is_none")]
+    pub content_md5: Option<String>,
+    #[serde(rename = "ContentType", skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(rename = "Expires", skip_serializing_if = "Option::is_none")]
+    pub expires: Option<String>,
+    #[serde(rename = "GrantFullControl", skip_serializing_if = "Option::is_none")]
+    pub grant_full_control: Option<String>,
+    #[serde(rename = "GrantRead", skip_serializing_if = "Option::is_none")]
+    pub grant_read: Option<String>,
+    #[serde(rename = "GrantReadACP", skip_serializing_if = "Option::is_none")]
+    pub grant_read_acp: Option<String>,
+    #[serde(rename = "GrantWriteACP", skip_serializing_if = "Option::is_none")]
+    pub grant_write_acp: Option<String>,
+    #[serde(rename = "IfMatch", skip_serializing_if = "Option::is_none")]
+    pub if_match: Option<String>,
+    #[serde(rename = "IfNoneMatch", skip_serializing_if = "Option::is_none")]
+    pub if_none_match: Option<String>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "Metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(
+        rename = "ObjectLockEventHold",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold: Option<String>,
+    #[serde(
+        rename = "ObjectLockEventHoldDurationDays",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold_duration_days: Option<i64>,
+    #[serde(
+        rename = "ObjectLockEventHoldDurationYears",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_event_hold_duration_years: Option<i64>,
+    #[serde(
+        rename = "ObjectLockLegalHoldStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_legal_hold_status: Option<String>,
+    #[serde(rename = "ObjectLockMode", skip_serializing_if = "Option::is_none")]
+    pub object_lock_mode: Option<String>,
+    #[serde(
+        rename = "ObjectLockRetainUntilDate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub object_lock_retain_until_date: Option<serde_json::Value>,
+    #[serde(rename = "RequestPayer", skip_serializing_if = "Option::is_none")]
+    pub request_payer: Option<String>,
+    #[serde(
+        rename = "SSECustomerAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sse_customer_algorithm: Option<String>,
+    #[serde(rename = "SSECustomerKey", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key: Option<String>,
+    #[serde(rename = "SSECustomerKeyMD5", skip_serializing_if = "Option::is_none")]
+    pub sse_customer_key_md5: Option<String>,
+    #[serde(
+        rename = "SSEKMSEncryptionContext",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ssekms_encryption_context: Option<String>,
+    #[serde(rename = "SSEKMSKeyId", skip_serializing_if = "Option::is_none")]
+    pub ssekms_key_id: Option<String>,
+    #[serde(
+        rename = "ServerSideEncryption",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub server_side_encryption: Option<String>,
+    #[serde(rename = "StorageClass", skip_serializing_if = "Option::is_none")]
+    pub storage_class: Option<String>,
+    #[serde(rename = "Tagging", skip_serializing_if = "Option::is_none")]
+    pub tagging: Option<String>,
+    #[serde(
+        rename = "WebsiteRedirectLocation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub website_redirect_location: Option<String>,
+    #[serde(rename = "WriteOffsetBytes", skip_serializing_if = "Option::is_none")]
+    pub write_offset_bytes: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutObjectTaggingOutput {
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutObjectTaggingRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(rename = "ChecksumAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub checksum_algorithm: Option<String>,
+    #[serde(rename = "ContentMD5", skip_serializing_if = "Option::is_none")]
+    pub content_md5: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "RequestPayer", skip_serializing_if = "Option::is_none")]
+    pub request_payer: Option<String>,
+    #[serde(rename = "Tagging", skip_serializing_if = "Option::is_none")]
+    pub tagging: Option<Box<Tagging>>,
+    #[serde(rename = "VersionId", skip_serializing_if = "Option::is_none")]
+    pub version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PutPublicAccessBlockRequest {
     #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
     pub bucket: Option<String>,
@@ -1482,6 +2553,18 @@ pub struct ReplicationTimeValue {
 pub struct RequestPaymentConfiguration {
     #[serde(rename = "Payer", skip_serializing_if = "Option::is_none")]
     pub payer: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RestoreStatus {
+    #[serde(
+        rename = "IsRestoreInProgress",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_restore_in_progress: Option<bool>,
+    #[serde(rename = "RestoreExpiryDate", skip_serializing_if = "Option::is_none")]
+    pub restore_expiry_date: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

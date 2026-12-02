@@ -3,6 +3,8 @@
 # verifies(L1): aws/logs: DeleteRetentionPolicy, ListTagsLogGroup, TagLogGroup, TagResource
 # verifies(L1): aws/sqs: GetQueueUrl, ListQueues, TagQueue
 # verifies(L1): aws/ssm: AddTagsToResource
+# verifies(L1): aws/dynamodb: ListTables, TagResource, UpdateTable
+# verifies(L1): aws/events: ListRules, TagResource
 import json
 
 import boto3
@@ -60,3 +62,21 @@ def test_logs_sqs_ssm(sandbox):
     ssm.put_parameter(Name="p", Value="v", Type="String")
     ssm.add_tags_to_resource(ResourceType="Parameter", ResourceId="p", Tags=[{"Key": "a", "Value": "1"}])
     assert ssm.list_tags_for_resource(ResourceType="Parameter", ResourceId="p")["TagList"] == [{"Key": "a", "Value": "1"}]
+
+
+def test_dynamodb_and_events(sandbox):
+    ddb = client(sandbox, "dynamodb")
+    arn = ddb.create_table(TableName="t", BillingMode="PAY_PER_REQUEST", KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}],
+                           AttributeDefinitions=[{"AttributeName": "pk", "AttributeType": "S"}])["TableDescription"]["TableArn"]
+    assert ddb.list_tables()["TableNames"] == ["t"]
+    ddb.tag_resource(ResourceArn=arn, Tags=[{"Key": "a", "Value": "1"}])
+    assert ddb.list_tags_of_resource(ResourceArn=arn)["Tags"] == [{"Key": "a", "Value": "1"}]
+    ddb.update_table(TableName="t", BillingMode="PROVISIONED", ProvisionedThroughput={"ReadCapacityUnits": 5, "WriteCapacityUnits": 5})
+    assert ddb.describe_table(TableName="t")["Table"]["ProvisionedThroughput"]["ReadCapacityUnits"] == 5
+
+    ev = client(sandbox, "events")
+    rule = ev.put_rule(Name="r", ScheduleExpression="rate(1 minute)")
+    assert [r["Name"] for r in ev.list_rules()["Rules"]] == ["r"]
+    rarn = ev.describe_rule(Name="r")["Arn"]
+    ev.tag_resource(ResourceARN=rarn, Tags=[{"Key": "a", "Value": "1"}])
+    assert ev.list_tags_for_resource(ResourceARN=rarn)["Tags"] == [{"Key": "a", "Value": "1"}]

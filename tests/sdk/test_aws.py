@@ -1,4 +1,5 @@
 # verifies(L1): aws/secretsmanager: CreateSecret, DescribeSecret, ListSecrets, UpdateSecret, DeleteSecret
+# verifies(L1): aws/secretsmanager: GetSecretValue, PutSecretValue, ListSecretVersionIds, UpdateSecretVersionStage
 import boto3
 import pytest
 
@@ -49,5 +50,24 @@ def test_sandboxes_are_isolated(sm, mcle):
 def test_unimplemented_op_is_loud(sm):
     sm.create_secret(Name="s")
     with pytest.raises(Exception) as e:
-        sm.get_secret_value(SecretId="s")
+        sm.rotate_secret(SecretId="s")
     assert "NotImplemented" in str(e.value)
+
+
+T2 = "00000000-0000-0000-0000-000000000002"
+
+
+def test_secret_versions_and_stages(sm):
+    first = sm.create_secret(Name="versioned", SecretString="v1")
+    assert first["VersionId"]
+    assert sm.get_secret_value(SecretId="versioned")["SecretString"] == "v1"
+    second = sm.put_secret_value(SecretId=first["ARN"], SecretString="v2", ClientRequestToken=T2)
+    assert second["VersionId"] == T2 and second["VersionStages"] == ["AWSCURRENT"]
+    assert sm.get_secret_value(SecretId="versioned")["SecretString"] == "v2"
+    assert sm.get_secret_value(SecretId="versioned", VersionStage="AWSPREVIOUS")["SecretString"] == "v1"
+    assert sm.get_secret_value(SecretId="versioned", VersionId=first["VersionId"])["VersionStages"] == ["AWSPREVIOUS"]
+    assert sm.describe_secret(SecretId="versioned")["VersionIdsToStages"] == {first["VersionId"]: ["AWSPREVIOUS"], T2: ["AWSCURRENT"]}
+    assert len(sm.list_secret_version_ids(SecretId="versioned")["Versions"]) == 2
+    sm.update_secret_version_stage(SecretId="versioned", VersionStage="AWSCURRENT", RemoveFromVersionId=T2, MoveToVersionId=first["VersionId"])
+    assert sm.get_secret_value(SecretId="versioned")["SecretString"] == "v1"
+    assert sm.put_secret_value(SecretId="versioned", SecretString="v2", ClientRequestToken=T2)["VersionId"] == T2

@@ -7,9 +7,11 @@
 # verifies(L1): aws/s3: PutBucketAccelerateConfiguration, GetBucketAccelerateConfiguration, PutBucketRequestPayment, GetBucketRequestPayment
 # verifies(L1): aws/s3: PutBucketLogging, GetBucketLogging, PutBucketOwnershipControls, GetBucketOwnershipControls, DeleteBucketOwnershipControls
 # verifies(L1): aws/s3: PutBucketAcl, GetBucketAcl, GetBucketLocation
-# verifies(L1): aws/sns: SetTopicAttributes, TagResource, ListTagsForResource
+# verifies(L1): aws/s3: PutObject, CopyObject, GetObject, HeadObject, DeleteObject, GetObjectTagging, PutObjectTagging, DeleteObjectTagging, ListObjectsV2, ListObjects
+# verifies(L1): aws/sns: SetTopicAttributes, TagResource, ListTagsForResource, SetSubscriptionAttributes, Subscribe, GetSubscriptionAttributes, Unsubscribe, ListSubscriptions, ListSubscriptionsByTopic
 # verifies(L1): aws/secretsmanager: PutResourcePolicy, GetResourcePolicy, DeleteResourcePolicy
 # verifies(L2): aws/iam: ListPolicyVersions, ListEntitiesForPolicy, ListGroupsForUser, ListSSHPublicKeys, ListServiceSpecificCredentials, ListSigningCertificates, ListMFADevices, GetLoginProfile, DeleteLoginProfile
+# verifies(L2): aws/iam: CreateOpenIDConnectProvider, GetOpenIDConnectProvider, ListOpenIDConnectProviders, ListOpenIDConnectProviderTags, DeleteOpenIDConnectProvider
 # verifies(L2): aws/iam: CreateInstanceProfile, GetInstanceProfile, ListInstanceProfiles, DeleteInstanceProfile, AddRoleToInstanceProfile, RemoveRoleFromInstanceProfile, ListInstanceProfilesForRole
 import json
 
@@ -170,3 +172,60 @@ def test_iam_cleanup_listings(sandbox):
     assert iam.list_mfa_devices(UserName="u")["MFADevices"] == []
     assert code(iam.get_login_profile, UserName="u") == "NoSuchEntity"
     assert code(iam.delete_login_profile, UserName="u") == "NoSuchEntity"
+
+
+def test_s3_objects(sandbox):
+    url, sb = sandbox
+    s3 = client(url, "s3", sb["access_key"])
+    s3.create_bucket(Bucket="objs")
+    put = s3.put_object(Bucket="objs", Key="dir/a.xml", Body=b"<not>xml for us</not>", ContentType="text/xml",
+                        Metadata={"owner": "ci"}, Tagging="env=test&team=x")
+    assert put["ETag"] == '"%s"' % __import__("hashlib").md5(b"<not>xml for us</not>").hexdigest()
+    got = s3.get_object(Bucket="objs", Key="dir/a.xml")
+    assert got["Body"].read() == b"<not>xml for us</not>" and got["ContentType"] == "text/xml"
+    assert got["Metadata"] == {"owner": "ci"} and got["TagCount"] == 2
+    head = s3.head_object(Bucket="objs", Key="dir/a.xml")
+    assert head["ContentLength"] == len(b"<not>xml for us</not>") and head["ETag"] == put["ETag"]
+    assert s3.get_object_tagging(Bucket="objs", Key="dir/a.xml")["TagSet"] == [{"Key": "env", "Value": "test"}, {"Key": "team", "Value": "x"}]
+    s3.put_object_tagging(Bucket="objs", Key="dir/a.xml", Tagging={"TagSet": [{"Key": "k", "Value": "v"}]})
+    assert s3.get_object_tagging(Bucket="objs", Key="dir/a.xml")["TagSet"] == [{"Key": "k", "Value": "v"}]
+    s3.delete_object_tagging(Bucket="objs", Key="dir/a.xml")
+    s3.copy_object(Bucket="objs", Key="b.xml", CopySource={"Bucket": "objs", "Key": "dir/a.xml"})
+    assert s3.get_object(Bucket="objs", Key="b.xml")["Metadata"] == {"owner": "ci"}
+    assert [o["Key"] for o in s3.list_objects_v2(Bucket="objs")["Contents"]] == ["b.xml", "dir/a.xml"]
+    assert [o["Key"] for o in s3.list_objects(Bucket="objs", Prefix="dir/")["Contents"]] == ["dir/a.xml"]
+    assert code(s3.delete_bucket, Bucket="objs") == "BucketNotEmpty"
+    s3.delete_object(Bucket="objs", Key="dir/a.xml")
+    s3.delete_object(Bucket="objs", Key="b.xml")
+    assert code(s3.get_object, Bucket="objs", Key="b.xml") == "NoSuchKey"
+    s3.delete_bucket(Bucket="objs")
+
+
+def test_sns_subscriptions(sandbox):
+    url, sb = sandbox
+    sns = client(url, "sns", sb["access_key"])
+    topic = sns.create_topic(Name="subs")["TopicArn"]
+    arn = sns.subscribe(TopicArn=topic, Protocol="sqs", Endpoint="arn:aws:sqs:us-east-1:000000000000:q", ReturnSubscriptionArn=True)["SubscriptionArn"]
+    assert arn.startswith(topic + ":")
+    sns.set_subscription_attributes(SubscriptionArn=arn, AttributeName="RawMessageDelivery", AttributeValue="true")
+    attrs = sns.get_subscription_attributes(SubscriptionArn=arn)["Attributes"]
+    assert attrs["RawMessageDelivery"] == "true" and attrs["TopicArn"] == topic and attrs["Protocol"] == "sqs"
+    assert [s["SubscriptionArn"] for s in sns.list_subscriptions_by_topic(TopicArn=topic)["Subscriptions"]] == [arn]
+    assert [s["SubscriptionArn"] for s in sns.list_subscriptions()["Subscriptions"]] == [arn]
+    sns.unsubscribe(SubscriptionArn=arn)
+    assert code(sns.get_subscription_attributes, SubscriptionArn=arn) == "NotFound"
+
+
+def test_iam_oidc_providers(sandbox):
+    url, sb = sandbox
+    iam = client(url, "iam", sb["access_key"])
+    arn = iam.create_open_id_connect_provider(Url="https://token.actions.githubusercontent.com", ClientIDList=["sts.amazonaws.com"],
+                                              ThumbprintList=["6938fd4d98bab03faadb97b34396831e3780aea1"], Tags=[{"Key": "ci", "Value": "gh"}])["OpenIDConnectProviderArn"]
+    assert arn == "arn:aws:iam::000000000000:oidc-provider/token.actions.githubusercontent.com"
+    p = iam.get_open_id_connect_provider(OpenIDConnectProviderArn=arn)
+    assert p["ClientIDList"] == ["sts.amazonaws.com"] and p["Url"] == "https://token.actions.githubusercontent.com"
+    assert [x["Arn"] for x in iam.list_open_id_connect_providers()["OpenIDConnectProviderList"]] == [arn]
+    assert iam.list_open_id_connect_provider_tags(OpenIDConnectProviderArn=arn)["Tags"] == [{"Key": "ci", "Value": "gh"}]
+    assert code(iam.create_open_id_connect_provider, Url="https://token.actions.githubusercontent.com", ThumbprintList=[]) == "EntityAlreadyExists"
+    iam.delete_open_id_connect_provider(OpenIDConnectProviderArn=arn)
+    assert code(iam.get_open_id_connect_provider, OpenIDConnectProviderArn=arn) == "NoSuchEntity"

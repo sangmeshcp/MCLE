@@ -110,7 +110,29 @@ pub fn parse(doc: &Value) -> Result<IrService> {
                     .map(|kv| kv.split('=').next().unwrap_or(kv).to_string())
                     // `x-id=<Op>` is sent by some SDKs only (not botocore), so it can't be required.
                     .filter(|k| k != "x-id")
-                    .collect();
+                    .collect::<Vec<String>>();
+                // Required `httpQuery` members also identify the op (`?uploadId=` on AbortMultipartUpload).
+                let mut query = query;
+                if let Some(members) = op
+                    .pointer("/input/target")
+                    .and_then(Value::as_str)
+                    .and_then(|t| shapes.get(t))
+                    .and_then(|i| i.get("members"))
+                    .and_then(Value::as_object)
+                {
+                    for m in members.values() {
+                        let required = m.pointer("/traits/smithy.api#required").is_some();
+                        if let (true, Some(q)) = (
+                            required,
+                            m.pointer("/traits/smithy.api#httpQuery")
+                                .and_then(Value::as_str),
+                        ) {
+                            if !query.iter().any(|x| x == q) {
+                                query.push(q.to_string());
+                            }
+                        }
+                    }
+                }
                 Matcher::Rest {
                     method: method.into(),
                     path: path.into(),

@@ -383,13 +383,16 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "CreateOpenIDConnectProvider",
         iam_action: IamAction("iam:CreateOpenIDConnectProvider"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("Url"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "oidc_provider",
+            verb: CrudVerb::Create,
+        }),
     },
     OpMeta {
         name: "CreatePolicy",
@@ -582,13 +585,16 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "DeleteOpenIDConnectProvider",
         iam_action: IamAction("iam:DeleteOpenIDConnectProvider"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("OpenIDConnectProviderArn"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "oidc_provider",
+            verb: CrudVerb::Delete,
+        }),
     },
     OpMeta {
         name: "DeletePolicy",
@@ -1075,13 +1081,16 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "GetOpenIDConnectProvider",
         iam_action: IamAction("iam:GetOpenIDConnectProvider"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("OpenIDConnectProviderArn"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "oidc_provider",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetOrganizationsAccessReport",
@@ -1428,24 +1437,30 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "ListOpenIDConnectProviderTags",
         iam_action: IamAction("iam:ListOpenIDConnectProviderTags"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("OpenIDConnectProviderArn"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "oidc_provider",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "ListOpenIDConnectProviders",
         iam_action: IamAction("iam:ListOpenIDConnectProviders"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "oidc_provider",
+            verb: CrudVerb::List,
+        }),
     },
     OpMeta {
         name: "ListOrganizationsFeatures",
@@ -2972,8 +2987,9 @@ pub static ROUTES: RouteTable = RouteTable {
     ],
 };
 
-pub static CRUD_RESOURCES: [CrudResource; 4] = [
+pub static CRUD_RESOURCES: [CrudResource; 5] = [
     CrudResource { type_name: "instance_profile", hints: &[("arn_output", "Arn"), ("arn_template", "arn:{partition}:iam::{account}:instance-profile{Path}{name}"), ("created_field", "CreateDate"), ("defaults", "{\"Path\":\"/\",\"Roles\":[]}"), ("display", "IAM"), ("exists_code", "EntityAlreadyExists"), ("generate", "InstanceProfileId=AIPA{rand17}"), ("global", "1"), ("id_field", "InstanceProfileName"), ("list_field", "InstanceProfiles"), ("name_field", "InstanceProfileName"), ("name_output", "InstanceProfileName"), ("not_found_code", "NoSuchEntity"), ("returns", "record"), ("returns.DeleteInstanceProfile", "empty"), ("wrap", "InstanceProfile"), ("xml.ns", "https://iam.amazonaws.com/doc/2010-05-08/")] },
+    CrudResource { type_name: "oidc_provider", hints: &[("arn_output", "OpenIDConnectProviderArn"), ("arn_template", "arn:{partition}:iam::{account}:oidc-provider/{name}"), ("created_field", "CreateDate"), ("defaults", "{\"ClientIDList\":[],\"ThumbprintList\":[],\"Tags\":[]}"), ("display", "IAM"), ("exists_code", "EntityAlreadyExists"), ("field.ListOpenIDConnectProviderTags", "Tags"), ("generate", "Arn=arn:{partition}:iam::{account}:oidc-provider/{name}"), ("global", "1"), ("id_field", "OpenIDConnectProviderArn"), ("list_field", "OpenIDConnectProviderList"), ("list_item_fields", "Arn"), ("name_field", "Url"), ("name_output", ""), ("not_found_code", "NoSuchEntity"), ("out.ListOpenIDConnectProviderTags", "Tags"), ("returns", "record"), ("returns.CreateOpenIDConnectProvider", "fields:OpenIDConnectProviderArn,Tags"), ("returns.DeleteOpenIDConnectProvider", "empty"), ("url_id", "strip_scheme"), ("xml.ns", "https://iam.amazonaws.com/doc/2010-05-08/")] },
     CrudResource { type_name: "policy", hints: &[("arn_output", "Arn"), ("arn_template", "arn:{partition}:iam::{account}:policy/{name}"), ("created_field", "CreateDate"), ("defaults", "{\"Path\":\"/\",\"DefaultVersionId\":\"v1\",\"AttachmentCount\":0,\"PermissionsBoundaryUsageCount\":0,\"IsAttachable\":true}"), ("display", "IAM"), ("exists_code", "EntityAlreadyExists"), ("generate", "PolicyId=ANPA{rand17}"), ("global", "1"), ("id_field", "PolicyArn"), ("internal", "PolicyDocument"), ("list_field", "Policies"), ("name_field", "PolicyName"), ("name_output", "PolicyName"), ("not_found_code", "NoSuchEntity"), ("returns", "record"), ("returns.DeletePolicy", "empty"), ("updated_field", "UpdateDate"), ("wrap", "Policy"), ("xml.ns", "https://iam.amazonaws.com/doc/2010-05-08/")] },
     CrudResource { type_name: "role", hints: &[("arn_output", "Arn"), ("arn_template", "arn:{partition}:iam::{account}:role{Path}{name}"), ("created_field", "CreateDate"), ("defaults", "{\"Path\":\"/\",\"MaxSessionDuration\":3600}"), ("display", "IAM"), ("exists_code", "EntityAlreadyExists"), ("generate", "RoleId=AROA{rand17}"), ("global", "1"), ("id_field", "RoleName"), ("list_field", "Roles"), ("name_field", "RoleName"), ("name_output", "RoleName"), ("not_found_code", "NoSuchEntity"), ("returns", "record"), ("returns.DeleteRole", "empty"), ("returns.UpdateRole", "empty"), ("wrap", "Role"), ("xml.ns", "https://iam.amazonaws.com/doc/2010-05-08/")] },
     CrudResource { type_name: "user", hints: &[("arn_output", "Arn"), ("arn_template", "arn:{partition}:iam::{account}:user{Path}{name}"), ("created_field", "CreateDate"), ("defaults", "{\"Path\":\"/\"}"), ("display", "IAM"), ("exists_code", "EntityAlreadyExists"), ("generate", "UserId=AIDA{rand17}"), ("global", "1"), ("id_field", "UserName"), ("list_field", "Users"), ("name_field", "UserName"), ("name_output", "UserName"), ("not_found_code", "NoSuchEntity"), ("returns", "record"), ("returns.DeleteUser", "empty"), ("wrap", "User"), ("xml.ns", "https://iam.amazonaws.com/doc/2010-05-08/")] },

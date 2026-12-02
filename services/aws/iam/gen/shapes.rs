@@ -86,6 +86,31 @@ pub struct AttachedPolicy {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ContextProvider {
+    #[serde(rename = "KeyDefinitionList", skip_serializing_if = "Option::is_none")]
+    pub key_definition_list: Option<Vec<ContextProviderKeyDefinition>>,
+    #[serde(rename = "SubjectSourceKey", skip_serializing_if = "Option::is_none")]
+    pub subject_source_key: Option<String>,
+    #[serde(
+        rename = "SubjectTypeSourceKey",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subject_type_source_key: Option<String>,
+    #[serde(rename = "SubjectTypeValue", skip_serializing_if = "Option::is_none")]
+    pub subject_type_value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ContextProviderKeyDefinition {
+    #[serde(rename = "SourceKey", skip_serializing_if = "Option::is_none")]
+    pub source_key: Option<String>,
+    #[serde(rename = "TargetKey", skip_serializing_if = "Option::is_none")]
+    pub target_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateAccessKeyRequest {
     #[serde(rename = "UserName", skip_serializing_if = "Option::is_none")]
     pub user_name: Option<String>,
@@ -117,6 +142,38 @@ pub struct CreateInstanceProfileRequest {
 pub struct CreateInstanceProfileResponse {
     #[serde(rename = "InstanceProfile", skip_serializing_if = "Option::is_none")]
     pub instance_profile: Option<Box<InstanceProfile>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateOpenIDConnectProviderRequest {
+    #[serde(rename = "ClientIDList", skip_serializing_if = "Option::is_none")]
+    pub client_id_list: Option<Vec<String>>,
+    #[serde(rename = "ContextProvider", skip_serializing_if = "Option::is_none")]
+    pub context_provider: Option<Box<ContextProvider>>,
+    #[serde(
+        rename = "IdentityCenterInstanceArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub identity_center_instance_arn: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "ThumbprintList", skip_serializing_if = "Option::is_none")]
+    pub thumbprint_list: Option<Vec<String>>,
+    #[serde(rename = "Url", skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateOpenIDConnectProviderResponse {
+    #[serde(
+        rename = "OpenIDConnectProviderArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub open_id_connect_provider_arn: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -229,6 +286,16 @@ pub struct DeleteLoginProfileRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DeleteOpenIDConnectProviderRequest {
+    #[serde(
+        rename = "OpenIDConnectProviderArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub open_id_connect_provider_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeletePolicyRequest {
     #[serde(rename = "PolicyArn", skip_serializing_if = "Option::is_none")]
     pub policy_arn: Option<String>,
@@ -313,6 +380,40 @@ pub struct GetLoginProfileRequest {
 pub struct GetLoginProfileResponse {
     #[serde(rename = "LoginProfile", skip_serializing_if = "Option::is_none")]
     pub login_profile: Option<Box<LoginProfile>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetOpenIDConnectProviderRequest {
+    #[serde(
+        rename = "OpenIDConnectProviderArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub open_id_connect_provider_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetOpenIDConnectProviderResponse {
+    #[serde(rename = "ClientIDList", skip_serializing_if = "Option::is_none")]
+    pub client_id_list: Option<Vec<String>>,
+    #[serde(rename = "ContextProvider", skip_serializing_if = "Option::is_none")]
+    pub context_provider: Option<Box<ContextProvider>>,
+    #[serde(rename = "CreateDate", skip_serializing_if = "Option::is_none")]
+    pub create_date: Option<serde_json::Value>,
+    #[serde(
+        rename = "IdentityCenterInstanceArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub identity_center_instance_arn: Option<String>,
+    #[serde(rename = "IdentityStoreArn", skip_serializing_if = "Option::is_none")]
+    pub identity_store_arn: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "ThumbprintList", skip_serializing_if = "Option::is_none")]
+    pub thumbprint_list: Option<Vec<String>>,
+    #[serde(rename = "Url", skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -642,6 +743,45 @@ pub struct ListMFADevicesResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListOpenIDConnectProviderTagsRequest {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<i64>,
+    #[serde(
+        rename = "OpenIDConnectProviderArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub open_id_connect_provider_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListOpenIDConnectProviderTagsResponse {
+    #[serde(rename = "IsTruncated", skip_serializing_if = "Option::is_none")]
+    pub is_truncated: Option<bool>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListOpenIDConnectProvidersRequest {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListOpenIDConnectProvidersResponse {
+    #[serde(
+        rename = "OpenIDConnectProviderList",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub open_id_connect_provider_list: Option<Vec<OpenIDConnectProviderListEntry>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListPoliciesRequest {
     #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
     pub marker: Option<String>,
@@ -879,6 +1019,18 @@ pub struct MFADevice {
     pub serial_number: Option<String>,
     #[serde(rename = "UserName", skip_serializing_if = "Option::is_none")]
     pub user_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OpenIDConnectProviderListEntry {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(
+        rename = "IsTrustedIdentityPropagationEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_trusted_identity_propagation_enabled: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

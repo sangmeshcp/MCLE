@@ -821,7 +821,9 @@ dependencies = [
  "mcle-cloud-oci",
  "mcle-gateway",
  "mcle-sdk",
+ "mcle-svc-aws-dynamodb",
  "mcle-svc-aws-ec2",
+ "mcle-svc-aws-events",
  "mcle-svc-aws-iam",
  "mcle-svc-aws-imds",
  "mcle-svc-aws-kms",
@@ -1053,7 +1055,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-dynamodb"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-ec2"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-events"
 version = "0.1.0"
 dependencies = [
  "async-trait",
@@ -1142,12 +1172,14 @@ name = "mcle-svc-aws-s3"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -1162,6 +1194,7 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 

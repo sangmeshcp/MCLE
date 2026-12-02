@@ -158,11 +158,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "CopyObject",
         iam_action: IamAction("s3:CopyObject"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -419,11 +419,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "DeleteObject",
         iam_action: IamAction("s3:DeleteObject"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -441,11 +441,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "DeleteObjectTagging",
         iam_action: IamAction("s3:DeleteObjectTagging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -772,11 +772,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "GetObject",
         iam_action: IamAction("s3:GetObject"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -852,11 +852,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "GetObjectTagging",
         iam_action: IamAction("s3:GetObjectTagging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -902,11 +902,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "HeadObject",
         iam_action: IamAction("s3:HeadObject"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -1015,22 +1015,22 @@ pub static OPS: [OpMeta; 112] = [
         name: "ListObjects",
         iam_action: IamAction("s3:ListObjects"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
         name: "ListObjectsV2",
         iam_action: IamAction("s3:ListObjectsV2"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -1296,11 +1296,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "PutObject",
         iam_action: IamAction("s3:PutObject"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -1365,11 +1365,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "PutObjectTagging",
         iam_action: IamAction("s3:PutObjectTagging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -1506,7 +1506,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}/{Key+}",
-                query: &[],
+                query: &["uploadId"],
             },
         },
         Route {
@@ -1514,7 +1514,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{Bucket}/{Key+}",
-                query: &[],
+                query: &["uploadId"],
             },
         },
         Route {
@@ -1578,7 +1578,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}",
-                query: &["analytics"],
+                query: &["analytics", "id"],
             },
         },
         Route {
@@ -1602,7 +1602,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}",
-                query: &["intelligent-tiering"],
+                query: &["intelligent-tiering", "id"],
             },
         },
         Route {
@@ -1610,7 +1610,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}",
-                query: &["inventory"],
+                query: &["inventory", "id"],
             },
         },
         Route {
@@ -1642,7 +1642,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}",
-                query: &["metrics"],
+                query: &["metrics", "id"],
             },
         },
         Route {
@@ -1698,7 +1698,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}/{Key+}",
-                query: &["annotation"],
+                query: &["annotation", "annotationName"],
             },
         },
         Route {
@@ -1754,7 +1754,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["analytics"],
+                query: &["analytics", "id"],
             },
         },
         Route {
@@ -1778,7 +1778,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["intelligent-tiering"],
+                query: &["intelligent-tiering", "id"],
             },
         },
         Route {
@@ -1786,7 +1786,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["inventory"],
+                query: &["inventory", "id"],
             },
         },
         Route {
@@ -1834,7 +1834,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["metrics"],
+                query: &["metrics", "id"],
             },
         },
         Route {
@@ -1930,7 +1930,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["annotation"],
+                query: &["annotation", "annotationName"],
             },
         },
         Route {
@@ -2098,7 +2098,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &[],
+                query: &["uploadId"],
             },
         },
         Route {
@@ -2130,7 +2130,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["analytics"],
+                query: &["analytics", "id"],
             },
         },
         Route {
@@ -2154,7 +2154,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["intelligent-tiering"],
+                query: &["intelligent-tiering", "id"],
             },
         },
         Route {
@@ -2162,7 +2162,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["inventory"],
+                query: &["inventory", "id"],
             },
         },
         Route {
@@ -2186,7 +2186,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["metrics"],
+                query: &["metrics", "id"],
             },
         },
         Route {
@@ -2274,7 +2274,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &["annotation"],
+                query: &["annotation", "annotationName"],
             },
         },
         Route {
@@ -2378,7 +2378,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &[],
+                query: &["partNumber", "uploadId"],
             },
         },
         Route {
@@ -2386,7 +2386,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &[],
+                query: &["partNumber", "uploadId"],
             },
         },
         Route {

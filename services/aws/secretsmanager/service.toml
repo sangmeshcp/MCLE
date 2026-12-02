@@ -5,7 +5,7 @@ display = "Secrets Manager"
 tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
@@ -39,9 +39,13 @@ redact = "SecretString,SecretBinary,ClientRequestToken,ForceOverwriteReplicaSecr
 
 [ops.GetSecretValue]
 plane = "data"
+custom = true
+level = "L1"
 
 [ops.PutSecretValue]
 plane = "data"
+custom = true
+level = "L1"
 
 [ops.GetResourcePolicy]
 crud = "secret:read"
@@ -51,3 +55,11 @@ crud = "secret:update"
 
 [ops.DeleteResourcePolicy]
 crud = "secret:update"
+
+[ops.ListSecretVersionIds]
+custom = true
+level = "L1"
+
+[ops.UpdateSecretVersionStage]
+custom = true
+level = "L1"

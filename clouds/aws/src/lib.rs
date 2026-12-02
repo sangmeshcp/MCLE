@@ -2,6 +2,7 @@
 
 pub mod authz;
 pub mod keys;
+pub mod md5;
 pub mod query;
 pub mod sessions;
 mod shaper;
@@ -87,10 +88,8 @@ impl CloudAdapter for AwsAdapter {
             return Ok(query::decode(parse_query(&s)));
         }
         if ct.contains("xml") || (!ct.contains("json") && raw.first() == Some(&b'<')) {
-            return xml::parse(raw).map_err(|e| {
-                CloudError::invalid(format!("The XML you provided was not well-formed: {e}"))
-                    .with_code("MalformedXML")
-            });
+            // Object payloads may be any bytes; services that need the XML reject a null body.
+            return Ok(xml::parse(raw).unwrap_or(Value::Null));
         }
         if ct.contains("json") || head.header("x-amz-target").is_some() {
             return serde_json::from_slice(raw).map_err(|e| {

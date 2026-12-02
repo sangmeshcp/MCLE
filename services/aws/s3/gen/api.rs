@@ -29,8 +29,8 @@ pub trait Api: Send + Sync {
     async fn copy_object(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CopyObjectRequest>,
+    ) -> Result<CopyObjectOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_bucket(
@@ -176,8 +176,8 @@ pub trait Api: Send + Sync {
     async fn delete_object(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteObjectRequest>,
+    ) -> Result<DeleteObjectOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_object_annotation(
@@ -190,8 +190,8 @@ pub trait Api: Send + Sync {
     async fn delete_object_tagging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteObjectTaggingRequest>,
+    ) -> Result<DeleteObjectTaggingOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_objects(
@@ -372,8 +372,8 @@ pub trait Api: Send + Sync {
     async fn get_object(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetObjectRequest>,
+    ) -> Result<GetObjectOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_object_acl(
@@ -421,8 +421,8 @@ pub trait Api: Send + Sync {
     async fn get_object_tagging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetObjectTaggingRequest>,
+    ) -> Result<GetObjectTaggingOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_object_torrent(
@@ -449,8 +449,8 @@ pub trait Api: Send + Sync {
     async fn head_object(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<HeadObjectRequest>,
+    ) -> Result<HeadObjectOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_bucket_analytics_configurations(
@@ -519,15 +519,15 @@ pub trait Api: Send + Sync {
     async fn list_objects(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListObjectsRequest>,
+    ) -> Result<ListObjectsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_objects_v2(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListObjectsV2Request>,
+    ) -> Result<ListObjectsV2Output, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_parts(
@@ -673,8 +673,8 @@ pub trait Api: Send + Sync {
     async fn put_object(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutObjectRequest>,
+    ) -> Result<PutObjectOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_object_acl(
@@ -715,8 +715,8 @@ pub trait Api: Send + Sync {
     async fn put_object_tagging(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutObjectTaggingRequest>,
+    ) -> Result<PutObjectTaggingOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_public_access_block(
@@ -835,7 +835,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::COPY_OBJECT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CopyObjectRequest = decode(&input.body)?;
             encode(api.copy_object(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_BUCKET => {
@@ -976,7 +976,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_OBJECT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteObjectRequest = decode(&input.body)?;
             encode(api.delete_object(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_OBJECT_ANNOTATION => {
@@ -987,7 +987,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_OBJECT_TAGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteObjectTaggingRequest = decode(&input.body)?;
             encode(
                 api.delete_object_tagging(ctx, Request { body, raw: input })
                     .await?,
@@ -1169,7 +1169,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_OBJECT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetObjectRequest = decode(&input.body)?;
             encode(api.get_object(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_OBJECT_ACL => {
@@ -1215,7 +1215,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_OBJECT_TAGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetObjectTaggingRequest = decode(&input.body)?;
             encode(
                 api.get_object_tagging(ctx, Request { body, raw: input })
                     .await?,
@@ -1240,7 +1240,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.head_bucket(ctx, Request { body, raw: input }).await?)
         }
         super::op::HEAD_OBJECT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: HeadObjectRequest = decode(&input.body)?;
             encode(api.head_object(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_BUCKET_ANALYTICS_CONFIGURATIONS => {
@@ -1307,11 +1307,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_OBJECTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListObjectsRequest = decode(&input.body)?;
             encode(api.list_objects(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_OBJECTS_V2 => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListObjectsV2Request = decode(&input.body)?;
             encode(
                 api.list_objects_v2(ctx, Request { body, raw: input })
                     .await?,
@@ -1455,7 +1455,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_OBJECT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutObjectRequest = decode(&input.body)?;
             encode(api.put_object(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_OBJECT_ACL => {
@@ -1494,7 +1494,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_OBJECT_TAGGING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutObjectTaggingRequest = decode(&input.body)?;
             encode(
                 api.put_object_tagging(ctx, Request { body, raw: input })
                     .await?,

@@ -2,6 +2,39 @@
   "cloud": "aws",
   "results": [
     {
+      "resource": "aws_cloudwatch_event_rule",
+      "ok": true,
+      "ops": {
+        "aws/events": [
+          "DeleteRule",
+          "DescribeRule",
+          "ListTagsForResource",
+          "PutRule"
+        ]
+      }
+    },
+    {
+      "resource": "aws_cloudwatch_event_target",
+      "ok": true,
+      "ops": {
+        "aws/events": [
+          "DeleteRule",
+          "DescribeRule",
+          "ListTagsForResource",
+          "ListTargetsByRule",
+          "PutRule",
+          "PutTargets",
+          "RemoveTargets"
+        ],
+        "aws/sqs": [
+          "CreateQueue",
+          "DeleteQueue",
+          "GetQueueAttributes",
+          "ListQueueTags"
+        ]
+      }
+    },
+    {
       "resource": "aws_cloudwatch_log_group",
       "ok": true,
       "ops": {
@@ -11,6 +44,20 @@
           "DescribeLogGroups",
           "ListTagsForResource",
           "PutRetentionPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "aws_dynamodb_table",
+      "ok": true,
+      "ops": {
+        "aws/dynamodb": [
+          "CreateTable",
+          "DeleteTable",
+          "DescribeContinuousBackups",
+          "DescribeTable",
+          "DescribeTimeToLive",
+          "ListTagsOfResource"
         ]
       }
     },
@@ -45,6 +92,17 @@
           "ListInstanceProfilesForRole",
           "ListRolePolicies",
           "RemoveRoleFromInstanceProfile"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_openid_connect_provider",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateOpenIDConnectProvider",
+          "DeleteOpenIDConnectProvider",
+          "GetOpenIDConnectProvider"
         ]
       }
     },
@@ -305,6 +363,34 @@
       }
     },
     {
+      "resource": "aws_s3_object",
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CopyObject",
+          "CreateBucket",
+          "DeleteBucket",
+          "DeleteObject",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "GetObjectTagging",
+          "HeadBucket",
+          "HeadObject"
+        ]
+      }
+    },
+    {
       "resource": "aws_secretsmanager_secret",
       "ok": true,
       "ops": {
@@ -313,6 +399,20 @@
           "DeleteSecret",
           "DescribeSecret",
           "GetResourcePolicy"
+        ]
+      }
+    },
+    {
+      "resource": "aws_secretsmanager_secret_version",
+      "ok": true,
+      "ops": {
+        "aws/secretsmanager": [
+          "CreateSecret",
+          "DeleteSecret",
+          "DescribeSecret",
+          "GetResourcePolicy",
+          "GetSecretValue",
+          "PutSecretValue"
         ]
       }
     },
@@ -326,6 +426,29 @@
           "GetTopicAttributes",
           "ListTagsForResource",
           "SetTopicAttributes"
+        ]
+      }
+    },
+    {
+      "resource": "aws_sns_topic_subscription",
+      "ok": true,
+      "ops": {
+        "aws/sns": [
+          "CreateTopic",
+          "DeleteTopic",
+          "GetSubscriptionAttributes",
+          "GetTopicAttributes",
+          "ListSubscriptionsByTopic",
+          "ListTagsForResource",
+          "SetTopicAttributes",
+          "Subscribe",
+          "Unsubscribe"
+        ],
+        "aws/sqs": [
+          "CreateQueue",
+          "DeleteQueue",
+          "GetQueueAttributes",
+          "ListQueueTags"
         ]
       }
     },

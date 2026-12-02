@@ -10,15 +10,17 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
+| aws | [DynamoDB](#aws-dynamodb) | T0 | generic | 62 | 53 | 9 | 0 | 0 | 62/62 |
 | aws | [EC2](#aws-ec2) | T0 | generic | 830 | 827 | 3 | 0 | 0 | 830/830 |
-| aws | [IAM](#aws-iam) | T0 | custom | 181 | 134 | 0 | 47 | 0 | 181/181 |
+| aws | [EventBridge](#aws-events) | T0 | generic | 57 | 48 | 9 | 0 | 0 | 57/57 |
+| aws | [IAM](#aws-iam) | T0 | custom | 181 | 129 | 0 | 52 | 0 | 181/181 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Key Management Service](#aws-kms) | T0 | generic | 56 | 40 | 16 | 0 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | generic | 91 | 85 | 6 | 0 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | generic | 118 | 109 | 9 | 0 | 0 | 118/118 |
-| aws | [S3](#aws-s3) | T0 | generic | 112 | 68 | 44 | 0 | 0 | 112/112 |
-| aws | [Secrets Manager](#aws-secretsmanager) | T0 | generic | 26 | 18 | 8 | 0 | 0 | 26/26 |
-| aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 35 | 7 | 0 | 0 | 42/42 |
+| aws | [S3](#aws-s3) | T0 | custom | 112 | 58 | 54 | 0 | 0 | 112/112 |
+| aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 14 | 12 | 0 | 0 | 26/26 |
+| aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 29 | 13 | 0 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | generic | 23 | 15 | 8 | 0 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | generic | 154 | 148 | 6 | 0 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 12 | 8 | 0 | 4 | 0 | 12/12 |
@@ -50,6 +52,75 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 - **P3:** CI/build integrations, `mcle tf`, seeding.
 
 ## Services
+
+### aws-dynamodb
+
+DynamoDB — `mcle-svc-aws-dynamodb` — spec `specs/aws/api/dynamodb.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2012-08-10), protocol `awsJson1_0`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `BatchExecuteStatement` | L0 | — | `dynamodb:BatchExecuteStatement` | — | none | control |
+| `BatchGetItem` | L0 | — | `dynamodb:BatchGetItem` | — | none | control |
+| `BatchWriteItem` | L0 | — | `dynamodb:BatchWriteItem` | — | none | control |
+| `CancelBulkOperation` | L0 | — | `dynamodb:CancelBulkOperation` | — | none | control |
+| `CreateBackup` | L0 | — | `dynamodb:CreateBackup` | — | none | control |
+| `CreateGlobalTable` | L0 | — | `dynamodb:CreateGlobalTable` | — | none | control |
+| `CreateTable` | L1 | ✔ | `dynamodb:CreateTable` | table:Create | none | control |
+| `DeleteBackup` | L0 | — | `dynamodb:DeleteBackup` | — | none | control |
+| `DeleteItem` | L0 | — | `dynamodb:DeleteItem` | — | none | control |
+| `DeleteResourcePolicy` | L0 | — | `dynamodb:DeleteResourcePolicy` | — | none | control |
+| `DeleteTable` | L1 | ✔ | `dynamodb:DeleteTable` | table:Delete | none | control |
+| `DescribeBackup` | L0 | — | `dynamodb:DescribeBackup` | — | none | control |
+| `DescribeBulkOperation` | L0 | — | `dynamodb:DescribeBulkOperation` | — | none | control |
+| `DescribeContinuousBackups` | L1 | ✔ | `dynamodb:DescribeContinuousBackups` | table:Read | none | control |
+| `DescribeContributorInsights` | L0 | — | `dynamodb:DescribeContributorInsights` | — | none | control |
+| `DescribeEndpoints` | L0 | — | `dynamodb:DescribeEndpoints` | — | none | control |
+| `DescribeExport` | L0 | — | `dynamodb:DescribeExport` | — | none | control |
+| `DescribeGlobalTable` | L0 | — | `dynamodb:DescribeGlobalTable` | — | none | control |
+| `DescribeGlobalTableSettings` | L0 | — | `dynamodb:DescribeGlobalTableSettings` | — | none | control |
+| `DescribeImport` | L0 | — | `dynamodb:DescribeImport` | — | none | control |
+| `DescribeKinesisStreamingDestination` | L0 | — | `dynamodb:DescribeKinesisStreamingDestination` | — | none | control |
+| `DescribeLimits` | L0 | — | `dynamodb:DescribeLimits` | — | none | control |
+| `DescribeTable` | L1 | ✔ | `dynamodb:DescribeTable` | table:Read | none | control |
+| `DescribeTableReplicaAutoScaling` | L0 | — | `dynamodb:DescribeTableReplicaAutoScaling` | — | none | control |
+| `DescribeTimeToLive` | L1 | ✔ | `dynamodb:DescribeTimeToLive` | table:Read | none | control |
+| `DisableKinesisStreamingDestination` | L0 | — | `dynamodb:DisableKinesisStreamingDestination` | — | none | control |
+| `EnableKinesisStreamingDestination` | L0 | — | `dynamodb:EnableKinesisStreamingDestination` | — | none | control |
+| `ExecuteStatement` | L0 | — | `dynamodb:ExecuteStatement` | — | none | control |
+| `ExecuteTransaction` | L0 | — | `dynamodb:ExecuteTransaction` | — | none | control |
+| `ExportTableToPointInTime` | L0 | — | `dynamodb:ExportTableToPointInTime` | — | none | control |
+| `GetItem` | L0 | — | `dynamodb:GetItem` | — | none | control |
+| `GetResourcePolicy` | L0 | — | `dynamodb:GetResourcePolicy` | — | none | control |
+| `ImportTable` | L0 | — | `dynamodb:ImportTable` | — | none | control |
+| `ListBackups` | L0 | — | `dynamodb:ListBackups` | — | none | control |
+| `ListBulkOperations` | L0 | — | `dynamodb:ListBulkOperations` | — | none | control |
+| `ListContributorInsights` | L0 | — | `dynamodb:ListContributorInsights` | — | none | control |
+| `ListExports` | L0 | — | `dynamodb:ListExports` | — | none | control |
+| `ListGlobalTables` | L0 | — | `dynamodb:ListGlobalTables` | — | none | control |
+| `ListImports` | L0 | — | `dynamodb:ListImports` | — | none | control |
+| `ListTables` | L1 | ✔ | `dynamodb:ListTables` | table:List | none | control |
+| `ListTagsOfResource` | L1 | ✔ | `dynamodb:ListTagsOfResource` | table:Read | none | control |
+| `PutItem` | L0 | — | `dynamodb:PutItem` | — | none | control |
+| `PutResourcePolicy` | L0 | — | `dynamodb:PutResourcePolicy` | — | none | control |
+| `Query` | L0 | — | `dynamodb:Query` | — | none | control |
+| `RestoreTableFromBackup` | L0 | — | `dynamodb:RestoreTableFromBackup` | — | none | control |
+| `RestoreTableToPointInTime` | L0 | — | `dynamodb:RestoreTableToPointInTime` | — | none | control |
+| `Scan` | L0 | — | `dynamodb:Scan` | — | none | control |
+| `SearchVectors` | L0 | — | `dynamodb:SearchVectors` | — | none | control |
+| `StartBulkPutItems` | L0 | — | `dynamodb:StartBulkPutItems` | — | none | control |
+| `TagResource` | L1 | ✔ | `dynamodb:TagResource` | table:Update | none | control |
+| `TransactGetItems` | L0 | — | `dynamodb:TransactGetItems` | — | none | control |
+| `TransactWriteItems` | L0 | — | `dynamodb:TransactWriteItems` | — | none | control |
+| `UntagResource` | L0 | — | `dynamodb:UntagResource` | — | none | control |
+| `UpdateContinuousBackups` | L0 | — | `dynamodb:UpdateContinuousBackups` | — | none | control |
+| `UpdateContributorInsights` | L0 | — | `dynamodb:UpdateContributorInsights` | — | none | control |
+| `UpdateGlobalTable` | L0 | — | `dynamodb:UpdateGlobalTable` | — | none | control |
+| `UpdateGlobalTableSettings` | L0 | — | `dynamodb:UpdateGlobalTableSettings` | — | none | control |
+| `UpdateItem` | L0 | — | `dynamodb:UpdateItem` | — | none | control |
+| `UpdateKinesisStreamingDestination` | L0 | — | `dynamodb:UpdateKinesisStreamingDestination` | — | none | control |
+| `UpdateTable` | L1 | ✔ | `dynamodb:UpdateTable` | table:Update | none | control |
+| `UpdateTableReplicaAutoScaling` | L0 | — | `dynamodb:UpdateTableReplicaAutoScaling` | — | none | control |
+| `UpdateTimeToLive` | L0 | — | `dynamodb:UpdateTimeToLive` | — | none | control |
 
 ### aws-ec2
 
@@ -888,6 +959,70 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ValidateSecurityGroupQuotasForInterface` | L0 | — | `ec2:ValidateSecurityGroupQuotasForInterface` | — | none | control |
 | `WithdrawByoipCidr` | L0 | — | `ec2:WithdrawByoipCidr` | — | none | control |
 
+### aws-events
+
+EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2015-10-07), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ActivateEventSource` | L0 | — | `events:ActivateEventSource` | — | none | control |
+| `CancelReplay` | L0 | — | `events:CancelReplay` | — | none | control |
+| `CreateApiDestination` | L0 | — | `events:CreateApiDestination` | — | none | control |
+| `CreateArchive` | L0 | — | `events:CreateArchive` | — | none | control |
+| `CreateConnection` | L0 | — | `events:CreateConnection` | — | none | control |
+| `CreateEndpoint` | L0 | — | `events:CreateEndpoint` | — | none | control |
+| `CreateEventBus` | L0 | — | `events:CreateEventBus` | — | none | control |
+| `CreatePartnerEventSource` | L0 | — | `events:CreatePartnerEventSource` | — | none | control |
+| `DeactivateEventSource` | L0 | — | `events:DeactivateEventSource` | — | none | control |
+| `DeauthorizeConnection` | L0 | — | `events:DeauthorizeConnection` | — | none | control |
+| `DeleteApiDestination` | L0 | — | `events:DeleteApiDestination` | — | none | control |
+| `DeleteArchive` | L0 | — | `events:DeleteArchive` | — | none | control |
+| `DeleteConnection` | L0 | — | `events:DeleteConnection` | — | none | control |
+| `DeleteEndpoint` | L0 | — | `events:DeleteEndpoint` | — | none | control |
+| `DeleteEventBus` | L0 | — | `events:DeleteEventBus` | — | none | control |
+| `DeletePartnerEventSource` | L0 | — | `events:DeletePartnerEventSource` | — | none | control |
+| `DeleteRule` | L1 | ✔ | `events:DeleteRule` | rule:Delete | none | control |
+| `DescribeApiDestination` | L0 | — | `events:DescribeApiDestination` | — | none | control |
+| `DescribeArchive` | L0 | — | `events:DescribeArchive` | — | none | control |
+| `DescribeConnection` | L0 | — | `events:DescribeConnection` | — | none | control |
+| `DescribeEndpoint` | L0 | — | `events:DescribeEndpoint` | — | none | control |
+| `DescribeEventBus` | L0 | — | `events:DescribeEventBus` | — | none | control |
+| `DescribeEventSource` | L0 | — | `events:DescribeEventSource` | — | none | control |
+| `DescribePartnerEventSource` | L0 | — | `events:DescribePartnerEventSource` | — | none | control |
+| `DescribeReplay` | L0 | — | `events:DescribeReplay` | — | none | control |
+| `DescribeRule` | L1 | ✔ | `events:DescribeRule` | rule:Read | none | control |
+| `DisableRule` | L0 | — | `events:DisableRule` | — | none | control |
+| `EnableRule` | L0 | — | `events:EnableRule` | — | none | control |
+| `ListApiDestinations` | L0 | — | `events:ListApiDestinations` | — | none | control |
+| `ListArchives` | L0 | — | `events:ListArchives` | — | none | control |
+| `ListConnections` | L0 | — | `events:ListConnections` | — | none | control |
+| `ListEndpoints` | L0 | — | `events:ListEndpoints` | — | none | control |
+| `ListEventBuses` | L0 | — | `events:ListEventBuses` | — | none | control |
+| `ListEventSources` | L0 | — | `events:ListEventSources` | — | none | control |
+| `ListPartnerEventSourceAccounts` | L0 | — | `events:ListPartnerEventSourceAccounts` | — | none | control |
+| `ListPartnerEventSources` | L0 | — | `events:ListPartnerEventSources` | — | none | control |
+| `ListReplays` | L0 | — | `events:ListReplays` | — | none | control |
+| `ListRuleNamesByTarget` | L0 | — | `events:ListRuleNamesByTarget` | — | none | control |
+| `ListRules` | L1 | ✔ | `events:ListRules` | rule:List | none | control |
+| `ListTagsForResource` | L1 | ✔ | `events:ListTagsForResource` | rule:Read | none | control |
+| `ListTargetsByRule` | L1 | ✔ | `events:ListTargetsByRule` | rule:Read | none | control |
+| `PutEvents` | L0 | — | `events:PutEvents` | — | none | control |
+| `PutPartnerEvents` | L0 | — | `events:PutPartnerEvents` | — | none | control |
+| `PutPermission` | L0 | — | `events:PutPermission` | — | none | control |
+| `PutRule` | L1 | ✔ | `events:PutRule` | rule:Upsert | none | control |
+| `PutTargets` | L1 | ✔ | `events:PutTargets` | rule:Update | none | control |
+| `RemovePermission` | L0 | — | `events:RemovePermission` | — | none | control |
+| `RemoveTargets` | L1 | ✔ | `events:RemoveTargets` | rule:Update | none | control |
+| `StartReplay` | L0 | — | `events:StartReplay` | — | none | control |
+| `TagResource` | L1 | ✔ | `events:TagResource` | rule:Update | none | control |
+| `TestEventPattern` | L0 | — | `events:TestEventPattern` | — | none | control |
+| `UntagResource` | L0 | — | `events:UntagResource` | — | none | control |
+| `UpdateApiDestination` | L0 | — | `events:UpdateApiDestination` | — | none | control |
+| `UpdateArchive` | L0 | — | `events:UpdateArchive` | — | none | control |
+| `UpdateConnection` | L0 | — | `events:UpdateConnection` | — | none | control |
+| `UpdateEndpoint` | L0 | — | `events:UpdateEndpoint` | — | none | control |
+| `UpdateEventBus` | L0 | — | `events:UpdateEventBus` | — | none | control |
+
 ### aws-iam
 
 IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2010-05-08), protocol `awsQuery`
@@ -910,7 +1045,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `CreateGroup` | L0 | — | `iam:CreateGroup` | — | none | control |
 | `CreateInstanceProfile` | L2 | ✔ | `iam:CreateInstanceProfile` | instance_profile:Create | none | control |
 | `CreateLoginProfile` | L0 | — | `iam:CreateLoginProfile` | — | none | control |
-| `CreateOpenIDConnectProvider` | L0 | — | `iam:CreateOpenIDConnectProvider` | — | none | control |
+| `CreateOpenIDConnectProvider` | L2 | ✔ | `iam:CreateOpenIDConnectProvider` | oidc_provider:Create | none | control |
 | `CreatePolicy` | L2 | ✔ | `iam:CreatePolicy` | policy:Create | none | control |
 | `CreatePolicyVersion` | L0 | — | `iam:CreatePolicyVersion` | — | none | control |
 | `CreateRole` | L2 | ✔ | `iam:CreateRole` | role:Create | none | control |
@@ -927,7 +1062,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DeleteGroupPolicy` | L0 | — | `iam:DeleteGroupPolicy` | — | none | control |
 | `DeleteInstanceProfile` | L2 | ✔ | `iam:DeleteInstanceProfile` | instance_profile:Delete | none | control |
 | `DeleteLoginProfile` | L2 | ✔ | `iam:DeleteLoginProfile` | custom | none | control |
-| `DeleteOpenIDConnectProvider` | L0 | — | `iam:DeleteOpenIDConnectProvider` | — | none | control |
+| `DeleteOpenIDConnectProvider` | L2 | ✔ | `iam:DeleteOpenIDConnectProvider` | oidc_provider:Delete | none | control |
 | `DeletePolicy` | L2 | ✔ | `iam:DeletePolicy` | policy:Delete | none | control |
 | `DeletePolicyVersion` | L0 | — | `iam:DeletePolicyVersion` | — | none | control |
 | `DeleteRole` | L2 | ✔ | `iam:DeleteRole` | role:Delete | none | control |
@@ -971,7 +1106,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `GetInstanceProfile` | L2 | ✔ | `iam:GetInstanceProfile` | custom | none | control |
 | `GetLoginProfile` | L2 | ✔ | `iam:GetLoginProfile` | custom | none | control |
 | `GetMFADevice` | L0 | — | `iam:GetMFADevice` | — | none | control |
-| `GetOpenIDConnectProvider` | L0 | — | `iam:GetOpenIDConnectProvider` | — | none | control |
+| `GetOpenIDConnectProvider` | L2 | ✔ | `iam:GetOpenIDConnectProvider` | oidc_provider:Read | none | control |
 | `GetOrganizationsAccessReport` | L0 | — | `iam:GetOrganizationsAccessReport` | — | none | control |
 | `GetOutboundWebIdentityFederationInfo` | L0 | — | `iam:GetOutboundWebIdentityFederationInfo` | — | none | control |
 | `GetPolicy` | L2 | ✔ | `iam:GetPolicy` | policy:Read | none | control |
@@ -1002,8 +1137,8 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListInstanceProfilesForRole` | L2 | ✔ | `iam:ListInstanceProfilesForRole` | custom | none | control |
 | `ListMFADeviceTags` | L0 | — | `iam:ListMFADeviceTags` | — | none | control |
 | `ListMFADevices` | L2 | ✔ | `iam:ListMFADevices` | custom | none | control |
-| `ListOpenIDConnectProviderTags` | L0 | — | `iam:ListOpenIDConnectProviderTags` | — | none | control |
-| `ListOpenIDConnectProviders` | L0 | — | `iam:ListOpenIDConnectProviders` | — | none | control |
+| `ListOpenIDConnectProviderTags` | L2 | ✔ | `iam:ListOpenIDConnectProviderTags` | oidc_provider:Read | none | control |
+| `ListOpenIDConnectProviders` | L2 | ✔ | `iam:ListOpenIDConnectProviders` | oidc_provider:List | none | control |
 | `ListOrganizationsFeatures` | L0 | — | `iam:ListOrganizationsFeatures` | — | none | control |
 | `ListPolicies` | L2 | ✔ | `iam:ListPolicies` | policy:List | none | control |
 | `ListPoliciesGrantingServiceAccess` | L0 | — | `iam:ListPoliciesGrantingServiceAccess` | — | none | control |
@@ -1385,7 +1520,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 |---|---|---|---|---|---|---|
 | `AbortMultipartUpload` | L0 | — | `s3:AbortMultipartUpload` | — | none | control |
 | `CompleteMultipartUpload` | L0 | — | `s3:CompleteMultipartUpload` | — | none | control |
-| `CopyObject` | L0 | — | `s3:CopyObject` | — | none | control |
+| `CopyObject` | L1 | ✔ | `s3:CopyObject` | custom | none | data |
 | `CreateBucket` | L1 | ✔ | `s3:CreateBucket` | bucket:Create | none | control |
 | `CreateBucketMetadataConfiguration` | L0 | — | `s3:CreateBucketMetadataConfiguration` | — | none | control |
 | `CreateBucketMetadataTableConfiguration` | L0 | — | `s3:CreateBucketMetadataTableConfiguration` | — | none | control |
@@ -1406,9 +1541,9 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `DeleteBucketReplication` | L1 | ✔ | `s3:DeleteBucketReplication` | bucket:Update | none | control |
 | `DeleteBucketTagging` | L1 | ✔ | `s3:DeleteBucketTagging` | bucket:Update | none | control |
 | `DeleteBucketWebsite` | L1 | ✔ | `s3:DeleteBucketWebsite` | bucket:Update | none | control |
-| `DeleteObject` | L0 | — | `s3:DeleteObject` | — | none | control |
+| `DeleteObject` | L1 | ✔ | `s3:DeleteObject` | custom | none | data |
 | `DeleteObjectAnnotation` | L0 | — | `s3:DeleteObjectAnnotation` | — | none | control |
-| `DeleteObjectTagging` | L0 | — | `s3:DeleteObjectTagging` | — | none | control |
+| `DeleteObjectTagging` | L1 | ✔ | `s3:DeleteObjectTagging` | custom | none | data |
 | `DeleteObjects` | L0 | — | `s3:DeleteObjects` | — | none | control |
 | `DeletePublicAccessBlock` | L1 | ✔ | `s3:DeletePublicAccessBlock` | bucket:Update | none | control |
 | `GetBucketAbac` | L0 | — | `s3:GetBucketAbac` | — | none | control |
@@ -1434,18 +1569,18 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `GetBucketTagging` | L1 | ✔ | `s3:GetBucketTagging` | bucket:Read | none | control |
 | `GetBucketVersioning` | L1 | ✔ | `s3:GetBucketVersioning` | bucket:Read | none | control |
 | `GetBucketWebsite` | L1 | ✔ | `s3:GetBucketWebsite` | bucket:Read | none | control |
-| `GetObject` | L0 | — | `s3:GetObject` | — | none | control |
+| `GetObject` | L1 | ✔ | `s3:GetObject` | custom | none | data |
 | `GetObjectAcl` | L0 | — | `s3:GetObjectAcl` | — | none | control |
 | `GetObjectAnnotation` | L0 | — | `s3:GetObjectAnnotation` | — | none | control |
 | `GetObjectAttributes` | L0 | — | `s3:GetObjectAttributes` | — | none | control |
 | `GetObjectLegalHold` | L0 | — | `s3:GetObjectLegalHold` | — | none | control |
 | `GetObjectLockConfiguration` | L1 | ✔ | `s3:GetObjectLockConfiguration` | bucket:Read | none | control |
 | `GetObjectRetention` | L0 | — | `s3:GetObjectRetention` | — | none | control |
-| `GetObjectTagging` | L0 | — | `s3:GetObjectTagging` | — | none | control |
+| `GetObjectTagging` | L1 | ✔ | `s3:GetObjectTagging` | custom | none | data |
 | `GetObjectTorrent` | L0 | — | `s3:GetObjectTorrent` | — | none | control |
 | `GetPublicAccessBlock` | L1 | ✔ | `s3:GetPublicAccessBlock` | bucket:Read | none | control |
 | `HeadBucket` | L1 | ✔ | `s3:HeadBucket` | bucket:Read | none | control |
-| `HeadObject` | L0 | — | `s3:HeadObject` | — | none | control |
+| `HeadObject` | L1 | ✔ | `s3:HeadObject` | custom | none | data |
 | `ListBucketAnalyticsConfigurations` | L0 | — | `s3:ListBucketAnalyticsConfigurations` | — | none | control |
 | `ListBucketIntelligentTieringConfigurations` | L0 | — | `s3:ListBucketIntelligentTieringConfigurations` | — | none | control |
 | `ListBucketInventoryConfigurations` | L0 | — | `s3:ListBucketInventoryConfigurations` | — | none | control |
@@ -1455,8 +1590,8 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `ListMultipartUploads` | L0 | — | `s3:ListMultipartUploads` | — | none | control |
 | `ListObjectAnnotations` | L0 | — | `s3:ListObjectAnnotations` | — | none | control |
 | `ListObjectVersions` | L0 | — | `s3:ListObjectVersions` | — | none | control |
-| `ListObjects` | L0 | — | `s3:ListObjects` | — | none | control |
-| `ListObjectsV2` | L0 | — | `s3:ListObjectsV2` | — | none | control |
+| `ListObjects` | L1 | ✔ | `s3:ListObjects` | custom | none | data |
+| `ListObjectsV2` | L1 | ✔ | `s3:ListObjectsV2` | custom | none | data |
 | `ListParts` | L0 | — | `s3:ListParts` | — | none | control |
 | `PutBucketAbac` | L0 | — | `s3:PutBucketAbac` | — | none | control |
 | `PutBucketAccelerateConfiguration` | L1 | ✔ | `s3:PutBucketAccelerateConfiguration` | bucket:Update | none | control |
@@ -1477,13 +1612,13 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `PutBucketTagging` | L1 | ✔ | `s3:PutBucketTagging` | bucket:Update | none | control |
 | `PutBucketVersioning` | L1 | ✔ | `s3:PutBucketVersioning` | bucket:Update | none | control |
 | `PutBucketWebsite` | L1 | ✔ | `s3:PutBucketWebsite` | bucket:Update | none | control |
-| `PutObject` | L0 | — | `s3:PutObject` | — | none | control |
+| `PutObject` | L1 | ✔ | `s3:PutObject` | custom | none | data |
 | `PutObjectAcl` | L0 | — | `s3:PutObjectAcl` | — | none | control |
 | `PutObjectAnnotation` | L0 | — | `s3:PutObjectAnnotation` | — | none | control |
 | `PutObjectLegalHold` | L0 | — | `s3:PutObjectLegalHold` | — | none | control |
 | `PutObjectLockConfiguration` | L1 | ✔ | `s3:PutObjectLockConfiguration` | bucket:Update | none | control |
 | `PutObjectRetention` | L0 | — | `s3:PutObjectRetention` | — | none | control |
-| `PutObjectTagging` | L0 | — | `s3:PutObjectTagging` | — | none | control |
+| `PutObjectTagging` | L1 | ✔ | `s3:PutObjectTagging` | custom | none | data |
 | `PutPublicAccessBlock` | L1 | ✔ | `s3:PutPublicAccessBlock` | bucket:Update | none | control |
 | `RenameObject` | L0 | — | `s3:RenameObject` | — | none | control |
 | `RestoreObject` | L0 | — | `s3:RestoreObject` | — | none | control |
@@ -1512,12 +1647,12 @@ Secrets Manager — `mcle-svc-aws-secretsmanager` — spec `specs/aws/api/secret
 | `DisassociateCrossAccountReplica` | L0 | — | `secretsmanager:DisassociateCrossAccountReplica` | — | none | control |
 | `GetRandomPassword` | L0 | — | `secretsmanager:GetRandomPassword` | — | none | control |
 | `GetResourcePolicy` | L1 | ✔ | `secretsmanager:GetResourcePolicy` | secret:Read | none | control |
-| `GetSecretValue` | L0 | — | `secretsmanager:GetSecretValue` | — | none | data |
+| `GetSecretValue` | L1 | ✔ | `secretsmanager:GetSecretValue` | custom | none | data |
 | `ListResourcePolicies` | L0 | — | `secretsmanager:ListResourcePolicies` | — | none | control |
-| `ListSecretVersionIds` | L0 | — | `secretsmanager:ListSecretVersionIds` | — | none | control |
+| `ListSecretVersionIds` | L1 | ✔ | `secretsmanager:ListSecretVersionIds` | custom | none | control |
 | `ListSecrets` | L1 | ✔ | `secretsmanager:ListSecrets` | secret:List | none | control |
 | `PutResourcePolicy` | L1 | ✔ | `secretsmanager:PutResourcePolicy` | secret:Update | none | control |
-| `PutSecretValue` | L0 | — | `secretsmanager:PutSecretValue` | — | none | data |
+| `PutSecretValue` | L1 | ✔ | `secretsmanager:PutSecretValue` | custom | none | data |
 | `RemoveRegionsFromReplication` | L0 | — | `secretsmanager:RemoveRegionsFromReplication` | — | none | control |
 | `ReplicateSecretToRegions` | L0 | — | `secretsmanager:ReplicateSecretToRegions` | — | none | control |
 | `RestoreSecret` | L0 | — | `secretsmanager:RestoreSecret` | — | none | control |
@@ -1526,7 +1661,7 @@ Secrets Manager — `mcle-svc-aws-secretsmanager` — spec `specs/aws/api/secret
 | `TagResource` | L0 | — | `secretsmanager:TagResource` | — | none | control |
 | `UntagResource` | L0 | — | `secretsmanager:UntagResource` | — | none | control |
 | `UpdateSecret` | L1 | ✔ | `secretsmanager:UpdateSecret` | secret:Update | none | control |
-| `UpdateSecretVersionStage` | L0 | — | `secretsmanager:UpdateSecretVersionStage` | — | none | control |
+| `UpdateSecretVersionStage` | L1 | ✔ | `secretsmanager:UpdateSecretVersionStage` | custom | none | control |
 | `ValidateResourcePolicy` | L0 | — | `secretsmanager:ValidateResourcePolicy` | — | none | control |
 
 ### aws-sns
@@ -1551,15 +1686,15 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `GetPlatformApplicationAttributes` | L0 | — | `sns:GetPlatformApplicationAttributes` | — | none | control |
 | `GetSMSAttributes` | L0 | — | `sns:GetSMSAttributes` | — | none | control |
 | `GetSMSSandboxAccountStatus` | L0 | — | `sns:GetSMSSandboxAccountStatus` | — | none | control |
-| `GetSubscriptionAttributes` | L0 | — | `sns:GetSubscriptionAttributes` | — | none | control |
+| `GetSubscriptionAttributes` | L1 | ✔ | `sns:GetSubscriptionAttributes` | subscription:Read | none | control |
 | `GetTopicAttributes` | L1 | ✔ | `sns:GetTopicAttributes` | topic:Read | none | control |
 | `ListEndpointsByPlatformApplication` | L0 | — | `sns:ListEndpointsByPlatformApplication` | — | none | control |
 | `ListOriginationNumbers` | L0 | — | `sns:ListOriginationNumbers` | — | none | control |
 | `ListPhoneNumbersOptedOut` | L0 | — | `sns:ListPhoneNumbersOptedOut` | — | none | control |
 | `ListPlatformApplications` | L0 | — | `sns:ListPlatformApplications` | — | none | control |
 | `ListSMSSandboxPhoneNumbers` | L0 | — | `sns:ListSMSSandboxPhoneNumbers` | — | none | control |
-| `ListSubscriptions` | L0 | — | `sns:ListSubscriptions` | — | none | control |
-| `ListSubscriptionsByTopic` | L0 | — | `sns:ListSubscriptionsByTopic` | — | none | control |
+| `ListSubscriptions` | L1 | ✔ | `sns:ListSubscriptions` | subscription:List | none | control |
+| `ListSubscriptionsByTopic` | L1 | ✔ | `sns:ListSubscriptionsByTopic` | subscription:List | none | control |
 | `ListTagsForResource` | L1 | ✔ | `sns:ListTagsForResource` | topic:Read | none | control |
 | `ListTopics` | L1 | ✔ | `sns:ListTopics` | topic:List | none | control |
 | `OptInPhoneNumber` | L0 | — | `sns:OptInPhoneNumber` | — | none | control |
@@ -1570,11 +1705,11 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `SetEndpointAttributes` | L0 | — | `sns:SetEndpointAttributes` | — | none | control |
 | `SetPlatformApplicationAttributes` | L0 | — | `sns:SetPlatformApplicationAttributes` | — | none | control |
 | `SetSMSAttributes` | L0 | — | `sns:SetSMSAttributes` | — | none | control |
-| `SetSubscriptionAttributes` | L0 | — | `sns:SetSubscriptionAttributes` | — | none | control |
+| `SetSubscriptionAttributes` | L1 | ✔ | `sns:SetSubscriptionAttributes` | subscription:Update | none | control |
 | `SetTopicAttributes` | L1 | ✔ | `sns:SetTopicAttributes` | topic:Update | none | control |
-| `Subscribe` | L0 | — | `sns:Subscribe` | — | none | control |
+| `Subscribe` | L1 | ✔ | `sns:Subscribe` | subscription:Create | none | control |
 | `TagResource` | L1 | ✔ | `sns:TagResource` | topic:Update | none | control |
-| `Unsubscribe` | L0 | — | `sns:Unsubscribe` | — | none | control |
+| `Unsubscribe` | L1 | ✔ | `sns:Unsubscribe` | subscription:Delete | none | control |
 | `UntagResource` | L0 | — | `sns:UntagResource` | — | none | control |
 | `VerifySMSSandboxPhoneNumber` | L0 | — | `sns:VerifySMSSandboxPhoneNumber` | — | none | control |
 

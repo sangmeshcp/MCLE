@@ -43,8 +43,9 @@ pub fn expand(t: &str, vars: &BTreeMap<&str, String>, rand: &dyn Fn(usize) -> St
         .collect()
 }
 
-// Backtracking match. `{randN}` consumes exactly N alphanumerics; other
-// variables consume the longest run without `:` that lets the rest match.
+// Backtracking match. `{randN}` consumes exactly N alphanumerics; `{…Arn}` variables
+// (an embedded ARN, e.g. `{TopicArn}:{name}`) may contain `:`; other variables consume the
+// longest run without `:` that lets the rest match.
 pub fn matches(t: &str, value: &str) -> Option<BTreeMap<String, String>> {
     fn go(toks: &[Tok<'_>], v: &str, acc: &mut BTreeMap<String, String>) -> bool {
         match toks.split_first() {
@@ -65,7 +66,7 @@ pub fn matches(t: &str, value: &str) -> Option<BTreeMap<String, String>> {
                     .collect();
                 for end in ends.into_iter().rev() {
                     let cand = &v[..end];
-                    if cand.contains(':') {
+                    if cand.contains(':') && !name.ends_with("Arn") {
                         continue;
                     }
                     if go(rest, &v[end..], acc) {

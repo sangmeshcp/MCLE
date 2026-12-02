@@ -13,7 +13,8 @@
 //! `set_map.<Op>` (`AttributeName`/`AttributeValue` into a map member), `out.<Op>`,
 //! `default.<Op>` (JSON output when unset), `missing.<Op>` (error code when unset),
 //! `from.<Op>` (input member to store, when named differently), `merge.<Op>` (merge maps),
-//! `value.<Op>` (store a JSON constant). Templates also get `{endpoint}` and `{uuid}`.
+//! `value.<Op>` (store a JSON constant), `list_upsert.<Op>` (`Field:Key`), `list_remove.<Op>`
+//! (`Field:Key:InputIds`), `returns = "const:{json}"`. Templates also get `{endpoint}`, `{uuid}`.
 //! `not_found_code`, `exists_code`, `display`, `global` (account-wide, e.g. IAM),
 //! `generate` (`Field=template,…` for server-generated members), `internal` (input members
 //! stored as `_<Member>` and never returned). Members starting with `_` are never rendered.
@@ -171,6 +172,9 @@ impl AwsShaper {
         let mut v = match hint(res, ctx, "returns").unwrap_or(default) {
             "record" => self.view(res, ctx, rec),
             "empty" => return json!({}),
+            c if c.starts_with("const:") => {
+                return serde_json::from_str(&c["const:".len()..]).unwrap_or_else(|_| json!({}))
+            }
             f if f.starts_with("fields:") => {
                 let view = self.view(res, ctx, rec);
                 let keep: Vec<&str> = f["fields:".len()..].split(',').map(str::trim).collect();
@@ -235,6 +239,29 @@ impl AwsShaper {
             let entry = obj.entry(map).or_insert_with(|| json!({}));
             if let Some(m) = entry.as_object_mut() {
                 m.insert(name, value);
+            }
+            return Some(body);
+        }
+        // `list_upsert.<Op>` = `Field:Key` (input member `Field`); `list_remove.<Op>` = `Field:Key:InputIds`.
+        if let Some(spec) = at("list_upsert") {
+            let (field, key) = spec.split_once(':')?;
+            let incoming = self.fields(input).remove(field)?;
+            let list = obj.entry(field).or_insert_with(|| json!([]));
+            let items = list.as_array_mut()?;
+            for new in incoming.as_array().into_iter().flatten() {
+                match items.iter_mut().find(|i| i.get(key) == new.get(key)) {
+                    Some(slot) => *slot = new.clone(),
+                    None => items.push(new.clone()),
+                }
+            }
+            return Some(body);
+        }
+        if let Some(spec) = at("list_remove") {
+            let mut parts = spec.split(':');
+            let (field, key, ids) = (parts.next()?, parts.next()?, parts.next()?);
+            let remove: Vec<Value> = self.fields(input).remove(ids)?.as_array()?.clone();
+            if let Some(items) = obj.get_mut(field).and_then(Value::as_array_mut) {
+                items.retain(|i| !i.get(key).is_some_and(|k| remove.contains(k)));
             }
             return Some(body);
         }
@@ -453,9 +480,13 @@ impl CrudShaper for AwsShaper {
                         },
                     )
                 })?
-        } else if raw.contains("://") {
-            // URL identifiers (SQS queue URLs) name the resource in their last path segment.
-            raw.rsplit('/').next().unwrap_or_default().to_string()
+        } else if let Some((_, rest)) = raw.split_once("://") {
+            // URL identifiers: the last path segment (SQS queue URLs), or the URL without its
+            // scheme with `url_id = "strip_scheme"` (IAM OIDC providers).
+            match res.hint("url_id") {
+                Some("strip_scheme") => rest.trim_end_matches('/').to_string(),
+                _ => raw.rsplit('/').next().unwrap_or_default().to_string(),
+            }
         } else {
             raw
         };

@@ -1,0 +1,81 @@
+[service]
+cloud = "aws"
+name = "dynamodb"
+display = "DynamoDB"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/dynamodb.json"
+version = "2012-08-10"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.table]
+display = "DynamoDB"
+name_field = "TableName"
+id_field = "TableName"
+"id_field.ListTagsOfResource" = "ResourceArn"
+"id_field.TagResource" = "ResourceArn"
+arn_template = "arn:{partition}:dynamodb:{region}:{account}:table/{name}"
+arn_output = "TableArn"
+name_output = "TableName"
+generate = "TableId={uuid}"
+defaults = '{"TableStatus":"ACTIVE","ItemCount":0,"TableSizeBytes":0,"DeletionProtectionEnabled":false,"BillingMode":"PROVISIONED","Tags":[],"WarmThroughput":{"ReadUnitsPerSecond":12000,"WriteUnitsPerSecond":4000,"Status":"ACTIVE"},"TableClassSummary":{"TableClass":"STANDARD"}}'
+"copy.CreateTable" = "BillingModeSummary.BillingMode=BillingMode"
+redact = "ResourcePolicy"
+created_field = "CreationDateTime"
+wrap = "Table"
+"wrap.CreateTable" = "TableDescription"
+"wrap.DeleteTable" = "TableDescription"
+"wrap.UpdateTable" = "TableDescription"
+returns = "record"
+"returns.DeleteTable" = "record"
+list_field = "TableNames"
+list_pluck = "TableName"
+"field.DescribeContinuousBackups" = "ContinuousBackupsDescription"
+"out.DescribeContinuousBackups" = "ContinuousBackupsDescription"
+"default.DescribeContinuousBackups" = '{"ContinuousBackupsDescription":{"ContinuousBackupsStatus":"ENABLED","PointInTimeRecoveryDescription":{"PointInTimeRecoveryStatus":"DISABLED"}}}'
+"field.DescribeTimeToLive" = "TimeToLiveDescription"
+"out.DescribeTimeToLive" = "TimeToLiveDescription"
+"default.DescribeTimeToLive" = '{"TimeToLiveDescription":{"TimeToLiveStatus":"DISABLED"}}'
+"field.ListTagsOfResource" = "Tags"
+"out.ListTagsOfResource" = "Tags"
+"field.TagResource" = "Tags"
+"returns.TagResource" = "empty"
+not_found_code = "ResourceNotFoundException"
+exists_code = "ResourceInUseException"
+
+[ops.CreateTable]
+crud = "table:create"
+level = "L1"
+[ops.DescribeTable]
+crud = "table:read"
+level = "L1"
+[ops.UpdateTable]
+crud = "table:update"
+level = "L1"
+[ops.DeleteTable]
+crud = "table:delete"
+level = "L1"
+[ops.ListTables]
+crud = "table:list"
+level = "L1"
+[ops.DescribeContinuousBackups]
+crud = "table:read"
+level = "L1"
+[ops.DescribeTimeToLive]
+crud = "table:read"
+level = "L1"
+[ops.ListTagsOfResource]
+crud = "table:read"
+level = "L1"
+[ops.TagResource]
+crud = "table:update"
+level = "L1"

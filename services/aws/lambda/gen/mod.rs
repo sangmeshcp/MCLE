@@ -1300,7 +1300,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
-                query: &[],
+                query: &["Qualifier"],
             },
         },
         Route {
@@ -1364,7 +1364,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2025-12-01/durable-executions/{DurableExecutionArn}/state",
-                query: &[],
+                query: &["CheckpointToken"],
             },
         },
         Route {
@@ -1428,7 +1428,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2025-11-30/functions/{FunctionName}/function-scaling-config",
-                query: &[],
+                query: &["Qualifier"],
             },
         },
         Route {
@@ -1452,7 +1452,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2018-10-31/layers",
-                query: &["find"],
+                query: &["find", "Arn"],
             },
         },
         Route {
@@ -1476,7 +1476,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
-                query: &[],
+                query: &["Qualifier"],
             },
         },
         Route {
@@ -1700,7 +1700,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2025-11-30/functions/{FunctionName}/function-scaling-config",
-                query: &[],
+                query: &["Qualifier"],
             },
         },
         Route {
@@ -1708,7 +1708,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
-                query: &[],
+                query: &["Qualifier"],
             },
         },
         Route {
@@ -1797,7 +1797,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/2017-03-31/tags/{Resource}",
-                query: &[],
+                query: &["tagKeys"],
             },
         },
         Route {

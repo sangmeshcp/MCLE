@@ -92,6 +92,28 @@ returns = "record"
 "returns.DeleteInstanceProfile" = "empty"
 not_found_code = "NoSuchEntity"
 exists_code = "EntityAlreadyExists"
+
+[crud.resources.oidc_provider]
+display = "IAM"
+global = "1"
+name_field = "Url"
+id_field = "OpenIDConnectProviderArn"
+url_id = "strip_scheme"
+arn_template = "arn:{partition}:iam::{account}:oidc-provider/{name}"
+arn_output = "OpenIDConnectProviderArn"
+name_output = ""
+generate = "Arn=arn:{partition}:iam::{account}:oidc-provider/{name}"
+defaults = '{"ClientIDList":[],"ThumbprintList":[],"Tags":[]}'
+created_field = "CreateDate"
+list_field = "OpenIDConnectProviderList"
+list_item_fields = "Arn"
+returns = "record"
+"returns.CreateOpenIDConnectProvider" = "fields:OpenIDConnectProviderArn,Tags"
+"returns.DeleteOpenIDConnectProvider" = "empty"
+"field.ListOpenIDConnectProviderTags" = "Tags"
+"out.ListOpenIDConnectProviderTags" = "Tags"
+not_found_code = "NoSuchEntity"
+exists_code = "EntityAlreadyExists"
 [ops.CreateRole]
 crud = "role:create"
 level = "L2"
@@ -240,4 +262,19 @@ custom = true
 level = "L2"
 [ops.DeleteLoginProfile]
 custom = true
+level = "L2"
+[ops.CreateOpenIDConnectProvider]
+crud = "oidc_provider:create"
+level = "L2"
+[ops.GetOpenIDConnectProvider]
+crud = "oidc_provider:read"
+level = "L2"
+[ops.ListOpenIDConnectProviders]
+crud = "oidc_provider:list"
+level = "L2"
+[ops.DeleteOpenIDConnectProvider]
+crud = "oidc_provider:delete"
+level = "L2"
+[ops.ListOpenIDConnectProviderTags]
+crud = "oidc_provider:read"
 level = "L2"

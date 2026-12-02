@@ -5,7 +5,7 @@ display = "S3"
 tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
@@ -293,3 +293,53 @@ level = "L1"
 [ops.GetBucketLocation]
 crud = "bucket:read"
 level = "L1"
+
+[ops.PutObject]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.CopyObject]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.GetObject]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.HeadObject]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.DeleteObject]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.GetObjectTagging]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.PutObjectTagging]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.DeleteObjectTagging]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.ListObjectsV2]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.ListObjects]
+custom = true
+level = "L1"
+plane = "data"

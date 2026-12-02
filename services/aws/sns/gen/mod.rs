@@ -247,13 +247,16 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "GetSubscriptionAttributes",
         iam_action: IamAction("sns:GetSubscriptionAttributes"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("SubscriptionArn"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "subscription",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetTopicAttributes",
@@ -328,23 +331,29 @@ pub static OPS: [OpMeta; 42] = [
         name: "ListSubscriptions",
         iam_action: IamAction("sns:ListSubscriptions"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "subscription",
+            verb: CrudVerb::List,
+        }),
     },
     OpMeta {
         name: "ListSubscriptionsByTopic",
         iam_action: IamAction("sns:ListSubscriptionsByTopic"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "subscription",
+            verb: CrudVerb::List,
+        }),
     },
     OpMeta {
         name: "ListTagsForResource",
@@ -465,13 +474,16 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "SetSubscriptionAttributes",
         iam_action: IamAction("sns:SetSubscriptionAttributes"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("SubscriptionArn"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "subscription",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "SetTopicAttributes",
@@ -491,12 +503,15 @@ pub static OPS: [OpMeta; 42] = [
         name: "Subscribe",
         iam_action: IamAction("sns:Subscribe"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "subscription",
+            verb: CrudVerb::Create,
+        }),
     },
     OpMeta {
         name: "TagResource",
@@ -515,13 +530,16 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "Unsubscribe",
         iam_action: IamAction("sns:Unsubscribe"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("SubscriptionArn"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "subscription",
+            verb: CrudVerb::Delete,
+        }),
     },
     OpMeta {
         name: "UntagResource",
@@ -721,6 +739,7 @@ pub static ROUTES: RouteTable = RouteTable {
     ],
 };
 
-pub static CRUD_RESOURCES: [CrudResource; 1] = [
+pub static CRUD_RESOURCES: [CrudResource; 2] = [
+    CrudResource { type_name: "subscription", hints: &[("arn_output", "SubscriptionArn"), ("arn_template", "{TopicArn}:{name}"), ("defaults", "{\"Attributes\":{\"PendingConfirmation\":\"false\",\"ConfirmationWasAuthenticated\":\"true\",\"RawMessageDelivery\":\"false\"}}"), ("display", "SNS"), ("generate", "Owner={account}"), ("id_field", "SubscriptionArn"), ("id_template", "{uuid}"), ("list_field", "Subscriptions"), ("list_item_fields", "SubscriptionArn,Owner,Protocol,Endpoint,TopicArn"), ("name_output", ""), ("not_found_code", "NotFound"), ("read_map.GetSubscriptionAttributes", "Attributes"), ("redact", "ReturnSubscriptionArn"), ("returns.SetSubscriptionAttributes", "empty"), ("returns.Subscribe", "fields:SubscriptionArn"), ("returns.Unsubscribe", "empty"), ("set_map.SetSubscriptionAttributes", "Attributes"), ("xml.map.Attributes", "1"), ("xml.ns", "http://sns.amazonaws.com/doc/2010-03-31/")] },
     CrudResource { type_name: "topic", hints: &[("arn_output", "TopicArn"), ("arn_template", "arn:{partition}:sns:{region}:{account}:{name}"), ("default.ListTagsForResource", "{\"Tags\":[]}"), ("defaults", "{\"Attributes\":{\"Policy\":\"{\\\"Version\\\":\\\"2008-10-17\\\",\\\"Id\\\":\\\"__default_policy_ID\\\",\\\"Statement\\\":[]}\",\"DisplayName\":\"\",\"SubscriptionsConfirmed\":\"0\",\"SubscriptionsPending\":\"0\",\"SubscriptionsDeleted\":\"0\",\"EffectiveDeliveryPolicy\":\"{\\\"http\\\":{\\\"defaultHealthyRetryPolicy\\\":{\\\"minDelayTarget\\\":20,\\\"maxDelayTarget\\\":20,\\\"numRetries\\\":3}}}\"}}"), ("display", "SNS"), ("field.ListTagsForResource", "Tags"), ("field.TagResource", "Tags"), ("id_field", "TopicArn"), ("id_field.ListTagsForResource", "ResourceArn"), ("id_field.TagResource", "ResourceArn"), ("list_field", "Topics"), ("list_item_fields", "TopicArn"), ("name_field", "Name"), ("name_output", ""), ("not_found_code", "NotFound"), ("out.ListTagsForResource", "Tags"), ("read_map", "Attributes"), ("redact", "DataProtectionPolicy"), ("returns.DeleteTopic", "empty"), ("returns.SetTopicAttributes", "empty"), ("returns.TagResource", "empty"), ("set_map.SetTopicAttributes", "Attributes"), ("xml.map.Attributes", "1"), ("xml.ns", "http://sns.amazonaws.com/doc/2010-03-31/")] },
 ];
