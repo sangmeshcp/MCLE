@@ -152,6 +152,7 @@ pub(crate) async fn handle(
     gw: &Arc<Gateway>,
     head: RequestHead,
     raw: Bytes,
+    secure: bool,
 ) -> Response<Full<Bytes>> {
     let request_id = gw.host.ids.uuid().to_string();
     let Some(adapter) = crate::detect::detect(&gw.plugins.adapters, &head) else {
@@ -167,7 +168,7 @@ pub(crate) async fn handle(
         op: op.to_string(),
         principal: principal.clone(),
         scope,
-        public_base_url: gw.host.config().public_base_url,
+        public_base_url: gw.public_base(secure),
     };
     let body = match adapter.parse_body(&head, &raw) {
         Ok(b) => b,

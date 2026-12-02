@@ -19,11 +19,21 @@ use std::time::Duration;
 use tokio::net::TcpListener;
 use tokio::sync::watch;
 
+#[derive(Clone, Debug, Default)]
+pub struct TlsSettings {
+    /// Where the CA key and certificate persist; `None` makes the CA ephemeral.
+    pub ca_dir: Option<std::path::PathBuf>,
+    /// Extra names added to every leaf certificate.
+    pub extra_hosts: Vec<String>,
+}
+
 #[derive(Clone, Debug)]
 pub struct GatewayConfig {
     pub iam: IamMode,
     pub strict: Option<Strict>,
     pub seed: u64,
+    /// Serve HTTPS on the same port (detected per connection) when set.
+    pub tls: Option<TlsSettings>,
 }
 
 impl Default for GatewayConfig {
@@ -32,6 +42,7 @@ impl Default for GatewayConfig {
             iam: IamMode::Audit,
             strict: None,
             seed: 0,
+            tls: None,
         }
     }
 }
@@ -54,6 +65,7 @@ pub struct Gateway {
     pub(crate) config: GatewayConfig,
     pub(crate) ready: AtomicBool,
     pub(crate) ports: std::sync::RwLock<BTreeMap<String, u16>>,
+    pub(crate) tls: Option<(Arc<crate::tls::LocalCa>, tokio_rustls::TlsAcceptor)>,
 }
 
 pub struct RunningGateway {
@@ -72,6 +84,16 @@ impl RunningGateway {
 
 impl Gateway {
     pub fn new(host: Host, plugins: Plugins, config: GatewayConfig) -> Arc<Self> {
+        let tls = config.tls.as_ref().and_then(|t| {
+            let ca = Arc::new(crate::tls::LocalCa::load_or_create(t.ca_dir.as_deref()).ok()?);
+            match crate::tls::server_config(ca.clone(), t.extra_hosts.clone()) {
+                Ok(cfg) => Some((ca, tokio_rustls::TlsAcceptor::from(cfg))),
+                Err(e) => {
+                    tracing::warn!(error = %e, "TLS disabled");
+                    None
+                }
+            }
+        });
         let iam = IamEngine::new(config.iam);
         for e in &plugins.evaluators {
             iam.register(e.clone());
@@ -86,7 +108,27 @@ impl Gateway {
             config,
             ready: AtomicBool::new(false),
             ports: Default::default(),
+            tls,
         })
+    }
+
+    /// The local CA certificate (PEM) when TLS is enabled.
+    pub fn ca_pem(&self) -> Option<&str> {
+        self.tls.as_ref().map(|(ca, _)| ca.cert_pem.as_str())
+    }
+
+    /// The local CA, when TLS is enabled.
+    pub fn ca(&self) -> Option<Arc<crate::tls::LocalCa>> {
+        self.tls.as_ref().map(|(ca, _)| ca.clone())
+    }
+
+    /// Base URL for links in responses; HTTPS when the request arrived over TLS.
+    pub(crate) fn public_base(&self, secure: bool) -> String {
+        let base = self.host.config().public_base_url;
+        match (secure, base.strip_prefix("http://")) {
+            (true, Some(rest)) => format!("https://{rest}"),
+            _ => base,
+        }
     }
 
     pub fn host(&self) -> &Host {
@@ -157,16 +199,40 @@ impl Gateway {
                     acc = listener.accept() => {
                         let Ok((stream, _)) = acc else { continue };
                         let gw = gw.clone();
-                        let svc = service_fn(move |req| {
-                            let gw = gw.clone();
-                            async move { Ok::<_, std::convert::Infallible>(gw.handle(req).await) }
-                        });
-                        let conn = Builder::new(TokioExecutor::new())
-                            .serve_connection_with_upgrades(TokioIo::new(stream), svc)
-                            .into_owned();
-                        let fut = graceful.watch(conn);
+                        let watcher = graceful.watcher();
                         tokio::spawn(async move {
-                            if let Err(e) = fut.await {
+                            let svc = |secure: bool| {
+                                let gw = gw.clone();
+                                service_fn(move |req| {
+                                    let gw = gw.clone();
+                                    async move { Ok::<_, std::convert::Infallible>(gw.handle(req, secure).await) }
+                                })
+                            };
+                            let builder = Builder::new(TokioExecutor::new());
+                            // A TLS ClientHello starts with record type 0x16; anything else is plain HTTP.
+                            let mut first = [0u8; 1];
+                            let acceptor = gw.tls.as_ref().map(|(_, a)| a.clone());
+                            let result = match acceptor {
+                                Some(acceptor) if matches!(stream.peek(&mut first).await, Ok(1) if first[0] == 0x16) => {
+                                    match acceptor.accept(stream).await {
+                                        Ok(tls) => {
+                                            watcher
+                                                .watch(builder.serve_connection_with_upgrades(TokioIo::new(tls), svc(true)).into_owned())
+                                                .await
+                                        }
+                                        Err(e) => {
+                                            tracing::debug!(error = %e, "TLS handshake failed");
+                                            return;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    watcher
+                                        .watch(builder.serve_connection_with_upgrades(TokioIo::new(stream), svc(false)).into_owned())
+                                        .await
+                                }
+                            };
+                            if let Err(e) = result {
                                 tracing::debug!(error = %e, "connection closed");
                             }
                         });
@@ -186,7 +252,11 @@ impl Gateway {
         })
     }
 
-    async fn handle(self: Arc<Self>, req: Request<Incoming>) -> Response<Full<Bytes>> {
+    async fn handle(
+        self: Arc<Self>,
+        req: Request<Incoming>,
+        secure: bool,
+    ) -> Response<Full<Bytes>> {
         let (parts, body) = req.into_parts();
         let raw = match body.collect().await {
             Ok(b) => b.to_bytes(),
@@ -196,8 +266,8 @@ impl Gateway {
         };
         let head = crate::pipeline::head_from_parts(&parts);
         if head.path.starts_with("/_mcle/") || head.path == "/_mcle" {
-            return crate::internal::handle(&self, head, raw).await;
+            return crate::internal::handle(&self, head, raw, secure).await;
         }
-        crate::pipeline::handle(&self, head, raw).await
+        crate::pipeline::handle(&self, head, raw, secure).await
     }
 }

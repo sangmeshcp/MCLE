@@ -17,8 +17,11 @@ mcle-core.workspace = true
 mcle-iam.workspace = true
 mcle-persist.workspace = true
 mcle-sdk.workspace = true
+rcgen.workspace = true
+rustls.workspace = true
 time.workspace = true
 tokio.workspace = true
+tokio-rustls.workspace = true
 tracing.workspace = true
 
 [lints]

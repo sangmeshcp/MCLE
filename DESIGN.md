@@ -292,7 +292,7 @@ Creates: `codegen.toml` entry → generated crate → facade skeleton (all ops L
 
 ### 7.1 Stack
 - `tokio`, `hyper` 1.x (+ `hyper-util`), `tower` pipeline, `tonic` on the same listener for gRPC (`content-type: application/grpc`).
-- TLS: `rustls` + `rcgen` local CA, SNI-based leaf certs; `mcle ca export`.
+- TLS: `rustls` + `rcgen` local CA, SNI-based leaf certs; `mcle ca export`. (docs/decisions/0007-tls.md)
 - `tracing` spans with cloud/service/op/sandbox.
 
 ### 7.2 Cloud detection (first match wins)
