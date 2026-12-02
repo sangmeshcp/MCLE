@@ -1,0 +1,188 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+use mcle_cloud_azure::{tokens, DEFAULT_TENANT};
+use mcle_sdk::{
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Value};
+use std::sync::Arc;
+
+const ASSERTION_TYPE: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
+
+pub struct Entra {
+    host: Host,
+}
+
+pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    Arc::new(Entra { host: host.clone() })
+}
+
+fn tenant(input: &OpInput) -> String {
+    match input.param("tenant") {
+        Some("common" | "organizations" | "consumers") | None => DEFAULT_TENANT.into(),
+        Some(t) => t.to_string(),
+    }
+}
+
+/// Entra OAuth error body, which MSAL parses (not the ARM `{"error":{...}}` envelope).
+fn oauth_error(status: u16, error: &str, code: u32, description: &str) -> OpOutput {
+    OpOutput::json_status(
+        status,
+        json!({
+            "error": error,
+            "error_description": format!("AADSTS{code}: {description}"),
+            "error_codes": [code],
+        }),
+    )
+}
+
+impl Entra {
+    // Client credentials (secret or federated assertion) and refresh-token grants.
+    // Returns the token and, for federated assertions, the external subject.
+    fn grant(
+        &self,
+        input: &OpInput,
+        tenant: &str,
+        resource: &str,
+    ) -> Result<(String, i64), OpOutput> {
+        let f = |k| input.body_str(k);
+        let client_id = f("client_id").ok_or_else(|| {
+            oauth_error(
+                400,
+                "invalid_request",
+                900144,
+                "The request body must contain the following parameter: 'client_id'.",
+            )
+        })?;
+        let extra = match f("grant_type") {
+            Some("client_credentials") => match (f("client_secret"), f("client_assertion")) {
+                (Some(s), _) if !s.is_empty() => Value::Null,
+                (_, Some(a)) if f("client_assertion_type") == Some(ASSERTION_TYPE) => {
+                    let claims = mcle_identity::jwt_claims(a).ok_or_else(|| {
+                        oauth_error(
+                            400,
+                            "invalid_client",
+                            50027,
+                            "JWT token is invalid or malformed.",
+                        )
+                    })?;
+                    json!({"fed_iss": claims["iss"], "fed_sub": claims["sub"]})
+                }
+                _ => {
+                    return Err(oauth_error(401, "invalid_client", 7000215,
+                        "Invalid client secret provided. Ensure the secret being sent in the request is the client secret value."));
+                }
+            },
+            Some("refresh_token") if f("refresh_token").is_some() => Value::Null,
+            Some(g) => {
+                return Err(oauth_error(
+                    400,
+                    "unsupported_grant_type",
+                    70003,
+                    &format!("The app requested an unsupported grant type '{g}'."),
+                ))
+            }
+            None => {
+                return Err(oauth_error(
+                    400,
+                    "invalid_request",
+                    900144,
+                    "The request body must contain the following parameter: 'grant_type'.",
+                ))
+            }
+        };
+        Ok(tokens::access_token(
+            &self.host, tenant, client_id, resource, extra,
+        ))
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Entra {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        use gen::op::*;
+        let base = &ctx.public_base_url;
+        let tid = tenant(&input);
+        let raw_tenant = input.param("tenant").unwrap_or("common");
+        let host = base.split("://").nth(1).unwrap_or(base);
+        Ok(match op {
+            OPENID_CONFIGURATION | OPENID_CONFIGURATION_V1 => {
+                let v2 = op == OPENID_CONFIGURATION;
+                let suffix = if v2 { "/v2.0" } else { "" };
+                OpOutput::json(json!({
+                    "issuer": if v2 { format!("{base}/{tid}/v2.0") } else { format!("https://sts.windows.net/{tid}/") },
+                    "authorization_endpoint": format!("{base}/{raw_tenant}/oauth2{suffix}/authorize"),
+                    "token_endpoint": format!("{base}/{raw_tenant}/oauth2{suffix}/token"),
+                    "device_authorization_endpoint": format!("{base}/{raw_tenant}/oauth2{suffix}/devicecode"),
+                    "jwks_uri": format!("{base}/{raw_tenant}/discovery{suffix}/keys"),
+                    "tenant_region_scope": "NA",
+                    "token_endpoint_auth_methods_supported": ["client_secret_post", "private_key_jwt", "client_secret_basic"],
+                    "response_types_supported": ["code", "id_token", "code id_token", "id_token token"],
+                    "scopes_supported": ["openid", "profile", "email", "offline_access"],
+                    "subject_types_supported": ["pairwise"],
+                    "id_token_signing_alg_values_supported": ["RS256"],
+                }))
+            }
+            INSTANCE_DISCOVERY => OpOutput::json(json!({
+                "tenant_discovery_endpoint": format!("{base}/{raw_tenant}/v2.0/.well-known/openid-configuration"),
+                "api-version": "1.1",
+                "metadata": [{"preferred_network": host, "preferred_cache": host, "aliases": [host]}],
+            })),
+            TOKEN => {
+                let Some(scope) = input.body_str("scope") else {
+                    return Ok(oauth_error(
+                        400,
+                        "invalid_request",
+                        900144,
+                        "The request body must contain the following parameter: 'scope'.",
+                    ));
+                };
+                match self.grant(&input, &tid, &tokens::resource_from_scope(scope)) {
+                    Ok((tok, _)) => OpOutput::json(json!({
+                        "token_type": "Bearer",
+                        "expires_in": tokens::LIFETIME_SECS,
+                        "ext_expires_in": tokens::LIFETIME_SECS,
+                        "access_token": tok,
+                    })),
+                    Err(e) => e,
+                }
+            }
+            TOKEN_V1 => {
+                let resource = input
+                    .body_str("resource")
+                    .unwrap_or("https://management.core.windows.net/")
+                    .to_string();
+                match self.grant(&input, &tid, &resource) {
+                    Ok((tok, exp)) => OpOutput::json(json!({
+                        "token_type": "Bearer",
+                        "expires_in": tokens::LIFETIME_SECS.to_string(),
+                        "expires_on": exp.to_string(),
+                        "resource": resource,
+                        "access_token": tok,
+                    })),
+                    Err(e) => e,
+                }
+            }
+            _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
+        })
+    }
+}

@@ -1,5 +1,7 @@
 #![forbid(unsafe_code)]
 
+pub mod query;
+pub mod sessions;
 mod shaper;
 pub mod template;
 
@@ -31,6 +33,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains(".amazonaws."),
     DetectionRule::AuthPrefix("AWS4-HMAC-SHA256"),
     DetectionRule::Header("x-amz-target"),
+    DetectionRule::PathPrefix("/latest/"),
 ];
 
 pub fn default_code(kind: ErrorKind) -> &'static str {
@@ -73,12 +76,7 @@ impl CloudAdapter for AwsAdapter {
         let ct = head.header("content-type").unwrap_or("");
         if ct.starts_with("application/x-www-form-urlencoded") {
             let s = String::from_utf8_lossy(raw);
-            return Ok(Value::Object(
-                parse_query(&s)
-                    .into_iter()
-                    .map(|(k, v)| (k, Value::String(v)))
-                    .collect(),
-            ));
+            return Ok(query::decode(parse_query(&s)));
         }
         if ct.contains("json") || head.header("x-amz-target").is_some() {
             return serde_json::from_slice(raw).map_err(|e| {
@@ -102,15 +100,34 @@ impl CloudAdapter for AwsAdapter {
     fn principal(&self, head: &RequestHead) -> Principal {
         let account = self.host.config().aws_account;
         match head.header("authorization").and_then(parse_sigv4) {
-            Some(s) => Principal {
-                cloud: Some(CloudId::AWS),
-                id: format!("arn:aws:iam::{account}:root"),
-                kind: "user".into(),
-                access_key: Some(s.access_key),
-                account: Some(account),
-                region: Some(s.region),
-                claims: json!({"service": s.service, "date": s.date}),
-            },
+            Some(s) => {
+                let session = sessions::lookup(&self.host, &s.access_key);
+                Principal {
+                    cloud: Some(CloudId::AWS),
+                    id: session
+                        .as_ref()
+                        .map(|x| x.arn.clone())
+                        .unwrap_or_else(|| format!("arn:aws:iam::{account}:root")),
+                    kind: if session.is_some() {
+                        "assumed-role".into()
+                    } else {
+                        "user".into()
+                    },
+                    access_key: Some(s.access_key),
+                    account: Some(
+                        session
+                            .as_ref()
+                            .map(|x| x.account.clone())
+                            .unwrap_or(account),
+                    ),
+                    region: Some(s.region),
+                    claims: json!({
+                        "service": s.service,
+                        "date": s.date,
+                        "user_id": session.map(|x| x.user_id),
+                    }),
+                }
+            }
             None => Principal {
                 cloud: Some(CloudId::AWS),
                 account: Some(account),
@@ -206,6 +223,7 @@ impl CloudAdapter for AwsAdapter {
         let cfg = self.host.config();
         vec![
             ("AWS_ENDPOINT_URL".into(), base_url.into()),
+            ("AWS_EC2_METADATA_SERVICE_ENDPOINT".into(), base_url.into()),
             ("AWS_ACCESS_KEY_ID".into(), "test".into()),
             ("AWS_SECRET_ACCESS_KEY".into(), "test".into()),
             ("AWS_DEFAULT_REGION".into(), cfg.default_region.clone()),

@@ -1,0 +1,25 @@
+[service]
+cloud = "azure"
+name = "managedidentity"
+display = "Managed identity (IMDS and App Service)"
+tier = "T0"
+engines = []
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "rest"
+
+[service.api]
+source = "MCLE-authored"
+format = "openapi"
+spec = "specs/azure/api/managedidentity.json"
+version = "2.0"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.imdsToken]
+custom = true
+
+[ops.appServiceToken]
+custom = true

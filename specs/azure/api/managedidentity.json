@@ -1,0 +1,22 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Azure managed identity token endpoints (IMDS, App Service)",
+    "version": "2019-08-01"
+  },
+  "x-mcle-excerpt": "MCLE-authored: paths and fields follow the Azure IMDS managed identity and App Service managed identity REST docs and the requests azure-identity's ManagedIdentityCredential makes.",
+  "paths": {
+    "/metadata/identity/oauth2/token": {
+      "get": {
+        "operationId": "imdsToken",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/msi/token": {
+      "get": {
+        "operationId": "appServiceToken",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    }
+  }
+}

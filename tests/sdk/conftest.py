@@ -43,3 +43,12 @@ def sandbox(mcle, request):
     req = urllib.request.Request(f"{mcle}/_mcle/sandboxes", data=json.dumps({"id": sid}).encode(), method="POST")
     body = json.load(urllib.request.urlopen(req))
     return mcle, body
+
+
+@pytest.fixture(scope="session")
+def mcle_https(mcle, tmp_path_factory):
+    """HTTPS base URL for the same emulator, plus a CA bundle path that trusts it."""
+    ca = urllib.request.urlopen(f"{mcle}/_mcle/ca.pem").read().decode()
+    bundle = tmp_path_factory.mktemp("ca") / "bundle.pem"
+    bundle.write_text(ca)
+    return mcle.replace("http://", "https://"), str(bundle)

@@ -23,6 +23,7 @@ pub fn run() -> Result<()> {
             if let (Some(cat), false) = (&r.catalog, op.level == "L0") {
                 if !cat.actions.is_empty()
                     && !op.iam_action.contains('{')
+                    && !op.iam_action.starts_with("none:")
                     && !cat.actions.iter().any(|a| a == &op.iam_action)
                 {
                     errors.push(format!(

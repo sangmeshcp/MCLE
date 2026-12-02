@@ -1,0 +1,12 @@
+{
+  "openapi": "3.0.0",
+  "info": { "title": "Google OAuth 2.0 token endpoint", "version": "v4" },
+  "x-mcle-excerpt": "MCLE-authored: oauth2.googleapis.com has no discovery document. Paths and grant types follow Google's OAuth 2.0 for server-to-server applications and the requests google-auth makes (token_uri in service-account and authorized_user files).",
+  "paths": {
+    "/token": { "post": { "operationId": "token", "x-mcle-iam-action": "none:unauthenticated" } },
+    "/tokeninfo": {
+      "get": { "operationId": "tokeninfo", "x-mcle-iam-action": "none:unauthenticated" },
+      "post": { "operationId": "tokeninfoPost", "x-mcle-iam-action": "none:unauthenticated" }
+    }
+  }
+}

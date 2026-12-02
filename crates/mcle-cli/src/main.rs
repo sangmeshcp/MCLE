@@ -6,7 +6,7 @@ use anyhow::{anyhow, Context, Result};
 use clap::{Args, Parser, Subcommand};
 use mcle_core::coverage::{render, violations, Strict};
 use mcle_core::CoreOptions;
-use mcle_gateway::{Gateway, GatewayConfig, RunningGateway};
+use mcle_gateway::{Gateway, GatewayConfig, RunningGateway, TlsSettings};
 use mcle_sdk::host::HostConfig;
 use mcle_sdk::IamMode;
 use serde_json::{json, Value};
@@ -55,6 +55,11 @@ enum Cmd {
     Env {
         #[arg(long, default_value = "all")]
         cloud: String,
+        /// Omit the CA trust variables.
+        #[arg(long)]
+        no_tls: bool,
+        #[arg(long, env = "MCLE_CA_DIR")]
+        ca_dir: Option<PathBuf>,
         #[arg(long, env = "MCLE_ENDPOINT", default_value = "http://localhost:4700")]
         url: String,
     },
@@ -85,6 +90,11 @@ enum Cmd {
         #[command(subcommand)]
         cmd: StateCmd,
     },
+    /// Print the local CA certificate (PEM) that HTTPS on the shared port uses.
+    Ca {
+        #[command(subcommand)]
+        cmd: CaCmd,
+    },
 }
 
 #[derive(Subcommand)]
@@ -100,6 +110,17 @@ enum StateCmd {
         url: String,
         #[arg(long)]
         file: PathBuf,
+    },
+}
+
+#[derive(Subcommand)]
+enum CaCmd {
+    Export {
+        #[arg(long, env = "MCLE_CA_DIR")]
+        ca_dir: Option<PathBuf>,
+        /// Write to this file instead of stdout.
+        #[arg(long)]
+        out: Option<PathBuf>,
     },
 }
 
@@ -138,6 +159,12 @@ struct ServerArgs {
     /// text | json
     #[arg(long, env = "MCLE_LOG_FORMAT", default_value = "text")]
     log_format: String,
+    /// Serve plain HTTP only (no TLS on the shared port).
+    #[arg(long, env = "MCLE_NO_TLS")]
+    no_tls: bool,
+    /// Directory holding the local CA (default: $XDG_DATA_HOME/mcle/ca or ~/.local/share/mcle/ca).
+    #[arg(long, env = "MCLE_CA_DIR")]
+    ca_dir: Option<PathBuf>,
 }
 
 enum Failure {
@@ -191,6 +218,14 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
             iam,
             strict: None,
             seed: a.seed,
+            tls: (!a.no_tls).then(|| TlsSettings {
+                ca_dir: a.ca_dir.clone().or_else(mcle_gateway::tls::default_dir),
+                extra_hosts: a
+                    .public_host
+                    .iter()
+                    .map(|h| h.split("://").last().unwrap_or(h).to_string())
+                    .collect(),
+            }),
         },
     );
     if let Some(p) = &a.state_import {
@@ -260,7 +295,38 @@ fn env_pairs(gw: &Gateway) -> Vec<(String, String)> {
     for a in gw.adapters() {
         out.extend(a.env(&base));
     }
+    if let Some(ca) = gw.ca() {
+        out.extend(trust_env(&ca));
+    }
     out
+}
+
+// Variables that make common TLS stacks trust the local CA while keeping the roots the
+// process already trusts (the bundle is the current trust store plus the MCLE CA).
+fn trust_env(ca: &mcle_gateway::tls::LocalCa) -> Vec<(String, String)> {
+    let dir = ca
+        .dir
+        .clone()
+        .unwrap_or_else(|| std::env::temp_dir().join(format!("mcle-ca-{}", std::process::id())));
+    let bundle = match ca.write_bundle(&dir, mcle_gateway::tls::system_bundle().as_deref()) {
+        Ok(b) => b,
+        Err(e) => {
+            eprintln!("mcle: cannot write CA bundle in {}: {e}", dir.display());
+            return Vec::new();
+        }
+    };
+    let (b, c) = (
+        bundle.display().to_string(),
+        dir.join("ca.pem").display().to_string(),
+    );
+    vec![
+        ("MCLE_CA_CERT".into(), c.clone()),
+        ("NODE_EXTRA_CA_CERTS".into(), c),
+        ("SSL_CERT_FILE".into(), b.clone()),
+        ("REQUESTS_CA_BUNDLE".into(), b.clone()),
+        ("CURL_CA_BUNDLE".into(), b.clone()),
+        ("AWS_CA_BUNDLE".into(), b),
+    ]
 }
 
 fn write_artifacts(dir: &PathBuf, gw: &Gateway, strict: Option<Strict>) -> Result<()> {
@@ -400,7 +466,12 @@ async fn main() -> ExitCode {
             init_logging(&server.log_format);
             run_child(server, strict, artifacts_dir, artifacts, command).await
         }
-        Cmd::Env { cloud, url } => {
+        Cmd::Env {
+            cloud,
+            url,
+            no_tls,
+            ca_dir,
+        } => {
             let host = match mcle_core::build_host(&CoreOptions {
                 config: HostConfig {
                     public_base_url: url.clone(),
@@ -417,6 +488,15 @@ async fn main() -> ExitCode {
             for a in plugins.adapters {
                 for (k, v) in a.env(&url) {
                     println!("export {k}={v}");
+                }
+            }
+            if !no_tls {
+                let dir = ca_dir.or_else(mcle_gateway::tls::default_dir);
+                match mcle_gateway::tls::LocalCa::load_or_create(dir.as_deref()) {
+                    Ok(ca) => trust_env(&ca)
+                        .into_iter()
+                        .for_each(|(k, v)| println!("export {k}={v}")),
+                    Err(e) => eprintln!("mcle: CA unavailable: {e}"),
                 }
             }
             ExitCode::SUCCESS
@@ -447,6 +527,24 @@ async fn main() -> ExitCode {
                     eprintln!("mcle: {e}");
                     ExitCode::FAILURE
                 }
+            }
+        }
+        Cmd::Ca {
+            cmd: CaCmd::Export { ca_dir, out },
+        } => {
+            let dir = ca_dir.or_else(mcle_gateway::tls::default_dir);
+            match mcle_gateway::tls::LocalCa::load_or_create(dir.as_deref()) {
+                Ok(ca) => match out {
+                    Some(p) => match std::fs::write(&p, &ca.cert_pem) {
+                        Ok(()) => ExitCode::SUCCESS,
+                        Err(e) => failure_code(Failure::Config(format!("{}: {e}", p.display()))),
+                    },
+                    None => {
+                        print!("{}", ca.cert_pem);
+                        ExitCode::SUCCESS
+                    }
+                },
+                Err(e) => failure_code(Failure::Config(e)),
             }
         }
         Cmd::State {

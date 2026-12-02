@@ -1,0 +1,58 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "EC2 Instance Metadata Service (IMDSv2)",
+    "version": "latest"
+  },
+  "x-mcle-excerpt": "MCLE-authored: AWS publishes no machine-readable model for IMDS. Paths follow the EC2 user guide (instance metadata categories) and the requests botocore's credential provider makes.",
+  "paths": {
+    "/latest/api/token": {
+      "put": {
+        "operationId": "PutToken",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/latest/meta-data/iam/security-credentials/": {
+      "get": {
+        "operationId": "ListRoles",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/latest/meta-data/iam/security-credentials/{roleName}": {
+      "get": {
+        "operationId": "GetRoleCredentials",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/latest/meta-data/iam/info": {
+      "get": {
+        "operationId": "GetIamInfo",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/latest/meta-data/instance-id": {
+      "get": {
+        "operationId": "GetInstanceId",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/latest/meta-data/placement/region": {
+      "get": {
+        "operationId": "GetRegion",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/latest/meta-data/placement/availability-zone": {
+      "get": {
+        "operationId": "GetAvailabilityZone",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    },
+    "/latest/dynamic/instance-identity/document": {
+      "get": {
+        "operationId": "GetIdentityDocument",
+        "x-mcle-iam-action": "none:unauthenticated"
+      }
+    }
+  }
+}

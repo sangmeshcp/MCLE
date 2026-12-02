@@ -4,9 +4,17 @@ use mcle_gateway::Plugins;
 use mcle_sdk::Host;
 
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
+    ("aws", "imds", "aws-imds"),
     ("aws", "secretsmanager", "aws-secretsmanager"),
+    ("aws", "sts", "aws-sts"),
     ("azure", "arm", "azure-arm"),
+    ("azure", "entra", "azure-entra"),
+    ("azure", "managedidentity", "azure-managedidentity"),
+    ("gcp", "iamcredentials", "gcp-iamcredentials"),
+    ("gcp", "metadata", "gcp-metadata"),
+    ("gcp", "oauth2", "gcp-oauth2"),
     ("gcp", "secretmanager", "gcp-secretmanager"),
+    ("gcp", "sts", "gcp-sts"),
     ("ibm", "iamidentity", "ibm-iamidentity"),
     ("ibm", "resourcecontroller", "ibm-resourcecontroller"),
     ("oci", "objectstorage", "oci-objectstorage"),
@@ -19,9 +27,13 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-aws")]
     if on("aws") {
         let adapter = mcle_cloud_aws::adapter(host);
+        #[cfg(feature = "aws-imds")]
+        p.services.push(mcle_svc_aws_imds::facade(host, &*adapter));
         #[cfg(feature = "aws-secretsmanager")]
         p.services
             .push(mcle_svc_aws_secretsmanager::facade(host, &*adapter));
+        #[cfg(feature = "aws-sts")]
+        p.services.push(mcle_svc_aws_sts::facade(host, &*adapter));
         p.adapters.push(adapter);
     }
     #[cfg(feature = "cloud-azure")]
@@ -29,14 +41,31 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         let adapter = mcle_cloud_azure::adapter(host);
         #[cfg(feature = "azure-arm")]
         p.services.push(mcle_svc_azure_arm::facade(host, &*adapter));
+        #[cfg(feature = "azure-entra")]
+        p.services
+            .push(mcle_svc_azure_entra::facade(host, &*adapter));
+        #[cfg(feature = "azure-managedidentity")]
+        p.services
+            .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
         p.adapters.push(adapter);
     }
     #[cfg(feature = "cloud-gcp")]
     if on("gcp") {
         let adapter = mcle_cloud_gcp::adapter(host);
+        #[cfg(feature = "gcp-iamcredentials")]
+        p.services
+            .push(mcle_svc_gcp_iamcredentials::facade(host, &*adapter));
+        #[cfg(feature = "gcp-metadata")]
+        p.services
+            .push(mcle_svc_gcp_metadata::facade(host, &*adapter));
+        #[cfg(feature = "gcp-oauth2")]
+        p.services
+            .push(mcle_svc_gcp_oauth2::facade(host, &*adapter));
         #[cfg(feature = "gcp-secretmanager")]
         p.services
             .push(mcle_svc_gcp_secretmanager::facade(host, &*adapter));
+        #[cfg(feature = "gcp-sts")]
+        p.services.push(mcle_svc_gcp_sts::facade(host, &*adapter));
         p.adapters.push(adapter);
     }
     #[cfg(feature = "cloud-ibm")]

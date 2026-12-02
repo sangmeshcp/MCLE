@@ -32,14 +32,30 @@ eval "$(./target/release/mcle env)"         # SDK endpoint/credential exports
 | Cloud | Point the SDK at |
 |---|---|
 | AWS | `AWS_ENDPOINT_URL=http://localhost:4700` |
-| Azure | `base_url=http://localhost:4700` (ARM) |
+| Azure | `base_url=https://localhost:4700` (ARM); credentials with `authority=https://localhost:4700, disable_instance_discovery=True` |
 | GCP | `api_endpoint=http://localhost:4700` (REST transport) |
 | OCI | `service_endpoint=http://localhost:4700` |
 | IBM | service URL and IAM URL `http://localhost:4700` |
 
 Useful flags: `--port 0 --port-file p.json`, `--iam off|audit|enforce`, `--seed N`,
 `--clock fixed:<rfc3339>`, `--lro-delay-ms N`, `--faults faults.json`, `--state-import state.json`.
-Internal API: `/_mcle/{health,ready,info,env,reset,report,state/export,state/import,sandboxes,faults,lro,iam/explain}`.
+Internal API: `/_mcle/{health,ready,info,env,reset,report,state/export,state/import,sandboxes,faults,lro,iam/explain,ca.pem}`.
+
+### HTTPS
+
+The same port serves HTTP and HTTPS. Certificates come from a local CA kept in
+`~/.local/share/mcle/ca` (`--ca-dir`/`MCLE_CA_DIR`; `--no-tls` disables it). `mcle run` and
+`mcle env` point `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `NODE_EXTRA_CA_CERTS`, `AWS_CA_BUNDLE` and
+`CURL_CA_BUNDLE` at a bundle of the system roots plus that CA; `mcle ca export --out ca.pem`
+writes the CA for anything else. Azure credentials (MSAL) need HTTPS.
+
+### Identity
+
+| Cloud | Endpoints |
+|---|---|
+| AWS | STS (`AssumeRole`, `AssumeRoleWithWebIdentity`, `GetCallerIdentity`, …), IMDSv2 |
+| Azure | Entra ID token/OIDC endpoints (client secret, federated assertion, v1 `resource=`), managed identity (IMDS, App Service) |
+| GCP | OAuth2 token/tokeninfo, metadata server, STS (workload identity federation), IAM Credentials |
 
 ## Development
 

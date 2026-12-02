@@ -31,7 +31,7 @@ fn json_resp(status: u16, v: Value) -> Response<Full<Bytes>> {
     to_response(OpOutput::json_status(status, v), "", "")
 }
 
-pub fn info(gw: &Gateway) -> Value {
+pub fn info(gw: &Gateway, secure: bool) -> Value {
     let services: Vec<Value> = gw
         .plugins
         .services
@@ -57,7 +57,8 @@ pub fn info(gw: &Gateway) -> Value {
         "name": "mcle",
         "version": env!("CARGO_PKG_VERSION"),
         "sdk_version": mcle_sdk::SDK_VERSION,
-        "public_base_url": gw.host.config().public_base_url,
+        "public_base_url": gw.public_base(secure),
+        "tls": gw.ca_pem().is_some(),
         "ports": ports,
         "clouds": gw.plugins.adapters.iter().map(|a| a.cloud().to_string()).collect::<Vec<_>>(),
         "services": services,
@@ -67,8 +68,8 @@ pub fn info(gw: &Gateway) -> Value {
     })
 }
 
-pub fn env(gw: &Gateway, cloud: Option<&str>) -> Vec<(String, String)> {
-    let base = gw.host.config().public_base_url;
+pub fn env(gw: &Gateway, cloud: Option<&str>, secure: bool) -> Vec<(String, String)> {
+    let base = gw.public_base(secure);
     let mut out = vec![("MCLE_ENDPOINT".to_string(), base.clone())];
     for a in &gw.plugins.adapters {
         if cloud.is_none_or(|c| c == "all" || a.cloud().as_str() == c) {
@@ -82,6 +83,7 @@ pub(crate) async fn handle(
     gw: &Arc<Gateway>,
     head: RequestHead,
     raw: Bytes,
+    secure: bool,
 ) -> Response<Full<Bytes>> {
     let q = parse_query(&head.query);
     let qv = |k: &str| q.iter().find(|(kk, _)| kk == k).map(|(_, v)| v.as_str());
@@ -99,6 +101,21 @@ pub(crate) async fn handle(
     let m = head.method.as_str();
     match (m, segs.as_slice()) {
         ("GET", ["health"]) => json_resp(200, json!({"status": "ok"})),
+        ("GET", ["ca.pem"]) => match gw.ca_pem() {
+            Some(pem) => to_response(
+                OpOutput {
+                    status: 200,
+                    headers: vec![],
+                    body: Body::Text {
+                        content_type: "application/x-pem-file".into(),
+                        data: pem.to_string(),
+                    },
+                },
+                "",
+                "",
+            ),
+            None => plain(404, "TLS is disabled; start mcle without --no-tls"),
+        },
         ("GET", ["ready"]) => {
             if gw.ready.load(Ordering::SeqCst) {
                 json_resp(200, json!({"ready": true}))
@@ -106,10 +123,10 @@ pub(crate) async fn handle(
                 json_resp(503, json!({"ready": false}))
             }
         }
-        ("GET", ["info"]) => json_resp(200, info(gw)),
+        ("GET", ["info"]) => json_resp(200, info(gw, secure)),
         ("GET", ["env"]) => {
             let fmt = qv("format").unwrap_or("json");
-            let vars = env(gw, qv("cloud"));
+            let vars = env(gw, qv("cloud"), secure);
             if fmt == "sh" {
                 let s: String = vars
                     .iter()
@@ -164,7 +181,7 @@ pub(crate) async fn handle(
                 .find(|a| a.cloud() == cloud)
                 .and_then(|a| a.lro_renderer());
             match renderer {
-                Some(r) => to_response(r.render(&op, &gw.host.config().public_base_url), "", ""),
+                Some(r) => to_response(r.render(&op, &gw.public_base(secure)), "", ""),
                 None => json_resp(200, serde_json::to_value(&op).unwrap_or(Value::Null)),
             }
         }
@@ -183,7 +200,7 @@ pub(crate) async fn handle(
                 .map(str::to_string)
                 .unwrap_or_else(|| gw.host.ids.hex(12));
             let sb = gw.sandboxes.create(id, gw.host.clock.now(), ttl);
-            let mut env: serde_json::Map<String, Value> = env(gw, None)
+            let mut env: serde_json::Map<String, Value> = env(gw, None, secure)
                 .into_iter()
                 .map(|(k, v)| (k, Value::String(v)))
                 .collect();

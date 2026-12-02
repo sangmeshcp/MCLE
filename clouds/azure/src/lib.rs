@@ -1,5 +1,7 @@
 #![forbid(unsafe_code)]
 
+pub mod tokens;
+
 use bytes::Bytes;
 use mcle_identity::{bearer, jwt_claims};
 use mcle_sdk::error::ErrorKind;
@@ -32,6 +34,12 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains(".azure."),
     DetectionRule::HostContains(".windows.net"),
     DetectionRule::Header("x-ms-client-request-id"),
+    DetectionRule::Header("x-client-sku"),
+    DetectionRule::Header("x-identity-header"),
+    DetectionRule::PathPrefix("/metadata/identity/"),
+    DetectionRule::PathPrefix("/msi/"),
+    DetectionRule::PathPrefix("/common/"),
+    DetectionRule::PathPrefix("/organizations/"),
     DetectionRule::PathPrefix("/subscriptions"),
     DetectionRule::PathPrefix("/providers/Microsoft."),
     DetectionRule::PathPrefix("/tenants"),
@@ -74,9 +82,22 @@ impl CloudAdapter for AzureAdapter {
         RULES
     }
 
-    fn parse_body(&self, _head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
+    fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
         if raw.is_empty() {
             return Ok(Value::Null);
+        }
+        if head
+            .header("content-type")
+            .unwrap_or("")
+            .starts_with("application/x-www-form-urlencoded")
+        {
+            let s = String::from_utf8_lossy(raw);
+            return Ok(Value::Object(
+                mcle_sdk::util::parse_query(&s)
+                    .into_iter()
+                    .map(|(k, v)| (k, Value::String(v)))
+                    .collect(),
+            ));
         }
         serde_json::from_slice(raw).map_err(|e| {
             CloudError::invalid(format!(
@@ -162,9 +183,11 @@ impl CloudAdapter for AzureAdapter {
     }
 
     fn env(&self, base_url: &str) -> Vec<(String, String)> {
+        // Azure credential libraries require HTTPS; MCLE serves TLS on the same port.
+        let https = base_url.replacen("http://", "https://", 1);
         vec![
-            ("AZURE_RESOURCE_MANAGER_ENDPOINT".into(), base_url.into()),
-            ("AZURE_AUTHORITY_HOST".into(), base_url.into()),
+            ("AZURE_RESOURCE_MANAGER_ENDPOINT".into(), https.clone()),
+            ("AZURE_AUTHORITY_HOST".into(), https),
             ("AZURE_SUBSCRIPTION_ID".into(), DEFAULT_SUBSCRIPTION.into()),
             ("AZURE_TENANT_ID".into(), DEFAULT_TENANT.into()),
             (
