@@ -5,9 +5,11 @@ Env: TERRAFORM (binary, default `terraform`), TF_CLI_CONFIG_FILE (e.g. a provide
      TF_PLUGIN_CACHE_DIR (shared provider cache; default a temp dir), MCLE_BIN,
      TF_RESULTS (JSON results path, default coverage/terraform/results-<cloud>.json),
      TF_KEEP (keep work dirs; by default only failing fixtures' logs are kept).
-Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox.
+Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox. Its
+`# verifies(L1): <cloud>/<service>: Op, …` markers must name operations the run actually called.
 """
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -60,6 +62,29 @@ def sandbox(url, name):
     return json.load(urllib.request.urlopen(req))
 
 
+def called_ops(url, sandbox_id):
+    """`cloud/service` -> operations called in the sandbox (from the coverage report)."""
+    req = urllib.request.Request(f"{url}/_mcle/report?format=json", headers={"x-mcle-sandbox": sandbox_id})
+    report = json.load(urllib.request.urlopen(req))
+    ops = {}
+    for e in report.get("entries", []):
+        if e.get("status", 500) < 500:
+            ops.setdefault(f"{e['cloud']}/{e['service']}", set()).add(e["op"])
+    return ops
+
+
+def unexercised(fixture, ops):
+    """Markers in `fixture` naming operations the run did not call successfully."""
+    missing = []
+    for line in open(fixture):
+        m = re.search(r"verifies\((L\d)\):\s*([a-z]+/[a-z0-9]+):(.*)", line)
+        if m:
+            for op in (o.strip() for o in m.group(3).split(",")):
+                if op and op not in ops.get(m.group(2), set()):
+                    missing.append(f"{m.group(2)}/{op}")
+    return missing
+
+
 def tf(args, cwd, env, log):
     r = subprocess.run([TF, *args, "-no-color"], cwd=cwd, env=env, capture_output=True, text=True)
     log.write(f"$ terraform {' '.join(args)}\n{r.stdout}{r.stderr}\n")
@@ -93,8 +118,13 @@ def run_fixture(url, cloud, resource, workdir):
                     tf(["destroy", "-auto-approve", "-input=false"], d, env, log)
                 cleanup(d, keep_log=True)
                 return {"resource": resource, "ok": False, "failed": name, "log": log_path}
+    ops = called_ops(url, sb["id"])
+    missing = unexercised(os.path.join(HERE, cloud, f"{resource}.tf"), ops)
+    if missing:
+        cleanup(d, keep_log=True)
+        return {"resource": resource, "ok": False, "failed": f"markers not exercised: {', '.join(missing)}", "log": log_path}
     cleanup(d, keep_log=False)
-    return {"resource": resource, "ok": True, "log": log_path}
+    return {"resource": resource, "ok": True, "log": log_path, "ops": {k: sorted(v) for k, v in sorted(ops.items())}}
 
 
 def cleanup(d, keep_log):

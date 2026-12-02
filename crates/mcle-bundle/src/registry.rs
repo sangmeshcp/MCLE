@@ -7,10 +7,14 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "ec2", "aws-ec2"),
     ("aws", "iam", "aws-iam"),
     ("aws", "imds", "aws-imds"),
+    ("aws", "kms", "aws-kms"),
     ("aws", "lambda", "aws-lambda"),
+    ("aws", "logs", "aws-logs"),
     ("aws", "s3", "aws-s3"),
     ("aws", "secretsmanager", "aws-secretsmanager"),
     ("aws", "sns", "aws-sns"),
+    ("aws", "sqs", "aws-sqs"),
+    ("aws", "ssm", "aws-ssm"),
     ("aws", "sts", "aws-sts"),
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
@@ -47,9 +51,13 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         p.services.push(mcle_svc_aws_iam::facade(host, &*adapter));
         #[cfg(feature = "aws-imds")]
         p.services.push(mcle_svc_aws_imds::facade(host, &*adapter));
+        #[cfg(feature = "aws-kms")]
+        p.services.push(mcle_svc_aws_kms::facade(host, &*adapter));
         #[cfg(feature = "aws-lambda")]
         p.services
             .push(mcle_svc_aws_lambda::facade(host, &*adapter));
+        #[cfg(feature = "aws-logs")]
+        p.services.push(mcle_svc_aws_logs::facade(host, &*adapter));
         #[cfg(feature = "aws-s3")]
         p.services.push(mcle_svc_aws_s3::facade(host, &*adapter));
         #[cfg(feature = "aws-secretsmanager")]
@@ -57,6 +65,10 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_secretsmanager::facade(host, &*adapter));
         #[cfg(feature = "aws-sns")]
         p.services.push(mcle_svc_aws_sns::facade(host, &*adapter));
+        #[cfg(feature = "aws-sqs")]
+        p.services.push(mcle_svc_aws_sqs::facade(host, &*adapter));
+        #[cfg(feature = "aws-ssm")]
+        p.services.push(mcle_svc_aws_ssm::facade(host, &*adapter));
         #[cfg(feature = "aws-sts")]
         p.services.push(mcle_svc_aws_sts::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_aws::evaluators(host));

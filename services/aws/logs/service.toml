@@ -1,0 +1,76 @@
+[service]
+cloud = "aws"
+name = "logs"
+display = "CloudWatch Logs"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/logs.json"
+version = "2014-03-28"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.log_group]
+display = "CloudWatch Logs"
+name_field = "logGroupName"
+id_field = "logGroupName"
+"id_field.ListTagsForResource" = "resourceArn"
+"id_field.TagResource" = "resourceArn"
+arn_template = "arn:{partition}:logs:{region}:{account}:log-group:{name}"
+arn_output = "logGroupArn"
+name_output = "logGroupName"
+generate = "arn=arn:{partition}:logs:{region}:{account}:log-group:{name}:*"
+defaults = '{"storedBytes":0,"metricFilterCount":0,"logGroupClass":"STANDARD","deletionProtectionEnabled":false,"tags":{}}'
+created_field = "creationTime"
+time_format = "epoch_ms"
+list_field = "logGroups"
+returns = "empty"
+"field.PutRetentionPolicy" = "retentionInDays"
+"field.DeleteRetentionPolicy" = "retentionInDays"
+"unset.DeleteRetentionPolicy" = "1"
+"field.ListTagsForResource" = "tags"
+"out.ListTagsForResource" = "tags"
+"default.ListTagsForResource" = '{"tags":{}}'
+"field.ListTagsLogGroup" = "tags"
+"out.ListTagsLogGroup" = "tags"
+"field.TagResource" = "tags"
+"merge.TagResource" = "1"
+"field.TagLogGroup" = "tags"
+"merge.TagLogGroup" = "1"
+not_found_code = "ResourceNotFoundException"
+exists_code = "ResourceAlreadyExistsException"
+
+[ops.CreateLogGroup]
+crud = "log_group:create"
+level = "L1"
+[ops.DescribeLogGroups]
+crud = "log_group:list"
+level = "L1"
+[ops.DeleteLogGroup]
+crud = "log_group:delete"
+level = "L1"
+[ops.PutRetentionPolicy]
+crud = "log_group:update"
+level = "L1"
+[ops.DeleteRetentionPolicy]
+crud = "log_group:update"
+level = "L1"
+[ops.ListTagsForResource]
+crud = "log_group:read"
+level = "L1"
+[ops.ListTagsLogGroup]
+crud = "log_group:read"
+level = "L1"
+[ops.TagResource]
+crud = "log_group:update"
+level = "L1"
+[ops.TagLogGroup]
+crud = "log_group:update"
+level = "L1"

@@ -6,10 +6,14 @@
 /services/aws/ec2/ @mcle/aws
 /services/aws/iam/ @mcle/aws
 /services/aws/imds/ @mcle/aws
+/services/aws/kms/ @mcle/aws
 /services/aws/lambda/ @mcle/aws
+/services/aws/logs/ @mcle/aws
 /services/aws/s3/ @mcle/aws
 /services/aws/secretsmanager/ @mcle/aws
 /services/aws/sns/ @mcle/aws
+/services/aws/sqs/ @mcle/aws
+/services/aws/ssm/ @mcle/aws
 /services/aws/sts/ @mcle/aws
 /services/azure/arm/ @mcle/azure
 /services/azure/authorization/ @mcle/azure

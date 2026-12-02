@@ -2,64 +2,370 @@
   "cloud": "aws",
   "results": [
     {
+      "resource": "aws_cloudwatch_log_group",
+      "ok": true,
+      "ops": {
+        "aws/logs": [
+          "CreateLogGroup",
+          "DeleteLogGroup",
+          "DescribeLogGroups",
+          "ListTagsForResource",
+          "PutRetentionPolicy"
+        ]
+      }
+    },
+    {
       "resource": "aws_iam_access_key",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateAccessKey",
+          "CreateUser",
+          "DeleteAccessKey",
+          "DeleteUser",
+          "GetUser",
+          "ListAccessKeys",
+          "ListGroupsForUser"
+        ]
+      }
     },
     {
       "resource": "aws_iam_instance_profile",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "AddRoleToInstanceProfile",
+          "CreateInstanceProfile",
+          "CreateRole",
+          "DeleteInstanceProfile",
+          "DeleteRole",
+          "GetInstanceProfile",
+          "GetRole",
+          "ListAttachedRolePolicies",
+          "ListInstanceProfilesForRole",
+          "ListRolePolicies",
+          "RemoveRoleFromInstanceProfile"
+        ]
+      }
     },
     {
       "resource": "aws_iam_policy",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreatePolicy",
+          "DeletePolicy",
+          "GetPolicy",
+          "GetPolicyVersion",
+          "ListPolicyVersions"
+        ]
+      }
     },
     {
       "resource": "aws_iam_role",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateRole",
+          "DeleteRole",
+          "GetRole",
+          "ListAttachedRolePolicies",
+          "ListInstanceProfilesForRole",
+          "ListRolePolicies"
+        ]
+      }
     },
     {
       "resource": "aws_iam_role_policy",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateRole",
+          "DeleteRole",
+          "DeleteRolePolicy",
+          "GetRole",
+          "GetRolePolicy",
+          "ListAttachedRolePolicies",
+          "ListInstanceProfilesForRole",
+          "ListRolePolicies",
+          "PutRolePolicy"
+        ]
+      }
     },
     {
       "resource": "aws_iam_role_policy_attachment",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "AttachRolePolicy",
+          "CreatePolicy",
+          "CreateRole",
+          "DeletePolicy",
+          "DeleteRole",
+          "DetachRolePolicy",
+          "GetPolicy",
+          "GetPolicyVersion",
+          "GetRole",
+          "ListAttachedRolePolicies",
+          "ListInstanceProfilesForRole",
+          "ListPolicyVersions",
+          "ListRolePolicies"
+        ]
+      }
     },
     {
       "resource": "aws_iam_user",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateUser",
+          "DeleteUser",
+          "GetUser",
+          "ListGroupsForUser"
+        ]
+      }
     },
     {
       "resource": "aws_iam_user_policy_attachment",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "AttachUserPolicy",
+          "CreatePolicy",
+          "CreateUser",
+          "DeletePolicy",
+          "DeleteUser",
+          "DetachUserPolicy",
+          "GetPolicy",
+          "GetPolicyVersion",
+          "GetUser",
+          "ListAttachedUserPolicies",
+          "ListGroupsForUser",
+          "ListPolicyVersions"
+        ]
+      }
+    },
+    {
+      "resource": "aws_kms_alias",
+      "ok": true,
+      "ops": {
+        "aws/kms": [
+          "CreateAlias",
+          "CreateKey",
+          "DeleteAlias",
+          "DescribeKey",
+          "GetKeyPolicy",
+          "GetKeyRotationStatus",
+          "ListAliases",
+          "ListResourceTags",
+          "ScheduleKeyDeletion"
+        ]
+      }
+    },
+    {
+      "resource": "aws_kms_key",
+      "ok": true,
+      "ops": {
+        "aws/kms": [
+          "CreateKey",
+          "DescribeKey",
+          "GetKeyPolicy",
+          "GetKeyRotationStatus",
+          "ListResourceTags",
+          "ScheduleKeyDeletion"
+        ]
+      }
     },
     {
       "resource": "aws_s3_bucket",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "DeleteBucket",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "HeadBucket"
+        ]
+      }
     },
     {
       "resource": "aws_s3_bucket_policy",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "DeleteBucket",
+          "DeleteBucketPolicy",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "HeadBucket",
+          "PutBucketPolicy"
+        ]
+      }
     },
     {
       "resource": "aws_s3_bucket_public_access_block",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "DeleteBucket",
+          "DeletePublicAccessBlock",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "GetPublicAccessBlock",
+          "HeadBucket",
+          "PutPublicAccessBlock"
+        ]
+      }
     },
     {
       "resource": "aws_s3_bucket_server_side_encryption_configuration",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "DeleteBucket",
+          "DeleteBucketEncryption",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "HeadBucket",
+          "PutBucketEncryption"
+        ]
+      }
     },
     {
       "resource": "aws_s3_bucket_versioning",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "DeleteBucket",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "HeadBucket",
+          "PutBucketVersioning"
+        ]
+      }
     },
     {
       "resource": "aws_secretsmanager_secret",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/secretsmanager": [
+          "CreateSecret",
+          "DeleteSecret",
+          "DescribeSecret",
+          "GetResourcePolicy"
+        ]
+      }
     },
     {
       "resource": "aws_sns_topic",
-      "ok": true
+      "ok": true,
+      "ops": {
+        "aws/sns": [
+          "CreateTopic",
+          "DeleteTopic",
+          "GetTopicAttributes",
+          "ListTagsForResource",
+          "SetTopicAttributes"
+        ]
+      }
+    },
+    {
+      "resource": "aws_sqs_queue",
+      "ok": true,
+      "ops": {
+        "aws/sqs": [
+          "CreateQueue",
+          "DeleteQueue",
+          "GetQueueAttributes",
+          "ListQueueTags"
+        ]
+      }
+    },
+    {
+      "resource": "aws_sqs_queue_policy",
+      "ok": true,
+      "ops": {
+        "aws/sqs": [
+          "CreateQueue",
+          "DeleteQueue",
+          "GetQueueAttributes",
+          "ListQueueTags",
+          "SetQueueAttributes"
+        ]
+      }
+    },
+    {
+      "resource": "aws_ssm_parameter",
+      "ok": true,
+      "ops": {
+        "aws/ssm": [
+          "DeleteParameter",
+          "DescribeParameters",
+          "GetParameter",
+          "ListTagsForResource",
+          "PutParameter"
+        ]
+      }
     }
   ]
 }

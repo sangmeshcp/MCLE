@@ -13,10 +13,14 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EC2](#aws-ec2) | T0 | generic | 830 | 827 | 3 | 0 | 0 | 830/830 |
 | aws | [IAM](#aws-iam) | T0 | custom | 181 | 134 | 0 | 47 | 0 | 181/181 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
+| aws | [Key Management Service](#aws-kms) | T0 | generic | 56 | 40 | 16 | 0 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | generic | 91 | 85 | 6 | 0 | 0 | 91/91 |
+| aws | [CloudWatch Logs](#aws-logs) | T0 | generic | 118 | 109 | 9 | 0 | 0 | 118/118 |
 | aws | [S3](#aws-s3) | T0 | generic | 112 | 68 | 44 | 0 | 0 | 112/112 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | generic | 26 | 18 | 8 | 0 | 0 | 26/26 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 35 | 7 | 0 | 0 | 42/42 |
+| aws | [Simple Queue Service](#aws-sqs) | T0 | generic | 23 | 15 | 8 | 0 | 0 | 23/23 |
+| aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | generic | 154 | 148 | 6 | 0 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 12 | 8 | 0 | 4 | 0 | 12/12 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 47 | 28 | 19 | 0 | 0 | 47/47 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 16 | 6 | 0 | 10 | 0 | 16/16 |
@@ -1087,6 +1091,69 @@ EC2 Instance Metadata Service (IMDSv2) — `mcle-svc-aws-imds` — spec `specs/a
 | `ListRoles` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `PutToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### aws-kms
+
+Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2014-11-01), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CancelKeyDeletion` | L0 | — | `kms:CancelKeyDeletion` | — | none | control |
+| `ConnectCustomKeyStore` | L0 | — | `kms:ConnectCustomKeyStore` | — | none | control |
+| `CreateAlias` | L1 | ✔ | `kms:CreateAlias` | alias:Create | none | control |
+| `CreateCustomKeyStore` | L0 | — | `kms:CreateCustomKeyStore` | — | none | control |
+| `CreateGrant` | L0 | — | `kms:CreateGrant` | — | none | control |
+| `CreateKey` | L1 | ✔ | `kms:CreateKey` | key:Create | none | control |
+| `Decapsulate` | L0 | — | `kms:Decapsulate` | — | none | control |
+| `Decrypt` | L0 | — | `kms:Decrypt` | — | none | control |
+| `DeleteAlias` | L1 | ✔ | `kms:DeleteAlias` | alias:Delete | none | control |
+| `DeleteCustomKeyStore` | L0 | — | `kms:DeleteCustomKeyStore` | — | none | control |
+| `DeleteImportedKeyMaterial` | L0 | — | `kms:DeleteImportedKeyMaterial` | — | none | control |
+| `DeriveSharedSecret` | L0 | — | `kms:DeriveSharedSecret` | — | none | control |
+| `DescribeCustomKeyStores` | L0 | — | `kms:DescribeCustomKeyStores` | — | none | control |
+| `DescribeKey` | L1 | ✔ | `kms:DescribeKey` | key:Read | none | control |
+| `DisableKey` | L0 | — | `kms:DisableKey` | — | none | control |
+| `DisableKeyRotation` | L1 | ✔ | `kms:DisableKeyRotation` | key:Update | none | control |
+| `DisconnectCustomKeyStore` | L0 | — | `kms:DisconnectCustomKeyStore` | — | none | control |
+| `EnableKey` | L0 | — | `kms:EnableKey` | — | none | control |
+| `EnableKeyRotation` | L1 | ✔ | `kms:EnableKeyRotation` | key:Update | none | control |
+| `Encapsulate` | L0 | — | `kms:Encapsulate` | — | none | control |
+| `Encrypt` | L0 | — | `kms:Encrypt` | — | none | control |
+| `GenerateDataKey` | L0 | — | `kms:GenerateDataKey` | — | none | control |
+| `GenerateDataKeyPair` | L0 | — | `kms:GenerateDataKeyPair` | — | none | control |
+| `GenerateDataKeyPairWithoutPlaintext` | L0 | — | `kms:GenerateDataKeyPairWithoutPlaintext` | — | none | control |
+| `GenerateDataKeyWithoutPlaintext` | L0 | — | `kms:GenerateDataKeyWithoutPlaintext` | — | none | control |
+| `GenerateMac` | L0 | — | `kms:GenerateMac` | — | none | control |
+| `GenerateRandom` | L0 | — | `kms:GenerateRandom` | — | none | control |
+| `GetKeyLastUsage` | L0 | — | `kms:GetKeyLastUsage` | — | none | control |
+| `GetKeyPolicy` | L1 | ✔ | `kms:GetKeyPolicy` | key:Read | none | control |
+| `GetKeyRotationStatus` | L1 | ✔ | `kms:GetKeyRotationStatus` | key:Read | none | control |
+| `GetParametersForImport` | L0 | — | `kms:GetParametersForImport` | — | none | control |
+| `GetPublicKey` | L0 | — | `kms:GetPublicKey` | — | none | control |
+| `ImportKeyMaterial` | L0 | — | `kms:ImportKeyMaterial` | — | none | control |
+| `ListAliases` | L1 | ✔ | `kms:ListAliases` | alias:List | none | control |
+| `ListGrants` | L0 | — | `kms:ListGrants` | — | none | control |
+| `ListKeyPolicies` | L0 | — | `kms:ListKeyPolicies` | — | none | control |
+| `ListKeyRotations` | L0 | — | `kms:ListKeyRotations` | — | none | control |
+| `ListKeys` | L1 | ✔ | `kms:ListKeys` | key:List | none | control |
+| `ListResourceTags` | L1 | ✔ | `kms:ListResourceTags` | key:Read | none | control |
+| `ListRetirableGrants` | L0 | — | `kms:ListRetirableGrants` | — | none | control |
+| `PutKeyPolicy` | L1 | ✔ | `kms:PutKeyPolicy` | key:Update | none | control |
+| `ReEncrypt` | L0 | — | `kms:ReEncrypt` | — | none | control |
+| `ReplicateKey` | L0 | — | `kms:ReplicateKey` | — | none | control |
+| `RetireGrant` | L0 | — | `kms:RetireGrant` | — | none | control |
+| `RevokeGrant` | L0 | — | `kms:RevokeGrant` | — | none | control |
+| `RotateKeyOnDemand` | L0 | — | `kms:RotateKeyOnDemand` | — | none | control |
+| `ScheduleKeyDeletion` | L1 | ✔ | `kms:ScheduleKeyDeletion` | key:Delete | none | control |
+| `Sign` | L0 | — | `kms:Sign` | — | none | control |
+| `TagResource` | L1 | ✔ | `kms:TagResource` | key:Update | none | control |
+| `UntagResource` | L0 | — | `kms:UntagResource` | — | none | control |
+| `UpdateAlias` | L1 | ✔ | `kms:UpdateAlias` | alias:Update | none | control |
+| `UpdateCustomKeyStore` | L0 | — | `kms:UpdateCustomKeyStore` | — | none | control |
+| `UpdateKeyDescription` | L1 | ✔ | `kms:UpdateKeyDescription` | key:Update | none | control |
+| `UpdatePrimaryRegion` | L0 | — | `kms:UpdatePrimaryRegion` | — | none | control |
+| `Verify` | L0 | — | `kms:Verify` | — | none | control |
+| `VerifyMac` | L0 | — | `kms:VerifyMac` | — | none | control |
+
 ### aws-lambda
 
 Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2015-03-31), protocol `restJson1`
@@ -1184,6 +1251,131 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `UpdateFunctionConfiguration` | L1 | ✔ | `lambda:UpdateFunctionConfiguration` | function:Update | none | control |
 | `UpdateFunctionEventInvokeConfig` | L0 | — | `lambda:UpdateFunctionEventInvokeConfig` | — | none | control |
 | `UpdateFunctionUrlConfig` | L0 | — | `lambda:UpdateFunctionUrlConfig` | — | none | control |
+
+### aws-logs
+
+CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2014-03-28), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateKmsKey` | L0 | — | `logs:AssociateKmsKey` | — | none | control |
+| `AssociateSourceToS3TableIntegration` | L0 | — | `logs:AssociateSourceToS3TableIntegration` | — | none | control |
+| `CancelExportTask` | L0 | — | `logs:CancelExportTask` | — | none | control |
+| `CancelImportTask` | L0 | — | `logs:CancelImportTask` | — | none | control |
+| `CreateDelivery` | L0 | — | `logs:CreateDelivery` | — | none | control |
+| `CreateExportTask` | L0 | — | `logs:CreateExportTask` | — | none | control |
+| `CreateImportTask` | L0 | — | `logs:CreateImportTask` | — | none | control |
+| `CreateLogAnomalyDetector` | L0 | — | `logs:CreateLogAnomalyDetector` | — | none | control |
+| `CreateLogGroup` | L1 | ✔ | `logs:CreateLogGroup` | log_group:Create | none | control |
+| `CreateLogStream` | L0 | — | `logs:CreateLogStream` | — | none | control |
+| `CreateLookupTable` | L0 | — | `logs:CreateLookupTable` | — | none | control |
+| `CreateScheduledQuery` | L0 | — | `logs:CreateScheduledQuery` | — | none | control |
+| `DeleteAccountPolicy` | L0 | — | `logs:DeleteAccountPolicy` | — | none | control |
+| `DeleteDataProtectionPolicy` | L0 | — | `logs:DeleteDataProtectionPolicy` | — | none | control |
+| `DeleteDelivery` | L0 | — | `logs:DeleteDelivery` | — | none | control |
+| `DeleteDeliveryDestination` | L0 | — | `logs:DeleteDeliveryDestination` | — | none | control |
+| `DeleteDeliveryDestinationPolicy` | L0 | — | `logs:DeleteDeliveryDestinationPolicy` | — | none | control |
+| `DeleteDeliverySource` | L0 | — | `logs:DeleteDeliverySource` | — | none | control |
+| `DeleteDestination` | L0 | — | `logs:DeleteDestination` | — | none | control |
+| `DeleteIndexPolicy` | L0 | — | `logs:DeleteIndexPolicy` | — | none | control |
+| `DeleteIntegration` | L0 | — | `logs:DeleteIntegration` | — | none | control |
+| `DeleteLogAnomalyDetector` | L0 | — | `logs:DeleteLogAnomalyDetector` | — | none | control |
+| `DeleteLogGroup` | L1 | ✔ | `logs:DeleteLogGroup` | log_group:Delete | none | control |
+| `DeleteLogStream` | L0 | — | `logs:DeleteLogStream` | — | none | control |
+| `DeleteLookupTable` | L0 | — | `logs:DeleteLookupTable` | — | none | control |
+| `DeleteMetricFilter` | L0 | — | `logs:DeleteMetricFilter` | — | none | control |
+| `DeleteQueryDefinition` | L0 | — | `logs:DeleteQueryDefinition` | — | none | control |
+| `DeleteResourcePolicy` | L0 | — | `logs:DeleteResourcePolicy` | — | none | control |
+| `DeleteRetentionPolicy` | L1 | ✔ | `logs:DeleteRetentionPolicy` | log_group:Update | none | control |
+| `DeleteScheduledQuery` | L0 | — | `logs:DeleteScheduledQuery` | — | none | control |
+| `DeleteSubscriptionFilter` | L0 | — | `logs:DeleteSubscriptionFilter` | — | none | control |
+| `DeleteSyslogConfiguration` | L0 | — | `logs:DeleteSyslogConfiguration` | — | none | control |
+| `DeleteTransformer` | L0 | — | `logs:DeleteTransformer` | — | none | control |
+| `DescribeAccountPolicies` | L0 | — | `logs:DescribeAccountPolicies` | — | none | control |
+| `DescribeConfigurationTemplates` | L0 | — | `logs:DescribeConfigurationTemplates` | — | none | control |
+| `DescribeDeliveries` | L0 | — | `logs:DescribeDeliveries` | — | none | control |
+| `DescribeDeliveryDestinations` | L0 | — | `logs:DescribeDeliveryDestinations` | — | none | control |
+| `DescribeDeliverySources` | L0 | — | `logs:DescribeDeliverySources` | — | none | control |
+| `DescribeDestinations` | L0 | — | `logs:DescribeDestinations` | — | none | control |
+| `DescribeExportTasks` | L0 | — | `logs:DescribeExportTasks` | — | none | control |
+| `DescribeFieldIndexes` | L0 | — | `logs:DescribeFieldIndexes` | — | none | control |
+| `DescribeImportTaskBatches` | L0 | — | `logs:DescribeImportTaskBatches` | — | none | control |
+| `DescribeImportTasks` | L0 | — | `logs:DescribeImportTasks` | — | none | control |
+| `DescribeIndexPolicies` | L0 | — | `logs:DescribeIndexPolicies` | — | none | control |
+| `DescribeLogGroups` | L1 | ✔ | `logs:DescribeLogGroups` | log_group:List | none | control |
+| `DescribeLogStreams` | L0 | — | `logs:DescribeLogStreams` | — | none | control |
+| `DescribeLookupTables` | L0 | — | `logs:DescribeLookupTables` | — | none | control |
+| `DescribeMetricFilters` | L0 | — | `logs:DescribeMetricFilters` | — | none | control |
+| `DescribeQueries` | L0 | — | `logs:DescribeQueries` | — | none | control |
+| `DescribeQueryDefinitions` | L0 | — | `logs:DescribeQueryDefinitions` | — | none | control |
+| `DescribeResourcePolicies` | L0 | — | `logs:DescribeResourcePolicies` | — | none | control |
+| `DescribeSubscriptionFilters` | L0 | — | `logs:DescribeSubscriptionFilters` | — | none | control |
+| `DisassociateKmsKey` | L0 | — | `logs:DisassociateKmsKey` | — | none | control |
+| `DisassociateSourceFromS3TableIntegration` | L0 | — | `logs:DisassociateSourceFromS3TableIntegration` | — | none | control |
+| `FilterLogEvents` | L0 | — | `logs:FilterLogEvents` | — | none | control |
+| `GetDataProtectionPolicy` | L0 | — | `logs:GetDataProtectionPolicy` | — | none | control |
+| `GetDelivery` | L0 | — | `logs:GetDelivery` | — | none | control |
+| `GetDeliveryDestination` | L0 | — | `logs:GetDeliveryDestination` | — | none | control |
+| `GetDeliveryDestinationPolicy` | L0 | — | `logs:GetDeliveryDestinationPolicy` | — | none | control |
+| `GetDeliverySource` | L0 | — | `logs:GetDeliverySource` | — | none | control |
+| `GetIntegration` | L0 | — | `logs:GetIntegration` | — | none | control |
+| `GetLogAnomalyDetector` | L0 | — | `logs:GetLogAnomalyDetector` | — | none | control |
+| `GetLogEvents` | L0 | — | `logs:GetLogEvents` | — | none | control |
+| `GetLogFields` | L0 | — | `logs:GetLogFields` | — | none | control |
+| `GetLogGroupFields` | L0 | — | `logs:GetLogGroupFields` | — | none | control |
+| `GetLogObject` | L0 | — | `logs:GetLogObject` | — | none | control |
+| `GetLogRecord` | L0 | — | `logs:GetLogRecord` | — | none | control |
+| `GetLookupTable` | L0 | — | `logs:GetLookupTable` | — | none | control |
+| `GetQueryResults` | L0 | — | `logs:GetQueryResults` | — | none | control |
+| `GetScheduledQuery` | L0 | — | `logs:GetScheduledQuery` | — | none | control |
+| `GetScheduledQueryHistory` | L0 | — | `logs:GetScheduledQueryHistory` | — | none | control |
+| `GetStorageTierPolicy` | L0 | — | `logs:GetStorageTierPolicy` | — | none | control |
+| `GetTransformer` | L0 | — | `logs:GetTransformer` | — | none | control |
+| `ListAggregateLogGroupSummaries` | L0 | — | `logs:ListAggregateLogGroupSummaries` | — | none | control |
+| `ListAnomalies` | L0 | — | `logs:ListAnomalies` | — | none | control |
+| `ListIntegrations` | L0 | — | `logs:ListIntegrations` | — | none | control |
+| `ListLogAnomalyDetectors` | L0 | — | `logs:ListLogAnomalyDetectors` | — | none | control |
+| `ListLogGroups` | L0 | — | `logs:ListLogGroups` | — | none | control |
+| `ListLogGroupsForQuery` | L0 | — | `logs:ListLogGroupsForQuery` | — | none | control |
+| `ListScheduledQueries` | L0 | — | `logs:ListScheduledQueries` | — | none | control |
+| `ListSourcesForS3TableIntegration` | L0 | — | `logs:ListSourcesForS3TableIntegration` | — | none | control |
+| `ListSyslogConfigurations` | L0 | — | `logs:ListSyslogConfigurations` | — | none | control |
+| `ListTagsForResource` | L1 | ✔ | `logs:ListTagsForResource` | log_group:Read | none | control |
+| `ListTagsLogGroup` | L1 | ✔ | `logs:ListTagsLogGroup` | log_group:Read | none | control |
+| `PutAccountPolicy` | L0 | — | `logs:PutAccountPolicy` | — | none | control |
+| `PutBearerTokenAuthentication` | L0 | — | `logs:PutBearerTokenAuthentication` | — | none | control |
+| `PutDataProtectionPolicy` | L0 | — | `logs:PutDataProtectionPolicy` | — | none | control |
+| `PutDeliveryDestination` | L0 | — | `logs:PutDeliveryDestination` | — | none | control |
+| `PutDeliveryDestinationPolicy` | L0 | — | `logs:PutDeliveryDestinationPolicy` | — | none | control |
+| `PutDeliverySource` | L0 | — | `logs:PutDeliverySource` | — | none | control |
+| `PutDestination` | L0 | — | `logs:PutDestination` | — | none | control |
+| `PutDestinationPolicy` | L0 | — | `logs:PutDestinationPolicy` | — | none | control |
+| `PutIndexPolicy` | L0 | — | `logs:PutIndexPolicy` | — | none | control |
+| `PutIntegration` | L0 | — | `logs:PutIntegration` | — | none | control |
+| `PutLogEvents` | L0 | — | `logs:PutLogEvents` | — | none | control |
+| `PutLogGroupDeletionProtection` | L0 | — | `logs:PutLogGroupDeletionProtection` | — | none | control |
+| `PutMetricFilter` | L0 | — | `logs:PutMetricFilter` | — | none | control |
+| `PutQueryDefinition` | L0 | — | `logs:PutQueryDefinition` | — | none | control |
+| `PutResourcePolicy` | L0 | — | `logs:PutResourcePolicy` | — | none | control |
+| `PutRetentionPolicy` | L1 | ✔ | `logs:PutRetentionPolicy` | log_group:Update | none | control |
+| `PutStorageTierPolicy` | L0 | — | `logs:PutStorageTierPolicy` | — | none | control |
+| `PutSubscriptionFilter` | L0 | — | `logs:PutSubscriptionFilter` | — | none | control |
+| `PutSyslogConfiguration` | L0 | — | `logs:PutSyslogConfiguration` | — | none | control |
+| `PutTransformer` | L0 | — | `logs:PutTransformer` | — | none | control |
+| `StartLiveTail` | L0 | — | `logs:StartLiveTail` | — | none | control |
+| `StartQuery` | L0 | — | `logs:StartQuery` | — | none | control |
+| `StopQuery` | L0 | — | `logs:StopQuery` | — | none | control |
+| `TagLogGroup` | L1 | ✔ | `logs:TagLogGroup` | log_group:Update | none | control |
+| `TagResource` | L1 | ✔ | `logs:TagResource` | log_group:Update | none | control |
+| `TestMetricFilter` | L0 | — | `logs:TestMetricFilter` | — | none | control |
+| `TestTransformer` | L0 | — | `logs:TestTransformer` | — | none | control |
+| `UntagLogGroup` | L0 | — | `logs:UntagLogGroup` | — | none | control |
+| `UntagResource` | L0 | — | `logs:UntagResource` | — | none | control |
+| `UpdateAnomaly` | L0 | — | `logs:UpdateAnomaly` | — | none | control |
+| `UpdateDeliveryConfiguration` | L0 | — | `logs:UpdateDeliveryConfiguration` | — | none | control |
+| `UpdateLogAnomalyDetector` | L0 | — | `logs:UpdateLogAnomalyDetector` | — | none | control |
+| `UpdateLookupTable` | L0 | — | `logs:UpdateLookupTable` | — | none | control |
+| `UpdateScheduledQuery` | L0 | — | `logs:UpdateScheduledQuery` | — | none | control |
 
 ### aws-s3
 
@@ -1385,6 +1577,197 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `Unsubscribe` | L0 | — | `sns:Unsubscribe` | — | none | control |
 | `UntagResource` | L0 | — | `sns:UntagResource` | — | none | control |
 | `VerifySMSSandboxPhoneNumber` | L0 | — | `sns:VerifySMSSandboxPhoneNumber` | — | none | control |
+
+### aws-sqs
+
+Simple Queue Service — `mcle-svc-aws-sqs` — spec `specs/aws/api/sqs.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2012-11-05), protocol `awsJson1_0`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddPermission` | L0 | — | `sqs:AddPermission` | — | none | control |
+| `CancelMessageMoveTask` | L0 | — | `sqs:CancelMessageMoveTask` | — | none | control |
+| `ChangeMessageVisibility` | L0 | — | `sqs:ChangeMessageVisibility` | — | none | control |
+| `ChangeMessageVisibilityBatch` | L0 | — | `sqs:ChangeMessageVisibilityBatch` | — | none | control |
+| `CreateQueue` | L1 | ✔ | `sqs:CreateQueue` | queue:Create | none | control |
+| `DeleteMessage` | L0 | — | `sqs:DeleteMessage` | — | none | control |
+| `DeleteMessageBatch` | L0 | — | `sqs:DeleteMessageBatch` | — | none | control |
+| `DeleteQueue` | L1 | ✔ | `sqs:DeleteQueue` | queue:Delete | none | control |
+| `GetQueueAttributes` | L1 | ✔ | `sqs:GetQueueAttributes` | queue:Read | none | control |
+| `GetQueueUrl` | L1 | ✔ | `sqs:GetQueueUrl` | queue:Read | none | control |
+| `ListDeadLetterSourceQueues` | L0 | — | `sqs:ListDeadLetterSourceQueues` | — | none | control |
+| `ListMessageMoveTasks` | L0 | — | `sqs:ListMessageMoveTasks` | — | none | control |
+| `ListQueueTags` | L1 | ✔ | `sqs:ListQueueTags` | queue:Read | none | control |
+| `ListQueues` | L1 | ✔ | `sqs:ListQueues` | queue:List | none | control |
+| `PurgeQueue` | L0 | — | `sqs:PurgeQueue` | — | none | control |
+| `ReceiveMessage` | L0 | — | `sqs:ReceiveMessage` | — | none | control |
+| `RemovePermission` | L0 | — | `sqs:RemovePermission` | — | none | control |
+| `SendMessage` | L0 | — | `sqs:SendMessage` | — | none | control |
+| `SendMessageBatch` | L0 | — | `sqs:SendMessageBatch` | — | none | control |
+| `SetQueueAttributes` | L1 | ✔ | `sqs:SetQueueAttributes` | queue:Update | none | control |
+| `StartMessageMoveTask` | L0 | — | `sqs:StartMessageMoveTask` | — | none | control |
+| `TagQueue` | L1 | ✔ | `sqs:TagQueue` | queue:Update | none | control |
+| `UntagQueue` | L0 | — | `sqs:UntagQueue` | — | none | control |
+
+### aws-ssm
+
+Systems Manager (Parameter Store) — `mcle-svc-aws-ssm` — spec `specs/aws/api/ssm.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2014-11-06), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddTagsToResource` | L1 | ✔ | `ssm:AddTagsToResource` | parameter:Update | none | control |
+| `AssociateOpsItemRelatedItem` | L0 | — | `ssm:AssociateOpsItemRelatedItem` | — | none | control |
+| `CancelCommand` | L0 | — | `ssm:CancelCommand` | — | none | control |
+| `CancelMaintenanceWindowExecution` | L0 | — | `ssm:CancelMaintenanceWindowExecution` | — | none | control |
+| `CreateActivation` | L0 | — | `ssm:CreateActivation` | — | none | control |
+| `CreateAssociation` | L0 | — | `ssm:CreateAssociation` | — | none | control |
+| `CreateAssociationBatch` | L0 | — | `ssm:CreateAssociationBatch` | — | none | control |
+| `CreateCloudConnector` | L0 | — | `ssm:CreateCloudConnector` | — | none | control |
+| `CreateDocument` | L0 | — | `ssm:CreateDocument` | — | none | control |
+| `CreateMaintenanceWindow` | L0 | — | `ssm:CreateMaintenanceWindow` | — | none | control |
+| `CreateOpsItem` | L0 | — | `ssm:CreateOpsItem` | — | none | control |
+| `CreateOpsMetadata` | L0 | — | `ssm:CreateOpsMetadata` | — | none | control |
+| `CreatePatchBaseline` | L0 | — | `ssm:CreatePatchBaseline` | — | none | control |
+| `CreateResourceDataSync` | L0 | — | `ssm:CreateResourceDataSync` | — | none | control |
+| `DeleteActivation` | L0 | — | `ssm:DeleteActivation` | — | none | control |
+| `DeleteAssociation` | L0 | — | `ssm:DeleteAssociation` | — | none | control |
+| `DeleteCloudConnector` | L0 | — | `ssm:DeleteCloudConnector` | — | none | control |
+| `DeleteDocument` | L0 | — | `ssm:DeleteDocument` | — | none | control |
+| `DeleteInventory` | L0 | — | `ssm:DeleteInventory` | — | none | control |
+| `DeleteMaintenanceWindow` | L0 | — | `ssm:DeleteMaintenanceWindow` | — | none | control |
+| `DeleteOpsItem` | L0 | — | `ssm:DeleteOpsItem` | — | none | control |
+| `DeleteOpsMetadata` | L0 | — | `ssm:DeleteOpsMetadata` | — | none | control |
+| `DeleteParameter` | L1 | ✔ | `ssm:DeleteParameter` | parameter:Delete | none | control |
+| `DeleteParameters` | L0 | — | `ssm:DeleteParameters` | — | none | control |
+| `DeletePatchBaseline` | L0 | — | `ssm:DeletePatchBaseline` | — | none | control |
+| `DeleteResourceDataSync` | L0 | — | `ssm:DeleteResourceDataSync` | — | none | control |
+| `DeleteResourcePolicy` | L0 | — | `ssm:DeleteResourcePolicy` | — | none | control |
+| `DeregisterDefaultHostManagementConfiguration` | L0 | — | `ssm:DeregisterDefaultHostManagementConfiguration` | — | none | control |
+| `DeregisterManagedInstance` | L0 | — | `ssm:DeregisterManagedInstance` | — | none | control |
+| `DeregisterPatchBaselineForPatchGroup` | L0 | — | `ssm:DeregisterPatchBaselineForPatchGroup` | — | none | control |
+| `DeregisterTargetFromMaintenanceWindow` | L0 | — | `ssm:DeregisterTargetFromMaintenanceWindow` | — | none | control |
+| `DeregisterTaskFromMaintenanceWindow` | L0 | — | `ssm:DeregisterTaskFromMaintenanceWindow` | — | none | control |
+| `DescribeActivations` | L0 | — | `ssm:DescribeActivations` | — | none | control |
+| `DescribeAssociation` | L0 | — | `ssm:DescribeAssociation` | — | none | control |
+| `DescribeAssociationExecutionTargets` | L0 | — | `ssm:DescribeAssociationExecutionTargets` | — | none | control |
+| `DescribeAssociationExecutions` | L0 | — | `ssm:DescribeAssociationExecutions` | — | none | control |
+| `DescribeAutomationExecutions` | L0 | — | `ssm:DescribeAutomationExecutions` | — | none | control |
+| `DescribeAutomationStepExecutions` | L0 | — | `ssm:DescribeAutomationStepExecutions` | — | none | control |
+| `DescribeAvailablePatches` | L0 | — | `ssm:DescribeAvailablePatches` | — | none | control |
+| `DescribeDocument` | L0 | — | `ssm:DescribeDocument` | — | none | control |
+| `DescribeDocumentPermission` | L0 | — | `ssm:DescribeDocumentPermission` | — | none | control |
+| `DescribeEffectiveInstanceAssociations` | L0 | — | `ssm:DescribeEffectiveInstanceAssociations` | — | none | control |
+| `DescribeEffectivePatchesForPatchBaseline` | L0 | — | `ssm:DescribeEffectivePatchesForPatchBaseline` | — | none | control |
+| `DescribeInstanceAssociationsStatus` | L0 | — | `ssm:DescribeInstanceAssociationsStatus` | — | none | control |
+| `DescribeInstanceInformation` | L0 | — | `ssm:DescribeInstanceInformation` | — | none | control |
+| `DescribeInstancePatchStates` | L0 | — | `ssm:DescribeInstancePatchStates` | — | none | control |
+| `DescribeInstancePatchStatesForPatchGroup` | L0 | — | `ssm:DescribeInstancePatchStatesForPatchGroup` | — | none | control |
+| `DescribeInstancePatches` | L0 | — | `ssm:DescribeInstancePatches` | — | none | control |
+| `DescribeInstanceProperties` | L0 | — | `ssm:DescribeInstanceProperties` | — | none | control |
+| `DescribeInventoryDeletions` | L0 | — | `ssm:DescribeInventoryDeletions` | — | none | control |
+| `DescribeMaintenanceWindowExecutionTaskInvocations` | L0 | — | `ssm:DescribeMaintenanceWindowExecutionTaskInvocations` | — | none | control |
+| `DescribeMaintenanceWindowExecutionTasks` | L0 | — | `ssm:DescribeMaintenanceWindowExecutionTasks` | — | none | control |
+| `DescribeMaintenanceWindowExecutions` | L0 | — | `ssm:DescribeMaintenanceWindowExecutions` | — | none | control |
+| `DescribeMaintenanceWindowSchedule` | L0 | — | `ssm:DescribeMaintenanceWindowSchedule` | — | none | control |
+| `DescribeMaintenanceWindowTargets` | L0 | — | `ssm:DescribeMaintenanceWindowTargets` | — | none | control |
+| `DescribeMaintenanceWindowTasks` | L0 | — | `ssm:DescribeMaintenanceWindowTasks` | — | none | control |
+| `DescribeMaintenanceWindows` | L0 | — | `ssm:DescribeMaintenanceWindows` | — | none | control |
+| `DescribeMaintenanceWindowsForTarget` | L0 | — | `ssm:DescribeMaintenanceWindowsForTarget` | — | none | control |
+| `DescribeOpsItems` | L0 | — | `ssm:DescribeOpsItems` | — | none | control |
+| `DescribeParameters` | L1 | ✔ | `ssm:DescribeParameters` | parameter:List | none | control |
+| `DescribePatchBaselines` | L0 | — | `ssm:DescribePatchBaselines` | — | none | control |
+| `DescribePatchGroupState` | L0 | — | `ssm:DescribePatchGroupState` | — | none | control |
+| `DescribePatchGroups` | L0 | — | `ssm:DescribePatchGroups` | — | none | control |
+| `DescribePatchProperties` | L0 | — | `ssm:DescribePatchProperties` | — | none | control |
+| `DescribeSessions` | L0 | — | `ssm:DescribeSessions` | — | none | control |
+| `DisassociateOpsItemRelatedItem` | L0 | — | `ssm:DisassociateOpsItemRelatedItem` | — | none | control |
+| `GetAccessToken` | L0 | — | `ssm:GetAccessToken` | — | none | control |
+| `GetAutomationExecution` | L0 | — | `ssm:GetAutomationExecution` | — | none | control |
+| `GetCalendarState` | L0 | — | `ssm:GetCalendarState` | — | none | control |
+| `GetCloudConnector` | L0 | — | `ssm:GetCloudConnector` | — | none | control |
+| `GetCommandInvocation` | L0 | — | `ssm:GetCommandInvocation` | — | none | control |
+| `GetConnectionStatus` | L0 | — | `ssm:GetConnectionStatus` | — | none | control |
+| `GetDefaultPatchBaseline` | L0 | — | `ssm:GetDefaultPatchBaseline` | — | none | control |
+| `GetDeployablePatchSnapshotForInstance` | L0 | — | `ssm:GetDeployablePatchSnapshotForInstance` | — | none | control |
+| `GetDocument` | L0 | — | `ssm:GetDocument` | — | none | control |
+| `GetExecutionPreview` | L0 | — | `ssm:GetExecutionPreview` | — | none | control |
+| `GetInventory` | L0 | — | `ssm:GetInventory` | — | none | control |
+| `GetInventorySchema` | L0 | — | `ssm:GetInventorySchema` | — | none | control |
+| `GetMaintenanceWindow` | L0 | — | `ssm:GetMaintenanceWindow` | — | none | control |
+| `GetMaintenanceWindowExecution` | L0 | — | `ssm:GetMaintenanceWindowExecution` | — | none | control |
+| `GetMaintenanceWindowExecutionTask` | L0 | — | `ssm:GetMaintenanceWindowExecutionTask` | — | none | control |
+| `GetMaintenanceWindowExecutionTaskInvocation` | L0 | — | `ssm:GetMaintenanceWindowExecutionTaskInvocation` | — | none | control |
+| `GetMaintenanceWindowTask` | L0 | — | `ssm:GetMaintenanceWindowTask` | — | none | control |
+| `GetOpsItem` | L0 | — | `ssm:GetOpsItem` | — | none | control |
+| `GetOpsMetadata` | L0 | — | `ssm:GetOpsMetadata` | — | none | control |
+| `GetOpsSummary` | L0 | — | `ssm:GetOpsSummary` | — | none | control |
+| `GetParameter` | L1 | ✔ | `ssm:GetParameter` | parameter:Read | none | control |
+| `GetParameterHistory` | L0 | — | `ssm:GetParameterHistory` | — | none | control |
+| `GetParameters` | L0 | — | `ssm:GetParameters` | — | none | control |
+| `GetParametersByPath` | L0 | — | `ssm:GetParametersByPath` | — | none | control |
+| `GetPatchBaseline` | L0 | — | `ssm:GetPatchBaseline` | — | none | control |
+| `GetPatchBaselineForPatchGroup` | L0 | — | `ssm:GetPatchBaselineForPatchGroup` | — | none | control |
+| `GetResourcePolicies` | L0 | — | `ssm:GetResourcePolicies` | — | none | control |
+| `GetServiceSetting` | L0 | — | `ssm:GetServiceSetting` | — | none | control |
+| `LabelParameterVersion` | L0 | — | `ssm:LabelParameterVersion` | — | none | control |
+| `ListAssociationVersions` | L0 | — | `ssm:ListAssociationVersions` | — | none | control |
+| `ListAssociations` | L0 | — | `ssm:ListAssociations` | — | none | control |
+| `ListCloudConnectors` | L0 | — | `ssm:ListCloudConnectors` | — | none | control |
+| `ListCommandInvocations` | L0 | — | `ssm:ListCommandInvocations` | — | none | control |
+| `ListCommands` | L0 | — | `ssm:ListCommands` | — | none | control |
+| `ListComplianceItems` | L0 | — | `ssm:ListComplianceItems` | — | none | control |
+| `ListComplianceSummaries` | L0 | — | `ssm:ListComplianceSummaries` | — | none | control |
+| `ListDocumentMetadataHistory` | L0 | — | `ssm:ListDocumentMetadataHistory` | — | none | control |
+| `ListDocumentVersions` | L0 | — | `ssm:ListDocumentVersions` | — | none | control |
+| `ListDocuments` | L0 | — | `ssm:ListDocuments` | — | none | control |
+| `ListInventoryEntries` | L0 | — | `ssm:ListInventoryEntries` | — | none | control |
+| `ListNodes` | L0 | — | `ssm:ListNodes` | — | none | control |
+| `ListNodesSummary` | L0 | — | `ssm:ListNodesSummary` | — | none | control |
+| `ListOpsItemEvents` | L0 | — | `ssm:ListOpsItemEvents` | — | none | control |
+| `ListOpsItemRelatedItems` | L0 | — | `ssm:ListOpsItemRelatedItems` | — | none | control |
+| `ListOpsMetadata` | L0 | — | `ssm:ListOpsMetadata` | — | none | control |
+| `ListResourceComplianceSummaries` | L0 | — | `ssm:ListResourceComplianceSummaries` | — | none | control |
+| `ListResourceDataSync` | L0 | — | `ssm:ListResourceDataSync` | — | none | control |
+| `ListTagsForResource` | L1 | ✔ | `ssm:ListTagsForResource` | parameter:Read | none | control |
+| `ModifyDocumentPermission` | L0 | — | `ssm:ModifyDocumentPermission` | — | none | control |
+| `PutComplianceItems` | L0 | — | `ssm:PutComplianceItems` | — | none | control |
+| `PutInventory` | L0 | — | `ssm:PutInventory` | — | none | control |
+| `PutParameter` | L1 | ✔ | `ssm:PutParameter` | parameter:Upsert | none | control |
+| `PutResourcePolicy` | L0 | — | `ssm:PutResourcePolicy` | — | none | control |
+| `RegisterDefaultHostManagementConfiguration` | L0 | — | `ssm:RegisterDefaultHostManagementConfiguration` | — | none | control |
+| `RegisterDefaultPatchBaseline` | L0 | — | `ssm:RegisterDefaultPatchBaseline` | — | none | control |
+| `RegisterPatchBaselineForPatchGroup` | L0 | — | `ssm:RegisterPatchBaselineForPatchGroup` | — | none | control |
+| `RegisterTargetWithMaintenanceWindow` | L0 | — | `ssm:RegisterTargetWithMaintenanceWindow` | — | none | control |
+| `RegisterTaskWithMaintenanceWindow` | L0 | — | `ssm:RegisterTaskWithMaintenanceWindow` | — | none | control |
+| `RemoveTagsFromResource` | L0 | — | `ssm:RemoveTagsFromResource` | — | none | control |
+| `ResetServiceSetting` | L0 | — | `ssm:ResetServiceSetting` | — | none | control |
+| `ResumeSession` | L0 | — | `ssm:ResumeSession` | — | none | control |
+| `SendAutomationSignal` | L0 | — | `ssm:SendAutomationSignal` | — | none | control |
+| `SendCommand` | L0 | — | `ssm:SendCommand` | — | none | control |
+| `StartAccessRequest` | L0 | — | `ssm:StartAccessRequest` | — | none | control |
+| `StartAssociationsOnce` | L0 | — | `ssm:StartAssociationsOnce` | — | none | control |
+| `StartAutomationExecution` | L0 | — | `ssm:StartAutomationExecution` | — | none | control |
+| `StartChangeRequestExecution` | L0 | — | `ssm:StartChangeRequestExecution` | — | none | control |
+| `StartExecutionPreview` | L0 | — | `ssm:StartExecutionPreview` | — | none | control |
+| `StartSession` | L0 | — | `ssm:StartSession` | — | none | control |
+| `StopAutomationExecution` | L0 | — | `ssm:StopAutomationExecution` | — | none | control |
+| `TerminateSession` | L0 | — | `ssm:TerminateSession` | — | none | control |
+| `UnlabelParameterVersion` | L0 | — | `ssm:UnlabelParameterVersion` | — | none | control |
+| `UpdateAssociation` | L0 | — | `ssm:UpdateAssociation` | — | none | control |
+| `UpdateAssociationStatus` | L0 | — | `ssm:UpdateAssociationStatus` | — | none | control |
+| `UpdateCloudConnector` | L0 | — | `ssm:UpdateCloudConnector` | — | none | control |
+| `UpdateDocument` | L0 | — | `ssm:UpdateDocument` | — | none | control |
+| `UpdateDocumentDefaultVersion` | L0 | — | `ssm:UpdateDocumentDefaultVersion` | — | none | control |
+| `UpdateDocumentMetadata` | L0 | — | `ssm:UpdateDocumentMetadata` | — | none | control |
+| `UpdateMaintenanceWindow` | L0 | — | `ssm:UpdateMaintenanceWindow` | — | none | control |
+| `UpdateMaintenanceWindowTarget` | L0 | — | `ssm:UpdateMaintenanceWindowTarget` | — | none | control |
+| `UpdateMaintenanceWindowTask` | L0 | — | `ssm:UpdateMaintenanceWindowTask` | — | none | control |
+| `UpdateManagedInstanceRole` | L0 | — | `ssm:UpdateManagedInstanceRole` | — | none | control |
+| `UpdateOpsItem` | L0 | — | `ssm:UpdateOpsItem` | — | none | control |
+| `UpdateOpsMetadata` | L0 | — | `ssm:UpdateOpsMetadata` | — | none | control |
+| `UpdatePatchBaseline` | L0 | — | `ssm:UpdatePatchBaseline` | — | none | control |
+| `UpdateResourceDataSync` | L0 | — | `ssm:UpdateResourceDataSync` | — | none | control |
+| `UpdateServiceSetting` | L0 | — | `ssm:UpdateServiceSetting` | — | none | control |
+| `ValidateCloudConnector` | L0 | — | `ssm:ValidateCloudConnector` | — | none | control |
 
 ### aws-sts
 

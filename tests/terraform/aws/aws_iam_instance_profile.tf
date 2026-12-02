@@ -1,3 +1,5 @@
+# verifies(L1): aws/iam: AddRoleToInstanceProfile, CreateInstanceProfile, CreateRole, DeleteInstanceProfile, DeleteRole, GetInstanceProfile, GetRole, ListAttachedRolePolicies, ListInstanceProfilesForRole, ListRolePolicies, RemoveRoleFromInstanceProfile
+
 resource "aws_iam_role" "r" {
   name = "mcle-tf-ip-role"
   assume_role_policy = jsonencode({

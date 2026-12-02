@@ -1,0 +1,119 @@
+[service]
+cloud = "aws"
+name = "kms"
+display = "Key Management Service"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/kms.json"
+version = "2014-11-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.key]
+display = "KMS"
+id_template = "{uuid}"
+id_output = "KeyId"
+id_field = "KeyId"
+arn_template = "arn:{partition}:kms:{region}:{account}:key/{name}"
+arn_output = "Arn"
+name_output = ""
+generate = "AWSAccountId={account}"
+defaults = '{"KeyState":"Enabled","Enabled":true,"KeyUsage":"ENCRYPT_DECRYPT","KeySpec":"SYMMETRIC_DEFAULT","CustomerMasterKeySpec":"SYMMETRIC_DEFAULT","Origin":"AWS_KMS","KeyManager":"CUSTOMER","MultiRegion":false,"EncryptionAlgorithms":["SYMMETRIC_DEFAULT"],"Description":"","KeyRotationEnabled":false,"Policy":"{\"Version\":\"2012-10-17\",\"Id\":\"key-default-1\",\"Statement\":[{\"Sid\":\"Enable IAM User Permissions\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Action\":\"kms:*\",\"Resource\":\"*\"}]}","Tags":[]}'
+redact = "BypassPolicyLockoutSafetyCheck"
+created_field = "CreationDate"
+wrap = "KeyMetadata"
+returns = "record"
+list_field = "Keys"
+list_item_fields = "KeyId,KeyArn"
+"returns.ScheduleKeyDeletion" = "fields:KeyId"
+"wrap.ScheduleKeyDeletion" = ""
+"field.GetKeyPolicy" = "Policy"
+"out.GetKeyPolicy" = "Policy"
+"field.PutKeyPolicy" = "Policy"
+"returns.PutKeyPolicy" = "empty"
+"field.GetKeyRotationStatus" = "KeyRotationEnabled"
+"out.GetKeyRotationStatus" = "KeyRotationEnabled"
+"field.EnableKeyRotation" = "KeyRotationEnabled"
+"value.EnableKeyRotation" = "true"
+"returns.EnableKeyRotation" = "empty"
+"field.DisableKeyRotation" = "KeyRotationEnabled"
+"value.DisableKeyRotation" = "false"
+"returns.DisableKeyRotation" = "empty"
+"field.ListResourceTags" = "Tags"
+"out.ListResourceTags" = "Tags"
+"field.TagResource" = "Tags"
+"returns.TagResource" = "empty"
+"field.UpdateKeyDescription" = "Description"
+"returns.UpdateKeyDescription" = "empty"
+not_found_code = "NotFoundException"
+
+[crud.resources.alias]
+display = "KMS"
+name_field = "AliasName"
+id_field = "AliasName"
+arn_template = "arn:{partition}:kms:{region}:{account}:{name}"
+arn_output = "AliasArn"
+name_output = "AliasName"
+created_field = "CreationDate"
+updated_field = "LastUpdatedDate"
+list_field = "Aliases"
+returns = "empty"
+not_found_code = "NotFoundException"
+exists_code = "AlreadyExistsException"
+
+[ops.CreateKey]
+crud = "key:create"
+level = "L1"
+[ops.DescribeKey]
+crud = "key:read"
+level = "L1"
+[ops.ListKeys]
+crud = "key:list"
+level = "L1"
+[ops.ScheduleKeyDeletion]
+crud = "key:delete"
+level = "L1"
+[ops.GetKeyPolicy]
+crud = "key:read"
+level = "L1"
+[ops.PutKeyPolicy]
+crud = "key:update"
+level = "L1"
+[ops.GetKeyRotationStatus]
+crud = "key:read"
+level = "L1"
+[ops.EnableKeyRotation]
+crud = "key:update"
+level = "L1"
+[ops.DisableKeyRotation]
+crud = "key:update"
+level = "L1"
+[ops.ListResourceTags]
+crud = "key:read"
+level = "L1"
+[ops.TagResource]
+crud = "key:update"
+level = "L1"
+[ops.UpdateKeyDescription]
+crud = "key:update"
+level = "L1"
+[ops.CreateAlias]
+crud = "alias:create"
+level = "L1"
+[ops.ListAliases]
+crud = "alias:list"
+level = "L1"
+[ops.UpdateAlias]
+crud = "alias:update"
+level = "L1"
+[ops.DeleteAlias]
+crud = "alias:delete"
+level = "L1"

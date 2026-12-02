@@ -1,3 +1,5 @@
+# verifies(L1): aws/s3: CreateBucket, DeleteBucket, DeleteBucketEncryption, GetBucketAccelerateConfiguration, GetBucketAcl, GetBucketCors, GetBucketEncryption, GetBucketLifecycleConfiguration, GetBucketLogging, GetBucketPolicy, GetBucketReplication, GetBucketRequestPayment, GetBucketTagging, GetBucketVersioning, GetBucketWebsite, GetObjectLockConfiguration, HeadBucket, PutBucketEncryption
+
 resource "aws_s3_bucket" "b" {
   bucket = "mcle-tf-sub"
 }

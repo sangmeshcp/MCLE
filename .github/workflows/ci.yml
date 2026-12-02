@@ -46,6 +46,30 @@ jobs:
       - run: pip install -r tests/sdk/requirements.txt
       - run: pytest tests/sdk -q
 
+  # Terraform fixtures (DESIGN.md §19.1 P1 exit). Providers come from the public registry.
+  terraform:
+    runs-on: ubuntu-latest
+    env:
+      TERRAFORM_VERSION: "1.17.3"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Terraform
+        run: |
+          base=https://releases.hashicorp.com/terraform/$TERRAFORM_VERSION
+          curl -sfLO "$base/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
+          curl -sfL "$base/terraform_${TERRAFORM_VERSION}_SHA256SUMS" | grep linux_amd64 | sha256sum -c -
+          unzip -q "terraform_${TERRAFORM_VERSION}_linux_amd64.zip" -d "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: cargo build -p mcle-cli
+      - run: python3 tests/terraform/run.py aws
+        env:
+          TF_PLUGIN_CACHE_DIR: ${{ runner.temp }}/tf-plugins
+      - name: Fixture logs
+        if: failure()
+        run: find /tmp -name terraform.log -path '*tmp*' -exec sh -c 'echo "== $1"; tail -40 "$1"' _ {} \;
+
   deny:
     runs-on: ubuntu-latest
     steps:

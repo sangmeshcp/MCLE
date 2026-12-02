@@ -1,0 +1,75 @@
+[service]
+cloud = "aws"
+name = "sqs"
+display = "Simple Queue Service"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/sqs.json"
+version = "2012-11-05"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.queue]
+display = "SQS"
+name_field = "QueueName"
+id_field = "QueueUrl"
+"id_field.GetQueueUrl" = "QueueName"
+arn_template = "arn:{partition}:sqs:{region}:{account}:{name}"
+arn_output = "QueueArn"
+name_output = ""
+generate = "QueueUrl={endpoint}/{account}/{name}"
+defaults = '{"Attributes":{"VisibilityTimeout":"30","MaximumMessageSize":"262144","MessageRetentionPeriod":"345600","DelaySeconds":"0","ReceiveMessageWaitTimeSeconds":"0","SqsManagedSseEnabled":"true","ApproximateNumberOfMessages":"0","ApproximateNumberOfMessagesNotVisible":"0","ApproximateNumberOfMessagesDelayed":"0"},"tags":{}}'
+created_field = "CreatedTimestamp"
+updated_field = "LastModifiedTimestamp"
+time_format = "epoch_int"
+list_field = "QueueUrls"
+list_pluck = "QueueUrl"
+"returns.CreateQueue" = "fields:QueueUrl"
+"returns.GetQueueUrl" = "fields:QueueUrl"
+"returns.DeleteQueue" = "empty"
+"returns.SetQueueAttributes" = "empty"
+"returns.TagQueue" = "empty"
+"read_map.GetQueueAttributes" = "Attributes"
+"field.SetQueueAttributes" = "Attributes"
+"merge.SetQueueAttributes" = "1"
+"field.ListQueueTags" = "tags"
+"out.ListQueueTags" = "Tags"
+"default.ListQueueTags" = '{"Tags":{}}'
+"field.TagQueue" = "tags"
+"from.TagQueue" = "Tags"
+"merge.TagQueue" = "1"
+not_found_code = "AWS.SimpleQueueService.NonExistentQueue"
+exists_code = "QueueAlreadyExists"
+
+[ops.CreateQueue]
+crud = "queue:create"
+level = "L1"
+[ops.GetQueueUrl]
+crud = "queue:read"
+level = "L1"
+[ops.GetQueueAttributes]
+crud = "queue:read"
+level = "L1"
+[ops.SetQueueAttributes]
+crud = "queue:update"
+level = "L1"
+[ops.ListQueues]
+crud = "queue:list"
+level = "L1"
+[ops.ListQueueTags]
+crud = "queue:read"
+level = "L1"
+[ops.TagQueue]
+crud = "queue:update"
+level = "L1"
+[ops.DeleteQueue]
+crud = "queue:delete"
+level = "L1"

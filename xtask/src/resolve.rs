@@ -171,6 +171,12 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
                 "L0".into()
             }
         });
+        // A name-guessed binding on an op that stays at L0 would claim CRUD it doesn't serve.
+        let crud = if ov.crud.is_none() && level == "L0" {
+            None
+        } else {
+            crud
+        };
         let iam_action = ov
             .iam_action
             .clone()

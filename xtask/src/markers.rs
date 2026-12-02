@@ -51,8 +51,11 @@ pub fn verified(entry: &ServiceEntry) -> BTreeMap<String, String> {
         }
     }
     let key = format!("{}/{}:", entry.toml.service.cloud, entry.toml.service.name);
+    // SDK tests and Terraform fixtures (run with the official providers by tests/terraform/run.py,
+    // which checks each fixture's markers against the operations it actually called).
     let mut py = Vec::new();
     files(&root().join("tests").join("sdk"), "py", &mut py);
+    files(&root().join("tests").join("terraform"), "tf", &mut py);
     for f in py {
         for line in std::fs::read_to_string(&f).unwrap_or_default().lines() {
             if let Some((lvl, rest)) = parse_line(line) {

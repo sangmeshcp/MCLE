@@ -1,3 +1,5 @@
+# verifies(L1): aws/iam: AttachUserPolicy, CreatePolicy, CreateUser, DeletePolicy, DeleteUser, DetachUserPolicy, GetPolicy, GetPolicyVersion, GetUser, ListAttachedUserPolicies, ListGroupsForUser, ListPolicyVersions
+
 resource "aws_iam_user" "u" {
   name = "mcle-tf-attuser"
 }

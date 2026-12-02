@@ -824,10 +824,14 @@ dependencies = [
  "mcle-svc-aws-ec2",
  "mcle-svc-aws-iam",
  "mcle-svc-aws-imds",
+ "mcle-svc-aws-kms",
  "mcle-svc-aws-lambda",
+ "mcle-svc-aws-logs",
  "mcle-svc-aws-s3",
  "mcle-svc-aws-secretsmanager",
  "mcle-svc-aws-sns",
+ "mcle-svc-aws-sqs",
+ "mcle-svc-aws-ssm",
  "mcle-svc-aws-sts",
  "mcle-svc-azure-arm",
  "mcle-svc-azure-authorization",
@@ -1092,7 +1096,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-kms"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-lambda"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-logs"
 version = "0.1.0"
 dependencies = [
  "async-trait",
@@ -1135,6 +1167,34 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-sns"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-sqs"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-ssm"
 version = "0.1.0"
 dependencies = [
  "async-trait",

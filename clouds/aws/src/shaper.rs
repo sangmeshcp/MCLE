@@ -6,11 +6,14 @@
 //! `id_template`/`id_output` (server-generated ids), `list_field`, `list_item_fields`,
 //! `created_field`, `updated_field`, `deleted_field`, `redact`, `defaults` (JSON object),
 //! `returns` (`ident` | `record` | `empty`), `wrap` (nest the view under a member),
-//! `read_map` (fold scalar fields into a map member), `time_format` (`epoch` | `iso`),
+//! `read_map` (fold scalar fields into a map member), `time_format` (`epoch` | `epoch_ms` | `epoch_int` | `iso`),
+//! `returns = "fields:A,B"` (only those members), `list_pluck` (list one member's values),
 //! Attribute ops on a resource (sub-documents such as a bucket policy), per operation:
 //! `field.<Op>` (stored member), `payload.<Op>` (store the raw request body), `unset.<Op>`,
 //! `set_map.<Op>` (`AttributeName`/`AttributeValue` into a map member), `out.<Op>`,
-//! `default.<Op>` (JSON output when unset), `missing.<Op>` (error code when unset).
+//! `default.<Op>` (JSON output when unset), `missing.<Op>` (error code when unset),
+//! `from.<Op>` (input member to store, when named differently), `merge.<Op>` (merge maps),
+//! `value.<Op>` (store a JSON constant). Templates also get `{endpoint}` and `{uuid}`.
 //! `not_found_code`, `exists_code`, `display`, `global` (account-wide, e.g. IAM),
 //! `generate` (`Field=template,…` for server-generated members), `internal` (input members
 //! stored as `_<Member>` and never returned). Members starting with `_` are never rendered.
@@ -91,7 +94,11 @@ impl AwsShaper {
             "awsJson1_0" | "awsJson1_1" => "epoch",
             _ => "iso",
         });
-        if fmt == "epoch" {
+        if fmt == "epoch_ms" {
+            json!(t.unix_timestamp_nanos() / 1_000_000)
+        } else if fmt == "epoch_int" {
+            Value::String(t.unix_timestamp().to_string())
+        } else if fmt == "epoch" {
             json!(t.unix_timestamp_nanos() as f64 / 1e9)
         } else {
             Value::String(t.format(&Rfc3339).unwrap_or_default())
@@ -164,6 +171,20 @@ impl AwsShaper {
         let mut v = match hint(res, ctx, "returns").unwrap_or(default) {
             "record" => self.view(res, ctx, rec),
             "empty" => return json!({}),
+            f if f.starts_with("fields:") => {
+                let view = self.view(res, ctx, rec);
+                let keep: Vec<&str> = f["fields:".len()..].split(',').map(str::trim).collect();
+                Value::Object(
+                    view.as_object()
+                        .map(|o| {
+                            o.iter()
+                                .filter(|(k, _)| keep.contains(&k.as_str()))
+                                .map(|(k, v)| (k.clone(), v.clone()))
+                                .collect()
+                        })
+                        .unwrap_or_default(),
+                )
+            }
             _ => Value::Object(self.ident(res, ctx, rec)),
         };
         if let Some(map) = hint(res, ctx, "read_map").filter(|_| verb == CrudVerb::Read) {
@@ -188,7 +209,7 @@ impl AwsShaper {
             }
             v = json!({ map: folded });
         }
-        match hint(res, ctx, "wrap") {
+        match hint(res, ctx, "wrap").filter(|w| !w.is_empty()) {
             Some(w) => json!({ w: v }),
             None => v,
         }
@@ -225,11 +246,21 @@ impl AwsShaper {
                 field.into(),
                 Value::String(String::from_utf8_lossy(&input.raw).into_owned()),
             );
+        } else if let Some(v) = at("value") {
+            obj.insert(field.into(), serde_json::from_str(v).unwrap_or(Value::Null));
         } else {
-            obj.insert(
-                field.into(),
-                self.fields(input).remove(field).unwrap_or(Value::Null),
-            );
+            let incoming = self
+                .fields(input)
+                .remove(at("from").unwrap_or(field))
+                .unwrap_or(Value::Null);
+            match (obj.get_mut(field), incoming) {
+                (Some(Value::Object(dst)), Value::Object(src)) if at("merge").is_some() => {
+                    dst.extend(src)
+                }
+                (_, v) => {
+                    obj.insert(field.into(), v);
+                }
+            }
         }
         Some(body)
     }
@@ -380,8 +411,8 @@ impl CrudShaper for AwsShaper {
         if verb == CrudVerb::Create {
             if let Some(t) = res.hint("id_template") {
                 let ids = self.host.ids.clone();
-                let name =
-                    template::expand(t, &BTreeMap::new(), &|n| ids.alnum(n).to_ascii_lowercase());
+                let vars = BTreeMap::from([("uuid", ids.uuid().to_string())]);
+                let name = template::expand(t, &vars, &|n| ids.alnum(n).to_ascii_lowercase());
                 return Ok(CrudTarget {
                     id: format!("{parent}/{name}"),
                     name,
@@ -422,6 +453,9 @@ impl CrudShaper for AwsShaper {
                         },
                     )
                 })?
+        } else if raw.contains("://") {
+            // URL identifiers (SQS queue URLs) name the resource in their last path segment.
+            raw.rsplit('/').next().unwrap_or_default().to_string()
         } else {
             raw
         };
@@ -493,6 +527,8 @@ impl CrudShaper for AwsShaper {
         vars.insert("region", region);
         vars.insert("account", account);
         vars.insert("name", target.name.clone());
+        vars.insert("endpoint", ctx.public_base_url.clone());
+        vars.insert("uuid", self.host.ids.uuid().to_string());
         let ids = self.host.ids.clone();
         let rand = |n| ids.pick_alphabet(n, b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567");
         let arn = template::expand(
@@ -567,6 +603,15 @@ impl CrudShaper for AwsShaper {
         let value = match result {
             CrudResult::One { record, .. } => self.one(res, ctx, verb, record),
             CrudResult::Many(recs) => {
+                if let Some(f) = hint(res, ctx, "list_pluck") {
+                    let items: Vec<Value> =
+                        recs.iter().filter_map(|r| r.body.get(f).cloned()).collect();
+                    return Ok(self.encode(
+                        res,
+                        ctx,
+                        json!({ hint(res, ctx, "list_field").unwrap_or("Items"): items }),
+                    ));
+                }
                 let keep = list_hint(res, ctx, "list_item_fields");
                 let items: Vec<Value> = recs
                     .iter()

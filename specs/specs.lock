@@ -16,6 +16,42 @@ status = "vendored"
 
 
 
+
+[[spec]]
+path = "specs/aws/api/sqs.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/sqs/service/2012-11-05/sqs-2012-11-05.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/kms.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/kms/service/2014-11-01/kms-2014-11-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/ssm.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/ssm/service/2014-11-06/ssm-2014-11-06.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/logs.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
 [[spec]]
 path = "specs/aws/api/iam.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/iam/service/2010-05-08/iam-2010-05-08.json"
