@@ -1,0 +1,79 @@
+# P1 exit (DESIGN.md §19.1): `terraform apply` + `destroy` succeed at L1 for these resource types.
+# Ordered by how often each type appears in public modules and the providers' own examples;
+# each entry names the MCLE service(s) it exercises. Status per type is generated into
+# coverage/terraform/STATUS.md by `cargo xtask tf-status` from the fixtures' last run.
+
+[aws]
+provider = "hashicorp/aws"
+resources = [
+  "aws_s3_bucket", "aws_iam_role", "aws_iam_policy", "aws_iam_role_policy_attachment", "aws_iam_role_policy",
+  "aws_security_group", "aws_vpc", "aws_subnet", "aws_route_table", "aws_route_table_association",
+  "aws_internet_gateway", "aws_nat_gateway", "aws_eip", "aws_route", "aws_security_group_rule",
+  "aws_instance", "aws_lambda_function", "aws_lambda_permission", "aws_cloudwatch_log_group", "aws_sns_topic",
+  "aws_sns_topic_subscription", "aws_sqs_queue", "aws_sqs_queue_policy", "aws_kms_key", "aws_kms_alias",
+  "aws_secretsmanager_secret", "aws_secretsmanager_secret_version", "aws_ssm_parameter", "aws_dynamodb_table", "aws_s3_bucket_policy",
+  "aws_s3_bucket_versioning", "aws_s3_bucket_public_access_block", "aws_s3_bucket_server_side_encryption_configuration", "aws_s3_object", "aws_iam_instance_profile",
+  "aws_iam_user", "aws_iam_access_key", "aws_iam_user_policy_attachment", "aws_iam_openid_connect_provider", "aws_cloudwatch_metric_alarm",
+  "aws_cloudwatch_event_rule", "aws_cloudwatch_event_target", "aws_ecr_repository", "aws_ecs_cluster", "aws_ecs_task_definition",
+  "aws_lb", "aws_lb_target_group", "aws_lb_listener", "aws_route53_zone", "aws_route53_record",
+]
+
+[azure]
+provider = "hashicorp/azurerm"
+resources = [
+  "azurerm_resource_group", "azurerm_role_assignment", "azurerm_user_assigned_identity", "azurerm_key_vault", "azurerm_key_vault_secret",
+  "azurerm_storage_account", "azurerm_storage_container", "azurerm_storage_blob", "azurerm_virtual_network", "azurerm_subnet",
+  "azurerm_network_security_group", "azurerm_network_security_rule", "azurerm_subnet_network_security_group_association", "azurerm_public_ip", "azurerm_network_interface",
+  "azurerm_linux_virtual_machine", "azurerm_log_analytics_workspace", "azurerm_application_insights", "azurerm_service_plan", "azurerm_linux_web_app",
+  "azurerm_linux_function_app", "azurerm_container_registry", "azurerm_kubernetes_cluster", "azurerm_servicebus_namespace", "azurerm_servicebus_queue",
+  "azurerm_servicebus_topic", "azurerm_servicebus_subscription", "azurerm_eventhub_namespace", "azurerm_eventhub", "azurerm_cosmosdb_account",
+  "azurerm_mssql_server", "azurerm_mssql_database", "azurerm_postgresql_flexible_server", "azurerm_redis_cache", "azurerm_private_endpoint",
+  "azurerm_private_dns_zone", "azurerm_private_dns_zone_virtual_network_link", "azurerm_dns_zone", "azurerm_dns_a_record", "azurerm_monitor_diagnostic_setting",
+  "azurerm_monitor_action_group", "azurerm_monitor_metric_alert", "azurerm_role_definition", "azurerm_key_vault_access_policy", "azurerm_key_vault_key",
+  "azurerm_management_lock", "azurerm_route_table", "azurerm_lb", "azurerm_application_gateway", "azurerm_container_app",
+]
+
+[gcp]
+provider = "hashicorp/google"
+resources = [
+  "google_project_iam_member", "google_service_account", "google_service_account_key", "google_service_account_iam_member", "google_project_iam_binding",
+  "google_project_service", "google_storage_bucket", "google_storage_bucket_iam_member", "google_storage_bucket_object", "google_secret_manager_secret",
+  "google_secret_manager_secret_version", "google_secret_manager_secret_iam_member", "google_compute_network", "google_compute_subnetwork", "google_compute_firewall",
+  "google_compute_address", "google_compute_global_address", "google_compute_router", "google_compute_router_nat", "google_compute_instance",
+  "google_compute_disk", "google_compute_instance_template", "google_pubsub_topic", "google_pubsub_subscription", "google_pubsub_topic_iam_member",
+  "google_cloud_run_v2_service", "google_cloud_run_service_iam_member", "google_cloudfunctions2_function", "google_artifact_registry_repository", "google_kms_key_ring",
+  "google_kms_crypto_key", "google_kms_crypto_key_iam_member", "google_sql_database_instance", "google_sql_database", "google_sql_user",
+  "google_redis_instance", "google_container_cluster", "google_container_node_pool", "google_dns_managed_zone", "google_dns_record_set",
+  "google_logging_project_sink", "google_monitoring_alert_policy", "google_bigquery_dataset", "google_bigquery_table", "google_cloud_scheduler_job",
+  "google_cloud_tasks_queue", "google_vpc_access_connector", "google_service_networking_connection", "google_iam_workload_identity_pool", "google_iam_workload_identity_pool_provider",
+]
+
+[oci]
+provider = "oracle/oci"
+resources = [
+  "oci_identity_compartment", "oci_identity_group", "oci_identity_user", "oci_identity_user_group_membership", "oci_identity_policy",
+  "oci_identity_dynamic_group", "oci_objectstorage_bucket", "oci_objectstorage_object", "oci_core_vcn", "oci_core_subnet",
+  "oci_core_internet_gateway", "oci_core_nat_gateway", "oci_core_service_gateway", "oci_core_route_table", "oci_core_security_list",
+  "oci_core_network_security_group", "oci_core_network_security_group_security_rule", "oci_core_instance", "oci_core_volume", "oci_core_volume_attachment",
+  "oci_core_public_ip", "oci_core_drg", "oci_core_drg_attachment", "oci_kms_vault", "oci_kms_key",
+  "oci_vault_secret", "oci_streaming_stream", "oci_streaming_stream_pool", "oci_functions_application", "oci_functions_function",
+  "oci_artifacts_container_repository", "oci_containerengine_cluster", "oci_containerengine_node_pool", "oci_load_balancer_load_balancer", "oci_load_balancer_backend_set",
+  "oci_load_balancer_listener", "oci_dns_zone", "oci_dns_rrset", "oci_logging_log_group", "oci_logging_log",
+  "oci_monitoring_alarm", "oci_ons_notification_topic", "oci_ons_subscription", "oci_events_rule", "oci_database_autonomous_database",
+  "oci_mysql_mysql_db_system", "oci_apigateway_gateway", "oci_apigateway_deployment", "oci_identity_tag_namespace", "oci_identity_tag",
+]
+
+[ibm]
+provider = "IBM-Cloud/ibm"
+resources = [
+  "ibm_resource_group", "ibm_resource_instance", "ibm_resource_key", "ibm_iam_service_id", "ibm_iam_service_api_key",
+  "ibm_iam_access_group", "ibm_iam_access_group_members", "ibm_iam_access_group_policy", "ibm_iam_service_policy", "ibm_iam_trusted_profile",
+  "ibm_iam_trusted_profile_policy", "ibm_iam_authorization_policy", "ibm_cos_bucket", "ibm_is_vpc", "ibm_is_subnet",
+  "ibm_is_security_group", "ibm_is_security_group_rule", "ibm_is_public_gateway", "ibm_is_floating_ip", "ibm_is_instance",
+  "ibm_is_volume", "ibm_is_ssh_key", "ibm_is_lb", "ibm_is_lb_listener", "ibm_is_lb_pool",
+  "ibm_is_vpc_routing_table", "ibm_is_network_acl", "ibm_container_vpc_cluster", "ibm_container_vpc_worker_pool", "ibm_cr_namespace",
+  "ibm_sm_secret_group", "ibm_sm_arbitrary_secret", "ibm_sm_username_password_secret", "ibm_kms_key", "ibm_kms_key_rings",
+  "ibm_event_streams_topic", "ibm_code_engine_project", "ibm_code_engine_app", "ibm_code_engine_job", "ibm_function_namespace",
+  "ibm_database", "ibm_dns_zone", "ibm_dns_resource_record", "ibm_cis_domain", "ibm_cis_dns_record",
+  "ibm_atracker_target", "ibm_atracker_route", "ibm_logs_router_target", "ibm_en_destination_webhook", "ibm_tg_gateway",
+]
