@@ -508,6 +508,70 @@
       }
     },
     {
+      "resource": "ibm_kms_key",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/kms": [
+          "create_key",
+          "create_key_ring",
+          "delete_key",
+          "delete_key_ring",
+          "get_key",
+          "list_key_registrations",
+          "list_key_rings"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_kms_key_rings",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/kms": [
+          "create_key_ring",
+          "delete_key_ring",
+          "list_key_rings"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
       "resource": "ibm_resource_group",
       "ok": true,
       "ops": {
@@ -575,6 +639,101 @@
         ],
         "ibm/resourcemanager": [
           "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_sm_arbitrary_secret",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ],
+        "ibm/secretsmanager": [
+          "create_secret",
+          "create_secret_group",
+          "delete_secret",
+          "delete_secret_group",
+          "get_secret",
+          "get_secret_group",
+          "get_secret_version_metadata"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_sm_secret_group",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ],
+        "ibm/secretsmanager": [
+          "create_secret_group",
+          "delete_secret_group",
+          "get_secret_group"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_sm_username_password_secret",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ],
+        "ibm/secretsmanager": [
+          "create_secret",
+          "delete_secret",
+          "get_secret",
+          "get_secret_version_metadata"
         ]
       }
     }

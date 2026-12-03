@@ -1,0 +1,71 @@
+[service]
+cloud = "ibm"
+name = "secretsmanager"
+display = "Secrets Manager"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "secrets-manager"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Secrets Manager API v2)"
+format = "openapi"
+spec = "specs/ibm/api/secretsmanager.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_secret]
+custom = true
+
+[ops.create_secret_group]
+custom = true
+
+[ops.create_secret_version]
+custom = true
+
+[ops.delete_secret]
+custom = true
+
+[ops.delete_secret_group]
+custom = true
+
+[ops.get_secret]
+custom = true
+
+[ops.get_secret_by_name_type]
+custom = true
+
+[ops.get_secret_group]
+custom = true
+
+[ops.get_secret_metadata]
+custom = true
+
+[ops.get_secret_version]
+custom = true
+
+[ops.get_secret_version_metadata]
+custom = true
+
+[ops.list_secret_groups]
+custom = true
+
+[ops.list_secret_versions]
+custom = true
+
+[ops.list_secrets]
+custom = true
+
+[ops.update_secret_group]
+custom = true
+
+[ops.update_secret_metadata]
+custom = true
+
+[ops.update_secret_version_metadata]
+custom = true

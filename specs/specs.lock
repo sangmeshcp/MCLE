@@ -782,6 +782,22 @@ license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 
 [[spec]]
+path = "specs/ibm/api/kms.json"
+source = "https://cloud.ibm.com/apidocs/key-protect (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/secretsmanager.json"
+source = "https://cloud.ibm.com/apidocs/secrets-manager/secrets-manager-v2 (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
 path = "specs/ibm/api/iamaccessgroups.json"
 source = "https://cloud.ibm.com/apidocs/iam-access-groups (verified against, no OpenAPI published)"
 format = "openapi"

@@ -26,6 +26,9 @@ impl Kind {
     }
 }
 
+/// Resource Controller instances, which instance-scoped services look up by GUID.
+pub const RESOURCE_INSTANCE: Kind = Kind::new("resource-instance", "Resource instance");
+
 #[derive(Clone)]
 pub struct Records {
     host: Host,
@@ -84,6 +87,12 @@ impl Records {
             .collect();
         v.sort_by(|a, b| a["created_at"].as_str().cmp(&b["created_at"].as_str()));
         v
+    }
+
+    /// The live resource instance with `guid` (or CRN) of `service`.
+    pub fn instance(&self, ctx: &RequestContext, service: &str, guid: &str) -> Option<Value> {
+        self.find(ctx, &RESOURCE_INSTANCE, crn_instance(guid))
+            .filter(|i| i["state"] != "removed" && i["resource_id"] == service)
     }
 
     pub fn put(

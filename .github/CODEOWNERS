@@ -78,8 +78,10 @@
 /services/ibm/iamaccessgroups/ @mcle/ibm
 /services/ibm/iamidentity/ @mcle/ibm
 /services/ibm/iampolicymanagement/ @mcle/ibm
+/services/ibm/kms/ @mcle/ibm
 /services/ibm/resourcecontroller/ @mcle/ibm
 /services/ibm/resourcemanager/ @mcle/ibm
+/services/ibm/secretsmanager/ @mcle/ibm
 /services/ibm/usermanagement/ @mcle/ibm
 /services/ibm/vpc/ @mcle/ibm
 /services/ibm/vpcmetadata/ @mcle/ibm

@@ -12,7 +12,7 @@ use mcle_sdk::{
 use serde_json::{json, Value};
 use std::sync::Arc;
 
-static INSTANCE: Kind = Kind::new("resource-instance", "Resource instance");
+static INSTANCE: Kind = records::RESOURCE_INSTANCE;
 /// The CRUD-engine type instances were stored under before keys were supported.
 const LEGACY: &str = "resource_instance";
 static KEY: Kind = Kind::new("resource-key", "Resource key");
@@ -126,7 +126,7 @@ impl ResourceController {
             "resource_bindings_url": format!("{url}/resource_bindings"),
             "resource_keys_url": format!("{url}/resource_keys"),
             "plan_history": [{"resource_plan_id": plan, "start_date": now}],
-            "migrated": false, "extensions": {}, "controlled_by": "", "locked": false,
+            "migrated": false, "extensions": catalog::extensions(&service, &location, &guid), "controlled_by": "", "locked": false,
             "onetime_credentials": false,
             "created_at": now, "updated_at": now, "deleted_at": null,
             "created_by": ctx.principal.id, "updated_by": ctx.principal.id, "deleted_by": "",

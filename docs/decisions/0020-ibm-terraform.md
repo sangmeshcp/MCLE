@@ -45,6 +45,16 @@ Date: 2026-12-03 · Status: accepted
     targets are worked out from instances and load balancers; they are not stored.
   - Images, instance profiles, volume profiles and load balancer profiles are a fixed
     catalogue.
+- **Instance-scoped services** find their Resource Controller instance by GUID. Key Protect
+  takes it from the `bluemix-instance` header; Secrets Manager from the host name
+  (`<guid>.<region>.secrets-manager.appdomain.cloud`). A new instance's `extensions` give
+  the endpoints the provider reads. A request for an unknown or deleted instance gets `404`.
+  - Key Protect: keys and key rings. Every instance has a `default` ring. A deleted key stays
+    readable with state 5 (destroyed), as on IBM Cloud. Wrapped ciphertext carries the key id,
+    so only the key that wrapped a value can unwrap it. Standard (extractable) keys return
+    their payload.
+  - Secrets Manager: secret groups and `arbitrary`, `username_password` and `kv` secrets, with
+    versions (`current`, `previous`). Other secret types return `501`.
 
 ## Coverage
 

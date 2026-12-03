@@ -85,8 +85,10 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
+| ibm | [Key Protect](#ibm-kms) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
+| ibm | [Secrets Manager](#ibm-secretsmanager) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 102 | 0 | 102 | 0 | 0 | 102/102 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
@@ -6820,6 +6822,24 @@ IAM Policy Management — `mcle-svc-ibm-iampolicymanagement` — spec `specs/ibm
 | `replace_policy` | L2 | ✔ | `iam.policy.update` | custom | none | control |
 | `replace_v2_policy` | L1 | ✔ | `iam.policy.update` | custom | none | control |
 
+### ibm-kms
+
+Key Protect — `mcle-svc-ibm-kms` — spec `specs/ibm/api/kms.json` (openapi, MCLE-authored excerpt (IBM Key Protect API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_key` | L1 | ✔ | `kms.secrets.create` | custom | none | control |
+| `create_key_ring` | L1 | ✔ | `kms.keyrings.create` | custom | none | control |
+| `delete_key` | L1 | ✔ | `kms.secrets.delete` | custom | none | control |
+| `delete_key_ring` | L1 | ✔ | `kms.keyrings.delete` | custom | none | control |
+| `get_key` | L1 | ✔ | `kms.secrets.read` | custom | none | control |
+| `get_key_metadata` | L1 | ✔ | `kms.secrets.readmetadata` | custom | none | control |
+| `key_action` | L1 | ✔ | `kms.secrets.wrap` | custom | none | control |
+| `list_key_registrations` | L1 | ✔ | `kms.registrations.list` | custom | none | control |
+| `list_key_rings` | L1 | ✔ | `kms.keyrings.list` | custom | none | control |
+| `list_keys` | L1 | ✔ | `kms.secrets.list` | custom | none | control |
+| `patch_key` | L1 | ✔ | `kms.secrets.patch` | custom | none | control |
+
 ### ibm-resourcecontroller
 
 Resource Controller — `mcle-svc-ibm-resourcecontroller` — spec `specs/ibm/api/resourcecontroller.json` (openapi, IBM Cloud Resource Controller API v2 @ 2), protocol `ibmRest`
@@ -6854,6 +6874,30 @@ Resource Manager — `mcle-svc-ibm-resourcemanager` — spec `specs/ibm/api/reso
 | `list_quota_definitions` | L1 | ✔ | `resource-controller.quota.list` | custom | none | control |
 | `list_resource_groups` | L1 | ✔ | `resource-controller.group.list` | custom | none | control |
 | `update_resource_group` | L1 | ✔ | `resource-controller.group.update` | custom | none | control |
+
+### ibm-secretsmanager
+
+Secrets Manager — `mcle-svc-ibm-secretsmanager` — spec `specs/ibm/api/secretsmanager.json` (openapi, MCLE-authored excerpt (IBM Cloud Secrets Manager API v2) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_secret` | L1 | ✔ | `secrets-manager.secret.create` | custom | none | control |
+| `create_secret_group` | L1 | ✔ | `secrets-manager.secret-group.create` | custom | none | control |
+| `create_secret_version` | L1 | ✔ | `secrets-manager.secret.rotate` | custom | none | control |
+| `delete_secret` | L1 | ✔ | `secrets-manager.secret.delete` | custom | none | control |
+| `delete_secret_group` | L1 | ✔ | `secrets-manager.secret-group.delete` | custom | none | control |
+| `get_secret` | L1 | ✔ | `secrets-manager.secret.read` | custom | none | control |
+| `get_secret_by_name_type` | L1 | ✔ | `secrets-manager.secret.read` | custom | none | control |
+| `get_secret_group` | L1 | ✔ | `secrets-manager.secret-group.read` | custom | none | control |
+| `get_secret_metadata` | L1 | ✔ | `secrets-manager.secret-metadata.read` | custom | none | control |
+| `get_secret_version` | L1 | ✔ | `secrets-manager.secret-version.read` | custom | none | control |
+| `get_secret_version_metadata` | L1 | ✔ | `secrets-manager.secret-version-metadata.read` | custom | none | control |
+| `list_secret_groups` | L1 | ✔ | `secrets-manager.secret-groups.list` | custom | none | control |
+| `list_secret_versions` | L1 | ✔ | `secrets-manager.secret-versions.list` | custom | none | control |
+| `list_secrets` | L1 | ✔ | `secrets-manager.secrets.list` | custom | none | control |
+| `update_secret_group` | L1 | ✔ | `secrets-manager.secret-group.update` | custom | none | control |
+| `update_secret_metadata` | L1 | ✔ | `secrets-manager.secret-metadata.update` | custom | none | control |
+| `update_secret_version_metadata` | L1 | ✔ | `secrets-manager.secret-version-metadata.update` | custom | none | control |
 
 ### ibm-usermanagement
 

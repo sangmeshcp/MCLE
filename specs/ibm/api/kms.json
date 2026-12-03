@@ -1,0 +1,68 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Key Protect API (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/key-protect and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/api/v2/keys": {
+   "post": {
+    "operationId": "create_key",
+    "x-mcle-iam-action": "kms.secrets.create"
+   },
+   "get": {
+    "operationId": "list_keys",
+    "x-mcle-iam-action": "kms.secrets.list"
+   }
+  },
+  "/api/v2/keys/{id}": {
+   "get": {
+    "operationId": "get_key",
+    "x-mcle-iam-action": "kms.secrets.read"
+   },
+   "patch": {
+    "operationId": "patch_key",
+    "x-mcle-iam-action": "kms.secrets.patch"
+   },
+   "delete": {
+    "operationId": "delete_key",
+    "x-mcle-iam-action": "kms.secrets.delete"
+   }
+  },
+  "/api/v2/keys/{id}/metadata": {
+   "get": {
+    "operationId": "get_key_metadata",
+    "x-mcle-iam-action": "kms.secrets.readmetadata"
+   }
+  },
+  "/api/v2/keys/{id}/actions/{action}": {
+   "post": {
+    "operationId": "key_action",
+    "x-mcle-iam-action": "kms.secrets.wrap"
+   }
+  },
+  "/api/v2/keys/{id}/registrations": {
+   "get": {
+    "operationId": "list_key_registrations",
+    "x-mcle-iam-action": "kms.registrations.list"
+   }
+  },
+  "/api/v2/key_rings": {
+   "get": {
+    "operationId": "list_key_rings",
+    "x-mcle-iam-action": "kms.keyrings.list"
+   }
+  },
+  "/api/v2/key_rings/{key_ring_id}": {
+   "post": {
+    "operationId": "create_key_ring",
+    "x-mcle-iam-action": "kms.keyrings.create"
+   },
+   "delete": {
+    "operationId": "delete_key_ring",
+    "x-mcle-iam-action": "kms.keyrings.delete"
+   }
+  }
+ }
+}

@@ -192,6 +192,24 @@ pub fn deployment(target: &str) -> Option<(&'static str, String)> {
     })
 }
 
+/// The `extensions` a new instance of `service` reports: where its API is served.
+pub fn extensions(service: &str, location: &str, guid: &str) -> Value {
+    match service {
+        "kms" => json!({"endpoints": {
+            "public": format!("https://{location}.kms.cloud.ibm.com"),
+            "private": format!("https://private.{location}.kms.cloud.ibm.com"),
+        }}),
+        "secrets-manager" => {
+            json!({"virtual_private_endpoints": {"dns_hosts": [guid], "dns_domain": "appdomain.cloud"},
+            "endpoints": {
+                "public": format!("https://{guid}.{location}.secrets-manager.appdomain.cloud"),
+                "private": format!("https://{guid}.private.{location}.secrets-manager.appdomain.cloud"),
+            }})
+        }
+        _ => json!({}),
+    }
+}
+
 /// Any catalog entry by id: a service, plan or deployment.
 pub fn entry(id: &str) -> Option<Value> {
     if let Some((n, d, _, _)) = SERVICES.iter().find(|s| s.0 == id) {
