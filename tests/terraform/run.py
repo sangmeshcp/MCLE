@@ -77,10 +77,24 @@ provider "google" {
   add_terraform_attribution_label = false
 }
 ''',
+    "oci": '''
+terraform {
+  required_providers {
+    oci = { source = "oracle/oci" }
+  }
+}
+provider "oci" {
+  region           = "us-ashburn-1"
+  tenancy_ocid     = "ocid1.tenancy.oc1..mcle"
+  user_ocid        = "ocid1.user.oc1..mcle"
+  fingerprint      = "00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff"
+  private_key_path = "{key_path}"
+}
+''',
 }
 # Providers that cannot name a sandbox (no access key, no custom header): each fixture gets its
 # own emulator and uses the default sandbox.
-OWN_EMULATOR = {"azure", "gcp"}
+OWN_EMULATOR = {"azure", "gcp", "oci"}
 
 
 def start_mcle():
@@ -201,12 +215,20 @@ def ca_bundle(url, workdir):
     return path
 
 
+def signing_key(workdir):
+    """A throwaway RSA key for providers that sign requests; MCLE reads the signature, not checks it."""
+    path = os.path.join(workdir, "signing-key.pem")
+    if not os.path.exists(path):
+        subprocess.run(["openssl", "genrsa", "-out", path, "2048"], check=True, capture_output=True)
+    return path
+
+
 def run_fixture(url, cloud, resource, workdir):
     sb = sandbox(url, None if cloud in OWN_EMULATOR else f"tf-{resource.replace('_', '-')}")
     d = os.path.join(workdir, resource)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "provider.tf"), "w") as f:
-        cfg = (PROVIDERS[cloud].replace("{access_key}", sb["access_key"])
+        cfg = (PROVIDERS[cloud].replace("{access_key}", sb["access_key"]).replace("{key_path}", signing_key(workdir))
                .replace("{url}", url).replace("{host}", url.split("://", 1)[1]))
         if os.environ.get("TF_PROVIDER_VERSION"):
             cfg = re.sub(r'(source = "[^"]+")', rf'\1, version = "{os.environ["TF_PROVIDER_VERSION"]}"', cfg, count=1)

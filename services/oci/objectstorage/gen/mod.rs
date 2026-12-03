@@ -25,11 +25,12 @@ pub mod op {
     pub const GET_OBJECT: OpId = OpId(5);
     pub const HEAD_BUCKET: OpId = OpId(6);
     pub const LIST_BUCKETS: OpId = OpId(7);
-    pub const PUT_OBJECT: OpId = OpId(8);
-    pub const UPDATE_BUCKET: OpId = OpId(9);
+    pub const LIST_RETENTION_RULES: OpId = OpId(8);
+    pub const PUT_OBJECT: OpId = OpId(9);
+    pub const UPDATE_BUCKET: OpId = OpId(10);
 }
 
-pub static OPS: [OpMeta; 10] = [
+pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "CreateBucket",
         iam_action: IamAction("BUCKET_CREATE"),
@@ -131,6 +132,17 @@ pub static OPS: [OpMeta; 10] = [
         }),
     },
     OpMeta {
+        name: "ListRetentionRules",
+        iam_action: IamAction("BUCKET_READ"),
+        resource: ResourceExtractor::PathParam("bucketName"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "PutObject",
         iam_action: IamAction("OBJECT_CREATE"),
         resource: ResourceExtractor::PathParam("bucketName"),
@@ -227,13 +239,21 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(8),
             matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/n/{namespaceName}/b/{bucketName}/retentionRules",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
                 query: &[],
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/n/{namespaceName}/b/{bucketName}/",

@@ -1,4 +1,4 @@
-# verifies(L1): gcp/vpcaccess: projects.locations.connectors.delete, projects.locations.connectors.get
+# verifies(L1): gcp/vpcaccess: projects.locations.connectors.create, projects.locations.connectors.delete, projects.locations.connectors.get
 
 resource "google_vpc_access_connector" "test" {
   name          = "mcle-conn"

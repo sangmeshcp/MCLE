@@ -88,7 +88,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
-| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
+| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 11 | 4 | 7 | 0 | 0 | 11/11 |
 
 ## Not yet implemented (by phase)
 
@@ -6867,6 +6867,7 @@ Object Storage — `mcle-svc-oci-objectstorage` — spec `specs/oci/api/objectst
 | `GetObject` | L0 | — | `OBJECT_READ` | — | none | data |
 | `HeadBucket` | L0 | — | `BUCKET_INSPECT` | — | none | control |
 | `ListBuckets` | L1 | ✔ | `BUCKET_INSPECT` | bucket:List | none | control |
+| `ListRetentionRules` | L1 | ✔ | `BUCKET_READ` | custom | none | control |
 | `PutObject` | L0 | — | `OBJECT_CREATE` | — | none | data |
 | `UpdateBucket` | L1 | ✔ | `BUCKET_UPDATE` | bucket:Update | none | control |
 

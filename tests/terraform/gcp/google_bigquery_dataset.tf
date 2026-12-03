@@ -1,4 +1,4 @@
-# verifies(L1): gcp/bigquery: datasets.get, datasets.insert
+# verifies(L1): gcp/bigquery: datasets.delete, datasets.get, datasets.insert
 
 resource "google_bigquery_dataset" "test" {
   dataset_id    = "mcle_dataset"

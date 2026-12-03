@@ -1,4 +1,4 @@
-// verifies(L1): GetNamespace, CreateBucket, GetBucket, ListBuckets, UpdateBucket, DeleteBucket
+// verifies(L1): GetNamespace, CreateBucket, GetBucket, ListBuckets, UpdateBucket, DeleteBucket, ListRetentionRules
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use mcle_testkit::TestServer;
@@ -53,6 +53,14 @@ async fn lifecycle() {
         .await
         .json();
     assert_eq!(u["freeformTags"], json!({"k": "v"}));
+    let r = s
+        .json("GET", "/n/mcle/b/b/retentionRules", &[], &Value::Null)
+        .await;
+    assert_eq!(r.json(), json!({"items": []}));
+    let r = s
+        .json("GET", "/n/mcle/b/nope/retentionRules", &[], &Value::Null)
+        .await;
+    assert_eq!(r.status, 404);
 
     assert_eq!(
         s.json("DELETE", "/n/mcle/b/b/", &[], &Value::Null)

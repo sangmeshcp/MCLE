@@ -18,6 +18,7 @@
     "CreateBucket": "BUCKET_CREATE",
     "ListBuckets": "BUCKET_INSPECT",
     "GetBucket": "BUCKET_READ",
+    "ListRetentionRules": "BUCKET_READ",
     "HeadBucket": "BUCKET_INSPECT",
     "UpdateBucket": "BUCKET_UPDATE",
     "DeleteBucket": "BUCKET_DELETE",
