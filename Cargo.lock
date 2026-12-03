@@ -899,6 +899,7 @@ dependencies = [
  "mcle-svc-ibm-resourcecontroller",
  "mcle-svc-ibm-resourcemanager",
  "mcle-svc-ibm-usermanagement",
+ "mcle-svc-ibm-vpc",
  "mcle-svc-ibm-vpcmetadata",
  "mcle-svc-oci-apigateway",
  "mcle-svc-oci-artifacts",
@@ -2228,6 +2229,19 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-usermanagement"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-ibm",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-ibm-vpc"
 version = "0.1.0"
 dependencies = [
  "async-trait",

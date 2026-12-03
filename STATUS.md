@@ -88,6 +88,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
+| ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 102 | 0 | 102 | 0 | 0 | 102/102 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
@@ -6862,6 +6863,115 @@ User Management — `mcle-svc-ibm-usermanagement` — spec `specs/ibm/api/userma
 |---|---|---|---|---|---|---|
 | `get_user_profile` | L1 | ✔ | `user-management.user.read` | custom | none | control |
 | `list_users` | L1 | ✔ | `user-management.user.list` | custom | none | control |
+
+### ibm-vpc
+
+VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (openapi, MCLE-authored excerpt (IBM Cloud VPC API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_floating_ip` | L1 | ✔ | `is.floating-ip.create` | custom | none | control |
+| `create_instance` | L1 | ✔ | `is.instance.create` | custom | none | control |
+| `create_instance_action` | L1 | ✔ | `is.instance.create` | custom | none | control |
+| `create_key` | L1 | ✔ | `is.key.create` | custom | none | control |
+| `create_load_balancer` | L1 | ✔ | `is.load-balancer.create` | custom | none | control |
+| `create_load_balancer_listener` | L1 | ✔ | `is.load-balancer.create` | custom | none | control |
+| `create_load_balancer_pool` | L1 | ✔ | `is.load-balancer.create` | custom | none | control |
+| `create_network_acl` | L1 | ✔ | `is.network-acl.create` | custom | none | control |
+| `create_network_acl_rule` | L1 | ✔ | `is.network-acl.create` | custom | none | control |
+| `create_public_gateway` | L1 | ✔ | `is.public-gateway.create` | custom | none | control |
+| `create_security_group` | L1 | ✔ | `is.security-group.create` | custom | none | control |
+| `create_security_group_rule` | L1 | ✔ | `is.security-group.create` | custom | none | control |
+| `create_subnet` | L1 | ✔ | `is.subnet.create` | custom | none | control |
+| `create_volume` | L1 | ✔ | `is.volume.create` | custom | none | control |
+| `create_vpc` | L1 | ✔ | `is.vpc.create` | custom | none | control |
+| `create_vpc_address_prefix` | L1 | ✔ | `is.vpc.create` | custom | none | control |
+| `create_vpc_routing_table` | L1 | ✔ | `is.vpc.create` | custom | none | control |
+| `delete_floating_ip` | L1 | ✔ | `is.floating-ip.delete` | custom | none | control |
+| `delete_instance` | L1 | ✔ | `is.instance.delete` | custom | none | control |
+| `delete_key` | L1 | ✔ | `is.key.delete` | custom | none | control |
+| `delete_load_balancer` | L1 | ✔ | `is.load-balancer.delete` | custom | none | control |
+| `delete_load_balancer_listener` | L1 | ✔ | `is.load-balancer.delete` | custom | none | control |
+| `delete_load_balancer_pool` | L1 | ✔ | `is.load-balancer.delete` | custom | none | control |
+| `delete_network_acl` | L1 | ✔ | `is.network-acl.delete` | custom | none | control |
+| `delete_network_acl_rule` | L1 | ✔ | `is.network-acl.delete` | custom | none | control |
+| `delete_public_gateway` | L1 | ✔ | `is.public-gateway.delete` | custom | none | control |
+| `delete_security_group` | L1 | ✔ | `is.security-group.delete` | custom | none | control |
+| `delete_security_group_rule` | L1 | ✔ | `is.security-group.delete` | custom | none | control |
+| `delete_subnet` | L1 | ✔ | `is.subnet.delete` | custom | none | control |
+| `delete_volume` | L1 | ✔ | `is.volume.delete` | custom | none | control |
+| `delete_vpc` | L1 | ✔ | `is.vpc.delete` | custom | none | control |
+| `delete_vpc_address_prefix` | L1 | ✔ | `is.vpc.delete` | custom | none | control |
+| `delete_vpc_routing_table` | L1 | ✔ | `is.vpc.delete` | custom | none | control |
+| `get_floating_ip` | L1 | ✔ | `is.floating-ip.read` | custom | none | control |
+| `get_image` | L1 | ✔ | `is.image.read` | custom | none | control |
+| `get_instance` | L1 | ✔ | `is.instance.read` | custom | none | control |
+| `get_instance_initialization` | L1 | ✔ | `is.instance.read` | custom | none | control |
+| `get_instance_network_interface` | L1 | ✔ | `is.instance.read` | custom | none | control |
+| `get_instance_profile` | L1 | ✔ | `is.instance.read` | custom | none | control |
+| `get_instance_volume_attachment` | L1 | ✔ | `is.instance.read` | custom | none | control |
+| `get_key` | L1 | ✔ | `is.key.read` | custom | none | control |
+| `get_load_balancer` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
+| `get_load_balancer_listener` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
+| `get_load_balancer_pool` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
+| `get_network_acl` | L1 | ✔ | `is.network-acl.read` | custom | none | control |
+| `get_network_acl_rule` | L1 | ✔ | `is.network-acl.read` | custom | none | control |
+| `get_public_gateway` | L1 | ✔ | `is.public-gateway.read` | custom | none | control |
+| `get_security_group` | L1 | ✔ | `is.security-group.read` | custom | none | control |
+| `get_security_group_rule` | L1 | ✔ | `is.security-group.read` | custom | none | control |
+| `get_security_group_target` | L1 | ✔ | `is.security-group.read` | custom | none | control |
+| `get_subnet` | L1 | ✔ | `is.subnet.read` | custom | none | control |
+| `get_subnet_reserved_ip` | L1 | ✔ | `is.subnet.read` | custom | none | control |
+| `get_volume` | L1 | ✔ | `is.volume.read` | custom | none | control |
+| `get_vpc` | L1 | ✔ | `is.vpc.read` | custom | none | control |
+| `get_vpc_address_prefix` | L1 | ✔ | `is.vpc.read` | custom | none | control |
+| `get_vpc_default_network_acl` | L1 | ✔ | `is.vpc.read` | custom | none | control |
+| `get_vpc_default_routing_table` | L1 | ✔ | `is.vpc.read` | custom | none | control |
+| `get_vpc_default_security_group` | L1 | ✔ | `is.vpc.read` | custom | none | control |
+| `get_vpc_routing_table` | L1 | ✔ | `is.vpc.read` | custom | none | control |
+| `list_floating_ips` | L1 | ✔ | `is.floating-ip.read` | custom | none | control |
+| `list_images` | L1 | ✔ | `is.image.read` | custom | none | control |
+| `list_instance_network_interfaces` | L1 | ✔ | `is.instance.read` | custom | none | control |
+| `list_instance_profiles` | L1 | ✔ | `is.instance.read` | custom | none | control |
+| `list_instance_volume_attachments` | L1 | ✔ | `is.instance.read` | custom | none | control |
+| `list_instances` | L1 | ✔ | `is.instance.read` | custom | none | control |
+| `list_keys` | L1 | ✔ | `is.key.read` | custom | none | control |
+| `list_load_balancer_listeners` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
+| `list_load_balancer_pools` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
+| `list_load_balancer_profiles` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
+| `list_load_balancers` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
+| `list_network_acl_rules` | L1 | ✔ | `is.network-acl.read` | custom | none | control |
+| `list_network_acls` | L1 | ✔ | `is.network-acl.read` | custom | none | control |
+| `list_public_gateways` | L1 | ✔ | `is.public-gateway.read` | custom | none | control |
+| `list_region_zones` | L1 | ✔ | `is.region.read` | custom | none | control |
+| `list_regions` | L1 | ✔ | `is.region.read` | custom | none | control |
+| `list_security_group_rules` | L1 | ✔ | `is.security-group.read` | custom | none | control |
+| `list_security_group_targets` | L1 | ✔ | `is.security-group.read` | custom | none | control |
+| `list_security_groups` | L1 | ✔ | `is.security-group.read` | custom | none | control |
+| `list_subnet_reserved_ips` | L1 | ✔ | `is.subnet.read` | custom | none | control |
+| `list_subnets` | L1 | ✔ | `is.subnet.read` | custom | none | control |
+| `list_volume_profiles` | L1 | ✔ | `is.volume.read` | custom | none | control |
+| `list_volumes` | L1 | ✔ | `is.volume.read` | custom | none | control |
+| `list_vpc_address_prefixes` | L1 | ✔ | `is.vpc.read` | custom | none | control |
+| `list_vpc_routing_tables` | L1 | ✔ | `is.vpc.read` | custom | none | control |
+| `list_vpcs` | L1 | ✔ | `is.vpc.read` | custom | none | control |
+| `set_subnet_public_gateway` | L1 | ✔ | `is.subnet.update` | custom | none | control |
+| `unset_subnet_public_gateway` | L1 | ✔ | `is.subnet.delete` | custom | none | control |
+| `update_floating_ip` | L1 | ✔ | `is.floating-ip.update` | custom | none | control |
+| `update_instance` | L1 | ✔ | `is.instance.update` | custom | none | control |
+| `update_key` | L1 | ✔ | `is.key.update` | custom | none | control |
+| `update_load_balancer` | L1 | ✔ | `is.load-balancer.update` | custom | none | control |
+| `update_load_balancer_listener` | L1 | ✔ | `is.load-balancer.update` | custom | none | control |
+| `update_load_balancer_pool` | L1 | ✔ | `is.load-balancer.update` | custom | none | control |
+| `update_network_acl` | L1 | ✔ | `is.network-acl.update` | custom | none | control |
+| `update_network_acl_rule` | L1 | ✔ | `is.network-acl.update` | custom | none | control |
+| `update_public_gateway` | L1 | ✔ | `is.public-gateway.update` | custom | none | control |
+| `update_security_group` | L1 | ✔ | `is.security-group.update` | custom | none | control |
+| `update_security_group_rule` | L1 | ✔ | `is.security-group.update` | custom | none | control |
+| `update_subnet` | L1 | ✔ | `is.subnet.update` | custom | none | control |
+| `update_volume` | L1 | ✔ | `is.volume.update` | custom | none | control |
+| `update_vpc` | L1 | ✔ | `is.vpc.update` | custom | none | control |
+| `update_vpc_routing_table` | L1 | ✔ | `is.vpc.update` | custom | none | control |
 
 ### ibm-vpcmetadata
 

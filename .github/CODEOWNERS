@@ -81,6 +81,7 @@
 /services/ibm/resourcecontroller/ @mcle/ibm
 /services/ibm/resourcemanager/ @mcle/ibm
 /services/ibm/usermanagement/ @mcle/ibm
+/services/ibm/vpc/ @mcle/ibm
 /services/ibm/vpcmetadata/ @mcle/ibm
 /services/oci/apigateway/ @mcle/oci
 /services/oci/artifacts/ @mcle/oci

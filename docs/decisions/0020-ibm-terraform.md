@@ -32,6 +32,19 @@ Date: 2026-12-03 · Status: accepted
   - IAM Policy Management: `/v2/policies` and `/v2/roles`. A policy is stored once and served
     in both the v1 and v2 shapes.
   - User Management: an empty user list. MCLE callers are service IDs and trusted profiles.
+- **VPC Infrastructure** (`*.iaas.cloud.ibm.com/v1`) is one table of resource kinds with
+  shared create, read, list, update and delete. Each kind has its own validation.
+  - A VPC comes with a default network ACL, security group and routing table. With automatic
+    address prefixes, it also gets one `/18` prefix per zone. Subnets sized by
+    `total_ipv4_address_count` take the first free aligned block of their zone's prefix.
+  - Resources settle immediately: `available`, `running`, `active` and `stable`.
+  - Deleting a resource that something still uses fails with `409`. Examples are a subnet with
+    instances, a pool that is a listener's default, or a VPC with subnets.
+  - Instances create a boot volume and network interfaces. Deleting the instance removes the
+    boot volume and frees any attached data volumes. Subnet reserved IPs and security group
+    targets are worked out from instances and load balancers; they are not stored.
+  - Images, instance profiles, volume profiles and load balancer profiles are a fixed
+    catalogue.
 
 ## Coverage
 

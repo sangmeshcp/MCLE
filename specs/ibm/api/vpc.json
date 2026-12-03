@@ -1,0 +1,526 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud VPC API (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/vpc/latest and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/v1/floating_ips": {
+   "get": {
+    "operationId": "list_floating_ips",
+    "x-mcle-iam-action": "is.floating-ip.read"
+   },
+   "post": {
+    "operationId": "create_floating_ip",
+    "x-mcle-iam-action": "is.floating-ip.create"
+   }
+  },
+  "/v1/floating_ips/{id}": {
+   "delete": {
+    "operationId": "delete_floating_ip",
+    "x-mcle-iam-action": "is.floating-ip.delete"
+   },
+   "get": {
+    "operationId": "get_floating_ip",
+    "x-mcle-iam-action": "is.floating-ip.read"
+   },
+   "patch": {
+    "operationId": "update_floating_ip",
+    "x-mcle-iam-action": "is.floating-ip.update"
+   }
+  },
+  "/v1/regions": {
+   "get": {
+    "operationId": "list_regions",
+    "x-mcle-iam-action": "is.region.read"
+   }
+  },
+  "/v1/regions/{region_name}/zones": {
+   "get": {
+    "operationId": "list_region_zones",
+    "x-mcle-iam-action": "is.region.read"
+   }
+  },
+  "/v1/images": {
+   "get": {
+    "operationId": "list_images",
+    "x-mcle-iam-action": "is.image.read"
+   }
+  },
+  "/v1/images/{id}": {
+   "get": {
+    "operationId": "get_image",
+    "x-mcle-iam-action": "is.image.read"
+   }
+  },
+  "/v1/instance/profiles": {
+   "get": {
+    "operationId": "list_instance_profiles",
+    "x-mcle-iam-action": "is.instance.read"
+   }
+  },
+  "/v1/instance/profiles/{name}": {
+   "get": {
+    "operationId": "get_instance_profile",
+    "x-mcle-iam-action": "is.instance.read"
+   }
+  },
+  "/v1/instances": {
+   "get": {
+    "operationId": "list_instances",
+    "x-mcle-iam-action": "is.instance.read"
+   },
+   "post": {
+    "operationId": "create_instance",
+    "x-mcle-iam-action": "is.instance.create"
+   }
+  },
+  "/v1/instances/{id}": {
+   "delete": {
+    "operationId": "delete_instance",
+    "x-mcle-iam-action": "is.instance.delete"
+   },
+   "get": {
+    "operationId": "get_instance",
+    "x-mcle-iam-action": "is.instance.read"
+   },
+   "patch": {
+    "operationId": "update_instance",
+    "x-mcle-iam-action": "is.instance.update"
+   }
+  },
+  "/v1/instances/{id}/initialization": {
+   "get": {
+    "operationId": "get_instance_initialization",
+    "x-mcle-iam-action": "is.instance.read"
+   }
+  },
+  "/v1/instances/{instance_id}/actions": {
+   "post": {
+    "operationId": "create_instance_action",
+    "x-mcle-iam-action": "is.instance.create"
+   }
+  },
+  "/v1/instances/{instance_id}/network_interfaces": {
+   "get": {
+    "operationId": "list_instance_network_interfaces",
+    "x-mcle-iam-action": "is.instance.read"
+   }
+  },
+  "/v1/instances/{instance_id}/network_interfaces/{id}": {
+   "get": {
+    "operationId": "get_instance_network_interface",
+    "x-mcle-iam-action": "is.instance.read"
+   }
+  },
+  "/v1/instances/{instance_id}/volume_attachments": {
+   "get": {
+    "operationId": "list_instance_volume_attachments",
+    "x-mcle-iam-action": "is.instance.read"
+   }
+  },
+  "/v1/instances/{instance_id}/volume_attachments/{id}": {
+   "get": {
+    "operationId": "get_instance_volume_attachment",
+    "x-mcle-iam-action": "is.instance.read"
+   }
+  },
+  "/v1/keys": {
+   "get": {
+    "operationId": "list_keys",
+    "x-mcle-iam-action": "is.key.read"
+   },
+   "post": {
+    "operationId": "create_key",
+    "x-mcle-iam-action": "is.key.create"
+   }
+  },
+  "/v1/keys/{id}": {
+   "delete": {
+    "operationId": "delete_key",
+    "x-mcle-iam-action": "is.key.delete"
+   },
+   "get": {
+    "operationId": "get_key",
+    "x-mcle-iam-action": "is.key.read"
+   },
+   "patch": {
+    "operationId": "update_key",
+    "x-mcle-iam-action": "is.key.update"
+   }
+  },
+  "/v1/load_balancer/profiles": {
+   "get": {
+    "operationId": "list_load_balancer_profiles",
+    "x-mcle-iam-action": "is.load-balancer.read"
+   }
+  },
+  "/v1/load_balancers": {
+   "get": {
+    "operationId": "list_load_balancers",
+    "x-mcle-iam-action": "is.load-balancer.read"
+   },
+   "post": {
+    "operationId": "create_load_balancer",
+    "x-mcle-iam-action": "is.load-balancer.create"
+   }
+  },
+  "/v1/load_balancers/{id}": {
+   "delete": {
+    "operationId": "delete_load_balancer",
+    "x-mcle-iam-action": "is.load-balancer.delete"
+   },
+   "get": {
+    "operationId": "get_load_balancer",
+    "x-mcle-iam-action": "is.load-balancer.read"
+   },
+   "patch": {
+    "operationId": "update_load_balancer",
+    "x-mcle-iam-action": "is.load-balancer.update"
+   }
+  },
+  "/v1/load_balancers/{load_balancer_id}/listeners": {
+   "get": {
+    "operationId": "list_load_balancer_listeners",
+    "x-mcle-iam-action": "is.load-balancer.read"
+   },
+   "post": {
+    "operationId": "create_load_balancer_listener",
+    "x-mcle-iam-action": "is.load-balancer.create"
+   }
+  },
+  "/v1/load_balancers/{load_balancer_id}/listeners/{id}": {
+   "delete": {
+    "operationId": "delete_load_balancer_listener",
+    "x-mcle-iam-action": "is.load-balancer.delete"
+   },
+   "get": {
+    "operationId": "get_load_balancer_listener",
+    "x-mcle-iam-action": "is.load-balancer.read"
+   },
+   "patch": {
+    "operationId": "update_load_balancer_listener",
+    "x-mcle-iam-action": "is.load-balancer.update"
+   }
+  },
+  "/v1/load_balancers/{load_balancer_id}/pools": {
+   "get": {
+    "operationId": "list_load_balancer_pools",
+    "x-mcle-iam-action": "is.load-balancer.read"
+   },
+   "post": {
+    "operationId": "create_load_balancer_pool",
+    "x-mcle-iam-action": "is.load-balancer.create"
+   }
+  },
+  "/v1/load_balancers/{load_balancer_id}/pools/{id}": {
+   "delete": {
+    "operationId": "delete_load_balancer_pool",
+    "x-mcle-iam-action": "is.load-balancer.delete"
+   },
+   "get": {
+    "operationId": "get_load_balancer_pool",
+    "x-mcle-iam-action": "is.load-balancer.read"
+   },
+   "patch": {
+    "operationId": "update_load_balancer_pool",
+    "x-mcle-iam-action": "is.load-balancer.update"
+   }
+  },
+  "/v1/network_acls": {
+   "get": {
+    "operationId": "list_network_acls",
+    "x-mcle-iam-action": "is.network-acl.read"
+   },
+   "post": {
+    "operationId": "create_network_acl",
+    "x-mcle-iam-action": "is.network-acl.create"
+   }
+  },
+  "/v1/network_acls/{id}": {
+   "delete": {
+    "operationId": "delete_network_acl",
+    "x-mcle-iam-action": "is.network-acl.delete"
+   },
+   "get": {
+    "operationId": "get_network_acl",
+    "x-mcle-iam-action": "is.network-acl.read"
+   },
+   "patch": {
+    "operationId": "update_network_acl",
+    "x-mcle-iam-action": "is.network-acl.update"
+   }
+  },
+  "/v1/network_acls/{network_acl_id}/rules": {
+   "get": {
+    "operationId": "list_network_acl_rules",
+    "x-mcle-iam-action": "is.network-acl.read"
+   },
+   "post": {
+    "operationId": "create_network_acl_rule",
+    "x-mcle-iam-action": "is.network-acl.create"
+   }
+  },
+  "/v1/network_acls/{network_acl_id}/rules/{id}": {
+   "delete": {
+    "operationId": "delete_network_acl_rule",
+    "x-mcle-iam-action": "is.network-acl.delete"
+   },
+   "get": {
+    "operationId": "get_network_acl_rule",
+    "x-mcle-iam-action": "is.network-acl.read"
+   },
+   "patch": {
+    "operationId": "update_network_acl_rule",
+    "x-mcle-iam-action": "is.network-acl.update"
+   }
+  },
+  "/v1/public_gateways": {
+   "get": {
+    "operationId": "list_public_gateways",
+    "x-mcle-iam-action": "is.public-gateway.read"
+   },
+   "post": {
+    "operationId": "create_public_gateway",
+    "x-mcle-iam-action": "is.public-gateway.create"
+   }
+  },
+  "/v1/public_gateways/{id}": {
+   "delete": {
+    "operationId": "delete_public_gateway",
+    "x-mcle-iam-action": "is.public-gateway.delete"
+   },
+   "get": {
+    "operationId": "get_public_gateway",
+    "x-mcle-iam-action": "is.public-gateway.read"
+   },
+   "patch": {
+    "operationId": "update_public_gateway",
+    "x-mcle-iam-action": "is.public-gateway.update"
+   }
+  },
+  "/v1/security_groups": {
+   "get": {
+    "operationId": "list_security_groups",
+    "x-mcle-iam-action": "is.security-group.read"
+   },
+   "post": {
+    "operationId": "create_security_group",
+    "x-mcle-iam-action": "is.security-group.create"
+   }
+  },
+  "/v1/security_groups/{id}": {
+   "delete": {
+    "operationId": "delete_security_group",
+    "x-mcle-iam-action": "is.security-group.delete"
+   },
+   "get": {
+    "operationId": "get_security_group",
+    "x-mcle-iam-action": "is.security-group.read"
+   },
+   "patch": {
+    "operationId": "update_security_group",
+    "x-mcle-iam-action": "is.security-group.update"
+   }
+  },
+  "/v1/security_groups/{security_group_id}/rules": {
+   "get": {
+    "operationId": "list_security_group_rules",
+    "x-mcle-iam-action": "is.security-group.read"
+   },
+   "post": {
+    "operationId": "create_security_group_rule",
+    "x-mcle-iam-action": "is.security-group.create"
+   }
+  },
+  "/v1/security_groups/{security_group_id}/rules/{id}": {
+   "delete": {
+    "operationId": "delete_security_group_rule",
+    "x-mcle-iam-action": "is.security-group.delete"
+   },
+   "get": {
+    "operationId": "get_security_group_rule",
+    "x-mcle-iam-action": "is.security-group.read"
+   },
+   "patch": {
+    "operationId": "update_security_group_rule",
+    "x-mcle-iam-action": "is.security-group.update"
+   }
+  },
+  "/v1/subnets": {
+   "get": {
+    "operationId": "list_subnets",
+    "x-mcle-iam-action": "is.subnet.read"
+   },
+   "post": {
+    "operationId": "create_subnet",
+    "x-mcle-iam-action": "is.subnet.create"
+   }
+  },
+  "/v1/subnets/{id}": {
+   "delete": {
+    "operationId": "delete_subnet",
+    "x-mcle-iam-action": "is.subnet.delete"
+   },
+   "get": {
+    "operationId": "get_subnet",
+    "x-mcle-iam-action": "is.subnet.read"
+   },
+   "patch": {
+    "operationId": "update_subnet",
+    "x-mcle-iam-action": "is.subnet.update"
+   }
+  },
+  "/v1/subnets/{id}/public_gateway": {
+   "delete": {
+    "operationId": "unset_subnet_public_gateway",
+    "x-mcle-iam-action": "is.subnet.delete"
+   },
+   "put": {
+    "operationId": "set_subnet_public_gateway",
+    "x-mcle-iam-action": "is.subnet.update"
+   }
+  },
+  "/v1/volume/profiles": {
+   "get": {
+    "operationId": "list_volume_profiles",
+    "x-mcle-iam-action": "is.volume.read"
+   }
+  },
+  "/v1/volumes": {
+   "get": {
+    "operationId": "list_volumes",
+    "x-mcle-iam-action": "is.volume.read"
+   },
+   "post": {
+    "operationId": "create_volume",
+    "x-mcle-iam-action": "is.volume.create"
+   }
+  },
+  "/v1/volumes/{id}": {
+   "delete": {
+    "operationId": "delete_volume",
+    "x-mcle-iam-action": "is.volume.delete"
+   },
+   "get": {
+    "operationId": "get_volume",
+    "x-mcle-iam-action": "is.volume.read"
+   },
+   "patch": {
+    "operationId": "update_volume",
+    "x-mcle-iam-action": "is.volume.update"
+   }
+  },
+  "/v1/vpcs": {
+   "get": {
+    "operationId": "list_vpcs",
+    "x-mcle-iam-action": "is.vpc.read"
+   },
+   "post": {
+    "operationId": "create_vpc",
+    "x-mcle-iam-action": "is.vpc.create"
+   }
+  },
+  "/v1/vpcs/{id}": {
+   "delete": {
+    "operationId": "delete_vpc",
+    "x-mcle-iam-action": "is.vpc.delete"
+   },
+   "get": {
+    "operationId": "get_vpc",
+    "x-mcle-iam-action": "is.vpc.read"
+   },
+   "patch": {
+    "operationId": "update_vpc",
+    "x-mcle-iam-action": "is.vpc.update"
+   }
+  },
+  "/v1/vpcs/{id}/default_network_acl": {
+   "get": {
+    "operationId": "get_vpc_default_network_acl",
+    "x-mcle-iam-action": "is.vpc.read"
+   }
+  },
+  "/v1/vpcs/{id}/default_routing_table": {
+   "get": {
+    "operationId": "get_vpc_default_routing_table",
+    "x-mcle-iam-action": "is.vpc.read"
+   }
+  },
+  "/v1/vpcs/{id}/default_security_group": {
+   "get": {
+    "operationId": "get_vpc_default_security_group",
+    "x-mcle-iam-action": "is.vpc.read"
+   }
+  },
+  "/v1/vpcs/{vpc_id}/address_prefixes": {
+   "get": {
+    "operationId": "list_vpc_address_prefixes",
+    "x-mcle-iam-action": "is.vpc.read"
+   },
+   "post": {
+    "operationId": "create_vpc_address_prefix",
+    "x-mcle-iam-action": "is.vpc.create"
+   }
+  },
+  "/v1/vpcs/{vpc_id}/address_prefixes/{id}": {
+   "delete": {
+    "operationId": "delete_vpc_address_prefix",
+    "x-mcle-iam-action": "is.vpc.delete"
+   },
+   "get": {
+    "operationId": "get_vpc_address_prefix",
+    "x-mcle-iam-action": "is.vpc.read"
+   }
+  },
+  "/v1/vpcs/{vpc_id}/routing_tables": {
+   "get": {
+    "operationId": "list_vpc_routing_tables",
+    "x-mcle-iam-action": "is.vpc.read"
+   },
+   "post": {
+    "operationId": "create_vpc_routing_table",
+    "x-mcle-iam-action": "is.vpc.create"
+   }
+  },
+  "/v1/vpcs/{vpc_id}/routing_tables/{id}": {
+   "delete": {
+    "operationId": "delete_vpc_routing_table",
+    "x-mcle-iam-action": "is.vpc.delete"
+   },
+   "get": {
+    "operationId": "get_vpc_routing_table",
+    "x-mcle-iam-action": "is.vpc.read"
+   },
+   "patch": {
+    "operationId": "update_vpc_routing_table",
+    "x-mcle-iam-action": "is.vpc.update"
+   }
+  },
+  "/v1/subnets/{subnet_id}/reserved_ips": {
+   "get": {
+    "operationId": "list_subnet_reserved_ips",
+    "x-mcle-iam-action": "is.subnet.read"
+   }
+  },
+  "/v1/subnets/{subnet_id}/reserved_ips/{id}": {
+   "get": {
+    "operationId": "get_subnet_reserved_ip",
+    "x-mcle-iam-action": "is.subnet.read"
+   }
+  },
+  "/v1/security_groups/{security_group_id}/targets": {
+   "get": {
+    "operationId": "list_security_group_targets",
+    "x-mcle-iam-action": "is.security-group.read"
+   }
+  },
+  "/v1/security_groups/{security_group_id}/targets/{id}": {
+   "get": {
+    "operationId": "get_security_group_target",
+    "x-mcle-iam-action": "is.security-group.read"
+   }
+  }
+ }
+}

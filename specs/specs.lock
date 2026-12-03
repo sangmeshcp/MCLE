@@ -774,6 +774,14 @@ license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 
 [[spec]]
+path = "specs/ibm/api/vpc.json"
+source = "https://cloud.ibm.com/apidocs/vpc/latest (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
 path = "specs/ibm/api/iamaccessgroups.json"
 source = "https://cloud.ibm.com/apidocs/iam-access-groups (verified against, no OpenAPI published)"
 format = "openapi"

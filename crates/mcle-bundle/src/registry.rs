@@ -82,6 +82,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("ibm", "resourcecontroller", "ibm-resourcecontroller"),
     ("ibm", "resourcemanager", "ibm-resourcemanager"),
     ("ibm", "usermanagement", "ibm-usermanagement"),
+    ("ibm", "vpc", "ibm-vpc"),
     ("ibm", "vpcmetadata", "ibm-vpcmetadata"),
     ("oci", "apigateway", "oci-apigateway"),
     ("oci", "artifacts", "oci-artifacts"),
@@ -340,6 +341,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "ibm-usermanagement")]
         p.services
             .push(mcle_svc_ibm_usermanagement::facade(host, &*adapter));
+        #[cfg(feature = "ibm-vpc")]
+        p.services.push(mcle_svc_ibm_vpc::facade(host, &*adapter));
         #[cfg(feature = "ibm-vpcmetadata")]
         p.services
             .push(mcle_svc_ibm_vpcmetadata::facade(host, &*adapter));
