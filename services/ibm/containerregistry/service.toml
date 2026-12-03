@@ -1,0 +1,35 @@
+[service]
+cloud = "ibm"
+name = "containerregistry"
+display = "Container Registry"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "icr"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Container Registry API)"
+format = "openapi"
+spec = "specs/ibm/api/containerregistry.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.assign_namespace]
+custom = true
+
+[ops.create_namespace]
+custom = true
+
+[ops.delete_namespace]
+custom = true
+
+[ops.list_namespace_details]
+custom = true
+
+[ops.list_namespaces]
+custom = true

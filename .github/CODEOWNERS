@@ -73,6 +73,8 @@
 /services/gcp/storage/ @mcle/gcp
 /services/gcp/sts/ @mcle/gcp
 /services/gcp/vpcaccess/ @mcle/gcp
+/services/ibm/codeengine/ @mcle/ibm
+/services/ibm/containerregistry/ @mcle/ibm
 /services/ibm/globalcatalog/ @mcle/ibm
 /services/ibm/globaltagging/ @mcle/ibm
 /services/ibm/iamaccessgroups/ @mcle/ibm
@@ -82,6 +84,7 @@
 /services/ibm/resourcecontroller/ @mcle/ibm
 /services/ibm/resourcemanager/ @mcle/ibm
 /services/ibm/secretsmanager/ @mcle/ibm
+/services/ibm/transitgateway/ @mcle/ibm
 /services/ibm/usermanagement/ @mcle/ibm
 /services/ibm/vpc/ @mcle/ibm
 /services/ibm/vpcmetadata/ @mcle/ibm

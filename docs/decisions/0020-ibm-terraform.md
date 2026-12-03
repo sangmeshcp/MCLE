@@ -55,6 +55,14 @@ Date: 2026-12-03 · Status: accepted
     their payload.
   - Secrets Manager: secret groups and `arbitrary`, `username_password` and `kv` secrets, with
     versions (`current`, `previous`). Other secret types return `501`.
+- **Code Engine**: projects, apps and jobs. They become ready at once. Updates check
+  `If-Match` against the entity tag and return `412` when it is stale. Each app update makes a
+  new revision. Fields the provider treats as input only, such as `resource_group_id` and
+  probes, are returned only when the request set them.
+- **Container Registry**: namespaces per regional registry (`us.icr.io`, `de.icr.io`, ...).
+  A namespace name is global within a registry: another account's name gets `409`.
+- **Transit Gateway**: gateways and their connections. A gateway that still has connections
+  cannot be deleted.
 
 ## Coverage
 

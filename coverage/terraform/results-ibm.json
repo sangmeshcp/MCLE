@@ -2,6 +2,71 @@
   "cloud": "ibm",
   "results": [
     {
+      "resource": "ibm_code_engine_app",
+      "ok": true,
+      "ops": {
+        "ibm/codeengine": [
+          "create_app",
+          "create_project",
+          "delete_app",
+          "delete_project",
+          "get_app",
+          "get_project"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_code_engine_job",
+      "ok": true,
+      "ops": {
+        "ibm/codeengine": [
+          "create_job",
+          "create_project",
+          "delete_job",
+          "delete_project",
+          "get_job",
+          "get_project"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_code_engine_project",
+      "ok": true,
+      "ops": {
+        "ibm/codeengine": [
+          "create_project",
+          "delete_project",
+          "get_project"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_cr_namespace",
+      "ok": true,
+      "ops": {
+        "ibm/containerregistry": [
+          "create_namespace",
+          "delete_namespace",
+          "list_namespace_details"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
       "resource": "ibm_iam_access_group",
       "ok": true,
       "ops": {
@@ -734,6 +799,52 @@
           "delete_secret",
           "get_secret",
           "get_secret_version_metadata"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_tg_connection",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/transitgateway": [
+          "create_transit_gateway",
+          "create_transit_gateway_connection",
+          "delete_transit_gateway",
+          "delete_transit_gateway_connection",
+          "get_transit_gateway",
+          "get_transit_gateway_connection"
+        ],
+        "ibm/vpc": [
+          "create_vpc",
+          "delete_vpc",
+          "get_vpc",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_tg_gateway",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/transitgateway": [
+          "create_transit_gateway",
+          "delete_transit_gateway",
+          "get_transit_gateway"
         ]
       }
     }

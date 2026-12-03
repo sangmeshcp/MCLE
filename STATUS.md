@@ -80,6 +80,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 87 | 72 | 15 | 0 | 0 | 87/87 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
+| ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
+| ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
@@ -89,6 +91,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 102 | 0 | 102 | 0 | 0 | 102/102 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
@@ -6743,6 +6746,39 @@ Serverless VPC Access — `mcle-svc-gcp-vpcaccess` — spec `specs/gcp/api/vpcac
 | `projects.locations.operations.get` | L0 | — | `vpcaccess.operations.get` | — | action | control |
 | `projects.locations.operations.list` | L0 | — | `vpcaccess.operations.list` | — | none | control |
 
+### ibm-codeengine
+
+Code Engine — `mcle-svc-ibm-codeengine` — spec `specs/ibm/api/codeengine.json` (openapi, MCLE-authored excerpt (IBM Cloud Code Engine API v2) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_app` | L1 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
+| `create_job` | L1 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
+| `create_project` | L1 | ✔ | `codeengine.tenant.create` | custom | none | control |
+| `delete_app` | L1 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
+| `delete_job` | L1 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
+| `delete_project` | L1 | ✔ | `codeengine.tenant.delete` | custom | none | control |
+| `get_app` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `get_job` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `get_project` | L1 | ✔ | `codeengine.tenant.read` | custom | none | control |
+| `list_apps` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `list_jobs` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `list_projects` | L1 | ✔ | `codeengine.tenant.list` | custom | none | control |
+| `update_app` | L1 | ✔ | `codeengine.tenant.entities.update` | custom | none | control |
+| `update_job` | L1 | ✔ | `codeengine.tenant.entities.update` | custom | none | control |
+
+### ibm-containerregistry
+
+Container Registry — `mcle-svc-ibm-containerregistry` — spec `specs/ibm/api/containerregistry.json` (openapi, MCLE-authored excerpt (IBM Cloud Container Registry API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `assign_namespace` | L1 | ✔ | `container-registry.namespace.update` | custom | none | control |
+| `create_namespace` | L1 | ✔ | `container-registry.namespace.create` | custom | none | control |
+| `delete_namespace` | L1 | ✔ | `container-registry.namespace.delete` | custom | none | control |
+| `list_namespace_details` | L1 | ✔ | `container-registry.namespace.list` | custom | none | control |
+| `list_namespaces` | L1 | ✔ | `container-registry.namespace.list` | custom | none | control |
+
 ### ibm-globalcatalog
 
 Global Catalog — `mcle-svc-ibm-globalcatalog` — spec `specs/ibm/api/globalcatalog.json` (openapi, MCLE-authored excerpt (IBM Cloud Global Catalog API v1) @ 1), protocol `ibmRest`
@@ -6898,6 +6934,24 @@ Secrets Manager — `mcle-svc-ibm-secretsmanager` — spec `specs/ibm/api/secret
 | `update_secret_group` | L1 | ✔ | `secrets-manager.secret-group.update` | custom | none | control |
 | `update_secret_metadata` | L1 | ✔ | `secrets-manager.secret-metadata.update` | custom | none | control |
 | `update_secret_version_metadata` | L1 | ✔ | `secrets-manager.secret-version-metadata.update` | custom | none | control |
+
+### ibm-transitgateway
+
+Transit Gateway — `mcle-svc-ibm-transitgateway` — spec `specs/ibm/api/transitgateway.json` (openapi, MCLE-authored excerpt (IBM Cloud Transit Gateway API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_transit_gateway` | L1 | ✔ | `transit.gateway.create` | custom | none | control |
+| `create_transit_gateway_connection` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
+| `delete_transit_gateway` | L1 | ✔ | `transit.gateway.delete` | custom | none | control |
+| `delete_transit_gateway_connection` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
+| `get_transit_gateway` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
+| `get_transit_gateway_connection` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
+| `list_gateway_locations` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
+| `list_transit_gateway_connections` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
+| `list_transit_gateways` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
+| `update_transit_gateway` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
+| `update_transit_gateway_connection` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
 
 ### ibm-usermanagement
 

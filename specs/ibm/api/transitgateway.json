@@ -1,0 +1,64 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Transit Gateway API (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/transit-gateway and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/v1/locations": {
+   "get": {
+    "operationId": "list_gateway_locations",
+    "x-mcle-iam-action": "transit.gateway.read"
+   }
+  },
+  "/v1/transit_gateways": {
+   "get": {
+    "operationId": "list_transit_gateways",
+    "x-mcle-iam-action": "transit.gateway.read"
+   },
+   "post": {
+    "operationId": "create_transit_gateway",
+    "x-mcle-iam-action": "transit.gateway.create"
+   }
+  },
+  "/v1/transit_gateways/{id}": {
+   "get": {
+    "operationId": "get_transit_gateway",
+    "x-mcle-iam-action": "transit.gateway.read"
+   },
+   "patch": {
+    "operationId": "update_transit_gateway",
+    "x-mcle-iam-action": "transit.gateway.update"
+   },
+   "delete": {
+    "operationId": "delete_transit_gateway",
+    "x-mcle-iam-action": "transit.gateway.delete"
+   }
+  },
+  "/v1/transit_gateways/{transit_gateway_id}/connections": {
+   "get": {
+    "operationId": "list_transit_gateway_connections",
+    "x-mcle-iam-action": "transit.gateway.read"
+   },
+   "post": {
+    "operationId": "create_transit_gateway_connection",
+    "x-mcle-iam-action": "transit.gateway.update"
+   }
+  },
+  "/v1/transit_gateways/{transit_gateway_id}/connections/{id}": {
+   "get": {
+    "operationId": "get_transit_gateway_connection",
+    "x-mcle-iam-action": "transit.gateway.read"
+   },
+   "patch": {
+    "operationId": "update_transit_gateway_connection",
+    "x-mcle-iam-action": "transit.gateway.update"
+   },
+   "delete": {
+    "operationId": "delete_transit_gateway_connection",
+    "x-mcle-iam-action": "transit.gateway.update"
+   }
+  }
+ }
+}

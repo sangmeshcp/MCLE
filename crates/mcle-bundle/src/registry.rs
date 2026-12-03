@@ -74,6 +74,8 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "storage", "gcp-storage"),
     ("gcp", "sts", "gcp-sts"),
     ("gcp", "vpcaccess", "gcp-vpcaccess"),
+    ("ibm", "codeengine", "ibm-codeengine"),
+    ("ibm", "containerregistry", "ibm-containerregistry"),
     ("ibm", "globalcatalog", "ibm-globalcatalog"),
     ("ibm", "globaltagging", "ibm-globaltagging"),
     ("ibm", "iamaccessgroups", "ibm-iamaccessgroups"),
@@ -83,6 +85,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("ibm", "resourcecontroller", "ibm-resourcecontroller"),
     ("ibm", "resourcemanager", "ibm-resourcemanager"),
     ("ibm", "secretsmanager", "ibm-secretsmanager"),
+    ("ibm", "transitgateway", "ibm-transitgateway"),
     ("ibm", "usermanagement", "ibm-usermanagement"),
     ("ibm", "vpc", "ibm-vpc"),
     ("ibm", "vpcmetadata", "ibm-vpcmetadata"),
@@ -319,6 +322,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-ibm")]
     if on("ibm") {
         let adapter = mcle_cloud_ibm::adapter(host);
+        #[cfg(feature = "ibm-codeengine")]
+        p.services
+            .push(mcle_svc_ibm_codeengine::facade(host, &*adapter));
+        #[cfg(feature = "ibm-containerregistry")]
+        p.services
+            .push(mcle_svc_ibm_containerregistry::facade(host, &*adapter));
         #[cfg(feature = "ibm-globalcatalog")]
         p.services
             .push(mcle_svc_ibm_globalcatalog::facade(host, &*adapter));
@@ -345,6 +354,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "ibm-secretsmanager")]
         p.services
             .push(mcle_svc_ibm_secretsmanager::facade(host, &*adapter));
+        #[cfg(feature = "ibm-transitgateway")]
+        p.services
+            .push(mcle_svc_ibm_transitgateway::facade(host, &*adapter));
         #[cfg(feature = "ibm-usermanagement")]
         p.services
             .push(mcle_svc_ibm_usermanagement::facade(host, &*adapter));

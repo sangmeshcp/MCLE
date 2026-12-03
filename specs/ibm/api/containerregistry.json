@@ -1,0 +1,36 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Container Registry API (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/container-registry and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/api/v1/namespaces": {
+   "get": {
+    "operationId": "list_namespaces",
+    "x-mcle-iam-action": "container-registry.namespace.list"
+   }
+  },
+  "/api/v1/namespaces/details": {
+   "get": {
+    "operationId": "list_namespace_details",
+    "x-mcle-iam-action": "container-registry.namespace.list"
+   }
+  },
+  "/api/v1/namespaces/{name}": {
+   "put": {
+    "operationId": "create_namespace",
+    "x-mcle-iam-action": "container-registry.namespace.create"
+   },
+   "patch": {
+    "operationId": "assign_namespace",
+    "x-mcle-iam-action": "container-registry.namespace.update"
+   },
+   "delete": {
+    "operationId": "delete_namespace",
+    "x-mcle-iam-action": "container-registry.namespace.delete"
+   }
+  }
+ }
+}

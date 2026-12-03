@@ -798,6 +798,30 @@ license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 
 [[spec]]
+path = "specs/ibm/api/codeengine.json"
+source = "https://cloud.ibm.com/apidocs/codeengine/v2 (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/containerregistry.json"
+source = "https://cloud.ibm.com/apidocs/container-registry (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/transitgateway.json"
+source = "https://cloud.ibm.com/apidocs/transit-gateway (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
 path = "specs/ibm/api/iamaccessgroups.json"
 source = "https://cloud.ibm.com/apidocs/iam-access-groups (verified against, no OpenAPI published)"
 format = "openapi"
