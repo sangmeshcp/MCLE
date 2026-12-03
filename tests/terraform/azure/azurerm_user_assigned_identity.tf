@@ -1,4 +1,4 @@
-# verifies(L1): azure/arm: Resources_CreateOrUpdate, Resources_Delete, Resources_Get, Resources_ListByResourceGroup
+# verifies(L1): azure/msi: UserAssignedIdentities_CreateOrUpdate, UserAssignedIdentities_Get, UserAssignedIdentities_Delete
 
 resource "azurerm_resource_group" "rg" {
   name     = "mcle-tf"

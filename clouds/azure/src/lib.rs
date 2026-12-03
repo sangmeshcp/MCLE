@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod rbac;
+pub mod sas;
 pub mod shaper;
 pub mod tokens;
 

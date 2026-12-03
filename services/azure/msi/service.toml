@@ -1,0 +1,52 @@
+[service]
+cloud = "azure"
+name = "msi"
+display = "Managed identities (user-assigned identities, federated credentials)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.ManagedIdentity 2024-11-30)"
+format = "openapi"
+spec = "specs/azure/api/msi.json"
+version = "2024-11-30"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.user_assigned_identity]
+type = "Microsoft.ManagedIdentity/userAssignedIdentities"
+defaults = '{"properties":{"isolationScope":"None"}}'
+
+[crud.resources.federated_identity_credential]
+type = "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials"
+no_tags = "true"
+no_location = "true"
+
+[ops.UserAssignedIdentities_CreateOrUpdate]
+crud = "user_assigned_identity:upsert"
+[ops.UserAssignedIdentities_Get]
+crud = "user_assigned_identity:read"
+[ops.UserAssignedIdentities_Update]
+crud = "user_assigned_identity:update"
+[ops.UserAssignedIdentities_Delete]
+crud = "user_assigned_identity:delete"
+[ops.UserAssignedIdentities_ListBySubscription]
+crud = "user_assigned_identity:list"
+[ops.UserAssignedIdentities_ListByResourceGroup]
+crud = "user_assigned_identity:list"
+[ops.FederatedIdentityCredentials_CreateOrUpdate]
+crud = "federated_identity_credential:upsert"
+[ops.FederatedIdentityCredentials_Get]
+crud = "federated_identity_credential:read"
+[ops.FederatedIdentityCredentials_Delete]
+crud = "federated_identity_credential:delete"
+[ops.FederatedIdentityCredentials_List]
+crud = "federated_identity_credential:list"
+[ops.SystemAssignedIdentities_GetByScope]
+level = "L0"

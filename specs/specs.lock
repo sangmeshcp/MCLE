@@ -237,6 +237,69 @@ license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
 
 [[spec]]
+path = "specs/azure/api/msi.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/msi/resource-manager/Microsoft.ManagedIdentity/ManagedIdentity/stable/2024-11-30/ManagedIdentity.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/eventhub-namespaces.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/stable/2024-01-01/namespaces.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/eventhub-eventhubs.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/stable/2024-01-01/eventhubs.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/eventhub-consumergroups.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/stable/2024-01-01/consumergroups.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/eventhub-authorizationrules.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/stable/2024-01-01/AuthorizationRules.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/eventhub-networkrulessets.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/stable/2024-01-01/networkrulessets.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/redis.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/redis/resource-manager/Microsoft.Cache/Redis/stable/2024-11-01/redis.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/azure/api/resources.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/resources/resource-manager/Microsoft.Resources/resources/stable/2021-04-01/resources.json"
 format = "openapi"

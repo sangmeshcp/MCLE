@@ -27,8 +27,11 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "authorization", "azure-authorization"),
     ("azure", "dns", "azure-dns"),
     ("azure", "entra", "azure-entra"),
+    ("azure", "eventhub", "azure-eventhub"),
     ("azure", "managedidentity", "azure-managedidentity"),
+    ("azure", "msi", "azure-msi"),
     ("azure", "privatedns", "azure-privatedns"),
+    ("azure", "redis", "azure-redis"),
     ("azure", "servicebus", "azure-servicebus"),
     ("gcp", "cloudresourcemanager", "gcp-cloudresourcemanager"),
     ("gcp", "iam", "gcp-iam"),
@@ -115,12 +118,20 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-entra")]
         p.services
             .push(mcle_svc_azure_entra::facade(host, &*adapter));
+        #[cfg(feature = "azure-eventhub")]
+        p.services
+            .push(mcle_svc_azure_eventhub::facade(host, &*adapter));
         #[cfg(feature = "azure-managedidentity")]
         p.services
             .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
+        #[cfg(feature = "azure-msi")]
+        p.services.push(mcle_svc_azure_msi::facade(host, &*adapter));
         #[cfg(feature = "azure-privatedns")]
         p.services
             .push(mcle_svc_azure_privatedns::facade(host, &*adapter));
+        #[cfg(feature = "azure-redis")]
+        p.services
+            .push(mcle_svc_azure_redis::facade(host, &*adapter));
         #[cfg(feature = "azure-servicebus")]
         p.services
             .push(mcle_svc_azure_servicebus::facade(host, &*adapter));

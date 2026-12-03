@@ -26,8 +26,11 @@
 /services/azure/authorization/ @mcle/azure
 /services/azure/dns/ @mcle/azure
 /services/azure/entra/ @mcle/azure
+/services/azure/eventhub/ @mcle/azure
 /services/azure/managedidentity/ @mcle/azure
+/services/azure/msi/ @mcle/azure
 /services/azure/privatedns/ @mcle/azure
+/services/azure/redis/ @mcle/azure
 /services/azure/servicebus/ @mcle/azure
 /services/gcp/cloudresourcemanager/ @mcle/gcp
 /services/gcp/iam/ @mcle/gcp

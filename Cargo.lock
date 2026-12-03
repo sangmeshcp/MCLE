@@ -844,8 +844,11 @@ dependencies = [
  "mcle-svc-azure-authorization",
  "mcle-svc-azure-dns",
  "mcle-svc-azure-entra",
+ "mcle-svc-azure-eventhub",
  "mcle-svc-azure-managedidentity",
+ "mcle-svc-azure-msi",
  "mcle-svc-azure-privatedns",
+ "mcle-svc-azure-redis",
  "mcle-svc-azure-servicebus",
  "mcle-svc-gcp-cloudresourcemanager",
  "mcle-svc-gcp-iam",
@@ -909,6 +912,7 @@ dependencies = [
 name = "mcle-cloud-azure"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "bytes",
  "mcle-core",
  "mcle-engine-crud",
@@ -1393,12 +1397,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-eventhub"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-managedidentity"
 version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-identity",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-msi"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -1421,11 +1454,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-redis"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-servicebus"
 version = "0.1.0"
 dependencies = [
  "async-trait",
- "base64 0.22.1",
  "mcle-cloud-azure",
  "mcle-engine-crud",
  "mcle-sdk",

@@ -222,7 +222,13 @@ impl Arm {
                 None => return Err(CloudError::conflict("concurrent create")),
             },
         };
-        let mut out = OpOutput::json_status(if created { 201 } else { 200 }, self.view(ctx, &rec));
+        // Resource groups declare 201 for a create; most resource providers' PUTs only 200.
+        let status = if created && (ty == RG || lro.is_some()) {
+            201
+        } else {
+            200
+        };
+        let mut out = OpOutput::json_status(status, self.view(ctx, &rec));
         if let Some(op) = lro {
             out.headers.extend(lro_headers(&op, &ctx.public_base_url));
         }

@@ -8,7 +8,6 @@ publish.workspace = true
 
 [dependencies]
 async-trait.workspace = true
-base64.workspace = true
 mcle-cloud-azure.workspace = true
 time.workspace = true
 mcle-engine-crud.workspace = true

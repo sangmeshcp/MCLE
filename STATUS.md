@@ -33,8 +33,11 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 16 | 6 | 0 | 10 | 0 | 16/16 |
 | azure | [DNS zones and record sets](#azure-dns) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
+| azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T1 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
+| azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T1 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| azure | [Azure Cache for Redis (control plane)](#azure-redis) | T1 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 125 | 0 | 12 | 0 | 137/137 |
@@ -2487,6 +2490,53 @@ Entra ID (token and discovery endpoints) — `mcle-svc-azure-entra` — spec `sp
 | `token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `tokenV1` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### azure-eventhub
+
+Event Hubs (namespaces, event hubs, consumer groups) — `mcle-svc-azure-eventhub` — spec `specs/azure/api/eventhub-namespaces.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.EventHub 2024-01-01) @ 2024-01-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ConsumerGroups_CreateOrUpdate` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/write` | consumer_group:Upsert | none | control |
+| `ConsumerGroups_Delete` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/delete` | consumer_group:Delete | none | control |
+| `ConsumerGroups_Get` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/read` | consumer_group:Read | none | control |
+| `ConsumerGroups_ListByEventHub` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/read` | consumer_group:List | none | control |
+| `DisasterRecoveryConfigs_GetAuthorizationRule` | L0 | — | `Microsoft.EventHub/namespaces/disasterRecoveryConfigs/authorizationRules/read` | — | none | control |
+| `DisasterRecoveryConfigs_ListAuthorizationRules` | L0 | — | `Microsoft.EventHub/namespaces/disasterRecoveryConfigs/authorizationRules/read` | — | none | control |
+| `DisasterRecoveryConfigs_ListKeys` | L0 | — | `Microsoft.EventHub/namespaces/disasterRecoveryConfigs/authorizationRules/listKeys/action` | — | none | control |
+| `EventHubs_CreateOrUpdate` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/write` | eventhub:Upsert | none | control |
+| `EventHubs_CreateOrUpdateAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/write` | authorization_rule:Upsert | none | control |
+| `EventHubs_Delete` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/delete` | eventhub:Delete | none | control |
+| `EventHubs_DeleteAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/delete` | authorization_rule:Delete | none | control |
+| `EventHubs_Get` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/read` | eventhub:Read | none | control |
+| `EventHubs_GetAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/read` | authorization_rule:Read | none | control |
+| `EventHubs_ListAuthorizationRules` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/read` | authorization_rule:List | none | control |
+| `EventHubs_ListByNamespace` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/read` | eventhub:List | none | control |
+| `EventHubs_ListKeys` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/listKeys/action` | custom | none | control |
+| `EventHubs_RegenerateKeys` | L0 | — | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/regenerateKeys/action` | — | none | control |
+| `Namespaces_CreateOrUpdate` | L1 | ✔ | `Microsoft.EventHub/namespaces/write` | namespace:Upsert | create | control |
+| `Namespaces_CreateOrUpdateAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/write` | authorization_rule:Upsert | none | control |
+| `Namespaces_CreateOrUpdateNetworkRuleSet` | L1 | ✔ | `Microsoft.EventHub/namespaces/networkRuleSets/write` | network_rule_set:Upsert | none | control |
+| `Namespaces_Delete` | L1 | ✔ | `Microsoft.EventHub/namespaces/delete` | namespace:Delete | delete | control |
+| `Namespaces_DeleteAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/delete` | authorization_rule:Delete | none | control |
+| `Namespaces_Get` | L1 | ✔ | `Microsoft.EventHub/namespaces/read` | namespace:Read | none | control |
+| `Namespaces_GetAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/read` | authorization_rule:Read | none | control |
+| `Namespaces_GetNetworkRuleSet` | L1 | ✔ | `Microsoft.EventHub/namespaces/networkRuleSets/read` | network_rule_set:Read | none | control |
+| `Namespaces_List` | L1 | ✔ | `Microsoft.EventHub/namespaces/read` | namespace:List | none | control |
+| `Namespaces_ListAuthorizationRules` | L1 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/read` | authorization_rule:List | none | control |
+| `Namespaces_ListByResourceGroup` | L1 | ✔ | `Microsoft.EventHub/namespaces/read` | namespace:List | none | control |
+| `Namespaces_ListKeys` | L1 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/listKeys/action` | custom | none | control |
+| `Namespaces_ListNetworkRuleSet` | L1 | ✔ | `Microsoft.EventHub/namespaces/networkRuleSets/read` | network_rule_set:List | none | control |
+| `Namespaces_RegenerateKeys` | L0 | — | `Microsoft.EventHub/namespaces/authorizationRules/regenerateKeys/action` | — | none | control |
+| `Namespaces_Update` | L1 | ✔ | `Microsoft.EventHub/namespaces/write` | namespace:Update | none | control |
+| `NetworkSecurityPerimeterConfiguration_List` | L0 | — | `Microsoft.EventHub/namespaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `NetworkSecurityPerimeterConfigurations_CreateOrUpdate` | L0 | — | `Microsoft.EventHub/namespaces/networkSecurityPerimeterConfigurations/reconcile/action` | — | action | control |
+| `NetworkSecurityPerimeterConfigurations_GetResourceAssociationName` | L0 | — | `Microsoft.EventHub/namespaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `PrivateEndpointConnections_CreateOrUpdate` | L0 | — | `Microsoft.EventHub/namespaces/privateEndpointConnections/write` | — | none | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.EventHub/namespaces/privateEndpointConnections/delete` | — | delete | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.EventHub/namespaces/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_List` | L0 | — | `Microsoft.EventHub/namespaces/privateEndpointConnections/read` | — | none | control |
+| `PrivateLinkResources_Get` | L0 | — | `Microsoft.EventHub/namespaces/privateLinkResources/read` | — | none | control |
+
 ### azure-managedidentity
 
 Managed identity (IMDS and App Service) — `mcle-svc-azure-managedidentity` — spec `specs/azure/api/managedidentity.json` (openapi, MCLE-authored @ 2.0), protocol `rest`
@@ -2495,6 +2545,25 @@ Managed identity (IMDS and App Service) — `mcle-svc-azure-managedidentity` —
 |---|---|---|---|---|---|---|
 | `appServiceToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `imdsToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### azure-msi
+
+Managed identities (user-assigned identities, federated credentials) — `mcle-svc-azure-msi` — spec `specs/azure/api/msi.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.ManagedIdentity 2024-11-30) @ 2024-11-30), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `FederatedIdentityCredentials_CreateOrUpdate` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/write` | federated_identity_credential:Upsert | none | control |
+| `FederatedIdentityCredentials_Delete` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/delete` | federated_identity_credential:Delete | none | control |
+| `FederatedIdentityCredentials_Get` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/read` | federated_identity_credential:Read | none | control |
+| `FederatedIdentityCredentials_List` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/read` | federated_identity_credential:List | none | control |
+| `Operations_List` | L0 | — | `Microsoft.ManagedIdentity/operations/read` | — | none | control |
+| `SystemAssignedIdentities_GetByScope` | L0 | — | `Microsoft.ManagedIdentity/identities/read` | — | none | control |
+| `UserAssignedIdentities_CreateOrUpdate` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/write` | user_assigned_identity:Upsert | none | control |
+| `UserAssignedIdentities_Delete` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/delete` | user_assigned_identity:Delete | none | control |
+| `UserAssignedIdentities_Get` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:Read | none | control |
+| `UserAssignedIdentities_ListByResourceGroup` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:List | none | control |
+| `UserAssignedIdentities_ListBySubscription` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:List | none | control |
+| `UserAssignedIdentities_Update` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/write` | user_assigned_identity:Update | none | control |
 
 ### azure-privatedns
 
@@ -2519,6 +2588,54 @@ Private DNS zones, record sets and virtual network links — `mcle-svc-azure-pri
 | `VirtualNetworkLinks_Get` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:Read | none | control |
 | `VirtualNetworkLinks_List` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:List | none | control |
 | `VirtualNetworkLinks_Update` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/write` | virtual_network_link:Update | update | control |
+
+### azure-redis
+
+Azure Cache for Redis (control plane) — `mcle-svc-azure-redis` — spec `specs/azure/api/redis.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Cache 2024-11-01) @ 2024-11-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AccessPolicyAssignment_CreateUpdate` | L0 | — | `Microsoft.Cache/redis/accessPolicyAssignments/write` | — | create | control |
+| `AccessPolicyAssignment_Delete` | L0 | — | `Microsoft.Cache/redis/accessPolicyAssignments/delete` | — | delete | control |
+| `AccessPolicyAssignment_Get` | L0 | — | `Microsoft.Cache/redis/accessPolicyAssignments/read` | — | none | control |
+| `AccessPolicyAssignment_List` | L0 | — | `Microsoft.Cache/redis/accessPolicyAssignments/read` | — | none | control |
+| `AccessPolicy_CreateUpdate` | L0 | — | `Microsoft.Cache/redis/accessPolicies/write` | — | create | control |
+| `AccessPolicy_Delete` | L0 | — | `Microsoft.Cache/redis/accessPolicies/delete` | — | delete | control |
+| `AccessPolicy_Get` | L0 | — | `Microsoft.Cache/redis/accessPolicies/read` | — | none | control |
+| `AccessPolicy_List` | L0 | — | `Microsoft.Cache/redis/accessPolicies/read` | — | none | control |
+| `AsyncOperationStatus_Get` | L0 | — | `Microsoft.Cache/locations/asyncOperations/read` | — | none | control |
+| `FirewallRules_CreateOrUpdate` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/write` | firewall_rule:Upsert | none | control |
+| `FirewallRules_Delete` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/delete` | firewall_rule:Delete | none | control |
+| `FirewallRules_Get` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/read` | firewall_rule:Read | none | control |
+| `FirewallRules_List` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/read` | firewall_rule:List | none | control |
+| `LinkedServer_Create` | L0 | — | `Microsoft.Cache/redis/linkedServers/write` | — | create | control |
+| `LinkedServer_Delete` | L0 | — | `Microsoft.Cache/redis/linkedServers/delete` | — | delete | control |
+| `LinkedServer_Get` | L0 | — | `Microsoft.Cache/redis/linkedServers/read` | — | none | control |
+| `LinkedServer_List` | L0 | — | `Microsoft.Cache/redis/linkedServers/read` | — | none | control |
+| `Operations_List` | L0 | — | `Microsoft.Cache/operations/read` | — | none | control |
+| `PatchSchedules_CreateOrUpdate` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/write` | patch_schedule:Upsert | none | control |
+| `PatchSchedules_Delete` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/delete` | patch_schedule:Delete | none | control |
+| `PatchSchedules_Get` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/read` | patch_schedule:Read | none | control |
+| `PatchSchedules_ListByRedisResource` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/read` | patch_schedule:List | none | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/delete` | — | none | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_List` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_Put` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/write` | — | create | control |
+| `PrivateLinkResources_ListByRedisCache` | L0 | — | `Microsoft.Cache/redis/privateLinkResources/read` | — | none | control |
+| `Redis_CheckNameAvailability` | L0 | — | `Microsoft.Cache/checkNameAvailability/action` | — | none | control |
+| `Redis_Create` | L1 | ✔ | `Microsoft.Cache/redis/write` | redis:Upsert | create | control |
+| `Redis_Delete` | L1 | ✔ | `Microsoft.Cache/redis/delete` | redis:Delete | delete | control |
+| `Redis_ExportData` | L0 | — | `Microsoft.Cache/redis/export/action` | — | action | control |
+| `Redis_FlushCache` | L0 | — | `Microsoft.Cache/redis/flush/action` | — | action | control |
+| `Redis_ForceReboot` | L0 | — | `Microsoft.Cache/redis/forceReboot/action` | — | none | control |
+| `Redis_Get` | L1 | ✔ | `Microsoft.Cache/redis/read` | redis:Read | none | control |
+| `Redis_ImportData` | L0 | — | `Microsoft.Cache/redis/import/action` | — | action | control |
+| `Redis_ListByResourceGroup` | L1 | ✔ | `Microsoft.Cache/redis/read` | redis:List | none | control |
+| `Redis_ListBySubscription` | L1 | ✔ | `Microsoft.Cache/redis/read` | redis:List | none | control |
+| `Redis_ListKeys` | L1 | ✔ | `Microsoft.Cache/redis/listKeys/action` | custom | none | control |
+| `Redis_ListUpgradeNotifications` | L0 | — | `Microsoft.Cache/redis/listUpgradeNotifications/read` | — | none | control |
+| `Redis_RegenerateKey` | L0 | — | `Microsoft.Cache/redis/regenerateKey/action` | — | none | control |
+| `Redis_Update` | L1 | ✔ | `Microsoft.Cache/redis/write` | redis:Update | update | control |
 
 ### azure-servicebus
 

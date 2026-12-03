@@ -67,6 +67,55 @@
       }
     },
     {
+      "resource": "azurerm_eventhub",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/eventhub": [
+          "EventHubs_CreateOrUpdate",
+          "EventHubs_Delete",
+          "EventHubs_Get",
+          "Namespaces_CreateOrUpdate",
+          "Namespaces_Delete",
+          "Namespaces_Get",
+          "Namespaces_GetNetworkRuleSet",
+          "Namespaces_ListKeys"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_eventhub_namespace",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/eventhub": [
+          "Namespaces_CreateOrUpdate",
+          "Namespaces_Delete",
+          "Namespaces_Get",
+          "Namespaces_GetNetworkRuleSet",
+          "Namespaces_ListKeys"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
       "resource": "azurerm_log_analytics_workspace",
       "ok": true,
       "ops": {
@@ -106,7 +155,83 @@
       }
     },
     {
+      "resource": "azurerm_monitor_action_group",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_mssql_server",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_network_interface",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
       "resource": "azurerm_network_security_group",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_network_security_rule",
       "ok": true,
       "ops": {
         "azure/arm": [
@@ -194,6 +319,29 @@
       }
     },
     {
+      "resource": "azurerm_redis_cache",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/redis": [
+          "PatchSchedules_Get",
+          "Redis_Create",
+          "Redis_Delete",
+          "Redis_Get",
+          "Redis_ListKeys"
+        ]
+      }
+    },
+    {
       "resource": "azurerm_resource_group",
       "ok": true,
       "ops": {
@@ -210,7 +358,76 @@
       }
     },
     {
+      "resource": "azurerm_role_assignment",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/authorization": [
+          "RoleAssignments_Create",
+          "RoleAssignments_Delete",
+          "RoleAssignments_Get",
+          "RoleDefinitions_Get",
+          "RoleDefinitions_List"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/msi": [
+          "UserAssignedIdentities_CreateOrUpdate",
+          "UserAssignedIdentities_Delete",
+          "UserAssignedIdentities_Get"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_role_definition",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup",
+          "Subscriptions_Get"
+        ],
+        "azure/authorization": [
+          "RoleDefinitions_CreateOrUpdate",
+          "RoleDefinitions_Delete",
+          "RoleDefinitions_Get"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
       "resource": "azurerm_route_table",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_service_plan",
       "ok": true,
       "ops": {
         "azure/arm": [
@@ -333,7 +550,7 @@
       }
     },
     {
-      "resource": "azurerm_user_assigned_identity",
+      "resource": "azurerm_subnet",
       "ok": true,
       "ops": {
         "azure/arm": [
@@ -348,6 +565,27 @@
         ],
         "azure/managedidentity": [
           "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_user_assigned_identity",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/msi": [
+          "UserAssignedIdentities_CreateOrUpdate",
+          "UserAssignedIdentities_Delete",
+          "UserAssignedIdentities_Get"
         ]
       }
     },
