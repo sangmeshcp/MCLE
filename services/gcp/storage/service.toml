@@ -1,0 +1,78 @@
+[service]
+cloud = "gcp"
+name = "storage"
+display = "Cloud Storage"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (storage/v1)"
+format = "discovery"
+spec = "specs/gcp/api/storage.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."buckets.insert"]
+custom = true
+level = "L1"
+
+[ops."buckets.get"]
+custom = true
+level = "L1"
+
+[ops."buckets.patch"]
+custom = true
+level = "L1"
+
+[ops."buckets.update"]
+custom = true
+level = "L1"
+
+[ops."buckets.delete"]
+custom = true
+level = "L1"
+
+[ops."buckets.list"]
+custom = true
+level = "L1"
+
+[ops."buckets.getIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."buckets.setIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."buckets.testIamPermissions"]
+custom = true
+level = "L1"
+
+[ops."objects.insert"]
+custom = true
+level = "L1"
+
+[ops."objects.insert.media"]
+custom = true
+level = "L1"
+
+[ops."objects.get"]
+custom = true
+level = "L1"
+
+[ops."objects.patch"]
+custom = true
+level = "L1"
+
+[ops."objects.delete"]
+custom = true
+level = "L1"
+
+[ops."objects.list"]
+custom = true
+level = "L1"

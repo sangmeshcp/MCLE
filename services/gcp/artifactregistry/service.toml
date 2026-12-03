@@ -1,0 +1,61 @@
+[service]
+cloud = "gcp"
+name = "artifactregistry"
+display = "Artifact Registry"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (artifactregistry/v1)"
+format = "discovery"
+spec = "specs/gcp/api/artifactregistry.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.repository]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "repositories"
+id_query = "repositoryId"
+id_param = "repositoriesId"
+list_field = "repositories"
+create_time = "createTime"
+lro = "create,delete"
+lro_type = "type.googleapis.com/google.devtools.artifactregistry.v1.Repository"
+defaults = '{"mode": "STANDARD_REPOSITORY", "sizeBytes": "0", "satisfiesPzi": true}'
+
+[ops."projects.locations.repositories.create"]
+crud = "repository:create"
+level = "L1"
+
+[ops."projects.locations.repositories.get"]
+crud = "repository:read"
+level = "L1"
+
+[ops."projects.locations.repositories.list"]
+crud = "repository:list"
+level = "L1"
+
+[ops."projects.locations.repositories.patch"]
+crud = "repository:update"
+level = "L1"
+
+[ops."projects.locations.repositories.delete"]
+crud = "repository:delete"
+level = "L1"
+
+[ops."projects.locations.repositories.getIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.repositories.setIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.repositories.testIamPermissions"]
+custom = true
+level = "L1"

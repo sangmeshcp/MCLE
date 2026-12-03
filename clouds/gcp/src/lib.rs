@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod hash;
 pub mod iam;
 pub mod tokens;
 
@@ -39,7 +40,9 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v1/projects/"),
     DetectionRule::PathPrefix("/v1beta1/projects/"),
     DetectionRule::PathPrefix("/v2/projects/"),
+    DetectionRule::PathPrefix("/v3/projects/"),
     DetectionRule::PathPrefix("/storage/v1/"),
+    DetectionRule::PathPrefix("/upload/storage/v1/"),
     DetectionRule::PathPrefix("/v1/operations"),
     DetectionRule::Header("metadata-flavor"),
     DetectionRule::PathPrefix("/computeMetadata/"),
@@ -60,6 +63,12 @@ pub fn canonical(kind: ErrorKind) -> (u16, &'static str) {
         ErrorKind::NotImplemented => (501, "UNIMPLEMENTED"),
         ErrorKind::Internal => (500, "INTERNAL"),
     }
+}
+
+/// A numeric id with no leading zero, as Google generates for policies, operations and projects.
+pub fn digits(host: &Host, n: usize) -> String {
+    let s = host.ids.pick_alphabet(n, b"0123456789");
+    format!("{}{}", (s.as_bytes()[0] % 9 + b'1') as char, &s[1..])
 }
 
 pub fn ts(t: time::OffsetDateTime) -> String {
@@ -110,7 +119,7 @@ impl CloudAdapter for GcpAdapter {
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() {
+        if raw.is_empty() || head.path.starts_with("/upload/") {
             return Ok(Value::Null);
         }
         if head
@@ -315,7 +324,12 @@ impl AipShaper {
     fn view(&self, rec: &CrudRecord, res: &CrudResource) -> Value {
         let mut b = rec.body.clone();
         if let Some(o) = b.as_object_mut() {
-            o.insert("name".into(), Value::String(rec.id.clone()));
+            let name = if res.hint("short_name") == Some("true") {
+                &rec.name
+            } else {
+                &rec.id
+            };
+            o.insert("name".into(), Value::String(name.clone()));
             if let Some(f) = res.hint("create_time") {
                 o.insert(f.into(), Value::String(ts(rec.created)));
             }
@@ -350,11 +364,17 @@ impl CrudShaper for AipShaper {
             }
             CrudVerb::Create => {
                 let q = res.hint("id_query").unwrap_or("id");
-                input
-                    .query(q)
+                query(input, q)
                     .or_else(|| input.param(res.hint("id_param").unwrap_or("id")))
-                    .or_else(|| res.hint("id_body").and_then(|f| input.body[f].as_str()))
+                    .or_else(|| {
+                        res.hint("id_body")
+                            .and_then(|f| input.body[f].as_str())
+                            .and_then(|n| n.rsplit('/').next())
+                    })
                     .map(str::to_string)
+                    .or_else(|| {
+                        (res.hint("generate_id") == Some("true")).then(|| digits(&self.host, 19))
+                    })
                     .ok_or_else(|| CloudError::invalid(format!("`{q}` is required")))?
             }
             _ => {
@@ -408,7 +428,7 @@ impl CrudShaper for AipShaper {
         let mut body = existing.body.clone();
         let (src, mask) = match res.hint("update_wrapper") {
             Some(w) => (&input.body[w], input.body["updateMask"].as_str()),
-            None => (&input.body, input.query("updateMask")),
+            None => (&input.body, query(input, "updateMask")),
         };
         let mask: Option<Vec<String>> =
             mask.map(|m| m.split(',').map(|s| s.trim().to_string()).collect());
@@ -446,7 +466,14 @@ impl CrudShaper for AipShaper {
         verb: CrudVerb,
         result: CrudResult<'_>,
     ) -> Result<OpOutput, CloudError> {
-        let lro = res.hint("lro") == Some("true");
+        let lro = res.hint("lro").is_some_and(|l| {
+            let v = match verb {
+                CrudVerb::Create => "create",
+                CrudVerb::Delete => "delete",
+                _ => "update",
+            };
+            l == "true" || l.split(',').any(|x| x.trim() == v)
+        });
         Ok(match result {
             CrudResult::One { record, .. } if lro && verb != CrudVerb::Read => {
                 let mut response = self.view(record, res);
@@ -494,6 +521,20 @@ impl CrudShaper for AipShaper {
             t.id
         ))
     }
+}
+
+/// A query parameter by its camelCase name; Google APIs accept the snake_case spelling too.
+pub fn query<'a>(input: &'a OpInput, name: &str) -> Option<&'a str> {
+    input.query(name).or_else(|| {
+        let snake: String = name
+            .chars()
+            .flat_map(|c| {
+                let lower = c.to_ascii_lowercase();
+                (c.is_ascii_uppercase().then_some('_').into_iter()).chain(std::iter::once(lower))
+            })
+            .collect();
+        input.query(&snake)
+    })
 }
 
 fn capitalize(s: &str) -> String {

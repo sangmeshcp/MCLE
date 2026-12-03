@@ -1,0 +1,70 @@
+[service]
+cloud = "gcp"
+name = "cloudtasks"
+display = "Cloud Tasks"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudtasks/v2)"
+format = "discovery"
+spec = "specs/gcp/api/cloudtasks.v2.json"
+version = "v2"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.queue]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "queues"
+id_body = "name"
+id_param = "queuesId"
+list_field = "queues"
+defaults = '{"state": "RUNNING", "rateLimits": {"maxDispatchesPerSecond": 500, "maxBurstSize": 100, "maxConcurrentDispatches": 1000}, "retryConfig": {"maxAttempts": 100, "minBackoff": "0.100s", "maxBackoff": "3600s", "maxDoublings": 16}}'
+
+[ops."projects.locations.queues.create"]
+crud = "queue:create"
+level = "L1"
+
+[ops."projects.locations.queues.get"]
+crud = "queue:read"
+level = "L1"
+
+[ops."projects.locations.queues.list"]
+crud = "queue:list"
+level = "L1"
+
+[ops."projects.locations.queues.patch"]
+crud = "queue:update"
+level = "L1"
+
+[ops."projects.locations.queues.delete"]
+crud = "queue:delete"
+level = "L1"
+
+[ops."projects.locations.queues.getIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.queues.setIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.queues.testIamPermissions"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.queues.pause"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.queues.resume"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.queues.purge"]
+custom = true
+level = "L1"

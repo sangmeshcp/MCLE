@@ -1,0 +1,49 @@
+[service]
+cloud = "gcp"
+name = "redis"
+display = "Memorystore for Redis"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (redis/v1)"
+format = "discovery"
+spec = "specs/gcp/api/redis.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.instance]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "instances"
+id_query = "instanceId"
+id_param = "instancesId"
+list_field = "instances"
+create_time = "createTime"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.redis.v1.Instance"
+defaults = '{"state": "READY", "port": 6379, "host": "10.0.0.3", "reservedIpRange": "10.0.0.0/29", "redisVersion": "REDIS_7_2", "tier": "BASIC", "connectMode": "DIRECT_PEERING", "transitEncryptionMode": "DISABLED", "readReplicasMode": "READ_REPLICAS_DISABLED", "persistenceIamIdentity": "serviceAccount:service-0@cloud-redis.iam.gserviceaccount.com", "authorizedNetwork": "projects/mcle-project/global/networks/default"}'
+
+[ops."projects.locations.instances.create"]
+crud = "instance:create"
+level = "L1"
+
+[ops."projects.locations.instances.get"]
+crud = "instance:read"
+level = "L1"
+
+[ops."projects.locations.instances.list"]
+crud = "instance:list"
+level = "L1"
+
+[ops."projects.locations.instances.patch"]
+crud = "instance:update"
+level = "L1"
+
+[ops."projects.locations.instances.delete"]
+crud = "instance:delete"
+level = "L1"
