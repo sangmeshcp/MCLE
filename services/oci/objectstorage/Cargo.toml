@@ -12,6 +12,8 @@ mcle-cloud-oci.workspace = true
 mcle-engine-crud.workspace = true
 mcle-sdk.workspace = true
 async-trait.workspace = true
+base64.workspace = true
+time.workspace = true
 
 
 [dev-dependencies]

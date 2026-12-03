@@ -104,3 +104,71 @@ custom = true
 
 [ops.RemoveUserFromGroup]
 custom = true
+
+[ops.ListAvailabilityDomains]
+custom = true
+level = "L1"
+
+[ops.ListFaultDomains]
+custom = true
+level = "L1"
+
+[ops.ListRegions]
+custom = true
+level = "L1"
+
+[ops.GetTenancy]
+custom = true
+level = "L1"
+
+[ops.ListRegionSubscriptions]
+custom = true
+level = "L1"
+
+[ops.CreateTagNamespace]
+custom = true
+level = "L1"
+
+[ops.ListTagNamespaces]
+custom = true
+level = "L1"
+
+[ops.GetTagNamespace]
+custom = true
+level = "L1"
+
+[ops.UpdateTagNamespace]
+custom = true
+level = "L1"
+
+[ops.DeleteTagNamespace]
+custom = true
+level = "L1"
+
+[ops.CascadeDeleteTagNamespace]
+custom = true
+level = "L1"
+
+[ops.CreateTag]
+custom = true
+level = "L1"
+
+[ops.ListTags]
+custom = true
+level = "L1"
+
+[ops.GetTag]
+custom = true
+level = "L1"
+
+[ops.UpdateTag]
+custom = true
+level = "L1"
+
+[ops.DeleteTag]
+custom = true
+level = "L1"
+
+[ops.GetTaggingWorkRequest]
+custom = true
+level = "L1"

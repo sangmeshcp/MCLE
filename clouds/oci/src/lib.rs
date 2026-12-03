@@ -14,6 +14,7 @@ use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
+pub mod hash;
 pub mod identity;
 pub mod ocid;
 pub mod principals;
@@ -75,8 +76,8 @@ impl CloudAdapter for OciAdapter {
         RULES
     }
 
-    fn parse_body(&self, _head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() {
+    fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
+        if raw.is_empty() || is_object_data(&head.path) {
             return Ok(Value::Null);
         }
         serde_json::from_slice(raw).map_err(|e| {
@@ -350,4 +351,12 @@ impl CrudShaper for OciShaper {
         ))
         .with_code(code)
     }
+}
+
+/// Object Storage object and multipart-part paths, whose bodies are object data, not JSON.
+fn is_object_data(path: &str) -> bool {
+    let mut segs = path.trim_start_matches('/').split('/');
+    segs.next() == Some("n")
+        && segs.nth(1) == Some("b")
+        && segs.nth(1).is_some_and(|s| s == "o" || s == "u")
 }

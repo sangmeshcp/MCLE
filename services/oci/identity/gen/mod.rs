@@ -18,42 +18,70 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const ADD_USER_TO_GROUP: OpId = OpId(0);
-    pub const CREATE_COMPARTMENT: OpId = OpId(1);
-    pub const CREATE_DYNAMIC_GROUP: OpId = OpId(2);
-    pub const CREATE_GROUP: OpId = OpId(3);
-    pub const CREATE_POLICY: OpId = OpId(4);
-    pub const CREATE_USER: OpId = OpId(5);
-    pub const DELETE_COMPARTMENT: OpId = OpId(6);
-    pub const DELETE_DYNAMIC_GROUP: OpId = OpId(7);
-    pub const DELETE_GROUP: OpId = OpId(8);
-    pub const DELETE_POLICY: OpId = OpId(9);
-    pub const DELETE_USER: OpId = OpId(10);
-    pub const GET_COMPARTMENT: OpId = OpId(11);
-    pub const GET_DYNAMIC_GROUP: OpId = OpId(12);
-    pub const GET_GROUP: OpId = OpId(13);
-    pub const GET_POLICY: OpId = OpId(14);
-    pub const GET_USER: OpId = OpId(15);
-    pub const GET_USER_GROUP_MEMBERSHIP: OpId = OpId(16);
-    pub const LIST_COMPARTMENTS: OpId = OpId(17);
-    pub const LIST_DYNAMIC_GROUPS: OpId = OpId(18);
-    pub const LIST_GROUPS: OpId = OpId(19);
-    pub const LIST_POLICIES: OpId = OpId(20);
-    pub const LIST_USER_GROUP_MEMBERSHIPS: OpId = OpId(21);
-    pub const LIST_USERS: OpId = OpId(22);
-    pub const REMOVE_USER_FROM_GROUP: OpId = OpId(23);
-    pub const UPDATE_COMPARTMENT: OpId = OpId(24);
-    pub const UPDATE_DYNAMIC_GROUP: OpId = OpId(25);
-    pub const UPDATE_GROUP: OpId = OpId(26);
-    pub const UPDATE_POLICY: OpId = OpId(27);
-    pub const UPDATE_USER: OpId = OpId(28);
+    pub const CASCADE_DELETE_TAG_NAMESPACE: OpId = OpId(1);
+    pub const CREATE_COMPARTMENT: OpId = OpId(2);
+    pub const CREATE_DYNAMIC_GROUP: OpId = OpId(3);
+    pub const CREATE_GROUP: OpId = OpId(4);
+    pub const CREATE_POLICY: OpId = OpId(5);
+    pub const CREATE_TAG: OpId = OpId(6);
+    pub const CREATE_TAG_NAMESPACE: OpId = OpId(7);
+    pub const CREATE_USER: OpId = OpId(8);
+    pub const DELETE_COMPARTMENT: OpId = OpId(9);
+    pub const DELETE_DYNAMIC_GROUP: OpId = OpId(10);
+    pub const DELETE_GROUP: OpId = OpId(11);
+    pub const DELETE_POLICY: OpId = OpId(12);
+    pub const DELETE_TAG: OpId = OpId(13);
+    pub const DELETE_TAG_NAMESPACE: OpId = OpId(14);
+    pub const DELETE_USER: OpId = OpId(15);
+    pub const GET_COMPARTMENT: OpId = OpId(16);
+    pub const GET_DYNAMIC_GROUP: OpId = OpId(17);
+    pub const GET_GROUP: OpId = OpId(18);
+    pub const GET_POLICY: OpId = OpId(19);
+    pub const GET_TAG: OpId = OpId(20);
+    pub const GET_TAG_NAMESPACE: OpId = OpId(21);
+    pub const GET_TAGGING_WORK_REQUEST: OpId = OpId(22);
+    pub const GET_TENANCY: OpId = OpId(23);
+    pub const GET_USER: OpId = OpId(24);
+    pub const GET_USER_GROUP_MEMBERSHIP: OpId = OpId(25);
+    pub const LIST_AVAILABILITY_DOMAINS: OpId = OpId(26);
+    pub const LIST_COMPARTMENTS: OpId = OpId(27);
+    pub const LIST_DYNAMIC_GROUPS: OpId = OpId(28);
+    pub const LIST_FAULT_DOMAINS: OpId = OpId(29);
+    pub const LIST_GROUPS: OpId = OpId(30);
+    pub const LIST_POLICIES: OpId = OpId(31);
+    pub const LIST_REGION_SUBSCRIPTIONS: OpId = OpId(32);
+    pub const LIST_REGIONS: OpId = OpId(33);
+    pub const LIST_TAG_NAMESPACES: OpId = OpId(34);
+    pub const LIST_TAGS: OpId = OpId(35);
+    pub const LIST_USER_GROUP_MEMBERSHIPS: OpId = OpId(36);
+    pub const LIST_USERS: OpId = OpId(37);
+    pub const REMOVE_USER_FROM_GROUP: OpId = OpId(38);
+    pub const UPDATE_COMPARTMENT: OpId = OpId(39);
+    pub const UPDATE_DYNAMIC_GROUP: OpId = OpId(40);
+    pub const UPDATE_GROUP: OpId = OpId(41);
+    pub const UPDATE_POLICY: OpId = OpId(42);
+    pub const UPDATE_TAG: OpId = OpId(43);
+    pub const UPDATE_TAG_NAMESPACE: OpId = OpId(44);
+    pub const UPDATE_USER: OpId = OpId(45);
 }
 
-pub static OPS: [OpMeta; 29] = [
+pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "AddUserToGroup",
         iam_action: IamAction("GROUP_MEMBERSHIP_CREATE"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "CascadeDeleteTagNamespace",
+        iam_action: IamAction("TAG_NAMESPACE_DELETE"),
+        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -98,6 +126,28 @@ pub static OPS: [OpMeta; 29] = [
         iam_action: IamAction("POLICY_CREATE"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "CreateTag",
+        iam_action: IamAction("TAG_NAMESPACE_USE"),
+        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "CreateTagNamespace",
+        iam_action: IamAction("TAG_NAMESPACE_CREATE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -160,6 +210,28 @@ pub static OPS: [OpMeta; 29] = [
         crud: None,
     },
     OpMeta {
+        name: "DeleteTag",
+        iam_action: IamAction("TAG_NAMESPACE_USE"),
+        resource: ResourceExtractor::PathParam("tagName"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "DeleteTagNamespace",
+        iam_action: IamAction("TAG_NAMESPACE_DELETE"),
+        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "DeleteUser",
         iam_action: IamAction("USER_DELETE"),
         resource: ResourceExtractor::PathParam("userId"),
@@ -215,6 +287,50 @@ pub static OPS: [OpMeta; 29] = [
         crud: None,
     },
     OpMeta {
+        name: "GetTag",
+        iam_action: IamAction("TAG_NAMESPACE_INSPECT"),
+        resource: ResourceExtractor::PathParam("tagName"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "GetTagNamespace",
+        iam_action: IamAction("TAG_NAMESPACE_READ"),
+        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "GetTaggingWorkRequest",
+        iam_action: IamAction("TAG_NAMESPACE_INSPECT"),
+        resource: ResourceExtractor::PathParam("workRequestId"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "GetTenancy",
+        iam_action: IamAction("TENANCY_INSPECT"),
+        resource: ResourceExtractor::PathParam("tenancyId"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "GetUser",
         iam_action: IamAction("USER_READ"),
         resource: ResourceExtractor::PathParam("userId"),
@@ -230,6 +346,17 @@ pub static OPS: [OpMeta; 29] = [
         iam_action: IamAction("GROUP_MEMBERSHIP_READ"),
         resource: ResourceExtractor::PathParam("userGroupMembershipId"),
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListAvailabilityDomains",
+        iam_action: IamAction("AVAILABILITY_DOMAIN_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -259,6 +386,17 @@ pub static OPS: [OpMeta; 29] = [
         crud: None,
     },
     OpMeta {
+        name: "ListFaultDomains",
+        iam_action: IamAction("FAULT_DOMAIN_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "ListGroups",
         iam_action: IamAction("GROUP_INSPECT"),
         resource: ResourceExtractor::Scope,
@@ -274,6 +412,50 @@ pub static OPS: [OpMeta; 29] = [
         iam_action: IamAction("POLICY_INSPECT"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListRegionSubscriptions",
+        iam_action: IamAction("TENANCY_INSPECT"),
+        resource: ResourceExtractor::PathParam("tenancyId"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListRegions",
+        iam_action: IamAction("TENANCY_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListTagNamespaces",
+        iam_action: IamAction("TAG_NAMESPACE_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListTags",
+        iam_action: IamAction("TAG_NAMESPACE_INSPECT"),
+        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -358,6 +540,28 @@ pub static OPS: [OpMeta; 29] = [
         crud: None,
     },
     OpMeta {
+        name: "UpdateTag",
+        iam_action: IamAction("TAG_NAMESPACE_USE"),
+        resource: ResourceExtractor::PathParam("tagName"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "UpdateTagNamespace",
+        iam_action: IamAction("TAG_NAMESPACE_UPDATE"),
+        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "UpdateUser",
         iam_action: IamAction("USER_UPDATE"),
         resource: ResourceExtractor::PathParam("userId"),
@@ -385,7 +589,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/compartments",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}/actions/cascadeDelete",
                 query: &[],
             },
         },
@@ -393,7 +597,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/dynamicGroups",
+                path: "/20160918/compartments",
                 query: &[],
             },
         },
@@ -401,7 +605,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/groups",
+                path: "/20160918/dynamicGroups",
                 query: &[],
             },
         },
@@ -409,7 +613,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/policies",
+                path: "/20160918/groups",
                 query: &[],
             },
         },
@@ -417,31 +621,31 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20160918/users",
+                path: "/20160918/policies",
                 query: &[],
             },
         },
         Route {
             op: OpId(6),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20160918/compartments/{compartmentId}",
+                method: "POST",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags",
                 query: &[],
             },
         },
         Route {
             op: OpId(7),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20160918/dynamicGroups/{dynamicGroupId}",
+                method: "POST",
+                path: "/20160918/tagNamespaces",
                 query: &[],
             },
         },
         Route {
             op: OpId(8),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20160918/groups/{groupId}",
+                method: "POST",
+                path: "/20160918/users",
                 query: &[],
             },
         },
@@ -449,7 +653,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/20160918/policies/{policyId}",
+                path: "/20160918/compartments/{compartmentId}",
                 query: &[],
             },
         },
@@ -457,46 +661,46 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/20160918/users/{userId}",
+                path: "/20160918/dynamicGroups/{dynamicGroupId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(11),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/compartments/{compartmentId}",
+                method: "DELETE",
+                path: "/20160918/groups/{groupId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(12),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/dynamicGroups/{dynamicGroupId}",
+                method: "DELETE",
+                path: "/20160918/policies/{policyId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(13),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/groups/{groupId}",
+                method: "DELETE",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags/{tagName}",
                 query: &[],
             },
         },
         Route {
             op: OpId(14),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20160918/policies/{policyId}",
+                method: "DELETE",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(15),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/20160918/users/{userId}",
                 query: &[],
             },
@@ -505,7 +709,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(16),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/userGroupMemberships/{userGroupMembershipId}",
+                path: "/20160918/compartments/{compartmentId}",
                 query: &[],
             },
         },
@@ -513,7 +717,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/compartments",
+                path: "/20160918/dynamicGroups/{dynamicGroupId}",
                 query: &[],
             },
         },
@@ -521,7 +725,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(18),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/dynamicGroups",
+                path: "/20160918/groups/{groupId}",
                 query: &[],
             },
         },
@@ -529,7 +733,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(19),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/groups",
+                path: "/20160918/policies/{policyId}",
                 query: &[],
             },
         },
@@ -537,7 +741,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(20),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/policies",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags/{tagName}",
                 query: &[],
             },
         },
@@ -545,7 +749,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/userGroupMemberships",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}",
                 query: &[],
             },
         },
@@ -553,12 +757,132 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(22),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/users",
+                path: "/20160918/taggingWorkRequests/{workRequestId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(23),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/tenancies/{tenancyId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(24),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/users/{userId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(25),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/userGroupMemberships/{userGroupMembershipId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(26),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/availabilityDomains",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(27),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/compartments",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(28),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/dynamicGroups",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(29),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/faultDomains",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(30),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/groups",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(31),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/policies",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(32),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/tenancies/{tenancyId}/regionSubscriptions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(33),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/regions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(34),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/tagNamespaces",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(35),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(36),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/userGroupMemberships",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(37),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/users",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(38),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/20160918/userGroupMemberships/{userGroupMembershipId}",
@@ -566,7 +890,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(24),
+            op: OpId(39),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/compartments/{compartmentId}",
@@ -574,7 +898,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(25),
+            op: OpId(40),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/dynamicGroups/{dynamicGroupId}",
@@ -582,7 +906,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(26),
+            op: OpId(41),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/groups/{groupId}",
@@ -590,7 +914,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(27),
+            op: OpId(42),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/policies/{policyId}",
@@ -598,7 +922,23 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(28),
+            op: OpId(43),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}/tags/{tagName}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(44),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20160918/tagNamespaces/{tagNamespaceId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(45),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/users/{userId}",

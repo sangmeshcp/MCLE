@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn cascade_delete_tag_namespace(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_compartment(
         &self,
         ctx: &RequestContext,
@@ -41,6 +48,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_tag(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_tag_namespace(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -82,6 +103,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_tag(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_tag_namespace(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_user(
         &self,
         ctx: &RequestContext,
@@ -117,6 +152,34 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_tag(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_tag_namespace(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_tagging_work_request(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_tenancy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_user(
         &self,
         ctx: &RequestContext,
@@ -125,6 +188,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_user_group_membership(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_availability_domains(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -145,6 +215,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_fault_domains(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_groups(
         &self,
         ctx: &RequestContext,
@@ -153,6 +230,34 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_policies(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_region_subscriptions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_regions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_tag_namespaces(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_tags(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -208,6 +313,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_tag(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_tag_namespace(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_user(
         &self,
         ctx: &RequestContext,
@@ -246,6 +365,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CASCADE_DELETE_TAG_NAMESPACE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.cascade_delete_tag_namespace(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_COMPARTMENT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -267,6 +393,17 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::CREATE_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_policy(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_TAG => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_tag(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_TAG_NAMESPACE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_tag_namespace(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::CREATE_USER => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -294,6 +431,17 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_policy(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_TAG => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_tag(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_TAG_NAMESPACE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_tag_namespace(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_USER => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_user(ctx, Request { body, raw: input }).await?)
@@ -320,6 +468,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_policy(ctx, Request { body, raw: input }).await?)
         }
+        super::op::GET_TAG => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_tag(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_TAG_NAMESPACE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_tag_namespace(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_TAGGING_WORK_REQUEST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_tagging_work_request(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_TENANCY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_tenancy(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_USER => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_user(ctx, Request { body, raw: input }).await?)
@@ -328,6 +498,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_user_group_membership(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_AVAILABILITY_DOMAINS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_availability_domains(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -345,6 +522,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_FAULT_DOMAINS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_fault_domains(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_GROUPS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_groups(ctx, Request { body, raw: input }).await?)
@@ -352,6 +536,28 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_POLICIES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_policies(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_REGION_SUBSCRIPTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_region_subscriptions(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_REGIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_regions(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_TAG_NAMESPACES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_tag_namespaces(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_TAGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_tags(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_USER_GROUP_MEMBERSHIPS => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -392,6 +598,17 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UPDATE_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_policy(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_TAG => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_tag(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_TAG_NAMESPACE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_tag_namespace(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_USER => {
             let body: serde_json::Value = decode(&input.body)?;

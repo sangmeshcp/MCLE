@@ -10,6 +10,7 @@
     "BUCKET_DELETE",
     "OBJECT_CREATE",
     "OBJECT_OVERWRITE",
+    "OBJECT_INSPECT",
     "OBJECT_READ",
     "OBJECT_DELETE"
   ],
@@ -24,6 +25,8 @@
     "DeleteBucket": "BUCKET_DELETE",
     "PutObject": "OBJECT_CREATE",
     "GetObject": "OBJECT_READ",
+    "HeadObject": "OBJECT_READ",
+    "ListObjects": "OBJECT_INSPECT",
     "DeleteObject": "OBJECT_DELETE"
   }
 }

@@ -87,9 +87,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Core Services (Networking)](#oci-core) | T1 | custom | 80 | 0 | 80 | 0 | 0 | 80/80 |
-| oci | [Identity and Access Management](#oci-identity) | T0 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
+| oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
-| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 11 | 4 | 7 | 0 | 0 | 11/11 |
+| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 13 | 1 | 12 | 0 | 0 | 13/13 |
 
 ## Not yet implemented (by phase)
 
@@ -6899,26 +6899,41 @@ Identity and Access Management — `mcle-svc-oci-identity` — spec `specs/oci/a
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AddUserToGroup` | L2 | ✔ | `GROUP_MEMBERSHIP_CREATE` | custom | none | control |
+| `CascadeDeleteTagNamespace` | L1 | ✔ | `TAG_NAMESPACE_DELETE` | custom | none | control |
 | `CreateCompartment` | L2 | ✔ | `COMPARTMENT_CREATE` | custom | none | control |
 | `CreateDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_CREATE` | custom | none | control |
 | `CreateGroup` | L2 | ✔ | `GROUP_CREATE` | custom | none | control |
 | `CreatePolicy` | L2 | ✔ | `POLICY_CREATE` | custom | none | control |
+| `CreateTag` | L1 | ✔ | `TAG_NAMESPACE_USE` | custom | none | control |
+| `CreateTagNamespace` | L1 | ✔ | `TAG_NAMESPACE_CREATE` | custom | none | control |
 | `CreateUser` | L2 | ✔ | `USER_CREATE` | custom | none | control |
 | `DeleteCompartment` | L2 | ✔ | `COMPARTMENT_DELETE` | custom | none | control |
 | `DeleteDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_DELETE` | custom | none | control |
 | `DeleteGroup` | L2 | ✔ | `GROUP_DELETE` | custom | none | control |
 | `DeletePolicy` | L2 | ✔ | `POLICY_DELETE` | custom | none | control |
+| `DeleteTag` | L1 | ✔ | `TAG_NAMESPACE_USE` | custom | none | control |
+| `DeleteTagNamespace` | L1 | ✔ | `TAG_NAMESPACE_DELETE` | custom | none | control |
 | `DeleteUser` | L2 | ✔ | `USER_DELETE` | custom | none | control |
 | `GetCompartment` | L2 | ✔ | `COMPARTMENT_READ` | custom | none | control |
 | `GetDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_READ` | custom | none | control |
 | `GetGroup` | L2 | ✔ | `GROUP_READ` | custom | none | control |
 | `GetPolicy` | L2 | ✔ | `POLICY_READ` | custom | none | control |
+| `GetTag` | L1 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
+| `GetTagNamespace` | L1 | ✔ | `TAG_NAMESPACE_READ` | custom | none | control |
+| `GetTaggingWorkRequest` | L1 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
+| `GetTenancy` | L1 | ✔ | `TENANCY_INSPECT` | custom | none | control |
 | `GetUser` | L2 | ✔ | `USER_READ` | custom | none | control |
 | `GetUserGroupMembership` | L2 | ✔ | `GROUP_MEMBERSHIP_READ` | custom | none | control |
+| `ListAvailabilityDomains` | L1 | ✔ | `AVAILABILITY_DOMAIN_INSPECT` | custom | none | control |
 | `ListCompartments` | L2 | ✔ | `COMPARTMENT_INSPECT` | custom | none | control |
 | `ListDynamicGroups` | L2 | ✔ | `DYNAMIC_GROUP_INSPECT` | custom | none | control |
+| `ListFaultDomains` | L1 | ✔ | `FAULT_DOMAIN_INSPECT` | custom | none | control |
 | `ListGroups` | L2 | ✔ | `GROUP_INSPECT` | custom | none | control |
 | `ListPolicies` | L2 | ✔ | `POLICY_INSPECT` | custom | none | control |
+| `ListRegionSubscriptions` | L1 | ✔ | `TENANCY_INSPECT` | custom | none | control |
+| `ListRegions` | L1 | ✔ | `TENANCY_INSPECT` | custom | none | control |
+| `ListTagNamespaces` | L1 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
+| `ListTags` | L1 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
 | `ListUserGroupMemberships` | L2 | ✔ | `GROUP_MEMBERSHIP_INSPECT` | custom | none | control |
 | `ListUsers` | L2 | ✔ | `USER_INSPECT` | custom | none | control |
 | `RemoveUserFromGroup` | L2 | ✔ | `GROUP_MEMBERSHIP_DELETE` | custom | none | control |
@@ -6926,6 +6941,8 @@ Identity and Access Management — `mcle-svc-oci-identity` — spec `specs/oci/a
 | `UpdateDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_UPDATE` | custom | none | control |
 | `UpdateGroup` | L2 | ✔ | `GROUP_UPDATE` | custom | none | control |
 | `UpdatePolicy` | L2 | ✔ | `POLICY_UPDATE` | custom | none | control |
+| `UpdateTag` | L1 | ✔ | `TAG_NAMESPACE_USE` | custom | none | control |
+| `UpdateTagNamespace` | L1 | ✔ | `TAG_NAMESPACE_UPDATE` | custom | none | control |
 | `UpdateUser` | L2 | ✔ | `USER_UPDATE` | custom | none | control |
 
 ### oci-imds
@@ -6949,13 +6966,15 @@ Object Storage — `mcle-svc-oci-objectstorage` — spec `specs/oci/api/objectst
 |---|---|---|---|---|---|---|
 | `CreateBucket` | L1 | ✔ | `BUCKET_CREATE` | bucket:Create | none | control |
 | `DeleteBucket` | L1 | ✔ | `BUCKET_DELETE` | bucket:Delete | none | control |
-| `DeleteObject` | L0 | — | `OBJECT_DELETE` | — | none | data |
+| `DeleteObject` | L1 | ✔ | `OBJECT_DELETE` | custom | none | data |
 | `GetBucket` | L1 | ✔ | `BUCKET_READ` | bucket:Read | none | control |
 | `GetNamespace` | L1 | ✔ | `OBJECTSTORAGE_NAMESPACE_READ` | custom | none | control |
-| `GetObject` | L0 | — | `OBJECT_READ` | — | none | data |
+| `GetObject` | L1 | ✔ | `OBJECT_READ` | custom | none | data |
 | `HeadBucket` | L0 | — | `BUCKET_INSPECT` | — | none | control |
+| `HeadObject` | L1 | ✔ | `OBJECT_READ` | custom | none | data |
 | `ListBuckets` | L1 | ✔ | `BUCKET_INSPECT` | bucket:List | none | control |
+| `ListObjects` | L1 | ✔ | `OBJECT_INSPECT` | custom | none | data |
 | `ListRetentionRules` | L1 | ✔ | `BUCKET_READ` | custom | none | control |
-| `PutObject` | L0 | — | `OBJECT_CREATE` | — | none | data |
+| `PutObject` | L1 | ✔ | `OBJECT_CREATE` | custom | none | data |
 | `UpdateBucket` | L1 | ✔ | `BUCKET_UPDATE` | bucket:Update | none | control |
 

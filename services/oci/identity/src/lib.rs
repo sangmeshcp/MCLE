@@ -2,6 +2,7 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod tenancy;
 
 use mcle_cloud_oci::{identity, DEFAULT_TENANCY};
 use mcle_sdk::error::ErrorKind;
@@ -46,7 +47,7 @@ fn kind_of(op: &str) -> (&'static str, &'static str, &'static str, bool) {
     }
 }
 
-fn not_found(what: &str, id: &str) -> CloudError {
+pub(crate) fn not_found(what: &str, id: &str) -> CloudError {
     CloudError::new(
         ErrorKind::NotFound,
         format!(
@@ -54,6 +55,11 @@ fn not_found(what: &str, id: &str) -> CloudError {
         ),
     )
     .with_code("NotAuthorizedOrNotFound")
+}
+
+pub(crate) fn one(v: Value) -> OpOutput {
+    let e = etag(&v);
+    OpOutput::json(v).with_header("etag", e)
 }
 
 fn etag(v: &Value) -> String {
@@ -189,6 +195,9 @@ impl ServiceFacade for Identity {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let name = meta.name;
+        if let Some(out) = self.tenancy_op(ctx, name, &input) {
+            return out;
+        }
         let (kind, _, id_param, _) = kind_of(
             if name == "AddUserToGroup"
                 || name.contains("Membership")
@@ -200,10 +209,6 @@ impl ServiceFacade for Identity {
             },
         );
         let id = input.param(id_param).unwrap_or_default().to_string();
-        let one = |v: Value| {
-            let e = etag(&v);
-            OpOutput::json(v).with_header("etag", e)
-        };
         Ok(match name {
             n if n.starts_with("Create") || n == "AddUserToGroup" => {
                 one(self.create(ctx, n, &input)?)

@@ -145,6 +145,96 @@
         "operationId": "RemoveUserFromGroup",
         "x-mcle-iam-action": "GROUP_MEMBERSHIP_DELETE"
       }
+    },
+    "/20160918/availabilityDomains": {
+      "get": {
+        "operationId": "ListAvailabilityDomains",
+        "x-mcle-iam-action": "AVAILABILITY_DOMAIN_INSPECT"
+      }
+    },
+    "/20160918/faultDomains": {
+      "get": {
+        "operationId": "ListFaultDomains",
+        "x-mcle-iam-action": "FAULT_DOMAIN_INSPECT"
+      }
+    },
+    "/20160918/regions": {
+      "get": {
+        "operationId": "ListRegions",
+        "x-mcle-iam-action": "TENANCY_INSPECT"
+      }
+    },
+    "/20160918/tenancies/{tenancyId}": {
+      "get": {
+        "operationId": "GetTenancy",
+        "x-mcle-iam-action": "TENANCY_INSPECT"
+      }
+    },
+    "/20160918/tenancies/{tenancyId}/regionSubscriptions": {
+      "get": {
+        "operationId": "ListRegionSubscriptions",
+        "x-mcle-iam-action": "TENANCY_INSPECT"
+      }
+    },
+    "/20160918/tagNamespaces": {
+      "post": {
+        "operationId": "CreateTagNamespace",
+        "x-mcle-iam-action": "TAG_NAMESPACE_CREATE"
+      },
+      "get": {
+        "operationId": "ListTagNamespaces",
+        "x-mcle-iam-action": "TAG_NAMESPACE_INSPECT"
+      }
+    },
+    "/20160918/tagNamespaces/{tagNamespaceId}": {
+      "get": {
+        "operationId": "GetTagNamespace",
+        "x-mcle-iam-action": "TAG_NAMESPACE_READ"
+      },
+      "put": {
+        "operationId": "UpdateTagNamespace",
+        "x-mcle-iam-action": "TAG_NAMESPACE_UPDATE"
+      },
+      "delete": {
+        "operationId": "DeleteTagNamespace",
+        "x-mcle-iam-action": "TAG_NAMESPACE_DELETE"
+      }
+    },
+    "/20160918/tagNamespaces/{tagNamespaceId}/actions/cascadeDelete": {
+      "post": {
+        "operationId": "CascadeDeleteTagNamespace",
+        "x-mcle-iam-action": "TAG_NAMESPACE_DELETE"
+      }
+    },
+    "/20160918/tagNamespaces/{tagNamespaceId}/tags": {
+      "post": {
+        "operationId": "CreateTag",
+        "x-mcle-iam-action": "TAG_NAMESPACE_USE"
+      },
+      "get": {
+        "operationId": "ListTags",
+        "x-mcle-iam-action": "TAG_NAMESPACE_INSPECT"
+      }
+    },
+    "/20160918/tagNamespaces/{tagNamespaceId}/tags/{tagName}": {
+      "get": {
+        "operationId": "GetTag",
+        "x-mcle-iam-action": "TAG_NAMESPACE_INSPECT"
+      },
+      "put": {
+        "operationId": "UpdateTag",
+        "x-mcle-iam-action": "TAG_NAMESPACE_USE"
+      },
+      "delete": {
+        "operationId": "DeleteTag",
+        "x-mcle-iam-action": "TAG_NAMESPACE_USE"
+      }
+    },
+    "/20160918/taggingWorkRequests/{workRequestId}": {
+      "get": {
+        "operationId": "GetTaggingWorkRequest",
+        "x-mcle-iam-action": "TAG_NAMESPACE_INSPECT"
+      }
     }
   }
 }

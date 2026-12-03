@@ -3,8 +3,10 @@ empty), destroy.
 
 Usage: python tests/terraform/modules.py <cloud> [case ...]
 Each case is `tests/terraform/<cloud>/modules/<case>.tfvars`; its first line names the example,
-`# example: <repo>/<path>`. `modules.lock` pins every repo the cases may reach to a commit.
-Module sources on GitHub or the registry are rewritten to local checkouts of those commits, so a
+`# example: <repo>/<path>`. A second line `# skip: <reason>` records an example that fails
+before any API call (an upstream bug) without running it. `{key_path}` in it becomes the API signing key's path. The
+example runs inside a copy of its repo, with its own `*.auto.tfvars`. `modules.lock` pins every
+repo the cases may reach to a commit. Module sources on GitHub or the registry are rewritten to local checkouts of those commits, so a
 run never follows a moving branch. Env as for run.py, plus TF_MODULES_CACHE (checkouts; default
 ~/.cache/mcle/tf-modules) and TF_MODULES_RESULTS (default coverage/terraform/modules-<cloud>.json).
 """
@@ -14,6 +16,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 import run
 
@@ -42,22 +45,24 @@ def checkout(cloud, key, pins):
     cache = os.environ.get("TF_MODULES_CACHE") or os.path.expanduser("~/.cache/mcle/tf-modules")
     d = os.path.join(cache, f"{repo}@{pins[key]}")
     if not os.path.isdir(d):
-        tmp = d + ".tmp"
-        shutil.rmtree(tmp, ignore_errors=True)
-        os.makedirs(tmp)
+        os.makedirs(cache, exist_ok=True)
+        tmp = tempfile.mkdtemp(dir=cache)
         git = lambda *a: subprocess.run(["git", *a], cwd=tmp, check=True, capture_output=True)
         git("init", "-q")
         git("fetch", "-q", "--depth", "1", f"https://github.com/{ORGS[cloud]}/{repo}", pins[key])
         git("checkout", "-q", "FETCH_HEAD")
         shutil.rmtree(os.path.join(tmp, ".git"))
-        os.rename(tmp, d)
+        try:
+            os.rename(tmp, d)
+        except OSError:
+            shutil.rmtree(tmp, ignore_errors=True)
     return d
 
 
 def resolve(cloud, source):
     """`(lock key, subdir)` for a module source in the cloud's org, else None."""
     org = ORGS[cloud]
-    m = re.match(rf"^(?:git::)?(?:https://)?github\.com/{org}/([\w.-]+?)(?:\.git)?(?://([^?]*))?(?:\?ref=(.*))?$", source)
+    m = re.match(rf"^(?:git::)?(?:https://)?github\.com/{org}/([\w.-]+?)(?:\.git)?(?://([^?]*))?(?:\?ref=([^&]*).*)?$", source)
     if m:
         return m.group(1) + (f"@{m.group(3)}" if m.group(3) else ""), m.group(2) or ""
     m = re.match(rf"^(?:registry\.terraform\.io/)?{org}/([\w-]+)/{REGISTRY_SUFFIX[cloud]}(?://(.*))?$", source)
@@ -113,27 +118,41 @@ def has_provider_block(d, name):
     return False
 
 
+def cli_env(cloud, workdir):
+    """Credentials in the environment, for modules that configure their own provider."""
+    if cloud != "oci":
+        return {}
+    return {"OCI_TENANCY_OCID": "ocid1.tenancy.oc1..mcle", "OCI_USER_OCID": "ocid1.user.oc1..mcle",
+            "OCI_FINGERPRINT": "00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff",
+            "OCI_PRIVATE_KEY_PATH": run.signing_key(workdir), "OCI_REGION": "us-ashburn-1"}
+
+
 def run_case(url, cloud, case, workdir, pins):
     tfvars = os.path.join(run.HERE, cloud, "modules", f"{case}.tfvars")
-    first = open(tfvars).readline()
-    m = re.match(r"#\s*example:\s*([\w.-]+)/(\S+)", first)
+    lines = open(tfvars).read().splitlines() + [""]
+    m = re.match(r"#\s*example:\s*([\w.-]+)/(\S+)", lines[0])
     if not m:
         raise RuntimeError(f"{tfvars}: first line must be `# example: <repo>/<path>`")
     repo, example = m.groups()
-    d = os.path.join(workdir, case)
-    shutil.copytree(os.path.join(checkout(cloud, repo, pins), example), d)
+    skip = re.match(r"#\s*skip:\s*(.+)", lines[1])
+    if skip:
+        return {"case": case, "example": f"{repo}/{example}", "ok": None, "skipped": skip.group(1).strip()}, ""
+    top = os.path.join(workdir, case)
+    shutil.copytree(checkout(cloud, repo, pins), os.path.join(top, repo))
+    d = os.path.join(top, repo, example)
     for f in os.listdir(d):
-        if f.endswith(".tfvars") or f.endswith(".tfvars.json") or f.startswith("terraform.tfstate"):
+        if f in ("terraform.tfvars", "terraform.tfvars.json", ".terraform.lock.hcl") or f.startswith("terraform.tfstate"):
             os.remove(os.path.join(d, f))
     copied = set()
-    rewrite_tree(cloud, d, d, pins, copied)
-    shutil.copy(tfvars, os.path.join(d, "terraform.tfvars"))
+    rewrite_tree(cloud, os.path.join(top, repo), top, pins, copied)
+    with open(os.path.join(d, "terraform.tfvars"), "w") as f:
+        f.write(open(tfvars).read().replace("{key_path}", run.signing_key(workdir)))
     provider = run.provider_config(cloud, url, run.sandbox(url, None), workdir)
     provider = re.sub(r"(?s)^\s*terraform\s*\{.*?\n\}\n", "", provider)
     name = "mcle_override.tf" if has_provider_block(d, cloud) else "mcle_provider.tf"
     with open(os.path.join(d, name), "w") as f:
         f.write(provider)
-    failed = run.cycle(url, d, {}, workdir)
+    failed = run.cycle(url, d, cli_env(cloud, workdir), workdir)
     log = os.path.join(d, "terraform.log")
     run.cleanup(d, keep_log=bool(failed))
     res = {"case": case, "example": f"{repo}/{example}", "commit": pins[repo],
@@ -153,17 +172,22 @@ def main():
         proc, url, d = run.start_mcle()
         try:
             res, log = run_case(url, cloud, case, d, pins)
+        except (RuntimeError, OSError, subprocess.CalledProcessError) as e:
+            res, log = {"case": case, "ok": False, "failed": f"setup: {e}"}, ""
         finally:
             proc.terminate()
             proc.wait(timeout=5)
         results.append(res)
-        print(("PASS " if res["ok"] else f"FAIL ({res['failed']}) ") + case + ("" if res["ok"] else f"  {log}"), flush=True)
+        if res["ok"] is None:
+            print(f"SKIP {case} ({res['skipped']})", flush=True)
+        else:
+            print(("PASS " if res["ok"] else f"FAIL ({res['failed']}) ") + case + ("" if res["ok"] else f"  {log}"), flush=True)
     out = os.environ.get("TF_MODULES_RESULTS") or os.path.join(run.ROOT, "coverage", "terraform", f"modules-{cloud}.json")
     if not sys.argv[2:] or os.environ.get("TF_MODULES_RESULTS"):
         with open(out, "w") as f:
             json.dump({"cloud": cloud, "results": results}, f, indent=2)
             f.write("\n")
-    sys.exit(0 if all(r["ok"] for r in results) else 1)
+    sys.exit(0 if all(r["ok"] is not False for r in results) else 1)
 
 
 if __name__ == "__main__":

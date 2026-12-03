@@ -294,6 +294,40 @@
       }
     },
     {
+      "resource": "oci_identity_tag",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "CreateTag",
+          "CreateTagNamespace",
+          "DeleteTag",
+          "DeleteTagNamespace",
+          "GetTag",
+          "GetTagNamespace",
+          "GetTaggingWorkRequest",
+          "GetTenancy",
+          "ListAvailabilityDomains",
+          "ListFaultDomains",
+          "ListRegionSubscriptions",
+          "ListRegions",
+          "UpdateTag",
+          "UpdateTagNamespace"
+        ]
+      }
+    },
+    {
+      "resource": "oci_identity_tag_namespace",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "CreateTagNamespace",
+          "DeleteTagNamespace",
+          "GetTagNamespace",
+          "UpdateTagNamespace"
+        ]
+      }
+    },
+    {
       "resource": "oci_identity_user",
       "ok": true,
       "ops": {
@@ -331,6 +365,22 @@
           "GetBucket",
           "GetNamespace",
           "ListRetentionRules"
+        ]
+      }
+    },
+    {
+      "resource": "oci_objectstorage_object",
+      "ok": true,
+      "ops": {
+        "oci/objectstorage": [
+          "CreateBucket",
+          "DeleteBucket",
+          "DeleteObject",
+          "GetBucket",
+          "GetNamespace",
+          "GetObject",
+          "ListRetentionRules",
+          "PutObject"
         ]
       }
     }

@@ -27,3 +27,10 @@ terraform-oci-tdf-subnet c03ad7121332b1dc83a1d062e7a56f27c10fad39
 terraform-oci-vcn 4d6c5559b59a4a9e6fd76f207dee0f795e40c002 # v3.6.0: the v4.0.0 examples omit the module's required tenancy_id
 terraform-oci-verrazzano 8e13728f1bc3b1d3c23f16864e6762fb4bc9a0ea
 terraform-oci-wireguard 08d9c764a46a2c09be34032745706e98437a489d
+# Sources with ?ref= are pinned per ref. terraform-oci-tdf-network and -subnet v0.9.3, which some
+# tdf modules reference, no longer exist upstream.
+terraform-oci-tdf-iam-compartments@v0.1.9 8f0a126d83281130fd09030373d4dd24b5d338c4
+terraform-oci-tdf-iam-dynamic-groups@v0.1.9 38dc4432c1c359d45581514f9d444fc50bf099d8
+terraform-oci-tdf-iam-policies@v0.1.11 a9cc27c5d0633b4366b257adbcb7ba60dac2d262
+terraform-oci-tdf-iam-users-groups@v0.1.10 493bead976828133cb7e9023a970889714665ce4
+terraform-oci-oke@5.x 4c272ecd3df7adf36a096a46c496fd74a2b2cd9c
