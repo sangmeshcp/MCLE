@@ -1,0 +1,76 @@
+[service]
+cloud = "azure"
+name = "containerapps"
+display = "Container Apps and managed environments (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.App 2025-07-01)"
+format = "openapi"
+spec = "specs/azure/api/containerapps-apps.json"
+extra_specs = ["specs/azure/api/containerapps-environments.json"]
+version = "2025-07-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.environment]
+type = "Microsoft.App/managedEnvironments"
+defaults = '{"properties":{"zoneRedundant":false,"peerAuthentication":{"mtls":{"enabled":false}},"peerTrafficConfiguration":{"encryption":{"enabled":false}},"publicNetworkAccess":"Enabled"}}'
+
+[crud.resources.app]
+type = "Microsoft.App/containerApps"
+defaults = '{"properties":{"configuration":{"activeRevisionsMode":"Single","maxInactiveRevisions":100},"template":{"scale":{"minReplicas":0,"maxReplicas":10}}}}'
+
+[ops.ManagedEnvironments_CreateOrUpdate]
+crud = "environment:upsert"
+level = "L1"
+[ops.ManagedEnvironments_Get]
+crud = "environment:read"
+level = "L1"
+[ops.ManagedEnvironments_Update]
+crud = "environment:update"
+level = "L1"
+[ops.ManagedEnvironments_Delete]
+crud = "environment:delete"
+level = "L1"
+[ops.ManagedEnvironments_ListBySubscription]
+crud = "environment:list"
+level = "L1"
+[ops.ManagedEnvironments_ListByResourceGroup]
+crud = "environment:list"
+level = "L1"
+
+[ops.ContainerApps_CreateOrUpdate]
+crud = "app:upsert"
+level = "L1"
+[ops.ContainerApps_Get]
+crud = "app:read"
+level = "L1"
+[ops.ContainerApps_Update]
+crud = "app:update"
+level = "L1"
+[ops.ContainerApps_Delete]
+crud = "app:delete"
+level = "L1"
+[ops.ContainerApps_ListBySubscription]
+crud = "app:list"
+level = "L1"
+[ops.ContainerApps_ListByResourceGroup]
+crud = "app:list"
+level = "L1"
+[ops.ContainerApps_ListSecrets]
+custom = true
+level = "L1"
+[ops.ContainerApps_Start]
+custom = true
+level = "L1"
+[ops.ContainerApps_Stop]
+custom = true
+level = "L1"

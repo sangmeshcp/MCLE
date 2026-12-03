@@ -457,3 +457,183 @@ format = "openapi"
 ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
+
+[[spec]]
+path = "specs/azure/api/appinsights-components.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/stable/2020-02-02/components_API.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/appinsights-billing.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/stable/2015-05-01/componentFeaturesAndPricing_API.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/loadbalancer.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/network/resource-manager/Microsoft.Network/Network/stable/2025-07-01/loadBalancer.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/compute-vm.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/compute/resource-manager/Microsoft.Compute/Compute/stable/2024-03-01/virtualMachine.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/compute-disk.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/compute/resource-manager/Microsoft.Compute/Compute/stable/2023-04-02/disk.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/sql-databases.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/databases.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/sql-replication-links.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/replicationLinks.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/sql-long-term-retention-policies.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/longTermRetentionPolicies.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/sql-backup-short-term-retention-policies.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/backupShortTermRetentionPolicies.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/sql-geo-backup-policies.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/geoBackupPolicies.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/sql-database-security-alert-policies.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/databaseSecurityAlertPolicies.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/sql-transparent-data-encryptions.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/transparentDataEncryptions.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/postgresql-flexible.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/postgresql/resource-manager/Microsoft.DBforPostgreSQL/PostgreSql/stable/2026-10-01/openapi.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/operationalinsights.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights/stable/2025-07-01/openapi.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/cosmosdb.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB/stable/2024-08-15/cosmos-db.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/web-webapps.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/web/resource-manager/Microsoft.Web/AppService/stable/2023-12-01/WebApps.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/web-resourceprovider.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/web/resource-manager/Microsoft.Web/AppService/stable/2023-12-01/ResourceProvider.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/containerservice.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/containerservice/resource-manager/Microsoft.ContainerService/aks/stable/2026-07-01/managedClusters.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/containerapps-apps.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/app/resource-manager/Microsoft.App/ContainerApps/stable/2025-07-01/ContainerApps.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/containerapps-environments.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/app/resource-manager/Microsoft.App/ContainerApps/stable/2025-07-01/ManagedEnvironments.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"

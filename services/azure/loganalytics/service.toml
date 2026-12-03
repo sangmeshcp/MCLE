@@ -1,0 +1,55 @@
+[service]
+cloud = "azure"
+name = "loganalytics"
+display = "Log Analytics workspaces (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.OperationalInsights 2025-07-01)"
+format = "openapi"
+spec = "specs/azure/api/operationalinsights.json"
+version = "2025-07-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.workspace]
+type = "Microsoft.OperationalInsights/workspaces"
+defaults = '{"properties":{"sku":{"name":"PerGB2018"},"retentionInDays":30,"workspaceCapping":{"dailyQuotaGb":-1.0,"quotaNextResetTime":"","dataIngestionStatus":"RespectQuota"},"publicNetworkAccessForIngestion":"Enabled","publicNetworkAccessForQuery":"Enabled","features":{"legacy":0,"searchVersion":1,"enableLogAccessUsingOnlyResourcePermissions":true}}}'
+
+[ops.Workspaces_CreateOrUpdate]
+crud = "workspace:upsert"
+level = "L1"
+[ops.Workspaces_Get]
+crud = "workspace:read"
+level = "L1"
+[ops.Workspaces_Update]
+crud = "workspace:update"
+level = "L1"
+[ops.Workspaces_Delete]
+crud = "workspace:delete"
+level = "L1"
+[ops.Workspaces_List]
+crud = "workspace:list"
+level = "L1"
+[ops.Workspaces_ListByResourceGroup]
+crud = "workspace:list"
+level = "L1"
+[ops.SharedKeys_GetSharedKeys]
+custom = true
+level = "L1"
+[ops.SharedKeys_Regenerate]
+custom = true
+level = "L1"
+[ops.DeletedWorkspaces_List]
+custom = true
+level = "L1"
+[ops.DeletedWorkspaces_ListByResourceGroup]
+custom = true
+level = "L1"

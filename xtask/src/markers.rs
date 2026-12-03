@@ -41,16 +41,17 @@ pub fn verified(entry: &ServiceEntry) -> BTreeMap<String, String> {
             *e = lvl.to_string();
         }
     };
+    let key = format!("{}/{}:", entry.toml.service.cloud, entry.toml.service.name);
     let mut rs = Vec::new();
     files(&entry.dir.join("tests"), "rs", &mut rs);
     for f in rs {
         for line in std::fs::read_to_string(&f).unwrap_or_default().lines() {
             if let Some((lvl, ops)) = parse_line(line) {
+                let ops = ops.strip_prefix(key.as_str()).unwrap_or(ops);
                 ops.split(',').for_each(|o| put(o, &lvl));
             }
         }
     }
-    let key = format!("{}/{}:", entry.toml.service.cloud, entry.toml.service.name);
     // SDK tests and Terraform fixtures (run with the official providers by tests/terraform/run.py,
     // which checks each fixture's markers against the operations it actually called).
     let mut py = Vec::new();

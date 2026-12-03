@@ -444,7 +444,8 @@ impl Arm {
                     .engine
                     .list_all_with_id_prefix(&ctx.sandbox, &format!("{key}/"))
                 {
-                    self.engine.delete(&ctx.sandbox, RES, &child.id);
+                    self.engine
+                        .delete(&ctx.sandbox, &child.resource_type, &child.id);
                 }
                 Ok(self.delete_response(ctx, display_id))
             }

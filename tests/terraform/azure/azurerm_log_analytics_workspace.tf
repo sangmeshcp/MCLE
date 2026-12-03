@@ -1,4 +1,4 @@
-# verifies(L1): azure/arm: Resources_CreateOrUpdate, Resources_Delete, Resources_Get, Resources_ListByResourceGroup, Resources_ListBySubscriptionAndType
+# verifies(L1): azure/loganalytics: Workspaces_CreateOrUpdate, Workspaces_Get, Workspaces_Delete, SharedKeys_GetSharedKeys
 
 resource "azurerm_resource_group" "rg" {
   name     = "mcle-tf"

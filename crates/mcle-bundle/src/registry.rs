@@ -23,16 +23,26 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "sqs", "aws-sqs"),
     ("aws", "ssm", "aws-ssm"),
     ("aws", "sts", "aws-sts"),
+    ("azure", "appinsights", "azure-appinsights"),
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
+    ("azure", "compute", "azure-compute"),
+    ("azure", "containerapps", "azure-containerapps"),
+    ("azure", "containerservice", "azure-containerservice"),
+    ("azure", "cosmosdb", "azure-cosmosdb"),
     ("azure", "dns", "azure-dns"),
     ("azure", "entra", "azure-entra"),
     ("azure", "eventhub", "azure-eventhub"),
+    ("azure", "loadbalancer", "azure-loadbalancer"),
+    ("azure", "loganalytics", "azure-loganalytics"),
     ("azure", "managedidentity", "azure-managedidentity"),
     ("azure", "msi", "azure-msi"),
+    ("azure", "postgresql", "azure-postgresql"),
     ("azure", "privatedns", "azure-privatedns"),
     ("azure", "redis", "azure-redis"),
     ("azure", "servicebus", "azure-servicebus"),
+    ("azure", "sql", "azure-sql"),
+    ("azure", "web", "azure-web"),
     ("gcp", "cloudresourcemanager", "gcp-cloudresourcemanager"),
     ("gcp", "iam", "gcp-iam"),
     ("gcp", "iamcredentials", "gcp-iamcredentials"),
@@ -108,11 +118,26 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-azure")]
     if on("azure") {
         let adapter = mcle_cloud_azure::adapter(host);
+        #[cfg(feature = "azure-appinsights")]
+        p.services
+            .push(mcle_svc_azure_appinsights::facade(host, &*adapter));
         #[cfg(feature = "azure-arm")]
         p.services.push(mcle_svc_azure_arm::facade(host, &*adapter));
         #[cfg(feature = "azure-authorization")]
         p.services
             .push(mcle_svc_azure_authorization::facade(host, &*adapter));
+        #[cfg(feature = "azure-compute")]
+        p.services
+            .push(mcle_svc_azure_compute::facade(host, &*adapter));
+        #[cfg(feature = "azure-containerapps")]
+        p.services
+            .push(mcle_svc_azure_containerapps::facade(host, &*adapter));
+        #[cfg(feature = "azure-containerservice")]
+        p.services
+            .push(mcle_svc_azure_containerservice::facade(host, &*adapter));
+        #[cfg(feature = "azure-cosmosdb")]
+        p.services
+            .push(mcle_svc_azure_cosmosdb::facade(host, &*adapter));
         #[cfg(feature = "azure-dns")]
         p.services.push(mcle_svc_azure_dns::facade(host, &*adapter));
         #[cfg(feature = "azure-entra")]
@@ -121,11 +146,20 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-eventhub")]
         p.services
             .push(mcle_svc_azure_eventhub::facade(host, &*adapter));
+        #[cfg(feature = "azure-loadbalancer")]
+        p.services
+            .push(mcle_svc_azure_loadbalancer::facade(host, &*adapter));
+        #[cfg(feature = "azure-loganalytics")]
+        p.services
+            .push(mcle_svc_azure_loganalytics::facade(host, &*adapter));
         #[cfg(feature = "azure-managedidentity")]
         p.services
             .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
         #[cfg(feature = "azure-msi")]
         p.services.push(mcle_svc_azure_msi::facade(host, &*adapter));
+        #[cfg(feature = "azure-postgresql")]
+        p.services
+            .push(mcle_svc_azure_postgresql::facade(host, &*adapter));
         #[cfg(feature = "azure-privatedns")]
         p.services
             .push(mcle_svc_azure_privatedns::facade(host, &*adapter));
@@ -135,6 +169,10 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-servicebus")]
         p.services
             .push(mcle_svc_azure_servicebus::facade(host, &*adapter));
+        #[cfg(feature = "azure-sql")]
+        p.services.push(mcle_svc_azure_sql::facade(host, &*adapter));
+        #[cfg(feature = "azure-web")]
+        p.services.push(mcle_svc_azure_web::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_azure::evaluators(host));
         p.adapters.push(adapter);
     }

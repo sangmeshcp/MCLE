@@ -29,16 +29,26 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Simple Queue Service](#aws-sqs) | T0 | generic | 23 | 15 | 8 | 0 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | generic | 154 | 148 | 6 | 0 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
+| azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 13 | 4 | 9 | 0 | 0 | 13/13 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 16 | 6 | 0 | 10 | 0 | 16/16 |
+| azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
+| azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
+| azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
+| azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T1 | custom | 124 | 104 | 20 | 0 | 0 | 124/124 |
 | azure | [DNS zones and record sets](#azure-dns) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T1 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
+| azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
+| azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T1 | custom | 84 | 74 | 10 | 0 | 0 | 84/84 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T1 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
+| azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T1 | custom | 74 | 49 | 25 | 0 | 0 | 74/74 |
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T1 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
+| azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
+| azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 423 | 36 | 0 | 0 | 459/459 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 125 | 0 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
@@ -2379,6 +2389,26 @@ Security Token Service — `mcle-svc-aws-sts` — spec `specs/aws/api/sts.json` 
 | `GetWebIdentityToken` | L0 | — | `sts:GetWebIdentityToken` | — | none | control |
 | `IssueWorkloadIdentityContext` | L0 | — | `sts:IssueWorkloadIdentityContext` | — | none | control |
 
+### azure-appinsights
+
+Application Insights components (control plane) — `mcle-svc-azure-appinsights` — spec `specs/azure/api/appinsights-components.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Insights components 2020-02-02, billing 2015-05-01) @ 2020-02-02), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ComponentAvailableFeatures_Get` | L0 | — | `Microsoft.Insights/components/getavailablebillingfeatures/read` | — | none | control |
+| `ComponentCurrentBillingFeatures_Get` | L1 | ✔ | `Microsoft.Insights/components/currentbillingfeatures/read` | custom | none | control |
+| `ComponentCurrentBillingFeatures_Update` | L1 | ✔ | `Microsoft.Insights/components/currentbillingfeatures/write` | custom | none | control |
+| `ComponentFeatureCapabilities_Get` | L0 | — | `Microsoft.Insights/components/featurecapabilities/read` | — | none | control |
+| `ComponentQuotaStatus_Get` | L1 | ✔ | `Microsoft.Insights/components/quotastatus/read` | custom | none | control |
+| `Components_CreateOrUpdate` | L1 | ✔ | `Microsoft.Insights/components/write` | component:Upsert | none | control |
+| `Components_Delete` | L1 | ✔ | `Microsoft.Insights/components/delete` | component:Delete | none | control |
+| `Components_Get` | L1 | ✔ | `Microsoft.Insights/components/read` | component:Read | none | control |
+| `Components_GetPurgeStatus` | L0 | — | `Microsoft.Insights/components/operations/read` | — | none | control |
+| `Components_List` | L1 | ✔ | `Microsoft.Insights/components/read` | component:List | none | control |
+| `Components_ListByResourceGroup` | L1 | ✔ | `Microsoft.Insights/components/read` | component:List | none | control |
+| `Components_Purge` | L0 | — | `Microsoft.Insights/components/purge/action` | — | none | control |
+| `Components_UpdateTags` | L1 | ✔ | `Microsoft.Insights/components/write` | component:Update | none | control |
+
 ### azure-arm
 
 Resource Manager (generic ARM) — `mcle-svc-azure-arm` — spec `specs/azure/api/resources.json` (openapi, Azure/azure-rest-api-specs@a4cb6169f575877aabf70fd232d610d118b938e9 (Microsoft.Resources) @ 2021-04-01), protocol `arm`
@@ -2456,6 +2486,300 @@ Authorization (RBAC role assignments and definitions) — `mcle-svc-azure-author
 | `RoleDefinitions_Delete` | L2 | ✔ | `Microsoft.Authorization/roleDefinitions/delete` | custom | none | control |
 | `RoleDefinitions_Get` | L2 | ✔ | `Microsoft.Authorization/roleDefinitions/read` | custom | none | control |
 | `RoleDefinitions_List` | L2 | ✔ | `Microsoft.Authorization/roleDefinitions/read` | custom | none | control |
+
+### azure-compute
+
+Azure virtual machines and managed disks (control plane) — `mcle-svc-azure-compute` — spec `specs/azure/api/compute-vm.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Compute virtual machines 2024-03-01, disks 2023-04-02) @ 2024-03-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Disks_CreateOrUpdate` | L1 | ✔ | `Microsoft.Compute/disks/write` | disk:Upsert | create | control |
+| `Disks_Delete` | L1 | ✔ | `Microsoft.Compute/disks/delete` | disk:Delete | delete | control |
+| `Disks_Get` | L1 | ✔ | `Microsoft.Compute/disks/read` | disk:Read | none | control |
+| `Disks_GrantAccess` | L0 | — | `Microsoft.Compute/disks/beginGetAccess/action` | — | action | control |
+| `Disks_List` | L1 | ✔ | `Microsoft.Compute/disks/read` | disk:List | none | control |
+| `Disks_ListByResourceGroup` | L1 | ✔ | `Microsoft.Compute/disks/read` | disk:List | none | control |
+| `Disks_RevokeAccess` | L0 | — | `Microsoft.Compute/disks/endGetAccess/action` | — | action | control |
+| `Disks_Update` | L1 | ✔ | `Microsoft.Compute/disks/write` | disk:Update | update | control |
+| `VirtualMachineExtensions_CreateOrUpdate` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/write` | extension:Upsert | create | control |
+| `VirtualMachineExtensions_Delete` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/delete` | extension:Delete | delete | control |
+| `VirtualMachineExtensions_Get` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:Read | none | control |
+| `VirtualMachineExtensions_List` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/read` | extension:List | none | control |
+| `VirtualMachineExtensions_Update` | L1 | ✔ | `Microsoft.Compute/virtualMachines/extensions/write` | extension:Update | update | control |
+| `VirtualMachines_AssessPatches` | L0 | — | `Microsoft.Compute/virtualMachines/assessPatches/action` | — | action | control |
+| `VirtualMachines_AttachDetachDataDisks` | L0 | — | `Microsoft.Compute/virtualMachines/attachDetachDataDisks/action` | — | action | control |
+| `VirtualMachines_Capture` | L0 | — | `Microsoft.Compute/virtualMachines/capture/action` | — | action | control |
+| `VirtualMachines_ConvertToManagedDisks` | L0 | — | `Microsoft.Compute/virtualMachines/convertToManagedDisks/action` | — | action | control |
+| `VirtualMachines_CreateOrUpdate` | L1 | ✔ | `Microsoft.Compute/virtualMachines/write` | virtual_machine:Upsert | create | control |
+| `VirtualMachines_Deallocate` | L1 | ✔ | `Microsoft.Compute/virtualMachines/deallocate/action` | custom | action | control |
+| `VirtualMachines_Delete` | L1 | ✔ | `Microsoft.Compute/virtualMachines/delete` | virtual_machine:Delete | delete | control |
+| `VirtualMachines_Generalize` | L0 | — | `Microsoft.Compute/virtualMachines/generalize/action` | — | none | control |
+| `VirtualMachines_Get` | L1 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:Read | none | control |
+| `VirtualMachines_InstallPatches` | L0 | — | `Microsoft.Compute/virtualMachines/installPatches/action` | — | action | control |
+| `VirtualMachines_InstanceView` | L1 | ✔ | `Microsoft.Compute/virtualMachines/instanceView/read` | custom | none | control |
+| `VirtualMachines_List` | L1 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:List | none | control |
+| `VirtualMachines_ListAll` | L1 | ✔ | `Microsoft.Compute/virtualMachines/read` | virtual_machine:List | none | control |
+| `VirtualMachines_ListAvailableSizes` | L0 | — | `Microsoft.Compute/virtualMachines/vmSizes/read` | — | none | control |
+| `VirtualMachines_ListByLocation` | L0 | — | `Microsoft.Compute/locations/virtualMachines/read` | — | none | control |
+| `VirtualMachines_PerformMaintenance` | L0 | — | `Microsoft.Compute/virtualMachines/performMaintenance/action` | — | action | control |
+| `VirtualMachines_PowerOff` | L1 | ✔ | `Microsoft.Compute/virtualMachines/powerOff/action` | custom | action | control |
+| `VirtualMachines_Reapply` | L0 | — | `Microsoft.Compute/virtualMachines/reapply/action` | — | action | control |
+| `VirtualMachines_Redeploy` | L0 | — | `Microsoft.Compute/virtualMachines/redeploy/action` | — | action | control |
+| `VirtualMachines_Reimage` | L0 | — | `Microsoft.Compute/virtualMachines/reimage/action` | — | action | control |
+| `VirtualMachines_Restart` | L1 | ✔ | `Microsoft.Compute/virtualMachines/restart/action` | custom | action | control |
+| `VirtualMachines_RetrieveBootDiagnosticsData` | L0 | — | `Microsoft.Compute/virtualMachines/retrieveBootDiagnosticsData/action` | — | none | control |
+| `VirtualMachines_SimulateEviction` | L0 | — | `Microsoft.Compute/virtualMachines/simulateEviction/action` | — | none | control |
+| `VirtualMachines_Start` | L1 | ✔ | `Microsoft.Compute/virtualMachines/start/action` | custom | action | control |
+| `VirtualMachines_Update` | L1 | ✔ | `Microsoft.Compute/virtualMachines/write` | virtual_machine:Update | update | control |
+
+### azure-containerapps
+
+Container Apps and managed environments (control plane) — `mcle-svc-azure-containerapps` — spec `specs/azure/api/containerapps-apps.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.App 2025-07-01) @ 2025-07-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Certificates_CreateOrUpdate` | L0 | — | `Microsoft.App/managedEnvironments/certificates/write` | — | none | control |
+| `Certificates_Delete` | L0 | — | `Microsoft.App/managedEnvironments/certificates/delete` | — | none | control |
+| `Certificates_Get` | L0 | — | `Microsoft.App/managedEnvironments/certificates/read` | — | none | control |
+| `Certificates_List` | L0 | — | `Microsoft.App/managedEnvironments/certificates/read` | — | none | control |
+| `Certificates_Update` | L0 | — | `Microsoft.App/managedEnvironments/certificates/write` | — | none | control |
+| `ContainerApps_CreateOrUpdate` | L1 | ✔ | `Microsoft.App/containerApps/write` | app:Upsert | create | control |
+| `ContainerApps_Delete` | L1 | ✔ | `Microsoft.App/containerApps/delete` | app:Delete | delete | control |
+| `ContainerApps_Get` | L1 | ✔ | `Microsoft.App/containerApps/read` | app:Read | none | control |
+| `ContainerApps_GetAuthToken` | L0 | — | `Microsoft.App/containerApps/getAuthtoken/action` | — | none | control |
+| `ContainerApps_ListByResourceGroup` | L1 | ✔ | `Microsoft.App/containerApps/read` | app:List | none | control |
+| `ContainerApps_ListBySubscription` | L1 | ✔ | `Microsoft.App/containerApps/read` | app:List | none | control |
+| `ContainerApps_ListCustomHostNameAnalysis` | L0 | — | `Microsoft.App/containerApps/listCustomHostNameAnalysis/action` | — | none | control |
+| `ContainerApps_ListSecrets` | L1 | ✔ | `Microsoft.App/containerApps/listSecrets/action` | custom | none | control |
+| `ContainerApps_Start` | L1 | ✔ | `Microsoft.App/containerApps/start/action` | custom | action | control |
+| `ContainerApps_Stop` | L1 | ✔ | `Microsoft.App/containerApps/stop/action` | custom | action | control |
+| `ContainerApps_Update` | L1 | ✔ | `Microsoft.App/containerApps/write` | app:Update | update | control |
+| `ManagedCertificates_CreateOrUpdate` | L0 | — | `Microsoft.App/managedEnvironments/managedCertificates/write` | — | create | control |
+| `ManagedCertificates_Delete` | L0 | — | `Microsoft.App/managedEnvironments/managedCertificates/delete` | — | none | control |
+| `ManagedCertificates_Get` | L0 | — | `Microsoft.App/managedEnvironments/managedCertificates/read` | — | none | control |
+| `ManagedCertificates_List` | L0 | — | `Microsoft.App/managedEnvironments/managedCertificates/read` | — | none | control |
+| `ManagedCertificates_Update` | L0 | — | `Microsoft.App/managedEnvironments/managedCertificates/write` | — | none | control |
+| `ManagedEnvironmentPrivateEndpointConnections_CreateOrUpdate` | L0 | — | `Microsoft.App/managedEnvironments/privateEndpointConnections/write` | — | create | control |
+| `ManagedEnvironmentPrivateEndpointConnections_Delete` | L0 | — | `Microsoft.App/managedEnvironments/privateEndpointConnections/delete` | — | delete | control |
+| `ManagedEnvironmentPrivateEndpointConnections_Get` | L0 | — | `Microsoft.App/managedEnvironments/privateEndpointConnections/read` | — | none | control |
+| `ManagedEnvironmentPrivateEndpointConnections_List` | L0 | — | `Microsoft.App/managedEnvironments/privateEndpointConnections/read` | — | none | control |
+| `ManagedEnvironmentPrivateLinkResources_List` | L0 | — | `Microsoft.App/managedEnvironments/privateLinkResources/read` | — | none | control |
+| `ManagedEnvironments_CreateOrUpdate` | L1 | ✔ | `Microsoft.App/managedEnvironments/write` | environment:Upsert | create | control |
+| `ManagedEnvironments_Delete` | L1 | ✔ | `Microsoft.App/managedEnvironments/delete` | environment:Delete | delete | control |
+| `ManagedEnvironments_Get` | L1 | ✔ | `Microsoft.App/managedEnvironments/read` | environment:Read | none | control |
+| `ManagedEnvironments_GetAuthToken` | L0 | — | `Microsoft.App/managedEnvironments/getAuthtoken/action` | — | none | control |
+| `ManagedEnvironments_ListByResourceGroup` | L1 | ✔ | `Microsoft.App/managedEnvironments/read` | environment:List | none | control |
+| `ManagedEnvironments_ListBySubscription` | L1 | ✔ | `Microsoft.App/managedEnvironments/read` | environment:List | none | control |
+| `ManagedEnvironments_ListWorkloadProfileStates` | L0 | — | `Microsoft.App/managedEnvironments/workloadProfileStates/read` | — | none | control |
+| `ManagedEnvironments_Update` | L1 | ✔ | `Microsoft.App/managedEnvironments/write` | environment:Update | update | control |
+| `Namespaces_CheckNameAvailability` | L0 | — | `Microsoft.App/managedEnvironments/checkNameAvailability/action` | — | none | control |
+
+### azure-containerservice
+
+Azure Kubernetes Service clusters (control plane) — `mcle-svc-azure-containerservice` — spec `specs/azure/api/containerservice.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.ContainerService 2026-07-01) @ 2026-07-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AgentPools_AbortLatestOperation` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/abort/action` | — | action | control |
+| `AgentPools_CreateOrUpdate` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/write` | custom | create | control |
+| `AgentPools_Delete` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/delete` | custom | delete | control |
+| `AgentPools_DeleteMachines` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/deleteMachines/action` | — | action | control |
+| `AgentPools_Get` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/read` | custom | none | control |
+| `AgentPools_GetAvailableAgentPoolVersions` | L0 | — | `Microsoft.ContainerService/managedClusters/availableAgentPoolVersions/read` | — | none | control |
+| `AgentPools_GetUpgradeProfile` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/upgradeProfiles/read` | — | none | control |
+| `AgentPools_List` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/read` | custom | none | control |
+| `AgentPools_UpgradeNodeImageVersion` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/upgradeNodeImageVersion/action` | — | action | control |
+| `IdentityBindings_CreateOrUpdate` | L0 | — | `Microsoft.ContainerService/managedClusters/identityBindings/write` | — | create | control |
+| `IdentityBindings_Delete` | L0 | — | `Microsoft.ContainerService/managedClusters/identityBindings/delete` | — | delete | control |
+| `IdentityBindings_Get` | L0 | — | `Microsoft.ContainerService/managedClusters/identityBindings/read` | — | none | control |
+| `IdentityBindings_ListByManagedCluster` | L0 | — | `Microsoft.ContainerService/managedClusters/identityBindings/read` | — | none | control |
+| `Machines_Get` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/machines/read` | — | none | control |
+| `Machines_List` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/machines/read` | — | none | control |
+| `MaintenanceConfigurations_CreateOrUpdate` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/write` | maintenance_configuration:Upsert | none | control |
+| `MaintenanceConfigurations_Delete` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/delete` | maintenance_configuration:Delete | none | control |
+| `MaintenanceConfigurations_Get` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/read` | maintenance_configuration:Read | none | control |
+| `MaintenanceConfigurations_ListByManagedCluster` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/read` | maintenance_configuration:List | none | control |
+| `ManagedClusters_AbortLatestOperation` | L0 | — | `Microsoft.ContainerService/managedClusters/abort/action` | — | action | control |
+| `ManagedClusters_CreateOrUpdate` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/write` | managed_cluster:Upsert | create | control |
+| `ManagedClusters_Delete` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/delete` | managed_cluster:Delete | delete | control |
+| `ManagedClusters_Get` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/read` | managed_cluster:Read | none | control |
+| `ManagedClusters_GetAccessProfile` | L0 | — | `Microsoft.ContainerService/managedClusters/accessProfiles/listCredential/action` | — | none | control |
+| `ManagedClusters_GetCommandResult` | L0 | — | `Microsoft.ContainerService/managedClusters/commandResults/read` | — | none | control |
+| `ManagedClusters_GetMeshRevisionProfile` | L0 | — | `Microsoft.ContainerService/locations/meshRevisionProfiles/read` | — | none | control |
+| `ManagedClusters_GetMeshUpgradeProfile` | L0 | — | `Microsoft.ContainerService/managedClusters/meshUpgradeProfiles/read` | — | none | control |
+| `ManagedClusters_GetUpgradeProfile` | L0 | — | `Microsoft.ContainerService/managedClusters/upgradeProfiles/read` | — | none | control |
+| `ManagedClusters_List` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/read` | managed_cluster:List | none | control |
+| `ManagedClusters_ListByResourceGroup` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/read` | managed_cluster:List | none | control |
+| `ManagedClusters_ListClusterAdminCredentials` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/listClusterAdminCredential/action` | custom | none | control |
+| `ManagedClusters_ListClusterMonitoringUserCredentials` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/listClusterMonitoringUserCredential/action` | custom | none | control |
+| `ManagedClusters_ListClusterUserCredentials` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/listClusterUserCredential/action` | custom | none | control |
+| `ManagedClusters_ListKubernetesVersions` | L0 | — | `Microsoft.ContainerService/locations/kubernetesVersions/read` | — | none | control |
+| `ManagedClusters_ListMeshRevisionProfiles` | L0 | — | `Microsoft.ContainerService/locations/meshRevisionProfiles/read` | — | none | control |
+| `ManagedClusters_ListMeshUpgradeProfiles` | L0 | — | `Microsoft.ContainerService/managedClusters/meshUpgradeProfiles/read` | — | none | control |
+| `ManagedClusters_ListOutboundNetworkDependenciesEndpoints` | L0 | — | `Microsoft.ContainerService/managedClusters/outboundNetworkDependenciesEndpoints/read` | — | none | control |
+| `ManagedClusters_ResetAADProfile` | L0 | — | `Microsoft.ContainerService/managedClusters/resetAADProfile/action` | — | action | control |
+| `ManagedClusters_ResetServicePrincipalProfile` | L0 | — | `Microsoft.ContainerService/managedClusters/resetServicePrincipalProfile/action` | — | action | control |
+| `ManagedClusters_RotateClusterCertificates` | L0 | — | `Microsoft.ContainerService/managedClusters/rotateClusterCertificates/action` | — | action | control |
+| `ManagedClusters_RotateServiceAccountSigningKeys` | L0 | — | `Microsoft.ContainerService/managedClusters/rotateServiceAccountSigningKeys/action` | — | action | control |
+| `ManagedClusters_RunCommand` | L0 | — | `Microsoft.ContainerService/managedClusters/runCommand/action` | — | action | control |
+| `ManagedClusters_Start` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/start/action` | custom | action | control |
+| `ManagedClusters_Stop` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/stop/action` | custom | action | control |
+| `ManagedClusters_UpdateTags` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/write` | managed_cluster:Update | update | control |
+| `ManagedNamespaces_CreateOrUpdate` | L0 | — | `Microsoft.ContainerService/managedClusters/managedNamespaces/write` | — | create | control |
+| `ManagedNamespaces_Delete` | L0 | — | `Microsoft.ContainerService/managedClusters/managedNamespaces/delete` | — | delete | control |
+| `ManagedNamespaces_Get` | L0 | — | `Microsoft.ContainerService/managedClusters/managedNamespaces/read` | — | none | control |
+| `ManagedNamespaces_ListByManagedCluster` | L0 | — | `Microsoft.ContainerService/managedClusters/managedNamespaces/read` | — | none | control |
+| `ManagedNamespaces_ListCredential` | L0 | — | `Microsoft.ContainerService/managedClusters/managedNamespaces/listCredential/action` | — | none | control |
+| `ManagedNamespaces_Update` | L0 | — | `Microsoft.ContainerService/managedClusters/managedNamespaces/write` | — | none | control |
+| `Operations_List` | L0 | — | `Microsoft.ContainerService/operations/read` | — | none | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.ContainerService/managedClusters/privateEndpointConnections/delete` | — | delete | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.ContainerService/managedClusters/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_List` | L0 | — | `Microsoft.ContainerService/managedClusters/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_Update` | L0 | — | `Microsoft.ContainerService/managedClusters/privateEndpointConnections/write` | — | none | control |
+| `PrivateLinkResources_List` | L0 | — | `Microsoft.ContainerService/managedClusters/privateLinkResources/read` | — | none | control |
+| `ResolvePrivateLinkServiceId_POST` | L0 | — | `Microsoft.ContainerService/managedClusters/resolvePrivateLinkServiceId/action` | — | none | control |
+| `Snapshots_CreateOrUpdate` | L0 | — | `Microsoft.ContainerService/snapshots/write` | — | none | control |
+| `Snapshots_Delete` | L0 | — | `Microsoft.ContainerService/snapshots/delete` | — | none | control |
+| `Snapshots_Get` | L0 | — | `Microsoft.ContainerService/snapshots/read` | — | none | control |
+| `Snapshots_List` | L0 | — | `Microsoft.ContainerService/snapshots/read` | — | none | control |
+| `Snapshots_ListByResourceGroup` | L0 | — | `Microsoft.ContainerService/snapshots/read` | — | none | control |
+| `Snapshots_UpdateTags` | L0 | — | `Microsoft.ContainerService/snapshots/write` | — | none | control |
+| `TrustedAccessRoleBindings_CreateOrUpdate` | L0 | — | `Microsoft.ContainerService/managedClusters/trustedAccessRoleBindings/write` | — | create | control |
+| `TrustedAccessRoleBindings_Delete` | L0 | — | `Microsoft.ContainerService/managedClusters/trustedAccessRoleBindings/delete` | — | delete | control |
+| `TrustedAccessRoleBindings_Get` | L0 | — | `Microsoft.ContainerService/managedClusters/trustedAccessRoleBindings/read` | — | none | control |
+| `TrustedAccessRoleBindings_List` | L0 | — | `Microsoft.ContainerService/managedClusters/trustedAccessRoleBindings/read` | — | none | control |
+| `TrustedAccessRoles_List` | L0 | — | `Microsoft.ContainerService/locations/trustedAccessRoles/read` | — | none | control |
+
+### azure-cosmosdb
+
+Azure Cosmos DB accounts, SQL databases and containers (control plane) — `mcle-svc-azure-cosmosdb` — spec `specs/azure/api/cosmosdb.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.DocumentDB 2024-08-15) @ 2024-08-15), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CassandraResources_CreateUpdateCassandraKeyspace` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/write` | — | create | control |
+| `CassandraResources_CreateUpdateCassandraTable` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables/write` | — | create | control |
+| `CassandraResources_DeleteCassandraKeyspace` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/delete` | — | delete | control |
+| `CassandraResources_DeleteCassandraTable` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables/delete` | — | delete | control |
+| `CassandraResources_GetCassandraKeyspace` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/read` | — | none | control |
+| `CassandraResources_GetCassandraKeyspaceThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/throughputSettings/read` | — | none | control |
+| `CassandraResources_GetCassandraTable` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables/read` | — | none | control |
+| `CassandraResources_GetCassandraTableThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables/throughputSettings/read` | — | none | control |
+| `CassandraResources_ListCassandraKeyspaces` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/read` | — | none | control |
+| `CassandraResources_ListCassandraTables` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables/read` | — | none | control |
+| `CassandraResources_MigrateCassandraKeyspaceToAutoscale` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/throughputSettings/migrateToAutoscale/action` | — | action | control |
+| `CassandraResources_MigrateCassandraKeyspaceToManualThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/throughputSettings/migrateToManualThroughput/action` | — | action | control |
+| `CassandraResources_MigrateCassandraTableToAutoscale` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables/throughputSettings/migrateToAutoscale/action` | — | action | control |
+| `CassandraResources_MigrateCassandraTableToManualThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables/throughputSettings/migrateToManualThroughput/action` | — | action | control |
+| `CassandraResources_UpdateCassandraKeyspaceThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/throughputSettings/write` | — | create | control |
+| `CassandraResources_UpdateCassandraTableThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/cassandraKeyspaces/tables/throughputSettings/write` | — | create | control |
+| `CollectionPartitionRegion_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/region/databases/collections/partitions/read` | — | none | control |
+| `CollectionPartition_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/collections/partitions/read` | — | none | control |
+| `CollectionPartition_ListUsages` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/collections/partitions/read` | — | none | control |
+| `CollectionRegion_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/region/databases/collections/metrics/read` | — | none | control |
+| `Collection_ListMetricDefinitions` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/collections/metricDefinitions/read` | — | none | control |
+| `Collection_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/collections/metrics/read` | — | none | control |
+| `Collection_ListUsages` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/collections/usages/read` | — | none | control |
+| `DatabaseAccountRegion_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/region/metrics/read` | — | none | control |
+| `DatabaseAccounts_CheckNameExists` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccountNames/read` | custom | none | control |
+| `DatabaseAccounts_CreateOrUpdate` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/write` | account:Upsert | create | control |
+| `DatabaseAccounts_Delete` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/delete` | account:Delete | delete | control |
+| `DatabaseAccounts_FailoverPriorityChange` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/failoverPriorityChange/action` | — | action | control |
+| `DatabaseAccounts_Get` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/read` | account:Read | none | control |
+| `DatabaseAccounts_GetReadOnlyKeys` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readonlykeys/read` | custom | none | control |
+| `DatabaseAccounts_List` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/read` | account:List | none | control |
+| `DatabaseAccounts_ListByResourceGroup` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/read` | account:List | none | control |
+| `DatabaseAccounts_ListConnectionStrings` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/listConnectionStrings/action` | custom | none | control |
+| `DatabaseAccounts_ListKeys` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/listKeys/action` | custom | none | control |
+| `DatabaseAccounts_ListMetricDefinitions` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/metricDefinitions/read` | — | none | control |
+| `DatabaseAccounts_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/metrics/read` | — | none | control |
+| `DatabaseAccounts_ListReadOnlyKeys` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readonlykeys/action` | custom | none | control |
+| `DatabaseAccounts_ListUsages` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/usages/read` | — | none | control |
+| `DatabaseAccounts_OfflineRegion` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/offlineRegion/action` | — | action | control |
+| `DatabaseAccounts_OnlineRegion` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/onlineRegion/action` | — | action | control |
+| `DatabaseAccounts_RegenerateKey` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/regenerateKey/action` | custom | action | control |
+| `DatabaseAccounts_Update` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/write` | account:Update | update | control |
+| `Database_ListMetricDefinitions` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/metricDefinitions/read` | — | none | control |
+| `Database_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/metrics/read` | — | none | control |
+| `Database_ListUsages` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/usages/read` | — | none | control |
+| `GremlinResources_CreateUpdateGremlinDatabase` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/write` | — | create | control |
+| `GremlinResources_CreateUpdateGremlinGraph` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/graphs/write` | — | create | control |
+| `GremlinResources_DeleteGremlinDatabase` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/delete` | — | delete | control |
+| `GremlinResources_DeleteGremlinGraph` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/graphs/delete` | — | delete | control |
+| `GremlinResources_GetGremlinDatabase` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/read` | — | none | control |
+| `GremlinResources_GetGremlinDatabaseThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/throughputSettings/read` | — | none | control |
+| `GremlinResources_GetGremlinGraph` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/graphs/read` | — | none | control |
+| `GremlinResources_GetGremlinGraphThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/graphs/throughputSettings/read` | — | none | control |
+| `GremlinResources_ListGremlinDatabases` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/read` | — | none | control |
+| `GremlinResources_ListGremlinGraphs` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/graphs/read` | — | none | control |
+| `GremlinResources_MigrateGremlinDatabaseToAutoscale` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/throughputSettings/migrateToAutoscale/action` | — | action | control |
+| `GremlinResources_MigrateGremlinDatabaseToManualThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/throughputSettings/migrateToManualThroughput/action` | — | action | control |
+| `GremlinResources_MigrateGremlinGraphToAutoscale` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/graphs/throughputSettings/migrateToAutoscale/action` | — | action | control |
+| `GremlinResources_MigrateGremlinGraphToManualThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/graphs/throughputSettings/migrateToManualThroughput/action` | — | action | control |
+| `GremlinResources_UpdateGremlinDatabaseThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/throughputSettings/write` | — | create | control |
+| `GremlinResources_UpdateGremlinGraphThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/gremlinDatabases/graphs/throughputSettings/write` | — | create | control |
+| `Locations_Get` | L0 | — | `Microsoft.DocumentDB/locations/read` | — | none | control |
+| `Locations_List` | L0 | — | `Microsoft.DocumentDB/locations/read` | — | none | control |
+| `MongoDBResources_CreateUpdateMongoDBCollection` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections/write` | — | create | control |
+| `MongoDBResources_CreateUpdateMongoDBDatabase` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/write` | — | create | control |
+| `MongoDBResources_DeleteMongoDBCollection` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections/delete` | — | delete | control |
+| `MongoDBResources_DeleteMongoDBDatabase` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/delete` | — | delete | control |
+| `MongoDBResources_GetMongoDBCollection` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections/read` | — | none | control |
+| `MongoDBResources_GetMongoDBCollectionThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections/throughputSettings/read` | — | none | control |
+| `MongoDBResources_GetMongoDBDatabase` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/read` | — | none | control |
+| `MongoDBResources_GetMongoDBDatabaseThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/throughputSettings/read` | — | none | control |
+| `MongoDBResources_ListMongoDBCollections` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections/read` | — | none | control |
+| `MongoDBResources_ListMongoDBDatabases` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/read` | — | none | control |
+| `MongoDBResources_MigrateMongoDBCollectionToAutoscale` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections/throughputSettings/migrateToAutoscale/action` | — | action | control |
+| `MongoDBResources_MigrateMongoDBCollectionToManualThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections/throughputSettings/migrateToManualThroughput/action` | — | action | control |
+| `MongoDBResources_MigrateMongoDBDatabaseToAutoscale` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/throughputSettings/migrateToAutoscale/action` | — | action | control |
+| `MongoDBResources_MigrateMongoDBDatabaseToManualThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/throughputSettings/migrateToManualThroughput/action` | — | action | control |
+| `MongoDBResources_UpdateMongoDBCollectionThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections/throughputSettings/write` | — | create | control |
+| `MongoDBResources_UpdateMongoDBDatabaseThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/throughputSettings/write` | — | create | control |
+| `Operations_List` | L0 | — | `Microsoft.DocumentDB/operations/read` | — | none | control |
+| `PartitionKeyRangeIdRegion_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/region/databases/collections/partitionKeyRangeId/metrics/read` | — | none | control |
+| `PartitionKeyRangeId_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/collections/partitionKeyRangeId/metrics/read` | — | none | control |
+| `PercentileSourceTarget_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sourceRegion/targetRegion/percentile/read` | — | none | control |
+| `PercentileTarget_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/targetRegion/percentile/read` | — | none | control |
+| `Percentile_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/percentile/read` | — | none | control |
+| `SqlResources_CreateUpdateClientEncryptionKey` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/clientEncryptionKeys/write` | — | create | control |
+| `SqlResources_CreateUpdateSqlContainer` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write` | sql_container:Upsert | create | control |
+| `SqlResources_CreateUpdateSqlDatabase` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/write` | sql_database:Upsert | create | control |
+| `SqlResources_CreateUpdateSqlStoredProcedure` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/storedProcedures/write` | — | create | control |
+| `SqlResources_CreateUpdateSqlTrigger` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/triggers/write` | — | create | control |
+| `SqlResources_CreateUpdateSqlUserDefinedFunction` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/userDefinedFunctions/write` | — | create | control |
+| `SqlResources_DeleteSqlContainer` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/delete` | sql_container:Delete | delete | control |
+| `SqlResources_DeleteSqlDatabase` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/delete` | sql_database:Delete | delete | control |
+| `SqlResources_DeleteSqlStoredProcedure` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/storedProcedures/delete` | — | delete | control |
+| `SqlResources_DeleteSqlTrigger` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/triggers/delete` | — | delete | control |
+| `SqlResources_DeleteSqlUserDefinedFunction` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/userDefinedFunctions/delete` | — | delete | control |
+| `SqlResources_GetClientEncryptionKey` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/clientEncryptionKeys/read` | — | none | control |
+| `SqlResources_GetSqlContainer` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/read` | sql_container:Read | none | control |
+| `SqlResources_GetSqlContainerThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/throughputSettings/read` | — | none | control |
+| `SqlResources_GetSqlDatabase` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/read` | sql_database:Read | none | control |
+| `SqlResources_GetSqlDatabaseThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/throughputSettings/read` | — | none | control |
+| `SqlResources_GetSqlStoredProcedure` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/storedProcedures/read` | — | none | control |
+| `SqlResources_GetSqlTrigger` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/triggers/read` | — | none | control |
+| `SqlResources_GetSqlUserDefinedFunction` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/userDefinedFunctions/read` | — | none | control |
+| `SqlResources_ListClientEncryptionKeys` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/clientEncryptionKeys/read` | — | none | control |
+| `SqlResources_ListSqlContainers` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/read` | sql_container:List | none | control |
+| `SqlResources_ListSqlDatabases` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/read` | sql_database:List | none | control |
+| `SqlResources_ListSqlStoredProcedures` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/storedProcedures/read` | — | none | control |
+| `SqlResources_ListSqlTriggers` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/triggers/read` | — | none | control |
+| `SqlResources_ListSqlUserDefinedFunctions` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/userDefinedFunctions/read` | — | none | control |
+| `SqlResources_MigrateSqlContainerToAutoscale` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/throughputSettings/migrateToAutoscale/action` | — | action | control |
+| `SqlResources_MigrateSqlContainerToManualThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/throughputSettings/migrateToManualThroughput/action` | — | action | control |
+| `SqlResources_MigrateSqlDatabaseToAutoscale` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/throughputSettings/migrateToAutoscale/action` | — | action | control |
+| `SqlResources_MigrateSqlDatabaseToManualThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/throughputSettings/migrateToManualThroughput/action` | — | action | control |
+| `SqlResources_UpdateSqlContainerThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/throughputSettings/write` | — | create | control |
+| `SqlResources_UpdateSqlDatabaseThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/throughputSettings/write` | — | create | control |
+| `TableResources_CreateUpdateTable` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/tables/write` | — | create | control |
+| `TableResources_DeleteTable` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/tables/delete` | — | delete | control |
+| `TableResources_GetTable` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/tables/read` | — | none | control |
+| `TableResources_GetTableThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/tables/throughputSettings/read` | — | none | control |
+| `TableResources_ListTables` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/tables/read` | — | none | control |
+| `TableResources_MigrateTableToAutoscale` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/tables/throughputSettings/migrateToAutoscale/action` | — | action | control |
+| `TableResources_MigrateTableToManualThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/tables/throughputSettings/migrateToManualThroughput/action` | — | action | control |
+| `TableResources_UpdateTableThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/tables/throughputSettings/write` | — | create | control |
 
 ### azure-dns
 
@@ -2537,6 +2861,131 @@ Event Hubs (namespaces, event hubs, consumer groups) — `mcle-svc-azure-eventhu
 | `PrivateEndpointConnections_List` | L0 | — | `Microsoft.EventHub/namespaces/privateEndpointConnections/read` | — | none | control |
 | `PrivateLinkResources_Get` | L0 | — | `Microsoft.EventHub/namespaces/privateLinkResources/read` | — | none | control |
 
+### azure-loadbalancer
+
+Azure Load Balancer (control plane) — `mcle-svc-azure-loadbalancer` — spec `specs/azure/api/loadbalancer.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Network 2025-07-01) @ 2025-07-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `InboundNatRules_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/write` | custom | create | control |
+| `InboundNatRules_Delete` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/delete` | custom | delete | control |
+| `InboundNatRules_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/read` | custom | none | control |
+| `InboundNatRules_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/inboundNatRules/read` | custom | none | control |
+| `LoadBalancerBackendAddressPools_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/write` | custom | create | control |
+| `LoadBalancerBackendAddressPools_Delete` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/delete` | custom | delete | control |
+| `LoadBalancerBackendAddressPools_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/read` | custom | none | control |
+| `LoadBalancerBackendAddressPools_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/backendAddressPools/read` | custom | none | control |
+| `LoadBalancerFrontendIPConfigurations_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/frontendIPConfigurations/read` | custom | none | control |
+| `LoadBalancerFrontendIPConfigurations_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/frontendIPConfigurations/read` | custom | none | control |
+| `LoadBalancerLoadBalancingRules_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/loadBalancingRules/read` | custom | none | control |
+| `LoadBalancerLoadBalancingRules_Health` | L0 | — | `Microsoft.Network/loadBalancers/loadBalancingRules/health/action` | — | action | control |
+| `LoadBalancerLoadBalancingRules_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/loadBalancingRules/read` | custom | none | control |
+| `LoadBalancerNetworkInterfaces_List` | L0 | — | `Microsoft.Network/loadBalancers/networkInterfaces/read` | — | none | control |
+| `LoadBalancerOutboundRules_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/outboundRules/read` | custom | none | control |
+| `LoadBalancerOutboundRules_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/outboundRules/read` | custom | none | control |
+| `LoadBalancerProbes_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/probes/read` | custom | none | control |
+| `LoadBalancerProbes_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/probes/read` | custom | none | control |
+| `LoadBalancers_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/loadBalancers/write` | load_balancer:Upsert | create | control |
+| `LoadBalancers_Delete` | L1 | ✔ | `Microsoft.Network/loadBalancers/delete` | load_balancer:Delete | delete | control |
+| `LoadBalancers_Get` | L1 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:Read | none | control |
+| `LoadBalancers_List` | L1 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:List | none | control |
+| `LoadBalancers_ListAll` | L1 | ✔ | `Microsoft.Network/loadBalancers/read` | load_balancer:List | none | control |
+| `LoadBalancers_ListInboundNatRulePortMappings` | L0 | — | `Microsoft.Network/loadBalancers/backendAddressPools/queryInboundNatRulePortMapping/action` | — | action | control |
+| `LoadBalancers_MigrateToIpBased` | L0 | — | `Microsoft.Network/loadBalancers/migrateToIpBased/action` | — | none | control |
+| `LoadBalancers_SwapPublicIpAddresses` | L0 | — | `Microsoft.Network/locations/setLoadBalancerFrontendPublicIpAddresses/action` | — | action | control |
+| `LoadBalancers_UpdateTags` | L1 | ✔ | `Microsoft.Network/loadBalancers/write` | load_balancer:Update | none | control |
+
+### azure-loganalytics
+
+Log Analytics workspaces (control plane) — `mcle-svc-azure-loganalytics` — spec `specs/azure/api/operationalinsights.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.OperationalInsights 2025-07-01) @ 2025-07-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AvailableServiceTiers_ListByWorkspace` | L0 | — | `Microsoft.OperationalInsights/workspaces/availableServiceTiers/read` | — | none | control |
+| `Clusters_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/clusters/write` | — | create | control |
+| `Clusters_Delete` | L0 | — | `Microsoft.OperationalInsights/clusters/delete` | — | delete | control |
+| `Clusters_Get` | L0 | — | `Microsoft.OperationalInsights/clusters/read` | — | none | control |
+| `Clusters_List` | L0 | — | `Microsoft.OperationalInsights/clusters/read` | — | none | control |
+| `Clusters_ListByResourceGroup` | L0 | — | `Microsoft.OperationalInsights/clusters/read` | — | none | control |
+| `Clusters_Update` | L0 | — | `Microsoft.OperationalInsights/clusters/write` | — | update | control |
+| `DataExports_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/workspaces/dataExports/write` | — | none | control |
+| `DataExports_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/dataExports/delete` | — | none | control |
+| `DataExports_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/dataExports/read` | — | none | control |
+| `DataExports_ListByWorkspace` | L0 | — | `Microsoft.OperationalInsights/workspaces/dataExports/read` | — | none | control |
+| `DataSources_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/workspaces/dataSources/write` | — | none | control |
+| `DataSources_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/dataSources/delete` | — | none | control |
+| `DataSources_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/dataSources/read` | — | none | control |
+| `DataSources_ListByWorkspace` | L0 | — | `Microsoft.OperationalInsights/workspaces/dataSources/read` | — | none | control |
+| `DeletedWorkspaces_List` | L1 | ✔ | `Microsoft.OperationalInsights/deletedWorkspaces/read` | custom | none | control |
+| `DeletedWorkspaces_ListByResourceGroup` | L1 | ✔ | `Microsoft.OperationalInsights/deletedWorkspaces/read` | custom | none | control |
+| `Gateways_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/gateways/delete` | — | none | control |
+| `IntelligencePacks_Disable` | L0 | — | `Microsoft.OperationalInsights/workspaces/intelligencePacks/Disable/action` | — | none | control |
+| `IntelligencePacks_Enable` | L0 | — | `Microsoft.OperationalInsights/workspaces/intelligencePacks/Enable/action` | — | none | control |
+| `IntelligencePacks_List` | L0 | — | `Microsoft.OperationalInsights/workspaces/intelligencePacks/read` | — | none | control |
+| `LinkedServices_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/workspaces/linkedServices/write` | — | create | control |
+| `LinkedServices_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/linkedServices/delete` | — | delete | control |
+| `LinkedServices_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/linkedServices/read` | — | none | control |
+| `LinkedServices_ListByWorkspace` | L0 | — | `Microsoft.OperationalInsights/workspaces/linkedServices/read` | — | none | control |
+| `LinkedStorageAccounts_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/workspaces/linkedStorageAccounts/write` | — | none | control |
+| `LinkedStorageAccounts_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/linkedStorageAccounts/delete` | — | none | control |
+| `LinkedStorageAccounts_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/linkedStorageAccounts/read` | — | none | control |
+| `LinkedStorageAccounts_ListByWorkspace` | L0 | — | `Microsoft.OperationalInsights/workspaces/linkedStorageAccounts/read` | — | none | control |
+| `ManagementGroups_List` | L0 | — | `Microsoft.OperationalInsights/workspaces/managementGroups/read` | — | none | control |
+| `OperationStatuses_Get` | L0 | — | `Microsoft.OperationalInsights/locations/operationStatuses/read` | — | none | control |
+| `Operations_List` | L0 | — | `Microsoft.OperationalInsights/operations/read` | — | none | control |
+| `Queries_Delete` | L0 | — | `Microsoft.OperationalInsights/queryPacks/queries/delete` | — | none | control |
+| `Queries_Get` | L0 | — | `Microsoft.OperationalInsights/queryPacks/queries/read` | — | none | control |
+| `Queries_List` | L0 | — | `Microsoft.OperationalInsights/queryPacks/queries/read` | — | none | control |
+| `Queries_Put` | L0 | — | `Microsoft.OperationalInsights/queryPacks/queries/write` | — | none | control |
+| `Queries_Search` | L0 | — | `Microsoft.OperationalInsights/queryPacks/queries/action` | — | none | control |
+| `Queries_Update` | L0 | — | `Microsoft.OperationalInsights/queryPacks/queries/write` | — | none | control |
+| `QueryPacks_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/queryPacks/write` | — | none | control |
+| `QueryPacks_CreateOrUpdateWithoutName` | L0 | — | `Microsoft.OperationalInsights/queryPacks/write` | — | none | control |
+| `QueryPacks_Delete` | L0 | — | `Microsoft.OperationalInsights/queryPacks/delete` | — | none | control |
+| `QueryPacks_Get` | L0 | — | `Microsoft.OperationalInsights/queryPacks/read` | — | none | control |
+| `QueryPacks_List` | L0 | — | `Microsoft.OperationalInsights/queryPacks/read` | — | none | control |
+| `QueryPacks_ListByResourceGroup` | L0 | — | `Microsoft.OperationalInsights/queryPacks/read` | — | none | control |
+| `QueryPacks_UpdateTags` | L0 | — | `Microsoft.OperationalInsights/queryPacks/write` | — | none | control |
+| `SavedSearches_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/workspaces/savedSearches/write` | — | none | control |
+| `SavedSearches_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/savedSearches/delete` | — | none | control |
+| `SavedSearches_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/savedSearches/read` | — | none | control |
+| `SavedSearches_ListByWorkspace` | L0 | — | `Microsoft.OperationalInsights/workspaces/savedSearches/read` | — | none | control |
+| `Schema_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/schema/action` | — | none | control |
+| `SharedKeys_GetSharedKeys` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/sharedKeys/action` | custom | none | control |
+| `SharedKeys_Regenerate` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/regenerateSharedKey/action` | custom | none | control |
+| `StorageInsightConfigs_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/workspaces/storageInsightConfigs/write` | — | none | control |
+| `StorageInsightConfigs_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/storageInsightConfigs/delete` | — | none | control |
+| `StorageInsightConfigs_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/storageInsightConfigs/read` | — | none | control |
+| `StorageInsightConfigs_ListByWorkspace` | L0 | — | `Microsoft.OperationalInsights/workspaces/storageInsightConfigs/read` | — | none | control |
+| `SummaryLogs_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/workspaces/summaryLogs/write` | — | create | control |
+| `SummaryLogs_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/summaryLogs/delete` | — | delete | control |
+| `SummaryLogs_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/summaryLogs/read` | — | none | control |
+| `SummaryLogs_ListByWorkspace` | L0 | — | `Microsoft.OperationalInsights/workspaces/summaryLogs/read` | — | none | control |
+| `SummaryLogs_RetryBin` | L0 | — | `Microsoft.OperationalInsights/workspaces/summaryLogs/retrybin/action` | — | action | control |
+| `SummaryLogs_Start` | L0 | — | `Microsoft.OperationalInsights/workspaces/summaryLogs/start/action` | — | action | control |
+| `SummaryLogs_Stop` | L0 | — | `Microsoft.OperationalInsights/workspaces/summaryLogs/stop/action` | — | none | control |
+| `Tables_CancelSearch` | L0 | — | `Microsoft.OperationalInsights/workspaces/tables/cancelSearch/action` | — | none | control |
+| `Tables_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/workspaces/tables/write` | — | create | control |
+| `Tables_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/tables/delete` | — | delete | control |
+| `Tables_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/tables/read` | — | none | control |
+| `Tables_ListByWorkspace` | L0 | — | `Microsoft.OperationalInsights/workspaces/tables/read` | — | none | control |
+| `Tables_Migrate` | L0 | — | `Microsoft.OperationalInsights/workspaces/tables/migrate/action` | — | none | control |
+| `Tables_Update` | L0 | — | `Microsoft.OperationalInsights/workspaces/tables/write` | — | update | control |
+| `Usages_List` | L0 | — | `Microsoft.OperationalInsights/workspaces/usages/read` | — | none | control |
+| `WorkspacePurge_GetPurgeStatus` | L0 | — | `Microsoft.OperationalInsights/workspaces/operations/read` | — | none | control |
+| `WorkspacePurge_Purge` | L0 | — | `Microsoft.OperationalInsights/workspaces/purge/action` | — | none | control |
+| `Workspaces_CreateOrUpdate` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/write` | workspace:Upsert | create | control |
+| `Workspaces_Delete` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/delete` | workspace:Delete | delete | control |
+| `Workspaces_Failback` | L0 | — | `Microsoft.OperationalInsights/workspaces/failback/action` | — | action | control |
+| `Workspaces_Failover` | L0 | — | `Microsoft.OperationalInsights/locations/workspaces/failover/action` | — | action | control |
+| `Workspaces_Get` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/read` | workspace:Read | none | control |
+| `Workspaces_GetNSP` | L0 | — | `Microsoft.OperationalInsights/workspaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `Workspaces_List` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/read` | workspace:List | none | control |
+| `Workspaces_ListByResourceGroup` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/read` | workspace:List | none | control |
+| `Workspaces_ListNSP` | L0 | — | `Microsoft.OperationalInsights/workspaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `Workspaces_ReconcileNSP` | L0 | — | `Microsoft.OperationalInsights/workspaces/networkSecurityPerimeterConfigurations/reconcile/action` | — | action | control |
+| `Workspaces_Update` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/write` | workspace:Update | none | control |
+
 ### azure-managedidentity
 
 Managed identity (IMDS and App Service) — `mcle-svc-azure-managedidentity` — spec `specs/azure/api/managedidentity.json` (openapi, MCLE-authored @ 2.0), protocol `rest`
@@ -2564,6 +3013,87 @@ Managed identities (user-assigned identities, federated credentials) — `mcle-s
 | `UserAssignedIdentities_ListByResourceGroup` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:List | none | control |
 | `UserAssignedIdentities_ListBySubscription` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:List | none | control |
 | `UserAssignedIdentities_Update` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/write` | user_assigned_identity:Update | none | control |
+
+### azure-postgresql
+
+Azure Database for PostgreSQL flexible servers (control plane) — `mcle-svc-azure-postgresql` — spec `specs/azure/api/postgresql-flexible.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.DBforPostgreSQL 2026-10-01) @ 2026-10-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AdministratorsMicrosoftEntra_CreateOrUpdate` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/administrators/write` | administrator:Upsert | create | control |
+| `AdministratorsMicrosoftEntra_Delete` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/administrators/delete` | administrator:Delete | delete | control |
+| `AdministratorsMicrosoftEntra_Get` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/administrators/read` | administrator:Read | none | control |
+| `AdministratorsMicrosoftEntra_ListByServer` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/administrators/read` | administrator:List | none | control |
+| `AdvancedThreatProtectionSettings_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/advancedThreatProtectionSettings/read` | — | none | control |
+| `AdvancedThreatProtectionSettings_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/advancedThreatProtectionSettings/read` | — | none | control |
+| `BackupsAutomaticAndOnDemand_Create` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/backups/write` | — | create | control |
+| `BackupsAutomaticAndOnDemand_Delete` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/backups/delete` | — | delete | control |
+| `BackupsAutomaticAndOnDemand_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/backups/read` | — | none | control |
+| `BackupsAutomaticAndOnDemand_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/backups/read` | — | none | control |
+| `BackupsLongTermRetention_CheckPrerequisites` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/ltrPreBackup/action` | — | none | control |
+| `BackupsLongTermRetention_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/ltrBackupOperations/read` | — | none | control |
+| `BackupsLongTermRetention_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/ltrBackupOperations/read` | — | none | control |
+| `BackupsLongTermRetention_Start` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/startLtrBackup/action` | — | action | control |
+| `CapabilitiesByLocation_List` | L0 | — | `Microsoft.DBforPostgreSQL/locations/capabilities/read` | — | none | control |
+| `CapabilitiesByServer_List` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/capabilities/read` | — | none | control |
+| `CapturedLogs_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/logFiles/read` | — | none | control |
+| `Configurations_Get` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/read` | custom | none | control |
+| `Configurations_ListByServer` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/read` | configuration:List | none | control |
+| `Configurations_Put` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/write` | configuration:Upsert | create | control |
+| `Configurations_Update` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/write` | configuration:Update | update | control |
+| `Databases_Create` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/write` | database:Upsert | create | control |
+| `Databases_Delete` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/delete` | database:Delete | delete | control |
+| `Databases_Get` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/read` | database:Read | none | control |
+| `Databases_ListByServer` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/read` | database:List | none | control |
+| `FirewallRules_CreateOrUpdate` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/write` | firewall_rule:Upsert | create | control |
+| `FirewallRules_Delete` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/delete` | firewall_rule:Delete | delete | control |
+| `FirewallRules_Get` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/read` | firewall_rule:Read | none | control |
+| `FirewallRules_ListByServer` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/read` | firewall_rule:List | none | control |
+| `MaintenanceEvents_ApplyNow` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/maintenanceEvents/applyNow/action` | — | action | control |
+| `MaintenanceEvents_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/maintenanceEvents/read` | — | none | control |
+| `MaintenanceEvents_List` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/maintenanceEvents/read` | — | none | control |
+| `MaintenanceEvents_Reschedule` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/maintenanceEvents/reschedule/action` | — | action | control |
+| `MajorVersionUpgradePrecheck_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/majorVersionUpgradePrecheck/read` | — | none | control |
+| `MajorVersionUpgradePrecheck_List` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/majorVersionUpgradePrecheck/read` | — | none | control |
+| `Migrations_Cancel` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/migrations/delete` | — | none | control |
+| `Migrations_CheckNameAvailability` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/checkMigrationNameAvailability/action` | — | none | control |
+| `Migrations_Create` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/migrations/write` | — | none | control |
+| `Migrations_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/migrations/read` | — | none | control |
+| `Migrations_ListByTargetServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/migrations/read` | — | none | control |
+| `Migrations_Update` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/migrations/write` | — | none | control |
+| `NameAvailability_CheckGlobally` | L0 | — | `Microsoft.DBforPostgreSQL/checkNameAvailability/action` | — | none | control |
+| `NameAvailability_CheckWithLocation` | L0 | — | `Microsoft.DBforPostgreSQL/locations/checkNameAvailability/action` | — | none | control |
+| `Operations_List` | L0 | — | `Microsoft.DBforPostgreSQL/operations/read` | — | none | control |
+| `PrivateDnsZoneSuffix_Get` | L0 | — | `Microsoft.DBforPostgreSQL/getPrivateDnsZoneSuffix/action` | — | none | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/privateEndpointConnections/delete` | — | delete | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_Update` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/privateEndpointConnections/write` | — | create | control |
+| `PrivateLinkResources_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/privateLinkResources/read` | — | none | control |
+| `PrivateLinkResources_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/privateLinkResources/read` | — | none | control |
+| `QuotaUsages_List` | L0 | — | `Microsoft.DBforPostgreSQL/locations/resourceType/usages/read` | — | none | control |
+| `Replicas_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/replicas/read` | — | none | control |
+| `ServerThreatProtectionSettings_CreateOrUpdate` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/advancedThreatProtectionSettings/write` | — | create | control |
+| `Servers_CreateOrUpdate` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/write` | server:Upsert | create | control |
+| `Servers_Delete` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/delete` | server:Delete | delete | control |
+| `Servers_Get` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/read` | server:Read | none | control |
+| `Servers_ListByResourceGroup` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/read` | server:List | none | control |
+| `Servers_ListBySubscription` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/read` | server:List | none | control |
+| `Servers_MigrateNetworkMode` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/migrateNetwork/action` | — | action | control |
+| `Servers_Restart` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/restart/action` | custom | action | control |
+| `Servers_Start` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/start/action` | custom | action | control |
+| `Servers_StartMajorVersionUpgradePrecheck` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/startMajorVersionUpgradePrecheck/action` | — | action | control |
+| `Servers_Stop` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/stop/action` | custom | action | control |
+| `Servers_Update` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/write` | server:Update | update | control |
+| `TuningOptions_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/tuningOptions/read` | — | none | control |
+| `TuningOptions_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/tuningOptions/read` | — | none | control |
+| `TuningOptions_ListRecommendations` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/tuningOptions/recommendations/read` | — | none | control |
+| `VirtualEndpoints_Create` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/virtualendpoints/write` | — | create | control |
+| `VirtualEndpoints_Delete` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/virtualendpoints/delete` | — | delete | control |
+| `VirtualEndpoints_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/virtualendpoints/read` | — | none | control |
+| `VirtualEndpoints_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/virtualendpoints/read` | — | none | control |
+| `VirtualEndpoints_Update` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/virtualendpoints/write` | — | update | control |
+| `VirtualNetworkSubnetUsage_List` | L0 | — | `Microsoft.DBforPostgreSQL/locations/checkVirtualNetworkSubnetUsage/action` | — | none | control |
 
 ### azure-privatedns
 
@@ -2713,6 +3243,519 @@ Service Bus (namespaces, queues, topics, subscriptions) — `mcle-svc-azure-serv
 | `Topics_ListByNamespace` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/read` | topic:List | none | control |
 | `Topics_ListKeys` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/listKeys/action` | custom | none | control |
 | `Topics_RegenerateKeys` | L0 | — | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/regenerateKeys/action` | — | none | control |
+
+### azure-sql
+
+Azure SQL databases and their policies (control plane) — `mcle-svc-azure-sql` — spec `specs/azure/api/sql-databases.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Sql 2025-01-01) @ 2025-01-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `BackupShortTermRetentionPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/write` | short_term_retention_policy:Upsert | create | control |
+| `BackupShortTermRetentionPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/read` | short_term_retention_policy:Read | none | control |
+| `BackupShortTermRetentionPolicies_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/read` | short_term_retention_policy:List | none | control |
+| `BackupShortTermRetentionPolicies_Update` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies/write` | short_term_retention_policy:Update | update | control |
+| `DatabaseSecurityAlertPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/write` | security_alert_policy:Upsert | none | control |
+| `DatabaseSecurityAlertPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:Read | none | control |
+| `DatabaseSecurityAlertPolicies_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/securityAlertPolicies/read` | security_alert_policy:List | none | control |
+| `Databases_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/write` | database:Upsert | create | control |
+| `Databases_Delete` | L1 | ✔ | `Microsoft.Sql/servers/databases/delete` | database:Delete | delete | control |
+| `Databases_Export` | L0 | — | `Microsoft.Sql/servers/databases/export/action` | — | action | control |
+| `Databases_Failover` | L0 | — | `Microsoft.Sql/servers/databases/failover/action` | — | action | control |
+| `Databases_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/read` | database:Read | none | control |
+| `Databases_Import` | L0 | — | `Microsoft.Sql/servers/databases/import/action` | — | action | control |
+| `Databases_ListByElasticPool` | L0 | — | `Microsoft.Sql/servers/elasticPools/databases/read` | — | none | control |
+| `Databases_ListByServer` | L1 | ✔ | `Microsoft.Sql/servers/databases/read` | database:List | none | control |
+| `Databases_ListInaccessibleByServer` | L0 | — | `Microsoft.Sql/servers/inaccessibleDatabases/read` | — | none | control |
+| `Databases_Pause` | L1 | ✔ | `Microsoft.Sql/servers/databases/pause/action` | custom | action | control |
+| `Databases_Rename` | L0 | — | `Microsoft.Sql/servers/databases/move/action` | — | none | control |
+| `Databases_Resume` | L1 | ✔ | `Microsoft.Sql/servers/databases/resume/action` | custom | action | control |
+| `Databases_Update` | L1 | ✔ | `Microsoft.Sql/servers/databases/write` | database:Update | update | control |
+| `Databases_UpgradeDataWarehouse` | L0 | — | `Microsoft.Sql/servers/databases/upgradeDataWarehouse/action` | — | action | control |
+| `GeoBackupPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/write` | geo_backup_policy:Upsert | none | control |
+| `GeoBackupPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/read` | geo_backup_policy:Read | none | control |
+| `GeoBackupPolicies_List` | L1 | ✔ | `Microsoft.Sql/servers/databases/geoBackupPolicies/read` | geo_backup_policy:List | none | control |
+| `LongTermRetentionPolicies_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/write` | long_term_retention_policy:Upsert | create | control |
+| `LongTermRetentionPolicies_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/read` | long_term_retention_policy:Read | none | control |
+| `LongTermRetentionPolicies_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies/read` | long_term_retention_policy:List | none | control |
+| `ReplicationLinks_CreateOrUpdate` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/write` | — | create | control |
+| `ReplicationLinks_Delete` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/delete` | — | delete | control |
+| `ReplicationLinks_Failover` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/failover/action` | — | action | control |
+| `ReplicationLinks_FailoverAllowDataLoss` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/forceFailoverAllowDataLoss/action` | — | action | control |
+| `ReplicationLinks_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/replicationLinks/read` | replication_link:Read | none | control |
+| `ReplicationLinks_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/replicationLinks/read` | replication_link:List | none | control |
+| `ReplicationLinks_ListByServer` | L0 | — | `Microsoft.Sql/servers/replicationLinks/read` | — | none | control |
+| `ReplicationLinks_Update` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/write` | — | update | control |
+| `TransparentDataEncryptions_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/write` | transparent_data_encryption:Upsert | create | control |
+| `TransparentDataEncryptions_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:Read | none | control |
+| `TransparentDataEncryptions_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:List | none | control |
+| `TransparentDataEncryptions_Resume` | L0 | — | `Microsoft.Sql/servers/databases/transparentDataEncryption/resume/action` | — | action | control |
+| `TransparentDataEncryptions_Suspend` | L0 | — | `Microsoft.Sql/servers/databases/transparentDataEncryption/suspend/action` | — | action | control |
+
+### azure-web
+
+Azure App Service web and function apps (control plane) — `mcle-svc-azure-web` — spec `specs/azure/api/web-webapps.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Web 2023-12-01) @ 2023-12-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CheckNameAvailability` | L1 | ✔ | `Microsoft.Web/checknameavailability/action` | custom | none | control |
+| `GetPublishingUser` | L0 | — | `Microsoft.Web/publishingUsers/read` | — | none | control |
+| `GetSourceControl` | L0 | — | `Microsoft.Web/sourcecontrols/read` | — | none | control |
+| `GetSubscriptionDeploymentLocations` | L0 | — | `Microsoft.Web/deploymentLocations/read` | — | none | control |
+| `GetUsagesInLocation_list` | L0 | — | `Microsoft.Web/locations/usages/read` | — | none | control |
+| `ListAseRegions` | L0 | — | `Microsoft.Web/aseRegions/read` | — | none | control |
+| `ListBillingMeters` | L0 | — | `Microsoft.Web/billingMeters/read` | — | none | control |
+| `ListCustomHostNameSites` | L0 | — | `Microsoft.Web/customhostnameSites/read` | — | none | control |
+| `ListGeoRegions` | L0 | — | `Microsoft.Web/geoRegions/read` | — | none | control |
+| `ListPremierAddOnOffers` | L0 | — | `Microsoft.Web/premieraddonoffers/read` | — | none | control |
+| `ListSiteIdentifiersAssignedToHostName` | L0 | — | `Microsoft.Web/listSitesAssignedToHostName/action` | — | none | control |
+| `ListSkus` | L0 | — | `Microsoft.Web/skus/read` | — | none | control |
+| `ListSourceControls` | L0 | — | `Microsoft.Web/sourcecontrols/read` | — | none | control |
+| `Move` | L0 | — | `Microsoft.Resources/subscriptions/resourceGroups/action` | — | none | control |
+| `UpdatePublishingUser` | L0 | — | `Microsoft.Web/publishingUsers/write` | — | none | control |
+| `UpdateSourceControl` | L0 | — | `Microsoft.Web/sourcecontrols/write` | — | none | control |
+| `Validate` | L0 | — | `Microsoft.Web/validate/action` | — | none | control |
+| `ValidateMove` | L0 | — | `Microsoft.Resources/subscriptions/resourceGroups/action` | — | none | control |
+| `VerifyHostingEnvironmentVnet` | L0 | — | `Microsoft.Web/verifyHostingEnvironmentVnet/action` | — | none | control |
+| `WebApps_AddPremierAddOn` | L0 | — | `Microsoft.Web/sites/premieraddons/write` | — | none | control |
+| `WebApps_AddPremierAddOnSlot` | L0 | — | `Microsoft.Web/sites/slots/premieraddons/write` | — | none | control |
+| `WebApps_AnalyzeCustomHostname` | L0 | — | `Microsoft.Web/sites/analyzeCustomHostname/read` | — | none | control |
+| `WebApps_AnalyzeCustomHostnameSlot` | L0 | — | `Microsoft.Web/sites/slots/analyzeCustomHostname/read` | — | none | control |
+| `WebApps_ApplySlotConfigToProduction` | L0 | — | `Microsoft.Web/sites/applySlotConfig/action` | — | none | control |
+| `WebApps_ApplySlotConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/applySlotConfig/action` | — | none | control |
+| `WebApps_ApproveOrRejectPrivateEndpointConnection` | L0 | — | `Microsoft.Web/sites/privateEndpointConnections/write` | — | create | control |
+| `WebApps_ApproveOrRejectPrivateEndpointConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/privateEndpointConnections/write` | — | create | control |
+| `WebApps_Backup` | L0 | — | `Microsoft.Web/sites/backup/action` | — | none | control |
+| `WebApps_BackupSlot` | L0 | — | `Microsoft.Web/sites/slots/backup/action` | — | none | control |
+| `WebApps_CreateDeployment` | L0 | — | `Microsoft.Web/sites/deployments/write` | — | none | control |
+| `WebApps_CreateDeploymentSlot` | L0 | — | `Microsoft.Web/sites/slots/deployments/write` | — | none | control |
+| `WebApps_CreateFunction` | L0 | — | `Microsoft.Web/sites/functions/write` | — | create | control |
+| `WebApps_CreateInstanceFunctionSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/write` | — | create | control |
+| `WebApps_CreateInstanceMSDeployOperation` | L0 | — | `Microsoft.Web/sites/instances/extensions/write` | — | create | control |
+| `WebApps_CreateInstanceMSDeployOperationSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/extensions/write` | — | create | control |
+| `WebApps_CreateMSDeployOperation` | L0 | — | `Microsoft.Web/sites/extensions/write` | — | create | control |
+| `WebApps_CreateMSDeployOperationSlot` | L0 | — | `Microsoft.Web/sites/slots/extensions/write` | — | create | control |
+| `WebApps_CreateOneDeployOperation` | L0 | — | `Microsoft.Web/sites/extensions/write` | — | none | control |
+| `WebApps_CreateOrUpdate` | L1 | ✔ | `Microsoft.Web/sites/write` | site:Upsert | create | control |
+| `WebApps_CreateOrUpdateConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_CreateOrUpdateConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
+| `WebApps_CreateOrUpdateDomainOwnershipIdentifier` | L0 | — | `Microsoft.Web/sites/domainOwnershipIdentifiers/write` | — | none | control |
+| `WebApps_CreateOrUpdateDomainOwnershipIdentifierSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/write` | — | none | control |
+| `WebApps_CreateOrUpdateFunctionSecret` | L0 | — | `Microsoft.Web/sites/functions/keys/write` | — | none | control |
+| `WebApps_CreateOrUpdateFunctionSecretSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/keys/write` | — | none | control |
+| `WebApps_CreateOrUpdateHostNameBinding` | L0 | — | `Microsoft.Web/sites/hostNameBindings/write` | — | none | control |
+| `WebApps_CreateOrUpdateHostNameBindingSlot` | L0 | — | `Microsoft.Web/sites/slots/hostNameBindings/write` | — | none | control |
+| `WebApps_CreateOrUpdateHostSecret` | L0 | — | `Microsoft.Web/sites/host/write` | — | none | control |
+| `WebApps_CreateOrUpdateHostSecretSlot` | L0 | — | `Microsoft.Web/sites/slots/host/write` | — | none | control |
+| `WebApps_CreateOrUpdateHybridConnection` | L0 | — | `Microsoft.Web/sites/hybridConnectionNamespaces/relays/write` | — | none | control |
+| `WebApps_CreateOrUpdateHybridConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridConnectionNamespaces/relays/write` | — | none | control |
+| `WebApps_CreateOrUpdatePublicCertificate` | L0 | — | `Microsoft.Web/sites/publicCertificates/write` | — | none | control |
+| `WebApps_CreateOrUpdatePublicCertificateSlot` | L0 | — | `Microsoft.Web/sites/slots/publicCertificates/write` | — | none | control |
+| `WebApps_CreateOrUpdateRelayServiceConnection` | L0 | — | `Microsoft.Web/sites/hybridconnection/write` | — | none | control |
+| `WebApps_CreateOrUpdateRelayServiceConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridconnection/write` | — | none | control |
+| `WebApps_CreateOrUpdateSiteContainer` | L0 | — | `Microsoft.Web/sites/sitecontainers/write` | — | none | control |
+| `WebApps_CreateOrUpdateSiteContainerSlot` | L0 | — | `Microsoft.Web/sites/slots/sitecontainers/write` | — | none | control |
+| `WebApps_CreateOrUpdateSlot` | L0 | — | `Microsoft.Web/sites/slots/write` | — | create | control |
+| `WebApps_CreateOrUpdateSourceControl` | L0 | — | `Microsoft.Web/sites/sourcecontrols/write` | — | create | control |
+| `WebApps_CreateOrUpdateSourceControlSlot` | L0 | — | `Microsoft.Web/sites/slots/sourcecontrols/write` | — | create | control |
+| `WebApps_CreateOrUpdateSwiftVirtualNetworkConnectionWithCheck` | L0 | — | `Microsoft.Web/sites/networkConfig/write` | — | none | control |
+| `WebApps_CreateOrUpdateSwiftVirtualNetworkConnectionWithCheckSlot` | L0 | — | `Microsoft.Web/sites/slots/networkConfig/write` | — | none | control |
+| `WebApps_CreateOrUpdateVnetConnection` | L0 | — | `Microsoft.Web/sites/virtualNetworkConnections/write` | — | none | control |
+| `WebApps_CreateOrUpdateVnetConnectionGateway` | L0 | — | `Microsoft.Web/sites/virtualNetworkConnections/gateways/write` | — | none | control |
+| `WebApps_CreateOrUpdateVnetConnectionGatewaySlot` | L0 | — | `Microsoft.Web/sites/slots/virtualNetworkConnections/gateways/write` | — | none | control |
+| `WebApps_CreateOrUpdateVnetConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/virtualNetworkConnections/write` | — | none | control |
+| `WebApps_Delete` | L1 | ✔ | `Microsoft.Web/sites/delete` | site:Delete | none | control |
+| `WebApps_DeleteBackup` | L0 | — | `Microsoft.Web/sites/backups/delete` | — | none | control |
+| `WebApps_DeleteBackupConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/delete` | custom | none | control |
+| `WebApps_DeleteBackupConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/delete` | — | none | control |
+| `WebApps_DeleteBackupSlot` | L0 | — | `Microsoft.Web/sites/slots/backups/delete` | — | none | control |
+| `WebApps_DeleteContinuousWebJob` | L0 | — | `Microsoft.Web/sites/continuouswebjobs/delete` | — | none | control |
+| `WebApps_DeleteContinuousWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/continuouswebjobs/delete` | — | none | control |
+| `WebApps_DeleteDeployment` | L0 | — | `Microsoft.Web/sites/deployments/delete` | — | none | control |
+| `WebApps_DeleteDeploymentSlot` | L0 | — | `Microsoft.Web/sites/slots/deployments/delete` | — | none | control |
+| `WebApps_DeleteDomainOwnershipIdentifier` | L0 | — | `Microsoft.Web/sites/domainOwnershipIdentifiers/delete` | — | none | control |
+| `WebApps_DeleteDomainOwnershipIdentifierSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/delete` | — | none | control |
+| `WebApps_DeleteFunction` | L0 | — | `Microsoft.Web/sites/functions/delete` | — | none | control |
+| `WebApps_DeleteFunctionSecret` | L0 | — | `Microsoft.Web/sites/functions/keys/delete` | — | none | control |
+| `WebApps_DeleteFunctionSecretSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/keys/delete` | — | none | control |
+| `WebApps_DeleteHostNameBinding` | L0 | — | `Microsoft.Web/sites/hostNameBindings/delete` | — | none | control |
+| `WebApps_DeleteHostNameBindingSlot` | L0 | — | `Microsoft.Web/sites/slots/hostNameBindings/delete` | — | none | control |
+| `WebApps_DeleteHostSecret` | L0 | — | `Microsoft.Web/sites/host/delete` | — | none | control |
+| `WebApps_DeleteHostSecretSlot` | L0 | — | `Microsoft.Web/sites/slots/host/delete` | — | none | control |
+| `WebApps_DeleteHybridConnection` | L0 | — | `Microsoft.Web/sites/hybridConnectionNamespaces/relays/delete` | — | none | control |
+| `WebApps_DeleteHybridConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridConnectionNamespaces/relays/delete` | — | none | control |
+| `WebApps_DeleteInstanceFunctionSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/delete` | — | none | control |
+| `WebApps_DeleteInstanceProcess` | L0 | — | `Microsoft.Web/sites/instances/processes/delete` | — | none | control |
+| `WebApps_DeleteInstanceProcessSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/processes/delete` | — | none | control |
+| `WebApps_DeletePremierAddOn` | L0 | — | `Microsoft.Web/sites/premieraddons/delete` | — | none | control |
+| `WebApps_DeletePremierAddOnSlot` | L0 | — | `Microsoft.Web/sites/slots/premieraddons/delete` | — | none | control |
+| `WebApps_DeletePrivateEndpointConnection` | L0 | — | `Microsoft.Web/sites/privateEndpointConnections/delete` | — | delete | control |
+| `WebApps_DeletePrivateEndpointConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/privateEndpointConnections/delete` | — | delete | control |
+| `WebApps_DeleteProcess` | L0 | — | `Microsoft.Web/sites/processes/delete` | — | none | control |
+| `WebApps_DeleteProcessSlot` | L0 | — | `Microsoft.Web/sites/slots/processes/delete` | — | none | control |
+| `WebApps_DeletePublicCertificate` | L0 | — | `Microsoft.Web/sites/publicCertificates/delete` | — | none | control |
+| `WebApps_DeletePublicCertificateSlot` | L0 | — | `Microsoft.Web/sites/slots/publicCertificates/delete` | — | none | control |
+| `WebApps_DeleteRelayServiceConnection` | L0 | — | `Microsoft.Web/sites/hybridconnection/delete` | — | none | control |
+| `WebApps_DeleteRelayServiceConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridconnection/delete` | — | none | control |
+| `WebApps_DeleteSiteContainer` | L0 | — | `Microsoft.Web/sites/sitecontainers/delete` | — | none | control |
+| `WebApps_DeleteSiteContainerSlot` | L0 | — | `Microsoft.Web/sites/slots/sitecontainers/delete` | — | none | control |
+| `WebApps_DeleteSiteExtension` | L0 | — | `Microsoft.Web/sites/siteextensions/delete` | — | none | control |
+| `WebApps_DeleteSiteExtensionSlot` | L0 | — | `Microsoft.Web/sites/slots/siteextensions/delete` | — | none | control |
+| `WebApps_DeleteSlot` | L0 | — | `Microsoft.Web/sites/slots/delete` | — | none | control |
+| `WebApps_DeleteSourceControl` | L0 | — | `Microsoft.Web/sites/sourcecontrols/delete` | — | none | control |
+| `WebApps_DeleteSourceControlSlot` | L0 | — | `Microsoft.Web/sites/slots/sourcecontrols/delete` | — | none | control |
+| `WebApps_DeleteSwiftVirtualNetwork` | L1 | ✔ | `Microsoft.Web/sites/networkConfig/delete` | custom | none | control |
+| `WebApps_DeleteSwiftVirtualNetworkSlot` | L0 | — | `Microsoft.Web/sites/slots/networkConfig/delete` | — | none | control |
+| `WebApps_DeleteTriggeredWebJob` | L0 | — | `Microsoft.Web/sites/triggeredwebjobs/delete` | — | none | control |
+| `WebApps_DeleteTriggeredWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/triggeredwebjobs/delete` | — | none | control |
+| `WebApps_DeleteVnetConnection` | L0 | — | `Microsoft.Web/sites/virtualNetworkConnections/delete` | — | none | control |
+| `WebApps_DeleteVnetConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/virtualNetworkConnections/delete` | — | none | control |
+| `WebApps_DeployWorkflowArtifacts` | L0 | — | `Microsoft.Web/sites/deployWorkflowArtifacts/action` | — | none | control |
+| `WebApps_DeployWorkflowArtifactsSlot` | L0 | — | `Microsoft.Web/sites/slots/deployWorkflowArtifacts/action` | — | none | control |
+| `WebApps_DiscoverBackup` | L0 | — | `Microsoft.Web/sites/discoverbackup/action` | — | none | control |
+| `WebApps_DiscoverBackupSlot` | L0 | — | `Microsoft.Web/sites/slots/discoverbackup/action` | — | none | control |
+| `WebApps_GenerateNewSitePublishingPassword` | L0 | — | `Microsoft.Web/sites/newpassword/action` | — | none | control |
+| `WebApps_GenerateNewSitePublishingPasswordSlot` | L0 | — | `Microsoft.Web/sites/slots/newpassword/action` | — | none | control |
+| `WebApps_Get` | L1 | ✔ | `Microsoft.Web/sites/read` | site:Read | none | control |
+| `WebApps_GetAppSettingKeyVaultReference` | L0 | — | `Microsoft.Web/sites/config/appsettings/read` | — | none | control |
+| `WebApps_GetAppSettingKeyVaultReferenceSlot` | L0 | — | `Microsoft.Web/sites/slots/config/appsettings/read` | — | none | control |
+| `WebApps_GetAppSettingsKeyVaultReferences` | L0 | — | `Microsoft.Web/sites/config/appsettings/read` | — | none | control |
+| `WebApps_GetAppSettingsKeyVaultReferencesSlot` | L0 | — | `Microsoft.Web/sites/slots/config/appsettings/read` | — | none | control |
+| `WebApps_GetAuthSettings` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
+| `WebApps_GetAuthSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
+| `WebApps_GetAuthSettingsV2` | L1 | ✔ | `Microsoft.Web/sites/config/list/read` | custom | none | control |
+| `WebApps_GetAuthSettingsV2Slot` | L0 | — | `Microsoft.Web/sites/slots/config/list/read` | — | none | control |
+| `WebApps_GetAuthSettingsV2WithoutSecrets` | L0 | — | `Microsoft.Web/sites/config/read` | — | none | control |
+| `WebApps_GetAuthSettingsV2WithoutSecretsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/read` | — | none | control |
+| `WebApps_GetBackupConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
+| `WebApps_GetBackupConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
+| `WebApps_GetBackupStatus` | L0 | — | `Microsoft.Web/sites/backups/read` | — | none | control |
+| `WebApps_GetBackupStatusSlot` | L0 | — | `Microsoft.Web/sites/slots/backups/read` | — | none | control |
+| `WebApps_GetConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/read` | custom | none | control |
+| `WebApps_GetConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/read` | — | none | control |
+| `WebApps_GetConfigurationSnapshot` | L0 | — | `Microsoft.Web/sites/config/snapshots/read` | — | none | control |
+| `WebApps_GetConfigurationSnapshotSlot` | L0 | — | `Microsoft.Web/sites/slots/config/snapshots/read` | — | none | control |
+| `WebApps_GetContainerLogsZip` | L0 | — | `Microsoft.Web/sites/containerlogs/download/action` | — | none | control |
+| `WebApps_GetContainerLogsZipSlot` | L0 | — | `Microsoft.Web/sites/slots/containerlogs/download/action` | — | none | control |
+| `WebApps_GetContinuousWebJob` | L0 | — | `Microsoft.Web/sites/continuouswebjobs/read` | — | none | control |
+| `WebApps_GetContinuousWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/continuouswebjobs/read` | — | none | control |
+| `WebApps_GetDeployment` | L0 | — | `Microsoft.Web/sites/deployments/read` | — | none | control |
+| `WebApps_GetDeploymentSlot` | L0 | — | `Microsoft.Web/sites/slots/deployments/read` | — | none | control |
+| `WebApps_GetDiagnosticLogsConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/read` | custom | none | control |
+| `WebApps_GetDiagnosticLogsConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/read` | — | none | control |
+| `WebApps_GetDomainOwnershipIdentifier` | L0 | — | `Microsoft.Web/sites/domainOwnershipIdentifiers/read` | — | none | control |
+| `WebApps_GetDomainOwnershipIdentifierSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/read` | — | none | control |
+| `WebApps_GetFtpAllowed` | L1 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/read` | custom | none | control |
+| `WebApps_GetFtpAllowedSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/read` | — | none | control |
+| `WebApps_GetFunction` | L0 | — | `Microsoft.Web/sites/functions/read` | — | none | control |
+| `WebApps_GetFunctionsAdminToken` | L0 | — | `Microsoft.Web/sites/functions/token/read` | — | none | control |
+| `WebApps_GetFunctionsAdminTokenSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/token/read` | — | none | control |
+| `WebApps_GetHostNameBinding` | L0 | — | `Microsoft.Web/sites/hostNameBindings/read` | — | none | control |
+| `WebApps_GetHostNameBindingSlot` | L0 | — | `Microsoft.Web/sites/slots/hostNameBindings/read` | — | none | control |
+| `WebApps_GetHybridConnection` | L0 | — | `Microsoft.Web/sites/hybridConnectionNamespaces/relays/read` | — | none | control |
+| `WebApps_GetHybridConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridConnectionNamespaces/relays/read` | — | none | control |
+| `WebApps_GetInstanceFunctionSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/read` | — | none | control |
+| `WebApps_GetInstanceInfo` | L0 | — | `Microsoft.Web/sites/instances/read` | — | none | control |
+| `WebApps_GetInstanceInfoSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/read` | — | none | control |
+| `WebApps_GetInstanceMSDeployLog` | L0 | — | `Microsoft.Web/sites/instances/extensions/log/read` | — | none | control |
+| `WebApps_GetInstanceMSDeployLogSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/extensions/log/read` | — | none | control |
+| `WebApps_GetInstanceMsDeployStatus` | L0 | — | `Microsoft.Web/sites/instances/extensions/read` | — | none | control |
+| `WebApps_GetInstanceMsDeployStatusSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/extensions/read` | — | none | control |
+| `WebApps_GetInstanceProcess` | L0 | — | `Microsoft.Web/sites/instances/processes/read` | — | none | control |
+| `WebApps_GetInstanceProcessDump` | L0 | — | `Microsoft.Web/sites/instances/processes/dump/read` | — | none | control |
+| `WebApps_GetInstanceProcessDumpSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/processes/dump/read` | — | none | control |
+| `WebApps_GetInstanceProcessModule` | L0 | — | `Microsoft.Web/sites/instances/processes/modules/read` | — | none | control |
+| `WebApps_GetInstanceProcessModuleSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/processes/modules/read` | — | none | control |
+| `WebApps_GetInstanceProcessSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/processes/read` | — | none | control |
+| `WebApps_GetInstanceWorkflowSlot` | L0 | — | `Microsoft.Web/sites/slots/workflows/read` | — | none | control |
+| `WebApps_GetMSDeployLog` | L0 | — | `Microsoft.Web/sites/extensions/log/read` | — | none | control |
+| `WebApps_GetMSDeployLogSlot` | L0 | — | `Microsoft.Web/sites/slots/extensions/log/read` | — | none | control |
+| `WebApps_GetMSDeployStatus` | L0 | — | `Microsoft.Web/sites/extensions/read` | — | none | control |
+| `WebApps_GetMSDeployStatusSlot` | L0 | — | `Microsoft.Web/sites/slots/extensions/read` | — | none | control |
+| `WebApps_GetMigrateMySqlStatus` | L0 | — | `Microsoft.Web/sites/migratemysql/read` | — | none | control |
+| `WebApps_GetMigrateMySqlStatusSlot` | L0 | — | `Microsoft.Web/sites/slots/migratemysql/read` | — | none | control |
+| `WebApps_GetNetworkTraceOperation` | L0 | — | `Microsoft.Web/sites/networkTrace/read` | — | none | control |
+| `WebApps_GetNetworkTraceOperationSlot` | L0 | — | `Microsoft.Web/sites/slots/networkTrace/read` | — | none | control |
+| `WebApps_GetNetworkTraceOperationSlotV2` | L0 | — | `Microsoft.Web/sites/slots/networkTraces/operationresults/read` | — | none | control |
+| `WebApps_GetNetworkTraceOperationV2` | L0 | — | `Microsoft.Web/sites/networkTraces/operationresults/read` | — | none | control |
+| `WebApps_GetNetworkTraces` | L0 | — | `Microsoft.Web/sites/networkTrace/read` | — | none | control |
+| `WebApps_GetNetworkTracesSlot` | L0 | — | `Microsoft.Web/sites/slots/networkTrace/read` | — | none | control |
+| `WebApps_GetNetworkTracesSlotV2` | L0 | — | `Microsoft.Web/sites/slots/networkTraces/read` | — | none | control |
+| `WebApps_GetNetworkTracesV2` | L0 | — | `Microsoft.Web/sites/networkTraces/read` | — | none | control |
+| `WebApps_GetOneDeployStatus` | L0 | — | `Microsoft.Web/sites/extensions/read` | — | none | control |
+| `WebApps_GetPremierAddOn` | L0 | — | `Microsoft.Web/sites/premieraddons/read` | — | none | control |
+| `WebApps_GetPremierAddOnSlot` | L0 | — | `Microsoft.Web/sites/slots/premieraddons/read` | — | none | control |
+| `WebApps_GetPrivateAccess` | L0 | — | `Microsoft.Web/sites/privateAccess/read` | — | none | control |
+| `WebApps_GetPrivateAccessSlot` | L0 | — | `Microsoft.Web/sites/slots/privateAccess/read` | — | none | control |
+| `WebApps_GetPrivateEndpointConnection` | L0 | — | `Microsoft.Web/sites/privateEndpointConnections/read` | — | none | control |
+| `WebApps_GetPrivateEndpointConnectionList` | L0 | — | `Microsoft.Web/sites/privateEndpointConnections/read` | — | none | control |
+| `WebApps_GetPrivateEndpointConnectionListSlot` | L0 | — | `Microsoft.Web/sites/slots/privateEndpointConnections/read` | — | none | control |
+| `WebApps_GetPrivateEndpointConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/privateEndpointConnections/read` | — | none | control |
+| `WebApps_GetPrivateLinkResources` | L0 | — | `Microsoft.Web/sites/privateLinkResources/read` | — | none | control |
+| `WebApps_GetPrivateLinkResourcesSlot` | L0 | — | `Microsoft.Web/sites/slots/privateLinkResources/read` | — | none | control |
+| `WebApps_GetProcess` | L0 | — | `Microsoft.Web/sites/processes/read` | — | none | control |
+| `WebApps_GetProcessDump` | L0 | — | `Microsoft.Web/sites/processes/dump/read` | — | none | control |
+| `WebApps_GetProcessDumpSlot` | L0 | — | `Microsoft.Web/sites/slots/processes/dump/read` | — | none | control |
+| `WebApps_GetProcessModule` | L0 | — | `Microsoft.Web/sites/processes/modules/read` | — | none | control |
+| `WebApps_GetProcessModuleSlot` | L0 | — | `Microsoft.Web/sites/slots/processes/modules/read` | — | none | control |
+| `WebApps_GetProcessSlot` | L0 | — | `Microsoft.Web/sites/slots/processes/read` | — | none | control |
+| `WebApps_GetProductionSiteDeploymentStatus` | L0 | — | `Microsoft.Web/sites/deploymentStatus/read` | — | action | control |
+| `WebApps_GetPublicCertificate` | L0 | — | `Microsoft.Web/sites/publicCertificates/read` | — | none | control |
+| `WebApps_GetPublicCertificateSlot` | L0 | — | `Microsoft.Web/sites/slots/publicCertificates/read` | — | none | control |
+| `WebApps_GetRelayServiceConnection` | L0 | — | `Microsoft.Web/sites/hybridconnection/read` | — | none | control |
+| `WebApps_GetRelayServiceConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridconnection/read` | — | none | control |
+| `WebApps_GetScmAllowed` | L1 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/read` | custom | none | control |
+| `WebApps_GetScmAllowedSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/read` | — | none | control |
+| `WebApps_GetSiteConnectionStringKeyVaultReference` | L0 | — | `Microsoft.Web/sites/config/connectionstrings/read` | — | none | control |
+| `WebApps_GetSiteConnectionStringKeyVaultReferenceSlot` | L0 | — | `Microsoft.Web/sites/slots/config/connectionstrings/read` | — | none | control |
+| `WebApps_GetSiteConnectionStringKeyVaultReferences` | L0 | — | `Microsoft.Web/sites/config/connectionstrings/read` | — | none | control |
+| `WebApps_GetSiteConnectionStringKeyVaultReferencesSlot` | L0 | — | `Microsoft.Web/sites/slots/config/connectionstrings/read` | — | none | control |
+| `WebApps_GetSiteContainer` | L0 | — | `Microsoft.Web/sites/sitecontainers/read` | — | none | control |
+| `WebApps_GetSiteContainerSlot` | L0 | — | `Microsoft.Web/sites/slots/sitecontainers/read` | — | none | control |
+| `WebApps_GetSiteExtension` | L0 | — | `Microsoft.Web/sites/siteextensions/read` | — | none | control |
+| `WebApps_GetSiteExtensionSlot` | L0 | — | `Microsoft.Web/sites/slots/siteextensions/read` | — | none | control |
+| `WebApps_GetSitePhpErrorLogFlag` | L0 | — | `Microsoft.Web/sites/phplogging/read` | — | none | control |
+| `WebApps_GetSitePhpErrorLogFlagSlot` | L0 | — | `Microsoft.Web/sites/slots/phplogging/read` | — | none | control |
+| `WebApps_GetSlot` | L0 | — | `Microsoft.Web/sites/slots/read` | — | none | control |
+| `WebApps_GetSlotSiteDeploymentStatusSlot` | L0 | — | `Microsoft.Web/sites/slots/deploymentStatus/read` | — | action | control |
+| `WebApps_GetSourceControl` | L0 | — | `Microsoft.Web/sites/sourcecontrols/read` | — | none | control |
+| `WebApps_GetSourceControlSlot` | L0 | — | `Microsoft.Web/sites/slots/sourcecontrols/read` | — | none | control |
+| `WebApps_GetSwiftVirtualNetworkConnection` | L0 | — | `Microsoft.Web/sites/networkConfig/read` | — | none | control |
+| `WebApps_GetSwiftVirtualNetworkConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/networkConfig/read` | — | none | control |
+| `WebApps_GetTriggeredWebJob` | L0 | — | `Microsoft.Web/sites/triggeredwebjobs/read` | — | none | control |
+| `WebApps_GetTriggeredWebJobHistory` | L0 | — | `Microsoft.Web/sites/triggeredwebjobs/history/read` | — | none | control |
+| `WebApps_GetTriggeredWebJobHistorySlot` | L0 | — | `Microsoft.Web/sites/slots/triggeredwebjobs/history/read` | — | none | control |
+| `WebApps_GetTriggeredWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/triggeredwebjobs/read` | — | none | control |
+| `WebApps_GetVnetConnection` | L0 | — | `Microsoft.Web/sites/virtualNetworkConnections/read` | — | none | control |
+| `WebApps_GetVnetConnectionGateway` | L0 | — | `Microsoft.Web/sites/virtualNetworkConnections/gateways/read` | — | none | control |
+| `WebApps_GetVnetConnectionGatewaySlot` | L0 | — | `Microsoft.Web/sites/slots/virtualNetworkConnections/gateways/read` | — | none | control |
+| `WebApps_GetVnetConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/virtualNetworkConnections/read` | — | none | control |
+| `WebApps_GetWebJob` | L0 | — | `Microsoft.Web/sites/webjobs/read` | — | none | control |
+| `WebApps_GetWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/webjobs/read` | — | none | control |
+| `WebApps_GetWebSiteContainerLogs` | L0 | — | `Microsoft.Web/sites/containerlogs/action` | — | none | control |
+| `WebApps_GetWebSiteContainerLogsSlot` | L0 | — | `Microsoft.Web/sites/slots/containerlogs/action` | — | none | control |
+| `WebApps_GetWorkflow` | L0 | — | `Microsoft.Web/sites/workflows/read` | — | none | control |
+| `WebApps_InstallSiteExtension` | L0 | — | `Microsoft.Web/sites/siteextensions/write` | — | create | control |
+| `WebApps_InstallSiteExtensionSlot` | L0 | — | `Microsoft.Web/sites/slots/siteextensions/write` | — | create | control |
+| `WebApps_IsCloneable` | L0 | — | `Microsoft.Web/sites/iscloneable/action` | — | none | control |
+| `WebApps_IsCloneableSlot` | L0 | — | `Microsoft.Web/sites/slots/iscloneable/action` | — | none | control |
+| `WebApps_List` | L1 | ✔ | `Microsoft.Web/sites/read` | site:List | none | control |
+| `WebApps_ListApplicationSettings` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
+| `WebApps_ListApplicationSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
+| `WebApps_ListAzureStorageAccounts` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
+| `WebApps_ListAzureStorageAccountsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
+| `WebApps_ListBackupStatusSecrets` | L0 | — | `Microsoft.Web/sites/backups/list/action` | — | none | control |
+| `WebApps_ListBackupStatusSecretsSlot` | L0 | — | `Microsoft.Web/sites/slots/backups/list/action` | — | none | control |
+| `WebApps_ListBackups` | L0 | — | `Microsoft.Web/sites/backups/read` | — | none | control |
+| `WebApps_ListBackupsSlot` | L0 | — | `Microsoft.Web/sites/slots/backups/read` | — | none | control |
+| `WebApps_ListBasicPublishingCredentialsPolicies` | L0 | — | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/read` | — | none | control |
+| `WebApps_ListBasicPublishingCredentialsPoliciesSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/read` | — | none | control |
+| `WebApps_ListByResourceGroup` | L1 | ✔ | `Microsoft.Web/sites/read` | site:List | none | control |
+| `WebApps_ListConfigurationSnapshotInfo` | L0 | — | `Microsoft.Web/sites/config/snapshots/read` | — | none | control |
+| `WebApps_ListConfigurationSnapshotInfoSlot` | L0 | — | `Microsoft.Web/sites/slots/config/snapshots/read` | — | none | control |
+| `WebApps_ListConfigurations` | L0 | — | `Microsoft.Web/sites/config/read` | — | none | control |
+| `WebApps_ListConfigurationsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/read` | — | none | control |
+| `WebApps_ListConnectionStrings` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
+| `WebApps_ListConnectionStringsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
+| `WebApps_ListContinuousWebJobs` | L0 | — | `Microsoft.Web/sites/continuouswebjobs/read` | — | none | control |
+| `WebApps_ListContinuousWebJobsSlot` | L0 | — | `Microsoft.Web/sites/slots/continuouswebjobs/read` | — | none | control |
+| `WebApps_ListDeploymentLog` | L0 | — | `Microsoft.Web/sites/deployments/log/read` | — | none | control |
+| `WebApps_ListDeploymentLogSlot` | L0 | — | `Microsoft.Web/sites/slots/deployments/log/read` | — | none | control |
+| `WebApps_ListDeployments` | L0 | — | `Microsoft.Web/sites/deployments/read` | — | none | control |
+| `WebApps_ListDeploymentsSlot` | L0 | — | `Microsoft.Web/sites/slots/deployments/read` | — | none | control |
+| `WebApps_ListDomainOwnershipIdentifiers` | L0 | — | `Microsoft.Web/sites/domainOwnershipIdentifiers/read` | — | none | control |
+| `WebApps_ListDomainOwnershipIdentifiersSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/read` | — | none | control |
+| `WebApps_ListFunctionKeys` | L0 | — | `Microsoft.Web/sites/functions/listkeys/action` | — | none | control |
+| `WebApps_ListFunctionKeysSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/listkeys/action` | — | none | control |
+| `WebApps_ListFunctionSecrets` | L0 | — | `Microsoft.Web/sites/functions/listsecrets/action` | — | none | control |
+| `WebApps_ListFunctionSecretsSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/listsecrets/action` | — | none | control |
+| `WebApps_ListFunctions` | L0 | — | `Microsoft.Web/sites/functions/read` | — | none | control |
+| `WebApps_ListHostKeys` | L0 | — | `Microsoft.Web/sites/host/listkeys/action` | — | none | control |
+| `WebApps_ListHostKeysSlot` | L0 | — | `Microsoft.Web/sites/slots/host/listkeys/action` | — | none | control |
+| `WebApps_ListHostNameBindings` | L0 | — | `Microsoft.Web/sites/hostNameBindings/read` | — | none | control |
+| `WebApps_ListHostNameBindingsSlot` | L0 | — | `Microsoft.Web/sites/slots/hostNameBindings/read` | — | none | control |
+| `WebApps_ListHybridConnections` | L0 | — | `Microsoft.Web/sites/hybridConnectionRelays/read` | — | none | control |
+| `WebApps_ListHybridConnectionsSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridConnectionRelays/read` | — | none | control |
+| `WebApps_ListInstanceFunctionsSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/read` | — | none | control |
+| `WebApps_ListInstanceIdentifiers` | L0 | — | `Microsoft.Web/sites/instances/read` | — | none | control |
+| `WebApps_ListInstanceIdentifiersSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/read` | — | none | control |
+| `WebApps_ListInstanceProcessModules` | L0 | — | `Microsoft.Web/sites/instances/processes/modules/read` | — | none | control |
+| `WebApps_ListInstanceProcessModulesSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/processes/modules/read` | — | none | control |
+| `WebApps_ListInstanceProcessThreads` | L0 | — | `Microsoft.Web/sites/instances/processes/threads/read` | — | none | control |
+| `WebApps_ListInstanceProcessThreadsSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/processes/threads/read` | — | none | control |
+| `WebApps_ListInstanceProcesses` | L0 | — | `Microsoft.Web/sites/instances/processes/read` | — | none | control |
+| `WebApps_ListInstanceProcessesSlot` | L0 | — | `Microsoft.Web/sites/slots/instances/processes/read` | — | none | control |
+| `WebApps_ListInstanceWorkflowsSlot` | L0 | — | `Microsoft.Web/sites/slots/workflows/read` | — | none | control |
+| `WebApps_ListMetadata` | L0 | — | `Microsoft.Web/sites/config/list/action` | — | none | control |
+| `WebApps_ListMetadataSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
+| `WebApps_ListNetworkFeatures` | L0 | — | `Microsoft.Web/sites/networkFeatures/read` | — | none | control |
+| `WebApps_ListNetworkFeaturesSlot` | L0 | — | `Microsoft.Web/sites/slots/networkFeatures/read` | — | none | control |
+| `WebApps_ListPerfMonCounters` | L0 | — | `Microsoft.Web/sites/perfcounters/read` | — | none | control |
+| `WebApps_ListPerfMonCountersSlot` | L0 | — | `Microsoft.Web/sites/slots/perfcounters/read` | — | none | control |
+| `WebApps_ListPremierAddOns` | L0 | — | `Microsoft.Web/sites/premieraddons/read` | — | none | control |
+| `WebApps_ListPremierAddOnsSlot` | L0 | — | `Microsoft.Web/sites/slots/premieraddons/read` | — | none | control |
+| `WebApps_ListProcessModules` | L0 | — | `Microsoft.Web/sites/processes/modules/read` | — | none | control |
+| `WebApps_ListProcessModulesSlot` | L0 | — | `Microsoft.Web/sites/slots/processes/modules/read` | — | none | control |
+| `WebApps_ListProcessThreads` | L0 | — | `Microsoft.Web/sites/processes/threads/read` | — | none | control |
+| `WebApps_ListProcessThreadsSlot` | L0 | — | `Microsoft.Web/sites/slots/processes/threads/read` | — | none | control |
+| `WebApps_ListProcesses` | L0 | — | `Microsoft.Web/sites/processes/read` | — | none | control |
+| `WebApps_ListProcessesSlot` | L0 | — | `Microsoft.Web/sites/slots/processes/read` | — | none | control |
+| `WebApps_ListProductionSiteDeploymentStatuses` | L0 | — | `Microsoft.Web/sites/deploymentStatus/read` | — | none | control |
+| `WebApps_ListPublicCertificates` | L0 | — | `Microsoft.Web/sites/publicCertificates/read` | — | none | control |
+| `WebApps_ListPublicCertificatesSlot` | L0 | — | `Microsoft.Web/sites/slots/publicCertificates/read` | — | none | control |
+| `WebApps_ListPublishingCredentials` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | action | control |
+| `WebApps_ListPublishingCredentialsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | action | control |
+| `WebApps_ListPublishingProfileXmlWithSecrets` | L0 | — | `Microsoft.Web/sites/publishxml/action` | — | none | control |
+| `WebApps_ListPublishingProfileXmlWithSecretsSlot` | L0 | — | `Microsoft.Web/sites/slots/publishxml/action` | — | none | control |
+| `WebApps_ListRelayServiceConnections` | L0 | — | `Microsoft.Web/sites/hybridconnection/read` | — | none | control |
+| `WebApps_ListRelayServiceConnectionsSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridconnection/read` | — | none | control |
+| `WebApps_ListSiteBackups` | L0 | — | `Microsoft.Web/sites/listbackups/action` | — | none | control |
+| `WebApps_ListSiteBackupsSlot` | L0 | — | `Microsoft.Web/sites/slots/listbackups/action` | — | none | control |
+| `WebApps_ListSiteContainers` | L0 | — | `Microsoft.Web/sites/sitecontainers/read` | — | none | control |
+| `WebApps_ListSiteContainersSlot` | L0 | — | `Microsoft.Web/sites/slots/sitecontainers/read` | — | none | control |
+| `WebApps_ListSiteExtensions` | L0 | — | `Microsoft.Web/sites/siteextensions/read` | — | none | control |
+| `WebApps_ListSiteExtensionsSlot` | L0 | — | `Microsoft.Web/sites/slots/siteextensions/read` | — | none | control |
+| `WebApps_ListSitePushSettings` | L0 | — | `Microsoft.Web/sites/config/list/action` | — | none | control |
+| `WebApps_ListSitePushSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
+| `WebApps_ListSlotConfigurationNames` | L1 | ✔ | `Microsoft.Web/sites/config/read` | custom | none | control |
+| `WebApps_ListSlotDifferencesFromProduction` | L0 | — | `Microsoft.Web/sites/slotsdiffs/action` | — | none | control |
+| `WebApps_ListSlotDifferencesSlot` | L0 | — | `Microsoft.Web/sites/slots/slotsdiffs/action` | — | none | control |
+| `WebApps_ListSlotSiteDeploymentStatusesSlot` | L0 | — | `Microsoft.Web/sites/slots/deploymentStatus/read` | — | none | control |
+| `WebApps_ListSlots` | L0 | — | `Microsoft.Web/sites/slots/read` | — | none | control |
+| `WebApps_ListSnapshots` | L0 | — | `Microsoft.Web/sites/snapshots/read` | — | none | control |
+| `WebApps_ListSnapshotsFromDRSecondary` | L0 | — | `Microsoft.Web/sites/snapshotsdr/read` | — | none | control |
+| `WebApps_ListSnapshotsFromDRSecondarySlot` | L0 | — | `Microsoft.Web/sites/slots/snapshotsdr/read` | — | none | control |
+| `WebApps_ListSnapshotsSlot` | L0 | — | `Microsoft.Web/sites/slots/snapshots/read` | — | none | control |
+| `WebApps_ListSyncFunctionTriggers` | L0 | — | `Microsoft.Web/sites/listsyncfunctiontriggerstatus/action` | — | none | control |
+| `WebApps_ListSyncFunctionTriggersSlot` | L0 | — | `Microsoft.Web/sites/slots/listsyncfunctiontriggerstatus/action` | — | none | control |
+| `WebApps_ListSyncStatus` | L0 | — | `Microsoft.Web/sites/host/listsyncstatus/action` | — | none | control |
+| `WebApps_ListSyncStatusSlot` | L0 | — | `Microsoft.Web/sites/slots/host/listsyncstatus/action` | — | none | control |
+| `WebApps_ListTriggeredWebJobHistory` | L0 | — | `Microsoft.Web/sites/triggeredwebjobs/history/read` | — | none | control |
+| `WebApps_ListTriggeredWebJobHistorySlot` | L0 | — | `Microsoft.Web/sites/slots/triggeredwebjobs/history/read` | — | none | control |
+| `WebApps_ListTriggeredWebJobs` | L0 | — | `Microsoft.Web/sites/triggeredwebjobs/read` | — | none | control |
+| `WebApps_ListTriggeredWebJobsSlot` | L0 | — | `Microsoft.Web/sites/slots/triggeredwebjobs/read` | — | none | control |
+| `WebApps_ListUsages` | L0 | — | `Microsoft.Web/sites/usages/read` | — | none | control |
+| `WebApps_ListUsagesSlot` | L0 | — | `Microsoft.Web/sites/slots/usages/read` | — | none | control |
+| `WebApps_ListVnetConnections` | L0 | — | `Microsoft.Web/sites/virtualNetworkConnections/read` | — | none | control |
+| `WebApps_ListVnetConnectionsSlot` | L0 | — | `Microsoft.Web/sites/slots/virtualNetworkConnections/read` | — | none | control |
+| `WebApps_ListWebJobs` | L0 | — | `Microsoft.Web/sites/webjobs/read` | — | none | control |
+| `WebApps_ListWebJobsSlot` | L0 | — | `Microsoft.Web/sites/slots/webjobs/read` | — | none | control |
+| `WebApps_ListWorkflows` | L0 | — | `Microsoft.Web/sites/workflows/read` | — | none | control |
+| `WebApps_ListWorkflowsConnections` | L0 | — | `Microsoft.Web/sites/listWorkflowsConnections/action` | — | none | control |
+| `WebApps_ListWorkflowsConnectionsSlot` | L0 | — | `Microsoft.Web/sites/slots/listWorkflowsConnections/action` | — | none | control |
+| `WebApps_MigrateMySql` | L0 | — | `Microsoft.Web/sites/migratemysql/action` | — | action | control |
+| `WebApps_MigrateStorage` | L0 | — | `Microsoft.Web/sites/migrate/write` | — | create | control |
+| `WebApps_PutPrivateAccessVnet` | L0 | — | `Microsoft.Web/sites/privateAccess/write` | — | none | control |
+| `WebApps_PutPrivateAccessVnetSlot` | L0 | — | `Microsoft.Web/sites/slots/privateAccess/write` | — | none | control |
+| `WebApps_RecoverSiteConfigurationSnapshot` | L0 | — | `Microsoft.Web/sites/config/snapshots/recover/action` | — | none | control |
+| `WebApps_RecoverSiteConfigurationSnapshotSlot` | L0 | — | `Microsoft.Web/sites/slots/config/snapshots/recover/action` | — | none | control |
+| `WebApps_ResetProductionSlotConfig` | L0 | — | `Microsoft.Web/sites/resetSlotConfig/action` | — | none | control |
+| `WebApps_ResetSlotConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/resetSlotConfig/action` | — | none | control |
+| `WebApps_Restart` | L1 | ✔ | `Microsoft.Web/sites/restart/action` | custom | none | control |
+| `WebApps_RestartSlot` | L0 | — | `Microsoft.Web/sites/slots/restart/action` | — | none | control |
+| `WebApps_Restore` | L0 | — | `Microsoft.Web/sites/backups/restore/action` | — | action | control |
+| `WebApps_RestoreFromBackupBlob` | L0 | — | `Microsoft.Web/sites/restoreFromBackupBlob/action` | — | action | control |
+| `WebApps_RestoreFromBackupBlobSlot` | L0 | — | `Microsoft.Web/sites/slots/restoreFromBackupBlob/action` | — | action | control |
+| `WebApps_RestoreFromDeletedApp` | L0 | — | `Microsoft.Web/sites/restoreFromDeletedApp/action` | — | action | control |
+| `WebApps_RestoreFromDeletedAppSlot` | L0 | — | `Microsoft.Web/sites/slots/restoreFromDeletedApp/action` | — | action | control |
+| `WebApps_RestoreSlot` | L0 | — | `Microsoft.Web/sites/slots/backups/restore/action` | — | action | control |
+| `WebApps_RestoreSnapshot` | L0 | — | `Microsoft.Web/sites/restoreSnapshot/action` | — | action | control |
+| `WebApps_RestoreSnapshotSlot` | L0 | — | `Microsoft.Web/sites/slots/restoreSnapshot/action` | — | action | control |
+| `WebApps_RunTriggeredWebJob` | L0 | — | `Microsoft.Web/sites/triggeredwebjobs/run/action` | — | none | control |
+| `WebApps_RunTriggeredWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/triggeredwebjobs/run/action` | — | none | control |
+| `WebApps_Start` | L1 | ✔ | `Microsoft.Web/sites/start/action` | custom | none | control |
+| `WebApps_StartContinuousWebJob` | L0 | — | `Microsoft.Web/sites/continuouswebjobs/start/action` | — | none | control |
+| `WebApps_StartContinuousWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/continuouswebjobs/start/action` | — | none | control |
+| `WebApps_StartNetworkTrace` | L0 | — | `Microsoft.Web/sites/startNetworkTrace/action` | — | action | control |
+| `WebApps_StartNetworkTraceSlot` | L0 | — | `Microsoft.Web/sites/slots/startNetworkTrace/action` | — | action | control |
+| `WebApps_StartSlot` | L0 | — | `Microsoft.Web/sites/slots/start/action` | — | none | control |
+| `WebApps_StartWebSiteNetworkTrace` | L0 | — | `Microsoft.Web/sites/networkTrace/action` | — | none | control |
+| `WebApps_StartWebSiteNetworkTraceOperation` | L0 | — | `Microsoft.Web/sites/networkTrace/action` | — | action | control |
+| `WebApps_StartWebSiteNetworkTraceOperationSlot` | L0 | — | `Microsoft.Web/sites/slots/networkTrace/action` | — | action | control |
+| `WebApps_StartWebSiteNetworkTraceSlot` | L0 | — | `Microsoft.Web/sites/slots/networkTrace/action` | — | none | control |
+| `WebApps_Stop` | L1 | ✔ | `Microsoft.Web/sites/stop/action` | custom | none | control |
+| `WebApps_StopContinuousWebJob` | L0 | — | `Microsoft.Web/sites/continuouswebjobs/stop/action` | — | none | control |
+| `WebApps_StopContinuousWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/continuouswebjobs/stop/action` | — | none | control |
+| `WebApps_StopNetworkTrace` | L0 | — | `Microsoft.Web/sites/stopNetworkTrace/action` | — | none | control |
+| `WebApps_StopNetworkTraceSlot` | L0 | — | `Microsoft.Web/sites/slots/stopNetworkTrace/action` | — | none | control |
+| `WebApps_StopSlot` | L0 | — | `Microsoft.Web/sites/slots/stop/action` | — | none | control |
+| `WebApps_StopWebSiteNetworkTrace` | L0 | — | `Microsoft.Web/sites/networkTrace/action` | — | none | control |
+| `WebApps_StopWebSiteNetworkTraceSlot` | L0 | — | `Microsoft.Web/sites/slots/networkTrace/action` | — | none | control |
+| `WebApps_SwapSlotSlot` | L0 | — | `Microsoft.Web/sites/slots/slotsswap/action` | — | action | control |
+| `WebApps_SwapSlotWithProduction` | L0 | — | `Microsoft.Web/sites/slotsswap/action` | — | action | control |
+| `WebApps_SyncFunctionTriggers` | L0 | — | `Microsoft.Web/sites/syncfunctiontriggers/action` | — | none | control |
+| `WebApps_SyncFunctionTriggersSlot` | L0 | — | `Microsoft.Web/sites/slots/syncfunctiontriggers/action` | — | none | control |
+| `WebApps_SyncFunctions` | L0 | — | `Microsoft.Web/sites/host/sync/action` | — | none | control |
+| `WebApps_SyncFunctionsSlot` | L0 | — | `Microsoft.Web/sites/slots/host/sync/action` | — | none | control |
+| `WebApps_SyncRepository` | L0 | — | `Microsoft.Web/sites/sync/action` | — | none | control |
+| `WebApps_SyncRepositorySlot` | L0 | — | `Microsoft.Web/sites/slots/sync/action` | — | none | control |
+| `WebApps_Update` | L1 | ✔ | `Microsoft.Web/sites/write` | site:Update | none | control |
+| `WebApps_UpdateApplicationSettings` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateApplicationSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
+| `WebApps_UpdateAuthSettings` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateAuthSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
+| `WebApps_UpdateAuthSettingsV2` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateAuthSettingsV2Slot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
+| `WebApps_UpdateAzureStorageAccounts` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateAzureStorageAccountsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
+| `WebApps_UpdateBackupConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateBackupConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
+| `WebApps_UpdateConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
+| `WebApps_UpdateConnectionStrings` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateConnectionStringsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
+| `WebApps_UpdateDiagnosticLogsConfig` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateDiagnosticLogsConfigSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
+| `WebApps_UpdateDomainOwnershipIdentifier` | L0 | — | `Microsoft.Web/sites/domainOwnershipIdentifiers/write` | — | none | control |
+| `WebApps_UpdateDomainOwnershipIdentifierSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/write` | — | none | control |
+| `WebApps_UpdateFtpAllowed` | L1 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/write` | custom | none | control |
+| `WebApps_UpdateFtpAllowedSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/write` | — | none | control |
+| `WebApps_UpdateHybridConnection` | L0 | — | `Microsoft.Web/sites/hybridConnectionNamespaces/relays/write` | — | none | control |
+| `WebApps_UpdateHybridConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridConnectionNamespaces/relays/write` | — | none | control |
+| `WebApps_UpdateMetadata` | L0 | — | `Microsoft.Web/sites/config/write` | — | none | control |
+| `WebApps_UpdateMetadataSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
+| `WebApps_UpdatePremierAddOn` | L0 | — | `Microsoft.Web/sites/premieraddons/write` | — | none | control |
+| `WebApps_UpdatePremierAddOnSlot` | L0 | — | `Microsoft.Web/sites/slots/premieraddons/write` | — | none | control |
+| `WebApps_UpdateRelayServiceConnection` | L0 | — | `Microsoft.Web/sites/hybridconnection/write` | — | none | control |
+| `WebApps_UpdateRelayServiceConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridconnection/write` | — | none | control |
+| `WebApps_UpdateScmAllowed` | L1 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/write` | custom | none | control |
+| `WebApps_UpdateScmAllowedSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/write` | — | none | control |
+| `WebApps_UpdateSitePushSettings` | L0 | — | `Microsoft.Web/sites/config/write` | — | none | control |
+| `WebApps_UpdateSitePushSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
+| `WebApps_UpdateSlot` | L0 | — | `Microsoft.Web/sites/slots/write` | — | none | control |
+| `WebApps_UpdateSlotConfigurationNames` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateSourceControl` | L0 | — | `Microsoft.Web/sites/sourcecontrols/write` | — | none | control |
+| `WebApps_UpdateSourceControlSlot` | L0 | — | `Microsoft.Web/sites/slots/sourcecontrols/write` | — | none | control |
+| `WebApps_UpdateSwiftVirtualNetworkConnectionWithCheck` | L0 | — | `Microsoft.Web/sites/networkConfig/write` | — | none | control |
+| `WebApps_UpdateSwiftVirtualNetworkConnectionWithCheckSlot` | L0 | — | `Microsoft.Web/sites/slots/networkConfig/write` | — | none | control |
+| `WebApps_UpdateVnetConnection` | L0 | — | `Microsoft.Web/sites/virtualNetworkConnections/write` | — | none | control |
+| `WebApps_UpdateVnetConnectionGateway` | L0 | — | `Microsoft.Web/sites/virtualNetworkConnections/gateways/write` | — | none | control |
+| `WebApps_UpdateVnetConnectionGatewaySlot` | L0 | — | `Microsoft.Web/sites/slots/virtualNetworkConnections/gateways/write` | — | none | control |
+| `WebApps_UpdateVnetConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/virtualNetworkConnections/write` | — | none | control |
+| `WorkflowRunActionRepetitionsRequestHistories_Get` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/actions/repetitions/requestHistories/read` | — | none | control |
+| `WorkflowRunActionRepetitionsRequestHistories_List` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/actions/repetitions/requestHistories/read` | — | none | control |
+| `WorkflowRunActionRepetitions_Get` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/actions/repetitions/read` | — | none | control |
+| `WorkflowRunActionRepetitions_List` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/actions/repetitions/read` | — | none | control |
+| `WorkflowRunActionRepetitions_ListExpressionTraces` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/actions/repetitions/listExpressionTraces/action` | — | none | control |
+| `WorkflowRunActionScopeRepetitions_Get` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/actions/scopeRepetitions/read` | — | none | control |
+| `WorkflowRunActionScopeRepetitions_List` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/actions/scopeRepetitions/read` | — | none | control |
+| `WorkflowRunActions_Get` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/actions/read` | — | none | control |
+| `WorkflowRunActions_List` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/actions/read` | — | none | control |
+| `WorkflowRunActions_ListExpressionTraces` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/actions/listExpressionTraces/action` | — | none | control |
+| `WorkflowRuns_Cancel` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/cancel/action` | — | none | control |
+| `WorkflowRuns_Get` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/read` | — | none | control |
+| `WorkflowRuns_List` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/runs/read` | — | none | control |
+| `WorkflowTriggerHistories_Get` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/triggers/histories/read` | — | none | control |
+| `WorkflowTriggerHistories_List` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/triggers/histories/read` | — | none | control |
+| `WorkflowTriggerHistories_Resubmit` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/triggers/histories/resubmit/action` | — | action | control |
+| `WorkflowTriggers_Get` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/triggers/read` | — | none | control |
+| `WorkflowTriggers_GetSchemaJson` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/triggers/schemas/read` | — | none | control |
+| `WorkflowTriggers_List` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/triggers/read` | — | none | control |
+| `WorkflowTriggers_ListCallbackUrl` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/triggers/listCallbackUrl/action` | — | none | control |
+| `WorkflowTriggers_Run` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/triggers/run/action` | — | action | control |
+| `WorkflowVersions_Get` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/versions/read` | — | none | control |
+| `WorkflowVersions_List` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/versions/read` | — | none | control |
+| `Workflows_RegenerateAccessKey` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/regenerateAccessKey/action` | — | none | control |
+| `Workflows_Validate` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/validate/action` | — | none | control |
 
 ### gcp-cloudresourcemanager
 

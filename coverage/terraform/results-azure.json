@@ -2,6 +2,66 @@
   "cloud": "azure",
   "results": [
     {
+      "resource": "azurerm_application_insights",
+      "ok": true,
+      "ops": {
+        "azure/appinsights": [
+          "ComponentCurrentBillingFeatures_Get",
+          "ComponentCurrentBillingFeatures_Update",
+          "Components_CreateOrUpdate",
+          "Components_Delete",
+          "Components_Get"
+        ],
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup",
+          "Resources_ListBySubscriptionAndType"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_container_app",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/containerapps": [
+          "ContainerApps_CreateOrUpdate",
+          "ContainerApps_Delete",
+          "ContainerApps_Get",
+          "ContainerApps_ListSecrets",
+          "ManagedEnvironments_CreateOrUpdate",
+          "ManagedEnvironments_Delete",
+          "ManagedEnvironments_Get"
+        ],
+        "azure/loganalytics": [
+          "DeletedWorkspaces_List",
+          "SharedKeys_GetSharedKeys",
+          "Workspaces_CreateOrUpdate",
+          "Workspaces_Delete",
+          "Workspaces_Get",
+          "Workspaces_List"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
       "resource": "azurerm_container_registry",
       "ok": true,
       "ops": {
@@ -14,6 +74,31 @@
           "Resources_Delete",
           "Resources_Get",
           "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_cosmosdb_account",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/cosmosdb": [
+          "DatabaseAccounts_CheckNameExists",
+          "DatabaseAccounts_CreateOrUpdate",
+          "DatabaseAccounts_Delete",
+          "DatabaseAccounts_Get",
+          "DatabaseAccounts_ListConnectionStrings",
+          "DatabaseAccounts_ListKeys",
+          "DatabaseAccounts_ListReadOnlyKeys"
         ],
         "azure/managedidentity": [
           "imdsToken"
@@ -116,7 +201,30 @@
       }
     },
     {
-      "resource": "azurerm_log_analytics_workspace",
+      "resource": "azurerm_kubernetes_cluster",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/containerservice": [
+          "MaintenanceConfigurations_Get",
+          "ManagedClusters_CreateOrUpdate",
+          "ManagedClusters_Delete",
+          "ManagedClusters_Get",
+          "ManagedClusters_ListClusterUserCredentials"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_lb",
       "ok": true,
       "ops": {
         "azure/arm": [
@@ -127,8 +235,99 @@
           "Resources_CreateOrUpdate",
           "Resources_Delete",
           "Resources_Get",
-          "Resources_ListByResourceGroup",
-          "Resources_ListBySubscriptionAndType"
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/loadbalancer": [
+          "LoadBalancers_CreateOrUpdate",
+          "LoadBalancers_Delete",
+          "LoadBalancers_Get"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_linux_virtual_machine",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/compute": [
+          "Disks_Delete",
+          "Disks_Get",
+          "VirtualMachines_CreateOrUpdate",
+          "VirtualMachines_Delete",
+          "VirtualMachines_Get"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_linux_web_app",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/web": [
+          "CheckNameAvailability",
+          "WebApps_CreateOrUpdate",
+          "WebApps_Delete",
+          "WebApps_Get",
+          "WebApps_GetAuthSettings",
+          "WebApps_GetBackupConfiguration",
+          "WebApps_GetConfiguration",
+          "WebApps_GetDiagnosticLogsConfiguration",
+          "WebApps_GetFtpAllowed",
+          "WebApps_GetScmAllowed",
+          "WebApps_ListApplicationSettings",
+          "WebApps_ListAzureStorageAccounts",
+          "WebApps_ListConnectionStrings",
+          "WebApps_ListPublishingCredentials",
+          "WebApps_ListSlotConfigurationNames",
+          "WebApps_UpdateApplicationSettings",
+          "WebApps_UpdateAzureStorageAccounts"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_log_analytics_workspace",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/loganalytics": [
+          "DeletedWorkspaces_List",
+          "SharedKeys_GetSharedKeys",
+          "Workspaces_CreateOrUpdate",
+          "Workspaces_Delete",
+          "Workspaces_Get"
         ],
         "azure/managedidentity": [
           "imdsToken"
@@ -170,6 +369,75 @@
         ],
         "azure/managedidentity": [
           "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_monitor_diagnostic_setting",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup",
+          "Resources_ListBySubscriptionAndType"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_monitor_metric_alert",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_mssql_database",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/sql": [
+          "BackupShortTermRetentionPolicies_Get",
+          "DatabaseSecurityAlertPolicies_CreateOrUpdate",
+          "DatabaseSecurityAlertPolicies_Get",
+          "Databases_CreateOrUpdate",
+          "Databases_Delete",
+          "Databases_Get",
+          "LongTermRetentionPolicies_Get",
+          "ReplicationLinks_ListByDatabase",
+          "TransparentDataEncryptions_Get"
         ]
       }
     },
@@ -250,6 +518,27 @@
       }
     },
     {
+      "resource": "azurerm_postgresql_flexible_server",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/postgresql": [
+          "Servers_CreateOrUpdate",
+          "Servers_Delete",
+          "Servers_Get"
+        ]
+      }
+    },
+    {
       "resource": "azurerm_private_dns_zone",
       "ok": true,
       "ops": {
@@ -296,6 +585,25 @@
           "VirtualNetworkLinks_CreateOrUpdate",
           "VirtualNetworkLinks_Delete",
           "VirtualNetworkLinks_Get"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_private_endpoint",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
         ]
       }
     },
@@ -551,6 +859,25 @@
     },
     {
       "resource": "azurerm_subnet",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_subnet_network_security_group_association",
       "ok": true,
       "ops": {
         "azure/arm": [

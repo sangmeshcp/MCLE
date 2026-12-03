@@ -1,0 +1,53 @@
+[service]
+cloud = "azure"
+name = "appinsights"
+display = "Application Insights components (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Insights components 2020-02-02, billing 2015-05-01)"
+format = "openapi"
+spec = "specs/azure/api/appinsights-components.json"
+extra_specs = ["specs/azure/api/appinsights-billing.json"]
+version = "2020-02-02"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.component]
+type = "Microsoft.Insights/components"
+create_status = "200"
+defaults = '{"properties":{"Ver":"v2","IngestionMode":"LogAnalytics","publicNetworkAccessForIngestion":"Enabled","publicNetworkAccessForQuery":"Enabled","RetentionInDays":90,"SamplingPercentage":100,"DisableIpMasking":false,"DisableLocalAuth":false,"ForceCustomerStorageForProfiler":false}}'
+
+[ops.Components_CreateOrUpdate]
+crud = "component:upsert"
+[ops.Components_Get]
+crud = "component:read"
+[ops.Components_UpdateTags]
+crud = "component:update"
+[ops.Components_Delete]
+crud = "component:delete"
+[ops.Components_List]
+crud = "component:list"
+[ops.Components_ListByResourceGroup]
+crud = "component:list"
+[ops.Components_Purge]
+level = "L0"
+[ops.Components_GetPurgeStatus]
+level = "L0"
+[ops.ComponentCurrentBillingFeatures_Get]
+custom = true
+[ops.ComponentCurrentBillingFeatures_Update]
+custom = true
+[ops.ComponentQuotaStatus_Get]
+custom = true
+[ops.ComponentFeatureCapabilities_Get]
+level = "L0"
+[ops.ComponentAvailableFeatures_Get]
+level = "L0"

@@ -6,11 +6,13 @@
 //! - `no_tags`: the resource has no `tags` member.
 //! - `no_location`: the resource has no `location` member.
 //! - `create_status`: status of a creating PUT when the API only declares 200.
+//! - `delete_status`: status of a DELETE when the API does not declare 200.
+//! - `async`: writes answer 202 with `Azure-AsyncOperation`, for APIs that only declare 202.
 
 use mcle_sdk::crud::CrudResult;
 use mcle_sdk::{
-    CloudError, CrudRecord, CrudResource, CrudShaper, CrudTarget, CrudVerb, Host, OpInput,
-    OpOutput, RequestContext,
+    CloudError, CloudId, CrudRecord, CrudResource, CrudShaper, CrudTarget, CrudVerb, Host,
+    LroBehavior, OpInput, OpOutput, RequestContext,
 };
 use serde_json::{json, Map, Value};
 
@@ -59,6 +61,24 @@ pub fn merge(base: &mut Value, over: &Value) {
     }
 }
 
+/// [`merge`] for a PUT body over defaults: a null asks for the default, so it keeps one.
+pub fn overlay(base: &mut Value, over: &Value) {
+    match (base, over) {
+        (Value::Object(b), Value::Object(o)) => {
+            for (k, v) in o {
+                match b.get_mut(k) {
+                    Some(slot) if slot.is_object() && v.is_object() => overlay(slot, v),
+                    Some(slot) if v.is_null() && !slot.is_null() => {}
+                    _ => {
+                        b.insert(k.clone(), v.clone());
+                    }
+                }
+            }
+        }
+        (b, o) => *b = o.clone(),
+    }
+}
+
 fn not_found(res: &CrudResource, target: &CrudTarget) -> CloudError {
     let ty = res
         .hint("type")
@@ -84,7 +104,7 @@ impl AzureShaper {
                 .map_err(|e| CloudError::internal(format!("bad defaults hint: {e}")))?;
             merge(&mut body, &d);
         }
-        merge(&mut body, &input.body);
+        overlay(&mut body, &input.body);
         let o = body
             .as_object_mut()
             .ok_or_else(|| CloudError::invalid("body must be an object"))?;
@@ -191,11 +211,37 @@ impl CrudShaper for AzureShaper {
 
     fn render(
         &self,
-        _ctx: &RequestContext,
+        ctx: &RequestContext,
         res: &CrudResource,
-        _verb: CrudVerb,
+        verb: CrudVerb,
         result: CrudResult<'_>,
     ) -> Result<OpOutput, CloudError> {
+        let behavior = match verb {
+            CrudVerb::Upsert => LroBehavior::Create,
+            CrudVerb::Update => LroBehavior::Update,
+            CrudVerb::Delete => LroBehavior::Delete,
+            _ => LroBehavior::None,
+        };
+        if res.hint("async").is_some() && behavior != LroBehavior::None {
+            let (resource, mut out) = match &result {
+                CrudResult::One { record, .. } => {
+                    (Some(record.id.clone()), OpOutput::json(record.body.clone()))
+                }
+                CrudResult::Deleted(record) => (Some(record.id.clone()), OpOutput::empty(202)),
+                CrudResult::Many(_) => (None, OpOutput::empty(202)),
+            };
+            let op = self.host.lro.start(
+                &ctx.sandbox,
+                CloudId::AZURE,
+                behavior,
+                resource,
+                Value::Null,
+            );
+            out.status = 202;
+            out.headers
+                .extend(crate::lro_headers(&op, &ctx.public_base_url));
+            return Ok(out);
+        }
         Ok(match result {
             CrudResult::One { record, created } => {
                 let mut out = OpOutput::json(record.body.clone());
@@ -209,7 +255,11 @@ impl CrudShaper for AzureShaper {
             CrudResult::Many(recs) => OpOutput::json(json!({
                 "value": recs.iter().map(|r| r.body.clone()).collect::<Vec<_>>()
             })),
-            CrudResult::Deleted(_) => OpOutput::empty(200),
+            CrudResult::Deleted(_) => OpOutput::empty(
+                res.hint("delete_status")
+                    .and_then(|s| s.parse().ok())
+                    .unwrap_or(200),
+            ),
         })
     }
 
@@ -298,6 +348,19 @@ mod tests {
         assert_eq!(
             a,
             json!({"properties": {"x": 1, "y": {"z": 1, "w": 2}}, "sku": {"name": "b"}})
+        );
+    }
+
+    #[test]
+    fn overlay_keeps_defaults_for_nulls() {
+        let mut a = json!({"properties": {"policy": {"type": "Periodic"}, "n": 1}});
+        overlay(
+            &mut a,
+            &json!({"properties": {"policy": null, "n": null, "m": null}}),
+        );
+        assert_eq!(
+            a,
+            json!({"properties": {"policy": {"type": "Periodic"}, "n": 1, "m": null}})
         );
     }
 }
