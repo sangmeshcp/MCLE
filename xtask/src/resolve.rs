@@ -274,6 +274,8 @@ fn auto_hints(
         }
         let mut h = if matches!(protocol, "awsQuery" | "ec2Query" | "restXml") {
             crate::spec::smithy::xml_hints(&doc, &names)
+        } else if protocol == "rpcv2Cbor" {
+            crate::spec::smithy::cbor_hints(&doc, &names)
         } else {
             BTreeMap::new()
         };

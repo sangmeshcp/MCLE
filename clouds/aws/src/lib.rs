@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod authz;
+pub mod cbor;
 pub mod keys;
 pub mod md5;
 pub mod query;
@@ -83,6 +84,12 @@ impl CloudAdapter for AwsAdapter {
             return Ok(Value::Null);
         }
         let ct = head.header("content-type").unwrap_or("");
+        if ct.starts_with("application/cbor") {
+            return cbor::decode(raw).map_err(|e| {
+                CloudError::invalid(format!("malformed CBOR body: {e}"))
+                    .with_code("SerializationException")
+            });
+        }
         if ct.starts_with("application/x-www-form-urlencoded") {
             let s = String::from_utf8_lossy(raw);
             return Ok(query::decode(parse_query(&s)));
@@ -172,6 +179,17 @@ impl CloudAdapter for AwsAdapter {
     }
 
     fn render_output(&self, _ctx: &RequestContext, protocol: &str, mut out: OpOutput) -> OpOutput {
+        if protocol == "rpcv2Cbor" {
+            return match out.body {
+                Body::Json(v) => cbor::output(out.status, &v, &|_| None),
+                Body::Empty => {
+                    let mut o = cbor::output(out.status, &serde_json::json!({}), &|_| None);
+                    o.headers.extend(out.headers);
+                    o
+                }
+                _ => out,
+            };
+        }
         if let Some(ct) = json_content_type(protocol) {
             if !out
                 .headers
@@ -191,6 +209,21 @@ impl CloudAdapter for AwsAdapter {
             err.code.as_str()
         };
         match protocol {
+            "rpcv2Cbor" => {
+                let body = serde_json::json!({
+                    "__type": format!("com.amazonaws.{}#{code}", ctx.service),
+                    "message": err.message,
+                });
+                let mut o = cbor::output(err.http_status, &body, &|_| None);
+                let ty = if err.http_status < 500 {
+                    "Sender"
+                } else {
+                    "Receiver"
+                };
+                o.headers
+                    .push(("x-amzn-query-error".into(), format!("{code};{ty}")));
+                o
+            }
             "awsQuery" | "restXml" | "ec2Query" => {
                 let ty = if err.http_status < 500 {
                     "Sender"
@@ -248,6 +281,7 @@ impl CloudAdapter for AwsAdapter {
             "ec2Query" => Some(Arc::new(AwsShaper::new(&self.host, "ec2Query"))),
             "restJson1" => Some(Arc::new(AwsShaper::new(&self.host, "restJson1"))),
             "restXml" => Some(Arc::new(AwsShaper::new(&self.host, "restXml"))),
+            "rpcv2Cbor" => Some(Arc::new(AwsShaper::new(&self.host, "rpcv2Cbor"))),
             _ => None,
         }
     }

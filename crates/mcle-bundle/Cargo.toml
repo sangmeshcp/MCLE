@@ -15,6 +15,7 @@ mcle-cloud-azure = { workspace = true, optional = true }
 mcle-cloud-gcp = { workspace = true, optional = true }
 mcle-cloud-ibm = { workspace = true, optional = true }
 mcle-cloud-oci = { workspace = true, optional = true }
+mcle-svc-aws-cloudwatch = { path = "../../services/aws/cloudwatch", optional = true }
 mcle-svc-aws-dynamodb = { path = "../../services/aws/dynamodb", optional = true }
 mcle-svc-aws-ec2 = { path = "../../services/aws/ec2", optional = true }
 mcle-svc-aws-ecr = { path = "../../services/aws/ecr", optional = true }
@@ -60,6 +61,7 @@ cloud-azure = ["dep:mcle-cloud-azure"]
 cloud-gcp = ["dep:mcle-cloud-gcp"]
 cloud-ibm = ["dep:mcle-cloud-ibm"]
 cloud-oci = ["dep:mcle-cloud-oci"]
+aws-cloudwatch = ["cloud-aws", "dep:mcle-svc-aws-cloudwatch"]
 aws-dynamodb = ["cloud-aws", "dep:mcle-svc-aws-dynamodb"]
 aws-ec2 = ["cloud-aws", "dep:mcle-svc-aws-ec2"]
 aws-ecr = ["cloud-aws", "dep:mcle-svc-aws-ecr"]
@@ -98,7 +100,7 @@ oci-auth = ["cloud-oci", "dep:mcle-svc-oci-auth"]
 oci-identity = ["cloud-oci", "dep:mcle-svc-oci-identity"]
 oci-imds = ["cloud-oci", "dep:mcle-svc-oci-imds"]
 oci-objectstorage = ["cloud-oci", "dep:mcle-svc-oci-objectstorage"]
-all-aws = ["cloud-aws", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-route53", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
+all-aws = ["cloud-aws", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-route53", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
 all-azure = ["cloud-azure", "azure-arm", "azure-authorization", "azure-entra", "azure-managedidentity"]
 all-gcp = ["cloud-gcp", "gcp-cloudresourcemanager", "gcp-iam", "gcp-iamcredentials", "gcp-metadata", "gcp-oauth2", "gcp-secretmanager", "gcp-sts"]
 all-ibm = ["cloud-ibm", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-resourcecontroller", "ibm-vpcmetadata"]

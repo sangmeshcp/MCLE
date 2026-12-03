@@ -10,6 +10,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
+| aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 53 | 6 | 0 | 0 | 59/59 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | generic | 62 | 53 | 9 | 0 | 0 | 62/62 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 830 | 776 | 54 | 0 | 0 | 830/830 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | generic | 62 | 55 | 7 | 0 | 0 | 62/62 |
@@ -56,6 +57,72 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 - **P3:** CI/build integrations, `mcle tf`, seeding.
 
 ## Services
+
+### aws-cloudwatch
+
+CloudWatch — `mcle-svc-aws-cloudwatch` — spec `specs/aws/api/cloudwatch.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2010-08-01), protocol `rpcv2Cbor`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateDatasetKmsKey` | L0 | — | `monitoring:AssociateDatasetKmsKey` | — | none | control |
+| `CreateResourceMetricsConfiguration` | L0 | — | `monitoring:CreateResourceMetricsConfiguration` | — | none | control |
+| `DeleteAlarmMuteRule` | L0 | — | `monitoring:DeleteAlarmMuteRule` | — | none | control |
+| `DeleteAlarms` | L1 | ✔ | `monitoring:DeleteAlarms` | custom | none | control |
+| `DeleteAnomalyDetector` | L0 | — | `monitoring:DeleteAnomalyDetector` | — | none | control |
+| `DeleteDashboards` | L0 | — | `monitoring:DeleteDashboards` | — | none | control |
+| `DeleteInsightRules` | L0 | — | `monitoring:DeleteInsightRules` | — | none | control |
+| `DeleteMetricDataQueryDefinition` | L0 | — | `monitoring:DeleteMetricDataQueryDefinition` | — | none | control |
+| `DeleteMetricStream` | L0 | — | `monitoring:DeleteMetricStream` | — | none | control |
+| `DeleteResourceMetricsConfiguration` | L0 | — | `monitoring:DeleteResourceMetricsConfiguration` | — | none | control |
+| `DescribeAlarmContributors` | L0 | — | `monitoring:DescribeAlarmContributors` | — | none | control |
+| `DescribeAlarmHistory` | L0 | — | `monitoring:DescribeAlarmHistory` | — | none | control |
+| `DescribeAlarms` | L1 | ✔ | `monitoring:DescribeAlarms` | alarm:List | none | control |
+| `DescribeAlarmsForMetric` | L0 | — | `monitoring:DescribeAlarmsForMetric` | — | none | control |
+| `DescribeAnomalyDetectors` | L0 | — | `monitoring:DescribeAnomalyDetectors` | — | none | control |
+| `DescribeInsightRules` | L0 | — | `monitoring:DescribeInsightRules` | — | none | control |
+| `DisableAlarmActions` | L0 | — | `monitoring:DisableAlarmActions` | — | none | control |
+| `DisableInsightRules` | L0 | — | `monitoring:DisableInsightRules` | — | none | control |
+| `DisassociateDatasetKmsKey` | L0 | — | `monitoring:DisassociateDatasetKmsKey` | — | none | control |
+| `EnableAlarmActions` | L0 | — | `monitoring:EnableAlarmActions` | — | none | control |
+| `EnableInsightRules` | L0 | — | `monitoring:EnableInsightRules` | — | none | control |
+| `GetAlarmMuteRule` | L0 | — | `monitoring:GetAlarmMuteRule` | — | none | control |
+| `GetDashboard` | L0 | — | `monitoring:GetDashboard` | — | none | control |
+| `GetDataset` | L0 | — | `monitoring:GetDataset` | — | none | control |
+| `GetInsightRuleReport` | L0 | — | `monitoring:GetInsightRuleReport` | — | none | control |
+| `GetMetricData` | L0 | — | `monitoring:GetMetricData` | — | none | control |
+| `GetMetricDataQueryDefinition` | L0 | — | `monitoring:GetMetricDataQueryDefinition` | — | none | control |
+| `GetMetricStatistics` | L0 | — | `monitoring:GetMetricStatistics` | — | none | control |
+| `GetMetricStream` | L0 | — | `monitoring:GetMetricStream` | — | none | control |
+| `GetMetricWidgetImage` | L0 | — | `monitoring:GetMetricWidgetImage` | — | none | control |
+| `GetOTelEnrichment` | L0 | — | `monitoring:GetOTelEnrichment` | — | none | control |
+| `GetResourceMetricsConfiguration` | L0 | — | `monitoring:GetResourceMetricsConfiguration` | — | none | control |
+| `ListAlarmMuteRules` | L0 | — | `monitoring:ListAlarmMuteRules` | — | none | control |
+| `ListDashboards` | L0 | — | `monitoring:ListDashboards` | — | none | control |
+| `ListManagedInsightRules` | L0 | — | `monitoring:ListManagedInsightRules` | — | none | control |
+| `ListMetricDataQueryDefinitions` | L0 | — | `monitoring:ListMetricDataQueryDefinitions` | — | none | control |
+| `ListMetricStreams` | L0 | — | `monitoring:ListMetricStreams` | — | none | control |
+| `ListMetrics` | L0 | — | `monitoring:ListMetrics` | — | none | control |
+| `ListTagsForResource` | L1 | ✔ | `monitoring:ListTagsForResource` | alarm:Read | none | control |
+| `PutAlarmMuteRule` | L0 | — | `monitoring:PutAlarmMuteRule` | — | none | control |
+| `PutAnomalyDetector` | L0 | — | `monitoring:PutAnomalyDetector` | — | none | control |
+| `PutCompositeAlarm` | L0 | — | `monitoring:PutCompositeAlarm` | — | none | control |
+| `PutDashboard` | L0 | — | `monitoring:PutDashboard` | — | none | control |
+| `PutInsightRule` | L0 | — | `monitoring:PutInsightRule` | — | none | control |
+| `PutLogAlarm` | L0 | — | `monitoring:PutLogAlarm` | — | none | control |
+| `PutManagedInsightRules` | L0 | — | `monitoring:PutManagedInsightRules` | — | none | control |
+| `PutMetricAlarm` | L1 | ✔ | `monitoring:PutMetricAlarm` | alarm:Upsert | none | control |
+| `PutMetricData` | L0 | — | `monitoring:PutMetricData` | — | none | control |
+| `PutMetricDataQueryDefinition` | L0 | — | `monitoring:PutMetricDataQueryDefinition` | — | none | control |
+| `PutMetricStream` | L0 | — | `monitoring:PutMetricStream` | — | none | control |
+| `SetAlarmState` | L0 | — | `monitoring:SetAlarmState` | — | none | control |
+| `StartMetricStreams` | L0 | — | `monitoring:StartMetricStreams` | — | none | control |
+| `StartOTelEnrichment` | L0 | — | `monitoring:StartOTelEnrichment` | — | none | control |
+| `StopMetricStreams` | L0 | — | `monitoring:StopMetricStreams` | — | none | control |
+| `StopOTelEnrichment` | L0 | — | `monitoring:StopOTelEnrichment` | — | none | control |
+| `TagResource` | L1 | ✔ | `monitoring:TagResource` | alarm:Update | none | control |
+| `UntagResource` | L1 | ✔ | `monitoring:UntagResource` | alarm:Update | none | control |
+| `UpdateOTelEnrichment` | L0 | — | `monitoring:UpdateOTelEnrichment` | — | none | control |
+| `UpdateResourceMetricsConfiguration` | L0 | — | `monitoring:UpdateResourceMetricsConfiguration` | — | none | control |
 
 ### aws-dynamodb
 

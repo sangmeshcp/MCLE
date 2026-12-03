@@ -4,6 +4,7 @@ use mcle_gateway::Plugins;
 use mcle_sdk::Host;
 
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
+    ("aws", "cloudwatch", "aws-cloudwatch"),
     ("aws", "dynamodb", "aws-dynamodb"),
     ("aws", "ec2", "aws-ec2"),
     ("aws", "ecr", "aws-ecr"),
@@ -51,6 +52,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-aws")]
     if on("aws") {
         let adapter = mcle_cloud_aws::adapter(host);
+        #[cfg(feature = "aws-cloudwatch")]
+        p.services
+            .push(mcle_svc_aws_cloudwatch::facade(host, &*adapter));
         #[cfg(feature = "aws-dynamodb")]
         p.services
             .push(mcle_svc_aws_dynamodb::facade(host, &*adapter));

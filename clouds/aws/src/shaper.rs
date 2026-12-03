@@ -62,6 +62,15 @@ fn hint<'a>(res: &'a CrudResource, ctx: &RequestContext, key: &str) -> Option<&'
         .or_else(|| res.hint(key))
 }
 
+/// Where member `field` is kept in a stored body: `_<field>` when listed in `internal`.
+fn stored(res: &CrudResource, ctx: &RequestContext, field: &str) -> String {
+    if list_hint(res, ctx, "internal").contains(&field) {
+        format!("_{field}")
+    } else {
+        field.to_string()
+    }
+}
+
 fn list_hint<'a>(res: &'a CrudResource, ctx: &RequestContext, key: &str) -> Vec<&'a str> {
     hint(res, ctx, key)
         .map(|r| {
@@ -93,7 +102,7 @@ impl AwsShaper {
 
     fn time(&self, res: &CrudResource, ctx: &RequestContext, t: time::OffsetDateTime) -> Value {
         let fmt = hint(res, ctx, "time_format").unwrap_or(match self.protocol {
-            "awsJson1_0" | "awsJson1_1" => "epoch",
+            "awsJson1_0" | "awsJson1_1" | "rpcv2Cbor" => "epoch",
             _ => "iso",
         });
         if fmt == "epoch_ms" {
@@ -248,7 +257,9 @@ impl AwsShaper {
         if let Some(spec) = at("list_upsert") {
             let (field, key) = spec.split_once(':')?;
             let incoming = self.fields(input).remove(field)?;
-            let list = obj.entry(field).or_insert_with(|| json!([]));
+            let list = obj
+                .entry(stored(res, ctx, field))
+                .or_insert_with(|| json!([]));
             let items = list.as_array_mut()?;
             for new in incoming.as_array().into_iter().flatten() {
                 match items.iter_mut().find(|i| i.get(key) == new.get(key)) {
@@ -262,7 +273,10 @@ impl AwsShaper {
             let mut parts = spec.split(':');
             let (field, key, ids) = (parts.next()?, parts.next()?, parts.next()?);
             let remove: Vec<Value> = self.fields(input).remove(ids)?.as_array()?.clone();
-            if let Some(items) = obj.get_mut(field).and_then(Value::as_array_mut) {
+            if let Some(items) = obj
+                .get_mut(&stored(res, ctx, field))
+                .and_then(Value::as_array_mut)
+            {
                 items.retain(|i| !i.get(key).is_some_and(|k| remove.contains(k)));
             }
             return Some(body);
@@ -308,7 +322,11 @@ impl AwsShaper {
         let Some(field) = at("field") else {
             return Ok(None);
         };
-        let value = match rec.body.get(field).filter(|v| !v.is_null()) {
+        let value = match rec
+            .body
+            .get(stored(res, ctx, field))
+            .filter(|v| !v.is_null())
+        {
             Some(v) => v.clone(),
             None => match (at("default"), at("missing")) {
                 (Some(d), _) => {
@@ -409,6 +427,7 @@ impl AwsShaper {
                 headers: vec![],
                 body: mcle_sdk::io::Body::Empty,
             },
+            "rpcv2Cbor" => crate::cbor::output(status, &value, &lookup),
             _ => OpOutput::json_status(status, value),
         };
         out.status = status;
@@ -465,7 +484,7 @@ impl CrudShaper for AwsShaper {
                 return Err(CloudError::invalid(format!(
                     "1 validation error detected: Value null at '{field}' failed to satisfy constraint: Member must not be null"
                 ))
-                .with_code(if self.rest() || self.protocol.starts_with("awsJson") { "ValidationException" } else { "ValidationError" }))
+                .with_code(if self.rest() || self.protocol.starts_with("awsJson") || self.protocol == "rpcv2Cbor" { "ValidationException" } else { "ValidationError" }))
             }
         };
         let name = if raw.starts_with("arn:") {

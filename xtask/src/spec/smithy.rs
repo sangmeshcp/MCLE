@@ -3,7 +3,9 @@ use anyhow::{anyhow, Result};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
+// In SDK preference order: clients pick the first protocol they support.
 const PROTOCOLS: &[(&str, &str)] = &[
+    ("smithy.protocols#rpcv2Cbor", "rpcv2Cbor"),
     ("aws.protocols#awsJson1_0", "awsJson1_0"),
     ("aws.protocols#awsJson1_1", "awsJson1_1"),
     ("aws.protocols#restJson1", "restJson1"),
@@ -94,6 +96,11 @@ pub fn parse(doc: &Value) -> Result<IrService> {
         let matcher = match protocol.as_str() {
             "awsJson1_0" | "awsJson1_1" => Matcher::Target(format!("{svc_short}.{name}")),
             "awsQuery" | "ec2Query" => Matcher::QueryAction(name.clone()),
+            "rpcv2Cbor" => Matcher::Rest {
+                method: "POST".into(),
+                path: format!("/service/{svc_short}/operation/{name}"),
+                query: vec![],
+            },
             _ => {
                 let method = otraits
                     .pointer("/smithy.api#http/method")
@@ -185,6 +192,74 @@ pub fn parse(doc: &Value) -> Result<IrService> {
 /// XML serialization hints for the outputs of `ops` (by short name): `xml.ns`,
 /// `xml.name.<Member>` (xmlName), `xml.item.<Member>` (list member xmlName),
 /// `xml.flat.<Member>` (xmlFlattened), `xml.map.<Member>` (map-typed member).
+/// `cbor.time.<member>` / `cbor.float.<member>` for timestamp and floating-point members
+/// reachable from the outputs of `ops` (CBOR keeps these types; JSON does not).
+pub fn cbor_hints(doc: &Value, ops: &[String]) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    let Some(shapes) = doc.get("shapes").and_then(Value::as_object) else {
+        return out;
+    };
+    let mut stack: Vec<String> = shapes
+        .iter()
+        .filter(|(id, s)| {
+            s.get("type").and_then(Value::as_str) == Some("operation")
+                && ops.iter().any(|o| o == short(id))
+        })
+        .filter_map(|(_, s)| s.pointer("/output/target").and_then(Value::as_str))
+        .map(str::to_string)
+        .collect();
+    let mut seen = std::collections::BTreeSet::new();
+    while let Some(id) = stack.pop() {
+        if !seen.insert(id.clone()) {
+            continue;
+        }
+        let Some(shape) = shapes.get(&id) else {
+            continue;
+        };
+        let children: Vec<(Option<&String>, &Value)> =
+            match shape.get("type").and_then(Value::as_str) {
+                Some("structure" | "union") => shape
+                    .get("members")
+                    .and_then(Value::as_object)
+                    .map(|m| m.iter().map(|(k, v)| (Some(k), v)).collect())
+                    .unwrap_or_default(),
+                Some("list" | "set") => shape
+                    .get("member")
+                    .map(|m| vec![(None, m)])
+                    .unwrap_or_default(),
+                Some("map") => shape
+                    .get("value")
+                    .map(|m| vec![(None, m)])
+                    .unwrap_or_default(),
+                _ => vec![],
+            };
+        for (name, m) in children {
+            let Some(target) = m.get("target").and_then(Value::as_str) else {
+                continue;
+            };
+            let ty = match target {
+                "smithy.api#Timestamp" => Some("timestamp"),
+                "smithy.api#Float" | "smithy.api#Double" => Some("double"),
+                t => shapes
+                    .get(t)
+                    .and_then(|s| s.get("type"))
+                    .and_then(Value::as_str),
+            };
+            match (ty, name) {
+                (Some("timestamp"), Some(n)) => {
+                    out.insert(format!("cbor.time.{n}"), "1".into());
+                }
+                (Some("float" | "double"), Some(n)) => {
+                    out.insert(format!("cbor.float.{n}"), "1".into());
+                }
+                (Some("timestamp" | "float" | "double"), None) => {}
+                _ => stack.push(target.to_string()),
+            }
+        }
+    }
+    out
+}
+
 pub fn xml_hints(doc: &Value, ops: &[String]) -> BTreeMap<String, String> {
     let mut out = BTreeMap::new();
     let Some(shapes) = doc.get("shapes").and_then(Value::as_object) else {

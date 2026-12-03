@@ -3,6 +3,7 @@
 /crates/                @mcle/core
 /engines/               @mcle/core
 /xtask/                 @mcle/core
+/services/aws/cloudwatch/ @mcle/aws
 /services/aws/dynamodb/ @mcle/aws
 /services/aws/ec2/ @mcle/aws
 /services/aws/ecr/ @mcle/aws
