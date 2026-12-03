@@ -1,0 +1,171 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+use mcle_cloud_azure::shaper::{arm_id, delete_descendants, seed_child};
+use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_sdk::{
+    Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
+    RequestContext, RouteTable, ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Value};
+use std::sync::Arc;
+
+const DB: &str = "database";
+
+/// Generic ARM CRUD for SQL databases. A new database comes online with its backup,
+/// security alert and encryption policies in place, and reports its service objective.
+pub struct Sql {
+    generic: GenericCrudFacade,
+    host: Host,
+}
+
+pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    let shaper = adapter
+        .crud_shaper(gen::MANIFEST.protocol)
+        .unwrap_or_else(|| Arc::new(NoShaper));
+    Arc::new(Sql {
+        generic: GenericCrudFacade::new(
+            host,
+            &gen::MANIFEST,
+            &gen::ROUTES,
+            &gen::OPS,
+            &gen::CRUD_RESOURCES,
+            shaper,
+        ),
+        host: host.clone(),
+    })
+}
+
+/// The policies every database has from the moment it exists.
+fn policies(location: &Value) -> [(&'static str, &'static str, Value); 5] {
+    [
+        (
+            "long_term_retention_policy",
+            "backupLongTermRetentionPolicies/default",
+            json!({"properties": {"weeklyRetention": "PT0S", "monthlyRetention": "PT0S",
+                "yearlyRetention": "PT0S", "weekOfYear": 0}}),
+        ),
+        (
+            "short_term_retention_policy",
+            "backupShortTermRetentionPolicies/default",
+            json!({"properties": {"retentionDays": 7, "diffBackupIntervalInHours": 12}}),
+        ),
+        (
+            "geo_backup_policy",
+            "geoBackupPolicies/Default",
+            json!({"location": location, "kind": null,
+                "properties": {"state": "Enabled", "storageType": "Premium"}}),
+        ),
+        (
+            "security_alert_policy",
+            "securityAlertPolicies/Default",
+            json!({"properties": {"state": "Disabled", "disabledAlerts": [""],
+                "emailAddresses": [""], "emailAccountAdmins": false, "retentionDays": 0,
+                "storageEndpoint": "", "creationTime": "0001-01-01T00:00:00Z"}}),
+        ),
+        (
+            "transparent_data_encryption",
+            "transparentDataEncryption/Current",
+            json!({"properties": {"state": "Enabled"}}),
+        ),
+    ]
+}
+
+impl Sql {
+    fn set_status(
+        &self,
+        ctx: &RequestContext,
+        db: &str,
+        status: &str,
+    ) -> Result<Value, CloudError> {
+        let engine = self.generic.engine();
+        let rec = engine
+            .get(&ctx.sandbox, DB, &db.to_ascii_lowercase())
+            .ok_or_else(|| {
+                CloudError::not_found(format!(
+                    "The requested resource of type 'Microsoft.Sql/servers/databases' with name '{}' was not found.",
+                    db.rsplit('/').next().unwrap_or_default()
+                ))
+                .with_code("ResourceNotFound")
+            })?;
+        let mut body = rec.body.clone();
+        body["properties"]["status"] = json!(status);
+        Ok(engine.replace(&ctx.sandbox, rec, body)?.body)
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Sql {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let id = arm_id(&input.path);
+        let db = id.rsplit_once('/').map(|(d, _)| d).unwrap_or_default();
+        match meta.name {
+            "Databases_Pause" => return Ok(OpOutput::json(self.set_status(ctx, db, "Paused")?)),
+            "Databases_Resume" => return Ok(OpOutput::json(self.set_status(ctx, db, "Online")?)),
+            _ => {}
+        }
+        let binding = meta
+            .crud
+            .ok_or_else(|| CloudError::not_implemented("sql", meta.name))?;
+        let engine = self.generic.engine();
+        let sb = &ctx.sandbox;
+        let previous = engine.get(sb, DB, &id.to_ascii_lowercase());
+        let mut out = self.generic.serve(ctx, meta, input).await?;
+        match (binding.resource, binding.verb) {
+            (DB, CrudVerb::Upsert | CrudVerb::Update) => {
+                let Some(rec) = engine.get(sb, DB, &id.to_ascii_lowercase()) else {
+                    return Ok(out);
+                };
+                let mut body = rec.body.clone();
+                let sku = body["sku"].clone();
+                let created = previous.as_ref().map(|p| p.created).unwrap_or(rec.created);
+                let fmt = |t: time::OffsetDateTime| {
+                    t.format(&time::format_description::well_known::Rfc3339)
+                        .unwrap_or_default()
+                };
+                let p = &mut body["properties"];
+                if p["databaseId"].is_null() {
+                    p["databaseId"] = json!(self.host.ids.uuid().to_string());
+                }
+                p["creationDate"] = json!(fmt(created));
+                p["earliestRestoreDate"] = json!(fmt(created));
+                if let Some(name) = sku["name"].as_str() {
+                    p["currentServiceObjectiveName"] = json!(name);
+                    p["requestedServiceObjectiveName"] = json!(name);
+                    p["currentSku"] = sku.clone();
+                }
+                let location = body["location"].clone();
+                let rec = engine.replace(sb, rec, body)?;
+                out.body = Body::Json(rec.body);
+                if previous.is_none() {
+                    for (ty, suffix, policy) in policies(&location) {
+                        seed_child(engine, sb, ty, &id, suffix, policy)?;
+                    }
+                }
+            }
+            (DB, CrudVerb::Delete) => delete_descendants(engine, sb, &id),
+            _ => {}
+        }
+        Ok(out)
+    }
+}

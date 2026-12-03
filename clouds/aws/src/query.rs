@@ -86,6 +86,7 @@ pub fn render(op: &str, xmlns: &str, request_id: &str, result: &Value) -> OpOutp
         default_item: "member",
         hint: &|_| None,
         rename: xml::same,
+        wire: false,
     };
     render_with(op, xmlns, request_id, result, &style)
 }
@@ -101,7 +102,7 @@ pub fn render_with(
     // botocore requires the result element whenever the op declares an output, even an empty one.
     out.push_str(&format!(
         "<{op}Result>{}</{op}Result>",
-        xml::members(result, style)
+        xml::members_of(op, result, style)
     ));
     out.push_str(&format!(
         "<ResponseMetadata><RequestId>{}</RequestId></ResponseMetadata></{op}Response>",
@@ -124,7 +125,7 @@ pub fn render_ec2(
             "<{op}Response xmlns=\"{}\"><requestId>{}</requestId>{}</{op}Response>",
             escape(xmlns),
             escape(request_id),
-            xml::members(result, style)
+            xml::members_of(op, result, style)
         ),
     )
 }

@@ -1,0 +1,318 @@
+[service]
+cloud = "gcp"
+name = "compute"
+display = "Compute Engine"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (compute/v1)"
+format = "discovery"
+spec = "specs/gcp/api/compute.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."networks.insert"]
+custom = true
+level = "L1"
+
+[ops."networks.get"]
+custom = true
+level = "L1"
+
+[ops."networks.delete"]
+custom = true
+level = "L1"
+
+[ops."networks.list"]
+custom = true
+level = "L1"
+
+[ops."networks.patch"]
+custom = true
+level = "L1"
+
+[ops."subnetworks.insert"]
+custom = true
+level = "L1"
+
+[ops."subnetworks.get"]
+custom = true
+level = "L1"
+
+[ops."subnetworks.delete"]
+custom = true
+level = "L1"
+
+[ops."subnetworks.list"]
+custom = true
+level = "L1"
+
+[ops."subnetworks.patch"]
+custom = true
+level = "L1"
+
+[ops."subnetworks.expandIpCidrRange"]
+custom = true
+level = "L1"
+
+[ops."subnetworks.setPrivateIpGoogleAccess"]
+custom = true
+level = "L1"
+
+[ops."firewalls.insert"]
+custom = true
+level = "L1"
+
+[ops."firewalls.get"]
+custom = true
+level = "L1"
+
+[ops."firewalls.delete"]
+custom = true
+level = "L1"
+
+[ops."firewalls.list"]
+custom = true
+level = "L1"
+
+[ops."firewalls.patch"]
+custom = true
+level = "L1"
+
+[ops."firewalls.update"]
+custom = true
+level = "L1"
+
+[ops."addresses.insert"]
+custom = true
+level = "L1"
+
+[ops."addresses.get"]
+custom = true
+level = "L1"
+
+[ops."addresses.delete"]
+custom = true
+level = "L1"
+
+[ops."addresses.list"]
+custom = true
+level = "L1"
+
+[ops."addresses.setLabels"]
+custom = true
+level = "L1"
+
+[ops."globalAddresses.insert"]
+custom = true
+level = "L1"
+
+[ops."globalAddresses.get"]
+custom = true
+level = "L1"
+
+[ops."globalAddresses.delete"]
+custom = true
+level = "L1"
+
+[ops."globalAddresses.list"]
+custom = true
+level = "L1"
+
+[ops."globalAddresses.setLabels"]
+custom = true
+level = "L1"
+
+[ops."routers.insert"]
+custom = true
+level = "L1"
+
+[ops."routers.get"]
+custom = true
+level = "L1"
+
+[ops."routers.delete"]
+custom = true
+level = "L1"
+
+[ops."routers.list"]
+custom = true
+level = "L1"
+
+[ops."routers.patch"]
+custom = true
+level = "L1"
+
+[ops."routers.update"]
+custom = true
+level = "L1"
+
+[ops."routers.getRouterStatus"]
+custom = true
+level = "L1"
+
+[ops."disks.insert"]
+custom = true
+level = "L1"
+
+[ops."disks.get"]
+custom = true
+level = "L1"
+
+[ops."disks.delete"]
+custom = true
+level = "L1"
+
+[ops."disks.list"]
+custom = true
+level = "L1"
+
+[ops."disks.resize"]
+custom = true
+level = "L1"
+
+[ops."disks.setLabels"]
+custom = true
+level = "L1"
+
+[ops."instances.insert"]
+custom = true
+level = "L1"
+
+[ops."instances.get"]
+custom = true
+level = "L1"
+
+[ops."instances.delete"]
+custom = true
+level = "L1"
+
+[ops."instances.list"]
+custom = true
+level = "L1"
+
+[ops."instances.setLabels"]
+custom = true
+level = "L1"
+
+[ops."instances.setMetadata"]
+custom = true
+level = "L1"
+
+[ops."instances.setTags"]
+custom = true
+level = "L1"
+
+[ops."instances.start"]
+custom = true
+level = "L1"
+
+[ops."instances.stop"]
+custom = true
+level = "L1"
+
+[ops."instances.setMachineType"]
+custom = true
+level = "L1"
+
+[ops."instances.setDeletionProtection"]
+custom = true
+level = "L1"
+
+[ops."instances.attachDisk"]
+custom = true
+level = "L1"
+
+[ops."instances.detachDisk"]
+custom = true
+level = "L1"
+
+[ops."instances.update"]
+custom = true
+level = "L1"
+
+[ops."instanceTemplates.insert"]
+custom = true
+level = "L1"
+
+[ops."instanceTemplates.get"]
+custom = true
+level = "L1"
+
+[ops."instanceTemplates.delete"]
+custom = true
+level = "L1"
+
+[ops."instanceTemplates.list"]
+custom = true
+level = "L1"
+
+[ops."images.get"]
+custom = true
+level = "L1"
+
+[ops."images.getFromFamily"]
+custom = true
+level = "L1"
+
+[ops."machineTypes.get"]
+custom = true
+level = "L1"
+
+[ops."zones.get"]
+custom = true
+level = "L1"
+
+[ops."regions.get"]
+custom = true
+level = "L1"
+
+[ops."projects.get"]
+custom = true
+level = "L1"
+
+[ops."globalOperations.get"]
+custom = true
+level = "L1"
+
+[ops."globalOperations.wait"]
+custom = true
+level = "L1"
+
+[ops."regionOperations.get"]
+custom = true
+level = "L1"
+
+[ops."regionOperations.wait"]
+custom = true
+level = "L1"
+
+[ops."zoneOperations.get"]
+custom = true
+level = "L1"
+
+[ops."zoneOperations.wait"]
+custom = true
+level = "L1"
+
+[ops."instanceGroupManagers.insert"]
+custom = true
+level = "L1"
+
+[ops."instanceGroupManagers.get"]
+custom = true
+level = "L1"
+
+[ops."instanceGroupManagers.list"]
+custom = true
+level = "L1"
+
+[ops."instanceGroupManagers.delete"]
+custom = true
+level = "L1"

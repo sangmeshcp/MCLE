@@ -43,8 +43,8 @@ pub trait Api: Send + Sync {
     async fn delete_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteResourcePolicyRequest>,
+    ) -> Result<DeleteResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_secret(
@@ -78,15 +78,15 @@ pub trait Api: Send + Sync {
     async fn get_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetResourcePolicyRequest>,
+    ) -> Result<GetResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_secret_value(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetSecretValueRequest>,
+    ) -> Result<GetSecretValueResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_resource_policies(
@@ -99,8 +99,8 @@ pub trait Api: Send + Sync {
     async fn list_secret_version_ids(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListSecretVersionIdsRequest>,
+    ) -> Result<ListSecretVersionIdsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_secrets(
@@ -113,15 +113,15 @@ pub trait Api: Send + Sync {
     async fn put_resource_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutResourcePolicyRequest>,
+    ) -> Result<PutResourcePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_secret_value(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutSecretValueRequest>,
+    ) -> Result<PutSecretValueResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_regions_from_replication(
@@ -183,8 +183,8 @@ pub trait Api: Send + Sync {
     async fn update_secret_version_stage(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateSecretVersionStageRequest>,
+    ) -> Result<UpdateSecretVersionStageResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn validate_resource_policy(
@@ -244,7 +244,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_secret(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_resource_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -276,14 +276,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.get_resource_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_SECRET_VALUE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetSecretValueRequest = decode(&input.body)?;
             encode(
                 api.get_secret_value(ctx, Request { body, raw: input })
                     .await?,
@@ -297,7 +297,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_SECRET_VERSION_IDS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListSecretVersionIdsRequest = decode(&input.body)?;
             encode(
                 api.list_secret_version_ids(ctx, Request { body, raw: input })
                     .await?,
@@ -308,14 +308,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_secrets(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_RESOURCE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutResourcePolicyRequest = decode(&input.body)?;
             encode(
                 api.put_resource_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_SECRET_VALUE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutSecretValueRequest = decode(&input.body)?;
             encode(
                 api.put_secret_value(ctx, Request { body, raw: input })
                     .await?,
@@ -369,7 +369,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.update_secret(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_SECRET_VERSION_STAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateSecretVersionStageRequest = decode(&input.body)?;
             encode(
                 api.update_secret_version_stage(ctx, Request { body, raw: input })
                     .await?,

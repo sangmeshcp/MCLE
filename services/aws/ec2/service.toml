@@ -5,10 +5,10 @@ display = "EC2"
 tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
-source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+source = "aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e"
 format = "smithy"
 spec = "specs/aws/api/ec2.json"
 version = "2016-11-15"
@@ -19,18 +19,244 @@ plane = "control"
 
 [crud.resources.vpc]
 display = "EC2"
+xml_ops = "DescribeTags,DescribeVpcAttribute"
 id_template = "vpc-{rand17}"
 id_output = "VpcId"
 id_field = "VpcId"
 arn_template = "arn:{partition}:ec2:{region}:{account}:vpc/{name}"
+arn_output = "_arn"
 name_output = ""
-list_field = "Vpcs"
-redact = "TagSpecifications,DryRun,AmazonProvidedIpv6CidrBlock"
-defaults = '{"State":"available","IsDefault":false,"InstanceTenancy":"default","DhcpOptionsId":"dopt-00000000"}'
 returns = "record"
+list_field = "Vpcs"
+redact = "TagSpecification,DryRun,ClientToken"
+defaults = '{"State":"available","IsDefault":false,"InstanceTenancy":"default","DhcpOptionsId":"dopt-00000000","Tags":[],"EnableDnsSupport":{"Value":true},"EnableDnsHostnames":{"Value":false},"EnableNetworkAddressUsageMetrics":{"Value":false}}'
+"copy.CreateVpc" = "Tags=TagSpecification.0.Tag"
 "wrap.CreateVpc" = "Vpc"
 "returns.DeleteVpc" = "empty"
+"list_ids.DescribeVpcs" = "VpcId=VpcId"
 not_found_code = "InvalidVpcID.NotFound"
+generate = "OwnerId={account}"
+
+[crud.resources.route_table]
+display = "EC2"
+xml_ops = "AssociateRouteTable"
+id_template = "rtb-{rand17}"
+id_output = "RouteTableId"
+id_field = "RouteTableId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:route-table/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "RouteTables"
+redact = "TagSpecification,DryRun,ClientToken"
+defaults = '{"Associations":[],"Routes":[],"PropagatingVgws":[],"Tags":[]}'
+"copy.CreateRouteTable" = "Tags=TagSpecification.0.Tag"
+"wrap.CreateRouteTable" = "RouteTable"
+"returns.DeleteRouteTable" = "empty"
+"list_ids.DescribeRouteTables" = "RouteTableId=RouteTableId"
+not_found_code = "InvalidRouteTableID.NotFound"
+generate = "OwnerId={account}"
+
+[crud.resources.network_acl]
+display = "EC2"
+id_template = "acl-{rand17}"
+id_output = "NetworkAclId"
+id_field = "NetworkAclId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:network-acl/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "NetworkAcls"
+redact = "TagSpecification,DryRun,ClientToken"
+defaults = '{"IsDefault":false,"Entries":[],"Associations":[],"Tags":[]}'
+"copy.CreateNetworkAcl" = "Tags=TagSpecification.0.Tag"
+"wrap.CreateNetworkAcl" = "NetworkAcl"
+"returns.DeleteNetworkAcl" = "empty"
+"list_ids.DescribeNetworkAcls" = "NetworkAclId=NetworkAclId"
+not_found_code = "InvalidNetworkAclID.NotFound"
+generate = "OwnerId={account}"
+
+[crud.resources.security_group]
+display = "EC2"
+xml_ops = "AuthorizeSecurityGroupIngress,AuthorizeSecurityGroupEgress"
+id_template = "sg-{rand17}"
+id_output = "GroupId"
+id_field = "GroupId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:security-group/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "SecurityGroups"
+redact = "TagSpecification,DryRun,ClientToken"
+defaults = '{"IpPermissions":[],"IpPermissionsEgress":[{"IpProtocol":"-1","IpRanges":[{"CidrIp":"0.0.0.0/0"}],"Ipv6Ranges":[],"PrefixListIds":[],"UserIdGroupPairs":[]}],"Tags":[]}'
+"copy.CreateSecurityGroup" = "Tags=TagSpecification.0.Tag"
+"wrap.CreateSecurityGroup" = ""
+"returns.DeleteSecurityGroup" = "empty"
+"list_ids.DescribeSecurityGroups" = "GroupId=GroupId"
+not_found_code = "InvalidGroup.NotFound"
+generate = "OwnerId={account},SecurityGroupArn=arn:{partition}:ec2:{region}:{account}:security-group/{name}"
+"returns.CreateSecurityGroup" = "fields:GroupId,SecurityGroupArn"
+
+
+[crud.resources.subnet]
+display = "EC2"
+id_template = "subnet-{rand17}"
+id_output = "SubnetId"
+id_field = "SubnetId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:subnet/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Subnets"
+redact = "TagSpecification,DryRun,ClientToken"
+defaults = '{"State":"available","AvailabilityZone":"us-east-1a","AvailabilityZoneId":"use1-az1","AvailableIpAddressCount":251,"DefaultForAz":false,"MapPublicIpOnLaunch":false,"MapCustomerOwnedIpOnLaunch":false,"AssignIpv6AddressOnCreation":false,"EnableDns64":false,"Ipv6Native":false,"Ipv6CidrBlockAssociationSet":[],"PrivateDnsNameOptionsOnLaunch":{"HostnameType":"ip-name","EnableResourceNameDnsARecord":false,"EnableResourceNameDnsAAAARecord":false},"Tags":[]}'
+"copy.CreateSubnet" = "Tags=TagSpecification.0.Tag"
+"wrap.CreateSubnet" = "Subnet"
+"returns.DeleteSubnet" = "empty"
+"list_ids.DescribeSubnets" = "SubnetId=SubnetId"
+not_found_code = "InvalidSubnetID.NotFound"
+generate = "OwnerId={account},SubnetArn=arn:{partition}:ec2:{region}:{account}:subnet/{name}"
+
+[crud.resources.internet_gateway]
+display = "EC2"
+id_template = "igw-{rand17}"
+id_output = "InternetGatewayId"
+id_field = "InternetGatewayId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:internet-gateway/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "InternetGateways"
+redact = "TagSpecification,DryRun,ClientToken"
+defaults = '{"Attachments":[],"Tags":[]}'
+"copy.CreateInternetGateway" = "Tags=TagSpecification.0.Tag"
+"wrap.CreateInternetGateway" = "InternetGateway"
+"returns.DeleteInternetGateway" = "empty"
+"list_ids.DescribeInternetGateways" = "InternetGatewayId=InternetGatewayId"
+not_found_code = "InvalidInternetGatewayID.NotFound"
+generate = "OwnerId={account}"
+
+[crud.resources.address]
+display = "EC2"
+xml_ops = "AllocateAddress,DescribeAddressesAttribute"
+id_template = "eipalloc-{rand17}"
+id_output = "AllocationId"
+id_field = "AllocationId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:elastic-ip/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Addresses"
+redact = "TagSpecification,DryRun,ClientToken"
+defaults = '{"Domain":"vpc","Tags":[]}'
+"copy.AllocateAddress" = "Tags=TagSpecification.0.Tag"
+"wrap.AllocateAddress" = ""
+"returns.ReleaseAddress" = "empty"
+"list_ids.DescribeAddresses" = "AllocationId=AllocationId"
+not_found_code = "InvalidAllocationID.NotFound"
+generate = "OwnerId={account}"
+
+[crud.resources.nat_gateway]
+display = "EC2"
+xml_ops = "CreateNatGateway"
+id_template = "nat-{rand17}"
+id_output = "NatGatewayId"
+id_field = "NatGatewayId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:natgateway/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "NatGateways"
+redact = "TagSpecification,DryRun,ClientToken"
+defaults = '{"State":"available","ConnectivityType":"public","NatGatewayAddresses":[],"Tags":[]}'
+"copy.CreateNatGateway" = "Tags=TagSpecification.0.Tag"
+"wrap.CreateNatGateway" = "NatGateway"
+"returns.DeleteNatGateway" = "empty"
+"list_ids.DescribeNatGateways" = "NatGatewayId=NatGatewayId"
+not_found_code = "NatGatewayNotFound"
+generate = "OwnerId={account}"
+
+[crud.resources.network_interface]
+display = "EC2"
+id_template = "eni-{rand17}"
+id_output = "NetworkInterfaceId"
+id_field = "NetworkInterfaceId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:network-interface/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "NetworkInterfaces"
+redact = "TagSpecification,DryRun,ClientToken"
+defaults = '{"Status":"in-use","Tags":[]}'
+"copy.CreateNetworkInterface" = "Tags=TagSpecification.0.Tag"
+"wrap.CreateNetworkInterface" = "NetworkInterface"
+"returns.DeleteNetworkInterface" = "empty"
+"list_ids.DescribeNetworkInterfaces" = "NetworkInterfaceId=NetworkInterfaceId"
+not_found_code = "InvalidNetworkInterfaceID.NotFound"
+generate = "OwnerId={account}"
+
+[crud.resources.security_group_rule]
+display = "EC2"
+id_template = "sgr-{rand17}"
+id_output = "SecurityGroupRuleId"
+id_field = "SecurityGroupRuleId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:security-group-rule/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "SecurityGroupRules"
+redact = "TagSpecification,DryRun,ClientToken"
+defaults = '{"Tags":[]}'
+"copy.CreateSecurityGroupRuleUnused" = "Tags=TagSpecification.0.Tag"
+"wrap.CreateSecurityGroupRuleUnused" = ""
+"returns.DeleteSecurityGroupRuleUnused" = "empty"
+"list_ids.DescribeSecurityGroupRules" = "SecurityGroupRuleId=SecurityGroupRuleId"
+not_found_code = "InvalidSecurityGroupRuleId.NotFound"
+generate = "OwnerId={account}"
+
+
+[crud.resources.instance]
+display = "EC2"
+xml_ops = "RunInstances,DescribeInstances,TerminateInstances,DescribeInstanceAttribute,DescribeInstanceCreditSpecifications,DescribeInstanceTypes"
+id_template = "i-{rand17}"
+id_output = "InstanceId"
+id_field = "InstanceId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:instance/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Instances"
+defaults = '{"Tags":[]}'
+not_found_code = "InvalidInstanceID.NotFound"
+
+[crud.resources.volume]
+display = "EC2"
+id_template = "vol-{rand17}"
+id_output = "VolumeId"
+id_field = "VolumeId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:volume/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Volumes"
+defaults = '{"Tags":[]}'
+"list_ids.DescribeVolumes" = "VolumeId=VolumeId"
+not_found_code = "InvalidVolume.NotFound"
+
+
+[crud.resources.vpc_endpoint]
+display = "EC2"
+id_template = "vpce-{rand17}"
+id_output = "VpcEndpointId"
+id_field = "VpcEndpointId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:vpc-endpoint/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "VpcEndpoints"
+defaults = '{"Tags":[]}'
+"list_ids.DescribeVpcEndpoints" = "VpcEndpointId=VpcEndpointId"
+not_found_code = "InvalidVpcEndpointId.NotFound"
 
 [ops.CreateVpc]
 crud = "vpc:create"
@@ -42,4 +268,208 @@ level = "L1"
 
 [ops.DeleteVpc]
 crud = "vpc:delete"
+level = "L1"
+
+[ops.CreateRouteTable]
+crud = "route_table:create"
+level = "L1"
+
+[ops.DescribeRouteTables]
+crud = "route_table:list"
+level = "L1"
+
+[ops.DeleteRouteTable]
+crud = "route_table:delete"
+level = "L1"
+
+[ops.CreateNetworkAcl]
+crud = "network_acl:create"
+level = "L1"
+
+[ops.DescribeNetworkAcls]
+crud = "network_acl:list"
+level = "L1"
+
+[ops.DeleteNetworkAcl]
+crud = "network_acl:delete"
+level = "L1"
+
+[ops.CreateSecurityGroup]
+crud = "security_group:create"
+level = "L1"
+
+[ops.DescribeSecurityGroups]
+crud = "security_group:list"
+level = "L1"
+
+[ops.DeleteSecurityGroup]
+crud = "security_group:delete"
+level = "L1"
+
+[ops.ModifyVpcAttribute]
+custom = true
+level = "L1"
+
+[ops.DescribeVpcAttribute]
+custom = true
+level = "L1"
+
+[ops.CreateTags]
+custom = true
+level = "L1"
+
+[ops.DeleteTags]
+custom = true
+level = "L1"
+
+[ops.DescribeTags]
+custom = true
+level = "L1"
+
+[ops.CreateSubnet]
+crud = "subnet:create"
+level = "L1"
+
+[ops.DescribeSubnets]
+crud = "subnet:list"
+level = "L1"
+
+[ops.DeleteSubnet]
+crud = "subnet:delete"
+level = "L1"
+
+[ops.CreateInternetGateway]
+crud = "internet_gateway:create"
+level = "L1"
+
+[ops.DescribeInternetGateways]
+crud = "internet_gateway:list"
+level = "L1"
+
+[ops.DeleteInternetGateway]
+crud = "internet_gateway:delete"
+level = "L1"
+
+[ops.DescribeAddresses]
+crud = "address:list"
+level = "L1"
+
+[ops.ReleaseAddress]
+crud = "address:delete"
+level = "L1"
+
+[ops.DescribeNatGateways]
+crud = "nat_gateway:list"
+level = "L1"
+
+[ops.DescribeNetworkInterfaces]
+crud = "network_interface:list"
+level = "L1"
+
+[ops.DescribeSecurityGroupRules]
+crud = "security_group_rule:list"
+level = "L1"
+
+[ops.ModifySubnetAttribute]
+custom = true
+level = "L1"
+
+[ops.AttachInternetGateway]
+custom = true
+level = "L1"
+
+[ops.DetachInternetGateway]
+custom = true
+level = "L1"
+
+[ops.AllocateAddress]
+custom = true
+level = "L1"
+
+[ops.AssociateAddress]
+custom = true
+level = "L1"
+
+[ops.DisassociateAddress]
+custom = true
+level = "L1"
+
+[ops.CreateNatGateway]
+custom = true
+level = "L1"
+
+[ops.DeleteNatGateway]
+custom = true
+level = "L1"
+
+[ops.AuthorizeSecurityGroupIngress]
+custom = true
+level = "L1"
+
+[ops.AuthorizeSecurityGroupEgress]
+custom = true
+level = "L1"
+
+[ops.RevokeSecurityGroupIngress]
+custom = true
+level = "L1"
+
+[ops.RevokeSecurityGroupEgress]
+custom = true
+level = "L1"
+
+[ops.CreateRoute]
+custom = true
+level = "L1"
+
+[ops.DeleteRoute]
+custom = true
+level = "L1"
+
+[ops.ReplaceRoute]
+custom = true
+level = "L1"
+
+[ops.AssociateRouteTable]
+custom = true
+level = "L1"
+
+[ops.DisassociateRouteTable]
+custom = true
+level = "L1"
+
+[ops.DescribeAddressesAttribute]
+custom = true
+level = "L1"
+
+[ops.DescribeVolumes]
+crud = "volume:list"
+level = "L1"
+
+[ops.RunInstances]
+custom = true
+level = "L1"
+
+[ops.DescribeInstances]
+custom = true
+level = "L1"
+
+[ops.TerminateInstances]
+custom = true
+level = "L1"
+
+[ops.DescribeInstanceAttribute]
+custom = true
+level = "L1"
+
+[ops.DescribeInstanceCreditSpecifications]
+custom = true
+level = "L1"
+
+[ops.DescribeInstanceTypes]
+custom = true
+level = "L1"
+
+[ops.DescribeVpcEndpoints]
+crud = "vpc_endpoint:list"
 level = "L1"

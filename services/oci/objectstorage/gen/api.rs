@@ -68,6 +68,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_retention_rules(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn put_object(
         &self,
         ctx: &RequestContext,
@@ -137,6 +144,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_BUCKETS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_buckets(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_RETENTION_RULES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_retention_rules(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::PUT_OBJECT => {
             let body: serde_json::Value = decode(&input.body)?;

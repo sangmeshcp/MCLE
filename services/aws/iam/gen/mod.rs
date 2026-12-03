@@ -42,165 +42,194 @@ pub mod op {
     pub const CREATE_SERVICE_SPECIFIC_CREDENTIAL: OpId = OpId(22);
     pub const CREATE_USER: OpId = OpId(23);
     pub const CREATE_VIRTUAL_MFA_DEVICE: OpId = OpId(24);
-    pub const DEACTIVATE_MFA_DEVICE: OpId = OpId(25);
-    pub const DELETE_ACCESS_KEY: OpId = OpId(26);
-    pub const DELETE_ACCOUNT_ALIAS: OpId = OpId(27);
-    pub const DELETE_ACCOUNT_PASSWORD_POLICY: OpId = OpId(28);
-    pub const DELETE_GROUP: OpId = OpId(29);
-    pub const DELETE_GROUP_POLICY: OpId = OpId(30);
-    pub const DELETE_INSTANCE_PROFILE: OpId = OpId(31);
-    pub const DELETE_LOGIN_PROFILE: OpId = OpId(32);
-    pub const DELETE_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(33);
-    pub const DELETE_POLICY: OpId = OpId(34);
-    pub const DELETE_POLICY_VERSION: OpId = OpId(35);
-    pub const DELETE_ROLE: OpId = OpId(36);
-    pub const DELETE_ROLE_PERMISSIONS_BOUNDARY: OpId = OpId(37);
-    pub const DELETE_ROLE_POLICY: OpId = OpId(38);
-    pub const DELETE_SAML_PROVIDER: OpId = OpId(39);
-    pub const DELETE_SSH_PUBLIC_KEY: OpId = OpId(40);
-    pub const DELETE_SERVER_CERTIFICATE: OpId = OpId(41);
-    pub const DELETE_SERVICE_LINKED_ROLE: OpId = OpId(42);
-    pub const DELETE_SERVICE_SPECIFIC_CREDENTIAL: OpId = OpId(43);
-    pub const DELETE_SIGNING_CERTIFICATE: OpId = OpId(44);
-    pub const DELETE_USER: OpId = OpId(45);
-    pub const DELETE_USER_PERMISSIONS_BOUNDARY: OpId = OpId(46);
-    pub const DELETE_USER_POLICY: OpId = OpId(47);
-    pub const DELETE_VIRTUAL_MFA_DEVICE: OpId = OpId(48);
-    pub const DETACH_GROUP_POLICY: OpId = OpId(49);
-    pub const DETACH_ROLE_POLICY: OpId = OpId(50);
-    pub const DETACH_USER_POLICY: OpId = OpId(51);
-    pub const DISABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT: OpId = OpId(52);
-    pub const DISABLE_ORGANIZATIONS_ROOT_SESSIONS: OpId = OpId(53);
-    pub const DISABLE_OUTBOUND_WEB_IDENTITY_FEDERATION: OpId = OpId(54);
-    pub const ENABLE_MFA_DEVICE: OpId = OpId(55);
-    pub const ENABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT: OpId = OpId(56);
-    pub const ENABLE_ORGANIZATIONS_ROOT_SESSIONS: OpId = OpId(57);
-    pub const ENABLE_OUTBOUND_WEB_IDENTITY_FEDERATION: OpId = OpId(58);
-    pub const GENERATE_CREDENTIAL_REPORT: OpId = OpId(59);
-    pub const GENERATE_ORGANIZATIONS_ACCESS_REPORT: OpId = OpId(60);
-    pub const GENERATE_SERVICE_LAST_ACCESSED_DETAILS: OpId = OpId(61);
-    pub const GET_ACCESS_KEY_LAST_USED: OpId = OpId(62);
-    pub const GET_ACCOUNT_AUTHORIZATION_DETAILS: OpId = OpId(63);
-    pub const GET_ACCOUNT_PASSWORD_POLICY: OpId = OpId(64);
-    pub const GET_ACCOUNT_PROPERTIES: OpId = OpId(65);
-    pub const GET_ACCOUNT_SUMMARY: OpId = OpId(66);
-    pub const GET_CONTEXT_KEYS_FOR_CUSTOM_POLICY: OpId = OpId(67);
-    pub const GET_CONTEXT_KEYS_FOR_PRINCIPAL_POLICY: OpId = OpId(68);
-    pub const GET_CREDENTIAL_REPORT: OpId = OpId(69);
-    pub const GET_DELEGATION_REQUEST: OpId = OpId(70);
-    pub const GET_GROUP: OpId = OpId(71);
-    pub const GET_GROUP_POLICY: OpId = OpId(72);
-    pub const GET_HUMAN_READABLE_SUMMARY: OpId = OpId(73);
-    pub const GET_INSTANCE_PROFILE: OpId = OpId(74);
-    pub const GET_LOGIN_PROFILE: OpId = OpId(75);
-    pub const GET_MFA_DEVICE: OpId = OpId(76);
-    pub const GET_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(77);
-    pub const GET_ORGANIZATIONS_ACCESS_REPORT: OpId = OpId(78);
-    pub const GET_OUTBOUND_WEB_IDENTITY_FEDERATION_INFO: OpId = OpId(79);
-    pub const GET_POLICY: OpId = OpId(80);
-    pub const GET_POLICY_VERSION: OpId = OpId(81);
-    pub const GET_ROLE: OpId = OpId(82);
-    pub const GET_ROLE_POLICY: OpId = OpId(83);
-    pub const GET_ROLE_TEMPLATE_VERSION: OpId = OpId(84);
-    pub const GET_SAML_PROVIDER: OpId = OpId(85);
-    pub const GET_SSH_PUBLIC_KEY: OpId = OpId(86);
-    pub const GET_SERVER_CERTIFICATE: OpId = OpId(87);
-    pub const GET_SERVICE_LAST_ACCESSED_DETAILS: OpId = OpId(88);
-    pub const GET_SERVICE_LAST_ACCESSED_DETAILS_WITH_ENTITIES: OpId = OpId(89);
-    pub const GET_SERVICE_LINKED_ROLE_DELETION_STATUS: OpId = OpId(90);
-    pub const GET_USER: OpId = OpId(91);
-    pub const GET_USER_POLICY: OpId = OpId(92);
-    pub const LIST_ACCESS_KEYS: OpId = OpId(93);
-    pub const LIST_ACCOUNT_ALIASES: OpId = OpId(94);
-    pub const LIST_ATTACHED_GROUP_POLICIES: OpId = OpId(95);
-    pub const LIST_ATTACHED_ROLE_POLICIES: OpId = OpId(96);
-    pub const LIST_ATTACHED_USER_POLICIES: OpId = OpId(97);
-    pub const LIST_DELEGATION_REQUESTS: OpId = OpId(98);
-    pub const LIST_ENTITIES_FOR_POLICY: OpId = OpId(99);
-    pub const LIST_GROUP_POLICIES: OpId = OpId(100);
-    pub const LIST_GROUPS: OpId = OpId(101);
-    pub const LIST_GROUPS_FOR_USER: OpId = OpId(102);
-    pub const LIST_INSTANCE_PROFILE_TAGS: OpId = OpId(103);
-    pub const LIST_INSTANCE_PROFILES: OpId = OpId(104);
-    pub const LIST_INSTANCE_PROFILES_FOR_ROLE: OpId = OpId(105);
-    pub const LIST_MFA_DEVICE_TAGS: OpId = OpId(106);
-    pub const LIST_MFA_DEVICES: OpId = OpId(107);
-    pub const LIST_OPEN_ID_CONNECT_PROVIDER_TAGS: OpId = OpId(108);
-    pub const LIST_OPEN_ID_CONNECT_PROVIDERS: OpId = OpId(109);
-    pub const LIST_ORGANIZATIONS_FEATURES: OpId = OpId(110);
-    pub const LIST_POLICIES: OpId = OpId(111);
-    pub const LIST_POLICIES_GRANTING_SERVICE_ACCESS: OpId = OpId(112);
-    pub const LIST_POLICY_TAGS: OpId = OpId(113);
-    pub const LIST_POLICY_VERSIONS: OpId = OpId(114);
-    pub const LIST_ROLE_POLICIES: OpId = OpId(115);
-    pub const LIST_ROLE_TAGS: OpId = OpId(116);
-    pub const LIST_ROLES: OpId = OpId(117);
-    pub const LIST_SAML_PROVIDER_TAGS: OpId = OpId(118);
-    pub const LIST_SAML_PROVIDERS: OpId = OpId(119);
-    pub const LIST_SSH_PUBLIC_KEYS: OpId = OpId(120);
-    pub const LIST_SERVER_CERTIFICATE_TAGS: OpId = OpId(121);
-    pub const LIST_SERVER_CERTIFICATES: OpId = OpId(122);
-    pub const LIST_SERVICE_SPECIFIC_CREDENTIALS: OpId = OpId(123);
-    pub const LIST_SIGNING_CERTIFICATES: OpId = OpId(124);
-    pub const LIST_USER_POLICIES: OpId = OpId(125);
-    pub const LIST_USER_TAGS: OpId = OpId(126);
-    pub const LIST_USERS: OpId = OpId(127);
-    pub const LIST_VIRTUAL_MFA_DEVICES: OpId = OpId(128);
-    pub const PUT_ACCOUNT_PROPERTIES: OpId = OpId(129);
-    pub const PUT_GROUP_POLICY: OpId = OpId(130);
-    pub const PUT_ROLE_PERMISSIONS_BOUNDARY: OpId = OpId(131);
-    pub const PUT_ROLE_POLICY: OpId = OpId(132);
-    pub const PUT_USER_PERMISSIONS_BOUNDARY: OpId = OpId(133);
-    pub const PUT_USER_POLICY: OpId = OpId(134);
-    pub const REJECT_DELEGATION_REQUEST: OpId = OpId(135);
-    pub const REMOVE_CLIENT_ID_FROM_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(136);
-    pub const REMOVE_ROLE_FROM_INSTANCE_PROFILE: OpId = OpId(137);
-    pub const REMOVE_USER_FROM_GROUP: OpId = OpId(138);
-    pub const RESET_SERVICE_SPECIFIC_CREDENTIAL: OpId = OpId(139);
-    pub const RESYNC_MFA_DEVICE: OpId = OpId(140);
-    pub const SEND_DELEGATION_TOKEN: OpId = OpId(141);
-    pub const SET_DEFAULT_POLICY_VERSION: OpId = OpId(142);
-    pub const SET_SECURITY_TOKEN_SERVICE_PREFERENCES: OpId = OpId(143);
-    pub const SIMULATE_CUSTOM_POLICY: OpId = OpId(144);
-    pub const SIMULATE_PRINCIPAL_POLICY: OpId = OpId(145);
-    pub const TAG_INSTANCE_PROFILE: OpId = OpId(146);
-    pub const TAG_MFA_DEVICE: OpId = OpId(147);
-    pub const TAG_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(148);
-    pub const TAG_POLICY: OpId = OpId(149);
-    pub const TAG_ROLE: OpId = OpId(150);
-    pub const TAG_SAML_PROVIDER: OpId = OpId(151);
-    pub const TAG_SERVER_CERTIFICATE: OpId = OpId(152);
-    pub const TAG_USER: OpId = OpId(153);
-    pub const UNTAG_INSTANCE_PROFILE: OpId = OpId(154);
-    pub const UNTAG_MFA_DEVICE: OpId = OpId(155);
-    pub const UNTAG_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(156);
-    pub const UNTAG_POLICY: OpId = OpId(157);
-    pub const UNTAG_ROLE: OpId = OpId(158);
-    pub const UNTAG_SAML_PROVIDER: OpId = OpId(159);
-    pub const UNTAG_SERVER_CERTIFICATE: OpId = OpId(160);
-    pub const UNTAG_USER: OpId = OpId(161);
-    pub const UPDATE_ACCESS_KEY: OpId = OpId(162);
-    pub const UPDATE_ACCOUNT_PASSWORD_POLICY: OpId = OpId(163);
-    pub const UPDATE_ASSUME_ROLE_POLICY: OpId = OpId(164);
-    pub const UPDATE_DELEGATION_REQUEST: OpId = OpId(165);
-    pub const UPDATE_GROUP: OpId = OpId(166);
-    pub const UPDATE_LOGIN_PROFILE: OpId = OpId(167);
-    pub const UPDATE_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(168);
-    pub const UPDATE_OPEN_ID_CONNECT_PROVIDER_THUMBPRINT: OpId = OpId(169);
-    pub const UPDATE_ROLE: OpId = OpId(170);
-    pub const UPDATE_ROLE_DESCRIPTION: OpId = OpId(171);
-    pub const UPDATE_SAML_PROVIDER: OpId = OpId(172);
-    pub const UPDATE_SSH_PUBLIC_KEY: OpId = OpId(173);
-    pub const UPDATE_SERVER_CERTIFICATE: OpId = OpId(174);
-    pub const UPDATE_SERVICE_SPECIFIC_CREDENTIAL: OpId = OpId(175);
-    pub const UPDATE_SIGNING_CERTIFICATE: OpId = OpId(176);
-    pub const UPDATE_USER: OpId = OpId(177);
-    pub const UPLOAD_SSH_PUBLIC_KEY: OpId = OpId(178);
-    pub const UPLOAD_SERVER_CERTIFICATE: OpId = OpId(179);
-    pub const UPLOAD_SIGNING_CERTIFICATE: OpId = OpId(180);
+    pub const CREATE_WORKLOAD_IDENTITY_PROVIDER: OpId = OpId(25);
+    pub const CREATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER: OpId = OpId(26);
+    pub const CREATE_WORKLOAD_IDENTITY_TEMPLATE: OpId = OpId(27);
+    pub const DEACTIVATE_MFA_DEVICE: OpId = OpId(28);
+    pub const DELETE_ACCESS_KEY: OpId = OpId(29);
+    pub const DELETE_ACCOUNT_ALIAS: OpId = OpId(30);
+    pub const DELETE_ACCOUNT_PASSWORD_POLICY: OpId = OpId(31);
+    pub const DELETE_GROUP: OpId = OpId(32);
+    pub const DELETE_GROUP_POLICY: OpId = OpId(33);
+    pub const DELETE_INSTANCE_PROFILE: OpId = OpId(34);
+    pub const DELETE_LOGIN_PROFILE: OpId = OpId(35);
+    pub const DELETE_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(36);
+    pub const DELETE_POLICY: OpId = OpId(37);
+    pub const DELETE_POLICY_VERSION: OpId = OpId(38);
+    pub const DELETE_ROLE: OpId = OpId(39);
+    pub const DELETE_ROLE_PERMISSIONS_BOUNDARY: OpId = OpId(40);
+    pub const DELETE_ROLE_POLICY: OpId = OpId(41);
+    pub const DELETE_SAML_PROVIDER: OpId = OpId(42);
+    pub const DELETE_SSH_PUBLIC_KEY: OpId = OpId(43);
+    pub const DELETE_SERVER_CERTIFICATE: OpId = OpId(44);
+    pub const DELETE_SERVICE_LINKED_ROLE: OpId = OpId(45);
+    pub const DELETE_SERVICE_SPECIFIC_CREDENTIAL: OpId = OpId(46);
+    pub const DELETE_SIGNING_CERTIFICATE: OpId = OpId(47);
+    pub const DELETE_USER: OpId = OpId(48);
+    pub const DELETE_USER_PERMISSIONS_BOUNDARY: OpId = OpId(49);
+    pub const DELETE_USER_POLICY: OpId = OpId(50);
+    pub const DELETE_VIRTUAL_MFA_DEVICE: OpId = OpId(51);
+    pub const DELETE_WORKLOAD_IDENTITY_PROVIDER: OpId = OpId(52);
+    pub const DELETE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER: OpId = OpId(53);
+    pub const DELETE_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY: OpId = OpId(54);
+    pub const DELETE_WORKLOAD_IDENTITY_TEMPLATE: OpId = OpId(55);
+    pub const DELETE_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY: OpId = OpId(56);
+    pub const DETACH_GROUP_POLICY: OpId = OpId(57);
+    pub const DETACH_ROLE_POLICY: OpId = OpId(58);
+    pub const DETACH_USER_POLICY: OpId = OpId(59);
+    pub const DISABLE_ORGANIZATION_LEVEL_RESOURCES: OpId = OpId(60);
+    pub const DISABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT: OpId = OpId(61);
+    pub const DISABLE_ORGANIZATIONS_ROOT_SESSIONS: OpId = OpId(62);
+    pub const DISABLE_OUTBOUND_WEB_IDENTITY_FEDERATION: OpId = OpId(63);
+    pub const DISABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER: OpId = OpId(64);
+    pub const ENABLE_MFA_DEVICE: OpId = OpId(65);
+    pub const ENABLE_ORGANIZATION_LEVEL_RESOURCES: OpId = OpId(66);
+    pub const ENABLE_ORGANIZATIONS_ROOT_CREDENTIALS_MANAGEMENT: OpId = OpId(67);
+    pub const ENABLE_ORGANIZATIONS_ROOT_SESSIONS: OpId = OpId(68);
+    pub const ENABLE_OUTBOUND_WEB_IDENTITY_FEDERATION: OpId = OpId(69);
+    pub const ENABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER: OpId = OpId(70);
+    pub const GENERATE_CREDENTIAL_REPORT: OpId = OpId(71);
+    pub const GENERATE_ORGANIZATIONS_ACCESS_REPORT: OpId = OpId(72);
+    pub const GENERATE_SERVICE_LAST_ACCESSED_DETAILS: OpId = OpId(73);
+    pub const GET_ACCESS_KEY_LAST_USED: OpId = OpId(74);
+    pub const GET_ACCOUNT_AUTHORIZATION_DETAILS: OpId = OpId(75);
+    pub const GET_ACCOUNT_PASSWORD_POLICY: OpId = OpId(76);
+    pub const GET_ACCOUNT_PROPERTIES: OpId = OpId(77);
+    pub const GET_ACCOUNT_SUMMARY: OpId = OpId(78);
+    pub const GET_CONTEXT_KEYS_FOR_CUSTOM_POLICY: OpId = OpId(79);
+    pub const GET_CONTEXT_KEYS_FOR_PRINCIPAL_POLICY: OpId = OpId(80);
+    pub const GET_CREDENTIAL_REPORT: OpId = OpId(81);
+    pub const GET_DELEGATION_REQUEST: OpId = OpId(82);
+    pub const GET_GROUP: OpId = OpId(83);
+    pub const GET_GROUP_POLICY: OpId = OpId(84);
+    pub const GET_HUMAN_READABLE_SUMMARY: OpId = OpId(85);
+    pub const GET_INSTANCE_PROFILE: OpId = OpId(86);
+    pub const GET_LOGIN_PROFILE: OpId = OpId(87);
+    pub const GET_MFA_DEVICE: OpId = OpId(88);
+    pub const GET_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(89);
+    pub const GET_ORGANIZATIONS_ACCESS_REPORT: OpId = OpId(90);
+    pub const GET_OUTBOUND_WEB_IDENTITY_FEDERATION_INFO: OpId = OpId(91);
+    pub const GET_POLICY: OpId = OpId(92);
+    pub const GET_POLICY_VERSION: OpId = OpId(93);
+    pub const GET_ROLE: OpId = OpId(94);
+    pub const GET_ROLE_POLICY: OpId = OpId(95);
+    pub const GET_ROLE_TEMPLATE_VERSION: OpId = OpId(96);
+    pub const GET_SAML_PROVIDER: OpId = OpId(97);
+    pub const GET_SSH_PUBLIC_KEY: OpId = OpId(98);
+    pub const GET_SERVER_CERTIFICATE: OpId = OpId(99);
+    pub const GET_SERVICE_LAST_ACCESSED_DETAILS: OpId = OpId(100);
+    pub const GET_SERVICE_LAST_ACCESSED_DETAILS_WITH_ENTITIES: OpId = OpId(101);
+    pub const GET_SERVICE_LINKED_ROLE_DELETION_STATUS: OpId = OpId(102);
+    pub const GET_USER: OpId = OpId(103);
+    pub const GET_USER_POLICY: OpId = OpId(104);
+    pub const GET_WORKLOAD_IDENTITY_PROVIDER: OpId = OpId(105);
+    pub const GET_WORKLOAD_IDENTITY_PROVIDER_DELETION_STATUS: OpId = OpId(106);
+    pub const GET_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY: OpId = OpId(107);
+    pub const GET_WORKLOAD_IDENTITY_TEMPLATE: OpId = OpId(108);
+    pub const GET_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY: OpId = OpId(109);
+    pub const LIST_ACCESS_KEYS: OpId = OpId(110);
+    pub const LIST_ACCOUNT_ALIASES: OpId = OpId(111);
+    pub const LIST_ATTACHED_GROUP_POLICIES: OpId = OpId(112);
+    pub const LIST_ATTACHED_ROLE_POLICIES: OpId = OpId(113);
+    pub const LIST_ATTACHED_USER_POLICIES: OpId = OpId(114);
+    pub const LIST_DELEGATION_REQUESTS: OpId = OpId(115);
+    pub const LIST_ENTITIES_FOR_POLICY: OpId = OpId(116);
+    pub const LIST_GROUP_POLICIES: OpId = OpId(117);
+    pub const LIST_GROUPS: OpId = OpId(118);
+    pub const LIST_GROUPS_FOR_USER: OpId = OpId(119);
+    pub const LIST_INSTANCE_PROFILE_TAGS: OpId = OpId(120);
+    pub const LIST_INSTANCE_PROFILES: OpId = OpId(121);
+    pub const LIST_INSTANCE_PROFILES_FOR_ROLE: OpId = OpId(122);
+    pub const LIST_MFA_DEVICE_TAGS: OpId = OpId(123);
+    pub const LIST_MFA_DEVICES: OpId = OpId(124);
+    pub const LIST_OPEN_ID_CONNECT_PROVIDER_TAGS: OpId = OpId(125);
+    pub const LIST_OPEN_ID_CONNECT_PROVIDERS: OpId = OpId(126);
+    pub const LIST_ORGANIZATIONS_FEATURES: OpId = OpId(127);
+    pub const LIST_POLICIES: OpId = OpId(128);
+    pub const LIST_POLICIES_GRANTING_SERVICE_ACCESS: OpId = OpId(129);
+    pub const LIST_POLICY_TAGS: OpId = OpId(130);
+    pub const LIST_POLICY_VERSIONS: OpId = OpId(131);
+    pub const LIST_ROLE_POLICIES: OpId = OpId(132);
+    pub const LIST_ROLE_TAGS: OpId = OpId(133);
+    pub const LIST_ROLES: OpId = OpId(134);
+    pub const LIST_SAML_PROVIDER_TAGS: OpId = OpId(135);
+    pub const LIST_SAML_PROVIDERS: OpId = OpId(136);
+    pub const LIST_SSH_PUBLIC_KEYS: OpId = OpId(137);
+    pub const LIST_SERVER_CERTIFICATE_TAGS: OpId = OpId(138);
+    pub const LIST_SERVER_CERTIFICATES: OpId = OpId(139);
+    pub const LIST_SERVICE_SPECIFIC_CREDENTIALS: OpId = OpId(140);
+    pub const LIST_SIGNING_CERTIFICATES: OpId = OpId(141);
+    pub const LIST_USER_POLICIES: OpId = OpId(142);
+    pub const LIST_USER_TAGS: OpId = OpId(143);
+    pub const LIST_USERS: OpId = OpId(144);
+    pub const LIST_VIRTUAL_MFA_DEVICES: OpId = OpId(145);
+    pub const LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS: OpId = OpId(146);
+    pub const LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS: OpId = OpId(147);
+    pub const LIST_WORKLOAD_IDENTITY_PROVIDERS: OpId = OpId(148);
+    pub const LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS: OpId = OpId(149);
+    pub const LIST_WORKLOAD_IDENTITY_TEMPLATES: OpId = OpId(150);
+    pub const PUT_ACCOUNT_PROPERTIES: OpId = OpId(151);
+    pub const PUT_GROUP_POLICY: OpId = OpId(152);
+    pub const PUT_ROLE_PERMISSIONS_BOUNDARY: OpId = OpId(153);
+    pub const PUT_ROLE_POLICY: OpId = OpId(154);
+    pub const PUT_USER_PERMISSIONS_BOUNDARY: OpId = OpId(155);
+    pub const PUT_USER_POLICY: OpId = OpId(156);
+    pub const PUT_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY: OpId = OpId(157);
+    pub const PUT_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY: OpId = OpId(158);
+    pub const REJECT_DELEGATION_REQUEST: OpId = OpId(159);
+    pub const REMOVE_CLIENT_ID_FROM_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(160);
+    pub const REMOVE_ROLE_FROM_INSTANCE_PROFILE: OpId = OpId(161);
+    pub const REMOVE_USER_FROM_GROUP: OpId = OpId(162);
+    pub const RESET_SERVICE_SPECIFIC_CREDENTIAL: OpId = OpId(163);
+    pub const RESYNC_MFA_DEVICE: OpId = OpId(164);
+    pub const SEND_DELEGATION_TOKEN: OpId = OpId(165);
+    pub const SET_DEFAULT_POLICY_VERSION: OpId = OpId(166);
+    pub const SET_SECURITY_TOKEN_SERVICE_PREFERENCES: OpId = OpId(167);
+    pub const SIMULATE_CUSTOM_POLICY: OpId = OpId(168);
+    pub const SIMULATE_PRINCIPAL_POLICY: OpId = OpId(169);
+    pub const TAG_INSTANCE_PROFILE: OpId = OpId(170);
+    pub const TAG_MFA_DEVICE: OpId = OpId(171);
+    pub const TAG_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(172);
+    pub const TAG_POLICY: OpId = OpId(173);
+    pub const TAG_ROLE: OpId = OpId(174);
+    pub const TAG_SAML_PROVIDER: OpId = OpId(175);
+    pub const TAG_SERVER_CERTIFICATE: OpId = OpId(176);
+    pub const TAG_USER: OpId = OpId(177);
+    pub const TAG_WORKLOAD_IDENTITY_PROVIDER: OpId = OpId(178);
+    pub const TAG_WORKLOAD_IDENTITY_TEMPLATE: OpId = OpId(179);
+    pub const UNTAG_INSTANCE_PROFILE: OpId = OpId(180);
+    pub const UNTAG_MFA_DEVICE: OpId = OpId(181);
+    pub const UNTAG_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(182);
+    pub const UNTAG_POLICY: OpId = OpId(183);
+    pub const UNTAG_ROLE: OpId = OpId(184);
+    pub const UNTAG_SAML_PROVIDER: OpId = OpId(185);
+    pub const UNTAG_SERVER_CERTIFICATE: OpId = OpId(186);
+    pub const UNTAG_USER: OpId = OpId(187);
+    pub const UNTAG_WORKLOAD_IDENTITY_PROVIDER: OpId = OpId(188);
+    pub const UNTAG_WORKLOAD_IDENTITY_TEMPLATE: OpId = OpId(189);
+    pub const UPDATE_ACCESS_KEY: OpId = OpId(190);
+    pub const UPDATE_ACCOUNT_PASSWORD_POLICY: OpId = OpId(191);
+    pub const UPDATE_ASSUME_ROLE_POLICY: OpId = OpId(192);
+    pub const UPDATE_DELEGATION_REQUEST: OpId = OpId(193);
+    pub const UPDATE_GROUP: OpId = OpId(194);
+    pub const UPDATE_LOGIN_PROFILE: OpId = OpId(195);
+    pub const UPDATE_OPEN_ID_CONNECT_PROVIDER: OpId = OpId(196);
+    pub const UPDATE_OPEN_ID_CONNECT_PROVIDER_THUMBPRINT: OpId = OpId(197);
+    pub const UPDATE_ROLE: OpId = OpId(198);
+    pub const UPDATE_ROLE_DESCRIPTION: OpId = OpId(199);
+    pub const UPDATE_SAML_PROVIDER: OpId = OpId(200);
+    pub const UPDATE_SSH_PUBLIC_KEY: OpId = OpId(201);
+    pub const UPDATE_SERVER_CERTIFICATE: OpId = OpId(202);
+    pub const UPDATE_SERVICE_SPECIFIC_CREDENTIAL: OpId = OpId(203);
+    pub const UPDATE_SIGNING_CERTIFICATE: OpId = OpId(204);
+    pub const UPDATE_USER: OpId = OpId(205);
+    pub const UPDATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER: OpId = OpId(206);
+    pub const UPLOAD_SSH_PUBLIC_KEY: OpId = OpId(207);
+    pub const UPLOAD_SERVER_CERTIFICATE: OpId = OpId(208);
+    pub const UPLOAD_SIGNING_CERTIFICATE: OpId = OpId(209);
 }
 
-pub static OPS: [OpMeta; 181] = [
+pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "AcceptDelegationRequest",
         iam_action: IamAction("iam:AcceptDelegationRequest"),
@@ -238,7 +267,7 @@ pub static OPS: [OpMeta; 181] = [
         name: "AddRoleToInstanceProfile",
         iam_action: IamAction("iam:AddRoleToInstanceProfile"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -358,13 +387,16 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "CreateInstanceProfile",
         iam_action: IamAction("iam:CreateInstanceProfile"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("InstanceProfileName"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "instance_profile",
+            verb: CrudVerb::Create,
+        }),
     },
     OpMeta {
         name: "CreateLoginProfile",
@@ -380,13 +412,16 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "CreateOpenIDConnectProvider",
         iam_action: IamAction("iam:CreateOpenIDConnectProvider"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("Url"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "oidc_provider",
+            verb: CrudVerb::Create,
+        }),
     },
     OpMeta {
         name: "CreatePolicy",
@@ -486,6 +521,39 @@ pub static OPS: [OpMeta; 181] = [
         crud: None,
     },
     OpMeta {
+        name: "CreateWorkloadIdentityProvider",
+        iam_action: IamAction("iam:CreateWorkloadIdentityProvider"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "CreateWorkloadIdentityProviderOutboundSigner",
+        iam_action: IamAction("iam:CreateWorkloadIdentityProviderOutboundSigner"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "CreateWorkloadIdentityTemplate",
+        iam_action: IamAction("iam:CreateWorkloadIdentityTemplate"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "DeactivateMFADevice",
         iam_action: IamAction("iam:DeactivateMFADevice"),
         resource: ResourceExtractor::Scope,
@@ -554,19 +622,22 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "DeleteInstanceProfile",
         iam_action: IamAction("iam:DeleteInstanceProfile"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("InstanceProfileName"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "instance_profile",
+            verb: CrudVerb::Delete,
+        }),
     },
     OpMeta {
         name: "DeleteLoginProfile",
         iam_action: IamAction("iam:DeleteLoginProfile"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -576,13 +647,16 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "DeleteOpenIDConnectProvider",
         iam_action: IamAction("iam:DeleteOpenIDConnectProvider"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("OpenIDConnectProviderArn"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "oidc_provider",
+            verb: CrudVerb::Delete,
+        }),
     },
     OpMeta {
         name: "DeletePolicy",
@@ -759,6 +833,61 @@ pub static OPS: [OpMeta; 181] = [
         crud: None,
     },
     OpMeta {
+        name: "DeleteWorkloadIdentityProvider",
+        iam_action: IamAction("iam:DeleteWorkloadIdentityProvider"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "DeleteWorkloadIdentityProviderOutboundSigner",
+        iam_action: IamAction("iam:DeleteWorkloadIdentityProviderOutboundSigner"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "DeleteWorkloadIdentityProviderResourcePolicy",
+        iam_action: IamAction("iam:DeleteWorkloadIdentityProviderResourcePolicy"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "DeleteWorkloadIdentityTemplate",
+        iam_action: IamAction("iam:DeleteWorkloadIdentityTemplate"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "DeleteWorkloadIdentityTemplateAttestationPolicy",
+        iam_action: IamAction("iam:DeleteWorkloadIdentityTemplateAttestationPolicy"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "DetachGroupPolicy",
         iam_action: IamAction("iam:DetachGroupPolicy"),
         resource: ResourceExtractor::Scope,
@@ -785,6 +914,17 @@ pub static OPS: [OpMeta; 181] = [
         iam_action: IamAction("iam:DetachUserPolicy"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "DisableOrganizationLevelResources",
+        iam_action: IamAction("iam:DisableOrganizationLevelResources"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -825,8 +965,30 @@ pub static OPS: [OpMeta; 181] = [
         crud: None,
     },
     OpMeta {
+        name: "DisableWorkloadIdentityProviderOutboundSigner",
+        iam_action: IamAction("iam:DisableWorkloadIdentityProviderOutboundSigner"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "EnableMFADevice",
         iam_action: IamAction("iam:EnableMFADevice"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "EnableOrganizationLevelResources",
+        iam_action: IamAction("iam:EnableOrganizationLevelResources"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
@@ -860,6 +1022,17 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "EnableOutboundWebIdentityFederation",
         iam_action: IamAction("iam:EnableOutboundWebIdentityFederation"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "EnableWorkloadIdentityProviderOutboundSigner",
+        iam_action: IamAction("iam:EnableWorkloadIdentityProviderOutboundSigner"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
@@ -1037,7 +1210,7 @@ pub static OPS: [OpMeta; 181] = [
         name: "GetInstanceProfile",
         iam_action: IamAction("iam:GetInstanceProfile"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1048,7 +1221,7 @@ pub static OPS: [OpMeta; 181] = [
         name: "GetLoginProfile",
         iam_action: IamAction("iam:GetLoginProfile"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1069,13 +1242,16 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "GetOpenIDConnectProvider",
         iam_action: IamAction("iam:GetOpenIDConnectProvider"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("OpenIDConnectProviderArn"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "oidc_provider",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetOrganizationsAccessReport",
@@ -1252,6 +1428,61 @@ pub static OPS: [OpMeta; 181] = [
         crud: None,
     },
     OpMeta {
+        name: "GetWorkloadIdentityProvider",
+        iam_action: IamAction("iam:GetWorkloadIdentityProvider"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "GetWorkloadIdentityProviderDeletionStatus",
+        iam_action: IamAction("iam:GetWorkloadIdentityProviderDeletionStatus"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "GetWorkloadIdentityProviderResourcePolicy",
+        iam_action: IamAction("iam:GetWorkloadIdentityProviderResourcePolicy"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "GetWorkloadIdentityTemplate",
+        iam_action: IamAction("iam:GetWorkloadIdentityTemplate"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "GetWorkloadIdentityTemplateAttestationPolicy",
+        iam_action: IamAction("iam:GetWorkloadIdentityTemplateAttestationPolicy"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "ListAccessKeys",
         iam_action: IamAction("iam:ListAccessKeys"),
         resource: ResourceExtractor::Scope,
@@ -1321,7 +1552,7 @@ pub static OPS: [OpMeta; 181] = [
         name: "ListEntitiesForPolicy",
         iam_action: IamAction("iam:ListEntitiesForPolicy"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1354,7 +1585,7 @@ pub static OPS: [OpMeta; 181] = [
         name: "ListGroupsForUser",
         iam_action: IamAction("iam:ListGroupsForUser"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1376,18 +1607,21 @@ pub static OPS: [OpMeta; 181] = [
         name: "ListInstanceProfiles",
         iam_action: IamAction("iam:ListInstanceProfiles"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "instance_profile",
+            verb: CrudVerb::List,
+        }),
     },
     OpMeta {
         name: "ListInstanceProfilesForRole",
         iam_action: IamAction("iam:ListInstanceProfilesForRole"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1409,7 +1643,7 @@ pub static OPS: [OpMeta; 181] = [
         name: "ListMFADevices",
         iam_action: IamAction("iam:ListMFADevices"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1419,24 +1653,30 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "ListOpenIDConnectProviderTags",
         iam_action: IamAction("iam:ListOpenIDConnectProviderTags"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("OpenIDConnectProviderArn"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "oidc_provider",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "ListOpenIDConnectProviders",
         iam_action: IamAction("iam:ListOpenIDConnectProviders"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "oidc_provider",
+            verb: CrudVerb::List,
+        }),
     },
     OpMeta {
         name: "ListOrganizationsFeatures",
@@ -1489,7 +1729,7 @@ pub static OPS: [OpMeta; 181] = [
         name: "ListPolicyVersions",
         iam_action: IamAction("iam:ListPolicyVersions"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1558,7 +1798,7 @@ pub static OPS: [OpMeta; 181] = [
         name: "ListSSHPublicKeys",
         iam_action: IamAction("iam:ListSSHPublicKeys"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1591,7 +1831,7 @@ pub static OPS: [OpMeta; 181] = [
         name: "ListServiceSpecificCredentials",
         iam_action: IamAction("iam:ListServiceSpecificCredentials"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1602,7 +1842,7 @@ pub static OPS: [OpMeta; 181] = [
         name: "ListSigningCertificates",
         iam_action: IamAction("iam:ListSigningCertificates"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1648,6 +1888,61 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "ListVirtualMFADevices",
         iam_action: IamAction("iam:ListVirtualMFADevices"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListWorkloadIdentityProviderOutboundSigners",
+        iam_action: IamAction("iam:ListWorkloadIdentityProviderOutboundSigners"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListWorkloadIdentityProviderTags",
+        iam_action: IamAction("iam:ListWorkloadIdentityProviderTags"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListWorkloadIdentityProviders",
+        iam_action: IamAction("iam:ListWorkloadIdentityProviders"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListWorkloadIdentityTemplateTags",
+        iam_action: IamAction("iam:ListWorkloadIdentityTemplateTags"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListWorkloadIdentityTemplates",
+        iam_action: IamAction("iam:ListWorkloadIdentityTemplates"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
@@ -1723,6 +2018,28 @@ pub static OPS: [OpMeta; 181] = [
         crud: None,
     },
     OpMeta {
+        name: "PutWorkloadIdentityProviderResourcePolicy",
+        iam_action: IamAction("iam:PutWorkloadIdentityProviderResourcePolicy"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "PutWorkloadIdentityTemplateAttestationPolicy",
+        iam_action: IamAction("iam:PutWorkloadIdentityTemplateAttestationPolicy"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "RejectDelegationRequest",
         iam_action: IamAction("iam:RejectDelegationRequest"),
         resource: ResourceExtractor::Scope,
@@ -1748,7 +2065,7 @@ pub static OPS: [OpMeta; 181] = [
         name: "RemoveRoleFromInstanceProfile",
         iam_action: IamAction("iam:RemoveRoleFromInstanceProfile"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1932,6 +2249,28 @@ pub static OPS: [OpMeta; 181] = [
         crud: None,
     },
     OpMeta {
+        name: "TagWorkloadIdentityProvider",
+        iam_action: IamAction("iam:TagWorkloadIdentityProvider"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "TagWorkloadIdentityTemplate",
+        iam_action: IamAction("iam:TagWorkloadIdentityTemplate"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "UntagInstanceProfile",
         iam_action: IamAction("iam:UntagInstanceProfile"),
         resource: ResourceExtractor::Scope,
@@ -2011,6 +2350,28 @@ pub static OPS: [OpMeta; 181] = [
     OpMeta {
         name: "UntagUser",
         iam_action: IamAction("iam:UntagUser"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "UntagWorkloadIdentityProvider",
+        iam_action: IamAction("iam:UntagWorkloadIdentityProvider"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "UntagWorkloadIdentityTemplate",
+        iam_action: IamAction("iam:UntagWorkloadIdentityTemplate"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
@@ -2199,6 +2560,17 @@ pub static OPS: [OpMeta; 181] = [
         crud: None,
     },
     OpMeta {
+        name: "UpdateWorkloadIdentityProviderOutboundSigner",
+        iam_action: IamAction("iam:UpdateWorkloadIdentityProviderOutboundSigner"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "UploadSSHPublicKey",
         iam_action: IamAction("iam:UploadSSHPublicKey"),
         resource: ResourceExtractor::Scope,
@@ -2338,632 +2710,750 @@ pub static ROUTES: RouteTable = RouteTable {
         },
         Route {
             op: OpId(25),
-            matcher: RouteMatch::QueryAction("DeactivateMFADevice"),
+            matcher: RouteMatch::QueryAction("CreateWorkloadIdentityProvider"),
         },
         Route {
             op: OpId(26),
-            matcher: RouteMatch::QueryAction("DeleteAccessKey"),
+            matcher: RouteMatch::QueryAction("CreateWorkloadIdentityProviderOutboundSigner"),
         },
         Route {
             op: OpId(27),
-            matcher: RouteMatch::QueryAction("DeleteAccountAlias"),
+            matcher: RouteMatch::QueryAction("CreateWorkloadIdentityTemplate"),
         },
         Route {
             op: OpId(28),
-            matcher: RouteMatch::QueryAction("DeleteAccountPasswordPolicy"),
+            matcher: RouteMatch::QueryAction("DeactivateMFADevice"),
         },
         Route {
             op: OpId(29),
-            matcher: RouteMatch::QueryAction("DeleteGroup"),
+            matcher: RouteMatch::QueryAction("DeleteAccessKey"),
         },
         Route {
             op: OpId(30),
-            matcher: RouteMatch::QueryAction("DeleteGroupPolicy"),
+            matcher: RouteMatch::QueryAction("DeleteAccountAlias"),
         },
         Route {
             op: OpId(31),
-            matcher: RouteMatch::QueryAction("DeleteInstanceProfile"),
+            matcher: RouteMatch::QueryAction("DeleteAccountPasswordPolicy"),
         },
         Route {
             op: OpId(32),
-            matcher: RouteMatch::QueryAction("DeleteLoginProfile"),
+            matcher: RouteMatch::QueryAction("DeleteGroup"),
         },
         Route {
             op: OpId(33),
-            matcher: RouteMatch::QueryAction("DeleteOpenIDConnectProvider"),
+            matcher: RouteMatch::QueryAction("DeleteGroupPolicy"),
         },
         Route {
             op: OpId(34),
-            matcher: RouteMatch::QueryAction("DeletePolicy"),
+            matcher: RouteMatch::QueryAction("DeleteInstanceProfile"),
         },
         Route {
             op: OpId(35),
-            matcher: RouteMatch::QueryAction("DeletePolicyVersion"),
+            matcher: RouteMatch::QueryAction("DeleteLoginProfile"),
         },
         Route {
             op: OpId(36),
-            matcher: RouteMatch::QueryAction("DeleteRole"),
+            matcher: RouteMatch::QueryAction("DeleteOpenIDConnectProvider"),
         },
         Route {
             op: OpId(37),
-            matcher: RouteMatch::QueryAction("DeleteRolePermissionsBoundary"),
+            matcher: RouteMatch::QueryAction("DeletePolicy"),
         },
         Route {
             op: OpId(38),
-            matcher: RouteMatch::QueryAction("DeleteRolePolicy"),
+            matcher: RouteMatch::QueryAction("DeletePolicyVersion"),
         },
         Route {
             op: OpId(39),
-            matcher: RouteMatch::QueryAction("DeleteSAMLProvider"),
+            matcher: RouteMatch::QueryAction("DeleteRole"),
         },
         Route {
             op: OpId(40),
-            matcher: RouteMatch::QueryAction("DeleteSSHPublicKey"),
+            matcher: RouteMatch::QueryAction("DeleteRolePermissionsBoundary"),
         },
         Route {
             op: OpId(41),
-            matcher: RouteMatch::QueryAction("DeleteServerCertificate"),
+            matcher: RouteMatch::QueryAction("DeleteRolePolicy"),
         },
         Route {
             op: OpId(42),
-            matcher: RouteMatch::QueryAction("DeleteServiceLinkedRole"),
+            matcher: RouteMatch::QueryAction("DeleteSAMLProvider"),
         },
         Route {
             op: OpId(43),
-            matcher: RouteMatch::QueryAction("DeleteServiceSpecificCredential"),
+            matcher: RouteMatch::QueryAction("DeleteSSHPublicKey"),
         },
         Route {
             op: OpId(44),
-            matcher: RouteMatch::QueryAction("DeleteSigningCertificate"),
+            matcher: RouteMatch::QueryAction("DeleteServerCertificate"),
         },
         Route {
             op: OpId(45),
-            matcher: RouteMatch::QueryAction("DeleteUser"),
+            matcher: RouteMatch::QueryAction("DeleteServiceLinkedRole"),
         },
         Route {
             op: OpId(46),
-            matcher: RouteMatch::QueryAction("DeleteUserPermissionsBoundary"),
+            matcher: RouteMatch::QueryAction("DeleteServiceSpecificCredential"),
         },
         Route {
             op: OpId(47),
-            matcher: RouteMatch::QueryAction("DeleteUserPolicy"),
+            matcher: RouteMatch::QueryAction("DeleteSigningCertificate"),
         },
         Route {
             op: OpId(48),
-            matcher: RouteMatch::QueryAction("DeleteVirtualMFADevice"),
+            matcher: RouteMatch::QueryAction("DeleteUser"),
         },
         Route {
             op: OpId(49),
-            matcher: RouteMatch::QueryAction("DetachGroupPolicy"),
+            matcher: RouteMatch::QueryAction("DeleteUserPermissionsBoundary"),
         },
         Route {
             op: OpId(50),
-            matcher: RouteMatch::QueryAction("DetachRolePolicy"),
+            matcher: RouteMatch::QueryAction("DeleteUserPolicy"),
         },
         Route {
             op: OpId(51),
-            matcher: RouteMatch::QueryAction("DetachUserPolicy"),
+            matcher: RouteMatch::QueryAction("DeleteVirtualMFADevice"),
         },
         Route {
             op: OpId(52),
-            matcher: RouteMatch::QueryAction("DisableOrganizationsRootCredentialsManagement"),
+            matcher: RouteMatch::QueryAction("DeleteWorkloadIdentityProvider"),
         },
         Route {
             op: OpId(53),
-            matcher: RouteMatch::QueryAction("DisableOrganizationsRootSessions"),
+            matcher: RouteMatch::QueryAction("DeleteWorkloadIdentityProviderOutboundSigner"),
         },
         Route {
             op: OpId(54),
-            matcher: RouteMatch::QueryAction("DisableOutboundWebIdentityFederation"),
+            matcher: RouteMatch::QueryAction("DeleteWorkloadIdentityProviderResourcePolicy"),
         },
         Route {
             op: OpId(55),
-            matcher: RouteMatch::QueryAction("EnableMFADevice"),
+            matcher: RouteMatch::QueryAction("DeleteWorkloadIdentityTemplate"),
         },
         Route {
             op: OpId(56),
-            matcher: RouteMatch::QueryAction("EnableOrganizationsRootCredentialsManagement"),
+            matcher: RouteMatch::QueryAction("DeleteWorkloadIdentityTemplateAttestationPolicy"),
         },
         Route {
             op: OpId(57),
-            matcher: RouteMatch::QueryAction("EnableOrganizationsRootSessions"),
+            matcher: RouteMatch::QueryAction("DetachGroupPolicy"),
         },
         Route {
             op: OpId(58),
-            matcher: RouteMatch::QueryAction("EnableOutboundWebIdentityFederation"),
+            matcher: RouteMatch::QueryAction("DetachRolePolicy"),
         },
         Route {
             op: OpId(59),
-            matcher: RouteMatch::QueryAction("GenerateCredentialReport"),
+            matcher: RouteMatch::QueryAction("DetachUserPolicy"),
         },
         Route {
             op: OpId(60),
-            matcher: RouteMatch::QueryAction("GenerateOrganizationsAccessReport"),
+            matcher: RouteMatch::QueryAction("DisableOrganizationLevelResources"),
         },
         Route {
             op: OpId(61),
-            matcher: RouteMatch::QueryAction("GenerateServiceLastAccessedDetails"),
+            matcher: RouteMatch::QueryAction("DisableOrganizationsRootCredentialsManagement"),
         },
         Route {
             op: OpId(62),
-            matcher: RouteMatch::QueryAction("GetAccessKeyLastUsed"),
+            matcher: RouteMatch::QueryAction("DisableOrganizationsRootSessions"),
         },
         Route {
             op: OpId(63),
-            matcher: RouteMatch::QueryAction("GetAccountAuthorizationDetails"),
+            matcher: RouteMatch::QueryAction("DisableOutboundWebIdentityFederation"),
         },
         Route {
             op: OpId(64),
-            matcher: RouteMatch::QueryAction("GetAccountPasswordPolicy"),
+            matcher: RouteMatch::QueryAction("DisableWorkloadIdentityProviderOutboundSigner"),
         },
         Route {
             op: OpId(65),
-            matcher: RouteMatch::QueryAction("GetAccountProperties"),
+            matcher: RouteMatch::QueryAction("EnableMFADevice"),
         },
         Route {
             op: OpId(66),
-            matcher: RouteMatch::QueryAction("GetAccountSummary"),
+            matcher: RouteMatch::QueryAction("EnableOrganizationLevelResources"),
         },
         Route {
             op: OpId(67),
-            matcher: RouteMatch::QueryAction("GetContextKeysForCustomPolicy"),
+            matcher: RouteMatch::QueryAction("EnableOrganizationsRootCredentialsManagement"),
         },
         Route {
             op: OpId(68),
-            matcher: RouteMatch::QueryAction("GetContextKeysForPrincipalPolicy"),
+            matcher: RouteMatch::QueryAction("EnableOrganizationsRootSessions"),
         },
         Route {
             op: OpId(69),
-            matcher: RouteMatch::QueryAction("GetCredentialReport"),
+            matcher: RouteMatch::QueryAction("EnableOutboundWebIdentityFederation"),
         },
         Route {
             op: OpId(70),
-            matcher: RouteMatch::QueryAction("GetDelegationRequest"),
+            matcher: RouteMatch::QueryAction("EnableWorkloadIdentityProviderOutboundSigner"),
         },
         Route {
             op: OpId(71),
-            matcher: RouteMatch::QueryAction("GetGroup"),
+            matcher: RouteMatch::QueryAction("GenerateCredentialReport"),
         },
         Route {
             op: OpId(72),
-            matcher: RouteMatch::QueryAction("GetGroupPolicy"),
+            matcher: RouteMatch::QueryAction("GenerateOrganizationsAccessReport"),
         },
         Route {
             op: OpId(73),
-            matcher: RouteMatch::QueryAction("GetHumanReadableSummary"),
+            matcher: RouteMatch::QueryAction("GenerateServiceLastAccessedDetails"),
         },
         Route {
             op: OpId(74),
-            matcher: RouteMatch::QueryAction("GetInstanceProfile"),
+            matcher: RouteMatch::QueryAction("GetAccessKeyLastUsed"),
         },
         Route {
             op: OpId(75),
-            matcher: RouteMatch::QueryAction("GetLoginProfile"),
+            matcher: RouteMatch::QueryAction("GetAccountAuthorizationDetails"),
         },
         Route {
             op: OpId(76),
-            matcher: RouteMatch::QueryAction("GetMFADevice"),
+            matcher: RouteMatch::QueryAction("GetAccountPasswordPolicy"),
         },
         Route {
             op: OpId(77),
-            matcher: RouteMatch::QueryAction("GetOpenIDConnectProvider"),
+            matcher: RouteMatch::QueryAction("GetAccountProperties"),
         },
         Route {
             op: OpId(78),
-            matcher: RouteMatch::QueryAction("GetOrganizationsAccessReport"),
+            matcher: RouteMatch::QueryAction("GetAccountSummary"),
         },
         Route {
             op: OpId(79),
-            matcher: RouteMatch::QueryAction("GetOutboundWebIdentityFederationInfo"),
+            matcher: RouteMatch::QueryAction("GetContextKeysForCustomPolicy"),
         },
         Route {
             op: OpId(80),
-            matcher: RouteMatch::QueryAction("GetPolicy"),
+            matcher: RouteMatch::QueryAction("GetContextKeysForPrincipalPolicy"),
         },
         Route {
             op: OpId(81),
-            matcher: RouteMatch::QueryAction("GetPolicyVersion"),
+            matcher: RouteMatch::QueryAction("GetCredentialReport"),
         },
         Route {
             op: OpId(82),
-            matcher: RouteMatch::QueryAction("GetRole"),
+            matcher: RouteMatch::QueryAction("GetDelegationRequest"),
         },
         Route {
             op: OpId(83),
-            matcher: RouteMatch::QueryAction("GetRolePolicy"),
+            matcher: RouteMatch::QueryAction("GetGroup"),
         },
         Route {
             op: OpId(84),
-            matcher: RouteMatch::QueryAction("GetRoleTemplateVersion"),
+            matcher: RouteMatch::QueryAction("GetGroupPolicy"),
         },
         Route {
             op: OpId(85),
-            matcher: RouteMatch::QueryAction("GetSAMLProvider"),
+            matcher: RouteMatch::QueryAction("GetHumanReadableSummary"),
         },
         Route {
             op: OpId(86),
-            matcher: RouteMatch::QueryAction("GetSSHPublicKey"),
+            matcher: RouteMatch::QueryAction("GetInstanceProfile"),
         },
         Route {
             op: OpId(87),
-            matcher: RouteMatch::QueryAction("GetServerCertificate"),
+            matcher: RouteMatch::QueryAction("GetLoginProfile"),
         },
         Route {
             op: OpId(88),
-            matcher: RouteMatch::QueryAction("GetServiceLastAccessedDetails"),
+            matcher: RouteMatch::QueryAction("GetMFADevice"),
         },
         Route {
             op: OpId(89),
-            matcher: RouteMatch::QueryAction("GetServiceLastAccessedDetailsWithEntities"),
+            matcher: RouteMatch::QueryAction("GetOpenIDConnectProvider"),
         },
         Route {
             op: OpId(90),
-            matcher: RouteMatch::QueryAction("GetServiceLinkedRoleDeletionStatus"),
+            matcher: RouteMatch::QueryAction("GetOrganizationsAccessReport"),
         },
         Route {
             op: OpId(91),
-            matcher: RouteMatch::QueryAction("GetUser"),
+            matcher: RouteMatch::QueryAction("GetOutboundWebIdentityFederationInfo"),
         },
         Route {
             op: OpId(92),
-            matcher: RouteMatch::QueryAction("GetUserPolicy"),
+            matcher: RouteMatch::QueryAction("GetPolicy"),
         },
         Route {
             op: OpId(93),
-            matcher: RouteMatch::QueryAction("ListAccessKeys"),
+            matcher: RouteMatch::QueryAction("GetPolicyVersion"),
         },
         Route {
             op: OpId(94),
-            matcher: RouteMatch::QueryAction("ListAccountAliases"),
+            matcher: RouteMatch::QueryAction("GetRole"),
         },
         Route {
             op: OpId(95),
-            matcher: RouteMatch::QueryAction("ListAttachedGroupPolicies"),
+            matcher: RouteMatch::QueryAction("GetRolePolicy"),
         },
         Route {
             op: OpId(96),
-            matcher: RouteMatch::QueryAction("ListAttachedRolePolicies"),
+            matcher: RouteMatch::QueryAction("GetRoleTemplateVersion"),
         },
         Route {
             op: OpId(97),
-            matcher: RouteMatch::QueryAction("ListAttachedUserPolicies"),
+            matcher: RouteMatch::QueryAction("GetSAMLProvider"),
         },
         Route {
             op: OpId(98),
-            matcher: RouteMatch::QueryAction("ListDelegationRequests"),
+            matcher: RouteMatch::QueryAction("GetSSHPublicKey"),
         },
         Route {
             op: OpId(99),
-            matcher: RouteMatch::QueryAction("ListEntitiesForPolicy"),
+            matcher: RouteMatch::QueryAction("GetServerCertificate"),
         },
         Route {
             op: OpId(100),
-            matcher: RouteMatch::QueryAction("ListGroupPolicies"),
+            matcher: RouteMatch::QueryAction("GetServiceLastAccessedDetails"),
         },
         Route {
             op: OpId(101),
-            matcher: RouteMatch::QueryAction("ListGroups"),
+            matcher: RouteMatch::QueryAction("GetServiceLastAccessedDetailsWithEntities"),
         },
         Route {
             op: OpId(102),
-            matcher: RouteMatch::QueryAction("ListGroupsForUser"),
+            matcher: RouteMatch::QueryAction("GetServiceLinkedRoleDeletionStatus"),
         },
         Route {
             op: OpId(103),
-            matcher: RouteMatch::QueryAction("ListInstanceProfileTags"),
+            matcher: RouteMatch::QueryAction("GetUser"),
         },
         Route {
             op: OpId(104),
-            matcher: RouteMatch::QueryAction("ListInstanceProfiles"),
+            matcher: RouteMatch::QueryAction("GetUserPolicy"),
         },
         Route {
             op: OpId(105),
-            matcher: RouteMatch::QueryAction("ListInstanceProfilesForRole"),
+            matcher: RouteMatch::QueryAction("GetWorkloadIdentityProvider"),
         },
         Route {
             op: OpId(106),
-            matcher: RouteMatch::QueryAction("ListMFADeviceTags"),
+            matcher: RouteMatch::QueryAction("GetWorkloadIdentityProviderDeletionStatus"),
         },
         Route {
             op: OpId(107),
-            matcher: RouteMatch::QueryAction("ListMFADevices"),
+            matcher: RouteMatch::QueryAction("GetWorkloadIdentityProviderResourcePolicy"),
         },
         Route {
             op: OpId(108),
-            matcher: RouteMatch::QueryAction("ListOpenIDConnectProviderTags"),
+            matcher: RouteMatch::QueryAction("GetWorkloadIdentityTemplate"),
         },
         Route {
             op: OpId(109),
-            matcher: RouteMatch::QueryAction("ListOpenIDConnectProviders"),
+            matcher: RouteMatch::QueryAction("GetWorkloadIdentityTemplateAttestationPolicy"),
         },
         Route {
             op: OpId(110),
-            matcher: RouteMatch::QueryAction("ListOrganizationsFeatures"),
+            matcher: RouteMatch::QueryAction("ListAccessKeys"),
         },
         Route {
             op: OpId(111),
-            matcher: RouteMatch::QueryAction("ListPolicies"),
+            matcher: RouteMatch::QueryAction("ListAccountAliases"),
         },
         Route {
             op: OpId(112),
-            matcher: RouteMatch::QueryAction("ListPoliciesGrantingServiceAccess"),
+            matcher: RouteMatch::QueryAction("ListAttachedGroupPolicies"),
         },
         Route {
             op: OpId(113),
-            matcher: RouteMatch::QueryAction("ListPolicyTags"),
+            matcher: RouteMatch::QueryAction("ListAttachedRolePolicies"),
         },
         Route {
             op: OpId(114),
-            matcher: RouteMatch::QueryAction("ListPolicyVersions"),
+            matcher: RouteMatch::QueryAction("ListAttachedUserPolicies"),
         },
         Route {
             op: OpId(115),
-            matcher: RouteMatch::QueryAction("ListRolePolicies"),
+            matcher: RouteMatch::QueryAction("ListDelegationRequests"),
         },
         Route {
             op: OpId(116),
-            matcher: RouteMatch::QueryAction("ListRoleTags"),
+            matcher: RouteMatch::QueryAction("ListEntitiesForPolicy"),
         },
         Route {
             op: OpId(117),
-            matcher: RouteMatch::QueryAction("ListRoles"),
+            matcher: RouteMatch::QueryAction("ListGroupPolicies"),
         },
         Route {
             op: OpId(118),
-            matcher: RouteMatch::QueryAction("ListSAMLProviderTags"),
+            matcher: RouteMatch::QueryAction("ListGroups"),
         },
         Route {
             op: OpId(119),
-            matcher: RouteMatch::QueryAction("ListSAMLProviders"),
+            matcher: RouteMatch::QueryAction("ListGroupsForUser"),
         },
         Route {
             op: OpId(120),
-            matcher: RouteMatch::QueryAction("ListSSHPublicKeys"),
+            matcher: RouteMatch::QueryAction("ListInstanceProfileTags"),
         },
         Route {
             op: OpId(121),
-            matcher: RouteMatch::QueryAction("ListServerCertificateTags"),
+            matcher: RouteMatch::QueryAction("ListInstanceProfiles"),
         },
         Route {
             op: OpId(122),
-            matcher: RouteMatch::QueryAction("ListServerCertificates"),
+            matcher: RouteMatch::QueryAction("ListInstanceProfilesForRole"),
         },
         Route {
             op: OpId(123),
-            matcher: RouteMatch::QueryAction("ListServiceSpecificCredentials"),
+            matcher: RouteMatch::QueryAction("ListMFADeviceTags"),
         },
         Route {
             op: OpId(124),
-            matcher: RouteMatch::QueryAction("ListSigningCertificates"),
+            matcher: RouteMatch::QueryAction("ListMFADevices"),
         },
         Route {
             op: OpId(125),
-            matcher: RouteMatch::QueryAction("ListUserPolicies"),
+            matcher: RouteMatch::QueryAction("ListOpenIDConnectProviderTags"),
         },
         Route {
             op: OpId(126),
-            matcher: RouteMatch::QueryAction("ListUserTags"),
+            matcher: RouteMatch::QueryAction("ListOpenIDConnectProviders"),
         },
         Route {
             op: OpId(127),
-            matcher: RouteMatch::QueryAction("ListUsers"),
+            matcher: RouteMatch::QueryAction("ListOrganizationsFeatures"),
         },
         Route {
             op: OpId(128),
-            matcher: RouteMatch::QueryAction("ListVirtualMFADevices"),
+            matcher: RouteMatch::QueryAction("ListPolicies"),
         },
         Route {
             op: OpId(129),
-            matcher: RouteMatch::QueryAction("PutAccountProperties"),
+            matcher: RouteMatch::QueryAction("ListPoliciesGrantingServiceAccess"),
         },
         Route {
             op: OpId(130),
-            matcher: RouteMatch::QueryAction("PutGroupPolicy"),
+            matcher: RouteMatch::QueryAction("ListPolicyTags"),
         },
         Route {
             op: OpId(131),
-            matcher: RouteMatch::QueryAction("PutRolePermissionsBoundary"),
+            matcher: RouteMatch::QueryAction("ListPolicyVersions"),
         },
         Route {
             op: OpId(132),
-            matcher: RouteMatch::QueryAction("PutRolePolicy"),
+            matcher: RouteMatch::QueryAction("ListRolePolicies"),
         },
         Route {
             op: OpId(133),
-            matcher: RouteMatch::QueryAction("PutUserPermissionsBoundary"),
+            matcher: RouteMatch::QueryAction("ListRoleTags"),
         },
         Route {
             op: OpId(134),
-            matcher: RouteMatch::QueryAction("PutUserPolicy"),
+            matcher: RouteMatch::QueryAction("ListRoles"),
         },
         Route {
             op: OpId(135),
-            matcher: RouteMatch::QueryAction("RejectDelegationRequest"),
+            matcher: RouteMatch::QueryAction("ListSAMLProviderTags"),
         },
         Route {
             op: OpId(136),
-            matcher: RouteMatch::QueryAction("RemoveClientIDFromOpenIDConnectProvider"),
+            matcher: RouteMatch::QueryAction("ListSAMLProviders"),
         },
         Route {
             op: OpId(137),
-            matcher: RouteMatch::QueryAction("RemoveRoleFromInstanceProfile"),
+            matcher: RouteMatch::QueryAction("ListSSHPublicKeys"),
         },
         Route {
             op: OpId(138),
-            matcher: RouteMatch::QueryAction("RemoveUserFromGroup"),
+            matcher: RouteMatch::QueryAction("ListServerCertificateTags"),
         },
         Route {
             op: OpId(139),
-            matcher: RouteMatch::QueryAction("ResetServiceSpecificCredential"),
+            matcher: RouteMatch::QueryAction("ListServerCertificates"),
         },
         Route {
             op: OpId(140),
-            matcher: RouteMatch::QueryAction("ResyncMFADevice"),
+            matcher: RouteMatch::QueryAction("ListServiceSpecificCredentials"),
         },
         Route {
             op: OpId(141),
-            matcher: RouteMatch::QueryAction("SendDelegationToken"),
+            matcher: RouteMatch::QueryAction("ListSigningCertificates"),
         },
         Route {
             op: OpId(142),
-            matcher: RouteMatch::QueryAction("SetDefaultPolicyVersion"),
+            matcher: RouteMatch::QueryAction("ListUserPolicies"),
         },
         Route {
             op: OpId(143),
-            matcher: RouteMatch::QueryAction("SetSecurityTokenServicePreferences"),
+            matcher: RouteMatch::QueryAction("ListUserTags"),
         },
         Route {
             op: OpId(144),
-            matcher: RouteMatch::QueryAction("SimulateCustomPolicy"),
+            matcher: RouteMatch::QueryAction("ListUsers"),
         },
         Route {
             op: OpId(145),
-            matcher: RouteMatch::QueryAction("SimulatePrincipalPolicy"),
+            matcher: RouteMatch::QueryAction("ListVirtualMFADevices"),
         },
         Route {
             op: OpId(146),
-            matcher: RouteMatch::QueryAction("TagInstanceProfile"),
+            matcher: RouteMatch::QueryAction("ListWorkloadIdentityProviderOutboundSigners"),
         },
         Route {
             op: OpId(147),
-            matcher: RouteMatch::QueryAction("TagMFADevice"),
+            matcher: RouteMatch::QueryAction("ListWorkloadIdentityProviderTags"),
         },
         Route {
             op: OpId(148),
-            matcher: RouteMatch::QueryAction("TagOpenIDConnectProvider"),
+            matcher: RouteMatch::QueryAction("ListWorkloadIdentityProviders"),
         },
         Route {
             op: OpId(149),
-            matcher: RouteMatch::QueryAction("TagPolicy"),
+            matcher: RouteMatch::QueryAction("ListWorkloadIdentityTemplateTags"),
         },
         Route {
             op: OpId(150),
-            matcher: RouteMatch::QueryAction("TagRole"),
+            matcher: RouteMatch::QueryAction("ListWorkloadIdentityTemplates"),
         },
         Route {
             op: OpId(151),
-            matcher: RouteMatch::QueryAction("TagSAMLProvider"),
+            matcher: RouteMatch::QueryAction("PutAccountProperties"),
         },
         Route {
             op: OpId(152),
-            matcher: RouteMatch::QueryAction("TagServerCertificate"),
+            matcher: RouteMatch::QueryAction("PutGroupPolicy"),
         },
         Route {
             op: OpId(153),
-            matcher: RouteMatch::QueryAction("TagUser"),
+            matcher: RouteMatch::QueryAction("PutRolePermissionsBoundary"),
         },
         Route {
             op: OpId(154),
-            matcher: RouteMatch::QueryAction("UntagInstanceProfile"),
+            matcher: RouteMatch::QueryAction("PutRolePolicy"),
         },
         Route {
             op: OpId(155),
-            matcher: RouteMatch::QueryAction("UntagMFADevice"),
+            matcher: RouteMatch::QueryAction("PutUserPermissionsBoundary"),
         },
         Route {
             op: OpId(156),
-            matcher: RouteMatch::QueryAction("UntagOpenIDConnectProvider"),
+            matcher: RouteMatch::QueryAction("PutUserPolicy"),
         },
         Route {
             op: OpId(157),
-            matcher: RouteMatch::QueryAction("UntagPolicy"),
+            matcher: RouteMatch::QueryAction("PutWorkloadIdentityProviderResourcePolicy"),
         },
         Route {
             op: OpId(158),
-            matcher: RouteMatch::QueryAction("UntagRole"),
+            matcher: RouteMatch::QueryAction("PutWorkloadIdentityTemplateAttestationPolicy"),
         },
         Route {
             op: OpId(159),
-            matcher: RouteMatch::QueryAction("UntagSAMLProvider"),
+            matcher: RouteMatch::QueryAction("RejectDelegationRequest"),
         },
         Route {
             op: OpId(160),
-            matcher: RouteMatch::QueryAction("UntagServerCertificate"),
+            matcher: RouteMatch::QueryAction("RemoveClientIDFromOpenIDConnectProvider"),
         },
         Route {
             op: OpId(161),
-            matcher: RouteMatch::QueryAction("UntagUser"),
+            matcher: RouteMatch::QueryAction("RemoveRoleFromInstanceProfile"),
         },
         Route {
             op: OpId(162),
-            matcher: RouteMatch::QueryAction("UpdateAccessKey"),
+            matcher: RouteMatch::QueryAction("RemoveUserFromGroup"),
         },
         Route {
             op: OpId(163),
-            matcher: RouteMatch::QueryAction("UpdateAccountPasswordPolicy"),
+            matcher: RouteMatch::QueryAction("ResetServiceSpecificCredential"),
         },
         Route {
             op: OpId(164),
-            matcher: RouteMatch::QueryAction("UpdateAssumeRolePolicy"),
+            matcher: RouteMatch::QueryAction("ResyncMFADevice"),
         },
         Route {
             op: OpId(165),
-            matcher: RouteMatch::QueryAction("UpdateDelegationRequest"),
+            matcher: RouteMatch::QueryAction("SendDelegationToken"),
         },
         Route {
             op: OpId(166),
-            matcher: RouteMatch::QueryAction("UpdateGroup"),
+            matcher: RouteMatch::QueryAction("SetDefaultPolicyVersion"),
         },
         Route {
             op: OpId(167),
-            matcher: RouteMatch::QueryAction("UpdateLoginProfile"),
+            matcher: RouteMatch::QueryAction("SetSecurityTokenServicePreferences"),
         },
         Route {
             op: OpId(168),
-            matcher: RouteMatch::QueryAction("UpdateOpenIDConnectProvider"),
+            matcher: RouteMatch::QueryAction("SimulateCustomPolicy"),
         },
         Route {
             op: OpId(169),
-            matcher: RouteMatch::QueryAction("UpdateOpenIDConnectProviderThumbprint"),
+            matcher: RouteMatch::QueryAction("SimulatePrincipalPolicy"),
         },
         Route {
             op: OpId(170),
-            matcher: RouteMatch::QueryAction("UpdateRole"),
+            matcher: RouteMatch::QueryAction("TagInstanceProfile"),
         },
         Route {
             op: OpId(171),
-            matcher: RouteMatch::QueryAction("UpdateRoleDescription"),
+            matcher: RouteMatch::QueryAction("TagMFADevice"),
         },
         Route {
             op: OpId(172),
-            matcher: RouteMatch::QueryAction("UpdateSAMLProvider"),
+            matcher: RouteMatch::QueryAction("TagOpenIDConnectProvider"),
         },
         Route {
             op: OpId(173),
-            matcher: RouteMatch::QueryAction("UpdateSSHPublicKey"),
+            matcher: RouteMatch::QueryAction("TagPolicy"),
         },
         Route {
             op: OpId(174),
-            matcher: RouteMatch::QueryAction("UpdateServerCertificate"),
+            matcher: RouteMatch::QueryAction("TagRole"),
         },
         Route {
             op: OpId(175),
-            matcher: RouteMatch::QueryAction("UpdateServiceSpecificCredential"),
+            matcher: RouteMatch::QueryAction("TagSAMLProvider"),
         },
         Route {
             op: OpId(176),
-            matcher: RouteMatch::QueryAction("UpdateSigningCertificate"),
+            matcher: RouteMatch::QueryAction("TagServerCertificate"),
         },
         Route {
             op: OpId(177),
-            matcher: RouteMatch::QueryAction("UpdateUser"),
+            matcher: RouteMatch::QueryAction("TagUser"),
         },
         Route {
             op: OpId(178),
-            matcher: RouteMatch::QueryAction("UploadSSHPublicKey"),
+            matcher: RouteMatch::QueryAction("TagWorkloadIdentityProvider"),
         },
         Route {
             op: OpId(179),
-            matcher: RouteMatch::QueryAction("UploadServerCertificate"),
+            matcher: RouteMatch::QueryAction("TagWorkloadIdentityTemplate"),
         },
         Route {
             op: OpId(180),
+            matcher: RouteMatch::QueryAction("UntagInstanceProfile"),
+        },
+        Route {
+            op: OpId(181),
+            matcher: RouteMatch::QueryAction("UntagMFADevice"),
+        },
+        Route {
+            op: OpId(182),
+            matcher: RouteMatch::QueryAction("UntagOpenIDConnectProvider"),
+        },
+        Route {
+            op: OpId(183),
+            matcher: RouteMatch::QueryAction("UntagPolicy"),
+        },
+        Route {
+            op: OpId(184),
+            matcher: RouteMatch::QueryAction("UntagRole"),
+        },
+        Route {
+            op: OpId(185),
+            matcher: RouteMatch::QueryAction("UntagSAMLProvider"),
+        },
+        Route {
+            op: OpId(186),
+            matcher: RouteMatch::QueryAction("UntagServerCertificate"),
+        },
+        Route {
+            op: OpId(187),
+            matcher: RouteMatch::QueryAction("UntagUser"),
+        },
+        Route {
+            op: OpId(188),
+            matcher: RouteMatch::QueryAction("UntagWorkloadIdentityProvider"),
+        },
+        Route {
+            op: OpId(189),
+            matcher: RouteMatch::QueryAction("UntagWorkloadIdentityTemplate"),
+        },
+        Route {
+            op: OpId(190),
+            matcher: RouteMatch::QueryAction("UpdateAccessKey"),
+        },
+        Route {
+            op: OpId(191),
+            matcher: RouteMatch::QueryAction("UpdateAccountPasswordPolicy"),
+        },
+        Route {
+            op: OpId(192),
+            matcher: RouteMatch::QueryAction("UpdateAssumeRolePolicy"),
+        },
+        Route {
+            op: OpId(193),
+            matcher: RouteMatch::QueryAction("UpdateDelegationRequest"),
+        },
+        Route {
+            op: OpId(194),
+            matcher: RouteMatch::QueryAction("UpdateGroup"),
+        },
+        Route {
+            op: OpId(195),
+            matcher: RouteMatch::QueryAction("UpdateLoginProfile"),
+        },
+        Route {
+            op: OpId(196),
+            matcher: RouteMatch::QueryAction("UpdateOpenIDConnectProvider"),
+        },
+        Route {
+            op: OpId(197),
+            matcher: RouteMatch::QueryAction("UpdateOpenIDConnectProviderThumbprint"),
+        },
+        Route {
+            op: OpId(198),
+            matcher: RouteMatch::QueryAction("UpdateRole"),
+        },
+        Route {
+            op: OpId(199),
+            matcher: RouteMatch::QueryAction("UpdateRoleDescription"),
+        },
+        Route {
+            op: OpId(200),
+            matcher: RouteMatch::QueryAction("UpdateSAMLProvider"),
+        },
+        Route {
+            op: OpId(201),
+            matcher: RouteMatch::QueryAction("UpdateSSHPublicKey"),
+        },
+        Route {
+            op: OpId(202),
+            matcher: RouteMatch::QueryAction("UpdateServerCertificate"),
+        },
+        Route {
+            op: OpId(203),
+            matcher: RouteMatch::QueryAction("UpdateServiceSpecificCredential"),
+        },
+        Route {
+            op: OpId(204),
+            matcher: RouteMatch::QueryAction("UpdateSigningCertificate"),
+        },
+        Route {
+            op: OpId(205),
+            matcher: RouteMatch::QueryAction("UpdateUser"),
+        },
+        Route {
+            op: OpId(206),
+            matcher: RouteMatch::QueryAction("UpdateWorkloadIdentityProviderOutboundSigner"),
+        },
+        Route {
+            op: OpId(207),
+            matcher: RouteMatch::QueryAction("UploadSSHPublicKey"),
+        },
+        Route {
+            op: OpId(208),
+            matcher: RouteMatch::QueryAction("UploadServerCertificate"),
+        },
+        Route {
+            op: OpId(209),
             matcher: RouteMatch::QueryAction("UploadSigningCertificate"),
         },
     ],
 };
 
-pub static CRUD_RESOURCES: [CrudResource; 3] = [
+pub static CRUD_RESOURCES: [CrudResource; 5] = [
+    CrudResource { type_name: "instance_profile", hints: &[("arn_output", "Arn"), ("arn_template", "arn:{partition}:iam::{account}:instance-profile{Path}{name}"), ("created_field", "CreateDate"), ("defaults", "{\"Path\":\"/\",\"Roles\":[]}"), ("display", "IAM"), ("exists_code", "EntityAlreadyExists"), ("generate", "InstanceProfileId=AIPA{rand17}"), ("global", "1"), ("id_field", "InstanceProfileName"), ("list_field", "InstanceProfiles"), ("name_field", "InstanceProfileName"), ("name_output", "InstanceProfileName"), ("not_found_code", "NoSuchEntity"), ("returns", "record"), ("returns.DeleteInstanceProfile", "empty"), ("wrap", "InstanceProfile"), ("xml.ns", "https://iam.amazonaws.com/doc/2010-05-08/")] },
+    CrudResource { type_name: "oidc_provider", hints: &[("arn_output", "OpenIDConnectProviderArn"), ("arn_template", "arn:{partition}:iam::{account}:oidc-provider/{name}"), ("created_field", "CreateDate"), ("defaults", "{\"ClientIDList\":[],\"ThumbprintList\":[],\"Tags\":[]}"), ("display", "IAM"), ("exists_code", "EntityAlreadyExists"), ("field.ListOpenIDConnectProviderTags", "Tags"), ("generate", "Arn=arn:{partition}:iam::{account}:oidc-provider/{name}"), ("global", "1"), ("id_field", "OpenIDConnectProviderArn"), ("list_field", "OpenIDConnectProviderList"), ("list_item_fields", "Arn"), ("name_field", "Url"), ("name_output", ""), ("not_found_code", "NoSuchEntity"), ("out.ListOpenIDConnectProviderTags", "Tags"), ("returns", "record"), ("returns.CreateOpenIDConnectProvider", "fields:OpenIDConnectProviderArn,Tags"), ("returns.DeleteOpenIDConnectProvider", "empty"), ("url_id", "strip_scheme"), ("xml.ns", "https://iam.amazonaws.com/doc/2010-05-08/")] },
     CrudResource { type_name: "policy", hints: &[("arn_output", "Arn"), ("arn_template", "arn:{partition}:iam::{account}:policy/{name}"), ("created_field", "CreateDate"), ("defaults", "{\"Path\":\"/\",\"DefaultVersionId\":\"v1\",\"AttachmentCount\":0,\"PermissionsBoundaryUsageCount\":0,\"IsAttachable\":true}"), ("display", "IAM"), ("exists_code", "EntityAlreadyExists"), ("generate", "PolicyId=ANPA{rand17}"), ("global", "1"), ("id_field", "PolicyArn"), ("internal", "PolicyDocument"), ("list_field", "Policies"), ("name_field", "PolicyName"), ("name_output", "PolicyName"), ("not_found_code", "NoSuchEntity"), ("returns", "record"), ("returns.DeletePolicy", "empty"), ("updated_field", "UpdateDate"), ("wrap", "Policy"), ("xml.ns", "https://iam.amazonaws.com/doc/2010-05-08/")] },
     CrudResource { type_name: "role", hints: &[("arn_output", "Arn"), ("arn_template", "arn:{partition}:iam::{account}:role{Path}{name}"), ("created_field", "CreateDate"), ("defaults", "{\"Path\":\"/\",\"MaxSessionDuration\":3600}"), ("display", "IAM"), ("exists_code", "EntityAlreadyExists"), ("generate", "RoleId=AROA{rand17}"), ("global", "1"), ("id_field", "RoleName"), ("list_field", "Roles"), ("name_field", "RoleName"), ("name_output", "RoleName"), ("not_found_code", "NoSuchEntity"), ("returns", "record"), ("returns.DeleteRole", "empty"), ("returns.UpdateRole", "empty"), ("wrap", "Role"), ("xml.ns", "https://iam.amazonaws.com/doc/2010-05-08/")] },
     CrudResource { type_name: "user", hints: &[("arn_output", "Arn"), ("arn_template", "arn:{partition}:iam::{account}:user{Path}{name}"), ("created_field", "CreateDate"), ("defaults", "{\"Path\":\"/\"}"), ("display", "IAM"), ("exists_code", "EntityAlreadyExists"), ("generate", "UserId=AIDA{rand17}"), ("global", "1"), ("id_field", "UserName"), ("list_field", "Users"), ("name_field", "UserName"), ("name_output", "UserName"), ("not_found_code", "NoSuchEntity"), ("returns", "record"), ("returns.DeleteUser", "empty"), ("wrap", "User"), ("xml.ns", "https://iam.amazonaws.com/doc/2010-05-08/")] },

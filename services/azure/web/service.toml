@@ -1,0 +1,135 @@
+[service]
+cloud = "azure"
+name = "web"
+display = "Azure App Service web and function apps (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Web 2023-12-01)"
+format = "openapi"
+spec = "specs/azure/api/web-webapps.json"
+extra_specs = ["specs/azure/api/web-resourceprovider.json"]
+version = "2023-12-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.site]
+type = "Microsoft.Web/sites"
+create_status = "200"
+defaults = '{"kind":"app","properties":{"state":"Running","usageState":"Normal","availabilityState":"Normal","enabled":true,"httpsOnly":false,"clientAffinityEnabled":false,"clientCertEnabled":false,"clientCertMode":"Required","publicNetworkAccess":"Enabled","keyVaultReferenceIdentity":"SystemAssigned","vnetRouteAllEnabled":false,"vnetImagePullEnabled":false,"vnetContentShareEnabled":false,"storageAccountRequired":false,"redundancyMode":"None","containerSize":0,"dailyMemoryTimeQuota":0,"hostNamesDisabled":false,"reserved":false,"isXenon":false,"hyperV":false,"scmSiteAlsoStopped":false,"endToEndEncryptionEnabled":false}}'
+
+[ops.WebApps_CreateOrUpdate]
+crud = "site:upsert"
+level = "L1"
+[ops.WebApps_Get]
+crud = "site:read"
+level = "L1"
+[ops.WebApps_Update]
+crud = "site:update"
+level = "L1"
+[ops.WebApps_Delete]
+crud = "site:delete"
+level = "L1"
+[ops.WebApps_List]
+crud = "site:list"
+level = "L1"
+[ops.WebApps_ListByResourceGroup]
+crud = "site:list"
+level = "L1"
+[ops.CheckNameAvailability]
+custom = true
+level = "L1"
+[ops.WebApps_Start]
+custom = true
+level = "L1"
+[ops.WebApps_Stop]
+custom = true
+level = "L1"
+[ops.WebApps_Restart]
+custom = true
+level = "L1"
+[ops.WebApps_GetConfiguration]
+custom = true
+level = "L1"
+[ops.WebApps_CreateOrUpdateConfiguration]
+custom = true
+level = "L1"
+[ops.WebApps_UpdateConfiguration]
+custom = true
+level = "L1"
+[ops.WebApps_ListApplicationSettings]
+custom = true
+level = "L1"
+[ops.WebApps_UpdateApplicationSettings]
+custom = true
+level = "L1"
+[ops.WebApps_ListConnectionStrings]
+custom = true
+level = "L1"
+[ops.WebApps_UpdateConnectionStrings]
+custom = true
+level = "L1"
+[ops.WebApps_GetAuthSettings]
+custom = true
+level = "L1"
+[ops.WebApps_UpdateAuthSettings]
+custom = true
+level = "L1"
+[ops.WebApps_GetAuthSettingsV2]
+custom = true
+level = "L1"
+[ops.WebApps_UpdateAuthSettingsV2]
+custom = true
+level = "L1"
+[ops.WebApps_GetBackupConfiguration]
+custom = true
+level = "L1"
+[ops.WebApps_UpdateBackupConfiguration]
+custom = true
+level = "L1"
+[ops.WebApps_DeleteBackupConfiguration]
+custom = true
+level = "L1"
+[ops.WebApps_GetDiagnosticLogsConfiguration]
+custom = true
+level = "L1"
+[ops.WebApps_UpdateDiagnosticLogsConfig]
+custom = true
+level = "L1"
+[ops.WebApps_ListSlotConfigurationNames]
+custom = true
+level = "L1"
+[ops.WebApps_UpdateSlotConfigurationNames]
+custom = true
+level = "L1"
+[ops.WebApps_ListAzureStorageAccounts]
+custom = true
+level = "L1"
+[ops.WebApps_UpdateAzureStorageAccounts]
+custom = true
+level = "L1"
+[ops.WebApps_ListPublishingCredentials]
+custom = true
+level = "L1"
+[ops.WebApps_GetFtpAllowed]
+custom = true
+level = "L1"
+[ops.WebApps_UpdateFtpAllowed]
+custom = true
+level = "L1"
+[ops.WebApps_GetScmAllowed]
+custom = true
+level = "L1"
+[ops.WebApps_UpdateScmAllowed]
+custom = true
+level = "L1"
+[ops.WebApps_DeleteSwiftVirtualNetwork]
+custom = true
+level = "L1"

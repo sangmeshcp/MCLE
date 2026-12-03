@@ -1,0 +1,88 @@
+[service]
+cloud = "azure"
+name = "containerservice"
+display = "Azure Kubernetes Service clusters (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.ContainerService 2026-07-01)"
+format = "openapi"
+spec = "specs/azure/api/containerservice.json"
+version = "2026-07-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.managed_cluster]
+delete_status = "204"
+type = "Microsoft.ContainerService/managedClusters"
+defaults = '{"sku":{"name":"Base","tier":"Free"},"properties":{"kubernetesVersion":"1.33","enableRBAC":true,"supportPlan":"KubernetesOfficial","disableLocalAccounts":false,"maxAgentPools":100,"powerState":{"code":"Running"},"networkProfile":{"networkPlugin":"azure","networkPluginMode":"overlay","networkPolicy":"none","networkDataplane":"azure","loadBalancerSku":"standard","outboundType":"loadBalancer","podCidr":"10.244.0.0/16","serviceCidr":"10.0.0.0/16","dnsServiceIP":"10.0.0.10","ipFamilies":["IPv4"],"podCidrs":["10.244.0.0/16"],"serviceCidrs":["10.0.0.0/16"],"loadBalancerProfile":{"managedOutboundIPs":{"count":1},"backendPoolType":"nodeIPConfiguration"}},"autoUpgradeProfile":{"upgradeChannel":"none","nodeOSUpgradeChannel":"NodeImage"},"oidcIssuerProfile":{"enabled":false},"securityProfile":{},"storageProfile":{"diskCSIDriver":{"enabled":true},"fileCSIDriver":{"enabled":true},"snapshotController":{"enabled":true}},"workloadAutoScalerProfile":{},"nodeProvisioningProfile":{"mode":"Manual","defaultNodePools":"Auto"},"bootstrapProfile":{"artifactSource":"Direct"}}}'
+
+[crud.resources.maintenance_configuration]
+type = "Microsoft.ContainerService/managedClusters/maintenanceConfigurations"
+no_tags = "true"
+no_location = "true"
+
+[ops.ManagedClusters_CreateOrUpdate]
+crud = "managed_cluster:upsert"
+level = "L1"
+[ops.ManagedClusters_Get]
+crud = "managed_cluster:read"
+level = "L1"
+[ops.ManagedClusters_UpdateTags]
+crud = "managed_cluster:update"
+level = "L1"
+[ops.ManagedClusters_Delete]
+crud = "managed_cluster:delete"
+level = "L1"
+[ops.ManagedClusters_List]
+crud = "managed_cluster:list"
+level = "L1"
+[ops.ManagedClusters_ListByResourceGroup]
+crud = "managed_cluster:list"
+level = "L1"
+[ops.ManagedClusters_ListClusterUserCredentials]
+custom = true
+level = "L1"
+[ops.ManagedClusters_ListClusterAdminCredentials]
+custom = true
+level = "L1"
+[ops.ManagedClusters_ListClusterMonitoringUserCredentials]
+custom = true
+level = "L1"
+[ops.ManagedClusters_Start]
+custom = true
+level = "L1"
+[ops.ManagedClusters_Stop]
+custom = true
+level = "L1"
+[ops.AgentPools_Get]
+custom = true
+level = "L1"
+[ops.AgentPools_CreateOrUpdate]
+custom = true
+level = "L1"
+[ops.AgentPools_Delete]
+custom = true
+level = "L1"
+[ops.AgentPools_List]
+custom = true
+level = "L1"
+[ops.MaintenanceConfigurations_CreateOrUpdate]
+crud = "maintenance_configuration:upsert"
+level = "L1"
+[ops.MaintenanceConfigurations_Get]
+crud = "maintenance_configuration:read"
+level = "L1"
+[ops.MaintenanceConfigurations_Delete]
+crud = "maintenance_configuration:delete"
+level = "L1"
+[ops.MaintenanceConfigurations_ListByManagedCluster]
+crud = "maintenance_configuration:list"
+level = "L1"

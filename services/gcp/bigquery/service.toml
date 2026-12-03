@@ -1,0 +1,66 @@
+[service]
+cloud = "gcp"
+name = "bigquery"
+display = "BigQuery"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (bigquery/v2)"
+format = "discovery"
+spec = "specs/gcp/api/bigquery.v2.json"
+version = "v2"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."datasets.insert"]
+custom = true
+level = "L1"
+
+[ops."datasets.get"]
+custom = true
+level = "L1"
+
+[ops."datasets.list"]
+custom = true
+level = "L1"
+
+[ops."datasets.patch"]
+custom = true
+level = "L1"
+
+[ops."datasets.update"]
+custom = true
+level = "L1"
+
+[ops."datasets.delete"]
+custom = true
+level = "L1"
+
+[ops."tables.insert"]
+custom = true
+level = "L1"
+
+[ops."tables.get"]
+custom = true
+level = "L1"
+
+[ops."tables.list"]
+custom = true
+level = "L1"
+
+[ops."tables.patch"]
+custom = true
+level = "L1"
+
+[ops."tables.update"]
+custom = true
+level = "L1"
+
+[ops."tables.delete"]
+custom = true
+level = "L1"

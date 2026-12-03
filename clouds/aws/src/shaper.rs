@@ -5,8 +5,17 @@
 //! Hints: `name_field`, `id_field`, `arn_template`, `arn_output`, `name_output` (empty to omit),
 //! `id_template`/`id_output` (server-generated ids), `list_field`, `list_item_fields`,
 //! `created_field`, `updated_field`, `deleted_field`, `redact`, `defaults` (JSON object),
-//! `returns` (`ident` | `record` | `empty`), `wrap` (nest the view under a member),
-//! `read_map` (fold scalar fields into a map member), `time_format` (`epoch` | `iso`),
+//! `returns` (`ident` | `record` | `empty`), `wrap` (nest the view under a member; `Member[]`
+//! nests it as a one-element list),
+//! `read_map` (fold scalar fields into a map member), `time_format` (`epoch` | `epoch_ms` | `epoch_int` | `iso`),
+//! `returns = "fields:A,B"` (only those members), `list_pluck` (list one member's values),
+//! Attribute ops on a resource (sub-documents such as a bucket policy), per operation:
+//! `field.<Op>` (stored member), `payload.<Op>` (store the raw request body), `unset.<Op>`,
+//! `set_map.<Op>` (`AttributeName`/`AttributeValue` into a map member), `out.<Op>`,
+//! `default.<Op>` (JSON output when unset), `missing.<Op>` (error code when unset),
+//! `from.<Op>` (input member to store, when named differently), `merge.<Op>` (merge maps),
+//! `value.<Op>` (store a JSON constant), `list_upsert.<Op>` (`Field:Key`), `list_remove.<Op>`
+//! (`Field:Key:InputIds`), `returns = "const:{json}"`. Templates also get `{endpoint}`, `{uuid}`.
 //! `not_found_code`, `exists_code`, `display`, `global` (account-wide, e.g. IAM),
 //! `generate` (`Field=template,…` for server-generated members), `internal` (input members
 //! stored as `_<Member>` and never returned). Members starting with `_` are never rendered.
@@ -53,6 +62,15 @@ fn hint<'a>(res: &'a CrudResource, ctx: &RequestContext, key: &str) -> Option<&'
         .or_else(|| res.hint(key))
 }
 
+/// Where member `field` is kept in a stored body: `_<field>` when listed in `internal`.
+fn stored(res: &CrudResource, ctx: &RequestContext, field: &str) -> String {
+    if list_hint(res, ctx, "internal").contains(&field) {
+        format!("_{field}")
+    } else {
+        field.to_string()
+    }
+}
+
 fn list_hint<'a>(res: &'a CrudResource, ctx: &RequestContext, key: &str) -> Vec<&'a str> {
     hint(res, ctx, key)
         .map(|r| {
@@ -84,10 +102,14 @@ impl AwsShaper {
 
     fn time(&self, res: &CrudResource, ctx: &RequestContext, t: time::OffsetDateTime) -> Value {
         let fmt = hint(res, ctx, "time_format").unwrap_or(match self.protocol {
-            "awsJson1_0" | "awsJson1_1" => "epoch",
+            "awsJson1_0" | "awsJson1_1" | "rpcv2Cbor" => "epoch",
             _ => "iso",
         });
-        if fmt == "epoch" {
+        if fmt == "epoch_ms" {
+            json!(t.unix_timestamp_nanos() / 1_000_000)
+        } else if fmt == "epoch_int" {
+            Value::String(t.unix_timestamp().to_string())
+        } else if fmt == "epoch" {
             json!(t.unix_timestamp_nanos() as f64 / 1e9)
         } else {
             Value::String(t.format(&Rfc3339).unwrap_or_default())
@@ -160,6 +182,23 @@ impl AwsShaper {
         let mut v = match hint(res, ctx, "returns").unwrap_or(default) {
             "record" => self.view(res, ctx, rec),
             "empty" => return json!({}),
+            c if c.starts_with("const:") => {
+                return serde_json::from_str(&c["const:".len()..]).unwrap_or_else(|_| json!({}))
+            }
+            f if f.starts_with("fields:") => {
+                let view = self.view(res, ctx, rec);
+                let keep: Vec<&str> = f["fields:".len()..].split(',').map(str::trim).collect();
+                Value::Object(
+                    view.as_object()
+                        .map(|o| {
+                            o.iter()
+                                .filter(|(k, _)| keep.contains(&k.as_str()))
+                                .map(|(k, v)| (k.clone(), v.clone()))
+                                .collect()
+                        })
+                        .unwrap_or_default(),
+                )
+            }
             _ => Value::Object(self.ident(res, ctx, rec)),
         };
         if let Some(map) = hint(res, ctx, "read_map").filter(|_| verb == CrudVerb::Read) {
@@ -184,13 +223,155 @@ impl AwsShaper {
             }
             v = json!({ map: folded });
         }
-        match hint(res, ctx, "wrap") {
+        match hint(res, ctx, "wrap").filter(|w| !w.is_empty()) {
+            Some(w) if w.ends_with("[]") => json!({ w.trim_end_matches("[]"): [v] }),
             Some(w) => json!({ w: v }),
             None => v,
         }
     }
 
+    /// Attribute writes (`field.<Op>` with `payload`/`unset`, or `set_map.<Op>`); `None` for
+    /// ordinary updates.
+    fn attribute_update(
+        &self,
+        res: &CrudResource,
+        ctx: &RequestContext,
+        existing: &CrudRecord,
+        input: &OpInput,
+    ) -> Option<Value> {
+        let op = &ctx.op;
+        let at = |k: &str| res.hint(&format!("{k}.{op}"));
+        let mut body = existing.body.clone();
+        let obj = body.as_object_mut()?;
+        if let Some(map) = at("set_map") {
+            let f = self.fields(input);
+            let name = f.get("AttributeName").and_then(Value::as_str)?.to_string();
+            let value = f.get("AttributeValue").cloned().unwrap_or(Value::Null);
+            let entry = obj.entry(map).or_insert_with(|| json!({}));
+            if let Some(m) = entry.as_object_mut() {
+                m.insert(name, value);
+            }
+            return Some(body);
+        }
+        // `list_upsert.<Op>` = `Field:Key` (input member `Field`); `list_remove.<Op>` = `Field:Key:InputIds`.
+        if let Some(spec) = at("list_upsert") {
+            let (field, key) = spec.split_once(':')?;
+            let incoming = self.fields(input).remove(field)?;
+            let list = obj
+                .entry(stored(res, ctx, field))
+                .or_insert_with(|| json!([]));
+            let items = list.as_array_mut()?;
+            for new in incoming.as_array().into_iter().flatten() {
+                match items.iter_mut().find(|i| i.get(key) == new.get(key)) {
+                    Some(slot) => *slot = new.clone(),
+                    None => items.push(new.clone()),
+                }
+            }
+            return Some(body);
+        }
+        if let Some(spec) = at("list_remove") {
+            let mut parts = spec.split(':');
+            let (field, key, ids) = (parts.next()?, parts.next()?, parts.next()?);
+            let remove: Vec<Value> = self.fields(input).remove(ids)?.as_array()?.clone();
+            if let Some(items) = obj
+                .get_mut(&stored(res, ctx, field))
+                .and_then(Value::as_array_mut)
+            {
+                items.retain(|i| !i.get(key).is_some_and(|k| remove.contains(k)));
+            }
+            return Some(body);
+        }
+        let field = at("field")?;
+        if at("unset").is_some() {
+            obj.remove(field);
+        } else if at("payload").is_some() {
+            obj.insert(
+                field.into(),
+                Value::String(String::from_utf8_lossy(&input.raw).into_owned()),
+            );
+        } else if let Some(v) = at("value") {
+            obj.insert(field.into(), serde_json::from_str(v).unwrap_or(Value::Null));
+        } else {
+            let incoming = self
+                .fields(input)
+                .remove(at("from").unwrap_or(field))
+                .unwrap_or(Value::Null);
+            match (obj.get_mut(field), incoming) {
+                (Some(Value::Object(dst)), Value::Object(src)) if at("merge").is_some() => {
+                    dst.extend(src)
+                }
+                (_, v) => {
+                    obj.insert(field.into(), v);
+                }
+            }
+        }
+        Some(body)
+    }
+
+    /// Attribute reads (`field.<Op>`): the stored member shaped by `out.<Op>` (`payload`,
+    /// `spread`, or a member name; default wraps under the field name), or `default.<Op>` /
+    /// `missing.<Op>` (error code, 404) when unset. `None` for ordinary reads.
+    fn attribute_read(
+        &self,
+        res: &CrudResource,
+        ctx: &RequestContext,
+        rec: &CrudRecord,
+    ) -> Result<Option<OpOutput>, CloudError> {
+        let op = &ctx.op;
+        let at = |k: &str| res.hint(&format!("{k}.{op}"));
+        let Some(field) = at("field") else {
+            return Ok(None);
+        };
+        let value = match rec
+            .body
+            .get(stored(res, ctx, field))
+            .filter(|v| !v.is_null())
+        {
+            Some(v) => v.clone(),
+            None => match (at("default"), at("missing")) {
+                (Some(d), _) => {
+                    let v: Value = serde_json::from_str(d).unwrap_or_else(|_| json!({}));
+                    return Ok(Some(self.encode_with(res, ctx, v, true)));
+                }
+                (None, Some(code)) => {
+                    return Err(CloudError::not_found(format!(
+                        "The {field} does not exist for {}",
+                        rec.name
+                    ))
+                    .with_code(code));
+                }
+                (None, None) => return Ok(Some(self.encode(res, ctx, json!({})))),
+            },
+        };
+        Ok(Some(match at("out") {
+            Some("payload") => OpOutput {
+                status: 200,
+                headers: vec![],
+                body: mcle_sdk::io::Body::Text {
+                    content_type: "application/json".into(),
+                    data: value
+                        .as_str()
+                        .map(str::to_string)
+                        .unwrap_or_else(|| value.to_string()),
+                },
+            },
+            Some("spread") => self.encode_with(res, ctx, value, true),
+            name => self.encode(res, ctx, json!({ name.unwrap_or(field): value })),
+        }))
+    }
+
     fn encode(&self, res: &CrudResource, ctx: &RequestContext, value: Value) -> OpOutput {
+        self.encode_with(res, ctx, value, false)
+    }
+
+    /// `wire`: `value` is a document in wire form (parsed from XML, or a wire-form default).
+    fn encode_with(
+        &self,
+        res: &CrudResource,
+        ctx: &RequestContext,
+        value: Value,
+        wire: bool,
+    ) -> OpOutput {
         let status = res
             .hint(&format!("status.{}", ctx.op))
             .and_then(|s| s.parse().ok())
@@ -203,6 +384,7 @@ impl AwsShaper {
                     default_item: "member",
                     hint: &lookup,
                     rename: xml::same,
+                    wire: false,
                 };
                 query::render_with(&ctx.op, ns, &ctx.request_id, &value, &style)
             }
@@ -211,25 +393,32 @@ impl AwsShaper {
                     default_item: "item",
                     hint: &lookup,
                     rename: xml::lower_first,
+                    wire: false,
                 };
                 query::render_ec2(&ctx.op, ns, &ctx.request_id, &value, &style)
             }
-            "restXml" if value.as_object().is_some_and(|o| o.is_empty()) => OpOutput {
-                status,
-                headers: vec![],
-                body: mcle_sdk::io::Body::Empty,
-            },
+            "restXml"
+                if value.as_object().is_some_and(|o| o.is_empty())
+                    && hint(res, ctx, "xml_root").is_none() =>
+            {
+                OpOutput {
+                    status,
+                    headers: vec![],
+                    body: mcle_sdk::io::Body::Empty,
+                }
+            }
             "restXml" => {
                 let style = xml::Style {
                     default_item: "member",
                     hint: &lookup,
                     rename: xml::same,
+                    wire,
                 };
                 let root = hint(res, ctx, "xml_root").unwrap_or(&ctx.op);
                 let body = format!(
                     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<{root} xmlns=\"{}\">{}</{root}>",
                     xml::escape(ns),
-                    xml::members(&value, &style)
+                    xml::members_of(&ctx.op, &value, &style)
                 );
                 query::xml_output(status, body)
             }
@@ -238,6 +427,7 @@ impl AwsShaper {
                 headers: vec![],
                 body: mcle_sdk::io::Body::Empty,
             },
+            "rpcv2Cbor" => crate::cbor::output(status, &value, &lookup),
             _ => OpOutput::json_status(status, value),
         };
         out.status = status;
@@ -269,8 +459,8 @@ impl CrudShaper for AwsShaper {
         if verb == CrudVerb::Create {
             if let Some(t) = res.hint("id_template") {
                 let ids = self.host.ids.clone();
-                let name =
-                    template::expand(t, &BTreeMap::new(), &|n| ids.alnum(n).to_ascii_lowercase());
+                let vars = BTreeMap::from([("uuid", ids.uuid().to_string())]);
+                let name = template::expand(t, &vars, &|n| ids.alnum(n).to_ascii_lowercase());
                 return Ok(CrudTarget {
                     id: format!("{parent}/{name}"),
                     name,
@@ -294,7 +484,7 @@ impl CrudShaper for AwsShaper {
                 return Err(CloudError::invalid(format!(
                     "1 validation error detected: Value null at '{field}' failed to satisfy constraint: Member must not be null"
                 ))
-                .with_code(if self.rest() || self.protocol.starts_with("awsJson") { "ValidationException" } else { "ValidationError" }))
+                .with_code(if self.rest() || self.protocol.starts_with("awsJson") || self.protocol == "rpcv2Cbor" { "ValidationException" } else { "ValidationError" }))
             }
         };
         let name = if raw.starts_with("arn:") {
@@ -311,6 +501,16 @@ impl CrudShaper for AwsShaper {
                         },
                     )
                 })?
+        } else if let Some((_, rest)) = raw.split_once("://") {
+            // URL identifiers: the last path segment (SQS queue URLs), or the URL without its
+            // scheme with `url_id = "strip_scheme"` (IAM OIDC providers).
+            match res.hint("url_id") {
+                Some("strip_scheme") => rest.trim_end_matches('/').to_string(),
+                _ => raw.rsplit('/').next().unwrap_or_default().to_string(),
+            }
+        } else if let Some(sep) = res.hint("id_trim") {
+            // `family:revision` style ids name the resource before the separator.
+            raw.split(sep).next().unwrap_or_default().to_string()
         } else {
             raw
         };
@@ -339,7 +539,43 @@ impl CrudShaper for AwsShaper {
             if internal.contains(&k.as_str()) {
                 body.insert(format!("_{k}"), v);
             } else if !redact.contains(&k.as_str()) {
-                body.insert(k, v);
+                // Default maps (e.g. SNS attributes) are merged with the caller's, not replaced.
+                match (body.get_mut(&k), v) {
+                    (Some(Value::Object(dst)), Value::Object(src)) => dst.extend(src),
+                    (_, v) => {
+                        body.insert(k, v);
+                    }
+                }
+            }
+        }
+        // `copy.<Op>` = `Dst.Path=Src.Path,…`: file nested input under another member at create.
+        let input_fields = self.fields(input);
+        for spec in list_hint(res, ctx, "copy") {
+            let Some((dst, src)) = spec.split_once('=') else {
+                continue;
+            };
+            let root = Value::Object(input_fields.clone());
+            let found = src
+                .split('.')
+                .try_fold(&root, |v, k| match k.parse::<usize>() {
+                    Ok(i) => v.get(i),
+                    Err(_) => v.get(k),
+                })
+                .cloned();
+            if let Some(v) = found {
+                let mut parts: Vec<&str> = dst.split('.').collect();
+                let last = parts.pop().unwrap_or_default();
+                let mut node = &mut body;
+                for p in parts {
+                    node = node
+                        .entry(p.to_string())
+                        .or_insert_with(|| json!({}))
+                        .as_object_mut()
+                        .ok_or_else(|| {
+                            CloudError::internal(format!("copy target {dst} is not an object"))
+                        })?;
+                }
+                node.insert(last.to_string(), v);
             }
         }
         let mut vars: BTreeMap<&str, String> = body
@@ -350,6 +586,8 @@ impl CrudShaper for AwsShaper {
         vars.insert("region", region);
         vars.insert("account", account);
         vars.insert("name", target.name.clone());
+        vars.insert("endpoint", ctx.public_base_url.clone());
+        vars.insert("uuid", self.host.ids.uuid().to_string());
         let ids = self.host.ids.clone();
         let rand = |n| ids.pick_alphabet(n, b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567");
         let arn = template::expand(
@@ -393,6 +631,9 @@ impl CrudShaper for AwsShaper {
         existing: &CrudRecord,
         input: &OpInput,
     ) -> Result<Value, CloudError> {
+        if let Some(body) = self.attribute_update(res, ctx, existing, input) {
+            return Ok(body);
+        }
         let redact = list_hint(res, ctx, "redact");
         let id_field = hint(res, ctx, "id_field").unwrap_or("");
         let mut body = existing.body.clone();
@@ -413,9 +654,23 @@ impl CrudShaper for AwsShaper {
         verb: CrudVerb,
         result: CrudResult<'_>,
     ) -> Result<OpOutput, CloudError> {
+        if let (CrudVerb::Read, CrudResult::One { record, .. }) = (verb, &result) {
+            if let Some(out) = self.attribute_read(res, ctx, record)? {
+                return Ok(out);
+            }
+        }
         let value = match result {
             CrudResult::One { record, .. } => self.one(res, ctx, verb, record),
             CrudResult::Many(recs) => {
+                if let Some(f) = hint(res, ctx, "list_pluck") {
+                    let items: Vec<Value> =
+                        recs.iter().filter_map(|r| r.body.get(f).cloned()).collect();
+                    return Ok(self.encode(
+                        res,
+                        ctx,
+                        json!({ hint(res, ctx, "list_field").unwrap_or("Items"): items }),
+                    ));
+                }
                 let keep = list_hint(res, ctx, "list_item_fields");
                 let items: Vec<Value> = recs
                     .iter()
@@ -473,4 +728,51 @@ impl CrudShaper for AwsShaper {
         ))
         .with_code(res.hint("exists_code").unwrap_or("ResourceExistsException"))
     }
+}
+
+/// Filters `recs` for list operation `op` by `list_match.<Op>` = `InputKey=BodyField;…`: a
+/// record matches when, for every input key the request sets, one of its values equals the
+/// body field (or an element of it, for list fields). When the request names values that match
+/// nothing and `list_missing.<Op>` is set, that error code is returned.
+pub fn filter_list(
+    res: &CrudResource,
+    op: &str,
+    input: &Map<String, Value>,
+    recs: Vec<CrudRecord>,
+) -> Result<Vec<CrudRecord>, CloudError> {
+    let Some(spec) = res.hint(&format!("list_match.{op}")) else {
+        return Ok(recs);
+    };
+    let wanted = |v: &Value| -> Vec<Value> {
+        match v {
+            Value::Array(a) => a.clone(),
+            Value::Null => vec![],
+            other => vec![other.clone()],
+        }
+    };
+    let mut out = recs;
+    for pair in spec.split(';') {
+        let Some((key, field)) = pair.split_once('=') else {
+            continue;
+        };
+        let values = wanted(input.get(key).unwrap_or(&Value::Null));
+        if values.is_empty() {
+            continue;
+        }
+        out.retain(|r| match r.body.get(field) {
+            Some(Value::Array(a)) => a.iter().any(|x| values.contains(x)),
+            Some(v) => values.contains(v),
+            None => false,
+        });
+        if out.is_empty() {
+            if let Some(code) = res.hint(&format!("list_missing.{op}")) {
+                return Err(CloudError::not_found(format!(
+                    "One or more {} not found",
+                    res.type_name.replace('_', " ")
+                ))
+                .with_code(code));
+            }
+        }
+    }
+    Ok(out)
 }

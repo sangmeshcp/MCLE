@@ -1,0 +1,305 @@
+[service]
+cloud = "azure"
+name = "keyvaultdata"
+display = "Key Vault secrets, keys and certificate contacts (data plane)"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "vault"
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Key Vault data plane 7.4)"
+format = "openapi"
+spec = "specs/azure/api/keyvault-secrets.json"
+extra_specs = ["specs/azure/api/keyvault-keys.json", "specs/azure/api/keyvault-latest.json", "specs/azure/api/keyvault-certificates.json"]
+version = "7.4"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.SetSecret]
+iam_action = "Microsoft.KeyVault/vaults/secrets/setSecret/action"
+custom = true
+level = "L1"
+
+[ops.DeleteSecret]
+iam_action = "Microsoft.KeyVault/vaults/secrets/delete"
+custom = true
+level = "L1"
+
+[ops.UpdateSecret]
+iam_action = "Microsoft.KeyVault/vaults/secrets/writeMetadata/action"
+custom = true
+level = "L1"
+
+[ops.GetSecret]
+iam_action = "Microsoft.KeyVault/vaults/secrets/getSecret/action"
+custom = true
+level = "L1"
+
+[ops.GetSecrets]
+iam_action = "Microsoft.KeyVault/vaults/secrets/readMetadata/action"
+custom = true
+level = "L1"
+
+[ops.GetSecretVersions]
+iam_action = "Microsoft.KeyVault/vaults/secrets/readMetadata/action"
+custom = true
+level = "L1"
+
+[ops.GetDeletedSecrets]
+iam_action = "Microsoft.KeyVault/vaults/secrets/readMetadata/action"
+custom = true
+level = "L1"
+
+[ops.GetDeletedSecret]
+iam_action = "Microsoft.KeyVault/vaults/secrets/readMetadata/action"
+custom = true
+level = "L1"
+
+[ops.PurgeDeletedSecret]
+iam_action = "Microsoft.KeyVault/vaults/secrets/purge/action"
+custom = true
+level = "L1"
+
+[ops.RecoverDeletedSecret]
+iam_action = "Microsoft.KeyVault/vaults/secrets/recover/action"
+custom = true
+level = "L1"
+
+[ops.BackupSecret]
+iam_action = "Microsoft.KeyVault/vaults/secrets/backup/action"
+custom = true
+
+[ops.RestoreSecret]
+iam_action = "Microsoft.KeyVault/vaults/secrets/restore/action"
+custom = true
+
+[ops.CreateKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/create/action"
+custom = true
+level = "L1"
+
+[ops.RotateKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/rotate/action"
+custom = true
+
+[ops.ImportKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/import/action"
+custom = true
+
+[ops.DeleteKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/delete"
+custom = true
+level = "L1"
+
+[ops.UpdateKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/update/action"
+custom = true
+level = "L1"
+
+[ops.GetKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/read"
+custom = true
+level = "L1"
+
+[ops.GetKeyVersions]
+iam_action = "Microsoft.KeyVault/vaults/keys/read"
+custom = true
+level = "L1"
+
+[ops.GetKeys]
+iam_action = "Microsoft.KeyVault/vaults/keys/read"
+custom = true
+level = "L1"
+
+[ops.BackupKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/backup/action"
+custom = true
+
+[ops.RestoreKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/restore/action"
+custom = true
+
+[ops.encrypt]
+iam_action = "Microsoft.KeyVault/vaults/keys/encrypt/action"
+custom = true
+
+[ops.decrypt]
+iam_action = "Microsoft.KeyVault/vaults/keys/decrypt/action"
+custom = true
+
+[ops.sign]
+iam_action = "Microsoft.KeyVault/vaults/keys/sign/action"
+custom = true
+
+[ops.verify]
+iam_action = "Microsoft.KeyVault/vaults/keys/verify/action"
+custom = true
+
+[ops.wrapKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/wrap/action"
+custom = true
+
+[ops.unwrapKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/unwrap/action"
+custom = true
+
+[ops.release]
+iam_action = "Microsoft.KeyVault/vaults/keys/release/action"
+custom = true
+
+[ops.GetDeletedKeys]
+iam_action = "Microsoft.KeyVault/vaults/keys/read"
+custom = true
+level = "L1"
+
+[ops.GetDeletedKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/read"
+custom = true
+level = "L1"
+
+[ops.PurgeDeletedKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/purge/action"
+custom = true
+level = "L1"
+
+[ops.RecoverDeletedKey]
+iam_action = "Microsoft.KeyVault/vaults/keys/recover/action"
+custom = true
+level = "L1"
+
+[ops.GetKeyRotationPolicy]
+iam_action = "Microsoft.KeyVault/vaults/keys/rotationPolicy/read"
+custom = true
+level = "L1"
+
+[ops.UpdateKeyRotationPolicy]
+iam_action = "Microsoft.KeyVault/vaults/keys/rotationPolicy/write"
+custom = true
+level = "L1"
+
+[ops.GetRandomBytes]
+iam_action = "Microsoft.KeyVault/vaults/keys/rng/action"
+custom = true
+
+[ops.GetCurrentSecret]
+custom = true
+level = "L1"
+
+[ops.GetCurrentKey]
+custom = true
+level = "L1"
+
+[ops.GetCertificates]
+iam_action = "Microsoft.KeyVault/vaults/certificates/read"
+custom = true
+
+[ops.DeleteCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/delete"
+custom = true
+
+[ops.SetCertificateContacts]
+iam_action = "Microsoft.KeyVault/vaults/certificatecontacts/write"
+custom = true
+level = "L1"
+
+[ops.GetCertificateContacts]
+iam_action = "Microsoft.KeyVault/vaults/certificatecontacts/read"
+custom = true
+level = "L1"
+
+[ops.DeleteCertificateContacts]
+iam_action = "Microsoft.KeyVault/vaults/certificatecontacts/delete"
+custom = true
+level = "L1"
+
+[ops.GetCertificateIssuers]
+iam_action = "Microsoft.KeyVault/vaults/certificatecas/read"
+custom = true
+
+[ops.SetCertificateIssuer]
+iam_action = "Microsoft.KeyVault/vaults/certificatecas/write"
+custom = true
+
+[ops.UpdateCertificateIssuer]
+iam_action = "Microsoft.KeyVault/vaults/certificatecas/write"
+custom = true
+
+[ops.GetCertificateIssuer]
+iam_action = "Microsoft.KeyVault/vaults/certificatecas/read"
+custom = true
+
+[ops.DeleteCertificateIssuer]
+iam_action = "Microsoft.KeyVault/vaults/certificatecas/delete"
+custom = true
+
+[ops.CreateCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/write"
+custom = true
+
+[ops.ImportCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/write"
+custom = true
+
+[ops.GetCertificateVersions]
+iam_action = "Microsoft.KeyVault/vaults/certificates/read"
+custom = true
+
+[ops.GetCertificatePolicy]
+iam_action = "Microsoft.KeyVault/vaults/certificates/read"
+custom = true
+
+[ops.UpdateCertificatePolicy]
+iam_action = "Microsoft.KeyVault/vaults/certificates/write"
+custom = true
+
+[ops.UpdateCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/write"
+custom = true
+
+[ops.GetCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/read"
+custom = true
+
+[ops.UpdateCertificateOperation]
+iam_action = "Microsoft.KeyVault/vaults/certificates/write"
+custom = true
+
+[ops.GetCertificateOperation]
+iam_action = "Microsoft.KeyVault/vaults/certificates/read"
+custom = true
+
+[ops.DeleteCertificateOperation]
+iam_action = "Microsoft.KeyVault/vaults/certificates/delete"
+custom = true
+
+[ops.MergeCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/write"
+custom = true
+
+[ops.BackupCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/write"
+custom = true
+
+[ops.RestoreCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/write"
+custom = true
+
+[ops.GetDeletedCertificates]
+iam_action = "Microsoft.KeyVault/vaults/certificates/read"
+custom = true
+
+[ops.GetDeletedCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/read"
+custom = true
+
+[ops.PurgeDeletedCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/delete"
+custom = true
+
+[ops.RecoverDeletedCertificate]
+iam_action = "Microsoft.KeyVault/vaults/certificates/write"
+custom = true

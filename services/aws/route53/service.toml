@@ -1,0 +1,58 @@
+[service]
+cloud = "aws"
+name = "route53"
+display = "Route 53"
+tier = "T0"
+engines = []
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/route53.json"
+version = "2013-04-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateHostedZone]
+custom = true
+level = "L1"
+
+[ops.GetHostedZone]
+custom = true
+level = "L1"
+
+[ops.ListHostedZones]
+custom = true
+level = "L1"
+
+[ops.UpdateHostedZoneComment]
+custom = true
+level = "L1"
+
+[ops.DeleteHostedZone]
+custom = true
+level = "L1"
+
+[ops.GetChange]
+custom = true
+level = "L1"
+
+[ops.ChangeResourceRecordSets]
+custom = true
+level = "L1"
+
+[ops.ListResourceRecordSets]
+custom = true
+level = "L1"
+
+[ops.ChangeTagsForResource]
+custom = true
+level = "L1"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L1"

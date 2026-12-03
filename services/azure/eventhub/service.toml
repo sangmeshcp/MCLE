@@ -1,0 +1,107 @@
+[service]
+cloud = "azure"
+name = "eventhub"
+display = "Event Hubs (namespaces, event hubs, consumer groups)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.EventHub 2024-01-01)"
+format = "openapi"
+spec = "specs/azure/api/eventhub-namespaces.json"
+extra_specs = ["specs/azure/api/eventhub-eventhubs.json", "specs/azure/api/eventhub-consumergroups.json", "specs/azure/api/eventhub-authorizationrules.json", "specs/azure/api/eventhub-networkrulessets.json"]
+version = "2024-01-01"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.namespace]
+type = "Microsoft.EventHub/Namespaces"
+defaults = '{"properties":{"status":"Active","isAutoInflateEnabled":false,"maximumThroughputUnits":0,"kafkaEnabled":true,"disableLocalAuth":false,"minimumTlsVersion":"1.2","publicNetworkAccess":"Enabled","zoneRedundant":false}}'
+
+[crud.resources.network_rule_set]
+type = "Microsoft.EventHub/Namespaces/NetworkRuleSets"
+create_status = "200"
+no_tags = "true"
+
+[crud.resources.authorization_rule]
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+
+[crud.resources.eventhub]
+type = "Microsoft.EventHub/Namespaces/EventHubs"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"status":"Active","partitionCount":4,"messageRetentionInDays":1}}'
+
+[crud.resources.consumer_group]
+type = "Microsoft.EventHub/Namespaces/EventHubs/ConsumerGroups"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+
+[ops.Namespaces_CreateOrUpdate]
+crud = "namespace:upsert"
+[ops.Namespaces_Get]
+crud = "namespace:read"
+[ops.Namespaces_Update]
+crud = "namespace:update"
+[ops.Namespaces_Delete]
+crud = "namespace:delete"
+[ops.Namespaces_List]
+crud = "namespace:list"
+[ops.Namespaces_ListByResourceGroup]
+crud = "namespace:list"
+[ops.Namespaces_GetNetworkRuleSet]
+crud = "network_rule_set:read"
+[ops.Namespaces_CreateOrUpdateNetworkRuleSet]
+crud = "network_rule_set:upsert"
+[ops.Namespaces_ListNetworkRuleSet]
+crud = "network_rule_set:list"
+[ops.Namespaces_GetAuthorizationRule]
+crud = "authorization_rule:read"
+[ops.Namespaces_CreateOrUpdateAuthorizationRule]
+crud = "authorization_rule:upsert"
+[ops.Namespaces_DeleteAuthorizationRule]
+crud = "authorization_rule:delete"
+[ops.Namespaces_ListAuthorizationRules]
+crud = "authorization_rule:list"
+[ops.Namespaces_ListKeys]
+custom = true
+[ops.EventHubs_CreateOrUpdate]
+crud = "eventhub:upsert"
+[ops.EventHubs_Get]
+crud = "eventhub:read"
+[ops.EventHubs_Delete]
+crud = "eventhub:delete"
+[ops.EventHubs_ListByNamespace]
+crud = "eventhub:list"
+[ops.EventHubs_GetAuthorizationRule]
+crud = "authorization_rule:read"
+[ops.EventHubs_CreateOrUpdateAuthorizationRule]
+crud = "authorization_rule:upsert"
+[ops.EventHubs_DeleteAuthorizationRule]
+crud = "authorization_rule:delete"
+[ops.EventHubs_ListAuthorizationRules]
+crud = "authorization_rule:list"
+[ops.EventHubs_ListKeys]
+custom = true
+[ops.ConsumerGroups_CreateOrUpdate]
+crud = "consumer_group:upsert"
+[ops.ConsumerGroups_Get]
+crud = "consumer_group:read"
+[ops.ConsumerGroups_Delete]
+crud = "consumer_group:delete"
+[ops.ConsumerGroups_ListByEventHub]
+crud = "consumer_group:list"
+[ops.DisasterRecoveryConfigs_GetAuthorizationRule]
+level = "L0"
+[ops.DisasterRecoveryConfigs_ListAuthorizationRules]
+level = "L0"

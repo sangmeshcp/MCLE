@@ -1,0 +1,69 @@
+[service]
+cloud = "aws"
+name = "ecr"
+display = "Elastic Container Registry"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e"
+format = "smithy"
+spec = "specs/aws/api/ecr.json"
+version = "2015-09-21"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.repository]
+display = "ECR"
+name_field = "repositoryName"
+id_field = "repositoryName"
+"id_field.ListTagsForResource" = "resourceArn"
+"id_field.TagResource" = "resourceArn"
+arn_template = "arn:{partition}:ecr:{region}:{account}:repository/{name}"
+arn_output = "repositoryArn"
+name_output = "repositoryName"
+generate = "registryId={account},repositoryUri={account}.dkr.ecr.{region}.amazonaws.com/{name}"
+defaults = '{"imageTagMutability":"MUTABLE","imageScanningConfiguration":{"scanOnPush":false},"encryptionConfiguration":{"encryptionType":"AES256"},"tags":[]}'
+redact = "force"
+created_field = "createdAt"
+wrap = "repository"
+returns = "record"
+list_field = "repositories"
+"field.ListTagsForResource" = "tags"
+"out.ListTagsForResource" = "tags"
+"field.TagResource" = "tags"
+"returns.TagResource" = "empty"
+"field.GetLifecyclePolicy" = "lifecyclePolicyText"
+"out.GetLifecyclePolicy" = "lifecyclePolicyText"
+"missing.GetLifecyclePolicy" = "LifecyclePolicyNotFoundException"
+"field.GetRepositoryPolicy" = "policyText"
+"out.GetRepositoryPolicy" = "policyText"
+"missing.GetRepositoryPolicy" = "RepositoryPolicyNotFoundException"
+not_found_code = "RepositoryNotFoundException"
+exists_code = "RepositoryAlreadyExistsException"
+
+[ops.CreateRepository]
+crud = "repository:create"
+level = "L1"
+[ops.DescribeRepositories]
+crud = "repository:list"
+level = "L1"
+[ops.DeleteRepository]
+crud = "repository:delete"
+level = "L1"
+[ops.ListTagsForResource]
+crud = "repository:read"
+level = "L1"
+[ops.TagResource]
+crud = "repository:update"
+level = "L1"
+[ops.GetLifecyclePolicy]
+crud = "repository:read"
+level = "L1"
+[ops.GetRepositoryPolicy]
+crud = "repository:read"
+level = "L1"

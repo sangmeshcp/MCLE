@@ -1,0 +1,310 @@
+"""Runs Terraform fixtures against MCLE: init, apply, plan (must be empty), destroy.
+
+Usage: python tests/terraform/run.py [cloud] [resource ...]
+Env: TERRAFORM (binary, default `terraform`), TF_CLI_CONFIG_FILE (e.g. a provider mirror),
+     TF_PLUGIN_CACHE_DIR (shared provider cache; default a temp dir), MCLE_BIN,
+     TF_RESULTS (JSON results path, default coverage/terraform/results-<cloud>.json),
+     TF_KEEP (keep work dirs; by default only failing fixtures' logs are kept),
+     TF_PROVIDER_VERSION (provider version constraint, e.g. `~> 5.0`; default the latest),
+     TF_STEP_TIMEOUT (seconds per terraform command, default 600), TF_XFAIL (expected failures).
+Data-plane hosts (`<vault>.vault.azure.net`, …) reach the emulator through a local CONNECT
+proxy that tunnels every host to it (HTTPS_PROXY for apply/plan/destroy; init downloads directly).
+Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox. Its
+`# verifies(L1): <cloud>/<service>: Op, …` markers must name operations the run actually called.
+"""
+import json
+import re
+import os
+import shutil
+import signal
+import socket
+import socketserver
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+TF = os.environ.get("TERRAFORM", "terraform")
+
+PROVIDERS = {
+    "aws": '''
+terraform {
+  required_providers {
+    aws = { source = "hashicorp/aws" }
+  }
+}
+provider "aws" {
+  region                      = "us-east-1"
+  access_key                  = "{access_key}"
+  secret_key                  = "test"
+  skip_credentials_validation = true
+  skip_requesting_account_id  = true
+  skip_metadata_api_check     = true
+  s3_use_path_style           = true
+}
+''',
+    "azure": '''
+terraform {
+  required_providers {
+    azurerm = { source = "hashicorp/azurerm" }
+  }
+}
+provider "azurerm" {
+  features {}
+  metadata_host                   = "{host}"
+  use_msi                         = true
+  msi_endpoint                    = "{url}/metadata/identity/oauth2/token"
+  subscription_id                 = "00000000-0000-0000-0000-000000000000"
+  tenant_id                       = "00000000-0000-0000-0000-000000000001"
+  resource_provider_registrations = "none"
+}
+''',
+    "gcp": '''
+terraform {
+  required_providers {
+    google = { source = "hashicorp/google" }
+  }
+}
+provider "google" {
+  project                         = "mcle-project"
+  region                          = "us-central1"
+  zone                            = "us-central1-a"
+  access_token                    = "mcle"
+  add_terraform_attribution_label = false
+}
+''',
+    "oci": '''
+terraform {
+  required_providers {
+    oci = { source = "oracle/oci" }
+  }
+}
+provider "oci" {
+  region           = "us-ashburn-1"
+  tenancy_ocid     = "ocid1.tenancy.oc1..mcle"
+  user_ocid        = "ocid1.user.oc1..mcle"
+  fingerprint      = "00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff"
+  private_key_path = "{key_path}"
+}
+''',
+}
+# Providers that cannot name a sandbox (no access key, no custom header): each fixture gets its
+# own emulator and uses the default sandbox.
+OWN_EMULATOR = {"azure", "gcp", "oci"}
+
+
+def start_mcle():
+    binary = os.environ.get("MCLE_BIN") or os.path.join(ROOT, "target", "debug", "mcle")
+    d = tempfile.mkdtemp()
+    port_file = os.path.join(d, "port.json")
+    proc = subprocess.Popen([binary, "start", "--port", "0", "--port-file", port_file],
+                            stdout=subprocess.DEVNULL, stderr=open(os.path.join(d, "mcle.log"), "w"))
+    deadline = time.time() + 10
+    while not os.path.exists(port_file) or os.path.getsize(port_file) == 0:
+        if time.time() > deadline or proc.poll() is not None:
+            raise RuntimeError("mcle did not start")
+        time.sleep(0.05)
+    with open(port_file) as f:
+        return proc, f"http://127.0.0.1:{json.load(f)['http']}", d
+
+
+class Tunnel(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    """CONNECT proxy sending every tunnel to the emulator, which serves TLS by SNI."""
+    daemon_threads = True
+    allow_reuse_address = True
+
+    def __init__(self, target):
+        self.target = target
+        super().__init__(("127.0.0.1", 0), TunnelHandler)
+
+
+class TunnelHandler(socketserver.StreamRequestHandler):
+    def handle(self):
+        line = self.rfile.readline().decode("latin-1")
+        while self.rfile.readline() not in (b"\r\n", b"\n", b""):
+            pass
+        if not line.startswith("CONNECT "):
+            self.wfile.write(b"HTTP/1.1 405 Method Not Allowed\r\nContent-Length: 0\r\n\r\n")
+            return
+        upstream = socket.create_connection(self.server.target)
+        self.wfile.write(b"HTTP/1.1 200 Connection established\r\n\r\n")
+        self.wfile.flush()
+
+        def pump(src, dst):
+            try:
+                while data := src.recv(65536):
+                    dst.sendall(data)
+            except OSError:
+                pass
+            finally:
+                for s in (src, dst):
+                    try:
+                        s.shutdown(socket.SHUT_RDWR)
+                    except OSError:
+                        pass
+
+        t = threading.Thread(target=pump, args=(upstream, self.connection), daemon=True)
+        t.start()
+        pump(self.connection, upstream)
+        t.join()
+        upstream.close()
+
+
+def tunnel(url):
+    host, port = url.split("://", 1)[1].split(":")
+    server = Tunnel((host, int(port)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+def sandbox(url, name):
+    if name is None:
+        return {"id": "default", "access_key": "", "env": {}}
+    req = urllib.request.Request(f"{url}/_mcle/sandboxes", data=json.dumps({"id": name}).encode(), method="POST")
+    return json.load(urllib.request.urlopen(req))
+
+
+def called_ops(url, sandbox_id):
+    """`cloud/service` -> operations called in the sandbox (from the coverage report)."""
+    req = urllib.request.Request(f"{url}/_mcle/report?format=json", headers={"x-mcle-sandbox": sandbox_id})
+    report = json.load(urllib.request.urlopen(req))
+    ops = {}
+    for e in report.get("entries", []):
+        if e.get("status", 500) < 500:
+            ops.setdefault(f"{e['cloud']}/{e['service']}", set()).add(e["op"])
+    return ops
+
+
+def unexercised(fixture, ops):
+    """Markers in `fixture` naming operations the run did not call successfully."""
+    missing = []
+    for line in open(fixture):
+        m = re.search(r"verifies\((L\d)\):\s*([a-z]+/[a-z0-9]+):(.*)", line)
+        if m:
+            for op in (o.strip() for o in m.group(3).split(",")):
+                if op and op not in ops.get(m.group(2), set()):
+                    missing.append(f"{m.group(2)}/{op}")
+    return missing
+
+
+def tf(args, cwd, env, log):
+    p = subprocess.Popen([TF, *args, "-no-color"], cwd=cwd, env=env, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, text=True, start_new_session=True)
+    try:
+        out, _ = p.communicate(timeout=int(os.environ.get("TF_STEP_TIMEOUT", "600")))
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        out, _ = p.communicate()
+        out += "\ntimed out"
+    log.write(f"$ terraform {' '.join(args)}\n{out}\n")
+    return 124 if out.endswith("timed out") else p.returncode
+
+
+def ca_bundle(url, workdir):
+    """System roots plus the emulator's CA, for providers that only speak HTTPS."""
+    path = os.path.join(workdir, "ca-bundle.pem")
+    system = next((p for p in ("/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt") if os.path.exists(p)), None)
+    with open(path, "w") as f:
+        if system:
+            f.write(open(system).read())
+        f.write(urllib.request.urlopen(f"{url}/_mcle/ca.pem").read().decode())
+    return path
+
+
+def signing_key(workdir):
+    """A throwaway RSA key for providers that sign requests; MCLE reads the signature, not checks it."""
+    path = os.path.join(workdir, "signing-key.pem")
+    if not os.path.exists(path):
+        subprocess.run(["openssl", "genrsa", "-out", path, "2048"], check=True, capture_output=True)
+    return path
+
+
+def run_fixture(url, cloud, resource, workdir):
+    sb = sandbox(url, None if cloud in OWN_EMULATOR else f"tf-{resource.replace('_', '-')}")
+    d = os.path.join(workdir, resource)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "provider.tf"), "w") as f:
+        cfg = (PROVIDERS[cloud].replace("{access_key}", sb["access_key"]).replace("{key_path}", signing_key(workdir))
+               .replace("{url}", url).replace("{host}", url.split("://", 1)[1]))
+        if os.environ.get("TF_PROVIDER_VERSION"):
+            cfg = re.sub(r'(source = "[^"]+")', rf'\1, version = "{os.environ["TF_PROVIDER_VERSION"]}"', cfg, count=1)
+        f.write(cfg)
+    shutil.copy(os.path.join(HERE, cloud, f"{resource}.tf"), os.path.join(d, "main.tf"))
+    env = {**os.environ, **sb["env"], "AWS_ENDPOINT_URL": url, "TF_IN_AUTOMATION": "1", "CHECKPOINT_DISABLE": "1",
+           "TF_PLUGIN_CACHE_DIR": os.environ.get("TF_PLUGIN_CACHE_DIR") or os.path.join(workdir, ".plugins"),
+           "SSL_CERT_FILE": ca_bundle(url, workdir)}
+    os.makedirs(env["TF_PLUGIN_CACHE_DIR"], exist_ok=True)
+    proxy = tunnel(url)
+    proxied = {**env, "HTTPS_PROXY": f"http://127.0.0.1:{proxy.server_address[1]}", "NO_PROXY": "127.0.0.1,localhost"}
+    log_path = os.path.join(d, "terraform.log")
+    with open(log_path, "w") as log:
+        steps = [
+            ("init", ["init", "-input=false"]),
+            ("apply", ["apply", "-auto-approve", "-input=false"]),
+            ("plan", ["plan", "-detailed-exitcode", "-input=false"]),
+            ("destroy", ["destroy", "-auto-approve", "-input=false"]),
+        ]
+        for name, args in steps:
+            code = tf(args, d, env if name == "init" else proxied, log)
+            if code != 0:
+                if name == "plan" and code == 2:
+                    name = "plan (not empty)"
+                if name in ("apply", "plan", "plan (not empty)"):
+                    tf(["destroy", "-auto-approve", "-input=false"], d, proxied, log)
+                proxy.shutdown()
+                cleanup(d, keep_log=True)
+                return {"resource": resource, "ok": False, "failed": name, "log": log_path}
+    proxy.shutdown()
+    ops = called_ops(url, sb["id"])
+    missing = unexercised(os.path.join(HERE, cloud, f"{resource}.tf"), ops)
+    if missing:
+        cleanup(d, keep_log=True)
+        return {"resource": resource, "ok": False, "failed": f"markers not exercised: {', '.join(missing)}", "log": log_path}
+    cleanup(d, keep_log=False)
+    return {"resource": resource, "ok": True, "log": log_path, "ops": {k: sorted(v) for k, v in sorted(ops.items())}}
+
+
+def cleanup(d, keep_log):
+    if os.environ.get("TF_KEEP"):
+        return
+    if keep_log:
+        shutil.rmtree(os.path.join(d, ".terraform"), ignore_errors=True)
+    else:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def main():
+    cloud = sys.argv[1] if len(sys.argv) > 1 else "aws"
+    wanted = sys.argv[2:] or sorted(f[:-3] for f in os.listdir(os.path.join(HERE, cloud)) if f.endswith(".tf"))
+    # Known failures (TF_XFAIL=a,b): reported, not fatal; an unexpected pass is fatal so the list shrinks.
+    xfail = {x for x in os.environ.get("TF_XFAIL", "").split(",") if x}
+    proc, url, d = start_mcle()
+    results = []
+    try:
+        for r in wanted:
+            if cloud in OWN_EMULATOR and results:
+                proc.terminate()
+                proc.wait(timeout=5)
+                proc, url, _ = start_mcle()
+            res = run_fixture(url, cloud, r, d)
+            results.append(res)
+            tag = ("XPASS " if r in xfail else "PASS ") if res["ok"] else ("XFAIL" if r in xfail else "FAIL") + f" ({res['failed']}) "
+            print(tag + r + ("" if res["ok"] else f"  {res['log']}"), flush=True)
+    finally:
+        proc.terminate()
+        proc.wait(timeout=5)
+        shutil.rmtree(os.path.join(d, ".plugins"), ignore_errors=True)
+    out = os.environ.get("TF_RESULTS") or os.path.join(ROOT, "coverage", "terraform", f"results-{cloud}.json")
+    if not sys.argv[2:] or os.environ.get("TF_RESULTS"):
+        with open(out, "w") as f:
+            json.dump({"cloud": cloud, "results": [{k: v for k, v in x.items() if k != "log"} for x in results]}, f, indent=2)
+            f.write("\n")
+    sys.exit(0 if all(x["ok"] != (r in xfail) for r, x in zip(wanted, results)) else 1)
+
+
+if __name__ == "__main__":
+    main()

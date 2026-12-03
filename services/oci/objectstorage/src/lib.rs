@@ -8,7 +8,7 @@ use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
 };
-use serde_json::Value;
+use serde_json::{json, Value};
 use std::sync::Arc;
 
 pub struct ObjectStorage {
@@ -52,6 +52,12 @@ impl ServiceFacade for ObjectStorage {
             return Ok(OpOutput::json(Value::String(
                 mcle_cloud_oci::DEFAULT_NAMESPACE.into(),
             )));
+        }
+        if op == gen::op::LIST_RETENTION_RULES {
+            self.generic
+                .dispatch(ctx, gen::op::GET_BUCKET, input)
+                .await?;
+            return Ok(OpOutput::json(json!({"items": []})));
         }
         self.generic.dispatch(ctx, op, input).await
     }

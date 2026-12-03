@@ -1,0 +1,58 @@
+[service]
+cloud = "azure"
+name = "keyvault"
+display = "Key Vault vaults (control plane)"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.KeyVault 2026-02-01)"
+format = "openapi"
+spec = "specs/azure/api/keyvault.json"
+version = "2026-02-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.vault]
+type = "Microsoft.KeyVault/vaults"
+defaults = '{"properties":{"accessPolicies":[],"enabledForDeployment":false,"enabledForDiskEncryption":false,"enabledForTemplateDeployment":false,"enableSoftDelete":true,"softDeleteRetentionInDays":90,"enableRbacAuthorization":false,"publicNetworkAccess":"Enabled"}}'
+
+[ops.Vaults_CreateOrUpdate]
+crud = "vault:upsert"
+level = "L1"
+[ops.Vaults_Get]
+crud = "vault:read"
+level = "L1"
+[ops.Vaults_Update]
+crud = "vault:update"
+level = "L1"
+[ops.Vaults_Delete]
+crud = "vault:delete"
+level = "L1"
+[ops.Vaults_ListBySubscription]
+crud = "vault:list"
+level = "L1"
+[ops.Vaults_ListByResourceGroup]
+crud = "vault:list"
+level = "L1"
+[ops.Vaults_UpdateAccessPolicy]
+custom = true
+level = "L1"
+[ops.Vaults_CheckNameAvailability]
+custom = true
+level = "L1"
+[ops.Vaults_GetDeleted]
+custom = true
+level = "L1"
+[ops.Vaults_ListDeleted]
+custom = true
+level = "L1"
+[ops.Vaults_PurgeDeleted]
+custom = true
+level = "L1"

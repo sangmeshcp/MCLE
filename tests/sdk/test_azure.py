@@ -32,13 +32,15 @@ def test_resource_groups_and_generic_resources(client):
     assert client.resource_groups.check_existence("missing") is False
     assert "rg1" in [x.name for x in client.resource_groups.list()]
 
+    # Keywords: positional order differs across azure-mgmt-resource majors.
+    ident = dict(resource_group_name="rg1", resource_provider_namespace="Microsoft.KeyVault",
+                 parent_resource_path="", resource_type="vaults", resource_name="kv1", api_version=API)
     r = client.resources.begin_create_or_update(
-        "rg1", "Microsoft.KeyVault", "", "vaults", "kv1",
-        {"location": "eastus", "properties": {"sku": {"name": "standard"}}}, api_version=API).result()
+        **ident, parameters={"location": "eastus", "properties": {"sku": {"name": "standard"}}}).result()
     assert r.id == f"/subscriptions/{SUB}/resourceGroups/rg1/providers/Microsoft.KeyVault/vaults/kv1"
     assert r.type == "Microsoft.KeyVault/vaults"
     assert r.properties["sku"] == {"name": "standard"}
-    assert client.resources.get("rg1", "Microsoft.KeyVault", "", "vaults", "kv1", api_version=API).name == "kv1"
+    assert client.resources.get(**ident).name == "kv1"
     assert [x.name for x in client.resources.list_by_resource_group("rg1")] == ["kv1"]
 
     client.resource_groups.begin_delete("rg1").result()

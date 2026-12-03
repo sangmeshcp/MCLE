@@ -1,0 +1,137 @@
+[service]
+cloud = "azure"
+name = "sql"
+display = "Azure SQL databases and their policies (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Sql 2025-01-01)"
+format = "openapi"
+spec = "specs/azure/api/sql-databases.json"
+extra_specs = ["specs/azure/api/sql-replication-links.json", "specs/azure/api/sql-long-term-retention-policies.json", "specs/azure/api/sql-backup-short-term-retention-policies.json", "specs/azure/api/sql-geo-backup-policies.json", "specs/azure/api/sql-database-security-alert-policies.json", "specs/azure/api/sql-transparent-data-encryptions.json"]
+version = "2025-01-01"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.database]
+type = "Microsoft.Sql/servers/databases"
+defaults = '{"kind":"v12.0,user","properties":{"status":"Online","collation":"SQL_Latin1_General_CP1_CI_AS","catalogCollation":"SQL_Latin1_General_CP1_CI_AS","maxSizeBytes":268435456000,"zoneRedundant":false,"readScale":"Disabled","currentBackupStorageRedundancy":"Geo","requestedBackupStorageRedundancy":"Geo","isLedgerOn":false,"isInfraEncryptionEnabled":false,"maintenanceConfigurationId":"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Maintenance/publicMaintenanceConfigurations/SQL_Default","secondaryType":null,"licenseType":"LicenseIncluded"}}'
+
+[crud.resources.replication_link]
+type = "Microsoft.Sql/servers/databases/replicationLinks"
+no_tags = "true"
+no_location = "true"
+
+[crud.resources.long_term_retention_policy]
+type = "Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+
+[crud.resources.short_term_retention_policy]
+type = "Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+
+[crud.resources.geo_backup_policy]
+type = "Microsoft.Sql/servers/databases/geoBackupPolicies"
+no_tags = "true"
+
+[crud.resources.security_alert_policy]
+type = "Microsoft.Sql/servers/databases/securityAlertPolicies"
+no_tags = "true"
+no_location = "true"
+
+[crud.resources.transparent_data_encryption]
+type = "Microsoft.Sql/servers/databases/transparentDataEncryption"
+no_tags = "true"
+no_location = "true"
+
+[ops.Databases_CreateOrUpdate]
+crud = "database:upsert"
+[ops.Databases_Get]
+crud = "database:read"
+[ops.Databases_Update]
+crud = "database:update"
+[ops.Databases_Delete]
+crud = "database:delete"
+[ops.Databases_ListByServer]
+crud = "database:list"
+[ops.Databases_Pause]
+custom = true
+[ops.Databases_Resume]
+custom = true
+[ops.ReplicationLinks_ListByDatabase]
+crud = "replication_link:list"
+[ops.ReplicationLinks_Get]
+crud = "replication_link:read"
+[ops.LongTermRetentionPolicies_Get]
+crud = "long_term_retention_policy:read"
+[ops.LongTermRetentionPolicies_CreateOrUpdate]
+crud = "long_term_retention_policy:upsert"
+[ops.LongTermRetentionPolicies_ListByDatabase]
+crud = "long_term_retention_policy:list"
+[ops.BackupShortTermRetentionPolicies_Get]
+crud = "short_term_retention_policy:read"
+[ops.BackupShortTermRetentionPolicies_CreateOrUpdate]
+crud = "short_term_retention_policy:upsert"
+[ops.BackupShortTermRetentionPolicies_Update]
+crud = "short_term_retention_policy:update"
+[ops.BackupShortTermRetentionPolicies_ListByDatabase]
+crud = "short_term_retention_policy:list"
+[ops.GeoBackupPolicies_Get]
+crud = "geo_backup_policy:read"
+[ops.GeoBackupPolicies_CreateOrUpdate]
+crud = "geo_backup_policy:upsert"
+[ops.GeoBackupPolicies_List]
+crud = "geo_backup_policy:list"
+[ops.DatabaseSecurityAlertPolicies_Get]
+crud = "security_alert_policy:read"
+[ops.DatabaseSecurityAlertPolicies_CreateOrUpdate]
+crud = "security_alert_policy:upsert"
+[ops.DatabaseSecurityAlertPolicies_ListByDatabase]
+crud = "security_alert_policy:list"
+[ops.TransparentDataEncryptions_Get]
+crud = "transparent_data_encryption:read"
+[ops.TransparentDataEncryptions_CreateOrUpdate]
+crud = "transparent_data_encryption:upsert"
+[ops.TransparentDataEncryptions_ListByDatabase]
+crud = "transparent_data_encryption:list"
+[ops.Databases_Export]
+level = "L0"
+[ops.Databases_Failover]
+level = "L0"
+[ops.Databases_Import]
+level = "L0"
+[ops.Databases_Rename]
+level = "L0"
+[ops.Databases_UpgradeDataWarehouse]
+level = "L0"
+[ops.Databases_ListByElasticPool]
+level = "L0"
+[ops.Databases_ListInaccessibleByServer]
+level = "L0"
+[ops.ReplicationLinks_CreateOrUpdate]
+level = "L0"
+[ops.ReplicationLinks_Update]
+level = "L0"
+[ops.ReplicationLinks_Delete]
+level = "L0"
+[ops.ReplicationLinks_Failover]
+level = "L0"
+[ops.ReplicationLinks_FailoverAllowDataLoss]
+level = "L0"
+[ops.ReplicationLinks_ListByServer]
+level = "L0"
+[ops.TransparentDataEncryptions_Resume]
+level = "L0"
+[ops.TransparentDataEncryptions_Suspend]
+level = "L0"

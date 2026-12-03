@@ -1,0 +1,64 @@
+[service]
+cloud = "aws"
+name = "cloudwatch"
+display = "CloudWatch"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e"
+format = "smithy"
+spec = "specs/aws/api/cloudwatch.json"
+version = "2010-08-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.alarm]
+display = "CloudWatch"
+name_field = "AlarmName"
+id_field = "AlarmName"
+"id_field.ListTagsForResource" = "ResourceARN"
+"id_field.TagResource" = "ResourceARN"
+"id_field.UntagResource" = "ResourceARN"
+arn_template = "arn:{partition}:cloudwatch:{region}:{account}:alarm:{name}"
+arn_output = "AlarmArn"
+name_output = ""
+defaults = '{"ActionsEnabled":true,"OKActions":[],"AlarmActions":[],"InsufficientDataActions":[],"Dimensions":[],"StateValue":"INSUFFICIENT_DATA","StateReason":"Unchecked: Initial alarm creation"}'
+internal = "Tags"
+created_field = "StateUpdatedTimestamp"
+updated_field = "AlarmConfigurationUpdatedTimestamp"
+returns = "empty"
+list_field = "MetricAlarms"
+"list_match.DescribeAlarms" = "AlarmNames=AlarmName"
+"field.ListTagsForResource" = "Tags"
+"list_upsert.TagResource" = "Tags:Key"
+"list_remove.UntagResource" = "Tags:Key:TagKeys"
+not_found_code = "ResourceNotFound"
+
+[ops.PutMetricAlarm]
+crud = "alarm:upsert"
+level = "L1"
+
+[ops.DescribeAlarms]
+crud = "alarm:list"
+level = "L1"
+
+[ops.DeleteAlarms]
+custom = true
+level = "L1"
+
+[ops.ListTagsForResource]
+crud = "alarm:read"
+level = "L1"
+
+[ops.TagResource]
+crud = "alarm:update"
+level = "L1"
+
+[ops.UntagResource]
+crud = "alarm:update"
+level = "L1"

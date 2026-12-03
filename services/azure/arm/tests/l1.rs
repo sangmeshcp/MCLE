@@ -162,7 +162,7 @@ async fn groups_and_generic_resources() {
             &json!({"location": "westus", "properties": {"a": 1}}),
         )
         .await;
-    assert_eq!(c.status, 201);
+    assert_eq!(c.status, 200);
     assert_eq!(c.json()["properties"]["provisioningState"], "Succeeded");
     assert_eq!(
         s.json(

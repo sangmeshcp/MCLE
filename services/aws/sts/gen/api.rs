@@ -61,6 +61,13 @@ pub trait Api: Send + Sync {
     ) -> Result<GetCallerIdentityResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_certificate(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_delegated_access_token(
         &self,
         ctx: &RequestContext,
@@ -89,7 +96,21 @@ pub trait Api: Send + Sync {
     ) -> Result<GetSessionTokenResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_trust_bundles(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_web_identity_token(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn issue_workload_identity_context(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -163,6 +184,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_CERTIFICATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_certificate(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_DELEGATED_ACCESS_TOKEN => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -191,10 +219,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_TRUST_BUNDLES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_trust_bundles(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_WEB_IDENTITY_TOKEN => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_web_identity_token(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::ISSUE_WORKLOAD_IDENTITY_CONTEXT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.issue_workload_identity_context(ctx, Request { body, raw: input })
                     .await?,
             )
         }

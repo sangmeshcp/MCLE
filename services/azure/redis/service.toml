@@ -1,0 +1,66 @@
+[service]
+cloud = "azure"
+name = "redis"
+display = "Azure Cache for Redis (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Cache 2024-11-01)"
+format = "openapi"
+spec = "specs/azure/api/redis.json"
+version = "2024-11-01"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.redis]
+type = "Microsoft.Cache/Redis"
+defaults = '{"properties":{"port":6379,"sslPort":6380,"redisVersion":"6.0","enableNonSslPort":false,"minimumTlsVersion":"1.2","publicNetworkAccess":"Enabled","replicasPerMaster":1,"replicasPerPrimary":1,"disableAccessKeyAuthentication":false,"redisConfiguration":{"maxclients":"256","maxmemory-reserved":"30","maxfragmentationmemory-reserved":"30","maxmemory-delta":"30"}}}'
+
+[crud.resources.firewall_rule]
+type = "Microsoft.Cache/Redis/firewallRules"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+
+[crud.resources.patch_schedule]
+type = "Microsoft.Cache/Redis/patchSchedules"
+create_status = "200"
+no_tags = "true"
+
+[ops.Redis_Create]
+crud = "redis:upsert"
+[ops.Redis_Get]
+crud = "redis:read"
+[ops.Redis_Update]
+crud = "redis:update"
+[ops.Redis_Delete]
+crud = "redis:delete"
+[ops.Redis_ListBySubscription]
+crud = "redis:list"
+[ops.Redis_ListByResourceGroup]
+crud = "redis:list"
+[ops.Redis_ListKeys]
+custom = true
+[ops.FirewallRules_CreateOrUpdate]
+crud = "firewall_rule:upsert"
+[ops.FirewallRules_Get]
+crud = "firewall_rule:read"
+[ops.FirewallRules_Delete]
+crud = "firewall_rule:delete"
+[ops.FirewallRules_List]
+crud = "firewall_rule:list"
+[ops.PatchSchedules_CreateOrUpdate]
+crud = "patch_schedule:upsert"
+[ops.PatchSchedules_Get]
+crud = "patch_schedule:read"
+[ops.PatchSchedules_Delete]
+crud = "patch_schedule:delete"
+[ops.PatchSchedules_ListByRedisResource]
+crud = "patch_schedule:list"

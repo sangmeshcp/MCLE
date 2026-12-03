@@ -27,10 +27,39 @@ name_output = ""
 list_field = "Topics"
 list_item_fields = "TopicArn"
 read_map = "Attributes"
-redact = "Tags,DataProtectionPolicy"
+redact = "DataProtectionPolicy"
 not_found_code = "NotFound"
 "returns.DeleteTopic" = "empty"
+"returns.SetTopicAttributes" = "empty"
+"set_map.SetTopicAttributes" = "Attributes"
+defaults = '{"Attributes":{"Policy":"{\"Version\":\"2008-10-17\",\"Id\":\"__default_policy_ID\",\"Statement\":[]}","DisplayName":"","SubscriptionsConfirmed":"0","SubscriptionsPending":"0","SubscriptionsDeleted":"0","EffectiveDeliveryPolicy":"{\"http\":{\"defaultHealthyRetryPolicy\":{\"minDelayTarget\":20,\"maxDelayTarget\":20,\"numRetries\":3}}}"}}'
+"id_field.ListTagsForResource" = "ResourceArn"
+"id_field.TagResource" = "ResourceArn"
+"field.ListTagsForResource" = "Tags"
+"out.ListTagsForResource" = "Tags"
+"default.ListTagsForResource" = '{"Tags":[]}'
+"field.TagResource" = "Tags"
+"returns.TagResource" = "empty"
 
+
+[crud.resources.subscription]
+display = "SNS"
+id_template = "{uuid}"
+id_field = "SubscriptionArn"
+arn_template = "{TopicArn}:{name}"
+arn_output = "SubscriptionArn"
+name_output = ""
+generate = "Owner={account}"
+defaults = '{"Attributes":{"PendingConfirmation":"false","ConfirmationWasAuthenticated":"true","RawMessageDelivery":"false"}}'
+redact = "ReturnSubscriptionArn"
+list_field = "Subscriptions"
+list_item_fields = "SubscriptionArn,Owner,Protocol,Endpoint,TopicArn"
+"returns.Subscribe" = "fields:SubscriptionArn"
+"returns.Unsubscribe" = "empty"
+"returns.SetSubscriptionAttributes" = "empty"
+"read_map.GetSubscriptionAttributes" = "Attributes"
+"set_map.SetSubscriptionAttributes" = "Attributes"
+not_found_code = "NotFound"
 [ops.CreateTopic]
 crud = "topic:create"
 
@@ -42,3 +71,34 @@ crud = "topic:list"
 
 [ops.DeleteTopic]
 crud = "topic:delete"
+
+[ops.SetTopicAttributes]
+crud = "topic:update"
+level = "L1"
+
+[ops.ListTagsForResource]
+crud = "topic:read"
+level = "L1"
+
+[ops.TagResource]
+crud = "topic:update"
+level = "L1"
+
+[ops.Subscribe]
+crud = "subscription:create"
+level = "L1"
+[ops.GetSubscriptionAttributes]
+crud = "subscription:read"
+level = "L1"
+[ops.SetSubscriptionAttributes]
+crud = "subscription:update"
+level = "L1"
+[ops.Unsubscribe]
+crud = "subscription:delete"
+level = "L1"
+[ops.ListSubscriptions]
+crud = "subscription:list"
+level = "L1"
+[ops.ListSubscriptionsByTopic]
+crud = "subscription:list"
+level = "L1"

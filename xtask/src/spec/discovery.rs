@@ -10,7 +10,7 @@ const SCOPE_RESOURCES: &[&str] = &[
     "billingAccounts",
 ];
 
-fn walk(res: &Value, chain: &mut Vec<String>, out: &mut Vec<IrOp>, service: &str) {
+fn walk(res: &Value, chain: &mut Vec<String>, out: &mut Vec<IrOp>, service: &str, base: &str) {
     if let Some(methods) = res.get("methods").and_then(Value::as_object) {
         for (mname, m) in methods {
             let path = m
@@ -50,12 +50,31 @@ fn walk(res: &Value, chain: &mut Vec<String>, out: &mut Vec<IrOp>, service: &str
             } else {
                 "none"
             };
-            let full = format!("/{}", path.trim_start_matches('/'));
+            let full = format!("/{base}{}", path.trim_start_matches('/'));
+            let name = id
+                .strip_prefix(&format!("{service}."))
+                .unwrap_or(&id)
+                .to_string();
+            let media = m
+                .pointer("/mediaUpload/protocols/simple/path")
+                .and_then(Value::as_str);
+            if let Some(upload) = media {
+                out.push(IrOp {
+                    name: format!("{name}.media"),
+                    matcher: Matcher::Rest {
+                        method: method.into(),
+                        path: upload.to_string(),
+                        query: vec![],
+                    },
+                    iam_action: iam.clone(),
+                    crud_guess: None,
+                    lro: "none".into(),
+                    last_path_param: crate::ir::last_path_param(upload),
+                    idempotency: "none".into(),
+                });
+            }
             out.push(IrOp {
-                name: id
-                    .strip_prefix(&format!("{service}."))
-                    .unwrap_or(&id)
-                    .to_string(),
+                name,
                 matcher: Matcher::Rest {
                     method: method.into(),
                     path: full.clone(),
@@ -79,7 +98,7 @@ fn walk(res: &Value, chain: &mut Vec<String>, out: &mut Vec<IrOp>, service: &str
     if let Some(children) = res.get("resources").and_then(Value::as_object) {
         for (k, v) in children {
             chain.push(k.clone());
-            walk(v, chain, out, service);
+            walk(v, chain, out, service, base);
             chain.pop();
         }
     }
@@ -91,8 +110,9 @@ pub fn parse(doc: &Value) -> Result<IrService> {
         .and_then(Value::as_str)
         .ok_or_else(|| anyhow!("discovery: missing `name`"))?
         .to_string();
+    let base = doc.get("servicePath").and_then(Value::as_str).unwrap_or("");
     let mut ops = Vec::new();
-    walk(doc, &mut Vec::new(), &mut ops, &service);
+    walk(doc, &mut Vec::new(), &mut ops, &service, base);
     ops.sort_by(|a, b| a.name.cmp(&b.name));
     Ok(IrService {
         protocol: "gcpRest".into(),

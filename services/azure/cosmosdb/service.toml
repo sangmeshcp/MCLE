@@ -1,0 +1,99 @@
+[service]
+cloud = "azure"
+name = "cosmosdb"
+display = "Azure Cosmos DB accounts, SQL databases and containers (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.DocumentDB 2024-08-15)"
+format = "openapi"
+spec = "specs/azure/api/cosmosdb.json"
+version = "2024-08-15"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.account]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts"
+create_status = "200"
+defaults = '{"kind":"GlobalDocumentDB","identity":{"type":"None"},"properties":{"databaseAccountOfferType":"Standard","consistencyPolicy":{"defaultConsistencyLevel":"Session","maxIntervalInSeconds":5,"maxStalenessPrefix":100},"capabilities":[],"ipRules":[],"virtualNetworkRules":[],"cors":[],"enableAutomaticFailover":false,"enableMultipleWriteLocations":false,"isVirtualNetworkFilterEnabled":false,"disableKeyBasedMetadataWriteAccess":false,"enableFreeTier":false,"enableAnalyticalStorage":false,"publicNetworkAccess":"Enabled","networkAclBypass":"None","networkAclBypassResourceIds":[],"disableLocalAuth":false,"minimalTlsVersion":"Tls12","backupPolicy":{"type":"Periodic","periodicModeProperties":{"backupIntervalInMinutes":240,"backupRetentionIntervalInHours":8,"backupStorageRedundancy":"Geo"}},"capacity":{"totalThroughputLimit":-1},"enablePartitionMerge":false,"enableBurstCapacity":false,"keysMetadata":{}}}'
+
+[crud.resources.sql_database]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases"
+create_status = "200"
+no_tags = "true"
+
+[crud.resources.sql_container]
+delete_status = "204"
+type = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers"
+create_status = "200"
+no_tags = "true"
+
+[ops.DatabaseAccounts_CreateOrUpdate]
+crud = "account:upsert"
+level = "L1"
+[ops.DatabaseAccounts_Get]
+crud = "account:read"
+level = "L1"
+[ops.DatabaseAccounts_Update]
+crud = "account:update"
+level = "L1"
+[ops.DatabaseAccounts_Delete]
+crud = "account:delete"
+level = "L1"
+[ops.DatabaseAccounts_List]
+crud = "account:list"
+level = "L1"
+[ops.DatabaseAccounts_ListByResourceGroup]
+crud = "account:list"
+level = "L1"
+[ops.DatabaseAccounts_CheckNameExists]
+custom = true
+level = "L1"
+[ops.DatabaseAccounts_ListKeys]
+custom = true
+level = "L1"
+[ops.DatabaseAccounts_ListReadOnlyKeys]
+custom = true
+level = "L1"
+[ops.DatabaseAccounts_GetReadOnlyKeys]
+custom = true
+level = "L1"
+[ops.DatabaseAccounts_ListConnectionStrings]
+custom = true
+level = "L1"
+[ops.DatabaseAccounts_RegenerateKey]
+custom = true
+level = "L1"
+[ops.SqlResources_CreateUpdateSqlDatabase]
+crud = "sql_database:upsert"
+level = "L1"
+[ops.SqlResources_GetSqlDatabase]
+crud = "sql_database:read"
+level = "L1"
+[ops.SqlResources_DeleteSqlDatabase]
+crud = "sql_database:delete"
+level = "L1"
+[ops.SqlResources_ListSqlDatabases]
+crud = "sql_database:list"
+level = "L1"
+[ops.SqlResources_CreateUpdateSqlContainer]
+crud = "sql_container:upsert"
+level = "L1"
+[ops.SqlResources_GetSqlContainer]
+crud = "sql_container:read"
+level = "L1"
+[ops.SqlResources_DeleteSqlContainer]
+crud = "sql_container:delete"
+level = "L1"
+[ops.SqlResources_ListSqlContainers]
+crud = "sql_container:list"
+level = "L1"

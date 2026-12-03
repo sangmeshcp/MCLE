@@ -1,0 +1,978 @@
+{
+  "cloud": "aws",
+  "results": [
+    {
+      "resource": "aws_cloudwatch_event_rule",
+      "ok": true,
+      "ops": {
+        "aws/events": [
+          "DeleteRule",
+          "DescribeRule",
+          "ListTagsForResource",
+          "PutRule"
+        ]
+      }
+    },
+    {
+      "resource": "aws_cloudwatch_event_target",
+      "ok": true,
+      "ops": {
+        "aws/events": [
+          "DeleteRule",
+          "DescribeRule",
+          "ListTagsForResource",
+          "ListTargetsByRule",
+          "PutRule",
+          "PutTargets",
+          "RemoveTargets"
+        ],
+        "aws/sqs": [
+          "CreateQueue",
+          "DeleteQueue",
+          "GetQueueAttributes",
+          "ListQueueTags"
+        ]
+      }
+    },
+    {
+      "resource": "aws_cloudwatch_log_group",
+      "ok": true,
+      "ops": {
+        "aws/logs": [
+          "CreateLogGroup",
+          "DeleteLogGroup",
+          "DescribeLogGroups",
+          "ListTagsForResource",
+          "PutRetentionPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "aws_cloudwatch_metric_alarm",
+      "ok": true,
+      "ops": {
+        "aws/cloudwatch": [
+          "DeleteAlarms",
+          "DescribeAlarms",
+          "ListTagsForResource",
+          "PutMetricAlarm"
+        ]
+      }
+    },
+    {
+      "resource": "aws_dynamodb_table",
+      "ok": true,
+      "ops": {
+        "aws/dynamodb": [
+          "CreateTable",
+          "DeleteTable",
+          "DescribeContinuousBackups",
+          "DescribeTable",
+          "DescribeTimeToLive",
+          "ListTagsOfResource"
+        ]
+      }
+    },
+    {
+      "resource": "aws_ecr_repository",
+      "ok": true,
+      "ops": {
+        "aws/ecr": [
+          "CreateRepository",
+          "DeleteRepository",
+          "DescribeRepositories",
+          "ListTagsForResource"
+        ]
+      }
+    },
+    {
+      "resource": "aws_ecs_cluster",
+      "ok": true,
+      "ops": {
+        "aws/ecs": [
+          "CreateCluster",
+          "DeleteCluster",
+          "DescribeClusters"
+        ]
+      }
+    },
+    {
+      "resource": "aws_ecs_task_definition",
+      "ok": true,
+      "ops": {
+        "aws/ecs": [
+          "DeregisterTaskDefinition",
+          "DescribeTaskDefinition",
+          "RegisterTaskDefinition"
+        ]
+      }
+    },
+    {
+      "resource": "aws_eip",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "AllocateAddress",
+          "DescribeAddresses",
+          "DescribeAddressesAttribute",
+          "ReleaseAddress"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_access_key",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateAccessKey",
+          "CreateUser",
+          "DeleteAccessKey",
+          "DeleteUser",
+          "GetUser",
+          "ListAccessKeys",
+          "ListGroupsForUser"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_instance_profile",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "AddRoleToInstanceProfile",
+          "CreateInstanceProfile",
+          "CreateRole",
+          "DeleteInstanceProfile",
+          "DeleteRole",
+          "GetInstanceProfile",
+          "GetRole",
+          "ListAttachedRolePolicies",
+          "ListInstanceProfilesForRole",
+          "ListRolePolicies",
+          "RemoveRoleFromInstanceProfile"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_openid_connect_provider",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateOpenIDConnectProvider",
+          "DeleteOpenIDConnectProvider",
+          "GetOpenIDConnectProvider"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_policy",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreatePolicy",
+          "DeletePolicy",
+          "GetPolicy",
+          "GetPolicyVersion",
+          "ListPolicyVersions"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_role",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateRole",
+          "DeleteRole",
+          "GetRole",
+          "ListAttachedRolePolicies",
+          "ListInstanceProfilesForRole",
+          "ListRolePolicies"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_role_policy",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateRole",
+          "DeleteRole",
+          "DeleteRolePolicy",
+          "GetRole",
+          "GetRolePolicy",
+          "ListAttachedRolePolicies",
+          "ListInstanceProfilesForRole",
+          "ListRolePolicies",
+          "PutRolePolicy"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_role_policy_attachment",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "AttachRolePolicy",
+          "CreatePolicy",
+          "CreateRole",
+          "DeletePolicy",
+          "DeleteRole",
+          "DetachRolePolicy",
+          "GetPolicy",
+          "GetPolicyVersion",
+          "GetRole",
+          "ListAttachedRolePolicies",
+          "ListInstanceProfilesForRole",
+          "ListPolicyVersions",
+          "ListRolePolicies"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_user",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateUser",
+          "DeleteUser",
+          "GetUser",
+          "ListGroupsForUser"
+        ]
+      }
+    },
+    {
+      "resource": "aws_iam_user_policy_attachment",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "AttachUserPolicy",
+          "CreatePolicy",
+          "CreateUser",
+          "DeletePolicy",
+          "DeleteUser",
+          "DetachUserPolicy",
+          "GetPolicy",
+          "GetPolicyVersion",
+          "GetUser",
+          "ListAttachedUserPolicies",
+          "ListGroupsForUser",
+          "ListPolicyVersions"
+        ]
+      }
+    },
+    {
+      "resource": "aws_instance",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "CreateSubnet",
+          "CreateVpc",
+          "DeleteSubnet",
+          "DeleteVpc",
+          "DescribeInstanceAttribute",
+          "DescribeInstanceCreditSpecifications",
+          "DescribeInstanceTypes",
+          "DescribeInstances",
+          "DescribeNetworkAcls",
+          "DescribeNetworkInterfaces",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeSubnets",
+          "DescribeTags",
+          "DescribeVolumes",
+          "DescribeVpcAttribute",
+          "DescribeVpcs",
+          "RunInstances",
+          "TerminateInstances"
+        ]
+      }
+    },
+    {
+      "resource": "aws_internet_gateway",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "AttachInternetGateway",
+          "CreateInternetGateway",
+          "CreateVpc",
+          "DeleteInternetGateway",
+          "DeleteVpc",
+          "DescribeInternetGateways",
+          "DescribeNetworkAcls",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeVpcAttribute",
+          "DescribeVpcs",
+          "DetachInternetGateway"
+        ]
+      }
+    },
+    {
+      "resource": "aws_kms_alias",
+      "ok": true,
+      "ops": {
+        "aws/kms": [
+          "CreateAlias",
+          "CreateKey",
+          "DeleteAlias",
+          "DescribeKey",
+          "GetKeyPolicy",
+          "GetKeyRotationStatus",
+          "ListAliases",
+          "ListResourceTags",
+          "ScheduleKeyDeletion"
+        ]
+      }
+    },
+    {
+      "resource": "aws_kms_key",
+      "ok": true,
+      "ops": {
+        "aws/kms": [
+          "CreateKey",
+          "DescribeKey",
+          "GetKeyPolicy",
+          "GetKeyRotationStatus",
+          "ListResourceTags",
+          "ScheduleKeyDeletion"
+        ]
+      }
+    },
+    {
+      "resource": "aws_lambda_function",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateRole",
+          "DeleteRole",
+          "GetRole",
+          "ListAttachedRolePolicies",
+          "ListInstanceProfilesForRole",
+          "ListRolePolicies"
+        ],
+        "aws/lambda": [
+          "CreateFunction",
+          "DeleteFunction",
+          "GetFunction",
+          "GetFunctionCodeSigningConfig",
+          "ListVersionsByFunction"
+        ],
+        "aws/s3": [
+          "CopyObject",
+          "CreateBucket",
+          "DeleteBucket",
+          "DeleteObject",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "GetObjectTagging",
+          "HeadBucket",
+          "HeadObject"
+        ]
+      }
+    },
+    {
+      "resource": "aws_lambda_permission",
+      "ok": true,
+      "ops": {
+        "aws/iam": [
+          "CreateRole",
+          "DeleteRole",
+          "GetRole",
+          "ListAttachedRolePolicies",
+          "ListInstanceProfilesForRole",
+          "ListRolePolicies"
+        ],
+        "aws/lambda": [
+          "AddPermission",
+          "CreateFunction",
+          "DeleteFunction",
+          "GetFunction",
+          "GetFunctionCodeSigningConfig",
+          "GetPolicy",
+          "ListVersionsByFunction",
+          "RemovePermission"
+        ],
+        "aws/s3": [
+          "CopyObject",
+          "CreateBucket",
+          "DeleteBucket",
+          "DeleteObject",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "GetObjectTagging",
+          "HeadBucket",
+          "HeadObject"
+        ]
+      }
+    },
+    {
+      "resource": "aws_lb",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "CreateSubnet",
+          "CreateVpc",
+          "DeleteSubnet",
+          "DeleteVpc",
+          "DescribeNetworkAcls",
+          "DescribeNetworkInterfaces",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeSubnets",
+          "DescribeVpcAttribute",
+          "DescribeVpcs"
+        ],
+        "aws/elbv2": [
+          "CreateLoadBalancer",
+          "DeleteLoadBalancer",
+          "DescribeCapacityReservation",
+          "DescribeLoadBalancerAttributes",
+          "DescribeLoadBalancers",
+          "DescribeTags",
+          "ModifyLoadBalancerAttributes"
+        ]
+      }
+    },
+    {
+      "resource": "aws_lb_listener",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "CreateSubnet",
+          "CreateVpc",
+          "DeleteSubnet",
+          "DeleteVpc",
+          "DescribeNetworkAcls",
+          "DescribeNetworkInterfaces",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeSubnets",
+          "DescribeVpcAttribute",
+          "DescribeVpcs"
+        ],
+        "aws/elbv2": [
+          "CreateListener",
+          "CreateLoadBalancer",
+          "CreateTargetGroup",
+          "DeleteListener",
+          "DeleteLoadBalancer",
+          "DeleteTargetGroup",
+          "DescribeCapacityReservation",
+          "DescribeListenerAttributes",
+          "DescribeListeners",
+          "DescribeLoadBalancerAttributes",
+          "DescribeLoadBalancers",
+          "DescribeTags",
+          "DescribeTargetGroupAttributes",
+          "DescribeTargetGroups",
+          "ModifyLoadBalancerAttributes",
+          "ModifyTargetGroupAttributes"
+        ]
+      }
+    },
+    {
+      "resource": "aws_lb_target_group",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "CreateVpc",
+          "DeleteVpc",
+          "DescribeNetworkAcls",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeVpcAttribute",
+          "DescribeVpcs"
+        ],
+        "aws/elbv2": [
+          "CreateTargetGroup",
+          "DeleteTargetGroup",
+          "DescribeTags",
+          "DescribeTargetGroupAttributes",
+          "DescribeTargetGroups",
+          "ModifyTargetGroupAttributes"
+        ]
+      }
+    },
+    {
+      "resource": "aws_nat_gateway",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "AllocateAddress",
+          "AttachInternetGateway",
+          "CreateInternetGateway",
+          "CreateNatGateway",
+          "CreateSubnet",
+          "CreateVpc",
+          "DeleteInternetGateway",
+          "DeleteNatGateway",
+          "DeleteSubnet",
+          "DeleteVpc",
+          "DescribeAddresses",
+          "DescribeAddressesAttribute",
+          "DescribeInternetGateways",
+          "DescribeNatGateways",
+          "DescribeNetworkAcls",
+          "DescribeNetworkInterfaces",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeSubnets",
+          "DescribeVpcAttribute",
+          "DescribeVpcs",
+          "DetachInternetGateway",
+          "ReleaseAddress"
+        ]
+      }
+    },
+    {
+      "resource": "aws_route",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "AttachInternetGateway",
+          "CreateInternetGateway",
+          "CreateRoute",
+          "CreateRouteTable",
+          "CreateVpc",
+          "DeleteInternetGateway",
+          "DeleteRoute",
+          "DeleteRouteTable",
+          "DeleteVpc",
+          "DescribeInternetGateways",
+          "DescribeNetworkAcls",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeVpcAttribute",
+          "DescribeVpcs",
+          "DetachInternetGateway"
+        ]
+      }
+    },
+    {
+      "resource": "aws_route53_record",
+      "ok": true,
+      "ops": {
+        "aws/route53": [
+          "ChangeResourceRecordSets",
+          "CreateHostedZone",
+          "DeleteHostedZone",
+          "GetChange",
+          "GetHostedZone",
+          "ListResourceRecordSets",
+          "ListTagsForResource"
+        ]
+      }
+    },
+    {
+      "resource": "aws_route53_zone",
+      "ok": true,
+      "ops": {
+        "aws/route53": [
+          "ChangeTagsForResource",
+          "CreateHostedZone",
+          "DeleteHostedZone",
+          "GetChange",
+          "GetHostedZone",
+          "ListTagsForResource"
+        ]
+      }
+    },
+    {
+      "resource": "aws_route_table",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "CreateRouteTable",
+          "CreateVpc",
+          "DeleteRouteTable",
+          "DeleteVpc",
+          "DescribeNetworkAcls",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeVpcAttribute",
+          "DescribeVpcs"
+        ]
+      }
+    },
+    {
+      "resource": "aws_route_table_association",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "AssociateRouteTable",
+          "CreateRouteTable",
+          "CreateSubnet",
+          "CreateVpc",
+          "DeleteRouteTable",
+          "DeleteSubnet",
+          "DeleteVpc",
+          "DescribeNetworkAcls",
+          "DescribeNetworkInterfaces",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeSubnets",
+          "DescribeVpcAttribute",
+          "DescribeVpcs",
+          "DisassociateRouteTable"
+        ]
+      }
+    },
+    {
+      "resource": "aws_s3_bucket",
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "DeleteBucket",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "HeadBucket"
+        ]
+      }
+    },
+    {
+      "resource": "aws_s3_bucket_policy",
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "DeleteBucket",
+          "DeleteBucketPolicy",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "HeadBucket",
+          "PutBucketPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "aws_s3_bucket_public_access_block",
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "DeleteBucket",
+          "DeletePublicAccessBlock",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "GetPublicAccessBlock",
+          "HeadBucket",
+          "PutPublicAccessBlock"
+        ]
+      }
+    },
+    {
+      "resource": "aws_s3_bucket_server_side_encryption_configuration",
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "DeleteBucket",
+          "DeleteBucketEncryption",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "HeadBucket",
+          "PutBucketEncryption"
+        ]
+      }
+    },
+    {
+      "resource": "aws_s3_bucket_versioning",
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CreateBucket",
+          "DeleteBucket",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "HeadBucket",
+          "PutBucketVersioning"
+        ]
+      }
+    },
+    {
+      "resource": "aws_s3_object",
+      "ok": true,
+      "ops": {
+        "aws/s3": [
+          "CopyObject",
+          "CreateBucket",
+          "DeleteBucket",
+          "DeleteObject",
+          "GetBucketAccelerateConfiguration",
+          "GetBucketAcl",
+          "GetBucketCors",
+          "GetBucketEncryption",
+          "GetBucketLifecycleConfiguration",
+          "GetBucketLogging",
+          "GetBucketPolicy",
+          "GetBucketReplication",
+          "GetBucketRequestPayment",
+          "GetBucketTagging",
+          "GetBucketVersioning",
+          "GetBucketWebsite",
+          "GetObjectLockConfiguration",
+          "GetObjectTagging",
+          "HeadBucket",
+          "HeadObject"
+        ]
+      }
+    },
+    {
+      "resource": "aws_secretsmanager_secret",
+      "ok": true,
+      "ops": {
+        "aws/secretsmanager": [
+          "CreateSecret",
+          "DeleteSecret",
+          "DescribeSecret",
+          "GetResourcePolicy"
+        ]
+      }
+    },
+    {
+      "resource": "aws_secretsmanager_secret_version",
+      "ok": true,
+      "ops": {
+        "aws/secretsmanager": [
+          "CreateSecret",
+          "DeleteSecret",
+          "DescribeSecret",
+          "GetResourcePolicy",
+          "GetSecretValue",
+          "PutSecretValue"
+        ]
+      }
+    },
+    {
+      "resource": "aws_security_group",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "AuthorizeSecurityGroupEgress",
+          "AuthorizeSecurityGroupIngress",
+          "CreateSecurityGroup",
+          "CreateVpc",
+          "DeleteSecurityGroup",
+          "DeleteVpc",
+          "DescribeNetworkAcls",
+          "DescribeNetworkInterfaces",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeVpcAttribute",
+          "DescribeVpcs",
+          "RevokeSecurityGroupEgress"
+        ]
+      }
+    },
+    {
+      "resource": "aws_security_group_rule",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "AuthorizeSecurityGroupIngress",
+          "CreateSecurityGroup",
+          "CreateVpc",
+          "DeleteSecurityGroup",
+          "DeleteVpc",
+          "DescribeNetworkAcls",
+          "DescribeNetworkInterfaces",
+          "DescribeRouteTables",
+          "DescribeSecurityGroupRules",
+          "DescribeSecurityGroups",
+          "DescribeVpcAttribute",
+          "DescribeVpcs",
+          "RevokeSecurityGroupEgress",
+          "RevokeSecurityGroupIngress"
+        ]
+      }
+    },
+    {
+      "resource": "aws_sns_topic",
+      "ok": true,
+      "ops": {
+        "aws/sns": [
+          "CreateTopic",
+          "DeleteTopic",
+          "GetTopicAttributes",
+          "ListTagsForResource",
+          "SetTopicAttributes"
+        ]
+      }
+    },
+    {
+      "resource": "aws_sns_topic_subscription",
+      "ok": true,
+      "ops": {
+        "aws/sns": [
+          "CreateTopic",
+          "DeleteTopic",
+          "GetSubscriptionAttributes",
+          "GetTopicAttributes",
+          "ListSubscriptionsByTopic",
+          "ListTagsForResource",
+          "SetTopicAttributes",
+          "Subscribe",
+          "Unsubscribe"
+        ],
+        "aws/sqs": [
+          "CreateQueue",
+          "DeleteQueue",
+          "GetQueueAttributes",
+          "ListQueueTags"
+        ]
+      }
+    },
+    {
+      "resource": "aws_sqs_queue",
+      "ok": true,
+      "ops": {
+        "aws/sqs": [
+          "CreateQueue",
+          "DeleteQueue",
+          "GetQueueAttributes",
+          "ListQueueTags"
+        ]
+      }
+    },
+    {
+      "resource": "aws_sqs_queue_policy",
+      "ok": true,
+      "ops": {
+        "aws/sqs": [
+          "CreateQueue",
+          "DeleteQueue",
+          "GetQueueAttributes",
+          "ListQueueTags",
+          "SetQueueAttributes"
+        ]
+      }
+    },
+    {
+      "resource": "aws_ssm_parameter",
+      "ok": true,
+      "ops": {
+        "aws/ssm": [
+          "DeleteParameter",
+          "DescribeParameters",
+          "GetParameter",
+          "ListTagsForResource",
+          "PutParameter"
+        ]
+      }
+    },
+    {
+      "resource": "aws_subnet",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "CreateSubnet",
+          "CreateVpc",
+          "DeleteSubnet",
+          "DeleteVpc",
+          "DescribeNetworkAcls",
+          "DescribeNetworkInterfaces",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeSubnets",
+          "DescribeVpcAttribute",
+          "DescribeVpcs"
+        ]
+      }
+    },
+    {
+      "resource": "aws_vpc",
+      "ok": true,
+      "ops": {
+        "aws/ec2": [
+          "CreateVpc",
+          "DeleteVpc",
+          "DescribeNetworkAcls",
+          "DescribeRouteTables",
+          "DescribeSecurityGroups",
+          "DescribeVpcAttribute",
+          "DescribeVpcs",
+          "ModifyVpcAttribute"
+        ]
+      }
+    }
+  ]
+}

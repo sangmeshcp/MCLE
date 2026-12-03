@@ -1,0 +1,63 @@
+[service]
+cloud = "aws"
+name = "ssm"
+display = "Systems Manager (Parameter Store)"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/ssm.json"
+version = "2014-11-06"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.parameter]
+display = "SSM"
+name_field = "Name"
+id_field = "Name"
+"id_field.ListTagsForResource" = "ResourceId"
+"id_field.AddTagsToResource" = "ResourceId"
+arn_template = "arn:{partition}:ssm:{region}:{account}:parameter/{name}"
+arn_output = "ARN"
+name_output = "Name"
+defaults = '{"Version":1,"Tier":"Standard","DataType":"text","Type":"String","Tags":[]}'
+redact = "Overwrite,WithDecryption"
+updated_field = "LastModifiedDate"
+list_field = "Parameters"
+wrap = "Parameter"
+returns = "record"
+"returns.PutParameter" = "fields:Version,Tier"
+"wrap.PutParameter" = ""
+"returns.DeleteParameter" = "empty"
+"field.ListTagsForResource" = "Tags"
+"out.ListTagsForResource" = "TagList"
+"default.ListTagsForResource" = '{"TagList":[]}'
+"field.AddTagsToResource" = "Tags"
+"returns.AddTagsToResource" = "empty"
+not_found_code = "ParameterNotFound"
+exists_code = "ParameterAlreadyExists"
+
+[ops.PutParameter]
+crud = "parameter:upsert"
+level = "L1"
+[ops.GetParameter]
+crud = "parameter:read"
+level = "L1"
+[ops.DescribeParameters]
+crud = "parameter:list"
+level = "L1"
+[ops.DeleteParameter]
+crud = "parameter:delete"
+level = "L1"
+[ops.ListTagsForResource]
+crud = "parameter:read"
+level = "L1"
+[ops.AddTagsToResource]
+crud = "parameter:update"
+level = "L1"

@@ -58,3 +58,5 @@ iam_action = "Microsoft.Authorization/roleAssignments/read"
 iam_action = "Microsoft.Authorization/roleAssignments/write"
 [ops.RoleAssignments_DeleteById]
 iam_action = "Microsoft.Authorization/roleAssignments/delete"
+[ops.RoleDefinitions_GetById]
+iam_action = "Microsoft.Authorization/roleDefinitions/read"

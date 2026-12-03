@@ -126,7 +126,7 @@ pub static OPS: [OpMeta; 91] = [
         name: "AddPermission",
         iam_action: IamAction("lambda:AddPermission"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -465,23 +465,29 @@ pub static OPS: [OpMeta; 91] = [
         name: "GetFunctionCodeSigningConfig",
         iam_action: IamAction("lambda:GetFunctionCodeSigningConfig"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "function",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetFunctionConcurrency",
         iam_action: IamAction("lambda:GetFunctionConcurrency"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "function",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetFunctionConfiguration",
@@ -501,23 +507,29 @@ pub static OPS: [OpMeta; 91] = [
         name: "GetFunctionEventInvokeConfig",
         iam_action: IamAction("lambda:GetFunctionEventInvokeConfig"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "function",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetFunctionRecursionConfig",
         iam_action: IamAction("lambda:GetFunctionRecursionConfig"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "function",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetFunctionScalingConfig",
@@ -578,7 +590,7 @@ pub static OPS: [OpMeta; 91] = [
         name: "GetPolicy",
         iam_action: IamAction("lambda:GetPolicy"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -611,12 +623,15 @@ pub static OPS: [OpMeta; 91] = [
         name: "GetRuntimeManagementConfig",
         iam_action: IamAction("lambda:GetRuntimeManagementConfig"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "function",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "Invoke",
@@ -801,18 +816,21 @@ pub static OPS: [OpMeta; 91] = [
         name: "ListTags",
         iam_action: IamAction("lambda:ListTags"),
         resource: ResourceExtractor::PathParam("Resource"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "function",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "ListVersionsByFunction",
         iam_action: IamAction("lambda:ListVersionsByFunction"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -955,7 +973,7 @@ pub static OPS: [OpMeta; 91] = [
         name: "RemovePermission",
         iam_action: IamAction("lambda:RemovePermission"),
         resource: ResourceExtractor::PathParam("StatementId"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1021,12 +1039,15 @@ pub static OPS: [OpMeta; 91] = [
         name: "TagResource",
         iam_action: IamAction("lambda:TagResource"),
         resource: ResourceExtractor::PathParam("Resource"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "function",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "UntagResource",
@@ -1300,7 +1321,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
-                query: &[],
+                query: &["Qualifier"],
             },
         },
         Route {
@@ -1364,7 +1385,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2025-12-01/durable-executions/{DurableExecutionArn}/state",
-                query: &[],
+                query: &["CheckpointToken"],
             },
         },
         Route {
@@ -1428,7 +1449,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2025-11-30/functions/{FunctionName}/function-scaling-config",
-                query: &[],
+                query: &["Qualifier"],
             },
         },
         Route {
@@ -1452,7 +1473,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2018-10-31/layers",
-                query: &["find"],
+                query: &["find", "Arn"],
             },
         },
         Route {
@@ -1476,7 +1497,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
-                query: &[],
+                query: &["Qualifier"],
             },
         },
         Route {
@@ -1700,7 +1721,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2025-11-30/functions/{FunctionName}/function-scaling-config",
-                query: &[],
+                query: &["Qualifier"],
             },
         },
         Route {
@@ -1708,7 +1729,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
-                query: &[],
+                query: &["Qualifier"],
             },
         },
         Route {
@@ -1797,7 +1818,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/2017-03-31/tags/{Resource}",
-                query: &[],
+                query: &["tagKeys"],
             },
         },
         Route {
@@ -1868,5 +1889,5 @@ pub static ROUTES: RouteTable = RouteTable {
 };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [
-    CrudResource { type_name: "function", hints: &[("arn_output", "FunctionArn"), ("arn_template", "arn:{partition}:lambda:{region}:{account}:function:{name}"), ("defaults", "{\"State\":\"Active\",\"LastUpdateStatus\":\"Successful\",\"PackageType\":\"Zip\",\"Version\":\"$LATEST\",\"Timeout\":3,\"MemorySize\":128,\"CodeSize\":0}"), ("display", "Lambda"), ("exists_code", "ResourceConflictException"), ("id_field", "FunctionName"), ("list_field", "Functions"), ("name_field", "FunctionName"), ("name_output", "FunctionName"), ("not_found_code", "ResourceNotFoundException"), ("redact", "Code,Publish,Tags"), ("returns", "record"), ("returns.DeleteFunction", "empty"), ("status.CreateFunction", "201"), ("updated_field", "LastModified"), ("wrap.GetFunction", "Configuration")] },
+    CrudResource { type_name: "function", hints: &[("arn_output", "FunctionArn"), ("arn_template", "arn:{partition}:lambda:{region}:{account}:function:{name}"), ("default.GetFunctionCodeSigningConfig", "{\"CodeSigningConfigArn\":\"\"}"), ("default.GetFunctionConcurrency", "{}"), ("default.GetFunctionRecursionConfig", "{\"RecursiveLoop\":\"Terminate\"}"), ("default.GetRuntimeManagementConfig", "{\"UpdateRuntimeOn\":\"Auto\"}"), ("defaults", "{\"State\":\"Active\",\"LastUpdateStatus\":\"Successful\",\"PackageType\":\"Zip\",\"Version\":\"$LATEST\",\"Timeout\":3,\"MemorySize\":128,\"CodeSize\":0,\"CodeSha256\":\"47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\",\"Description\":\"\",\"TracingConfig\":{\"Mode\":\"PassThrough\"},\"Architectures\":[\"x86_64\"],\"EphemeralStorage\":{\"Size\":512},\"SnapStart\":{\"ApplyOn\":\"None\",\"OptimizationStatus\":\"Off\"},\"_Tags\":{}}"), ("display", "Lambda"), ("exists_code", "ResourceConflictException"), ("field.GetFunctionCodeSigningConfig", "_CodeSigningConfig"), ("field.GetFunctionConcurrency", "_Concurrency"), ("field.GetFunctionEventInvokeConfig", "_EventInvokeConfig"), ("field.GetFunctionRecursionConfig", "_Recursion"), ("field.GetRuntimeManagementConfig", "_RuntimeManagement"), ("field.ListTags", "_Tags"), ("field.TagResource", "_Tags"), ("from.TagResource", "Tags"), ("generate", "RevisionId={uuid}"), ("id_field", "FunctionName"), ("id_field.ListTags", "Resource"), ("id_field.TagResource", "Resource"), ("internal", "Tags"), ("list_field", "Functions"), ("merge.TagResource", "1"), ("missing.GetFunctionEventInvokeConfig", "ResourceNotFoundException"), ("name_field", "FunctionName"), ("name_output", "FunctionName"), ("not_found_code", "ResourceNotFoundException"), ("out.ListTags", "Tags"), ("redact", "Code,Publish"), ("returns", "record"), ("returns.DeleteFunction", "empty"), ("returns.TagResource", "empty"), ("status.CreateFunction", "201"), ("status.TagResource", "204"), ("updated_field", "LastModified"), ("wrap.GetFunction", "Configuration")] },
 ];

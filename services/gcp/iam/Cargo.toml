@@ -9,11 +9,17 @@ publish.workspace = true
 async-trait.workspace = true
 base64.workspace = true
 mcle-cloud-gcp.workspace = true
+mcle-engine-crud.workspace = true
 mcle-sdk.workspace = true
 rsa.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 time.workspace = true
+
+[dev-dependencies]
+mcle-testkit.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
 
 [lints]
 workspace = true

@@ -1,0 +1,287 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+use mcle_engine_crud::CrudEngine;
+use mcle_sdk::crud::{CrudRecord, CrudTarget};
+use mcle_sdk::error::ErrorKind;
+use mcle_sdk::{
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Value};
+use std::sync::Arc;
+
+const DATASET: &str = "bq_dataset";
+const TABLE: &str = "bq_table";
+const BASE: &str = "https://bigquery.googleapis.com/bigquery/v2";
+/// Fields BigQuery computes; a client cannot set them.
+const READ_ONLY: [&str; 9] = [
+    "kind",
+    "id",
+    "etag",
+    "selfLink",
+    "creationTime",
+    "lastModifiedTime",
+    "datasetReference",
+    "tableReference",
+    "location",
+];
+
+/// BigQuery datasets and tables (metadata only; no query engine).
+pub struct BigQuery {
+    engine: CrudEngine,
+    host: Host,
+}
+
+pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    let _ = adapter;
+    Arc::new(BigQuery {
+        engine: CrudEngine::new(host),
+        host: host.clone(),
+    })
+}
+
+fn not_found(what: &str) -> CloudError {
+    CloudError::new(ErrorKind::NotFound, format!("Not found: {what}")).with_code("notFound")
+}
+
+impl BigQuery {
+    fn millis(&self) -> String {
+        (self.host.clock.now().unix_timestamp_nanos() / 1_000_000).to_string()
+    }
+
+    fn get(
+        &self,
+        ctx: &RequestContext,
+        ty: &str,
+        id: &str,
+        what: &str,
+    ) -> Result<CrudRecord, CloudError> {
+        self.engine
+            .get(&ctx.sandbox, ty, id)
+            .ok_or_else(|| not_found(what))
+    }
+
+    fn update(
+        &self,
+        ctx: &RequestContext,
+        rec: CrudRecord,
+        body: &Value,
+        replace: bool,
+    ) -> Result<Value, CloudError> {
+        let mut out = rec.body.clone();
+        if let (Some(dst), Some(src)) = (out.as_object_mut(), body.as_object()) {
+            if replace {
+                let keep: Vec<String> = dst
+                    .keys()
+                    .filter(|k| {
+                        READ_ONLY.contains(&k.as_str())
+                            || k.starts_with("num")
+                            || *k == "type"
+                            || *k == "access"
+                    })
+                    .cloned()
+                    .collect();
+                dst.retain(|k, _| keep.contains(k));
+            }
+            for (k, v) in src {
+                if READ_ONLY.contains(&k.as_str()) {
+                    continue;
+                }
+                if v.is_null() {
+                    dst.remove(k);
+                } else {
+                    dst.insert(k.clone(), v.clone());
+                }
+            }
+            dst.insert("lastModifiedTime".into(), json!(self.millis()));
+            dst.insert("etag".into(), json!(self.host.ids.hex(16)));
+        }
+        Ok(self.engine.replace(&ctx.sandbox, rec, out)?.body)
+    }
+
+    fn handle(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let sb = &ctx.sandbox;
+        let project = input.param("projectsId").unwrap_or_default();
+        let ds = input.param("datasetsId").unwrap_or_default();
+        let ds_key = format!("{project}:{ds}");
+        let ds_what = format!("Dataset {project}:{ds}");
+        let now = self.millis();
+        Ok(OpOutput::json(match op {
+            "datasets.insert" => {
+                let id = input.body["datasetReference"]["datasetId"]
+                    .as_str()
+                    .unwrap_or_default();
+                let key = format!("{project}:{id}");
+                let mut body = input.body.clone();
+                body["kind"] = json!("bigquery#dataset");
+                body["id"] = json!(key);
+                body["etag"] = json!(self.host.ids.hex(16));
+                body["selfLink"] = json!(format!("{BASE}/projects/{project}/datasets/{id}"));
+                body["datasetReference"] = json!({"datasetId": id, "projectId": project});
+                body["creationTime"] = json!(now);
+                body["lastModifiedTime"] = json!(now);
+                body["type"] = json!("DEFAULT");
+                if body["location"].is_null() {
+                    body["location"] = json!("US");
+                }
+                if body["access"].is_null() {
+                    body["access"] = json!([
+                        {"role": "WRITER", "specialGroup": "projectWriters"},
+                        {"role": "OWNER", "specialGroup": "projectOwners"},
+                        {"role": "READER", "specialGroup": "projectReaders"},
+                    ]);
+                }
+                let t = CrudTarget {
+                    id: key.clone(),
+                    name: id.to_string(),
+                    parent: format!("{project}:"),
+                };
+                self.engine
+                    .create(sb, DATASET, &t, body)?
+                    .ok_or_else(|| {
+                        CloudError::new(
+                            ErrorKind::Conflict,
+                            format!("Already Exists: Dataset {key}"),
+                        )
+                        .with_code("duplicate")
+                    })?
+                    .body
+            }
+            "datasets.list" => {
+                let items: Vec<Value> = self
+                    .engine
+                    .list(sb, DATASET, &format!("{project}:"))
+                    .into_iter()
+                    .map(|r| json!({"kind": "bigquery#dataset", "id": r.body["id"], "datasetReference": r.body["datasetReference"], "location": r.body["location"], "labels": r.body["labels"]}))
+                    .collect();
+                json!({"kind": "bigquery#datasetList", "datasets": items})
+            }
+            "datasets.get" => self.get(ctx, DATASET, &ds_key, &ds_what)?.body,
+            "datasets.patch" | "datasets.update" => {
+                let rec = self.get(ctx, DATASET, &ds_key, &ds_what)?;
+                self.update(ctx, rec, &input.body, op.ends_with("update"))?
+            }
+            "datasets.delete" => {
+                let rec = self.get(ctx, DATASET, &ds_key, &ds_what)?;
+                let tables = self.engine.list(sb, TABLE, &format!("{ds_key}."));
+                if !tables.is_empty() && input.query("deleteContents") != Some("true") {
+                    return Err(CloudError::new(
+                        ErrorKind::InvalidArgument,
+                        format!("Dataset {ds_key} is still in use"),
+                    )
+                    .with_code("resourceInUse"));
+                }
+                for t in tables {
+                    self.engine.delete(sb, TABLE, &t.id);
+                }
+                self.engine.delete(sb, DATASET, &rec.id);
+                return Ok(OpOutput::empty(204));
+            }
+            _ => {
+                let dataset = self.get(ctx, DATASET, &ds_key, &ds_what)?;
+                let tbl = input.param("tablesId").unwrap_or_default();
+                let key = format!("{ds_key}.{tbl}");
+                let what = format!("Table {key}");
+                match op {
+                    "tables.insert" => {
+                        let id = input.body["tableReference"]["tableId"]
+                            .as_str()
+                            .unwrap_or_default();
+                        let key = format!("{ds_key}.{id}");
+                        let mut body = input.body.clone();
+                        body["kind"] = json!("bigquery#table");
+                        body["id"] = json!(key);
+                        body["etag"] = json!(self.host.ids.hex(16));
+                        body["selfLink"] = json!(format!(
+                            "{BASE}/projects/{project}/datasets/{ds}/tables/{id}"
+                        ));
+                        body["tableReference"] =
+                            json!({"projectId": project, "datasetId": ds, "tableId": id});
+                        body["creationTime"] = json!(now);
+                        body["lastModifiedTime"] = json!(now);
+                        body["location"] = dataset.body["location"].clone();
+                        body["numBytes"] = json!("0");
+                        body["numLongTermBytes"] = json!("0");
+                        body["numRows"] = json!("0");
+                        if body["type"].is_null() {
+                            body["type"] = json!(if body["view"].is_object() {
+                                "VIEW"
+                            } else {
+                                "TABLE"
+                            });
+                        }
+                        let t = CrudTarget {
+                            id: key.clone(),
+                            name: id.to_string(),
+                            parent: format!("{ds_key}."),
+                        };
+                        self.engine
+                            .create(sb, TABLE, &t, body)?
+                            .ok_or_else(|| {
+                                CloudError::new(
+                                    ErrorKind::Conflict,
+                                    format!("Already Exists: Table {key}"),
+                                )
+                                .with_code("duplicate")
+                            })?
+                            .body
+                    }
+                    "tables.list" => {
+                        let items: Vec<Value> = self
+                            .engine
+                            .list(sb, TABLE, &format!("{ds_key}."))
+                            .into_iter()
+                            .map(|r| json!({"kind": "bigquery#table", "id": r.body["id"], "tableReference": r.body["tableReference"], "type": r.body["type"], "creationTime": r.body["creationTime"]}))
+                            .collect();
+                        let n = items.len();
+                        json!({"kind": "bigquery#tableList", "tables": items, "totalItems": n})
+                    }
+                    "tables.get" => self.get(ctx, TABLE, &key, &what)?.body,
+                    "tables.patch" | "tables.update" => {
+                        let rec = self.get(ctx, TABLE, &key, &what)?;
+                        self.update(ctx, rec, &input.body, op.ends_with("update"))?
+                    }
+                    "tables.delete" => {
+                        self.get(ctx, TABLE, &key, &what)?;
+                        self.engine.delete(sb, TABLE, &key);
+                        return Ok(OpOutput::empty(204));
+                    }
+                    _ => return Err(CloudError::not_implemented("bigquery", op)),
+                }
+            }
+        }))
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for BigQuery {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        self.handle(ctx, meta.name, &input)
+    }
+}

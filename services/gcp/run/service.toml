@@ -1,0 +1,61 @@
+[service]
+cloud = "gcp"
+name = "run"
+display = "Cloud Run"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (run/v2)"
+format = "discovery"
+spec = "specs/gcp/api/run.v2.json"
+version = "v2"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.service]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "services"
+id_query = "serviceId"
+id_param = "servicesId"
+list_field = "services"
+create_time = "createTime"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.run.v2.Service"
+defaults = '{"ingress": "INGRESS_TRAFFIC_ALL", "launchStage": "GA", "generation": "1", "observedGeneration": "1", "reconciling": false, "terminalCondition": {"type": "Ready", "state": "CONDITION_SUCCEEDED"}, "conditions": [{"type": "RoutesReady", "state": "CONDITION_SUCCEEDED"}, {"type": "ConfigurationsReady", "state": "CONDITION_SUCCEEDED"}], "traffic": [{"type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST", "percent": 100}], "trafficStatuses": [{"type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST", "percent": 100}]}'
+
+[ops."projects.locations.services.create"]
+crud = "service:create"
+level = "L1"
+
+[ops."projects.locations.services.get"]
+crud = "service:read"
+level = "L1"
+
+[ops."projects.locations.services.list"]
+crud = "service:list"
+level = "L1"
+
+[ops."projects.locations.services.patch"]
+crud = "service:update"
+level = "L1"
+
+[ops."projects.locations.services.delete"]
+crud = "service:delete"
+level = "L1"
+
+[ops."projects.locations.services.getIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.services.setIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.services.testIamPermissions"]
+custom = true
+level = "L1"

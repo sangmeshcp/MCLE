@@ -15,25 +15,76 @@ mcle-cloud-azure = { workspace = true, optional = true }
 mcle-cloud-gcp = { workspace = true, optional = true }
 mcle-cloud-ibm = { workspace = true, optional = true }
 mcle-cloud-oci = { workspace = true, optional = true }
+mcle-svc-aws-cloudwatch = { path = "../../services/aws/cloudwatch", optional = true }
+mcle-svc-aws-dynamodb = { path = "../../services/aws/dynamodb", optional = true }
 mcle-svc-aws-ec2 = { path = "../../services/aws/ec2", optional = true }
+mcle-svc-aws-ecr = { path = "../../services/aws/ecr", optional = true }
+mcle-svc-aws-ecs = { path = "../../services/aws/ecs", optional = true }
+mcle-svc-aws-elbv2 = { path = "../../services/aws/elbv2", optional = true }
+mcle-svc-aws-events = { path = "../../services/aws/events", optional = true }
 mcle-svc-aws-iam = { path = "../../services/aws/iam", optional = true }
 mcle-svc-aws-imds = { path = "../../services/aws/imds", optional = true }
+mcle-svc-aws-kms = { path = "../../services/aws/kms", optional = true }
 mcle-svc-aws-lambda = { path = "../../services/aws/lambda", optional = true }
+mcle-svc-aws-logs = { path = "../../services/aws/logs", optional = true }
+mcle-svc-aws-route53 = { path = "../../services/aws/route53", optional = true }
 mcle-svc-aws-s3 = { path = "../../services/aws/s3", optional = true }
 mcle-svc-aws-secretsmanager = { path = "../../services/aws/secretsmanager", optional = true }
 mcle-svc-aws-sns = { path = "../../services/aws/sns", optional = true }
+mcle-svc-aws-sqs = { path = "../../services/aws/sqs", optional = true }
+mcle-svc-aws-ssm = { path = "../../services/aws/ssm", optional = true }
 mcle-svc-aws-sts = { path = "../../services/aws/sts", optional = true }
+mcle-svc-azure-appinsights = { path = "../../services/azure/appinsights", optional = true }
 mcle-svc-azure-arm = { path = "../../services/azure/arm", optional = true }
 mcle-svc-azure-authorization = { path = "../../services/azure/authorization", optional = true }
+mcle-svc-azure-blob = { path = "../../services/azure/blob", optional = true }
+mcle-svc-azure-compute = { path = "../../services/azure/compute", optional = true }
+mcle-svc-azure-containerapps = { path = "../../services/azure/containerapps", optional = true }
+mcle-svc-azure-containerservice = { path = "../../services/azure/containerservice", optional = true }
+mcle-svc-azure-cosmosdb = { path = "../../services/azure/cosmosdb", optional = true }
+mcle-svc-azure-dns = { path = "../../services/azure/dns", optional = true }
 mcle-svc-azure-entra = { path = "../../services/azure/entra", optional = true }
+mcle-svc-azure-eventhub = { path = "../../services/azure/eventhub", optional = true }
+mcle-svc-azure-keyvault = { path = "../../services/azure/keyvault", optional = true }
+mcle-svc-azure-keyvaultdata = { path = "../../services/azure/keyvaultdata", optional = true }
+mcle-svc-azure-loadbalancer = { path = "../../services/azure/loadbalancer", optional = true }
+mcle-svc-azure-loganalytics = { path = "../../services/azure/loganalytics", optional = true }
 mcle-svc-azure-managedidentity = { path = "../../services/azure/managedidentity", optional = true }
+mcle-svc-azure-msi = { path = "../../services/azure/msi", optional = true }
+mcle-svc-azure-postgresql = { path = "../../services/azure/postgresql", optional = true }
+mcle-svc-azure-privatedns = { path = "../../services/azure/privatedns", optional = true }
+mcle-svc-azure-redis = { path = "../../services/azure/redis", optional = true }
+mcle-svc-azure-servicebus = { path = "../../services/azure/servicebus", optional = true }
+mcle-svc-azure-sql = { path = "../../services/azure/sql", optional = true }
+mcle-svc-azure-storage = { path = "../../services/azure/storage", optional = true }
+mcle-svc-azure-web = { path = "../../services/azure/web", optional = true }
+mcle-svc-gcp-artifactregistry = { path = "../../services/gcp/artifactregistry", optional = true }
+mcle-svc-gcp-bigquery = { path = "../../services/gcp/bigquery", optional = true }
+mcle-svc-gcp-cloudfunctions = { path = "../../services/gcp/cloudfunctions", optional = true }
+mcle-svc-gcp-cloudkms = { path = "../../services/gcp/cloudkms", optional = true }
 mcle-svc-gcp-cloudresourcemanager = { path = "../../services/gcp/cloudresourcemanager", optional = true }
+mcle-svc-gcp-cloudscheduler = { path = "../../services/gcp/cloudscheduler", optional = true }
+mcle-svc-gcp-cloudtasks = { path = "../../services/gcp/cloudtasks", optional = true }
+mcle-svc-gcp-compute = { path = "../../services/gcp/compute", optional = true }
+mcle-svc-gcp-container = { path = "../../services/gcp/container", optional = true }
+mcle-svc-gcp-dns = { path = "../../services/gcp/dns", optional = true }
 mcle-svc-gcp-iam = { path = "../../services/gcp/iam", optional = true }
 mcle-svc-gcp-iamcredentials = { path = "../../services/gcp/iamcredentials", optional = true }
+mcle-svc-gcp-logging = { path = "../../services/gcp/logging", optional = true }
 mcle-svc-gcp-metadata = { path = "../../services/gcp/metadata", optional = true }
+mcle-svc-gcp-monitoring = { path = "../../services/gcp/monitoring", optional = true }
 mcle-svc-gcp-oauth2 = { path = "../../services/gcp/oauth2", optional = true }
+mcle-svc-gcp-pubsub = { path = "../../services/gcp/pubsub", optional = true }
+mcle-svc-gcp-redis = { path = "../../services/gcp/redis", optional = true }
+mcle-svc-gcp-run = { path = "../../services/gcp/run", optional = true }
+mcle-svc-gcp-runv1 = { path = "../../services/gcp/runv1", optional = true }
 mcle-svc-gcp-secretmanager = { path = "../../services/gcp/secretmanager", optional = true }
+mcle-svc-gcp-servicenetworking = { path = "../../services/gcp/servicenetworking", optional = true }
+mcle-svc-gcp-serviceusage = { path = "../../services/gcp/serviceusage", optional = true }
+mcle-svc-gcp-sql = { path = "../../services/gcp/sql", optional = true }
+mcle-svc-gcp-storage = { path = "../../services/gcp/storage", optional = true }
 mcle-svc-gcp-sts = { path = "../../services/gcp/sts", optional = true }
+mcle-svc-gcp-vpcaccess = { path = "../../services/gcp/vpcaccess", optional = true }
 mcle-svc-ibm-iamaccessgroups = { path = "../../services/ibm/iamaccessgroups", optional = true }
 mcle-svc-ibm-iamidentity = { path = "../../services/ibm/iamidentity", optional = true }
 mcle-svc-ibm-iampolicymanagement = { path = "../../services/ibm/iampolicymanagement", optional = true }
@@ -50,25 +101,76 @@ cloud-azure = ["dep:mcle-cloud-azure"]
 cloud-gcp = ["dep:mcle-cloud-gcp"]
 cloud-ibm = ["dep:mcle-cloud-ibm"]
 cloud-oci = ["dep:mcle-cloud-oci"]
+aws-cloudwatch = ["cloud-aws", "dep:mcle-svc-aws-cloudwatch"]
+aws-dynamodb = ["cloud-aws", "dep:mcle-svc-aws-dynamodb"]
 aws-ec2 = ["cloud-aws", "dep:mcle-svc-aws-ec2"]
+aws-ecr = ["cloud-aws", "dep:mcle-svc-aws-ecr"]
+aws-ecs = ["cloud-aws", "dep:mcle-svc-aws-ecs"]
+aws-elbv2 = ["cloud-aws", "dep:mcle-svc-aws-elbv2"]
+aws-events = ["cloud-aws", "dep:mcle-svc-aws-events"]
 aws-iam = ["cloud-aws", "dep:mcle-svc-aws-iam"]
 aws-imds = ["cloud-aws", "dep:mcle-svc-aws-imds"]
+aws-kms = ["cloud-aws", "dep:mcle-svc-aws-kms"]
 aws-lambda = ["cloud-aws", "dep:mcle-svc-aws-lambda"]
+aws-logs = ["cloud-aws", "dep:mcle-svc-aws-logs"]
+aws-route53 = ["cloud-aws", "dep:mcle-svc-aws-route53"]
 aws-s3 = ["cloud-aws", "dep:mcle-svc-aws-s3"]
 aws-secretsmanager = ["cloud-aws", "dep:mcle-svc-aws-secretsmanager"]
 aws-sns = ["cloud-aws", "dep:mcle-svc-aws-sns"]
+aws-sqs = ["cloud-aws", "dep:mcle-svc-aws-sqs"]
+aws-ssm = ["cloud-aws", "dep:mcle-svc-aws-ssm"]
 aws-sts = ["cloud-aws", "dep:mcle-svc-aws-sts"]
+azure-appinsights = ["cloud-azure", "dep:mcle-svc-azure-appinsights"]
 azure-arm = ["cloud-azure", "dep:mcle-svc-azure-arm"]
 azure-authorization = ["cloud-azure", "dep:mcle-svc-azure-authorization"]
+azure-blob = ["cloud-azure", "dep:mcle-svc-azure-blob"]
+azure-compute = ["cloud-azure", "dep:mcle-svc-azure-compute"]
+azure-containerapps = ["cloud-azure", "dep:mcle-svc-azure-containerapps"]
+azure-containerservice = ["cloud-azure", "dep:mcle-svc-azure-containerservice"]
+azure-cosmosdb = ["cloud-azure", "dep:mcle-svc-azure-cosmosdb"]
+azure-dns = ["cloud-azure", "dep:mcle-svc-azure-dns"]
 azure-entra = ["cloud-azure", "dep:mcle-svc-azure-entra"]
+azure-eventhub = ["cloud-azure", "dep:mcle-svc-azure-eventhub"]
+azure-keyvault = ["cloud-azure", "dep:mcle-svc-azure-keyvault"]
+azure-keyvaultdata = ["cloud-azure", "dep:mcle-svc-azure-keyvaultdata"]
+azure-loadbalancer = ["cloud-azure", "dep:mcle-svc-azure-loadbalancer"]
+azure-loganalytics = ["cloud-azure", "dep:mcle-svc-azure-loganalytics"]
 azure-managedidentity = ["cloud-azure", "dep:mcle-svc-azure-managedidentity"]
+azure-msi = ["cloud-azure", "dep:mcle-svc-azure-msi"]
+azure-postgresql = ["cloud-azure", "dep:mcle-svc-azure-postgresql"]
+azure-privatedns = ["cloud-azure", "dep:mcle-svc-azure-privatedns"]
+azure-redis = ["cloud-azure", "dep:mcle-svc-azure-redis"]
+azure-servicebus = ["cloud-azure", "dep:mcle-svc-azure-servicebus"]
+azure-sql = ["cloud-azure", "dep:mcle-svc-azure-sql"]
+azure-storage = ["cloud-azure", "dep:mcle-svc-azure-storage"]
+azure-web = ["cloud-azure", "dep:mcle-svc-azure-web"]
+gcp-artifactregistry = ["cloud-gcp", "dep:mcle-svc-gcp-artifactregistry"]
+gcp-bigquery = ["cloud-gcp", "dep:mcle-svc-gcp-bigquery"]
+gcp-cloudfunctions = ["cloud-gcp", "dep:mcle-svc-gcp-cloudfunctions"]
+gcp-cloudkms = ["cloud-gcp", "dep:mcle-svc-gcp-cloudkms"]
 gcp-cloudresourcemanager = ["cloud-gcp", "dep:mcle-svc-gcp-cloudresourcemanager"]
+gcp-cloudscheduler = ["cloud-gcp", "dep:mcle-svc-gcp-cloudscheduler"]
+gcp-cloudtasks = ["cloud-gcp", "dep:mcle-svc-gcp-cloudtasks"]
+gcp-compute = ["cloud-gcp", "dep:mcle-svc-gcp-compute"]
+gcp-container = ["cloud-gcp", "dep:mcle-svc-gcp-container"]
+gcp-dns = ["cloud-gcp", "dep:mcle-svc-gcp-dns"]
 gcp-iam = ["cloud-gcp", "dep:mcle-svc-gcp-iam"]
 gcp-iamcredentials = ["cloud-gcp", "dep:mcle-svc-gcp-iamcredentials"]
+gcp-logging = ["cloud-gcp", "dep:mcle-svc-gcp-logging"]
 gcp-metadata = ["cloud-gcp", "dep:mcle-svc-gcp-metadata"]
+gcp-monitoring = ["cloud-gcp", "dep:mcle-svc-gcp-monitoring"]
 gcp-oauth2 = ["cloud-gcp", "dep:mcle-svc-gcp-oauth2"]
+gcp-pubsub = ["cloud-gcp", "dep:mcle-svc-gcp-pubsub"]
+gcp-redis = ["cloud-gcp", "dep:mcle-svc-gcp-redis"]
+gcp-run = ["cloud-gcp", "dep:mcle-svc-gcp-run"]
+gcp-runv1 = ["cloud-gcp", "dep:mcle-svc-gcp-runv1"]
 gcp-secretmanager = ["cloud-gcp", "dep:mcle-svc-gcp-secretmanager"]
+gcp-servicenetworking = ["cloud-gcp", "dep:mcle-svc-gcp-servicenetworking"]
+gcp-serviceusage = ["cloud-gcp", "dep:mcle-svc-gcp-serviceusage"]
+gcp-sql = ["cloud-gcp", "dep:mcle-svc-gcp-sql"]
+gcp-storage = ["cloud-gcp", "dep:mcle-svc-gcp-storage"]
 gcp-sts = ["cloud-gcp", "dep:mcle-svc-gcp-sts"]
+gcp-vpcaccess = ["cloud-gcp", "dep:mcle-svc-gcp-vpcaccess"]
 ibm-iamaccessgroups = ["cloud-ibm", "dep:mcle-svc-ibm-iamaccessgroups"]
 ibm-iamidentity = ["cloud-ibm", "dep:mcle-svc-ibm-iamidentity"]
 ibm-iampolicymanagement = ["cloud-ibm", "dep:mcle-svc-ibm-iampolicymanagement"]
@@ -78,9 +180,9 @@ oci-auth = ["cloud-oci", "dep:mcle-svc-oci-auth"]
 oci-identity = ["cloud-oci", "dep:mcle-svc-oci-identity"]
 oci-imds = ["cloud-oci", "dep:mcle-svc-oci-imds"]
 oci-objectstorage = ["cloud-oci", "dep:mcle-svc-oci-objectstorage"]
-all-aws = ["cloud-aws", "aws-ec2", "aws-iam", "aws-imds", "aws-lambda", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sts"]
-all-azure = ["cloud-azure", "azure-arm", "azure-authorization", "azure-entra", "azure-managedidentity"]
-all-gcp = ["cloud-gcp", "gcp-cloudresourcemanager", "gcp-iam", "gcp-iamcredentials", "gcp-metadata", "gcp-oauth2", "gcp-secretmanager", "gcp-sts"]
+all-aws = ["cloud-aws", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-route53", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
+all-azure = ["cloud-azure", "azure-appinsights", "azure-arm", "azure-authorization", "azure-blob", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventhub", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-managedidentity", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-redis", "azure-servicebus", "azure-sql", "azure-storage", "azure-web"]
+all-gcp = ["cloud-gcp", "gcp-artifactregistry", "gcp-bigquery", "gcp-cloudfunctions", "gcp-cloudkms", "gcp-cloudresourcemanager", "gcp-cloudscheduler", "gcp-cloudtasks", "gcp-compute", "gcp-container", "gcp-dns", "gcp-iam", "gcp-iamcredentials", "gcp-logging", "gcp-metadata", "gcp-monitoring", "gcp-oauth2", "gcp-pubsub", "gcp-redis", "gcp-run", "gcp-runv1", "gcp-secretmanager", "gcp-servicenetworking", "gcp-serviceusage", "gcp-sql", "gcp-storage", "gcp-sts", "gcp-vpcaccess"]
 all-ibm = ["cloud-ibm", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-resourcecontroller", "ibm-vpcmetadata"]
 all-oci = ["cloud-oci", "oci-auth", "oci-identity", "oci-imds", "oci-objectstorage"]
 all = ["all-aws", "all-azure", "all-gcp", "all-ibm", "all-oci"]

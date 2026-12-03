@@ -1,0 +1,362 @@
+[service]
+cloud = "azure"
+name = "blob"
+display = "Blob storage (data plane)"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "blob"
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Blob service 2027-03-07)"
+format = "openapi"
+spec = "specs/azure/api/storage-blob.json"
+version = "2027-03-07"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.Service_SetProperties]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/write"
+custom = true
+
+[ops.Service_GetProperties]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/read"
+custom = true
+
+[ops.Service_GetStatistics]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/read"
+custom = true
+
+[ops.Service_ListContainersSegment]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/read"
+custom = true
+
+[ops.Service_GetUserDelegationKey]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/write"
+custom = true
+
+[ops.Service_GetAccountInfo]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/read"
+custom = true
+
+[ops.Service_SubmitBatch]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/write"
+custom = true
+
+[ops.Service_FilterBlobs]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/read"
+custom = true
+
+[ops.Container_Create]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Container_GetProperties]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
+custom = true
+
+[ops.Container_Delete]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/delete"
+custom = true
+
+[ops.Container_SetMetadata]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Container_GetAccessPolicy]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
+custom = true
+
+[ops.Container_SetAccessPolicy]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Container_Restore]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Container_Rename]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Container_SubmitBatch]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Container_FilterBlobs]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
+custom = true
+
+[ops.Container_AcquireLease]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Container_ReleaseLease]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Container_RenewLease]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Container_BreakLease]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Container_ChangeLease]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Container_ListBlobFlatSegment]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
+custom = true
+
+[ops.Container_ListBlobFlatSegment_ApacheArrow]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
+custom = true
+
+[ops.Container_ListBlobHierarchySegment]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
+custom = true
+
+[ops.Container_ListBlobHierarchySegment_ApacheArrow]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
+custom = true
+
+[ops.Container_GetAccountInfo]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
+custom = true
+
+[ops.Container_CreateSession]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/write"
+custom = true
+
+[ops.Blob_Download]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+custom = true
+path = "/{containerName}/{blob+}"
+level = "L1"
+
+[ops.Blob_GetProperties]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+custom = true
+path = "/{containerName}/{blob+}"
+level = "L1"
+
+[ops.Blob_Delete]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete"
+custom = true
+path = "/{containerName}/{blob+}"
+level = "L1"
+
+[ops.PageBlob_Create]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.AppendBlob_Create]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.BlockBlob_Upload]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+level = "L1"
+
+[ops.BlockBlob_PutBlobFromUrl]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_GetLayout]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_Undelete]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_SetExpiry]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_SetHTTPHeaders]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+level = "L1"
+
+[ops.Blob_SetImmutabilityPolicy]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_DeleteImmutabilityPolicy]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_SetLegalHold]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_SetMetadata]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+level = "L1"
+
+[ops.Blob_AcquireLease]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_ReleaseLease]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_RenewLease]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_ChangeLease]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_BreakLease]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_CreateSnapshot]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_StartCopyFromURL]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_CopyFromURL]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_AbortCopyFromURL]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_SetTier]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+level = "L1"
+
+[ops.Blob_GetAccountInfo]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.BlockBlob_StageBlock]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.BlockBlob_StageBlockFromURL]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.BlockBlob_CommitBlockList]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.BlockBlob_GetBlockList]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.PageBlob_UploadPages]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.PageBlob_ClearPages]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.PageBlob_UploadPagesFromURL]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.PageBlob_GetPageRanges]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.PageBlob_GetPageRangesDiff]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.PageBlob_Resize]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.PageBlob_UpdateSequenceNumber]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.PageBlob_CopyIncremental]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.AppendBlob_AppendBlock]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.AppendBlob_AppendBlockFromUrl]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.AppendBlob_Seal]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_Query]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_GetTags]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+custom = true
+path = "/{containerName}/{blob+}"
+
+[ops.Blob_SetTags]
+iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
+custom = true
+path = "/{containerName}/{blob+}"

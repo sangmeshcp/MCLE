@@ -88,7 +88,7 @@ async fn coverage_report_and_strict_violations() {
     s.request(
         "POST",
         "/",
-        &[("x-amz-target", "secretsmanager.GetSecretValue"), JSON11],
+        &[("x-amz-target", "secretsmanager.RotateSecret"), JSON11],
         r#"{"SecretId":"a"}"#,
     )
     .await;
@@ -99,7 +99,7 @@ async fn coverage_report_and_strict_violations() {
         .json();
     assert_eq!(
         strict["violations"],
-        json!(["aws/secretsmanager/GetSecretValue: fidelity L0"])
+        json!(["aws/secretsmanager/RotateSecret: fidelity L0"])
     );
     let junit = s
         .request("GET", "/_mcle/report?format=junit&strict=L2", &[], "")
@@ -237,7 +237,7 @@ fn run_strict_fails_on_l0_call() {
     if Command::new("curl").arg("--version").output().is_err() {
         return;
     }
-    let script = r#"curl -s -o /dev/null -X POST "$MCLE_ENDPOINT/" -H 'x-amz-target: secretsmanager.GetSecretValue' -H 'content-type: application/x-amz-json-1.1' -d '{"SecretId":"x"}'"#;
+    let script = r#"curl -s -o /dev/null -X POST "$MCLE_ENDPOINT/" -H 'x-amz-target: secretsmanager.RotateSecret' -H 'content-type: application/x-amz-json-1.1' -d '{"SecretId":"x"}'"#;
     let dir = std::env::temp_dir().join(format!("mcle-artifacts-{}", std::process::id()));
     let st = mcle()
         .args(["run", "--strict=L1", "--artifacts-dir"])
@@ -248,7 +248,7 @@ fn run_strict_fails_on_l0_call() {
     assert_eq!(st.code(), Some(10));
     assert!(std::fs::read_to_string(dir.join("report.md"))
         .unwrap()
-        .contains("GetSecretValue"));
+        .contains("RotateSecret"));
     assert!(dir.join("state.json").exists() && dir.join("report.xml").exists());
     std::fs::remove_dir_all(dir).ok();
 }

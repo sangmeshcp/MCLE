@@ -1,0 +1,15 @@
+# Oldest client releases MCLE supports (about one year back). The daily canary runs the SDK
+# tests against these as well as the latest releases; raise a floor deliberately, in a PR.
+pytest
+requests
+cryptography
+boto3==1.42.1
+azure-mgmt-resource==24.0.0
+azure-core==1.36.0
+azure-identity==1.26.0
+azure-mgmt-authorization==4.0.0
+google-auth==2.43.0
+google-cloud-secret-manager==2.25.0
+google-cloud-resource-manager==1.15.0
+oci==2.174.0
+ibm-platform-services==0.71.0

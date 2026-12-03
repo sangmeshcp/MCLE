@@ -1,0 +1,55 @@
+[service]
+cloud = "azure"
+name = "dns"
+display = "DNS zones and record sets"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Network DNS 2018-05-01)"
+format = "openapi"
+spec = "specs/azure/api/dns.json"
+version = "2018-05-01"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.zone]
+type = "Microsoft.Network/dnszones"
+defaults = '{"location":"global","properties":{"maxNumberOfRecordSets":10000,"maxNumberOfRecordsPerRecordSet":20,"numberOfRecordSets":2,"zoneType":"Public","nameServers":["ns1-01.azure-dns.com.","ns2-01.azure-dns.net.","ns3-01.azure-dns.org.","ns4-01.azure-dns.info."]}}'
+
+[crud.resources.record_set]
+no_location = "true"
+no_tags = "true"
+
+[ops.Zones_CreateOrUpdate]
+crud = "zone:upsert"
+[ops.Zones_Get]
+crud = "zone:read"
+[ops.Zones_Update]
+crud = "zone:update"
+[ops.Zones_Delete]
+crud = "zone:delete"
+[ops.Zones_ListByResourceGroup]
+crud = "zone:list"
+[ops.Zones_List]
+crud = "zone:list"
+[ops.RecordSets_CreateOrUpdate]
+crud = "record_set:upsert"
+[ops.RecordSets_Get]
+crud = "record_set:read"
+[ops.RecordSets_Update]
+crud = "record_set:update"
+[ops.RecordSets_Delete]
+crud = "record_set:delete"
+[ops.RecordSets_ListByType]
+crud = "record_set:list"
+[ops.RecordSets_ListByDnsZone]
+crud = "record_set:list"
+[ops.RecordSets_ListAllByDnsZone]
+crud = "record_set:list"

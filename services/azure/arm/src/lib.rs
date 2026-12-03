@@ -13,7 +13,7 @@ use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
 const RG: &str = "resourcegroup";
-const RES: &str = "resource";
+const RES: &str = mcle_cloud_azure::shaper::GENERIC_RESOURCE;
 const META: &str = "_mcle";
 
 static PROVIDERS: &[&str] = &[
@@ -138,6 +138,20 @@ impl Arm {
         b
     }
 
+    /// Top-level resources under `prefix`, whichever Azure service stores them.
+    fn resources(&self, ctx: &RequestContext, prefix: &str) -> Vec<CrudRecord> {
+        self.engine
+            .list_all_with_id_prefix(&ctx.sandbox, prefix)
+            .into_iter()
+            .filter(|r| {
+                r.resource_type != RG
+                    && r.id.split_once("/providers/").is_some_and(|(_, rest)| {
+                        !rest.contains("/providers/") && rest.split('/').count() == 3
+                    })
+            })
+            .collect()
+    }
+
     fn list(
         &self,
         ctx: &RequestContext,
@@ -145,9 +159,12 @@ impl Arm {
         parent: &str,
         filter_type: Option<&str>,
     ) -> OpOutput {
-        let value: Vec<Value> = self
-            .engine
-            .list(&ctx.sandbox, ty, parent)
+        let recs = if ty == RES {
+            self.resources(ctx, parent)
+        } else {
+            self.engine.list(&ctx.sandbox, ty, parent)
+        };
+        let value: Vec<Value> = recs
             .iter()
             .filter(|r| {
                 filter_type.is_none_or(|t| {
@@ -205,7 +222,13 @@ impl Arm {
                 None => return Err(CloudError::conflict("concurrent create")),
             },
         };
-        let mut out = OpOutput::json_status(if created { 201 } else { 200 }, self.view(ctx, &rec));
+        // Resource groups declare 201 for a create; most resource providers' PUTs only 200.
+        let status = if created && (ty == RG || lro.is_some()) {
+            201
+        } else {
+            200
+        };
+        let mut out = OpOutput::json_status(status, self.view(ctx, &rec));
         if let Some(op) = lro {
             out.headers.extend(lro_headers(&op, &ctx.public_base_url));
         }
@@ -268,6 +291,52 @@ impl Arm {
             pp.name()
         ))
         .with_code("ResourceNotFound")
+    }
+
+    fn cloud_metadata(base: &str) -> Value {
+        let root = format!("{}/", base.trim_end_matches('/'));
+        json!({
+            "name": "MCLE",
+            "portal": root,
+            "resourceManager": root,
+            "authentication": {
+                "loginEndpoint": root,
+                "audiences": [root, "https://management.azure.com/"],
+                "tenant": "common",
+                "identityProvider": "AAD",
+            },
+            "graph": root,
+            "graphAudience": root,
+            "microsoftGraphResourceId": root,
+            "media": root,
+            "batch": root,
+            "activeDirectoryDataLake": root,
+            "sqlManagement": root,
+            "gallery": root,
+            "logAnalyticsResourceId": root,
+            "appInsightsResourceId": root,
+            "appInsightsTelemetryChannelResourceId": root,
+            "attestationResourceId": root,
+            "synapseAnalyticsResourceId": root,
+            "ossrDbmsResourceId": root,
+            "vmImageAliasDoc": format!("{root}vmImageAliasDoc"),
+            "suffixes": {
+                "acrLoginServer": "azurecr.io",
+                "keyVaultDns": "vault.azure.net",
+                "mhsmDns": "managedhsm.azure.net",
+                "storage": "core.windows.net",
+                "sqlServerHostname": "database.windows.net",
+                "mysqlServerEndpoint": "mysql.database.azure.com",
+                "postgresqlServerEndpoint": "postgres.database.azure.com",
+                "mariadbServerEndpoint": "mariadb.database.azure.com",
+                "azureDataLakeStoreFileSystem": "azuredatalakestore.net",
+                "azureDataLakeAnalyticsCatalogAndJob": "azuredatalakeanalytics.net",
+                "azureFrontDoorEndpointSuffix": "azurefd.net",
+                "storageSyncEndpointSuffix": "afs.azure.net",
+                "synapseAnalytics": "dev.azuresynapse.net",
+                "attestationEndpoint": "attest.azure.net",
+            },
+        })
     }
 
     fn subscription(sub: &str) -> Value {
@@ -375,7 +444,8 @@ impl Arm {
                     .engine
                     .list_all_with_id_prefix(&ctx.sandbox, &format!("{key}/"))
                 {
-                    self.engine.delete(&ctx.sandbox, RES, &child.id);
+                    self.engine
+                        .delete(&ctx.sandbox, &child.resource_type, &child.id);
                 }
                 Ok(self.delete_response(ctx, display_id))
             }
@@ -406,6 +476,7 @@ impl ServiceFacade for Arm {
         Self::require_api_version(&input)?;
         let sb = &ctx.sandbox;
         match op {
+            METADATA_ENDPOINTS => Ok(OpOutput::json(Self::cloud_metadata(&ctx.public_base_url))),
             SUBSCRIPTIONS_LIST => Ok(OpOutput::json(
                 json!({"value": [Self::subscription(DEFAULT_SUBSCRIPTION)]}),
             )),
@@ -493,8 +564,8 @@ impl ServiceFacade for Arm {
                         self.engine
                             .delete(sb, RG, &key)
                             .ok_or_else(|| Self::rg_not_found(rg))?;
-                        for r in self.engine.list(sb, RES, &format!("{key}/")) {
-                            self.engine.delete(sb, RES, &r.id);
+                        for r in self.engine.list_all_with_id_prefix(sb, &format!("{key}/")) {
+                            self.engine.delete(sb, &r.resource_type, &r.id);
                         }
                         Ok(self.delete_response(ctx, display))
                     }

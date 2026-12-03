@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod hash;
 pub mod iam;
 pub mod tokens;
 
@@ -12,7 +13,7 @@ use mcle_sdk::traits::DetectionRule;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CloudId, CrudRecord, CrudResource, CrudShaper, CrudTarget,
     CrudVerb, Host, LroOperation, LroRenderer, LroState, OpInput, OpOutput, Principal,
-    RequestContext, Scope,
+    RequestContext, RouteRequest, Scope,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -39,8 +40,15 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v1/projects/"),
     DetectionRule::PathPrefix("/v1beta1/projects/"),
     DetectionRule::PathPrefix("/v2/projects/"),
+    DetectionRule::PathPrefix("/v3/projects/"),
     DetectionRule::PathPrefix("/storage/v1/"),
+    DetectionRule::PathPrefix("/upload/storage/v1/"),
+    DetectionRule::PathPrefix("/dns/v1/projects/"),
+    DetectionRule::PathPrefix("/bigquery/v2/projects/"),
+    DetectionRule::PathPrefix("/compute/v1/projects/"),
+    DetectionRule::PathPrefix("/sql/v1beta4/"),
     DetectionRule::PathPrefix("/v1/operations"),
+    DetectionRule::PathPrefix("/v1/services/"),
     DetectionRule::Header("metadata-flavor"),
     DetectionRule::PathPrefix("/computeMetadata/"),
     DetectionRule::PathPrefix("/v1/token"),
@@ -62,6 +70,12 @@ pub fn canonical(kind: ErrorKind) -> (u16, &'static str) {
     }
 }
 
+/// A numeric id with no leading zero, as Google generates for policies, operations and projects.
+pub fn digits(host: &Host, n: usize) -> String {
+    let s = host.ids.pick_alphabet(n, b"0123456789");
+    format!("{}{}", (s.as_bytes()[0] % 9 + b'1') as char, &s[1..])
+}
+
 pub fn ts(t: time::OffsetDateTime) -> String {
     t.format(&Rfc3339).unwrap_or_default()
 }
@@ -76,6 +90,18 @@ fn project_from_path(path: &str) -> Option<String> {
     None
 }
 
+/// The API a `<api>.googleapis.com` request is for, matched against services' signing names.
+pub fn api_host(head: &RequestHead) -> Option<&str> {
+    let host = if head.host.is_empty() {
+        head.header("host")?
+    } else {
+        &head.host
+    };
+    let host = host.split(':').next().unwrap_or(host);
+    host.strip_suffix(".googleapis.com")
+        .filter(|h| !h.contains('.') && *h != "www")
+}
+
 impl CloudAdapter for GcpAdapter {
     fn cloud(&self) -> CloudId {
         CloudId::GCP
@@ -85,8 +111,20 @@ impl CloudAdapter for GcpAdapter {
         RULES
     }
 
+    fn route_request<'a>(&self, head: &'a RequestHead, body: &'a Value) -> RouteRequest<'a> {
+        let _ = body;
+        RouteRequest {
+            method: &head.method,
+            path: &head.path,
+            query_keys: Vec::new(),
+            target: None,
+            action: None,
+            service_hint: api_host(head),
+        }
+    }
+
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() {
+        if raw.is_empty() || head.path.starts_with("/upload/") {
             return Ok(Value::Null);
         }
         if head
@@ -269,10 +307,34 @@ fn fill(t: &str, input: &OpInput) -> Result<String, CloudError> {
 }
 
 impl AipShaper {
+    /// A finished long-running operation, named under the resource's location as Google does.
+    fn done_operation(&self, resource: &str, verb: &str, response: Value) -> Value {
+        let scope = resource.find("/locations/").map(|i| {
+            let start = i + "/locations/".len();
+            let end = resource[start..]
+                .find('/')
+                .map_or(resource.len(), |e| start + e);
+            &resource[..end]
+        });
+        let now = ts(self.host.clock.now());
+        let id = format!("operation-{}", self.host.ids.hex(16));
+        json!({
+            "name": scope.map_or(format!("operations/{id}"), |s| format!("{s}/operations/{id}")),
+            "done": true,
+            "metadata": {"createTime": now, "endTime": now, "target": resource, "verb": verb},
+            "response": response,
+        })
+    }
+
     fn view(&self, rec: &CrudRecord, res: &CrudResource) -> Value {
         let mut b = rec.body.clone();
         if let Some(o) = b.as_object_mut() {
-            o.insert("name".into(), Value::String(rec.id.clone()));
+            let name = if res.hint("short_name") == Some("true") {
+                &rec.name
+            } else {
+                &rec.id
+            };
+            o.insert("name".into(), Value::String(name.clone()));
             if let Some(f) = res.hint("create_time") {
                 o.insert(f.into(), Value::String(ts(rec.created)));
             }
@@ -307,9 +369,17 @@ impl CrudShaper for AipShaper {
             }
             CrudVerb::Create => {
                 let q = res.hint("id_query").unwrap_or("id");
-                input
-                    .query(q)
+                query(input, q)
+                    .or_else(|| input.param(res.hint("id_param").unwrap_or("id")))
+                    .or_else(|| {
+                        res.hint("id_body")
+                            .and_then(|f| input.body[f].as_str())
+                            .and_then(|n| n.rsplit('/').next())
+                    })
                     .map(str::to_string)
+                    .or_else(|| {
+                        (res.hint("generate_id") == Some("true")).then(|| digits(&self.host, 19))
+                    })
                     .ok_or_else(|| CloudError::invalid(format!("`{q}` is required")))?
             }
             _ => {
@@ -330,32 +400,44 @@ impl CrudShaper for AipShaper {
     fn create_body(
         &self,
         _ctx: &RequestContext,
-        _res: &CrudResource,
+        res: &CrudResource,
         _t: &CrudTarget,
         input: &OpInput,
     ) -> Result<Value, CloudError> {
-        Ok(match &input.body {
+        let mut body = match &input.body {
             Value::Object(o) => {
                 let mut o = o.clone();
                 o.remove("name");
-                Value::Object(o)
+                o
             }
-            _ => Value::Object(Map::new()),
-        })
+            _ => Map::new(),
+        };
+        if let Some(Value::Object(d)) = res
+            .hint("defaults")
+            .and_then(|d| serde_json::from_str(d).ok())
+        {
+            for (k, v) in d {
+                body.entry(k).or_insert(v);
+            }
+        }
+        Ok(Value::Object(body))
     }
 
     fn update_body(
         &self,
         _ctx: &RequestContext,
-        _res: &CrudResource,
+        res: &CrudResource,
         existing: &CrudRecord,
         input: &OpInput,
     ) -> Result<Value, CloudError> {
         let mut body = existing.body.clone();
-        let mask: Option<Vec<String>> = input
-            .query("updateMask")
-            .map(|m| m.split(',').map(|s| s.trim().to_string()).collect());
-        if let (Some(dst), Some(src)) = (body.as_object_mut(), input.body.as_object()) {
+        let (src, mask) = match res.hint("update_wrapper") {
+            Some(w) => (&input.body[w], input.body["updateMask"].as_str()),
+            None => (&input.body, query(input, "updateMask")),
+        };
+        let mask: Option<Vec<String>> =
+            mask.map(|m| m.split(',').map(|s| s.trim().to_string()).collect());
+        if let (Some(dst), Some(src)) = (body.as_object_mut(), src.as_object()) {
             match mask {
                 Some(fields) => {
                     for f in fields {
@@ -386,11 +468,35 @@ impl CrudShaper for AipShaper {
         &self,
         _ctx: &RequestContext,
         res: &CrudResource,
-        _verb: CrudVerb,
+        verb: CrudVerb,
         result: CrudResult<'_>,
     ) -> Result<OpOutput, CloudError> {
-        let _ = &self.host;
+        let lro = res.hint("lro").is_some_and(|l| {
+            let v = match verb {
+                CrudVerb::Create => "create",
+                CrudVerb::Delete => "delete",
+                _ => "update",
+            };
+            l == "true" || l.split(',').any(|x| x.trim() == v)
+        });
         Ok(match result {
+            CrudResult::One { record, .. } if lro && verb != CrudVerb::Read => {
+                let mut response = self.view(record, res);
+                if let (Some(t), Some(o)) = (res.hint("lro_type"), response.as_object_mut()) {
+                    o.insert("@type".into(), json!(t));
+                }
+                let verb = if verb == CrudVerb::Create {
+                    "create"
+                } else {
+                    "update"
+                };
+                OpOutput::json(self.done_operation(&record.id, verb, response))
+            }
+            CrudResult::Deleted(record) if lro => OpOutput::json(self.done_operation(
+                &record.id,
+                "delete",
+                json!({"@type": "type.googleapis.com/google.protobuf.Empty"}),
+            )),
             CrudResult::One { record, .. } => OpOutput::json(self.view(record, res)),
             CrudResult::Many(recs) => {
                 let items: Vec<Value> = recs.iter().map(|r| self.view(r, res)).collect();
@@ -420,6 +526,20 @@ impl CrudShaper for AipShaper {
             t.id
         ))
     }
+}
+
+/// A query parameter by its camelCase name; Google APIs accept the snake_case spelling too.
+pub fn query<'a>(input: &'a OpInput, name: &str) -> Option<&'a str> {
+    input.query(name).or_else(|| {
+        let snake: String = name
+            .chars()
+            .flat_map(|c| {
+                let lower = c.to_ascii_lowercase();
+                (c.is_ascii_uppercase().then_some('_').into_iter()).chain(std::iter::once(lower))
+            })
+            .collect();
+        input.query(&snake)
+    })
 }
 
 fn capitalize(s: &str) -> String {

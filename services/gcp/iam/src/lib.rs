@@ -5,6 +5,7 @@ pub mod gen;
 
 use base64::Engine;
 use mcle_cloud_gcp::iam;
+use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -20,13 +21,25 @@ const ACCOUNTS: &str = "gcp-service-accounts";
 const KEYS: &str = "gcp-service-account-keys";
 
 pub struct Iam {
+    generic: GenericCrudFacade,
     host: Host,
     accounts: Store<Value>,
     keys: Store<Value>,
 }
 
-pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    let shaper = adapter
+        .crud_shaper(gen::MANIFEST.protocol)
+        .unwrap_or_else(|| Arc::new(NoShaper));
     Arc::new(Iam {
+        generic: GenericCrudFacade::new(
+            host,
+            &gen::MANIFEST,
+            &gen::ROUTES,
+            &gen::OPS,
+            &gen::CRUD_RESOURCES,
+            shaper,
+        ),
         host: host.clone(),
         accounts: Store::new(host.state.clone(), ACCOUNTS),
         keys: Store::new(host.state.clone(), KEYS),
@@ -138,6 +151,17 @@ impl ServiceFacade for Iam {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if meta.crud.is_some() {
+            return self.generic.serve(ctx, meta, input).await;
+        }
+        if meta.name == "projects.locations.workloadIdentityPools.listAttestationRules" {
+            let get = gen::OPS
+                .iter()
+                .find(|o| o.name == "projects.locations.workloadIdentityPools.get")
+                .ok_or_else(|| CloudError::internal("pool get"))?;
+            self.generic.serve(ctx, get, input).await?;
+            return Ok(OpOutput::json(json!({})));
+        }
         let sb = &ctx.sandbox;
         let op = meta.name.trim_start_matches("projects.serviceAccounts.");
         if op.ends_with("IamPolicy") || op == "testIamPermissions" {

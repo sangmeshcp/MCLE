@@ -5,10 +5,10 @@ display = "S3"
 tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
-source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+source = "aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e"
 format = "smithy"
 spec = "specs/aws/api/s3.json"
 version = "2006-03-01"
@@ -28,9 +28,95 @@ list_field = "Buckets"
 list_item_fields = "Name,CreationDate,BucketRegion"
 created_field = "CreationDate"
 redact = "CreateBucketConfiguration,ACL"
+# Provider v6 sends tags in CreateBucketConfiguration.
+"copy.CreateBucket" = "Tagging.TagSet=CreateBucketConfiguration.Tags"
 returns = "empty"
 not_found_code = "NoSuchBucket"
 exists_code = "BucketAlreadyOwnedByYou"
+
+# Bucket sub-resources stored on the bucket record (generic attribute ops, see clouds/aws/src/shaper.rs).
+"field.GetBucketPolicy" = "Policy"
+"out.GetBucketPolicy" = "payload"
+"missing.GetBucketPolicy" = "NoSuchBucketPolicy"
+"field.PutBucketPolicy" = "Policy"
+"payload.PutBucketPolicy" = "1"
+"field.DeleteBucketPolicy" = "Policy"
+"unset.DeleteBucketPolicy" = "1"
+"field.GetBucketTagging" = "Tagging"
+"out.GetBucketTagging" = "spread"
+"missing.GetBucketTagging" = "NoSuchTagSet"
+"field.PutBucketTagging" = "Tagging"
+"field.DeleteBucketTagging" = "Tagging"
+"unset.DeleteBucketTagging" = "1"
+"field.GetBucketVersioning" = "VersioningConfiguration"
+"out.GetBucketVersioning" = "spread"
+"default.GetBucketVersioning" = '{}'
+"field.PutBucketVersioning" = "VersioningConfiguration"
+"field.GetPublicAccessBlock" = "PublicAccessBlockConfiguration"
+"out.GetPublicAccessBlock" = "spread"
+"missing.GetPublicAccessBlock" = "NoSuchPublicAccessBlockConfiguration"
+"field.PutPublicAccessBlock" = "PublicAccessBlockConfiguration"
+"field.DeletePublicAccessBlock" = "PublicAccessBlockConfiguration"
+"unset.DeletePublicAccessBlock" = "1"
+"field.GetBucketEncryption" = "ServerSideEncryptionConfiguration"
+"out.GetBucketEncryption" = "spread"
+"default.GetBucketEncryption" = '{"Rule":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"},"BucketKeyEnabled":false}]}'
+"field.PutBucketEncryption" = "ServerSideEncryptionConfiguration"
+"field.DeleteBucketEncryption" = "ServerSideEncryptionConfiguration"
+"unset.DeleteBucketEncryption" = "1"
+"field.GetBucketCors" = "CORSConfiguration"
+"out.GetBucketCors" = "spread"
+"missing.GetBucketCors" = "NoSuchCORSConfiguration"
+"field.PutBucketCors" = "CORSConfiguration"
+"field.DeleteBucketCors" = "CORSConfiguration"
+"unset.DeleteBucketCors" = "1"
+"field.GetBucketWebsite" = "WebsiteConfiguration"
+"out.GetBucketWebsite" = "spread"
+"missing.GetBucketWebsite" = "NoSuchWebsiteConfiguration"
+"field.PutBucketWebsite" = "WebsiteConfiguration"
+"field.DeleteBucketWebsite" = "WebsiteConfiguration"
+"unset.DeleteBucketWebsite" = "1"
+"field.GetBucketLifecycleConfiguration" = "LifecycleConfiguration"
+"out.GetBucketLifecycleConfiguration" = "spread"
+"missing.GetBucketLifecycleConfiguration" = "NoSuchLifecycleConfiguration"
+"field.PutBucketLifecycleConfiguration" = "LifecycleConfiguration"
+"field.DeleteBucketLifecycle" = "LifecycleConfiguration"
+"unset.DeleteBucketLifecycle" = "1"
+"field.GetBucketReplication" = "ReplicationConfiguration"
+"out.GetBucketReplication" = "spread"
+"missing.GetBucketReplication" = "ReplicationConfigurationNotFoundError"
+"field.PutBucketReplication" = "ReplicationConfiguration"
+"field.DeleteBucketReplication" = "ReplicationConfiguration"
+"unset.DeleteBucketReplication" = "1"
+"field.GetObjectLockConfiguration" = "ObjectLockConfiguration"
+"out.GetObjectLockConfiguration" = "spread"
+"missing.GetObjectLockConfiguration" = "ObjectLockConfigurationNotFoundError"
+"field.PutObjectLockConfiguration" = "ObjectLockConfiguration"
+"field.GetBucketAccelerateConfiguration" = "AccelerateConfiguration"
+"out.GetBucketAccelerateConfiguration" = "spread"
+"default.GetBucketAccelerateConfiguration" = '{}'
+"field.PutBucketAccelerateConfiguration" = "AccelerateConfiguration"
+"field.GetBucketRequestPayment" = "RequestPaymentConfiguration"
+"out.GetBucketRequestPayment" = "spread"
+"default.GetBucketRequestPayment" = '{"Payer":"BucketOwner"}'
+"field.PutBucketRequestPayment" = "RequestPaymentConfiguration"
+"field.GetBucketLogging" = "BucketLoggingStatus"
+"out.GetBucketLogging" = "spread"
+"default.GetBucketLogging" = '{}'
+"field.PutBucketLogging" = "BucketLoggingStatus"
+"field.GetBucketOwnershipControls" = "OwnershipControls"
+"out.GetBucketOwnershipControls" = "spread"
+"missing.GetBucketOwnershipControls" = "OwnershipControlsNotFoundError"
+"field.PutBucketOwnershipControls" = "OwnershipControls"
+"field.DeleteBucketOwnershipControls" = "OwnershipControls"
+"unset.DeleteBucketOwnershipControls" = "1"
+"field.GetBucketAcl" = "AccessControlPolicy"
+"out.GetBucketAcl" = "spread"
+"default.GetBucketAcl" = '{"Owner":{"ID":"75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a","DisplayName":"mcle"},"AccessControlList":{"Grant":[{"Grantee":{"@xmlns:xsi":"http://www.w3.org/2001/XMLSchema-instance","@xsi:type":"CanonicalUser","ID":"75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a","DisplayName":"mcle"},"Permission":"FULL_CONTROL"}]}}'
+"field.PutBucketAcl" = "AccessControlPolicy"
+"field.GetBucketLocation" = "LocationConstraint"
+"out.GetBucketLocation" = "spread"
+"default.GetBucketLocation" = '{}'
 
 [ops.CreateBucket]
 crud = "bucket:create"
@@ -47,3 +133,213 @@ level = "L1"
 [ops.DeleteBucket]
 crud = "bucket:delete"
 level = "L1"
+
+[ops.GetBucketPolicy]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketPolicy]
+crud = "bucket:update"
+level = "L1"
+
+[ops.DeleteBucketPolicy]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketTagging]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketTagging]
+crud = "bucket:update"
+level = "L1"
+
+[ops.DeleteBucketTagging]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketVersioning]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketVersioning]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetPublicAccessBlock]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutPublicAccessBlock]
+crud = "bucket:update"
+level = "L1"
+
+[ops.DeletePublicAccessBlock]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketEncryption]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketEncryption]
+crud = "bucket:update"
+level = "L1"
+
+[ops.DeleteBucketEncryption]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketCors]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketCors]
+crud = "bucket:update"
+level = "L1"
+
+[ops.DeleteBucketCors]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketWebsite]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketWebsite]
+crud = "bucket:update"
+level = "L1"
+
+[ops.DeleteBucketWebsite]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketLifecycleConfiguration]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketLifecycleConfiguration]
+crud = "bucket:update"
+level = "L1"
+
+[ops.DeleteBucketLifecycle]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketReplication]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketReplication]
+crud = "bucket:update"
+level = "L1"
+
+[ops.DeleteBucketReplication]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetObjectLockConfiguration]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutObjectLockConfiguration]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketAccelerateConfiguration]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketAccelerateConfiguration]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketRequestPayment]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketRequestPayment]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketLogging]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketLogging]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketOwnershipControls]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketOwnershipControls]
+crud = "bucket:update"
+level = "L1"
+
+[ops.DeleteBucketOwnershipControls]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketAcl]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketAcl]
+crud = "bucket:update"
+level = "L1"
+
+[ops.GetBucketLocation]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutObject]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.CopyObject]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.GetObject]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.HeadObject]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.DeleteObject]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.GetObjectTagging]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.PutObjectTagging]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.DeleteObjectTagging]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.ListObjectsV2]
+custom = true
+level = "L1"
+plane = "data"
+
+[ops.ListObjects]
+custom = true
+level = "L1"
+plane = "data"

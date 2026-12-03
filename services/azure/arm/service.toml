@@ -13,7 +13,7 @@ case_insensitive_paths = true
 source = "Azure/azure-rest-api-specs@a4cb6169f575877aabf70fd232d610d118b938e9 (Microsoft.Resources)"
 format = "openapi"
 spec = "specs/azure/api/resources.json"
-extra_specs = ["specs/azure/api/subscriptions.json"]
+extra_specs = ["specs/azure/api/subscriptions.json", "specs/azure/api/arm-metadata.json"]
 version = "2021-04-01"
 iam_catalog = "specs/azure/iam/resources.json"
 
@@ -21,6 +21,8 @@ iam_catalog = "specs/azure/iam/resources.json"
 level = "L1"
 plane = "control"
 
+[ops.Metadata_Endpoints]
+custom = true
 [ops.Subscriptions_List]
 custom = true
 [ops.Subscriptions_Get]

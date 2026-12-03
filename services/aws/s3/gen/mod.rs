@@ -50,88 +50,91 @@ pub mod op {
     pub const GET_BUCKET_ACL: OpId = OpId(30);
     pub const GET_BUCKET_ANALYTICS_CONFIGURATION: OpId = OpId(31);
     pub const GET_BUCKET_CORS: OpId = OpId(32);
-    pub const GET_BUCKET_ENCRYPTION: OpId = OpId(33);
-    pub const GET_BUCKET_INTELLIGENT_TIERING_CONFIGURATION: OpId = OpId(34);
-    pub const GET_BUCKET_INVENTORY_CONFIGURATION: OpId = OpId(35);
-    pub const GET_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(36);
-    pub const GET_BUCKET_LOCATION: OpId = OpId(37);
-    pub const GET_BUCKET_LOGGING: OpId = OpId(38);
-    pub const GET_BUCKET_METADATA_CONFIGURATION: OpId = OpId(39);
-    pub const GET_BUCKET_METADATA_TABLE_CONFIGURATION: OpId = OpId(40);
-    pub const GET_BUCKET_METRICS_CONFIGURATION: OpId = OpId(41);
-    pub const GET_BUCKET_NOTIFICATION_CONFIGURATION: OpId = OpId(42);
-    pub const GET_BUCKET_OWNERSHIP_CONTROLS: OpId = OpId(43);
-    pub const GET_BUCKET_POLICY: OpId = OpId(44);
-    pub const GET_BUCKET_POLICY_STATUS: OpId = OpId(45);
-    pub const GET_BUCKET_REPLICATION: OpId = OpId(46);
-    pub const GET_BUCKET_REQUEST_PAYMENT: OpId = OpId(47);
-    pub const GET_BUCKET_TAGGING: OpId = OpId(48);
-    pub const GET_BUCKET_VERSIONING: OpId = OpId(49);
-    pub const GET_BUCKET_WEBSITE: OpId = OpId(50);
-    pub const GET_OBJECT: OpId = OpId(51);
-    pub const GET_OBJECT_ACL: OpId = OpId(52);
-    pub const GET_OBJECT_ANNOTATION: OpId = OpId(53);
-    pub const GET_OBJECT_ATTRIBUTES: OpId = OpId(54);
-    pub const GET_OBJECT_LEGAL_HOLD: OpId = OpId(55);
-    pub const GET_OBJECT_LOCK_CONFIGURATION: OpId = OpId(56);
-    pub const GET_OBJECT_RETENTION: OpId = OpId(57);
-    pub const GET_OBJECT_TAGGING: OpId = OpId(58);
-    pub const GET_OBJECT_TORRENT: OpId = OpId(59);
-    pub const GET_PUBLIC_ACCESS_BLOCK: OpId = OpId(60);
-    pub const HEAD_BUCKET: OpId = OpId(61);
-    pub const HEAD_OBJECT: OpId = OpId(62);
-    pub const LIST_BUCKET_ANALYTICS_CONFIGURATIONS: OpId = OpId(63);
-    pub const LIST_BUCKET_INTELLIGENT_TIERING_CONFIGURATIONS: OpId = OpId(64);
-    pub const LIST_BUCKET_INVENTORY_CONFIGURATIONS: OpId = OpId(65);
-    pub const LIST_BUCKET_METRICS_CONFIGURATIONS: OpId = OpId(66);
-    pub const LIST_BUCKETS: OpId = OpId(67);
-    pub const LIST_DIRECTORY_BUCKETS: OpId = OpId(68);
-    pub const LIST_MULTIPART_UPLOADS: OpId = OpId(69);
-    pub const LIST_OBJECT_ANNOTATIONS: OpId = OpId(70);
-    pub const LIST_OBJECT_VERSIONS: OpId = OpId(71);
-    pub const LIST_OBJECTS: OpId = OpId(72);
-    pub const LIST_OBJECTS_V2: OpId = OpId(73);
-    pub const LIST_PARTS: OpId = OpId(74);
-    pub const PUT_BUCKET_ABAC: OpId = OpId(75);
-    pub const PUT_BUCKET_ACCELERATE_CONFIGURATION: OpId = OpId(76);
-    pub const PUT_BUCKET_ACL: OpId = OpId(77);
-    pub const PUT_BUCKET_ANALYTICS_CONFIGURATION: OpId = OpId(78);
-    pub const PUT_BUCKET_CORS: OpId = OpId(79);
-    pub const PUT_BUCKET_ENCRYPTION: OpId = OpId(80);
-    pub const PUT_BUCKET_INTELLIGENT_TIERING_CONFIGURATION: OpId = OpId(81);
-    pub const PUT_BUCKET_INVENTORY_CONFIGURATION: OpId = OpId(82);
-    pub const PUT_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(83);
-    pub const PUT_BUCKET_LOGGING: OpId = OpId(84);
-    pub const PUT_BUCKET_METRICS_CONFIGURATION: OpId = OpId(85);
-    pub const PUT_BUCKET_NOTIFICATION_CONFIGURATION: OpId = OpId(86);
-    pub const PUT_BUCKET_OWNERSHIP_CONTROLS: OpId = OpId(87);
-    pub const PUT_BUCKET_POLICY: OpId = OpId(88);
-    pub const PUT_BUCKET_REPLICATION: OpId = OpId(89);
-    pub const PUT_BUCKET_REQUEST_PAYMENT: OpId = OpId(90);
-    pub const PUT_BUCKET_TAGGING: OpId = OpId(91);
-    pub const PUT_BUCKET_VERSIONING: OpId = OpId(92);
-    pub const PUT_BUCKET_WEBSITE: OpId = OpId(93);
-    pub const PUT_OBJECT: OpId = OpId(94);
-    pub const PUT_OBJECT_ACL: OpId = OpId(95);
-    pub const PUT_OBJECT_ANNOTATION: OpId = OpId(96);
-    pub const PUT_OBJECT_LEGAL_HOLD: OpId = OpId(97);
-    pub const PUT_OBJECT_LOCK_CONFIGURATION: OpId = OpId(98);
-    pub const PUT_OBJECT_RETENTION: OpId = OpId(99);
-    pub const PUT_OBJECT_TAGGING: OpId = OpId(100);
-    pub const PUT_PUBLIC_ACCESS_BLOCK: OpId = OpId(101);
-    pub const RENAME_OBJECT: OpId = OpId(102);
-    pub const RESTORE_OBJECT: OpId = OpId(103);
-    pub const SELECT_OBJECT_CONTENT: OpId = OpId(104);
-    pub const UPDATE_BUCKET_METADATA_ANNOTATION_TABLE_CONFIGURATION: OpId = OpId(105);
-    pub const UPDATE_BUCKET_METADATA_INVENTORY_TABLE_CONFIGURATION: OpId = OpId(106);
-    pub const UPDATE_BUCKET_METADATA_JOURNAL_TABLE_CONFIGURATION: OpId = OpId(107);
-    pub const UPDATE_OBJECT_ENCRYPTION: OpId = OpId(108);
-    pub const UPLOAD_PART: OpId = OpId(109);
-    pub const UPLOAD_PART_COPY: OpId = OpId(110);
-    pub const WRITE_GET_OBJECT_RESPONSE: OpId = OpId(111);
+    pub const GET_BUCKET_DEFAULT_STORAGE_CLASS: OpId = OpId(33);
+    pub const GET_BUCKET_ENCRYPTION: OpId = OpId(34);
+    pub const GET_BUCKET_INTELLIGENT_TIERING_CONFIGURATION: OpId = OpId(35);
+    pub const GET_BUCKET_INVENTORY_CONFIGURATION: OpId = OpId(36);
+    pub const GET_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(37);
+    pub const GET_BUCKET_LOCATION: OpId = OpId(38);
+    pub const GET_BUCKET_LOGGING: OpId = OpId(39);
+    pub const GET_BUCKET_METADATA_CONFIGURATION: OpId = OpId(40);
+    pub const GET_BUCKET_METADATA_TABLE_CONFIGURATION: OpId = OpId(41);
+    pub const GET_BUCKET_METRICS_CONFIGURATION: OpId = OpId(42);
+    pub const GET_BUCKET_NOTIFICATION_CONFIGURATION: OpId = OpId(43);
+    pub const GET_BUCKET_OWNERSHIP_CONTROLS: OpId = OpId(44);
+    pub const GET_BUCKET_POLICY: OpId = OpId(45);
+    pub const GET_BUCKET_POLICY_STATUS: OpId = OpId(46);
+    pub const GET_BUCKET_REPLICATION: OpId = OpId(47);
+    pub const GET_BUCKET_REQUEST_PAYMENT: OpId = OpId(48);
+    pub const GET_BUCKET_TAGGING: OpId = OpId(49);
+    pub const GET_BUCKET_VERSIONING: OpId = OpId(50);
+    pub const GET_BUCKET_WEBSITE: OpId = OpId(51);
+    pub const GET_OBJECT: OpId = OpId(52);
+    pub const GET_OBJECT_ACL: OpId = OpId(53);
+    pub const GET_OBJECT_ANNOTATION: OpId = OpId(54);
+    pub const GET_OBJECT_ATTRIBUTES: OpId = OpId(55);
+    pub const GET_OBJECT_LEGAL_HOLD: OpId = OpId(56);
+    pub const GET_OBJECT_LOCK_CONFIGURATION: OpId = OpId(57);
+    pub const GET_OBJECT_RETENTION: OpId = OpId(58);
+    pub const GET_OBJECT_TAGGING: OpId = OpId(59);
+    pub const GET_OBJECT_TORRENT: OpId = OpId(60);
+    pub const GET_PART: OpId = OpId(61);
+    pub const GET_PUBLIC_ACCESS_BLOCK: OpId = OpId(62);
+    pub const HEAD_BUCKET: OpId = OpId(63);
+    pub const HEAD_OBJECT: OpId = OpId(64);
+    pub const LIST_BUCKET_ANALYTICS_CONFIGURATIONS: OpId = OpId(65);
+    pub const LIST_BUCKET_INTELLIGENT_TIERING_CONFIGURATIONS: OpId = OpId(66);
+    pub const LIST_BUCKET_INVENTORY_CONFIGURATIONS: OpId = OpId(67);
+    pub const LIST_BUCKET_METRICS_CONFIGURATIONS: OpId = OpId(68);
+    pub const LIST_BUCKETS: OpId = OpId(69);
+    pub const LIST_DIRECTORY_BUCKETS: OpId = OpId(70);
+    pub const LIST_MULTIPART_UPLOADS: OpId = OpId(71);
+    pub const LIST_OBJECT_ANNOTATIONS: OpId = OpId(72);
+    pub const LIST_OBJECT_VERSIONS: OpId = OpId(73);
+    pub const LIST_OBJECTS: OpId = OpId(74);
+    pub const LIST_OBJECTS_V2: OpId = OpId(75);
+    pub const LIST_PARTS: OpId = OpId(76);
+    pub const PUT_BUCKET_ABAC: OpId = OpId(77);
+    pub const PUT_BUCKET_ACCELERATE_CONFIGURATION: OpId = OpId(78);
+    pub const PUT_BUCKET_ACL: OpId = OpId(79);
+    pub const PUT_BUCKET_ANALYTICS_CONFIGURATION: OpId = OpId(80);
+    pub const PUT_BUCKET_CORS: OpId = OpId(81);
+    pub const PUT_BUCKET_DEFAULT_STORAGE_CLASS: OpId = OpId(82);
+    pub const PUT_BUCKET_ENCRYPTION: OpId = OpId(83);
+    pub const PUT_BUCKET_INTELLIGENT_TIERING_CONFIGURATION: OpId = OpId(84);
+    pub const PUT_BUCKET_INVENTORY_CONFIGURATION: OpId = OpId(85);
+    pub const PUT_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(86);
+    pub const PUT_BUCKET_LOGGING: OpId = OpId(87);
+    pub const PUT_BUCKET_METRICS_CONFIGURATION: OpId = OpId(88);
+    pub const PUT_BUCKET_NOTIFICATION_CONFIGURATION: OpId = OpId(89);
+    pub const PUT_BUCKET_OWNERSHIP_CONTROLS: OpId = OpId(90);
+    pub const PUT_BUCKET_POLICY: OpId = OpId(91);
+    pub const PUT_BUCKET_REPLICATION: OpId = OpId(92);
+    pub const PUT_BUCKET_REQUEST_PAYMENT: OpId = OpId(93);
+    pub const PUT_BUCKET_TAGGING: OpId = OpId(94);
+    pub const PUT_BUCKET_VERSIONING: OpId = OpId(95);
+    pub const PUT_BUCKET_WEBSITE: OpId = OpId(96);
+    pub const PUT_OBJECT: OpId = OpId(97);
+    pub const PUT_OBJECT_ACL: OpId = OpId(98);
+    pub const PUT_OBJECT_ANNOTATION: OpId = OpId(99);
+    pub const PUT_OBJECT_LEGAL_HOLD: OpId = OpId(100);
+    pub const PUT_OBJECT_LOCK_CONFIGURATION: OpId = OpId(101);
+    pub const PUT_OBJECT_RETENTION: OpId = OpId(102);
+    pub const PUT_OBJECT_TAGGING: OpId = OpId(103);
+    pub const PUT_PUBLIC_ACCESS_BLOCK: OpId = OpId(104);
+    pub const RENAME_OBJECT: OpId = OpId(105);
+    pub const RESTORE_OBJECT: OpId = OpId(106);
+    pub const SELECT_OBJECT_CONTENT: OpId = OpId(107);
+    pub const UPDATE_BUCKET_METADATA_ANNOTATION_TABLE_CONFIGURATION: OpId = OpId(108);
+    pub const UPDATE_BUCKET_METADATA_INVENTORY_TABLE_CONFIGURATION: OpId = OpId(109);
+    pub const UPDATE_BUCKET_METADATA_JOURNAL_TABLE_CONFIGURATION: OpId = OpId(110);
+    pub const UPDATE_OBJECT_ENCRYPTION: OpId = OpId(111);
+    pub const UPLOAD_PART: OpId = OpId(112);
+    pub const UPLOAD_PART_COPY: OpId = OpId(113);
+    pub const WRITE_GET_OBJECT_RESPONSE: OpId = OpId(114);
 }
 
-pub static OPS: [OpMeta; 112] = [
+pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "AbortMultipartUpload",
         iam_action: IamAction("s3:AbortMultipartUpload"),
@@ -158,11 +161,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "CopyObject",
         iam_action: IamAction("s3:CopyObject"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -252,23 +255,29 @@ pub static OPS: [OpMeta; 112] = [
         name: "DeleteBucketCors",
         iam_action: IamAction("s3:DeleteBucketCors"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "DeleteBucketEncryption",
         iam_action: IamAction("s3:DeleteBucketEncryption"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "DeleteBucketIntelligentTieringConfiguration",
@@ -296,12 +305,15 @@ pub static OPS: [OpMeta; 112] = [
         name: "DeleteBucketLifecycle",
         iam_action: IamAction("s3:DeleteBucketLifecycle"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "DeleteBucketMetadataConfiguration",
@@ -340,66 +352,81 @@ pub static OPS: [OpMeta; 112] = [
         name: "DeleteBucketOwnershipControls",
         iam_action: IamAction("s3:DeleteBucketOwnershipControls"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "DeleteBucketPolicy",
         iam_action: IamAction("s3:DeleteBucketPolicy"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "DeleteBucketReplication",
         iam_action: IamAction("s3:DeleteBucketReplication"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "DeleteBucketTagging",
         iam_action: IamAction("s3:DeleteBucketTagging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "DeleteBucketWebsite",
         iam_action: IamAction("s3:DeleteBucketWebsite"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "DeleteObject",
         iam_action: IamAction("s3:DeleteObject"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -417,11 +444,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "DeleteObjectTagging",
         iam_action: IamAction("s3:DeleteObjectTagging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -439,12 +466,15 @@ pub static OPS: [OpMeta; 112] = [
         name: "DeletePublicAccessBlock",
         iam_action: IamAction("s3:DeletePublicAccessBlock"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "GetBucketAbac",
@@ -461,23 +491,29 @@ pub static OPS: [OpMeta; 112] = [
         name: "GetBucketAccelerateConfiguration",
         iam_action: IamAction("s3:GetBucketAccelerateConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketAcl",
         iam_action: IamAction("s3:GetBucketAcl"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketAnalyticsConfiguration",
@@ -494,6 +530,20 @@ pub static OPS: [OpMeta; 112] = [
         name: "GetBucketCors",
         iam_action: IamAction("s3:GetBucketCors"),
         resource: ResourceExtractor::PathParam("Bucket"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
+    },
+    OpMeta {
+        name: "GetBucketDefaultStorageClass",
+        iam_action: IamAction("s3:GetBucketDefaultStorageClass"),
+        resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -505,12 +555,15 @@ pub static OPS: [OpMeta; 112] = [
         name: "GetBucketEncryption",
         iam_action: IamAction("s3:GetBucketEncryption"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketIntelligentTieringConfiguration",
@@ -538,34 +591,43 @@ pub static OPS: [OpMeta; 112] = [
         name: "GetBucketLifecycleConfiguration",
         iam_action: IamAction("s3:GetBucketLifecycleConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketLocation",
         iam_action: IamAction("s3:GetBucketLocation"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketLogging",
         iam_action: IamAction("s3:GetBucketLogging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketMetadataConfiguration",
@@ -615,23 +677,29 @@ pub static OPS: [OpMeta; 112] = [
         name: "GetBucketOwnershipControls",
         iam_action: IamAction("s3:GetBucketOwnershipControls"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketPolicy",
         iam_action: IamAction("s3:GetBucketPolicy"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketPolicyStatus",
@@ -648,66 +716,81 @@ pub static OPS: [OpMeta; 112] = [
         name: "GetBucketReplication",
         iam_action: IamAction("s3:GetBucketReplication"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketRequestPayment",
         iam_action: IamAction("s3:GetBucketRequestPayment"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketTagging",
         iam_action: IamAction("s3:GetBucketTagging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketVersioning",
         iam_action: IamAction("s3:GetBucketVersioning"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetBucketWebsite",
         iam_action: IamAction("s3:GetBucketWebsite"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetObject",
         iam_action: IamAction("s3:GetObject"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -758,12 +841,15 @@ pub static OPS: [OpMeta; 112] = [
         name: "GetObjectLockConfiguration",
         iam_action: IamAction("s3:GetObjectLockConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "GetObjectRetention",
@@ -780,11 +866,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "GetObjectTagging",
         iam_action: IamAction("s3:GetObjectTagging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -799,8 +885,8 @@ pub static OPS: [OpMeta; 112] = [
         crud: None,
     },
     OpMeta {
-        name: "GetPublicAccessBlock",
-        iam_action: IamAction("s3:GetPublicAccessBlock"),
+        name: "GetPart",
+        iam_action: IamAction("s3:GetPart"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
@@ -808,6 +894,20 @@ pub static OPS: [OpMeta; 112] = [
         idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
+    },
+    OpMeta {
+        name: "GetPublicAccessBlock",
+        iam_action: IamAction("s3:GetPublicAccessBlock"),
+        resource: ResourceExtractor::PathParam("Bucket"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "HeadBucket",
@@ -827,11 +927,11 @@ pub static OPS: [OpMeta; 112] = [
         name: "HeadObject",
         iam_action: IamAction("s3:HeadObject"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -940,22 +1040,22 @@ pub static OPS: [OpMeta; 112] = [
         name: "ListObjects",
         iam_action: IamAction("s3:ListObjects"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
         name: "ListObjectsV2",
         iam_action: IamAction("s3:ListObjectsV2"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -984,23 +1084,29 @@ pub static OPS: [OpMeta; 112] = [
         name: "PutBucketAccelerateConfiguration",
         iam_action: IamAction("s3:PutBucketAccelerateConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutBucketAcl",
         iam_action: IamAction("s3:PutBucketAcl"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutBucketAnalyticsConfiguration",
@@ -1017,6 +1123,20 @@ pub static OPS: [OpMeta; 112] = [
         name: "PutBucketCors",
         iam_action: IamAction("s3:PutBucketCors"),
         resource: ResourceExtractor::PathParam("Bucket"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
+    },
+    OpMeta {
+        name: "PutBucketDefaultStorageClass",
+        iam_action: IamAction("s3:PutBucketDefaultStorageClass"),
+        resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -1028,12 +1148,15 @@ pub static OPS: [OpMeta; 112] = [
         name: "PutBucketEncryption",
         iam_action: IamAction("s3:PutBucketEncryption"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutBucketIntelligentTieringConfiguration",
@@ -1061,23 +1184,29 @@ pub static OPS: [OpMeta; 112] = [
         name: "PutBucketLifecycleConfiguration",
         iam_action: IamAction("s3:PutBucketLifecycleConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutBucketLogging",
         iam_action: IamAction("s3:PutBucketLogging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutBucketMetricsConfiguration",
@@ -1105,88 +1234,109 @@ pub static OPS: [OpMeta; 112] = [
         name: "PutBucketOwnershipControls",
         iam_action: IamAction("s3:PutBucketOwnershipControls"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutBucketPolicy",
         iam_action: IamAction("s3:PutBucketPolicy"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutBucketReplication",
         iam_action: IamAction("s3:PutBucketReplication"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutBucketRequestPayment",
         iam_action: IamAction("s3:PutBucketRequestPayment"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutBucketTagging",
         iam_action: IamAction("s3:PutBucketTagging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutBucketVersioning",
         iam_action: IamAction("s3:PutBucketVersioning"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutBucketWebsite",
         iam_action: IamAction("s3:PutBucketWebsite"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutObject",
         iam_action: IamAction("s3:PutObject"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -1226,12 +1376,15 @@ pub static OPS: [OpMeta; 112] = [
         name: "PutObjectLockConfiguration",
         iam_action: IamAction("s3:PutObjectLockConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutObjectRetention",
@@ -1248,23 +1401,26 @@ pub static OPS: [OpMeta; 112] = [
         name: "PutObjectTagging",
         iam_action: IamAction("s3:PutObjectTagging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
         name: "PutPublicAccessBlock",
         iam_action: IamAction("s3:PutPublicAccessBlock"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "bucket",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "RenameObject",
@@ -1386,7 +1542,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}/{Key+}",
-                query: &[],
+                query: &["uploadId"],
             },
         },
         Route {
@@ -1394,7 +1550,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{Bucket}/{Key+}",
-                query: &[],
+                query: &["uploadId"],
             },
         },
         Route {
@@ -1458,7 +1614,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}",
-                query: &["analytics"],
+                query: &["analytics", "id"],
             },
         },
         Route {
@@ -1482,7 +1638,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}",
-                query: &["intelligent-tiering"],
+                query: &["intelligent-tiering", "id"],
             },
         },
         Route {
@@ -1490,7 +1646,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}",
-                query: &["inventory"],
+                query: &["inventory", "id"],
             },
         },
         Route {
@@ -1522,7 +1678,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}",
-                query: &["metrics"],
+                query: &["metrics", "id"],
             },
         },
         Route {
@@ -1578,7 +1734,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{Bucket}/{Key+}",
-                query: &["annotation"],
+                query: &["annotation", "annotationName"],
             },
         },
         Route {
@@ -1634,7 +1790,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["analytics"],
+                query: &["analytics", "id"],
             },
         },
         Route {
@@ -1650,7 +1806,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["encryption"],
+                query: &["default-storage-class"],
             },
         },
         Route {
@@ -1658,7 +1814,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["intelligent-tiering"],
+                query: &["encryption"],
             },
         },
         Route {
@@ -1666,7 +1822,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["inventory"],
+                query: &["intelligent-tiering", "id"],
             },
         },
         Route {
@@ -1674,7 +1830,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["lifecycle"],
+                query: &["inventory", "id"],
             },
         },
         Route {
@@ -1682,7 +1838,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["location"],
+                query: &["lifecycle"],
             },
         },
         Route {
@@ -1690,7 +1846,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["logging"],
+                query: &["location"],
             },
         },
         Route {
@@ -1698,7 +1854,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["metadataConfiguration"],
+                query: &["logging"],
             },
         },
         Route {
@@ -1706,7 +1862,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["metadataTable"],
+                query: &["metadataConfiguration"],
             },
         },
         Route {
@@ -1714,7 +1870,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["metrics"],
+                query: &["metadataTable"],
             },
         },
         Route {
@@ -1722,7 +1878,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["notification"],
+                query: &["metrics", "id"],
             },
         },
         Route {
@@ -1730,7 +1886,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["ownershipControls"],
+                query: &["notification"],
             },
         },
         Route {
@@ -1738,7 +1894,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["policy"],
+                query: &["ownershipControls"],
             },
         },
         Route {
@@ -1746,7 +1902,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["policyStatus"],
+                query: &["policy"],
             },
         },
         Route {
@@ -1754,7 +1910,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["replication"],
+                query: &["policyStatus"],
             },
         },
         Route {
@@ -1762,7 +1918,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["requestPayment"],
+                query: &["replication"],
             },
         },
         Route {
@@ -1770,7 +1926,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["tagging"],
+                query: &["requestPayment"],
             },
         },
         Route {
@@ -1778,7 +1934,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["versioning"],
+                query: &["tagging"],
             },
         },
         Route {
@@ -1786,15 +1942,15 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["website"],
+                query: &["versioning"],
             },
         },
         Route {
             op: OpId(51),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}/{Key+}",
-                query: &[],
+                path: "/{Bucket}",
+                query: &["website"],
             },
         },
         Route {
@@ -1802,7 +1958,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["acl"],
+                query: &[],
             },
         },
         Route {
@@ -1810,7 +1966,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["annotation"],
+                query: &["acl"],
             },
         },
         Route {
@@ -1818,7 +1974,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["attributes"],
+                query: &["annotation", "annotationName"],
             },
         },
         Route {
@@ -1826,23 +1982,23 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["legal-hold"],
+                query: &["attributes"],
             },
         },
         Route {
             op: OpId(56),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}",
-                query: &["object-lock"],
+                path: "/{Bucket}/{Key+}",
+                query: &["legal-hold"],
             },
         },
         Route {
             op: OpId(57),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}/{Key+}",
-                query: &["retention"],
+                path: "/{Bucket}",
+                query: &["object-lock"],
             },
         },
         Route {
@@ -1850,7 +2006,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["tagging"],
+                query: &["retention"],
             },
         },
         Route {
@@ -1858,11 +2014,27 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["torrent"],
+                query: &["tagging"],
             },
         },
         Route {
             op: OpId(60),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{Bucket}/{Key+}",
+                query: &["torrent"],
+            },
+        },
+        Route {
+            op: OpId(61),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{Bucket}/{Key+}",
+                query: &["part", "partNumber", "uploadId"],
+            },
+        },
+        Route {
+            op: OpId(62),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
@@ -1870,35 +2042,19 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(61),
-            matcher: RouteMatch::Rest {
-                method: "HEAD",
-                path: "/{Bucket}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(62),
-            matcher: RouteMatch::Rest {
-                method: "HEAD",
-                path: "/{Bucket}/{Key+}",
-                query: &[],
-            },
-        },
-        Route {
             op: OpId(63),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "HEAD",
                 path: "/{Bucket}",
-                query: &["analytics"],
+                query: &[],
             },
         },
         Route {
             op: OpId(64),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/{Bucket}",
-                query: &["intelligent-tiering"],
+                method: "HEAD",
+                path: "/{Bucket}/{Key+}",
+                query: &[],
             },
         },
         Route {
@@ -1906,7 +2062,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["inventory"],
+                query: &["analytics"],
             },
         },
         Route {
@@ -1914,39 +2070,39 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["metrics"],
+                query: &["intelligent-tiering"],
             },
         },
         Route {
             op: OpId(67),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/",
-                query: &[],
+                path: "/{Bucket}",
+                query: &["inventory"],
             },
         },
         Route {
             op: OpId(68),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/",
-                query: &[],
+                path: "/{Bucket}",
+                query: &["metrics"],
             },
         },
         Route {
             op: OpId(69),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}",
-                query: &["uploads"],
+                path: "/",
+                query: &[],
             },
         },
         Route {
             op: OpId(70),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}/{Key+}",
-                query: &["annotation"],
+                path: "/",
+                query: &[],
             },
         },
         Route {
@@ -1954,15 +2110,15 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["versions"],
+                query: &["uploads"],
             },
         },
         Route {
             op: OpId(72),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}",
-                query: &[],
+                path: "/{Bucket}/{Key+}",
+                query: &["annotation"],
             },
         },
         Route {
@@ -1970,31 +2126,31 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["list-type"],
+                query: &["versions"],
             },
         },
         Route {
             op: OpId(74),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}/{Key+}",
+                path: "/{Bucket}",
                 query: &[],
             },
         },
         Route {
             op: OpId(75),
             matcher: RouteMatch::Rest {
-                method: "PUT",
+                method: "GET",
                 path: "/{Bucket}",
-                query: &["abac"],
+                query: &["list-type"],
             },
         },
         Route {
             op: OpId(76),
             matcher: RouteMatch::Rest {
-                method: "PUT",
-                path: "/{Bucket}",
-                query: &["accelerate"],
+                method: "GET",
+                path: "/{Bucket}/{Key+}",
+                query: &["uploadId"],
             },
         },
         Route {
@@ -2002,7 +2158,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["acl"],
+                query: &["abac"],
             },
         },
         Route {
@@ -2010,7 +2166,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["analytics"],
+                query: &["accelerate"],
             },
         },
         Route {
@@ -2018,7 +2174,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["cors"],
+                query: &["acl"],
             },
         },
         Route {
@@ -2026,7 +2182,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["encryption"],
+                query: &["analytics", "id"],
             },
         },
         Route {
@@ -2034,7 +2190,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["intelligent-tiering"],
+                query: &["cors"],
             },
         },
         Route {
@@ -2042,7 +2198,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["inventory"],
+                query: &["default-storage-class"],
             },
         },
         Route {
@@ -2050,7 +2206,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["lifecycle"],
+                query: &["encryption"],
             },
         },
         Route {
@@ -2058,7 +2214,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["logging"],
+                query: &["intelligent-tiering", "id"],
             },
         },
         Route {
@@ -2066,7 +2222,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["metrics"],
+                query: &["inventory", "id"],
             },
         },
         Route {
@@ -2074,7 +2230,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["notification"],
+                query: &["lifecycle"],
             },
         },
         Route {
@@ -2082,7 +2238,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["ownershipControls"],
+                query: &["logging"],
             },
         },
         Route {
@@ -2090,7 +2246,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["policy"],
+                query: &["metrics", "id"],
             },
         },
         Route {
@@ -2098,7 +2254,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["replication"],
+                query: &["notification"],
             },
         },
         Route {
@@ -2106,7 +2262,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["requestPayment"],
+                query: &["ownershipControls"],
             },
         },
         Route {
@@ -2114,7 +2270,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["tagging"],
+                query: &["policy"],
             },
         },
         Route {
@@ -2122,7 +2278,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["versioning"],
+                query: &["replication"],
             },
         },
         Route {
@@ -2130,31 +2286,31 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["website"],
+                query: &["requestPayment"],
             },
         },
         Route {
             op: OpId(94),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/{Bucket}/{Key+}",
-                query: &[],
+                path: "/{Bucket}",
+                query: &["tagging"],
             },
         },
         Route {
             op: OpId(95),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/{Bucket}/{Key+}",
-                query: &["acl"],
+                path: "/{Bucket}",
+                query: &["versioning"],
             },
         },
         Route {
             op: OpId(96),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/{Bucket}/{Key+}",
-                query: &["annotation"],
+                path: "/{Bucket}",
+                query: &["website"],
             },
         },
         Route {
@@ -2162,15 +2318,15 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &["legal-hold"],
+                query: &[],
             },
         },
         Route {
             op: OpId(98),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/{Bucket}",
-                query: &["object-lock"],
+                path: "/{Bucket}/{Key+}",
+                query: &["acl"],
             },
         },
         Route {
@@ -2178,7 +2334,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &["retention"],
+                query: &["annotation", "annotationName"],
             },
         },
         Route {
@@ -2186,7 +2342,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &["tagging"],
+                query: &["legal-hold"],
             },
         },
         Route {
@@ -2194,7 +2350,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["publicAccessBlock"],
+                query: &["object-lock"],
             },
         },
         Route {
@@ -2202,11 +2358,35 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &["renameObject"],
+                query: &["retention"],
             },
         },
         Route {
             op: OpId(103),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{Bucket}/{Key+}",
+                query: &["tagging"],
+            },
+        },
+        Route {
+            op: OpId(104),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{Bucket}",
+                query: &["publicAccessBlock"],
+            },
+        },
+        Route {
+            op: OpId(105),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{Bucket}/{Key+}",
+                query: &["renameObject"],
+            },
+        },
+        Route {
+            op: OpId(106),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{Bucket}/{Key+}",
@@ -2214,7 +2394,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(104),
+            op: OpId(107),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{Bucket}/{Key+}",
@@ -2222,7 +2402,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(105),
+            op: OpId(108),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
@@ -2230,7 +2410,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(106),
+            op: OpId(109),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
@@ -2238,7 +2418,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(107),
+            op: OpId(110),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
@@ -2246,7 +2426,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(108),
+            op: OpId(111),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
@@ -2254,23 +2434,23 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(109),
+            op: OpId(112),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &[],
+                query: &["partNumber", "uploadId"],
             },
         },
         Route {
-            op: OpId(110),
+            op: OpId(113),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &[],
+                query: &["partNumber", "uploadId"],
             },
         },
         Route {
-            op: OpId(111),
+            op: OpId(114),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/WriteGetObjectResponse",
@@ -2280,25 +2460,6 @@ pub static ROUTES: RouteTable = RouteTable {
     ],
 };
 
-pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {
-    type_name: "bucket",
-    hints: &[
-        ("arn_output", "BucketArn"),
-        ("arn_template", "arn:{partition}:s3:::{name}"),
-        ("created_field", "CreationDate"),
-        ("display", "S3"),
-        ("exists_code", "BucketAlreadyOwnedByYou"),
-        ("id_field", "Bucket"),
-        ("list_field", "Buckets"),
-        ("list_item_fields", "Name,CreationDate,BucketRegion"),
-        ("name_field", "Bucket"),
-        ("name_output", "Name"),
-        ("not_found_code", "NoSuchBucket"),
-        ("redact", "CreateBucketConfiguration,ACL"),
-        ("returns", "empty"),
-        ("status.DeleteBucket", "204"),
-        ("xml.item.Buckets", "Bucket"),
-        ("xml.ns", "http://s3.amazonaws.com/doc/2006-03-01/"),
-        ("xml_root.ListBuckets", "ListAllMyBucketsResult"),
-    ],
-}];
+pub static CRUD_RESOURCES: [CrudResource; 1] = [
+    CrudResource { type_name: "bucket", hints: &[("arn_output", "BucketArn"), ("arn_template", "arn:{partition}:s3:::{name}"), ("copy.CreateBucket", "Tagging.TagSet=CreateBucketConfiguration.Tags"), ("created_field", "CreationDate"), ("default.GetBucketAccelerateConfiguration", "{}"), ("default.GetBucketAcl", "{\"Owner\":{\"ID\":\"75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a\",\"DisplayName\":\"mcle\"},\"AccessControlList\":{\"Grant\":[{\"Grantee\":{\"@xmlns:xsi\":\"http://www.w3.org/2001/XMLSchema-instance\",\"@xsi:type\":\"CanonicalUser\",\"ID\":\"75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a\",\"DisplayName\":\"mcle\"},\"Permission\":\"FULL_CONTROL\"}]}}"), ("default.GetBucketEncryption", "{\"Rule\":[{\"ApplyServerSideEncryptionByDefault\":{\"SSEAlgorithm\":\"AES256\"},\"BucketKeyEnabled\":false}]}"), ("default.GetBucketLocation", "{}"), ("default.GetBucketLogging", "{}"), ("default.GetBucketRequestPayment", "{\"Payer\":\"BucketOwner\"}"), ("default.GetBucketVersioning", "{}"), ("display", "S3"), ("exists_code", "BucketAlreadyOwnedByYou"), ("field.DeleteBucketCors", "CORSConfiguration"), ("field.DeleteBucketEncryption", "ServerSideEncryptionConfiguration"), ("field.DeleteBucketLifecycle", "LifecycleConfiguration"), ("field.DeleteBucketOwnershipControls", "OwnershipControls"), ("field.DeleteBucketPolicy", "Policy"), ("field.DeleteBucketReplication", "ReplicationConfiguration"), ("field.DeleteBucketTagging", "Tagging"), ("field.DeleteBucketWebsite", "WebsiteConfiguration"), ("field.DeletePublicAccessBlock", "PublicAccessBlockConfiguration"), ("field.GetBucketAccelerateConfiguration", "AccelerateConfiguration"), ("field.GetBucketAcl", "AccessControlPolicy"), ("field.GetBucketCors", "CORSConfiguration"), ("field.GetBucketEncryption", "ServerSideEncryptionConfiguration"), ("field.GetBucketLifecycleConfiguration", "LifecycleConfiguration"), ("field.GetBucketLocation", "LocationConstraint"), ("field.GetBucketLogging", "BucketLoggingStatus"), ("field.GetBucketOwnershipControls", "OwnershipControls"), ("field.GetBucketPolicy", "Policy"), ("field.GetBucketReplication", "ReplicationConfiguration"), ("field.GetBucketRequestPayment", "RequestPaymentConfiguration"), ("field.GetBucketTagging", "Tagging"), ("field.GetBucketVersioning", "VersioningConfiguration"), ("field.GetBucketWebsite", "WebsiteConfiguration"), ("field.GetObjectLockConfiguration", "ObjectLockConfiguration"), ("field.GetPublicAccessBlock", "PublicAccessBlockConfiguration"), ("field.PutBucketAccelerateConfiguration", "AccelerateConfiguration"), ("field.PutBucketAcl", "AccessControlPolicy"), ("field.PutBucketCors", "CORSConfiguration"), ("field.PutBucketEncryption", "ServerSideEncryptionConfiguration"), ("field.PutBucketLifecycleConfiguration", "LifecycleConfiguration"), ("field.PutBucketLogging", "BucketLoggingStatus"), ("field.PutBucketOwnershipControls", "OwnershipControls"), ("field.PutBucketPolicy", "Policy"), ("field.PutBucketReplication", "ReplicationConfiguration"), ("field.PutBucketRequestPayment", "RequestPaymentConfiguration"), ("field.PutBucketTagging", "Tagging"), ("field.PutBucketVersioning", "VersioningConfiguration"), ("field.PutBucketWebsite", "WebsiteConfiguration"), ("field.PutObjectLockConfiguration", "ObjectLockConfiguration"), ("field.PutPublicAccessBlock", "PublicAccessBlockConfiguration"), ("id_field", "Bucket"), ("list_field", "Buckets"), ("list_item_fields", "Name,CreationDate,BucketRegion"), ("missing.GetBucketCors", "NoSuchCORSConfiguration"), ("missing.GetBucketLifecycleConfiguration", "NoSuchLifecycleConfiguration"), ("missing.GetBucketOwnershipControls", "OwnershipControlsNotFoundError"), ("missing.GetBucketPolicy", "NoSuchBucketPolicy"), ("missing.GetBucketReplication", "ReplicationConfigurationNotFoundError"), ("missing.GetBucketTagging", "NoSuchTagSet"), ("missing.GetBucketWebsite", "NoSuchWebsiteConfiguration"), ("missing.GetObjectLockConfiguration", "ObjectLockConfigurationNotFoundError"), ("missing.GetPublicAccessBlock", "NoSuchPublicAccessBlockConfiguration"), ("name_field", "Bucket"), ("name_output", "Name"), ("not_found_code", "NoSuchBucket"), ("out.GetBucketAccelerateConfiguration", "spread"), ("out.GetBucketAcl", "spread"), ("out.GetBucketCors", "spread"), ("out.GetBucketEncryption", "spread"), ("out.GetBucketLifecycleConfiguration", "spread"), ("out.GetBucketLocation", "spread"), ("out.GetBucketLogging", "spread"), ("out.GetBucketOwnershipControls", "spread"), ("out.GetBucketPolicy", "payload"), ("out.GetBucketReplication", "spread"), ("out.GetBucketRequestPayment", "spread"), ("out.GetBucketTagging", "spread"), ("out.GetBucketVersioning", "spread"), ("out.GetBucketWebsite", "spread"), ("out.GetObjectLockConfiguration", "spread"), ("out.GetPublicAccessBlock", "spread"), ("payload.PutBucketPolicy", "1"), ("redact", "CreateBucketConfiguration,ACL"), ("returns", "empty"), ("status.DeleteBucket", "204"), ("status.DeleteBucketCors", "204"), ("status.DeleteBucketEncryption", "204"), ("status.DeleteBucketLifecycle", "204"), ("status.DeleteBucketOwnershipControls", "204"), ("status.DeleteBucketPolicy", "204"), ("status.DeleteBucketReplication", "204"), ("status.DeleteBucketTagging", "204"), ("status.DeleteBucketWebsite", "204"), ("status.DeletePublicAccessBlock", "204"), ("unset.DeleteBucketCors", "1"), ("unset.DeleteBucketEncryption", "1"), ("unset.DeleteBucketLifecycle", "1"), ("unset.DeleteBucketOwnershipControls", "1"), ("unset.DeleteBucketPolicy", "1"), ("unset.DeleteBucketReplication", "1"), ("unset.DeleteBucketTagging", "1"), ("unset.DeleteBucketWebsite", "1"), ("unset.DeletePublicAccessBlock", "1"), ("xml.flat.AllowedHeaders", "1"), ("xml.flat.AllowedMethods", "1"), ("xml.flat.AllowedOrigins", "1"), ("xml.flat.CORSRules", "1"), ("xml.flat.EncryptionType", "1"), ("xml.flat.ExposeHeaders", "1"), ("xml.flat.NoncurrentVersionTransitions", "1"), ("xml.flat.Prefixes", "1"), ("xml.flat.Rules", "1"), ("xml.flat.Tags", "1"), ("xml.flat.Transitions", "1"), ("xml.item.Buckets", "Bucket"), ("xml.item.EncryptionType", "EncryptionType"), ("xml.item.Grants", "Grant"), ("xml.item.Prefixes", "Prefix"), ("xml.item.RoutingRules", "RoutingRule"), ("xml.item.TagSet", "Tag"), ("xml.item.Tags", "Tag"), ("xml.item.TargetGrants", "Grant"), ("xml.name.AllowedHeaders", "AllowedHeader"), ("xml.name.AllowedMethods", "AllowedMethod"), ("xml.name.AllowedOrigins", "AllowedOrigin"), ("xml.name.BlockPublicAcls", "BlockPublicAcls"), ("xml.name.BlockPublicPolicy", "BlockPublicPolicy"), ("xml.name.CORSRules", "CORSRule"), ("xml.name.ExposeHeaders", "ExposeHeader"), ("xml.name.GetBucketAcl.Grants", "AccessControlList"), ("xml.name.GetBucketCors.CORSRules", "CORSRule"), ("xml.name.GetBucketLifecycleConfiguration.Rules", "Rule"), ("xml.name.GetBucketVersioning.MFADelete", "MfaDelete"), ("xml.name.Grants", "AccessControlList"), ("xml.name.IgnorePublicAcls", "IgnorePublicAcls"), ("xml.name.MFADelete", "MfaDelete"), ("xml.name.NoncurrentVersionTransitions", "NoncurrentVersionTransition"), ("xml.name.PartitionedPrefix", "PartitionedPrefix"), ("xml.name.Prefixes", "Prefix"), ("xml.name.RestrictPublicBuckets", "RestrictPublicBuckets"), ("xml.name.Rules", "Rule"), ("xml.name.SimplePrefix", "SimplePrefix"), ("xml.name.Tags", "Tag"), ("xml.name.Transitions", "Transition"), ("xml.name.Type", "xsi:type"), ("xml.ns", "http://s3.amazonaws.com/doc/2006-03-01/"), ("xml_root.GetBucketAccelerateConfiguration", "AccelerateConfiguration"), ("xml_root.GetBucketAcl", "AccessControlPolicy"), ("xml_root.GetBucketCors", "CORSConfiguration"), ("xml_root.GetBucketEncryption", "ServerSideEncryptionConfiguration"), ("xml_root.GetBucketLifecycleConfiguration", "LifecycleConfiguration"), ("xml_root.GetBucketLocation", "LocationConstraint"), ("xml_root.GetBucketLogging", "BucketLoggingStatus"), ("xml_root.GetBucketOwnershipControls", "OwnershipControls"), ("xml_root.GetBucketReplication", "ReplicationConfiguration"), ("xml_root.GetBucketRequestPayment", "RequestPaymentConfiguration"), ("xml_root.GetBucketTagging", "Tagging"), ("xml_root.GetBucketVersioning", "VersioningConfiguration"), ("xml_root.GetBucketWebsite", "WebsiteConfiguration"), ("xml_root.GetObjectLockConfiguration", "ObjectLockConfiguration"), ("xml_root.GetPublicAccessBlock", "PublicAccessBlockConfiguration"), ("xml_root.ListBuckets", "ListAllMyBucketsResult")] },
+];

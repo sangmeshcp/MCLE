@@ -1,0 +1,109 @@
+[service]
+cloud = "azure"
+name = "compute"
+display = "Azure virtual machines and managed disks (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Compute virtual machines 2024-03-01, disks 2023-04-02)"
+format = "openapi"
+spec = "specs/azure/api/compute-vm.json"
+extra_specs = ["specs/azure/api/compute-disk.json"]
+version = "2024-03-01"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.virtual_machine]
+type = "Microsoft.Compute/virtualMachines"
+
+[crud.resources.extension]
+type = "Microsoft.Compute/virtualMachines/extensions"
+
+[crud.resources.disk]
+type = "Microsoft.Compute/disks"
+create_status = "200"
+defaults = '{"sku":{"name":"Standard_LRS","tier":"Standard"},"properties":{"diskState":"Unattached","encryption":{"type":"EncryptionAtRestWithPlatformKey"},"networkAccessPolicy":"AllowAll","publicNetworkAccess":"Enabled"}}'
+
+[ops.VirtualMachines_CreateOrUpdate]
+crud = "virtual_machine:upsert"
+[ops.VirtualMachines_Get]
+crud = "virtual_machine:read"
+[ops.VirtualMachines_Update]
+crud = "virtual_machine:update"
+[ops.VirtualMachines_Delete]
+crud = "virtual_machine:delete"
+[ops.VirtualMachines_List]
+crud = "virtual_machine:list"
+[ops.VirtualMachines_ListAll]
+crud = "virtual_machine:list"
+[ops.VirtualMachines_InstanceView]
+custom = true
+[ops.VirtualMachines_Start]
+custom = true
+[ops.VirtualMachines_PowerOff]
+custom = true
+[ops.VirtualMachines_Deallocate]
+custom = true
+[ops.VirtualMachines_Restart]
+custom = true
+[ops.VirtualMachineExtensions_CreateOrUpdate]
+crud = "extension:upsert"
+[ops.VirtualMachineExtensions_Get]
+crud = "extension:read"
+[ops.VirtualMachineExtensions_Update]
+crud = "extension:update"
+[ops.VirtualMachineExtensions_Delete]
+crud = "extension:delete"
+[ops.VirtualMachineExtensions_List]
+crud = "extension:list"
+[ops.Disks_CreateOrUpdate]
+crud = "disk:upsert"
+[ops.Disks_Get]
+crud = "disk:read"
+[ops.Disks_Update]
+crud = "disk:update"
+[ops.Disks_Delete]
+crud = "disk:delete"
+[ops.Disks_List]
+crud = "disk:list"
+[ops.Disks_ListByResourceGroup]
+crud = "disk:list"
+[ops.VirtualMachines_ListByLocation]
+level = "L0"
+[ops.VirtualMachines_Capture]
+level = "L0"
+[ops.VirtualMachines_ConvertToManagedDisks]
+level = "L0"
+[ops.VirtualMachines_Generalize]
+level = "L0"
+[ops.VirtualMachines_ListAvailableSizes]
+level = "L0"
+[ops.VirtualMachines_Reapply]
+level = "L0"
+[ops.VirtualMachines_Redeploy]
+level = "L0"
+[ops.VirtualMachines_Reimage]
+level = "L0"
+[ops.VirtualMachines_RetrieveBootDiagnosticsData]
+level = "L0"
+[ops.VirtualMachines_PerformMaintenance]
+level = "L0"
+[ops.VirtualMachines_SimulateEviction]
+level = "L0"
+[ops.VirtualMachines_AssessPatches]
+level = "L0"
+[ops.VirtualMachines_InstallPatches]
+level = "L0"
+[ops.VirtualMachines_AttachDetachDataDisks]
+level = "L0"
+[ops.Disks_GrantAccess]
+level = "L0"
+[ops.Disks_RevokeAccess]
+level = "L0"

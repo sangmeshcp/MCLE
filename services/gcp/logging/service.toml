@@ -1,0 +1,52 @@
+[service]
+cloud = "gcp"
+name = "logging"
+display = "Cloud Logging"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (logging/v2)"
+format = "discovery"
+spec = "specs/gcp/api/logging.v2.json"
+version = "v2"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.sink]
+parent_template = "projects/{projectsId}"
+collection = "sinks"
+id_body = "name"
+id_param = "sinksId"
+list_field = "sinks"
+short_name = "true"
+create_time = "createTime"
+defaults = '{"writerIdentity": "serviceAccount:service-org-0@gcp-sa-logging.iam.gserviceaccount.com", "outputVersionFormat": "V2"}'
+
+[ops."projects.sinks.create"]
+crud = "sink:create"
+level = "L1"
+
+[ops."projects.sinks.get"]
+crud = "sink:read"
+level = "L1"
+
+[ops."projects.sinks.list"]
+crud = "sink:list"
+level = "L1"
+
+[ops."projects.sinks.patch"]
+crud = "sink:update"
+level = "L1"
+
+[ops."projects.sinks.update"]
+crud = "sink:update"
+level = "L1"
+
+[ops."projects.sinks.delete"]
+crud = "sink:delete"
+level = "L1"

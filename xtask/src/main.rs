@@ -13,6 +13,7 @@ mod scaffold;
 mod shapes;
 mod spec;
 mod status;
+mod sync;
 
 use anyhow::{bail, Result};
 
@@ -28,6 +29,9 @@ Commands:
   dist --target T [--out DIR] [--binary PATH]
                            build (or take PATH) and package mcle-<version>-<T>.tar.gz
   dist --checksums DIR     write DIR/SHA256SUMS for all archives in DIR
+  spec-sync [--write] [--report FILE]
+                           fetch vendored specs at upstream HEAD, report contract changes;
+                           --write updates them and retains operations removed upstream
   ci                       all of: codegen --check, bundle --check, status --check, check-deps, lint-manifests
   tf-test --cloud C        (P3) Terraform check pipeline
   parity-record            (P4) record parity fixtures against a real account
@@ -70,6 +74,13 @@ fn main() -> Result<()> {
                 std::path::PathBuf::from(arg(&args, "--out").unwrap_or_else(|| "dist".into()));
             std::fs::create_dir_all(&out)?;
             dist::package(&target, &out, arg(&args, "--binary").map(Into::into)).map(|_| ())
+        }
+        Some("spec-sync") => {
+            sync::sync(
+                args.iter().any(|a| a == "--write"),
+                arg(&args, "--report").as_deref(),
+            )?;
+            Ok(())
         }
         Some("ci") => {
             gen::run(true)?;

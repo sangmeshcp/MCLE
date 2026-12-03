@@ -86,8 +86,9 @@ pub async fn adapter_errors(s: &TestServer) {
         .filter_map(Value::as_str)
     {
         let r = s
+            // PATCH: a GET on `/a/b` is a real AWS route (S3 GetObject).
             .request(
-                "GET",
+                "PATCH",
                 "/mcle-conformance/no-such-route",
                 &[("x-mcle-cloud", cloud)],
                 "",

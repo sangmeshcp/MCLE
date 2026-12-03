@@ -148,6 +148,8 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
                     Verb::parse(v).with_context(|| format!("{}: bad verb `{v}`", o.name))?,
                 ))
             }
+            // A custom op is served by the facade; never bind it by name guess.
+            None if ov.custom => None,
             None => o
                 .crud_guess
                 .clone()
@@ -169,6 +171,12 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
                 "L0".into()
             }
         });
+        // A name-guessed binding on an op that stays at L0 would claim CRUD it doesn't serve.
+        let crud = if ov.crud.is_none() && level == "L0" {
+            None
+        } else {
+            crud
+        };
         let iam_action = ov
             .iam_action
             .clone()
@@ -236,7 +244,7 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
     Ok(Resolved {
         auto_hints,
         protocol: ir.protocol,
-        signing_name: ir.signing_name,
+        signing_name: t.service.signing_name.clone().unwrap_or(ir.signing_name),
         ops,
         catalog,
         unknown_overrides,
@@ -259,9 +267,15 @@ fn auto_hints(
             .iter()
             .filter(|o| o.crud.as_ref().is_some_and(|(t, _)| t == ty))
             .collect();
-        let names: Vec<String> = bound.iter().map(|o| o.name.clone()).collect();
+        let mut names: Vec<String> = bound.iter().map(|o| o.name.clone()).collect();
+        // `xml_ops`: custom ops whose output shapes also feed this resource's XML hints.
+        if let Some(extra) = entry.toml.crud.resources[ty].get("xml_ops") {
+            names.extend(extra.split(',').map(|s| s.trim().to_string()));
+        }
         let mut h = if matches!(protocol, "awsQuery" | "ec2Query" | "restXml") {
             crate::spec::smithy::xml_hints(&doc, &names)
+        } else if protocol == "rpcv2Cbor" {
+            crate::spec::smithy::cbor_hints(&doc, &names)
         } else {
             BTreeMap::new()
         };

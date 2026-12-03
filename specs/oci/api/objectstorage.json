@@ -43,6 +43,11 @@
       "delete": {
         "operationId": "DeleteObject"
       }
+    },
+    "/n/{namespaceName}/b/{bucketName}/retentionRules": {
+      "get": {
+        "operationId": "ListRetentionRules"
+      }
     }
   }
 }

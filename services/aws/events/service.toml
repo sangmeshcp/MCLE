@@ -1,0 +1,75 @@
+[service]
+cloud = "aws"
+name = "events"
+display = "EventBridge"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/events.json"
+version = "2015-10-07"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.rule]
+display = "EventBridge"
+name_field = "Name"
+id_field = "Name"
+"id_field.PutTargets" = "Rule"
+"id_field.RemoveTargets" = "Rule"
+"id_field.ListTargetsByRule" = "Rule"
+"id_field.ListTagsForResource" = "ResourceARN"
+"id_field.TagResource" = "ResourceARN"
+arn_template = "arn:{partition}:events:{region}:{account}:rule/{name}"
+arn_output = "Arn"
+name_output = "Name"
+defaults = '{"State":"ENABLED","EventBusName":"default","Targets":[],"Tags":[]}'
+list_field = "Rules"
+returns = "record"
+"returns.PutRule" = "const:{}"
+"returns.DeleteRule" = "empty"
+"returns.PutTargets" = 'const:{"FailedEntryCount":0,"FailedEntries":[]}'
+"returns.RemoveTargets" = 'const:{"FailedEntryCount":0,"FailedEntries":[]}'
+"returns.TagResource" = "empty"
+"list_upsert.PutTargets" = "Targets:Id"
+"list_remove.RemoveTargets" = "Targets:Id:Ids"
+"field.ListTargetsByRule" = "Targets"
+"out.ListTargetsByRule" = "Targets"
+"field.ListTagsForResource" = "Tags"
+"out.ListTagsForResource" = "Tags"
+"field.TagResource" = "Tags"
+not_found_code = "ResourceNotFoundException"
+
+[ops.PutRule]
+crud = "rule:upsert"
+level = "L1"
+[ops.DescribeRule]
+crud = "rule:read"
+level = "L1"
+[ops.ListRules]
+crud = "rule:list"
+level = "L1"
+[ops.DeleteRule]
+crud = "rule:delete"
+level = "L1"
+[ops.PutTargets]
+crud = "rule:update"
+level = "L1"
+[ops.RemoveTargets]
+crud = "rule:update"
+level = "L1"
+[ops.ListTargetsByRule]
+crud = "rule:read"
+level = "L1"
+[ops.ListTagsForResource]
+crud = "rule:read"
+level = "L1"
+[ops.TagResource]
+crud = "rule:update"
+level = "L1"

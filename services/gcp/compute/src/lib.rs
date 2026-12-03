@@ -1,0 +1,996 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+use mcle_cloud_gcp::{digits, ts};
+use mcle_engine_crud::CrudEngine;
+use mcle_sdk::crud::{CrudRecord, CrudTarget};
+use mcle_sdk::error::ErrorKind;
+use mcle_sdk::{
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Map, Value};
+use std::sync::Arc;
+
+const BASE: &str = "https://www.googleapis.com/compute/v1/";
+const OPERATION: &str = "compute_operation";
+
+#[derive(Clone, Copy, PartialEq)]
+enum Scope {
+    Global,
+    Region,
+    Zone,
+}
+
+/// A collection: its API resource name, scope, path parameter and URL segment.
+struct Coll {
+    api: &'static str,
+    scope: Scope,
+    param: &'static str,
+    segment: &'static str,
+    kind: &'static str,
+}
+
+const COLLS: &[Coll] = &[
+    Coll {
+        api: "networks",
+        scope: Scope::Global,
+        param: "network",
+        segment: "networks",
+        kind: "network",
+    },
+    Coll {
+        api: "subnetworks",
+        scope: Scope::Region,
+        param: "subnetwork",
+        segment: "subnetworks",
+        kind: "subnetwork",
+    },
+    Coll {
+        api: "firewalls",
+        scope: Scope::Global,
+        param: "firewall",
+        segment: "firewalls",
+        kind: "firewall",
+    },
+    Coll {
+        api: "addresses",
+        scope: Scope::Region,
+        param: "address",
+        segment: "addresses",
+        kind: "address",
+    },
+    Coll {
+        api: "globalAddresses",
+        scope: Scope::Global,
+        param: "address",
+        segment: "addresses",
+        kind: "address",
+    },
+    Coll {
+        api: "routers",
+        scope: Scope::Region,
+        param: "router",
+        segment: "routers",
+        kind: "router",
+    },
+    Coll {
+        api: "disks",
+        scope: Scope::Zone,
+        param: "disk",
+        segment: "disks",
+        kind: "disk",
+    },
+    Coll {
+        api: "instances",
+        scope: Scope::Zone,
+        param: "instance",
+        segment: "instances",
+        kind: "instance",
+    },
+    Coll {
+        api: "instanceGroupManagers",
+        scope: Scope::Zone,
+        param: "instanceGroupManager",
+        segment: "instanceGroupManagers",
+        kind: "instanceGroupManager",
+    },
+    Coll {
+        api: "instanceTemplates",
+        scope: Scope::Global,
+        param: "instanceTemplate",
+        segment: "instanceTemplates",
+        kind: "instanceTemplate",
+    },
+];
+
+/// Fields the service owns; inserts and updates never take them from the client.
+const OWNED: [&str; 7] = [
+    "id",
+    "kind",
+    "selfLink",
+    "creationTimestamp",
+    "region",
+    "zone",
+    "status",
+];
+
+/// Compute Engine resources as Compute stores them: every mutation answers with a finished
+/// operation, references are kept as full URLs.
+pub struct Compute {
+    engine: CrudEngine,
+    host: Host,
+}
+
+pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    let _ = adapter;
+    Arc::new(Compute {
+        engine: CrudEngine::new(host),
+        host: host.clone(),
+    })
+}
+
+fn error(kind: ErrorKind, reason: &str, msg: impl Into<String>) -> CloudError {
+    CloudError::new(kind, msg).with_code(reason)
+}
+
+/// `projects/p/global/networks/n` from a full URL, a partial path or a bare name.
+fn full_url(project: &str, scope: &str, segment: &str, value: &str) -> String {
+    if value.starts_with("https://") {
+        return value.to_string();
+    }
+    if let Some(i) = value.find("projects/") {
+        return format!("{BASE}{}", &value[i..]);
+    }
+    if value.contains('/') {
+        return format!("{BASE}projects/{project}/{value}");
+    }
+    format!("{BASE}projects/{project}/{scope}/{segment}/{value}")
+}
+
+fn set(body: &mut Map<String, Value>, k: &str, v: Value) {
+    body.entry(k).or_insert(v);
+}
+
+fn last(url: &str) -> &str {
+    url.rsplit('/').next().unwrap_or(url)
+}
+
+fn location(input: &OpInput, scope: Scope) -> String {
+    match scope {
+        Scope::Global => "global".into(),
+        Scope::Region => format!("regions/{}", input.param("region").unwrap_or_default()),
+        Scope::Zone => format!("zones/{}", input.param("zone").unwrap_or_default()),
+    }
+}
+
+fn region_of_zone(zone: &str) -> &str {
+    zone.rsplit_once('-').map_or(zone, |(r, _)| r)
+}
+
+impl Compute {
+    fn now(&self) -> String {
+        ts(self.host.clock.now())
+    }
+
+    fn fingerprint(&self) -> String {
+        self.host.ids.hex(8)
+    }
+
+    fn operation(
+        &self,
+        ctx: &RequestContext,
+        project: &str,
+        loc: &str,
+        kind: &str,
+        target: &str,
+        target_id: &str,
+    ) -> Result<Value, CloudError> {
+        let name = format!(
+            "operation-{}-{}",
+            self.host.clock.now().unix_timestamp(),
+            self.host.ids.hex(12)
+        );
+        let key = format!("projects/{project}/{loc}/operations/{name}");
+        let now = self.now();
+        let mut op = json!({
+            "kind": "compute#operation",
+            "id": digits(&self.host, 19),
+            "name": name,
+            "operationType": kind,
+            "targetLink": format!("{BASE}{target}"),
+            "targetId": target_id,
+            "status": "DONE",
+            "user": "mcle@mcle-project.iam.gserviceaccount.com",
+            "progress": 100,
+            "insertTime": now,
+            "startTime": now,
+            "endTime": now,
+            "selfLink": format!("{BASE}{key}"),
+        });
+        if let Some(z) = loc.strip_prefix("zones/") {
+            op["zone"] = json!(format!("{BASE}projects/{project}/zones/{z}"));
+        } else if let Some(r) = loc.strip_prefix("regions/") {
+            op["region"] = json!(format!("{BASE}projects/{project}/regions/{r}"));
+        }
+        let t = CrudTarget {
+            id: key,
+            name,
+            parent: format!("projects/{project}/{loc}/operations/"),
+        };
+        self.engine
+            .create(&ctx.sandbox, OPERATION, &t, op.clone())?;
+        Ok(op)
+    }
+
+    fn get(&self, ctx: &RequestContext, coll: &Coll, key: &str) -> Result<CrudRecord, CloudError> {
+        let by_id = || {
+            let (prefix, id) = key.rsplit_once('/')?;
+            if !id.bytes().all(|b| b.is_ascii_digit()) {
+                return None;
+            }
+            self.engine
+                .list_all_with_id_prefix(&ctx.sandbox, &format!("{prefix}/"))
+                .into_iter()
+                .find(|r| r.body["id"] == id)
+        };
+        self.engine
+            .get(&ctx.sandbox, coll.kind, key)
+            .or_else(by_id)
+            .ok_or_else(|| {
+                error(
+                    ErrorKind::NotFound,
+                    "notFound",
+                    format!("The resource '{key}' was not found"),
+                )
+            })
+    }
+
+    fn defaults(
+        &self,
+        ctx: &RequestContext,
+        coll: &Coll,
+        project: &str,
+        loc: &str,
+        body: &mut Map<String, Value>,
+    ) -> Result<(), CloudError> {
+        let region = loc.strip_prefix("regions/").unwrap_or_default().to_string();
+        let zone = loc.strip_prefix("zones/").unwrap_or_default().to_string();
+        let mut url_field = |field: &str, scope: &str, segment: &str| {
+            if let Some(v) = body.get(field).and_then(Value::as_str) {
+                let u = full_url(project, scope, segment, v);
+                body.insert(field.into(), json!(u));
+            }
+        };
+        url_field("network", "global", "networks");
+        url_field("subnetwork", &format!("regions/{region}"), "subnetworks");
+        match coll.kind {
+            "network" => {
+                set(body, "autoCreateSubnetworks", json!(true));
+                set(body, "routingConfig", json!({"routingMode": "REGIONAL"}));
+                set(body, "mtu", json!(1460));
+                set(
+                    body,
+                    "networkFirewallPolicyEnforcementOrder",
+                    json!("AFTER_CLASSIC_FIREWALL"),
+                );
+            }
+            "subnetwork" => {
+                let cidr = body
+                    .get("ipCidrRange")
+                    .and_then(Value::as_str)
+                    .unwrap_or("10.0.0.0/24");
+                let gw = cidr.split('/').next().unwrap_or_default();
+                let gw = match gw.rsplit_once('.') {
+                    Some((a, _)) => format!("{a}.1"),
+                    None => gw.to_string(),
+                };
+                set(body, "gatewayAddress", json!(gw));
+                set(body, "privateIpGoogleAccess", json!(false));
+                set(body, "purpose", json!("PRIVATE"));
+                set(body, "stackType", json!("IPV4_ONLY"));
+                set(body, "fingerprint", json!(self.fingerprint()));
+            }
+            "firewall" => {
+                set(body, "direction", json!("INGRESS"));
+                set(body, "priority", json!(1000));
+                set(body, "disabled", json!(false));
+                set(body, "logConfig", json!({"enable": false}));
+                set(
+                    body,
+                    "network",
+                    json!(format!("{BASE}projects/{project}/global/networks/default")),
+                );
+            }
+            "address" => {
+                let internal = body.get("addressType").and_then(Value::as_str) == Some("INTERNAL")
+                    || body.get("purpose").and_then(Value::as_str) == Some("VPC_PEERING");
+                set(
+                    body,
+                    "addressType",
+                    json!(if internal { "INTERNAL" } else { "EXTERNAL" }),
+                );
+                let n = self.host.ids.pick_alphabet(2, b"123456789");
+                let ip = if body.get("purpose").and_then(Value::as_str) == Some("VPC_PEERING") {
+                    format!("10.{}.0.0", 100 + n.parse::<u32>().unwrap_or(1) % 150)
+                } else if internal {
+                    format!("10.128.0.{}", 10 + n.parse::<u32>().unwrap_or(1) % 200)
+                } else {
+                    format!("34.{}.{}.{}", 60 + n.parse::<u32>().unwrap_or(1) % 60, n, 7)
+                };
+                set(body, "address", json!(ip));
+                set(body, "status", json!("RESERVED"));
+                if !internal {
+                    set(body, "networkTier", json!("PREMIUM"));
+                }
+                set(body, "ipVersion", json!("IPV4"));
+                set(body, "labelFingerprint", json!(self.fingerprint()));
+            }
+            "router" => {
+                set(body, "encryptedInterconnectRouter", json!(false));
+            }
+            "disk" => {
+                let ty = body
+                    .get("type")
+                    .and_then(Value::as_str)
+                    .unwrap_or("pd-standard")
+                    .to_string();
+                body.insert(
+                    "type".into(),
+                    json!(full_url(
+                        project,
+                        &format!("zones/{zone}"),
+                        "diskTypes",
+                        &ty
+                    )),
+                );
+                if let Some(img) = body.get("sourceImage").and_then(Value::as_str) {
+                    let u = full_url(project, "global", "images", img);
+                    body.insert("sourceImage".into(), json!(u));
+                    body.insert("sourceImageId".into(), json!(digits(&self.host, 19)));
+                }
+                body.entry("sizeGb").or_insert(json!("10"));
+                if let Some(n) = body.get("sizeGb").and_then(Value::as_u64) {
+                    body.insert("sizeGb".into(), json!(n.to_string()));
+                }
+                body.entry("status").or_insert(json!("READY"));
+                body.entry("physicalBlockSizeBytes")
+                    .or_insert(json!("4096"));
+                body.entry("labelFingerprint")
+                    .or_insert(json!(self.fingerprint()));
+            }
+            "instance" => self.instance_defaults(ctx, project, &zone, body)?,
+            "instanceGroupManager" => {
+                let name = body
+                    .get("name")
+                    .and_then(Value::as_str)
+                    .unwrap_or_default()
+                    .to_string();
+                set(body, "targetSize", json!(0));
+                set(body, "baseInstanceName", json!(name));
+                set(
+                    body,
+                    "instanceGroup",
+                    json!(format!(
+                        "{BASE}projects/{project}/zones/{zone}/instanceGroups/{name}"
+                    )),
+                );
+                set(body, "status", json!({"isStable": true}));
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
+    fn instance_defaults(
+        &self,
+        ctx: &RequestContext,
+        project: &str,
+        zone: &str,
+        body: &mut Map<String, Value>,
+    ) -> Result<(), CloudError> {
+        let region = region_of_zone(zone).to_string();
+        if let Some(mt) = body.get("machineType").and_then(Value::as_str) {
+            let u = full_url(project, &format!("zones/{zone}"), "machineTypes", mt);
+            body.insert("machineType".into(), json!(u));
+        }
+        let name = body
+            .get("name")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string();
+        let mut nics = body
+            .get("networkInterfaces")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        for (i, nic) in nics.iter_mut().enumerate() {
+            let network = nic["network"].as_str().unwrap_or("default").to_string();
+            nic["network"] = json!(full_url(project, "global", "networks", &network));
+            if let Some(sub) = nic["subnetwork"].as_str().map(str::to_string) {
+                nic["subnetwork"] = json!(full_url(
+                    project,
+                    &format!("regions/{region}"),
+                    "subnetworks",
+                    &sub
+                ));
+            }
+            nic["name"] = json!(format!("nic{i}"));
+            if nic["networkIP"].is_null() {
+                nic["networkIP"] = json!(format!("10.128.0.{}", 2 + i));
+            }
+            nic["stackType"] = json!("IPV4_ONLY");
+            nic["fingerprint"] = json!(self.fingerprint());
+            nic["kind"] = json!("compute#networkInterface");
+            for ac in nic["accessConfigs"].as_array_mut().into_iter().flatten() {
+                ac["kind"] = json!("compute#accessConfig");
+                ac["type"] = json!("ONE_TO_ONE_NAT");
+                if ac["name"].is_null() {
+                    ac["name"] = json!("external-nat");
+                }
+                if ac["natIP"].is_null() {
+                    ac["natIP"] = json!(format!("35.{}.10.{}", 200 + i, 20 + i));
+                }
+                if ac["networkTier"].is_null() {
+                    ac["networkTier"] = json!("PREMIUM");
+                }
+            }
+        }
+        body.insert("networkInterfaces".into(), json!(nics));
+        let mut disks = body
+            .get("disks")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        for (i, d) in disks.iter_mut().enumerate() {
+            let boot = d["boot"].as_bool().unwrap_or(i == 0);
+            let disk_name = d["initializeParams"]["diskName"].as_str().map_or_else(
+                || {
+                    if i == 0 {
+                        name.clone()
+                    } else {
+                        format!("{name}-{i}")
+                    }
+                },
+                str::to_string,
+            );
+            if d["source"].is_null() {
+                let p = &d["initializeParams"];
+                let mut disk = Map::new();
+                disk.insert("name".into(), json!(disk_name));
+                for (src, dst) in [
+                    ("diskSizeGb", "sizeGb"),
+                    ("diskType", "type"),
+                    ("sourceImage", "sourceImage"),
+                    ("labels", "labels"),
+                ] {
+                    if !p[src].is_null() {
+                        disk.insert(dst.into(), p[src].clone());
+                    }
+                }
+                if disk.get("sourceImage").is_none() {
+                    disk.insert(
+                        "sourceImage".into(),
+                        json!("projects/debian-cloud/global/images/family/debian-12"),
+                    );
+                }
+                let coll = &COLLS[6];
+                let disk = self.insert(ctx, coll, project, &format!("zones/{zone}"), disk)?;
+                d["source"] = disk["selfLink"].clone();
+                d["diskSizeGb"] = disk["sizeGb"].clone();
+            } else {
+                let src = d["source"].as_str().unwrap_or_default().to_string();
+                d["source"] = json!(full_url(project, &format!("zones/{zone}"), "disks", &src));
+            }
+            if let Some(o) = d.as_object_mut() {
+                o.remove("initializeParams");
+                o.entry("deviceName").or_insert(json!(if boot {
+                    "persistent-disk-0".to_string()
+                } else {
+                    format!("persistent-disk-{i}")
+                }));
+                o.entry("autoDelete").or_insert(json!(boot));
+            }
+            d["boot"] = json!(boot);
+            d["index"] = json!(i);
+            d["kind"] = json!("compute#attachedDisk");
+            d["type"] = json!("PERSISTENT");
+            d["mode"] = json!(d["mode"].as_str().unwrap_or("READ_WRITE"));
+            d["interface"] = json!(d["interface"].as_str().unwrap_or("SCSI"));
+        }
+        body.insert("disks".into(), json!(disks));
+        let mut meta = body.get("metadata").cloned().unwrap_or_else(|| json!({}));
+        meta["kind"] = json!("compute#metadata");
+        meta["fingerprint"] = json!(self.fingerprint());
+        body.insert("metadata".into(), meta);
+        let mut tags = body.get("tags").cloned().unwrap_or_else(|| json!({}));
+        tags["fingerprint"] = json!(self.fingerprint());
+        body.insert("tags".into(), tags);
+        let mut sched = body.get("scheduling").cloned().unwrap_or_else(|| json!({}));
+        for (k, v) in [
+            ("onHostMaintenance", json!("MIGRATE")),
+            ("automaticRestart", json!(true)),
+            ("preemptible", json!(false)),
+            ("provisioningModel", json!("STANDARD")),
+        ] {
+            if sched[k].is_null() {
+                sched[k] = v;
+            }
+        }
+        body.insert("scheduling".into(), sched);
+        for (k, v) in [
+            ("status", json!("RUNNING")),
+            ("cpuPlatform", json!("Intel Broadwell")),
+            ("labelFingerprint", json!(self.fingerprint())),
+            ("fingerprint", json!(self.fingerprint())),
+            ("startRestricted", json!(false)),
+            ("deletionProtection", json!(false)),
+            ("canIpForward", json!(false)),
+            ("lastStartTimestamp", json!(self.now())),
+        ] {
+            body.entry(k).or_insert(v);
+        }
+        Ok(())
+    }
+
+    fn insert(
+        &self,
+        ctx: &RequestContext,
+        coll: &Coll,
+        project: &str,
+        loc: &str,
+        mut body: Map<String, Value>,
+    ) -> Result<Value, CloudError> {
+        let name = body
+            .get("name")
+            .and_then(Value::as_str)
+            .ok_or_else(|| {
+                error(
+                    ErrorKind::InvalidArgument,
+                    "required",
+                    "Required field 'resource.name' not specified",
+                )
+            })?
+            .to_string();
+        let key = format!("projects/{project}/{loc}/{}/{name}", coll.segment);
+        if self.engine.get(&ctx.sandbox, coll.kind, &key).is_some() {
+            return Err(error(
+                ErrorKind::Conflict,
+                "alreadyExists",
+                format!("The resource '{key}' already exists"),
+            ));
+        }
+        for k in OWNED {
+            body.remove(k);
+        }
+        self.defaults(ctx, coll, project, loc, &mut body)?;
+        let id = digits(&self.host, 19);
+        body.insert("kind".into(), json!(format!("compute#{}", coll.kind)));
+        body.insert("id".into(), json!(id));
+        body.insert("creationTimestamp".into(), json!(self.now()));
+        body.insert("selfLink".into(), json!(format!("{BASE}{key}")));
+        body.insert(
+            "selfLinkWithId".into(),
+            json!(format!(
+                "{BASE}projects/{project}/{loc}/{}/{id}",
+                coll.segment
+            )),
+        );
+        if let Some(r) = loc.strip_prefix("regions/") {
+            body.insert(
+                "region".into(),
+                json!(format!("{BASE}projects/{project}/regions/{r}")),
+            );
+        }
+        if let Some(z) = loc.strip_prefix("zones/") {
+            body.insert(
+                "zone".into(),
+                json!(format!("{BASE}projects/{project}/zones/{z}")),
+            );
+        }
+        if coll.kind != "instance" && coll.kind != "disk" && coll.kind != "address" {
+            body.entry("status").or_insert(Value::Null);
+            if body.get("status") == Some(&Value::Null) {
+                body.remove("status");
+            }
+        }
+        let t = CrudTarget {
+            id: key.clone(),
+            name,
+            parent: format!("projects/{project}/{loc}/{}/", coll.segment),
+        };
+        let rec = self
+            .engine
+            .create(&ctx.sandbox, coll.kind, &t, Value::Object(body))?
+            .ok_or_else(|| {
+                error(
+                    ErrorKind::Conflict,
+                    "alreadyExists",
+                    format!("The resource '{key}' already exists"),
+                )
+            })?;
+        if coll.kind == "subnetwork" {
+            self.link_subnetwork(ctx, &rec.body, true)?;
+        }
+        Ok(rec.body)
+    }
+
+    /// Keeps a network's `subnetworks` list in step with its subnetworks.
+    fn link_subnetwork(
+        &self,
+        ctx: &RequestContext,
+        sub: &Value,
+        add: bool,
+    ) -> Result<(), CloudError> {
+        let Some(net) = sub["network"].as_str().and_then(|n| n.strip_prefix(BASE)) else {
+            return Ok(());
+        };
+        if let Some(rec) = self.engine.get(&ctx.sandbox, "network", net) {
+            let mut body = rec.body.clone();
+            let mut list: Vec<Value> = body["subnetworks"].as_array().cloned().unwrap_or_default();
+            list.retain(|s| *s != sub["selfLink"]);
+            if add {
+                list.push(sub["selfLink"].clone());
+            }
+            body["subnetworks"] = json!(list);
+            self.engine.replace(&ctx.sandbox, rec, body)?;
+        }
+        Ok(())
+    }
+
+    fn mutate(
+        &self,
+        ctx: &RequestContext,
+        rec: CrudRecord,
+        f: impl FnOnce(&mut Value),
+    ) -> Result<Value, CloudError> {
+        let mut body = rec.body.clone();
+        f(&mut body);
+        Ok(self.engine.replace(&ctx.sandbox, rec, body)?.body)
+    }
+
+    fn collection(
+        &self,
+        ctx: &RequestContext,
+        coll: &Coll,
+        method: &str,
+        input: &OpInput,
+    ) -> Result<Value, CloudError> {
+        let sb = &ctx.sandbox;
+        let project = input.param("project").unwrap_or_default().to_string();
+        let loc = location(input, coll.scope);
+        if method == "insert" {
+            let body = input.body.as_object().cloned().unwrap_or_default();
+            let created = self.insert(ctx, coll, &project, &loc, body)?;
+            let target = created["selfLink"]
+                .as_str()
+                .unwrap_or_default()
+                .trim_start_matches(BASE)
+                .to_string();
+            return self.operation(
+                ctx,
+                &project,
+                &loc,
+                "insert",
+                &target,
+                created["id"].as_str().unwrap_or_default(),
+            );
+        }
+        if method == "list" {
+            let prefix = format!("projects/{project}/{loc}/{}/", coll.segment);
+            let items: Vec<Value> = self
+                .engine
+                .list(sb, coll.kind, &prefix)
+                .into_iter()
+                .filter(|r| r.parent == prefix)
+                .map(|r| r.body)
+                .collect();
+            return Ok(
+                json!({"kind": format!("compute#{}List", coll.kind), "id": prefix, "items": items, "selfLink": format!("{BASE}{}", prefix.trim_end_matches('/'))}),
+            );
+        }
+        let name = input
+            .param(coll.param)
+            .or_else(|| input.param("resource"))
+            .unwrap_or_default();
+        let key = format!("projects/{project}/{loc}/{}/{name}", coll.segment);
+        let rec = self.get(ctx, coll, &key)?;
+        let key = rec.id.clone();
+        let id = rec.body["id"].as_str().unwrap_or_default().to_string();
+        let body = &input.body;
+        let op_kind = match method {
+            "get" => return Ok(rec.body),
+            "getRouterStatus" => {
+                return Ok(
+                    json!({"kind": "compute#routerStatusResponse", "result": {"network": rec.body["network"], "natStatus": rec.body["nats"].as_array().into_iter().flatten().map(|n| json!({"name": n["name"]})).collect::<Vec<_>>()}}),
+                );
+            }
+            "delete" => {
+                if coll.kind == "instance" {
+                    if rec.body["deletionProtection"] == true {
+                        return Err(error(ErrorKind::InvalidArgument, "resourceIsProtected", format!("Resource cannot be deleted if it's protected against deletion: {key}")));
+                    }
+                    for d in rec.body["disks"].as_array().into_iter().flatten() {
+                        if d["autoDelete"] == true {
+                            if let Some(src) =
+                                d["source"].as_str().and_then(|s| s.strip_prefix(BASE))
+                            {
+                                self.engine.delete(sb, "disk", src);
+                            }
+                        }
+                    }
+                }
+                if coll.kind == "network"
+                    && rec.body["subnetworks"]
+                        .as_array()
+                        .is_some_and(|s| !s.is_empty())
+                {
+                    return Err(error(
+                        ErrorKind::InvalidArgument,
+                        "resourceInUseByAnotherResource",
+                        format!(
+                            "The network resource '{key}' is already being used by '{}'",
+                            rec.body["subnetworks"][0]
+                        ),
+                    ));
+                }
+                if coll.kind == "subnetwork" {
+                    self.link_subnetwork(ctx, &rec.body, false)?;
+                }
+                self.engine.delete(sb, coll.kind, &key);
+                "delete"
+            }
+            "patch" | "update" => {
+                let replace = method == "update";
+                self.mutate(ctx, rec, |b| {
+                    let Some(o) = b.as_object_mut() else {
+                        return;
+                    };
+                    if let Some(src) = body.as_object() {
+                        for (k, v) in src {
+                            if OWNED.contains(&k.as_str()) || k == "name" || k == "selfLinkWithId" {
+                                continue;
+                            }
+                            if v.is_null() && !replace {
+                                o.remove(k);
+                            } else {
+                                o.insert(k.clone(), v.clone());
+                            }
+                        }
+                    }
+                    for f in ["network", "subnetwork"] {
+                        if let Some(v) = o.get(f).and_then(Value::as_str) {
+                            let u = full_url(&project, "global", "networks", v);
+                            o.insert(f.into(), json!(u));
+                        }
+                    }
+                    o.insert("fingerprint".into(), json!(self.fingerprint()));
+                })?;
+                method
+            }
+            "setLabels" => {
+                self.mutate(ctx, rec, |b| {
+                    b["labels"] = body["labels"].clone();
+                    b["labelFingerprint"] = json!(self.fingerprint());
+                })?;
+                "setLabels"
+            }
+            "setMetadata" => {
+                self.mutate(ctx, rec, |b| {
+                    let mut m = body.clone();
+                    m["kind"] = json!("compute#metadata");
+                    m["fingerprint"] = json!(self.fingerprint());
+                    b["metadata"] = m;
+                })?;
+                "setMetadata"
+            }
+            "setTags" => {
+                self.mutate(ctx, rec, |b| {
+                    let mut t = body.clone();
+                    t["fingerprint"] = json!(self.fingerprint());
+                    b["tags"] = t;
+                })?;
+                "setTags"
+            }
+            "start" | "stop" => {
+                let status = if method == "start" {
+                    "RUNNING"
+                } else {
+                    "TERMINATED"
+                };
+                self.mutate(ctx, rec, |b| b["status"] = json!(status))?;
+                method
+            }
+            "setMachineType" => {
+                let mt = full_url(
+                    &project,
+                    &loc,
+                    "machineTypes",
+                    body["machineType"].as_str().unwrap_or_default(),
+                );
+                self.mutate(ctx, rec, |b| b["machineType"] = json!(mt))?;
+                "setMachineType"
+            }
+            "setDeletionProtection" => {
+                let on = input
+                    .query("deletionProtection")
+                    .is_none_or(|v| v == "true");
+                self.mutate(ctx, rec, |b| b["deletionProtection"] = json!(on))?;
+                "setDeletionProtection"
+            }
+            "attachDisk" | "detachDisk" => {
+                let device = input.query("deviceName").unwrap_or_default().to_string();
+                let attached = {
+                    let mut d = body.clone();
+                    if let Some(src) = d["source"].as_str().map(str::to_string) {
+                        d["source"] = json!(full_url(&project, &loc, "disks", &src));
+                    }
+                    if d["deviceName"].is_null() {
+                        d["deviceName"] = json!(last(d["source"].as_str().unwrap_or_default()));
+                    }
+                    d["kind"] = json!("compute#attachedDisk");
+                    d["type"] = json!("PERSISTENT");
+                    d["mode"] = json!(d["mode"].as_str().unwrap_or("READ_WRITE"));
+                    d["boot"] = json!(false);
+                    d["autoDelete"] = json!(d["autoDelete"].as_bool().unwrap_or(false));
+                    d
+                };
+                self.mutate(ctx, rec, |b| {
+                    let disks = b["disks"].as_array_mut();
+                    if let Some(disks) = disks {
+                        if method == "attachDisk" {
+                            let mut d = attached;
+                            d["index"] = json!(disks.len());
+                            disks.push(d);
+                        } else {
+                            disks.retain(|d| d["deviceName"] != device.as_str());
+                        }
+                    }
+                })?;
+                method
+            }
+            "resize" => {
+                let size = body["sizeGb"]
+                    .as_str()
+                    .map(str::to_string)
+                    .or_else(|| body["sizeGb"].as_u64().map(|n| n.to_string()))
+                    .unwrap_or_default();
+                self.mutate(ctx, rec, |b| b["sizeGb"] = json!(size))?;
+                "resize"
+            }
+            "expandIpCidrRange" => {
+                let cidr = body["ipCidrRange"].clone();
+                self.mutate(ctx, rec, |b| b["ipCidrRange"] = cidr)?;
+                "expandIpCidrRange"
+            }
+            "setPrivateIpGoogleAccess" => {
+                let on = body["privateIpGoogleAccess"].as_bool().unwrap_or(false);
+                self.mutate(ctx, rec, |b| b["privateIpGoogleAccess"] = json!(on))?;
+                "setPrivateIpGoogleAccess"
+            }
+            _ => return Err(CloudError::not_implemented("compute", method)),
+        };
+        self.operation(ctx, &project, &loc, op_kind, &key, &id)
+    }
+
+    fn handle(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
+        let (api, method) = op.split_once('.').unwrap_or((op, ""));
+        if let Some(coll) = COLLS.iter().find(|c| c.api == api) {
+            return self.collection(ctx, coll, method, input);
+        }
+        let project = input.param("project").unwrap_or_default();
+        let p = |k| input.param(k).unwrap_or_default();
+        Ok(match api {
+            "globalOperations" | "regionOperations" | "zoneOperations" => {
+                let loc = match api {
+                    "globalOperations" => "global".to_string(),
+                    "regionOperations" => format!("regions/{}", p("region")),
+                    _ => format!("zones/{}", p("zone")),
+                };
+                let key = format!("projects/{project}/{loc}/operations/{}", p("operation"));
+                self.engine
+                    .get(&ctx.sandbox, OPERATION, &key)
+                    .ok_or_else(|| {
+                        error(
+                            ErrorKind::NotFound,
+                            "notFound",
+                            format!("The resource '{key}' was not found"),
+                        )
+                    })?
+                    .body
+            }
+            "images" => {
+                let (name, family) = if method == "getFromFamily" {
+                    let f = p("family");
+                    (format!("{f}-v20260101"), f.to_string())
+                } else {
+                    let n = p("image");
+                    (
+                        n.to_string(),
+                        n.rsplit_once("-v").map_or(n, |(f, _)| f).to_string(),
+                    )
+                };
+                json!({
+                    "kind": "compute#image",
+                    "id": digits(&self.host, 19),
+                    "name": name,
+                    "family": family,
+                    "selfLink": format!("{BASE}projects/{project}/global/images/{name}"),
+                    "status": "READY",
+                    "diskSizeGb": "10",
+                    "archiveSizeBytes": "1000000000",
+                    "sourceType": "RAW",
+                    "architecture": "X86_64",
+                    "creationTimestamp": "2026-01-01T00:00:00.000-00:00",
+                })
+            }
+            "machineTypes" => {
+                let mt = p("machineType");
+                let cpus = mt
+                    .rsplit('-')
+                    .next()
+                    .and_then(|n| n.parse::<u64>().ok())
+                    .unwrap_or(2);
+                json!({
+                    "kind": "compute#machineType",
+                    "id": digits(&self.host, 10),
+                    "name": mt,
+                    "guestCpus": cpus,
+                    "memoryMb": cpus * 4096,
+                    "zone": p("zone"),
+                    "selfLink": format!("{BASE}projects/{project}/zones/{}/machineTypes/{mt}", p("zone")),
+                })
+            }
+            "zones" => json!({
+                "kind": "compute#zone",
+                "name": p("zone"),
+                "status": "UP",
+                "region": format!("{BASE}projects/{project}/regions/{}", region_of_zone(p("zone"))),
+                "selfLink": format!("{BASE}projects/{project}/zones/{}", p("zone")),
+            }),
+            "regions" => json!({
+                "kind": "compute#region",
+                "name": p("region"),
+                "status": "UP",
+                "zones": (["a", "b", "c"].iter().map(|z| format!("{BASE}projects/{project}/zones/{}-{z}", p("region"))).collect::<Vec<_>>()),
+                "selfLink": format!("{BASE}projects/{project}/regions/{}", p("region")),
+            }),
+            "projects" => json!({
+                "kind": "compute#project",
+                "name": project,
+                "id": digits(&self.host, 19),
+                "defaultServiceAccount": format!("{project}-compute@developer.gserviceaccount.com"),
+                "commonInstanceMetadata": {"kind": "compute#metadata", "fingerprint": self.fingerprint()},
+                "selfLink": format!("{BASE}projects/{project}"),
+            }),
+            _ => return Err(CloudError::not_implemented("compute", op)),
+        })
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Compute {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        self.handle(ctx, meta.name, &input).map(OpOutput::json)
+    }
+}

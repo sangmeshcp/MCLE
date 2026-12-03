@@ -1,0 +1,79 @@
+[service]
+cloud = "azure"
+name = "loadbalancer"
+display = "Azure Load Balancer (control plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Network 2025-07-01)"
+format = "openapi"
+spec = "specs/azure/api/loadbalancer.json"
+version = "2025-07-01"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.load_balancer]
+type = "Microsoft.Network/loadBalancers"
+defaults = '{"sku":{"name":"Basic","tier":"Regional"},"properties":{"frontendIPConfigurations":[],"backendAddressPools":[],"loadBalancingRules":[],"probes":[],"inboundNatRules":[],"inboundNatPools":[],"outboundRules":[]}}'
+
+[ops.LoadBalancers_CreateOrUpdate]
+crud = "load_balancer:upsert"
+[ops.LoadBalancers_Get]
+crud = "load_balancer:read"
+[ops.LoadBalancers_UpdateTags]
+crud = "load_balancer:update"
+[ops.LoadBalancers_Delete]
+crud = "load_balancer:delete"
+[ops.LoadBalancers_List]
+crud = "load_balancer:list"
+[ops.LoadBalancers_ListAll]
+crud = "load_balancer:list"
+[ops.LoadBalancerBackendAddressPools_CreateOrUpdate]
+custom = true
+[ops.LoadBalancerBackendAddressPools_Get]
+custom = true
+[ops.LoadBalancerBackendAddressPools_List]
+custom = true
+[ops.LoadBalancerBackendAddressPools_Delete]
+custom = true
+[ops.InboundNatRules_CreateOrUpdate]
+custom = true
+[ops.InboundNatRules_Get]
+custom = true
+[ops.InboundNatRules_List]
+custom = true
+[ops.InboundNatRules_Delete]
+custom = true
+[ops.LoadBalancerFrontendIPConfigurations_Get]
+custom = true
+[ops.LoadBalancerFrontendIPConfigurations_List]
+custom = true
+[ops.LoadBalancerLoadBalancingRules_Get]
+custom = true
+[ops.LoadBalancerLoadBalancingRules_List]
+custom = true
+[ops.LoadBalancerOutboundRules_Get]
+custom = true
+[ops.LoadBalancerOutboundRules_List]
+custom = true
+[ops.LoadBalancerProbes_Get]
+custom = true
+[ops.LoadBalancerProbes_List]
+custom = true
+[ops.LoadBalancers_SwapPublicIpAddresses]
+level = "L0"
+[ops.LoadBalancers_ListInboundNatRulePortMappings]
+level = "L0"
+[ops.LoadBalancerLoadBalancingRules_Health]
+level = "L0"
+[ops.LoadBalancers_MigrateToIpBased]
+level = "L0"
+[ops.LoadBalancerNetworkInterfaces_List]
+level = "L0"

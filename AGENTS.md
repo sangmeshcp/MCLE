@@ -25,6 +25,7 @@ Multi-cloud local emulator in Rust (AWS, Azure, GCP, OCI, IBM). Read DESIGN.md f
 - Bundle: `cargo xtask bundle [--check]`
 - New service: `cargo xtask new-service --cloud <c> --service <s>`
 - Status: `cargo xtask status`
+- Upstream specs: `cargo xtask spec-sync [--write]` (daily in `.github/workflows/upstream.yml`; docs/decisions/0016)
 - Run: `cargo run -p mcle-cli -- start`
 
 ## Current phase

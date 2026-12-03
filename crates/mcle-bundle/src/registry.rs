@@ -4,25 +4,76 @@ use mcle_gateway::Plugins;
 use mcle_sdk::Host;
 
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
+    ("aws", "cloudwatch", "aws-cloudwatch"),
+    ("aws", "dynamodb", "aws-dynamodb"),
     ("aws", "ec2", "aws-ec2"),
+    ("aws", "ecr", "aws-ecr"),
+    ("aws", "ecs", "aws-ecs"),
+    ("aws", "elbv2", "aws-elbv2"),
+    ("aws", "events", "aws-events"),
     ("aws", "iam", "aws-iam"),
     ("aws", "imds", "aws-imds"),
+    ("aws", "kms", "aws-kms"),
     ("aws", "lambda", "aws-lambda"),
+    ("aws", "logs", "aws-logs"),
+    ("aws", "route53", "aws-route53"),
     ("aws", "s3", "aws-s3"),
     ("aws", "secretsmanager", "aws-secretsmanager"),
     ("aws", "sns", "aws-sns"),
+    ("aws", "sqs", "aws-sqs"),
+    ("aws", "ssm", "aws-ssm"),
     ("aws", "sts", "aws-sts"),
+    ("azure", "appinsights", "azure-appinsights"),
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
+    ("azure", "blob", "azure-blob"),
+    ("azure", "compute", "azure-compute"),
+    ("azure", "containerapps", "azure-containerapps"),
+    ("azure", "containerservice", "azure-containerservice"),
+    ("azure", "cosmosdb", "azure-cosmosdb"),
+    ("azure", "dns", "azure-dns"),
     ("azure", "entra", "azure-entra"),
+    ("azure", "eventhub", "azure-eventhub"),
+    ("azure", "keyvault", "azure-keyvault"),
+    ("azure", "keyvaultdata", "azure-keyvaultdata"),
+    ("azure", "loadbalancer", "azure-loadbalancer"),
+    ("azure", "loganalytics", "azure-loganalytics"),
     ("azure", "managedidentity", "azure-managedidentity"),
+    ("azure", "msi", "azure-msi"),
+    ("azure", "postgresql", "azure-postgresql"),
+    ("azure", "privatedns", "azure-privatedns"),
+    ("azure", "redis", "azure-redis"),
+    ("azure", "servicebus", "azure-servicebus"),
+    ("azure", "sql", "azure-sql"),
+    ("azure", "storage", "azure-storage"),
+    ("azure", "web", "azure-web"),
+    ("gcp", "artifactregistry", "gcp-artifactregistry"),
+    ("gcp", "bigquery", "gcp-bigquery"),
+    ("gcp", "cloudfunctions", "gcp-cloudfunctions"),
+    ("gcp", "cloudkms", "gcp-cloudkms"),
     ("gcp", "cloudresourcemanager", "gcp-cloudresourcemanager"),
+    ("gcp", "cloudscheduler", "gcp-cloudscheduler"),
+    ("gcp", "cloudtasks", "gcp-cloudtasks"),
+    ("gcp", "compute", "gcp-compute"),
+    ("gcp", "container", "gcp-container"),
+    ("gcp", "dns", "gcp-dns"),
     ("gcp", "iam", "gcp-iam"),
     ("gcp", "iamcredentials", "gcp-iamcredentials"),
+    ("gcp", "logging", "gcp-logging"),
     ("gcp", "metadata", "gcp-metadata"),
+    ("gcp", "monitoring", "gcp-monitoring"),
     ("gcp", "oauth2", "gcp-oauth2"),
+    ("gcp", "pubsub", "gcp-pubsub"),
+    ("gcp", "redis", "gcp-redis"),
+    ("gcp", "run", "gcp-run"),
+    ("gcp", "runv1", "gcp-runv1"),
     ("gcp", "secretmanager", "gcp-secretmanager"),
+    ("gcp", "servicenetworking", "gcp-servicenetworking"),
+    ("gcp", "serviceusage", "gcp-serviceusage"),
+    ("gcp", "sql", "gcp-sql"),
+    ("gcp", "storage", "gcp-storage"),
     ("gcp", "sts", "gcp-sts"),
+    ("gcp", "vpcaccess", "gcp-vpcaccess"),
     ("ibm", "iamaccessgroups", "ibm-iamaccessgroups"),
     ("ibm", "iamidentity", "ibm-iamidentity"),
     ("ibm", "iampolicymanagement", "ibm-iampolicymanagement"),
@@ -41,15 +92,37 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-aws")]
     if on("aws") {
         let adapter = mcle_cloud_aws::adapter(host);
+        #[cfg(feature = "aws-cloudwatch")]
+        p.services
+            .push(mcle_svc_aws_cloudwatch::facade(host, &*adapter));
+        #[cfg(feature = "aws-dynamodb")]
+        p.services
+            .push(mcle_svc_aws_dynamodb::facade(host, &*adapter));
         #[cfg(feature = "aws-ec2")]
         p.services.push(mcle_svc_aws_ec2::facade(host, &*adapter));
+        #[cfg(feature = "aws-ecr")]
+        p.services.push(mcle_svc_aws_ecr::facade(host, &*adapter));
+        #[cfg(feature = "aws-ecs")]
+        p.services.push(mcle_svc_aws_ecs::facade(host, &*adapter));
+        #[cfg(feature = "aws-elbv2")]
+        p.services.push(mcle_svc_aws_elbv2::facade(host, &*adapter));
+        #[cfg(feature = "aws-events")]
+        p.services
+            .push(mcle_svc_aws_events::facade(host, &*adapter));
         #[cfg(feature = "aws-iam")]
         p.services.push(mcle_svc_aws_iam::facade(host, &*adapter));
         #[cfg(feature = "aws-imds")]
         p.services.push(mcle_svc_aws_imds::facade(host, &*adapter));
+        #[cfg(feature = "aws-kms")]
+        p.services.push(mcle_svc_aws_kms::facade(host, &*adapter));
         #[cfg(feature = "aws-lambda")]
         p.services
             .push(mcle_svc_aws_lambda::facade(host, &*adapter));
+        #[cfg(feature = "aws-logs")]
+        p.services.push(mcle_svc_aws_logs::facade(host, &*adapter));
+        #[cfg(feature = "aws-route53")]
+        p.services
+            .push(mcle_svc_aws_route53::facade(host, &*adapter));
         #[cfg(feature = "aws-s3")]
         p.services.push(mcle_svc_aws_s3::facade(host, &*adapter));
         #[cfg(feature = "aws-secretsmanager")]
@@ -57,6 +130,10 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_secretsmanager::facade(host, &*adapter));
         #[cfg(feature = "aws-sns")]
         p.services.push(mcle_svc_aws_sns::facade(host, &*adapter));
+        #[cfg(feature = "aws-sqs")]
+        p.services.push(mcle_svc_aws_sqs::facade(host, &*adapter));
+        #[cfg(feature = "aws-ssm")]
+        p.services.push(mcle_svc_aws_ssm::facade(host, &*adapter));
         #[cfg(feature = "aws-sts")]
         p.services.push(mcle_svc_aws_sts::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_aws::evaluators(host));
@@ -65,42 +142,153 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-azure")]
     if on("azure") {
         let adapter = mcle_cloud_azure::adapter(host);
+        #[cfg(feature = "azure-appinsights")]
+        p.services
+            .push(mcle_svc_azure_appinsights::facade(host, &*adapter));
         #[cfg(feature = "azure-arm")]
         p.services.push(mcle_svc_azure_arm::facade(host, &*adapter));
         #[cfg(feature = "azure-authorization")]
         p.services
             .push(mcle_svc_azure_authorization::facade(host, &*adapter));
+        #[cfg(feature = "azure-blob")]
+        p.services
+            .push(mcle_svc_azure_blob::facade(host, &*adapter));
+        #[cfg(feature = "azure-compute")]
+        p.services
+            .push(mcle_svc_azure_compute::facade(host, &*adapter));
+        #[cfg(feature = "azure-containerapps")]
+        p.services
+            .push(mcle_svc_azure_containerapps::facade(host, &*adapter));
+        #[cfg(feature = "azure-containerservice")]
+        p.services
+            .push(mcle_svc_azure_containerservice::facade(host, &*adapter));
+        #[cfg(feature = "azure-cosmosdb")]
+        p.services
+            .push(mcle_svc_azure_cosmosdb::facade(host, &*adapter));
+        #[cfg(feature = "azure-dns")]
+        p.services.push(mcle_svc_azure_dns::facade(host, &*adapter));
         #[cfg(feature = "azure-entra")]
         p.services
             .push(mcle_svc_azure_entra::facade(host, &*adapter));
+        #[cfg(feature = "azure-eventhub")]
+        p.services
+            .push(mcle_svc_azure_eventhub::facade(host, &*adapter));
+        #[cfg(feature = "azure-keyvault")]
+        p.services
+            .push(mcle_svc_azure_keyvault::facade(host, &*adapter));
+        #[cfg(feature = "azure-keyvaultdata")]
+        p.services
+            .push(mcle_svc_azure_keyvaultdata::facade(host, &*adapter));
+        #[cfg(feature = "azure-loadbalancer")]
+        p.services
+            .push(mcle_svc_azure_loadbalancer::facade(host, &*adapter));
+        #[cfg(feature = "azure-loganalytics")]
+        p.services
+            .push(mcle_svc_azure_loganalytics::facade(host, &*adapter));
         #[cfg(feature = "azure-managedidentity")]
         p.services
             .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
+        #[cfg(feature = "azure-msi")]
+        p.services.push(mcle_svc_azure_msi::facade(host, &*adapter));
+        #[cfg(feature = "azure-postgresql")]
+        p.services
+            .push(mcle_svc_azure_postgresql::facade(host, &*adapter));
+        #[cfg(feature = "azure-privatedns")]
+        p.services
+            .push(mcle_svc_azure_privatedns::facade(host, &*adapter));
+        #[cfg(feature = "azure-redis")]
+        p.services
+            .push(mcle_svc_azure_redis::facade(host, &*adapter));
+        #[cfg(feature = "azure-servicebus")]
+        p.services
+            .push(mcle_svc_azure_servicebus::facade(host, &*adapter));
+        #[cfg(feature = "azure-sql")]
+        p.services.push(mcle_svc_azure_sql::facade(host, &*adapter));
+        #[cfg(feature = "azure-storage")]
+        p.services
+            .push(mcle_svc_azure_storage::facade(host, &*adapter));
+        #[cfg(feature = "azure-web")]
+        p.services.push(mcle_svc_azure_web::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_azure::evaluators(host));
         p.adapters.push(adapter);
     }
     #[cfg(feature = "cloud-gcp")]
     if on("gcp") {
         let adapter = mcle_cloud_gcp::adapter(host);
+        #[cfg(feature = "gcp-artifactregistry")]
+        p.services
+            .push(mcle_svc_gcp_artifactregistry::facade(host, &*adapter));
+        #[cfg(feature = "gcp-bigquery")]
+        p.services
+            .push(mcle_svc_gcp_bigquery::facade(host, &*adapter));
+        #[cfg(feature = "gcp-cloudfunctions")]
+        p.services
+            .push(mcle_svc_gcp_cloudfunctions::facade(host, &*adapter));
+        #[cfg(feature = "gcp-cloudkms")]
+        p.services
+            .push(mcle_svc_gcp_cloudkms::facade(host, &*adapter));
         #[cfg(feature = "gcp-cloudresourcemanager")]
         p.services
             .push(mcle_svc_gcp_cloudresourcemanager::facade(host, &*adapter));
+        #[cfg(feature = "gcp-cloudscheduler")]
+        p.services
+            .push(mcle_svc_gcp_cloudscheduler::facade(host, &*adapter));
+        #[cfg(feature = "gcp-cloudtasks")]
+        p.services
+            .push(mcle_svc_gcp_cloudtasks::facade(host, &*adapter));
+        #[cfg(feature = "gcp-compute")]
+        p.services
+            .push(mcle_svc_gcp_compute::facade(host, &*adapter));
+        #[cfg(feature = "gcp-container")]
+        p.services
+            .push(mcle_svc_gcp_container::facade(host, &*adapter));
+        #[cfg(feature = "gcp-dns")]
+        p.services.push(mcle_svc_gcp_dns::facade(host, &*adapter));
         #[cfg(feature = "gcp-iam")]
         p.services.push(mcle_svc_gcp_iam::facade(host, &*adapter));
         #[cfg(feature = "gcp-iamcredentials")]
         p.services
             .push(mcle_svc_gcp_iamcredentials::facade(host, &*adapter));
+        #[cfg(feature = "gcp-logging")]
+        p.services
+            .push(mcle_svc_gcp_logging::facade(host, &*adapter));
         #[cfg(feature = "gcp-metadata")]
         p.services
             .push(mcle_svc_gcp_metadata::facade(host, &*adapter));
+        #[cfg(feature = "gcp-monitoring")]
+        p.services
+            .push(mcle_svc_gcp_monitoring::facade(host, &*adapter));
         #[cfg(feature = "gcp-oauth2")]
         p.services
             .push(mcle_svc_gcp_oauth2::facade(host, &*adapter));
+        #[cfg(feature = "gcp-pubsub")]
+        p.services
+            .push(mcle_svc_gcp_pubsub::facade(host, &*adapter));
+        #[cfg(feature = "gcp-redis")]
+        p.services.push(mcle_svc_gcp_redis::facade(host, &*adapter));
+        #[cfg(feature = "gcp-run")]
+        p.services.push(mcle_svc_gcp_run::facade(host, &*adapter));
+        #[cfg(feature = "gcp-runv1")]
+        p.services.push(mcle_svc_gcp_runv1::facade(host, &*adapter));
         #[cfg(feature = "gcp-secretmanager")]
         p.services
             .push(mcle_svc_gcp_secretmanager::facade(host, &*adapter));
+        #[cfg(feature = "gcp-servicenetworking")]
+        p.services
+            .push(mcle_svc_gcp_servicenetworking::facade(host, &*adapter));
+        #[cfg(feature = "gcp-serviceusage")]
+        p.services
+            .push(mcle_svc_gcp_serviceusage::facade(host, &*adapter));
+        #[cfg(feature = "gcp-sql")]
+        p.services.push(mcle_svc_gcp_sql::facade(host, &*adapter));
+        #[cfg(feature = "gcp-storage")]
+        p.services
+            .push(mcle_svc_gcp_storage::facade(host, &*adapter));
         #[cfg(feature = "gcp-sts")]
         p.services.push(mcle_svc_gcp_sts::facade(host, &*adapter));
+        #[cfg(feature = "gcp-vpcaccess")]
+        p.services
+            .push(mcle_svc_gcp_vpcaccess::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_gcp::evaluators(host));
         p.adapters.push(adapter);
     }

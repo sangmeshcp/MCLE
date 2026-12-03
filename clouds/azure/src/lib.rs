@@ -1,12 +1,15 @@
 #![forbid(unsafe_code)]
 
 pub mod rbac;
+pub mod sas;
+pub mod shaper;
 pub mod tokens;
 
 use bytes::Bytes;
 use mcle_identity::{bearer, jwt_claims};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::io::RequestHead;
+use mcle_sdk::route::RouteRequest;
 use mcle_sdk::traits::DetectionRule;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CloudId, Host, LroOperation, LroRenderer, LroState, OpInput,
@@ -20,8 +23,55 @@ use uuid::Uuid;
 pub const DEFAULT_TENANT: &str = "00000000-0000-0000-0000-000000000001";
 pub const DEFAULT_SUBSCRIPTION: &str = "00000000-0000-0000-0000-000000000000";
 
+/// Data-plane host suffixes and the `signing_name` of the services behind them.
+const DATA_PLANES: &[(&str, &str)] = &[
+    (".vault.azure.net", "vault"),
+    (".blob.core.windows.net", "blob"),
+];
+
+/// Route keys for a data-plane request: its raw `key=value` query pairs (`comp=metadata`) and
+/// the tokens storage specs use to tell apart operations that differ only by a header
+/// (`PUT /{container}/{blob}?BlockBlob` is an upload with `x-ms-blob-type: BlockBlob`).
+fn route_keys(head: &RequestHead) -> Vec<&str> {
+    let mut keys: Vec<&str> = head.query.split('&').filter(|p| p.contains('=')).collect();
+    for h in ["x-ms-blob-type", "x-ms-lease-action", "x-ms-page-write"] {
+        if let Some(v) = head.header(h) {
+            keys.push(v);
+        }
+    }
+    let has = |h: &str| head.header(h).is_some();
+    if has("x-ms-copy-source") {
+        keys.extend(["fromUrl", "fromURL"]);
+    }
+    if has("x-ms-requires-sync") {
+        keys.push("sync");
+    }
+    if has("x-ms-blob-content-length") {
+        keys.push("Resize");
+    } else if has("x-ms-sequence-number-action") {
+        keys.push("UpdateSequenceNumber");
+    } else {
+        keys.push("SetHTTPHeaders");
+    }
+    keys
+}
+
+/// The data plane a request addresses, from its host (`kv1.vault.azure.net` → `vault`).
+pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
+    let host = if head.host.is_empty() {
+        head.header("host")?
+    } else {
+        &head.host
+    };
+    let host = host.split(':').next().unwrap_or(host).to_ascii_lowercase();
+    DATA_PLANES
+        .iter()
+        .find(|(suffix, _)| host.ends_with(suffix))
+        .map(|(_, name)| *name)
+}
+
 pub struct AzureAdapter {
-    _host: Host,
+    host: Host,
 }
 
 /// Authorization evaluators this cloud contributes (see `mcle-bundle`).
@@ -30,9 +80,7 @@ pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
 }
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
-    Arc::new(AzureAdapter {
-        _host: host.clone(),
-    })
+    Arc::new(AzureAdapter { host: host.clone() })
 }
 
 static RULES: &[DetectionRule] = &[
@@ -43,6 +91,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::Header("x-client-sku"),
     DetectionRule::Header("x-identity-header"),
     DetectionRule::PathPrefix("/metadata/identity/"),
+    DetectionRule::PathPrefix("/metadata/endpoints"),
     DetectionRule::PathPrefix("/msi/"),
     DetectionRule::PathPrefix("/common/"),
     DetectionRule::PathPrefix("/organizations/"),
@@ -88,8 +137,26 @@ impl CloudAdapter for AzureAdapter {
         RULES
     }
 
+    fn route_request<'a>(&self, head: &'a RequestHead, _body: &'a Value) -> RouteRequest<'a> {
+        // Data-plane clients join a base URI ending in `/` with a path starting with one.
+        let extra = head.path.len() - head.path.trim_start_matches('/').len();
+        let plane = data_plane(head);
+        RouteRequest {
+            method: &head.method,
+            path: &head.path[extra.saturating_sub(1)..],
+            query_keys: if plane.is_some() {
+                route_keys(head)
+            } else {
+                Vec::new()
+            },
+            target: None,
+            action: None,
+            service_hint: plane,
+        }
+    }
+
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() {
+        if raw.is_empty() || data_plane(head) == Some("blob") {
             return Ok(Value::Null);
         }
         if head
@@ -188,6 +255,14 @@ impl CloudAdapter for AzureAdapter {
         Some(Arc::new(AzureLro))
     }
 
+    fn crud_shaper(&self, protocol: &str) -> Option<Arc<dyn mcle_sdk::CrudShaper>> {
+        (protocol == "arm").then(|| {
+            Arc::new(shaper::AzureShaper {
+                host: self.host.clone(),
+            }) as Arc<dyn mcle_sdk::CrudShaper>
+        })
+    }
+
     fn env(&self, base_url: &str) -> Vec<(String, String)> {
         // Azure credential libraries require HTTPS; MCLE serves TLS on the same port.
         let https = base_url.replacen("http://", "https://", 1);
@@ -270,7 +345,7 @@ mod tests {
     #[test]
     fn principal_from_jwt() {
         let host = mcle_core::build_host(&Default::default()).unwrap();
-        let a = AzureAdapter { _host: host };
+        let a = AzureAdapter { host };
         let tok = mcle_identity::issue_unsigned_jwt(&json!({"oid": "o-1", "tid": DEFAULT_TENANT}));
         let head = RequestHead {
             headers: vec![("authorization".into(), format!("Bearer {tok}"))],
@@ -279,5 +354,15 @@ mod tests {
         let p = a.principal(&head);
         assert_eq!(p.id, "o-1");
         assert_eq!(p.account.as_deref(), Some(DEFAULT_TENANT));
+    }
+
+    #[test]
+    fn data_plane_from_host() {
+        let head = |h: &str| RequestHead {
+            headers: vec![("host".into(), h.into())],
+            ..Default::default()
+        };
+        assert_eq!(data_plane(&head("KV1.vault.azure.net:443")), Some("vault"));
+        assert_eq!(data_plane(&head("management.azure.com")), None);
     }
 }

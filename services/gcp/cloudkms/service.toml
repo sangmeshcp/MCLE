@@ -1,0 +1,117 @@
+[service]
+cloud = "gcp"
+name = "cloudkms"
+display = "Cloud KMS"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudkms/v1)"
+format = "discovery"
+spec = "specs/gcp/api/cloudkms.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.key_ring]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "keyRings"
+id_query = "keyRingId"
+id_param = "keyRingsId"
+list_field = "keyRings"
+create_time = "createTime"
+total_size = "true"
+
+[crud.resources.crypto_key]
+parent_template = "projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}"
+collection = "cryptoKeys"
+id_query = "cryptoKeyId"
+id_param = "cryptoKeysId"
+list_field = "cryptoKeys"
+create_time = "createTime"
+total_size = "true"
+defaults = '{"purpose": "ENCRYPT_DECRYPT", "destroyScheduledDuration": "2592000s"}'
+
+[crud.resources.crypto_key_version]
+parent_template = "projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/cryptoKeys/{cryptoKeysId}"
+collection = "cryptoKeyVersions"
+id_param = "cryptoKeyVersionsId"
+list_field = "cryptoKeyVersions"
+create_time = "createTime"
+total_size = "true"
+
+[ops."projects.locations.keyRings.create"]
+crud = "key_ring:create"
+level = "L1"
+
+[ops."projects.locations.keyRings.get"]
+crud = "key_ring:read"
+level = "L1"
+
+[ops."projects.locations.keyRings.list"]
+crud = "key_ring:list"
+level = "L1"
+
+[ops."projects.locations.keyRings.getIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.keyRings.setIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.keyRings.testIamPermissions"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.create"]
+crud = "crypto_key:create"
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.get"]
+crud = "crypto_key:read"
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.list"]
+crud = "crypto_key:list"
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.patch"]
+crud = "crypto_key:update"
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.getIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.setIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.testIamPermissions"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.get"]
+crud = "crypto_key_version:read"
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.list"]
+crud = "crypto_key_version:list"
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.destroy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.restore"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.create"]
+custom = true
+level = "L1"

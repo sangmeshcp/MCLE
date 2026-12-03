@@ -17,6 +17,8 @@ pub struct Style<'a> {
     pub hint: &'a dyn Fn(&str) -> Option<&'a str>,
     /// Element name for a member without an `xml.name` hint (ec2Query lower-cases the first letter).
     pub rename: fn(&str) -> String,
+    /// Keys are element names and arrays are repeated elements (documents parsed from XML).
+    pub wire: bool,
 }
 
 pub fn same(s: &str) -> String {
@@ -39,9 +41,31 @@ fn scalar(v: &Value, out: &mut String) {
     }
 }
 
+/// `@`-prefixed keys of an object, rendered as XML attributes (`{"@xsi:type": "CanonicalUser"}`).
+fn attributes(v: &Value) -> String {
+    v.as_object()
+        .map(|m| {
+            m.iter()
+                .filter_map(|(k, v)| {
+                    Some(format!(
+                        " {}=\"{}\"",
+                        k.strip_prefix('@')?,
+                        escape(v.as_str()?)
+                    ))
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 fn element(name: &str, inner: &str, out: &mut String) {
+    element_with(name, "", inner, out);
+}
+
+fn element_with(name: &str, attrs: &str, inner: &str, out: &mut String) {
     out.push('<');
     out.push_str(name);
+    out.push_str(attrs);
     out.push('>');
     out.push_str(inner);
     out.push_str("</");
@@ -52,7 +76,7 @@ fn element(name: &str, inner: &str, out: &mut String) {
 fn value(v: &Value, style: &Style<'_>, out: &mut String) {
     match v {
         Value::Object(m) => {
-            for (k, v) in m {
+            for (k, v) in m.iter().filter(|(k, _)| !k.starts_with('@')) {
                 member(k, v, style, out);
             }
         }
@@ -69,14 +93,48 @@ fn value(v: &Value, style: &Style<'_>, out: &mut String) {
 
 /// Writes member `key` with value `v`.
 pub fn member(key: &str, v: &Value, style: &Style<'_>, out: &mut String) {
+    member_as(key, None, v, style, out);
+}
+
+fn member_as(key: &str, rename: Option<&str>, v: &Value, style: &Style<'_>, out: &mut String) {
     if v.is_null() {
         return;
     }
+    if style.wire {
+        match v {
+            Value::Array(items) => {
+                for i in items {
+                    let mut iv = String::new();
+                    value(i, style, &mut iv);
+                    element_with(key, &attributes(i), &iv, out);
+                }
+            }
+            other => {
+                let mut inner = String::new();
+                value(other, style, &mut inner);
+                element_with(key, &attributes(other), &inner, out);
+            }
+        }
+        return;
+    }
     let h = |kind: &str| (style.hint)(&format!("xml.{kind}.{key}"));
-    let name = h("name")
+    let name = rename
+        .or_else(|| h("name"))
         .map(str::to_string)
         .unwrap_or_else(|| (style.rename)(key));
     let flat = h("flat").is_some();
+    // XML input parses a list as `{item: [...]}` (or `{item: {...}}` for one element).
+    let unwrapped;
+    let v = match (v, h("item")) {
+        (Value::Object(m), Some(item)) if m.len() == 1 && m.contains_key(item) => {
+            unwrapped = match &m[item] {
+                Value::Array(a) => Value::Array(a.clone()),
+                one => Value::Array(vec![one.clone()]),
+            };
+            &unwrapped
+        }
+        _ => v,
+    };
     let mut inner = String::new();
     match v {
         Value::Object(m) if h("map").is_some() => {
@@ -102,9 +160,9 @@ pub fn member(key: &str, v: &Value, style: &Style<'_>, out: &mut String) {
                 let mut iv = String::new();
                 value(i, style, &mut iv);
                 if flat {
-                    element(&name, &iv, out);
+                    element_with(&name, &attributes(i), &iv, out);
                 } else {
-                    element(item, &iv, &mut inner);
+                    element_with(item, &attributes(i), &iv, &mut inner);
                 }
             }
             if flat {
@@ -113,15 +171,21 @@ pub fn member(key: &str, v: &Value, style: &Style<'_>, out: &mut String) {
         }
         other => value(other, style, &mut inner),
     }
-    element(&name, &inner, out);
+    element_with(&name, &attributes(v), &inner, out);
 }
 
 /// Encodes the members of `obj` (an object) as sibling elements.
 pub fn members(obj: &Value, style: &Style<'_>) -> String {
+    members_of("", obj, style)
+}
+
+/// Like [`members`], for the output of `op`: `xml.name.{op}.{member}` names its top-level members.
+pub fn members_of(op: &str, obj: &Value, style: &Style<'_>) -> String {
     let mut out = String::new();
     if let Some(m) = obj.as_object() {
-        for (k, v) in m {
-            member(k, v, style, &mut out);
+        for (k, v) in m.iter().filter(|(k, _)| !k.starts_with('@')) {
+            let scoped = (style.hint)(&format!("xml.name.{op}.{k}"));
+            member_as(k, scoped, v, style, &mut out);
         }
     }
     out
@@ -132,6 +196,30 @@ pub fn members(obj: &Value, style: &Style<'_>) -> String {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn op_scoped_names_apply_to_top_level_members_only() {
+        let hints = |k: &str| match k {
+            "xml.name.Addresses" => Some("addressSet"),
+            "xml.name.DescribeAddresses.Addresses" => Some("addressesSet"),
+            _ => None,
+        };
+        let style = Style {
+            default_item: "item",
+            hint: &hints,
+            rename: lower_first,
+            wire: false,
+        };
+        let v = json!({"Addresses": [{"Addresses": []}]});
+        assert_eq!(
+            members_of("DescribeAddresses", &v, &style),
+            "<addressesSet><item><addressSet></addressSet></item></addressesSet>"
+        );
+        assert_eq!(
+            members_of("Other", &v, &style),
+            "<addressSet><item><addressSet></addressSet></item></addressSet>"
+        );
+    }
 
     #[test]
     fn maps_lists_names_and_flattening() {
@@ -146,6 +234,7 @@ mod tests {
             default_item: "member",
             hint: &hints,
             rename: same,
+            wire: false,
         };
         let v = json!({
             "Attributes": {"A": "1"},
@@ -165,6 +254,7 @@ mod tests {
             default_item: "item",
             hint: &|_| None,
             rename: lower_first,
+            wire: false,
         };
         assert_eq!(
             members(&json!({"VpcId": "v", "Tags": [{"Key": "k"}]}), &ec2),

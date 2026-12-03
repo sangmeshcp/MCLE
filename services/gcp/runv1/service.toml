@@ -1,0 +1,30 @@
+[service]
+cloud = "gcp"
+name = "runv1"
+display = "Cloud Run Admin API v1"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (run/v1)"
+format = "discovery"
+spec = "specs/gcp/api/run.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.services.getIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.services.setIamPolicy"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.services.testIamPermissions"]
+custom = true
+level = "L1"

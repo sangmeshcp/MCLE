@@ -1,0 +1,138 @@
+name: upstream
+
+# Daily: follow the clouds' API contracts and the clients that speak them (docs/decisions/0016).
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  TERRAFORM_VERSION: "1.17.3"
+
+jobs:
+  # Pull vendored specs at upstream HEAD, regenerate, run the gates, open a PR.
+  spec-sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      # A PR opened with GITHUB_TOKEN does not trigger `ci`; set MCLE_BOT_TOKEN (contents and
+      # pull-requests write) so the sync PR is checked like any other.
+      GH_TOKEN: ${{ secrets.MCLE_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - id: sync
+        run: |
+          cargo xtask spec-sync --write --report "$RUNNER_TEMP/report.md" | tee "$RUNNER_TEMP/summary.txt"
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          if grep -q "breaking changes found" "$RUNNER_TEMP/summary.txt"; then echo "breaking=true" >> "$GITHUB_OUTPUT"; fi
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.sync.outputs.changed == 'true'
+        run: |
+          cargo xtask codegen
+          cargo xtask bundle
+          cargo xtask status
+          cargo fmt --all
+      - if: steps.sync.outputs.changed == 'true'
+        id: gates
+        continue-on-error: true
+        run: |
+          cargo clippy --workspace --all-targets -- -D warnings
+          cargo xtask ci
+          cargo test --workspace
+      - if: steps.sync.outputs.changed == 'true'
+        env:
+          BREAKING: ${{ steps.sync.outputs.breaking }}
+          GATES: ${{ steps.gates.outcome }}
+        run: |
+          branch="upstream/spec-sync-$(date -u +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -q -s -m "chore(specs): sync vendored specs with upstream"
+          git push -f origin "$branch"
+          title="chore(specs): upstream spec sync $(date -u +%Y-%m-%d)"
+          [ "$BREAKING" = "true" ] && title="$title (breaking)"
+          [ "$GATES" != "success" ] && title="$title (gates failing)"
+          body="$(cat "$RUNNER_TEMP/report.md")"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY_OWNER}:$branch&state=open" --jq '.[0].number // empty')
+          if [ -z "$existing" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$title" -f head="$branch" \
+              -f base="${{ github.event.repository.default_branch }}" -f body="$body" >/dev/null
+          else
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$existing" -f title="$title" -f body="$body" >/dev/null
+          fi
+
+  # Run the SDK and Terraform suites against the newest clients and the oldest supported ones,
+  # so a client release (new protocol, new required header) is seen before users hit it.
+  client-canary:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    strategy:
+      fail-fast: false
+      matrix:
+        clients: [latest, floor]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install Terraform
+        run: |
+          base=https://releases.hashicorp.com/terraform/$TERRAFORM_VERSION
+          curl -sfLO "$base/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
+          curl -sfL "$base/terraform_${TERRAFORM_VERSION}_SHA256SUMS" | grep linux_amd64 | sha256sum -c -
+          unzip -q "terraform_${TERRAFORM_VERSION}_linux_amd64.zip" -d "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: cargo build -p mcle-cli
+      - name: SDK clients
+        run: |
+          if [ "${{ matrix.clients }}" = floor ]; then
+            pip install -r tests/sdk/requirements-floor.txt
+          else
+            pip install --upgrade -r tests/sdk/requirements.txt
+          fi
+          pip freeze | grep -iE "boto|azure|google|oci|ibm" >> "$GITHUB_STEP_SUMMARY"
+      - id: sdk
+        continue-on-error: true
+        run: pytest tests/sdk -q
+      - id: terraform
+        continue-on-error: true
+        env:
+          TF_PLUGIN_CACHE_DIR: ${{ runner.temp }}/tf-plugins
+          TF_RESULTS: ${{ runner.temp }}/tf-results.json
+          # Floor: the newest release of the previous provider major.
+          TF_PROVIDER_VERSION: ${{ matrix.clients == 'floor' && '~> 5.0' || '' }}
+          # Provider 5.x speaks awsQuery to CloudWatch; MCLE serves rpcv2 CBOR only (RFC 0003).
+          TF_XFAIL: ${{ matrix.clients == 'floor' && 'aws_cloudwatch_metric_alarm' || '' }}
+        run: |
+          python3 tests/terraform/run.py aws
+          # azurerm 5.0 renamed the link's zone arguments (private_dns_zone_id); fixtures use 5.x.
+          TF_PROVIDER_VERSION="${{ matrix.clients == 'floor' && '~> 4.0' || '' }}" \
+            TF_XFAIL="${{ matrix.clients == 'floor' && 'azurerm_private_dns_zone_virtual_network_link' || '' }}" \
+            python3 tests/terraform/run.py azure
+      - name: Report
+        if: steps.sdk.outcome != 'success' || steps.terraform.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Client canary failing (${{ matrix.clients }} clients)"
+          body="SDK: ${{ steps.sdk.outcome }} · Terraform: ${{ steps.terraform.outcome }} · run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          n=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=client-canary" --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -z "$n" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -f body="$body" -f "labels[]=client-canary" >/dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" -f body="$body" >/dev/null
+          fi
+          exit 1

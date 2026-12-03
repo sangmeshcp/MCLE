@@ -42,6 +42,9 @@ pub struct ServiceSection {
     pub protocol: Option<String>,
     #[serde(default)]
     pub case_insensitive_paths: bool,
+    /// Service the client addresses, when the spec does not say (an Azure data-plane host).
+    #[serde(default)]
+    pub signing_name: Option<String>,
     pub api: ApiSection,
 }
 

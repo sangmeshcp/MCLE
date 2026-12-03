@@ -1,0 +1,144 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+use mcle_cloud_azure::shaper::{arm_id, arm_type, delete_descendants};
+use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_sdk::{
+    Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
+    RequestContext, RouteTable, ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Value};
+use std::sync::Arc;
+
+const SERVER: &str = "server";
+
+/// Generic ARM CRUD for flexible servers and their databases, firewall rules,
+/// configurations and administrators. Writes are asynchronous (202 + operation status),
+/// the admin password is write-only, and start/stop move the server's state.
+pub struct PostgreSql {
+    generic: GenericCrudFacade,
+}
+
+pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    let shaper = adapter
+        .crud_shaper(gen::MANIFEST.protocol)
+        .unwrap_or_else(|| Arc::new(NoShaper));
+    Arc::new(PostgreSql {
+        generic: GenericCrudFacade::new(
+            host,
+            &gen::MANIFEST,
+            &gen::ROUTES,
+            &gen::OPS,
+            &gen::CRUD_RESOURCES,
+            shaper,
+        ),
+    })
+}
+
+fn server_not_found(server: &str) -> CloudError {
+    CloudError::not_found(format!(
+        "The Resource 'Microsoft.DBforPostgreSQL/flexibleServers/{}' was not found.",
+        server.rsplit('/').next().unwrap_or_default()
+    ))
+    .with_code("ResourceNotFound")
+}
+
+impl PostgreSql {
+    fn set_state(&self, ctx: &RequestContext, server: &str, state: &str) -> Result<(), CloudError> {
+        let engine = self.generic.engine();
+        let rec = engine
+            .get(&ctx.sandbox, SERVER, &server.to_ascii_lowercase())
+            .ok_or_else(|| server_not_found(server))?;
+        let mut body = rec.body.clone();
+        body["properties"]["state"] = json!(state);
+        engine.replace(&ctx.sandbox, rec, body)?;
+        Ok(())
+    }
+
+    /// A server parameter that was never set reads as its system default.
+    fn configuration(&self, ctx: &RequestContext, id: &str) -> Result<Value, CloudError> {
+        let engine = self.generic.engine();
+        let sb = &ctx.sandbox;
+        if let Some(rec) = engine.get(sb, "configuration", &id.to_ascii_lowercase()) {
+            return Ok(rec.body);
+        }
+        let server = id.rsplitn(3, '/').nth(2).unwrap_or_default();
+        if engine
+            .get(sb, SERVER, &server.to_ascii_lowercase())
+            .is_none()
+        {
+            return Err(server_not_found(server));
+        }
+        Ok(
+            json!({"id": id, "name": id.rsplit('/').next(), "type": arm_type(id),
+            "properties": {"value": "", "defaultValue": "", "source": "system-default",
+                "dataType": "String", "isConfigPendingRestart": false, "isDynamicConfig": true,
+                "isReadOnly": false}}),
+        )
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for PostgreSql {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let id = arm_id(&input.path);
+        let server = id.rsplit_once('/').map(|(s, _)| s).unwrap_or_default();
+        let state = match meta.name {
+            "Configurations_Get" => return Ok(OpOutput::json(self.configuration(ctx, &id)?)),
+            "Servers_Start" | "Servers_Restart" => Some("Ready"),
+            "Servers_Stop" => Some("Stopped"),
+            _ => None,
+        };
+        if let Some(state) = state {
+            self.set_state(ctx, server, state)?;
+            return Ok(OpOutput::empty(202));
+        }
+        let binding = meta
+            .crud
+            .ok_or_else(|| CloudError::not_implemented("postgresql", meta.name))?;
+        let engine = self.generic.engine();
+        let sb = &ctx.sandbox;
+        let mut out = self.generic.serve(ctx, meta, input).await?;
+        match (binding.resource, binding.verb) {
+            (SERVER, CrudVerb::Upsert | CrudVerb::Update) => {
+                if let Some(rec) = engine.get(sb, SERVER, &id.to_ascii_lowercase()) {
+                    let name = id.rsplit('/').next().unwrap_or_default();
+                    let mut body = rec.body.clone();
+                    let p = &mut body["properties"];
+                    if let Some(o) = p.as_object_mut() {
+                        o.remove("administratorLoginPassword");
+                    }
+                    p["fullyQualifiedDomainName"] =
+                        json!(format!("{name}.postgres.database.azure.com"));
+                    let rec = engine.replace(sb, rec, body)?;
+                    if matches!(out.body, Body::Json(_)) {
+                        out.body = Body::Json(rec.body);
+                    }
+                }
+            }
+            (SERVER, CrudVerb::Delete) => delete_descendants(engine, sb, &id),
+            _ => {}
+        }
+        Ok(out)
+    }
+}
