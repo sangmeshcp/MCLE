@@ -865,10 +865,13 @@ dependencies = [
  "mcle-svc-azure-storage",
  "mcle-svc-azure-web",
  "mcle-svc-gcp-artifactregistry",
+ "mcle-svc-gcp-bigquery",
  "mcle-svc-gcp-cloudkms",
  "mcle-svc-gcp-cloudresourcemanager",
  "mcle-svc-gcp-cloudscheduler",
  "mcle-svc-gcp-cloudtasks",
+ "mcle-svc-gcp-compute",
+ "mcle-svc-gcp-dns",
  "mcle-svc-gcp-iam",
  "mcle-svc-gcp-iamcredentials",
  "mcle-svc-gcp-logging",
@@ -1733,6 +1736,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-gcp-bigquery"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-gcp-cloudkms"
 version = "0.1.0"
 dependencies = [
@@ -1774,6 +1791,34 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-cloudtasks"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-compute"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-dns"
 version = "0.1.0"
 dependencies = [
  "async-trait",

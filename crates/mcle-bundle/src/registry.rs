@@ -48,10 +48,13 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "storage", "azure-storage"),
     ("azure", "web", "azure-web"),
     ("gcp", "artifactregistry", "gcp-artifactregistry"),
+    ("gcp", "bigquery", "gcp-bigquery"),
     ("gcp", "cloudkms", "gcp-cloudkms"),
     ("gcp", "cloudresourcemanager", "gcp-cloudresourcemanager"),
     ("gcp", "cloudscheduler", "gcp-cloudscheduler"),
     ("gcp", "cloudtasks", "gcp-cloudtasks"),
+    ("gcp", "compute", "gcp-compute"),
+    ("gcp", "dns", "gcp-dns"),
     ("gcp", "iam", "gcp-iam"),
     ("gcp", "iamcredentials", "gcp-iamcredentials"),
     ("gcp", "logging", "gcp-logging"),
@@ -209,6 +212,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-artifactregistry")]
         p.services
             .push(mcle_svc_gcp_artifactregistry::facade(host, &*adapter));
+        #[cfg(feature = "gcp-bigquery")]
+        p.services
+            .push(mcle_svc_gcp_bigquery::facade(host, &*adapter));
         #[cfg(feature = "gcp-cloudkms")]
         p.services
             .push(mcle_svc_gcp_cloudkms::facade(host, &*adapter));
@@ -221,6 +227,11 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-cloudtasks")]
         p.services
             .push(mcle_svc_gcp_cloudtasks::facade(host, &*adapter));
+        #[cfg(feature = "gcp-compute")]
+        p.services
+            .push(mcle_svc_gcp_compute::facade(host, &*adapter));
+        #[cfg(feature = "gcp-dns")]
+        p.services.push(mcle_svc_gcp_dns::facade(host, &*adapter));
         #[cfg(feature = "gcp-iam")]
         p.services.push(mcle_svc_gcp_iam::facade(host, &*adapter));
         #[cfg(feature = "gcp-iamcredentials")]

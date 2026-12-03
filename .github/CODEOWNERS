@@ -47,10 +47,13 @@
 /services/azure/storage/ @mcle/azure
 /services/azure/web/ @mcle/azure
 /services/gcp/artifactregistry/ @mcle/gcp
+/services/gcp/bigquery/ @mcle/gcp
 /services/gcp/cloudkms/ @mcle/gcp
 /services/gcp/cloudresourcemanager/ @mcle/gcp
 /services/gcp/cloudscheduler/ @mcle/gcp
 /services/gcp/cloudtasks/ @mcle/gcp
+/services/gcp/compute/ @mcle/gcp
+/services/gcp/dns/ @mcle/gcp
 /services/gcp/iam/ @mcle/gcp
 /services/gcp/iamcredentials/ @mcle/gcp
 /services/gcp/logging/ @mcle/gcp

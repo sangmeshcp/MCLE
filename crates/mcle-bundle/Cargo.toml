@@ -59,10 +59,13 @@ mcle-svc-azure-sql = { path = "../../services/azure/sql", optional = true }
 mcle-svc-azure-storage = { path = "../../services/azure/storage", optional = true }
 mcle-svc-azure-web = { path = "../../services/azure/web", optional = true }
 mcle-svc-gcp-artifactregistry = { path = "../../services/gcp/artifactregistry", optional = true }
+mcle-svc-gcp-bigquery = { path = "../../services/gcp/bigquery", optional = true }
 mcle-svc-gcp-cloudkms = { path = "../../services/gcp/cloudkms", optional = true }
 mcle-svc-gcp-cloudresourcemanager = { path = "../../services/gcp/cloudresourcemanager", optional = true }
 mcle-svc-gcp-cloudscheduler = { path = "../../services/gcp/cloudscheduler", optional = true }
 mcle-svc-gcp-cloudtasks = { path = "../../services/gcp/cloudtasks", optional = true }
+mcle-svc-gcp-compute = { path = "../../services/gcp/compute", optional = true }
+mcle-svc-gcp-dns = { path = "../../services/gcp/dns", optional = true }
 mcle-svc-gcp-iam = { path = "../../services/gcp/iam", optional = true }
 mcle-svc-gcp-iamcredentials = { path = "../../services/gcp/iamcredentials", optional = true }
 mcle-svc-gcp-logging = { path = "../../services/gcp/logging", optional = true }
@@ -136,10 +139,13 @@ azure-sql = ["cloud-azure", "dep:mcle-svc-azure-sql"]
 azure-storage = ["cloud-azure", "dep:mcle-svc-azure-storage"]
 azure-web = ["cloud-azure", "dep:mcle-svc-azure-web"]
 gcp-artifactregistry = ["cloud-gcp", "dep:mcle-svc-gcp-artifactregistry"]
+gcp-bigquery = ["cloud-gcp", "dep:mcle-svc-gcp-bigquery"]
 gcp-cloudkms = ["cloud-gcp", "dep:mcle-svc-gcp-cloudkms"]
 gcp-cloudresourcemanager = ["cloud-gcp", "dep:mcle-svc-gcp-cloudresourcemanager"]
 gcp-cloudscheduler = ["cloud-gcp", "dep:mcle-svc-gcp-cloudscheduler"]
 gcp-cloudtasks = ["cloud-gcp", "dep:mcle-svc-gcp-cloudtasks"]
+gcp-compute = ["cloud-gcp", "dep:mcle-svc-gcp-compute"]
+gcp-dns = ["cloud-gcp", "dep:mcle-svc-gcp-dns"]
 gcp-iam = ["cloud-gcp", "dep:mcle-svc-gcp-iam"]
 gcp-iamcredentials = ["cloud-gcp", "dep:mcle-svc-gcp-iamcredentials"]
 gcp-logging = ["cloud-gcp", "dep:mcle-svc-gcp-logging"]
@@ -164,7 +170,7 @@ oci-imds = ["cloud-oci", "dep:mcle-svc-oci-imds"]
 oci-objectstorage = ["cloud-oci", "dep:mcle-svc-oci-objectstorage"]
 all-aws = ["cloud-aws", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-route53", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
 all-azure = ["cloud-azure", "azure-appinsights", "azure-arm", "azure-authorization", "azure-blob", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventhub", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-managedidentity", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-redis", "azure-servicebus", "azure-sql", "azure-storage", "azure-web"]
-all-gcp = ["cloud-gcp", "gcp-artifactregistry", "gcp-cloudkms", "gcp-cloudresourcemanager", "gcp-cloudscheduler", "gcp-cloudtasks", "gcp-iam", "gcp-iamcredentials", "gcp-logging", "gcp-metadata", "gcp-monitoring", "gcp-oauth2", "gcp-pubsub", "gcp-redis", "gcp-secretmanager", "gcp-serviceusage", "gcp-storage", "gcp-sts", "gcp-vpcaccess"]
+all-gcp = ["cloud-gcp", "gcp-artifactregistry", "gcp-bigquery", "gcp-cloudkms", "gcp-cloudresourcemanager", "gcp-cloudscheduler", "gcp-cloudtasks", "gcp-compute", "gcp-dns", "gcp-iam", "gcp-iamcredentials", "gcp-logging", "gcp-metadata", "gcp-monitoring", "gcp-oauth2", "gcp-pubsub", "gcp-redis", "gcp-secretmanager", "gcp-serviceusage", "gcp-storage", "gcp-sts", "gcp-vpcaccess"]
 all-ibm = ["cloud-ibm", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-resourcecontroller", "ibm-vpcmetadata"]
 all-oci = ["cloud-oci", "oci-auth", "oci-identity", "oci-imds", "oci-objectstorage"]
 all = ["all-aws", "all-azure", "all-gcp", "all-ibm", "all-oci"]

@@ -1,0 +1,74 @@
+[service]
+cloud = "gcp"
+name = "dns"
+display = "Cloud DNS"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (dns/v1)"
+format = "discovery"
+spec = "specs/gcp/api/dns.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."managedZones.create"]
+custom = true
+level = "L1"
+
+[ops."managedZones.get"]
+custom = true
+level = "L1"
+
+[ops."managedZones.list"]
+custom = true
+level = "L1"
+
+[ops."managedZones.patch"]
+custom = true
+level = "L1"
+
+[ops."managedZones.update"]
+custom = true
+level = "L1"
+
+[ops."managedZones.delete"]
+custom = true
+level = "L1"
+
+[ops."resourceRecordSets.create"]
+custom = true
+level = "L1"
+
+[ops."resourceRecordSets.get"]
+custom = true
+level = "L1"
+
+[ops."resourceRecordSets.list"]
+custom = true
+level = "L1"
+
+[ops."resourceRecordSets.patch"]
+custom = true
+level = "L1"
+
+[ops."resourceRecordSets.delete"]
+custom = true
+level = "L1"
+
+[ops."changes.create"]
+custom = true
+level = "L1"
+
+[ops."changes.get"]
+custom = true
+level = "L1"
+
+[ops."changes.list"]
+custom = true
+level = "L1"
