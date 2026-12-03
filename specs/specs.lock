@@ -637,3 +637,46 @@ ref = "f86561b919c8bae20918c6f362cea772a674dc56"
 license = "MIT"
 license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/keyvault.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-02-01/openapi.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/keyvault-secrets.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/keyvault/data-plane/Legacy/stable/7.4/secrets.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/keyvault-keys.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/keyvault/data-plane/Legacy/stable/7.4/keys.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/keyvault-latest.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/azure/api/keyvault-certificates.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/keyvault/data-plane/Legacy/stable/7.4/certificates.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"

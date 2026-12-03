@@ -9,6 +9,7 @@ use bytes::Bytes;
 use mcle_identity::{bearer, jwt_claims};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::io::RequestHead;
+use mcle_sdk::route::RouteRequest;
 use mcle_sdk::traits::DetectionRule;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CloudId, Host, LroOperation, LroRenderer, LroState, OpInput,
@@ -21,6 +22,23 @@ use uuid::Uuid;
 
 pub const DEFAULT_TENANT: &str = "00000000-0000-0000-0000-000000000001";
 pub const DEFAULT_SUBSCRIPTION: &str = "00000000-0000-0000-0000-000000000000";
+
+/// Data-plane host suffixes and the `signing_name` of the services behind them.
+const DATA_PLANES: &[(&str, &str)] = &[(".vault.azure.net", "vault")];
+
+/// The data plane a request addresses, from its host (`kv1.vault.azure.net` → `vault`).
+pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
+    let host = if head.host.is_empty() {
+        head.header("host")?
+    } else {
+        &head.host
+    };
+    let host = host.split(':').next().unwrap_or(host).to_ascii_lowercase();
+    DATA_PLANES
+        .iter()
+        .find(|(suffix, _)| host.ends_with(suffix))
+        .map(|(_, name)| *name)
+}
 
 pub struct AzureAdapter {
     host: Host,
@@ -87,6 +105,19 @@ impl CloudAdapter for AzureAdapter {
 
     fn detection_rules(&self) -> &'static [DetectionRule] {
         RULES
+    }
+
+    fn route_request<'a>(&self, head: &'a RequestHead, _body: &'a Value) -> RouteRequest<'a> {
+        // Data-plane clients join a base URI ending in `/` with a path starting with one.
+        let extra = head.path.len() - head.path.trim_start_matches('/').len();
+        RouteRequest {
+            method: &head.method,
+            path: &head.path[extra.saturating_sub(1)..],
+            query_keys: Vec::new(),
+            target: None,
+            action: None,
+            service_hint: data_plane(head),
+        }
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
@@ -288,5 +319,15 @@ mod tests {
         let p = a.principal(&head);
         assert_eq!(p.id, "o-1");
         assert_eq!(p.account.as_deref(), Some(DEFAULT_TENANT));
+    }
+
+    #[test]
+    fn data_plane_from_host() {
+        let head = |h: &str| RequestHead {
+            headers: vec![("host".into(), h.into())],
+            ..Default::default()
+        };
+        assert_eq!(data_plane(&head("KV1.vault.azure.net:443")), Some("vault"));
+        assert_eq!(data_plane(&head("management.azure.com")), None);
     }
 }

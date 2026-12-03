@@ -39,6 +39,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [DNS zones and record sets](#azure-dns) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T1 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
+| azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
+| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 38 | 27 | 0 | 0 | 65/65 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T1 | custom | 84 | 74 | 10 | 0 | 0 | 84/84 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
@@ -2860,6 +2862,133 @@ Event Hubs (namespaces, event hubs, consumer groups) — `mcle-svc-azure-eventhu
 | `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.EventHub/namespaces/privateEndpointConnections/read` | — | none | control |
 | `PrivateEndpointConnections_List` | L0 | — | `Microsoft.EventHub/namespaces/privateEndpointConnections/read` | — | none | control |
 | `PrivateLinkResources_Get` | L0 | — | `Microsoft.EventHub/namespaces/privateLinkResources/read` | — | none | control |
+
+### azure-keyvault
+
+Key Vault vaults (control plane) — `mcle-svc-azure-keyvault` — spec `specs/azure/api/keyvault.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.KeyVault 2026-02-01) @ 2026-02-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Keys_CreateIfNotExist` | L0 | — | `Microsoft.KeyVault/vaults/keys/write` | — | none | control |
+| `Keys_Get` | L0 | — | `Microsoft.KeyVault/vaults/keys/read` | — | none | control |
+| `Keys_GetVersion` | L0 | — | `Microsoft.KeyVault/vaults/keys/versions/read` | — | none | control |
+| `Keys_List` | L0 | — | `Microsoft.KeyVault/vaults/keys/read` | — | none | control |
+| `Keys_ListVersions` | L0 | — | `Microsoft.KeyVault/vaults/keys/versions/read` | — | none | control |
+| `MHSMPrivateEndpointConnections_Delete` | L0 | — | `Microsoft.KeyVault/managedHSMs/privateEndpointConnections/delete` | — | delete | control |
+| `MHSMPrivateEndpointConnections_Get` | L0 | — | `Microsoft.KeyVault/managedHSMs/privateEndpointConnections/read` | — | none | control |
+| `MHSMPrivateEndpointConnections_ListByResource` | L0 | — | `Microsoft.KeyVault/managedHSMs/privateEndpointConnections/read` | — | none | control |
+| `MHSMPrivateEndpointConnections_Put` | L0 | — | `Microsoft.KeyVault/managedHSMs/privateEndpointConnections/write` | — | none | control |
+| `MHSMPrivateLinkResources_ListByMHSMResource` | L0 | — | `Microsoft.KeyVault/managedHSMs/privateLinkResources/read` | — | none | control |
+| `MHSMRegions_ListByResource` | L0 | — | `Microsoft.KeyVault/managedHSMs/regions/read` | — | none | control |
+| `ManagedHsmKeys_CreateIfNotExist` | L0 | — | `Microsoft.KeyVault/managedHSMs/keys/write` | — | none | control |
+| `ManagedHsmKeys_Get` | L0 | — | `Microsoft.KeyVault/managedHSMs/keys/read` | — | none | control |
+| `ManagedHsmKeys_GetVersion` | L0 | — | `Microsoft.KeyVault/managedHSMs/keys/versions/read` | — | none | control |
+| `ManagedHsmKeys_List` | L0 | — | `Microsoft.KeyVault/managedHSMs/keys/read` | — | none | control |
+| `ManagedHsmKeys_ListVersions` | L0 | — | `Microsoft.KeyVault/managedHSMs/keys/versions/read` | — | none | control |
+| `ManagedHsms_CheckMhsmNameAvailability` | L0 | — | `Microsoft.KeyVault/checkMhsmNameAvailability/action` | — | none | control |
+| `ManagedHsms_CreateOrUpdate` | L0 | — | `Microsoft.KeyVault/managedHSMs/write` | — | create | control |
+| `ManagedHsms_Delete` | L0 | — | `Microsoft.KeyVault/managedHSMs/delete` | — | delete | control |
+| `ManagedHsms_Get` | L0 | — | `Microsoft.KeyVault/managedHSMs/read` | — | none | control |
+| `ManagedHsms_GetDeleted` | L0 | — | `Microsoft.KeyVault/locations/deletedManagedHSMs/read` | — | none | control |
+| `ManagedHsms_ListByResourceGroup` | L0 | — | `Microsoft.KeyVault/managedHSMs/read` | — | none | control |
+| `ManagedHsms_ListBySubscription` | L0 | — | `Microsoft.KeyVault/managedHSMs/read` | — | none | control |
+| `ManagedHsms_ListDeleted` | L0 | — | `Microsoft.KeyVault/deletedManagedHSMs/read` | — | none | control |
+| `ManagedHsms_PurgeDeleted` | L0 | — | `Microsoft.KeyVault/locations/deletedManagedHSMs/purge/action` | — | action | control |
+| `ManagedHsms_Update` | L0 | — | `Microsoft.KeyVault/managedHSMs/write` | — | update | control |
+| `Operations_List` | L0 | — | `Microsoft.KeyVault/operations/read` | — | none | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.KeyVault/vaults/privateEndpointConnections/delete` | — | delete | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.KeyVault/vaults/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_ListByResource` | L0 | — | `Microsoft.KeyVault/vaults/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_Put` | L0 | — | `Microsoft.KeyVault/vaults/privateEndpointConnections/write` | — | none | control |
+| `PrivateLinkResources_ListByVault` | L0 | — | `Microsoft.KeyVault/vaults/privateLinkResources/read` | — | none | control |
+| `Secrets_CreateOrUpdate` | L0 | — | `Microsoft.KeyVault/vaults/secrets/write` | — | none | control |
+| `Secrets_Get` | L0 | — | `Microsoft.KeyVault/vaults/secrets/read` | — | none | control |
+| `Secrets_List` | L0 | — | `Microsoft.KeyVault/vaults/secrets/read` | — | none | control |
+| `Secrets_Update` | L0 | — | `Microsoft.KeyVault/vaults/secrets/write` | — | none | control |
+| `Vaults_CheckNameAvailability` | L1 | ✔ | `Microsoft.KeyVault/checkNameAvailability/action` | custom | none | control |
+| `Vaults_CreateOrUpdate` | L1 | ✔ | `Microsoft.KeyVault/vaults/write` | vault:Upsert | create | control |
+| `Vaults_Delete` | L1 | ✔ | `Microsoft.KeyVault/vaults/delete` | vault:Delete | none | control |
+| `Vaults_Get` | L1 | ✔ | `Microsoft.KeyVault/vaults/read` | vault:Read | none | control |
+| `Vaults_GetDeleted` | L1 | ✔ | `Microsoft.KeyVault/locations/deletedVaults/read` | custom | none | control |
+| `Vaults_List` | L0 | — | `Microsoft.Resources/subscriptions/read` | — | none | control |
+| `Vaults_ListByResourceGroup` | L1 | ✔ | `Microsoft.KeyVault/vaults/read` | vault:List | none | control |
+| `Vaults_ListBySubscription` | L1 | ✔ | `Microsoft.KeyVault/vaults/read` | vault:List | none | control |
+| `Vaults_ListDeleted` | L1 | ✔ | `Microsoft.KeyVault/deletedVaults/read` | custom | none | control |
+| `Vaults_PurgeDeleted` | L1 | ✔ | `Microsoft.KeyVault/locations/deletedVaults/purge/action` | custom | action | control |
+| `Vaults_Update` | L1 | ✔ | `Microsoft.KeyVault/vaults/write` | vault:Update | none | control |
+| `Vaults_UpdateAccessPolicy` | L1 | ✔ | `Microsoft.KeyVault/vaults/accessPolicies/write` | custom | none | control |
+
+### azure-keyvaultdata
+
+Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azure-keyvaultdata` — spec `specs/azure/api/keyvault-secrets.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Key Vault data plane 7.4) @ 7.4), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `BackupCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
+| `BackupKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/backup/action` | custom | none | data |
+| `BackupSecret` | L0 | — | `Microsoft.KeyVault/vaults/secrets/backup/action` | custom | none | data |
+| `CreateCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
+| `CreateKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/create/action` | custom | none | data |
+| `DeleteCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/delete` | custom | none | data |
+| `DeleteCertificateContacts` | L1 | ✔ | `Microsoft.KeyVault/vaults/certificatecontacts/delete` | custom | none | data |
+| `DeleteCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/delete` | custom | none | data |
+| `DeleteCertificateOperation` | L0 | — | `Microsoft.KeyVault/vaults/certificates/delete` | custom | none | data |
+| `DeleteKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/delete` | custom | none | data |
+| `DeleteSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/delete` | custom | none | data |
+| `GetCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
+| `GetCertificateContacts` | L1 | ✔ | `Microsoft.KeyVault/vaults/certificatecontacts/read` | custom | none | data |
+| `GetCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/read` | custom | none | data |
+| `GetCertificateIssuers` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/read` | custom | none | data |
+| `GetCertificateOperation` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
+| `GetCertificatePolicy` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
+| `GetCertificateVersions` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
+| `GetCertificates` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
+| `GetCurrentKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetCurrentSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/getSecret/action` | custom | none | data |
+| `GetDeletedCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
+| `GetDeletedCertificates` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
+| `GetDeletedKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetDeletedKeys` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetDeletedSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
+| `GetDeletedSecrets` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
+| `GetKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetKeyRotationPolicy` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/read` | custom | none | data |
+| `GetKeyVersions` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetKeys` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetRandomBytes` | L0 | — | `Microsoft.KeyVault/vaults/keys/rng/action` | custom | none | data |
+| `GetSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/getSecret/action` | custom | none | data |
+| `GetSecretVersions` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
+| `GetSecrets` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
+| `ImportCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
+| `ImportKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/import/action` | custom | none | data |
+| `MergeCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
+| `PurgeDeletedCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/delete` | custom | none | data |
+| `PurgeDeletedKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/purge/action` | custom | none | data |
+| `PurgeDeletedSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/purge/action` | custom | none | data |
+| `RecoverDeletedCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
+| `RecoverDeletedKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/recover/action` | custom | none | data |
+| `RecoverDeletedSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/recover/action` | custom | none | data |
+| `RestoreCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
+| `RestoreKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/restore/action` | custom | none | data |
+| `RestoreSecret` | L0 | — | `Microsoft.KeyVault/vaults/secrets/restore/action` | custom | none | data |
+| `RotateKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/rotate/action` | custom | none | data |
+| `SetCertificateContacts` | L1 | ✔ | `Microsoft.KeyVault/vaults/certificatecontacts/write` | custom | none | data |
+| `SetCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/write` | custom | none | data |
+| `SetSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/setSecret/action` | custom | none | data |
+| `UpdateCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
+| `UpdateCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/write` | custom | none | data |
+| `UpdateCertificateOperation` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
+| `UpdateCertificatePolicy` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
+| `UpdateKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/update/action` | custom | none | data |
+| `UpdateKeyRotationPolicy` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/write` | custom | none | data |
+| `UpdateSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/writeMetadata/action` | custom | none | data |
+| `decrypt` | L0 | — | `Microsoft.KeyVault/vaults/keys/decrypt/action` | custom | none | data |
+| `encrypt` | L0 | — | `Microsoft.KeyVault/vaults/keys/encrypt/action` | custom | none | data |
+| `release` | L0 | — | `Microsoft.KeyVault/vaults/keys/release/action` | custom | none | data |
+| `sign` | L0 | — | `Microsoft.KeyVault/vaults/keys/sign/action` | custom | none | data |
+| `unwrapKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/unwrap/action` | custom | none | data |
+| `verify` | L0 | — | `Microsoft.KeyVault/vaults/keys/verify/action` | custom | none | data |
+| `wrapKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/wrap/action` | custom | none | data |
 
 ### azure-loadbalancer
 

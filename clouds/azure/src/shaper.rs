@@ -146,11 +146,19 @@ impl AzureShaper {
 impl CrudShaper for AzureShaper {
     fn target(
         &self,
-        _ctx: &RequestContext,
-        _res: &CrudResource,
+        ctx: &RequestContext,
+        res: &CrudResource,
         verb: CrudVerb,
         input: &OpInput,
     ) -> Result<CrudTarget, CloudError> {
+        if let Some(t) = res.hint("type") {
+            adopt(
+                &mcle_engine_crud::CrudEngine::new(&self.host),
+                &ctx.sandbox,
+                t,
+                res.type_name,
+            )?;
+        }
         let display = arm_id(&input.path);
         let key = display.to_ascii_lowercase();
         let segs: Vec<&str> = key.split('/').filter(|s| !s.is_empty()).collect();
@@ -286,6 +294,40 @@ pub fn delete_descendants(
     for r in descendants(engine, sb, id) {
         engine.delete(sb, &r.resource_type, &r.id);
     }
+}
+
+/// Record type `arm` stores resources of types no service owns.
+pub const GENERIC_RESOURCE: &str = "resource";
+
+/// Moves resources of `arm_type` that `arm` stored generically (before a service owned the
+/// type, e.g. in an older snapshot) to the owning service's record type `ty`.
+pub fn adopt(
+    engine: &mcle_engine_crud::CrudEngine,
+    sb: &mcle_sdk::SandboxId,
+    arm_type: &str,
+    ty: &str,
+) -> Result<(), CloudError> {
+    if ty == GENERIC_RESOURCE {
+        return Ok(());
+    }
+    for r in engine.list(sb, GENERIC_RESOURCE, "/") {
+        if !r.body["type"]
+            .as_str()
+            .is_some_and(|t| t.eq_ignore_ascii_case(arm_type))
+        {
+            continue;
+        }
+        let target = mcle_sdk::crud::CrudTarget {
+            id: r.id.clone(),
+            name: r.name.clone(),
+            parent: r.parent.clone(),
+        };
+        if engine.get(sb, ty, &r.id).is_none() {
+            engine.create(sb, ty, &target, r.body.clone())?;
+        }
+        engine.delete(sb, GENERIC_RESOURCE, &r.id);
+    }
+    Ok(())
 }
 
 /// Creates a child of `parent` (display id) at `<parent>/<suffix>` unless it exists.

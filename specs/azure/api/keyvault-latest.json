@@ -1,0 +1,30 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Key Vault current versions",
+    "version": "7.4"
+  },
+  "x-mcle-excerpt": "MCLE-authored: the 7.4 secrets and keys specs get the current version with an empty {secret-version}/{key-version} segment (GET /secrets/{name}/), which clients send; MCLE's router drops the trailing slash, so these declare that request explicitly.",
+  "paths": {
+    "/secrets/{secret-name}": {
+      "get": {
+        "operationId": "GetCurrentSecret",
+        "x-mcle-iam-action": "Microsoft.KeyVault/vaults/secrets/getSecret/action",
+        "parameters": [
+          { "name": "secret-name", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "api-version", "in": "query", "required": true, "schema": { "type": "string" } }
+        ]
+      }
+    },
+    "/keys/{key-name}": {
+      "get": {
+        "operationId": "GetCurrentKey",
+        "x-mcle-iam-action": "Microsoft.KeyVault/vaults/keys/read",
+        "parameters": [
+          { "name": "key-name", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "api-version", "in": "query", "required": true, "schema": { "type": "string" } }
+        ]
+      }
+    }
+  }
+}

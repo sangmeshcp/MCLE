@@ -244,7 +244,7 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
     Ok(Resolved {
         auto_hints,
         protocol: ir.protocol,
-        signing_name: ir.signing_name,
+        signing_name: t.service.signing_name.clone().unwrap_or(ir.signing_name),
         ops,
         catalog,
         unknown_overrides,

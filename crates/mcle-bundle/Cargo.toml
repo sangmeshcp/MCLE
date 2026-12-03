@@ -44,6 +44,8 @@ mcle-svc-azure-cosmosdb = { path = "../../services/azure/cosmosdb", optional = t
 mcle-svc-azure-dns = { path = "../../services/azure/dns", optional = true }
 mcle-svc-azure-entra = { path = "../../services/azure/entra", optional = true }
 mcle-svc-azure-eventhub = { path = "../../services/azure/eventhub", optional = true }
+mcle-svc-azure-keyvault = { path = "../../services/azure/keyvault", optional = true }
+mcle-svc-azure-keyvaultdata = { path = "../../services/azure/keyvaultdata", optional = true }
 mcle-svc-azure-loadbalancer = { path = "../../services/azure/loadbalancer", optional = true }
 mcle-svc-azure-loganalytics = { path = "../../services/azure/loganalytics", optional = true }
 mcle-svc-azure-managedidentity = { path = "../../services/azure/managedidentity", optional = true }
@@ -106,6 +108,8 @@ azure-cosmosdb = ["cloud-azure", "dep:mcle-svc-azure-cosmosdb"]
 azure-dns = ["cloud-azure", "dep:mcle-svc-azure-dns"]
 azure-entra = ["cloud-azure", "dep:mcle-svc-azure-entra"]
 azure-eventhub = ["cloud-azure", "dep:mcle-svc-azure-eventhub"]
+azure-keyvault = ["cloud-azure", "dep:mcle-svc-azure-keyvault"]
+azure-keyvaultdata = ["cloud-azure", "dep:mcle-svc-azure-keyvaultdata"]
 azure-loadbalancer = ["cloud-azure", "dep:mcle-svc-azure-loadbalancer"]
 azure-loganalytics = ["cloud-azure", "dep:mcle-svc-azure-loganalytics"]
 azure-managedidentity = ["cloud-azure", "dep:mcle-svc-azure-managedidentity"]
@@ -133,7 +137,7 @@ oci-identity = ["cloud-oci", "dep:mcle-svc-oci-identity"]
 oci-imds = ["cloud-oci", "dep:mcle-svc-oci-imds"]
 oci-objectstorage = ["cloud-oci", "dep:mcle-svc-oci-objectstorage"]
 all-aws = ["cloud-aws", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-route53", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
-all-azure = ["cloud-azure", "azure-appinsights", "azure-arm", "azure-authorization", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventhub", "azure-loadbalancer", "azure-loganalytics", "azure-managedidentity", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-redis", "azure-servicebus", "azure-sql", "azure-web"]
+all-azure = ["cloud-azure", "azure-appinsights", "azure-arm", "azure-authorization", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventhub", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-managedidentity", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-redis", "azure-servicebus", "azure-sql", "azure-web"]
 all-gcp = ["cloud-gcp", "gcp-cloudresourcemanager", "gcp-iam", "gcp-iamcredentials", "gcp-metadata", "gcp-oauth2", "gcp-secretmanager", "gcp-sts"]
 all-ibm = ["cloud-ibm", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-resourcecontroller", "ibm-vpcmetadata"]
 all-oci = ["cloud-oci", "oci-auth", "oci-identity", "oci-imds", "oci-objectstorage"]

@@ -201,6 +201,126 @@
       }
     },
     {
+      "resource": "azurerm_key_vault",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/keyvault": [
+          "Vaults_CreateOrUpdate",
+          "Vaults_Delete",
+          "Vaults_Get",
+          "Vaults_GetDeleted",
+          "Vaults_PurgeDeleted"
+        ],
+        "azure/keyvaultdata": [
+          "GetCertificateContacts"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_key_vault_access_policy",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/keyvault": [
+          "Vaults_CreateOrUpdate",
+          "Vaults_Delete",
+          "Vaults_Get",
+          "Vaults_GetDeleted",
+          "Vaults_PurgeDeleted",
+          "Vaults_UpdateAccessPolicy"
+        ],
+        "azure/keyvaultdata": [
+          "GetCertificateContacts"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_key_vault_key",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_List",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/keyvault": [
+          "Vaults_CreateOrUpdate",
+          "Vaults_Delete",
+          "Vaults_Get",
+          "Vaults_GetDeleted",
+          "Vaults_ListBySubscription",
+          "Vaults_PurgeDeleted"
+        ],
+        "azure/keyvaultdata": [
+          "CreateKey",
+          "DeleteKey",
+          "GetCertificateContacts",
+          "GetCurrentKey",
+          "GetDeletedKey",
+          "GetKeyRotationPolicy",
+          "PurgeDeletedKey"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_key_vault_secret",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_List",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/keyvault": [
+          "Vaults_CreateOrUpdate",
+          "Vaults_Delete",
+          "Vaults_Get",
+          "Vaults_GetDeleted",
+          "Vaults_ListBySubscription",
+          "Vaults_PurgeDeleted"
+        ],
+        "azure/keyvaultdata": [
+          "DeleteSecret",
+          "GetCertificateContacts",
+          "GetCurrentSecret",
+          "GetDeletedSecret",
+          "PurgeDeletedSecret",
+          "SetSecret"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
       "resource": "azurerm_kubernetes_cluster",
       "ok": true,
       "ops": {

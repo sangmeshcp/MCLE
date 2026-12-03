@@ -13,7 +13,7 @@ use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
 const RG: &str = "resourcegroup";
-const RES: &str = "resource";
+const RES: &str = mcle_cloud_azure::shaper::GENERIC_RESOURCE;
 const META: &str = "_mcle";
 
 static PROVIDERS: &[&str] = &[

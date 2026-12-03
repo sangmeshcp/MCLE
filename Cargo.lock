@@ -850,6 +850,8 @@ dependencies = [
  "mcle-svc-azure-dns",
  "mcle-svc-azure-entra",
  "mcle-svc-azure-eventhub",
+ "mcle-svc-azure-keyvault",
+ "mcle-svc-azure-keyvaultdata",
  "mcle-svc-azure-loadbalancer",
  "mcle-svc-azure-loganalytics",
  "mcle-svc-azure-managedidentity",
@@ -1488,6 +1490,39 @@ dependencies = [
  "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-keyvault"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-keyvaultdata"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "ring",
+ "rsa",
  "serde",
  "serde_json",
  "time",

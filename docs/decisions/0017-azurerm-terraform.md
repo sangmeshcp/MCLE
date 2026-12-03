@@ -26,3 +26,19 @@ Date: 2026-12-03 · Status: accepted
 - **One resource group view.** Every Azure service stores records in the shared CRUD store
   keyed by ARM id, so `arm` lists and cascades a resource group's resources whichever service
   owns them. Types without a service still fall back to `arm`'s generic resource handling.
+- **Data planes.** Data-plane URIs keep their public hosts (`https://<vault>.vault.azure.net/`,
+  as ARM returns them), since `*.localhost` does not resolve for Go's resolver. The harness runs
+  a CONNECT proxy that tunnels every host to the emulator and sets `HTTPS_PROXY` for
+  apply/plan/destroy (init downloads providers directly); the gateway serves TLS for the SNI
+  name and the Azure adapter routes by host: a request to `*.vault.azure.net` carries the
+  service hint `vault`, which only `keyvaultdata` (`signing_name = "vault"`) answers. Users get
+  the same by pointing `HTTPS_PROXY` at an equivalent tunnel; a built-in `mcle` proxy listener
+  is a follow-up.
+- **Long-running actions.** Custom actions whose spec declares 202 (Key Vault purge) answer
+  202 with the `Azure-AsyncOperation`/`Location` headers; a 200 makes go-azure-sdk poll the
+  action URL itself.
+- **Taking over a type from `arm`.** When a service starts owning an ARM type that `arm`
+  previously stored generically (record type `resource`), `AzureShaper` moves those records to
+  the service's record type on its first CRUD call, so older snapshots keep working.
+- **HTTP/2.** Go clients speak HTTP/2 over TLS and send the host only as `:authority`; the
+  gateway adds it as a `host` header so services see it either way.

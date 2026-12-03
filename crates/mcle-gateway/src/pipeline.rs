@@ -15,7 +15,7 @@ use mcle_sdk::{
 use std::sync::Arc;
 
 pub(crate) fn head_from_parts(parts: &Parts) -> RequestHead {
-    let headers: Vec<(String, String)> = parts
+    let mut headers: Vec<(String, String)> = parts
         .headers
         .iter()
         .map(|(k, v)| {
@@ -25,6 +25,12 @@ pub(crate) fn head_from_parts(parts: &Parts) -> RequestHead {
             )
         })
         .collect();
+    // HTTP/2 carries the host as `:authority`; services see it as `host` either way.
+    if let Some(authority) = parts.uri.authority() {
+        if !headers.iter().any(|(k, _)| k == "host") {
+            headers.push(("host".into(), authority.as_str().to_string()));
+        }
+    }
     let host = parts
         .uri
         .host()
@@ -368,5 +374,23 @@ pub(crate) fn fallback_scope(adapter: &dyn CloudAdapter) -> Scope {
     Scope::Ext {
         cloud: adapter.cloud(),
         parts: vec![],
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn authority_becomes_host_header() {
+        let (parts, _) = http::Request::builder()
+            .version(http::Version::HTTP_2)
+            .uri("https://kv1.vault.azure.net/secrets/a")
+            .body(())
+            .unwrap_or_default()
+            .into_parts();
+        let head = head_from_parts(&parts);
+        assert_eq!(head.header("host"), Some("kv1.vault.azure.net"));
+        assert_eq!(head.host, "kv1.vault.azure.net");
     }
 }

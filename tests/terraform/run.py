@@ -7,6 +7,8 @@ Env: TERRAFORM (binary, default `terraform`), TF_CLI_CONFIG_FILE (e.g. a provide
      TF_KEEP (keep work dirs; by default only failing fixtures' logs are kept),
      TF_PROVIDER_VERSION (provider version constraint, e.g. `~> 5.0`; default the latest),
      TF_STEP_TIMEOUT (seconds per terraform command, default 600), TF_XFAIL (expected failures).
+Data-plane hosts (`<vault>.vault.azure.net`, …) reach the emulator through a local CONNECT
+proxy that tunnels every host to it (HTTPS_PROXY for apply/plan/destroy; init downloads directly).
 Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox. Its
 `# verifies(L1): <cloud>/<service>: Op, …` markers must name operations the run actually called.
 """
@@ -15,9 +17,12 @@ import re
 import os
 import shutil
 import signal
+import socket
+import socketserver
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.request
 
@@ -77,6 +82,55 @@ def start_mcle():
         time.sleep(0.05)
     with open(port_file) as f:
         return proc, f"http://127.0.0.1:{json.load(f)['http']}", d
+
+
+class Tunnel(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    """CONNECT proxy sending every tunnel to the emulator, which serves TLS by SNI."""
+    daemon_threads = True
+    allow_reuse_address = True
+
+    def __init__(self, target):
+        self.target = target
+        super().__init__(("127.0.0.1", 0), TunnelHandler)
+
+
+class TunnelHandler(socketserver.StreamRequestHandler):
+    def handle(self):
+        line = self.rfile.readline().decode("latin-1")
+        while self.rfile.readline() not in (b"\r\n", b"\n", b""):
+            pass
+        if not line.startswith("CONNECT "):
+            self.wfile.write(b"HTTP/1.1 405 Method Not Allowed\r\nContent-Length: 0\r\n\r\n")
+            return
+        upstream = socket.create_connection(self.server.target)
+        self.wfile.write(b"HTTP/1.1 200 Connection established\r\n\r\n")
+        self.wfile.flush()
+
+        def pump(src, dst):
+            try:
+                while data := src.recv(65536):
+                    dst.sendall(data)
+            except OSError:
+                pass
+            finally:
+                for s in (src, dst):
+                    try:
+                        s.shutdown(socket.SHUT_RDWR)
+                    except OSError:
+                        pass
+
+        t = threading.Thread(target=pump, args=(upstream, self.connection), daemon=True)
+        t.start()
+        pump(self.connection, upstream)
+        t.join()
+        upstream.close()
+
+
+def tunnel(url):
+    host, port = url.split("://", 1)[1].split(":")
+    server = Tunnel((host, int(port)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
 
 
 def sandbox(url, name):
@@ -148,6 +202,8 @@ def run_fixture(url, cloud, resource, workdir):
            "TF_PLUGIN_CACHE_DIR": os.environ.get("TF_PLUGIN_CACHE_DIR") or os.path.join(workdir, ".plugins"),
            "SSL_CERT_FILE": ca_bundle(url, workdir)}
     os.makedirs(env["TF_PLUGIN_CACHE_DIR"], exist_ok=True)
+    proxy = tunnel(url)
+    proxied = {**env, "HTTPS_PROXY": f"http://127.0.0.1:{proxy.server_address[1]}", "NO_PROXY": "127.0.0.1,localhost"}
     log_path = os.path.join(d, "terraform.log")
     with open(log_path, "w") as log:
         steps = [
@@ -157,14 +213,16 @@ def run_fixture(url, cloud, resource, workdir):
             ("destroy", ["destroy", "-auto-approve", "-input=false"]),
         ]
         for name, args in steps:
-            code = tf(args, d, env, log)
+            code = tf(args, d, env if name == "init" else proxied, log)
             if code != 0:
                 if name == "plan" and code == 2:
                     name = "plan (not empty)"
                 if name in ("apply", "plan", "plan (not empty)"):
-                    tf(["destroy", "-auto-approve", "-input=false"], d, env, log)
+                    tf(["destroy", "-auto-approve", "-input=false"], d, proxied, log)
+                proxy.shutdown()
                 cleanup(d, keep_log=True)
                 return {"resource": resource, "ok": False, "failed": name, "log": log_path}
+    proxy.shutdown()
     ops = called_ops(url, sb["id"])
     missing = unexercised(os.path.join(HERE, cloud, f"{resource}.tf"), ops)
     if missing:
