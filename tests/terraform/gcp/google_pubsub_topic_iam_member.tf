@@ -1,3 +1,5 @@
+# verifies(L1): gcp/pubsub: projects.topics.create, projects.topics.delete, projects.topics.get, projects.topics.getIamPolicy, projects.topics.setIamPolicy
+
 resource "google_pubsub_topic" "t" {
   name = "mcle-topic"
 }

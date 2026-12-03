@@ -1,3 +1,5 @@
+# verifies(L1): gcp/bigquery: datasets.get, datasets.insert, tables.delete, tables.get, tables.insert
+
 resource "google_bigquery_dataset" "d" {
   dataset_id = "mcle_dataset"
   location   = "US"

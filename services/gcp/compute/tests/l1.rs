@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-// verifies(L1): networks.insert, networks.get, networks.delete, networks.list, networks.patch, subnetworks.insert, subnetworks.get, subnetworks.delete, subnetworks.list, subnetworks.patch, subnetworks.expandIpCidrRange, subnetworks.setPrivateIpGoogleAccess, firewalls.insert, firewalls.get, firewalls.delete, firewalls.list, firewalls.patch, firewalls.update, addresses.insert, addresses.get, addresses.delete, addresses.list, addresses.setLabels, globalAddresses.insert, globalAddresses.get, globalAddresses.delete, globalAddresses.list, globalAddresses.setLabels, routers.insert, routers.get, routers.delete, routers.list, routers.patch, routers.update, routers.getRouterStatus, disks.insert, disks.get, disks.delete, disks.list, disks.resize, disks.setLabels, instances.insert, instances.get, instances.delete, instances.list, instances.setLabels, instances.setMetadata, instances.setTags, instances.start, instances.stop, instances.setMachineType, instances.setDeletionProtection, instances.attachDisk, instances.detachDisk, instances.update, instanceTemplates.insert, instanceTemplates.get, instanceTemplates.delete, instanceTemplates.list, images.get, images.getFromFamily, machineTypes.get, zones.get, regions.get, projects.get, globalOperations.get, globalOperations.wait, regionOperations.get, regionOperations.wait, zoneOperations.get, zoneOperations.wait
+// verifies(L1): networks.insert, networks.get, networks.delete, networks.list, networks.patch, subnetworks.insert, subnetworks.get, subnetworks.delete, subnetworks.list, subnetworks.patch, subnetworks.expandIpCidrRange, subnetworks.setPrivateIpGoogleAccess, firewalls.insert, firewalls.get, firewalls.delete, firewalls.list, firewalls.patch, firewalls.update, addresses.insert, addresses.get, addresses.delete, addresses.list, addresses.setLabels, globalAddresses.insert, globalAddresses.get, globalAddresses.delete, globalAddresses.list, globalAddresses.setLabels, routers.insert, routers.get, routers.delete, routers.list, routers.patch, routers.update, routers.getRouterStatus, disks.insert, disks.get, disks.delete, disks.list, disks.resize, disks.setLabels, instances.insert, instances.get, instances.delete, instances.list, instances.setLabels, instances.setMetadata, instances.setTags, instances.start, instances.stop, instances.setMachineType, instances.setDeletionProtection, instances.attachDisk, instances.detachDisk, instances.update, instanceTemplates.insert, instanceTemplates.get, instanceTemplates.delete, instanceTemplates.list, images.get, images.getFromFamily, machineTypes.get, zones.get, regions.get, projects.get, globalOperations.get, globalOperations.wait, regionOperations.get, regionOperations.wait, zoneOperations.get, zoneOperations.wait, instanceGroupManagers.insert, instanceGroupManagers.get, instanceGroupManagers.list, instanceGroupManagers.delete
 
 use mcle_testkit::TestServer;
 use serde_json::{json, Value};
@@ -525,6 +525,59 @@ async fn get_by_numeric_id() {
         s.json(
             "GET",
             &format!("{P}/global/instanceTemplates/tpl"),
+            &[],
+            &Value::Null
+        )
+        .await
+        .status,
+        404
+    );
+}
+
+#[tokio::test]
+async fn instance_group_managers() {
+    let s = server().await;
+    let z = "zones/us-central1-a";
+    call(
+        &s,
+        "POST",
+        &format!("{z}/instanceGroupManagers"),
+        json!({"name": "igm", "targetSize": 2, "instanceTemplate": "global/instanceTemplates/t"}),
+    )
+    .await;
+    let igm = call(
+        &s,
+        "GET",
+        &format!("{z}/instanceGroupManagers/igm"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(igm["targetSize"], 2);
+    assert!(igm["instanceGroup"]
+        .as_str()
+        .unwrap()
+        .ends_with("/zones/us-central1-a/instanceGroups/igm"));
+    assert_eq!(
+        call(
+            &s,
+            "GET",
+            &format!("{z}/instanceGroupManagers"),
+            Value::Null
+        )
+        .await["items"][0]["name"],
+        "igm"
+    );
+    call(
+        &s,
+        "DELETE",
+        &format!("{z}/instanceGroupManagers/igm"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(
+        s.json(
+            "GET",
+            &format!("{P}/{z}/instanceGroupManagers/igm"),
             &[],
             &Value::Null
         )

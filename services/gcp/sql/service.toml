@@ -1,0 +1,102 @@
+[service]
+cloud = "gcp"
+name = "sql"
+display = "Cloud SQL"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (sqladmin/v1beta4)"
+format = "discovery"
+spec = "specs/gcp/api/sqladmin.v1beta4.json"
+version = "v1beta4"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."sql.instances.insert"]
+custom = true
+level = "L1"
+
+[ops."sql.instances.get"]
+custom = true
+level = "L1"
+
+[ops."sql.instances.list"]
+custom = true
+level = "L1"
+
+[ops."sql.instances.patch"]
+custom = true
+level = "L1"
+
+[ops."sql.instances.update"]
+custom = true
+level = "L1"
+
+[ops."sql.instances.delete"]
+custom = true
+level = "L1"
+
+[ops."sql.instances.restart"]
+custom = true
+level = "L1"
+
+[ops."sql.databases.insert"]
+custom = true
+level = "L1"
+
+[ops."sql.databases.get"]
+custom = true
+level = "L1"
+
+[ops."sql.databases.list"]
+custom = true
+level = "L1"
+
+[ops."sql.databases.patch"]
+custom = true
+level = "L1"
+
+[ops."sql.databases.update"]
+custom = true
+level = "L1"
+
+[ops."sql.databases.delete"]
+custom = true
+level = "L1"
+
+[ops."sql.users.insert"]
+custom = true
+level = "L1"
+
+[ops."sql.users.get"]
+custom = true
+level = "L1"
+
+[ops."sql.users.list"]
+custom = true
+level = "L1"
+
+[ops."sql.users.update"]
+custom = true
+level = "L1"
+
+[ops."sql.users.delete"]
+custom = true
+level = "L1"
+
+[ops."sql.operations.get"]
+custom = true
+level = "L1"
+
+[ops."sql.operations.list"]
+custom = true
+level = "L1"
+
+[ops."sql.tiers.list"]
+custom = true
+level = "L1"

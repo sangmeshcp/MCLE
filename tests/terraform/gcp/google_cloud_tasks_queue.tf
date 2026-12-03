@@ -1,3 +1,5 @@
+# verifies(L1): gcp/cloudtasks: projects.locations.queues.create, projects.locations.queues.delete, projects.locations.queues.get
+
 resource "google_cloud_tasks_queue" "test" {
   name     = "mcle-queue"
   location = "us-central1"

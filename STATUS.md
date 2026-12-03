@@ -55,11 +55,13 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 423 | 36 | 0 | 0 | 459/459 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T1 | custom | 76 | 68 | 8 | 0 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
+| gcp | [Cloud Functions](#gcp-cloudfunctions) | T1 | custom | 21 | 13 | 8 | 0 | 0 | 21/21 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 69 | 18 | 0 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T1 | custom | 16 | 8 | 8 | 0 | 0 | 16/16 |
 | gcp | [Cloud Tasks](#gcp-cloudtasks) | T1 | custom | 24 | 13 | 11 | 0 | 0 | 24/24 |
-| gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 954 | 71 | 0 | 0 | 1025/1025 |
+| gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 75 | 0 | 0 | 1025/1025 |
+| gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 16 | 0 | 0 | 71/71 |
 | gcp | [Cloud DNS](#gcp-dns) | T1 | custom | 51 | 37 | 14 | 0 | 0 | 51/51 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 114 | 11 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
@@ -69,8 +71,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 30 | 16 | 0 | 0 | 46/46 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T1 | custom | 47 | 42 | 5 | 0 | 0 | 47/47 |
+| gcp | [Cloud Run](#gcp-run) | T1 | custom | 60 | 52 | 8 | 0 | 0 | 60/60 |
+| gcp | [Cloud Run Admin API v1](#gcp-runv1) | T1 | custom | 76 | 73 | 3 | 0 | 0 | 76/76 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 36 | 6 | 24 | 6 | 0 | 36/36 |
+| gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 5 | 0 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
+| gcp | [Cloud SQL](#gcp-sql) | T1 | custom | 85 | 64 | 21 | 0 | 0 | 85/85 |
 | gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 87 | 72 | 15 | 0 | 0 | 87/87 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
@@ -4244,6 +4250,34 @@ BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (
 | `tables.testIamPermissions` | L0 | — | `bigquery.tables.testIamPermissions` | — | none | control |
 | `tables.update` | L1 | ✔ | `bigquery.tables.update` | custom | none | control |
 
+### gcp-cloudfunctions
+
+Cloud Functions — `mcle-svc-gcp-cloudfunctions` — spec `specs/gcp/api/cloudfunctions.v2.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudfunctions/v2) @ v2), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.functions.abortFunctionUpgrade` | L0 | — | `cloudfunctions.functions.abortFunctionUpgrade` | — | action | control |
+| `projects.locations.functions.commitFunctionUpgrade` | L0 | — | `cloudfunctions.functions.commitFunctionUpgrade` | — | action | control |
+| `projects.locations.functions.commitFunctionUpgradeAsGen2` | L0 | — | `cloudfunctions.functions.commitFunctionUpgradeAsGen2` | — | action | control |
+| `projects.locations.functions.create` | L1 | ✔ | `cloudfunctions.functions.create` | function:Create | create | control |
+| `projects.locations.functions.delete` | L1 | ✔ | `cloudfunctions.functions.delete` | function:Delete | delete | control |
+| `projects.locations.functions.detachFunction` | L0 | — | `cloudfunctions.functions.detachFunction` | — | action | control |
+| `projects.locations.functions.generateDownloadUrl` | L0 | — | `cloudfunctions.functions.generateDownloadUrl` | — | none | control |
+| `projects.locations.functions.generateUploadUrl` | L0 | — | `cloudfunctions.functions.generateUploadUrl` | — | none | control |
+| `projects.locations.functions.get` | L1 | ✔ | `cloudfunctions.functions.get` | function:Read | none | control |
+| `projects.locations.functions.getIamPolicy` | L1 | ✔ | `cloudfunctions.functions.getIamPolicy` | custom | none | control |
+| `projects.locations.functions.list` | L1 | ✔ | `cloudfunctions.functions.list` | function:List | none | control |
+| `projects.locations.functions.patch` | L1 | ✔ | `cloudfunctions.functions.update` | function:Update | update | control |
+| `projects.locations.functions.redirectFunctionUpgradeTraffic` | L0 | — | `cloudfunctions.functions.redirectFunctionUpgradeTraffic` | — | action | control |
+| `projects.locations.functions.rollbackFunctionUpgradeTraffic` | L0 | — | `cloudfunctions.functions.rollbackFunctionUpgradeTraffic` | — | action | control |
+| `projects.locations.functions.setIamPolicy` | L1 | ✔ | `cloudfunctions.functions.setIamPolicy` | custom | none | control |
+| `projects.locations.functions.setupFunctionUpgradeConfig` | L0 | — | `cloudfunctions.functions.setupFunctionUpgradeConfig` | — | action | control |
+| `projects.locations.functions.testIamPermissions` | L1 | ✔ | `cloudfunctions.functions.testIamPermissions` | custom | none | control |
+| `projects.locations.list` | L0 | — | `cloudfunctions.list` | — | none | control |
+| `projects.locations.operations.get` | L0 | — | `cloudfunctions.operations.get` | — | action | control |
+| `projects.locations.operations.list` | L0 | — | `cloudfunctions.operations.list` | — | none | control |
+| `projects.locations.runtimes.list` | L0 | — | `cloudfunctions.runtimes.list` | — | none | control |
+
 ### gcp-cloudkms
 
 Cloud KMS — `mcle-svc-gcp-cloudkms` — spec `specs/gcp/api/cloudkms.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudkms/v1) @ v1), protocol `gcpRest`
@@ -4664,12 +4698,12 @@ Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.jso
 | `instanceGroupManagers.aggregatedList` | L0 | — | `compute.instanceGroupManagers.aggregatedList` | — | none | control |
 | `instanceGroupManagers.applyUpdatesToInstances` | L0 | — | `compute.instanceGroupManagers.applyUpdatesToInstances` | — | action | control |
 | `instanceGroupManagers.createInstances` | L0 | — | `compute.instanceGroupManagers.createInstances` | — | action | control |
-| `instanceGroupManagers.delete` | L0 | — | `compute.instanceGroupManagers.delete` | — | delete | control |
+| `instanceGroupManagers.delete` | L1 | ✔ | `compute.instanceGroupManagers.delete` | custom | delete | control |
 | `instanceGroupManagers.deleteInstances` | L0 | — | `compute.instanceGroupManagers.deleteInstances` | — | action | control |
 | `instanceGroupManagers.deletePerInstanceConfigs` | L0 | — | `compute.instanceGroupManagers.deletePerInstanceConfigs` | — | action | control |
-| `instanceGroupManagers.get` | L0 | — | `compute.instanceGroupManagers.get` | — | none | control |
-| `instanceGroupManagers.insert` | L0 | — | `compute.instanceGroupManagers.insert` | — | action | control |
-| `instanceGroupManagers.list` | L0 | — | `compute.instanceGroupManagers.list` | — | none | control |
+| `instanceGroupManagers.get` | L1 | ✔ | `compute.instanceGroupManagers.get` | custom | none | control |
+| `instanceGroupManagers.insert` | L1 | ✔ | `compute.instanceGroupManagers.insert` | custom | action | control |
+| `instanceGroupManagers.list` | L1 | ✔ | `compute.instanceGroupManagers.list` | custom | none | control |
 | `instanceGroupManagers.listErrors` | L0 | — | `compute.instanceGroupManagers.listErrors` | — | none | control |
 | `instanceGroupManagers.listManagedInstances` | L0 | — | `compute.instanceGroupManagers.listManagedInstances` | — | none | control |
 | `instanceGroupManagers.listPerInstanceConfigs` | L0 | — | `compute.instanceGroupManagers.listPerInstanceConfigs` | — | none | control |
@@ -5473,6 +5507,84 @@ Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.jso
 | `zones.get` | L1 | ✔ | `compute.zones.get` | custom | none | control |
 | `zones.list` | L0 | — | `compute.zones.list` | — | none | control |
 
+### gcp-container
+
+Google Kubernetes Engine — `mcle-svc-gcp-container` — spec `specs/gcp/api/container.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (container/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.aggregated.usableSubnetworks.list` | L0 | — | `container.usableSubnetworks.list` | — | none | control |
+| `projects.locations.clusters.checkAutopilotCompatibility` | L0 | — | `container.clusters.checkAutopilotCompatibility` | — | none | control |
+| `projects.locations.clusters.completeControlPlaneUpgrade` | L0 | — | `container.clusters.completeControlPlaneUpgrade` | — | action | control |
+| `projects.locations.clusters.completeIpRotation` | L0 | — | `container.clusters.completeIpRotation` | — | action | control |
+| `projects.locations.clusters.create` | L1 | ✔ | `container.clusters.create` | custom | create | control |
+| `projects.locations.clusters.delete` | L1 | ✔ | `container.clusters.delete` | custom | delete | control |
+| `projects.locations.clusters.fetchClusterUpgradeInfo` | L0 | — | `container.clusters.fetchClusterUpgradeInfo` | — | none | control |
+| `projects.locations.clusters.get` | L1 | ✔ | `container.clusters.get` | custom | none | control |
+| `projects.locations.clusters.getJwks` | L0 | — | `container.clusters.getJwks` | — | none | control |
+| `projects.locations.clusters.list` | L1 | ✔ | `container.clusters.list` | custom | none | control |
+| `projects.locations.clusters.nodePools.completeUpgrade` | L0 | — | `container.nodePools.completeUpgrade` | — | none | control |
+| `projects.locations.clusters.nodePools.create` | L1 | ✔ | `container.nodePools.create` | custom | create | control |
+| `projects.locations.clusters.nodePools.delete` | L1 | ✔ | `container.nodePools.delete` | custom | delete | control |
+| `projects.locations.clusters.nodePools.fetchNodePoolUpgradeInfo` | L0 | — | `container.nodePools.fetchNodePoolUpgradeInfo` | — | none | control |
+| `projects.locations.clusters.nodePools.get` | L1 | ✔ | `container.nodePools.get` | custom | none | control |
+| `projects.locations.clusters.nodePools.list` | L1 | ✔ | `container.nodePools.list` | custom | none | control |
+| `projects.locations.clusters.nodePools.rollback` | L0 | — | `container.nodePools.rollback` | — | action | control |
+| `projects.locations.clusters.nodePools.setAutoscaling` | L0 | — | `container.nodePools.setAutoscaling` | — | action | control |
+| `projects.locations.clusters.nodePools.setManagement` | L1 | ✔ | `container.nodePools.setManagement` | custom | action | control |
+| `projects.locations.clusters.nodePools.setSize` | L1 | ✔ | `container.nodePools.setSize` | custom | action | control |
+| `projects.locations.clusters.nodePools.update` | L1 | ✔ | `container.nodePools.update` | custom | update | control |
+| `projects.locations.clusters.setAddons` | L0 | — | `container.clusters.setAddons` | — | action | control |
+| `projects.locations.clusters.setLegacyAbac` | L0 | — | `container.clusters.setLegacyAbac` | — | action | control |
+| `projects.locations.clusters.setLocations` | L0 | — | `container.clusters.setLocations` | — | action | control |
+| `projects.locations.clusters.setLogging` | L0 | — | `container.clusters.setLogging` | — | action | control |
+| `projects.locations.clusters.setMaintenancePolicy` | L0 | — | `container.clusters.setMaintenancePolicy` | — | action | control |
+| `projects.locations.clusters.setMasterAuth` | L0 | — | `container.clusters.setMasterAuth` | — | action | control |
+| `projects.locations.clusters.setMonitoring` | L0 | — | `container.clusters.setMonitoring` | — | action | control |
+| `projects.locations.clusters.setNetworkPolicy` | L0 | — | `container.clusters.setNetworkPolicy` | — | action | control |
+| `projects.locations.clusters.setResourceLabels` | L1 | ✔ | `container.clusters.setResourceLabels` | custom | action | control |
+| `projects.locations.clusters.startIpRotation` | L0 | — | `container.clusters.startIpRotation` | — | action | control |
+| `projects.locations.clusters.update` | L1 | ✔ | `container.clusters.update` | custom | update | control |
+| `projects.locations.clusters.updateMaster` | L0 | — | `container.clusters.updateMaster` | — | action | control |
+| `projects.locations.clusters.well-known.getOpenid-configuration` | L0 | — | `container.well-known.getOpenid-configuration` | — | none | control |
+| `projects.locations.getServerConfig` | L1 | ✔ | `container.getServerConfig` | custom | none | control |
+| `projects.locations.operations.cancel` | L0 | — | `container.operations.cancel` | — | none | control |
+| `projects.locations.operations.get` | L1 | ✔ | `container.operations.get` | custom | action | control |
+| `projects.locations.operations.list` | L1 | ✔ | `container.operations.list` | custom | none | control |
+| `projects.zones.clusters.addons` | L0 | — | `container.clusters.addons` | — | action | control |
+| `projects.zones.clusters.completeControlPlaneUpgrade` | L0 | — | `container.clusters.completeControlPlaneUpgrade` | — | action | control |
+| `projects.zones.clusters.completeIpRotation` | L0 | — | `container.clusters.completeIpRotation` | — | action | control |
+| `projects.zones.clusters.create` | L0 | — | `container.clusters.create` | — | create | control |
+| `projects.zones.clusters.delete` | L0 | — | `container.clusters.delete` | — | delete | control |
+| `projects.zones.clusters.fetchClusterUpgradeInfo` | L0 | — | `container.clusters.fetchClusterUpgradeInfo` | — | none | control |
+| `projects.zones.clusters.get` | L0 | — | `container.clusters.get` | — | none | control |
+| `projects.zones.clusters.legacyAbac` | L0 | — | `container.clusters.legacyAbac` | — | action | control |
+| `projects.zones.clusters.list` | L0 | — | `container.clusters.list` | — | none | control |
+| `projects.zones.clusters.locations` | L0 | — | `container.clusters.locations` | — | action | control |
+| `projects.zones.clusters.logging` | L0 | — | `container.clusters.logging` | — | action | control |
+| `projects.zones.clusters.master` | L0 | — | `container.clusters.master` | — | action | control |
+| `projects.zones.clusters.monitoring` | L0 | — | `container.clusters.monitoring` | — | action | control |
+| `projects.zones.clusters.nodePools.autoscaling` | L0 | — | `container.nodePools.autoscaling` | — | action | control |
+| `projects.zones.clusters.nodePools.create` | L0 | — | `container.nodePools.create` | — | create | control |
+| `projects.zones.clusters.nodePools.delete` | L0 | — | `container.nodePools.delete` | — | delete | control |
+| `projects.zones.clusters.nodePools.fetchNodePoolUpgradeInfo` | L0 | — | `container.nodePools.fetchNodePoolUpgradeInfo` | — | none | control |
+| `projects.zones.clusters.nodePools.get` | L0 | — | `container.nodePools.get` | — | none | control |
+| `projects.zones.clusters.nodePools.list` | L0 | — | `container.nodePools.list` | — | none | control |
+| `projects.zones.clusters.nodePools.rollback` | L0 | — | `container.nodePools.rollback` | — | action | control |
+| `projects.zones.clusters.nodePools.setManagement` | L0 | — | `container.nodePools.setManagement` | — | action | control |
+| `projects.zones.clusters.nodePools.setSize` | L0 | — | `container.nodePools.setSize` | — | action | control |
+| `projects.zones.clusters.nodePools.update` | L0 | — | `container.nodePools.update` | — | update | control |
+| `projects.zones.clusters.resourceLabels` | L0 | — | `container.clusters.resourceLabels` | — | action | control |
+| `projects.zones.clusters.setMaintenancePolicy` | L0 | — | `container.clusters.setMaintenancePolicy` | — | action | control |
+| `projects.zones.clusters.setMasterAuth` | L0 | — | `container.clusters.setMasterAuth` | — | action | control |
+| `projects.zones.clusters.setNetworkPolicy` | L0 | — | `container.clusters.setNetworkPolicy` | — | action | control |
+| `projects.zones.clusters.startIpRotation` | L0 | — | `container.clusters.startIpRotation` | — | action | control |
+| `projects.zones.clusters.update` | L0 | — | `container.clusters.update` | — | update | control |
+| `projects.zones.getServerconfig` | L0 | — | `container.zones.getServerconfig` | — | none | control |
+| `projects.zones.operations.cancel` | L0 | — | `container.operations.cancel` | — | none | control |
+| `projects.zones.operations.get` | L0 | — | `container.operations.get` | — | action | control |
+| `projects.zones.operations.list` | L0 | — | `container.operations.list` | — | none | control |
+
 ### gcp-dns
 
 Cloud DNS — `mcle-svc-gcp-dns` — spec `specs/gcp/api/dns.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (dns/v1) @ v1), protocol `gcpRest`
@@ -6148,6 +6260,156 @@ Memorystore for Redis — `mcle-svc-gcp-redis` — spec `specs/gcp/api/redis.v1.
 | `projects.locations.operations.get` | L0 | — | `redis.operations.get` | — | action | control |
 | `projects.locations.operations.list` | L0 | — | `redis.operations.list` | — | none | control |
 
+### gcp-run
+
+Cloud Run — `mcle-svc-gcp-run` — spec `specs/gcp/api/run.v2.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (run/v2) @ v2), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.builds.submit` | L0 | — | `run.builds.submit` | — | none | control |
+| `projects.locations.exportImage` | L0 | — | `run.exportImage` | — | none | control |
+| `projects.locations.exportImageMetadata` | L0 | — | `run.exportImageMetadata` | — | none | control |
+| `projects.locations.exportMetadata` | L0 | — | `run.exportMetadata` | — | none | control |
+| `projects.locations.exportProjectMetadata` | L0 | — | `run.exportProjectMetadata` | — | none | control |
+| `projects.locations.instances.create` | L0 | — | `run.instances.create` | — | none | control |
+| `projects.locations.instances.delete` | L0 | — | `run.instances.delete` | — | none | control |
+| `projects.locations.instances.get` | L0 | — | `run.instances.get` | — | none | control |
+| `projects.locations.instances.getIamPolicy` | L0 | — | `run.instances.getIamPolicy` | — | none | control |
+| `projects.locations.instances.list` | L0 | — | `run.instances.list` | — | none | control |
+| `projects.locations.instances.patch` | L0 | — | `run.instances.update` | — | none | control |
+| `projects.locations.instances.setIamPolicy` | L0 | — | `run.instances.setIamPolicy` | — | none | control |
+| `projects.locations.instances.start` | L0 | — | `run.instances.start` | — | none | control |
+| `projects.locations.instances.stop` | L0 | — | `run.instances.stop` | — | none | control |
+| `projects.locations.instances.testIamPermissions` | L0 | — | `run.instances.testIamPermissions` | — | none | control |
+| `projects.locations.jobs.create` | L0 | — | `run.jobs.create` | — | none | control |
+| `projects.locations.jobs.delete` | L0 | — | `run.jobs.delete` | — | none | control |
+| `projects.locations.jobs.executions.cancel` | L0 | — | `run.executions.cancel` | — | none | control |
+| `projects.locations.jobs.executions.delete` | L0 | — | `run.executions.delete` | — | none | control |
+| `projects.locations.jobs.executions.exportStatus` | L0 | — | `run.executions.exportStatus` | — | none | control |
+| `projects.locations.jobs.executions.get` | L0 | — | `run.executions.get` | — | none | control |
+| `projects.locations.jobs.executions.list` | L0 | — | `run.executions.list` | — | none | control |
+| `projects.locations.jobs.executions.tasks.get` | L0 | — | `run.tasks.get` | — | none | control |
+| `projects.locations.jobs.executions.tasks.list` | L0 | — | `run.tasks.list` | — | none | control |
+| `projects.locations.jobs.get` | L0 | — | `run.jobs.get` | — | none | control |
+| `projects.locations.jobs.getIamPolicy` | L0 | — | `run.jobs.getIamPolicy` | — | none | control |
+| `projects.locations.jobs.list` | L0 | — | `run.jobs.list` | — | none | control |
+| `projects.locations.jobs.patch` | L0 | — | `run.jobs.update` | — | none | control |
+| `projects.locations.jobs.run` | L0 | — | `run.jobs.run` | — | none | control |
+| `projects.locations.jobs.setIamPolicy` | L0 | — | `run.jobs.setIamPolicy` | — | none | control |
+| `projects.locations.jobs.testIamPermissions` | L0 | — | `run.jobs.testIamPermissions` | — | none | control |
+| `projects.locations.operations.delete` | L0 | — | `run.operations.delete` | — | none | control |
+| `projects.locations.operations.get` | L0 | — | `run.operations.get` | — | none | control |
+| `projects.locations.operations.list` | L0 | — | `run.operations.list` | — | none | control |
+| `projects.locations.operations.wait` | L0 | — | `run.operations.wait` | — | none | control |
+| `projects.locations.services.create` | L1 | ✔ | `run.services.create` | service:Create | none | control |
+| `projects.locations.services.delete` | L1 | ✔ | `run.services.delete` | service:Delete | none | control |
+| `projects.locations.services.get` | L1 | ✔ | `run.services.get` | service:Read | none | control |
+| `projects.locations.services.getIamPolicy` | L1 | ✔ | `run.services.getIamPolicy` | custom | none | control |
+| `projects.locations.services.list` | L1 | ✔ | `run.services.list` | service:List | none | control |
+| `projects.locations.services.patch` | L1 | ✔ | `run.services.update` | service:Update | none | control |
+| `projects.locations.services.revisions.delete` | L0 | — | `run.revisions.delete` | — | none | control |
+| `projects.locations.services.revisions.exportStatus` | L0 | — | `run.revisions.exportStatus` | — | none | control |
+| `projects.locations.services.revisions.get` | L0 | — | `run.revisions.get` | — | none | control |
+| `projects.locations.services.revisions.list` | L0 | — | `run.revisions.list` | — | none | control |
+| `projects.locations.services.setIamPolicy` | L1 | ✔ | `run.services.setIamPolicy` | custom | none | control |
+| `projects.locations.services.testIamPermissions` | L1 | ✔ | `run.services.testIamPermissions` | custom | none | control |
+| `projects.locations.sourceUploads.upload` | L0 | — | `run.sourceUploads.upload` | — | none | control |
+| `projects.locations.sourceUploads.upload.media` | L0 | — | `run.sourceUploads.upload` | — | none | control |
+| `projects.locations.workerPools.create` | L0 | — | `run.workerPools.create` | — | none | control |
+| `projects.locations.workerPools.delete` | L0 | — | `run.workerPools.delete` | — | none | control |
+| `projects.locations.workerPools.get` | L0 | — | `run.workerPools.get` | — | none | control |
+| `projects.locations.workerPools.getIamPolicy` | L0 | — | `run.workerPools.getIamPolicy` | — | none | control |
+| `projects.locations.workerPools.list` | L0 | — | `run.workerPools.list` | — | none | control |
+| `projects.locations.workerPools.patch` | L0 | — | `run.workerPools.update` | — | none | control |
+| `projects.locations.workerPools.revisions.delete` | L0 | — | `run.revisions.delete` | — | none | control |
+| `projects.locations.workerPools.revisions.get` | L0 | — | `run.revisions.get` | — | none | control |
+| `projects.locations.workerPools.revisions.list` | L0 | — | `run.revisions.list` | — | none | control |
+| `projects.locations.workerPools.setIamPolicy` | L0 | — | `run.workerPools.setIamPolicy` | — | none | control |
+| `projects.locations.workerPools.testIamPermissions` | L0 | — | `run.workerPools.testIamPermissions` | — | none | control |
+
+### gcp-runv1
+
+Cloud Run Admin API v1 — `mcle-svc-gcp-runv1` — spec `specs/gcp/api/run.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (run/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `namespaces.authorizeddomains.list` | L0 | — | `run.authorizeddomains.list` | — | none | control |
+| `namespaces.configurations.get` | L0 | — | `run.configurations.get` | — | none | control |
+| `namespaces.configurations.list` | L0 | — | `run.configurations.list` | — | none | control |
+| `namespaces.domainmappings.create` | L0 | — | `run.domainmappings.create` | — | none | control |
+| `namespaces.domainmappings.delete` | L0 | — | `run.domainmappings.delete` | — | none | control |
+| `namespaces.domainmappings.get` | L0 | — | `run.domainmappings.get` | — | none | control |
+| `namespaces.domainmappings.list` | L0 | — | `run.domainmappings.list` | — | none | control |
+| `namespaces.executions.cancel` | L0 | — | `run.executions.cancel` | — | none | control |
+| `namespaces.executions.delete` | L0 | — | `run.executions.delete` | — | none | control |
+| `namespaces.executions.get` | L0 | — | `run.executions.get` | — | none | control |
+| `namespaces.executions.list` | L0 | — | `run.executions.list` | — | none | control |
+| `namespaces.instances.create` | L0 | — | `run.instances.create` | — | none | control |
+| `namespaces.instances.delete` | L0 | — | `run.instances.delete` | — | none | control |
+| `namespaces.instances.get` | L0 | — | `run.instances.get` | — | none | control |
+| `namespaces.instances.list` | L0 | — | `run.instances.list` | — | none | control |
+| `namespaces.instances.replaceInstance` | L0 | — | `run.instances.replaceInstance` | — | none | control |
+| `namespaces.instances.start` | L0 | — | `run.instances.start` | — | none | control |
+| `namespaces.instances.stop` | L0 | — | `run.instances.stop` | — | none | control |
+| `namespaces.jobs.create` | L0 | — | `run.jobs.create` | — | none | control |
+| `namespaces.jobs.delete` | L0 | — | `run.jobs.delete` | — | none | control |
+| `namespaces.jobs.get` | L0 | — | `run.jobs.get` | — | none | control |
+| `namespaces.jobs.list` | L0 | — | `run.jobs.list` | — | none | control |
+| `namespaces.jobs.replaceJob` | L0 | — | `run.jobs.replaceJob` | — | none | control |
+| `namespaces.jobs.run` | L0 | — | `run.jobs.run` | — | none | control |
+| `namespaces.revisions.delete` | L0 | — | `run.revisions.delete` | — | none | control |
+| `namespaces.revisions.get` | L0 | — | `run.revisions.get` | — | none | control |
+| `namespaces.revisions.list` | L0 | — | `run.revisions.list` | — | none | control |
+| `namespaces.routes.get` | L0 | — | `run.routes.get` | — | none | control |
+| `namespaces.routes.list` | L0 | — | `run.routes.list` | — | none | control |
+| `namespaces.services.create` | L0 | — | `run.services.create` | — | none | control |
+| `namespaces.services.delete` | L0 | — | `run.services.delete` | — | none | control |
+| `namespaces.services.get` | L0 | — | `run.services.get` | — | none | control |
+| `namespaces.services.list` | L0 | — | `run.services.list` | — | none | control |
+| `namespaces.services.replaceService` | L0 | — | `run.services.replaceService` | — | none | control |
+| `namespaces.tasks.get` | L0 | — | `run.tasks.get` | — | none | control |
+| `namespaces.tasks.list` | L0 | — | `run.tasks.list` | — | none | control |
+| `namespaces.workerpools.create` | L0 | — | `run.workerpools.create` | — | none | control |
+| `namespaces.workerpools.delete` | L0 | — | `run.workerpools.delete` | — | none | control |
+| `namespaces.workerpools.get` | L0 | — | `run.workerpools.get` | — | none | control |
+| `namespaces.workerpools.list` | L0 | — | `run.workerpools.list` | — | none | control |
+| `namespaces.workerpools.replaceWorkerPool` | L0 | — | `run.workerpools.replaceWorkerPool` | — | none | control |
+| `projects.authorizeddomains.list` | L0 | — | `run.authorizeddomains.list` | — | none | control |
+| `projects.locations.authorizeddomains.list` | L0 | — | `run.authorizeddomains.list` | — | none | control |
+| `projects.locations.configurations.get` | L0 | — | `run.configurations.get` | — | none | control |
+| `projects.locations.configurations.list` | L0 | — | `run.configurations.list` | — | none | control |
+| `projects.locations.domainmappings.create` | L0 | — | `run.domainmappings.create` | — | none | control |
+| `projects.locations.domainmappings.delete` | L0 | — | `run.domainmappings.delete` | — | none | control |
+| `projects.locations.domainmappings.get` | L0 | — | `run.domainmappings.get` | — | none | control |
+| `projects.locations.domainmappings.list` | L0 | — | `run.domainmappings.list` | — | none | control |
+| `projects.locations.instances.getIamPolicy` | L0 | — | `run.instances.getIamPolicy` | — | none | control |
+| `projects.locations.instances.setIamPolicy` | L0 | — | `run.instances.setIamPolicy` | — | none | control |
+| `projects.locations.instances.testIamPermissions` | L0 | — | `run.instances.testIamPermissions` | — | none | control |
+| `projects.locations.jobs.getIamPolicy` | L0 | — | `run.jobs.getIamPolicy` | — | none | control |
+| `projects.locations.jobs.setIamPolicy` | L0 | — | `run.jobs.setIamPolicy` | — | none | control |
+| `projects.locations.jobs.testIamPermissions` | L0 | — | `run.jobs.testIamPermissions` | — | none | control |
+| `projects.locations.list` | L0 | — | `run.list` | — | none | control |
+| `projects.locations.operations.delete` | L0 | — | `run.operations.delete` | — | none | control |
+| `projects.locations.operations.get` | L0 | — | `run.operations.get` | — | none | control |
+| `projects.locations.operations.list` | L0 | — | `run.operations.list` | — | none | control |
+| `projects.locations.operations.wait` | L0 | — | `run.operations.wait` | — | none | control |
+| `projects.locations.revisions.delete` | L0 | — | `run.revisions.delete` | — | none | control |
+| `projects.locations.revisions.get` | L0 | — | `run.revisions.get` | — | none | control |
+| `projects.locations.revisions.list` | L0 | — | `run.revisions.list` | — | none | control |
+| `projects.locations.routes.get` | L0 | — | `run.routes.get` | — | none | control |
+| `projects.locations.routes.list` | L0 | — | `run.routes.list` | — | none | control |
+| `projects.locations.services.create` | L0 | — | `run.services.create` | — | none | control |
+| `projects.locations.services.delete` | L0 | — | `run.services.delete` | — | none | control |
+| `projects.locations.services.get` | L0 | — | `run.services.get` | — | none | control |
+| `projects.locations.services.getIamPolicy` | L1 | ✔ | `run.services.getIamPolicy` | custom | none | control |
+| `projects.locations.services.list` | L0 | — | `run.services.list` | — | none | control |
+| `projects.locations.services.replaceService` | L0 | — | `run.services.replaceService` | — | none | control |
+| `projects.locations.services.setIamPolicy` | L1 | ✔ | `run.services.setIamPolicy` | custom | none | control |
+| `projects.locations.services.testIamPermissions` | L1 | ✔ | `run.services.testIamPermissions` | custom | none | control |
+| `projects.locations.workerpools.getIamPolicy` | L0 | — | `run.workerpools.getIamPolicy` | — | none | control |
+| `projects.locations.workerpools.setIamPolicy` | L0 | — | `run.workerpools.setIamPolicy` | — | none | control |
+| `projects.locations.workerpools.testIamPermissions` | L0 | — | `run.workerpools.testIamPermissions` | — | none | control |
+
 ### gcp-secretmanager
 
 Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretmanager.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (secretmanager/v1) @ v1), protocol `gcpRest`
@@ -6191,6 +6453,42 @@ Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretma
 | `projects.secrets.versions.get` | L1 | ✔ | `secretmanager.versions.get` | custom | none | control |
 | `projects.secrets.versions.list` | L1 | ✔ | `secretmanager.versions.list` | custom | none | control |
 
+### gcp-servicenetworking
+
+Service Networking — `mcle-svc-gcp-servicenetworking` — spec `specs/gcp/api/servicenetworking.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (servicenetworking/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `operations.cancel` | L0 | — | `servicenetworking.operations.cancel` | — | none | control |
+| `operations.delete` | L0 | — | `servicenetworking.operations.delete` | — | none | control |
+| `operations.get` | L1 | ✔ | `servicenetworking.operations.get` | custom | action | control |
+| `operations.list` | L0 | — | `servicenetworking.operations.list` | — | none | control |
+| `services.addSubnetwork` | L0 | — | `servicenetworking.services.addSubnetwork` | — | action | control |
+| `services.connections.create` | L1 | ✔ | `servicenetworking.connections.create` | custom | create | control |
+| `services.connections.deleteConnection` | L1 | ✔ | `servicenetworking.connections.deleteConnection` | custom | action | control |
+| `services.connections.list` | L1 | ✔ | `servicenetworking.connections.list` | custom | none | control |
+| `services.connections.patch` | L1 | ✔ | `servicenetworking.connections.update` | custom | update | control |
+| `services.disableVpcServiceControls` | L0 | — | `servicenetworking.services.disableVpcServiceControls` | — | action | control |
+| `services.dnsRecordSets.add` | L0 | — | `servicenetworking.dnsRecordSets.add` | — | action | control |
+| `services.dnsRecordSets.get` | L0 | — | `servicenetworking.dnsRecordSets.get` | — | none | control |
+| `services.dnsRecordSets.list` | L0 | — | `servicenetworking.dnsRecordSets.list` | — | none | control |
+| `services.dnsRecordSets.remove` | L0 | — | `servicenetworking.dnsRecordSets.remove` | — | action | control |
+| `services.dnsRecordSets.update` | L0 | — | `servicenetworking.dnsRecordSets.update` | — | update | control |
+| `services.dnsZones.add` | L0 | — | `servicenetworking.dnsZones.add` | — | action | control |
+| `services.dnsZones.remove` | L0 | — | `servicenetworking.dnsZones.remove` | — | action | control |
+| `services.enableVpcServiceControls` | L0 | — | `servicenetworking.services.enableVpcServiceControls` | — | action | control |
+| `services.projects.global.networks.dnsZones.get` | L0 | — | `servicenetworking.dnsZones.get` | — | none | control |
+| `services.projects.global.networks.dnsZones.list` | L0 | — | `servicenetworking.dnsZones.list` | — | none | control |
+| `services.projects.global.networks.get` | L0 | — | `servicenetworking.networks.get` | — | none | control |
+| `services.projects.global.networks.getVpcServiceControls` | L0 | — | `servicenetworking.networks.getVpcServiceControls` | — | none | control |
+| `services.projects.global.networks.peeredDnsDomains.create` | L0 | — | `servicenetworking.peeredDnsDomains.create` | — | create | control |
+| `services.projects.global.networks.peeredDnsDomains.delete` | L0 | — | `servicenetworking.peeredDnsDomains.delete` | — | delete | control |
+| `services.projects.global.networks.peeredDnsDomains.list` | L0 | — | `servicenetworking.peeredDnsDomains.list` | — | none | control |
+| `services.projects.global.networks.updateConsumerConfig` | L0 | — | `servicenetworking.networks.updateConsumerConfig` | — | action | control |
+| `services.roles.add` | L0 | — | `servicenetworking.roles.add` | — | action | control |
+| `services.searchRange` | L0 | — | `servicenetworking.services.searchRange` | — | action | control |
+| `services.validate` | L0 | — | `servicenetworking.services.validate` | — | none | control |
+
 ### gcp-serviceusage
 
 Service Usage — `mcle-svc-gcp-serviceusage` — spec `specs/gcp/api/serviceusage.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (serviceusage/v1) @ v1), protocol `gcpRest`
@@ -6207,6 +6505,98 @@ Service Usage — `mcle-svc-gcp-serviceusage` — spec `specs/gcp/api/serviceusa
 | `services.enable` | L1 | ✔ | `serviceusage.services.enable` | custom | action | control |
 | `services.get` | L1 | ✔ | `serviceusage.services.get` | custom | none | control |
 | `services.list` | L1 | ✔ | `serviceusage.services.list` | custom | none | control |
+
+### gcp-sql
+
+Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (sqladmin/v1beta4) @ v1beta4), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `sql.backupRuns.delete` | L0 | — | `sqladmin.backupRuns.delete` | — | delete | control |
+| `sql.backupRuns.get` | L0 | — | `sqladmin.backupRuns.get` | — | none | control |
+| `sql.backupRuns.insert` | L0 | — | `sqladmin.backupRuns.insert` | — | action | control |
+| `sql.backupRuns.list` | L0 | — | `sqladmin.backupRuns.list` | — | none | control |
+| `sql.backups.createBackup` | L0 | — | `sqladmin.backups.createBackup` | — | action | control |
+| `sql.backups.deleteBackup` | L0 | — | `sqladmin.backups.deleteBackup` | — | action | control |
+| `sql.backups.getBackup` | L0 | — | `sqladmin.backups.getBackup` | — | none | control |
+| `sql.backups.listBackups` | L0 | — | `sqladmin.backups.listBackups` | — | none | control |
+| `sql.backups.updateBackup` | L0 | — | `sqladmin.backups.updateBackup` | — | action | control |
+| `sql.blueGreenDeployments.create` | L0 | — | `sqladmin.blueGreenDeployments.create` | — | create | control |
+| `sql.blueGreenDeployments.delete` | L0 | — | `sqladmin.blueGreenDeployments.delete` | — | delete | control |
+| `sql.blueGreenDeployments.get` | L0 | — | `sqladmin.blueGreenDeployments.get` | — | none | control |
+| `sql.blueGreenDeployments.list` | L0 | — | `sqladmin.blueGreenDeployments.list` | — | none | control |
+| `sql.blueGreenDeployments.switchover` | L0 | — | `sqladmin.blueGreenDeployments.switchover` | — | action | control |
+| `sql.connect.generateEphemeral` | L0 | — | `sqladmin.connect.generateEphemeralCert` | — | none | control |
+| `sql.connect.get` | L0 | — | `sqladmin.connect.get` | — | none | control |
+| `sql.connect.resolve` | L0 | — | `sqladmin.connect.resolve` | — | none | control |
+| `sql.databases.delete` | L1 | ✔ | `sqladmin.databases.delete` | custom | delete | control |
+| `sql.databases.get` | L1 | ✔ | `sqladmin.databases.get` | custom | none | control |
+| `sql.databases.insert` | L1 | ✔ | `sqladmin.databases.insert` | custom | action | control |
+| `sql.databases.list` | L1 | ✔ | `sqladmin.databases.list` | custom | none | control |
+| `sql.databases.patch` | L1 | ✔ | `sqladmin.databases.update` | custom | update | control |
+| `sql.databases.update` | L1 | ✔ | `sqladmin.databases.update` | custom | update | control |
+| `sql.flags.list` | L0 | — | `sqladmin.flags.list` | — | none | control |
+| `sql.instances.ListEntraIdCertificates` | L0 | — | `sqladmin.instances.ListEntraIdCertificates` | — | none | control |
+| `sql.instances.ListServerCertificates` | L0 | — | `sqladmin.instances.ListServerCertificates` | — | none | control |
+| `sql.instances.RotateEntraIdCertificate` | L0 | — | `sqladmin.instances.RotateEntraIdCertificate` | — | action | control |
+| `sql.instances.RotateServerCertificate` | L0 | — | `sqladmin.instances.RotateServerCertificate` | — | action | control |
+| `sql.instances.acquireSsrsLease` | L0 | — | `sqladmin.instances.acquireSsrsLease` | — | none | control |
+| `sql.instances.addEntraIdCertificate` | L0 | — | `sqladmin.instances.addEntraIdCertificate` | — | action | control |
+| `sql.instances.addServerCa` | L0 | — | `sqladmin.instances.addServerCa` | — | action | control |
+| `sql.instances.addServerCertificate` | L0 | — | `sqladmin.instances.addServerCertificate` | — | action | control |
+| `sql.instances.clone` | L0 | — | `sqladmin.instances.clone` | — | action | control |
+| `sql.instances.delete` | L1 | ✔ | `sqladmin.instances.delete` | custom | delete | control |
+| `sql.instances.demote` | L0 | — | `sqladmin.instances.demote` | — | action | control |
+| `sql.instances.demoteMaster` | L0 | — | `sqladmin.instances.demoteMaster` | — | action | control |
+| `sql.instances.executeSql` | L0 | — | `sqladmin.instances.executeSql` | — | none | control |
+| `sql.instances.export` | L0 | — | `sqladmin.instances.export` | — | action | control |
+| `sql.instances.failover` | L0 | — | `sqladmin.instances.failover` | — | action | control |
+| `sql.instances.get` | L1 | ✔ | `sqladmin.instances.get` | custom | none | control |
+| `sql.instances.import` | L0 | — | `sqladmin.instances.import` | — | action | control |
+| `sql.instances.insert` | L1 | ✔ | `sqladmin.instances.insert` | custom | action | control |
+| `sql.instances.list` | L1 | ✔ | `sqladmin.instances.list` | custom | none | control |
+| `sql.instances.listServerCas` | L0 | — | `sqladmin.instances.listServerCas` | — | none | control |
+| `sql.instances.patch` | L1 | ✔ | `sqladmin.instances.update` | custom | update | control |
+| `sql.instances.pointInTimeRestore` | L0 | — | `sqladmin.instances.pointInTimeRestore` | — | action | control |
+| `sql.instances.preCheckMajorVersionUpgrade` | L0 | — | `sqladmin.instances.preCheckMajorVersionUpgrade` | — | action | control |
+| `sql.instances.promoteReplica` | L0 | — | `sqladmin.instances.promoteReplica` | — | action | control |
+| `sql.instances.reencrypt` | L0 | — | `sqladmin.instances.reencrypt` | — | action | control |
+| `sql.instances.releaseSsrsLease` | L0 | — | `sqladmin.instances.releaseSsrsLease` | — | none | control |
+| `sql.instances.resetSslConfig` | L0 | — | `sqladmin.instances.resetSslConfig` | — | action | control |
+| `sql.instances.restart` | L1 | ✔ | `sqladmin.instances.restart` | custom | action | control |
+| `sql.instances.restoreBackup` | L0 | — | `sqladmin.instances.restoreBackup` | — | action | control |
+| `sql.instances.rotateServerCa` | L0 | — | `sqladmin.instances.rotateServerCa` | — | action | control |
+| `sql.instances.startReplica` | L0 | — | `sqladmin.instances.startReplica` | — | action | control |
+| `sql.instances.stopReplica` | L0 | — | `sqladmin.instances.stopReplica` | — | action | control |
+| `sql.instances.switchover` | L0 | — | `sqladmin.instances.switchover` | — | action | control |
+| `sql.instances.truncateLog` | L0 | — | `sqladmin.instances.truncateLog` | — | action | control |
+| `sql.instances.update` | L1 | ✔ | `sqladmin.instances.update` | custom | update | control |
+| `sql.operations.cancel` | L0 | — | `sqladmin.operations.cancel` | — | none | control |
+| `sql.operations.get` | L1 | ✔ | `sqladmin.operations.get` | custom | action | control |
+| `sql.operations.list` | L1 | ✔ | `sqladmin.operations.list` | custom | none | control |
+| `sql.projects.instances.getDiskShrinkConfig` | L0 | — | `sqladmin.instances.getDiskShrinkConfig` | — | none | control |
+| `sql.projects.instances.getLatestRecoveryTime` | L0 | — | `sqladmin.instances.getLatestRecoveryTime` | — | none | control |
+| `sql.projects.instances.performDiskShrink` | L0 | — | `sqladmin.instances.performDiskShrink` | — | action | control |
+| `sql.projects.instances.rescheduleMaintenance` | L0 | — | `sqladmin.instances.rescheduleMaintenance` | — | action | control |
+| `sql.projects.instances.resetReplicaSize` | L0 | — | `sqladmin.instances.resetReplicaSize` | — | action | control |
+| `sql.projects.instances.startExternalSync` | L0 | — | `sqladmin.instances.startExternalSync` | — | action | control |
+| `sql.projects.instances.verifyExternalSyncSettings` | L0 | — | `sqladmin.instances.verifyExternalSyncSettings` | — | none | control |
+| `sql.sslCerts.createEphemeral` | L0 | — | `sqladmin.sslCerts.createEphemeral` | — | none | control |
+| `sql.sslCerts.delete` | L0 | — | `sqladmin.sslCerts.delete` | — | delete | control |
+| `sql.sslCerts.get` | L0 | — | `sqladmin.sslCerts.get` | — | none | control |
+| `sql.sslCerts.insert` | L0 | — | `sqladmin.sslCerts.insert` | — | none | control |
+| `sql.sslCerts.list` | L0 | — | `sqladmin.sslCerts.list` | — | none | control |
+| `sql.tiers.list` | L1 | ✔ | `sqladmin.tiers.list` | custom | none | control |
+| `sql.users.delete` | L1 | ✔ | `sqladmin.users.delete` | custom | delete | control |
+| `sql.users.get` | L1 | ✔ | `sqladmin.users.get` | custom | none | control |
+| `sql.users.insert` | L1 | ✔ | `sqladmin.users.insert` | custom | action | control |
+| `sql.users.list` | L1 | ✔ | `sqladmin.users.list` | custom | none | control |
+| `sql.users.update` | L1 | ✔ | `sqladmin.users.update` | custom | update | control |
+| `sql.workloadCaptures.list` | L0 | — | `sqladmin.workloadCaptures.list` | — | none | control |
+| `sql.workloadCaptures.start` | L0 | — | `sqladmin.workloadCaptures.start` | — | action | control |
+| `sql.workloadCaptures.startReplay` | L0 | — | `sqladmin.workloadCaptures.startReplay` | — | action | control |
+| `sql.workloadCaptures.stop` | L0 | — | `sqladmin.workloadCaptures.stop` | — | action | control |
+| `sql.workloadCaptures.stopReplay` | L0 | — | `sqladmin.workloadCaptures.stopReplay` | — | action | control |
 
 ### gcp-storage
 

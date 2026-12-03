@@ -1,3 +1,5 @@
+# verifies(L1): gcp/monitoring: projects.alertPolicies.create, projects.alertPolicies.delete, projects.alertPolicies.get
+
 resource "google_monitoring_alert_policy" "test" {
   display_name = "High CPU"
   combiner     = "OR"

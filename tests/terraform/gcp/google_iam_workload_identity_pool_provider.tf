@@ -1,3 +1,5 @@
+# verifies(L1): gcp/iam: projects.locations.workloadIdentityPools.create, projects.locations.workloadIdentityPools.delete, projects.locations.workloadIdentityPools.get, projects.locations.workloadIdentityPools.listAttestationRules, projects.locations.workloadIdentityPools.providers.create, projects.locations.workloadIdentityPools.providers.delete, projects.locations.workloadIdentityPools.providers.get
+
 resource "google_iam_workload_identity_pool" "pool" {
   workload_identity_pool_id = "mcle-pool"
 }

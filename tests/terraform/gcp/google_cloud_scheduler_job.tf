@@ -1,3 +1,5 @@
+# verifies(L1): gcp/cloudscheduler: projects.locations.jobs.create, projects.locations.jobs.delete, projects.locations.jobs.get, projects.locations.jobs.resume
+
 resource "google_cloud_scheduler_job" "test" {
   name        = "mcle-job"
   region      = "us-central1"

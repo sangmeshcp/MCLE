@@ -1,0 +1,672 @@
+{
+  "cloud": "gcp",
+  "results": [
+    {
+      "resource": "google_artifact_registry_repository",
+      "ok": true,
+      "ops": {
+        "gcp/artifactregistry": [
+          "projects.locations.repositories.create",
+          "projects.locations.repositories.delete",
+          "projects.locations.repositories.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_bigquery_dataset",
+      "ok": true,
+      "ops": {
+        "gcp/bigquery": [
+          "datasets.delete",
+          "datasets.get",
+          "datasets.insert"
+        ]
+      }
+    },
+    {
+      "resource": "google_bigquery_table",
+      "ok": true,
+      "ops": {
+        "gcp/bigquery": [
+          "datasets.delete",
+          "datasets.get",
+          "datasets.insert",
+          "tables.delete",
+          "tables.get",
+          "tables.insert"
+        ]
+      }
+    },
+    {
+      "resource": "google_cloud_run_service_iam_member",
+      "ok": true,
+      "ops": {
+        "gcp/run": [
+          "projects.locations.services.create",
+          "projects.locations.services.delete",
+          "projects.locations.services.get"
+        ],
+        "gcp/runv1": [
+          "projects.locations.services.getIamPolicy",
+          "projects.locations.services.setIamPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "google_cloud_run_v2_service",
+      "ok": true,
+      "ops": {
+        "gcp/run": [
+          "projects.locations.services.create",
+          "projects.locations.services.delete",
+          "projects.locations.services.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_cloud_scheduler_job",
+      "ok": true,
+      "ops": {
+        "gcp/cloudscheduler": [
+          "projects.locations.jobs.create",
+          "projects.locations.jobs.delete",
+          "projects.locations.jobs.get",
+          "projects.locations.jobs.resume"
+        ]
+      }
+    },
+    {
+      "resource": "google_cloud_tasks_queue",
+      "ok": true,
+      "ops": {
+        "gcp/cloudtasks": [
+          "projects.locations.queues.create",
+          "projects.locations.queues.delete",
+          "projects.locations.queues.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_cloudfunctions2_function",
+      "ok": true,
+      "ops": {
+        "gcp/cloudfunctions": [
+          "projects.locations.functions.create",
+          "projects.locations.functions.delete",
+          "projects.locations.functions.get"
+        ],
+        "gcp/compute": [
+          "projects.get"
+        ],
+        "gcp/storage": [
+          "buckets.delete",
+          "buckets.get",
+          "buckets.insert",
+          "objects.delete",
+          "objects.get",
+          "objects.insert.media",
+          "objects.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_compute_address",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "addresses.delete",
+          "addresses.get",
+          "addresses.insert",
+          "addresses.setLabels"
+        ]
+      }
+    },
+    {
+      "resource": "google_compute_disk",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "disks.delete",
+          "disks.get",
+          "disks.insert"
+        ]
+      }
+    },
+    {
+      "resource": "google_compute_firewall",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "firewalls.delete",
+          "firewalls.get",
+          "firewalls.insert",
+          "networks.delete",
+          "networks.get",
+          "networks.insert"
+        ]
+      }
+    },
+    {
+      "resource": "google_compute_global_address",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "globalAddresses.delete",
+          "globalAddresses.get",
+          "globalAddresses.insert",
+          "networks.delete",
+          "networks.get",
+          "networks.insert"
+        ]
+      }
+    },
+    {
+      "resource": "google_compute_instance",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "disks.get",
+          "images.get",
+          "instances.delete",
+          "instances.get",
+          "instances.insert"
+        ]
+      }
+    },
+    {
+      "resource": "google_compute_instance_template",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "images.get",
+          "instanceTemplates.delete",
+          "instanceTemplates.get",
+          "instanceTemplates.insert"
+        ]
+      }
+    },
+    {
+      "resource": "google_compute_network",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "networks.delete",
+          "networks.get",
+          "networks.insert"
+        ]
+      }
+    },
+    {
+      "resource": "google_compute_router",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "networks.delete",
+          "networks.get",
+          "networks.insert",
+          "routers.delete",
+          "routers.get",
+          "routers.insert"
+        ]
+      }
+    },
+    {
+      "resource": "google_compute_router_nat",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "networks.delete",
+          "networks.get",
+          "networks.insert",
+          "routers.delete",
+          "routers.get",
+          "routers.insert",
+          "routers.patch"
+        ]
+      }
+    },
+    {
+      "resource": "google_compute_subnetwork",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "networks.delete",
+          "networks.get",
+          "networks.insert",
+          "subnetworks.delete",
+          "subnetworks.get",
+          "subnetworks.insert"
+        ]
+      }
+    },
+    {
+      "resource": "google_container_cluster",
+      "ok": true,
+      "ops": {
+        "gcp/container": [
+          "projects.locations.clusters.create",
+          "projects.locations.clusters.delete",
+          "projects.locations.clusters.get",
+          "projects.locations.clusters.nodePools.delete"
+        ]
+      }
+    },
+    {
+      "resource": "google_container_node_pool",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "instanceGroupManagers.list"
+        ],
+        "gcp/container": [
+          "projects.locations.clusters.create",
+          "projects.locations.clusters.delete",
+          "projects.locations.clusters.get",
+          "projects.locations.clusters.nodePools.create",
+          "projects.locations.clusters.nodePools.delete",
+          "projects.locations.clusters.nodePools.get",
+          "projects.locations.clusters.nodePools.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_dns_managed_zone",
+      "ok": true,
+      "ops": {
+        "gcp/dns": [
+          "managedZones.create",
+          "managedZones.delete",
+          "managedZones.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_dns_record_set",
+      "ok": true,
+      "ops": {
+        "gcp/dns": [
+          "changes.create",
+          "changes.get",
+          "managedZones.create",
+          "managedZones.delete",
+          "managedZones.get",
+          "resourceRecordSets.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_iam_workload_identity_pool",
+      "ok": true,
+      "ops": {
+        "gcp/iam": [
+          "projects.locations.workloadIdentityPools.create",
+          "projects.locations.workloadIdentityPools.delete",
+          "projects.locations.workloadIdentityPools.get",
+          "projects.locations.workloadIdentityPools.listAttestationRules"
+        ]
+      }
+    },
+    {
+      "resource": "google_iam_workload_identity_pool_provider",
+      "ok": true,
+      "ops": {
+        "gcp/iam": [
+          "projects.locations.workloadIdentityPools.create",
+          "projects.locations.workloadIdentityPools.delete",
+          "projects.locations.workloadIdentityPools.get",
+          "projects.locations.workloadIdentityPools.listAttestationRules",
+          "projects.locations.workloadIdentityPools.providers.create",
+          "projects.locations.workloadIdentityPools.providers.delete",
+          "projects.locations.workloadIdentityPools.providers.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_kms_crypto_key",
+      "ok": true,
+      "ops": {
+        "gcp/cloudkms": [
+          "projects.locations.keyRings.create",
+          "projects.locations.keyRings.cryptoKeys.create",
+          "projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.destroy",
+          "projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.list",
+          "projects.locations.keyRings.cryptoKeys.get",
+          "projects.locations.keyRings.cryptoKeys.patch",
+          "projects.locations.keyRings.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_kms_crypto_key_iam_member",
+      "ok": true,
+      "ops": {
+        "gcp/cloudkms": [
+          "projects.locations.keyRings.create",
+          "projects.locations.keyRings.cryptoKeys.create",
+          "projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.destroy",
+          "projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.list",
+          "projects.locations.keyRings.cryptoKeys.get",
+          "projects.locations.keyRings.cryptoKeys.getIamPolicy",
+          "projects.locations.keyRings.cryptoKeys.setIamPolicy",
+          "projects.locations.keyRings.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_kms_key_ring",
+      "ok": true,
+      "ops": {
+        "gcp/cloudkms": [
+          "projects.locations.keyRings.create",
+          "projects.locations.keyRings.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_logging_project_sink",
+      "ok": true,
+      "ops": {
+        "gcp/logging": [
+          "projects.sinks.create",
+          "projects.sinks.delete",
+          "projects.sinks.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_monitoring_alert_policy",
+      "ok": true,
+      "ops": {
+        "gcp/monitoring": [
+          "projects.alertPolicies.create",
+          "projects.alertPolicies.delete",
+          "projects.alertPolicies.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_project_iam_binding",
+      "ok": true,
+      "ops": {
+        "gcp/cloudresourcemanager": [
+          "projects.getIamPolicy",
+          "projects.setIamPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "google_project_iam_member",
+      "ok": true,
+      "ops": {
+        "gcp/cloudresourcemanager": [
+          "projects.getIamPolicy",
+          "projects.setIamPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "google_project_service",
+      "ok": true,
+      "ops": {
+        "gcp/cloudresourcemanager": [
+          "projects.get"
+        ],
+        "gcp/serviceusage": [
+          "services.disable",
+          "services.enable",
+          "services.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_pubsub_subscription",
+      "ok": true,
+      "ops": {
+        "gcp/pubsub": [
+          "projects.subscriptions.create",
+          "projects.subscriptions.delete",
+          "projects.subscriptions.get",
+          "projects.topics.create",
+          "projects.topics.delete",
+          "projects.topics.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_pubsub_topic",
+      "ok": true,
+      "ops": {
+        "gcp/pubsub": [
+          "projects.topics.create",
+          "projects.topics.delete",
+          "projects.topics.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_pubsub_topic_iam_member",
+      "ok": true,
+      "ops": {
+        "gcp/pubsub": [
+          "projects.topics.create",
+          "projects.topics.delete",
+          "projects.topics.get",
+          "projects.topics.getIamPolicy",
+          "projects.topics.setIamPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "google_redis_instance",
+      "ok": true,
+      "ops": {
+        "gcp/redis": [
+          "projects.locations.instances.create",
+          "projects.locations.instances.delete",
+          "projects.locations.instances.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_secret_manager_secret",
+      "ok": true,
+      "ops": {
+        "gcp/secretmanager": [
+          "projects.secrets.create",
+          "projects.secrets.delete",
+          "projects.secrets.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_secret_manager_secret_iam_member",
+      "ok": true,
+      "ops": {
+        "gcp/secretmanager": [
+          "projects.secrets.create",
+          "projects.secrets.delete",
+          "projects.secrets.get",
+          "projects.secrets.getIamPolicy",
+          "projects.secrets.setIamPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "google_secret_manager_secret_version",
+      "ok": true,
+      "ops": {
+        "gcp/secretmanager": [
+          "projects.secrets.addVersion",
+          "projects.secrets.create",
+          "projects.secrets.delete",
+          "projects.secrets.get",
+          "projects.secrets.versions.access",
+          "projects.secrets.versions.destroy",
+          "projects.secrets.versions.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_service_account",
+      "ok": true,
+      "ops": {
+        "gcp/iam": [
+          "projects.serviceAccounts.create",
+          "projects.serviceAccounts.delete",
+          "projects.serviceAccounts.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_service_account_iam_member",
+      "ok": true,
+      "ops": {
+        "gcp/iam": [
+          "projects.serviceAccounts.create",
+          "projects.serviceAccounts.delete",
+          "projects.serviceAccounts.get",
+          "projects.serviceAccounts.getIamPolicy",
+          "projects.serviceAccounts.setIamPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "google_service_account_key",
+      "ok": true,
+      "ops": {
+        "gcp/iam": [
+          "projects.serviceAccounts.create",
+          "projects.serviceAccounts.delete",
+          "projects.serviceAccounts.get",
+          "projects.serviceAccounts.keys.create",
+          "projects.serviceAccounts.keys.delete",
+          "projects.serviceAccounts.keys.get"
+        ]
+      }
+    },
+    {
+      "resource": "google_service_networking_connection",
+      "ok": true,
+      "ops": {
+        "gcp/cloudresourcemanager": [
+          "projects.get"
+        ],
+        "gcp/compute": [
+          "globalAddresses.delete",
+          "globalAddresses.get",
+          "globalAddresses.insert",
+          "networks.delete",
+          "networks.get",
+          "networks.insert"
+        ],
+        "gcp/servicenetworking": [
+          "services.connections.create",
+          "services.connections.deleteConnection",
+          "services.connections.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_sql_database",
+      "ok": true,
+      "ops": {
+        "gcp/sql": [
+          "sql.databases.delete",
+          "sql.databases.get",
+          "sql.databases.insert",
+          "sql.instances.delete",
+          "sql.instances.get",
+          "sql.instances.insert",
+          "sql.users.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_sql_database_instance",
+      "ok": true,
+      "ops": {
+        "gcp/sql": [
+          "sql.instances.delete",
+          "sql.instances.get",
+          "sql.instances.insert",
+          "sql.users.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_sql_user",
+      "ok": true,
+      "ops": {
+        "gcp/sql": [
+          "sql.instances.delete",
+          "sql.instances.get",
+          "sql.instances.insert",
+          "sql.users.delete",
+          "sql.users.insert",
+          "sql.users.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_storage_bucket",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "projects.get"
+        ],
+        "gcp/storage": [
+          "buckets.delete",
+          "buckets.get",
+          "buckets.insert",
+          "objects.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_storage_bucket_iam_member",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "projects.get"
+        ],
+        "gcp/storage": [
+          "buckets.delete",
+          "buckets.get",
+          "buckets.getIamPolicy",
+          "buckets.insert",
+          "buckets.setIamPolicy",
+          "objects.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_storage_bucket_object",
+      "ok": true,
+      "ops": {
+        "gcp/compute": [
+          "projects.get"
+        ],
+        "gcp/storage": [
+          "buckets.delete",
+          "buckets.get",
+          "buckets.insert",
+          "objects.delete",
+          "objects.get",
+          "objects.insert.media",
+          "objects.list"
+        ]
+      }
+    },
+    {
+      "resource": "google_vpc_access_connector",
+      "ok": true,
+      "ops": {
+        "gcp/vpcaccess": [
+          "projects.locations.connectors.create",
+          "projects.locations.connectors.delete",
+          "projects.locations.connectors.get"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[service]
+cloud = "gcp"
+name = "servicenetworking"
+display = "Service Networking"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (servicenetworking/v1)"
+format = "discovery"
+spec = "specs/gcp/api/servicenetworking.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."services.connections.create"]
+custom = true
+level = "L1"
+
+[ops."services.connections.list"]
+custom = true
+level = "L1"
+
+[ops."services.connections.patch"]
+custom = true
+level = "L1"
+
+[ops."services.connections.deleteConnection"]
+custom = true
+level = "L1"
+
+[ops."operations.get"]
+custom = true
+level = "L1"

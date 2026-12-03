@@ -1,3 +1,5 @@
+# verifies(L1): gcp/compute: images.get, instanceTemplates.delete, instanceTemplates.get, instanceTemplates.insert
+
 resource "google_compute_instance_template" "test" {
   name         = "mcle-template"
   machine_type = "e2-micro"

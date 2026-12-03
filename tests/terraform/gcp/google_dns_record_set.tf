@@ -1,3 +1,5 @@
+# verifies(L1): gcp/dns: changes.get, managedZones.create, managedZones.delete, managedZones.get, resourceRecordSets.list
+
 resource "google_dns_managed_zone" "z" {
   name     = "mcle-zone"
   dns_name = "mcle.example.com."

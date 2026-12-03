@@ -1,3 +1,5 @@
+# verifies(L1): gcp/compute: networks.delete, networks.get, networks.insert, routers.delete, routers.get, routers.insert, routers.patch
+
 resource "google_compute_network" "vpc" {
   name                    = "mcle-vpc"
   auto_create_subnetworks = false

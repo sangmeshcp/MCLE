@@ -1,3 +1,6 @@
+# verifies(L1): gcp/compute: projects.get
+# verifies(L1): gcp/storage: buckets.delete, buckets.get, buckets.insert, objects.list
+
 resource "google_storage_bucket" "test" {
   name                        = "mcle-tf-bucket"
   location                    = "US"

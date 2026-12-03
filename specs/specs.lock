@@ -462,6 +462,60 @@ license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"
 
 [[spec]]
+path = "specs/gcp/api/run.v2.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/run/v2/run-api.json"
+format = "discovery"
+ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/sqladmin.v1beta4.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/sqladmin/v1beta4/sqladmin-api.json"
+format = "discovery"
+ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/run.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/run/v1/run-api.json"
+format = "discovery"
+ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/servicenetworking.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/servicenetworking/v1/servicenetworking-api.json"
+format = "discovery"
+ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/cloudfunctions.v2.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/cloudfunctions/v2/cloudfunctions-api.json"
+format = "discovery"
+ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/container.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/container/v1/container-api.json"
+format = "discovery"
+ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/gcp/api/secretmanager.v1.json"
 source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/secretmanager/v1/secretmanager-api.json"
 format = "discovery"

@@ -1535,7 +1535,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_group_managers_delete_instances(
@@ -1556,21 +1556,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceGroupManager, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_group_managers_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InstanceGroupManager>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_group_managers_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<InstanceGroupManagerList, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn instance_group_managers_list_errors(
@@ -8741,7 +8741,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INSTANCE_GROUP_MANAGERS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InstanceGroupManager = decode(&input.body)?;
             encode(
                 api.instance_group_managers_insert(ctx, Request { body, raw: input })
                     .await?,

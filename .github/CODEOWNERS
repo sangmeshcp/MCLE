@@ -48,11 +48,13 @@
 /services/azure/web/ @mcle/azure
 /services/gcp/artifactregistry/ @mcle/gcp
 /services/gcp/bigquery/ @mcle/gcp
+/services/gcp/cloudfunctions/ @mcle/gcp
 /services/gcp/cloudkms/ @mcle/gcp
 /services/gcp/cloudresourcemanager/ @mcle/gcp
 /services/gcp/cloudscheduler/ @mcle/gcp
 /services/gcp/cloudtasks/ @mcle/gcp
 /services/gcp/compute/ @mcle/gcp
+/services/gcp/container/ @mcle/gcp
 /services/gcp/dns/ @mcle/gcp
 /services/gcp/iam/ @mcle/gcp
 /services/gcp/iamcredentials/ @mcle/gcp
@@ -62,8 +64,12 @@
 /services/gcp/oauth2/ @mcle/gcp
 /services/gcp/pubsub/ @mcle/gcp
 /services/gcp/redis/ @mcle/gcp
+/services/gcp/run/ @mcle/gcp
+/services/gcp/runv1/ @mcle/gcp
 /services/gcp/secretmanager/ @mcle/gcp
+/services/gcp/servicenetworking/ @mcle/gcp
 /services/gcp/serviceusage/ @mcle/gcp
+/services/gcp/sql/ @mcle/gcp
 /services/gcp/storage/ @mcle/gcp
 /services/gcp/sts/ @mcle/gcp
 /services/gcp/vpcaccess/ @mcle/gcp

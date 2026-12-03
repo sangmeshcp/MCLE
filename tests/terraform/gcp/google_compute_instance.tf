@@ -1,3 +1,5 @@
+# verifies(L1): gcp/compute: disks.get, images.get, instances.delete, instances.get, instances.insert
+
 resource "google_compute_instance" "test" {
   name         = "mcle-vm"
   machine_type = "e2-micro"

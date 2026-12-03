@@ -300,3 +300,19 @@ level = "L1"
 [ops."zoneOperations.wait"]
 custom = true
 level = "L1"
+
+[ops."instanceGroupManagers.insert"]
+custom = true
+level = "L1"
+
+[ops."instanceGroupManagers.get"]
+custom = true
+level = "L1"
+
+[ops."instanceGroupManagers.list"]
+custom = true
+level = "L1"
+
+[ops."instanceGroupManagers.delete"]
+custom = true
+level = "L1"

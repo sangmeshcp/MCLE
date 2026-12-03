@@ -732,6 +732,22 @@ pub struct DisplayDevice {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DistributionPolicy {
+    #[serde(rename = "targetShape", skip_serializing_if = "Option::is_none")]
+    pub target_shape: Option<String>,
+    #[serde(rename = "zones", skip_serializing_if = "Option::is_none")]
+    pub zones: Option<Vec<DistributionPolicyZoneConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DistributionPolicyZoneConfiguration {
+    #[serde(rename = "zone", skip_serializing_if = "Option::is_none")]
+    pub zone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Duration {
     #[serde(rename = "nanos", skip_serializing_if = "Option::is_none")]
     pub nanos: Option<i64>,
@@ -833,6 +849,17 @@ pub struct FirewallParams {
         skip_serializing_if = "Option::is_none"
     )]
     pub resource_manager_tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FixedOrPercent {
+    #[serde(rename = "calculated", skip_serializing_if = "Option::is_none")]
+    pub calculated: Option<i64>,
+    #[serde(rename = "fixed", skip_serializing_if = "Option::is_none")]
+    pub fixed: Option<i64>,
+    #[serde(rename = "percent", skip_serializing_if = "Option::is_none")]
+    pub percent: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1153,6 +1180,408 @@ pub struct Instance {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InstanceGroupManager {
+    #[serde(rename = "allInstancesConfig", skip_serializing_if = "Option::is_none")]
+    pub all_instances_config: Option<Box<InstanceGroupManagerAllInstancesConfig>>,
+    #[serde(
+        rename = "autoHealingPolicies",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_healing_policies: Option<Vec<InstanceGroupManagerAutoHealingPolicy>>,
+    #[serde(rename = "baseInstanceName", skip_serializing_if = "Option::is_none")]
+    pub base_instance_name: Option<String>,
+    #[serde(rename = "creationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<String>,
+    #[serde(rename = "currentActions", skip_serializing_if = "Option::is_none")]
+    pub current_actions: Option<Box<InstanceGroupManagerActionsSummary>>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "distributionPolicy", skip_serializing_if = "Option::is_none")]
+    pub distribution_policy: Option<Box<DistributionPolicy>>,
+    #[serde(rename = "fingerprint", skip_serializing_if = "Option::is_none")]
+    pub fingerprint: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(
+        rename = "instanceFlexibilityPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_flexibility_policy: Option<Box<InstanceGroupManagerInstanceFlexibilityPolicy>>,
+    #[serde(rename = "instanceGroup", skip_serializing_if = "Option::is_none")]
+    pub instance_group: Option<String>,
+    #[serde(
+        rename = "instanceLifecyclePolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_lifecycle_policy: Option<Box<InstanceGroupManagerInstanceLifecyclePolicy>>,
+    #[serde(rename = "instanceTemplate", skip_serializing_if = "Option::is_none")]
+    pub instance_template: Option<String>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(
+        rename = "listManagedInstancesResults",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub list_managed_instances_results: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "namedPorts", skip_serializing_if = "Option::is_none")]
+    pub named_ports: Option<Vec<NamedPort>>,
+    #[serde(rename = "region", skip_serializing_if = "Option::is_none")]
+    pub region: Option<String>,
+    #[serde(rename = "resourcePolicies", skip_serializing_if = "Option::is_none")]
+    pub resource_policies: Option<Box<InstanceGroupManagerResourcePolicies>>,
+    #[serde(rename = "satisfiesPzi", skip_serializing_if = "Option::is_none")]
+    pub satisfies_pzi: Option<bool>,
+    #[serde(rename = "satisfiesPzs", skip_serializing_if = "Option::is_none")]
+    pub satisfies_pzs: Option<bool>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "standbyPolicy", skip_serializing_if = "Option::is_none")]
+    pub standby_policy: Option<Box<InstanceGroupManagerStandbyPolicy>>,
+    #[serde(rename = "statefulPolicy", skip_serializing_if = "Option::is_none")]
+    pub stateful_policy: Option<Box<StatefulPolicy>>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<Box<InstanceGroupManagerStatus>>,
+    #[serde(rename = "targetPools", skip_serializing_if = "Option::is_none")]
+    pub target_pools: Option<Vec<String>>,
+    #[serde(rename = "targetSize", skip_serializing_if = "Option::is_none")]
+    pub target_size: Option<i64>,
+    #[serde(rename = "targetSizePolicy", skip_serializing_if = "Option::is_none")]
+    pub target_size_policy: Option<Box<InstanceGroupManagerTargetSizePolicy>>,
+    #[serde(rename = "targetStoppedSize", skip_serializing_if = "Option::is_none")]
+    pub target_stopped_size: Option<i64>,
+    #[serde(
+        rename = "targetSuspendedSize",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub target_suspended_size: Option<i64>,
+    #[serde(rename = "updatePolicy", skip_serializing_if = "Option::is_none")]
+    pub update_policy: Option<Box<InstanceGroupManagerUpdatePolicy>>,
+    #[serde(rename = "versions", skip_serializing_if = "Option::is_none")]
+    pub versions: Option<Vec<InstanceGroupManagerVersion>>,
+    #[serde(rename = "zone", skip_serializing_if = "Option::is_none")]
+    pub zone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerActionsSummary {
+    #[serde(rename = "abandoning", skip_serializing_if = "Option::is_none")]
+    pub abandoning: Option<i64>,
+    #[serde(rename = "creating", skip_serializing_if = "Option::is_none")]
+    pub creating: Option<i64>,
+    #[serde(
+        rename = "creatingWithoutRetries",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub creating_without_retries: Option<i64>,
+    #[serde(rename = "deleting", skip_serializing_if = "Option::is_none")]
+    pub deleting: Option<i64>,
+    #[serde(rename = "none", skip_serializing_if = "Option::is_none")]
+    pub none: Option<i64>,
+    #[serde(rename = "recreating", skip_serializing_if = "Option::is_none")]
+    pub recreating: Option<i64>,
+    #[serde(rename = "refreshing", skip_serializing_if = "Option::is_none")]
+    pub refreshing: Option<i64>,
+    #[serde(rename = "restarting", skip_serializing_if = "Option::is_none")]
+    pub restarting: Option<i64>,
+    #[serde(rename = "resuming", skip_serializing_if = "Option::is_none")]
+    pub resuming: Option<i64>,
+    #[serde(rename = "starting", skip_serializing_if = "Option::is_none")]
+    pub starting: Option<i64>,
+    #[serde(rename = "stopping", skip_serializing_if = "Option::is_none")]
+    pub stopping: Option<i64>,
+    #[serde(rename = "suspending", skip_serializing_if = "Option::is_none")]
+    pub suspending: Option<i64>,
+    #[serde(rename = "verifying", skip_serializing_if = "Option::is_none")]
+    pub verifying: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerAllInstancesConfig {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<InstancePropertiesPatch>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerAutoHealingPolicy {
+    #[serde(rename = "healthCheck", skip_serializing_if = "Option::is_none")]
+    pub health_check: Option<String>,
+    #[serde(rename = "initialDelaySec", skip_serializing_if = "Option::is_none")]
+    pub initial_delay_sec: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerInstanceFlexibilityPolicy {
+    #[serde(rename = "instanceSelections", skip_serializing_if = "Option::is_none")]
+    pub instance_selections: Option<
+        std::collections::BTreeMap<
+            String,
+            InstanceGroupManagerInstanceFlexibilityPolicyInstanceSelection,
+        >,
+    >,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerInstanceFlexibilityPolicyInstanceSelection {
+    #[serde(rename = "disks", skip_serializing_if = "Option::is_none")]
+    pub disks: Option<Vec<AttachedDisk>>,
+    #[serde(rename = "machineTypes", skip_serializing_if = "Option::is_none")]
+    pub machine_types: Option<Vec<String>>,
+    #[serde(rename = "minCpuPlatform", skip_serializing_if = "Option::is_none")]
+    pub min_cpu_platform: Option<String>,
+    #[serde(rename = "rank", skip_serializing_if = "Option::is_none")]
+    pub rank: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerInstanceLifecyclePolicy {
+    #[serde(
+        rename = "defaultActionOnFailure",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_action_on_failure: Option<String>,
+    #[serde(
+        rename = "forceUpdateOnRepair",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub force_update_on_repair: Option<String>,
+    #[serde(
+        rename = "onFailedHealthCheck",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub on_failed_health_check: Option<String>,
+    #[serde(rename = "onRepair", skip_serializing_if = "Option::is_none")]
+    pub on_repair: Option<Box<InstanceGroupManagerInstanceLifecyclePolicyOnRepair>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerInstanceLifecyclePolicyOnRepair {
+    #[serde(rename = "allowChangingZone", skip_serializing_if = "Option::is_none")]
+    pub allow_changing_zone: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerList {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "items", skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<InstanceGroupManager>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "selfLink", skip_serializing_if = "Option::is_none")]
+    pub self_link: Option<String>,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerResourcePolicies {
+    #[serde(rename = "workloadPolicy", skip_serializing_if = "Option::is_none")]
+    pub workload_policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerStandbyPolicy {
+    #[serde(rename = "initialDelaySec", skip_serializing_if = "Option::is_none")]
+    pub initial_delay_sec: Option<i64>,
+    #[serde(rename = "mode", skip_serializing_if = "Option::is_none")]
+    pub mode: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerStatus {
+    #[serde(rename = "allInstancesConfig", skip_serializing_if = "Option::is_none")]
+    pub all_instances_config: Option<Box<InstanceGroupManagerStatusAllInstancesConfig>>,
+    #[serde(
+        rename = "appliedAcceleratorTopologies",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub applied_accelerator_topologies: Option<Vec<InstanceGroupManagerStatusAcceleratorTopology>>,
+    #[serde(rename = "autoscaler", skip_serializing_if = "Option::is_none")]
+    pub autoscaler: Option<String>,
+    #[serde(
+        rename = "bulkInstanceOperation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bulk_instance_operation: Option<Box<InstanceGroupManagerStatusBulkInstanceOperation>>,
+    #[serde(
+        rename = "currentInstanceStatuses",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub current_instance_statuses: Option<Box<InstanceGroupManagerStatusInstanceStatusSummary>>,
+    #[serde(rename = "isStable", skip_serializing_if = "Option::is_none")]
+    pub is_stable: Option<bool>,
+    #[serde(rename = "stateful", skip_serializing_if = "Option::is_none")]
+    pub stateful: Option<Box<InstanceGroupManagerStatusStateful>>,
+    #[serde(rename = "versionTarget", skip_serializing_if = "Option::is_none")]
+    pub version_target: Option<Box<InstanceGroupManagerStatusVersionTarget>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerStatusAcceleratorTopology {
+    #[serde(
+        rename = "acceleratorTopology",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub accelerator_topology: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "stateDetails", skip_serializing_if = "Option::is_none")]
+    pub state_details:
+        Option<Box<InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerStatusAcceleratorTopologyAcceleratorTopologyStateDetails {
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<serde_json::Value>,
+    #[serde(rename = "timestamp", skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerStatusAllInstancesConfig {
+    #[serde(rename = "currentRevision", skip_serializing_if = "Option::is_none")]
+    pub current_revision: Option<String>,
+    #[serde(rename = "effective", skip_serializing_if = "Option::is_none")]
+    pub effective: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerStatusBulkInstanceOperation {
+    #[serde(rename = "inProgress", skip_serializing_if = "Option::is_none")]
+    pub in_progress: Option<bool>,
+    #[serde(rename = "lastProgressCheck", skip_serializing_if = "Option::is_none")]
+    pub last_progress_check:
+        Option<Box<InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerStatusBulkInstanceOperationLastProgressCheck {
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<serde_json::Value>,
+    #[serde(rename = "timestamp", skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerStatusInstanceStatusSummary {
+    #[serde(rename = "deprovisioning", skip_serializing_if = "Option::is_none")]
+    pub deprovisioning: Option<i64>,
+    #[serde(rename = "nonExistent", skip_serializing_if = "Option::is_none")]
+    pub non_existent: Option<i64>,
+    #[serde(rename = "pending", skip_serializing_if = "Option::is_none")]
+    pub pending: Option<i64>,
+    #[serde(rename = "pendingStop", skip_serializing_if = "Option::is_none")]
+    pub pending_stop: Option<i64>,
+    #[serde(rename = "provisioning", skip_serializing_if = "Option::is_none")]
+    pub provisioning: Option<i64>,
+    #[serde(rename = "repairing", skip_serializing_if = "Option::is_none")]
+    pub repairing: Option<i64>,
+    #[serde(rename = "running", skip_serializing_if = "Option::is_none")]
+    pub running: Option<i64>,
+    #[serde(rename = "staging", skip_serializing_if = "Option::is_none")]
+    pub staging: Option<i64>,
+    #[serde(rename = "stopped", skip_serializing_if = "Option::is_none")]
+    pub stopped: Option<i64>,
+    #[serde(rename = "stopping", skip_serializing_if = "Option::is_none")]
+    pub stopping: Option<i64>,
+    #[serde(rename = "suspended", skip_serializing_if = "Option::is_none")]
+    pub suspended: Option<i64>,
+    #[serde(rename = "suspending", skip_serializing_if = "Option::is_none")]
+    pub suspending: Option<i64>,
+    #[serde(rename = "terminated", skip_serializing_if = "Option::is_none")]
+    pub terminated: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerStatusStateful {
+    #[serde(rename = "hasStatefulConfig", skip_serializing_if = "Option::is_none")]
+    pub has_stateful_config: Option<bool>,
+    #[serde(rename = "perInstanceConfigs", skip_serializing_if = "Option::is_none")]
+    pub per_instance_configs: Option<Box<InstanceGroupManagerStatusStatefulPerInstanceConfigs>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerStatusStatefulPerInstanceConfigs {
+    #[serde(rename = "allEffective", skip_serializing_if = "Option::is_none")]
+    pub all_effective: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerStatusVersionTarget {
+    #[serde(rename = "isReached", skip_serializing_if = "Option::is_none")]
+    pub is_reached: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerTargetSizePolicy {
+    #[serde(rename = "mode", skip_serializing_if = "Option::is_none")]
+    pub mode: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerUpdatePolicy {
+    #[serde(
+        rename = "instanceRedistributionType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_redistribution_type: Option<String>,
+    #[serde(rename = "maxSurge", skip_serializing_if = "Option::is_none")]
+    pub max_surge: Option<Box<FixedOrPercent>>,
+    #[serde(rename = "maxUnavailable", skip_serializing_if = "Option::is_none")]
+    pub max_unavailable: Option<Box<FixedOrPercent>>,
+    #[serde(rename = "minimalAction", skip_serializing_if = "Option::is_none")]
+    pub minimal_action: Option<String>,
+    #[serde(
+        rename = "mostDisruptiveAllowedAction",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub most_disruptive_allowed_action: Option<String>,
+    #[serde(rename = "replacementMethod", skip_serializing_if = "Option::is_none")]
+    pub replacement_method: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceGroupManagerVersion {
+    #[serde(rename = "instanceTemplate", skip_serializing_if = "Option::is_none")]
+    pub instance_template: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "targetSize", skip_serializing_if = "Option::is_none")]
+    pub target_size: Option<Box<FixedOrPercent>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct InstanceList {
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -1262,6 +1691,17 @@ pub struct InstanceProperties {
         skip_serializing_if = "Option::is_none"
     )]
     pub workload_identity_config: Option<Box<WorkloadIdentityConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstancePropertiesPatch {
+    #[serde(rename = "exposeHostTopology", skip_serializing_if = "Option::is_none")]
+    pub expose_host_topology: Option<bool>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<std::collections::BTreeMap<String, String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1386,6 +1826,15 @@ pub struct Metadata {
     pub items: Option<Vec<serde_json::Value>>,
     #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
     pub kind: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NamedPort {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "port", skip_serializing_if = "Option::is_none")]
+    pub port: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2790,6 +3239,40 @@ pub struct ShieldedInstanceIntegrityPolicy {
 pub struct SourceInstanceParams {
     #[serde(rename = "diskConfigs", skip_serializing_if = "Option::is_none")]
     pub disk_configs: Option<Vec<DiskInstantiationConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StatefulPolicy {
+    #[serde(rename = "preservedState", skip_serializing_if = "Option::is_none")]
+    pub preserved_state: Option<Box<StatefulPolicyPreservedState>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StatefulPolicyPreservedState {
+    #[serde(rename = "disks", skip_serializing_if = "Option::is_none")]
+    pub disks: Option<std::collections::BTreeMap<String, StatefulPolicyPreservedStateDiskDevice>>,
+    #[serde(rename = "externalIPs", skip_serializing_if = "Option::is_none")]
+    pub external_i_ps:
+        Option<std::collections::BTreeMap<String, StatefulPolicyPreservedStateNetworkIp>>,
+    #[serde(rename = "internalIPs", skip_serializing_if = "Option::is_none")]
+    pub internal_i_ps:
+        Option<std::collections::BTreeMap<String, StatefulPolicyPreservedStateNetworkIp>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StatefulPolicyPreservedStateDiskDevice {
+    #[serde(rename = "autoDelete", skip_serializing_if = "Option::is_none")]
+    pub auto_delete: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StatefulPolicyPreservedStateNetworkIp {
+    #[serde(rename = "autoDelete", skip_serializing_if = "Option::is_none")]
+    pub auto_delete: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

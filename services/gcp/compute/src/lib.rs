@@ -91,6 +91,13 @@ const COLLS: &[Coll] = &[
         kind: "instance",
     },
     Coll {
+        api: "instanceGroupManagers",
+        scope: Scope::Zone,
+        param: "instanceGroupManager",
+        segment: "instanceGroupManagers",
+        kind: "instanceGroupManager",
+    },
+    Coll {
         api: "instanceTemplates",
         scope: Scope::Global,
         param: "instanceTemplate",
@@ -355,6 +362,23 @@ impl Compute {
                     .or_insert(json!(self.fingerprint()));
             }
             "instance" => self.instance_defaults(ctx, project, &zone, body)?,
+            "instanceGroupManager" => {
+                let name = body
+                    .get("name")
+                    .and_then(Value::as_str)
+                    .unwrap_or_default()
+                    .to_string();
+                set(body, "targetSize", json!(0));
+                set(body, "baseInstanceName", json!(name));
+                set(
+                    body,
+                    "instanceGroup",
+                    json!(format!(
+                        "{BASE}projects/{project}/zones/{zone}/instanceGroups/{name}"
+                    )),
+                );
+                set(body, "status", json!({"isStable": true}));
+            }
             _ => {}
         }
         Ok(())

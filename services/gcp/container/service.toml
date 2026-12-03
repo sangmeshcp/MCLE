@@ -1,0 +1,82 @@
+[service]
+cloud = "gcp"
+name = "container"
+display = "Google Kubernetes Engine"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (container/v1)"
+format = "discovery"
+spec = "specs/gcp/api/container.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.getServerConfig"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.operations.get"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.operations.list"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.create"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.get"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.list"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.update"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.delete"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.setResourceLabels"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.nodePools.create"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.nodePools.get"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.nodePools.list"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.nodePools.update"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.nodePools.delete"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.nodePools.setSize"]
+custom = true
+level = "L1"
+
+[ops."projects.locations.clusters.nodePools.setManagement"]
+custom = true
+level = "L1"
