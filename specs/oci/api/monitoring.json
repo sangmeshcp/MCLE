@@ -1,0 +1,34 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Monitoring API (excerpt)",
+  "version": "20180401"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Monitoring API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/monitoring/20180401/) and the OCI SDK.",
+ "paths": {
+  "/20180401/alarms": {
+   "post": {
+    "operationId": "CreateAlarm",
+    "x-mcle-iam-action": "ALARM_CREATE"
+   },
+   "get": {
+    "operationId": "ListAlarms",
+    "x-mcle-iam-action": "ALARM_INSPECT"
+   }
+  },
+  "/20180401/alarms/{alarmId}": {
+   "get": {
+    "operationId": "GetAlarm",
+    "x-mcle-iam-action": "ALARM_READ"
+   },
+   "put": {
+    "operationId": "UpdateAlarm",
+    "x-mcle-iam-action": "ALARM_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteAlarm",
+    "x-mcle-iam-action": "ALARM_DELETE"
+   }
+  }
+ }
+}

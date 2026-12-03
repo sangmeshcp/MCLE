@@ -1,0 +1,145 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+use mcle_cloud_oci::ocid::{defaults, Kind, Ocids};
+use mcle_sdk::{
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Map, Value};
+use std::sync::Arc;
+
+static KINDS: [Kind; 2] = [
+    Kind::new("Stream", "Streams", "streamId", "stream", "ACTIVE"),
+    Kind::new(
+        "StreamPool",
+        "StreamPools",
+        "streamPoolId",
+        "streampool",
+        "ACTIVE",
+    )
+    .with_entity("stream_pool"),
+];
+
+/// Streaming: stream pools and the streams in them.
+pub struct Streaming {
+    ocids: Ocids,
+}
+
+pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    Arc::new(Streaming {
+        ocids: Ocids::new(host),
+    })
+}
+
+fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
+    match kind.noun {
+        "Stream" => defaults(b, json!({"partitions": 1, "retentionInHours": 24})),
+        "StreamPool" => defaults(
+            b,
+            json!({"isPrivate": false, "privateEndpointSettings": null, "customEncryptionKey": {"keyState": "NONE", "kmsKeyId": null}, "kafkaSettings": {"autoCreateTopicsEnable": false, "logRetentionHours": 24, "numPartitions": 1, "bootstrapServers": null}}),
+        ),
+        _ => {}
+    }
+    Ok(())
+}
+
+impl Streaming {
+    /// The compartment's `DefaultPool`, which holds streams created without a pool.
+    fn default_pool(
+        &self,
+        ctx: &RequestContext,
+        compartment: Option<&str>,
+    ) -> Result<Value, CloudError> {
+        let compartment = compartment.unwrap_or_default();
+        if let Some(p) = self
+            .ocids
+            .all(ctx, &KINDS[1], Some(compartment))
+            .into_iter()
+            .find(|p| p["name"] == "DefaultPool")
+        {
+            return Ok(p);
+        }
+        let mut b = Map::new();
+        b.insert("compartmentId".into(), json!(compartment));
+        b.insert("name".into(), json!("DefaultPool"));
+        fill(&KINDS[1], &mut b)?;
+        self.ocids.create(ctx, &KINDS[1], b)
+    }
+
+    fn handle(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        if let Some(out) = self.ocids.serve_work_requests(ctx, op, input) {
+            return out;
+        }
+        let mut input = input.clone();
+        match op {
+            "CreateStream" => {
+                if input.body["streamPoolId"].is_null() {
+                    let pool = self.default_pool(ctx, input.body["compartmentId"].as_str())?;
+                    input.body["streamPoolId"] = pool["id"].clone();
+                }
+                self.ocids.inherit(
+                    ctx,
+                    &KINDS[1],
+                    &mut input.body,
+                    "streamPoolId",
+                    &["compartmentId"],
+                )?;
+                let region = Ocids::region(ctx);
+                input.body["messagesEndpoint"] = json!(format!(
+                    "https://cell-1.streaming.{region}.oci.oraclecloud.com"
+                ));
+            }
+            "CreateStreamPool" => {
+                self.ocids.refuse_duplicate(
+                    ctx,
+                    &KINDS[1],
+                    &input.body,
+                    "name",
+                    "compartmentId",
+                )?;
+            }
+            "DeleteStreamPool" => {
+                let id = input.param("streamPoolId").unwrap_or_default();
+                self.ocids
+                    .refuse_children(ctx, &KINDS[0], "streamPoolId", id)?;
+            }
+            _ => {}
+        }
+        self.ocids
+            .serve(ctx, &KINDS, op, &input, &fill)
+            .unwrap_or_else(|| Err(CloudError::not_implemented("streaming", op)))
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Streaming {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        self.handle(ctx, meta.name, &input)
+    }
+}

@@ -85,11 +85,17 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | generic | 9 | 4 | 5 | 0 | 0 | 9/9 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
+| oci | [Artifacts and Container Registry](#oci-artifacts) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 120 | 0 | 0 | 120/120 |
+| oci | [Events](#oci-events) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
+| oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
+| oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 13 | 1 | 12 | 0 | 0 | 13/13 |
+| oci | [Notifications](#oci-ons) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
+| oci | [Streaming](#oci-streaming) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 
 ## Not yet implemented (by phase)
 
@@ -6797,6 +6803,18 @@ VPC Instance Metadata (instance identity) — `mcle-svc-ibm-vpcmetadata` — spe
 | `create_iam_token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `create_iam_token_v2` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### oci-artifacts
+
+Artifacts and Container Registry — `mcle-svc-oci-artifacts` — spec `specs/oci/api/artifacts.json` (openapi, MCLE-authored excerpt (OCI Artifacts and Container Images API 20160918) @ 20160918), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateContainerRepository` | L1 | ✔ | `REPOSITORY_CREATE` | custom | none | control |
+| `DeleteContainerRepository` | L1 | ✔ | `REPOSITORY_DELETE` | custom | none | control |
+| `GetContainerRepository` | L1 | ✔ | `REPOSITORY_READ` | custom | none | control |
+| `ListContainerRepositories` | L1 | ✔ | `REPOSITORY_INSPECT` | custom | none | control |
+| `UpdateContainerRepository` | L1 | ✔ | `REPOSITORY_UPDATE` | custom | none | control |
+
 ### oci-auth
 
 Auth Service (X.509 federation) — `mcle-svc-oci-auth` — spec `specs/oci/api/auth.json` (openapi, MCLE-authored @ v1), protocol `ociRest`
@@ -6932,6 +6950,18 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 | `UpdateVnic` | L1 | ✔ | `VNIC_UPDATE` | custom | none | control |
 | `UpdateVolume` | L1 | ✔ | `VOLUME_UPDATE` | custom | none | control |
 
+### oci-events
+
+Events — `mcle-svc-oci-events` — spec `specs/oci/api/events.json` (openapi, MCLE-authored excerpt (OCI Events API 20181201) @ 20181201), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateRule` | L1 | ✔ | `CLOUD_EVENTS_RULE_CREATE` | custom | none | control |
+| `DeleteRule` | L1 | ✔ | `CLOUD_EVENTS_RULE_DELETE` | custom | none | control |
+| `GetRule` | L1 | ✔ | `CLOUD_EVENTS_RULE_READ` | custom | none | control |
+| `ListRules` | L1 | ✔ | `CLOUD_EVENTS_RULE_INSPECT` | custom | none | control |
+| `UpdateRule` | L1 | ✔ | `CLOUD_EVENTS_RULE_UPDATE` | custom | none | control |
+
 ### oci-identity
 
 Identity and Access Management — `mcle-svc-oci-identity` — spec `specs/oci/api/identity.json` (openapi, MCLE-authored excerpt (OCI Identity API 20160918) @ 20160918), protocol `ociRest`
@@ -6998,6 +7028,38 @@ Instance Metadata Service (v2) — `mcle-svc-oci-imds` — spec `specs/oci/api/i
 | `GetLeafKey` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `GetRegion` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### oci-logging
+
+Logging — `mcle-svc-oci-logging` — spec `specs/oci/api/logging.json` (openapi, MCLE-authored excerpt (OCI Logging Management API 20200531) @ 20200531), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateLog` | L1 | ✔ | `LOG_GROUP_CREATE` | custom | none | control |
+| `CreateLogGroup` | L1 | ✔ | `LOG_GROUP_CREATE` | custom | none | control |
+| `DeleteLog` | L1 | ✔ | `LOG_GROUP_DELETE` | custom | none | control |
+| `DeleteLogGroup` | L1 | ✔ | `LOG_GROUP_DELETE` | custom | none | control |
+| `GetLog` | L1 | ✔ | `LOG_GROUP_READ` | custom | none | control |
+| `GetLogGroup` | L1 | ✔ | `LOG_GROUP_READ` | custom | none | control |
+| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListLogGroups` | L1 | ✔ | `LOG_GROUP_INSPECT` | custom | none | control |
+| `ListLogs` | L1 | ✔ | `LOG_GROUP_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `UpdateLog` | L1 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
+| `UpdateLogGroup` | L1 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
+
+### oci-monitoring
+
+Monitoring — `mcle-svc-oci-monitoring` — spec `specs/oci/api/monitoring.json` (openapi, MCLE-authored excerpt (OCI Monitoring API 20180401) @ 20180401), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateAlarm` | L1 | ✔ | `ALARM_CREATE` | custom | none | control |
+| `DeleteAlarm` | L1 | ✔ | `ALARM_DELETE` | custom | none | control |
+| `GetAlarm` | L1 | ✔ | `ALARM_READ` | custom | none | control |
+| `ListAlarms` | L1 | ✔ | `ALARM_INSPECT` | custom | none | control |
+| `UpdateAlarm` | L1 | ✔ | `ALARM_UPDATE` | custom | none | control |
+
 ### oci-objectstorage
 
 Object Storage — `mcle-svc-oci-objectstorage` — spec `specs/oci/api/objectstorage.json` (openapi, OCI Object Storage API (20160918) @ 20160918), protocol `ociRest`
@@ -7017,4 +7079,39 @@ Object Storage — `mcle-svc-oci-objectstorage` — spec `specs/oci/api/objectst
 | `ListRetentionRules` | L1 | ✔ | `BUCKET_READ` | custom | none | control |
 | `PutObject` | L1 | ✔ | `OBJECT_CREATE` | custom | none | data |
 | `UpdateBucket` | L1 | ✔ | `BUCKET_UPDATE` | bucket:Update | none | control |
+
+### oci-ons
+
+Notifications — `mcle-svc-oci-ons` — spec `specs/oci/api/ons.json` (openapi, MCLE-authored excerpt (OCI Notifications API 20181201) @ 20181201), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_CREATE` | custom | none | control |
+| `CreateTopic` | L1 | ✔ | `ONS_TOPIC_CREATE` | custom | none | control |
+| `DeleteSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_DELETE` | custom | none | control |
+| `DeleteTopic` | L1 | ✔ | `ONS_TOPIC_DELETE` | custom | none | control |
+| `GetSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_READ` | custom | none | control |
+| `GetTopic` | L1 | ✔ | `ONS_TOPIC_READ` | custom | none | control |
+| `ListSubscriptions` | L1 | ✔ | `ONS_SUBSCRIPTION_INSPECT` | custom | none | control |
+| `ListTopics` | L1 | ✔ | `ONS_TOPIC_INSPECT` | custom | none | control |
+| `UpdateSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_UPDATE` | custom | none | control |
+| `UpdateTopic` | L1 | ✔ | `ONS_TOPIC_UPDATE` | custom | none | control |
+
+### oci-streaming
+
+Streaming — `mcle-svc-oci-streaming` — spec `specs/oci/api/streaming.json` (openapi, MCLE-authored excerpt (OCI Streaming API 20180418) @ 20180418), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateStream` | L1 | ✔ | `STREAM_CREATE` | custom | none | control |
+| `CreateStreamPool` | L1 | ✔ | `STREAM_POOL_CREATE` | custom | none | control |
+| `DeleteStream` | L1 | ✔ | `STREAM_DELETE` | custom | none | control |
+| `DeleteStreamPool` | L1 | ✔ | `STREAM_POOL_DELETE` | custom | none | control |
+| `GetStream` | L1 | ✔ | `STREAM_READ` | custom | none | control |
+| `GetStreamPool` | L1 | ✔ | `STREAM_POOL_READ` | custom | none | control |
+| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListStreamPools` | L1 | ✔ | `STREAM_POOL_INSPECT` | custom | none | control |
+| `ListStreams` | L1 | ✔ | `STREAM_INSPECT` | custom | none | control |
+| `UpdateStream` | L1 | ✔ | `STREAM_UPDATE` | custom | none | control |
+| `UpdateStreamPool` | L1 | ✔ | `STREAM_POOL_UPDATE` | custom | none | control |
 

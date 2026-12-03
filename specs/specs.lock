@@ -176,6 +176,48 @@ ref = "UNPINNED"
 status = "excerpt"
 
 [[spec]]
+path = "specs/oci/api/logging.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/oci/api/ons.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/oci/api/events.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/oci/api/monitoring.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/oci/api/streaming.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/oci/api/artifacts.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
 path = "specs/oci/api/identity.json"
 source = "MCLE-authored (see x-mcle-excerpt in the file)"
 format = "openapi"

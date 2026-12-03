@@ -1,0 +1,34 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Events API (excerpt)",
+  "version": "20181201"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Events API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/events/20181201/) and the OCI SDK.",
+ "paths": {
+  "/20181201/rules": {
+   "post": {
+    "operationId": "CreateRule",
+    "x-mcle-iam-action": "CLOUD_EVENTS_RULE_CREATE"
+   },
+   "get": {
+    "operationId": "ListRules",
+    "x-mcle-iam-action": "CLOUD_EVENTS_RULE_INSPECT"
+   }
+  },
+  "/20181201/rules/{ruleId}": {
+   "get": {
+    "operationId": "GetRule",
+    "x-mcle-iam-action": "CLOUD_EVENTS_RULE_READ"
+   },
+   "put": {
+    "operationId": "UpdateRule",
+    "x-mcle-iam-action": "CLOUD_EVENTS_RULE_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteRule",
+    "x-mcle-iam-action": "CLOUD_EVENTS_RULE_DELETE"
+   }
+  }
+ }
+}

@@ -2,6 +2,17 @@
   "cloud": "oci",
   "results": [
     {
+      "resource": "oci_artifacts_container_repository",
+      "ok": true,
+      "ops": {
+        "oci/artifacts": [
+          "CreateContainerRepository",
+          "DeleteContainerRepository",
+          "GetContainerRepository"
+        ]
+      }
+    },
+    {
       "resource": "oci_core_default_route_table",
       "ok": true,
       "ops": {
@@ -350,6 +361,22 @@
       }
     },
     {
+      "resource": "oci_events_rule",
+      "ok": true,
+      "ops": {
+        "oci/events": [
+          "CreateRule",
+          "DeleteRule",
+          "GetRule"
+        ],
+        "oci/ons": [
+          "CreateTopic",
+          "DeleteTopic",
+          "GetTopic"
+        ]
+      }
+    },
+    {
       "resource": "oci_identity_compartment",
       "ok": true,
       "ops": {
@@ -459,6 +486,55 @@
       }
     },
     {
+      "resource": "oci_logging_log",
+      "ok": true,
+      "ops": {
+        "oci/logging": [
+          "CreateLog",
+          "CreateLogGroup",
+          "DeleteLog",
+          "DeleteLogGroup",
+          "GetLog",
+          "GetLogGroup",
+          "GetWorkRequest"
+        ],
+        "oci/objectstorage": [
+          "CreateBucket",
+          "DeleteBucket",
+          "GetBucket",
+          "ListRetentionRules"
+        ]
+      }
+    },
+    {
+      "resource": "oci_logging_log_group",
+      "ok": true,
+      "ops": {
+        "oci/logging": [
+          "CreateLogGroup",
+          "DeleteLogGroup",
+          "GetLogGroup",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_monitoring_alarm",
+      "ok": true,
+      "ops": {
+        "oci/monitoring": [
+          "CreateAlarm",
+          "DeleteAlarm",
+          "GetAlarm"
+        ],
+        "oci/ons": [
+          "CreateTopic",
+          "DeleteTopic",
+          "GetTopic"
+        ]
+      }
+    },
+    {
       "resource": "oci_objectstorage_bucket",
       "ok": true,
       "ops": {
@@ -484,6 +560,58 @@
           "GetObject",
           "ListRetentionRules",
           "PutObject"
+        ]
+      }
+    },
+    {
+      "resource": "oci_ons_notification_topic",
+      "ok": true,
+      "ops": {
+        "oci/ons": [
+          "CreateTopic",
+          "DeleteTopic",
+          "GetTopic"
+        ]
+      }
+    },
+    {
+      "resource": "oci_ons_subscription",
+      "ok": true,
+      "ops": {
+        "oci/ons": [
+          "CreateSubscription",
+          "CreateTopic",
+          "DeleteSubscription",
+          "DeleteTopic",
+          "GetSubscription",
+          "GetTopic"
+        ]
+      }
+    },
+    {
+      "resource": "oci_streaming_stream",
+      "ok": true,
+      "ops": {
+        "oci/streaming": [
+          "CreateStream",
+          "CreateStreamPool",
+          "DeleteStream",
+          "DeleteStreamPool",
+          "GetStream",
+          "GetStreamPool",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_streaming_stream_pool",
+      "ok": true,
+      "ops": {
+        "oci/streaming": [
+          "CreateStreamPool",
+          "DeleteStreamPool",
+          "GetStreamPool",
+          "GetWorkRequest"
         ]
       }
     }

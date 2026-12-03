@@ -1,0 +1,34 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Artifacts and Container Images API (excerpt)",
+  "version": "20160918"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Artifacts and Container Images API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/registry/20160918/) and the OCI SDK.",
+ "paths": {
+  "/20160918/container/repositories": {
+   "post": {
+    "operationId": "CreateContainerRepository",
+    "x-mcle-iam-action": "REPOSITORY_CREATE"
+   },
+   "get": {
+    "operationId": "ListContainerRepositories",
+    "x-mcle-iam-action": "REPOSITORY_INSPECT"
+   }
+  },
+  "/20160918/container/repositories/{repositoryId}": {
+   "get": {
+    "operationId": "GetContainerRepository",
+    "x-mcle-iam-action": "REPOSITORY_READ"
+   },
+   "put": {
+    "operationId": "UpdateContainerRepository",
+    "x-mcle-iam-action": "REPOSITORY_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteContainerRepository",
+    "x-mcle-iam-action": "REPOSITORY_DELETE"
+   }
+  }
+ }
+}

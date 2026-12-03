@@ -78,8 +78,14 @@
 /services/ibm/iampolicymanagement/ @mcle/ibm
 /services/ibm/resourcecontroller/ @mcle/ibm
 /services/ibm/vpcmetadata/ @mcle/ibm
+/services/oci/artifacts/ @mcle/oci
 /services/oci/auth/ @mcle/oci
 /services/oci/core/ @mcle/oci
+/services/oci/events/ @mcle/oci
 /services/oci/identity/ @mcle/oci
 /services/oci/imds/ @mcle/oci
+/services/oci/logging/ @mcle/oci
+/services/oci/monitoring/ @mcle/oci
 /services/oci/objectstorage/ @mcle/oci
+/services/oci/ons/ @mcle/oci
+/services/oci/streaming/ @mcle/oci

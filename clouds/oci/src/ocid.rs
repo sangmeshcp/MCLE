@@ -23,6 +23,39 @@ pub struct Kind {
     pub ocid: &'static str,
     /// State after create and update.
     pub ready: &'static str,
+    /// `entityType` in work requests, when it is not the OCID type.
+    pub entity: &'static str,
+}
+
+impl Kind {
+    pub const fn new(
+        noun: &'static str,
+        plural: &'static str,
+        param: &'static str,
+        ocid: &'static str,
+        ready: &'static str,
+    ) -> Self {
+        Kind {
+            noun,
+            plural,
+            param,
+            ocid,
+            ready,
+            entity: "",
+        }
+    }
+
+    pub const fn with_entity(self, entity: &'static str) -> Self {
+        Kind { entity, ..self }
+    }
+
+    fn entity_type(&self) -> &'static str {
+        if self.entity.is_empty() {
+            self.ocid
+        } else {
+            self.entity
+        }
+    }
 }
 
 /// Query parameters that are paging or sorting, never field filters.
@@ -111,7 +144,7 @@ impl Ocids {
             .or_insert_with(|| json!(kind.ready));
         body.entry("timeCreated")
             .or_insert_with(|| json!(self.now()));
-        for k in ["freeformTags", "definedTags"] {
+        for k in ["freeformTags", "definedTags", "systemTags"] {
             body.entry(k).or_insert_with(|| json!({}));
         }
         let compartment = body
@@ -162,6 +195,7 @@ impl Ocids {
         let filters: Vec<(String, String)> = input
             .query
             .iter()
+            .chain(&input.path_params)
             .filter(|(k, _)| !NOT_FILTERS.contains(&k.as_str()))
             .cloned()
             .collect();
@@ -244,6 +278,135 @@ impl Ocids {
         Ok(())
     }
 
+    /// The `parent` resource that `body[key]` names, after copying its `fields` into `body`
+    /// where `body` lacks them.
+    pub fn inherit(
+        &self,
+        ctx: &RequestContext,
+        parent: &Kind,
+        body: &mut Value,
+        key: &str,
+        fields: &[&str],
+    ) -> Result<Value, CloudError> {
+        let id = body[key].as_str().unwrap_or_default().to_string();
+        let p = self.get(ctx, parent, &id)?;
+        if let Some(b) = body.as_object_mut() {
+            for f in fields {
+                if b.get(*f).is_none_or(Value::is_null) {
+                    b.insert((*f).to_string(), p[*f].clone());
+                }
+            }
+        }
+        Ok(p)
+    }
+
+    /// 409 while any `child` resource has `field` equal to `id`.
+    pub fn refuse_children(
+        &self,
+        ctx: &RequestContext,
+        child: &Kind,
+        field: &str,
+        id: &str,
+    ) -> Result<(), CloudError> {
+        if self.all(ctx, child, None).iter().any(|c| c[field] == id) {
+            return Err(conflict(format!(
+                "{id} still has {} and cannot be deleted",
+                child.plural
+            )));
+        }
+        Ok(())
+    }
+
+    /// 409 when a `kind` resource in the same compartment already has `body[field]`.
+    pub fn refuse_duplicate(
+        &self,
+        ctx: &RequestContext,
+        kind: &Kind,
+        body: &Value,
+        field: &str,
+        scope: &str,
+    ) -> Result<(), CloudError> {
+        let want = &body[field];
+        if !want.is_null()
+            && self
+                .all(ctx, kind, None)
+                .iter()
+                .any(|r| r[field] == *want && r[scope] == body[scope])
+        {
+            return Err(conflict(format!(
+                "A {} named {want} already exists",
+                kind.noun
+            )));
+        }
+        Ok(())
+    }
+
+    /// Records a finished work request for `action` (`CREATED`, `UPDATED`, `DELETED`) on `res`.
+    pub fn work_request(
+        &self,
+        ctx: &RequestContext,
+        kind: &Kind,
+        action: &str,
+        res: &Value,
+    ) -> Result<String, CloudError> {
+        let id = self.new_ocid(ctx, "workrequest");
+        let now = self.now();
+        let operation = match action {
+            "CREATED" => "CREATE",
+            "UPDATED" => "UPDATE",
+            _ => "DELETE",
+        };
+        let wr = json!({
+            "id": id,
+            "operationType": format!("{operation}_{}", kind.noun.to_ascii_uppercase()),
+            "status": "SUCCEEDED",
+            "compartmentId": res["compartmentId"],
+            "resources": [{
+                "entityType": kind.entity_type(),
+                "actionType": action,
+                "identifier": res["id"],
+                "entityUri": format!("/{}/{}", kind.plural, res["id"].as_str().unwrap_or_default()),
+            }],
+            "percentComplete": 100.0,
+            "timeAccepted": now,
+            "timeStarted": now,
+            "timeFinished": now,
+        });
+        let compartment = res["compartmentId"].as_str().unwrap_or_default();
+        let t = CrudTarget {
+            id: id.clone(),
+            name: id.clone(),
+            parent: compartment.to_string(),
+        };
+        self.engine
+            .create(&ctx.sandbox, &store_type("workrequest"), &t, wr)?;
+        Ok(id)
+    }
+
+    /// `GetWorkRequest`, `ListWorkRequestErrors` and `ListWorkRequestLogs` for work requests
+    /// recorded by [`Ocids::work_request`]; `None` for other operations.
+    pub fn serve_work_requests(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Option<Result<OpOutput, CloudError>> {
+        let id = input.param("workRequestId").unwrap_or_default();
+        let wr = || {
+            self.engine
+                .get(&ctx.sandbox, &store_type("workrequest"), id)
+                .map(|r| r.body)
+                .ok_or_else(|| not_found("WorkRequest", id))
+        };
+        Some(match op {
+            "GetWorkRequest" => wr().map(OpOutput::json),
+            "ListWorkRequestErrors" | "ListWorkRequestLogs" => {
+                wr().map(|_| OpOutput::json(json!([])))
+            }
+            _ => return None,
+        })
+    }
+
     /// Serves the five standard operations for the kind `op` names. `fill` adds a kind's
     /// computed fields to a create body (and may reject it); `None` means `op` is not standard.
     pub fn serve(
@@ -259,14 +422,26 @@ impl Ocids {
         Some(match verb {
             "Create" => {
                 let mut body = input.body.as_object().cloned().unwrap_or_default();
+                for (k, v) in &input.path_params {
+                    body.entry(k.clone()).or_insert_with(|| json!(v));
+                }
                 fill(kind, &mut body)
                     .and_then(|()| self.create(ctx, kind, body))
-                    .map(one)
+                    .and_then(|v| {
+                        let wr = self.work_request(ctx, kind, "CREATED", &v)?;
+                        Ok(one(v).with_header(WORK_REQUEST, wr))
+                    })
             }
             "Get" => self.get(ctx, kind, &id()).map(one),
             "List" => Ok(OpOutput::json(Value::Array(self.list(ctx, kind, input)))),
-            "Update" => self.update(ctx, kind, &id(), &input.body).map(one),
-            "Delete" => self.delete(ctx, kind, &id()).map(|_| OpOutput::empty(204)),
+            "Update" => self.update(ctx, kind, &id(), &input.body).and_then(|v| {
+                let wr = self.work_request(ctx, kind, "UPDATED", &v)?;
+                Ok(one(v).with_header(WORK_REQUEST, wr))
+            }),
+            "Delete" => self.delete(ctx, kind, &id()).and_then(|v| {
+                let wr = self.work_request(ctx, kind, "DELETED", &v)?;
+                Ok(OpOutput::empty(204).with_header(WORK_REQUEST, wr))
+            }),
             "Change" => {
                 let target = input.body["compartmentId"]
                     .as_str()
@@ -277,6 +452,20 @@ impl Ocids {
             }
             _ => return None,
         })
+    }
+}
+
+/// Header naming the work request of an asynchronous operation.
+pub const WORK_REQUEST: &str = "opc-work-request-id";
+
+/// Inserts each field of `defaults` that `body` lacks or holds as null.
+pub fn defaults(body: &mut Map<String, Value>, defaults: Value) {
+    if let Value::Object(d) = defaults {
+        for (k, v) in d {
+            if body.get(&k).is_none_or(Value::is_null) {
+                body.insert(k, v);
+            }
+        }
     }
 }
 

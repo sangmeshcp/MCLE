@@ -896,11 +896,17 @@ dependencies = [
  "mcle-svc-ibm-iampolicymanagement",
  "mcle-svc-ibm-resourcecontroller",
  "mcle-svc-ibm-vpcmetadata",
+ "mcle-svc-oci-artifacts",
  "mcle-svc-oci-auth",
  "mcle-svc-oci-core",
+ "mcle-svc-oci-events",
  "mcle-svc-oci-identity",
  "mcle-svc-oci-imds",
+ "mcle-svc-oci-logging",
+ "mcle-svc-oci-monitoring",
  "mcle-svc-oci-objectstorage",
+ "mcle-svc-oci-ons",
+ "mcle-svc-oci-streaming",
 ]
 
 [[package]]
@@ -2179,6 +2185,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-oci-artifacts"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-oci-auth"
 version = "0.1.0"
 dependencies = [
@@ -2191,6 +2210,19 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-core"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-events"
 version = "0.1.0"
 dependencies = [
  "async-trait",
@@ -2228,6 +2260,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-oci-logging"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-monitoring"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-oci-objectstorage"
 version = "0.1.0"
 dependencies = [
@@ -2240,6 +2298,32 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-ons"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-streaming"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

@@ -19,13 +19,7 @@ const fn kind(
     ocid: &'static str,
     ready: &'static str,
 ) -> Kind {
-    Kind {
-        noun,
-        plural,
-        param,
-        ocid,
-        ready,
-    }
+    Kind::new(noun, plural, param, ocid, ready)
 }
 
 const VCN: usize = 0;

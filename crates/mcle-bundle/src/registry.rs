@@ -79,11 +79,17 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("ibm", "iampolicymanagement", "ibm-iampolicymanagement"),
     ("ibm", "resourcecontroller", "ibm-resourcecontroller"),
     ("ibm", "vpcmetadata", "ibm-vpcmetadata"),
+    ("oci", "artifacts", "oci-artifacts"),
     ("oci", "auth", "oci-auth"),
     ("oci", "core", "oci-core"),
+    ("oci", "events", "oci-events"),
     ("oci", "identity", "oci-identity"),
     ("oci", "imds", "oci-imds"),
+    ("oci", "logging", "oci-logging"),
+    ("oci", "monitoring", "oci-monitoring"),
     ("oci", "objectstorage", "oci-objectstorage"),
+    ("oci", "ons", "oci-ons"),
+    ("oci", "streaming", "oci-streaming"),
 ];
 
 // `clouds`: cloud names to enable; empty enables every compiled-in cloud.
@@ -317,18 +323,35 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-oci")]
     if on("oci") {
         let adapter = mcle_cloud_oci::adapter(host);
+        #[cfg(feature = "oci-artifacts")]
+        p.services
+            .push(mcle_svc_oci_artifacts::facade(host, &*adapter));
         #[cfg(feature = "oci-auth")]
         p.services.push(mcle_svc_oci_auth::facade(host, &*adapter));
         #[cfg(feature = "oci-core")]
         p.services.push(mcle_svc_oci_core::facade(host, &*adapter));
+        #[cfg(feature = "oci-events")]
+        p.services
+            .push(mcle_svc_oci_events::facade(host, &*adapter));
         #[cfg(feature = "oci-identity")]
         p.services
             .push(mcle_svc_oci_identity::facade(host, &*adapter));
         #[cfg(feature = "oci-imds")]
         p.services.push(mcle_svc_oci_imds::facade(host, &*adapter));
+        #[cfg(feature = "oci-logging")]
+        p.services
+            .push(mcle_svc_oci_logging::facade(host, &*adapter));
+        #[cfg(feature = "oci-monitoring")]
+        p.services
+            .push(mcle_svc_oci_monitoring::facade(host, &*adapter));
         #[cfg(feature = "oci-objectstorage")]
         p.services
             .push(mcle_svc_oci_objectstorage::facade(host, &*adapter));
+        #[cfg(feature = "oci-ons")]
+        p.services.push(mcle_svc_oci_ons::facade(host, &*adapter));
+        #[cfg(feature = "oci-streaming")]
+        p.services
+            .push(mcle_svc_oci_streaming::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_oci::evaluators(host));
         p.adapters.push(adapter);
     }

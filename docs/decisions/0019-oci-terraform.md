@@ -17,6 +17,13 @@ Date: 2026-12-03 · Status: accepted
   and every resource has a `lifecycleState`. `mcle_cloud_oci::ocid` serves that shape from the
   shared CRUD store under `oci.<ocid type>`. Services add per-kind defaults and their own
   actions.
+- **Work requests.** Many OCI services answer a create, update or delete with an
+  `opc-work-request-id`, and the provider polls that work request and then reads the resource id
+  from its `resources`. Every standard operation served by `ocid` records a finished
+  (`SUCCEEDED`) work request and returns its id. A service that has a work-request API serves
+  it from those records.
+- **Child resources.** A child names its parent in the body or the path. Creating one under a
+  missing parent is a 404, and deleting a parent that still has children is a 409, as in OCI.
 - **Core networking.**
   - A new VCN gets its default route table, security list and DHCP options.
   - A VCN cannot be deleted while anything other than those defaults is in it, and a DRG

@@ -1,0 +1,58 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Notifications API (excerpt)",
+  "version": "20181201"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Notifications API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/notification/20181201/) and the OCI SDK.",
+ "paths": {
+  "/20181201/topics": {
+   "post": {
+    "operationId": "CreateTopic",
+    "x-mcle-iam-action": "ONS_TOPIC_CREATE"
+   },
+   "get": {
+    "operationId": "ListTopics",
+    "x-mcle-iam-action": "ONS_TOPIC_INSPECT"
+   }
+  },
+  "/20181201/topics/{topicId}": {
+   "get": {
+    "operationId": "GetTopic",
+    "x-mcle-iam-action": "ONS_TOPIC_READ"
+   },
+   "put": {
+    "operationId": "UpdateTopic",
+    "x-mcle-iam-action": "ONS_TOPIC_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteTopic",
+    "x-mcle-iam-action": "ONS_TOPIC_DELETE"
+   }
+  },
+  "/20181201/subscriptions": {
+   "post": {
+    "operationId": "CreateSubscription",
+    "x-mcle-iam-action": "ONS_SUBSCRIPTION_CREATE"
+   },
+   "get": {
+    "operationId": "ListSubscriptions",
+    "x-mcle-iam-action": "ONS_SUBSCRIPTION_INSPECT"
+   }
+  },
+  "/20181201/subscriptions/{subscriptionId}": {
+   "get": {
+    "operationId": "GetSubscription",
+    "x-mcle-iam-action": "ONS_SUBSCRIPTION_READ"
+   },
+   "put": {
+    "operationId": "UpdateSubscription",
+    "x-mcle-iam-action": "ONS_SUBSCRIPTION_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteSubscription",
+    "x-mcle-iam-action": "ONS_SUBSCRIPTION_DELETE"
+   }
+  }
+ }
+}

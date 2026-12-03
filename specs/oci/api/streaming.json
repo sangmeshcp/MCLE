@@ -1,0 +1,64 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Streaming API (excerpt)",
+  "version": "20180418"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Streaming API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/streaming/20180418/) and the OCI SDK.",
+ "paths": {
+  "/20180418/streams": {
+   "post": {
+    "operationId": "CreateStream",
+    "x-mcle-iam-action": "STREAM_CREATE"
+   },
+   "get": {
+    "operationId": "ListStreams",
+    "x-mcle-iam-action": "STREAM_INSPECT"
+   }
+  },
+  "/20180418/streams/{streamId}": {
+   "get": {
+    "operationId": "GetStream",
+    "x-mcle-iam-action": "STREAM_READ"
+   },
+   "put": {
+    "operationId": "UpdateStream",
+    "x-mcle-iam-action": "STREAM_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteStream",
+    "x-mcle-iam-action": "STREAM_DELETE"
+   }
+  },
+  "/20180418/streampools": {
+   "post": {
+    "operationId": "CreateStreamPool",
+    "x-mcle-iam-action": "STREAM_POOL_CREATE"
+   },
+   "get": {
+    "operationId": "ListStreamPools",
+    "x-mcle-iam-action": "STREAM_POOL_INSPECT"
+   }
+  },
+  "/20180418/streampools/{streamPoolId}": {
+   "get": {
+    "operationId": "GetStreamPool",
+    "x-mcle-iam-action": "STREAM_POOL_READ"
+   },
+   "put": {
+    "operationId": "UpdateStreamPool",
+    "x-mcle-iam-action": "STREAM_POOL_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteStreamPool",
+    "x-mcle-iam-action": "STREAM_POOL_DELETE"
+   }
+  },
+  "/20180418/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  }
+ }
+}

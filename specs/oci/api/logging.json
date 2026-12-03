@@ -1,0 +1,76 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Logging Management API (excerpt)",
+  "version": "20200531"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Logging Management API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/logging-management/20200531/) and the OCI SDK.",
+ "paths": {
+  "/20200531/logGroups": {
+   "post": {
+    "operationId": "CreateLogGroup",
+    "x-mcle-iam-action": "LOG_GROUP_CREATE"
+   },
+   "get": {
+    "operationId": "ListLogGroups",
+    "x-mcle-iam-action": "LOG_GROUP_INSPECT"
+   }
+  },
+  "/20200531/logGroups/{logGroupId}": {
+   "get": {
+    "operationId": "GetLogGroup",
+    "x-mcle-iam-action": "LOG_GROUP_READ"
+   },
+   "put": {
+    "operationId": "UpdateLogGroup",
+    "x-mcle-iam-action": "LOG_GROUP_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteLogGroup",
+    "x-mcle-iam-action": "LOG_GROUP_DELETE"
+   }
+  },
+  "/20200531/logGroups/{logGroupId}/logs": {
+   "post": {
+    "operationId": "CreateLog",
+    "x-mcle-iam-action": "LOG_GROUP_CREATE"
+   },
+   "get": {
+    "operationId": "ListLogs",
+    "x-mcle-iam-action": "LOG_GROUP_INSPECT"
+   }
+  },
+  "/20200531/logGroups/{logGroupId}/logs/{logId}": {
+   "get": {
+    "operationId": "GetLog",
+    "x-mcle-iam-action": "LOG_GROUP_READ"
+   },
+   "put": {
+    "operationId": "UpdateLog",
+    "x-mcle-iam-action": "LOG_GROUP_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteLog",
+    "x-mcle-iam-action": "LOG_GROUP_DELETE"
+   }
+  },
+  "/20200531/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  },
+  "/20200531/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  },
+  "/20200531/workRequests/{workRequestId}/logs": {
+   "get": {
+    "operationId": "ListWorkRequestLogs",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  }
+ }
+}
