@@ -1,7 +1,10 @@
 #![forbid(unsafe_code)]
 
 pub mod oidc;
+mod signer;
+
 pub use oidc::federated_claims;
+pub use signer::JwtSigner;
 
 use base64::engine::general_purpose::{STANDARD, URL_SAFE_NO_PAD};
 use base64::Engine as _;

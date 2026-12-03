@@ -91,10 +91,21 @@ provider "oci" {
   private_key_path = "{key_path}"
 }
 ''',
+    "ibm": '''
+terraform {
+  required_providers {
+    ibm = { source = "IBM-Cloud/ibm" }
+  }
+}
+provider "ibm" {
+  ibmcloud_api_key = "mcle"
+  region           = "us-south"
+}
+''',
 }
 # Providers that cannot name a sandbox (no access key, no custom header): each fixture gets its
 # own emulator and uses the default sandbox.
-OWN_EMULATOR = {"azure", "gcp", "oci"}
+OWN_EMULATOR = {"azure", "gcp", "oci", "ibm"}
 
 
 def start_mcle():
