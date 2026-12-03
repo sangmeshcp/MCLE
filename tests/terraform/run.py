@@ -143,13 +143,16 @@ def cleanup(d, keep_log):
 def main():
     cloud = sys.argv[1] if len(sys.argv) > 1 else "aws"
     wanted = sys.argv[2:] or sorted(f[:-3] for f in os.listdir(os.path.join(HERE, cloud)) if f.endswith(".tf"))
+    # Known failures (TF_XFAIL=a,b): reported, not fatal; an unexpected pass is fatal so the list shrinks.
+    xfail = {x for x in os.environ.get("TF_XFAIL", "").split(",") if x}
     proc, url, d = start_mcle()
     results = []
     try:
         for r in wanted:
             res = run_fixture(url, cloud, r, d)
             results.append(res)
-            print(("PASS " if res["ok"] else f"FAIL ({res['failed']}) ") + r + ("" if res["ok"] else f"  {res['log']}"), flush=True)
+            tag = ("XPASS " if r in xfail else "PASS ") if res["ok"] else ("XFAIL" if r in xfail else "FAIL") + f" ({res['failed']}) "
+            print(tag + r + ("" if res["ok"] else f"  {res['log']}"), flush=True)
     finally:
         proc.terminate()
         proc.wait(timeout=5)
@@ -159,7 +162,7 @@ def main():
         with open(out, "w") as f:
             json.dump({"cloud": cloud, "results": [{k: v for k, v in x.items() if k != "log"} for x in results]}, f, indent=2)
             f.write("\n")
-    sys.exit(0 if all(x["ok"] for x in results) else 1)
+    sys.exit(0 if all(x["ok"] != (r in xfail) for r, x in zip(wanted, results)) else 1)
 
 
 if __name__ == "__main__":

@@ -45,6 +45,9 @@ report lists them for manual re-verification, and the canary covers their client
 - A service answers one protocol and one API version at a time (see 0015). Serving several
   (CloudWatch over JSON for botocore 1.44, Azure `api-version` projections, GCP `v1beta`) needs
   the request's protocol and version in `RequestContext`: RFC 0003.
+- Terraform AWS provider 5.x (aws-sdk-go-v2 cloudwatch v1.45) sends CloudWatch requests as
+  `awsQuery`, so `aws_cloudwatch_metric_alarm` fails on the floor; the canary lists it in
+  `TF_XFAIL` (`tests/terraform/run.py`), which also fails the run if it starts passing.
 - `azure-identity` before 1.26 asks for `/{tenant}/v2.0/.well-known/openid-configuration`
   without an Azure header, so cloud detection cannot route it (detection has no pattern rule).
   The floor is 1.26.0 until RFC 0003 adds path-pattern detection.

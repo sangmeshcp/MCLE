@@ -114,6 +114,8 @@ jobs:
           TF_RESULTS: ${{ runner.temp }}/tf-results.json
           # Floor: the newest release of the previous provider major.
           TF_PROVIDER_VERSION: ${{ matrix.clients == 'floor' && '~> 5.0' || '' }}
+          # Provider 5.x speaks awsQuery to CloudWatch; MCLE serves rpcv2 CBOR only (RFC 0003).
+          TF_XFAIL: ${{ matrix.clients == 'floor' && 'aws_cloudwatch_metric_alarm' || '' }}
         run: python3 tests/terraform/run.py aws
       - name: Report
         if: steps.sdk.outcome != 'success' || steps.terraform.outcome != 'success'
