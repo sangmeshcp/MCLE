@@ -449,22 +449,22 @@ pub trait Api: Send + Sync {
     async fn projects_locations_workload_identity_pools_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<WorkloadIdentityPool>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<WorkloadIdentityPool, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_get_iam_policy(
@@ -478,14 +478,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListWorkloadIdentityPoolsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_list_attestation_rules(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListAttestationRulesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_namespaces_create(
@@ -631,29 +631,29 @@ pub trait Api: Send + Sync {
     async fn projects_locations_workload_identity_pools_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<WorkloadIdentityPool>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_providers_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<WorkloadIdentityPoolProvider>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_providers_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_providers_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<WorkloadIdentityPoolProvider, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_providers_keys_create(
@@ -702,7 +702,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListWorkloadIdentityPoolProvidersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_providers_operations_get(
@@ -715,8 +715,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_workload_identity_pools_providers_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<WorkloadIdentityPoolProvider>,
+    ) -> Result<Operation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_workload_identity_pools_providers_undelete(
@@ -1244,7 +1244,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_workload_identity_pools_add_attestation_rule(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: WorkloadIdentityPool = decode(&input.body)?;
             encode(api.projects_locations_workload_identity_pools_create(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_DELETE => {
@@ -1348,11 +1348,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_workload_identity_pools_operations_get(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: WorkloadIdentityPool = decode(&input.body)?;
             encode(api.projects_locations_workload_identity_pools_patch(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_PROVIDERS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: WorkloadIdentityPoolProvider = decode(&input.body)?;
             encode(api.projects_locations_workload_identity_pools_providers_create(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_PROVIDERS_DELETE => {
@@ -1396,7 +1396,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_workload_identity_pools_providers_operations_get(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_PROVIDERS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: WorkloadIdentityPoolProvider = decode(&input.body)?;
             encode(api.projects_locations_workload_identity_pools_providers_patch(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_PROVIDERS_UNDELETE => {

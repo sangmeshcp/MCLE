@@ -46,11 +46,13 @@
 /services/azure/sql/ @mcle/azure
 /services/azure/storage/ @mcle/azure
 /services/azure/web/ @mcle/azure
+/services/gcp/cloudkms/ @mcle/gcp
 /services/gcp/cloudresourcemanager/ @mcle/gcp
 /services/gcp/iam/ @mcle/gcp
 /services/gcp/iamcredentials/ @mcle/gcp
 /services/gcp/metadata/ @mcle/gcp
 /services/gcp/oauth2/ @mcle/gcp
+/services/gcp/pubsub/ @mcle/gcp
 /services/gcp/secretmanager/ @mcle/gcp
 /services/gcp/sts/ @mcle/gcp
 /services/ibm/iamaccessgroups/ @mcle/ibm

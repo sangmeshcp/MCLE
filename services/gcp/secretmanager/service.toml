@@ -57,18 +57,23 @@ resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secr
 crud = "location_secret:delete"
 
 [ops."projects.locations.secrets.addVersion"]
+iam_action = "secretmanager.versions.add"
+custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 plane = "data"
 
 [ops."projects.locations.secrets.versions.access"]
+custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 plane = "data"
 
 [ops."projects.secrets.addVersion"]
+custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 plane = "data"
 
 [ops."projects.secrets.versions.access"]
+custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 plane = "data"
 
@@ -84,33 +89,43 @@ resource = "template:projects/{projectsId}/secrets/{secretsId}"
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.versions.get"]
+custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.locations.secrets.versions.get"]
+custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.versions.list"]
+custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.locations.secrets.versions.list"]
+custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.versions.destroy"]
+custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.locations.secrets.versions.destroy"]
+custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.versions.disable"]
+custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.locations.secrets.versions.disable"]
+custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.versions.enable"]
+custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.locations.secrets.versions.enable"]
+custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.getIamPolicy"]

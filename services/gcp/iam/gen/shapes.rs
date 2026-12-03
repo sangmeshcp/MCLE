@@ -4,6 +4,16 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AttestationRule {
+    #[serde(
+        rename = "googleCloudResource",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub google_cloud_resource: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AuditConfig {
     #[serde(rename = "auditLogConfigs", skip_serializing_if = "Option::is_none")]
     pub audit_log_configs: Option<Vec<AuditLogConfig>>,
@@ -18,6 +28,13 @@ pub struct AuditLogConfig {
     pub exempted_members: Option<Vec<String>>,
     #[serde(rename = "logType", skip_serializing_if = "Option::is_none")]
     pub log_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Aws {
+    #[serde(rename = "accountId", skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -77,6 +94,50 @@ pub struct ExtendedStatus {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InlineCertificateIssuanceConfig {
+    #[serde(rename = "caPools", skip_serializing_if = "Option::is_none")]
+    pub ca_pools: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "keyAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub key_algorithm: Option<String>,
+    #[serde(rename = "lifetime", skip_serializing_if = "Option::is_none")]
+    pub lifetime: Option<String>,
+    #[serde(
+        rename = "rotationWindowPercentage",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rotation_window_percentage: Option<i64>,
+    #[serde(rename = "useDefaultSharedCa", skip_serializing_if = "Option::is_none")]
+    pub use_default_shared_ca: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InlineTrustConfig {
+    #[serde(
+        rename = "additionalTrustBundles",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_trust_bundles: Option<std::collections::BTreeMap<String, TrustStore>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IntermediateCA {
+    #[serde(rename = "pemCertificate", skip_serializing_if = "Option::is_none")]
+    pub pem_certificate: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListAttestationRulesResponse {
+    #[serde(rename = "attestationRules", skip_serializing_if = "Option::is_none")]
+    pub attestation_rules: Option<Vec<AttestationRule>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListServiceAccountKeysResponse {
     #[serde(rename = "keys", skip_serializing_if = "Option::is_none")]
     pub keys: Option<Vec<ServiceAccountKey>>,
@@ -89,6 +150,58 @@ pub struct ListServiceAccountsResponse {
     pub accounts: Option<Vec<ServiceAccount>>,
     #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
     pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListWorkloadIdentityPoolProvidersResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(
+        rename = "workloadIdentityPoolProviders",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workload_identity_pool_providers: Option<Vec<WorkloadIdentityPoolProvider>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListWorkloadIdentityPoolsResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(
+        rename = "workloadIdentityPools",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workload_identity_pools: Option<Vec<WorkloadIdentityPool>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Oidc {
+    #[serde(rename = "allowedAudiences", skip_serializing_if = "Option::is_none")]
+    pub allowed_audiences: Option<Vec<String>>,
+    #[serde(rename = "discoveryUri", skip_serializing_if = "Option::is_none")]
+    pub discovery_uri: Option<String>,
+    #[serde(rename = "issuerUri", skip_serializing_if = "Option::is_none")]
+    pub issuer_uri: Option<String>,
+    #[serde(rename = "jwksJson", skip_serializing_if = "Option::is_none")]
+    pub jwks_json: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Operation {
+    #[serde(rename = "done", skip_serializing_if = "Option::is_none")]
+    pub done: Option<bool>,
+    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
+    pub error: Option<Box<Status>>,
+    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "response", skip_serializing_if = "Option::is_none")]
+    pub response: Option<std::collections::BTreeMap<String, serde_json::Value>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -111,6 +224,13 @@ pub struct Policy {
     pub etag: Option<String>,
     #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
     pub version: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Saml {
+    #[serde(rename = "idpMetadataXml", skip_serializing_if = "Option::is_none")]
+    pub idp_metadata_xml: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -176,6 +296,17 @@ pub struct SetIamPolicyRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Status {
+    #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<i64>,
+    #[serde(rename = "details", skip_serializing_if = "Option::is_none")]
+    pub details: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TestIamPermissionsRequest {
     #[serde(rename = "permissions", skip_serializing_if = "Option::is_none")]
     pub permissions: Option<Vec<String>>,
@@ -186,4 +317,89 @@ pub struct TestIamPermissionsRequest {
 pub struct TestIamPermissionsResponse {
     #[serde(rename = "permissions", skip_serializing_if = "Option::is_none")]
     pub permissions: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TrustAnchor {
+    #[serde(rename = "pemCertificate", skip_serializing_if = "Option::is_none")]
+    pub pem_certificate: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TrustStore {
+    #[serde(rename = "intermediateCas", skip_serializing_if = "Option::is_none")]
+    pub intermediate_cas: Option<Vec<IntermediateCA>>,
+    #[serde(rename = "trustAnchors", skip_serializing_if = "Option::is_none")]
+    pub trust_anchors: Option<Vec<TrustAnchor>>,
+    #[serde(
+        rename = "trustDefaultSharedCa",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub trust_default_shared_ca: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WorkloadIdentityPool {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "disabled", skip_serializing_if = "Option::is_none")]
+    pub disabled: Option<bool>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "expireTime", skip_serializing_if = "Option::is_none")]
+    pub expire_time: Option<String>,
+    #[serde(
+        rename = "inlineCertificateIssuanceConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub inline_certificate_issuance_config: Option<Box<InlineCertificateIssuanceConfig>>,
+    #[serde(rename = "inlineTrustConfig", skip_serializing_if = "Option::is_none")]
+    pub inline_trust_config: Option<Box<InlineTrustConfig>>,
+    #[serde(rename = "mode", skip_serializing_if = "Option::is_none")]
+    pub mode: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WorkloadIdentityPoolProvider {
+    #[serde(rename = "actorProviders", skip_serializing_if = "Option::is_none")]
+    pub actor_providers: Option<Vec<String>>,
+    #[serde(rename = "attributeCondition", skip_serializing_if = "Option::is_none")]
+    pub attribute_condition: Option<String>,
+    #[serde(rename = "attributeMapping", skip_serializing_if = "Option::is_none")]
+    pub attribute_mapping: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "aws", skip_serializing_if = "Option::is_none")]
+    pub aws: Option<Box<Aws>>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "disabled", skip_serializing_if = "Option::is_none")]
+    pub disabled: Option<bool>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "expireTime", skip_serializing_if = "Option::is_none")]
+    pub expire_time: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "oidc", skip_serializing_if = "Option::is_none")]
+    pub oidc: Option<Box<Oidc>>,
+    #[serde(rename = "saml", skip_serializing_if = "Option::is_none")]
+    pub saml: Option<Box<Saml>>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "x509", skip_serializing_if = "Option::is_none")]
+    pub x509: Option<Box<X509>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct X509 {
+    #[serde(rename = "trustStore", skip_serializing_if = "Option::is_none")]
+    pub trust_store: Option<Box<TrustStore>>,
 }

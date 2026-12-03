@@ -63,10 +63,24 @@ provider "azurerm" {
   resource_provider_registrations = "none"
 }
 ''',
+    "gcp": '''
+terraform {
+  required_providers {
+    google = { source = "hashicorp/google" }
+  }
+}
+provider "google" {
+  project                         = "mcle-project"
+  region                          = "us-central1"
+  zone                            = "us-central1-a"
+  access_token                    = "mcle"
+  add_terraform_attribution_label = false
+}
+''',
 }
 # Providers that cannot name a sandbox (no access key, no custom header): each fixture gets its
 # own emulator and uses the default sandbox.
-OWN_EMULATOR = {"azure"}
+OWN_EMULATOR = {"azure", "gcp"}
 
 
 def start_mcle():

@@ -53,12 +53,14 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 89 | 27 | 0 | 0 | 116/116 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 423 | 36 | 0 | 0 | 459/459 |
+| gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 69 | 18 | 0 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
-| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 125 | 0 | 12 | 0 | 137/137 |
+| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 114 | 11 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 36 | 20 | 10 | 6 | 0 | 36/36 |
+| gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 30 | 16 | 0 | 0 | 46/46 |
+| gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 36 | 6 | 24 | 6 | 0 | 36/36 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
@@ -4092,6 +4094,100 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `Workflows_RegenerateAccessKey` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/regenerateAccessKey/action` | — | none | control |
 | `Workflows_Validate` | L0 | — | `Microsoft.Web/sites/hostruntime/webhooks/api/workflows/validate/action` | — | none | control |
 
+### gcp-cloudkms
+
+Cloud KMS — `mcle-svc-gcp-cloudkms` — spec `specs/gcp/api/cloudkms.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudkms/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `folders.getAutokeyConfig` | L0 | — | `cloudkms.getAutokeyConfig` | — | none | control |
+| `folders.getKajPolicyConfig` | L0 | — | `cloudkms.getKajPolicyConfig` | — | none | control |
+| `folders.showEffectiveAutokeyConfig` | L0 | — | `cloudkms.showEffectiveAutokeyConfig` | — | none | control |
+| `folders.updateAutokeyConfig` | L0 | — | `cloudkms.updateAutokeyConfig` | — | none | control |
+| `folders.updateKajPolicyConfig` | L0 | — | `cloudkms.updateKajPolicyConfig` | — | none | control |
+| `organizations.getKajPolicyConfig` | L0 | — | `cloudkms.getKajPolicyConfig` | — | none | control |
+| `organizations.updateKajPolicyConfig` | L0 | — | `cloudkms.updateKajPolicyConfig` | — | none | control |
+| `projects.getAutokeyConfig` | L0 | — | `cloudkms.getAutokeyConfig` | — | none | control |
+| `projects.getKajPolicyConfig` | L0 | — | `cloudkms.getKajPolicyConfig` | — | none | control |
+| `projects.locations.ekmConfig.getIamPolicy` | L0 | — | `cloudkms.ekmConfig.getIamPolicy` | — | none | control |
+| `projects.locations.ekmConfig.setIamPolicy` | L0 | — | `cloudkms.ekmConfig.setIamPolicy` | — | none | control |
+| `projects.locations.ekmConfig.testIamPermissions` | L0 | — | `cloudkms.ekmConfig.testIamPermissions` | — | none | control |
+| `projects.locations.ekmConnections.create` | L0 | — | `cloudkms.ekmConnections.create` | — | none | control |
+| `projects.locations.ekmConnections.get` | L0 | — | `cloudkms.ekmConnections.get` | — | none | control |
+| `projects.locations.ekmConnections.getIamPolicy` | L0 | — | `cloudkms.ekmConnections.getIamPolicy` | — | none | control |
+| `projects.locations.ekmConnections.list` | L0 | — | `cloudkms.ekmConnections.list` | — | none | control |
+| `projects.locations.ekmConnections.patch` | L0 | — | `cloudkms.ekmConnections.update` | — | none | control |
+| `projects.locations.ekmConnections.setIamPolicy` | L0 | — | `cloudkms.ekmConnections.setIamPolicy` | — | none | control |
+| `projects.locations.ekmConnections.testIamPermissions` | L0 | — | `cloudkms.ekmConnections.testIamPermissions` | — | none | control |
+| `projects.locations.ekmConnections.verifyConnectivity` | L0 | — | `cloudkms.ekmConnections.verifyConnectivity` | — | none | control |
+| `projects.locations.generateRandomBytes` | L0 | — | `cloudkms.generateRandomBytes` | — | none | control |
+| `projects.locations.get` | L0 | — | `cloudkms.get` | — | none | control |
+| `projects.locations.getEkmConfig` | L0 | — | `cloudkms.getEkmConfig` | — | none | control |
+| `projects.locations.keyHandles.create` | L0 | — | `cloudkms.keyHandles.create` | — | create | control |
+| `projects.locations.keyHandles.get` | L0 | — | `cloudkms.keyHandles.get` | — | none | control |
+| `projects.locations.keyHandles.list` | L0 | — | `cloudkms.keyHandles.list` | — | none | control |
+| `projects.locations.keyRings.create` | L1 | ✔ | `cloudkms.keyRings.create` | key_ring:Create | none | control |
+| `projects.locations.keyRings.cryptoKeys.create` | L1 | ✔ | `cloudkms.cryptoKeys.create` | crypto_key:Create | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricDecrypt` | L0 | — | `cloudkms.cryptoKeyVersions.asymmetricDecrypt` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricSign` | L0 | — | `cloudkms.cryptoKeyVersions.asymmetricSign` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.create` | L1 | ✔ | `cloudkms.cryptoKeyVersions.create` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.decapsulate` | L0 | — | `cloudkms.cryptoKeyVersions.decapsulate` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.delete` | L0 | — | `cloudkms.cryptoKeyVersions.delete` | — | delete | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.destroy` | L1 | ✔ | `cloudkms.cryptoKeyVersions.destroy` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.exportTrustedKeyWrappedCryptoKeyVersion` | L0 | — | `cloudkms.cryptoKeyVersions.exportTrustedKeyWrappedCryptoKeyVersion` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.get` | L1 | ✔ | `cloudkms.cryptoKeyVersions.get` | crypto_key_version:Read | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.getPublicKey` | L0 | — | `cloudkms.cryptoKeyVersions.getPublicKey` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.import` | L0 | — | `cloudkms.cryptoKeyVersions.import` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.importTrustedKeyWrappedCryptoKeyVersion` | L0 | — | `cloudkms.cryptoKeyVersions.importTrustedKeyWrappedCryptoKeyVersion` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.list` | L1 | ✔ | `cloudkms.cryptoKeyVersions.list` | crypto_key_version:List | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macSign` | L0 | — | `cloudkms.cryptoKeyVersions.macSign` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macVerify` | L0 | — | `cloudkms.cryptoKeyVersions.macVerify` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.patch` | L0 | — | `cloudkms.cryptoKeyVersions.update` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.rawDecrypt` | L0 | — | `cloudkms.cryptoKeyVersions.rawDecrypt` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.rawEncrypt` | L0 | — | `cloudkms.cryptoKeyVersions.rawEncrypt` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.restore` | L1 | ✔ | `cloudkms.cryptoKeyVersions.restore` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.decrypt` | L0 | — | `cloudkms.cryptoKeys.decrypt` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.delete` | L0 | — | `cloudkms.cryptoKeys.delete` | — | delete | control |
+| `projects.locations.keyRings.cryptoKeys.encrypt` | L0 | — | `cloudkms.cryptoKeys.encrypt` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.get` | L1 | ✔ | `cloudkms.cryptoKeys.get` | crypto_key:Read | none | control |
+| `projects.locations.keyRings.cryptoKeys.getIamPolicy` | L1 | ✔ | `cloudkms.cryptoKeys.getIamPolicy` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.list` | L1 | ✔ | `cloudkms.cryptoKeys.list` | crypto_key:List | none | control |
+| `projects.locations.keyRings.cryptoKeys.patch` | L1 | ✔ | `cloudkms.cryptoKeys.update` | crypto_key:Update | none | control |
+| `projects.locations.keyRings.cryptoKeys.setIamPolicy` | L1 | ✔ | `cloudkms.cryptoKeys.setIamPolicy` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.testIamPermissions` | L1 | ✔ | `cloudkms.cryptoKeys.testIamPermissions` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.updatePrimaryVersion` | L0 | — | `cloudkms.cryptoKeys.updatePrimaryVersion` | — | none | control |
+| `projects.locations.keyRings.delete` | L0 | — | `cloudkms.keyRings.delete` | — | delete | control |
+| `projects.locations.keyRings.get` | L1 | ✔ | `cloudkms.keyRings.get` | key_ring:Read | none | control |
+| `projects.locations.keyRings.getIamPolicy` | L1 | ✔ | `cloudkms.keyRings.getIamPolicy` | custom | none | control |
+| `projects.locations.keyRings.importJobs.create` | L0 | — | `cloudkms.importJobs.create` | — | none | control |
+| `projects.locations.keyRings.importJobs.get` | L0 | — | `cloudkms.importJobs.get` | — | none | control |
+| `projects.locations.keyRings.importJobs.getIamPolicy` | L0 | — | `cloudkms.importJobs.getIamPolicy` | — | none | control |
+| `projects.locations.keyRings.importJobs.list` | L0 | — | `cloudkms.importJobs.list` | — | none | control |
+| `projects.locations.keyRings.importJobs.setIamPolicy` | L0 | — | `cloudkms.importJobs.setIamPolicy` | — | none | control |
+| `projects.locations.keyRings.importJobs.testIamPermissions` | L0 | — | `cloudkms.importJobs.testIamPermissions` | — | none | control |
+| `projects.locations.keyRings.list` | L1 | ✔ | `cloudkms.keyRings.list` | key_ring:List | none | control |
+| `projects.locations.keyRings.setIamPolicy` | L1 | ✔ | `cloudkms.keyRings.setIamPolicy` | custom | none | control |
+| `projects.locations.keyRings.testIamPermissions` | L1 | ✔ | `cloudkms.keyRings.testIamPermissions` | custom | none | control |
+| `projects.locations.list` | L0 | — | `cloudkms.list` | — | none | control |
+| `projects.locations.operations.get` | L0 | — | `cloudkms.operations.get` | — | action | control |
+| `projects.locations.retiredResources.get` | L0 | — | `cloudkms.retiredResources.get` | — | none | control |
+| `projects.locations.retiredResources.list` | L0 | — | `cloudkms.retiredResources.list` | — | none | control |
+| `projects.locations.singleTenantHsmInstances.create` | L0 | — | `cloudkms.singleTenantHsmInstances.create` | — | create | control |
+| `projects.locations.singleTenantHsmInstances.get` | L0 | — | `cloudkms.singleTenantHsmInstances.get` | — | none | control |
+| `projects.locations.singleTenantHsmInstances.list` | L0 | — | `cloudkms.singleTenantHsmInstances.list` | — | none | control |
+| `projects.locations.singleTenantHsmInstances.proposals.approve` | L0 | — | `cloudkms.proposals.approve` | — | none | control |
+| `projects.locations.singleTenantHsmInstances.proposals.create` | L0 | — | `cloudkms.proposals.create` | — | create | control |
+| `projects.locations.singleTenantHsmInstances.proposals.delete` | L0 | — | `cloudkms.proposals.delete` | — | none | control |
+| `projects.locations.singleTenantHsmInstances.proposals.execute` | L0 | — | `cloudkms.proposals.execute` | — | action | control |
+| `projects.locations.singleTenantHsmInstances.proposals.get` | L0 | — | `cloudkms.proposals.get` | — | none | control |
+| `projects.locations.singleTenantHsmInstances.proposals.list` | L0 | — | `cloudkms.proposals.list` | — | none | control |
+| `projects.locations.updateEkmConfig` | L0 | — | `cloudkms.updateEkmConfig` | — | none | control |
+| `projects.showEffectiveAutokeyConfig` | L0 | — | `cloudkms.showEffectiveAutokeyConfig` | — | none | control |
+| `projects.showEffectiveKeyAccessJustificationsEnrollmentConfig` | L0 | — | `cloudkms.showEffectiveKeyAccessJustificationsEnrollmentConfig` | — | none | control |
+| `projects.showEffectiveKeyAccessJustificationsPolicyConfig` | L0 | — | `cloudkms.showEffectiveKeyAccessJustificationsPolicyConfig` | — | none | control |
+| `projects.updateAutokeyConfig` | L0 | — | `cloudkms.updateAutokeyConfig` | — | none | control |
+| `projects.updateKajPolicyConfig` | L0 | — | `cloudkms.updateKajPolicyConfig` | — | none | control |
+
 ### gcp-cloudresourcemanager
 
 Resource Manager (projects and project IAM policy) — `mcle-svc-gcp-cloudresourcemanager` — spec `specs/gcp/api/cloudresourcemanager.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (cloudresourcemanager/v1) @ v1), protocol `gcpRest`
@@ -4209,12 +4305,12 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `projects.locations.oauthClients.patch` | L0 | — | `iam.oauthClients.update` | — | none | control |
 | `projects.locations.oauthClients.undelete` | L0 | — | `iam.oauthClients.undelete` | — | none | control |
 | `projects.locations.workloadIdentityPools.addAttestationRule` | L0 | — | `iam.workloadIdentityPools.addAttestationRule` | — | action | control |
-| `projects.locations.workloadIdentityPools.create` | L0 | — | `iam.workloadIdentityPools.create` | — | create | control |
-| `projects.locations.workloadIdentityPools.delete` | L0 | — | `iam.workloadIdentityPools.delete` | — | delete | control |
-| `projects.locations.workloadIdentityPools.get` | L0 | — | `iam.workloadIdentityPools.get` | — | none | control |
+| `projects.locations.workloadIdentityPools.create` | L1 | ✔ | `iam.workloadIdentityPools.create` | workload_identity_pool:Create | create | control |
+| `projects.locations.workloadIdentityPools.delete` | L1 | ✔ | `iam.workloadIdentityPools.delete` | workload_identity_pool:Delete | delete | control |
+| `projects.locations.workloadIdentityPools.get` | L1 | ✔ | `iam.workloadIdentityPools.get` | workload_identity_pool:Read | none | control |
 | `projects.locations.workloadIdentityPools.getIamPolicy` | L0 | — | `iam.workloadIdentityPools.getIamPolicy` | — | none | control |
-| `projects.locations.workloadIdentityPools.list` | L0 | — | `iam.workloadIdentityPools.list` | — | none | control |
-| `projects.locations.workloadIdentityPools.listAttestationRules` | L0 | — | `iam.workloadIdentityPools.listAttestationRules` | — | none | control |
+| `projects.locations.workloadIdentityPools.list` | L1 | ✔ | `iam.workloadIdentityPools.list` | workload_identity_pool:List | none | control |
+| `projects.locations.workloadIdentityPools.listAttestationRules` | L1 | ✔ | `iam.workloadIdentityPools.listAttestationRules` | custom | none | control |
 | `projects.locations.workloadIdentityPools.namespaces.create` | L0 | — | `iam.namespaces.create` | — | create | control |
 | `projects.locations.workloadIdentityPools.namespaces.delete` | L0 | — | `iam.namespaces.delete` | — | delete | control |
 | `projects.locations.workloadIdentityPools.namespaces.get` | L0 | — | `iam.namespaces.get` | — | none | control |
@@ -4235,19 +4331,19 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `projects.locations.workloadIdentityPools.namespaces.patch` | L0 | — | `iam.namespaces.update` | — | update | control |
 | `projects.locations.workloadIdentityPools.namespaces.undelete` | L0 | — | `iam.namespaces.undelete` | — | action | control |
 | `projects.locations.workloadIdentityPools.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
-| `projects.locations.workloadIdentityPools.patch` | L0 | — | `iam.workloadIdentityPools.update` | — | update | control |
-| `projects.locations.workloadIdentityPools.providers.create` | L0 | — | `iam.providers.create` | — | create | control |
-| `projects.locations.workloadIdentityPools.providers.delete` | L0 | — | `iam.providers.delete` | — | delete | control |
-| `projects.locations.workloadIdentityPools.providers.get` | L0 | — | `iam.providers.get` | — | none | control |
+| `projects.locations.workloadIdentityPools.patch` | L1 | ✔ | `iam.workloadIdentityPools.update` | workload_identity_pool:Update | update | control |
+| `projects.locations.workloadIdentityPools.providers.create` | L1 | ✔ | `iam.providers.create` | workload_identity_pool_provider:Create | create | control |
+| `projects.locations.workloadIdentityPools.providers.delete` | L1 | ✔ | `iam.providers.delete` | workload_identity_pool_provider:Delete | delete | control |
+| `projects.locations.workloadIdentityPools.providers.get` | L1 | ✔ | `iam.providers.get` | workload_identity_pool_provider:Read | none | control |
 | `projects.locations.workloadIdentityPools.providers.keys.create` | L0 | — | `iam.keys.create` | — | create | control |
 | `projects.locations.workloadIdentityPools.providers.keys.delete` | L0 | — | `iam.keys.delete` | — | delete | control |
 | `projects.locations.workloadIdentityPools.providers.keys.get` | L0 | — | `iam.keys.get` | — | none | control |
 | `projects.locations.workloadIdentityPools.providers.keys.list` | L0 | — | `iam.keys.list` | — | none | control |
 | `projects.locations.workloadIdentityPools.providers.keys.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
 | `projects.locations.workloadIdentityPools.providers.keys.undelete` | L0 | — | `iam.keys.undelete` | — | action | control |
-| `projects.locations.workloadIdentityPools.providers.list` | L0 | — | `iam.providers.list` | — | none | control |
+| `projects.locations.workloadIdentityPools.providers.list` | L1 | ✔ | `iam.providers.list` | workload_identity_pool_provider:List | none | control |
 | `projects.locations.workloadIdentityPools.providers.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
-| `projects.locations.workloadIdentityPools.providers.patch` | L0 | — | `iam.providers.update` | — | update | control |
+| `projects.locations.workloadIdentityPools.providers.patch` | L1 | ✔ | `iam.providers.update` | workload_identity_pool_provider:Update | update | control |
 | `projects.locations.workloadIdentityPools.providers.undelete` | L0 | — | `iam.providers.undelete` | — | action | control |
 | `projects.locations.workloadIdentityPools.removeAttestationRule` | L0 | — | `iam.workloadIdentityPools.removeAttestationRule` | — | action | control |
 | `projects.locations.workloadIdentityPools.setAttestationRules` | L0 | — | `iam.workloadIdentityPools.setAttestationRules` | — | action | control |
@@ -4327,6 +4423,59 @@ OAuth 2.0 token endpoint — `mcle-svc-gcp-oauth2` — spec `specs/gcp/api/oauth
 | `tokeninfo` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `tokeninfoPost` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### gcp-pubsub
+
+Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (pubsub/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.schemas.commit` | L0 | — | `pubsub.schemas.commit` | — | none | control |
+| `projects.schemas.create` | L0 | — | `pubsub.schemas.create` | — | none | control |
+| `projects.schemas.delete` | L0 | — | `pubsub.schemas.delete` | — | none | control |
+| `projects.schemas.deleteRevision` | L0 | — | `pubsub.schemas.deleteRevision` | — | none | control |
+| `projects.schemas.get` | L0 | — | `pubsub.schemas.get` | — | none | control |
+| `projects.schemas.getIamPolicy` | L0 | — | `pubsub.schemas.getIamPolicy` | — | none | control |
+| `projects.schemas.list` | L0 | — | `pubsub.schemas.list` | — | none | control |
+| `projects.schemas.listRevisions` | L0 | — | `pubsub.schemas.listRevisions` | — | none | control |
+| `projects.schemas.rollback` | L0 | — | `pubsub.schemas.rollback` | — | none | control |
+| `projects.schemas.setIamPolicy` | L0 | — | `pubsub.schemas.setIamPolicy` | — | none | control |
+| `projects.schemas.testIamPermissions` | L0 | — | `pubsub.schemas.testIamPermissions` | — | none | control |
+| `projects.schemas.validate` | L0 | — | `pubsub.schemas.validate` | — | none | control |
+| `projects.schemas.validateMessage` | L0 | — | `pubsub.schemas.validateMessage` | — | none | control |
+| `projects.snapshots.create` | L0 | — | `pubsub.snapshots.create` | — | none | control |
+| `projects.snapshots.delete` | L0 | — | `pubsub.snapshots.delete` | — | none | control |
+| `projects.snapshots.get` | L0 | — | `pubsub.snapshots.get` | — | none | control |
+| `projects.snapshots.getIamPolicy` | L0 | — | `pubsub.snapshots.getIamPolicy` | — | none | control |
+| `projects.snapshots.list` | L0 | — | `pubsub.snapshots.list` | — | none | control |
+| `projects.snapshots.patch` | L0 | — | `pubsub.snapshots.update` | — | none | control |
+| `projects.snapshots.setIamPolicy` | L0 | — | `pubsub.snapshots.setIamPolicy` | — | none | control |
+| `projects.snapshots.testIamPermissions` | L0 | — | `pubsub.snapshots.testIamPermissions` | — | none | control |
+| `projects.subscriptions.acknowledge` | L0 | — | `pubsub.subscriptions.acknowledge` | — | none | control |
+| `projects.subscriptions.create` | L1 | ✔ | `pubsub.subscriptions.create` | subscription:Create | none | control |
+| `projects.subscriptions.delete` | L1 | ✔ | `pubsub.subscriptions.delete` | subscription:Delete | none | control |
+| `projects.subscriptions.detach` | L0 | — | `pubsub.subscriptions.detach` | — | none | control |
+| `projects.subscriptions.get` | L1 | ✔ | `pubsub.subscriptions.get` | subscription:Read | none | control |
+| `projects.subscriptions.getIamPolicy` | L1 | ✔ | `pubsub.subscriptions.getIamPolicy` | custom | none | control |
+| `projects.subscriptions.list` | L1 | ✔ | `pubsub.subscriptions.list` | subscription:List | none | control |
+| `projects.subscriptions.modifyAckDeadline` | L0 | — | `pubsub.subscriptions.modifyAckDeadline` | — | none | control |
+| `projects.subscriptions.modifyPushConfig` | L0 | — | `pubsub.subscriptions.modifyPushConfig` | — | none | control |
+| `projects.subscriptions.patch` | L1 | ✔ | `pubsub.subscriptions.update` | subscription:Update | none | control |
+| `projects.subscriptions.pull` | L0 | — | `pubsub.subscriptions.pull` | — | none | control |
+| `projects.subscriptions.seek` | L0 | — | `pubsub.subscriptions.seek` | — | none | control |
+| `projects.subscriptions.setIamPolicy` | L1 | ✔ | `pubsub.subscriptions.setIamPolicy` | custom | none | control |
+| `projects.subscriptions.testIamPermissions` | L1 | ✔ | `pubsub.subscriptions.testIamPermissions` | custom | none | control |
+| `projects.topics.create` | L1 | ✔ | `pubsub.topics.create` | topic:Create | none | control |
+| `projects.topics.delete` | L1 | ✔ | `pubsub.topics.delete` | topic:Delete | none | control |
+| `projects.topics.get` | L1 | ✔ | `pubsub.topics.get` | topic:Read | none | control |
+| `projects.topics.getIamPolicy` | L1 | ✔ | `pubsub.topics.getIamPolicy` | custom | none | control |
+| `projects.topics.list` | L1 | ✔ | `pubsub.topics.list` | topic:List | none | control |
+| `projects.topics.patch` | L1 | ✔ | `pubsub.topics.update` | topic:Update | none | control |
+| `projects.topics.publish` | L0 | — | `pubsub.topics.publish` | — | none | control |
+| `projects.topics.setIamPolicy` | L1 | ✔ | `pubsub.topics.setIamPolicy` | custom | none | control |
+| `projects.topics.snapshots.list` | L0 | — | `pubsub.snapshots.list` | — | none | control |
+| `projects.topics.subscriptions.list` | L0 | — | `pubsub.subscriptions.list` | — | none | control |
+| `projects.topics.testIamPermissions` | L1 | ✔ | `pubsub.topics.testIamPermissions` | custom | none | control |
+
 ### gcp-secretmanager
 
 Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretmanager.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (secretmanager/v1) @ v1), protocol `gcpRest`
@@ -4335,7 +4484,7 @@ Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretma
 |---|---|---|---|---|---|---|
 | `projects.locations.get` | L0 | — | `secretmanager.get` | — | none | control |
 | `projects.locations.list` | L0 | — | `secretmanager.list` | — | none | control |
-| `projects.locations.secrets.addVersion` | L0 | — | `secretmanager.secrets.addVersion` | — | none | data |
+| `projects.locations.secrets.addVersion` | L1 | ✔ | `secretmanager.versions.add` | custom | none | data |
 | `projects.locations.secrets.create` | L1 | ✔ | `secretmanager.secrets.create` | location_secret:Create | none | control |
 | `projects.locations.secrets.delete` | L1 | ✔ | `secretmanager.secrets.delete` | location_secret:Delete | none | control |
 | `projects.locations.secrets.enableManagedRotation` | L0 | — | `secretmanager.secrets.enableManagedRotation` | — | none | control |
@@ -4346,13 +4495,13 @@ Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretma
 | `projects.locations.secrets.rotateSecret` | L0 | — | `secretmanager.secrets.rotateSecret` | — | none | control |
 | `projects.locations.secrets.setIamPolicy` | L2 | ✔ | `secretmanager.secrets.setIamPolicy` | custom | none | control |
 | `projects.locations.secrets.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
-| `projects.locations.secrets.versions.access` | L0 | — | `secretmanager.versions.access` | — | none | data |
-| `projects.locations.secrets.versions.destroy` | L0 | — | `secretmanager.versions.destroy` | — | none | control |
-| `projects.locations.secrets.versions.disable` | L0 | — | `secretmanager.versions.disable` | — | none | control |
-| `projects.locations.secrets.versions.enable` | L0 | — | `secretmanager.versions.enable` | — | none | control |
-| `projects.locations.secrets.versions.get` | L0 | — | `secretmanager.versions.get` | — | none | control |
-| `projects.locations.secrets.versions.list` | L0 | — | `secretmanager.versions.list` | — | none | control |
-| `projects.secrets.addVersion` | L0 | — | `secretmanager.versions.add` | — | none | data |
+| `projects.locations.secrets.versions.access` | L1 | ✔ | `secretmanager.versions.access` | custom | none | data |
+| `projects.locations.secrets.versions.destroy` | L1 | ✔ | `secretmanager.versions.destroy` | custom | none | control |
+| `projects.locations.secrets.versions.disable` | L1 | ✔ | `secretmanager.versions.disable` | custom | none | control |
+| `projects.locations.secrets.versions.enable` | L1 | ✔ | `secretmanager.versions.enable` | custom | none | control |
+| `projects.locations.secrets.versions.get` | L1 | ✔ | `secretmanager.versions.get` | custom | none | control |
+| `projects.locations.secrets.versions.list` | L1 | ✔ | `secretmanager.versions.list` | custom | none | control |
+| `projects.secrets.addVersion` | L1 | ✔ | `secretmanager.versions.add` | custom | none | data |
 | `projects.secrets.create` | L1 | ✔ | `secretmanager.secrets.create` | secret:Create | none | control |
 | `projects.secrets.delete` | L1 | ✔ | `secretmanager.secrets.delete` | secret:Delete | none | control |
 | `projects.secrets.enableManagedRotation` | L0 | — | `secretmanager.secrets.enableManagedRotation` | — | none | control |
@@ -4363,12 +4512,12 @@ Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretma
 | `projects.secrets.rotateSecret` | L0 | — | `secretmanager.secrets.rotateSecret` | — | none | control |
 | `projects.secrets.setIamPolicy` | L2 | ✔ | `secretmanager.secrets.setIamPolicy` | custom | none | control |
 | `projects.secrets.testIamPermissions` | L2 | ✔ | `none:testIamPermissions` | custom | none | control |
-| `projects.secrets.versions.access` | L0 | — | `secretmanager.versions.access` | — | none | data |
-| `projects.secrets.versions.destroy` | L0 | — | `secretmanager.versions.destroy` | — | none | control |
-| `projects.secrets.versions.disable` | L0 | — | `secretmanager.versions.disable` | — | none | control |
-| `projects.secrets.versions.enable` | L0 | — | `secretmanager.versions.enable` | — | none | control |
-| `projects.secrets.versions.get` | L0 | — | `secretmanager.versions.get` | — | none | control |
-| `projects.secrets.versions.list` | L0 | — | `secretmanager.versions.list` | — | none | control |
+| `projects.secrets.versions.access` | L1 | ✔ | `secretmanager.versions.access` | custom | none | data |
+| `projects.secrets.versions.destroy` | L1 | ✔ | `secretmanager.versions.destroy` | custom | none | control |
+| `projects.secrets.versions.disable` | L1 | ✔ | `secretmanager.versions.disable` | custom | none | control |
+| `projects.secrets.versions.enable` | L1 | ✔ | `secretmanager.versions.enable` | custom | none | control |
+| `projects.secrets.versions.get` | L1 | ✔ | `secretmanager.versions.get` | custom | none | control |
+| `projects.secrets.versions.list` | L1 | ✔ | `secretmanager.versions.list` | custom | none | control |
 
 ### gcp-sts
 

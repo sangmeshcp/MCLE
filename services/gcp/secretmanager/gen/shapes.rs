@@ -4,6 +4,22 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AccessSecretVersionResponse {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "payload", skip_serializing_if = "Option::is_none")]
+    pub payload: Option<Box<SecretPayload>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AddSecretVersionRequest {
+    #[serde(rename = "payload", skip_serializing_if = "Option::is_none")]
+    pub payload: Option<Box<SecretPayload>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AuditConfig {
     #[serde(rename = "auditLogConfigs", skip_serializing_if = "Option::is_none")]
     pub audit_log_configs: Option<Vec<AuditLogConfig>>,
@@ -32,6 +48,16 @@ pub struct Automatic {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AutomaticStatus {
+    #[serde(
+        rename = "customerManagedEncryption",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub customer_managed_encryption: Option<Box<CustomerManagedEncryptionStatus>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Binding {
     #[serde(rename = "condition", skip_serializing_if = "Option::is_none")]
     pub condition: Option<Box<Expr>>,
@@ -50,7 +76,35 @@ pub struct CustomerManagedEncryption {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CustomerManagedEncryptionStatus {
+    #[serde(rename = "kmsKeyVersionName", skip_serializing_if = "Option::is_none")]
+    pub kms_key_version_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DestroySecretVersionRequest {
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DisableSecretVersionRequest {
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Empty {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EnableSecretVersionRequest {
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -63,6 +117,17 @@ pub struct Expr {
     pub location: Option<String>,
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListSecretVersionsResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "totalSize", skip_serializing_if = "Option::is_none")]
+    pub total_size: Option<i64>,
+    #[serde(rename = "versions", skip_serializing_if = "Option::is_none")]
+    pub versions: Option<Vec<SecretVersion>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -112,11 +177,32 @@ pub struct Replica {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ReplicaStatus {
+    #[serde(
+        rename = "customerManagedEncryption",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub customer_managed_encryption: Option<Box<CustomerManagedEncryptionStatus>>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Replication {
     #[serde(rename = "automatic", skip_serializing_if = "Option::is_none")]
     pub automatic: Option<Box<Automatic>>,
     #[serde(rename = "userManaged", skip_serializing_if = "Option::is_none")]
     pub user_managed: Option<Box<UserManaged>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReplicationStatus {
+    #[serde(rename = "automatic", skip_serializing_if = "Option::is_none")]
+    pub automatic: Option<Box<AutomaticStatus>>,
+    #[serde(rename = "userManaged", skip_serializing_if = "Option::is_none")]
+    pub user_managed: Option<Box<UserManagedStatus>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -190,6 +276,47 @@ pub struct Secret {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SecretPayload {
+    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
+    #[serde(rename = "dataCrc32c", skip_serializing_if = "Option::is_none")]
+    pub data_crc32c: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SecretVersion {
+    #[serde(
+        rename = "clientSpecifiedPayloadChecksum",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub client_specified_payload_checksum: Option<bool>,
+    #[serde(rename = "createTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<String>,
+    #[serde(
+        rename = "customerManagedEncryption",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub customer_managed_encryption: Option<Box<CustomerManagedEncryptionStatus>>,
+    #[serde(rename = "destroyTime", skip_serializing_if = "Option::is_none")]
+    pub destroy_time: Option<String>,
+    #[serde(rename = "etag", skip_serializing_if = "Option::is_none")]
+    pub etag: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "replicationStatus", skip_serializing_if = "Option::is_none")]
+    pub replication_status: Option<Box<ReplicationStatus>>,
+    #[serde(
+        rename = "scheduledDestroyTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub scheduled_destroy_time: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SetIamPolicyRequest {
     #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
     pub policy: Option<Box<Policy>>,
@@ -234,4 +361,11 @@ pub struct Topic {
 pub struct UserManaged {
     #[serde(rename = "replicas", skip_serializing_if = "Option::is_none")]
     pub replicas: Option<Vec<Replica>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UserManagedStatus {
+    #[serde(rename = "replicas", skip_serializing_if = "Option::is_none")]
+    pub replicas: Option<Vec<ReplicaStatus>>,
 }

@@ -1,5 +1,7 @@
 // verifies(L1): projects.secrets.create, projects.secrets.get, projects.secrets.list, projects.secrets.patch, projects.secrets.delete
 // verifies(L1): projects.locations.secrets.create, projects.locations.secrets.get, projects.locations.secrets.list, projects.locations.secrets.patch, projects.locations.secrets.delete
+// verifies(L1): projects.secrets.addVersion, projects.secrets.versions.get, projects.secrets.versions.access, projects.secrets.versions.list, projects.secrets.versions.disable, projects.secrets.versions.enable, projects.secrets.versions.destroy
+// verifies(L1): projects.locations.secrets.addVersion, projects.locations.secrets.versions.get, projects.locations.secrets.versions.access, projects.locations.secrets.versions.list, projects.locations.secrets.versions.disable, projects.locations.secrets.versions.enable, projects.locations.secrets.versions.destroy
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use mcle_testkit::TestServer;
@@ -68,16 +70,6 @@ async fn lifecycle() {
         (nf.status, nf.json()["error"]["status"].clone()),
         (404, json!("NOT_FOUND"))
     );
-
-    let l0 = s
-        .json(
-            "POST",
-            "/v1/projects/p/secrets/s1:addVersion",
-            &[],
-            &json!({}),
-        )
-        .await;
-    assert_eq!(l0.json()["error"]["status"], "UNIMPLEMENTED");
 }
 
 #[tokio::test]
@@ -157,4 +149,64 @@ async fn responses_decode_into_generated_shapes() {
     .unwrap();
     assert_eq!(l.total_size, Some(1));
     assert_eq!(l.secrets.unwrap()[0].labels.as_ref().unwrap()["a"], "b");
+}
+
+#[tokio::test]
+async fn versions() {
+    let s = TestServer::start(|host| {
+        let a = mcle_cloud_gcp::adapter(host);
+        (vec![mcle_svc_gcp_secretmanager::facade(host, &*a)], vec![a])
+    })
+    .await;
+    for base in ["/v1/projects/p", "/v1/projects/p/locations/us-east1"] {
+        let call = |m: &'static str, path: String, body: Value| {
+            let s = &s;
+            async move { s.json(m, &path, &[], &body).await }
+        };
+        let add = format!("{base}/secrets/s1:addVersion");
+        let v = format!("{base}/secrets/s1/versions");
+        assert_eq!(
+            call("POST", add.clone(), json!({"payload": {"data": "YQ=="}}))
+                .await
+                .status,
+            404
+        );
+        call("POST", format!("{base}/secrets?secretId=s1"), json!({})).await;
+        let r = call("POST", add.clone(), json!({"payload": {"data": "YQ=="}})).await;
+        assert_eq!(r.status, 200);
+        assert!(r.json()["name"]
+            .as_str()
+            .unwrap()
+            .ends_with("/secrets/s1/versions/1"));
+        assert!(r.json().get("payload").is_none());
+        call("POST", add, json!({"payload": {"data": "Yg=="}})).await;
+
+        let r = call("GET", format!("{v}/latest:access"), Value::Null).await;
+        assert_eq!(r.json()["payload"]["data"], "Yg==", "{}", r.json());
+        assert_eq!(
+            call("GET", format!("{v}/1"), Value::Null).await.json()["state"],
+            "ENABLED"
+        );
+        let r = call("POST", format!("{v}/2:disable"), json!({})).await;
+        assert_eq!(r.json()["state"], "DISABLED");
+        let r = call("GET", format!("{v}/latest:access"), Value::Null).await;
+        assert_eq!(r.json()["payload"]["data"], "YQ==");
+        assert_eq!(
+            call("GET", format!("{v}/2:access"), Value::Null)
+                .await
+                .status,
+            400
+        );
+        call("POST", format!("{v}/2:enable"), json!({})).await;
+        let r = call("POST", format!("{v}/1:destroy"), json!({})).await;
+        assert_eq!(r.json()["state"], "DESTROYED");
+        assert!(r.json()["destroyTime"].is_string());
+        let l = call("GET", v.clone(), Value::Null).await.json();
+        assert_eq!(l["totalSize"], 2);
+        assert_eq!(l["versions"][0]["state"], "ENABLED");
+
+        call("DELETE", format!("{base}/secrets/s1"), Value::Null).await;
+        call("POST", format!("{base}/secrets?secretId=s1"), json!({})).await;
+        assert_eq!(call("GET", v, Value::Null).await.json()["totalSize"], 0);
+    }
 }
