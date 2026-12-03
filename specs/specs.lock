@@ -169,6 +169,13 @@ ref = "UNPINNED"
 status = "excerpt"
 
 [[spec]]
+path = "specs/oci/api/core.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
 path = "specs/oci/api/identity.json"
 source = "MCLE-authored (see x-mcle-excerpt in the file)"
 format = "openapi"

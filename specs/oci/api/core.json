@@ -1,0 +1,406 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Core Services API (excerpt)",
+  "version": "20160918"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Core Services API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/iaas/20160918/) and the OCI SDK.",
+ "paths": {
+  "/20160918/vcns": {
+   "post": {
+    "operationId": "CreateVcn",
+    "x-mcle-iam-action": "VCN_CREATE"
+   },
+   "get": {
+    "operationId": "ListVcns",
+    "x-mcle-iam-action": "VCN_INSPECT"
+   }
+  },
+  "/20160918/vcns/{vcnId}": {
+   "get": {
+    "operationId": "GetVcn",
+    "x-mcle-iam-action": "VCN_READ"
+   },
+   "put": {
+    "operationId": "UpdateVcn",
+    "x-mcle-iam-action": "VCN_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteVcn",
+    "x-mcle-iam-action": "VCN_DELETE"
+   }
+  },
+  "/20160918/subnets": {
+   "post": {
+    "operationId": "CreateSubnet",
+    "x-mcle-iam-action": "SUBNET_CREATE"
+   },
+   "get": {
+    "operationId": "ListSubnets",
+    "x-mcle-iam-action": "SUBNET_INSPECT"
+   }
+  },
+  "/20160918/subnets/{subnetId}": {
+   "get": {
+    "operationId": "GetSubnet",
+    "x-mcle-iam-action": "SUBNET_READ"
+   },
+   "put": {
+    "operationId": "UpdateSubnet",
+    "x-mcle-iam-action": "SUBNET_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteSubnet",
+    "x-mcle-iam-action": "SUBNET_DELETE"
+   }
+  },
+  "/20160918/internetGateways": {
+   "post": {
+    "operationId": "CreateInternetGateway",
+    "x-mcle-iam-action": "INTERNET_GATEWAY_CREATE"
+   },
+   "get": {
+    "operationId": "ListInternetGateways",
+    "x-mcle-iam-action": "INTERNET_GATEWAY_INSPECT"
+   }
+  },
+  "/20160918/internetGateways/{igId}": {
+   "get": {
+    "operationId": "GetInternetGateway",
+    "x-mcle-iam-action": "INTERNET_GATEWAY_READ"
+   },
+   "put": {
+    "operationId": "UpdateInternetGateway",
+    "x-mcle-iam-action": "INTERNET_GATEWAY_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteInternetGateway",
+    "x-mcle-iam-action": "INTERNET_GATEWAY_DELETE"
+   }
+  },
+  "/20160918/natGateways": {
+   "post": {
+    "operationId": "CreateNatGateway",
+    "x-mcle-iam-action": "NAT_GATEWAY_CREATE"
+   },
+   "get": {
+    "operationId": "ListNatGateways",
+    "x-mcle-iam-action": "NAT_GATEWAY_INSPECT"
+   }
+  },
+  "/20160918/natGateways/{natGatewayId}": {
+   "get": {
+    "operationId": "GetNatGateway",
+    "x-mcle-iam-action": "NAT_GATEWAY_READ"
+   },
+   "put": {
+    "operationId": "UpdateNatGateway",
+    "x-mcle-iam-action": "NAT_GATEWAY_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteNatGateway",
+    "x-mcle-iam-action": "NAT_GATEWAY_DELETE"
+   }
+  },
+  "/20160918/serviceGateways": {
+   "post": {
+    "operationId": "CreateServiceGateway",
+    "x-mcle-iam-action": "SERVICE_GATEWAY_CREATE"
+   },
+   "get": {
+    "operationId": "ListServiceGateways",
+    "x-mcle-iam-action": "SERVICE_GATEWAY_INSPECT"
+   }
+  },
+  "/20160918/serviceGateways/{serviceGatewayId}": {
+   "get": {
+    "operationId": "GetServiceGateway",
+    "x-mcle-iam-action": "SERVICE_GATEWAY_READ"
+   },
+   "put": {
+    "operationId": "UpdateServiceGateway",
+    "x-mcle-iam-action": "SERVICE_GATEWAY_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteServiceGateway",
+    "x-mcle-iam-action": "SERVICE_GATEWAY_DELETE"
+   }
+  },
+  "/20160918/routeTables": {
+   "post": {
+    "operationId": "CreateRouteTable",
+    "x-mcle-iam-action": "ROUTE_TABLE_CREATE"
+   },
+   "get": {
+    "operationId": "ListRouteTables",
+    "x-mcle-iam-action": "ROUTE_TABLE_INSPECT"
+   }
+  },
+  "/20160918/routeTables/{rtId}": {
+   "get": {
+    "operationId": "GetRouteTable",
+    "x-mcle-iam-action": "ROUTE_TABLE_READ"
+   },
+   "put": {
+    "operationId": "UpdateRouteTable",
+    "x-mcle-iam-action": "ROUTE_TABLE_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteRouteTable",
+    "x-mcle-iam-action": "ROUTE_TABLE_DELETE"
+   }
+  },
+  "/20160918/securityLists": {
+   "post": {
+    "operationId": "CreateSecurityList",
+    "x-mcle-iam-action": "SECURITY_LIST_CREATE"
+   },
+   "get": {
+    "operationId": "ListSecurityLists",
+    "x-mcle-iam-action": "SECURITY_LIST_INSPECT"
+   }
+  },
+  "/20160918/securityLists/{securityListId}": {
+   "get": {
+    "operationId": "GetSecurityList",
+    "x-mcle-iam-action": "SECURITY_LIST_READ"
+   },
+   "put": {
+    "operationId": "UpdateSecurityList",
+    "x-mcle-iam-action": "SECURITY_LIST_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteSecurityList",
+    "x-mcle-iam-action": "SECURITY_LIST_DELETE"
+   }
+  },
+  "/20160918/networkSecurityGroups": {
+   "post": {
+    "operationId": "CreateNetworkSecurityGroup",
+    "x-mcle-iam-action": "NETWORK_SECURITY_GROUP_CREATE"
+   },
+   "get": {
+    "operationId": "ListNetworkSecurityGroups",
+    "x-mcle-iam-action": "NETWORK_SECURITY_GROUP_INSPECT"
+   }
+  },
+  "/20160918/networkSecurityGroups/{networkSecurityGroupId}": {
+   "get": {
+    "operationId": "GetNetworkSecurityGroup",
+    "x-mcle-iam-action": "NETWORK_SECURITY_GROUP_READ"
+   },
+   "put": {
+    "operationId": "UpdateNetworkSecurityGroup",
+    "x-mcle-iam-action": "NETWORK_SECURITY_GROUP_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteNetworkSecurityGroup",
+    "x-mcle-iam-action": "NETWORK_SECURITY_GROUP_DELETE"
+   }
+  },
+  "/20160918/dhcps": {
+   "post": {
+    "operationId": "CreateDhcpOptions",
+    "x-mcle-iam-action": "DHCP_CREATE"
+   },
+   "get": {
+    "operationId": "ListDhcpOptions",
+    "x-mcle-iam-action": "DHCP_INSPECT"
+   }
+  },
+  "/20160918/dhcps/{dhcpId}": {
+   "get": {
+    "operationId": "GetDhcpOptions",
+    "x-mcle-iam-action": "DHCP_READ"
+   },
+   "put": {
+    "operationId": "UpdateDhcpOptions",
+    "x-mcle-iam-action": "DHCP_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteDhcpOptions",
+    "x-mcle-iam-action": "DHCP_DELETE"
+   }
+  },
+  "/20160918/drgs": {
+   "post": {
+    "operationId": "CreateDrg",
+    "x-mcle-iam-action": "DRG_CREATE"
+   },
+   "get": {
+    "operationId": "ListDrgs",
+    "x-mcle-iam-action": "DRG_INSPECT"
+   }
+  },
+  "/20160918/drgs/{drgId}": {
+   "get": {
+    "operationId": "GetDrg",
+    "x-mcle-iam-action": "DRG_READ"
+   },
+   "put": {
+    "operationId": "UpdateDrg",
+    "x-mcle-iam-action": "DRG_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteDrg",
+    "x-mcle-iam-action": "DRG_DELETE"
+   }
+  },
+  "/20160918/drgAttachments": {
+   "post": {
+    "operationId": "CreateDrgAttachment",
+    "x-mcle-iam-action": "DRG_ATTACHMENT_CREATE"
+   },
+   "get": {
+    "operationId": "ListDrgAttachments",
+    "x-mcle-iam-action": "DRG_ATTACHMENT_INSPECT"
+   }
+  },
+  "/20160918/drgAttachments/{drgAttachmentId}": {
+   "get": {
+    "operationId": "GetDrgAttachment",
+    "x-mcle-iam-action": "DRG_ATTACHMENT_READ"
+   },
+   "put": {
+    "operationId": "UpdateDrgAttachment",
+    "x-mcle-iam-action": "DRG_ATTACHMENT_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteDrgAttachment",
+    "x-mcle-iam-action": "DRG_ATTACHMENT_DELETE"
+   }
+  },
+  "/20160918/localPeeringGateways": {
+   "post": {
+    "operationId": "CreateLocalPeeringGateway",
+    "x-mcle-iam-action": "LOCAL_PEERING_GATEWAY_CREATE"
+   },
+   "get": {
+    "operationId": "ListLocalPeeringGateways",
+    "x-mcle-iam-action": "LOCAL_PEERING_GATEWAY_INSPECT"
+   }
+  },
+  "/20160918/localPeeringGateways/{localPeeringGatewayId}": {
+   "get": {
+    "operationId": "GetLocalPeeringGateway",
+    "x-mcle-iam-action": "LOCAL_PEERING_GATEWAY_READ"
+   },
+   "put": {
+    "operationId": "UpdateLocalPeeringGateway",
+    "x-mcle-iam-action": "LOCAL_PEERING_GATEWAY_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteLocalPeeringGateway",
+    "x-mcle-iam-action": "LOCAL_PEERING_GATEWAY_DELETE"
+   }
+  },
+  "/20160918/publicIps": {
+   "post": {
+    "operationId": "CreatePublicIp",
+    "x-mcle-iam-action": "PUBLIC_IP_CREATE"
+   },
+   "get": {
+    "operationId": "ListPublicIps",
+    "x-mcle-iam-action": "PUBLIC_IP_INSPECT"
+   }
+  },
+  "/20160918/publicIps/{publicIpId}": {
+   "get": {
+    "operationId": "GetPublicIp",
+    "x-mcle-iam-action": "PUBLIC_IP_READ"
+   },
+   "put": {
+    "operationId": "UpdatePublicIp",
+    "x-mcle-iam-action": "PUBLIC_IP_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeletePublicIp",
+    "x-mcle-iam-action": "PUBLIC_IP_DELETE"
+   }
+  },
+  "/20160918/services": {
+   "get": {
+    "operationId": "ListServices",
+    "x-mcle-iam-action": "SERVICE_INSPECT"
+   }
+  },
+  "/20160918/services/{serviceId}": {
+   "get": {
+    "operationId": "GetService",
+    "x-mcle-iam-action": "SERVICE_READ"
+   }
+  },
+  "/20160918/remotePeeringConnections": {
+   "post": {
+    "operationId": "CreateRemotePeeringConnection",
+    "x-mcle-iam-action": "REMOTE_PEERING_CONNECTION_CREATE"
+   },
+   "get": {
+    "operationId": "ListRemotePeeringConnections",
+    "x-mcle-iam-action": "REMOTE_PEERING_CONNECTION_INSPECT"
+   }
+  },
+  "/20160918/remotePeeringConnections/{remotePeeringConnectionId}": {
+   "get": {
+    "operationId": "GetRemotePeeringConnection",
+    "x-mcle-iam-action": "REMOTE_PEERING_CONNECTION_READ"
+   },
+   "put": {
+    "operationId": "UpdateRemotePeeringConnection",
+    "x-mcle-iam-action": "REMOTE_PEERING_CONNECTION_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteRemotePeeringConnection",
+    "x-mcle-iam-action": "REMOTE_PEERING_CONNECTION_DELETE"
+   }
+  },
+  "/20160918/networkSecurityGroups/{networkSecurityGroupId}/securityRules": {
+   "get": {
+    "operationId": "ListNetworkSecurityGroupSecurityRules",
+    "x-mcle-iam-action": "NETWORK_SECURITY_GROUP_READ"
+   }
+  },
+  "/20160918/networkSecurityGroups/{networkSecurityGroupId}/actions/addSecurityRules": {
+   "post": {
+    "operationId": "AddNetworkSecurityGroupSecurityRules",
+    "x-mcle-iam-action": "NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES"
+   }
+  },
+  "/20160918/networkSecurityGroups/{networkSecurityGroupId}/actions/updateSecurityRules": {
+   "post": {
+    "operationId": "UpdateNetworkSecurityGroupSecurityRules",
+    "x-mcle-iam-action": "NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES"
+   }
+  },
+  "/20160918/networkSecurityGroups/{networkSecurityGroupId}/actions/removeSecurityRules": {
+   "post": {
+    "operationId": "RemoveNetworkSecurityGroupSecurityRules",
+    "x-mcle-iam-action": "NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES"
+   }
+  },
+  "/20160918/localPeeringGateways/{localPeeringGatewayId}/actions/connect": {
+   "post": {
+    "operationId": "ConnectLocalPeeringGateways",
+    "x-mcle-iam-action": "LOCAL_PEERING_GATEWAY_CONNECT_FROM"
+   }
+  },
+  "/20160918/publicIps/actions/getByIpAddress": {
+   "post": {
+    "operationId": "GetPublicIpByIpAddress",
+    "x-mcle-iam-action": "PUBLIC_IP_READ"
+   }
+  },
+  "/20160918/drgs/{drgId}/redundancyStatus": {
+   "get": {
+    "operationId": "GetDrgRedundancyStatus",
+    "x-mcle-iam-action": "DRG_READ"
+   }
+  },
+  "/20160918/drgAttachments/{drgAttachmentId}/actions/removeExportDrgRouteDistribution": {
+   "post": {
+    "operationId": "RemoveExportDrgRouteDistribution",
+    "x-mcle-iam-action": "DRG_ATTACHMENT_UPDATE"
+   }
+  }
+ }
+}

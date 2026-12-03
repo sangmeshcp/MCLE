@@ -15,6 +15,7 @@ use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
 pub mod identity;
+pub mod ocid;
 pub mod principals;
 
 pub const DEFAULT_TENANCY: &str = "ocid1.tenancy.oc1..mcle";

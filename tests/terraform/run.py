@@ -234,42 +234,55 @@ def signing_key(workdir):
     return path
 
 
-def run_fixture(url, cloud, resource, workdir):
-    sb = sandbox(url, None if cloud in OWN_EMULATOR else f"tf-{resource.replace('_', '-')}")
-    d = os.path.join(workdir, resource)
-    os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, "provider.tf"), "w") as f:
-        cfg = (PROVIDERS[cloud].replace("{access_key}", sb["access_key"]).replace("{key_path}", signing_key(workdir))
-               .replace("{url}", url).replace("{host}", url.split("://", 1)[1]))
-        if os.environ.get("TF_PROVIDER_VERSION"):
-            cfg = re.sub(r'(source = "[^"]+")', rf'\1, version = "{os.environ["TF_PROVIDER_VERSION"]}"', cfg, count=1)
-        f.write(cfg)
-    shutil.copy(os.path.join(HERE, cloud, f"{resource}.tf"), os.path.join(d, "main.tf"))
-    env = {**os.environ, **sb["env"], "AWS_ENDPOINT_URL": url, "TF_IN_AUTOMATION": "1", "CHECKPOINT_DISABLE": "1",
+def cycle(url, d, sb_env, workdir):
+    """init, apply, an empty plan, destroy in `d`; returns the failed step's name, or None."""
+    env = {**os.environ, **sb_env, "AWS_ENDPOINT_URL": url, "TF_IN_AUTOMATION": "1", "CHECKPOINT_DISABLE": "1",
            "TF_PLUGIN_CACHE_DIR": os.environ.get("TF_PLUGIN_CACHE_DIR") or os.path.join(workdir, ".plugins"),
            "SSL_CERT_FILE": ca_bundle(url, workdir)}
     os.makedirs(env["TF_PLUGIN_CACHE_DIR"], exist_ok=True)
     proxy = tunnel(url)
     proxied = {**env, "HTTPS_PROXY": f"http://127.0.0.1:{proxy.server_address[1]}", "NO_PROXY": "127.0.0.1,localhost"}
+    steps = [
+        ("init", ["init", "-input=false"]),
+        ("apply", ["apply", "-auto-approve", "-input=false"]),
+        ("plan", ["plan", "-detailed-exitcode", "-input=false"]),
+        ("destroy", ["destroy", "-auto-approve", "-input=false"]),
+    ]
+    try:
+        with open(os.path.join(d, "terraform.log"), "w") as log:
+            for name, args in steps:
+                code = tf(args, d, env if name == "init" else proxied, log)
+                if code != 0:
+                    if name == "plan" and code == 2:
+                        name = "plan (not empty)"
+                    if name in ("apply", "plan", "plan (not empty)"):
+                        tf(["destroy", "-auto-approve", "-input=false"], d, proxied, log)
+                    return name
+        return None
+    finally:
+        proxy.shutdown()
+
+
+def provider_config(cloud, url, sb, workdir):
+    cfg = (PROVIDERS[cloud].replace("{access_key}", sb["access_key"]).replace("{key_path}", signing_key(workdir))
+           .replace("{url}", url).replace("{host}", url.split("://", 1)[1]))
+    if os.environ.get("TF_PROVIDER_VERSION"):
+        cfg = re.sub(r'(source = "[^"]+")', rf'\1, version = "{os.environ["TF_PROVIDER_VERSION"]}"', cfg, count=1)
+    return cfg
+
+
+def run_fixture(url, cloud, resource, workdir):
+    sb = sandbox(url, None if cloud in OWN_EMULATOR else f"tf-{resource.replace('_', '-')}")
+    d = os.path.join(workdir, resource)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "provider.tf"), "w") as f:
+        f.write(provider_config(cloud, url, sb, workdir))
+    shutil.copy(os.path.join(HERE, cloud, f"{resource}.tf"), os.path.join(d, "main.tf"))
     log_path = os.path.join(d, "terraform.log")
-    with open(log_path, "w") as log:
-        steps = [
-            ("init", ["init", "-input=false"]),
-            ("apply", ["apply", "-auto-approve", "-input=false"]),
-            ("plan", ["plan", "-detailed-exitcode", "-input=false"]),
-            ("destroy", ["destroy", "-auto-approve", "-input=false"]),
-        ]
-        for name, args in steps:
-            code = tf(args, d, env if name == "init" else proxied, log)
-            if code != 0:
-                if name == "plan" and code == 2:
-                    name = "plan (not empty)"
-                if name in ("apply", "plan", "plan (not empty)"):
-                    tf(["destroy", "-auto-approve", "-input=false"], d, proxied, log)
-                proxy.shutdown()
-                cleanup(d, keep_log=True)
-                return {"resource": resource, "ok": False, "failed": name, "log": log_path}
-    proxy.shutdown()
+    failed = cycle(url, d, sb["env"], workdir)
+    if failed:
+        cleanup(d, keep_log=True)
+        return {"resource": resource, "ok": False, "failed": failed, "log": log_path}
     ops = called_ops(url, sb["id"])
     missing = unexercised(os.path.join(HERE, cloud, f"{resource}.tf"), ops)
     if missing:

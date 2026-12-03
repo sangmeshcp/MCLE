@@ -80,6 +80,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("ibm", "resourcecontroller", "ibm-resourcecontroller"),
     ("ibm", "vpcmetadata", "ibm-vpcmetadata"),
     ("oci", "auth", "oci-auth"),
+    ("oci", "core", "oci-core"),
     ("oci", "identity", "oci-identity"),
     ("oci", "imds", "oci-imds"),
     ("oci", "objectstorage", "oci-objectstorage"),
@@ -318,6 +319,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         let adapter = mcle_cloud_oci::adapter(host);
         #[cfg(feature = "oci-auth")]
         p.services.push(mcle_svc_oci_auth::facade(host, &*adapter));
+        #[cfg(feature = "oci-core")]
+        p.services.push(mcle_svc_oci_core::facade(host, &*adapter));
         #[cfg(feature = "oci-identity")]
         p.services
             .push(mcle_svc_oci_identity::facade(host, &*adapter));

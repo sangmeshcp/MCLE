@@ -1,0 +1,29 @@
+# repo commit — oracle-terraform-modules, fetched by tests/terraform/modules.py
+terraform-oci-base 1301db1482952f6f368215ec82c2cb60f49ba74d
+terraform-oci-bastion d652db5b64831c1163d4a1825f410124c22ad10c
+terraform-oci-capoci 5e4c9011edcfdce214ef804e05054e4f9e89b4ff
+terraform-oci-compute-instance dbd3af89bc3434573bdf27552e67fcdc8a3f1f01
+terraform-oci-default-vcn 0daa574e78517694b0cfae9fa0421b1656431e02
+terraform-oci-drg 433faf0339037140ac93a2fc2bd3182151b9152a
+terraform-oci-fsdr 68409f38642b267798837fad752087eb038e347d
+terraform-oci-iam a160d5f1a0e466b3e613f7312a9a4c511460b647
+terraform-oci-logging 9dcbf967f76a488a2e637c98b568c717522c40fa
+terraform-oci-observability b0d6fa0ff99e41ae8018d229b258ce4d637b577c
+terraform-oci-ocne de1b79016ca7d143869cc968400cc08f954fc0cb
+terraform-oci-oke 35e16aee26b8201d2ceb9f5b28cec192fbc32a18
+terraform-oci-operator a8a480187bdb1d40121b70a855fbbb02f072ce3e
+terraform-oci-tdf-block-storage 5dc669c057fba7747dc8f7bd13097a2f594a289d
+terraform-oci-tdf-compute-instance daa75306afa535e631e06535de33cd9113a210a2
+terraform-oci-tdf-file-storage 5c6b9a72834d25547ac5e9b0a73fe9416dc424a1
+terraform-oci-tdf-iam-compartments 8f0a126d83281130fd09030373d4dd24b5d338c4
+terraform-oci-tdf-iam-dynamic-groups 38dc4432c1c359d45581514f9d444fc50bf099d8
+terraform-oci-tdf-iam-policies a9cc27c5d0633b4366b257adbcb7ba60dac2d262
+terraform-oci-tdf-iam-users-groups 493bead976828133cb7e9023a970889714665ce4
+terraform-oci-tdf-iam 1f223d20e09dabb7d51109550905f7106dff0331
+terraform-oci-tdf-lb 1b1ccce057bf5fabef8ba2d1c0c1601f50bb53e6
+terraform-oci-tdf-network-security d0d74c8a222cee28e625348abb7bcf3178a4b139
+terraform-oci-tdf-network 2e70aefa6a9b24efd4a0dc0464c4c6005f117bfc
+terraform-oci-tdf-subnet c03ad7121332b1dc83a1d062e7a56f27c10fad39
+terraform-oci-vcn 4d6c5559b59a4a9e6fd76f207dee0f795e40c002 # v3.6.0: the v4.0.0 examples omit the module's required tenancy_id
+terraform-oci-verrazzano 8e13728f1bc3b1d3c23f16864e6762fb4bc9a0ea
+terraform-oci-wireguard 08d9c764a46a2c09be34032745706e98437a489d

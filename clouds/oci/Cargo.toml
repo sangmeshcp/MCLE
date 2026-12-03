@@ -9,6 +9,7 @@ publish.workspace = true
 bytes.workspace = true
 serde_json.workspace = true
 mcle-identity.workspace = true
+mcle-engine-crud.workspace = true
 mcle-sdk.workspace = true
 rcgen.workspace = true
 rsa.workspace = true

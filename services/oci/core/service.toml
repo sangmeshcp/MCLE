@@ -1,0 +1,259 @@
+[service]
+cloud = "oci"
+name = "core"
+display = "Core Services (Networking)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Core Services API 20160918)"
+format = "openapi"
+spec = "specs/oci/api/core.json"
+version = "20160918"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.AddNetworkSecurityGroupSecurityRules]
+custom = true
+
+[ops.ConnectLocalPeeringGateways]
+custom = true
+
+[ops.CreateDhcpOptions]
+custom = true
+
+[ops.CreateDrg]
+custom = true
+
+[ops.CreateDrgAttachment]
+custom = true
+
+[ops.CreateInternetGateway]
+custom = true
+
+[ops.CreateLocalPeeringGateway]
+custom = true
+
+[ops.CreateNatGateway]
+custom = true
+
+[ops.CreateNetworkSecurityGroup]
+custom = true
+
+[ops.CreatePublicIp]
+custom = true
+
+[ops.CreateRemotePeeringConnection]
+custom = true
+
+[ops.CreateRouteTable]
+custom = true
+
+[ops.CreateSecurityList]
+custom = true
+
+[ops.CreateServiceGateway]
+custom = true
+
+[ops.CreateSubnet]
+custom = true
+
+[ops.CreateVcn]
+custom = true
+
+[ops.DeleteDhcpOptions]
+custom = true
+
+[ops.DeleteDrg]
+custom = true
+
+[ops.DeleteDrgAttachment]
+custom = true
+
+[ops.DeleteInternetGateway]
+custom = true
+
+[ops.DeleteLocalPeeringGateway]
+custom = true
+
+[ops.DeleteNatGateway]
+custom = true
+
+[ops.DeleteNetworkSecurityGroup]
+custom = true
+
+[ops.DeletePublicIp]
+custom = true
+
+[ops.DeleteRemotePeeringConnection]
+custom = true
+
+[ops.DeleteRouteTable]
+custom = true
+
+[ops.DeleteSecurityList]
+custom = true
+
+[ops.DeleteServiceGateway]
+custom = true
+
+[ops.DeleteSubnet]
+custom = true
+
+[ops.DeleteVcn]
+custom = true
+
+[ops.GetDhcpOptions]
+custom = true
+
+[ops.GetDrg]
+custom = true
+
+[ops.GetDrgAttachment]
+custom = true
+
+[ops.GetDrgRedundancyStatus]
+custom = true
+
+[ops.GetInternetGateway]
+custom = true
+
+[ops.GetLocalPeeringGateway]
+custom = true
+
+[ops.GetNatGateway]
+custom = true
+
+[ops.GetNetworkSecurityGroup]
+custom = true
+
+[ops.GetPublicIp]
+custom = true
+
+[ops.GetPublicIpByIpAddress]
+custom = true
+
+[ops.GetRemotePeeringConnection]
+custom = true
+
+[ops.GetRouteTable]
+custom = true
+
+[ops.GetSecurityList]
+custom = true
+
+[ops.GetService]
+custom = true
+
+[ops.GetServiceGateway]
+custom = true
+
+[ops.GetSubnet]
+custom = true
+
+[ops.GetVcn]
+custom = true
+
+[ops.ListDhcpOptions]
+custom = true
+
+[ops.ListDrgAttachments]
+custom = true
+
+[ops.ListDrgs]
+custom = true
+
+[ops.ListInternetGateways]
+custom = true
+
+[ops.ListLocalPeeringGateways]
+custom = true
+
+[ops.ListNatGateways]
+custom = true
+
+[ops.ListNetworkSecurityGroupSecurityRules]
+custom = true
+
+[ops.ListNetworkSecurityGroups]
+custom = true
+
+[ops.ListPublicIps]
+custom = true
+
+[ops.ListRemotePeeringConnections]
+custom = true
+
+[ops.ListRouteTables]
+custom = true
+
+[ops.ListSecurityLists]
+custom = true
+
+[ops.ListServiceGateways]
+custom = true
+
+[ops.ListServices]
+custom = true
+
+[ops.ListSubnets]
+custom = true
+
+[ops.ListVcns]
+custom = true
+
+[ops.RemoveExportDrgRouteDistribution]
+custom = true
+
+[ops.RemoveNetworkSecurityGroupSecurityRules]
+custom = true
+
+[ops.UpdateDhcpOptions]
+custom = true
+
+[ops.UpdateDrg]
+custom = true
+
+[ops.UpdateDrgAttachment]
+custom = true
+
+[ops.UpdateInternetGateway]
+custom = true
+
+[ops.UpdateLocalPeeringGateway]
+custom = true
+
+[ops.UpdateNatGateway]
+custom = true
+
+[ops.UpdateNetworkSecurityGroup]
+custom = true
+
+[ops.UpdateNetworkSecurityGroupSecurityRules]
+custom = true
+
+[ops.UpdatePublicIp]
+custom = true
+
+[ops.UpdateRemotePeeringConnection]
+custom = true
+
+[ops.UpdateRouteTable]
+custom = true
+
+[ops.UpdateSecurityList]
+custom = true
+
+[ops.UpdateServiceGateway]
+custom = true
+
+[ops.UpdateSubnet]
+custom = true
+
+[ops.UpdateVcn]
+custom = true

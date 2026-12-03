@@ -86,6 +86,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | generic | 9 | 4 | 5 | 0 | 0 | 9/9 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| oci | [Core Services (Networking)](#oci-core) | T1 | custom | 80 | 0 | 80 | 0 | 0 | 80/80 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 29 | 0 | 0 | 29 | 0 | 29/29 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 11 | 4 | 7 | 0 | 0 | 11/11 |
@@ -6803,6 +6804,93 @@ Auth Service (X.509 federation) — `mcle-svc-oci-auth` — spec `specs/oci/api/
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `FederateX509` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### oci-core
+
+Core Services (Networking) — `mcle-svc-oci-core` — spec `specs/oci/api/core.json` (openapi, MCLE-authored excerpt (OCI Core Services API 20160918) @ 20160918), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddNetworkSecurityGroupSecurityRules` | L1 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
+| `ConnectLocalPeeringGateways` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_CONNECT_FROM` | custom | none | control |
+| `CreateDhcpOptions` | L1 | ✔ | `DHCP_CREATE` | custom | none | control |
+| `CreateDrg` | L1 | ✔ | `DRG_CREATE` | custom | none | control |
+| `CreateDrgAttachment` | L1 | ✔ | `DRG_ATTACHMENT_CREATE` | custom | none | control |
+| `CreateInternetGateway` | L1 | ✔ | `INTERNET_GATEWAY_CREATE` | custom | none | control |
+| `CreateLocalPeeringGateway` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_CREATE` | custom | none | control |
+| `CreateNatGateway` | L1 | ✔ | `NAT_GATEWAY_CREATE` | custom | none | control |
+| `CreateNetworkSecurityGroup` | L1 | ✔ | `NETWORK_SECURITY_GROUP_CREATE` | custom | none | control |
+| `CreatePublicIp` | L1 | ✔ | `PUBLIC_IP_CREATE` | custom | none | control |
+| `CreateRemotePeeringConnection` | L1 | ✔ | `REMOTE_PEERING_CONNECTION_CREATE` | custom | none | control |
+| `CreateRouteTable` | L1 | ✔ | `ROUTE_TABLE_CREATE` | custom | none | control |
+| `CreateSecurityList` | L1 | ✔ | `SECURITY_LIST_CREATE` | custom | none | control |
+| `CreateServiceGateway` | L1 | ✔ | `SERVICE_GATEWAY_CREATE` | custom | none | control |
+| `CreateSubnet` | L1 | ✔ | `SUBNET_CREATE` | custom | none | control |
+| `CreateVcn` | L1 | ✔ | `VCN_CREATE` | custom | none | control |
+| `DeleteDhcpOptions` | L1 | ✔ | `DHCP_DELETE` | custom | none | control |
+| `DeleteDrg` | L1 | ✔ | `DRG_DELETE` | custom | none | control |
+| `DeleteDrgAttachment` | L1 | ✔ | `DRG_ATTACHMENT_DELETE` | custom | none | control |
+| `DeleteInternetGateway` | L1 | ✔ | `INTERNET_GATEWAY_DELETE` | custom | none | control |
+| `DeleteLocalPeeringGateway` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_DELETE` | custom | none | control |
+| `DeleteNatGateway` | L1 | ✔ | `NAT_GATEWAY_DELETE` | custom | none | control |
+| `DeleteNetworkSecurityGroup` | L1 | ✔ | `NETWORK_SECURITY_GROUP_DELETE` | custom | none | control |
+| `DeletePublicIp` | L1 | ✔ | `PUBLIC_IP_DELETE` | custom | none | control |
+| `DeleteRemotePeeringConnection` | L1 | ✔ | `REMOTE_PEERING_CONNECTION_DELETE` | custom | none | control |
+| `DeleteRouteTable` | L1 | ✔ | `ROUTE_TABLE_DELETE` | custom | none | control |
+| `DeleteSecurityList` | L1 | ✔ | `SECURITY_LIST_DELETE` | custom | none | control |
+| `DeleteServiceGateway` | L1 | ✔ | `SERVICE_GATEWAY_DELETE` | custom | none | control |
+| `DeleteSubnet` | L1 | ✔ | `SUBNET_DELETE` | custom | none | control |
+| `DeleteVcn` | L1 | ✔ | `VCN_DELETE` | custom | none | control |
+| `GetDhcpOptions` | L1 | ✔ | `DHCP_READ` | custom | none | control |
+| `GetDrg` | L1 | ✔ | `DRG_READ` | custom | none | control |
+| `GetDrgAttachment` | L1 | ✔ | `DRG_ATTACHMENT_READ` | custom | none | control |
+| `GetDrgRedundancyStatus` | L1 | ✔ | `DRG_READ` | custom | none | control |
+| `GetInternetGateway` | L1 | ✔ | `INTERNET_GATEWAY_READ` | custom | none | control |
+| `GetLocalPeeringGateway` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_READ` | custom | none | control |
+| `GetNatGateway` | L1 | ✔ | `NAT_GATEWAY_READ` | custom | none | control |
+| `GetNetworkSecurityGroup` | L1 | ✔ | `NETWORK_SECURITY_GROUP_READ` | custom | none | control |
+| `GetPublicIp` | L1 | ✔ | `PUBLIC_IP_READ` | custom | none | control |
+| `GetPublicIpByIpAddress` | L1 | ✔ | `PUBLIC_IP_READ` | custom | none | control |
+| `GetRemotePeeringConnection` | L1 | ✔ | `REMOTE_PEERING_CONNECTION_READ` | custom | none | control |
+| `GetRouteTable` | L1 | ✔ | `ROUTE_TABLE_READ` | custom | none | control |
+| `GetSecurityList` | L1 | ✔ | `SECURITY_LIST_READ` | custom | none | control |
+| `GetService` | L1 | ✔ | `SERVICE_READ` | custom | none | control |
+| `GetServiceGateway` | L1 | ✔ | `SERVICE_GATEWAY_READ` | custom | none | control |
+| `GetSubnet` | L1 | ✔ | `SUBNET_READ` | custom | none | control |
+| `GetVcn` | L1 | ✔ | `VCN_READ` | custom | none | control |
+| `ListDhcpOptions` | L1 | ✔ | `DHCP_INSPECT` | custom | none | control |
+| `ListDrgAttachments` | L1 | ✔ | `DRG_ATTACHMENT_INSPECT` | custom | none | control |
+| `ListDrgs` | L1 | ✔ | `DRG_INSPECT` | custom | none | control |
+| `ListInternetGateways` | L1 | ✔ | `INTERNET_GATEWAY_INSPECT` | custom | none | control |
+| `ListLocalPeeringGateways` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_INSPECT` | custom | none | control |
+| `ListNatGateways` | L1 | ✔ | `NAT_GATEWAY_INSPECT` | custom | none | control |
+| `ListNetworkSecurityGroupSecurityRules` | L1 | ✔ | `NETWORK_SECURITY_GROUP_READ` | custom | none | control |
+| `ListNetworkSecurityGroups` | L1 | ✔ | `NETWORK_SECURITY_GROUP_INSPECT` | custom | none | control |
+| `ListPublicIps` | L1 | ✔ | `PUBLIC_IP_INSPECT` | custom | none | control |
+| `ListRemotePeeringConnections` | L1 | ✔ | `REMOTE_PEERING_CONNECTION_INSPECT` | custom | none | control |
+| `ListRouteTables` | L1 | ✔ | `ROUTE_TABLE_INSPECT` | custom | none | control |
+| `ListSecurityLists` | L1 | ✔ | `SECURITY_LIST_INSPECT` | custom | none | control |
+| `ListServiceGateways` | L1 | ✔ | `SERVICE_GATEWAY_INSPECT` | custom | none | control |
+| `ListServices` | L1 | ✔ | `SERVICE_INSPECT` | custom | none | control |
+| `ListSubnets` | L1 | ✔ | `SUBNET_INSPECT` | custom | none | control |
+| `ListVcns` | L1 | ✔ | `VCN_INSPECT` | custom | none | control |
+| `RemoveExportDrgRouteDistribution` | L1 | ✔ | `DRG_ATTACHMENT_UPDATE` | custom | none | control |
+| `RemoveNetworkSecurityGroupSecurityRules` | L1 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
+| `UpdateDhcpOptions` | L1 | ✔ | `DHCP_UPDATE` | custom | none | control |
+| `UpdateDrg` | L1 | ✔ | `DRG_UPDATE` | custom | none | control |
+| `UpdateDrgAttachment` | L1 | ✔ | `DRG_ATTACHMENT_UPDATE` | custom | none | control |
+| `UpdateInternetGateway` | L1 | ✔ | `INTERNET_GATEWAY_UPDATE` | custom | none | control |
+| `UpdateLocalPeeringGateway` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_UPDATE` | custom | none | control |
+| `UpdateNatGateway` | L1 | ✔ | `NAT_GATEWAY_UPDATE` | custom | none | control |
+| `UpdateNetworkSecurityGroup` | L1 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE` | custom | none | control |
+| `UpdateNetworkSecurityGroupSecurityRules` | L1 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
+| `UpdatePublicIp` | L1 | ✔ | `PUBLIC_IP_UPDATE` | custom | none | control |
+| `UpdateRemotePeeringConnection` | L1 | ✔ | `REMOTE_PEERING_CONNECTION_UPDATE` | custom | none | control |
+| `UpdateRouteTable` | L1 | ✔ | `ROUTE_TABLE_UPDATE` | custom | none | control |
+| `UpdateSecurityList` | L1 | ✔ | `SECURITY_LIST_UPDATE` | custom | none | control |
+| `UpdateServiceGateway` | L1 | ✔ | `SERVICE_GATEWAY_UPDATE` | custom | none | control |
+| `UpdateSubnet` | L1 | ✔ | `SUBNET_UPDATE` | custom | none | control |
+| `UpdateVcn` | L1 | ✔ | `VCN_UPDATE` | custom | none | control |
 
 ### oci-identity
 

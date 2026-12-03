@@ -897,6 +897,7 @@ dependencies = [
  "mcle-svc-ibm-resourcecontroller",
  "mcle-svc-ibm-vpcmetadata",
  "mcle-svc-oci-auth",
+ "mcle-svc-oci-core",
  "mcle-svc-oci-identity",
  "mcle-svc-oci-imds",
  "mcle-svc-oci-objectstorage",
@@ -992,6 +993,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-core",
+ "mcle-engine-crud",
  "mcle-identity",
  "mcle-sdk",
  "rcgen",
@@ -2185,6 +2187,19 @@ dependencies = [
  "mcle-sdk",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-oci-core"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]

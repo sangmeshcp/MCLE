@@ -1,0 +1,45 @@
+{
+  "cloud": "oci",
+  "results": [
+    {
+      "case": "vcn_custom_route_rules",
+      "example": "terraform-oci-vcn/examples/custom_route_rules",
+      "commit": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002",
+      "modules": {
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    },
+    {
+      "case": "vcn_drg",
+      "example": "terraform-oci-vcn/examples/drg",
+      "commit": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002",
+      "modules": {
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    },
+    {
+      "case": "vcn_hub_spoke",
+      "example": "terraform-oci-vcn/examples/hub-spoke",
+      "commit": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002",
+      "modules": {
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    },
+    {
+      "case": "vcn_module_composition",
+      "example": "terraform-oci-vcn/examples/module_composition",
+      "commit": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002",
+      "modules": {
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    }
+  ]
+}
