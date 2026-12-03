@@ -6,12 +6,16 @@ use mcle_sdk::Host;
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "dynamodb", "aws-dynamodb"),
     ("aws", "ec2", "aws-ec2"),
+    ("aws", "ecr", "aws-ecr"),
+    ("aws", "ecs", "aws-ecs"),
+    ("aws", "elbv2", "aws-elbv2"),
     ("aws", "events", "aws-events"),
     ("aws", "iam", "aws-iam"),
     ("aws", "imds", "aws-imds"),
     ("aws", "kms", "aws-kms"),
     ("aws", "lambda", "aws-lambda"),
     ("aws", "logs", "aws-logs"),
+    ("aws", "route53", "aws-route53"),
     ("aws", "s3", "aws-s3"),
     ("aws", "secretsmanager", "aws-secretsmanager"),
     ("aws", "sns", "aws-sns"),
@@ -52,6 +56,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_dynamodb::facade(host, &*adapter));
         #[cfg(feature = "aws-ec2")]
         p.services.push(mcle_svc_aws_ec2::facade(host, &*adapter));
+        #[cfg(feature = "aws-ecr")]
+        p.services.push(mcle_svc_aws_ecr::facade(host, &*adapter));
+        #[cfg(feature = "aws-ecs")]
+        p.services.push(mcle_svc_aws_ecs::facade(host, &*adapter));
+        #[cfg(feature = "aws-elbv2")]
+        p.services.push(mcle_svc_aws_elbv2::facade(host, &*adapter));
         #[cfg(feature = "aws-events")]
         p.services
             .push(mcle_svc_aws_events::facade(host, &*adapter));
@@ -66,6 +76,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_lambda::facade(host, &*adapter));
         #[cfg(feature = "aws-logs")]
         p.services.push(mcle_svc_aws_logs::facade(host, &*adapter));
+        #[cfg(feature = "aws-route53")]
+        p.services
+            .push(mcle_svc_aws_route53::facade(host, &*adapter));
         #[cfg(feature = "aws-s3")]
         p.services.push(mcle_svc_aws_s3::facade(host, &*adapter));
         #[cfg(feature = "aws-secretsmanager")]

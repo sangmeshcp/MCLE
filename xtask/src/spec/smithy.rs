@@ -245,6 +245,26 @@ pub fn xml_hints(doc: &Value, ops: &[String]) -> BTreeMap<String, String> {
         .filter_map(|(_, s)| s.pointer("/output/target").and_then(Value::as_str))
         .map(str::to_string)
         .collect();
+    // Top-level output members get op-scoped names: two ops may name the same member differently.
+    for (id, s) in shapes.iter().filter(|(id, s)| {
+        s.get("type").and_then(Value::as_str) == Some("operation")
+            && ops.iter().any(|o| o == short(id))
+    }) {
+        let members = s
+            .pointer("/output/target")
+            .and_then(Value::as_str)
+            .and_then(|t| shapes.get(t))
+            .and_then(|o| o.get("members"))
+            .and_then(Value::as_object);
+        for (name, m) in members.into_iter().flatten() {
+            if let Some(x) = m
+                .pointer("/traits/smithy.api#xmlName")
+                .and_then(Value::as_str)
+            {
+                out.insert(format!("xml.name.{}.{name}", short(id)), x.to_string());
+            }
+        }
+    }
     let mut seen = std::collections::BTreeSet::new();
     while let Some(id) = stack.pop() {
         if !seen.insert(id.clone()) {

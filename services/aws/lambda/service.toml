@@ -5,7 +5,7 @@ display = "Lambda"
 tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
@@ -26,8 +26,28 @@ arn_output = "FunctionArn"
 name_output = "FunctionName"
 list_field = "Functions"
 updated_field = "LastModified"
-redact = "Code,Publish,Tags"
-defaults = '{"State":"Active","LastUpdateStatus":"Successful","PackageType":"Zip","Version":"$LATEST","Timeout":3,"MemorySize":128,"CodeSize":0}'
+redact = "Code,Publish"
+internal = "Tags"
+defaults = '{"State":"Active","LastUpdateStatus":"Successful","PackageType":"Zip","Version":"$LATEST","Timeout":3,"MemorySize":128,"CodeSize":0,"CodeSha256":"47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=","Description":"","TracingConfig":{"Mode":"PassThrough"},"Architectures":["x86_64"],"EphemeralStorage":{"Size":512},"SnapStart":{"ApplyOn":"None","OptimizationStatus":"Off"},"_Tags":{}}'
+generate = "RevisionId={uuid}"
+"id_field.ListTags" = "Resource"
+"id_field.TagResource" = "Resource"
+"field.ListTags" = "_Tags"
+"out.ListTags" = "Tags"
+"field.TagResource" = "_Tags"
+"from.TagResource" = "Tags"
+"merge.TagResource" = "1"
+"returns.TagResource" = "empty"
+"field.GetFunctionCodeSigningConfig" = "_CodeSigningConfig"
+"default.GetFunctionCodeSigningConfig" = '{"CodeSigningConfigArn":""}'
+"field.GetFunctionConcurrency" = "_Concurrency"
+"default.GetFunctionConcurrency" = '{}'
+"field.GetRuntimeManagementConfig" = "_RuntimeManagement"
+"default.GetRuntimeManagementConfig" = '{"UpdateRuntimeOn":"Auto"}'
+"field.GetFunctionRecursionConfig" = "_Recursion"
+"default.GetFunctionRecursionConfig" = '{"RecursiveLoop":"Terminate"}'
+"field.GetFunctionEventInvokeConfig" = "_EventInvokeConfig"
+"missing.GetFunctionEventInvokeConfig" = "ResourceNotFoundException"
 returns = "record"
 "wrap.GetFunction" = "Configuration"
 "returns.DeleteFunction" = "empty"
@@ -51,3 +71,47 @@ crud = "function:update"
 
 [ops.DeleteFunction]
 crud = "function:delete"
+
+[ops.ListTags]
+crud = "function:read"
+level = "L1"
+
+[ops.TagResource]
+crud = "function:update"
+level = "L1"
+
+[ops.GetFunctionCodeSigningConfig]
+crud = "function:read"
+level = "L1"
+
+[ops.GetFunctionConcurrency]
+crud = "function:read"
+level = "L1"
+
+[ops.GetRuntimeManagementConfig]
+crud = "function:read"
+level = "L1"
+
+[ops.GetFunctionRecursionConfig]
+crud = "function:read"
+level = "L1"
+
+[ops.GetFunctionEventInvokeConfig]
+crud = "function:read"
+level = "L1"
+
+[ops.AddPermission]
+custom = true
+level = "L1"
+
+[ops.GetPolicy]
+custom = true
+level = "L1"
+
+[ops.RemovePermission]
+custom = true
+level = "L1"
+
+[ops.ListVersionsByFunction]
+custom = true
+level = "L1"

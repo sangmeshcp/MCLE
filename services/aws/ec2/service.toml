@@ -5,7 +5,7 @@ display = "EC2"
 tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
@@ -19,6 +19,7 @@ plane = "control"
 
 [crud.resources.vpc]
 display = "EC2"
+xml_ops = "DescribeTags,DescribeVpcAttribute"
 id_template = "vpc-{rand17}"
 id_output = "VpcId"
 id_field = "VpcId"
@@ -38,6 +39,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.route_table]
 display = "EC2"
+xml_ops = "AssociateRouteTable"
 id_template = "rtb-{rand17}"
 id_output = "RouteTableId"
 id_field = "RouteTableId"
@@ -76,6 +78,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.security_group]
 display = "EC2"
+xml_ops = "AuthorizeSecurityGroupIngress,AuthorizeSecurityGroupEgress"
 id_template = "sg-{rand17}"
 id_output = "GroupId"
 id_field = "GroupId"
@@ -135,6 +138,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.address]
 display = "EC2"
+xml_ops = "AllocateAddress,DescribeAddressesAttribute"
 id_template = "eipalloc-{rand17}"
 id_output = "AllocationId"
 id_field = "AllocationId"
@@ -154,6 +158,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.nat_gateway]
 display = "EC2"
+xml_ops = "CreateNatGateway"
 id_template = "nat-{rand17}"
 id_output = "NatGatewayId"
 id_field = "NatGatewayId"
@@ -208,6 +213,50 @@ defaults = '{"Tags":[]}'
 "list_ids.DescribeSecurityGroupRules" = "SecurityGroupRuleId=SecurityGroupRuleId"
 not_found_code = "InvalidSecurityGroupRuleId.NotFound"
 generate = "OwnerId={account}"
+
+
+[crud.resources.instance]
+display = "EC2"
+xml_ops = "RunInstances,DescribeInstances,TerminateInstances,DescribeInstanceAttribute,DescribeInstanceCreditSpecifications,DescribeInstanceTypes"
+id_template = "i-{rand17}"
+id_output = "InstanceId"
+id_field = "InstanceId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:instance/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Instances"
+defaults = '{"Tags":[]}'
+not_found_code = "InvalidInstanceID.NotFound"
+
+[crud.resources.volume]
+display = "EC2"
+id_template = "vol-{rand17}"
+id_output = "VolumeId"
+id_field = "VolumeId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:volume/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "Volumes"
+defaults = '{"Tags":[]}'
+"list_ids.DescribeVolumes" = "VolumeId=VolumeId"
+not_found_code = "InvalidVolume.NotFound"
+
+
+[crud.resources.vpc_endpoint]
+display = "EC2"
+id_template = "vpce-{rand17}"
+id_output = "VpcEndpointId"
+id_field = "VpcEndpointId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:vpc-endpoint/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "VpcEndpoints"
+defaults = '{"Tags":[]}'
+"list_ids.DescribeVpcEndpoints" = "VpcEndpointId=VpcEndpointId"
+not_found_code = "InvalidVpcEndpointId.NotFound"
 
 [ops.CreateVpc]
 crud = "vpc:create"
@@ -391,4 +440,36 @@ level = "L1"
 
 [ops.DescribeAddressesAttribute]
 custom = true
+level = "L1"
+
+[ops.DescribeVolumes]
+crud = "volume:list"
+level = "L1"
+
+[ops.RunInstances]
+custom = true
+level = "L1"
+
+[ops.DescribeInstances]
+custom = true
+level = "L1"
+
+[ops.TerminateInstances]
+custom = true
+level = "L1"
+
+[ops.DescribeInstanceAttribute]
+custom = true
+level = "L1"
+
+[ops.DescribeInstanceCreditSpecifications]
+custom = true
+level = "L1"
+
+[ops.DescribeInstanceTypes]
+custom = true
+level = "L1"
+
+[ops.DescribeVpcEndpoints]
+crud = "vpc_endpoint:list"
 level = "L1"

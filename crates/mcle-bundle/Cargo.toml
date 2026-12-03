@@ -17,12 +17,16 @@ mcle-cloud-ibm = { workspace = true, optional = true }
 mcle-cloud-oci = { workspace = true, optional = true }
 mcle-svc-aws-dynamodb = { path = "../../services/aws/dynamodb", optional = true }
 mcle-svc-aws-ec2 = { path = "../../services/aws/ec2", optional = true }
+mcle-svc-aws-ecr = { path = "../../services/aws/ecr", optional = true }
+mcle-svc-aws-ecs = { path = "../../services/aws/ecs", optional = true }
+mcle-svc-aws-elbv2 = { path = "../../services/aws/elbv2", optional = true }
 mcle-svc-aws-events = { path = "../../services/aws/events", optional = true }
 mcle-svc-aws-iam = { path = "../../services/aws/iam", optional = true }
 mcle-svc-aws-imds = { path = "../../services/aws/imds", optional = true }
 mcle-svc-aws-kms = { path = "../../services/aws/kms", optional = true }
 mcle-svc-aws-lambda = { path = "../../services/aws/lambda", optional = true }
 mcle-svc-aws-logs = { path = "../../services/aws/logs", optional = true }
+mcle-svc-aws-route53 = { path = "../../services/aws/route53", optional = true }
 mcle-svc-aws-s3 = { path = "../../services/aws/s3", optional = true }
 mcle-svc-aws-secretsmanager = { path = "../../services/aws/secretsmanager", optional = true }
 mcle-svc-aws-sns = { path = "../../services/aws/sns", optional = true }
@@ -58,12 +62,16 @@ cloud-ibm = ["dep:mcle-cloud-ibm"]
 cloud-oci = ["dep:mcle-cloud-oci"]
 aws-dynamodb = ["cloud-aws", "dep:mcle-svc-aws-dynamodb"]
 aws-ec2 = ["cloud-aws", "dep:mcle-svc-aws-ec2"]
+aws-ecr = ["cloud-aws", "dep:mcle-svc-aws-ecr"]
+aws-ecs = ["cloud-aws", "dep:mcle-svc-aws-ecs"]
+aws-elbv2 = ["cloud-aws", "dep:mcle-svc-aws-elbv2"]
 aws-events = ["cloud-aws", "dep:mcle-svc-aws-events"]
 aws-iam = ["cloud-aws", "dep:mcle-svc-aws-iam"]
 aws-imds = ["cloud-aws", "dep:mcle-svc-aws-imds"]
 aws-kms = ["cloud-aws", "dep:mcle-svc-aws-kms"]
 aws-lambda = ["cloud-aws", "dep:mcle-svc-aws-lambda"]
 aws-logs = ["cloud-aws", "dep:mcle-svc-aws-logs"]
+aws-route53 = ["cloud-aws", "dep:mcle-svc-aws-route53"]
 aws-s3 = ["cloud-aws", "dep:mcle-svc-aws-s3"]
 aws-secretsmanager = ["cloud-aws", "dep:mcle-svc-aws-secretsmanager"]
 aws-sns = ["cloud-aws", "dep:mcle-svc-aws-sns"]
@@ -90,7 +98,7 @@ oci-auth = ["cloud-oci", "dep:mcle-svc-oci-auth"]
 oci-identity = ["cloud-oci", "dep:mcle-svc-oci-identity"]
 oci-imds = ["cloud-oci", "dep:mcle-svc-oci-imds"]
 oci-objectstorage = ["cloud-oci", "dep:mcle-svc-oci-objectstorage"]
-all-aws = ["cloud-aws", "aws-dynamodb", "aws-ec2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
+all-aws = ["cloud-aws", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-route53", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
 all-azure = ["cloud-azure", "azure-arm", "azure-authorization", "azure-entra", "azure-managedidentity"]
 all-gcp = ["cloud-gcp", "gcp-cloudresourcemanager", "gcp-iam", "gcp-iamcredentials", "gcp-metadata", "gcp-oauth2", "gcp-secretmanager", "gcp-sts"]
 all-ibm = ["cloud-ibm", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-resourcecontroller", "ibm-vpcmetadata"]

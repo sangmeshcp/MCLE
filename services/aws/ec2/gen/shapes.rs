@@ -195,6 +195,13 @@ pub struct AttributeBooleanValue {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AttributeValue {
+    #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AuthorizeSecurityGroupEgressRequest {
     #[serde(rename = "CidrIp", skip_serializing_if = "Option::is_none")]
     pub cidr_ip: Option<String>,
@@ -288,12 +295,85 @@ pub struct AvailabilityZoneAddress {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BlockDeviceMapping {
+    #[serde(rename = "DeviceName", skip_serializing_if = "Option::is_none")]
+    pub device_name: Option<String>,
+    #[serde(rename = "Ebs", skip_serializing_if = "Option::is_none")]
+    pub ebs: Option<Box<EbsBlockDevice>>,
+    #[serde(rename = "NoDevice", skip_serializing_if = "Option::is_none")]
+    pub no_device: Option<String>,
+    #[serde(rename = "VirtualName", skip_serializing_if = "Option::is_none")]
+    pub virtual_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BlockPublicAccessStates {
     #[serde(
         rename = "InternetGatewayBlockMode",
         skip_serializing_if = "Option::is_none"
     )]
     pub internet_gateway_block_mode: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CapacityReservationSpecification {
+    #[serde(
+        rename = "CapacityReservationPreference",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_preference: Option<String>,
+    #[serde(
+        rename = "CapacityReservationTarget",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_target: Option<Box<CapacityReservationTarget>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CapacityReservationSpecificationResponse {
+    #[serde(
+        rename = "CapacityReservationPreference",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_preference: Option<String>,
+    #[serde(
+        rename = "CapacityReservationTarget",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_target: Option<Box<CapacityReservationTargetResponse>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CapacityReservationTarget {
+    #[serde(
+        rename = "CapacityReservationId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_id: Option<String>,
+    #[serde(
+        rename = "CapacityReservationResourceGroupArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_resource_group_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CapacityReservationTargetResponse {
+    #[serde(
+        rename = "CapacityReservationId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_id: Option<String>,
+    #[serde(
+        rename = "CapacityReservationResourceGroupArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_resource_group_arn: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -308,6 +388,66 @@ pub struct ConnectionTrackingConfiguration {
     pub udp_stream_timeout: Option<i64>,
     #[serde(rename = "UdpTimeout", skip_serializing_if = "Option::is_none")]
     pub udp_timeout: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionTrackingSpecificationRequest {
+    #[serde(
+        rename = "TcpEstablishedTimeout",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tcp_established_timeout: Option<i64>,
+    #[serde(rename = "UdpStreamTimeout", skip_serializing_if = "Option::is_none")]
+    pub udp_stream_timeout: Option<i64>,
+    #[serde(rename = "UdpTimeout", skip_serializing_if = "Option::is_none")]
+    pub udp_timeout: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConnectionTrackingSpecificationResponse {
+    #[serde(
+        rename = "TcpEstablishedTimeout",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tcp_established_timeout: Option<i64>,
+    #[serde(rename = "UdpStreamTimeout", skip_serializing_if = "Option::is_none")]
+    pub udp_stream_timeout: Option<i64>,
+    #[serde(rename = "UdpTimeout", skip_serializing_if = "Option::is_none")]
+    pub udp_timeout: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CpuOptions {
+    #[serde(rename = "AmdSevSnp", skip_serializing_if = "Option::is_none")]
+    pub amd_sev_snp: Option<String>,
+    #[serde(rename = "CoreCount", skip_serializing_if = "Option::is_none")]
+    pub core_count: Option<i64>,
+    #[serde(
+        rename = "NestedVirtualization",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nested_virtualization: Option<String>,
+    #[serde(rename = "ThreadsPerCore", skip_serializing_if = "Option::is_none")]
+    pub threads_per_core: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CpuOptionsRequest {
+    #[serde(rename = "AmdSevSnp", skip_serializing_if = "Option::is_none")]
+    pub amd_sev_snp: Option<String>,
+    #[serde(rename = "CoreCount", skip_serializing_if = "Option::is_none")]
+    pub core_count: Option<i64>,
+    #[serde(
+        rename = "NestedVirtualization",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nested_virtualization: Option<String>,
+    #[serde(rename = "ThreadsPerCore", skip_serializing_if = "Option::is_none")]
+    pub threads_per_core: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -607,6 +747,30 @@ pub struct CreateVpcResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreditSpecificationRequest {
+    #[serde(rename = "CpuCredits", skip_serializing_if = "Option::is_none")]
+    pub cpu_credits: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DefaultConnectionTrackingConfiguration {
+    #[serde(
+        rename = "DefaultTcpEstablishedTimeout",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_tcp_established_timeout: Option<i64>,
+    #[serde(
+        rename = "DefaultUdpStreamTimeout",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_udp_stream_timeout: Option<i64>,
+    #[serde(rename = "DefaultUdpTimeout", skip_serializing_if = "Option::is_none")]
+    pub default_udp_timeout: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteInternetGatewayRequest {
     #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
     pub dry_run: Option<bool>,
@@ -763,6 +927,102 @@ pub struct DescribeAddressesRequest {
 pub struct DescribeAddressesResult {
     #[serde(rename = "Addresses", skip_serializing_if = "Option::is_none")]
     pub addresses: Option<Vec<Address>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeInstanceAttributeRequest {
+    #[serde(rename = "Attribute", skip_serializing_if = "Option::is_none")]
+    pub attribute: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeInstanceCreditSpecificationsRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(rename = "InstanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeInstanceCreditSpecificationsResult {
+    #[serde(
+        rename = "InstanceCreditSpecifications",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_credit_specifications: Option<Vec<InstanceCreditSpecification>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeInstanceTypesRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(
+        rename = "IncludeUnsupportedInRegion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub include_unsupported_in_region: Option<bool>,
+    #[serde(rename = "InstanceTypes", skip_serializing_if = "Option::is_none")]
+    pub instance_types: Option<Vec<String>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeInstanceTypesResult {
+    #[serde(rename = "InstanceTypes", skip_serializing_if = "Option::is_none")]
+    pub instance_types: Option<Vec<InstanceTypeInfo>>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeInstancesRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(
+        rename = "IncludeManagedResources",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub include_managed_resources: Option<bool>,
+    #[serde(rename = "InstanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeInstancesResult {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Reservations", skip_serializing_if = "Option::is_none")]
+    pub reservations: Option<Vec<Reservation>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -994,6 +1254,35 @@ pub struct DescribeTagsResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeVolumesRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(
+        rename = "IncludeManagedResources",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub include_managed_resources: Option<bool>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "VolumeIds", skip_serializing_if = "Option::is_none")]
+    pub volume_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeVolumesResult {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "Volumes", skip_serializing_if = "Option::is_none")]
+    pub volumes: Option<Vec<Volume>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeVpcAttributeRequest {
     #[serde(rename = "Attribute", skip_serializing_if = "Option::is_none")]
     pub attribute: Option<String>,
@@ -1017,6 +1306,30 @@ pub struct DescribeVpcAttributeResult {
     pub enable_network_address_usage_metrics: Option<Box<AttributeBooleanValue>>,
     #[serde(rename = "VpcId", skip_serializing_if = "Option::is_none")]
     pub vpc_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeVpcEndpointsRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "VpcEndpointIds", skip_serializing_if = "Option::is_none")]
+    pub vpc_endpoint_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeVpcEndpointsResult {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "VpcEndpoints", skip_serializing_if = "Option::is_none")]
+    pub vpc_endpoints: Option<Vec<VpcEndpoint>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1076,6 +1389,305 @@ pub struct DisassociateRouteTableRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DiskInfo {
+    #[serde(rename = "Count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(rename = "SizeInGB", skip_serializing_if = "Option::is_none")]
+    pub size_in_gb: Option<i64>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DnsEntry {
+    #[serde(rename = "DnsName", skip_serializing_if = "Option::is_none")]
+    pub dns_name: Option<String>,
+    #[serde(rename = "HostedZoneId", skip_serializing_if = "Option::is_none")]
+    pub hosted_zone_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DnsOptions {
+    #[serde(rename = "DnsRecordIpType", skip_serializing_if = "Option::is_none")]
+    pub dns_record_ip_type: Option<String>,
+    #[serde(
+        rename = "PrivateDnsOnlyForInboundResolverEndpoint",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_dns_only_for_inbound_resolver_endpoint: Option<bool>,
+    #[serde(
+        rename = "PrivateDnsPreference",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_dns_preference: Option<String>,
+    #[serde(
+        rename = "PrivateDnsSpecifiedDomains",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_dns_specified_domains: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EbsBlockDevice {
+    #[serde(rename = "AvailabilityZone", skip_serializing_if = "Option::is_none")]
+    pub availability_zone: Option<String>,
+    #[serde(rename = "AvailabilityZoneId", skip_serializing_if = "Option::is_none")]
+    pub availability_zone_id: Option<String>,
+    #[serde(
+        rename = "DeleteOnTermination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_on_termination: Option<bool>,
+    #[serde(rename = "EbsCardIndex", skip_serializing_if = "Option::is_none")]
+    pub ebs_card_index: Option<i64>,
+    #[serde(rename = "Encrypted", skip_serializing_if = "Option::is_none")]
+    pub encrypted: Option<bool>,
+    #[serde(rename = "Iops", skip_serializing_if = "Option::is_none")]
+    pub iops: Option<i64>,
+    #[serde(rename = "KmsKeyId", skip_serializing_if = "Option::is_none")]
+    pub kms_key_id: Option<String>,
+    #[serde(rename = "OutpostArn", skip_serializing_if = "Option::is_none")]
+    pub outpost_arn: Option<String>,
+    #[serde(rename = "SnapshotId", skip_serializing_if = "Option::is_none")]
+    pub snapshot_id: Option<String>,
+    #[serde(rename = "Throughput", skip_serializing_if = "Option::is_none")]
+    pub throughput: Option<i64>,
+    #[serde(
+        rename = "VolumeInitializationRate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub volume_initialization_rate: Option<i64>,
+    #[serde(rename = "VolumeSize", skip_serializing_if = "Option::is_none")]
+    pub volume_size: Option<i64>,
+    #[serde(rename = "VolumeType", skip_serializing_if = "Option::is_none")]
+    pub volume_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EbsCardInfo {
+    #[serde(
+        rename = "BaselineBandwidthInMbps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub baseline_bandwidth_in_mbps: Option<i64>,
+    #[serde(rename = "BaselineIops", skip_serializing_if = "Option::is_none")]
+    pub baseline_iops: Option<i64>,
+    #[serde(
+        rename = "BaselineThroughputInMBps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub baseline_throughput_in_m_bps: Option<f64>,
+    #[serde(rename = "EbsCardIndex", skip_serializing_if = "Option::is_none")]
+    pub ebs_card_index: Option<i64>,
+    #[serde(
+        rename = "MaximumBandwidthInMbps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_bandwidth_in_mbps: Option<i64>,
+    #[serde(rename = "MaximumIops", skip_serializing_if = "Option::is_none")]
+    pub maximum_iops: Option<i64>,
+    #[serde(
+        rename = "MaximumThroughputInMBps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_throughput_in_m_bps: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EbsInfo {
+    #[serde(
+        rename = "AttachmentLimitType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attachment_limit_type: Option<String>,
+    #[serde(rename = "EbsCards", skip_serializing_if = "Option::is_none")]
+    pub ebs_cards: Option<Vec<EbsCardInfo>>,
+    #[serde(rename = "EbsOptimizedInfo", skip_serializing_if = "Option::is_none")]
+    pub ebs_optimized_info: Option<Box<EbsOptimizedInfo>>,
+    #[serde(
+        rename = "EbsOptimizedSupport",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ebs_optimized_support: Option<String>,
+    #[serde(rename = "EncryptionSupport", skip_serializing_if = "Option::is_none")]
+    pub encryption_support: Option<String>,
+    #[serde(
+        rename = "MaximumEbsAttachments",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_ebs_attachments: Option<i64>,
+    #[serde(rename = "MaximumEbsCards", skip_serializing_if = "Option::is_none")]
+    pub maximum_ebs_cards: Option<i64>,
+    #[serde(rename = "NvmeSupport", skip_serializing_if = "Option::is_none")]
+    pub nvme_support: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EbsInstanceBlockDevice {
+    #[serde(rename = "AssociatedResource", skip_serializing_if = "Option::is_none")]
+    pub associated_resource: Option<String>,
+    #[serde(rename = "AttachTime", skip_serializing_if = "Option::is_none")]
+    pub attach_time: Option<serde_json::Value>,
+    #[serde(
+        rename = "DeleteOnTermination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_on_termination: Option<bool>,
+    #[serde(rename = "EbsCardIndex", skip_serializing_if = "Option::is_none")]
+    pub ebs_card_index: Option<i64>,
+    #[serde(rename = "Operator", skip_serializing_if = "Option::is_none")]
+    pub operator: Option<Box<OperatorResponse>>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "VolumeId", skip_serializing_if = "Option::is_none")]
+    pub volume_id: Option<String>,
+    #[serde(rename = "VolumeOwnerId", skip_serializing_if = "Option::is_none")]
+    pub volume_owner_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EbsOptimizedInfo {
+    #[serde(
+        rename = "BaselineBandwidthInMbps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub baseline_bandwidth_in_mbps: Option<i64>,
+    #[serde(rename = "BaselineIops", skip_serializing_if = "Option::is_none")]
+    pub baseline_iops: Option<i64>,
+    #[serde(
+        rename = "BaselineThroughputInMBps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub baseline_throughput_in_m_bps: Option<f64>,
+    #[serde(
+        rename = "MaximumBandwidthInMbps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_bandwidth_in_mbps: Option<i64>,
+    #[serde(rename = "MaximumIops", skip_serializing_if = "Option::is_none")]
+    pub maximum_iops: Option<i64>,
+    #[serde(
+        rename = "MaximumThroughputInMBps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_throughput_in_m_bps: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EfaInfo {
+    #[serde(
+        rename = "MaximumEfaInterfaces",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_efa_interfaces: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ElasticGpuAssociation {
+    #[serde(
+        rename = "ElasticGpuAssociationId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elastic_gpu_association_id: Option<String>,
+    #[serde(
+        rename = "ElasticGpuAssociationState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elastic_gpu_association_state: Option<String>,
+    #[serde(
+        rename = "ElasticGpuAssociationTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elastic_gpu_association_time: Option<String>,
+    #[serde(rename = "ElasticGpuId", skip_serializing_if = "Option::is_none")]
+    pub elastic_gpu_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ElasticGpuSpecification {
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ElasticInferenceAccelerator {
+    #[serde(rename = "Count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ElasticInferenceAcceleratorAssociation {
+    #[serde(
+        rename = "ElasticInferenceAcceleratorArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elastic_inference_accelerator_arn: Option<String>,
+    #[serde(
+        rename = "ElasticInferenceAcceleratorAssociationId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elastic_inference_accelerator_association_id: Option<String>,
+    #[serde(
+        rename = "ElasticInferenceAcceleratorAssociationState",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elastic_inference_accelerator_association_state: Option<String>,
+    #[serde(
+        rename = "ElasticInferenceAcceleratorAssociationTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elastic_inference_accelerator_association_time: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EnaSrdSpecificationRequest {
+    #[serde(rename = "EnaSrdEnabled", skip_serializing_if = "Option::is_none")]
+    pub ena_srd_enabled: Option<bool>,
+    #[serde(
+        rename = "EnaSrdUdpSpecification",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ena_srd_udp_specification: Option<Box<EnaSrdUdpSpecificationRequest>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EnaSrdUdpSpecificationRequest {
+    #[serde(rename = "EnaSrdUdpEnabled", skip_serializing_if = "Option::is_none")]
+    pub ena_srd_udp_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EnclaveOptions {
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EnclaveOptionsRequest {
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Filter {
     #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -1085,11 +1697,113 @@ pub struct Filter {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct FpgaDeviceInfo {
+    #[serde(rename = "Count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(rename = "Manufacturer", skip_serializing_if = "Option::is_none")]
+    pub manufacturer: Option<String>,
+    #[serde(rename = "MemoryInfo", skip_serializing_if = "Option::is_none")]
+    pub memory_info: Option<Box<FpgaDeviceMemoryInfo>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FpgaDeviceMemoryInfo {
+    #[serde(rename = "SizeInMiB", skip_serializing_if = "Option::is_none")]
+    pub size_in_mi_b: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FpgaInfo {
+    #[serde(rename = "Fpgas", skip_serializing_if = "Option::is_none")]
+    pub fpgas: Option<Vec<FpgaDeviceInfo>>,
+    #[serde(
+        rename = "TotalFpgaMemoryInMiB",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_fpga_memory_in_mi_b: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GpuDeviceInfo {
+    #[serde(rename = "Count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(rename = "GpuPartitionSize", skip_serializing_if = "Option::is_none")]
+    pub gpu_partition_size: Option<f64>,
+    #[serde(rename = "LogicalGpuCount", skip_serializing_if = "Option::is_none")]
+    pub logical_gpu_count: Option<i64>,
+    #[serde(rename = "Manufacturer", skip_serializing_if = "Option::is_none")]
+    pub manufacturer: Option<String>,
+    #[serde(rename = "MemoryInfo", skip_serializing_if = "Option::is_none")]
+    pub memory_info: Option<Box<GpuDeviceMemoryInfo>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Workloads", skip_serializing_if = "Option::is_none")]
+    pub workloads: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GpuDeviceMemoryInfo {
+    #[serde(rename = "SizeInMiB", skip_serializing_if = "Option::is_none")]
+    pub size_in_mi_b: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GpuInfo {
+    #[serde(rename = "Gpus", skip_serializing_if = "Option::is_none")]
+    pub gpus: Option<Vec<GpuDeviceInfo>>,
+    #[serde(
+        rename = "TotalGpuMemoryInMiB",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_gpu_memory_in_mi_b: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GroupIdentifier {
     #[serde(rename = "GroupId", skip_serializing_if = "Option::is_none")]
     pub group_id: Option<String>,
     #[serde(rename = "GroupName", skip_serializing_if = "Option::is_none")]
     pub group_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HibernationOptions {
+    #[serde(rename = "Configured", skip_serializing_if = "Option::is_none")]
+    pub configured: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HibernationOptionsRequest {
+    #[serde(rename = "Configured", skip_serializing_if = "Option::is_none")]
+    pub configured: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IamInstanceProfile {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct IamInstanceProfileSpecification {
+    #[serde(rename = "Arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1108,6 +1822,793 @@ pub struct IgwFirewall {
     pub firewall_arn: Option<String>,
     #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InferenceAcceleratorInfo {
+    #[serde(rename = "Accelerators", skip_serializing_if = "Option::is_none")]
+    pub accelerators: Option<Vec<InferenceDeviceInfo>>,
+    #[serde(
+        rename = "TotalInferenceMemoryInMiB",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_inference_memory_in_mi_b: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InferenceDeviceInfo {
+    #[serde(rename = "Count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(rename = "Manufacturer", skip_serializing_if = "Option::is_none")]
+    pub manufacturer: Option<String>,
+    #[serde(rename = "MemoryInfo", skip_serializing_if = "Option::is_none")]
+    pub memory_info: Option<Box<InferenceDeviceMemoryInfo>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InferenceDeviceMemoryInfo {
+    #[serde(rename = "SizeInMiB", skip_serializing_if = "Option::is_none")]
+    pub size_in_mi_b: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Instance {
+    #[serde(rename = "AmiLaunchIndex", skip_serializing_if = "Option::is_none")]
+    pub ami_launch_index: Option<i64>,
+    #[serde(rename = "Architecture", skip_serializing_if = "Option::is_none")]
+    pub architecture: Option<String>,
+    #[serde(
+        rename = "BlockDeviceMappings",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub block_device_mappings: Option<Vec<InstanceBlockDeviceMapping>>,
+    #[serde(rename = "BootMode", skip_serializing_if = "Option::is_none")]
+    pub boot_mode: Option<String>,
+    #[serde(rename = "CapacityBlockId", skip_serializing_if = "Option::is_none")]
+    pub capacity_block_id: Option<String>,
+    #[serde(
+        rename = "CapacityReservationId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_id: Option<String>,
+    #[serde(
+        rename = "CapacityReservationSpecification",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_specification: Option<Box<CapacityReservationSpecificationResponse>>,
+    #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "CpuOptions", skip_serializing_if = "Option::is_none")]
+    pub cpu_options: Option<Box<CpuOptions>>,
+    #[serde(
+        rename = "CurrentInstanceBootMode",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub current_instance_boot_mode: Option<String>,
+    #[serde(rename = "EbsOptimized", skip_serializing_if = "Option::is_none")]
+    pub ebs_optimized: Option<bool>,
+    #[serde(
+        rename = "ElasticGpuAssociations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elastic_gpu_associations: Option<Vec<ElasticGpuAssociation>>,
+    #[serde(
+        rename = "ElasticInferenceAcceleratorAssociations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elastic_inference_accelerator_associations:
+        Option<Vec<ElasticInferenceAcceleratorAssociation>>,
+    #[serde(rename = "EnaSupport", skip_serializing_if = "Option::is_none")]
+    pub ena_support: Option<bool>,
+    #[serde(rename = "EnclaveOptions", skip_serializing_if = "Option::is_none")]
+    pub enclave_options: Option<Box<EnclaveOptions>>,
+    #[serde(rename = "HibernationOptions", skip_serializing_if = "Option::is_none")]
+    pub hibernation_options: Option<Box<HibernationOptions>>,
+    #[serde(rename = "Hypervisor", skip_serializing_if = "Option::is_none")]
+    pub hypervisor: Option<String>,
+    #[serde(rename = "IamInstanceProfile", skip_serializing_if = "Option::is_none")]
+    pub iam_instance_profile: Option<Box<IamInstanceProfile>>,
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "InstanceLifecycle", skip_serializing_if = "Option::is_none")]
+    pub instance_lifecycle: Option<String>,
+    #[serde(rename = "InstanceType", skip_serializing_if = "Option::is_none")]
+    pub instance_type: Option<String>,
+    #[serde(rename = "Ipv6Address", skip_serializing_if = "Option::is_none")]
+    pub ipv6_address: Option<String>,
+    #[serde(rename = "KernelId", skip_serializing_if = "Option::is_none")]
+    pub kernel_id: Option<String>,
+    #[serde(rename = "KeyName", skip_serializing_if = "Option::is_none")]
+    pub key_name: Option<String>,
+    #[serde(rename = "LaunchTime", skip_serializing_if = "Option::is_none")]
+    pub launch_time: Option<serde_json::Value>,
+    #[serde(rename = "Licenses", skip_serializing_if = "Option::is_none")]
+    pub licenses: Option<Vec<LicenseConfiguration>>,
+    #[serde(rename = "MaintenanceOptions", skip_serializing_if = "Option::is_none")]
+    pub maintenance_options: Option<Box<InstanceMaintenanceOptions>>,
+    #[serde(rename = "MetadataOptions", skip_serializing_if = "Option::is_none")]
+    pub metadata_options: Option<Box<InstanceMetadataOptionsResponse>>,
+    #[serde(rename = "Monitoring", skip_serializing_if = "Option::is_none")]
+    pub monitoring: Option<Box<Monitoring>>,
+    #[serde(rename = "NetworkInterfaces", skip_serializing_if = "Option::is_none")]
+    pub network_interfaces: Option<Vec<InstanceNetworkInterface>>,
+    #[serde(
+        rename = "NetworkPerformanceOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_performance_options: Option<Box<InstanceNetworkPerformanceOptions>>,
+    #[serde(rename = "Operator", skip_serializing_if = "Option::is_none")]
+    pub operator: Option<Box<OperatorResponse>>,
+    #[serde(rename = "OutpostArn", skip_serializing_if = "Option::is_none")]
+    pub outpost_arn: Option<String>,
+    #[serde(rename = "Placement", skip_serializing_if = "Option::is_none")]
+    pub placement: Option<Box<Placement>>,
+    #[serde(rename = "Platform", skip_serializing_if = "Option::is_none")]
+    pub platform: Option<String>,
+    #[serde(rename = "PlatformDetails", skip_serializing_if = "Option::is_none")]
+    pub platform_details: Option<String>,
+    #[serde(rename = "PrivateDnsName", skip_serializing_if = "Option::is_none")]
+    pub private_dns_name: Option<String>,
+    #[serde(
+        rename = "PrivateDnsNameOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_dns_name_options: Option<Box<PrivateDnsNameOptionsResponse>>,
+    #[serde(rename = "PrivateIpAddress", skip_serializing_if = "Option::is_none")]
+    pub private_ip_address: Option<String>,
+    #[serde(rename = "ProductCodes", skip_serializing_if = "Option::is_none")]
+    pub product_codes: Option<Vec<ProductCode>>,
+    #[serde(rename = "PublicDnsName", skip_serializing_if = "Option::is_none")]
+    pub public_dns_name: Option<String>,
+    #[serde(rename = "PublicIpAddress", skip_serializing_if = "Option::is_none")]
+    pub public_ip_address: Option<String>,
+    #[serde(rename = "RamdiskId", skip_serializing_if = "Option::is_none")]
+    pub ramdisk_id: Option<String>,
+    #[serde(rename = "RootDeviceName", skip_serializing_if = "Option::is_none")]
+    pub root_device_name: Option<String>,
+    #[serde(rename = "RootDeviceType", skip_serializing_if = "Option::is_none")]
+    pub root_device_type: Option<String>,
+    #[serde(
+        rename = "SecondaryInterfaces",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub secondary_interfaces: Option<Vec<InstanceSecondaryInterface>>,
+    #[serde(rename = "SecurityGroups", skip_serializing_if = "Option::is_none")]
+    pub security_groups: Option<Vec<GroupIdentifier>>,
+    #[serde(rename = "SourceDestCheck", skip_serializing_if = "Option::is_none")]
+    pub source_dest_check: Option<bool>,
+    #[serde(
+        rename = "SpotInstanceRequestId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub spot_instance_request_id: Option<String>,
+    #[serde(rename = "SriovNetSupport", skip_serializing_if = "Option::is_none")]
+    pub sriov_net_support: Option<String>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<Box<InstanceState>>,
+    #[serde(rename = "StateReason", skip_serializing_if = "Option::is_none")]
+    pub state_reason: Option<Box<StateReason>>,
+    #[serde(
+        rename = "StateTransitionReason",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub state_transition_reason: Option<String>,
+    #[serde(rename = "SubnetId", skip_serializing_if = "Option::is_none")]
+    pub subnet_id: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "TpmSupport", skip_serializing_if = "Option::is_none")]
+    pub tpm_support: Option<String>,
+    #[serde(rename = "UsageOperation", skip_serializing_if = "Option::is_none")]
+    pub usage_operation: Option<String>,
+    #[serde(
+        rename = "UsageOperationUpdateTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub usage_operation_update_time: Option<serde_json::Value>,
+    #[serde(rename = "VirtualizationType", skip_serializing_if = "Option::is_none")]
+    pub virtualization_type: Option<String>,
+    #[serde(rename = "VpcId", skip_serializing_if = "Option::is_none")]
+    pub vpc_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceAttachmentEnaSrdSpecification {
+    #[serde(rename = "EnaSrdEnabled", skip_serializing_if = "Option::is_none")]
+    pub ena_srd_enabled: Option<bool>,
+    #[serde(
+        rename = "EnaSrdUdpSpecification",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ena_srd_udp_specification: Option<Box<InstanceAttachmentEnaSrdUdpSpecification>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceAttachmentEnaSrdUdpSpecification {
+    #[serde(rename = "EnaSrdUdpEnabled", skip_serializing_if = "Option::is_none")]
+    pub ena_srd_udp_enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceAttribute {
+    #[serde(
+        rename = "BlockDeviceMappings",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub block_device_mappings: Option<Vec<InstanceBlockDeviceMapping>>,
+    #[serde(rename = "DisableApiStop", skip_serializing_if = "Option::is_none")]
+    pub disable_api_stop: Option<Box<AttributeBooleanValue>>,
+    #[serde(
+        rename = "DisableApiTermination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disable_api_termination: Option<Box<AttributeBooleanValue>>,
+    #[serde(rename = "EbsOptimized", skip_serializing_if = "Option::is_none")]
+    pub ebs_optimized: Option<Box<AttributeBooleanValue>>,
+    #[serde(rename = "EnaSupport", skip_serializing_if = "Option::is_none")]
+    pub ena_support: Option<Box<AttributeBooleanValue>>,
+    #[serde(rename = "EnclaveOptions", skip_serializing_if = "Option::is_none")]
+    pub enclave_options: Option<Box<EnclaveOptions>>,
+    #[serde(rename = "Groups", skip_serializing_if = "Option::is_none")]
+    pub groups: Option<Vec<GroupIdentifier>>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(
+        rename = "InstanceInitiatedShutdownBehavior",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_initiated_shutdown_behavior: Option<Box<AttributeValue>>,
+    #[serde(rename = "InstanceType", skip_serializing_if = "Option::is_none")]
+    pub instance_type: Option<Box<AttributeValue>>,
+    #[serde(rename = "KernelId", skip_serializing_if = "Option::is_none")]
+    pub kernel_id: Option<Box<AttributeValue>>,
+    #[serde(rename = "ProductCodes", skip_serializing_if = "Option::is_none")]
+    pub product_codes: Option<Vec<ProductCode>>,
+    #[serde(rename = "RamdiskId", skip_serializing_if = "Option::is_none")]
+    pub ramdisk_id: Option<Box<AttributeValue>>,
+    #[serde(rename = "RootDeviceName", skip_serializing_if = "Option::is_none")]
+    pub root_device_name: Option<Box<AttributeValue>>,
+    #[serde(rename = "SourceDestCheck", skip_serializing_if = "Option::is_none")]
+    pub source_dest_check: Option<Box<AttributeBooleanValue>>,
+    #[serde(rename = "SriovNetSupport", skip_serializing_if = "Option::is_none")]
+    pub sriov_net_support: Option<Box<AttributeValue>>,
+    #[serde(rename = "UserData", skip_serializing_if = "Option::is_none")]
+    pub user_data: Option<Box<AttributeValue>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceBlockDeviceMapping {
+    #[serde(rename = "DeviceName", skip_serializing_if = "Option::is_none")]
+    pub device_name: Option<String>,
+    #[serde(rename = "Ebs", skip_serializing_if = "Option::is_none")]
+    pub ebs: Option<Box<EbsInstanceBlockDevice>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceCreditSpecification {
+    #[serde(rename = "CpuCredits", skip_serializing_if = "Option::is_none")]
+    pub cpu_credits: Option<String>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceIpv4Prefix {
+    #[serde(rename = "Ipv4Prefix", skip_serializing_if = "Option::is_none")]
+    pub ipv4_prefix: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceIpv6Address {
+    #[serde(rename = "Ipv6Address", skip_serializing_if = "Option::is_none")]
+    pub ipv6_address: Option<String>,
+    #[serde(rename = "IsPrimaryIpv6", skip_serializing_if = "Option::is_none")]
+    pub is_primary_ipv6: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceIpv6Prefix {
+    #[serde(rename = "Ipv6Prefix", skip_serializing_if = "Option::is_none")]
+    pub ipv6_prefix: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceMaintenanceOptions {
+    #[serde(rename = "AutoRecovery", skip_serializing_if = "Option::is_none")]
+    pub auto_recovery: Option<String>,
+    #[serde(rename = "RebootMigration", skip_serializing_if = "Option::is_none")]
+    pub reboot_migration: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceMaintenanceOptionsRequest {
+    #[serde(rename = "AutoRecovery", skip_serializing_if = "Option::is_none")]
+    pub auto_recovery: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceMarketOptionsRequest {
+    #[serde(rename = "MarketType", skip_serializing_if = "Option::is_none")]
+    pub market_type: Option<String>,
+    #[serde(rename = "SpotOptions", skip_serializing_if = "Option::is_none")]
+    pub spot_options: Option<Box<SpotMarketOptions>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceMetadataOptionsRequest {
+    #[serde(rename = "HttpEndpoint", skip_serializing_if = "Option::is_none")]
+    pub http_endpoint: Option<String>,
+    #[serde(rename = "HttpProtocolIpv6", skip_serializing_if = "Option::is_none")]
+    pub http_protocol_ipv6: Option<String>,
+    #[serde(
+        rename = "HttpPutResponseHopLimit",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub http_put_response_hop_limit: Option<i64>,
+    #[serde(rename = "HttpTokens", skip_serializing_if = "Option::is_none")]
+    pub http_tokens: Option<String>,
+    #[serde(
+        rename = "InstanceMetadataTags",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_metadata_tags: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceMetadataOptionsResponse {
+    #[serde(rename = "HttpEndpoint", skip_serializing_if = "Option::is_none")]
+    pub http_endpoint: Option<String>,
+    #[serde(rename = "HttpProtocolIpv6", skip_serializing_if = "Option::is_none")]
+    pub http_protocol_ipv6: Option<String>,
+    #[serde(
+        rename = "HttpPutResponseHopLimit",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub http_put_response_hop_limit: Option<i64>,
+    #[serde(rename = "HttpTokens", skip_serializing_if = "Option::is_none")]
+    pub http_tokens: Option<String>,
+    #[serde(
+        rename = "InstanceMetadataTags",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_metadata_tags: Option<String>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceNetworkInterface {
+    #[serde(rename = "Association", skip_serializing_if = "Option::is_none")]
+    pub association: Option<Box<InstanceNetworkInterfaceAssociation>>,
+    #[serde(rename = "Attachment", skip_serializing_if = "Option::is_none")]
+    pub attachment: Option<Box<InstanceNetworkInterfaceAttachment>>,
+    #[serde(
+        rename = "ConnectionTrackingConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub connection_tracking_configuration: Option<Box<ConnectionTrackingSpecificationResponse>>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "Groups", skip_serializing_if = "Option::is_none")]
+    pub groups: Option<Vec<GroupIdentifier>>,
+    #[serde(rename = "InterfaceType", skip_serializing_if = "Option::is_none")]
+    pub interface_type: Option<String>,
+    #[serde(rename = "Ipv4Prefixes", skip_serializing_if = "Option::is_none")]
+    pub ipv4_prefixes: Option<Vec<InstanceIpv4Prefix>>,
+    #[serde(rename = "Ipv6Addresses", skip_serializing_if = "Option::is_none")]
+    pub ipv6_addresses: Option<Vec<InstanceIpv6Address>>,
+    #[serde(rename = "Ipv6Prefixes", skip_serializing_if = "Option::is_none")]
+    pub ipv6_prefixes: Option<Vec<InstanceIpv6Prefix>>,
+    #[serde(rename = "MacAddress", skip_serializing_if = "Option::is_none")]
+    pub mac_address: Option<String>,
+    #[serde(rename = "NetworkInterfaceId", skip_serializing_if = "Option::is_none")]
+    pub network_interface_id: Option<String>,
+    #[serde(rename = "Operator", skip_serializing_if = "Option::is_none")]
+    pub operator: Option<Box<OperatorResponse>>,
+    #[serde(rename = "OwnerId", skip_serializing_if = "Option::is_none")]
+    pub owner_id: Option<String>,
+    #[serde(rename = "PrivateDnsName", skip_serializing_if = "Option::is_none")]
+    pub private_dns_name: Option<String>,
+    #[serde(rename = "PrivateIpAddress", skip_serializing_if = "Option::is_none")]
+    pub private_ip_address: Option<String>,
+    #[serde(rename = "PrivateIpAddresses", skip_serializing_if = "Option::is_none")]
+    pub private_ip_addresses: Option<Vec<InstancePrivateIpAddress>>,
+    #[serde(rename = "SourceDestCheck", skip_serializing_if = "Option::is_none")]
+    pub source_dest_check: Option<bool>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "SubnetId", skip_serializing_if = "Option::is_none")]
+    pub subnet_id: Option<String>,
+    #[serde(rename = "VpcId", skip_serializing_if = "Option::is_none")]
+    pub vpc_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceNetworkInterfaceAssociation {
+    #[serde(rename = "CarrierIp", skip_serializing_if = "Option::is_none")]
+    pub carrier_ip: Option<String>,
+    #[serde(rename = "CustomerOwnedIp", skip_serializing_if = "Option::is_none")]
+    pub customer_owned_ip: Option<String>,
+    #[serde(rename = "IpOwnerId", skip_serializing_if = "Option::is_none")]
+    pub ip_owner_id: Option<String>,
+    #[serde(rename = "PublicDnsName", skip_serializing_if = "Option::is_none")]
+    pub public_dns_name: Option<String>,
+    #[serde(rename = "PublicIp", skip_serializing_if = "Option::is_none")]
+    pub public_ip: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceNetworkInterfaceAttachment {
+    #[serde(rename = "AttachTime", skip_serializing_if = "Option::is_none")]
+    pub attach_time: Option<serde_json::Value>,
+    #[serde(rename = "AttachmentId", skip_serializing_if = "Option::is_none")]
+    pub attachment_id: Option<String>,
+    #[serde(
+        rename = "DeleteOnTermination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_on_termination: Option<bool>,
+    #[serde(rename = "DeviceIndex", skip_serializing_if = "Option::is_none")]
+    pub device_index: Option<i64>,
+    #[serde(rename = "EnaQueueCount", skip_serializing_if = "Option::is_none")]
+    pub ena_queue_count: Option<i64>,
+    #[serde(
+        rename = "EnaSrdSpecification",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ena_srd_specification: Option<Box<InstanceAttachmentEnaSrdSpecification>>,
+    #[serde(rename = "NetworkCardIndex", skip_serializing_if = "Option::is_none")]
+    pub network_card_index: Option<i64>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceNetworkInterfaceSpecification {
+    #[serde(
+        rename = "AssociateCarrierIpAddress",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub associate_carrier_ip_address: Option<bool>,
+    #[serde(
+        rename = "AssociatePublicIpAddress",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub associate_public_ip_address: Option<bool>,
+    #[serde(
+        rename = "ConnectionTrackingSpecification",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub connection_tracking_specification: Option<Box<ConnectionTrackingSpecificationRequest>>,
+    #[serde(
+        rename = "DeleteOnTermination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_on_termination: Option<bool>,
+    #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "DeviceIndex", skip_serializing_if = "Option::is_none")]
+    pub device_index: Option<i64>,
+    #[serde(rename = "EnaQueueCount", skip_serializing_if = "Option::is_none")]
+    pub ena_queue_count: Option<i64>,
+    #[serde(
+        rename = "EnaSrdSpecification",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ena_srd_specification: Option<Box<EnaSrdSpecificationRequest>>,
+    #[serde(rename = "Groups", skip_serializing_if = "Option::is_none")]
+    pub groups: Option<Vec<String>>,
+    #[serde(rename = "InterfaceType", skip_serializing_if = "Option::is_none")]
+    pub interface_type: Option<String>,
+    #[serde(rename = "Ipv4PrefixCount", skip_serializing_if = "Option::is_none")]
+    pub ipv4_prefix_count: Option<i64>,
+    #[serde(rename = "Ipv4Prefixes", skip_serializing_if = "Option::is_none")]
+    pub ipv4_prefixes: Option<Vec<Ipv4PrefixSpecificationRequest>>,
+    #[serde(rename = "Ipv6AddressCount", skip_serializing_if = "Option::is_none")]
+    pub ipv6_address_count: Option<i64>,
+    #[serde(rename = "Ipv6Addresses", skip_serializing_if = "Option::is_none")]
+    pub ipv6_addresses: Option<Vec<InstanceIpv6Address>>,
+    #[serde(rename = "Ipv6PrefixCount", skip_serializing_if = "Option::is_none")]
+    pub ipv6_prefix_count: Option<i64>,
+    #[serde(rename = "Ipv6Prefixes", skip_serializing_if = "Option::is_none")]
+    pub ipv6_prefixes: Option<Vec<Ipv6PrefixSpecificationRequest>>,
+    #[serde(rename = "NetworkCardIndex", skip_serializing_if = "Option::is_none")]
+    pub network_card_index: Option<i64>,
+    #[serde(rename = "NetworkInterfaceId", skip_serializing_if = "Option::is_none")]
+    pub network_interface_id: Option<String>,
+    #[serde(rename = "PrimaryIpv6", skip_serializing_if = "Option::is_none")]
+    pub primary_ipv6: Option<bool>,
+    #[serde(rename = "PrivateIpAddress", skip_serializing_if = "Option::is_none")]
+    pub private_ip_address: Option<String>,
+    #[serde(rename = "PrivateIpAddresses", skip_serializing_if = "Option::is_none")]
+    pub private_ip_addresses: Option<Vec<PrivateIpAddressSpecification>>,
+    #[serde(
+        rename = "SecondaryPrivateIpAddressCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub secondary_private_ip_address_count: Option<i64>,
+    #[serde(rename = "SubnetId", skip_serializing_if = "Option::is_none")]
+    pub subnet_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceNetworkPerformanceOptions {
+    #[serde(rename = "BandwidthWeighting", skip_serializing_if = "Option::is_none")]
+    pub bandwidth_weighting: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceNetworkPerformanceOptionsRequest {
+    #[serde(rename = "BandwidthWeighting", skip_serializing_if = "Option::is_none")]
+    pub bandwidth_weighting: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstancePrivateIpAddress {
+    #[serde(rename = "Association", skip_serializing_if = "Option::is_none")]
+    pub association: Option<Box<InstanceNetworkInterfaceAssociation>>,
+    #[serde(rename = "Primary", skip_serializing_if = "Option::is_none")]
+    pub primary: Option<bool>,
+    #[serde(rename = "PrivateDnsName", skip_serializing_if = "Option::is_none")]
+    pub private_dns_name: Option<String>,
+    #[serde(rename = "PrivateIpAddress", skip_serializing_if = "Option::is_none")]
+    pub private_ip_address: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceSecondaryInterface {
+    #[serde(rename = "Attachment", skip_serializing_if = "Option::is_none")]
+    pub attachment: Option<Box<InstanceSecondaryInterfaceAttachment>>,
+    #[serde(rename = "InterfaceType", skip_serializing_if = "Option::is_none")]
+    pub interface_type: Option<String>,
+    #[serde(rename = "MacAddress", skip_serializing_if = "Option::is_none")]
+    pub mac_address: Option<String>,
+    #[serde(rename = "OwnerId", skip_serializing_if = "Option::is_none")]
+    pub owner_id: Option<String>,
+    #[serde(rename = "PrivateIpAddresses", skip_serializing_if = "Option::is_none")]
+    pub private_ip_addresses: Option<Vec<InstanceSecondaryInterfacePrivateIpAddress>>,
+    #[serde(
+        rename = "SecondaryInterfaceId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub secondary_interface_id: Option<String>,
+    #[serde(rename = "SecondaryNetworkId", skip_serializing_if = "Option::is_none")]
+    pub secondary_network_id: Option<String>,
+    #[serde(rename = "SecondarySubnetId", skip_serializing_if = "Option::is_none")]
+    pub secondary_subnet_id: Option<String>,
+    #[serde(rename = "SourceDestCheck", skip_serializing_if = "Option::is_none")]
+    pub source_dest_check: Option<bool>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceSecondaryInterfaceAttachment {
+    #[serde(rename = "AttachTime", skip_serializing_if = "Option::is_none")]
+    pub attach_time: Option<serde_json::Value>,
+    #[serde(rename = "AttachmentId", skip_serializing_if = "Option::is_none")]
+    pub attachment_id: Option<String>,
+    #[serde(
+        rename = "DeleteOnTermination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_on_termination: Option<bool>,
+    #[serde(rename = "DeviceIndex", skip_serializing_if = "Option::is_none")]
+    pub device_index: Option<i64>,
+    #[serde(rename = "NetworkCardIndex", skip_serializing_if = "Option::is_none")]
+    pub network_card_index: Option<i64>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceSecondaryInterfacePrivateIpAddress {
+    #[serde(rename = "PrivateIpAddress", skip_serializing_if = "Option::is_none")]
+    pub private_ip_address: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceSecondaryInterfacePrivateIpAddressRequest {
+    #[serde(rename = "PrivateIpAddress", skip_serializing_if = "Option::is_none")]
+    pub private_ip_address: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceSecondaryInterfaceSpecificationRequest {
+    #[serde(
+        rename = "DeleteOnTermination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_on_termination: Option<bool>,
+    #[serde(rename = "DeviceIndex", skip_serializing_if = "Option::is_none")]
+    pub device_index: Option<i64>,
+    #[serde(rename = "InterfaceType", skip_serializing_if = "Option::is_none")]
+    pub interface_type: Option<String>,
+    #[serde(rename = "NetworkCardIndex", skip_serializing_if = "Option::is_none")]
+    pub network_card_index: Option<i64>,
+    #[serde(
+        rename = "PrivateIpAddressCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_ip_address_count: Option<i64>,
+    #[serde(rename = "PrivateIpAddresses", skip_serializing_if = "Option::is_none")]
+    pub private_ip_addresses: Option<Vec<InstanceSecondaryInterfacePrivateIpAddressRequest>>,
+    #[serde(rename = "SecondarySubnetId", skip_serializing_if = "Option::is_none")]
+    pub secondary_subnet_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceState {
+    #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<i64>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceStateChange {
+    #[serde(rename = "CurrentState", skip_serializing_if = "Option::is_none")]
+    pub current_state: Option<Box<InstanceState>>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(rename = "PreviousState", skip_serializing_if = "Option::is_none")]
+    pub previous_state: Option<Box<InstanceState>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceStorageInfo {
+    #[serde(rename = "Disks", skip_serializing_if = "Option::is_none")]
+    pub disks: Option<Vec<DiskInfo>>,
+    #[serde(rename = "EncryptionSupport", skip_serializing_if = "Option::is_none")]
+    pub encryption_support: Option<String>,
+    #[serde(rename = "NvmeSupport", skip_serializing_if = "Option::is_none")]
+    pub nvme_support: Option<String>,
+    #[serde(rename = "TotalSizeInGB", skip_serializing_if = "Option::is_none")]
+    pub total_size_in_gb: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InstanceTypeInfo {
+    #[serde(
+        rename = "AutoRecoverySupported",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_recovery_supported: Option<bool>,
+    #[serde(rename = "BareMetal", skip_serializing_if = "Option::is_none")]
+    pub bare_metal: Option<bool>,
+    #[serde(
+        rename = "BurstablePerformanceSupported",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub burstable_performance_supported: Option<bool>,
+    #[serde(rename = "CurrentGeneration", skip_serializing_if = "Option::is_none")]
+    pub current_generation: Option<bool>,
+    #[serde(
+        rename = "DedicatedHostsSupported",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dedicated_hosts_supported: Option<bool>,
+    #[serde(rename = "EbsInfo", skip_serializing_if = "Option::is_none")]
+    pub ebs_info: Option<Box<EbsInfo>>,
+    #[serde(rename = "FpgaInfo", skip_serializing_if = "Option::is_none")]
+    pub fpga_info: Option<Box<FpgaInfo>>,
+    #[serde(rename = "FreeTierEligible", skip_serializing_if = "Option::is_none")]
+    pub free_tier_eligible: Option<bool>,
+    #[serde(rename = "GpuInfo", skip_serializing_if = "Option::is_none")]
+    pub gpu_info: Option<Box<GpuInfo>>,
+    #[serde(
+        rename = "HibernationSupported",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hibernation_supported: Option<bool>,
+    #[serde(rename = "Hypervisor", skip_serializing_if = "Option::is_none")]
+    pub hypervisor: Option<String>,
+    #[serde(
+        rename = "InferenceAcceleratorInfo",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub inference_accelerator_info: Option<Box<InferenceAcceleratorInfo>>,
+    #[serde(
+        rename = "InstanceStorageInfo",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_storage_info: Option<Box<InstanceStorageInfo>>,
+    #[serde(
+        rename = "InstanceStorageSupported",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_storage_supported: Option<bool>,
+    #[serde(rename = "InstanceType", skip_serializing_if = "Option::is_none")]
+    pub instance_type: Option<String>,
+    #[serde(
+        rename = "MediaAcceleratorInfo",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub media_accelerator_info: Option<Box<MediaAcceleratorInfo>>,
+    #[serde(rename = "MemoryInfo", skip_serializing_if = "Option::is_none")]
+    pub memory_info: Option<Box<MemoryInfo>>,
+    #[serde(rename = "NetworkInfo", skip_serializing_if = "Option::is_none")]
+    pub network_info: Option<Box<NetworkInfo>>,
+    #[serde(rename = "NeuronInfo", skip_serializing_if = "Option::is_none")]
+    pub neuron_info: Option<Box<NeuronInfo>>,
+    #[serde(
+        rename = "NitroEnclavesSupport",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nitro_enclaves_support: Option<String>,
+    #[serde(rename = "NitroTpmInfo", skip_serializing_if = "Option::is_none")]
+    pub nitro_tpm_info: Option<Box<NitroTpmInfo>>,
+    #[serde(rename = "NitroTpmSupport", skip_serializing_if = "Option::is_none")]
+    pub nitro_tpm_support: Option<String>,
+    #[serde(rename = "PhcSupport", skip_serializing_if = "Option::is_none")]
+    pub phc_support: Option<String>,
+    #[serde(rename = "PlacementGroupInfo", skip_serializing_if = "Option::is_none")]
+    pub placement_group_info: Option<Box<PlacementGroupInfo>>,
+    #[serde(rename = "ProcessorInfo", skip_serializing_if = "Option::is_none")]
+    pub processor_info: Option<Box<ProcessorInfo>>,
+    #[serde(
+        rename = "RebootMigrationSupport",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reboot_migration_support: Option<String>,
+    #[serde(rename = "SupportedBootModes", skip_serializing_if = "Option::is_none")]
+    pub supported_boot_modes: Option<Vec<String>>,
+    #[serde(rename = "SupportedInRegion", skip_serializing_if = "Option::is_none")]
+    pub supported_in_region: Option<bool>,
+    #[serde(
+        rename = "SupportedRootDeviceTypes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_root_device_types: Option<Vec<String>>,
+    #[serde(
+        rename = "SupportedUsageClasses",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_usage_classes: Option<Vec<String>>,
+    #[serde(
+        rename = "SupportedVirtualizationTypes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_virtualization_types: Option<Vec<String>>,
+    #[serde(rename = "VCpuInfo", skip_serializing_if = "Option::is_none")]
+    pub v_cpu_info: Option<Box<VCpuInfo>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1169,7 +2670,21 @@ pub struct Ipv4PrefixSpecification {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Ipv4PrefixSpecificationRequest {
+    #[serde(rename = "Ipv4Prefix", skip_serializing_if = "Option::is_none")]
+    pub ipv4_prefix: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Ipv6PrefixSpecification {
+    #[serde(rename = "Ipv6Prefix", skip_serializing_if = "Option::is_none")]
+    pub ipv6_prefix: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Ipv6PrefixSpecificationRequest {
     #[serde(rename = "Ipv6Prefix", skip_serializing_if = "Option::is_none")]
     pub ipv6_prefix: Option<String>,
 }
@@ -1181,6 +2696,85 @@ pub struct Ipv6Range {
     pub cidr_ipv6: Option<String>,
     #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LastError {
+    #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LaunchTemplateSpecification {
+    #[serde(rename = "LaunchTemplateId", skip_serializing_if = "Option::is_none")]
+    pub launch_template_id: Option<String>,
+    #[serde(rename = "LaunchTemplateName", skip_serializing_if = "Option::is_none")]
+    pub launch_template_name: Option<String>,
+    #[serde(rename = "Version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LicenseConfiguration {
+    #[serde(
+        rename = "LicenseConfigurationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub license_configuration_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LicenseConfigurationRequest {
+    #[serde(
+        rename = "LicenseConfigurationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub license_configuration_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MediaAcceleratorInfo {
+    #[serde(rename = "Accelerators", skip_serializing_if = "Option::is_none")]
+    pub accelerators: Option<Vec<MediaDeviceInfo>>,
+    #[serde(
+        rename = "TotalMediaMemoryInMiB",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_media_memory_in_mi_b: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MediaDeviceInfo {
+    #[serde(rename = "Count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(rename = "Manufacturer", skip_serializing_if = "Option::is_none")]
+    pub manufacturer: Option<String>,
+    #[serde(rename = "MemoryInfo", skip_serializing_if = "Option::is_none")]
+    pub memory_info: Option<Box<MediaDeviceMemoryInfo>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MediaDeviceMemoryInfo {
+    #[serde(rename = "SizeInMiB", skip_serializing_if = "Option::is_none")]
+    pub size_in_mi_b: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MemoryInfo {
+    #[serde(rename = "SizeInMiB", skip_serializing_if = "Option::is_none")]
+    pub size_in_mi_b: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1251,6 +2845,15 @@ pub struct ModifyVpcAttributeRequest {
     pub enable_network_address_usage_metrics: Option<Box<AttributeBooleanValue>>,
     #[serde(rename = "VpcId", skip_serializing_if = "Option::is_none")]
     pub vpc_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Monitoring {
+    #[serde(rename = "MetricCategoryIds", skip_serializing_if = "Option::is_none")]
+    pub metric_category_ids: Option<Vec<String>>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1398,6 +3001,52 @@ pub struct NetworkAclEntry {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct NetworkCardInfo {
+    #[serde(
+        rename = "AdditionalFlexibleNetworkInterfaces",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_flexible_network_interfaces: Option<i64>,
+    #[serde(
+        rename = "BaselineBandwidthInGbps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub baseline_bandwidth_in_gbps: Option<f64>,
+    #[serde(
+        rename = "DefaultEnaQueueCountPerInterface",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_ena_queue_count_per_interface: Option<i64>,
+    #[serde(rename = "InterfaceTypes", skip_serializing_if = "Option::is_none")]
+    pub interface_types: Option<Vec<String>>,
+    #[serde(
+        rename = "MaximumEnaQueueCount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_ena_queue_count: Option<i64>,
+    #[serde(
+        rename = "MaximumEnaQueueCountPerInterface",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_ena_queue_count_per_interface: Option<i64>,
+    #[serde(
+        rename = "MaximumNetworkInterfaces",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_network_interfaces: Option<i64>,
+    #[serde(rename = "NetworkCardIndex", skip_serializing_if = "Option::is_none")]
+    pub network_card_index: Option<i64>,
+    #[serde(rename = "NetworkPerformance", skip_serializing_if = "Option::is_none")]
+    pub network_performance: Option<String>,
+    #[serde(
+        rename = "PeakBandwidthInGbps",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub peak_bandwidth_in_gbps: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct NetworkFirewallAssociation {
     #[serde(rename = "FirewallArn", skip_serializing_if = "Option::is_none")]
     pub firewall_arn: Option<String>,
@@ -1408,6 +3057,85 @@ pub struct NetworkFirewallAssociation {
         skip_serializing_if = "Option::is_none"
     )]
     pub firewall_onboarding_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NetworkInfo {
+    #[serde(
+        rename = "BandwidthWeightings",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bandwidth_weightings: Option<Vec<String>>,
+    #[serde(
+        rename = "ConnectionTrackingConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub connection_tracking_configuration: Option<Box<DefaultConnectionTrackingConfiguration>>,
+    #[serde(
+        rename = "DefaultNetworkCardIndex",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_network_card_index: Option<i64>,
+    #[serde(rename = "EfaInfo", skip_serializing_if = "Option::is_none")]
+    pub efa_info: Option<Box<EfaInfo>>,
+    #[serde(rename = "EfaSupported", skip_serializing_if = "Option::is_none")]
+    pub efa_supported: Option<bool>,
+    #[serde(rename = "EnaSrdSupported", skip_serializing_if = "Option::is_none")]
+    pub ena_srd_supported: Option<bool>,
+    #[serde(rename = "EnaSupport", skip_serializing_if = "Option::is_none")]
+    pub ena_support: Option<String>,
+    #[serde(
+        rename = "EncryptionInTransitSupported",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_in_transit_supported: Option<bool>,
+    #[serde(
+        rename = "FlexibleEnaQueuesSupport",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub flexible_ena_queues_support: Option<String>,
+    #[serde(
+        rename = "Ipv4AddressesPerInterface",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ipv4_addresses_per_interface: Option<i64>,
+    #[serde(
+        rename = "Ipv4AddressesPerSecondaryInterface",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ipv4_addresses_per_secondary_interface: Option<i64>,
+    #[serde(
+        rename = "Ipv6AddressesPerInterface",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ipv6_addresses_per_interface: Option<i64>,
+    #[serde(rename = "Ipv6Supported", skip_serializing_if = "Option::is_none")]
+    pub ipv6_supported: Option<bool>,
+    #[serde(
+        rename = "MaximumNetworkCards",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_network_cards: Option<i64>,
+    #[serde(
+        rename = "MaximumNetworkInterfaces",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_network_interfaces: Option<i64>,
+    #[serde(
+        rename = "MaximumSecondaryNetworkInterfaces",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub maximum_secondary_network_interfaces: Option<i64>,
+    #[serde(rename = "NetworkCards", skip_serializing_if = "Option::is_none")]
+    pub network_cards: Option<Vec<NetworkCardInfo>>,
+    #[serde(rename = "NetworkPerformance", skip_serializing_if = "Option::is_none")]
+    pub network_performance: Option<String>,
+    #[serde(
+        rename = "SecondaryNetworkSupported",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub secondary_network_supported: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1561,6 +3289,61 @@ pub struct NetworkInterfacePrivateIpAddress {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct NeuronDeviceCoreInfo {
+    #[serde(rename = "Count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(rename = "Version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NeuronDeviceInfo {
+    #[serde(rename = "CoreInfo", skip_serializing_if = "Option::is_none")]
+    pub core_info: Option<Box<NeuronDeviceCoreInfo>>,
+    #[serde(rename = "Count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(rename = "MemoryInfo", skip_serializing_if = "Option::is_none")]
+    pub memory_info: Option<Box<NeuronDeviceMemoryInfo>>,
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NeuronDeviceMemoryInfo {
+    #[serde(rename = "SizeInMiB", skip_serializing_if = "Option::is_none")]
+    pub size_in_mi_b: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NeuronInfo {
+    #[serde(rename = "NeuronDevices", skip_serializing_if = "Option::is_none")]
+    pub neuron_devices: Option<Vec<NeuronDeviceInfo>>,
+    #[serde(
+        rename = "TotalNeuronDeviceMemoryInMiB",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_neuron_device_memory_in_mi_b: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NitroTpmInfo {
+    #[serde(rename = "SupportedVersions", skip_serializing_if = "Option::is_none")]
+    pub supported_versions: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OperatorRequest {
+    #[serde(rename = "Principal", skip_serializing_if = "Option::is_none")]
+    pub principal: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct OperatorResponse {
     #[serde(rename = "HiddenByDefault", skip_serializing_if = "Option::is_none")]
     pub hidden_by_default: Option<bool>,
@@ -1568,6 +3351,56 @@ pub struct OperatorResponse {
     pub managed: Option<bool>,
     #[serde(rename = "Principal", skip_serializing_if = "Option::is_none")]
     pub principal: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PayerResponsibilityEntry {
+    #[serde(
+        rename = "PayerResponsibilityType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub payer_responsibility_type: Option<String>,
+    #[serde(rename = "Scope", skip_serializing_if = "Option::is_none")]
+    pub scope: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Placement {
+    #[serde(rename = "Affinity", skip_serializing_if = "Option::is_none")]
+    pub affinity: Option<String>,
+    #[serde(rename = "AvailabilityZone", skip_serializing_if = "Option::is_none")]
+    pub availability_zone: Option<String>,
+    #[serde(rename = "AvailabilityZoneId", skip_serializing_if = "Option::is_none")]
+    pub availability_zone_id: Option<String>,
+    #[serde(rename = "GroupId", skip_serializing_if = "Option::is_none")]
+    pub group_id: Option<String>,
+    #[serde(rename = "GroupName", skip_serializing_if = "Option::is_none")]
+    pub group_name: Option<String>,
+    #[serde(rename = "HostId", skip_serializing_if = "Option::is_none")]
+    pub host_id: Option<String>,
+    #[serde(
+        rename = "HostResourceGroupArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub host_resource_group_arn: Option<String>,
+    #[serde(rename = "PartitionNumber", skip_serializing_if = "Option::is_none")]
+    pub partition_number: Option<i64>,
+    #[serde(rename = "SpreadDomain", skip_serializing_if = "Option::is_none")]
+    pub spread_domain: Option<String>,
+    #[serde(rename = "Tenancy", skip_serializing_if = "Option::is_none")]
+    pub tenancy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PlacementGroupInfo {
+    #[serde(
+        rename = "SupportedStrategies",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_strategies: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1603,6 +3436,77 @@ pub struct PrivateDnsNameOptionsOnLaunch {
     pub enable_resource_name_dns_a_record: Option<bool>,
     #[serde(rename = "HostnameType", skip_serializing_if = "Option::is_none")]
     pub hostname_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PrivateDnsNameOptionsRequest {
+    #[serde(
+        rename = "EnableResourceNameDnsAAAARecord",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_resource_name_dns_aaaa_record: Option<bool>,
+    #[serde(
+        rename = "EnableResourceNameDnsARecord",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_resource_name_dns_a_record: Option<bool>,
+    #[serde(rename = "HostnameType", skip_serializing_if = "Option::is_none")]
+    pub hostname_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PrivateDnsNameOptionsResponse {
+    #[serde(
+        rename = "EnableResourceNameDnsAAAARecord",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_resource_name_dns_aaaa_record: Option<bool>,
+    #[serde(
+        rename = "EnableResourceNameDnsARecord",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_resource_name_dns_a_record: Option<bool>,
+    #[serde(rename = "HostnameType", skip_serializing_if = "Option::is_none")]
+    pub hostname_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PrivateIpAddressSpecification {
+    #[serde(rename = "Primary", skip_serializing_if = "Option::is_none")]
+    pub primary: Option<bool>,
+    #[serde(rename = "PrivateIpAddress", skip_serializing_if = "Option::is_none")]
+    pub private_ip_address: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ProcessorInfo {
+    #[serde(rename = "Manufacturer", skip_serializing_if = "Option::is_none")]
+    pub manufacturer: Option<String>,
+    #[serde(
+        rename = "SupportedArchitectures",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_architectures: Option<Vec<String>>,
+    #[serde(rename = "SupportedFeatures", skip_serializing_if = "Option::is_none")]
+    pub supported_features: Option<Vec<String>>,
+    #[serde(
+        rename = "SustainedClockSpeedInGhz",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sustained_clock_speed_in_ghz: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ProductCode {
+    #[serde(rename = "ProductCodeId", skip_serializing_if = "Option::is_none")]
+    pub product_code_id: Option<String>,
+    #[serde(rename = "ProductCodeType", skip_serializing_if = "Option::is_none")]
+    pub product_code_type: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1739,6 +3643,21 @@ pub struct ReplaceRouteRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub vpc_peering_connection_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Reservation {
+    #[serde(rename = "Groups", skip_serializing_if = "Option::is_none")]
+    pub groups: Option<Vec<GroupIdentifier>>,
+    #[serde(rename = "Instances", skip_serializing_if = "Option::is_none")]
+    pub instances: Option<Vec<Instance>>,
+    #[serde(rename = "OwnerId", skip_serializing_if = "Option::is_none")]
+    pub owner_id: Option<String>,
+    #[serde(rename = "RequesterId", skip_serializing_if = "Option::is_none")]
+    pub requester_id: Option<String>,
+    #[serde(rename = "ReservationId", skip_serializing_if = "Option::is_none")]
+    pub reservation_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1985,6 +3904,144 @@ pub struct RouteTableAssociationState {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RunInstancesMonitoringEnabled {
+    #[serde(rename = "Enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "MetricCategoryIds", skip_serializing_if = "Option::is_none")]
+    pub metric_category_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RunInstancesRequest {
+    #[serde(rename = "AdditionalInfo", skip_serializing_if = "Option::is_none")]
+    pub additional_info: Option<String>,
+    #[serde(
+        rename = "BlockDeviceMappings",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub block_device_mappings: Option<Vec<BlockDeviceMapping>>,
+    #[serde(
+        rename = "CapacityReservationSpecification",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capacity_reservation_specification: Option<Box<CapacityReservationSpecification>>,
+    #[serde(rename = "ClientToken", skip_serializing_if = "Option::is_none")]
+    pub client_token: Option<String>,
+    #[serde(rename = "CpuOptions", skip_serializing_if = "Option::is_none")]
+    pub cpu_options: Option<Box<CpuOptionsRequest>>,
+    #[serde(
+        rename = "CreditSpecification",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub credit_specification: Option<Box<CreditSpecificationRequest>>,
+    #[serde(rename = "DisableApiStop", skip_serializing_if = "Option::is_none")]
+    pub disable_api_stop: Option<bool>,
+    #[serde(
+        rename = "DisableApiTermination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disable_api_termination: Option<bool>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "EbsOptimized", skip_serializing_if = "Option::is_none")]
+    pub ebs_optimized: Option<bool>,
+    #[serde(
+        rename = "ElasticGpuSpecification",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elastic_gpu_specification: Option<Vec<ElasticGpuSpecification>>,
+    #[serde(
+        rename = "ElasticInferenceAccelerators",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elastic_inference_accelerators: Option<Vec<ElasticInferenceAccelerator>>,
+    #[serde(rename = "EnablePrimaryIpv6", skip_serializing_if = "Option::is_none")]
+    pub enable_primary_ipv6: Option<bool>,
+    #[serde(rename = "EnclaveOptions", skip_serializing_if = "Option::is_none")]
+    pub enclave_options: Option<Box<EnclaveOptionsRequest>>,
+    #[serde(rename = "HibernationOptions", skip_serializing_if = "Option::is_none")]
+    pub hibernation_options: Option<Box<HibernationOptionsRequest>>,
+    #[serde(rename = "IamInstanceProfile", skip_serializing_if = "Option::is_none")]
+    pub iam_instance_profile: Option<Box<IamInstanceProfileSpecification>>,
+    #[serde(rename = "ImageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<String>,
+    #[serde(
+        rename = "InstanceInitiatedShutdownBehavior",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_initiated_shutdown_behavior: Option<String>,
+    #[serde(
+        rename = "InstanceMarketOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_market_options: Option<Box<InstanceMarketOptionsRequest>>,
+    #[serde(rename = "InstanceType", skip_serializing_if = "Option::is_none")]
+    pub instance_type: Option<String>,
+    #[serde(rename = "Ipv6AddressCount", skip_serializing_if = "Option::is_none")]
+    pub ipv6_address_count: Option<i64>,
+    #[serde(rename = "Ipv6Addresses", skip_serializing_if = "Option::is_none")]
+    pub ipv6_addresses: Option<Vec<InstanceIpv6Address>>,
+    #[serde(rename = "KernelId", skip_serializing_if = "Option::is_none")]
+    pub kernel_id: Option<String>,
+    #[serde(rename = "KeyName", skip_serializing_if = "Option::is_none")]
+    pub key_name: Option<String>,
+    #[serde(rename = "LaunchTemplate", skip_serializing_if = "Option::is_none")]
+    pub launch_template: Option<Box<LaunchTemplateSpecification>>,
+    #[serde(
+        rename = "LicenseSpecifications",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub license_specifications: Option<Vec<LicenseConfigurationRequest>>,
+    #[serde(rename = "MaintenanceOptions", skip_serializing_if = "Option::is_none")]
+    pub maintenance_options: Option<Box<InstanceMaintenanceOptionsRequest>>,
+    #[serde(rename = "MaxCount", skip_serializing_if = "Option::is_none")]
+    pub max_count: Option<i64>,
+    #[serde(rename = "MetadataOptions", skip_serializing_if = "Option::is_none")]
+    pub metadata_options: Option<Box<InstanceMetadataOptionsRequest>>,
+    #[serde(rename = "MinCount", skip_serializing_if = "Option::is_none")]
+    pub min_count: Option<i64>,
+    #[serde(rename = "Monitoring", skip_serializing_if = "Option::is_none")]
+    pub monitoring: Option<Box<RunInstancesMonitoringEnabled>>,
+    #[serde(rename = "NetworkInterfaces", skip_serializing_if = "Option::is_none")]
+    pub network_interfaces: Option<Vec<InstanceNetworkInterfaceSpecification>>,
+    #[serde(
+        rename = "NetworkPerformanceOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_performance_options: Option<Box<InstanceNetworkPerformanceOptionsRequest>>,
+    #[serde(rename = "Operator", skip_serializing_if = "Option::is_none")]
+    pub operator: Option<Box<OperatorRequest>>,
+    #[serde(rename = "Placement", skip_serializing_if = "Option::is_none")]
+    pub placement: Option<Box<Placement>>,
+    #[serde(
+        rename = "PrivateDnsNameOptions",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_dns_name_options: Option<Box<PrivateDnsNameOptionsRequest>>,
+    #[serde(rename = "PrivateIpAddress", skip_serializing_if = "Option::is_none")]
+    pub private_ip_address: Option<String>,
+    #[serde(rename = "RamdiskId", skip_serializing_if = "Option::is_none")]
+    pub ramdisk_id: Option<String>,
+    #[serde(
+        rename = "SecondaryInterfaces",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub secondary_interfaces: Option<Vec<InstanceSecondaryInterfaceSpecificationRequest>>,
+    #[serde(rename = "SecurityGroupIds", skip_serializing_if = "Option::is_none")]
+    pub security_group_ids: Option<Vec<String>>,
+    #[serde(rename = "SecurityGroups", skip_serializing_if = "Option::is_none")]
+    pub security_groups: Option<Vec<String>>,
+    #[serde(rename = "SubnetId", skip_serializing_if = "Option::is_none")]
+    pub subnet_id: Option<String>,
+    #[serde(rename = "TagSpecifications", skip_serializing_if = "Option::is_none")]
+    pub tag_specifications: Option<Vec<TagSpecification>>,
+    #[serde(rename = "UserData", skip_serializing_if = "Option::is_none")]
+    pub user_data: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SecurityGroup {
     #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -2007,6 +4064,15 @@ pub struct SecurityGroup {
     pub tags: Option<Vec<Tag>>,
     #[serde(rename = "VpcId", skip_serializing_if = "Option::is_none")]
     pub vpc_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SecurityGroupIdentifier {
+    #[serde(rename = "GroupId", skip_serializing_if = "Option::is_none")]
+    pub group_id: Option<String>,
+    #[serde(rename = "GroupName", skip_serializing_if = "Option::is_none")]
+    pub group_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2049,6 +4115,36 @@ pub struct SecurityGroupRule {
     pub tags: Option<Vec<Tag>>,
     #[serde(rename = "ToPort", skip_serializing_if = "Option::is_none")]
     pub to_port: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SpotMarketOptions {
+    #[serde(
+        rename = "BlockDurationMinutes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub block_duration_minutes: Option<i64>,
+    #[serde(
+        rename = "InstanceInterruptionBehavior",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_interruption_behavior: Option<String>,
+    #[serde(rename = "MaxPrice", skip_serializing_if = "Option::is_none")]
+    pub max_price: Option<String>,
+    #[serde(rename = "SpotInstanceType", skip_serializing_if = "Option::is_none")]
+    pub spot_instance_type: Option<String>,
+    #[serde(rename = "ValidUntil", skip_serializing_if = "Option::is_none")]
+    pub valid_until: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StateReason {
+    #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2145,6 +4241,15 @@ pub struct SubnetCidrBlockState {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SubnetIpPrefixes {
+    #[serde(rename = "IpPrefixes", skip_serializing_if = "Option::is_none")]
+    pub ip_prefixes: Option<Vec<String>>,
+    #[serde(rename = "SubnetId", skip_serializing_if = "Option::is_none")]
+    pub subnet_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SubnetIpv6CidrBlockAssociation {
     #[serde(rename = "AssociationId", skip_serializing_if = "Option::is_none")]
     pub association_id: Option<String>,
@@ -2194,6 +4299,29 @@ pub struct TagSpecification {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TerminateInstancesRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "Force", skip_serializing_if = "Option::is_none")]
+    pub force: Option<bool>,
+    #[serde(rename = "InstanceIds", skip_serializing_if = "Option::is_none")]
+    pub instance_ids: Option<Vec<String>>,
+    #[serde(rename = "SkipOsShutdown", skip_serializing_if = "Option::is_none")]
+    pub skip_os_shutdown: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TerminateInstancesResult {
+    #[serde(
+        rename = "TerminatingInstances",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub terminating_instances: Option<Vec<InstanceStateChange>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UserIdGroupPair {
     #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -2212,6 +4340,110 @@ pub struct UserIdGroupPair {
         skip_serializing_if = "Option::is_none"
     )]
     pub vpc_peering_connection_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VCpuInfo {
+    #[serde(rename = "DefaultCores", skip_serializing_if = "Option::is_none")]
+    pub default_cores: Option<i64>,
+    #[serde(
+        rename = "DefaultThreadsPerCore",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_threads_per_core: Option<i64>,
+    #[serde(rename = "DefaultVCpus", skip_serializing_if = "Option::is_none")]
+    pub default_v_cpus: Option<i64>,
+    #[serde(rename = "ValidCores", skip_serializing_if = "Option::is_none")]
+    pub valid_cores: Option<Vec<i64>>,
+    #[serde(
+        rename = "ValidThreadsPerCore",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub valid_threads_per_core: Option<Vec<i64>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Volume {
+    #[serde(rename = "Attachments", skip_serializing_if = "Option::is_none")]
+    pub attachments: Option<Vec<VolumeAttachment>>,
+    #[serde(rename = "AvailabilityZone", skip_serializing_if = "Option::is_none")]
+    pub availability_zone: Option<String>,
+    #[serde(rename = "AvailabilityZoneId", skip_serializing_if = "Option::is_none")]
+    pub availability_zone_id: Option<String>,
+    #[serde(rename = "CreateTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<serde_json::Value>,
+    #[serde(rename = "Encrypted", skip_serializing_if = "Option::is_none")]
+    pub encrypted: Option<bool>,
+    #[serde(rename = "FastRestored", skip_serializing_if = "Option::is_none")]
+    pub fast_restored: Option<bool>,
+    #[serde(rename = "Iops", skip_serializing_if = "Option::is_none")]
+    pub iops: Option<i64>,
+    #[serde(rename = "KmsKeyId", skip_serializing_if = "Option::is_none")]
+    pub kms_key_id: Option<String>,
+    #[serde(rename = "MultiAttachEnabled", skip_serializing_if = "Option::is_none")]
+    pub multi_attach_enabled: Option<bool>,
+    #[serde(rename = "Operator", skip_serializing_if = "Option::is_none")]
+    pub operator: Option<Box<OperatorResponse>>,
+    #[serde(rename = "OutpostArn", skip_serializing_if = "Option::is_none")]
+    pub outpost_arn: Option<String>,
+    #[serde(rename = "OwnerId", skip_serializing_if = "Option::is_none")]
+    pub owner_id: Option<String>,
+    #[serde(rename = "Size", skip_serializing_if = "Option::is_none")]
+    pub size: Option<i64>,
+    #[serde(rename = "SnapshotId", skip_serializing_if = "Option::is_none")]
+    pub snapshot_id: Option<String>,
+    #[serde(rename = "SourceVolumeId", skip_serializing_if = "Option::is_none")]
+    pub source_volume_id: Option<String>,
+    #[serde(rename = "SseType", skip_serializing_if = "Option::is_none")]
+    pub sse_type: Option<String>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "Throughput", skip_serializing_if = "Option::is_none")]
+    pub throughput: Option<i64>,
+    #[serde(rename = "VolumeArn", skip_serializing_if = "Option::is_none")]
+    pub volume_arn: Option<String>,
+    #[serde(rename = "VolumeId", skip_serializing_if = "Option::is_none")]
+    pub volume_id: Option<String>,
+    #[serde(
+        rename = "VolumeInitializationRate",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub volume_initialization_rate: Option<i64>,
+    #[serde(rename = "VolumeType", skip_serializing_if = "Option::is_none")]
+    pub volume_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VolumeAttachment {
+    #[serde(rename = "AssociatedResource", skip_serializing_if = "Option::is_none")]
+    pub associated_resource: Option<String>,
+    #[serde(rename = "AttachTime", skip_serializing_if = "Option::is_none")]
+    pub attach_time: Option<serde_json::Value>,
+    #[serde(
+        rename = "DeleteOnTermination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_on_termination: Option<bool>,
+    #[serde(rename = "Device", skip_serializing_if = "Option::is_none")]
+    pub device: Option<String>,
+    #[serde(rename = "EbsCardIndex", skip_serializing_if = "Option::is_none")]
+    pub ebs_card_index: Option<i64>,
+    #[serde(rename = "InstanceId", skip_serializing_if = "Option::is_none")]
+    pub instance_id: Option<String>,
+    #[serde(
+        rename = "InstanceOwningService",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub instance_owning_service: Option<String>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "VolumeId", skip_serializing_if = "Option::is_none")]
+    pub volume_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2391,6 +4623,72 @@ pub struct VpcEncryptionControlExclusions {
     pub vpc_lattice: Option<Box<VpcEncryptionControlExclusion>>,
     #[serde(rename = "VpcPeering", skip_serializing_if = "Option::is_none")]
     pub vpc_peering: Option<Box<VpcEncryptionControlExclusion>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VpcEndpoint {
+    #[serde(rename = "CreationTimestamp", skip_serializing_if = "Option::is_none")]
+    pub creation_timestamp: Option<serde_json::Value>,
+    #[serde(rename = "DnsEntries", skip_serializing_if = "Option::is_none")]
+    pub dns_entries: Option<Vec<DnsEntry>>,
+    #[serde(rename = "DnsOptions", skip_serializing_if = "Option::is_none")]
+    pub dns_options: Option<Box<DnsOptions>>,
+    #[serde(rename = "FailureReason", skip_serializing_if = "Option::is_none")]
+    pub failure_reason: Option<String>,
+    #[serde(rename = "Groups", skip_serializing_if = "Option::is_none")]
+    pub groups: Option<Vec<SecurityGroupIdentifier>>,
+    #[serde(rename = "IpAddressType", skip_serializing_if = "Option::is_none")]
+    pub ip_address_type: Option<String>,
+    #[serde(rename = "Ipv4Prefixes", skip_serializing_if = "Option::is_none")]
+    pub ipv4_prefixes: Option<Vec<SubnetIpPrefixes>>,
+    #[serde(rename = "Ipv6Prefixes", skip_serializing_if = "Option::is_none")]
+    pub ipv6_prefixes: Option<Vec<SubnetIpPrefixes>>,
+    #[serde(rename = "LastError", skip_serializing_if = "Option::is_none")]
+    pub last_error: Option<Box<LastError>>,
+    #[serde(
+        rename = "NetworkInterfaceIds",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub network_interface_ids: Option<Vec<String>>,
+    #[serde(rename = "OwnerId", skip_serializing_if = "Option::is_none")]
+    pub owner_id: Option<String>,
+    #[serde(
+        rename = "PayerResponsibilities",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub payer_responsibilities: Option<Vec<PayerResponsibilityEntry>>,
+    #[serde(rename = "PolicyDocument", skip_serializing_if = "Option::is_none")]
+    pub policy_document: Option<String>,
+    #[serde(rename = "PrivateDnsEnabled", skip_serializing_if = "Option::is_none")]
+    pub private_dns_enabled: Option<bool>,
+    #[serde(rename = "RequesterManaged", skip_serializing_if = "Option::is_none")]
+    pub requester_managed: Option<bool>,
+    #[serde(
+        rename = "ResourceConfigurationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resource_configuration_arn: Option<String>,
+    #[serde(rename = "RouteTableIds", skip_serializing_if = "Option::is_none")]
+    pub route_table_ids: Option<Vec<String>>,
+    #[serde(rename = "ServiceName", skip_serializing_if = "Option::is_none")]
+    pub service_name: Option<String>,
+    #[serde(rename = "ServiceNetworkArn", skip_serializing_if = "Option::is_none")]
+    pub service_network_arn: Option<String>,
+    #[serde(rename = "ServiceRegion", skip_serializing_if = "Option::is_none")]
+    pub service_region: Option<String>,
+    #[serde(rename = "State", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "SubnetIds", skip_serializing_if = "Option::is_none")]
+    pub subnet_ids: Option<Vec<String>>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "VpcEndpointId", skip_serializing_if = "Option::is_none")]
+    pub vpc_endpoint_id: Option<String>,
+    #[serde(rename = "VpcEndpointType", skip_serializing_if = "Option::is_none")]
+    pub vpc_endpoint_type: Option<String>,
+    #[serde(rename = "VpcId", skip_serializing_if = "Option::is_none")]
+    pub vpc_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

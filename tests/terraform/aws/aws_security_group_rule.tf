@@ -1,3 +1,5 @@
+# verifies(L1): aws/ec2: AuthorizeSecurityGroupIngress, CreateSecurityGroup, CreateVpc, DeleteSecurityGroup, DeleteVpc, DescribeNetworkAcls, DescribeNetworkInterfaces, DescribeRouteTables, DescribeSecurityGroupRules, DescribeSecurityGroups, DescribeVpcAttribute, DescribeVpcs, RevokeSecurityGroupEgress, RevokeSecurityGroupIngress
+
 resource "aws_vpc" "v" {
   cidr_block = "10.20.0.0/16"
 }

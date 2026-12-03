@@ -151,7 +151,7 @@ def main():
         proc.wait(timeout=5)
         shutil.rmtree(os.path.join(d, ".plugins"), ignore_errors=True)
     out = os.environ.get("TF_RESULTS") or os.path.join(ROOT, "coverage", "terraform", f"results-{cloud}.json")
-    if not sys.argv[2:]:
+    if not sys.argv[2:] or os.environ.get("TF_RESULTS"):
         with open(out, "w") as f:
             json.dump({"cloud": cloud, "results": [{k: v for k, v in x.items() if k != "log"} for x in results]}, f, indent=2)
             f.write("\n")

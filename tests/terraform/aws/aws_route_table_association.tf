@@ -1,3 +1,5 @@
+# verifies(L1): aws/ec2: AssociateRouteTable, CreateRouteTable, CreateSubnet, CreateVpc, DeleteRouteTable, DeleteSubnet, DeleteVpc, DescribeNetworkAcls, DescribeNetworkInterfaces, DescribeRouteTables, DescribeSecurityGroups, DescribeSubnets, DescribeVpcAttribute, DescribeVpcs, DisassociateRouteTable
+
 resource "aws_vpc" "v" {
   cidr_block = "10.20.0.0/16"
 }

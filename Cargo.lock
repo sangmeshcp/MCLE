@@ -823,12 +823,16 @@ dependencies = [
  "mcle-sdk",
  "mcle-svc-aws-dynamodb",
  "mcle-svc-aws-ec2",
+ "mcle-svc-aws-ecr",
+ "mcle-svc-aws-ecs",
+ "mcle-svc-aws-elbv2",
  "mcle-svc-aws-events",
  "mcle-svc-aws-iam",
  "mcle-svc-aws-imds",
  "mcle-svc-aws-kms",
  "mcle-svc-aws-lambda",
  "mcle-svc-aws-logs",
+ "mcle-svc-aws-route53",
  "mcle-svc-aws-s3",
  "mcle-svc-aws-secretsmanager",
  "mcle-svc-aws-sns",
@@ -1084,6 +1088,48 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-ecr"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-ecs"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-elbv2"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-events"
 version = "0.1.0"
 dependencies = [
@@ -1165,6 +1211,20 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-route53"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -1681,9 +1741,9 @@ dependencies = [
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.18"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pkcs1"

@@ -1,3 +1,5 @@
+# verifies(L1): aws/ec2: AllocateAddress, AttachInternetGateway, CreateInternetGateway, CreateNatGateway, CreateSubnet, CreateVpc, DeleteInternetGateway, DeleteNatGateway, DeleteSubnet, DeleteVpc, DescribeAddresses, DescribeAddressesAttribute, DescribeInternetGateways, DescribeNatGateways, DescribeNetworkAcls, DescribeNetworkInterfaces, DescribeRouteTables, DescribeSecurityGroups, DescribeSubnets, DescribeVpcAttribute, DescribeVpcs, DetachInternetGateway, ReleaseAddress
+
 resource "aws_vpc" "v" {
   cidr_block = "10.20.0.0/16"
 }

@@ -93,6 +93,10 @@ fn value(v: &Value, style: &Style<'_>, out: &mut String) {
 
 /// Writes member `key` with value `v`.
 pub fn member(key: &str, v: &Value, style: &Style<'_>, out: &mut String) {
+    member_as(key, None, v, style, out);
+}
+
+fn member_as(key: &str, rename: Option<&str>, v: &Value, style: &Style<'_>, out: &mut String) {
     if v.is_null() {
         return;
     }
@@ -114,7 +118,8 @@ pub fn member(key: &str, v: &Value, style: &Style<'_>, out: &mut String) {
         return;
     }
     let h = |kind: &str| (style.hint)(&format!("xml.{kind}.{key}"));
-    let name = h("name")
+    let name = rename
+        .or_else(|| h("name"))
         .map(str::to_string)
         .unwrap_or_else(|| (style.rename)(key));
     let flat = h("flat").is_some();
@@ -171,10 +176,16 @@ pub fn member(key: &str, v: &Value, style: &Style<'_>, out: &mut String) {
 
 /// Encodes the members of `obj` (an object) as sibling elements.
 pub fn members(obj: &Value, style: &Style<'_>) -> String {
+    members_of("", obj, style)
+}
+
+/// Like [`members`], for the output of `op`: `xml.name.{op}.{member}` names its top-level members.
+pub fn members_of(op: &str, obj: &Value, style: &Style<'_>) -> String {
     let mut out = String::new();
     if let Some(m) = obj.as_object() {
         for (k, v) in m.iter().filter(|(k, _)| !k.starts_with('@')) {
-            member(k, v, style, &mut out);
+            let scoped = (style.hint)(&format!("xml.name.{op}.{k}"));
+            member_as(k, scoped, v, style, &mut out);
         }
     }
     out
@@ -185,6 +196,30 @@ pub fn members(obj: &Value, style: &Style<'_>) -> String {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn op_scoped_names_apply_to_top_level_members_only() {
+        let hints = |k: &str| match k {
+            "xml.name.Addresses" => Some("addressSet"),
+            "xml.name.DescribeAddresses.Addresses" => Some("addressesSet"),
+            _ => None,
+        };
+        let style = Style {
+            default_item: "item",
+            hint: &hints,
+            rename: lower_first,
+            wire: false,
+        };
+        let v = json!({"Addresses": [{"Addresses": []}]});
+        assert_eq!(
+            members_of("DescribeAddresses", &v, &style),
+            "<addressesSet><item><addressSet></addressSet></item></addressesSet>"
+        );
+        assert_eq!(
+            members_of("Other", &v, &style),
+            "<addressSet><item><addressSet></addressSet></item></addressSet>"
+        );
+    }
 
     #[test]
     fn maps_lists_names_and_flattening() {

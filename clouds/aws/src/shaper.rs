@@ -5,7 +5,8 @@
 //! Hints: `name_field`, `id_field`, `arn_template`, `arn_output`, `name_output` (empty to omit),
 //! `id_template`/`id_output` (server-generated ids), `list_field`, `list_item_fields`,
 //! `created_field`, `updated_field`, `deleted_field`, `redact`, `defaults` (JSON object),
-//! `returns` (`ident` | `record` | `empty`), `wrap` (nest the view under a member),
+//! `returns` (`ident` | `record` | `empty`), `wrap` (nest the view under a member; `Member[]`
+//! nests it as a one-element list),
 //! `read_map` (fold scalar fields into a map member), `time_format` (`epoch` | `epoch_ms` | `epoch_int` | `iso`),
 //! `returns = "fields:A,B"` (only those members), `list_pluck` (list one member's values),
 //! Attribute ops on a resource (sub-documents such as a bucket policy), per operation:
@@ -214,6 +215,7 @@ impl AwsShaper {
             v = json!({ map: folded });
         }
         match hint(res, ctx, "wrap").filter(|w| !w.is_empty()) {
+            Some(w) if w.ends_with("[]") => json!({ w.trim_end_matches("[]"): [v] }),
             Some(w) => json!({ w: v }),
             None => v,
         }
@@ -398,7 +400,7 @@ impl AwsShaper {
                 let body = format!(
                     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<{root} xmlns=\"{}\">{}</{root}>",
                     xml::escape(ns),
-                    xml::members(&value, &style)
+                    xml::members_of(&ctx.op, &value, &style)
                 );
                 query::xml_output(status, body)
             }
@@ -487,6 +489,9 @@ impl CrudShaper for AwsShaper {
                 Some("strip_scheme") => rest.trim_end_matches('/').to_string(),
                 _ => raw.rsplit('/').next().unwrap_or_default().to_string(),
             }
+        } else if let Some(sep) = res.hint("id_trim") {
+            // `family:revision` style ids name the resource before the separator.
+            raw.split(sep).next().unwrap_or_default().to_string()
         } else {
             raw
         };
@@ -704,4 +709,51 @@ impl CrudShaper for AwsShaper {
         ))
         .with_code(res.hint("exists_code").unwrap_or("ResourceExistsException"))
     }
+}
+
+/// Filters `recs` for list operation `op` by `list_match.<Op>` = `InputKey=BodyField;…`: a
+/// record matches when, for every input key the request sets, one of its values equals the
+/// body field (or an element of it, for list fields). When the request names values that match
+/// nothing and `list_missing.<Op>` is set, that error code is returned.
+pub fn filter_list(
+    res: &CrudResource,
+    op: &str,
+    input: &Map<String, Value>,
+    recs: Vec<CrudRecord>,
+) -> Result<Vec<CrudRecord>, CloudError> {
+    let Some(spec) = res.hint(&format!("list_match.{op}")) else {
+        return Ok(recs);
+    };
+    let wanted = |v: &Value| -> Vec<Value> {
+        match v {
+            Value::Array(a) => a.clone(),
+            Value::Null => vec![],
+            other => vec![other.clone()],
+        }
+    };
+    let mut out = recs;
+    for pair in spec.split(';') {
+        let Some((key, field)) = pair.split_once('=') else {
+            continue;
+        };
+        let values = wanted(input.get(key).unwrap_or(&Value::Null));
+        if values.is_empty() {
+            continue;
+        }
+        out.retain(|r| match r.body.get(field) {
+            Some(Value::Array(a)) => a.iter().any(|x| values.contains(x)),
+            Some(v) => values.contains(v),
+            None => false,
+        });
+        if out.is_empty() {
+            if let Some(code) = res.hint(&format!("list_missing.{op}")) {
+                return Err(CloudError::not_found(format!(
+                    "One or more {} not found",
+                    res.type_name.replace('_', " ")
+                ))
+                .with_code(code));
+            }
+        }
+    }
+    Ok(out)
 }

@@ -22,8 +22,8 @@ pub trait Api: Send + Sync {
     async fn add_permission(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AddPermissionRequest>,
+    ) -> Result<AddPermissionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn checkpoint_durable_execution(
@@ -232,15 +232,15 @@ pub trait Api: Send + Sync {
     async fn get_function_code_signing_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetFunctionCodeSigningConfigRequest>,
+    ) -> Result<GetFunctionCodeSigningConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_function_concurrency(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetFunctionConcurrencyRequest>,
+    ) -> Result<GetFunctionConcurrencyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_function_configuration(
@@ -253,15 +253,15 @@ pub trait Api: Send + Sync {
     async fn get_function_event_invoke_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetFunctionEventInvokeConfigRequest>,
+    ) -> Result<FunctionEventInvokeConfig, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_function_recursion_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetFunctionRecursionConfigRequest>,
+    ) -> Result<GetFunctionRecursionConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_function_scaling_config(
@@ -302,8 +302,8 @@ pub trait Api: Send + Sync {
     async fn get_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetPolicyRequest>,
+    ) -> Result<GetPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_provisioned_concurrency_config(
@@ -323,8 +323,8 @@ pub trait Api: Send + Sync {
     async fn get_runtime_management_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRuntimeManagementConfigRequest>,
+    ) -> Result<GetRuntimeManagementConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn invoke(
@@ -442,15 +442,15 @@ pub trait Api: Send + Sync {
     async fn list_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTagsRequest>,
+    ) -> Result<ListTagsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_versions_by_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListVersionsByFunctionRequest>,
+    ) -> Result<ListVersionsByFunctionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn pause_durable_execution(
@@ -540,7 +540,7 @@ pub trait Api: Send + Sync {
     async fn remove_permission(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<RemovePermissionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -582,7 +582,7 @@ pub trait Api: Send + Sync {
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<TagResourceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -681,7 +681,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ADD_PERMISSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AddPermissionRequest = decode(&input.body)?;
             encode(
                 api.add_permission(ctx, Request { body, raw: input })
                     .await?,
@@ -879,14 +879,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_function(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_FUNCTION_CODE_SIGNING_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetFunctionCodeSigningConfigRequest = decode(&input.body)?;
             encode(
                 api.get_function_code_signing_config(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_FUNCTION_CONCURRENCY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetFunctionConcurrencyRequest = decode(&input.body)?;
             encode(
                 api.get_function_concurrency(ctx, Request { body, raw: input })
                     .await?,
@@ -900,14 +900,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_FUNCTION_EVENT_INVOKE_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetFunctionEventInvokeConfigRequest = decode(&input.body)?;
             encode(
                 api.get_function_event_invoke_config(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_FUNCTION_RECURSION_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetFunctionRecursionConfigRequest = decode(&input.body)?;
             encode(
                 api.get_function_recursion_config(ctx, Request { body, raw: input })
                     .await?,
@@ -949,7 +949,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetPolicyRequest = decode(&input.body)?;
             encode(api.get_policy(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_PROVISIONED_CONCURRENCY_CONFIG => {
@@ -967,7 +967,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_RUNTIME_MANAGEMENT_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRuntimeManagementConfigRequest = decode(&input.body)?;
             encode(
                 api.get_runtime_management_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1074,11 +1074,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTagsRequest = decode(&input.body)?;
             encode(api.list_tags(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_VERSIONS_BY_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListVersionsByFunctionRequest = decode(&input.body)?;
             encode(
                 api.list_versions_by_function(ctx, Request { body, raw: input })
                     .await?,
@@ -1169,7 +1169,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REMOVE_PERMISSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemovePermissionRequest = decode(&input.body)?;
             encode(
                 api.remove_permission(ctx, Request { body, raw: input })
                     .await?,
@@ -1211,7 +1211,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagResourceRequest = decode(&input.body)?;
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {

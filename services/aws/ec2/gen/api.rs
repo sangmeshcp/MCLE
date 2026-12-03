@@ -2472,8 +2472,8 @@ pub trait Api: Send + Sync {
     async fn describe_instance_attribute(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeInstanceAttributeRequest>,
+    ) -> Result<InstanceAttribute, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_instance_connect_endpoints(
@@ -2486,8 +2486,8 @@ pub trait Api: Send + Sync {
     async fn describe_instance_credit_specifications(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeInstanceCreditSpecificationsRequest>,
+    ) -> Result<DescribeInstanceCreditSpecificationsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_instance_event_notification_attributes(
@@ -2549,15 +2549,15 @@ pub trait Api: Send + Sync {
     async fn describe_instance_types(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeInstanceTypesRequest>,
+    ) -> Result<DescribeInstanceTypesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeInstancesRequest>,
+    ) -> Result<DescribeInstancesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_internet_gateways(
@@ -3277,8 +3277,8 @@ pub trait Api: Send + Sync {
     async fn describe_volumes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVolumesRequest>,
+    ) -> Result<DescribeVolumesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_volumes_modifications(
@@ -3375,8 +3375,8 @@ pub trait Api: Send + Sync {
     async fn describe_vpc_endpoints(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeVpcEndpointsRequest>,
+    ) -> Result<DescribeVpcEndpointsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_vpc_peering_connections(
@@ -5643,8 +5643,8 @@ pub trait Api: Send + Sync {
     async fn run_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RunInstancesRequest>,
+    ) -> Result<Reservation, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn run_scheduled_instances(
@@ -5734,8 +5734,8 @@ pub trait Api: Send + Sync {
     async fn terminate_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TerminateInstancesRequest>,
+    ) -> Result<TerminateInstancesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn unassign_ipv6_addresses(
@@ -8340,7 +8340,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_INSTANCE_ATTRIBUTE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeInstanceAttributeRequest = decode(&input.body)?;
             encode(
                 api.describe_instance_attribute(ctx, Request { body, raw: input })
                     .await?,
@@ -8354,7 +8354,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_INSTANCE_CREDIT_SPECIFICATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeInstanceCreditSpecificationsRequest = decode(&input.body)?;
             encode(
                 api.describe_instance_credit_specifications(ctx, Request { body, raw: input })
                     .await?,
@@ -8420,14 +8420,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_INSTANCE_TYPES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeInstanceTypesRequest = decode(&input.body)?;
             encode(
                 api.describe_instance_types(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeInstancesRequest = decode(&input.body)?;
             encode(
                 api.describe_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -9178,7 +9178,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_VOLUMES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVolumesRequest = decode(&input.body)?;
             encode(
                 api.describe_volumes(ctx, Request { body, raw: input })
                     .await?,
@@ -9279,7 +9279,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_VPC_ENDPOINTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeVpcEndpointsRequest = decode(&input.body)?;
             encode(
                 api.describe_vpc_endpoints(ctx, Request { body, raw: input })
                     .await?,
@@ -11607,7 +11607,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RUN_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RunInstancesRequest = decode(&input.body)?;
             encode(api.run_instances(ctx, Request { body, raw: input }).await?)
         }
         super::op::RUN_SCHEDULED_INSTANCES => {
@@ -11698,7 +11698,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TERMINATE_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TerminateInstancesRequest = decode(&input.body)?;
             encode(
                 api.terminate_instances(ctx, Request { body, raw: input })
                     .await?,

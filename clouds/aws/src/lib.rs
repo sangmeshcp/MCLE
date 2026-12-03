@@ -5,7 +5,7 @@ pub mod keys;
 pub mod md5;
 pub mod query;
 pub mod sessions;
-mod shaper;
+pub mod shaper;
 pub mod template;
 pub mod xml;
 
@@ -202,7 +202,7 @@ impl CloudAdapter for AwsAdapter {
                         "<Response><Errors><Error><Code>{}</Code><Message>{}</Message></Error></Errors><RequestID>{}</RequestID></Response>",
                         xml_escape(code), xml_escape(&err.message), ctx.request_id
                     )
-                } else if protocol == "restXml" {
+                } else if protocol == "restXml" && ctx.service.starts_with("s3") {
                     format!(
                         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>{}</Code><Message>{}</Message><RequestId>{}</RequestId></Error>",
                         xml_escape(code), xml_escape(&err.message), ctx.request_id

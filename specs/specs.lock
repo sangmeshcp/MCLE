@@ -289,6 +289,51 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 
+[[spec]]
+path = "specs/aws/api/ecr.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/ecr/service/2015-09-21/ecr-2015-09-21.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/ecs.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/ecs/service/2014-11-13/ecs-2014-11-13.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/elbv2.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/route53.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/route-53/service/2013-04-01/route-53-2013-04-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/cloudwatch.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
 [[catalog]]
 paths = [
     "specs/aws/iam/secretsmanager.json",
