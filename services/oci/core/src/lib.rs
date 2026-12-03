@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod compute;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
@@ -39,7 +40,17 @@ const LPG: usize = 11;
 const DRG_ATTACHMENT: usize = 10;
 const RPC: usize = 13;
 
-static KINDS: [Kind; 14] = [
+pub(crate) const INSTANCE: usize = 14;
+pub(crate) const VNIC_ATTACHMENT: usize = 15;
+pub(crate) const VNIC: usize = 16;
+pub(crate) const PRIVATE_IP: usize = 17;
+pub(crate) const BOOT_VOLUME: usize = 19;
+pub(crate) const BOOT_VOLUME_ATTACHMENT: usize = 20;
+pub(crate) const VOLUME: usize = 21;
+pub(crate) const VOLUME_ATTACHMENT: usize = 22;
+pub(crate) const BACKUP_ASSIGNMENT: usize = 23;
+
+pub(crate) static KINDS: [Kind; 24] = [
     kind("Vcn", "Vcns", "vcnId", "vcn", "AVAILABLE"),
     kind("Subnet", "Subnets", "subnetId", "subnet", "AVAILABLE"),
     kind(
@@ -120,6 +131,52 @@ static KINDS: [Kind; 14] = [
         "remotepeeringconnection",
         "AVAILABLE",
     ),
+    kind("Instance", "Instances", "instanceId", "instance", "RUNNING"),
+    kind(
+        "VnicAttachment",
+        "VnicAttachments",
+        "vnicAttachmentId",
+        "vnicattachment",
+        "ATTACHED",
+    ),
+    kind("Vnic", "Vnics", "vnicId", "vnic", "AVAILABLE"),
+    kind(
+        "PrivateIp",
+        "PrivateIps",
+        "privateIpId",
+        "privateip",
+        "AVAILABLE",
+    ),
+    kind("Image", "Images", "imageId", "image", "AVAILABLE"),
+    kind(
+        "BootVolume",
+        "BootVolumes",
+        "bootVolumeId",
+        "bootvolume",
+        "AVAILABLE",
+    ),
+    kind(
+        "BootVolumeAttachment",
+        "BootVolumeAttachments",
+        "bootVolumeAttachmentId",
+        "bootvolumeattachment",
+        "ATTACHED",
+    ),
+    kind("Volume", "Volumes", "volumeId", "volume", "AVAILABLE"),
+    kind(
+        "VolumeAttachment",
+        "VolumeAttachments",
+        "volumeAttachmentId",
+        "volumeattachment",
+        "ATTACHED",
+    ),
+    kind(
+        "VolumeBackupPolicyAssignment",
+        "VolumeBackupPolicyAssignments",
+        "policyAssignmentId",
+        "volumebackuppolicyassignment",
+        "ASSIGNED",
+    ),
 ];
 
 /// Resources that live in a VCN and block deleting it.
@@ -131,7 +188,7 @@ const RULES: &str = "x-mcle-securityRules";
 /// Core Services networking: VCNs and what lives in them. Records are shared with any service
 /// that looks networking up (`mcle_cloud_oci::ocid`).
 pub struct Core {
-    ocids: Ocids,
+    pub(crate) ocids: Ocids,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -169,7 +226,7 @@ fn region_key(region: &str) -> &'static str {
 }
 
 /// The first usable address of an IPv4 CIDR (`10.0.1.0/24` → `10.0.1.1`).
-fn router_ip(cidr: &str) -> String {
+pub(crate) fn router_ip(cidr: &str) -> String {
     let base = cidr.split('/').next().unwrap_or_default();
     let mut octets: Vec<u32> = base.split('.').filter_map(|o| o.parse().ok()).collect();
     if let Some(last) = octets.last_mut() {
@@ -205,7 +262,12 @@ fn hide_rules(mut v: Value) -> Value {
 }
 
 impl Core {
-    fn require(&self, ctx: &RequestContext, k: usize, id: &str) -> Result<Value, CloudError> {
+    pub(crate) fn require(
+        &self,
+        ctx: &RequestContext,
+        k: usize,
+        id: &str,
+    ) -> Result<Value, CloudError> {
         self.ocids.get(ctx, &KINDS[k], id)
     }
 
@@ -640,6 +702,9 @@ impl Core {
         op: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        if let Some(out) = self.compute(ctx, op, input) {
+            return out;
+        }
         let region = Ocids::region(ctx);
         match op {
             "ListServices" => return Ok(OpOutput::json(Value::Array(services(&region)))),

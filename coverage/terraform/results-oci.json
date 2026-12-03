@@ -76,6 +76,32 @@
       }
     },
     {
+      "resource": "oci_core_instance",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetBootVolume",
+          "GetInstance",
+          "GetSubnet",
+          "GetVcn",
+          "GetVnic",
+          "LaunchInstance",
+          "ListBootVolumeAttachments",
+          "ListImages",
+          "ListIpv6s",
+          "ListVnicAttachments",
+          "TerminateInstance"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
       "resource": "oci_core_internet_gateway",
       "ok": true,
       "ops": {
@@ -243,6 +269,83 @@
           "CreateVcn",
           "DeleteVcn",
           "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_vnic_attachment",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "AttachVnic",
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "DetachVnic",
+          "GetBootVolume",
+          "GetInstance",
+          "GetSubnet",
+          "GetVcn",
+          "GetVnic",
+          "GetVnicAttachment",
+          "LaunchInstance",
+          "ListBootVolumeAttachments",
+          "ListImages",
+          "ListIpv6s",
+          "ListVnicAttachments",
+          "TerminateInstance"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_volume",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateVolume",
+          "DeleteVolume",
+          "GetVolume",
+          "GetVolumeBackupPolicyAssetAssignment"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_volume_attachment",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "AttachVolume",
+          "CreateSubnet",
+          "CreateVcn",
+          "CreateVolume",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "DeleteVolume",
+          "DetachVolume",
+          "GetBootVolume",
+          "GetInstance",
+          "GetSubnet",
+          "GetVcn",
+          "GetVnic",
+          "GetVolume",
+          "GetVolumeAttachment",
+          "GetVolumeBackupPolicyAssetAssignment",
+          "LaunchInstance",
+          "ListBootVolumeAttachments",
+          "ListImages",
+          "ListIpv6s",
+          "ListVnicAttachments",
+          "TerminateInstance"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
         ]
       }
     },

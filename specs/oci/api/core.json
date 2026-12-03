@@ -354,6 +354,200 @@
     "x-mcle-iam-action": "REMOTE_PEERING_CONNECTION_DELETE"
    }
   },
+  "/20160918/instances": {
+   "get": {
+    "operationId": "ListInstances",
+    "x-mcle-iam-action": "INSTANCE_INSPECT"
+   },
+   "post": {
+    "operationId": "LaunchInstance",
+    "x-mcle-iam-action": "INSTANCE_CREATE"
+   }
+  },
+  "/20160918/instances/{instanceId}": {
+   "get": {
+    "operationId": "GetInstance",
+    "x-mcle-iam-action": "INSTANCE_READ"
+   },
+   "put": {
+    "operationId": "UpdateInstance",
+    "x-mcle-iam-action": "INSTANCE_UPDATE"
+   },
+   "delete": {
+    "operationId": "TerminateInstance",
+    "x-mcle-iam-action": "INSTANCE_DELETE"
+   },
+   "post": {
+    "operationId": "InstanceAction",
+    "x-mcle-iam-action": "INSTANCE_POWER_ACTIONS"
+   }
+  },
+  "/20160918/vnicAttachments": {
+   "get": {
+    "operationId": "ListVnicAttachments",
+    "x-mcle-iam-action": "VNIC_ATTACHMENT_INSPECT"
+   },
+   "post": {
+    "operationId": "AttachVnic",
+    "x-mcle-iam-action": "VNIC_ATTACHMENT_CREATE"
+   }
+  },
+  "/20160918/vnicAttachments/{vnicAttachmentId}": {
+   "get": {
+    "operationId": "GetVnicAttachment",
+    "x-mcle-iam-action": "VNIC_ATTACHMENT_READ"
+   },
+   "delete": {
+    "operationId": "DetachVnic",
+    "x-mcle-iam-action": "VNIC_ATTACHMENT_DELETE"
+   }
+  },
+  "/20160918/vnics/{vnicId}": {
+   "get": {
+    "operationId": "GetVnic",
+    "x-mcle-iam-action": "VNIC_READ"
+   },
+   "put": {
+    "operationId": "UpdateVnic",
+    "x-mcle-iam-action": "VNIC_UPDATE"
+   }
+  },
+  "/20160918/privateIps": {
+   "get": {
+    "operationId": "ListPrivateIps",
+    "x-mcle-iam-action": "PRIVATE_IP_INSPECT"
+   }
+  },
+  "/20160918/privateIps/{privateIpId}": {
+   "get": {
+    "operationId": "GetPrivateIp",
+    "x-mcle-iam-action": "PRIVATE_IP_READ"
+   },
+   "put": {
+    "operationId": "UpdatePrivateIp",
+    "x-mcle-iam-action": "PRIVATE_IP_UPDATE"
+   }
+  },
+  "/20160918/images": {
+   "get": {
+    "operationId": "ListImages",
+    "x-mcle-iam-action": "INSTANCE_IMAGE_INSPECT"
+   }
+  },
+  "/20160918/images/{imageId}": {
+   "get": {
+    "operationId": "GetImage",
+    "x-mcle-iam-action": "INSTANCE_IMAGE_READ"
+   }
+  },
+  "/20160918/bootVolumes": {
+   "get": {
+    "operationId": "ListBootVolumes",
+    "x-mcle-iam-action": "BOOT_VOLUME_INSPECT"
+   }
+  },
+  "/20160918/bootVolumes/{bootVolumeId}": {
+   "get": {
+    "operationId": "GetBootVolume",
+    "x-mcle-iam-action": "BOOT_VOLUME_READ"
+   },
+   "put": {
+    "operationId": "UpdateBootVolume",
+    "x-mcle-iam-action": "BOOT_VOLUME_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteBootVolume",
+    "x-mcle-iam-action": "BOOT_VOLUME_DELETE"
+   }
+  },
+  "/20160918/bootVolumeAttachments": {
+   "get": {
+    "operationId": "ListBootVolumeAttachments",
+    "x-mcle-iam-action": "BOOT_VOLUME_ATTACHMENT_INSPECT"
+   }
+  },
+  "/20160918/bootVolumeAttachments/{bootVolumeAttachmentId}": {
+   "get": {
+    "operationId": "GetBootVolumeAttachment",
+    "x-mcle-iam-action": "BOOT_VOLUME_ATTACHMENT_READ"
+   }
+  },
+  "/20160918/volumes": {
+   "post": {
+    "operationId": "CreateVolume",
+    "x-mcle-iam-action": "VOLUME_CREATE"
+   },
+   "get": {
+    "operationId": "ListVolumes",
+    "x-mcle-iam-action": "VOLUME_INSPECT"
+   }
+  },
+  "/20160918/volumes/{volumeId}": {
+   "get": {
+    "operationId": "GetVolume",
+    "x-mcle-iam-action": "VOLUME_READ"
+   },
+   "put": {
+    "operationId": "UpdateVolume",
+    "x-mcle-iam-action": "VOLUME_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteVolume",
+    "x-mcle-iam-action": "VOLUME_DELETE"
+   }
+  },
+  "/20160918/volumeAttachments": {
+   "get": {
+    "operationId": "ListVolumeAttachments",
+    "x-mcle-iam-action": "VOLUME_ATTACHMENT_INSPECT"
+   },
+   "post": {
+    "operationId": "AttachVolume",
+    "x-mcle-iam-action": "VOLUME_ATTACHMENT_CREATE"
+   }
+  },
+  "/20160918/volumeAttachments/{volumeAttachmentId}": {
+   "get": {
+    "operationId": "GetVolumeAttachment",
+    "x-mcle-iam-action": "VOLUME_ATTACHMENT_READ"
+   },
+   "delete": {
+    "operationId": "DetachVolume",
+    "x-mcle-iam-action": "VOLUME_ATTACHMENT_DELETE"
+   }
+  },
+  "/20160918/volumeBackupPolicies": {
+   "get": {
+    "operationId": "ListVolumeBackupPolicies",
+    "x-mcle-iam-action": "VOLUME_BACKUP_POLICY_INSPECT"
+   }
+  },
+  "/20160918/volumeBackupPolicies/{policyId}": {
+   "get": {
+    "operationId": "GetVolumeBackupPolicy",
+    "x-mcle-iam-action": "VOLUME_BACKUP_POLICY_READ"
+   }
+  },
+  "/20160918/volumeBackupPolicyAssignments": {
+   "post": {
+    "operationId": "CreateVolumeBackupPolicyAssignment",
+    "x-mcle-iam-action": "VOLUME_BACKUP_POLICY_ASSIGNMENT_CREATE"
+   },
+   "get": {
+    "operationId": "GetVolumeBackupPolicyAssetAssignment",
+    "x-mcle-iam-action": "VOLUME_BACKUP_POLICY_ASSIGNMENT_INSPECT"
+   }
+  },
+  "/20160918/volumeBackupPolicyAssignments/{policyAssignmentId}": {
+   "get": {
+    "operationId": "GetVolumeBackupPolicyAssignment",
+    "x-mcle-iam-action": "VOLUME_BACKUP_POLICY_ASSIGNMENT_READ"
+   },
+   "delete": {
+    "operationId": "DeleteVolumeBackupPolicyAssignment",
+    "x-mcle-iam-action": "VOLUME_BACKUP_POLICY_ASSIGNMENT_DELETE"
+   }
+  },
   "/20160918/networkSecurityGroups/{networkSecurityGroupId}/securityRules": {
    "get": {
     "operationId": "ListNetworkSecurityGroupSecurityRules",
@@ -400,6 +594,18 @@
    "post": {
     "operationId": "RemoveExportDrgRouteDistribution",
     "x-mcle-iam-action": "DRG_ATTACHMENT_UPDATE"
+   }
+  },
+  "/20160918/shapes": {
+   "get": {
+    "operationId": "ListShapes",
+    "x-mcle-iam-action": "INSTANCE_INSPECT"
+   }
+  },
+  "/20160918/ipv6": {
+   "get": {
+    "operationId": "ListIpv6s",
+    "x-mcle-iam-action": "IPV6_INSPECT"
    }
   }
  }
