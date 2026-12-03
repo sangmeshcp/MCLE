@@ -48,6 +48,18 @@
       }
     },
     {
+      "resource": "aws_cloudwatch_metric_alarm",
+      "ok": true,
+      "ops": {
+        "aws/cloudwatch": [
+          "DeleteAlarms",
+          "DescribeAlarms",
+          "ListTagsForResource",
+          "PutMetricAlarm"
+        ]
+      }
+    },
+    {
       "resource": "aws_dynamodb_table",
       "ok": true,
       "ops": {
