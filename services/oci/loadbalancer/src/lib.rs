@@ -99,6 +99,34 @@ fn listener(b: &Value) -> Value {
     Value::Object(m)
 }
 
+/// Named parts kept in a map on the load balancer: (noun, field, name in body, path param,
+/// the listener field that refers to them).
+const PARTS: [(&str, &str, &str, &str, &str); 4] = [
+    ("Hostname", "hostnames", "name", "name", "hostnameNames"),
+    (
+        "PathRouteSet",
+        "pathRouteSets",
+        "name",
+        "pathRouteSetName",
+        "pathRouteSetName",
+    ),
+    ("RuleSet", "ruleSets", "name", "ruleSetName", "ruleSetNames"),
+    (
+        "Certificate",
+        "certificates",
+        "certificateName",
+        "certificateName",
+        "",
+    ),
+];
+
+fn refers(l: &Value, field: &str, name: &str) -> bool {
+    match &l[field] {
+        Value::Array(a) => a.iter().any(|v| v == name),
+        v => v == name,
+    }
+}
+
 fn named<'a>(map: &'a Value, name: &str, what: &str, lb: &str) -> Result<&'a Value, CloudError> {
     map.get(name)
         .filter(|v| !v.is_null())
@@ -164,13 +192,7 @@ impl LoadBalancing {
         change: impl FnOnce(&mut Value) -> Result<(), CloudError>,
     ) -> Result<OpOutput, CloudError> {
         let id = input.param("loadBalancerId").unwrap_or_default();
-        let rec = self
-            .ocids
-            .record(ctx, &LB, id)
-            .ok_or_else(|| ocid::not_found("LoadBalancer", id))?;
-        let mut body = rec.body.clone();
-        change(&mut body)?;
-        let body = self.ocids.put(ctx, rec, body)?;
+        let (body, ()) = self.ocids.modify(ctx, &LB, id, change)?;
         self.work_request(ctx, &body, kind)
     }
 
@@ -446,7 +468,86 @@ impl LoadBalancing {
                     Ok(())
                 })
             }
-            _ => Err(CloudError::not_implemented("loadbalancer", op)),
+            _ => self.part(ctx, op, input),
+        }
+    }
+
+    fn part(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let Some((verb, rest)) = ["Create", "Get", "List", "Update", "Delete"]
+            .iter()
+            .find_map(|v| op.strip_prefix(v).map(|r| (*v, r)))
+        else {
+            return Err(CloudError::not_implemented("loadbalancer", op));
+        };
+        let noun = if verb == "List" {
+            rest.strip_suffix('s').unwrap_or(rest)
+        } else {
+            rest
+        };
+        let Some(&(noun, field, key, param, used_by)) = PARTS.iter().find(|p| p.0 == noun) else {
+            return Err(CloudError::not_implemented("loadbalancer", op));
+        };
+        let lb_id = input
+            .param("loadBalancerId")
+            .unwrap_or_default()
+            .to_string();
+        let name = match verb {
+            "Create" => input.body[key].as_str().unwrap_or_default(),
+            _ => input.param(param).unwrap_or_default(),
+        }
+        .to_string();
+        match verb {
+            "List" => {
+                let lb = self.lb(ctx, input)?;
+                Ok(OpOutput::json(Value::Array(
+                    obj(&lb[field]).into_values().collect(),
+                )))
+            }
+            "Get" => {
+                let lb = self.lb(ctx, input)?;
+                named(&lb[field], &name, noun, &lb_id).map(|v| OpOutput::json(v.clone()))
+            }
+            _ => self.modify(ctx, input, op, |lb| {
+                let exists = !lb[field][name.as_str()].is_null();
+                match (verb, exists) {
+                    ("Create", true) => {
+                        return Err(ocid::conflict(format!("{noun} {name} already exists")))
+                    }
+                    ("Create", false) => {
+                        let mut v = obj(&input.body);
+                        v.remove("privateKey");
+                        v.remove("passphrase");
+                        lb[field][name.as_str()] = Value::Object(v);
+                    }
+                    (_, false) => return Err(ocid::not_found(noun, &name)),
+                    ("Update", true) => {
+                        for (k, v) in obj(&input.body) {
+                            lb[field][name.as_str()][k.as_str()] = v;
+                        }
+                        lb[field][name.as_str()][key] = json!(name);
+                    }
+                    _ => {
+                        let used = !used_by.is_empty()
+                            && obj(&lb["listeners"])
+                                .values()
+                                .any(|l| refers(l, used_by, &name));
+                        if used {
+                            return Err(ocid::conflict(format!(
+                                "{noun} {name} is used by a listener"
+                            )));
+                        }
+                        if let Some(m) = lb[field].as_object_mut() {
+                            m.remove(&name);
+                        }
+                    }
+                }
+                Ok(())
+            }),
         }
     }
 }

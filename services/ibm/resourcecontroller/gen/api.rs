@@ -26,7 +26,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_resource_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_resource_instance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_resource_key(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -40,7 +54,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_resource_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_resource_instances(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_resource_keys(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -69,6 +97,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_resource_instance(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_resource_key(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -113,10 +148,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_RESOURCE_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_resource_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_RESOURCE_INSTANCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_resource_instance(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_RESOURCE_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_resource_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -127,10 +176,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_RESOURCE_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_resource_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_RESOURCE_INSTANCES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_resource_instances(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_RESOURCE_KEYS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_resource_keys(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -159,6 +222,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_resource_instance(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_RESOURCE_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_resource_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }

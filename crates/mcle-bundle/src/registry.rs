@@ -74,10 +74,14 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "storage", "gcp-storage"),
     ("gcp", "sts", "gcp-sts"),
     ("gcp", "vpcaccess", "gcp-vpcaccess"),
+    ("ibm", "globalcatalog", "ibm-globalcatalog"),
+    ("ibm", "globaltagging", "ibm-globaltagging"),
     ("ibm", "iamaccessgroups", "ibm-iamaccessgroups"),
     ("ibm", "iamidentity", "ibm-iamidentity"),
     ("ibm", "iampolicymanagement", "ibm-iampolicymanagement"),
     ("ibm", "resourcecontroller", "ibm-resourcecontroller"),
+    ("ibm", "resourcemanager", "ibm-resourcemanager"),
+    ("ibm", "usermanagement", "ibm-usermanagement"),
     ("ibm", "vpcmetadata", "ibm-vpcmetadata"),
     ("oci", "apigateway", "oci-apigateway"),
     ("oci", "artifacts", "oci-artifacts"),
@@ -312,6 +316,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-ibm")]
     if on("ibm") {
         let adapter = mcle_cloud_ibm::adapter(host);
+        #[cfg(feature = "ibm-globalcatalog")]
+        p.services
+            .push(mcle_svc_ibm_globalcatalog::facade(host, &*adapter));
+        #[cfg(feature = "ibm-globaltagging")]
+        p.services
+            .push(mcle_svc_ibm_globaltagging::facade(host, &*adapter));
         #[cfg(feature = "ibm-iamaccessgroups")]
         p.services
             .push(mcle_svc_ibm_iamaccessgroups::facade(host, &*adapter));
@@ -324,6 +334,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "ibm-resourcecontroller")]
         p.services
             .push(mcle_svc_ibm_resourcecontroller::facade(host, &*adapter));
+        #[cfg(feature = "ibm-resourcemanager")]
+        p.services
+            .push(mcle_svc_ibm_resourcemanager::facade(host, &*adapter));
+        #[cfg(feature = "ibm-usermanagement")]
+        p.services
+            .push(mcle_svc_ibm_usermanagement::facade(host, &*adapter));
         #[cfg(feature = "ibm-vpcmetadata")]
         p.services
             .push(mcle_svc_ibm_vpcmetadata::facade(host, &*adapter));

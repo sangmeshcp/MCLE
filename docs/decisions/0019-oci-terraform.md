@@ -63,6 +63,13 @@ Date: 2026-12-03 · Status: accepted
   - A case whose second line is `# skip: <reason>` is recorded without being run. It is for
     examples that fail before any API call, against any endpoint.
   - Results go to `coverage/terraform/modules-oci.json`.
+- **Parallel changes to one record.** Terraform creates sibling resources in parallel, such
+  as several rules on one security group or several parts of one load balancer. Each request
+  reads, changes and writes back the parent record, so `Ocids::modify` holds a lock across the
+  read and the write; without it, one of the changes is lost.
+- **Output-only plans.** The provider stores an empty set as null on create and as `[]` on
+  refresh, which changes an output but no resource. The harness reads the saved plan and
+  passes a plan whose resource changes are all no-ops.
 - **Upstream breakage.**
   - The `terraform-oci-vcn` v4.0.0 examples do not pass the module's required `tenancy_id`, so
     that repo is pinned at v3.6.0, where examples and module agree.
@@ -71,6 +78,9 @@ Date: 2026-12-03 · Status: accepted
   - Most `terraform-oci-tdf-iam*` examples pass values that Terraform 1.x rejects for the
     module's variable types. `terraform-oci-iam`'s example requires Terraform 0.12. The drg
     `rpc` example uses provider aliases it never defines. These are recorded as skipped.
+  - The `terraform-oci-logging` vcnflow_log example omits the module's required `tenancy_id`;
+    the observability alarm example hard-codes a placeholder compartment; the tdf-lb ssl
+    example reads certificate files the repo does not include. All three are skipped.
 
 ## Coverage
 

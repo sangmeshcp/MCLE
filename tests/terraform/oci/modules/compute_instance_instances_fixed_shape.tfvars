@@ -1,0 +1,10 @@
+# example: terraform-oci-compute-instance/examples/instances_fixed_shape
+tenancy_ocid     = "ocid1.tenancy.oc1..mcle"
+user_ocid        = "ocid1.user.oc1..mcle"
+fingerprint      = "00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff"
+private_key_path = "{key_path}"
+region           = "us-ashburn-1"
+compartment_ocid = "ocid1.tenancy.oc1..mcle"
+source_ocid      = "ocid1.image.oc1.us-ashburn-1.iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii0"
+ssh_public_keys  = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC mcle"
+boot_volume_backup_policy = "bronze"

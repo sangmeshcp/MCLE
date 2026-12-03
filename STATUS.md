@@ -80,10 +80,14 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 87 | 72 | 15 | 0 | 0 | 87/87 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
+| ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
+| ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
-| ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
-| ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | generic | 9 | 4 | 5 | 0 | 0 | 9/9 |
+| ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
+| ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
+| ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
+| ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
@@ -97,7 +101,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | oci | [Key Management](#oci-kms) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
-| oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 25 | 0 | 25 | 0 | 0 | 25/25 |
+| oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 43 | 0 | 43 | 0 | 0 | 43/43 |
 | oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
@@ -6736,6 +6740,29 @@ Serverless VPC Access — `mcle-svc-gcp-vpcaccess` — spec `specs/gcp/api/vpcac
 | `projects.locations.operations.get` | L0 | — | `vpcaccess.operations.get` | — | action | control |
 | `projects.locations.operations.list` | L0 | — | `vpcaccess.operations.list` | — | none | control |
 
+### ibm-globalcatalog
+
+Global Catalog — `mcle-svc-ibm-globalcatalog` — spec `specs/ibm/api/globalcatalog.json` (openapi, MCLE-authored excerpt (IBM Cloud Global Catalog API v1) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `get_catalog_entry` | L1 | ✔ | `globalcatalog.entry.read` | custom | none | control |
+| `get_child_objects` | L1 | ✔ | `globalcatalog.entry.read` | custom | none | control |
+| `list_catalog_entries` | L1 | ✔ | `globalcatalog.entry.list` | custom | none | control |
+
+### ibm-globaltagging
+
+Global Search and Tagging — `mcle-svc-ibm-globaltagging` — spec `specs/ibm/api/globaltagging.json` (openapi, MCLE-authored excerpt (IBM Cloud Global Tagging API v3 and Global Search API v3) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `attach_tag` | L1 | ✔ | `global-search-tagging.tag.attach` | custom | none | control |
+| `delete_tag` | L1 | ✔ | `global-search-tagging.tag.delete` | custom | none | control |
+| `delete_tag_all` | L1 | ✔ | `global-search-tagging.tag.delete` | custom | none | control |
+| `detach_tag` | L1 | ✔ | `global-search-tagging.tag.detach` | custom | none | control |
+| `list_tags` | L1 | ✔ | `global-search-tagging.tag.list` | custom | none | control |
+| `search` | L1 | ✔ | `global-search-tagging.resource.read` | custom | none | control |
+
 ### ibm-iamaccessgroups
 
 IAM Access Groups — `mcle-svc-ibm-iamaccessgroups` — spec `specs/ibm/api/iamaccessgroups.json` (openapi, MCLE-authored excerpt @ 1), protocol `ibmRest`
@@ -6781,10 +6808,16 @@ IAM Policy Management — `mcle-svc-ibm-iampolicymanagement` — spec `specs/ibm
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `create_policy` | L2 | ✔ | `iam.policy.create` | custom | none | control |
+| `create_v2_policy` | L1 | ✔ | `iam.policy.create` | custom | none | control |
 | `delete_policy` | L2 | ✔ | `iam.policy.delete` | custom | none | control |
+| `delete_v2_policy` | L1 | ✔ | `iam.policy.delete` | custom | none | control |
 | `get_policy` | L2 | ✔ | `iam.policy.read` | custom | none | control |
+| `get_v2_policy` | L1 | ✔ | `iam.policy.read` | custom | none | control |
 | `list_policies` | L2 | ✔ | `iam.policy.read` | custom | none | control |
+| `list_roles` | L1 | ✔ | `iam.role.list` | custom | none | control |
+| `list_v2_policies` | L1 | ✔ | `iam.policy.list` | custom | none | control |
 | `replace_policy` | L2 | ✔ | `iam.policy.update` | custom | none | control |
+| `replace_v2_policy` | L1 | ✔ | `iam.policy.update` | custom | none | control |
 
 ### ibm-resourcecontroller
 
@@ -6792,15 +6825,43 @@ Resource Controller — `mcle-svc-ibm-resourcecontroller` — spec `specs/ibm/ap
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `cancel_lastop_resource_instance` | L0 | — | `resource-controller.instance.delete` | — | none | control |
-| `create_resource_instance` | L1 | ✔ | `resource-controller.instance.create` | resource_instance:Create | none | control |
-| `delete_resource_instance` | L1 | ✔ | `resource-controller.instance.delete` | resource_instance:Delete | none | control |
-| `get_resource_instance` | L1 | ✔ | `resource-controller.instance.retrieve` | resource_instance:Read | none | control |
-| `list_resource_instances` | L1 | ✔ | `resource-controller.instance.retrieve` | resource_instance:List | none | control |
-| `list_resource_keys_for_instance` | L0 | — | `resource-controller.key.retrieve` | — | none | control |
-| `lock_resource_instance` | L0 | — | `resource-controller.instance.update` | — | none | control |
-| `unlock_resource_instance` | L0 | — | `resource-controller.instance.update` | — | none | control |
-| `update_resource_instance` | L1 | ✔ | `resource-controller.instance.update` | resource_instance:Update | none | control |
+| `cancel_lastop_resource_instance` | L1 | ✔ | `resource-controller.instance.delete` | custom | none | control |
+| `create_resource_instance` | L1 | ✔ | `resource-controller.instance.create` | custom | none | control |
+| `create_resource_key` | L1 | ✔ | `resource-controller.key.create` | custom | none | control |
+| `delete_resource_instance` | L1 | ✔ | `resource-controller.instance.delete` | custom | none | control |
+| `delete_resource_key` | L1 | ✔ | `resource-controller.key.delete` | custom | none | control |
+| `get_resource_instance` | L1 | ✔ | `resource-controller.instance.retrieve` | custom | none | control |
+| `get_resource_key` | L1 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
+| `list_resource_instances` | L1 | ✔ | `resource-controller.instance.retrieve` | custom | none | control |
+| `list_resource_keys` | L1 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
+| `list_resource_keys_for_instance` | L1 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
+| `lock_resource_instance` | L1 | ✔ | `resource-controller.instance.update` | custom | none | control |
+| `unlock_resource_instance` | L1 | ✔ | `resource-controller.instance.update` | custom | none | control |
+| `update_resource_instance` | L1 | ✔ | `resource-controller.instance.update` | custom | none | control |
+| `update_resource_key` | L1 | ✔ | `resource-controller.key.update` | custom | none | control |
+
+### ibm-resourcemanager
+
+Resource Manager — `mcle-svc-ibm-resourcemanager` — spec `specs/ibm/api/resourcemanager.json` (openapi, MCLE-authored excerpt (IBM Cloud Resource Manager API v2) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_resource_group` | L1 | ✔ | `resource-controller.group.create` | custom | none | control |
+| `delete_resource_group` | L1 | ✔ | `resource-controller.group.delete` | custom | none | control |
+| `get_quota_definition` | L1 | ✔ | `resource-controller.quota.read` | custom | none | control |
+| `get_resource_group` | L1 | ✔ | `resource-controller.group.read` | custom | none | control |
+| `list_quota_definitions` | L1 | ✔ | `resource-controller.quota.list` | custom | none | control |
+| `list_resource_groups` | L1 | ✔ | `resource-controller.group.list` | custom | none | control |
+| `update_resource_group` | L1 | ✔ | `resource-controller.group.update` | custom | none | control |
+
+### ibm-usermanagement
+
+User Management — `mcle-svc-ibm-usermanagement` — spec `specs/ibm/api/usermanagement.json` (openapi, MCLE-authored excerpt (IBM Cloud User Management API v2) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `get_user_profile` | L1 | ✔ | `user-management.user.read` | custom | none | control |
+| `list_users` | L1 | ✔ | `user-management.user.list` | custom | none | control |
 
 ### ibm-vpcmetadata
 
@@ -7167,29 +7228,47 @@ Load Balancing — `mcle-svc-oci-loadbalancer` — spec `specs/oci/api/loadbalan
 |---|---|---|---|---|---|---|
 | `CreateBackend` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
 | `CreateBackendSet` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateCertificate` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `CreateHostname` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
 | `CreateListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
 | `CreateLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreatePathRouteSet` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateRuleSet` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
 | `DeleteBackend` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
 | `DeleteBackendSet` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteCertificate` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `DeleteHostname` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
 | `DeleteListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
 | `DeleteLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeletePathRouteSet` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteRuleSet` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
 | `GetBackend` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
 | `GetBackendSet` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
 | `GetBackendSetHealth` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetHostname` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
 | `GetLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
 | `GetLoadBalancerHealth` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetPathRouteSet` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetRuleSet` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
 | `GetWorkRequest` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
 | `ListBackendSets` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
 | `ListBackends` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListCertificates` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `ListHostnames` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
 | `ListLoadBalancers` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListPathRouteSets` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
 | `ListPolicies` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
 | `ListProtocols` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListRuleSets` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
 | `ListShapes` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
 | `ListWorkRequests` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
 | `UpdateBackend` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
 | `UpdateBackendSet` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateHostname` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
 | `UpdateListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
 | `UpdateLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdatePathRouteSet` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateRuleSet` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
 
 ### oci-logging
 

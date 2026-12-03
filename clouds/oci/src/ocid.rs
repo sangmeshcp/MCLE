@@ -10,6 +10,10 @@ use mcle_sdk::{
     CloudError, CrudRecord, CrudTarget, Host, OpInput, OpOutput, RequestContext, Scope,
 };
 use serde_json::{json, Map, Value};
+use std::sync::Mutex;
+
+/// Serializes read-modify-write of one record's body against parallel requests.
+static WRITES: Mutex<()> = Mutex::new(());
 
 /// One resource kind of an OCI API.
 pub struct Kind {
@@ -250,6 +254,26 @@ impl Ocids {
         body: Value,
     ) -> Result<Value, CloudError> {
         Ok(self.engine.replace(&ctx.sandbox, rec, body)?.body)
+    }
+
+    /// Applies `change` to a record's body under a lock, so parallel changes to the same
+    /// record (rules on one security group, parts of one load balancer) are not lost.
+    pub fn modify<T>(
+        &self,
+        ctx: &RequestContext,
+        kind: &Kind,
+        id: &str,
+        change: impl FnOnce(&mut Value) -> Result<T, CloudError>,
+    ) -> Result<(Value, T), CloudError> {
+        let _guard = WRITES
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let rec = self
+            .record(ctx, kind, id)
+            .ok_or_else(|| not_found(kind.noun, id))?;
+        let mut body = rec.body.clone();
+        let out = change(&mut body)?;
+        Ok((self.put(ctx, rec, body)?, out))
     }
 
     pub fn delete(&self, ctx: &RequestContext, kind: &Kind, id: &str) -> Result<Value, CloudError> {

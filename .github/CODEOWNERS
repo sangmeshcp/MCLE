@@ -73,10 +73,14 @@
 /services/gcp/storage/ @mcle/gcp
 /services/gcp/sts/ @mcle/gcp
 /services/gcp/vpcaccess/ @mcle/gcp
+/services/ibm/globalcatalog/ @mcle/ibm
+/services/ibm/globaltagging/ @mcle/ibm
 /services/ibm/iamaccessgroups/ @mcle/ibm
 /services/ibm/iamidentity/ @mcle/ibm
 /services/ibm/iampolicymanagement/ @mcle/ibm
 /services/ibm/resourcecontroller/ @mcle/ibm
+/services/ibm/resourcemanager/ @mcle/ibm
+/services/ibm/usermanagement/ @mcle/ibm
 /services/ibm/vpcmetadata/ @mcle/ibm
 /services/oci/apigateway/ @mcle/oci
 /services/oci/artifacts/ @mcle/oci

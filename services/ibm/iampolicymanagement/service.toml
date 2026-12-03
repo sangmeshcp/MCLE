@@ -7,6 +7,7 @@ engines = []
 owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
+signing_name = "iam"
 
 [service.api]
 source = "MCLE-authored excerpt"
@@ -32,3 +33,27 @@ custom = true
 
 [ops.delete_policy]
 custom = true
+
+[ops.list_roles]
+custom = true
+level = "L1"
+
+[ops.create_v2_policy]
+custom = true
+level = "L1"
+
+[ops.list_v2_policies]
+custom = true
+level = "L1"
+
+[ops.get_v2_policy]
+custom = true
+level = "L1"
+
+[ops.replace_v2_policy]
+custom = true
+level = "L1"
+
+[ops.delete_v2_policy]
+custom = true
+level = "L1"

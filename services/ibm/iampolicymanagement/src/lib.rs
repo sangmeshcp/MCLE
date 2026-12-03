@@ -11,6 +11,93 @@ use mcle_sdk::{
 use serde_json::{json, Value};
 use std::sync::Arc;
 
+const SYSTEM_ROLES: [&str; 4] = ["Viewer", "Operator", "Editor", "Administrator"];
+const SERVICE_ROLES: [&str; 3] = ["Reader", "Writer", "Manager"];
+
+/// The platform roles every service has, and the generic service roles, as `GET /v2/roles`
+/// returns them.
+fn roles(service: &str) -> Value {
+    let role = |kind: &str, name: &str| {
+        json!({"display_name": name, "description": format!("{name} role"),
+            "crn": format!("crn:v1:bluemix:public:iam::::{kind}:{name}"), "actions": []})
+    };
+    let service_roles: Vec<Value> = if service.is_empty() {
+        Vec::new()
+    } else {
+        SERVICE_ROLES
+            .iter()
+            .map(|r| role("serviceRole", r))
+            .collect()
+    };
+    json!({
+        "custom_roles": [],
+        "service_roles": service_roles,
+        "system_roles": SYSTEM_ROLES.iter().map(|r| role("role", r)).collect::<Vec<_>>(),
+    })
+}
+
+fn attrs_v2(attrs: &Value) -> Value {
+    json!(attrs
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|a| json!({"key": a["name"], "operator": a.get("operator").filter(|o| !o.is_null()).cloned().unwrap_or(json!("stringEquals")), "value": a["value"]}))
+        .collect::<Vec<_>>())
+}
+
+fn attrs_v1(attrs: &Value) -> Value {
+    json!(attrs
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|a| {
+            let mut v = json!({"name": a["key"], "value": a["value"]});
+            if a["operator"] != "stringEquals" && !a["operator"].is_null() {
+                v["operator"] = a["operator"].clone();
+            }
+            v
+        })
+        .collect::<Vec<_>>())
+}
+
+/// A stored (v1-shaped) policy as `/v2/policies` returns it.
+fn to_v2(p: &Value) -> Value {
+    let mut v = json!({
+        "id": p["id"], "type": p["type"], "description": p["description"],
+        "subject": {"attributes": attrs_v2(&p["subjects"][0]["attributes"])},
+        "control": {"grant": {"roles": p["roles"].as_array().into_iter().flatten().map(|r| json!({"role_id": r["role_id"]})).collect::<Vec<_>>()}},
+        "resource": {"attributes": attrs_v2(&p["resources"][0]["attributes"]),
+            "tags": p["resources"][0].get("tags").cloned().unwrap_or(json!([]))},
+        "href": p["href"].as_str().map(|h| h.replace("/v1/policies/", "/v2/policies/")),
+        "created_at": p["created_at"], "created_by_id": p["created_by_id"],
+        "last_modified_at": p["last_modified_at"], "last_modified_by_id": p["last_modified_by_id"],
+        "state": p["state"],
+    });
+    for k in ["rule", "pattern"] {
+        if let Some(x) = p.get(k).filter(|x| !x.is_null()) {
+            v[k] = x.clone();
+        }
+    }
+    v
+}
+
+/// A `/v2/policies` request body in the v1 shape policies are stored in.
+fn from_v2(b: &Value) -> Value {
+    let mut resource = json!({"attributes": attrs_v1(&b["resource"]["attributes"])});
+    if let Some(t) = b["resource"].get("tags").filter(|t| !t.is_null()) {
+        resource["tags"] = t.clone();
+    }
+    json!({
+        "type": b.get("type").cloned().unwrap_or(json!("access")),
+        "description": b.get("description").cloned().unwrap_or(Value::Null),
+        "subjects": [{"attributes": attrs_v1(&b["subject"]["attributes"])}],
+        "roles": b["control"]["grant"]["roles"],
+        "resources": [resource],
+        "rule": b.get("rule").cloned().unwrap_or(Value::Null),
+        "pattern": b.get("pattern").cloned().unwrap_or(Value::Null),
+    })
+}
+
 pub struct PolicyManagement {
     host: Host,
 }
@@ -124,6 +211,32 @@ impl ServiceFacade for PolicyManagement {
                 access::put(h, sb, "policy", &id, &p)?;
                 OpOutput::json(p)
             }
+            "create_v2_policy" | "replace_v2_policy" => {
+                let v1 = OpInput {
+                    body: from_v2(&input.body),
+                    ..input.clone()
+                };
+                let (id, old) = match meta.name {
+                    "create_v2_policy" => (h.ids.uuid().to_string(), None),
+                    _ => (id.clone(), Some(current()?)),
+                };
+                let mut p = self.build(ctx, &id, old.as_ref(), &v1)?;
+                for k in ["rule", "pattern"] {
+                    p[k] = v1.body[k].clone();
+                }
+                access::put(h, sb, "policy", &id, &p)?;
+                OpOutput::json_status(if old.is_none() { 201 } else { 200 }, to_v2(&p))
+            }
+            "get_v2_policy" => OpOutput::json(to_v2(&current()?)).with_header("etag", "1"),
+            "list_v2_policies" => OpOutput::json(json!({
+                "policies": access::all(h, sb, "policy").iter().map(to_v2).collect::<Vec<_>>()
+            })),
+            "delete_v2_policy" => {
+                current()?;
+                access::delete(h, sb, "policy", &id);
+                OpOutput::empty(204)
+            }
+            "list_roles" => OpOutput::json(roles(input.query("service_name").unwrap_or_default())),
             "delete_policy" => {
                 current()?;
                 access::delete(h, sb, "policy", &id);

@@ -24,10 +24,22 @@ custom = true
 [ops.CreateBackendSet]
 custom = true
 
+[ops.CreateCertificate]
+custom = true
+
+[ops.CreateHostname]
+custom = true
+
 [ops.CreateListener]
 custom = true
 
 [ops.CreateLoadBalancer]
+custom = true
+
+[ops.CreatePathRouteSet]
+custom = true
+
+[ops.CreateRuleSet]
 custom = true
 
 [ops.DeleteBackend]
@@ -36,10 +48,22 @@ custom = true
 [ops.DeleteBackendSet]
 custom = true
 
+[ops.DeleteCertificate]
+custom = true
+
+[ops.DeleteHostname]
+custom = true
+
 [ops.DeleteListener]
 custom = true
 
 [ops.DeleteLoadBalancer]
+custom = true
+
+[ops.DeletePathRouteSet]
+custom = true
+
+[ops.DeleteRuleSet]
 custom = true
 
 [ops.GetBackend]
@@ -51,10 +75,19 @@ custom = true
 [ops.GetBackendSetHealth]
 custom = true
 
+[ops.GetHostname]
+custom = true
+
 [ops.GetLoadBalancer]
 custom = true
 
 [ops.GetLoadBalancerHealth]
+custom = true
+
+[ops.GetPathRouteSet]
+custom = true
+
+[ops.GetRuleSet]
 custom = true
 
 [ops.GetWorkRequest]
@@ -66,13 +99,25 @@ custom = true
 [ops.ListBackends]
 custom = true
 
+[ops.ListCertificates]
+custom = true
+
+[ops.ListHostnames]
+custom = true
+
 [ops.ListLoadBalancers]
+custom = true
+
+[ops.ListPathRouteSets]
 custom = true
 
 [ops.ListPolicies]
 custom = true
 
 [ops.ListProtocols]
+custom = true
+
+[ops.ListRuleSets]
 custom = true
 
 [ops.ListShapes]
@@ -87,8 +132,17 @@ custom = true
 [ops.UpdateBackendSet]
 custom = true
 
+[ops.UpdateHostname]
+custom = true
+
 [ops.UpdateListener]
 custom = true
 
 [ops.UpdateLoadBalancer]
+custom = true
+
+[ops.UpdatePathRouteSet]
+custom = true
+
+[ops.UpdateRuleSet]
 custom = true

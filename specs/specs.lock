@@ -742,6 +742,38 @@ ref = "UNPINNED"
 status = "excerpt"
 
 [[spec]]
+path = "specs/ibm/api/resourcemanager.json"
+source = "https://cloud.ibm.com/apidocs/resource-controller/resource-manager (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/usermanagement.json"
+source = "https://cloud.ibm.com/apidocs/user-management (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/globalcatalog.json"
+source = "https://cloud.ibm.com/apidocs/resource-catalog/global-catalog (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/globaltagging.json"
+source = "https://cloud.ibm.com/apidocs/tagging (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
 path = "specs/ibm/api/iamaccessgroups.json"
 source = "https://cloud.ibm.com/apidocs/iam-access-groups (verified against, no OpenAPI published)"
 format = "openapi"

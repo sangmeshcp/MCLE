@@ -5,6 +5,7 @@ use mcle_identity::{bearer, jwt_claims};
 use mcle_sdk::crud::CrudResult;
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::io::RequestHead;
+use mcle_sdk::route::RouteRequest;
 use mcle_sdk::traits::DetectionRule;
 use mcle_sdk::{
     CloudAdapter, CloudError, CloudId, CrudRecord, CrudResource, CrudShaper, CrudTarget, CrudVerb,
@@ -15,6 +16,8 @@ use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
 pub mod access;
+pub mod catalog;
+pub mod records;
 pub mod tokens;
 
 pub const DEFAULT_ACCOUNT: &str = "mcleaccount0000000000000000000";
@@ -37,6 +40,8 @@ pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
 static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains("cloud.ibm"),
     DetectionRule::HostContains("bluemix"),
+    DetectionRule::HostContains("appdomain.cloud"),
+    DetectionRule::HostContains("icr.io"),
     DetectionRule::PathPrefix("/v2/resource_instances"),
     DetectionRule::PathPrefix("/v2/resource_keys"),
     DetectionRule::PathPrefix("/v1/serviceids"),
@@ -47,6 +52,41 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/identity/"),
     DetectionRule::PathPrefix("/instance_identity/"),
 ];
+
+/// The service a request's host names, e.g. `kms` for `us-south.kms.cloud.ibm.com` and
+/// `secrets-manager` for `<instance>.us-south.secrets-manager.appdomain.cloud`: the first label
+/// that is not a region, an instance id or a qualifier such as `api` or `private`.
+pub fn api_host(head: &RequestHead) -> Option<&str> {
+    let host = if head.host.is_empty() {
+        head.header("host")?
+    } else {
+        &head.host
+    };
+    let host = host.split(':').next().unwrap_or(host);
+    if host.ends_with(".icr.io") || host == "icr.io" {
+        return Some("icr");
+    }
+    let host = host
+        .strip_suffix(".cloud.ibm.com")
+        .or_else(|| host.strip_suffix(".appdomain.cloud"))?;
+    host.split('.').find(|l| {
+        !matches!(*l, "api" | "private" | "direct" | "public")
+            && !is_region(l)
+            && !(l.len() == 36 && l.matches('-').count() == 4)
+    })
+}
+
+pub(crate) fn is_region(label: &str) -> bool {
+    let mut parts = label.split('-');
+    matches!(
+        (parts.next(), parts.next(), parts.next()),
+        (
+            Some("us" | "eu" | "jp" | "au" | "ca" | "br" | "in"),
+            Some(_),
+            None
+        )
+    )
+}
 
 pub fn default_code(kind: ErrorKind) -> &'static str {
     match kind {
@@ -72,6 +112,17 @@ impl CloudAdapter for IbmAdapter {
 
     fn detection_rules(&self) -> &'static [DetectionRule] {
         RULES
+    }
+
+    fn route_request<'a>(&self, head: &'a RequestHead, _body: &'a Value) -> RouteRequest<'a> {
+        RouteRequest {
+            method: &head.method,
+            path: &head.path,
+            query_keys: Vec::new(),
+            target: None,
+            action: None,
+            service_hint: api_host(head),
+        }
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
@@ -366,6 +417,30 @@ impl CrudShaper for IbmShaper {
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn host_names_service() {
+        let hint = |h: &str| {
+            let head = RequestHead {
+                host: h.into(),
+                ..RequestHead::default()
+            };
+            api_host(&head).map(str::to_string)
+        };
+        assert_eq!(hint("us-south.kms.cloud.ibm.com").as_deref(), Some("kms"));
+        assert_eq!(
+            hint("api.us-south.codeengine.cloud.ibm.com").as_deref(),
+            Some("codeengine")
+        );
+        assert_eq!(
+            hint("0f5e1c8a-2b3d-4e5f-8a9b-0c1d2e3f4a5b.us-south.secrets-manager.appdomain.cloud")
+                .as_deref(),
+            Some("secrets-manager")
+        );
+        assert_eq!(hint("iam.cloud.ibm.com").as_deref(), Some("iam"));
+        assert_eq!(hint("us.icr.io").as_deref(), Some("icr"));
+        assert_eq!(hint("127.0.0.1"), None);
+    }
 
     #[test]
     fn crn_guid() {

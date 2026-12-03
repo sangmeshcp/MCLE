@@ -2,6 +2,28 @@
   "cloud": "oci",
   "results": [
     {
+      "case": "compute_instance_instances_fixed_shape",
+      "example": "terraform-oci-compute-instance/examples/instances_fixed_shape",
+      "commit": "dbd3af89bc3434573bdf27552e67fcdc8a3f1f01",
+      "modules": {
+        "terraform-oci-compute-instance": "dbd3af89bc3434573bdf27552e67fcdc8a3f1f01",
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    },
+    {
+      "case": "compute_instance_instances_flex_shape",
+      "example": "terraform-oci-compute-instance/examples/instances_flex_shape",
+      "commit": "dbd3af89bc3434573bdf27552e67fcdc8a3f1f01",
+      "modules": {
+        "terraform-oci-compute-instance": "dbd3af89bc3434573bdf27552e67fcdc8a3f1f01",
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    },
+    {
       "case": "default_vcn_vcn_default",
       "example": "terraform-oci-default-vcn/examples/vcn_default",
       "commit": "0daa574e78517694b0cfae9fa0421b1656431e02",
@@ -29,6 +51,18 @@
       "example": "terraform-oci-iam/examples",
       "ok": null,
       "skipped": "the example requires Terraform >= 0.12, < 0.13 and provider < 4.0"
+    },
+    {
+      "case": "logging_vcnflow_log",
+      "example": "terraform-oci-logging/examples/vcnflow_log",
+      "ok": null,
+      "skipped": "the example does not pass the module's required tenancy_id"
+    },
+    {
+      "case": "observability_alarm",
+      "example": "terraform-oci-observability/examples/alarm",
+      "ok": null,
+      "skipped": "the example hard-codes the placeholder \"<compartment id where notification and alarm will be created>\" as its compartment"
     },
     {
       "case": "tdf_iam_compartments_complex_iam_multiple_sub_compartments",
@@ -139,6 +173,54 @@
       "example": "terraform-oci-tdf-iam-users-groups/examples/Simple-IAM-users-to-existing-group",
       "ok": null,
       "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_lb_l7_routing",
+      "example": "terraform-oci-tdf-lb/examples/l7_routing",
+      "commit": "1b1ccce057bf5fabef8ba2d1c0c1601f50bb53e6",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_lb_lb_only",
+      "example": "terraform-oci-tdf-lb/examples/lb_only",
+      "commit": "1b1ccce057bf5fabef8ba2d1c0c1601f50bb53e6",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_lb_no_ssl",
+      "example": "terraform-oci-tdf-lb/examples/no_ssl",
+      "commit": "1b1ccce057bf5fabef8ba2d1c0c1601f50bb53e6",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_lb_ssl",
+      "example": "terraform-oci-tdf-lb/examples/ssl",
+      "ok": null,
+      "skipped": "the example reads certificates from ./certs, which the repo does not include"
+    },
+    {
+      "case": "tdf_network_security_complex",
+      "example": "terraform-oci-tdf-network-security/examples/complex",
+      "commit": "d0d74c8a222cee28e625348abb7bcf3178a4b139",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_network_security_simple",
+      "example": "terraform-oci-tdf-network-security/examples/simple",
+      "commit": "d0d74c8a222cee28e625348abb7bcf3178a4b139",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_network_security_simple_standalone_rules",
+      "example": "terraform-oci-tdf-network-security/examples/simple-standalone-rules",
+      "commit": "d0d74c8a222cee28e625348abb7bcf3178a4b139",
+      "modules": {},
+      "ok": true
     },
     {
       "case": "vcn_custom_route_rules",

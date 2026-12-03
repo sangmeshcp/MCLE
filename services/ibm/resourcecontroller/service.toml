@@ -3,9 +3,10 @@ cloud = "ibm"
 name = "resourcecontroller"
 display = "Resource Controller"
 tier = "T0"
-engines = ["crud"]
+engines = []
 owners = ["@mcle/ibm"]
-facade = "generic"
+facade = "custom"
+signing_name = "resource-controller"
 protocol = "ibmRest"
 
 [service.api]
@@ -19,10 +20,44 @@ iam_catalog = "specs/ibm/iam/resourcecontroller.json"
 level = "L1"
 plane = "control"
 
-[crud.resources.resource_instance]
-id_param = "id"
-name_field = "name"
-list_field = "resources"
-url_prefix = "/v2/resource_instances"
-crn_service = "resource-controller"
-type_value = "service_instance"
+[ops.list_resource_instances]
+custom = true
+
+[ops.create_resource_instance]
+custom = true
+
+[ops.get_resource_instance]
+custom = true
+
+[ops.update_resource_instance]
+custom = true
+
+[ops.delete_resource_instance]
+custom = true
+
+[ops.lock_resource_instance]
+custom = true
+
+[ops.unlock_resource_instance]
+custom = true
+
+[ops.cancel_lastop_resource_instance]
+custom = true
+
+[ops.list_resource_keys_for_instance]
+custom = true
+
+[ops.list_resource_keys]
+custom = true
+
+[ops.create_resource_key]
+custom = true
+
+[ops.get_resource_key]
+custom = true
+
+[ops.update_resource_key]
+custom = true
+
+[ops.delete_resource_key]
+custom = true

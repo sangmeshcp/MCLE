@@ -78,6 +78,78 @@
     "x-mcle-iam-action": "LOAD_BALANCER_DELETE"
    }
   },
+  "/20170115/loadBalancers/{loadBalancerId}/hostnames": {
+   "post": {
+    "operationId": "CreateHostname",
+    "x-mcle-iam-action": "LOAD_BALANCER_CREATE"
+   },
+   "get": {
+    "operationId": "ListHostnames",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/hostnames/{name}": {
+   "get": {
+    "operationId": "GetHostname",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdateHostname",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteHostname",
+    "x-mcle-iam-action": "LOAD_BALANCER_DELETE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets": {
+   "post": {
+    "operationId": "CreatePathRouteSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_CREATE"
+   },
+   "get": {
+    "operationId": "ListPathRouteSets",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets/{pathRouteSetName}": {
+   "get": {
+    "operationId": "GetPathRouteSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdatePathRouteSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeletePathRouteSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_DELETE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/ruleSets": {
+   "post": {
+    "operationId": "CreateRuleSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_CREATE"
+   },
+   "get": {
+    "operationId": "ListRuleSets",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/ruleSets/{ruleSetName}": {
+   "get": {
+    "operationId": "GetRuleSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdateRuleSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteRuleSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_DELETE"
+   }
+  },
   "/20170115/loadBalancers/{loadBalancerId}/listeners": {
    "post": {
     "operationId": "CreateListener",
@@ -134,6 +206,22 @@
    "get": {
     "operationId": "GetBackendSetHealth",
     "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/certificates": {
+   "post": {
+    "operationId": "CreateCertificate",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "get": {
+    "operationId": "ListCertificates",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/certificates/{certificateName}": {
+   "delete": {
+    "operationId": "DeleteCertificate",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
    }
   }
  }

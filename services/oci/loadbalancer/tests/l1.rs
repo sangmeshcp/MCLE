@@ -305,3 +305,105 @@ async fn load_balancers_backend_sets_and_listeners() {
         404
     );
 }
+
+// verifies(L1): CreateHostname, ListHostnames, GetHostname, UpdateHostname, DeleteHostname, CreatePathRouteSet, ListPathRouteSets, GetPathRouteSet, UpdatePathRouteSet, DeletePathRouteSet, CreateRuleSet, ListRuleSets, GetRuleSet, UpdateRuleSet, DeleteRuleSet, CreateCertificate, ListCertificates, DeleteCertificate
+#[tokio::test]
+async fn named_parts() {
+    let s = server().await;
+    let r = call(&s, "POST", "/loadBalancers", json!({"compartmentId": T, "displayName": "lb", "shapeName": "100Mbps", "subnetIds": [SUBNET]})).await;
+    let wr = r.header("opc-work-request-id").unwrap().to_string();
+    let lb = ok(
+        &s,
+        "GET",
+        &format!("/loadBalancerWorkRequests/{wr}"),
+        Value::Null,
+    )
+    .await["loadBalancerId"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let base = format!("/loadBalancers/{lb}");
+    for (part, name_key, name, body, update) in [
+        (
+            "hostnames",
+            "name",
+            "app",
+            json!({"hostname": "app.example.com"}),
+            json!({"hostname": "www.example.com"}),
+        ),
+        (
+            "pathRouteSets",
+            "name",
+            "routes",
+            json!({"pathRoutes": []}),
+            json!({"pathRoutes": [{"path": "/a", "backendSetName": "web"}]}),
+        ),
+        (
+            "ruleSets",
+            "name",
+            "rules",
+            json!({"items": []}),
+            json!({"items": [{"action": "ADD_HTTP_REQUEST_HEADER", "header": "x", "value": "1"}]}),
+        ),
+    ] {
+        let mut b = body.clone();
+        b[name_key] = json!(name);
+        assert_eq!(
+            call(&s, "POST", &format!("{base}/{part}"), b.clone())
+                .await
+                .status,
+            204,
+            "{part}"
+        );
+        assert_eq!(
+            call(&s, "POST", &format!("{base}/{part}"), b).await.status,
+            409
+        );
+        assert_eq!(
+            ok(&s, "GET", &format!("{base}/{part}"), Value::Null).await[0]["name"],
+            name
+        );
+        assert_eq!(
+            call(&s, "PUT", &format!("{base}/{part}/{name}"), update.clone())
+                .await
+                .status,
+            204
+        );
+        let got = ok(&s, "GET", &format!("{base}/{part}/{name}"), Value::Null).await;
+        let field = update.as_object().unwrap().keys().next().unwrap().clone();
+        assert_eq!(got[&field], update[&field]);
+        assert_eq!(
+            call(&s, "DELETE", &format!("{base}/{part}/{name}"), Value::Null)
+                .await
+                .status,
+            204
+        );
+        assert_eq!(
+            call(&s, "GET", &format!("{base}/{part}/{name}"), Value::Null)
+                .await
+                .status,
+            404
+        );
+    }
+    let cert = json!({"certificateName": "c", "publicCertificate": "-----BEGIN CERTIFICATE-----", "privateKey": "secret"});
+    assert_eq!(
+        call(&s, "POST", &format!("{base}/certificates"), cert)
+            .await
+            .status,
+        204
+    );
+    let certs = ok(&s, "GET", &format!("{base}/certificates"), Value::Null).await;
+    assert_eq!(
+        (
+            certs[0]["certificateName"].as_str(),
+            certs[0].get("privateKey")
+        ),
+        (Some("c"), None)
+    );
+    assert_eq!(
+        call(&s, "DELETE", &format!("{base}/certificates/c"), Value::Null)
+            .await
+            .status,
+        204
+    );
+}

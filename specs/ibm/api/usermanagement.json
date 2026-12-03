@@ -1,0 +1,22 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud User Management API v2 (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/user-management and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/v2/accounts/{account_id}/users": {
+   "get": {
+    "operationId": "list_users",
+    "x-mcle-iam-action": "user-management.user.list"
+   }
+  },
+  "/v2/accounts/{account_id}/users/{iam_id}": {
+   "get": {
+    "operationId": "get_user_profile",
+    "x-mcle-iam-action": "user-management.user.read"
+   }
+  }
+ }
+}

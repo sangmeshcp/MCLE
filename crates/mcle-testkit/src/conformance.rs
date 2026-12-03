@@ -17,6 +17,11 @@ pub trait CrudDriver: Send + Sync {
     fn redelete_status(&self) -> u16 {
         404
     }
+    /// Whether a read shows the resource deleted: 404, or a tombstone where the API keeps
+    /// deleted resources readable (IBM resource instances read as `state: removed`).
+    fn deleted(&self, read: &TestResponse) -> bool {
+        read.status == 404
+    }
     /// False where the API allows it (ARM PUT is an upsert; IBM allows duplicate names).
     fn conflict_on_duplicate(&self) -> bool {
         true
@@ -61,7 +66,12 @@ pub async fn crud(s: &TestServer, d: &dyn CrudDriver) {
 
     ok(&d.delete(s, a).await, "delete");
     let gone = d.read(s, a).await;
-    assert_eq!(gone.status, 404, "read after delete: {}", gone.text());
+    assert!(
+        d.deleted(&gone),
+        "read after delete: {} {}",
+        gone.status,
+        gone.text()
+    );
     assert_eq!(
         d.delete(s, a).await.status,
         d.redelete_status(),

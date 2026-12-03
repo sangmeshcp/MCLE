@@ -1,0 +1,46 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Resource Manager API v2 (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/resource-controller/resource-manager and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/v2/resource_groups": {
+   "post": {
+    "operationId": "create_resource_group",
+    "x-mcle-iam-action": "resource-controller.group.create"
+   },
+   "get": {
+    "operationId": "list_resource_groups",
+    "x-mcle-iam-action": "resource-controller.group.list"
+   }
+  },
+  "/v2/resource_groups/{id}": {
+   "get": {
+    "operationId": "get_resource_group",
+    "x-mcle-iam-action": "resource-controller.group.read"
+   },
+   "patch": {
+    "operationId": "update_resource_group",
+    "x-mcle-iam-action": "resource-controller.group.update"
+   },
+   "delete": {
+    "operationId": "delete_resource_group",
+    "x-mcle-iam-action": "resource-controller.group.delete"
+   }
+  },
+  "/v2/quota_definitions": {
+   "get": {
+    "operationId": "list_quota_definitions",
+    "x-mcle-iam-action": "resource-controller.quota.list"
+   }
+  },
+  "/v2/quota_definitions/{id}": {
+   "get": {
+    "operationId": "get_quota_definition",
+    "x-mcle-iam-action": "resource-controller.quota.read"
+   }
+  }
+ }
+}

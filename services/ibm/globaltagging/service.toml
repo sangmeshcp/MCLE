@@ -1,0 +1,38 @@
+[service]
+cloud = "ibm"
+name = "globaltagging"
+display = "Global Search and Tagging"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "global-search-tagging"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Global Tagging API v3 and Global Search API v3)"
+format = "openapi"
+spec = "specs/ibm/api/globaltagging.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.attach_tag]
+custom = true
+
+[ops.delete_tag]
+custom = true
+
+[ops.delete_tag_all]
+custom = true
+
+[ops.detach_tag]
+custom = true
+
+[ops.list_tags]
+custom = true
+
+[ops.search]
+custom = true

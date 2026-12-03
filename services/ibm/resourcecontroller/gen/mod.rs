@@ -10,30 +10,35 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "resourcecontroller",
     display: "Resource Controller",
     tier: Tier::T0,
-    engines: &["crud"],
+    engines: &[],
     protocol: "ibmRest",
-    signing_name: "",
+    signing_name: "resource-controller",
 };
 
 pub mod op {
     use mcle_sdk::OpId;
     pub const CANCEL_LASTOP_RESOURCE_INSTANCE: OpId = OpId(0);
     pub const CREATE_RESOURCE_INSTANCE: OpId = OpId(1);
-    pub const DELETE_RESOURCE_INSTANCE: OpId = OpId(2);
-    pub const GET_RESOURCE_INSTANCE: OpId = OpId(3);
-    pub const LIST_RESOURCE_INSTANCES: OpId = OpId(4);
-    pub const LIST_RESOURCE_KEYS_FOR_INSTANCE: OpId = OpId(5);
-    pub const LOCK_RESOURCE_INSTANCE: OpId = OpId(6);
-    pub const UNLOCK_RESOURCE_INSTANCE: OpId = OpId(7);
-    pub const UPDATE_RESOURCE_INSTANCE: OpId = OpId(8);
+    pub const CREATE_RESOURCE_KEY: OpId = OpId(2);
+    pub const DELETE_RESOURCE_INSTANCE: OpId = OpId(3);
+    pub const DELETE_RESOURCE_KEY: OpId = OpId(4);
+    pub const GET_RESOURCE_INSTANCE: OpId = OpId(5);
+    pub const GET_RESOURCE_KEY: OpId = OpId(6);
+    pub const LIST_RESOURCE_INSTANCES: OpId = OpId(7);
+    pub const LIST_RESOURCE_KEYS: OpId = OpId(8);
+    pub const LIST_RESOURCE_KEYS_FOR_INSTANCE: OpId = OpId(9);
+    pub const LOCK_RESOURCE_INSTANCE: OpId = OpId(10);
+    pub const UNLOCK_RESOURCE_INSTANCE: OpId = OpId(11);
+    pub const UPDATE_RESOURCE_INSTANCE: OpId = OpId(12);
+    pub const UPDATE_RESOURCE_KEY: OpId = OpId(13);
 }
 
-pub static OPS: [OpMeta; 9] = [
+pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "cancel_lastop_resource_instance",
         iam_action: IamAction("resource-controller.instance.delete"),
         resource: ResourceExtractor::PathParam("id"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -49,10 +54,18 @@ pub static OPS: [OpMeta; 9] = [
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: Some(CrudBinding {
-            resource: "resource_instance",
-            verb: CrudVerb::Create,
-        }),
+        crud: None,
+    },
+    OpMeta {
+        name: "create_resource_key",
+        iam_action: IamAction("resource-controller.key.create"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
     },
     OpMeta {
         name: "delete_resource_instance",
@@ -63,10 +76,18 @@ pub static OPS: [OpMeta; 9] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: Some(CrudBinding {
-            resource: "resource_instance",
-            verb: CrudVerb::Delete,
-        }),
+        crud: None,
+    },
+    OpMeta {
+        name: "delete_resource_key",
+        iam_action: IamAction("resource-controller.key.delete"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
     },
     OpMeta {
         name: "get_resource_instance",
@@ -77,10 +98,18 @@ pub static OPS: [OpMeta; 9] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: Some(CrudBinding {
-            resource: "resource_instance",
-            verb: CrudVerb::Read,
-        }),
+        crud: None,
+    },
+    OpMeta {
+        name: "get_resource_key",
+        iam_action: IamAction("resource-controller.key.retrieve"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
     },
     OpMeta {
         name: "list_resource_instances",
@@ -91,16 +120,24 @@ pub static OPS: [OpMeta; 9] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: Some(CrudBinding {
-            resource: "resource_instance",
-            verb: CrudVerb::List,
-        }),
+        crud: None,
+    },
+    OpMeta {
+        name: "list_resource_keys",
+        iam_action: IamAction("resource-controller.key.retrieve"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
     },
     OpMeta {
         name: "list_resource_keys_for_instance",
         iam_action: IamAction("resource-controller.key.retrieve"),
         resource: ResourceExtractor::PathParam("id"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -111,7 +148,7 @@ pub static OPS: [OpMeta; 9] = [
         name: "lock_resource_instance",
         iam_action: IamAction("resource-controller.instance.update"),
         resource: ResourceExtractor::PathParam("id"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -122,7 +159,7 @@ pub static OPS: [OpMeta; 9] = [
         name: "unlock_resource_instance",
         iam_action: IamAction("resource-controller.instance.update"),
         resource: ResourceExtractor::PathParam("id"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -138,10 +175,18 @@ pub static OPS: [OpMeta; 9] = [
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: Some(CrudBinding {
-            resource: "resource_instance",
-            verb: CrudVerb::Update,
-        }),
+        crud: None,
+    },
+    OpMeta {
+        name: "update_resource_key",
+        iam_action: IamAction("resource-controller.key.update"),
+        resource: ResourceExtractor::PathParam("id"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
     },
 ];
 
@@ -167,15 +212,15 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v2/resource_instances/{id}",
+                method: "POST",
+                path: "/v2/resource_keys",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/v2/resource_instances/{id}",
                 query: &[],
             },
@@ -183,8 +228,8 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/v2/resource_instances",
+                method: "DELETE",
+                path: "/v2/resource_keys/{id}",
                 query: &[],
             },
         },
@@ -192,12 +237,44 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v2/resource_instances/{id}/resource_keys",
+                path: "/v2/resource_instances/{id}",
                 query: &[],
             },
         },
         Route {
             op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/resource_keys/{id}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/resource_instances",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/resource_keys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v2/resource_instances/{id}/resource_keys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/v2/resource_instances/{id}/lock",
@@ -205,7 +282,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(7),
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/v2/resource_instances/{id}/lock",
@@ -213,24 +290,22 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(8),
+            op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/v2/resource_instances/{id}",
                 query: &[],
             },
         },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "PATCH",
+                path: "/v2/resource_keys/{id}",
+                query: &[],
+            },
+        },
     ],
 };
 
-pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {
-    type_name: "resource_instance",
-    hints: &[
-        ("crn_service", "resource-controller"),
-        ("id_param", "id"),
-        ("list_field", "resources"),
-        ("name_field", "name"),
-        ("type_value", "service_instance"),
-        ("url_prefix", "/v2/resource_instances"),
-    ],
-}];
+pub static CRUD_RESOURCES: [CrudResource; 0] = [];

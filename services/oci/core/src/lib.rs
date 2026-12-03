@@ -587,74 +587,75 @@ impl Core {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         let id = input.param("networkSecurityGroupId").unwrap_or_default();
-        let rec = self
-            .ocids
-            .record(ctx, &KINDS[NSG], id)
-            .ok_or_else(|| ocid::not_found("NetworkSecurityGroup", id))?;
-        let mut body = rec.body.clone();
-        let mut rules: Vec<Value> = body[RULES].as_array().cloned().unwrap_or_default();
-        let out = match op {
-            "ListNetworkSecurityGroupSecurityRules" => {
-                let dir = input.query("direction");
-                return Ok(OpOutput::json(Value::Array(
-                    rules
-                        .into_iter()
-                        .filter(|r| dir.is_none_or(|d| r["direction"] == d))
-                        .collect(),
-                )));
-            }
-            "AddNetworkSecurityGroupSecurityRules" => {
-                let mut added = Vec::new();
-                for r in input.body["securityRules"]
+        if op == "ListNetworkSecurityGroupSecurityRules" {
+            let nsg = self.require(ctx, NSG, id)?;
+            let dir = input.query("direction");
+            return Ok(OpOutput::json(Value::Array(
+                nsg[RULES]
                     .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter(|r| dir.is_none_or(|d| r["direction"] == d))
                     .cloned()
-                    .unwrap_or_default()
-                {
-                    let mut r = r;
-                    let hex = self.ocids.new_ocid(ctx, "r");
-                    r["id"] = json!(hex[hex.len() - 6..].to_ascii_uppercase());
-                    r["isValid"] = json!(true);
-                    r["timeCreated"] = json!(self.ocids.now());
-                    if r["isStateless"].is_null() {
-                        r["isStateless"] = json!(false);
+                    .collect(),
+            )));
+        }
+        let (_, out) = self.ocids.modify(ctx, &KINDS[NSG], id, |body| {
+            let mut rules: Vec<Value> = body[RULES].as_array().cloned().unwrap_or_default();
+            let out = match op {
+                "AddNetworkSecurityGroupSecurityRules" => {
+                    let mut added = Vec::new();
+                    for r in input.body["securityRules"]
+                        .as_array()
+                        .cloned()
+                        .unwrap_or_default()
+                    {
+                        let mut r = r;
+                        let hex = self.ocids.new_ocid(ctx, "r");
+                        r["id"] = json!(hex[hex.len() - 6..].to_ascii_uppercase());
+                        r["isValid"] = json!(true);
+                        r["timeCreated"] = json!(self.ocids.now());
+                        if r["isStateless"].is_null() {
+                            r["isStateless"] = json!(false);
+                        }
+                        added.push(r.clone());
+                        rules.push(r);
                     }
-                    added.push(r.clone());
-                    rules.push(r);
+                    json!({"securityRules": added})
                 }
-                json!({"securityRules": added})
-            }
-            "UpdateNetworkSecurityGroupSecurityRules" => {
-                let mut updated = Vec::new();
-                for u in input.body["securityRules"]
-                    .as_array()
-                    .cloned()
-                    .unwrap_or_default()
-                {
-                    let Some(r) = rules.iter_mut().find(|r| r["id"] == u["id"]) else {
-                        return Err(ocid::not_found(
-                            "SecurityRule",
-                            u["id"].as_str().unwrap_or_default(),
-                        ));
-                    };
-                    let created = r["timeCreated"].clone();
-                    *r = u;
-                    r["isValid"] = json!(true);
-                    r["timeCreated"] = created;
-                    updated.push(r.clone());
+                "UpdateNetworkSecurityGroupSecurityRules" => {
+                    let mut updated = Vec::new();
+                    for u in input.body["securityRules"]
+                        .as_array()
+                        .cloned()
+                        .unwrap_or_default()
+                    {
+                        let Some(r) = rules.iter_mut().find(|r| r["id"] == u["id"]) else {
+                            return Err(ocid::not_found(
+                                "SecurityRule",
+                                u["id"].as_str().unwrap_or_default(),
+                            ));
+                        };
+                        let created = r["timeCreated"].clone();
+                        *r = u;
+                        r["isValid"] = json!(true);
+                        r["timeCreated"] = created;
+                        updated.push(r.clone());
+                    }
+                    json!({"securityRules": updated})
                 }
-                json!({"securityRules": updated})
-            }
-            _ => {
-                let ids: Vec<Value> = input.body["securityRuleIds"]
-                    .as_array()
-                    .cloned()
-                    .unwrap_or_default();
-                rules.retain(|r| !ids.contains(&r["id"]));
-                Value::Null
-            }
-        };
-        body[RULES] = json!(rules);
-        self.ocids.put(ctx, rec, body)?;
+                _ => {
+                    let ids: Vec<Value> = input.body["securityRuleIds"]
+                        .as_array()
+                        .cloned()
+                        .unwrap_or_default();
+                    rules.retain(|r| !ids.contains(&r["id"]));
+                    Value::Null
+                }
+            };
+            body[RULES] = json!(rules);
+            Ok(out)
+        })?;
         Ok(if out.is_null() {
             OpOutput::empty(200)
         } else {
