@@ -117,6 +117,13 @@ pub trait Api: Send + Sync {
     ) -> Result<RoleDefinition, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn role_definitions_get_by_id(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn role_definitions_list(
         &self,
         ctx: &RequestContext,
@@ -250,6 +257,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.role_definitions_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::ROLE_DEFINITIONS_GET_BY_ID => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.role_definitions_get_by_id(ctx, Request { body, raw: input })
                     .await?,
             )
         }

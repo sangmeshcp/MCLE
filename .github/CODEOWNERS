@@ -25,6 +25,7 @@
 /services/azure/appinsights/ @mcle/azure
 /services/azure/arm/ @mcle/azure
 /services/azure/authorization/ @mcle/azure
+/services/azure/blob/ @mcle/azure
 /services/azure/compute/ @mcle/azure
 /services/azure/containerapps/ @mcle/azure
 /services/azure/containerservice/ @mcle/azure

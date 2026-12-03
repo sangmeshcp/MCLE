@@ -689,3 +689,12 @@ ref = "f86561b919c8bae20918c6f362cea772a674dc56"
 license = "MIT"
 license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/storage-blob.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/storage/data-plane/BlobStorage/stable/2027-03-07/blob.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"

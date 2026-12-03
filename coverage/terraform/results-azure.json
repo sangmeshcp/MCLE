@@ -1068,6 +1068,41 @@
       }
     },
     {
+      "resource": "azurerm_storage_blob",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/blob": [
+          "Blob_Delete",
+          "Blob_GetProperties",
+          "Blob_SetHTTPHeaders",
+          "Blob_SetMetadata",
+          "BlockBlob_Upload"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/storage": [
+          "BlobContainers_Create",
+          "BlobContainers_Delete",
+          "BlobContainers_Get",
+          "BlobServices_GetServiceProperties",
+          "FileServices_GetServiceProperties",
+          "StorageAccounts_Create",
+          "StorageAccounts_Delete",
+          "StorageAccounts_GetCustomerInitiatedMigration",
+          "StorageAccounts_GetProperties",
+          "StorageAccounts_ListKeys"
+        ]
+      }
+    },
+    {
       "resource": "azurerm_storage_container",
       "ok": true,
       "ops": {

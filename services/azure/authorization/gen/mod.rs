@@ -32,10 +32,11 @@ pub mod op {
     pub const ROLE_DEFINITIONS_CREATE_OR_UPDATE: OpId = OpId(12);
     pub const ROLE_DEFINITIONS_DELETE: OpId = OpId(13);
     pub const ROLE_DEFINITIONS_GET: OpId = OpId(14);
-    pub const ROLE_DEFINITIONS_LIST: OpId = OpId(15);
+    pub const ROLE_DEFINITIONS_GET_BY_ID: OpId = OpId(15);
+    pub const ROLE_DEFINITIONS_LIST: OpId = OpId(16);
 }
 
-pub static OPS: [OpMeta; 16] = [
+pub static OPS: [OpMeta; 17] = [
     OpMeta {
         name: "Permissions_ListForResource",
         iam_action: IamAction("Microsoft.Authorization/permissions/read"),
@@ -202,6 +203,17 @@ pub static OPS: [OpMeta; 16] = [
         crud: None,
     },
     OpMeta {
+        name: "RoleDefinitions_GetById",
+        iam_action: IamAction("Microsoft.Authorization/roleDefinitions/read"),
+        resource: ResourceExtractor::PathParam("roleId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "RoleDefinitions_List",
         iam_action: IamAction("Microsoft.Authorization/roleDefinitions/read"),
         resource: ResourceExtractor::PathParam("scope"),
@@ -230,7 +242,8 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: true, routes: &[
     Route { op: OpId(12), matcher: RouteMatch::Rest { method: "PUT", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}", query: &[] } },
     Route { op: OpId(13), matcher: RouteMatch::Rest { method: "DELETE", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}", query: &[] } },
     Route { op: OpId(14), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "GET", path: "/{roleId}", query: &["disambiguation_dummy"] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "GET", path: "/{scope+}/providers/Microsoft.Authorization/roleDefinitions", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

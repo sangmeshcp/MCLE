@@ -24,7 +24,37 @@ pub const DEFAULT_TENANT: &str = "00000000-0000-0000-0000-000000000001";
 pub const DEFAULT_SUBSCRIPTION: &str = "00000000-0000-0000-0000-000000000000";
 
 /// Data-plane host suffixes and the `signing_name` of the services behind them.
-const DATA_PLANES: &[(&str, &str)] = &[(".vault.azure.net", "vault")];
+const DATA_PLANES: &[(&str, &str)] = &[
+    (".vault.azure.net", "vault"),
+    (".blob.core.windows.net", "blob"),
+];
+
+/// Route keys for a data-plane request: its raw `key=value` query pairs (`comp=metadata`) and
+/// the tokens storage specs use to tell apart operations that differ only by a header
+/// (`PUT /{container}/{blob}?BlockBlob` is an upload with `x-ms-blob-type: BlockBlob`).
+fn route_keys(head: &RequestHead) -> Vec<&str> {
+    let mut keys: Vec<&str> = head.query.split('&').filter(|p| p.contains('=')).collect();
+    for h in ["x-ms-blob-type", "x-ms-lease-action", "x-ms-page-write"] {
+        if let Some(v) = head.header(h) {
+            keys.push(v);
+        }
+    }
+    let has = |h: &str| head.header(h).is_some();
+    if has("x-ms-copy-source") {
+        keys.extend(["fromUrl", "fromURL"]);
+    }
+    if has("x-ms-requires-sync") {
+        keys.push("sync");
+    }
+    if has("x-ms-blob-content-length") {
+        keys.push("Resize");
+    } else if has("x-ms-sequence-number-action") {
+        keys.push("UpdateSequenceNumber");
+    } else {
+        keys.push("SetHTTPHeaders");
+    }
+    keys
+}
 
 /// The data plane a request addresses, from its host (`kv1.vault.azure.net` → `vault`).
 pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
@@ -110,18 +140,23 @@ impl CloudAdapter for AzureAdapter {
     fn route_request<'a>(&self, head: &'a RequestHead, _body: &'a Value) -> RouteRequest<'a> {
         // Data-plane clients join a base URI ending in `/` with a path starting with one.
         let extra = head.path.len() - head.path.trim_start_matches('/').len();
+        let plane = data_plane(head);
         RouteRequest {
             method: &head.method,
             path: &head.path[extra.saturating_sub(1)..],
-            query_keys: Vec::new(),
+            query_keys: if plane.is_some() {
+                route_keys(head)
+            } else {
+                Vec::new()
+            },
             target: None,
             action: None,
-            service_hint: data_plane(head),
+            service_hint: plane,
         }
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() {
+        if raw.is_empty() || data_plane(head) == Some("blob") {
             return Ok(Value::Null);
         }
         if head

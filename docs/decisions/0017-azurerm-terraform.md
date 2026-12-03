@@ -42,3 +42,10 @@ Date: 2026-12-03 · Status: accepted
   the service's record type on its first CRUD call, so older snapshots keep working.
 - **HTTP/2.** Go clients speak HTTP/2 over TLS and send the host only as `:authority`; the
   gateway adds it as a `host` header so services see it either way.
+- **Blob storage.** `*.blob.core.windows.net` carries the hint `blob` (service `blob`). The blob
+  spec tells operations on one path apart by query and header (`?comp=metadata`,
+  `x-ms-blob-type: BlockBlob`), declared under `x-ms-paths`; the loader reads `x-ms-paths` and
+  keeps those query tokens, and for data-plane requests the adapter adds the distinguishing
+  headers as route keys. Blob bodies are not parsed as JSON. Containers are the `storage`
+  service's records; Set Blob Properties clears content headers it does not resend, as Azure
+  does (azurerm relies on this to keep `content_md5` empty).

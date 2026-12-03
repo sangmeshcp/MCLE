@@ -82,7 +82,20 @@ pub fn parse(doc: &Value) -> Result<IrService> {
     let is_arm = doc.get("swagger").is_some()
         && doc.get("host").and_then(Value::as_str) == Some("management.azure.com");
     let mut ops = Vec::new();
-    for (path, item) in paths {
+    // `x-ms-paths` gives operations that share a path a query (`?comp=metadata`) or a
+    // discriminator token (`?BlockBlob`, which the Azure adapter derives from headers).
+    let extra = doc.get("x-ms-paths").and_then(Value::as_object);
+    for (raw, item) in paths.iter().chain(extra.into_iter().flatten()) {
+        let (path, query) = match raw.split_once('?') {
+            Some((p, q)) => (
+                p,
+                q.split('&')
+                    .filter(|t| !t.is_empty())
+                    .map(str::to_string)
+                    .collect(),
+            ),
+            None => (raw.as_str(), Vec::new()),
+        };
         for m in METHODS {
             let Some(op) = item.get(*m) else { continue };
             let Some(id) = op.get("operationId").and_then(Value::as_str) else {
@@ -114,7 +127,7 @@ pub fn parse(doc: &Value) -> Result<IrService> {
                 matcher: Matcher::Rest {
                     method: m.to_ascii_uppercase(),
                     path: full.clone(),
-                    query: vec![],
+                    query: query.clone(),
                 },
                 iam_action: iam,
                 crud_guess: guess_crud(id),
