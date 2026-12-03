@@ -24,7 +24,7 @@ Two daily jobs in `.github/workflows/upstream.yml`:
    `(gates failing)` when that applies. Merging is a human decision.
 2. **Client canary.** The SDK and Terraform suites run against the newest client releases and
    against a floor: `tests/sdk/requirements-floor.txt` and the previous Terraform provider
-   major (`TF_PROVIDER_VERSION="~> 5.0"`). A failure opens or updates a `client-canary` issue.
+   major (`~> 5.0` for aws, `~> 4.0` for azurerm). A failure opens or updates a `client-canary` issue.
 
 Backward compatibility:
 

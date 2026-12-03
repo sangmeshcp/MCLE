@@ -66,6 +66,9 @@ jobs:
       - run: python3 tests/terraform/run.py aws
         env:
           TF_PLUGIN_CACHE_DIR: ${{ runner.temp }}/tf-plugins
+      - run: python3 tests/terraform/run.py azure
+        env:
+          TF_PLUGIN_CACHE_DIR: ${{ runner.temp }}/tf-plugins
       - name: Fixture logs
         if: failure()
         run: find /tmp -name terraform.log -path '*tmp*' -exec sh -c 'echo "== $1"; tail -40 "$1"' _ {} \;
