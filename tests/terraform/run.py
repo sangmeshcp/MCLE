@@ -5,7 +5,8 @@ Env: TERRAFORM (binary, default `terraform`), TF_CLI_CONFIG_FILE (e.g. a provide
      TF_PLUGIN_CACHE_DIR (shared provider cache; default a temp dir), MCLE_BIN,
      TF_RESULTS (JSON results path, default coverage/terraform/results-<cloud>.json),
      TF_KEEP (keep work dirs; by default only failing fixtures' logs are kept),
-     TF_PROVIDER_VERSION (provider version constraint, e.g. `~> 5.0`; default the latest).
+     TF_PROVIDER_VERSION (provider version constraint, e.g. `~> 5.0`; default the latest),
+     TF_STEP_TIMEOUT (seconds per terraform command, default 600), TF_XFAIL (expected failures).
 Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox. Its
 `# verifies(L1): <cloud>/<service>: Op, …` markers must name operations the run actually called.
 """
@@ -13,6 +14,7 @@ import json
 import re
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -108,9 +110,16 @@ def unexercised(fixture, ops):
 
 
 def tf(args, cwd, env, log):
-    r = subprocess.run([TF, *args, "-no-color"], cwd=cwd, env=env, capture_output=True, text=True)
-    log.write(f"$ terraform {' '.join(args)}\n{r.stdout}{r.stderr}\n")
-    return r.returncode
+    p = subprocess.Popen([TF, *args, "-no-color"], cwd=cwd, env=env, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, text=True, start_new_session=True)
+    try:
+        out, _ = p.communicate(timeout=int(os.environ.get("TF_STEP_TIMEOUT", "600")))
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        out, _ = p.communicate()
+        out += "\ntimed out"
+    log.write(f"$ terraform {' '.join(args)}\n{out}\n")
+    return 124 if out.endswith("timed out") else p.returncode
 
 
 def ca_bundle(url, workdir):

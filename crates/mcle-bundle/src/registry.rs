@@ -25,8 +25,11 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "sts", "aws-sts"),
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
+    ("azure", "dns", "azure-dns"),
     ("azure", "entra", "azure-entra"),
     ("azure", "managedidentity", "azure-managedidentity"),
+    ("azure", "privatedns", "azure-privatedns"),
+    ("azure", "servicebus", "azure-servicebus"),
     ("gcp", "cloudresourcemanager", "gcp-cloudresourcemanager"),
     ("gcp", "iam", "gcp-iam"),
     ("gcp", "iamcredentials", "gcp-iamcredentials"),
@@ -107,12 +110,20 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-authorization")]
         p.services
             .push(mcle_svc_azure_authorization::facade(host, &*adapter));
+        #[cfg(feature = "azure-dns")]
+        p.services.push(mcle_svc_azure_dns::facade(host, &*adapter));
         #[cfg(feature = "azure-entra")]
         p.services
             .push(mcle_svc_azure_entra::facade(host, &*adapter));
         #[cfg(feature = "azure-managedidentity")]
         p.services
             .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
+        #[cfg(feature = "azure-privatedns")]
+        p.services
+            .push(mcle_svc_azure_privatedns::facade(host, &*adapter));
+        #[cfg(feature = "azure-servicebus")]
+        p.services
+            .push(mcle_svc_azure_servicebus::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_azure::evaluators(host));
         p.adapters.push(adapter);
     }

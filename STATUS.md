@@ -31,8 +31,11 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 16 | 6 | 0 | 10 | 0 | 16/16 |
+| azure | [DNS zones and record sets](#azure-dns) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
+| azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 125 | 0 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
@@ -2451,6 +2454,27 @@ Authorization (RBAC role assignments and definitions) — `mcle-svc-azure-author
 | `RoleDefinitions_Get` | L2 | ✔ | `Microsoft.Authorization/roleDefinitions/read` | custom | none | control |
 | `RoleDefinitions_List` | L2 | ✔ | `Microsoft.Authorization/roleDefinitions/read` | custom | none | control |
 
+### azure-dns
+
+DNS zones and record sets — `mcle-svc-azure-dns` — spec `specs/azure/api/dns.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Network DNS 2018-05-01) @ 2018-05-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `DnsResourceReference_GetByTargetResources` | L0 | — | `Microsoft.Network/getDnsResourceReference/action` | — | none | control |
+| `RecordSets_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | record_set:Upsert | none | control |
+| `RecordSets_Delete` | L1 | ✔ | `Microsoft.Network/dnsZones/delete` | record_set:Delete | none | control |
+| `RecordSets_Get` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | record_set:Read | none | control |
+| `RecordSets_ListAllByDnsZone` | L1 | ✔ | `Microsoft.Network/dnsZones/all/read` | record_set:List | none | control |
+| `RecordSets_ListByDnsZone` | L1 | ✔ | `Microsoft.Network/dnsZones/recordsets/read` | record_set:List | none | control |
+| `RecordSets_ListByType` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | record_set:List | none | control |
+| `RecordSets_Update` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | record_set:Update | none | control |
+| `Zones_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | zone:Upsert | none | control |
+| `Zones_Delete` | L1 | ✔ | `Microsoft.Network/dnsZones/delete` | zone:Delete | delete | control |
+| `Zones_Get` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | zone:Read | none | control |
+| `Zones_List` | L1 | ✔ | `Microsoft.Network/dnszones/read` | zone:List | none | control |
+| `Zones_ListByResourceGroup` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | zone:List | none | control |
+| `Zones_Update` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | zone:Update | none | control |
+
 ### azure-entra
 
 Entra ID (token and discovery endpoints) — `mcle-svc-azure-entra` — spec `specs/azure/api/entra.json` (openapi, MCLE-authored @ 2.0), protocol `rest`
@@ -2471,6 +2495,107 @@ Managed identity (IMDS and App Service) — `mcle-svc-azure-managedidentity` —
 |---|---|---|---|---|---|---|
 | `appServiceToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `imdsToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### azure-privatedns
+
+Private DNS zones, record sets and virtual network links — `mcle-svc-azure-privatedns` — spec `specs/azure/api/privatedns.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Network Private DNS 2024-06-01) @ 2024-06-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `PrivateZones_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | private_zone:Upsert | create | control |
+| `PrivateZones_Delete` | L1 | ✔ | `Microsoft.Network/privateDnsZones/delete` | private_zone:Delete | delete | control |
+| `PrivateZones_Get` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:Read | none | control |
+| `PrivateZones_List` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:List | none | control |
+| `PrivateZones_ListByResourceGroup` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:List | none | control |
+| `PrivateZones_Update` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | private_zone:Update | update | control |
+| `RecordSets_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | record_set:Upsert | none | control |
+| `RecordSets_Delete` | L1 | ✔ | `Microsoft.Network/privateDnsZones/delete` | record_set:Delete | none | control |
+| `RecordSets_Get` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | record_set:Read | none | control |
+| `RecordSets_List` | L1 | ✔ | `Microsoft.Network/privateDnsZones/aLL/read` | record_set:List | none | control |
+| `RecordSets_ListByType` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | record_set:List | none | control |
+| `RecordSets_Update` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | record_set:Update | none | control |
+| `VirtualNetworkLinks_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/write` | virtual_network_link:Upsert | create | control |
+| `VirtualNetworkLinks_Delete` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/delete` | virtual_network_link:Delete | delete | control |
+| `VirtualNetworkLinks_Get` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:Read | none | control |
+| `VirtualNetworkLinks_List` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:List | none | control |
+| `VirtualNetworkLinks_Update` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/write` | virtual_network_link:Update | update | control |
+
+### azure-servicebus
+
+Service Bus (namespaces, queues, topics, subscriptions) — `mcle-svc-azure-servicebus` — spec `specs/azure/api/servicebus.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.ServiceBus 2026-01-01) @ 2026-01-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `DisasterRecoveryConfigs_BreakPairing` | L0 | — | `Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs/breakPairing/action` | — | none | control |
+| `DisasterRecoveryConfigs_CheckNameAvailability` | L0 | — | `Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs/action` | — | none | control |
+| `DisasterRecoveryConfigs_CreateOrUpdate` | L0 | — | `Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs/write` | — | none | control |
+| `DisasterRecoveryConfigs_Delete` | L0 | — | `Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs/delete` | — | none | control |
+| `DisasterRecoveryConfigs_FailOver` | L0 | — | `Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs/failover/action` | — | none | control |
+| `DisasterRecoveryConfigs_Get` | L0 | — | `Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs/read` | — | none | control |
+| `DisasterRecoveryConfigs_GetAuthorizationRule` | L0 | — | `Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs/authorizationRules/read` | — | none | control |
+| `DisasterRecoveryConfigs_List` | L0 | — | `Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs/read` | — | none | control |
+| `DisasterRecoveryConfigs_ListAuthorizationRules` | L0 | — | `Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs/authorizationRules/read` | — | none | control |
+| `DisasterRecoveryConfigs_ListKeys` | L0 | — | `Microsoft.ServiceBus/namespaces/disasterRecoveryConfigs/authorizationRules/listKeys/action` | — | none | control |
+| `MigrationConfigs_CompleteMigration` | L0 | — | `Microsoft.ServiceBus/namespaces/migrationConfigurations/upgrade/action` | — | none | control |
+| `MigrationConfigs_CreateAndStartMigration` | L0 | — | `Microsoft.ServiceBus/namespaces/migrationConfigurations/write` | — | create | control |
+| `MigrationConfigs_Delete` | L0 | — | `Microsoft.ServiceBus/namespaces/migrationConfigurations/delete` | — | none | control |
+| `MigrationConfigs_Get` | L0 | — | `Microsoft.ServiceBus/namespaces/migrationConfigurations/read` | — | none | control |
+| `MigrationConfigs_List` | L0 | — | `Microsoft.ServiceBus/namespaces/migrationConfigurations/read` | — | none | control |
+| `MigrationConfigs_Revert` | L0 | — | `Microsoft.ServiceBus/namespaces/migrationConfigurations/revert/action` | — | none | control |
+| `Namespaces_CheckNameAvailability` | L0 | — | `Microsoft.ServiceBus/checkNameAvailability/action` | — | none | control |
+| `Namespaces_CreateOrUpdate` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/write` | namespace:Upsert | create | control |
+| `Namespaces_CreateOrUpdateAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/write` | authorization_rule:Upsert | none | control |
+| `Namespaces_CreateOrUpdateNetworkRuleSet` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/networkRuleSets/write` | network_rule_set:Upsert | none | control |
+| `Namespaces_Delete` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/delete` | namespace:Delete | delete | control |
+| `Namespaces_DeleteAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/delete` | authorization_rule:Delete | none | control |
+| `Namespaces_Failover` | L0 | — | `Microsoft.ServiceBus/namespaces/failover/action` | — | action | control |
+| `Namespaces_Get` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/read` | namespace:Read | none | control |
+| `Namespaces_GetAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/read` | authorization_rule:Read | none | control |
+| `Namespaces_GetNetworkRuleSet` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/networkRuleSets/read` | network_rule_set:Read | none | control |
+| `Namespaces_List` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/read` | namespace:List | none | control |
+| `Namespaces_ListAuthorizationRules` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/read` | authorization_rule:List | none | control |
+| `Namespaces_ListByResourceGroup` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/read` | namespace:List | none | control |
+| `Namespaces_ListKeys` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/listKeys/action` | custom | none | control |
+| `Namespaces_ListNetworkRuleSets` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/networkRuleSets/read` | network_rule_set:List | none | control |
+| `Namespaces_RegenerateKeys` | L0 | — | `Microsoft.ServiceBus/namespaces/AuthorizationRules/regenerateKeys/action` | — | none | control |
+| `Namespaces_Update` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/write` | namespace:Update | none | control |
+| `NetworkSecurityPerimeterConfiguration_List` | L0 | — | `Microsoft.ServiceBus/namespaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `NetworkSecurityPerimeterConfigurations_GetResourceAssociationName` | L0 | — | `Microsoft.ServiceBus/namespaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `NetworkSecurityPerimeterConfigurations_Reconcile` | L0 | — | `Microsoft.ServiceBus/namespaces/networkSecurityPerimeterConfigurations/reconcile/action` | — | none | control |
+| `Operations_List` | L0 | — | `Microsoft.ServiceBus/operations/read` | — | none | control |
+| `PrivateEndpointConnections_CreateOrUpdate` | L0 | — | `Microsoft.ServiceBus/namespaces/privateEndpointConnections/write` | — | none | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.ServiceBus/namespaces/privateEndpointConnections/delete` | — | delete | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.ServiceBus/namespaces/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_List` | L0 | — | `Microsoft.ServiceBus/namespaces/privateEndpointConnections/read` | — | none | control |
+| `PrivateLinkResources_Get` | L0 | — | `Microsoft.ServiceBus/namespaces/privateLinkResources/read` | — | none | control |
+| `Queues_CreateOrUpdate` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/write` | queue:Upsert | none | control |
+| `Queues_CreateOrUpdateAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/write` | authorization_rule:Upsert | none | control |
+| `Queues_Delete` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/delete` | queue:Delete | none | control |
+| `Queues_DeleteAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/delete` | authorization_rule:Delete | none | control |
+| `Queues_Get` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/read` | queue:Read | none | control |
+| `Queues_GetAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/read` | authorization_rule:Read | none | control |
+| `Queues_ListAuthorizationRules` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/read` | authorization_rule:List | none | control |
+| `Queues_ListByNamespace` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/read` | queue:List | none | control |
+| `Queues_ListKeys` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/listKeys/action` | custom | none | control |
+| `Queues_RegenerateKeys` | L0 | — | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/regenerateKeys/action` | — | none | control |
+| `Rules_CreateOrUpdate` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/write` | rule:Upsert | none | control |
+| `Rules_Delete` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/delete` | rule:Delete | none | control |
+| `Rules_Get` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/read` | rule:Read | none | control |
+| `Rules_ListBySubscriptions` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/read` | rule:List | none | control |
+| `Subscriptions_CreateOrUpdate` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/write` | subscription:Upsert | none | control |
+| `Subscriptions_Delete` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/delete` | subscription:Delete | none | control |
+| `Subscriptions_Get` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/read` | subscription:Read | none | control |
+| `Subscriptions_ListByTopic` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/read` | subscription:List | none | control |
+| `Topics_CreateOrUpdate` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/write` | topic:Upsert | none | control |
+| `Topics_CreateOrUpdateAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/write` | authorization_rule:Upsert | none | control |
+| `Topics_Delete` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/delete` | topic:Delete | none | control |
+| `Topics_DeleteAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/delete` | authorization_rule:Delete | none | control |
+| `Topics_Get` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/read` | topic:Read | none | control |
+| `Topics_GetAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/read` | authorization_rule:Read | none | control |
+| `Topics_ListAuthorizationRules` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/read` | authorization_rule:List | none | control |
+| `Topics_ListByNamespace` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/read` | topic:List | none | control |
+| `Topics_ListKeys` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/listKeys/action` | custom | none | control |
+| `Topics_RegenerateKeys` | L0 | — | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/regenerateKeys/action` | — | none | control |
 
 ### gcp-cloudresourcemanager
 

@@ -1,0 +1,374 @@
+{
+  "cloud": "azure",
+  "results": [
+    {
+      "resource": "azurerm_container_registry",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_dns_a_record",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/dns": [
+          "RecordSets_CreateOrUpdate",
+          "RecordSets_Delete",
+          "RecordSets_Get",
+          "Zones_CreateOrUpdate",
+          "Zones_Delete",
+          "Zones_Get"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_dns_zone",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/dns": [
+          "RecordSets_Get",
+          "Zones_CreateOrUpdate",
+          "Zones_Delete",
+          "Zones_Get"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_log_analytics_workspace",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup",
+          "Resources_ListBySubscriptionAndType"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_management_lock",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_network_security_group",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_private_dns_zone",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/privatedns": [
+          "PrivateZones_CreateOrUpdate",
+          "PrivateZones_Delete",
+          "PrivateZones_Get",
+          "RecordSets_Get"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_private_dns_zone_virtual_network_link",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/privatedns": [
+          "PrivateZones_CreateOrUpdate",
+          "PrivateZones_Delete",
+          "PrivateZones_Get",
+          "RecordSets_Get",
+          "VirtualNetworkLinks_CreateOrUpdate",
+          "VirtualNetworkLinks_Delete",
+          "VirtualNetworkLinks_Get"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_public_ip",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_resource_group",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_route_table",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_servicebus_namespace",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/servicebus": [
+          "Namespaces_CreateOrUpdate",
+          "Namespaces_Delete",
+          "Namespaces_Get",
+          "Namespaces_GetNetworkRuleSet",
+          "Namespaces_ListKeys"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_servicebus_queue",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/servicebus": [
+          "Namespaces_CreateOrUpdate",
+          "Namespaces_Delete",
+          "Namespaces_Get",
+          "Namespaces_GetNetworkRuleSet",
+          "Namespaces_ListKeys",
+          "Queues_CreateOrUpdate",
+          "Queues_Delete",
+          "Queues_Get"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_servicebus_subscription",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/servicebus": [
+          "Namespaces_CreateOrUpdate",
+          "Namespaces_Delete",
+          "Namespaces_Get",
+          "Namespaces_GetNetworkRuleSet",
+          "Namespaces_ListKeys",
+          "Subscriptions_CreateOrUpdate",
+          "Subscriptions_Delete",
+          "Subscriptions_Get",
+          "Topics_CreateOrUpdate",
+          "Topics_Delete",
+          "Topics_Get"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_servicebus_topic",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/servicebus": [
+          "Namespaces_CreateOrUpdate",
+          "Namespaces_Delete",
+          "Namespaces_Get",
+          "Namespaces_GetNetworkRuleSet",
+          "Namespaces_ListKeys",
+          "Topics_CreateOrUpdate",
+          "Topics_Delete",
+          "Topics_Get"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_user_assigned_identity",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_virtual_network",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    }
+  ]
+}

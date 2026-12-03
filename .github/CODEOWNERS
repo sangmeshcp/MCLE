@@ -24,8 +24,11 @@
 /services/aws/sts/ @mcle/aws
 /services/azure/arm/ @mcle/azure
 /services/azure/authorization/ @mcle/azure
+/services/azure/dns/ @mcle/azure
 /services/azure/entra/ @mcle/azure
 /services/azure/managedidentity/ @mcle/azure
+/services/azure/privatedns/ @mcle/azure
+/services/azure/servicebus/ @mcle/azure
 /services/gcp/cloudresourcemanager/ @mcle/gcp
 /services/gcp/iam/ @mcle/gcp
 /services/gcp/iamcredentials/ @mcle/gcp

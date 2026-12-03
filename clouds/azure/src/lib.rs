@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod rbac;
+pub mod shaper;
 pub mod tokens;
 
 use bytes::Bytes;
@@ -21,7 +22,7 @@ pub const DEFAULT_TENANT: &str = "00000000-0000-0000-0000-000000000001";
 pub const DEFAULT_SUBSCRIPTION: &str = "00000000-0000-0000-0000-000000000000";
 
 pub struct AzureAdapter {
-    _host: Host,
+    host: Host,
 }
 
 /// Authorization evaluators this cloud contributes (see `mcle-bundle`).
@@ -30,9 +31,7 @@ pub fn evaluators(host: &Host) -> Vec<Arc<dyn mcle_sdk::AuthzEvaluator>> {
 }
 
 pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
-    Arc::new(AzureAdapter {
-        _host: host.clone(),
-    })
+    Arc::new(AzureAdapter { host: host.clone() })
 }
 
 static RULES: &[DetectionRule] = &[
@@ -189,6 +188,14 @@ impl CloudAdapter for AzureAdapter {
         Some(Arc::new(AzureLro))
     }
 
+    fn crud_shaper(&self, protocol: &str) -> Option<Arc<dyn mcle_sdk::CrudShaper>> {
+        (protocol == "arm").then(|| {
+            Arc::new(shaper::AzureShaper {
+                host: self.host.clone(),
+            }) as Arc<dyn mcle_sdk::CrudShaper>
+        })
+    }
+
     fn env(&self, base_url: &str) -> Vec<(String, String)> {
         // Azure credential libraries require HTTPS; MCLE serves TLS on the same port.
         let https = base_url.replacen("http://", "https://", 1);
@@ -271,7 +278,7 @@ mod tests {
     #[test]
     fn principal_from_jwt() {
         let host = mcle_core::build_host(&Default::default()).unwrap();
-        let a = AzureAdapter { _host: host };
+        let a = AzureAdapter { host };
         let tok = mcle_identity::issue_unsigned_jwt(&json!({"oid": "o-1", "tid": DEFAULT_TENANT}));
         let head = RequestHead {
             headers: vec![("authorization".into(), format!("Bearer {tok}"))],

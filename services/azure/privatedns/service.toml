@@ -1,0 +1,67 @@
+[service]
+cloud = "azure"
+name = "privatedns"
+display = "Private DNS zones, record sets and virtual network links"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Network Private DNS 2024-06-01)"
+format = "openapi"
+spec = "specs/azure/api/privatedns.json"
+version = "2024-06-01"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.private_zone]
+type = "Microsoft.Network/privateDnsZones"
+defaults = '{"location":"global","properties":{"maxNumberOfRecordSets":25000,"maxNumberOfVirtualNetworkLinks":1000,"maxNumberOfVirtualNetworkLinksWithRegistration":100,"numberOfRecordSets":1,"numberOfVirtualNetworkLinks":0,"numberOfVirtualNetworkLinksWithRegistration":0}}'
+
+[crud.resources.record_set]
+no_location = "true"
+no_tags = "true"
+
+[crud.resources.virtual_network_link]
+type = "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+defaults = '{"location":"global","properties":{"registrationEnabled":false,"resolutionPolicy":"Default","virtualNetworkLinkState":"Completed"}}'
+
+[ops.PrivateZones_CreateOrUpdate]
+crud = "private_zone:upsert"
+[ops.PrivateZones_Get]
+crud = "private_zone:read"
+[ops.PrivateZones_Update]
+crud = "private_zone:update"
+[ops.PrivateZones_Delete]
+crud = "private_zone:delete"
+[ops.PrivateZones_ListByResourceGroup]
+crud = "private_zone:list"
+[ops.PrivateZones_List]
+crud = "private_zone:list"
+[ops.RecordSets_CreateOrUpdate]
+crud = "record_set:upsert"
+[ops.RecordSets_Get]
+crud = "record_set:read"
+[ops.RecordSets_Update]
+crud = "record_set:update"
+[ops.RecordSets_Delete]
+crud = "record_set:delete"
+[ops.RecordSets_ListByType]
+crud = "record_set:list"
+[ops.RecordSets_List]
+crud = "record_set:list"
+[ops.VirtualNetworkLinks_CreateOrUpdate]
+crud = "virtual_network_link:upsert"
+[ops.VirtualNetworkLinks_Get]
+crud = "virtual_network_link:read"
+[ops.VirtualNetworkLinks_Update]
+crud = "virtual_network_link:update"
+[ops.VirtualNetworkLinks_Delete]
+crud = "virtual_network_link:delete"
+[ops.VirtualNetworkLinks_List]
+crud = "virtual_network_link:list"

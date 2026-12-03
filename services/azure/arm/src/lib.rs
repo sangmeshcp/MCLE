@@ -138,6 +138,20 @@ impl Arm {
         b
     }
 
+    /// Top-level resources under `prefix`, whichever Azure service stores them.
+    fn resources(&self, ctx: &RequestContext, prefix: &str) -> Vec<CrudRecord> {
+        self.engine
+            .list_all_with_id_prefix(&ctx.sandbox, prefix)
+            .into_iter()
+            .filter(|r| {
+                r.resource_type != RG
+                    && r.id.split_once("/providers/").is_some_and(|(_, rest)| {
+                        !rest.contains("/providers/") && rest.split('/').count() == 3
+                    })
+            })
+            .collect()
+    }
+
     fn list(
         &self,
         ctx: &RequestContext,
@@ -145,9 +159,12 @@ impl Arm {
         parent: &str,
         filter_type: Option<&str>,
     ) -> OpOutput {
-        let value: Vec<Value> = self
-            .engine
-            .list(&ctx.sandbox, ty, parent)
+        let recs = if ty == RES {
+            self.resources(ctx, parent)
+        } else {
+            self.engine.list(&ctx.sandbox, ty, parent)
+        };
+        let value: Vec<Value> = recs
             .iter()
             .filter(|r| {
                 filter_type.is_none_or(|t| {
@@ -540,8 +557,8 @@ impl ServiceFacade for Arm {
                         self.engine
                             .delete(sb, RG, &key)
                             .ok_or_else(|| Self::rg_not_found(rg))?;
-                        for r in self.engine.list(sb, RES, &format!("{key}/")) {
-                            self.engine.delete(sb, RES, &r.id);
+                        for r in self.engine.list_all_with_id_prefix(sb, &format!("{key}/")) {
+                            self.engine.delete(sb, &r.resource_type, &r.id);
                         }
                         Ok(self.delete_response(ctx, display))
                     }

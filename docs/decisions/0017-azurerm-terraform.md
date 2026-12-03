@@ -17,3 +17,12 @@ Date: 2026-12-03 · Status: accepted
 - **Sandboxes.** azurerm cannot send `x-mcle-sandbox` and has no access key, so the Terraform
   harness starts one emulator per fixture and uses the default sandbox.
 - `resource_provider_registrations = "none"` skips registering every resource provider.
+- **Generic ARM resources.** `AzureShaper` (protocol `arm`) serves upstream ARM specs through the
+  generic CRUD engine: the request path is the resource id (stored lowercase), PUT replaces,
+  PATCH merges (tags replace), `provisioningState` is `Succeeded`, and `defaults` hints fill
+  computed properties. Services wrap it only for service behaviour: DNS zones get their SOA
+  (and NS) record sets, Service Bus namespaces their default network rule set and root key,
+  `listKeys` returns stable keys, deleting a parent deletes its children.
+- **One resource group view.** Every Azure service stores records in the shared CRUD store
+  keyed by ARM id, so `arm` lists and cascades a resource group's resources whichever service
+  owns them. Types without a service still fall back to `arm`'s generic resource handling.

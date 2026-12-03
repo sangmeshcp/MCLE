@@ -36,8 +36,11 @@ mcle-svc-aws-ssm = { path = "../../services/aws/ssm", optional = true }
 mcle-svc-aws-sts = { path = "../../services/aws/sts", optional = true }
 mcle-svc-azure-arm = { path = "../../services/azure/arm", optional = true }
 mcle-svc-azure-authorization = { path = "../../services/azure/authorization", optional = true }
+mcle-svc-azure-dns = { path = "../../services/azure/dns", optional = true }
 mcle-svc-azure-entra = { path = "../../services/azure/entra", optional = true }
 mcle-svc-azure-managedidentity = { path = "../../services/azure/managedidentity", optional = true }
+mcle-svc-azure-privatedns = { path = "../../services/azure/privatedns", optional = true }
+mcle-svc-azure-servicebus = { path = "../../services/azure/servicebus", optional = true }
 mcle-svc-gcp-cloudresourcemanager = { path = "../../services/gcp/cloudresourcemanager", optional = true }
 mcle-svc-gcp-iam = { path = "../../services/gcp/iam", optional = true }
 mcle-svc-gcp-iamcredentials = { path = "../../services/gcp/iamcredentials", optional = true }
@@ -82,8 +85,11 @@ aws-ssm = ["cloud-aws", "dep:mcle-svc-aws-ssm"]
 aws-sts = ["cloud-aws", "dep:mcle-svc-aws-sts"]
 azure-arm = ["cloud-azure", "dep:mcle-svc-azure-arm"]
 azure-authorization = ["cloud-azure", "dep:mcle-svc-azure-authorization"]
+azure-dns = ["cloud-azure", "dep:mcle-svc-azure-dns"]
 azure-entra = ["cloud-azure", "dep:mcle-svc-azure-entra"]
 azure-managedidentity = ["cloud-azure", "dep:mcle-svc-azure-managedidentity"]
+azure-privatedns = ["cloud-azure", "dep:mcle-svc-azure-privatedns"]
+azure-servicebus = ["cloud-azure", "dep:mcle-svc-azure-servicebus"]
 gcp-cloudresourcemanager = ["cloud-gcp", "dep:mcle-svc-gcp-cloudresourcemanager"]
 gcp-iam = ["cloud-gcp", "dep:mcle-svc-gcp-iam"]
 gcp-iamcredentials = ["cloud-gcp", "dep:mcle-svc-gcp-iamcredentials"]
@@ -101,7 +107,7 @@ oci-identity = ["cloud-oci", "dep:mcle-svc-oci-identity"]
 oci-imds = ["cloud-oci", "dep:mcle-svc-oci-imds"]
 oci-objectstorage = ["cloud-oci", "dep:mcle-svc-oci-objectstorage"]
 all-aws = ["cloud-aws", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-route53", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
-all-azure = ["cloud-azure", "azure-arm", "azure-authorization", "azure-entra", "azure-managedidentity"]
+all-azure = ["cloud-azure", "azure-arm", "azure-authorization", "azure-dns", "azure-entra", "azure-managedidentity", "azure-privatedns", "azure-servicebus"]
 all-gcp = ["cloud-gcp", "gcp-cloudresourcemanager", "gcp-iam", "gcp-iamcredentials", "gcp-metadata", "gcp-oauth2", "gcp-secretmanager", "gcp-sts"]
 all-ibm = ["cloud-ibm", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-resourcecontroller", "ibm-vpcmetadata"]
 all-oci = ["cloud-oci", "oci-auth", "oci-identity", "oci-imds", "oci-objectstorage"]

@@ -118,7 +118,10 @@ jobs:
           TF_XFAIL: ${{ matrix.clients == 'floor' && 'aws_cloudwatch_metric_alarm' || '' }}
         run: |
           python3 tests/terraform/run.py aws
-          TF_PROVIDER_VERSION="${{ matrix.clients == 'floor' && '~> 4.0' || '' }}" TF_XFAIL= python3 tests/terraform/run.py azure
+          # azurerm 5.0 renamed the link's zone arguments (private_dns_zone_id); fixtures use 5.x.
+          TF_PROVIDER_VERSION="${{ matrix.clients == 'floor' && '~> 4.0' || '' }}" \
+            TF_XFAIL="${{ matrix.clients == 'floor' && 'azurerm_private_dns_zone_virtual_network_link' || '' }}" \
+            python3 tests/terraform/run.py azure
       - name: Report
         if: steps.sdk.outcome != 'success' || steps.terraform.outcome != 'success'
         env:

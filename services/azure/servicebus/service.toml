@@ -1,0 +1,146 @@
+[service]
+cloud = "azure"
+name = "servicebus"
+display = "Service Bus (namespaces, queues, topics, subscriptions)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.ServiceBus 2026-01-01)"
+format = "openapi"
+spec = "specs/azure/api/servicebus.json"
+version = "2026-01-01"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.namespace]
+type = "Microsoft.ServiceBus/Namespaces"
+defaults = '{"properties":{"status":"Active","disableLocalAuth":false,"minimumTlsVersion":"1.2","publicNetworkAccess":"Enabled","zoneRedundant":false,"premiumMessagingPartitions":0}}'
+
+[crud.resources.network_rule_set]
+create_status = "200"
+type = "Microsoft.ServiceBus/Namespaces/NetworkRuleSets"
+no_tags = "true"
+
+[crud.resources.authorization_rule]
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+
+[crud.resources.queue]
+create_status = "200"
+type = "Microsoft.ServiceBus/Namespaces/Queues"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"status":"Active","maxSizeInMegabytes":1024,"maxMessageSizeInKilobytes":256,"lockDuration":"PT1M","defaultMessageTimeToLive":"P10675199DT2H48M5.4775807S","autoDeleteOnIdle":"P10675199DT2H48M5.4775807S","duplicateDetectionHistoryTimeWindow":"PT10M","maxDeliveryCount":10,"deadLetteringOnMessageExpiration":false,"enableBatchedOperations":true,"enablePartitioning":false,"enableExpress":false,"requiresSession":false,"requiresDuplicateDetection":false,"messageCount":0,"sizeInBytes":0}}'
+
+[crud.resources.topic]
+create_status = "200"
+type = "Microsoft.ServiceBus/Namespaces/Topics"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"status":"Active","maxSizeInMegabytes":1024,"maxMessageSizeInKilobytes":256,"defaultMessageTimeToLive":"P10675199DT2H48M5.4775807S","autoDeleteOnIdle":"P10675199DT2H48M5.4775807S","duplicateDetectionHistoryTimeWindow":"PT10M","enableBatchedOperations":true,"enablePartitioning":false,"enableExpress":false,"requiresDuplicateDetection":false,"supportOrdering":false,"subscriptionCount":0,"sizeInBytes":0}}'
+
+[crud.resources.subscription]
+create_status = "200"
+type = "Microsoft.ServiceBus/Namespaces/Topics/Subscriptions"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"status":"Active","lockDuration":"PT1M","defaultMessageTimeToLive":"P10675199DT2H48M5.4775807S","autoDeleteOnIdle":"P10675199DT2H48M5.4775807S","maxDeliveryCount":10,"deadLetteringOnMessageExpiration":false,"deadLetteringOnFilterEvaluationExceptions":true,"enableBatchedOperations":true,"requiresSession":false,"isClientAffine":false,"messageCount":0}}'
+
+[crud.resources.rule]
+create_status = "200"
+type = "Microsoft.ServiceBus/Namespaces/Topics/Subscriptions/Rules"
+no_tags = "true"
+no_location = "true"
+
+[ops.Namespaces_CreateOrUpdate]
+crud = "namespace:upsert"
+[ops.Namespaces_Get]
+crud = "namespace:read"
+[ops.Namespaces_Update]
+crud = "namespace:update"
+[ops.Namespaces_Delete]
+crud = "namespace:delete"
+[ops.Namespaces_List]
+crud = "namespace:list"
+[ops.Namespaces_ListByResourceGroup]
+crud = "namespace:list"
+[ops.Namespaces_GetNetworkRuleSet]
+crud = "network_rule_set:read"
+[ops.Namespaces_CreateOrUpdateNetworkRuleSet]
+crud = "network_rule_set:upsert"
+[ops.Namespaces_ListNetworkRuleSets]
+crud = "network_rule_set:list"
+[ops.Namespaces_GetAuthorizationRule]
+crud = "authorization_rule:read"
+[ops.Namespaces_CreateOrUpdateAuthorizationRule]
+crud = "authorization_rule:upsert"
+[ops.Namespaces_DeleteAuthorizationRule]
+crud = "authorization_rule:delete"
+[ops.Namespaces_ListAuthorizationRules]
+crud = "authorization_rule:list"
+[ops.Namespaces_ListKeys]
+custom = true
+[ops.Queues_CreateOrUpdate]
+crud = "queue:upsert"
+[ops.Queues_Get]
+crud = "queue:read"
+[ops.Queues_Delete]
+crud = "queue:delete"
+[ops.Queues_ListByNamespace]
+crud = "queue:list"
+[ops.Queues_GetAuthorizationRule]
+crud = "authorization_rule:read"
+[ops.Queues_CreateOrUpdateAuthorizationRule]
+crud = "authorization_rule:upsert"
+[ops.Queues_DeleteAuthorizationRule]
+crud = "authorization_rule:delete"
+[ops.Queues_ListAuthorizationRules]
+crud = "authorization_rule:list"
+[ops.Queues_ListKeys]
+custom = true
+[ops.Topics_CreateOrUpdate]
+crud = "topic:upsert"
+[ops.Topics_Get]
+crud = "topic:read"
+[ops.Topics_Delete]
+crud = "topic:delete"
+[ops.Topics_ListByNamespace]
+crud = "topic:list"
+[ops.Topics_GetAuthorizationRule]
+crud = "authorization_rule:read"
+[ops.Topics_CreateOrUpdateAuthorizationRule]
+crud = "authorization_rule:upsert"
+[ops.Topics_DeleteAuthorizationRule]
+crud = "authorization_rule:delete"
+[ops.Topics_ListAuthorizationRules]
+crud = "authorization_rule:list"
+[ops.Topics_ListKeys]
+custom = true
+[ops.Subscriptions_CreateOrUpdate]
+crud = "subscription:upsert"
+[ops.Subscriptions_Get]
+crud = "subscription:read"
+[ops.Subscriptions_Delete]
+crud = "subscription:delete"
+[ops.Subscriptions_ListByTopic]
+crud = "subscription:list"
+[ops.Rules_CreateOrUpdate]
+crud = "rule:upsert"
+[ops.Rules_Get]
+crud = "rule:read"
+[ops.Rules_Delete]
+crud = "rule:delete"
+[ops.Rules_ListBySubscriptions]
+crud = "rule:list"
+[ops.DisasterRecoveryConfigs_GetAuthorizationRule]
+level = "L0"
+[ops.DisasterRecoveryConfigs_ListAuthorizationRules]
+level = "L0"

@@ -210,6 +210,33 @@ license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
 [[spec]]
+path = "specs/azure/api/dns.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/dns/resource-manager/Microsoft.Network/Dns/stable/2018-05-01/dns.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/privatedns.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/privatedns/resource-manager/Microsoft.Network/PrivateDns/stable/2024-06-01/privatedns.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/servicebus.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus/stable/2026-01-01/servicebus.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/azure/api/resources.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/resources/resource-manager/Microsoft.Resources/resources/stable/2021-04-01/resources.json"
 format = "openapi"
