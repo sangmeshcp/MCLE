@@ -43,6 +43,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::Header("x-client-sku"),
     DetectionRule::Header("x-identity-header"),
     DetectionRule::PathPrefix("/metadata/identity/"),
+    DetectionRule::PathPrefix("/metadata/endpoints"),
     DetectionRule::PathPrefix("/msi/"),
     DetectionRule::PathPrefix("/common/"),
     DetectionRule::PathPrefix("/organizations/"),

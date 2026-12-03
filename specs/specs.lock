@@ -120,6 +120,13 @@ ref = "UNPINNED"
 status = "excerpt"
 
 [[spec]]
+path = "specs/azure/api/arm-metadata.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
 path = "specs/azure/api/managedidentity.json"
 source = "MCLE-authored (see x-mcle-excerpt in the file)"
 format = "openapi"

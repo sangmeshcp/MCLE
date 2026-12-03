@@ -270,6 +270,52 @@ impl Arm {
         .with_code("ResourceNotFound")
     }
 
+    fn cloud_metadata(base: &str) -> Value {
+        let root = format!("{}/", base.trim_end_matches('/'));
+        json!({
+            "name": "MCLE",
+            "portal": root,
+            "resourceManager": root,
+            "authentication": {
+                "loginEndpoint": root,
+                "audiences": [root, "https://management.azure.com/"],
+                "tenant": "common",
+                "identityProvider": "AAD",
+            },
+            "graph": root,
+            "graphAudience": root,
+            "microsoftGraphResourceId": root,
+            "media": root,
+            "batch": root,
+            "activeDirectoryDataLake": root,
+            "sqlManagement": root,
+            "gallery": root,
+            "logAnalyticsResourceId": root,
+            "appInsightsResourceId": root,
+            "appInsightsTelemetryChannelResourceId": root,
+            "attestationResourceId": root,
+            "synapseAnalyticsResourceId": root,
+            "ossrDbmsResourceId": root,
+            "vmImageAliasDoc": format!("{root}vmImageAliasDoc"),
+            "suffixes": {
+                "acrLoginServer": "azurecr.io",
+                "keyVaultDns": "vault.azure.net",
+                "mhsmDns": "managedhsm.azure.net",
+                "storage": "core.windows.net",
+                "sqlServerHostname": "database.windows.net",
+                "mysqlServerEndpoint": "mysql.database.azure.com",
+                "postgresqlServerEndpoint": "postgres.database.azure.com",
+                "mariadbServerEndpoint": "mariadb.database.azure.com",
+                "azureDataLakeStoreFileSystem": "azuredatalakestore.net",
+                "azureDataLakeAnalyticsCatalogAndJob": "azuredatalakeanalytics.net",
+                "azureFrontDoorEndpointSuffix": "azurefd.net",
+                "storageSyncEndpointSuffix": "afs.azure.net",
+                "synapseAnalytics": "dev.azuresynapse.net",
+                "attestationEndpoint": "attest.azure.net",
+            },
+        })
+    }
+
     fn subscription(sub: &str) -> Value {
         json!({
             "id": format!("/subscriptions/{sub}"),
@@ -406,6 +452,7 @@ impl ServiceFacade for Arm {
         Self::require_api_version(&input)?;
         let sb = &ctx.sandbox;
         match op {
+            METADATA_ENDPOINTS => Ok(OpOutput::json(Self::cloud_metadata(&ctx.public_base_url))),
             SUBSCRIPTIONS_LIST => Ok(OpOutput::json(
                 json!({"value": [Self::subscription(DEFAULT_SUBSCRIPTION)]}),
             )),

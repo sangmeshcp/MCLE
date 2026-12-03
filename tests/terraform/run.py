@@ -40,7 +40,26 @@ provider "aws" {
   s3_use_path_style           = true
 }
 ''',
+    "azure": '''
+terraform {
+  required_providers {
+    azurerm = { source = "hashicorp/azurerm" }
+  }
 }
+provider "azurerm" {
+  features {}
+  metadata_host                   = "{host}"
+  use_msi                         = true
+  msi_endpoint                    = "{url}/metadata/identity/oauth2/token"
+  subscription_id                 = "00000000-0000-0000-0000-000000000000"
+  tenant_id                       = "00000000-0000-0000-0000-000000000001"
+  resource_provider_registrations = "none"
+}
+''',
+}
+# Providers that cannot name a sandbox (no access key, no custom header): each fixture gets its
+# own emulator and uses the default sandbox.
+OWN_EMULATOR = {"azure"}
 
 
 def start_mcle():
@@ -59,6 +78,8 @@ def start_mcle():
 
 
 def sandbox(url, name):
+    if name is None:
+        return {"id": "default", "access_key": "", "env": {}}
     req = urllib.request.Request(f"{url}/_mcle/sandboxes", data=json.dumps({"id": name}).encode(), method="POST")
     return json.load(urllib.request.urlopen(req))
 
@@ -92,18 +113,31 @@ def tf(args, cwd, env, log):
     return r.returncode
 
 
+def ca_bundle(url, workdir):
+    """System roots plus the emulator's CA, for providers that only speak HTTPS."""
+    path = os.path.join(workdir, "ca-bundle.pem")
+    system = next((p for p in ("/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt") if os.path.exists(p)), None)
+    with open(path, "w") as f:
+        if system:
+            f.write(open(system).read())
+        f.write(urllib.request.urlopen(f"{url}/_mcle/ca.pem").read().decode())
+    return path
+
+
 def run_fixture(url, cloud, resource, workdir):
-    sb = sandbox(url, f"tf-{resource.replace('_', '-')}")
+    sb = sandbox(url, None if cloud in OWN_EMULATOR else f"tf-{resource.replace('_', '-')}")
     d = os.path.join(workdir, resource)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "provider.tf"), "w") as f:
-        cfg = PROVIDERS[cloud].replace("{access_key}", sb["access_key"])
+        cfg = (PROVIDERS[cloud].replace("{access_key}", sb["access_key"])
+               .replace("{url}", url).replace("{host}", url.split("://", 1)[1]))
         if os.environ.get("TF_PROVIDER_VERSION"):
             cfg = re.sub(r'(source = "[^"]+")', rf'\1, version = "{os.environ["TF_PROVIDER_VERSION"]}"', cfg, count=1)
         f.write(cfg)
     shutil.copy(os.path.join(HERE, cloud, f"{resource}.tf"), os.path.join(d, "main.tf"))
     env = {**os.environ, **sb["env"], "AWS_ENDPOINT_URL": url, "TF_IN_AUTOMATION": "1", "CHECKPOINT_DISABLE": "1",
-           "TF_PLUGIN_CACHE_DIR": os.environ.get("TF_PLUGIN_CACHE_DIR") or os.path.join(workdir, ".plugins")}
+           "TF_PLUGIN_CACHE_DIR": os.environ.get("TF_PLUGIN_CACHE_DIR") or os.path.join(workdir, ".plugins"),
+           "SSL_CERT_FILE": ca_bundle(url, workdir)}
     os.makedirs(env["TF_PLUGIN_CACHE_DIR"], exist_ok=True)
     log_path = os.path.join(d, "terraform.log")
     with open(log_path, "w") as log:
@@ -149,6 +183,10 @@ def main():
     results = []
     try:
         for r in wanted:
+            if cloud in OWN_EMULATOR and results:
+                proc.terminate()
+                proc.wait(timeout=5)
+                proc, url, _ = start_mcle()
             res = run_fixture(url, cloud, r, d)
             results.append(res)
             tag = ("XPASS " if r in xfail else "PASS ") if res["ok"] else ("XFAIL" if r in xfail else "FAIL") + f" ({res['failed']}) "

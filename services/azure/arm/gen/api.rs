@@ -12,6 +12,13 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn metadata_endpoints(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn operations_list(
         &self,
         ctx: &RequestContext,
@@ -365,6 +372,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::METADATA_ENDPOINTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.metadata_endpoints(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::OPERATIONS_LIST => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(

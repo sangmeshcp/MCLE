@@ -1,0 +1,19 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Azure Resource Manager cloud metadata",
+    "version": "2022-09-01"
+  },
+  "x-mcle-excerpt": "MCLE-authored: path and fields follow the ARM /metadata/endpoints document (api-version 2022-09-01) that azure-cli, go-azure-sdk (azurerm metadata_host) and custom-cloud clients read.",
+  "paths": {
+    "/metadata/endpoints": {
+      "get": {
+        "operationId": "Metadata_Endpoints",
+        "x-mcle-iam-action": "none:unauthenticated",
+        "parameters": [
+          { "name": "api-version", "in": "query", "required": true, "schema": { "type": "string" } }
+        ]
+      }
+    }
+  }
+}

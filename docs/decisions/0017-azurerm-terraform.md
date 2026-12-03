@@ -1,0 +1,19 @@
+# 0017 — Running the azurerm provider against MCLE
+
+Date: 2026-12-03 · Status: accepted
+
+## Decision
+
+- **Endpoints.** The provider reads a custom cloud from `metadata_host`: it fetches
+  `https://<host>/metadata/endpoints?api-version=2022-09-01` and takes Resource Manager, the
+  login endpoint and the Graph resource from it. The `arm` service serves that document
+  (`Metadata_Endpoints`, MCLE-authored spec) pointing every endpoint at the emulator; DNS
+  suffixes keep their public values. Detection routes `/metadata/endpoints` to Azure.
+- **Credentials.** `use_msi = true` with `msi_endpoint = <emulator>/metadata/identity/oauth2/token`.
+  The client-secret flow posts to `/<tenant>/oauth2/v2.0/token` without an Azure header, which
+  detection cannot route (0016 known gaps); managed identity needs no tenant path.
+- **TLS.** The provider only speaks HTTPS; `SSL_CERT_FILE` is the system roots plus the
+  emulator CA (0007).
+- **Sandboxes.** azurerm cannot send `x-mcle-sandbox` and has no access key, so the Terraform
+  harness starts one emulator per fixture and uses the default sandbox.
+- `resource_provider_registrations = "none"` skips registering every resource provider.
