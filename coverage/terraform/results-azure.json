@@ -2,6 +2,25 @@
   "cloud": "azure",
   "results": [
     {
+      "resource": "azurerm_application_gateway",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ]
+      }
+    },
+    {
       "resource": "azurerm_application_insights",
       "ok": true,
       "ops": {
@@ -364,6 +383,52 @@
         ],
         "azure/managedidentity": [
           "imdsToken"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_linux_function_app",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_CreateOrUpdate",
+          "Resources_Delete",
+          "Resources_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/storage": [
+          "BlobServices_GetServiceProperties",
+          "FileServices_GetServiceProperties",
+          "StorageAccounts_Create",
+          "StorageAccounts_Delete",
+          "StorageAccounts_GetCustomerInitiatedMigration",
+          "StorageAccounts_GetProperties",
+          "StorageAccounts_ListKeys"
+        ],
+        "azure/web": [
+          "CheckNameAvailability",
+          "WebApps_CreateOrUpdate",
+          "WebApps_Delete",
+          "WebApps_Get",
+          "WebApps_GetAuthSettings",
+          "WebApps_GetBackupConfiguration",
+          "WebApps_GetConfiguration",
+          "WebApps_GetDiagnosticLogsConfiguration",
+          "WebApps_GetFtpAllowed",
+          "WebApps_GetScmAllowed",
+          "WebApps_ListApplicationSettings",
+          "WebApps_ListAzureStorageAccounts",
+          "WebApps_ListConnectionStrings",
+          "WebApps_ListPublishingCredentials",
+          "WebApps_ListSlotConfigurationNames",
+          "WebApps_UpdateAzureStorageAccounts"
         ]
       }
     },
