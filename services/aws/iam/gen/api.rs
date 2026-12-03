@@ -187,6 +187,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_workload_identity_provider(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_workload_identity_provider_outbound_signer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_workload_identity_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn deactivate_mfa_device(
         &self,
         ctx: &RequestContext,
@@ -355,6 +376,41 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_workload_identity_provider(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_workload_identity_provider_outbound_signer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_workload_identity_provider_resource_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_workload_identity_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_workload_identity_template_attestation_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn detach_group_policy(
         &self,
         ctx: &RequestContext,
@@ -373,6 +429,13 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<DetachUserPolicyRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn disable_organization_level_resources(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -397,7 +460,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn disable_workload_identity_provider_outbound_signer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn enable_mfa_device(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn enable_organization_level_resources(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -419,6 +496,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_outbound_web_identity_federation(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn enable_workload_identity_provider_outbound_signer(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -661,6 +745,41 @@ pub trait Api: Send + Sync {
         ctx: &RequestContext,
         req: Request<GetUserPolicyRequest>,
     ) -> Result<GetUserPolicyResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_workload_identity_provider(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_workload_identity_provider_deletion_status(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_workload_identity_provider_resource_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_workload_identity_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_workload_identity_template_attestation_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_access_keys(
@@ -915,6 +1034,41 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_workload_identity_provider_outbound_signers(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_workload_identity_provider_tags(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_workload_identity_providers(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_workload_identity_template_tags(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_workload_identity_templates(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn put_account_properties(
         &self,
         ctx: &RequestContext,
@@ -954,6 +1108,20 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<PutUserPolicyRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_workload_identity_provider_resource_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_workload_identity_template_attestation_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1090,6 +1258,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn tag_workload_identity_provider(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn tag_workload_identity_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn untag_instance_profile(
         &self,
         ctx: &RequestContext,
@@ -1140,6 +1322,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_user(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn untag_workload_identity_provider(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn untag_workload_identity_template(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -1252,6 +1448,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_user(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_workload_identity_provider_outbound_signer(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -1463,6 +1666,30 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_WORKLOAD_IDENTITY_PROVIDER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_workload_identity_provider(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_workload_identity_provider_outbound_signer(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::CREATE_WORKLOAD_IDENTITY_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_workload_identity_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DEACTIVATE_MFA_DEVICE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1619,6 +1846,50 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_WORKLOAD_IDENTITY_PROVIDER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_workload_identity_provider(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_workload_identity_provider_outbound_signer(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DELETE_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_workload_identity_provider_resource_policy(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DELETE_WORKLOAD_IDENTITY_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_workload_identity_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_workload_identity_template_attestation_policy(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
         super::op::DETACH_GROUP_POLICY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1637,6 +1908,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: DetachUserPolicyRequest = decode(&input.body)?;
             encode(
                 api.detach_user_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DISABLE_ORGANIZATION_LEVEL_RESOURCES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.disable_organization_level_resources(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1664,10 +1942,27 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DISABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.disable_workload_identity_provider_outbound_signer(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
         super::op::ENABLE_MFA_DEVICE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.enable_mfa_device(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::ENABLE_ORGANIZATION_LEVEL_RESOURCES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.enable_organization_level_resources(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1693,6 +1988,16 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.enable_outbound_web_identity_federation(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::ENABLE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.enable_workload_identity_provider_outbound_signer(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::GENERATE_CREDENTIAL_REPORT => {
@@ -1922,6 +2227,50 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.get_user_policy(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::GET_WORKLOAD_IDENTITY_PROVIDER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_workload_identity_provider(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_WORKLOAD_IDENTITY_PROVIDER_DELETION_STATUS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_workload_identity_provider_deletion_status(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::GET_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_workload_identity_provider_resource_policy(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::GET_WORKLOAD_IDENTITY_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_workload_identity_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_workload_identity_template_attestation_policy(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::LIST_ACCESS_KEYS => {
@@ -2164,6 +2513,44 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_workload_identity_provider_outbound_signers(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::LIST_WORKLOAD_IDENTITY_PROVIDER_TAGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_workload_identity_provider_tags(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_WORKLOAD_IDENTITY_PROVIDERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_workload_identity_providers(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_WORKLOAD_IDENTITY_TEMPLATE_TAGS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_workload_identity_template_tags(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_WORKLOAD_IDENTITY_TEMPLATES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_workload_identity_templates(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::PUT_ACCOUNT_PROPERTIES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -2204,6 +2591,26 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.put_user_policy(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::PUT_WORKLOAD_IDENTITY_PROVIDER_RESOURCE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_workload_identity_provider_resource_policy(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::PUT_WORKLOAD_IDENTITY_TEMPLATE_ATTESTATION_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_workload_identity_template_attestation_policy(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::REJECT_DELEGATION_REQUEST => {
@@ -2333,6 +2740,20 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.tag_user(ctx, Request { body, raw: input }).await?)
         }
+        super::op::TAG_WORKLOAD_IDENTITY_PROVIDER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.tag_workload_identity_provider(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::TAG_WORKLOAD_IDENTITY_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.tag_workload_identity_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UNTAG_INSTANCE_PROFILE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -2379,6 +2800,20 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UNTAG_USER => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.untag_user(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UNTAG_WORKLOAD_IDENTITY_PROVIDER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.untag_workload_identity_provider(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UNTAG_WORKLOAD_IDENTITY_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.untag_workload_identity_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_ACCESS_KEY => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -2482,6 +2917,16 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UPDATE_USER => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_user(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_WORKLOAD_IDENTITY_PROVIDER_OUTBOUND_SIGNER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_workload_identity_provider_outbound_signer(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
         }
         super::op::UPLOAD_SSH_PUBLIC_KEY => {
             let body: serde_json::Value = decode(&input.body)?;

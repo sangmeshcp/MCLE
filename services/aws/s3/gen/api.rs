@@ -243,6 +243,13 @@ pub trait Api: Send + Sync {
     ) -> Result<GetBucketCorsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_bucket_default_storage_class(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_bucket_encryption(
         &self,
         ctx: &RequestContext,
@@ -432,6 +439,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_part(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_public_access_block(
         &self,
         ctx: &RequestContext,
@@ -569,6 +583,13 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<PutBucketCorsRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_bucket_default_storage_class(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1042,6 +1063,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_BUCKET_DEFAULT_STORAGE_CLASS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_bucket_default_storage_class(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_BUCKET_ENCRYPTION => {
             let body: GetBucketEncryptionRequest = decode(&input.body)?;
             encode(
@@ -1228,6 +1256,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_PART => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_part(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_PUBLIC_ACCESS_BLOCK => {
             let body: GetPublicAccessBlockRequest = decode(&input.body)?;
             encode(
@@ -1353,6 +1385,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: PutBucketCorsRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_cors(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PUT_BUCKET_DEFAULT_STORAGE_CLASS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_bucket_default_storage_class(ctx, Request { body, raw: input })
                     .await?,
             )
         }

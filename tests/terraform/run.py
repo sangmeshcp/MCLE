@@ -4,7 +4,8 @@ Usage: python tests/terraform/run.py [cloud] [resource ...]
 Env: TERRAFORM (binary, default `terraform`), TF_CLI_CONFIG_FILE (e.g. a provider mirror),
      TF_PLUGIN_CACHE_DIR (shared provider cache; default a temp dir), MCLE_BIN,
      TF_RESULTS (JSON results path, default coverage/terraform/results-<cloud>.json),
-     TF_KEEP (keep work dirs; by default only failing fixtures' logs are kept).
+     TF_KEEP (keep work dirs; by default only failing fixtures' logs are kept),
+     TF_PROVIDER_VERSION (provider version constraint, e.g. `~> 5.0`; default the latest).
 Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox. Its
 `# verifies(L1): <cloud>/<service>: Op, …` markers must name operations the run actually called.
 """
@@ -96,7 +97,10 @@ def run_fixture(url, cloud, resource, workdir):
     d = os.path.join(workdir, resource)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "provider.tf"), "w") as f:
-        f.write(PROVIDERS[cloud].replace("{access_key}", sb["access_key"]))
+        cfg = PROVIDERS[cloud].replace("{access_key}", sb["access_key"])
+        if os.environ.get("TF_PROVIDER_VERSION"):
+            cfg = re.sub(r'(source = "[^"]+")', rf'\1, version = "{os.environ["TF_PROVIDER_VERSION"]}"', cfg, count=1)
+        f.write(cfg)
     shutil.copy(os.path.join(HERE, cloud, f"{resource}.tf"), os.path.join(d, "main.tf"))
     env = {**os.environ, **sb["env"], "AWS_ENDPOINT_URL": url, "TF_IN_AUTOMATION": "1", "CHECKPOINT_DISABLE": "1",
            "TF_PLUGIN_CACHE_DIR": os.environ.get("TF_PLUGIN_CACHE_DIR") or os.path.join(workdir, ".plugins")}

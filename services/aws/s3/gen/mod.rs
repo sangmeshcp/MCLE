@@ -50,88 +50,91 @@ pub mod op {
     pub const GET_BUCKET_ACL: OpId = OpId(30);
     pub const GET_BUCKET_ANALYTICS_CONFIGURATION: OpId = OpId(31);
     pub const GET_BUCKET_CORS: OpId = OpId(32);
-    pub const GET_BUCKET_ENCRYPTION: OpId = OpId(33);
-    pub const GET_BUCKET_INTELLIGENT_TIERING_CONFIGURATION: OpId = OpId(34);
-    pub const GET_BUCKET_INVENTORY_CONFIGURATION: OpId = OpId(35);
-    pub const GET_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(36);
-    pub const GET_BUCKET_LOCATION: OpId = OpId(37);
-    pub const GET_BUCKET_LOGGING: OpId = OpId(38);
-    pub const GET_BUCKET_METADATA_CONFIGURATION: OpId = OpId(39);
-    pub const GET_BUCKET_METADATA_TABLE_CONFIGURATION: OpId = OpId(40);
-    pub const GET_BUCKET_METRICS_CONFIGURATION: OpId = OpId(41);
-    pub const GET_BUCKET_NOTIFICATION_CONFIGURATION: OpId = OpId(42);
-    pub const GET_BUCKET_OWNERSHIP_CONTROLS: OpId = OpId(43);
-    pub const GET_BUCKET_POLICY: OpId = OpId(44);
-    pub const GET_BUCKET_POLICY_STATUS: OpId = OpId(45);
-    pub const GET_BUCKET_REPLICATION: OpId = OpId(46);
-    pub const GET_BUCKET_REQUEST_PAYMENT: OpId = OpId(47);
-    pub const GET_BUCKET_TAGGING: OpId = OpId(48);
-    pub const GET_BUCKET_VERSIONING: OpId = OpId(49);
-    pub const GET_BUCKET_WEBSITE: OpId = OpId(50);
-    pub const GET_OBJECT: OpId = OpId(51);
-    pub const GET_OBJECT_ACL: OpId = OpId(52);
-    pub const GET_OBJECT_ANNOTATION: OpId = OpId(53);
-    pub const GET_OBJECT_ATTRIBUTES: OpId = OpId(54);
-    pub const GET_OBJECT_LEGAL_HOLD: OpId = OpId(55);
-    pub const GET_OBJECT_LOCK_CONFIGURATION: OpId = OpId(56);
-    pub const GET_OBJECT_RETENTION: OpId = OpId(57);
-    pub const GET_OBJECT_TAGGING: OpId = OpId(58);
-    pub const GET_OBJECT_TORRENT: OpId = OpId(59);
-    pub const GET_PUBLIC_ACCESS_BLOCK: OpId = OpId(60);
-    pub const HEAD_BUCKET: OpId = OpId(61);
-    pub const HEAD_OBJECT: OpId = OpId(62);
-    pub const LIST_BUCKET_ANALYTICS_CONFIGURATIONS: OpId = OpId(63);
-    pub const LIST_BUCKET_INTELLIGENT_TIERING_CONFIGURATIONS: OpId = OpId(64);
-    pub const LIST_BUCKET_INVENTORY_CONFIGURATIONS: OpId = OpId(65);
-    pub const LIST_BUCKET_METRICS_CONFIGURATIONS: OpId = OpId(66);
-    pub const LIST_BUCKETS: OpId = OpId(67);
-    pub const LIST_DIRECTORY_BUCKETS: OpId = OpId(68);
-    pub const LIST_MULTIPART_UPLOADS: OpId = OpId(69);
-    pub const LIST_OBJECT_ANNOTATIONS: OpId = OpId(70);
-    pub const LIST_OBJECT_VERSIONS: OpId = OpId(71);
-    pub const LIST_OBJECTS: OpId = OpId(72);
-    pub const LIST_OBJECTS_V2: OpId = OpId(73);
-    pub const LIST_PARTS: OpId = OpId(74);
-    pub const PUT_BUCKET_ABAC: OpId = OpId(75);
-    pub const PUT_BUCKET_ACCELERATE_CONFIGURATION: OpId = OpId(76);
-    pub const PUT_BUCKET_ACL: OpId = OpId(77);
-    pub const PUT_BUCKET_ANALYTICS_CONFIGURATION: OpId = OpId(78);
-    pub const PUT_BUCKET_CORS: OpId = OpId(79);
-    pub const PUT_BUCKET_ENCRYPTION: OpId = OpId(80);
-    pub const PUT_BUCKET_INTELLIGENT_TIERING_CONFIGURATION: OpId = OpId(81);
-    pub const PUT_BUCKET_INVENTORY_CONFIGURATION: OpId = OpId(82);
-    pub const PUT_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(83);
-    pub const PUT_BUCKET_LOGGING: OpId = OpId(84);
-    pub const PUT_BUCKET_METRICS_CONFIGURATION: OpId = OpId(85);
-    pub const PUT_BUCKET_NOTIFICATION_CONFIGURATION: OpId = OpId(86);
-    pub const PUT_BUCKET_OWNERSHIP_CONTROLS: OpId = OpId(87);
-    pub const PUT_BUCKET_POLICY: OpId = OpId(88);
-    pub const PUT_BUCKET_REPLICATION: OpId = OpId(89);
-    pub const PUT_BUCKET_REQUEST_PAYMENT: OpId = OpId(90);
-    pub const PUT_BUCKET_TAGGING: OpId = OpId(91);
-    pub const PUT_BUCKET_VERSIONING: OpId = OpId(92);
-    pub const PUT_BUCKET_WEBSITE: OpId = OpId(93);
-    pub const PUT_OBJECT: OpId = OpId(94);
-    pub const PUT_OBJECT_ACL: OpId = OpId(95);
-    pub const PUT_OBJECT_ANNOTATION: OpId = OpId(96);
-    pub const PUT_OBJECT_LEGAL_HOLD: OpId = OpId(97);
-    pub const PUT_OBJECT_LOCK_CONFIGURATION: OpId = OpId(98);
-    pub const PUT_OBJECT_RETENTION: OpId = OpId(99);
-    pub const PUT_OBJECT_TAGGING: OpId = OpId(100);
-    pub const PUT_PUBLIC_ACCESS_BLOCK: OpId = OpId(101);
-    pub const RENAME_OBJECT: OpId = OpId(102);
-    pub const RESTORE_OBJECT: OpId = OpId(103);
-    pub const SELECT_OBJECT_CONTENT: OpId = OpId(104);
-    pub const UPDATE_BUCKET_METADATA_ANNOTATION_TABLE_CONFIGURATION: OpId = OpId(105);
-    pub const UPDATE_BUCKET_METADATA_INVENTORY_TABLE_CONFIGURATION: OpId = OpId(106);
-    pub const UPDATE_BUCKET_METADATA_JOURNAL_TABLE_CONFIGURATION: OpId = OpId(107);
-    pub const UPDATE_OBJECT_ENCRYPTION: OpId = OpId(108);
-    pub const UPLOAD_PART: OpId = OpId(109);
-    pub const UPLOAD_PART_COPY: OpId = OpId(110);
-    pub const WRITE_GET_OBJECT_RESPONSE: OpId = OpId(111);
+    pub const GET_BUCKET_DEFAULT_STORAGE_CLASS: OpId = OpId(33);
+    pub const GET_BUCKET_ENCRYPTION: OpId = OpId(34);
+    pub const GET_BUCKET_INTELLIGENT_TIERING_CONFIGURATION: OpId = OpId(35);
+    pub const GET_BUCKET_INVENTORY_CONFIGURATION: OpId = OpId(36);
+    pub const GET_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(37);
+    pub const GET_BUCKET_LOCATION: OpId = OpId(38);
+    pub const GET_BUCKET_LOGGING: OpId = OpId(39);
+    pub const GET_BUCKET_METADATA_CONFIGURATION: OpId = OpId(40);
+    pub const GET_BUCKET_METADATA_TABLE_CONFIGURATION: OpId = OpId(41);
+    pub const GET_BUCKET_METRICS_CONFIGURATION: OpId = OpId(42);
+    pub const GET_BUCKET_NOTIFICATION_CONFIGURATION: OpId = OpId(43);
+    pub const GET_BUCKET_OWNERSHIP_CONTROLS: OpId = OpId(44);
+    pub const GET_BUCKET_POLICY: OpId = OpId(45);
+    pub const GET_BUCKET_POLICY_STATUS: OpId = OpId(46);
+    pub const GET_BUCKET_REPLICATION: OpId = OpId(47);
+    pub const GET_BUCKET_REQUEST_PAYMENT: OpId = OpId(48);
+    pub const GET_BUCKET_TAGGING: OpId = OpId(49);
+    pub const GET_BUCKET_VERSIONING: OpId = OpId(50);
+    pub const GET_BUCKET_WEBSITE: OpId = OpId(51);
+    pub const GET_OBJECT: OpId = OpId(52);
+    pub const GET_OBJECT_ACL: OpId = OpId(53);
+    pub const GET_OBJECT_ANNOTATION: OpId = OpId(54);
+    pub const GET_OBJECT_ATTRIBUTES: OpId = OpId(55);
+    pub const GET_OBJECT_LEGAL_HOLD: OpId = OpId(56);
+    pub const GET_OBJECT_LOCK_CONFIGURATION: OpId = OpId(57);
+    pub const GET_OBJECT_RETENTION: OpId = OpId(58);
+    pub const GET_OBJECT_TAGGING: OpId = OpId(59);
+    pub const GET_OBJECT_TORRENT: OpId = OpId(60);
+    pub const GET_PART: OpId = OpId(61);
+    pub const GET_PUBLIC_ACCESS_BLOCK: OpId = OpId(62);
+    pub const HEAD_BUCKET: OpId = OpId(63);
+    pub const HEAD_OBJECT: OpId = OpId(64);
+    pub const LIST_BUCKET_ANALYTICS_CONFIGURATIONS: OpId = OpId(65);
+    pub const LIST_BUCKET_INTELLIGENT_TIERING_CONFIGURATIONS: OpId = OpId(66);
+    pub const LIST_BUCKET_INVENTORY_CONFIGURATIONS: OpId = OpId(67);
+    pub const LIST_BUCKET_METRICS_CONFIGURATIONS: OpId = OpId(68);
+    pub const LIST_BUCKETS: OpId = OpId(69);
+    pub const LIST_DIRECTORY_BUCKETS: OpId = OpId(70);
+    pub const LIST_MULTIPART_UPLOADS: OpId = OpId(71);
+    pub const LIST_OBJECT_ANNOTATIONS: OpId = OpId(72);
+    pub const LIST_OBJECT_VERSIONS: OpId = OpId(73);
+    pub const LIST_OBJECTS: OpId = OpId(74);
+    pub const LIST_OBJECTS_V2: OpId = OpId(75);
+    pub const LIST_PARTS: OpId = OpId(76);
+    pub const PUT_BUCKET_ABAC: OpId = OpId(77);
+    pub const PUT_BUCKET_ACCELERATE_CONFIGURATION: OpId = OpId(78);
+    pub const PUT_BUCKET_ACL: OpId = OpId(79);
+    pub const PUT_BUCKET_ANALYTICS_CONFIGURATION: OpId = OpId(80);
+    pub const PUT_BUCKET_CORS: OpId = OpId(81);
+    pub const PUT_BUCKET_DEFAULT_STORAGE_CLASS: OpId = OpId(82);
+    pub const PUT_BUCKET_ENCRYPTION: OpId = OpId(83);
+    pub const PUT_BUCKET_INTELLIGENT_TIERING_CONFIGURATION: OpId = OpId(84);
+    pub const PUT_BUCKET_INVENTORY_CONFIGURATION: OpId = OpId(85);
+    pub const PUT_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(86);
+    pub const PUT_BUCKET_LOGGING: OpId = OpId(87);
+    pub const PUT_BUCKET_METRICS_CONFIGURATION: OpId = OpId(88);
+    pub const PUT_BUCKET_NOTIFICATION_CONFIGURATION: OpId = OpId(89);
+    pub const PUT_BUCKET_OWNERSHIP_CONTROLS: OpId = OpId(90);
+    pub const PUT_BUCKET_POLICY: OpId = OpId(91);
+    pub const PUT_BUCKET_REPLICATION: OpId = OpId(92);
+    pub const PUT_BUCKET_REQUEST_PAYMENT: OpId = OpId(93);
+    pub const PUT_BUCKET_TAGGING: OpId = OpId(94);
+    pub const PUT_BUCKET_VERSIONING: OpId = OpId(95);
+    pub const PUT_BUCKET_WEBSITE: OpId = OpId(96);
+    pub const PUT_OBJECT: OpId = OpId(97);
+    pub const PUT_OBJECT_ACL: OpId = OpId(98);
+    pub const PUT_OBJECT_ANNOTATION: OpId = OpId(99);
+    pub const PUT_OBJECT_LEGAL_HOLD: OpId = OpId(100);
+    pub const PUT_OBJECT_LOCK_CONFIGURATION: OpId = OpId(101);
+    pub const PUT_OBJECT_RETENTION: OpId = OpId(102);
+    pub const PUT_OBJECT_TAGGING: OpId = OpId(103);
+    pub const PUT_PUBLIC_ACCESS_BLOCK: OpId = OpId(104);
+    pub const RENAME_OBJECT: OpId = OpId(105);
+    pub const RESTORE_OBJECT: OpId = OpId(106);
+    pub const SELECT_OBJECT_CONTENT: OpId = OpId(107);
+    pub const UPDATE_BUCKET_METADATA_ANNOTATION_TABLE_CONFIGURATION: OpId = OpId(108);
+    pub const UPDATE_BUCKET_METADATA_INVENTORY_TABLE_CONFIGURATION: OpId = OpId(109);
+    pub const UPDATE_BUCKET_METADATA_JOURNAL_TABLE_CONFIGURATION: OpId = OpId(110);
+    pub const UPDATE_OBJECT_ENCRYPTION: OpId = OpId(111);
+    pub const UPLOAD_PART: OpId = OpId(112);
+    pub const UPLOAD_PART_COPY: OpId = OpId(113);
+    pub const WRITE_GET_OBJECT_RESPONSE: OpId = OpId(114);
 }
 
-pub static OPS: [OpMeta; 112] = [
+pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "AbortMultipartUpload",
         iam_action: IamAction("s3:AbortMultipartUpload"),
@@ -538,6 +541,17 @@ pub static OPS: [OpMeta; 112] = [
         }),
     },
     OpMeta {
+        name: "GetBucketDefaultStorageClass",
+        iam_action: IamAction("s3:GetBucketDefaultStorageClass"),
+        resource: ResourceExtractor::PathParam("Bucket"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "GetBucketEncryption",
         iam_action: IamAction("s3:GetBucketEncryption"),
         resource: ResourceExtractor::PathParam("Bucket"),
@@ -871,6 +885,17 @@ pub static OPS: [OpMeta; 112] = [
         crud: None,
     },
     OpMeta {
+        name: "GetPart",
+        iam_action: IamAction("s3:GetPart"),
+        resource: ResourceExtractor::PathParam("Bucket"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "GetPublicAccessBlock",
         iam_action: IamAction("s3:GetPublicAccessBlock"),
         resource: ResourceExtractor::PathParam("Bucket"),
@@ -1107,6 +1132,17 @@ pub static OPS: [OpMeta; 112] = [
             resource: "bucket",
             verb: CrudVerb::Update,
         }),
+    },
+    OpMeta {
+        name: "PutBucketDefaultStorageClass",
+        iam_action: IamAction("s3:PutBucketDefaultStorageClass"),
+        resource: ResourceExtractor::PathParam("Bucket"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
     },
     OpMeta {
         name: "PutBucketEncryption",
@@ -1770,7 +1806,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["encryption"],
+                query: &["default-storage-class"],
             },
         },
         Route {
@@ -1778,7 +1814,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["intelligent-tiering", "id"],
+                query: &["encryption"],
             },
         },
         Route {
@@ -1786,7 +1822,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["inventory", "id"],
+                query: &["intelligent-tiering", "id"],
             },
         },
         Route {
@@ -1794,7 +1830,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["lifecycle"],
+                query: &["inventory", "id"],
             },
         },
         Route {
@@ -1802,7 +1838,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["location"],
+                query: &["lifecycle"],
             },
         },
         Route {
@@ -1810,7 +1846,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["logging"],
+                query: &["location"],
             },
         },
         Route {
@@ -1818,7 +1854,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["metadataConfiguration"],
+                query: &["logging"],
             },
         },
         Route {
@@ -1826,7 +1862,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["metadataTable"],
+                query: &["metadataConfiguration"],
             },
         },
         Route {
@@ -1834,7 +1870,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["metrics", "id"],
+                query: &["metadataTable"],
             },
         },
         Route {
@@ -1842,7 +1878,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["notification"],
+                query: &["metrics", "id"],
             },
         },
         Route {
@@ -1850,7 +1886,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["ownershipControls"],
+                query: &["notification"],
             },
         },
         Route {
@@ -1858,7 +1894,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["policy"],
+                query: &["ownershipControls"],
             },
         },
         Route {
@@ -1866,7 +1902,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["policyStatus"],
+                query: &["policy"],
             },
         },
         Route {
@@ -1874,7 +1910,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["replication"],
+                query: &["policyStatus"],
             },
         },
         Route {
@@ -1882,7 +1918,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["requestPayment"],
+                query: &["replication"],
             },
         },
         Route {
@@ -1890,7 +1926,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["tagging"],
+                query: &["requestPayment"],
             },
         },
         Route {
@@ -1898,7 +1934,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["versioning"],
+                query: &["tagging"],
             },
         },
         Route {
@@ -1906,15 +1942,15 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["website"],
+                query: &["versioning"],
             },
         },
         Route {
             op: OpId(51),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}/{Key+}",
-                query: &[],
+                path: "/{Bucket}",
+                query: &["website"],
             },
         },
         Route {
@@ -1922,7 +1958,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["acl"],
+                query: &[],
             },
         },
         Route {
@@ -1930,7 +1966,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["annotation", "annotationName"],
+                query: &["acl"],
             },
         },
         Route {
@@ -1938,7 +1974,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["attributes"],
+                query: &["annotation", "annotationName"],
             },
         },
         Route {
@@ -1946,23 +1982,23 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["legal-hold"],
+                query: &["attributes"],
             },
         },
         Route {
             op: OpId(56),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}",
-                query: &["object-lock"],
+                path: "/{Bucket}/{Key+}",
+                query: &["legal-hold"],
             },
         },
         Route {
             op: OpId(57),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}/{Key+}",
-                query: &["retention"],
+                path: "/{Bucket}",
+                query: &["object-lock"],
             },
         },
         Route {
@@ -1970,7 +2006,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["tagging"],
+                query: &["retention"],
             },
         },
         Route {
@@ -1978,11 +2014,27 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
-                query: &["torrent"],
+                query: &["tagging"],
             },
         },
         Route {
             op: OpId(60),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{Bucket}/{Key+}",
+                query: &["torrent"],
+            },
+        },
+        Route {
+            op: OpId(61),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{Bucket}/{Key+}",
+                query: &["part", "partNumber", "uploadId"],
+            },
+        },
+        Route {
+            op: OpId(62),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
@@ -1990,35 +2042,19 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(61),
-            matcher: RouteMatch::Rest {
-                method: "HEAD",
-                path: "/{Bucket}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(62),
-            matcher: RouteMatch::Rest {
-                method: "HEAD",
-                path: "/{Bucket}/{Key+}",
-                query: &[],
-            },
-        },
-        Route {
             op: OpId(63),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "HEAD",
                 path: "/{Bucket}",
-                query: &["analytics"],
+                query: &[],
             },
         },
         Route {
             op: OpId(64),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/{Bucket}",
-                query: &["intelligent-tiering"],
+                method: "HEAD",
+                path: "/{Bucket}/{Key+}",
+                query: &[],
             },
         },
         Route {
@@ -2026,7 +2062,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["inventory"],
+                query: &["analytics"],
             },
         },
         Route {
@@ -2034,39 +2070,39 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["metrics"],
+                query: &["intelligent-tiering"],
             },
         },
         Route {
             op: OpId(67),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/",
-                query: &[],
+                path: "/{Bucket}",
+                query: &["inventory"],
             },
         },
         Route {
             op: OpId(68),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/",
-                query: &[],
+                path: "/{Bucket}",
+                query: &["metrics"],
             },
         },
         Route {
             op: OpId(69),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}",
-                query: &["uploads"],
+                path: "/",
+                query: &[],
             },
         },
         Route {
             op: OpId(70),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}/{Key+}",
-                query: &["annotation"],
+                path: "/",
+                query: &[],
             },
         },
         Route {
@@ -2074,15 +2110,15 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["versions"],
+                query: &["uploads"],
             },
         },
         Route {
             op: OpId(72),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/{Bucket}",
-                query: &[],
+                path: "/{Bucket}/{Key+}",
+                query: &["annotation"],
             },
         },
         Route {
@@ -2090,11 +2126,27 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}",
-                query: &["list-type"],
+                query: &["versions"],
             },
         },
         Route {
             op: OpId(74),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{Bucket}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(75),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{Bucket}",
+                query: &["list-type"],
+            },
+        },
+        Route {
+            op: OpId(76),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{Bucket}/{Key+}",
@@ -2102,7 +2154,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(75),
+            op: OpId(77),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
@@ -2110,7 +2162,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(76),
+            op: OpId(78),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
@@ -2118,27 +2170,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(77),
-            matcher: RouteMatch::Rest {
-                method: "PUT",
-                path: "/{Bucket}",
-                query: &["acl"],
-            },
-        },
-        Route {
-            op: OpId(78),
-            matcher: RouteMatch::Rest {
-                method: "PUT",
-                path: "/{Bucket}",
-                query: &["analytics", "id"],
-            },
-        },
-        Route {
             op: OpId(79),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["cors"],
+                query: &["acl"],
             },
         },
         Route {
@@ -2146,7 +2182,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["encryption"],
+                query: &["analytics", "id"],
             },
         },
         Route {
@@ -2154,7 +2190,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["intelligent-tiering", "id"],
+                query: &["cors"],
             },
         },
         Route {
@@ -2162,7 +2198,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["inventory", "id"],
+                query: &["default-storage-class"],
             },
         },
         Route {
@@ -2170,7 +2206,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["lifecycle"],
+                query: &["encryption"],
             },
         },
         Route {
@@ -2178,7 +2214,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["logging"],
+                query: &["intelligent-tiering", "id"],
             },
         },
         Route {
@@ -2186,7 +2222,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["metrics", "id"],
+                query: &["inventory", "id"],
             },
         },
         Route {
@@ -2194,7 +2230,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["notification"],
+                query: &["lifecycle"],
             },
         },
         Route {
@@ -2202,7 +2238,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["ownershipControls"],
+                query: &["logging"],
             },
         },
         Route {
@@ -2210,7 +2246,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["policy"],
+                query: &["metrics", "id"],
             },
         },
         Route {
@@ -2218,7 +2254,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["replication"],
+                query: &["notification"],
             },
         },
         Route {
@@ -2226,7 +2262,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["requestPayment"],
+                query: &["ownershipControls"],
             },
         },
         Route {
@@ -2234,7 +2270,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["tagging"],
+                query: &["policy"],
             },
         },
         Route {
@@ -2242,7 +2278,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["versioning"],
+                query: &["replication"],
             },
         },
         Route {
@@ -2250,31 +2286,31 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["website"],
+                query: &["requestPayment"],
             },
         },
         Route {
             op: OpId(94),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/{Bucket}/{Key+}",
-                query: &[],
+                path: "/{Bucket}",
+                query: &["tagging"],
             },
         },
         Route {
             op: OpId(95),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/{Bucket}/{Key+}",
-                query: &["acl"],
+                path: "/{Bucket}",
+                query: &["versioning"],
             },
         },
         Route {
             op: OpId(96),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/{Bucket}/{Key+}",
-                query: &["annotation", "annotationName"],
+                path: "/{Bucket}",
+                query: &["website"],
             },
         },
         Route {
@@ -2282,15 +2318,15 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &["legal-hold"],
+                query: &[],
             },
         },
         Route {
             op: OpId(98),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/{Bucket}",
-                query: &["object-lock"],
+                path: "/{Bucket}/{Key+}",
+                query: &["acl"],
             },
         },
         Route {
@@ -2298,7 +2334,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &["retention"],
+                query: &["annotation", "annotationName"],
             },
         },
         Route {
@@ -2306,7 +2342,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &["tagging"],
+                query: &["legal-hold"],
             },
         },
         Route {
@@ -2314,7 +2350,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
-                query: &["publicAccessBlock"],
+                query: &["object-lock"],
             },
         },
         Route {
@@ -2322,11 +2358,35 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &["renameObject"],
+                query: &["retention"],
             },
         },
         Route {
             op: OpId(103),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{Bucket}/{Key+}",
+                query: &["tagging"],
+            },
+        },
+        Route {
+            op: OpId(104),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{Bucket}",
+                query: &["publicAccessBlock"],
+            },
+        },
+        Route {
+            op: OpId(105),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{Bucket}/{Key+}",
+                query: &["renameObject"],
+            },
+        },
+        Route {
+            op: OpId(106),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{Bucket}/{Key+}",
@@ -2334,7 +2394,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(104),
+            op: OpId(107),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/{Bucket}/{Key+}",
@@ -2342,7 +2402,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(105),
+            op: OpId(108),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
@@ -2350,7 +2410,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(106),
+            op: OpId(109),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
@@ -2358,7 +2418,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(107),
+            op: OpId(110),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}",
@@ -2366,7 +2426,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(108),
+            op: OpId(111),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
@@ -2374,7 +2434,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(109),
+            op: OpId(112),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
@@ -2382,7 +2442,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(110),
+            op: OpId(113),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
@@ -2390,7 +2450,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(111),
+            op: OpId(114),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/WriteGetObjectResponse",

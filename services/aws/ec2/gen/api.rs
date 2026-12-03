@@ -54,6 +54,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn accept_transit_gateway_sse_connect_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn accept_transit_gateway_vpc_attachment(
         &self,
         ctx: &RequestContext,
@@ -964,6 +971,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_secondary_network_acl(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_secondary_network_acl_association(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_secondary_network_acl_entries(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_secondary_subnet(
         &self,
         ctx: &RequestContext,
@@ -1182,6 +1210,48 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_verified_access_trust_provider(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_virtual_edge_network_gateway(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_virtual_edge_network_gateway_allowed_advertisement(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_virtual_edge_network_gateway_route_table(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_virtual_edge_network_gateway_route_table_association(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_virtual_edge_network_gateway_routes(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_virtual_edge_network_route_server_peer(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -1678,6 +1748,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_secondary_network_acl(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_secondary_network_acl_association(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_secondary_network_acl_entries(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_secondary_subnet(
         &self,
         ctx: &RequestContext,
@@ -1889,6 +1980,48 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_verified_access_trust_provider(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_virtual_edge_network_gateway(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_virtual_edge_network_gateway_allowed_advertisement(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_virtual_edge_network_gateway_route_table(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_virtual_edge_network_gateway_route_table_association(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_virtual_edge_network_gateway_routes(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_virtual_edge_network_route_server_peer(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -2966,6 +3099,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn describe_secondary_network_acl_associations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_secondary_network_acl_entries(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_secondary_network_acls(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn describe_secondary_networks(
         &self,
         ctx: &RequestContext,
@@ -3254,6 +3408,62 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_verified_access_trust_providers(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_virtual_edge_network_gateway_allowed_advertisements(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_virtual_edge_network_gateway_route_table_associations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_virtual_edge_network_gateway_route_table_fib(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_virtual_edge_network_gateway_route_table_rib(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_virtual_edge_network_gateway_route_tables(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_virtual_edge_network_gateway_routes(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_virtual_edge_network_gateways(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn describe_virtual_edge_network_route_server_peers(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -3968,6 +4178,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn export_verified_access_instance_client_configuration(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn failover_volumes(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -5402,6 +5619,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn reject_transit_gateway_sse_connect_attachment(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn reject_transit_gateway_vpc_attachment(
         &self,
         ctx: &RequestContext,
@@ -5892,6 +6116,16 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.accept_transit_gateway_peering_attachment(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::ACCEPT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.accept_transit_gateway_sse_connect_attachment(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::ACCEPT_TRANSIT_GATEWAY_VPC_ATTACHMENT => {
@@ -6813,6 +7047,27 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_SECONDARY_NETWORK_ACL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_secondary_network_acl(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_SECONDARY_NETWORK_ACL_ASSOCIATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_secondary_network_acl_association(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_SECONDARY_NETWORK_ACL_ENTRIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_secondary_network_acl_entries(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_SECONDARY_SUBNET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -7035,6 +7290,60 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.create_verified_access_trust_provider(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_virtual_edge_network_gateway(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_virtual_edge_network_gateway_allowed_advertisement(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_virtual_edge_network_gateway_route_table(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_virtual_edge_network_gateway_route_table_association(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::CREATE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_virtual_edge_network_gateway_routes(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_virtual_edge_network_route_server_peer(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::CREATE_VOLUME => {
@@ -7530,6 +7839,27 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_SECONDARY_NETWORK_ACL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_secondary_network_acl(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_SECONDARY_NETWORK_ACL_ASSOCIATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_secondary_network_acl_association(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_SECONDARY_NETWORK_ACL_ENTRIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_secondary_network_acl_entries(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_SECONDARY_SUBNET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -7745,6 +8075,60 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.delete_verified_access_trust_provider(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_virtual_edge_network_gateway(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_virtual_edge_network_gateway_allowed_advertisement(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_virtual_edge_network_gateway_route_table(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_virtual_edge_network_gateway_route_table_association(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DELETE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_virtual_edge_network_gateway_routes(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_virtual_edge_network_route_server_peer(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::DELETE_VOLUME => {
@@ -8863,6 +9247,27 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_secondary_network_acl_associations(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DESCRIBE_SECONDARY_NETWORK_ACL_ENTRIES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_secondary_network_acl_entries(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DESCRIBE_SECONDARY_NETWORK_ACLS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_secondary_network_acls(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DESCRIBE_SECONDARY_NETWORKS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -9161,6 +9566,80 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.describe_verified_access_trust_providers(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_virtual_edge_network_gateway_allowed_advertisements(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_virtual_edge_network_gateway_route_table_associations(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_FIB => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_virtual_edge_network_gateway_route_table_fib(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_RIB => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_virtual_edge_network_gateway_route_table_rib(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_virtual_edge_network_gateway_route_tables(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_virtual_edge_network_gateway_routes(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAYS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_virtual_edge_network_gateways(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DESCRIBE_VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.describe_virtual_edge_network_route_server_peers(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::DESCRIBE_VOLUME_ATTRIBUTE => {
@@ -9893,6 +10372,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     Request { body, raw: input },
                 )
                 .await?,
+            )
+        }
+        super::op::FAILOVER_VOLUMES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.failover_volumes(ctx, Request { body, raw: input })
+                    .await?,
             )
         }
         super::op::GET_ACTIVE_VPN_TUNNEL_STATUS => {
@@ -11369,6 +11855,16 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(
                 api.reject_transit_gateway_peering_attachment(ctx, Request { body, raw: input })
                     .await?,
+            )
+        }
+        super::op::REJECT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.reject_transit_gateway_sse_connect_attachment(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
             )
         }
         super::op::REJECT_TRANSIT_GATEWAY_VPC_ATTACHMENT => {

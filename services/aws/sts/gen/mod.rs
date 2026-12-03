@@ -24,14 +24,17 @@ pub mod op {
     pub const DECODE_AUTHORIZATION_MESSAGE: OpId = OpId(4);
     pub const GET_ACCESS_KEY_INFO: OpId = OpId(5);
     pub const GET_CALLER_IDENTITY: OpId = OpId(6);
-    pub const GET_DELEGATED_ACCESS_TOKEN: OpId = OpId(7);
-    pub const GET_FEDERATION_TOKEN: OpId = OpId(8);
-    pub const GET_SCOPED_CREDENTIALS: OpId = OpId(9);
-    pub const GET_SESSION_TOKEN: OpId = OpId(10);
-    pub const GET_WEB_IDENTITY_TOKEN: OpId = OpId(11);
+    pub const GET_CERTIFICATE: OpId = OpId(7);
+    pub const GET_DELEGATED_ACCESS_TOKEN: OpId = OpId(8);
+    pub const GET_FEDERATION_TOKEN: OpId = OpId(9);
+    pub const GET_SCOPED_CREDENTIALS: OpId = OpId(10);
+    pub const GET_SESSION_TOKEN: OpId = OpId(11);
+    pub const GET_TRUST_BUNDLES: OpId = OpId(12);
+    pub const GET_WEB_IDENTITY_TOKEN: OpId = OpId(13);
+    pub const ISSUE_WORKLOAD_IDENTITY_CONTEXT: OpId = OpId(14);
 }
 
-pub static OPS: [OpMeta; 12] = [
+pub static OPS: [OpMeta; 15] = [
     OpMeta {
         name: "AssumeRole",
         iam_action: IamAction("sts:AssumeRole"),
@@ -110,6 +113,17 @@ pub static OPS: [OpMeta; 12] = [
         crud: None,
     },
     OpMeta {
+        name: "GetCertificate",
+        iam_action: IamAction("sts:GetCertificate"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "GetDelegatedAccessToken",
         iam_action: IamAction("sts:GetDelegatedAccessToken"),
         resource: ResourceExtractor::Scope,
@@ -154,8 +168,30 @@ pub static OPS: [OpMeta; 12] = [
         crud: None,
     },
     OpMeta {
+        name: "GetTrustBundles",
+        iam_action: IamAction("sts:GetTrustBundles"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "GetWebIdentityToken",
         iam_action: IamAction("sts:GetWebIdentityToken"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "IssueWorkloadIdentityContext",
+        iam_action: IamAction("sts:IssueWorkloadIdentityContext"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
@@ -199,23 +235,35 @@ pub static ROUTES: RouteTable = RouteTable {
         },
         Route {
             op: OpId(7),
-            matcher: RouteMatch::QueryAction("GetDelegatedAccessToken"),
+            matcher: RouteMatch::QueryAction("GetCertificate"),
         },
         Route {
             op: OpId(8),
-            matcher: RouteMatch::QueryAction("GetFederationToken"),
+            matcher: RouteMatch::QueryAction("GetDelegatedAccessToken"),
         },
         Route {
             op: OpId(9),
-            matcher: RouteMatch::QueryAction("GetScopedCredentials"),
+            matcher: RouteMatch::QueryAction("GetFederationToken"),
         },
         Route {
             op: OpId(10),
-            matcher: RouteMatch::QueryAction("GetSessionToken"),
+            matcher: RouteMatch::QueryAction("GetScopedCredentials"),
         },
         Route {
             op: OpId(11),
+            matcher: RouteMatch::QueryAction("GetSessionToken"),
+        },
+        Route {
+            op: OpId(12),
+            matcher: RouteMatch::QueryAction("GetTrustBundles"),
+        },
+        Route {
+            op: OpId(13),
             matcher: RouteMatch::QueryAction("GetWebIdentityToken"),
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::QueryAction("IssueWorkloadIdentityContext"),
         },
     ],
 };
