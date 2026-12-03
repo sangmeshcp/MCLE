@@ -896,17 +896,27 @@ dependencies = [
  "mcle-svc-ibm-iampolicymanagement",
  "mcle-svc-ibm-resourcecontroller",
  "mcle-svc-ibm-vpcmetadata",
+ "mcle-svc-oci-apigateway",
  "mcle-svc-oci-artifacts",
  "mcle-svc-oci-auth",
+ "mcle-svc-oci-containerengine",
  "mcle-svc-oci-core",
+ "mcle-svc-oci-database",
+ "mcle-svc-oci-dns",
  "mcle-svc-oci-events",
+ "mcle-svc-oci-functions",
  "mcle-svc-oci-identity",
  "mcle-svc-oci-imds",
+ "mcle-svc-oci-kms",
+ "mcle-svc-oci-loadbalancer",
  "mcle-svc-oci-logging",
  "mcle-svc-oci-monitoring",
+ "mcle-svc-oci-mysql",
  "mcle-svc-oci-objectstorage",
  "mcle-svc-oci-ons",
  "mcle-svc-oci-streaming",
+ "mcle-svc-oci-vault",
+ "mcle-svc-oci-workrequests",
 ]
 
 [[package]]
@@ -2185,6 +2195,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-oci-apigateway"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-oci-artifacts"
 version = "0.1.0"
 dependencies = [
@@ -2209,6 +2232,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-oci-containerengine"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-oci-core"
 version = "0.1.0"
 dependencies = [
@@ -2222,7 +2258,46 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-oci-database"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-dns"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-oci-events"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-functions"
 version = "0.1.0"
 dependencies = [
  "async-trait",
@@ -2260,6 +2335,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-oci-kms"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-loadbalancer"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-oci-logging"
 version = "0.1.0"
 dependencies = [
@@ -2274,6 +2377,19 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-monitoring"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-mysql"
 version = "0.1.0"
 dependencies = [
  "async-trait",
@@ -2316,6 +2432,32 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-streaming"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-vault"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-workrequests"
 version = "0.1.0"
 dependencies = [
  "async-trait",

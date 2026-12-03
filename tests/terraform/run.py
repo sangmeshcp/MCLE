@@ -234,6 +234,16 @@ def signing_key(workdir):
     return path
 
 
+def outputs_only(d, env):
+    """True when a plan changes only output values. Providers can store an empty collection as null
+    at create and as empty on refresh; that reaches outputs but changes no resource."""
+    p = subprocess.run([TF, "show", "-json", "mcle.tfplan"], cwd=d, env=env, capture_output=True, text=True)
+    if p.returncode != 0:
+        return False
+    changes = json.loads(p.stdout).get("resource_changes") or []
+    return all(c["change"]["actions"] in (["no-op"], ["read"]) for c in changes)
+
+
 def cycle(url, d, sb_env, workdir):
     """init, apply, an empty plan, destroy in `d`; returns the failed step's name, or None."""
     env = {**os.environ, **sb_env, "AWS_ENDPOINT_URL": url, "TF_IN_AUTOMATION": "1", "CHECKPOINT_DISABLE": "1",
@@ -245,13 +255,15 @@ def cycle(url, d, sb_env, workdir):
     steps = [
         ("init", ["init", "-input=false"]),
         ("apply", ["apply", "-auto-approve", "-input=false"]),
-        ("plan", ["plan", "-detailed-exitcode", "-input=false"]),
+        ("plan", ["plan", "-detailed-exitcode", "-input=false", "-out=mcle.tfplan"]),
         ("destroy", ["destroy", "-auto-approve", "-input=false"]),
     ]
     try:
         with open(os.path.join(d, "terraform.log"), "w") as log:
             for name, args in steps:
                 code = tf(args, d, env if name == "init" else proxied, log)
+                if name == "plan" and code == 2 and outputs_only(d, proxied):
+                    code = 0
                 if code != 0:
                     if name == "plan" and code == 2:
                         name = "plan (not empty)"

@@ -22,6 +22,22 @@ Date: 2026-12-03 · Status: accepted
   from its `resources`. Every standard operation served by `ocid` records a finished
   (`SUCCEEDED`) work request and returns its id. A service that has a work-request API serves
   it from those records.
+  - The shared Work Requests API (`/20160918/workRequests`, used by Database among others)
+    serves the same records.
+  - Load Balancing has its own work-request model: `loadBalancerWorkRequests` with a
+    `lifecycleState` and the `loadBalancerId`. A create returns only the work request, and
+    backend sets, backends and listeners are named parts of the load balancer's record, as
+    the API returns them.
+- **Deleted resources.** Some resources stay readable after deletion, in a final state that the
+  provider polls for (`DELETED` for Functions, OKE, API Gateway and MySQL; `TERMINATED` for
+  Autonomous Database). Such a kind keeps its record in that state and leaves it out of lists
+  and of name and child checks.
+- **Key Management endpoints.** Each vault has its own management and crypto hosts, and key
+  operations go to the vault's management host. MCLE names the vault in that host and finds it
+  from the request's `Host` header.
+- **Functions.** The provider sleeps five minutes after destroying an application, against any
+  endpoint ("known service issue"), so those fixtures are slow but pass within the default step
+  timeout.
 - **Child resources.** A child names its parent in the body or the path. Creating one under a
   missing parent is a 404, and deleting a parent that still has children is a 409, as in OCI.
 - **Core networking.**

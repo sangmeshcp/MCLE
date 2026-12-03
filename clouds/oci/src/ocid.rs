@@ -25,6 +25,8 @@ pub struct Kind {
     pub ready: &'static str,
     /// `entityType` in work requests, when it is not the OCID type.
     pub entity: &'static str,
+    /// State a deleted resource keeps, readable but unlisted; empty when delete removes it.
+    pub tombstone: &'static str,
 }
 
 impl Kind {
@@ -42,7 +44,12 @@ impl Kind {
             ocid,
             ready,
             entity: "",
+            tombstone: "",
         }
+    }
+
+    pub const fn with_tombstone(self, tombstone: &'static str) -> Self {
+        Kind { tombstone, ..self }
     }
 
     pub const fn with_entity(self, entity: &'static str) -> Self {
@@ -185,6 +192,7 @@ impl Ocids {
             )
             .into_iter()
             .filter(|r| compartment.is_none_or(|c| r.parent == c))
+            .filter(|r| kind.tombstone.is_empty() || r.body["lifecycleState"] != kind.tombstone)
             .collect();
         recs.sort_by_key(|r| r.created);
         recs.into_iter().map(|r| r.body).collect()
@@ -248,6 +256,14 @@ impl Ocids {
         let rec = self
             .record(ctx, kind, id)
             .ok_or_else(|| not_found(kind.noun, id))?;
+        if !kind.tombstone.is_empty() {
+            if rec.body["lifecycleState"] == kind.tombstone {
+                return Err(not_found(kind.noun, id));
+            }
+            let mut body = rec.body.clone();
+            body["lifecycleState"] = json!(kind.tombstone);
+            return self.put(ctx, rec, body);
+        }
         self.engine
             .delete(&ctx.sandbox, &store_type(kind.ocid), &rec.id);
         Ok(rec.body)

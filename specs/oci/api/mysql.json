@@ -1,0 +1,58 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI MySQL Database Service API (excerpt)",
+  "version": "20190415"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI MySQL Database Service API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/mysql/20190415/) and the OCI SDK.",
+ "paths": {
+  "/20190415/dbSystems": {
+   "post": {
+    "operationId": "CreateDbSystem",
+    "x-mcle-iam-action": "MYSQL_INSTANCE_CREATE"
+   },
+   "get": {
+    "operationId": "ListDbSystems",
+    "x-mcle-iam-action": "MYSQL_INSTANCE_INSPECT"
+   }
+  },
+  "/20190415/dbSystems/{dbSystemId}": {
+   "get": {
+    "operationId": "GetDbSystem",
+    "x-mcle-iam-action": "MYSQL_INSTANCE_READ"
+   },
+   "put": {
+    "operationId": "UpdateDbSystem",
+    "x-mcle-iam-action": "MYSQL_INSTANCE_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteDbSystem",
+    "x-mcle-iam-action": "MYSQL_INSTANCE_DELETE"
+   }
+  },
+  "/20190415/dbSystems/{dbSystemId}/actions/start": {
+   "post": {
+    "operationId": "StartDbSystem",
+    "x-mcle-iam-action": "MYSQL_INSTANCE_UPDATE"
+   }
+  },
+  "/20190415/dbSystems/{dbSystemId}/actions/stop": {
+   "post": {
+    "operationId": "StopDbSystem",
+    "x-mcle-iam-action": "MYSQL_INSTANCE_UPDATE"
+   }
+  },
+  "/20190415/shapes": {
+   "get": {
+    "operationId": "ListShapes",
+    "x-mcle-iam-action": "MYSQL_INSTANCE_INSPECT"
+   }
+  },
+  "/20190415/versions": {
+   "get": {
+    "operationId": "ListVersions",
+    "x-mcle-iam-action": "MYSQL_INSTANCE_INSPECT"
+   }
+  }
+ }
+}

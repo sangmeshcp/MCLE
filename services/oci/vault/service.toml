@@ -1,0 +1,43 @@
+[service]
+cloud = "oci"
+name = "vault"
+display = "Vault Secrets"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Vault Secret Management API 20180608)"
+format = "openapi"
+spec = "specs/oci/api/vault.json"
+version = "20180608"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CancelSecretDeletion]
+custom = true
+
+[ops.CreateSecret]
+custom = true
+
+[ops.GetSecret]
+custom = true
+
+[ops.GetSecretVersion]
+custom = true
+
+[ops.ListSecretVersions]
+custom = true
+
+[ops.ListSecrets]
+custom = true
+
+[ops.ScheduleSecretDeletion]
+custom = true
+
+[ops.UpdateSecret]
+custom = true

@@ -1,0 +1,70 @@
+[service]
+cloud = "oci"
+name = "kms"
+display = "Key Management"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Key Management API 20180608)"
+format = "openapi"
+spec = "specs/oci/api/kms.json"
+version = "20180608"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CancelKeyDeletion]
+custom = true
+
+[ops.CancelVaultDeletion]
+custom = true
+
+[ops.CreateKey]
+custom = true
+
+[ops.CreateKeyVersion]
+custom = true
+
+[ops.CreateVault]
+custom = true
+
+[ops.DisableKey]
+custom = true
+
+[ops.EnableKey]
+custom = true
+
+[ops.GetKey]
+custom = true
+
+[ops.GetKeyVersion]
+custom = true
+
+[ops.GetVault]
+custom = true
+
+[ops.ListKeyVersions]
+custom = true
+
+[ops.ListKeys]
+custom = true
+
+[ops.ListVaults]
+custom = true
+
+[ops.ScheduleKeyDeletion]
+custom = true
+
+[ops.ScheduleVaultDeletion]
+custom = true
+
+[ops.UpdateKey]
+custom = true
+
+[ops.UpdateVault]
+custom = true

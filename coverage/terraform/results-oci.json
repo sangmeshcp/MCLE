@@ -2,6 +2,49 @@
   "cloud": "oci",
   "results": [
     {
+      "resource": "oci_apigateway_deployment",
+      "ok": true,
+      "ops": {
+        "oci/apigateway": [
+          "CreateDeployment",
+          "CreateGateway",
+          "DeleteDeployment",
+          "DeleteGateway",
+          "GetDeployment",
+          "GetGateway",
+          "GetWorkRequest"
+        ],
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_apigateway_gateway",
+      "ok": true,
+      "ops": {
+        "oci/apigateway": [
+          "CreateGateway",
+          "DeleteGateway",
+          "GetGateway",
+          "GetWorkRequest"
+        ],
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ]
+      }
+    },
+    {
       "resource": "oci_artifacts_container_repository",
       "ok": true,
       "ops": {
@@ -9,6 +52,53 @@
           "CreateContainerRepository",
           "DeleteContainerRepository",
           "GetContainerRepository"
+        ]
+      }
+    },
+    {
+      "resource": "oci_containerengine_cluster",
+      "ok": true,
+      "ops": {
+        "oci/containerengine": [
+          "CreateCluster",
+          "DeleteCluster",
+          "GetCluster",
+          "GetWorkRequest"
+        ],
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_containerengine_node_pool",
+      "ok": true,
+      "ops": {
+        "oci/containerengine": [
+          "CreateCluster",
+          "CreateNodePool",
+          "DeleteCluster",
+          "DeleteNodePool",
+          "GetCluster",
+          "GetNodePool",
+          "GetNodePoolOptions",
+          "GetWorkRequest"
+        ],
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
         ]
       }
     },
@@ -357,6 +447,48 @@
         ],
         "oci/identity": [
           "ListAvailabilityDomains"
+        ],
+        "oci/workrequests": [
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_database_autonomous_database",
+      "ok": true,
+      "ops": {
+        "oci/database": [
+          "CreateAutonomousDatabase",
+          "DeleteAutonomousDatabase",
+          "GetAutonomousDatabase"
+        ],
+        "oci/workrequests": [
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_dns_rrset",
+      "ok": true,
+      "ops": {
+        "oci/dns": [
+          "CreateZone",
+          "DeleteRRSet",
+          "DeleteZone",
+          "GetRRSet",
+          "GetZone",
+          "PatchRRSet"
+        ]
+      }
+    },
+    {
+      "resource": "oci_dns_zone",
+      "ok": true,
+      "ops": {
+        "oci/dns": [
+          "CreateZone",
+          "DeleteZone",
+          "GetZone"
         ]
       }
     },
@@ -373,6 +505,49 @@
           "CreateTopic",
           "DeleteTopic",
           "GetTopic"
+        ]
+      }
+    },
+    {
+      "resource": "oci_functions_application",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/functions": [
+          "CreateApplication",
+          "DeleteApplication",
+          "GetApplication",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_functions_function",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/functions": [
+          "CreateApplication",
+          "CreateFunction",
+          "DeleteApplication",
+          "DeleteFunction",
+          "GetApplication",
+          "GetFunction",
+          "GetWorkRequest"
         ]
       }
     },
@@ -486,6 +661,125 @@
       }
     },
     {
+      "resource": "oci_kms_key",
+      "ok": true,
+      "ops": {
+        "oci/kms": [
+          "CreateKey",
+          "CreateVault",
+          "GetKey",
+          "GetVault",
+          "ScheduleKeyDeletion",
+          "ScheduleVaultDeletion"
+        ]
+      }
+    },
+    {
+      "resource": "oci_kms_vault",
+      "ok": true,
+      "ops": {
+        "oci/kms": [
+          "CreateVault",
+          "GetVault",
+          "ScheduleVaultDeletion"
+        ]
+      }
+    },
+    {
+      "resource": "oci_load_balancer_backend",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/loadbalancer": [
+          "CreateBackend",
+          "CreateBackendSet",
+          "CreateLoadBalancer",
+          "DeleteBackend",
+          "DeleteBackendSet",
+          "DeleteLoadBalancer",
+          "GetBackend",
+          "GetBackendSet",
+          "GetLoadBalancer",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_load_balancer_backend_set",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/loadbalancer": [
+          "CreateBackendSet",
+          "CreateLoadBalancer",
+          "DeleteBackendSet",
+          "DeleteLoadBalancer",
+          "GetBackendSet",
+          "GetLoadBalancer",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_load_balancer_listener",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/loadbalancer": [
+          "CreateBackendSet",
+          "CreateListener",
+          "CreateLoadBalancer",
+          "DeleteBackendSet",
+          "DeleteListener",
+          "DeleteLoadBalancer",
+          "GetBackendSet",
+          "GetLoadBalancer",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_load_balancer_load_balancer",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/loadbalancer": [
+          "CreateLoadBalancer",
+          "DeleteLoadBalancer",
+          "GetLoadBalancer",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
       "resource": "oci_logging_log",
       "ok": true,
       "ops": {
@@ -531,6 +825,28 @@
           "CreateTopic",
           "DeleteTopic",
           "GetTopic"
+        ]
+      }
+    },
+    {
+      "resource": "oci_mysql_mysql_db_system",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ],
+        "oci/mysql": [
+          "CreateDbSystem",
+          "DeleteDbSystem",
+          "GetDbSystem"
         ]
       }
     },
@@ -612,6 +928,25 @@
           "DeleteStreamPool",
           "GetStreamPool",
           "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_vault_secret",
+      "ok": true,
+      "ops": {
+        "oci/kms": [
+          "CreateKey",
+          "CreateVault",
+          "GetKey",
+          "GetVault",
+          "ScheduleKeyDeletion",
+          "ScheduleVaultDeletion"
+        ],
+        "oci/vault": [
+          "CreateSecret",
+          "GetSecret",
+          "ScheduleSecretDeletion"
         ]
       }
     }

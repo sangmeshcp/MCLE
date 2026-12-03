@@ -85,17 +85,27 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | generic | 9 | 4 | 5 | 0 | 0 | 9/9 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
+| oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 16 | 0 | 0 | 16/16 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 120 | 0 | 0 | 120/120 |
+| oci | [Database](#oci-database) | T1 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
+| oci | [DNS](#oci-dns) | T1 | custom | 12 | 0 | 12 | 0 | 0 | 12/12 |
 | oci | [Events](#oci-events) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
+| oci | [Functions](#oci-functions) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
+| oci | [Key Management](#oci-kms) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 25 | 0 | 25 | 0 | 0 | 25/25 |
 | oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
+| oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 13 | 1 | 12 | 0 | 0 | 13/13 |
 | oci | [Notifications](#oci-ons) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | oci | [Streaming](#oci-streaming) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
+| oci | [Vault Secrets](#oci-vault) | T1 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
+| oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 
 ## Not yet implemented (by phase)
 
@@ -6803,6 +6813,26 @@ VPC Instance Metadata (instance identity) — `mcle-svc-ibm-vpcmetadata` — spe
 | `create_iam_token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `create_iam_token_v2` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### oci-apigateway
+
+API Gateway — `mcle-svc-oci-apigateway` — spec `specs/oci/api/apigateway.json` (openapi, MCLE-authored excerpt (OCI API Gateway API 20190501) @ 20190501), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateDeployment` | L1 | ✔ | `API_DEPLOYMENT_CREATE` | custom | none | control |
+| `CreateGateway` | L1 | ✔ | `API_GATEWAY_CREATE` | custom | none | control |
+| `DeleteDeployment` | L1 | ✔ | `API_DEPLOYMENT_DELETE` | custom | none | control |
+| `DeleteGateway` | L1 | ✔ | `API_GATEWAY_DELETE` | custom | none | control |
+| `GetDeployment` | L1 | ✔ | `API_DEPLOYMENT_READ` | custom | none | control |
+| `GetGateway` | L1 | ✔ | `API_GATEWAY_READ` | custom | none | control |
+| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListDeployments` | L1 | ✔ | `API_DEPLOYMENT_INSPECT` | custom | none | control |
+| `ListGateways` | L1 | ✔ | `API_GATEWAY_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `UpdateDeployment` | L1 | ✔ | `API_DEPLOYMENT_UPDATE` | custom | none | control |
+| `UpdateGateway` | L1 | ✔ | `API_GATEWAY_UPDATE` | custom | none | control |
+
 ### oci-artifacts
 
 Artifacts and Container Registry — `mcle-svc-oci-artifacts` — spec `specs/oci/api/artifacts.json` (openapi, MCLE-authored excerpt (OCI Artifacts and Container Images API 20160918) @ 20160918), protocol `ociRest`
@@ -6822,6 +6852,29 @@ Auth Service (X.509 federation) — `mcle-svc-oci-auth` — spec `specs/oci/api/
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `FederateX509` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### oci-containerengine
+
+Kubernetes Engine — `mcle-svc-oci-containerengine` — spec `specs/oci/api/containerengine.json` (openapi, MCLE-authored excerpt (OCI Container Engine for Kubernetes API 20180222) @ 20180222), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateCluster` | L1 | ✔ | `CLUSTER_CREATE` | custom | none | control |
+| `CreateKubeconfig` | L1 | ✔ | `CLUSTER_USE` | custom | none | control |
+| `CreateNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_CREATE` | custom | none | control |
+| `DeleteCluster` | L1 | ✔ | `CLUSTER_DELETE` | custom | none | control |
+| `DeleteNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_DELETE` | custom | none | control |
+| `GetCluster` | L1 | ✔ | `CLUSTER_READ` | custom | none | control |
+| `GetClusterOptions` | L1 | ✔ | `CLUSTER_INSPECT` | custom | none | control |
+| `GetNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_READ` | custom | none | control |
+| `GetNodePoolOptions` | L1 | ✔ | `CLUSTER_NODE_POOL_INSPECT` | custom | none | control |
+| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListClusters` | L1 | ✔ | `CLUSTER_INSPECT` | custom | none | control |
+| `ListNodePools` | L1 | ✔ | `CLUSTER_NODE_POOL_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `UpdateCluster` | L1 | ✔ | `CLUSTER_UPDATE` | custom | none | control |
+| `UpdateNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_UPDATE` | custom | none | control |
 
 ### oci-core
 
@@ -6950,6 +7003,40 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 | `UpdateVnic` | L1 | ✔ | `VNIC_UPDATE` | custom | none | control |
 | `UpdateVolume` | L1 | ✔ | `VOLUME_UPDATE` | custom | none | control |
 
+### oci-database
+
+Database — `mcle-svc-oci-database` — spec `specs/oci/api/database.json` (openapi, MCLE-authored excerpt (OCI Database Service API 20160918) @ 20160918), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_CREATE` | custom | none | control |
+| `DeleteAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_DELETE` | custom | none | control |
+| `GenerateAutonomousDatabaseWallet` | L1 | ✔ | `AUTONOMOUS_DATABASE_CONTENT_READ` | custom | none | control |
+| `GetAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_READ` | custom | none | control |
+| `ListAutonomousDatabases` | L1 | ✔ | `AUTONOMOUS_DATABASE_INSPECT` | custom | none | control |
+| `StartAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
+| `StopAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
+| `UpdateAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
+
+### oci-dns
+
+DNS — `mcle-svc-oci-dns` — spec `specs/oci/api/dns.json` (openapi, MCLE-authored excerpt (OCI DNS API 20180115) @ 20180115), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateZone` | L1 | ✔ | `DNS_ZONE_CREATE` | custom | none | control |
+| `DeleteRRSet` | L1 | ✔ | `DNS_RECORD_DELETE` | custom | none | control |
+| `DeleteZone` | L1 | ✔ | `DNS_ZONE_DELETE` | custom | none | control |
+| `GetRRSet` | L1 | ✔ | `DNS_RECORD_READ` | custom | none | control |
+| `GetZone` | L1 | ✔ | `DNS_ZONE_READ` | custom | none | control |
+| `GetZoneRecords` | L1 | ✔ | `DNS_RECORD_READ` | custom | none | control |
+| `ListZones` | L1 | ✔ | `DNS_ZONE_INSPECT` | custom | none | control |
+| `PatchRRSet` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
+| `PatchZoneRecords` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
+| `UpdateRRSet` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
+| `UpdateZone` | L1 | ✔ | `DNS_ZONE_UPDATE` | custom | none | control |
+| `UpdateZoneRecords` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
+
 ### oci-events
 
 Events — `mcle-svc-oci-events` — spec `specs/oci/api/events.json` (openapi, MCLE-authored excerpt (OCI Events API 20181201) @ 20181201), protocol `ociRest`
@@ -6961,6 +7048,26 @@ Events — `mcle-svc-oci-events` — spec `specs/oci/api/events.json` (openapi, 
 | `GetRule` | L1 | ✔ | `CLOUD_EVENTS_RULE_READ` | custom | none | control |
 | `ListRules` | L1 | ✔ | `CLOUD_EVENTS_RULE_INSPECT` | custom | none | control |
 | `UpdateRule` | L1 | ✔ | `CLOUD_EVENTS_RULE_UPDATE` | custom | none | control |
+
+### oci-functions
+
+Functions — `mcle-svc-oci-functions` — spec `specs/oci/api/functions.json` (openapi, MCLE-authored excerpt (OCI Functions API 20260325) @ 20260325), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateApplication` | L1 | ✔ | `FN_APP_CREATE` | custom | none | control |
+| `CreateFunction` | L1 | ✔ | `FN_FUNCTION_CREATE` | custom | none | control |
+| `DeleteApplication` | L1 | ✔ | `FN_APP_DELETE` | custom | none | control |
+| `DeleteFunction` | L1 | ✔ | `FN_FUNCTION_DELETE` | custom | none | control |
+| `GetApplication` | L1 | ✔ | `FN_APP_READ` | custom | none | control |
+| `GetFunction` | L1 | ✔ | `FN_FUNCTION_READ` | custom | none | control |
+| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListApplications` | L1 | ✔ | `FN_APP_INSPECT` | custom | none | control |
+| `ListFunctions` | L1 | ✔ | `FN_FUNCTION_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `UpdateApplication` | L1 | ✔ | `FN_APP_UPDATE` | custom | none | control |
+| `UpdateFunction` | L1 | ✔ | `FN_FUNCTION_UPDATE` | custom | none | control |
 
 ### oci-identity
 
@@ -7028,6 +7135,62 @@ Instance Metadata Service (v2) — `mcle-svc-oci-imds` — spec `specs/oci/api/i
 | `GetLeafKey` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `GetRegion` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### oci-kms
+
+Key Management — `mcle-svc-oci-kms` — spec `specs/oci/api/kms.json` (openapi, MCLE-authored excerpt (OCI Key Management API 20180608) @ 20180608), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CancelKeyDeletion` | L1 | ✔ | `KEY_DELETE` | custom | none | control |
+| `CancelVaultDeletion` | L1 | ✔ | `VAULT_DELETE` | custom | none | control |
+| `CreateKey` | L1 | ✔ | `KEY_CREATE` | custom | none | control |
+| `CreateKeyVersion` | L1 | ✔ | `KEY_ROTATE` | custom | none | control |
+| `CreateVault` | L1 | ✔ | `VAULT_CREATE` | custom | none | control |
+| `DisableKey` | L1 | ✔ | `KEY_DISABLE` | custom | none | control |
+| `EnableKey` | L1 | ✔ | `KEY_ENABLE` | custom | none | control |
+| `GetKey` | L1 | ✔ | `KEY_READ` | custom | none | control |
+| `GetKeyVersion` | L1 | ✔ | `KEY_READ` | custom | none | control |
+| `GetVault` | L1 | ✔ | `VAULT_READ` | custom | none | control |
+| `ListKeyVersions` | L1 | ✔ | `KEY_READ` | custom | none | control |
+| `ListKeys` | L1 | ✔ | `KEY_INSPECT` | custom | none | control |
+| `ListVaults` | L1 | ✔ | `VAULT_INSPECT` | custom | none | control |
+| `ScheduleKeyDeletion` | L1 | ✔ | `KEY_DELETE` | custom | none | control |
+| `ScheduleVaultDeletion` | L1 | ✔ | `VAULT_DELETE` | custom | none | control |
+| `UpdateKey` | L1 | ✔ | `KEY_UPDATE` | custom | none | control |
+| `UpdateVault` | L1 | ✔ | `VAULT_UPDATE` | custom | none | control |
+
+### oci-loadbalancer
+
+Load Balancing — `mcle-svc-oci-loadbalancer` — spec `specs/oci/api/loadbalancer.json` (openapi, MCLE-authored excerpt (OCI Load Balancing API 20170115) @ 20170115), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateBackend` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateBackendSet` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `CreateLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `DeleteBackend` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteBackendSet` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `DeleteLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `GetBackend` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetBackendSet` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetBackendSetHealth` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetLoadBalancerHealth` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetWorkRequest` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `ListBackendSets` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListBackends` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListLoadBalancers` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListPolicies` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListProtocols` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListShapes` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListWorkRequests` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `UpdateBackend` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateBackendSet` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+
 ### oci-logging
 
 Logging — `mcle-svc-oci-logging` — spec `specs/oci/api/logging.json` (openapi, MCLE-authored excerpt (OCI Logging Management API 20200531) @ 20200531), protocol `ociRest`
@@ -7059,6 +7222,22 @@ Monitoring — `mcle-svc-oci-monitoring` — spec `specs/oci/api/monitoring.json
 | `GetAlarm` | L1 | ✔ | `ALARM_READ` | custom | none | control |
 | `ListAlarms` | L1 | ✔ | `ALARM_INSPECT` | custom | none | control |
 | `UpdateAlarm` | L1 | ✔ | `ALARM_UPDATE` | custom | none | control |
+
+### oci-mysql
+
+MySQL HeatWave — `mcle-svc-oci-mysql` — spec `specs/oci/api/mysql.json` (openapi, MCLE-authored excerpt (OCI MySQL Database Service API 20190415) @ 20190415), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_CREATE` | custom | none | control |
+| `DeleteDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_DELETE` | custom | none | control |
+| `GetDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_READ` | custom | none | control |
+| `ListDbSystems` | L1 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
+| `ListShapes` | L1 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
+| `ListVersions` | L1 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
+| `StartDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
+| `StopDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
+| `UpdateDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
 
 ### oci-objectstorage
 
@@ -7114,4 +7293,29 @@ Streaming — `mcle-svc-oci-streaming` — spec `specs/oci/api/streaming.json` (
 | `ListStreams` | L1 | ✔ | `STREAM_INSPECT` | custom | none | control |
 | `UpdateStream` | L1 | ✔ | `STREAM_UPDATE` | custom | none | control |
 | `UpdateStreamPool` | L1 | ✔ | `STREAM_POOL_UPDATE` | custom | none | control |
+
+### oci-vault
+
+Vault Secrets — `mcle-svc-oci-vault` — spec `specs/oci/api/vault.json` (openapi, MCLE-authored excerpt (OCI Vault Secret Management API 20180608) @ 20180608), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CancelSecretDeletion` | L1 | ✔ | `SECRET_DELETE` | custom | none | control |
+| `CreateSecret` | L1 | ✔ | `SECRET_CREATE` | custom | none | control |
+| `GetSecret` | L1 | ✔ | `SECRET_READ` | custom | none | control |
+| `GetSecretVersion` | L1 | ✔ | `SECRET_VERSION_READ` | custom | none | control |
+| `ListSecretVersions` | L1 | ✔ | `SECRET_VERSION_INSPECT` | custom | none | control |
+| `ListSecrets` | L1 | ✔ | `SECRET_INSPECT` | custom | none | control |
+| `ScheduleSecretDeletion` | L1 | ✔ | `SECRET_DELETE` | custom | none | control |
+| `UpdateSecret` | L1 | ✔ | `SECRET_UPDATE` | custom | none | control |
+
+### oci-workrequests
+
+Work Requests — `mcle-svc-oci-workrequests` — spec `specs/oci/api/workrequests.json` (openapi, MCLE-authored excerpt (OCI Work Requests API 20160918) @ 20160918), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `GetWorkRequest` | L1 | ✔ | `WORKREQUEST_READ` | custom | none | control |
+| `ListWorkRequestErrors` | L1 | ✔ | `WORKREQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L1 | ✔ | `WORKREQUEST_READ` | custom | none | control |
 

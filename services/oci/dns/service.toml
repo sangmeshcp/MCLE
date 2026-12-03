@@ -1,0 +1,55 @@
+[service]
+cloud = "oci"
+name = "dns"
+display = "DNS"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI DNS API 20180115)"
+format = "openapi"
+spec = "specs/oci/api/dns.json"
+version = "20180115"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateZone]
+custom = true
+
+[ops.DeleteRRSet]
+custom = true
+
+[ops.DeleteZone]
+custom = true
+
+[ops.GetRRSet]
+custom = true
+
+[ops.GetZone]
+custom = true
+
+[ops.GetZoneRecords]
+custom = true
+
+[ops.ListZones]
+custom = true
+
+[ops.PatchRRSet]
+custom = true
+
+[ops.PatchZoneRecords]
+custom = true
+
+[ops.UpdateRRSet]
+custom = true
+
+[ops.UpdateZone]
+custom = true
+
+[ops.UpdateZoneRecords]
+custom = true

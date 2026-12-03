@@ -26,10 +26,12 @@ const IMAGES: [(&str, &str, &str); 4] = [
 ];
 
 /// (shape, OCPUs, memory in GB, flexible).
-const SHAPES: [(&str, f64, f64, bool); 6] = [
+const SHAPES: [(&str, f64, f64, bool); 8] = [
+    ("VM.Standard.E3.Flex", 1.0, 16.0, true),
     ("VM.Standard.E4.Flex", 1.0, 16.0, true),
     ("VM.Standard.E5.Flex", 1.0, 12.0, true),
     ("VM.Standard.A1.Flex", 1.0, 6.0, true),
+    ("VM.Standard3.Flex", 1.0, 16.0, true),
     ("VM.Standard2.1", 1.0, 15.0, false),
     ("VM.Standard2.2", 2.0, 30.0, false),
     ("VM.Standard.E2.1.Micro", 1.0, 1.0, false),

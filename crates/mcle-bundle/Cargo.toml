@@ -90,17 +90,27 @@ mcle-svc-ibm-iamidentity = { path = "../../services/ibm/iamidentity", optional =
 mcle-svc-ibm-iampolicymanagement = { path = "../../services/ibm/iampolicymanagement", optional = true }
 mcle-svc-ibm-resourcecontroller = { path = "../../services/ibm/resourcecontroller", optional = true }
 mcle-svc-ibm-vpcmetadata = { path = "../../services/ibm/vpcmetadata", optional = true }
+mcle-svc-oci-apigateway = { path = "../../services/oci/apigateway", optional = true }
 mcle-svc-oci-artifacts = { path = "../../services/oci/artifacts", optional = true }
 mcle-svc-oci-auth = { path = "../../services/oci/auth", optional = true }
+mcle-svc-oci-containerengine = { path = "../../services/oci/containerengine", optional = true }
 mcle-svc-oci-core = { path = "../../services/oci/core", optional = true }
+mcle-svc-oci-database = { path = "../../services/oci/database", optional = true }
+mcle-svc-oci-dns = { path = "../../services/oci/dns", optional = true }
 mcle-svc-oci-events = { path = "../../services/oci/events", optional = true }
+mcle-svc-oci-functions = { path = "../../services/oci/functions", optional = true }
 mcle-svc-oci-identity = { path = "../../services/oci/identity", optional = true }
 mcle-svc-oci-imds = { path = "../../services/oci/imds", optional = true }
+mcle-svc-oci-kms = { path = "../../services/oci/kms", optional = true }
+mcle-svc-oci-loadbalancer = { path = "../../services/oci/loadbalancer", optional = true }
 mcle-svc-oci-logging = { path = "../../services/oci/logging", optional = true }
 mcle-svc-oci-monitoring = { path = "../../services/oci/monitoring", optional = true }
+mcle-svc-oci-mysql = { path = "../../services/oci/mysql", optional = true }
 mcle-svc-oci-objectstorage = { path = "../../services/oci/objectstorage", optional = true }
 mcle-svc-oci-ons = { path = "../../services/oci/ons", optional = true }
 mcle-svc-oci-streaming = { path = "../../services/oci/streaming", optional = true }
+mcle-svc-oci-vault = { path = "../../services/oci/vault", optional = true }
+mcle-svc-oci-workrequests = { path = "../../services/oci/workrequests", optional = true }
 
 [features]
 cloud-aws = ["dep:mcle-cloud-aws"]
@@ -183,22 +193,32 @@ ibm-iamidentity = ["cloud-ibm", "dep:mcle-svc-ibm-iamidentity"]
 ibm-iampolicymanagement = ["cloud-ibm", "dep:mcle-svc-ibm-iampolicymanagement"]
 ibm-resourcecontroller = ["cloud-ibm", "dep:mcle-svc-ibm-resourcecontroller"]
 ibm-vpcmetadata = ["cloud-ibm", "dep:mcle-svc-ibm-vpcmetadata"]
+oci-apigateway = ["cloud-oci", "dep:mcle-svc-oci-apigateway"]
 oci-artifacts = ["cloud-oci", "dep:mcle-svc-oci-artifacts"]
 oci-auth = ["cloud-oci", "dep:mcle-svc-oci-auth"]
+oci-containerengine = ["cloud-oci", "dep:mcle-svc-oci-containerengine"]
 oci-core = ["cloud-oci", "dep:mcle-svc-oci-core"]
+oci-database = ["cloud-oci", "dep:mcle-svc-oci-database"]
+oci-dns = ["cloud-oci", "dep:mcle-svc-oci-dns"]
 oci-events = ["cloud-oci", "dep:mcle-svc-oci-events"]
+oci-functions = ["cloud-oci", "dep:mcle-svc-oci-functions"]
 oci-identity = ["cloud-oci", "dep:mcle-svc-oci-identity"]
 oci-imds = ["cloud-oci", "dep:mcle-svc-oci-imds"]
+oci-kms = ["cloud-oci", "dep:mcle-svc-oci-kms"]
+oci-loadbalancer = ["cloud-oci", "dep:mcle-svc-oci-loadbalancer"]
 oci-logging = ["cloud-oci", "dep:mcle-svc-oci-logging"]
 oci-monitoring = ["cloud-oci", "dep:mcle-svc-oci-monitoring"]
+oci-mysql = ["cloud-oci", "dep:mcle-svc-oci-mysql"]
 oci-objectstorage = ["cloud-oci", "dep:mcle-svc-oci-objectstorage"]
 oci-ons = ["cloud-oci", "dep:mcle-svc-oci-ons"]
 oci-streaming = ["cloud-oci", "dep:mcle-svc-oci-streaming"]
+oci-vault = ["cloud-oci", "dep:mcle-svc-oci-vault"]
+oci-workrequests = ["cloud-oci", "dep:mcle-svc-oci-workrequests"]
 all-aws = ["cloud-aws", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-route53", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
 all-azure = ["cloud-azure", "azure-appinsights", "azure-arm", "azure-authorization", "azure-blob", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventhub", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-managedidentity", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-redis", "azure-servicebus", "azure-sql", "azure-storage", "azure-web"]
 all-gcp = ["cloud-gcp", "gcp-artifactregistry", "gcp-bigquery", "gcp-cloudfunctions", "gcp-cloudkms", "gcp-cloudresourcemanager", "gcp-cloudscheduler", "gcp-cloudtasks", "gcp-compute", "gcp-container", "gcp-dns", "gcp-iam", "gcp-iamcredentials", "gcp-logging", "gcp-metadata", "gcp-monitoring", "gcp-oauth2", "gcp-pubsub", "gcp-redis", "gcp-run", "gcp-runv1", "gcp-secretmanager", "gcp-servicenetworking", "gcp-serviceusage", "gcp-sql", "gcp-storage", "gcp-sts", "gcp-vpcaccess"]
 all-ibm = ["cloud-ibm", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-resourcecontroller", "ibm-vpcmetadata"]
-all-oci = ["cloud-oci", "oci-artifacts", "oci-auth", "oci-core", "oci-events", "oci-identity", "oci-imds", "oci-logging", "oci-monitoring", "oci-objectstorage", "oci-ons", "oci-streaming"]
+all-oci = ["cloud-oci", "oci-apigateway", "oci-artifacts", "oci-auth", "oci-containerengine", "oci-core", "oci-database", "oci-dns", "oci-events", "oci-functions", "oci-identity", "oci-imds", "oci-kms", "oci-loadbalancer", "oci-logging", "oci-monitoring", "oci-mysql", "oci-objectstorage", "oci-ons", "oci-streaming", "oci-vault", "oci-workrequests"]
 all = ["all-aws", "all-azure", "all-gcp", "all-ibm", "all-oci"]
 default = ["all"]
 

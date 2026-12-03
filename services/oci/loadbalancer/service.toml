@@ -1,0 +1,94 @@
+[service]
+cloud = "oci"
+name = "loadbalancer"
+display = "Load Balancing"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Load Balancing API 20170115)"
+format = "openapi"
+spec = "specs/oci/api/loadbalancer.json"
+version = "20170115"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateBackend]
+custom = true
+
+[ops.CreateBackendSet]
+custom = true
+
+[ops.CreateListener]
+custom = true
+
+[ops.CreateLoadBalancer]
+custom = true
+
+[ops.DeleteBackend]
+custom = true
+
+[ops.DeleteBackendSet]
+custom = true
+
+[ops.DeleteListener]
+custom = true
+
+[ops.DeleteLoadBalancer]
+custom = true
+
+[ops.GetBackend]
+custom = true
+
+[ops.GetBackendSet]
+custom = true
+
+[ops.GetBackendSetHealth]
+custom = true
+
+[ops.GetLoadBalancer]
+custom = true
+
+[ops.GetLoadBalancerHealth]
+custom = true
+
+[ops.GetWorkRequest]
+custom = true
+
+[ops.ListBackendSets]
+custom = true
+
+[ops.ListBackends]
+custom = true
+
+[ops.ListLoadBalancers]
+custom = true
+
+[ops.ListPolicies]
+custom = true
+
+[ops.ListProtocols]
+custom = true
+
+[ops.ListShapes]
+custom = true
+
+[ops.ListWorkRequests]
+custom = true
+
+[ops.UpdateBackend]
+custom = true
+
+[ops.UpdateBackendSet]
+custom = true
+
+[ops.UpdateListener]
+custom = true
+
+[ops.UpdateLoadBalancer]
+custom = true

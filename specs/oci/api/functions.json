@@ -1,0 +1,76 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Functions API (excerpt)",
+  "version": "20260325"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Functions API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/functions/20181201/) and the OCI SDK.",
+ "paths": {
+  "/20260325/applications": {
+   "post": {
+    "operationId": "CreateApplication",
+    "x-mcle-iam-action": "FN_APP_CREATE"
+   },
+   "get": {
+    "operationId": "ListApplications",
+    "x-mcle-iam-action": "FN_APP_INSPECT"
+   }
+  },
+  "/20260325/applications/{applicationId}": {
+   "get": {
+    "operationId": "GetApplication",
+    "x-mcle-iam-action": "FN_APP_READ"
+   },
+   "put": {
+    "operationId": "UpdateApplication",
+    "x-mcle-iam-action": "FN_APP_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteApplication",
+    "x-mcle-iam-action": "FN_APP_DELETE"
+   }
+  },
+  "/20260325/functions": {
+   "post": {
+    "operationId": "CreateFunction",
+    "x-mcle-iam-action": "FN_FUNCTION_CREATE"
+   },
+   "get": {
+    "operationId": "ListFunctions",
+    "x-mcle-iam-action": "FN_FUNCTION_INSPECT"
+   }
+  },
+  "/20260325/functions/{functionId}": {
+   "get": {
+    "operationId": "GetFunction",
+    "x-mcle-iam-action": "FN_FUNCTION_READ"
+   },
+   "put": {
+    "operationId": "UpdateFunction",
+    "x-mcle-iam-action": "FN_FUNCTION_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteFunction",
+    "x-mcle-iam-action": "FN_FUNCTION_DELETE"
+   }
+  },
+  "/20260325/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  },
+  "/20260325/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  },
+  "/20260325/workRequests/{workRequestId}/logs": {
+   "get": {
+    "operationId": "ListWorkRequestLogs",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  }
+ }
+}

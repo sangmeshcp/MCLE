@@ -1,0 +1,76 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI API Gateway API (excerpt)",
+  "version": "20190501"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI API Gateway API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/api-gateway/20190501/) and the OCI SDK.",
+ "paths": {
+  "/20190501/gateways": {
+   "post": {
+    "operationId": "CreateGateway",
+    "x-mcle-iam-action": "API_GATEWAY_CREATE"
+   },
+   "get": {
+    "operationId": "ListGateways",
+    "x-mcle-iam-action": "API_GATEWAY_INSPECT"
+   }
+  },
+  "/20190501/gateways/{gatewayId}": {
+   "get": {
+    "operationId": "GetGateway",
+    "x-mcle-iam-action": "API_GATEWAY_READ"
+   },
+   "put": {
+    "operationId": "UpdateGateway",
+    "x-mcle-iam-action": "API_GATEWAY_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteGateway",
+    "x-mcle-iam-action": "API_GATEWAY_DELETE"
+   }
+  },
+  "/20190501/deployments": {
+   "post": {
+    "operationId": "CreateDeployment",
+    "x-mcle-iam-action": "API_DEPLOYMENT_CREATE"
+   },
+   "get": {
+    "operationId": "ListDeployments",
+    "x-mcle-iam-action": "API_DEPLOYMENT_INSPECT"
+   }
+  },
+  "/20190501/deployments/{deploymentId}": {
+   "get": {
+    "operationId": "GetDeployment",
+    "x-mcle-iam-action": "API_DEPLOYMENT_READ"
+   },
+   "put": {
+    "operationId": "UpdateDeployment",
+    "x-mcle-iam-action": "API_DEPLOYMENT_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteDeployment",
+    "x-mcle-iam-action": "API_DEPLOYMENT_DELETE"
+   }
+  },
+  "/20190501/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  },
+  "/20190501/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  },
+  "/20190501/workRequests/{workRequestId}/logs": {
+   "get": {
+    "operationId": "ListWorkRequestLogs",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  }
+ }
+}
