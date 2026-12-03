@@ -978,6 +978,59 @@
       }
     },
     {
+      "resource": "azurerm_storage_account",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/storage": [
+          "BlobServices_GetServiceProperties",
+          "FileServices_GetServiceProperties",
+          "StorageAccounts_Create",
+          "StorageAccounts_Delete",
+          "StorageAccounts_GetCustomerInitiatedMigration",
+          "StorageAccounts_GetProperties",
+          "StorageAccounts_ListKeys"
+        ]
+      }
+    },
+    {
+      "resource": "azurerm_storage_container",
+      "ok": true,
+      "ops": {
+        "azure/arm": [
+          "Metadata_Endpoints",
+          "ResourceGroups_CreateOrUpdate",
+          "ResourceGroups_Delete",
+          "ResourceGroups_Get",
+          "Resources_ListByResourceGroup"
+        ],
+        "azure/managedidentity": [
+          "imdsToken"
+        ],
+        "azure/storage": [
+          "BlobContainers_Create",
+          "BlobContainers_Delete",
+          "BlobContainers_Get",
+          "BlobServices_GetServiceProperties",
+          "FileServices_GetServiceProperties",
+          "StorageAccounts_Create",
+          "StorageAccounts_Delete",
+          "StorageAccounts_GetCustomerInitiatedMigration",
+          "StorageAccounts_GetProperties",
+          "StorageAccounts_ListKeys"
+        ]
+      }
+    },
+    {
       "resource": "azurerm_subnet",
       "ok": true,
       "ops": {

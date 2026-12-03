@@ -50,6 +50,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T1 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
 | azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
+| azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 89 | 27 | 0 | 0 | 116/116 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 423 | 36 | 0 | 0 | 459/459 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 125 | 0 | 12 | 0 | 137/137 |
@@ -3419,6 +3420,129 @@ Azure SQL databases and their policies (control plane) — `mcle-svc-azure-sql` 
 | `TransparentDataEncryptions_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:List | none | control |
 | `TransparentDataEncryptions_Resume` | L0 | — | `Microsoft.Sql/servers/databases/transparentDataEncryption/resume/action` | — | action | control |
 | `TransparentDataEncryptions_Suspend` | L0 | — | `Microsoft.Sql/servers/databases/transparentDataEncryption/suspend/action` | — | action | control |
+
+### azure-storage
+
+Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage` — spec `specs/azure/api/storage.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Storage 2025-08-01) @ 2025-08-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `BlobContainers_ClearLegalHold` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/clearLegalHold/action` | — | none | control |
+| `BlobContainers_Create` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | container:Upsert | none | control |
+| `BlobContainers_CreateOrUpdateImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies/write` | — | none | control |
+| `BlobContainers_Delete` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/delete` | container:Delete | none | control |
+| `BlobContainers_DeleteImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies/delete` | — | none | control |
+| `BlobContainers_ExtendImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies/extend/action` | — | none | control |
+| `BlobContainers_Get` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | container:Read | none | control |
+| `BlobContainers_GetImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies/read` | — | none | control |
+| `BlobContainers_Lease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/lease/action` | — | none | control |
+| `BlobContainers_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | container:List | none | control |
+| `BlobContainers_LockImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies/lock/action` | — | none | control |
+| `BlobContainers_ObjectLevelWorm` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/migrate/action` | — | action | control |
+| `BlobContainers_SetLegalHold` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/setLegalHold/action` | — | none | control |
+| `BlobContainers_Update` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | container:Update | none | control |
+| `BlobInventoryPolicies_CreateOrUpdate` | L0 | — | `Microsoft.Storage/storageAccounts/inventoryPolicies/write` | — | none | control |
+| `BlobInventoryPolicies_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/inventoryPolicies/delete` | — | none | control |
+| `BlobInventoryPolicies_Get` | L0 | — | `Microsoft.Storage/storageAccounts/inventoryPolicies/read` | — | none | control |
+| `BlobInventoryPolicies_List` | L0 | — | `Microsoft.Storage/storageAccounts/inventoryPolicies/read` | — | none | control |
+| `BlobServices_GetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | control |
+| `BlobServices_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | control |
+| `BlobServices_SetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | control |
+| `Connectors_Create` | L0 | — | `Microsoft.Storage/storageAccounts/connectors/write` | — | create | control |
+| `Connectors_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/connectors/delete` | — | delete | control |
+| `Connectors_Get` | L0 | — | `Microsoft.Storage/storageAccounts/connectors/read` | — | none | control |
+| `Connectors_ListByStorageAccount` | L0 | — | `Microsoft.Storage/storageAccounts/connectors/read` | — | none | control |
+| `Connectors_TestExistingConnection` | L0 | — | `Microsoft.Storage/storageAccounts/connectors/testExistingConnection/action` | — | action | control |
+| `Connectors_Update` | L0 | — | `Microsoft.Storage/storageAccounts/connectors/write` | — | update | control |
+| `DataShares_Create` | L0 | — | `Microsoft.Storage/storageAccounts/dataShares/write` | — | create | control |
+| `DataShares_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/dataShares/delete` | — | delete | control |
+| `DataShares_Get` | L0 | — | `Microsoft.Storage/storageAccounts/dataShares/read` | — | none | control |
+| `DataShares_ListByStorageAccount` | L0 | — | `Microsoft.Storage/storageAccounts/dataShares/read` | — | none | control |
+| `DataShares_Update` | L0 | — | `Microsoft.Storage/storageAccounts/dataShares/write` | — | update | control |
+| `DeletedAccounts_Get` | L0 | — | `Microsoft.Storage/locations/deletedAccounts/read` | — | none | control |
+| `DeletedAccounts_List` | L0 | — | `Microsoft.Storage/deletedAccounts/read` | — | none | control |
+| `EncryptionScopes_Get` | L0 | — | `Microsoft.Storage/storageAccounts/encryptionScopes/read` | — | none | control |
+| `EncryptionScopes_List` | L0 | — | `Microsoft.Storage/storageAccounts/encryptionScopes/read` | — | none | control |
+| `EncryptionScopes_Patch` | L0 | — | `Microsoft.Storage/storageAccounts/encryptionScopes/write` | — | none | control |
+| `EncryptionScopes_Put` | L0 | — | `Microsoft.Storage/storageAccounts/encryptionScopes/write` | — | none | control |
+| `FileServices_GetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/fileServices/read` | custom | none | control |
+| `FileServices_GetServiceUsage` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/usages/read` | — | none | control |
+| `FileServices_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/fileServices/read` | custom | none | control |
+| `FileServices_ListServiceUsages` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/usages/read` | — | none | control |
+| `FileServices_SetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/fileServices/write` | custom | none | control |
+| `FileShares_Create` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/shares/write` | — | none | control |
+| `FileShares_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/shares/delete` | — | none | control |
+| `FileShares_Get` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/shares/read` | — | none | control |
+| `FileShares_Lease` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/shares/lease/action` | — | none | control |
+| `FileShares_List` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/shares/read` | — | none | control |
+| `FileShares_Restore` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/shares/restore/action` | — | none | control |
+| `FileShares_Update` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/shares/write` | — | none | control |
+| `LocalUsers_CreateOrUpdate` | L0 | — | `Microsoft.Storage/storageAccounts/localUsers/write` | — | none | control |
+| `LocalUsers_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/localUsers/delete` | — | none | control |
+| `LocalUsers_Get` | L0 | — | `Microsoft.Storage/storageAccounts/localUsers/read` | — | none | control |
+| `LocalUsers_List` | L0 | — | `Microsoft.Storage/storageAccounts/localUsers/read` | — | none | control |
+| `LocalUsers_ListKeys` | L0 | — | `Microsoft.Storage/storageAccounts/localUsers/listKeys/action` | — | none | control |
+| `LocalUsers_RegeneratePassword` | L0 | — | `Microsoft.Storage/storageAccounts/localUsers/regeneratePassword/action` | — | none | control |
+| `ManagementPolicies_CreateOrUpdate` | L0 | — | `Microsoft.Storage/storageAccounts/managementPolicies/write` | — | none | control |
+| `ManagementPolicies_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/managementPolicies/delete` | — | none | control |
+| `ManagementPolicies_Get` | L0 | — | `Microsoft.Storage/storageAccounts/managementPolicies/read` | — | none | control |
+| `NetworkSecurityPerimeterConfigurations_Get` | L0 | — | `Microsoft.Storage/storageAccounts/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `NetworkSecurityPerimeterConfigurations_List` | L0 | — | `Microsoft.Storage/storageAccounts/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `NetworkSecurityPerimeterConfigurations_Reconcile` | L0 | — | `Microsoft.Storage/storageAccounts/networkSecurityPerimeterConfigurations/reconcile/action` | — | action | control |
+| `ObjectReplicationPolicies_CreateOrUpdate` | L0 | — | `Microsoft.Storage/storageAccounts/objectReplicationPolicies/write` | — | none | control |
+| `ObjectReplicationPolicies_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/objectReplicationPolicies/delete` | — | none | control |
+| `ObjectReplicationPolicies_Get` | L0 | — | `Microsoft.Storage/storageAccounts/objectReplicationPolicies/read` | — | none | control |
+| `ObjectReplicationPolicies_List` | L0 | — | `Microsoft.Storage/storageAccounts/objectReplicationPolicies/read` | — | none | control |
+| `Operations_List` | L0 | — | `Microsoft.Storage/operations/read` | — | none | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/privateEndpointConnections/delete` | — | none | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.Storage/storageAccounts/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_List` | L0 | — | `Microsoft.Storage/storageAccounts/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_Put` | L0 | — | `Microsoft.Storage/storageAccounts/privateEndpointConnections/write` | — | none | control |
+| `PrivateLinkResources_ListByStorageAccount` | L0 | — | `Microsoft.Storage/storageAccounts/privateLinkResources/read` | — | none | control |
+| `QueueServices_GetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | control |
+| `QueueServices_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | control |
+| `QueueServices_SetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/write` | custom | none | control |
+| `Queue_Create` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | — | none | control |
+| `Queue_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/delete` | — | none | control |
+| `Queue_Get` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | — | none | control |
+| `Queue_List` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | — | none | control |
+| `Queue_Update` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | — | none | control |
+| `Skus_List` | L0 | — | `Microsoft.Storage/skus/read` | — | none | control |
+| `StorageAccounts_AbortHierarchicalNamespaceMigration` | L0 | — | `Microsoft.Storage/storageAccounts/aborthnsonmigration/action` | — | action | control |
+| `StorageAccounts_CheckNameAvailability` | L1 | ✔ | `Microsoft.Storage/checkNameAvailability/action` | custom | none | control |
+| `StorageAccounts_Create` | L1 | ✔ | `Microsoft.Storage/storageAccounts/write` | account:Upsert | create | control |
+| `StorageAccounts_CustomerInitiatedMigration` | L0 | — | `Microsoft.Storage/storageAccounts/startAccountMigration/action` | — | action | control |
+| `StorageAccounts_Delete` | L1 | ✔ | `Microsoft.Storage/storageAccounts/delete` | account:Delete | none | control |
+| `StorageAccounts_Failover` | L0 | — | `Microsoft.Storage/storageAccounts/failover/action` | — | action | control |
+| `StorageAccounts_GetCustomerInitiatedMigration` | L1 | ✔ | `Microsoft.Storage/storageAccounts/accountMigrations/read` | custom | none | control |
+| `StorageAccounts_GetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/read` | account:Read | none | control |
+| `StorageAccounts_HierarchicalNamespaceMigration` | L0 | — | `Microsoft.Storage/storageAccounts/hnsonmigration/action` | — | action | control |
+| `StorageAccounts_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/read` | account:List | none | control |
+| `StorageAccounts_ListAccountSAS` | L0 | — | `Microsoft.Storage/storageAccounts/listAccountSas/action` | — | none | control |
+| `StorageAccounts_ListByResourceGroup` | L1 | ✔ | `Microsoft.Storage/storageAccounts/read` | account:List | none | control |
+| `StorageAccounts_ListKeys` | L1 | ✔ | `Microsoft.Storage/storageAccounts/listKeys/action` | custom | none | control |
+| `StorageAccounts_ListServiceSAS` | L0 | — | `Microsoft.Storage/storageAccounts/listServiceSas/action` | — | none | control |
+| `StorageAccounts_RegenerateKey` | L1 | ✔ | `Microsoft.Storage/storageAccounts/regenerateKey/action` | custom | none | control |
+| `StorageAccounts_RestoreBlobRanges` | L0 | — | `Microsoft.Storage/storageAccounts/restoreBlobRanges/action` | — | action | control |
+| `StorageAccounts_RevokeUserDelegationKeys` | L0 | — | `Microsoft.Storage/storageAccounts/revokeUserDelegationKeys/action` | — | none | control |
+| `StorageAccounts_Update` | L1 | ✔ | `Microsoft.Storage/storageAccounts/write` | account:Update | none | control |
+| `StorageTaskAssignmentInstancesReport_List` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/reports/read` | — | none | control |
+| `StorageTaskAssignmentsInstancesReport_List` | L0 | — | `Microsoft.Storage/storageAccounts/reports/read` | — | none | control |
+| `StorageTaskAssignments_Create` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/write` | — | create | control |
+| `StorageTaskAssignments_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/delete` | — | delete | control |
+| `StorageTaskAssignments_Get` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/read` | — | none | control |
+| `StorageTaskAssignments_List` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/read` | — | none | control |
+| `StorageTaskAssignments_StopAssignment` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/stopAssignment/action` | — | action | control |
+| `StorageTaskAssignments_Update` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/write` | — | update | control |
+| `TableServices_GetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | control |
+| `TableServices_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | control |
+| `TableServices_SetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/write` | custom | none | control |
+| `Table_Create` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | — | none | control |
+| `Table_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/delete` | — | none | control |
+| `Table_Get` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | — | none | control |
+| `Table_List` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | — | none | control |
+| `Table_Update` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | — | none | control |
+| `Usages_ListByLocation` | L0 | — | `Microsoft.Storage/locations/usages/read` | — | none | control |
 
 ### azure-web
 

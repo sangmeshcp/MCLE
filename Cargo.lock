@@ -861,6 +861,7 @@ dependencies = [
  "mcle-svc-azure-redis",
  "mcle-svc-azure-servicebus",
  "mcle-svc-azure-sql",
+ "mcle-svc-azure-storage",
  "mcle-svc-azure-web",
  "mcle-svc-gcp-cloudresourcemanager",
  "mcle-svc-gcp-iam",
@@ -1646,6 +1647,21 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-sql"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-storage"
 version = "0.1.0"
 dependencies = [
  "async-trait",

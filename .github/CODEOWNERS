@@ -43,6 +43,7 @@
 /services/azure/redis/ @mcle/azure
 /services/azure/servicebus/ @mcle/azure
 /services/azure/sql/ @mcle/azure
+/services/azure/storage/ @mcle/azure
 /services/azure/web/ @mcle/azure
 /services/gcp/cloudresourcemanager/ @mcle/gcp
 /services/gcp/iam/ @mcle/gcp

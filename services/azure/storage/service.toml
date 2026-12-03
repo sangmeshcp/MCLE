@@ -1,0 +1,115 @@
+[service]
+cloud = "azure"
+name = "storage"
+display = "Storage accounts and blob containers (control plane)"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Storage 2025-08-01)"
+format = "openapi"
+spec = "specs/azure/api/storage.json"
+version = "2025-08-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.account]
+type = "Microsoft.Storage/storageAccounts"
+create_status = "200"
+defaults = '{"kind":"StorageV2","properties":{"accessTier":"Hot","allowBlobPublicAccess":false,"allowCrossTenantReplication":false,"allowSharedKeyAccess":true,"defaultToOAuthAuthentication":false,"dnsEndpointType":"Standard","isHnsEnabled":false,"isLocalUserEnabled":true,"isNfsV3Enabled":false,"isSftpEnabled":false,"minimumTlsVersion":"TLS1_2","publicNetworkAccess":"Enabled","supportsHttpsTrafficOnly":true,"networkAcls":{"bypass":"AzureServices","defaultAction":"Allow","ipRules":[],"ipv6Rules":[],"virtualNetworkRules":[]},"encryption":{"keySource":"Microsoft.Storage","requireInfrastructureEncryption":false,"services":{"blob":{"enabled":true,"keyType":"Account"},"file":{"enabled":true,"keyType":"Account"}}},"statusOfPrimary":"available"}}'
+
+[crud.resources.container]
+type = "Microsoft.Storage/storageAccounts/blobServices/containers"
+no_location = "true"
+no_tags = "true"
+defaults = '{"properties":{"publicAccess":"None","defaultEncryptionScope":"$account-encryption-key","denyEncryptionScopeOverride":false,"hasImmutabilityPolicy":false,"hasLegalHold":false,"leaseState":"Available","leaseStatus":"Unlocked","deleted":false,"remainingRetentionDays":0,"metadata":{}}}'
+
+[ops.StorageAccounts_Create]
+crud = "account:upsert"
+level = "L1"
+[ops.StorageAccounts_GetProperties]
+crud = "account:read"
+level = "L1"
+[ops.StorageAccounts_Update]
+crud = "account:update"
+level = "L1"
+[ops.StorageAccounts_Delete]
+crud = "account:delete"
+level = "L1"
+[ops.StorageAccounts_List]
+crud = "account:list"
+level = "L1"
+[ops.StorageAccounts_ListByResourceGroup]
+crud = "account:list"
+level = "L1"
+[ops.StorageAccounts_CheckNameAvailability]
+custom = true
+level = "L1"
+[ops.StorageAccounts_ListKeys]
+custom = true
+level = "L1"
+[ops.StorageAccounts_RegenerateKey]
+custom = true
+level = "L1"
+[ops.StorageAccounts_GetCustomerInitiatedMigration]
+custom = true
+level = "L1"
+
+[ops.BlobServices_GetServiceProperties]
+custom = true
+level = "L1"
+[ops.BlobServices_SetServiceProperties]
+custom = true
+level = "L1"
+[ops.BlobServices_List]
+custom = true
+level = "L1"
+[ops.FileServices_GetServiceProperties]
+custom = true
+level = "L1"
+[ops.FileServices_SetServiceProperties]
+custom = true
+level = "L1"
+[ops.FileServices_List]
+custom = true
+level = "L1"
+[ops.QueueServices_GetServiceProperties]
+custom = true
+level = "L1"
+[ops.QueueServices_SetServiceProperties]
+custom = true
+level = "L1"
+[ops.QueueServices_List]
+custom = true
+level = "L1"
+[ops.TableServices_GetServiceProperties]
+custom = true
+level = "L1"
+[ops.TableServices_SetServiceProperties]
+custom = true
+level = "L1"
+[ops.TableServices_List]
+custom = true
+level = "L1"
+
+[ops.BlobContainers_Create]
+crud = "container:upsert"
+level = "L1"
+[ops.BlobContainers_Get]
+crud = "container:read"
+level = "L1"
+[ops.BlobContainers_Update]
+crud = "container:update"
+level = "L1"
+[ops.BlobContainers_Delete]
+crud = "container:delete"
+level = "L1"
+[ops.BlobContainers_List]
+crud = "container:list"
+level = "L1"
