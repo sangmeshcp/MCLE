@@ -32,6 +32,14 @@ def usable(mcle, creds, secret_id):
 
 
 @pytest.fixture
+def https(mcle_https, monkeypatch):
+    """google-auth 2.63.3+ accepts only HTTPS IAM Credentials endpoints."""
+    url, bundle = mcle_https
+    monkeypatch.setenv("REQUESTS_CA_BUNDLE", bundle)
+    return url
+
+
+@pytest.fixture
 def sa_creds(mcle):
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048).private_bytes(
         serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
@@ -48,17 +56,17 @@ def test_service_account_key(mcle, sa_creds):
     usable(mcle, sa_creds, "sakey")
 
 
-def test_impersonation(mcle, sa_creds):
+def test_impersonation(mcle, https, sa_creds):
     target = "deployer@p.iam.gserviceaccount.com"
     imp = impersonated_credentials.Credentials(
         source_credentials=sa_creds, target_principal=target, target_scopes=SCOPES,
-        iam_endpoint_override=f"{mcle}/v1/projects/-/serviceAccounts/{target}:generateAccessToken")
+        iam_endpoint_override=f"{https}/v1/projects/-/serviceAccounts/{target}:generateAccessToken")
     imp.refresh(Request())
     assert email_of(mcle, imp.token) == target
     usable(mcle, imp, "impersonated")
 
 
-def test_workload_identity_federation(mcle, tmp_path):
+def test_workload_identity_federation(mcle, https, tmp_path):
     b = lambda d: base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip("=")
     token_file = tmp_path / "oidc"
     token_file.write_text(f"{b({'alg': 'none'})}.{b({'iss': 'https://token.actions.githubusercontent.com', 'sub': 'repo:o/r'})}.")
@@ -70,7 +78,7 @@ def test_workload_identity_federation(mcle, tmp_path):
     assert email_of(mcle, fed.token) == \
         "principal://iam.googleapis.com/projects/123/locations/global/workloadIdentityPools/gh/subject/repo:o/r"
     info["service_account_impersonation_url"] = \
-        f"{mcle}/v1/projects/-/serviceAccounts/ci@p.iam.gserviceaccount.com:generateAccessToken"
+        f"{https}/v1/projects/-/serviceAccounts/ci@p.iam.gserviceaccount.com:generateAccessToken"
     imp = identity_pool.Credentials.from_info(info, scopes=SCOPES)
     imp.refresh(Request())
     assert email_of(mcle, imp.token) == "ci@p.iam.gserviceaccount.com"
