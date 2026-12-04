@@ -5,7 +5,7 @@ use anyhow::{bail, Result};
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 
-pub const PHASE: &str = "P0 — Foundation";
+pub const PHASE: &str = "P1 — Breadth";
 
 fn status_md() -> Result<String> {
     let services = load_all()?;

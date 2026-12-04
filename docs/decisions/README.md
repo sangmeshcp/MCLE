@@ -1,0 +1,27 @@
+# Decisions
+
+Records of choices made while building MCLE: context, decision, consequences. Add one when a
+choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is confirmed.
+
+| # | Decision |
+|---|---|
+| [0001](0001-p0-foundation.md) | P0 foundation: verified items and deviations |
+| [0002](0002-licence.md) | Licence |
+| [0003](0003-vendored-specs.md) | Vendored upstream specs |
+| [0004](0004-typed-codegen-and-conformance.md) | Typed codegen and conformance kit |
+| [0005](0005-release-pipeline.md) | Release pipeline |
+| [0006](0006-persistence-snapshots.md) | Persistence: versioned snapshots (DESIGN.md §22.7) |
+| [0007](0007-tls.md) | TLS on the shared port |
+| [0008](0008-identity-flows.md) | Identity flows confirmed against official SDKs (DESIGN.md §9.1) |
+| [0009](0009-aws-protocols.md) | AWS protocol families for generic L1 (DESIGN.md §14.3–14.4) |
+| [0010](0010-aws-iam-evaluation.md) | AWS IAM control plane and policy evaluation (DESIGN.md §9.2–9.3) |
+| [0011](0011-azure-rbac.md) | Azure RBAC (DESIGN.md §9.2–9.3) |
+| [0012](0012-gcp-iam.md) | GCP IAM (DESIGN.md §9.2–9.3) |
+| [0013](0013-oci-iam.md) | OCI Identity and policies (DESIGN.md §9.2–9.3) |
+| [0014](0014-ibm-iam.md) | IBM Cloud IAM (DESIGN.md §9.2–9.3) |
+| [0015](0015-aws-rpcv2-cbor.md) | AWS rpcv2 CBOR protocol |
+| [0016](0016-upstream-tracking.md) | Following upstream API changes, keeping old clients working |
+| [0017](0017-azurerm-terraform.md) | Running the azurerm provider against MCLE |
+| [0018](0018-google-terraform.md) | Running the google provider against MCLE |
+| [0019](0019-oci-terraform.md) | Running the oracle/oci provider and its published modules against MCLE |
+| [0020](0020-ibm-terraform.md) | Running the IBM-Cloud/ibm provider against MCLE |

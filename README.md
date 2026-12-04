@@ -3,8 +3,10 @@
 Multi-cloud local emulator: one fast binary that emulates AWS, Azure, GCP, OCI and IBM Cloud
 APIs locally so official SDKs, CLIs and Terraform providers work with endpoint configuration only.
 
-Status: **P0 — Foundation**. See [STATUS.md](STATUS.md) for what works per service and
-[DESIGN.md](DESIGN.md) for the plan.
+Status: **P1 — Breadth**. Terraform apply/plan/destroy passes for the top-50 resource types of
+every provider (below). See [STATUS.md](STATUS.md) for what works per service,
+[DESIGN.md](DESIGN.md) for the plan and [docs/decisions](docs/decisions/README.md) for why things
+are the way they are.
 
 ## Install
 
@@ -63,7 +65,63 @@ CI OIDC tokens (GitHub Actions, GitLab, …) are accepted by every federation en
 `MCLE_OIDC_JWKS` to a JSON file `{"<issuer>": <JWKS or path to one>}` to require tokens from
 those issuers with valid RS256/ES256 signatures.
 
+## Terraform
+
+Each top-50 resource type (`coverage/terraform/top50.toml`) has a fixture in
+`tests/terraform/<cloud>/<type>.tf`. The runner does init → apply → plan (must be empty) →
+destroy against a fresh emulator and checks that the operations each fixture's `verifies(L1)`
+markers name were actually called.
+
+| Provider | Tested versions | Result | How it reaches MCLE |
+|---|---|---|---|
+| `hashicorp/aws` | 6.x, floor 5.x | 50/50 | `AWS_ENDPOINT_URL`, path-style S3 |
+| `hashicorp/azurerm` | 5.x, floor 4.x | 50/50 | `metadata_host` + `msi_endpoint`; data-plane hosts through a CONNECT proxy |
+| `hashicorp/google` | 8.x, floor 7.x | 50/50 | CONNECT proxy, `access_token` |
+| `oracle/oci` | 9.x, floor 8.x | 57/57, plus 18 published module examples | CONNECT proxy, API signing key |
+| `IBM-Cloud/ibm` | 2.x, floor 1.x | 50/50 | CONNECT proxy, any API key |
+
+The working provider blocks are in `tests/terraform/run.py`. Providers without an endpoint
+override reach the emulator through a local CONNECT proxy that the runner starts; MCLE serves
+TLS for every cloud host by SNI. Results per type are in `coverage/terraform/results-<cloud>.json`.
+
+```sh
+cargo build -p mcle-cli
+python3 tests/terraform/run.py gcp                         # all fixtures for one provider
+python3 tests/terraform/run.py aws aws_s3_bucket aws_vpc    # selected types
+TF_PROVIDER_VERSION="~> 7.0" python3 tests/terraform/run.py gcp   # an older provider major
+python3 tests/terraform/modules.py oci                     # oracle-terraform-modules examples
+```
+
+Other runner settings (provider mirror, plugin cache, timeouts, expected failures) are listed at
+the top of `run.py`.
+
+## Compatibility and upstream changes
+
+MCLE follows the clouds' API contracts and keeps older clients working
+([decision 0016](docs/decisions/0016-upstream-tracking.md)). A daily workflow
+(`.github/workflows/upstream.yml`):
+
+- **Syncs vendored specs** (`cargo xtask spec-sync`) at upstream HEAD, classifies each change as
+  additive or breaking, regenerates, runs the gates and opens a PR. Operations dropped upstream
+  stay served from a retained copy of the old spec.
+- **Tracks hand-written excerpts** (OCI, IBM) against the client SDK release they were checked
+  with (`tracks`/`tracks_ref` in `specs/specs.lock`) and keeps a `spec-excerpt` issue listing
+  those that fall behind.
+- **Runs the client canary**: the SDK tests and all Terraform fixtures against the latest
+  clients and against the supported floors (`tests/sdk/requirements-floor.txt`, previous
+  provider major). Failures open a `client-canary` issue.
+
+Responses only ever gain members and requests are parsed leniently, so a client built against an
+older contract keeps working. Floors are raised deliberately, in a PR.
+
 ## Development
+
+```sh
+cargo build --workspace
+cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo xtask ci
+cargo test --workspace
+cargo build -p mcle-cli && pytest tests/sdk -k <cloud>    # official SDKs (tests/sdk/requirements.txt)
+```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
 

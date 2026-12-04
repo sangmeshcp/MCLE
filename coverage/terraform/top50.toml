@@ -1,7 +1,7 @@
 # P1 exit (DESIGN.md §19.1): `terraform apply` + `destroy` succeed at L1 for these resource types.
 # Ordered by how often each type appears in public modules and the providers' own examples;
-# each entry names the MCLE service(s) it exercises. Status per type is generated into
-# coverage/terraform/STATUS.md by `cargo xtask tf-status` from the fixtures' last run.
+# each entry has a fixture in tests/terraform/<cloud>/<type>.tf; `tests/terraform/run.py`
+# writes each type's last result to coverage/terraform/results-<cloud>.json.
 
 [aws]
 provider = "hashicorp/aws"
