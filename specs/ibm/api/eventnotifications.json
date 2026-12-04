@@ -1,0 +1,40 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Event Notifications API (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/event-notifications and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/event-notifications/v1/instances/{instance_id}/destinations": {
+   "get": {
+    "operationId": "list_destinations",
+    "x-mcle-iam-action": "event-notifications.destinations.list"
+   },
+   "post": {
+    "operationId": "create_destination",
+    "x-mcle-iam-action": "event-notifications.destinations.create"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/destinations/{id}": {
+   "get": {
+    "operationId": "get_destination",
+    "x-mcle-iam-action": "event-notifications.destinations.read"
+   },
+   "patch": {
+    "operationId": "update_destination",
+    "x-mcle-iam-action": "event-notifications.destinations.update"
+   },
+   "delete": {
+    "operationId": "delete_destination",
+    "x-mcle-iam-action": "event-notifications.destinations.delete"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/destinations/{id}/test": {
+   "post": {
+    "operationId": "test_destination",
+    "x-mcle-iam-action": "event-notifications.destinations.test"
+   }
+  }
+ }
+}

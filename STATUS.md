@@ -80,8 +80,11 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 87 | 72 | 15 | 0 | 0 | 87/87 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
+| ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
+| ibm | [DNS Services](#ibm-dnssvcs) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
+| ibm | [Event Notifications](#ibm-eventnotifications) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
@@ -6746,6 +6749,23 @@ Serverless VPC Access — `mcle-svc-gcp-vpcaccess` — spec `specs/gcp/api/vpcac
 | `projects.locations.operations.get` | L0 | — | `vpcaccess.operations.get` | — | action | control |
 | `projects.locations.operations.list` | L0 | — | `vpcaccess.operations.list` | — | none | control |
 
+### ibm-atracker
+
+Activity Tracker Event Routing — `mcle-svc-ibm-atracker` — spec `specs/ibm/api/atracker.json` (openapi, MCLE-authored excerpt (IBM Cloud Activity Tracker Event Routing API v2) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_route` | L1 | ✔ | `atracker.route.create` | custom | none | control |
+| `create_target` | L1 | ✔ | `atracker.target.create` | custom | none | control |
+| `delete_route` | L1 | ✔ | `atracker.route.delete` | custom | none | control |
+| `delete_target` | L1 | ✔ | `atracker.target.delete` | custom | none | control |
+| `get_route` | L1 | ✔ | `atracker.route.read` | custom | none | control |
+| `get_target` | L1 | ✔ | `atracker.target.read` | custom | none | control |
+| `list_routes` | L1 | ✔ | `atracker.route.list` | custom | none | control |
+| `list_targets` | L1 | ✔ | `atracker.target.list` | custom | none | control |
+| `replace_route` | L1 | ✔ | `atracker.route.update` | custom | none | control |
+| `replace_target` | L1 | ✔ | `atracker.target.update` | custom | none | control |
+
 ### ibm-codeengine
 
 Code Engine — `mcle-svc-ibm-codeengine` — spec `specs/ibm/api/codeengine.json` (openapi, MCLE-authored excerpt (IBM Cloud Code Engine API v2) @ 1), protocol `ibmRest`
@@ -6778,6 +6798,40 @@ Container Registry — `mcle-svc-ibm-containerregistry` — spec `specs/ibm/api/
 | `delete_namespace` | L1 | ✔ | `container-registry.namespace.delete` | custom | none | control |
 | `list_namespace_details` | L1 | ✔ | `container-registry.namespace.list` | custom | none | control |
 | `list_namespaces` | L1 | ✔ | `container-registry.namespace.list` | custom | none | control |
+
+### ibm-dnssvcs
+
+DNS Services — `mcle-svc-ibm-dnssvcs` — spec `specs/ibm/api/dnssvcs.json` (openapi, MCLE-authored excerpt (IBM Cloud DNS Services API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_dnszone` | L1 | ✔ | `dns-svcs.zones.create` | custom | none | control |
+| `create_permitted_network` | L1 | ✔ | `dns-svcs.permitted-networks.create` | custom | none | control |
+| `create_resource_record` | L1 | ✔ | `dns-svcs.resource-records.create` | custom | none | control |
+| `delete_dnszone` | L1 | ✔ | `dns-svcs.zones.delete` | custom | none | control |
+| `delete_permitted_network` | L1 | ✔ | `dns-svcs.permitted-networks.delete` | custom | none | control |
+| `delete_resource_record` | L1 | ✔ | `dns-svcs.resource-records.delete` | custom | none | control |
+| `get_dnszone` | L1 | ✔ | `dns-svcs.zones.read` | custom | none | control |
+| `get_permitted_network` | L1 | ✔ | `dns-svcs.permitted-networks.read` | custom | none | control |
+| `get_resource_record` | L1 | ✔ | `dns-svcs.resource-records.read` | custom | none | control |
+| `list_dnszones` | L1 | ✔ | `dns-svcs.zones.read` | custom | none | control |
+| `list_permitted_networks` | L1 | ✔ | `dns-svcs.permitted-networks.read` | custom | none | control |
+| `list_resource_records` | L1 | ✔ | `dns-svcs.resource-records.read` | custom | none | control |
+| `update_dnszone` | L1 | ✔ | `dns-svcs.zones.update` | custom | none | control |
+| `update_resource_record` | L1 | ✔ | `dns-svcs.resource-records.update` | custom | none | control |
+
+### ibm-eventnotifications
+
+Event Notifications — `mcle-svc-ibm-eventnotifications` — spec `specs/ibm/api/eventnotifications.json` (openapi, MCLE-authored excerpt (IBM Cloud Event Notifications API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_destination` | L1 | ✔ | `event-notifications.destinations.create` | custom | none | control |
+| `delete_destination` | L1 | ✔ | `event-notifications.destinations.delete` | custom | none | control |
+| `get_destination` | L1 | ✔ | `event-notifications.destinations.read` | custom | none | control |
+| `list_destinations` | L1 | ✔ | `event-notifications.destinations.list` | custom | none | control |
+| `test_destination` | L1 | ✔ | `event-notifications.destinations.test` | custom | none | control |
+| `update_destination` | L1 | ✔ | `event-notifications.destinations.update` | custom | none | control |
 
 ### ibm-globalcatalog
 

@@ -61,6 +61,13 @@ Date: 2026-12-03 · Status: accepted
   probes, are returned only when the request set them.
 - **Container Registry**: namespaces per regional registry (`us.icr.io`, `de.icr.io`, ...).
   A namespace name is global within a registry: another account's name gets `409`.
+- **DNS Services**: zones, resource records and permitted networks. Zone ids are
+  `<zone name>:<uuid>`, as on IBM Cloud; the provider takes a record's short name from its
+  FQDN using that prefix. A zone is `PENDING_NETWORK_ADD` until it has a permitted network.
+- **Activity Tracker Event Routing**: targets and routes. Endpoint credentials such as
+  `api_key` are accepted but never returned. A target that a route uses cannot be deleted.
+- **Event Notifications**: destinations. The SDK sends them as `multipart/form-data`; the IBM
+  adapter decodes form bodies, parsing parts sent as `application/json`.
 - **Transit Gateway**: gateways and their connections. A gateway that still has connections
   cannot be deleted.
 

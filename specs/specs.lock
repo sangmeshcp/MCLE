@@ -822,6 +822,30 @@ license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 
 [[spec]]
+path = "specs/ibm/api/dnssvcs.json"
+source = "https://cloud.ibm.com/apidocs/dns-svcs (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/atracker.json"
+source = "https://cloud.ibm.com/apidocs/atracker (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/eventnotifications.json"
+source = "https://cloud.ibm.com/apidocs/event-notifications (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
 path = "specs/ibm/api/iamaccessgroups.json"
 source = "https://cloud.ibm.com/apidocs/iam-access-groups (verified against, no OpenAPI published)"
 format = "openapi"

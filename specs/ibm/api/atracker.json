@@ -1,0 +1,58 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Activity Tracker Event Routing API v2 (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/atracker and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/api/v2/targets": {
+   "post": {
+    "operationId": "create_target",
+    "x-mcle-iam-action": "atracker.target.create"
+   },
+   "get": {
+    "operationId": "list_targets",
+    "x-mcle-iam-action": "atracker.target.list"
+   }
+  },
+  "/api/v2/targets/{id}": {
+   "get": {
+    "operationId": "get_target",
+    "x-mcle-iam-action": "atracker.target.read"
+   },
+   "put": {
+    "operationId": "replace_target",
+    "x-mcle-iam-action": "atracker.target.update"
+   },
+   "delete": {
+    "operationId": "delete_target",
+    "x-mcle-iam-action": "atracker.target.delete"
+   }
+  },
+  "/api/v2/routes": {
+   "post": {
+    "operationId": "create_route",
+    "x-mcle-iam-action": "atracker.route.create"
+   },
+   "get": {
+    "operationId": "list_routes",
+    "x-mcle-iam-action": "atracker.route.list"
+   }
+  },
+  "/api/v2/routes/{id}": {
+   "get": {
+    "operationId": "get_route",
+    "x-mcle-iam-action": "atracker.route.read"
+   },
+   "put": {
+    "operationId": "replace_route",
+    "x-mcle-iam-action": "atracker.route.update"
+   },
+   "delete": {
+    "operationId": "delete_route",
+    "x-mcle-iam-action": "atracker.route.delete"
+   }
+  }
+ }
+}

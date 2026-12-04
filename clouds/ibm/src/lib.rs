@@ -88,6 +88,44 @@ pub(crate) fn is_region(label: &str) -> bool {
     )
 }
 
+/// The fields of a `multipart/form-data` body: parts sent as `application/json` are parsed,
+/// the rest are kept as text.
+fn multipart(content_type: &str, raw: &[u8]) -> Result<Value, CloudError> {
+    let boundary = content_type
+        .split(';')
+        .find_map(|p| p.trim().strip_prefix("boundary="))
+        .map(|b| b.trim_matches('"'))
+        .ok_or_else(|| CloudError::invalid("multipart body without a boundary"))?;
+    let body = String::from_utf8_lossy(raw);
+    let mut out = serde_json::Map::new();
+    for part in body.split(&format!("--{boundary}")).skip(1) {
+        if part.starts_with("--") {
+            break;
+        }
+        let part = part.strip_prefix("\r\n").unwrap_or(part);
+        let Some((headers, value)) = part.split_once("\r\n\r\n") else {
+            continue;
+        };
+        let value = value.strip_suffix("\r\n").unwrap_or(value);
+        let lower = headers.to_ascii_lowercase();
+        let Some(name) = headers
+            .split(';')
+            .find_map(|h| h.trim().strip_prefix("name="))
+            .map(|n| n.split("\r\n").next().unwrap_or(n).trim_matches('"'))
+        else {
+            continue;
+        };
+        let v = if lower.contains("content-type: application/json") {
+            serde_json::from_str(value)
+                .map_err(|e| CloudError::invalid(format!("Invalid JSON in part {name}: {e}")))?
+        } else {
+            Value::String(value.to_string())
+        };
+        out.insert(name.to_string(), v);
+    }
+    Ok(Value::Object(out))
+}
+
 pub fn default_code(kind: ErrorKind) -> &'static str {
     match kind {
         ErrorKind::InvalidArgument => "bad_request",
@@ -141,6 +179,10 @@ impl CloudAdapter for IbmAdapter {
                     .map(|(k, v)| (k, Value::String(v)))
                     .collect(),
             ));
+        }
+        let ct = head.header("content-type").unwrap_or("");
+        if ct.starts_with("multipart/form-data") {
+            return multipart(ct, raw);
         }
         serde_json::from_slice(raw).map_err(|e| CloudError::invalid(format!("Invalid JSON: {e}")))
     }
@@ -428,6 +470,10 @@ mod tests {
             api_host(&head).map(str::to_string)
         };
         assert_eq!(hint("us-south.kms.cloud.ibm.com").as_deref(), Some("kms"));
+        let form = "--b\r\nContent-Disposition: form-data; name=\"name\"\r\n\r\nhook\r\n--b\r\n\
+            Content-Disposition: form-data; name=\"config\"\r\nContent-Type: application/json\r\n\r\n{\"a\":1}\r\n--b--\r\n";
+        let v = multipart("multipart/form-data; boundary=b", form.as_bytes()).unwrap();
+        assert_eq!(v, serde_json::json!({"name": "hook", "config": {"a": 1}}));
         assert_eq!(
             hint("api.us-south.codeengine.cloud.ibm.com").as_deref(),
             Some("codeengine")

@@ -73,8 +73,11 @@
 /services/gcp/storage/ @mcle/gcp
 /services/gcp/sts/ @mcle/gcp
 /services/gcp/vpcaccess/ @mcle/gcp
+/services/ibm/atracker/ @mcle/ibm
 /services/ibm/codeengine/ @mcle/ibm
 /services/ibm/containerregistry/ @mcle/ibm
+/services/ibm/dnssvcs/ @mcle/ibm
+/services/ibm/eventnotifications/ @mcle/ibm
 /services/ibm/globalcatalog/ @mcle/ibm
 /services/ibm/globaltagging/ @mcle/ibm
 /services/ibm/iamaccessgroups/ @mcle/ibm

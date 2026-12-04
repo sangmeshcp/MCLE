@@ -1,0 +1,78 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud DNS Services API (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/dns-svcs and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/v1/instances/{instance_id}/dnszones": {
+   "get": {
+    "operationId": "list_dnszones",
+    "x-mcle-iam-action": "dns-svcs.zones.read"
+   },
+   "post": {
+    "operationId": "create_dnszone",
+    "x-mcle-iam-action": "dns-svcs.zones.create"
+   }
+  },
+  "/v1/instances/{instance_id}/dnszones/{dnszone_id}": {
+   "get": {
+    "operationId": "get_dnszone",
+    "x-mcle-iam-action": "dns-svcs.zones.read"
+   },
+   "patch": {
+    "operationId": "update_dnszone",
+    "x-mcle-iam-action": "dns-svcs.zones.update"
+   },
+   "delete": {
+    "operationId": "delete_dnszone",
+    "x-mcle-iam-action": "dns-svcs.zones.delete"
+   }
+  },
+  "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records": {
+   "get": {
+    "operationId": "list_resource_records",
+    "x-mcle-iam-action": "dns-svcs.resource-records.read"
+   },
+   "post": {
+    "operationId": "create_resource_record",
+    "x-mcle-iam-action": "dns-svcs.resource-records.create"
+   }
+  },
+  "/v1/instances/{instance_id}/dnszones/{dnszone_id}/resource_records/{record_id}": {
+   "get": {
+    "operationId": "get_resource_record",
+    "x-mcle-iam-action": "dns-svcs.resource-records.read"
+   },
+   "put": {
+    "operationId": "update_resource_record",
+    "x-mcle-iam-action": "dns-svcs.resource-records.update"
+   },
+   "delete": {
+    "operationId": "delete_resource_record",
+    "x-mcle-iam-action": "dns-svcs.resource-records.delete"
+   }
+  },
+  "/v1/instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks": {
+   "get": {
+    "operationId": "list_permitted_networks",
+    "x-mcle-iam-action": "dns-svcs.permitted-networks.read"
+   },
+   "post": {
+    "operationId": "create_permitted_network",
+    "x-mcle-iam-action": "dns-svcs.permitted-networks.create"
+   }
+  },
+  "/v1/instances/{instance_id}/dnszones/{dnszone_id}/permitted_networks/{permitted_network_id}": {
+   "get": {
+    "operationId": "get_permitted_network",
+    "x-mcle-iam-action": "dns-svcs.permitted-networks.read"
+   },
+   "delete": {
+    "operationId": "delete_permitted_network",
+    "x-mcle-iam-action": "dns-svcs.permitted-networks.delete"
+   }
+  }
+ }
+}
