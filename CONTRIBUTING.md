@@ -106,6 +106,15 @@ then `cargo xtask bundle`.
   compare the SDK releases (the issue links the diff), update the excerpt and bump `tracks_ref`.
 - A change a client floor cannot handle needs either a fix or an entry in the canary's
   `TF_XFAIL` with the reason in decision 0016.
+- Several protocols: for Smithy services codegen emits a route per RPC protocol the model
+  declares (`awsJson1_0`/`1_1`, `awsQuery`, `rpcv2Cbor`); the adapter detects each request's
+  protocol and the shaper encodes in it (`ctx.protocol`). Facades return JSON-shaped values and
+  never pick an encoding themselves.
+- An older API version a supported client still calls: add its spec next to the current one
+  (`specs/<cloud>/api/<name>.<version>.json`), record it in `specs/specs.lock` and list it in
+  the service's `extra_specs`. Operations with the same name keep the old route as an
+  alternate. If the versions' request shapes differ, the facade accepts both (see
+  `services/oci/functions`); `ctx.api_version` says which version the client asked for.
 
 ## Rules
 

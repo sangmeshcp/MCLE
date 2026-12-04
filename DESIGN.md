@@ -564,7 +564,8 @@ Read-after-write returns stored input + server-generated fields (IDs, ARNs, time
 - Generated code checked in; `cargo xtask codegen --check` in CI.
 - Specs follow upstream daily (`cargo xtask spec-sync`); operations removed upstream stay served from retained specs, and clients are tested at their newest and oldest supported releases (docs/decisions/0016).
 - Never hand-edit `gen/`. Overrides go in `service.toml` or the facade.
-- Protocol (de)serializers are handwritten per protocol family in `clouds/<cloud>` (AWS: restXml, restJson1, awsJson1_0/1_1, awsQuery, ec2Query; Azure ARM/data-plane REST; GCP JSON REST + gRPC; OCI/IBM REST).
+- Protocol (de)serializers are handwritten per protocol family in `clouds/<cloud>` (AWS: restXml, restJson1, awsJson1_0/1_1, awsQuery, ec2Query, rpcv2Cbor; Azure ARM/data-plane REST; GCP JSON REST + gRPC; OCI/IBM REST).
+- A service answers every protocol its spec declares and every API version it ships specs for; the request's protocol and version are on `RequestContext` (RFC 0003).
 - Compile-time budget: features per service; CI builds `all` nightly, per-PR builds only changed services + core.
 
 ---
