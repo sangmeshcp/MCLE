@@ -57,6 +57,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- Azure Blob storage answers Get and Set Blob Service Properties. `hashicorp/azurerm` 4.x waits
+  on that call after creating a storage account, so `apply` previously hung for storage
+  accounts, containers, blobs and function apps.
 - A release tag that doesn't match the workspace version now fails the release in seconds,
   before any build.
 

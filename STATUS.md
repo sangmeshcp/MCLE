@@ -33,7 +33,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 13 | 4 | 9 | 0 | 0 | 13/13 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 17 | 7 | 0 | 10 | 0 | 17/17 |
-| azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 66 | 7 | 0 | 0 | 73/73 |
+| azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 64 | 9 | 0 | 0 | 73/73 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
@@ -2723,11 +2723,11 @@ Blob storage (data plane) — `mcle-svc-azure-blob` — spec `specs/azure/api/st
 | `PageBlob_UploadPagesFromURL` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Service_FilterBlobs` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
 | `Service_GetAccountInfo` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
-| `Service_GetProperties` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
+| `Service_GetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
 | `Service_GetStatistics` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
 | `Service_GetUserDelegationKey` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | data |
 | `Service_ListContainersSegment` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
-| `Service_SetProperties` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | data |
+| `Service_SetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | data |
 | `Service_SubmitBatch` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | data |
 
 ### azure-compute

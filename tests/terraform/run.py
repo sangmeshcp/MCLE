@@ -11,6 +11,8 @@ Data-plane hosts (`<vault>.vault.azure.net`, …) reach the emulator through a l
 proxy that tunnels every host to it (HTTPS_PROXY for apply/plan/destroy; init downloads directly).
 Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox. Its
 `# verifies(L1): <cloud>/<service>: Op, …` markers must name operations the run actually called.
+Markers are checked against the latest provider only: with TF_PROVIDER_VERSION set, an older
+provider may call other operations, so only the apply/plan/destroy cycle is checked.
 """
 import json
 import re
@@ -298,7 +300,7 @@ def run_fixture(url, cloud, resource, workdir):
         cleanup(d, keep_log=True)
         return {"resource": resource, "ok": False, "failed": failed, "log": log_path}
     ops = called_ops(url, sb["id"])
-    missing = unexercised(os.path.join(HERE, cloud, f"{resource}.tf"), ops)
+    missing = [] if os.environ.get("TF_PROVIDER_VERSION") else unexercised(os.path.join(HERE, cloud, f"{resource}.tf"), ops)
     if missing:
         cleanup(d, keep_log=True)
         return {"resource": resource, "ok": False, "failed": f"markers not exercised: {', '.join(missing)}", "log": log_path}
