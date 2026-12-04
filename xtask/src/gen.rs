@@ -114,8 +114,11 @@ pub fn render(entry: &ServiceEntry, r: &Resolved) -> Result<String> {
         "pub static ROUTES: RouteTable = RouteTable {{ case_insensitive: {}, routes: &[",
         s.case_insensitive_paths
     )?;
-    for (i, op) in r.ops.iter().enumerate() {
-        let m = match &op.matcher {
+    let routes = r.ops.iter().enumerate().flat_map(|(i, op)| {
+        std::iter::once((i, &op.matcher)).chain(op.alt_matchers.iter().map(move |m| (i, m)))
+    });
+    for (i, matcher) in routes {
+        let m = match matcher {
             Matcher::Rest {
                 method,
                 path,

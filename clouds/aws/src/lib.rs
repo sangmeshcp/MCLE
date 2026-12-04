@@ -178,7 +178,20 @@ impl CloudAdapter for AwsAdapter {
         "x-amzn-requestid"
     }
 
-    fn render_output(&self, _ctx: &RequestContext, protocol: &str, mut out: OpOutput) -> OpOutput {
+    fn request_protocol(&self, head: &RequestHead, manifest_protocol: &str) -> String {
+        request_protocol(head, manifest_protocol).to_string()
+    }
+
+    fn render_output(&self, ctx: &RequestContext, protocol: &str, mut out: OpOutput) -> OpOutput {
+        // Facades answer in JSON; a query client needs the same members as XML.
+        if protocol == "awsQuery" {
+            if let Body::Json(v) = &out.body {
+                let mut o = query::render(&ctx.op, "", &ctx.request_id, v);
+                o.status = out.status;
+                o.headers.extend(out.headers);
+                return o;
+            }
+        }
         if protocol == "rpcv2Cbor" {
             return match out.body {
                 Body::Json(v) => cbor::output(out.status, &v, &|_| None),
@@ -317,6 +330,36 @@ fn signing_service(head: &RequestHead) -> Option<&str> {
             cred.split("%2F").nth(3)
         })
         .filter(|s| !s.is_empty() && !s.contains('%'))
+}
+
+/// RPC protocols are told apart by their headers; REST services keep their manifest protocol.
+fn request_protocol<'a>(head: &RequestHead, manifest: &'a str) -> &'a str {
+    if !matches!(
+        manifest,
+        "awsJson1_0" | "awsJson1_1" | "awsQuery" | "rpcv2Cbor"
+    ) {
+        return manifest;
+    }
+    let ct = head.header("content-type").unwrap_or("");
+    if head.header("smithy-protocol") == Some("rpc-v2-cbor") || ct.starts_with("application/cbor") {
+        "rpcv2Cbor"
+    } else if head.header("x-amz-target").is_some() {
+        if ct.contains("x-amz-json-1.0") {
+            "awsJson1_0"
+        } else if ct.contains("x-amz-json-1.1") {
+            "awsJson1_1"
+        } else if manifest.starts_with("awsJson") {
+            manifest
+        } else {
+            "awsJson1_0"
+        }
+    } else if ct.starts_with("application/x-www-form-urlencoded")
+        || (head.method == "GET" && head.query.contains("Action="))
+    {
+        "awsQuery"
+    } else {
+        manifest
+    }
 }
 
 fn json_content_type(protocol: &str) -> Option<&'static str> {

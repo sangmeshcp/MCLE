@@ -114,6 +114,25 @@ MCLE follows the clouds' API contracts and keeps older clients working
 Responses only ever gain members and requests are parsed leniently, so a client built against an
 older contract keeps working. Floors are raised deliberately, in a PR.
 
+One service can answer several client generations at once ([RFC 0003](rfcs/0003-request-protocol-and-version.md)):
+
+- **Protocols.** An AWS service answers every RPC protocol its model declares, in the protocol
+  the request came in: CloudWatch serves CBOR (current Go SDK and botocore), JSON and query
+  (older botocore, Terraform AWS provider 5.x).
+- **API versions.** Routes of an older spec version stay served next to the current ones: OCI
+  Functions answers both `20181201` (Terraform oci 8.x) and `20260325`. Facades see the
+  requested version in `ctx.api_version`.
+- **Detection.** Requests without cloud headers are recognised by path pattern, such as the
+  tenant-scoped Entra endpoints older `azure-identity` releases call.
+
+## Releases
+
+Pushing a tag `v<version>` publishes a release; `v<version>-rc.N` (note the dot, for example
+`v0.1.0-rc.8`) publishes a pre-release. `<version>` must equal `workspace.package.version` in
+`Cargo.toml`; any other tag, such as `v0.1.0-rc7`, fails at the publish step. Each release
+ships static binaries, a container image, checksums, cosign signatures and build provenance
+([decision 0005](docs/decisions/0005-release-pipeline.md)).
+
 ## Development
 
 ```sh

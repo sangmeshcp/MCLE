@@ -14,6 +14,23 @@ const PROTOCOLS: &[(&str, &str)] = &[
     ("aws.protocols#ec2Query", "ec2Query"),
 ];
 
+/// Protocols the service shape declares, in SDK preference order.
+pub fn protocols(doc: &Value) -> Vec<String> {
+    let traits = doc
+        .get("shapes")
+        .and_then(Value::as_object)
+        .and_then(|s| {
+            s.values()
+                .find(|v| v.get("type").and_then(Value::as_str) == Some("service"))
+        })
+        .and_then(|s| s.get("traits"));
+    PROTOCOLS
+        .iter()
+        .filter(|(k, _)| traits.is_some_and(|t| t.get(*k).is_some()))
+        .map(|(_, v)| v.to_string())
+        .collect()
+}
+
 fn short(id: &str) -> &str {
     id.rsplit('#').next().unwrap_or(id)
 }
@@ -28,10 +45,10 @@ pub fn parse(doc: &Value) -> Result<IrService> {
         .find(|(_, s)| s.get("type").and_then(Value::as_str) == Some("service"))
         .ok_or_else(|| anyhow!("smithy: no service shape"))?;
     let traits = svc.get("traits").cloned().unwrap_or(Value::Null);
-    let protocol = PROTOCOLS
-        .iter()
-        .find(|(k, _)| traits.get(*k).is_some())
-        .map(|(_, v)| v.to_string())
+    let declared = protocols(doc);
+    let protocol = declared
+        .first()
+        .cloned()
         .unwrap_or_else(|| "awsJson1_1".into());
     let arn_ns = traits
         .pointer("/aws.api#service/arnNamespace")
@@ -93,15 +110,28 @@ pub fn parse(doc: &Value) -> Result<IrService> {
         let Some(op) = shapes.get(&oid) else { continue };
         let name = short(&oid).to_string();
         let otraits = op.get("traits").cloned().unwrap_or(Value::Null);
-        let matcher = match protocol.as_str() {
-            "awsJson1_0" | "awsJson1_1" => Matcher::Target(format!("{svc_short}.{name}")),
-            "awsQuery" | "ec2Query" => Matcher::QueryAction(name.clone()),
-            "rpcv2Cbor" => Matcher::Rest {
+        let rpc = |p: &str| match p {
+            "awsJson1_0" | "awsJson1_1" => Some(Matcher::Target(format!("{svc_short}.{name}"))),
+            "awsQuery" | "ec2Query" => Some(Matcher::QueryAction(name.clone())),
+            "rpcv2Cbor" => Some(Matcher::Rest {
                 method: "POST".into(),
                 path: format!("/service/{svc_short}/operation/{name}"),
                 query: vec![],
-            },
-            _ => {
+            }),
+            _ => None,
+        };
+        // RPC services answer every RPC protocol their model declares, so older clients work.
+        let mut alt_matchers: Vec<Matcher> = Vec::new();
+        if rpc(&protocol).is_some() {
+            for p in declared.iter().skip(1) {
+                if let Some(m) = rpc(p).filter(|m| !alt_matchers.contains(m)) {
+                    alt_matchers.push(m);
+                }
+            }
+        }
+        let matcher = match rpc(&protocol) {
+            Some(m) => m,
+            None => {
                 let method = otraits
                     .pointer("/smithy.api#http/method")
                     .and_then(Value::as_str)
@@ -173,6 +203,7 @@ pub fn parse(doc: &Value) -> Result<IrService> {
             _ => None,
         };
         out.push(IrOp {
+            alt_matchers,
             iam_action: format!("{arn_ns}:{name}"),
             crud_guess: lifecycle.or_else(|| guess_crud(&name)),
             lro: "none".into(),

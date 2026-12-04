@@ -143,6 +143,11 @@ impl CloudAdapter for OciAdapter {
         }
     }
 
+    fn api_version(&self, head: &RequestHead) -> Option<String> {
+        let first = head.path.trim_start_matches('/').split('/').next()?;
+        (first.len() == 8 && first.bytes().all(|b| b.is_ascii_digit())).then(|| first.to_string())
+    }
+
     fn request_id_header(&self) -> &'static str {
         "opc-request-id"
     }

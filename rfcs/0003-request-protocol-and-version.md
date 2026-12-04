@@ -1,6 +1,6 @@
 # RFC 0003: Request protocol and API version on `RequestContext`; path-pattern detection
 
-- Status: proposed
+- Status: accepted (implemented; see Implementation)
 - Author: Sangamesh patil
 - Affects: `mcle-sdk` (`RequestContext`, `CloudAdapter`, `DetectionRule`), `mcle-gateway` pipeline,
   `xtask` codegen (multiple matchers per op), AWS and Azure adapters
@@ -56,3 +56,19 @@ Clients of one service do not all speak the same contract (docs/decisions/0015, 
 `RequestContext` literals (gateway, two tests) add the fields. Adapters inherit the default
 `request_protocol`. Facades are unchanged unless they opt into version projection. SDK minor
 version bump.
+
+## Implementation
+
+Accepted 2026-12-04. Differences from the design above:
+
+- `CloudAdapter` also gains a defaulted `api_version(&self, head)`: Azure reads `api-version`,
+  IBM `version`, OCI the date path segment, GCP the `v1`/`v1beta` path segment.
+- AWS protocol detection (`request_protocol`) only switches between RPC protocols
+  (`awsJson1_0`, `awsJson1_1`, `awsQuery`, `rpcv2Cbor`); REST, `ec2Query` and custom protocols
+  keep the manifest's. JSON bodies from facades are encoded as query XML for query clients.
+- Versions reuse `extra_specs` instead of a new `[[service.api.versions]]` table: when an
+  operation of an extra spec has a different route, codegen keeps it as an alternate route of
+  the same operation. `spec-sync` now retains the previous spec when a route changes, not only
+  when an operation is removed.
+- Response projection onto the requested version's members is not implemented. Responses stay
+  the stored superset, which the SDKs tested ignore. `ctx.api_version` is available for it.

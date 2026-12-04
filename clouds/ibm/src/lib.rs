@@ -252,6 +252,13 @@ impl CloudAdapter for IbmAdapter {
         }
     }
 
+    fn api_version(&self, head: &RequestHead) -> Option<String> {
+        mcle_sdk::util::parse_query(&head.query)
+            .into_iter()
+            .find(|(k, _)| k == "version")
+            .map(|(_, v)| v)
+    }
+
     fn request_id_header(&self) -> &'static str {
         "x-request-id"
     }

@@ -3,9 +3,10 @@
 //!
 //! For every `status = "vendored"` entry with a GitHub source, the file is fetched at the
 //! upstream default branch head. When its bytes differ, a semantic diff is reported. With
-//! `--write` the file and its `ref` are updated; operations that disappeared upstream are kept
-//! by pinning the previous file as a retained spec (`<stem>.<ref12>.json`, listed in the
-//! services' `extra_specs`), so clients built against the old contract keep working.
+//! `--write` the file and its `ref` are updated; operations that disappeared upstream, and the
+//! previous routes of operations whose route changed, are kept by pinning the previous file as a
+//! retained spec (`<stem>.<ref12>.json`, listed in the services' `extra_specs`), so clients built
+//! against the old contract keep working.
 
 use crate::manifest::{self, root};
 use anyhow::{bail, Context, Result};
@@ -507,10 +508,10 @@ pub fn sync(write: bool, report_path: Option<&str>) -> Result<bool> {
         }
         any_breaking |= !breaking.is_empty();
         if write {
-            if !d.ops_removed.is_empty() {
+            if !d.ops_removed.is_empty() || !d.routes_changed.is_empty() {
                 let rel = retain(e, &old, &mut lock_text)?;
                 report.push_str(&format!(
-                    "- removed operations stay served from `{rel}` (retained)\n"
+                    "- removed operations and previous routes stay served from `{rel}` (retained)\n"
                 ));
             }
             std::fs::write(root().join(&e.path), &new)?;

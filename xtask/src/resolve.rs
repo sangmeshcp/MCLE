@@ -8,6 +8,7 @@ use std::collections::BTreeMap;
 pub struct ResolvedOp {
     pub name: String,
     pub matcher: Matcher,
+    pub alt_matchers: Vec<Matcher>,
     pub iam_action: String,
     pub resource: String,
     pub level: String,
@@ -50,8 +51,16 @@ pub fn load_spec(entry: &ServiceEntry) -> Result<IrService> {
             None => merged = Some(svc),
             Some(m) => {
                 for op in svc.ops {
-                    if !m.ops.iter().any(|o| o.name == op.name) {
-                        m.ops.push(op);
+                    match m.ops.iter_mut().find(|o| o.name == op.name) {
+                        // An older version's route keeps serving clients built against it.
+                        Some(o) => {
+                            for alt in std::iter::once(op.matcher).chain(op.alt_matchers) {
+                                if o.matcher != alt && !o.alt_matchers.contains(&alt) {
+                                    o.alt_matchers.push(alt);
+                                }
+                            }
+                        }
+                        None => m.ops.push(op),
                     }
                 }
             }
@@ -67,6 +76,7 @@ pub fn load_spec(entry: &ServiceEntry) -> Result<IrService> {
         }
         svc.ops.push(crate::ir::IrOp {
             name: name.clone(),
+            alt_matchers: vec![],
             matcher: Matcher::Rest {
                 method: x.method.to_ascii_uppercase(),
                 path: x.path.clone(),
@@ -223,6 +233,7 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
         ops.push(ResolvedOp {
             name: o.name.clone(),
             matcher,
+            alt_matchers: o.alt_matchers.clone(),
             iam_action,
             resource,
             level,
@@ -272,13 +283,16 @@ fn auto_hints(
         if let Some(extra) = entry.toml.crud.resources[ty].get("xml_ops") {
             names.extend(extra.split(',').map(|s| s.trim().to_string()));
         }
-        let mut h = if matches!(protocol, "awsQuery" | "ec2Query" | "restXml") {
-            crate::spec::smithy::xml_hints(&doc, &names)
-        } else if protocol == "rpcv2Cbor" {
-            crate::spec::smithy::cbor_hints(&doc, &names)
-        } else {
-            BTreeMap::new()
-        };
+        // Hints for every protocol a client may use: `xml.*` and `cbor.*` keys do not overlap.
+        let declared = crate::spec::smithy::protocols(&doc);
+        let speaks = |p: &str| protocol == p || declared.iter().any(|d| d == p);
+        let mut h = BTreeMap::new();
+        if speaks("awsQuery") || speaks("ec2Query") || speaks("restXml") {
+            h.extend(crate::spec::smithy::xml_hints(&doc, &names));
+        }
+        if speaks("rpcv2Cbor") {
+            h.extend(crate::spec::smithy::cbor_hints(&doc, &names));
+        }
         // Non-200 success codes from the http trait, per operation.
         for o in &bound {
             if let Some(code) = crate::spec::smithy::http_code(&doc, &o.name).filter(|c| *c != 200)

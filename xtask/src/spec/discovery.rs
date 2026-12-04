@@ -60,6 +60,7 @@ fn walk(res: &Value, chain: &mut Vec<String>, out: &mut Vec<IrOp>, service: &str
                 .and_then(Value::as_str);
             if let Some(upload) = media {
                 out.push(IrOp {
+                    alt_matchers: vec![],
                     name: format!("{name}.media"),
                     matcher: Matcher::Rest {
                         method: method.into(),
@@ -74,6 +75,7 @@ fn walk(res: &Value, chain: &mut Vec<String>, out: &mut Vec<IrOp>, service: &str
                 });
             }
             out.push(IrOp {
+                alt_matchers: vec![],
                 name,
                 matcher: Matcher::Rest {
                     method: method.into(),

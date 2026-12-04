@@ -34,6 +34,8 @@ fn ctx() -> RequestContext {
             region: "us-east-1".into(),
         },
         public_base_url: String::new(),
+        protocol: String::new(),
+        api_version: None,
     }
 }
 

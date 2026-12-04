@@ -25,7 +25,11 @@ pub fn detect(
             _ => false,
         }),
         Box::new(|r| matches!(r, DetectionRule::AuthPrefix(p) if auth.starts_with(p))),
-        Box::new(|r| matches!(r, DetectionRule::PathPrefix(p) if head.path.starts_with(p))),
+        Box::new(|r| match r {
+            DetectionRule::PathPrefix(p) => head.path.starts_with(p),
+            DetectionRule::PathPattern(p) => mcle_sdk::traits::path_matches(p, &head.path),
+            _ => false,
+        }),
         Box::new(|r| matches!(r, DetectionRule::Header(h) if head.header(h).is_some())),
     ];
     for pass in &passes {

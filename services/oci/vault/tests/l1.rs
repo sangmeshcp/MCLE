@@ -48,6 +48,8 @@ async fn server() -> TestServer {
                 region: "us-ashburn-1".into(),
             },
             public_base_url: String::new(),
+            protocol: String::new(),
+            api_version: None,
         };
         let o = Ocids::new(host);
         for (id, kind) in [

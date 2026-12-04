@@ -47,6 +47,15 @@ impl AwsShaper {
     fn rest(&self) -> bool {
         matches!(self.protocol, "restJson1" | "restXml")
     }
+
+    /// The request's protocol: a service declaring several answers each client in its own.
+    fn proto<'a>(&'a self, ctx: &'a RequestContext) -> &'a str {
+        if ctx.protocol.is_empty() {
+            self.protocol
+        } else {
+            &ctx.protocol
+        }
+    }
 }
 
 fn scope_parts(ctx: &RequestContext) -> (String, String) {
@@ -101,7 +110,7 @@ impl AwsShaper {
     }
 
     fn time(&self, res: &CrudResource, ctx: &RequestContext, t: time::OffsetDateTime) -> Value {
-        let fmt = hint(res, ctx, "time_format").unwrap_or(match self.protocol {
+        let fmt = hint(res, ctx, "time_format").unwrap_or(match self.proto(ctx) {
             "awsJson1_0" | "awsJson1_1" | "rpcv2Cbor" => "epoch",
             _ => "iso",
         });
@@ -378,7 +387,7 @@ impl AwsShaper {
             .unwrap_or(200u16);
         let lookup = |k: &str| res.hint(k);
         let ns = res.hint("xml.ns").unwrap_or("");
-        let mut out = match self.protocol {
+        let mut out = match self.proto(ctx) {
             "awsQuery" => {
                 let style = xml::Style {
                     default_item: "member",
@@ -484,7 +493,7 @@ impl CrudShaper for AwsShaper {
                 return Err(CloudError::invalid(format!(
                     "1 validation error detected: Value null at '{field}' failed to satisfy constraint: Member must not be null"
                 ))
-                .with_code(if self.rest() || self.protocol.starts_with("awsJson") || self.protocol == "rpcv2Cbor" { "ValidationException" } else { "ValidationError" }))
+                .with_code(if self.rest() || self.proto(ctx).starts_with("awsJson") || self.proto(ctx) == "rpcv2Cbor" { "ValidationException" } else { "ValidationError" }))
             }
         };
         let name = if raw.starts_with("arn:") {

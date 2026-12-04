@@ -36,4 +36,4 @@ pub use route::{OpId, Route, RouteMatch, RouteTable};
 pub use scope::Scope;
 pub use traits::*;
 
-pub const SDK_VERSION: &str = "0.1.0";
+pub const SDK_VERSION: &str = "0.2.0";

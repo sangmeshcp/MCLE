@@ -198,6 +198,16 @@ impl CloudAdapter for GcpAdapter {
         Scope::Gcp { project, location }
     }
 
+    fn api_version(&self, head: &RequestHead) -> Option<String> {
+        head.path
+            .split('/')
+            .find(|s| {
+                s.strip_prefix('v')
+                    .is_some_and(|r| r.chars().next().is_some_and(|c| c.is_ascii_digit()))
+            })
+            .map(str::to_string)
+    }
+
     fn request_id_header(&self) -> &'static str {
         "x-mcle-request-id"
     }

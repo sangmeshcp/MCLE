@@ -430,6 +430,8 @@ mod tests {
                 parts: vec![],
             },
             public_base_url: String::new(),
+            protocol: String::new(),
+            api_version: None,
         }
     }
 
