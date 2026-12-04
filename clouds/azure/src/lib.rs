@@ -98,6 +98,10 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/subscriptions"),
     DetectionRule::PathPrefix("/providers/Microsoft."),
     DetectionRule::PathPrefix("/tenants"),
+    // Tenant-scoped Entra paths that azure-identity < 1.26 calls without any Azure header.
+    DetectionRule::PathPattern("/*/v2.0/.well-known/openid-configuration"),
+    DetectionRule::PathPattern("/*/oauth2/v2.0/token"),
+    DetectionRule::PathPattern("/*/oauth2/token"),
 ];
 
 pub fn default_code(kind: ErrorKind) -> &'static str {
@@ -225,6 +229,13 @@ impl CloudAdapter for AzureAdapter {
             resource_group: rg,
             location: None,
         }
+    }
+
+    fn api_version(&self, head: &RequestHead) -> Option<String> {
+        mcle_sdk::util::parse_query(&head.query)
+            .into_iter()
+            .find(|(k, _)| k.eq_ignore_ascii_case("api-version"))
+            .map(|(_, v)| v)
     }
 
     fn request_id_header(&self) -> &'static str {

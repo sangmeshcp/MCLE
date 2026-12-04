@@ -12,6 +12,7 @@ protocol = "ociRest"
 source = "MCLE-authored excerpt (OCI Functions API 20260325)"
 format = "openapi"
 spec = "specs/oci/api/functions.json"
+extra_specs = ["specs/oci/api/functions.20181201.json"]
 version = "20260325"
 
 [defaults]

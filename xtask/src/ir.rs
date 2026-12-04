@@ -47,6 +47,9 @@ impl Verb {
 pub struct IrOp {
     pub name: String,
     pub matcher: Matcher,
+    /// Further routes to the same operation: other wire protocols the service declares, or
+    /// the routes of older spec versions.
+    pub alt_matchers: Vec<Matcher>,
     pub iam_action: String,
     pub crud_guess: Option<(String, Verb)>,
     pub lro: String,

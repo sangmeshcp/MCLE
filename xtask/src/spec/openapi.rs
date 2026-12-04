@@ -123,6 +123,7 @@ pub fn parse(doc: &Value) -> Result<IrService> {
                 .or_else(|| if is_arm { azure_action(&full, m) } else { None })
                 .unwrap_or_default();
             ops.push(IrOp {
+                alt_matchers: vec![],
                 name: id.to_string(),
                 matcher: Matcher::Rest {
                     method: m.to_ascii_uppercase(),

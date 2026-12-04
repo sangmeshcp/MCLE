@@ -49,24 +49,17 @@ SDK to track and stay manual; the canary covers their clients.
 
 ## Known gaps
 
-- A service answers one protocol and one API version at a time (see 0015). Serving several
-  (CloudWatch over JSON for botocore 1.44, Azure `api-version` projections, GCP `v1beta`) needs
-  the request's protocol and version in `RequestContext`: RFC 0003.
-- Terraform AWS provider 5.x (aws-sdk-go-v2 cloudwatch v1.45) sends CloudWatch requests as
-  `awsQuery`, so `aws_cloudwatch_metric_alarm` fails on the floor; the canary lists it in
-  `TF_XFAIL` (`tests/terraform/run.py`), which also fails the run if it starts passing.
+RFC 0003 (2026-12-04) lets a service answer several protocols and API versions: CloudWatch
+serves CBOR, JSON and query clients; OCI Functions serves `20181201` and `20260325`; Azure
+detection matches tenant-scoped Entra paths (`azure-identity` floor 1.25.0); a route that
+changes upstream stays served from the retained previous spec. Remaining:
+
 - Floor expected failures (`TF_XFAIL` in the canary), measured on 2026-12-04 against google
   7.46.2, oci 8.29.0 and ibm 1.89.0:
-  - aws 5.x `aws_cloudwatch_metric_alarm`: awsQuery, above.
   - azurerm 4.x `azurerm_private_dns_zone_virtual_network_link`: the fixture uses the 5.x
     argument names.
   - google 7.x `google_secret_manager_secret_version`: apply and destroy succeed, but 7.x never
     reads the version back (`versions.access`), so the fixture's marker is not exercised.
-  - oci 8.x `oci_functions_application`, `oci_functions_function`: the 8.x provider calls
-    Functions at API version `20181201`; MCLE serves `20260325` only (RFC 0003).
-- `azure-identity` before 1.26 asks for `/{tenant}/v2.0/.well-known/openid-configuration`
-  without an Azure header, so cloud detection cannot route it (detection has no pattern rule).
-  The floor is 1.26.0 until RFC 0003 adds path-pattern detection.
+- Responses are not projected onto the requested API version; clients see the stored superset.
 - `oci` before 2.174 ignores `OCI_METADATA_BASE_URL` for instance principals; the floor is
   2.174.0.
-- A route changed upstream for an operation that keeps its name serves only the new route.

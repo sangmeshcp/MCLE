@@ -42,6 +42,8 @@ async fn work_requests_recorded_by_any_service() {
                 region: "us-ashburn-1".into(),
             },
             public_base_url: String::new(),
+            protocol: String::new(),
+            api_version: None,
         };
         let kind = Kind::new(
             "AutonomousDatabase",

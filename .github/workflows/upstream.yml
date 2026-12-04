@@ -134,7 +134,7 @@ jobs:
             TF_PROVIDER_VERSION="$v" TF_XFAIL="$x" TF_RESULTS="$RUNNER_TEMP/tf-$1.json" \
               python3 tests/terraform/run.py "$1" || { echo "::error::terraform $1 failed"; status=1; }
           }
-          provider aws "~> 5.0" aws_cloudwatch_metric_alarm
+          provider aws "~> 5.0" ""
           provider azure "~> 4.0" azurerm_private_dns_zone_virtual_network_link
           provider gcp "~> 7.0" google_secret_manager_secret_version
           provider oci "~> 8.0" oci_functions_application,oci_functions_function

@@ -166,7 +166,8 @@ pub(crate) async fn handle(
     };
     let principal = adapter.principal(&head);
     let sandbox = resolve_sandbox(gw, &head, principal.access_key.as_deref());
-    let base_ctx = |service: &str, op: &str, scope: Scope| RequestContext {
+    let api_version = adapter.api_version(&head);
+    let base_ctx = |service: &str, op: &str, scope: Scope, protocol: &str| RequestContext {
         request_id: request_id.clone(),
         sandbox: sandbox.clone(),
         cloud: adapter.cloud(),
@@ -175,11 +176,13 @@ pub(crate) async fn handle(
         principal: principal.clone(),
         scope,
         public_base_url: gw.public_base(secure),
+        protocol: protocol.to_string(),
+        api_version: api_version.clone(),
     };
     let body = match adapter.parse_body(&head, &raw) {
         Ok(b) => b,
         Err(e) => {
-            let ctx = base_ctx("", "", fallback_scope(&*adapter));
+            let ctx = base_ctx("", "", fallback_scope(&*adapter), "");
             return to_response(
                 adapter.render_error(&ctx, "", &e),
                 adapter.request_id_header(),
@@ -228,7 +231,7 @@ pub(crate) async fn handle(
     let Some((svc, hit)) = best else {
         let scope = adapter.scope(&head, &principal, &input_base);
         let op_name = route_label.clone().unwrap_or_else(|| "<unknown>".into());
-        let ctx = base_ctx("<unknown>", &op_name, scope);
+        let ctx = base_ctx("<unknown>", &op_name, scope, "");
         let err = CloudError::new(
             mcle_sdk::error::ErrorKind::NotImplemented,
             format!(
@@ -257,13 +260,14 @@ pub(crate) async fn handle(
     };
     let meta = svc.op_meta(hit.op);
     let manifest = svc.manifest();
-    let protocol = manifest.protocol;
+    let protocol = adapter.request_protocol(&head, manifest.protocol);
+    let protocol = protocol.as_str();
     let input = OpInput {
         path_params: hit.params,
         ..input_base
     };
     let scope = adapter.scope(&head, &principal, &input);
-    let ctx = base_ctx(manifest.name, meta.name, scope.clone());
+    let ctx = base_ctx(manifest.name, meta.name, scope.clone(), protocol);
     let resource = resource_of(meta, &input, &scope);
     tracing::debug!(cloud = %ctx.cloud, service = manifest.name, op = meta.name, sandbox = %sandbox, "dispatch");
 

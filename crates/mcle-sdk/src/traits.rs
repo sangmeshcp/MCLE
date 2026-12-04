@@ -40,7 +40,21 @@ pub enum DetectionRule {
     HostContains(&'static str),
     AuthPrefix(&'static str),
     PathPrefix(&'static str),
+    /// Path segments, `*` matching any one segment: `/*/v2.0/.well-known/openid-configuration`.
+    PathPattern(&'static str),
     Header(&'static str),
+}
+
+/// Whether `path` has exactly the segments of `pattern`, `*` matching any one segment.
+pub fn path_matches(pattern: &str, path: &str) -> bool {
+    let seg = |s: &str| {
+        s.trim_matches('/')
+            .split('/')
+            .map(str::to_owned)
+            .collect::<Vec<_>>()
+    };
+    let (p, q) = (seg(pattern), seg(path));
+    p.len() == q.len() && p.iter().zip(&q).all(|(a, b)| a == "*" || a == b)
 }
 
 pub trait CloudAdapter: Send + Sync + 'static {
@@ -70,6 +84,16 @@ pub trait CloudAdapter: Send + Sync + 'static {
     fn principal(&self, head: &RequestHead) -> Principal;
     fn scope(&self, head: &RequestHead, principal: &Principal, input: &OpInput) -> Scope;
     fn request_id_header(&self) -> &'static str;
+    /// Wire protocol of a request to a service whose manifest declares `manifest_protocol`.
+    fn request_protocol(&self, head: &RequestHead, manifest_protocol: &str) -> String {
+        let _ = head;
+        manifest_protocol.to_string()
+    }
+    /// API version the request asks for, if the cloud versions requests.
+    fn api_version(&self, head: &RequestHead) -> Option<String> {
+        let _ = head;
+        None
+    }
     fn render_output(&self, ctx: &RequestContext, protocol: &str, out: OpOutput) -> OpOutput {
         let _ = (ctx, protocol);
         out
@@ -179,5 +203,25 @@ pub trait PipelineLayer: Send + Sync + 'static {
         result: &Result<OpOutput, CloudError>,
     ) {
         let _ = (ctx, meta, result);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::path_matches;
+
+    #[test]
+    fn path_pattern_matches_whole_segments() {
+        let p = "/*/v2.0/.well-known/openid-configuration";
+        assert!(path_matches(
+            p,
+            "/11111111-1111-1111-1111-111111111111/v2.0/.well-known/openid-configuration"
+        ));
+        assert!(!path_matches(
+            p,
+            "/a/b/v2.0/.well-known/openid-configuration"
+        ));
+        assert!(!path_matches(p, "/a/v2.0/.well-known"));
+        assert!(path_matches("/*/oauth2/token", "/tenant/oauth2/token/"));
     }
 }

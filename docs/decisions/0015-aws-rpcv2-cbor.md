@@ -22,8 +22,8 @@ floating-point members as CBOR floats, which a JSON value cannot express.
 - `aws/cloudwatch` metric alarms are generic CRUD with a facade for `DescribeAlarms` filtering
   and the batch `DeleteAlarms`.
 
-## Not yet
+## Update (RFC 0003)
 
-A service answers one protocol. Clients that send CloudWatch `awsJson1_0` (`X-Amz-Target`, e.g.
-botocore 1.44) or `awsQuery` get 501. Serving several protocols per service needs the request's
-protocol at render time, which is a change to the `RequestContext` API and so an RFC.
+CloudWatch now answers every protocol its model declares: `rpcv2Cbor` (Go SDK, botocore 1.44),
+`awsJson1_0` and `awsQuery` (older botocore, Terraform AWS provider 5.x). Codegen emits a route
+per protocol; the request's protocol picks the encoding.

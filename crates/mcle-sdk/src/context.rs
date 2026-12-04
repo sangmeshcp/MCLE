@@ -58,4 +58,8 @@ pub struct RequestContext {
     pub principal: Principal,
     pub scope: Scope,
     pub public_base_url: String,
+    /// Wire protocol of this request (`awsJson1_0`, `rpcv2Cbor`, …); the manifest's when unknown.
+    pub protocol: String,
+    /// API version the client asked for (`api-version`, path version, date), if any.
+    pub api_version: Option<String>,
 }
