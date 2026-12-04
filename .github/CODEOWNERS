@@ -76,6 +76,8 @@
 /services/ibm/atracker/ @mcle/ibm
 /services/ibm/codeengine/ @mcle/ibm
 /services/ibm/containerregistry/ @mcle/ibm
+/services/ibm/cos/ @mcle/ibm
+/services/ibm/cosconfig/ @mcle/ibm
 /services/ibm/dnssvcs/ @mcle/ibm
 /services/ibm/eventnotifications/ @mcle/ibm
 /services/ibm/globalcatalog/ @mcle/ibm

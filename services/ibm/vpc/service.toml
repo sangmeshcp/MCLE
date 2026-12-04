@@ -40,6 +40,9 @@ custom = true
 [ops.create_load_balancer_pool]
 custom = true
 
+[ops.create_load_balancer_pool_member]
+custom = true
+
 [ops.create_network_acl]
 custom = true
 
@@ -56,6 +59,9 @@ custom = true
 custom = true
 
 [ops.create_subnet]
+custom = true
+
+[ops.create_subnet_reserved_ip]
 custom = true
 
 [ops.create_volume]
@@ -88,6 +94,9 @@ custom = true
 [ops.delete_load_balancer_pool]
 custom = true
 
+[ops.delete_load_balancer_pool_member]
+custom = true
+
 [ops.delete_network_acl]
 custom = true
 
@@ -104,6 +113,9 @@ custom = true
 custom = true
 
 [ops.delete_subnet]
+custom = true
+
+[ops.delete_subnet_reserved_ip]
 custom = true
 
 [ops.delete_volume]
@@ -149,6 +161,9 @@ custom = true
 custom = true
 
 [ops.get_load_balancer_pool]
+custom = true
+
+[ops.get_load_balancer_pool_member]
 custom = true
 
 [ops.get_network_acl]
@@ -218,6 +233,9 @@ custom = true
 custom = true
 
 [ops.list_load_balancer_listeners]
+custom = true
+
+[ops.list_load_balancer_pool_members]
 custom = true
 
 [ops.list_load_balancer_pools]
@@ -298,6 +316,9 @@ custom = true
 [ops.update_load_balancer_pool]
 custom = true
 
+[ops.update_load_balancer_pool_member]
+custom = true
+
 [ops.update_network_acl]
 custom = true
 
@@ -314,6 +335,9 @@ custom = true
 custom = true
 
 [ops.update_subnet]
+custom = true
+
+[ops.update_subnet_reserved_ip]
 custom = true
 
 [ops.update_volume]

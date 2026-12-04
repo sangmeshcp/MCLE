@@ -61,6 +61,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_load_balancer_pool_member(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_network_acl(
         &self,
         ctx: &RequestContext,
@@ -97,6 +104,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_subnet(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_subnet_reserved_ip(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -173,6 +187,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_load_balancer_pool_member(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_network_acl(
         &self,
         ctx: &RequestContext,
@@ -209,6 +230,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_subnet(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_subnet_reserved_ip(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -314,6 +342,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_load_balancer_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_load_balancer_pool_member(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -475,6 +510,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_load_balancer_listeners(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_load_balancer_pool_members(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -663,6 +705,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_load_balancer_pool_member(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_network_acl(
         &self,
         ctx: &RequestContext,
@@ -699,6 +748,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_subnet(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_subnet_reserved_ip(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -796,6 +852,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_LOAD_BALANCER_POOL_MEMBER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_load_balancer_pool_member(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_NETWORK_ACL => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -834,6 +897,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::CREATE_SUBNET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_subnet(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_SUBNET_RESERVED_IP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_subnet_reserved_ip(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::CREATE_VOLUME => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -896,6 +966,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_LOAD_BALANCER_POOL_MEMBER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_load_balancer_pool_member(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_NETWORK_ACL => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -934,6 +1011,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::DELETE_SUBNET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_subnet(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_SUBNET_RESERVED_IP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_subnet_reserved_ip(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::DELETE_VOLUME => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -1022,6 +1106,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_load_balancer_pool(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_LOAD_BALANCER_POOL_MEMBER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_load_balancer_pool_member(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1168,6 +1259,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_load_balancer_listeners(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_LOAD_BALANCER_POOL_MEMBERS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_load_balancer_pool_members(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1338,6 +1436,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::UPDATE_LOAD_BALANCER_POOL_MEMBER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_load_balancer_pool_member(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::UPDATE_NETWORK_ACL => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1376,6 +1481,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UPDATE_SUBNET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_subnet(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_SUBNET_RESERVED_IP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_subnet_reserved_ip(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_VOLUME => {
             let body: serde_json::Value = decode(&input.body)?;

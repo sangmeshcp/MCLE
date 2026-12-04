@@ -5,6 +5,7 @@ pub mod gen;
 
 mod compute;
 mod lb;
+mod members;
 mod network;
 mod statics;
 
@@ -198,6 +199,27 @@ pub(crate) static LISTENER: Kind = kind!(
     false
 );
 
+pub(crate) static RESERVED_IP: Kind = kind!(
+    "subnet_reserved_ip",
+    "Reserved IP",
+    "subnet_reserved_ips",
+    "reserved_ips",
+    "subnet_reserved_ip",
+    Some(("subnet_id", &SUBNET)),
+    Some(("lifecycle_state", "stable")),
+    false
+);
+pub(crate) static MEMBER: Kind = kind!(
+    "load_balancer_pool_member",
+    "Load balancer pool member",
+    "load_balancer_pool_members",
+    "members",
+    "load_balancer_pool_member",
+    Some(("pool_id", &POOL)),
+    Some(("provisioning_status", "active")),
+    false
+);
+
 static KINDS: [&Kind; 16] = [
     &VPC, &PREFIX, &TABLE, &SUBNET, &SG, &SG_RULE, &ACL, &ACL_RULE, &PGW, &FIP, &KEY, &VOLUME,
     &INSTANCE, &LB, &POOL, &LISTENER,
@@ -304,6 +326,18 @@ impl Vpc {
 
     pub(crate) fn remove(&self, r: &Req, kind: &Kind, id: &str) -> Result<Value, CloudError> {
         self.records.delete(r.ctx, &kind.store, id)
+    }
+
+    pub(crate) fn remove_children(
+        &self,
+        r: &Req,
+        kind: &Kind,
+        parent: &str,
+    ) -> Result<(), CloudError> {
+        for c in self.children(r, kind, parent) {
+            self.remove(r, kind, c["id"].as_str().unwrap_or_default())?;
+        }
+        Ok(())
     }
 
     /// `{id, crn, href, name, resource_type}` of a stored resource.
@@ -498,6 +532,12 @@ impl Vpc {
             {
                 out = x;
             }
+        } else if std::ptr::eq(kind, &POOL) {
+            out["members"] = json!(self
+                .children(r, &MEMBER, id)
+                .iter()
+                .map(|m| json!({"id": m["id"], "href": m["href"]}))
+                .collect::<Vec<_>>());
         } else if std::ptr::eq(kind, &PREFIX) {
             let has = self.all(r, &SUBNET).iter().any(|s| s["_prefix"] == id);
             out["has_subnets"] = json!(has);
@@ -579,9 +619,21 @@ impl Vpc {
             "vpc.load_balancer" => {
                 for k in [&LISTENER, &POOL] {
                     for c in self.children(r, k, id) {
-                        self.remove(r, k, c["id"].as_str().unwrap_or_default())?;
+                        let cid = c["id"].as_str().unwrap_or_default();
+                        if std::ptr::eq(k, &POOL) {
+                            self.remove_children(r, &MEMBER, cid)?;
+                        }
+                        self.remove(r, k, cid)?;
                     }
                 }
+                self.remove(r, kind, id)?;
+            }
+            "vpc.load_balancer_pool" => {
+                self.remove_children(r, &MEMBER, id)?;
+                self.remove(r, kind, id)?;
+            }
+            "vpc.subnet" => {
+                self.remove_children(r, &RESERVED_IP, id)?;
                 self.remove(r, kind, id)?;
             }
             "vpc.security_group" | "vpc.network_acl" => {
@@ -729,6 +781,15 @@ impl Vpc {
             "list_subnet_reserved_ips" | "get_subnet_reserved_ip" => {
                 self.subnet_reserved_ips(r, op)?
             }
+            "create_subnet_reserved_ip" => self.create_reserved_ip(r)?,
+            "update_subnet_reserved_ip" | "delete_subnet_reserved_ip" => {
+                self.change_reserved_ip(r, op)?
+            }
+            "list_load_balancer_pool_members"
+            | "create_load_balancer_pool_member"
+            | "get_load_balancer_pool_member"
+            | "update_load_balancer_pool_member"
+            | "delete_load_balancer_pool_member" => self.pool_members(r, op)?,
             "list_security_group_targets" | "get_security_group_target" => {
                 self.security_group_targets(r, op)?
             }

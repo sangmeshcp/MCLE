@@ -846,6 +846,22 @@ license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 
 [[spec]]
+path = "specs/ibm/api/cos.json"
+source = "https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
+path = "specs/ibm/api/cosconfig.json"
+source = "https://cloud.ibm.com/apidocs/cos/cos-configuration (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+
+[[spec]]
 path = "specs/ibm/api/iamaccessgroups.json"
 source = "https://cloud.ibm.com/apidocs/iam-access-groups (verified against, no OpenAPI published)"
 format = "openapi"

@@ -17,10 +17,12 @@ use time::format_description::well_known::Rfc3339;
 
 pub mod access;
 pub mod catalog;
+pub mod hash;
 pub mod records;
 pub mod tokens;
+pub mod xml;
 
-pub const DEFAULT_ACCOUNT: &str = "mcleaccount0000000000000000000";
+pub const DEFAULT_ACCOUNT: &str = "6d636c65000000000000000000000000";
 pub const DEFAULT_RESOURCE_GROUP: &str = "mcledefaultresourcegroup00000";
 pub const DEFAULT_REGION: &str = "us-south";
 
@@ -69,6 +71,13 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
     let host = host
         .strip_suffix(".cloud.ibm.com")
         .or_else(|| host.strip_suffix(".appdomain.cloud"))?;
+    if host.ends_with("cloud-object-storage") {
+        return Some(if host.starts_with("config.") {
+            "cos-config"
+        } else {
+            "cos"
+        });
+    }
     host.split('.').find(|l| {
         !matches!(*l, "api" | "private" | "direct" | "public")
             && !is_region(l)
@@ -167,6 +176,10 @@ impl CloudAdapter for IbmAdapter {
         if raw.is_empty() {
             return Ok(Value::Null);
         }
+        // S3 bodies are XML documents or object data, which services read from the raw bytes.
+        if api_host(head) == Some("cos") {
+            return Ok(xml::parse(raw).unwrap_or(Value::Null));
+        }
         if head
             .header("content-type")
             .unwrap_or("")
@@ -183,6 +196,9 @@ impl CloudAdapter for IbmAdapter {
         let ct = head.header("content-type").unwrap_or("");
         if ct.starts_with("multipart/form-data") {
             return multipart(ct, raw);
+        }
+        if ct.contains("xml") || raw.first() == Some(&b'<') {
+            return xml::parse(raw).map_err(|e| CloudError::invalid(format!("Invalid XML: {e}")));
         }
         serde_json::from_slice(raw).map_err(|e| CloudError::invalid(format!("Invalid JSON: {e}")))
     }
@@ -240,12 +256,20 @@ impl CloudAdapter for IbmAdapter {
         "x-request-id"
     }
 
-    fn render_error(&self, ctx: &RequestContext, _protocol: &str, err: &CloudError) -> OpOutput {
+    fn render_error(&self, ctx: &RequestContext, protocol: &str, err: &CloudError) -> OpOutput {
         let code = if err.code.is_empty() {
             default_code(err.kind)
         } else {
             err.code.as_str()
         };
+        if protocol == "ibmS3" {
+            return xml::output(
+                err.http_status,
+                "Error",
+                &json!({"Code": code, "Message": err.message, "RequestId": ctx.request_id}),
+            )
+            .with_header("x-amz-request-id", ctx.request_id.to_string());
+        }
         OpOutput::json_status(
             err.http_status,
             json!({
@@ -470,6 +494,14 @@ mod tests {
             api_host(&head).map(str::to_string)
         };
         assert_eq!(hint("us-south.kms.cloud.ibm.com").as_deref(), Some("kms"));
+        assert_eq!(
+            hint("s3.private.us-south.cloud-object-storage.appdomain.cloud").as_deref(),
+            Some("cos")
+        );
+        assert_eq!(
+            hint("config.cloud-object-storage.cloud.ibm.com").as_deref(),
+            Some("cos-config")
+        );
         let form = "--b\r\nContent-Disposition: form-data; name=\"name\"\r\n\r\nhook\r\n--b\r\n\
             Content-Disposition: form-data; name=\"config\"\r\nContent-Type: application/json\r\n\r\n{\"a\":1}\r\n--b--\r\n";
         let v = multipart("multipart/form-data; boundary=b", form.as_bytes()).unwrap();

@@ -19,6 +19,8 @@ def test_resource_instance_lifecycle(mcle):
     assert "inst2" in [x["name"] for x in rc.list_resource_instances().get_result()["resources"]]
 
     rc.delete_resource_instance(id=r["guid"])
+    assert rc.get_resource_instance(id=r["guid"]).get_result()["state"] == "removed"
+    assert "inst2" not in [x["name"] for x in rc.list_resource_instances().get_result()["resources"]]
     with pytest.raises(ApiException) as e:
-        rc.get_resource_instance(id=r["guid"])
+        rc.delete_resource_instance(id=r["guid"])
     assert e.value.status_code == 404

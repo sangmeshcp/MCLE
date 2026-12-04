@@ -1,0 +1,108 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Object Storage S3 API (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/": {
+   "get": {
+    "operationId": "list_buckets",
+    "x-mcle-iam-action": "cloud-object-storage.account.list_buckets"
+   }
+  },
+  "/?extended": {
+   "get": {
+    "operationId": "list_buckets_extended",
+    "x-mcle-iam-action": "cloud-object-storage.account.list_buckets"
+   }
+  },
+  "/{bucket}": {
+   "put": {
+    "operationId": "create_bucket",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.put_bucket"
+   },
+   "head": {
+    "operationId": "head_bucket",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.head_bucket"
+   },
+   "get": {
+    "operationId": "list_objects",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.get"
+   },
+   "delete": {
+    "operationId": "delete_bucket",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.delete_bucket"
+   }
+  },
+  "/{bucket}?versioning": {
+   "get": {
+    "operationId": "get_bucket_versioning",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.get_versioning"
+   },
+   "put": {
+    "operationId": "put_bucket_versioning",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.put_versioning"
+   }
+  },
+  "/{bucket}?lifecycle": {
+   "get": {
+    "operationId": "get_bucket_lifecycle_configuration",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.get_lifecycle"
+   },
+   "put": {
+    "operationId": "put_bucket_lifecycle_configuration",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.put_lifecycle"
+   },
+   "delete": {
+    "operationId": "delete_bucket_lifecycle",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.delete_lifecycle"
+   }
+  },
+  "/{bucket}?protection": {
+   "get": {
+    "operationId": "get_bucket_protection_configuration",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.get_protection"
+   },
+   "put": {
+    "operationId": "put_bucket_protection_configuration",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.put_protection"
+   }
+  },
+  "/{bucket}?object-lock": {
+   "get": {
+    "operationId": "get_object_lock_configuration",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.get_object_lock"
+   },
+   "put": {
+    "operationId": "put_object_lock_configuration",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.put_object_lock"
+   }
+  },
+  "/{bucket}/{key+}": {
+   "put": {
+    "operationId": "put_object",
+    "x-mcle-iam-action": "cloud-object-storage.object.put"
+   },
+   "get": {
+    "operationId": "get_object",
+    "x-mcle-iam-action": "cloud-object-storage.object.get"
+   },
+   "head": {
+    "operationId": "head_object",
+    "x-mcle-iam-action": "cloud-object-storage.object.head"
+   },
+   "delete": {
+    "operationId": "delete_object",
+    "x-mcle-iam-action": "cloud-object-storage.object.delete"
+   }
+  },
+  "/{bucket}?versions": {
+   "get": {
+    "operationId": "list_object_versions",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.get_versions"
+   }
+  }
+ }
+}

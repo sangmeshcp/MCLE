@@ -249,6 +249,8 @@ def cycle(url, d, sb_env, workdir):
     env = {**os.environ, **sb_env, "AWS_ENDPOINT_URL": url, "TF_IN_AUTOMATION": "1", "CHECKPOINT_DISABLE": "1",
            "TF_PLUGIN_CACHE_DIR": os.environ.get("TF_PLUGIN_CACHE_DIR") or os.path.join(workdir, ".plugins"),
            "SSL_CERT_FILE": ca_bundle(url, workdir)}
+    # AWS-derived SDKs (IBM COS) replace the default roots with this bundle when it is set.
+    env["AWS_CA_BUNDLE"] = env["SSL_CERT_FILE"]
     os.makedirs(env["TF_PLUGIN_CACHE_DIR"], exist_ok=True)
     proxy = tunnel(url)
     proxied = {**env, "HTTPS_PROXY": f"http://127.0.0.1:{proxy.server_address[1]}", "NO_PROXY": "127.0.0.1,localhost"}

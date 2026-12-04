@@ -502,12 +502,24 @@
    "get": {
     "operationId": "list_subnet_reserved_ips",
     "x-mcle-iam-action": "is.subnet.read"
+   },
+   "post": {
+    "operationId": "create_subnet_reserved_ip",
+    "x-mcle-iam-action": "is.subnet.update"
    }
   },
   "/v1/subnets/{subnet_id}/reserved_ips/{id}": {
    "get": {
     "operationId": "get_subnet_reserved_ip",
     "x-mcle-iam-action": "is.subnet.read"
+   },
+   "patch": {
+    "operationId": "update_subnet_reserved_ip",
+    "x-mcle-iam-action": "is.subnet.update"
+   },
+   "delete": {
+    "operationId": "delete_subnet_reserved_ip",
+    "x-mcle-iam-action": "is.subnet.update"
    }
   },
   "/v1/security_groups/{security_group_id}/targets": {
@@ -520,6 +532,30 @@
    "get": {
     "operationId": "get_security_group_target",
     "x-mcle-iam-action": "is.security-group.read"
+   }
+  },
+  "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members": {
+   "get": {
+    "operationId": "list_load_balancer_pool_members",
+    "x-mcle-iam-action": "is.load-balancer.read"
+   },
+   "post": {
+    "operationId": "create_load_balancer_pool_member",
+    "x-mcle-iam-action": "is.load-balancer.update"
+   }
+  },
+  "/v1/load_balancers/{load_balancer_id}/pools/{pool_id}/members/{id}": {
+   "get": {
+    "operationId": "get_load_balancer_pool_member",
+    "x-mcle-iam-action": "is.load-balancer.read"
+   },
+   "patch": {
+    "operationId": "update_load_balancer_pool_member",
+    "x-mcle-iam-action": "is.load-balancer.update"
+   },
+   "delete": {
+    "operationId": "delete_load_balancer_pool_member",
+    "x-mcle-iam-action": "is.load-balancer.update"
    }
   }
  }

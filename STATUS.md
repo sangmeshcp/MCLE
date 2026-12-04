@@ -83,6 +83,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
+| ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 20 | 0 | 20 | 0 | 0 | 20/20 |
+| ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
@@ -96,7 +98,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
 | ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
-| ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 102 | 0 | 102 | 0 | 0 | 102/102 |
+| ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 110 | 0 | 0 | 110/110 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
@@ -6799,6 +6801,42 @@ Container Registry — `mcle-svc-ibm-containerregistry` — spec `specs/ibm/api/
 | `list_namespace_details` | L1 | ✔ | `container-registry.namespace.list` | custom | none | control |
 | `list_namespaces` | L1 | ✔ | `container-registry.namespace.list` | custom | none | control |
 
+### ibm-cos
+
+Cloud Object Storage — `mcle-svc-ibm-cos` — spec `specs/ibm/api/cos.json` (openapi, MCLE-authored excerpt (IBM Cloud Object Storage S3 API) @ 1), protocol `ibmS3`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_bucket` | L1 | ✔ | `cloud-object-storage.bucket.put_bucket` | custom | none | control |
+| `delete_bucket` | L1 | ✔ | `cloud-object-storage.bucket.delete_bucket` | custom | none | control |
+| `delete_bucket_lifecycle` | L1 | ✔ | `cloud-object-storage.bucket.delete_lifecycle` | custom | none | control |
+| `delete_object` | L1 | ✔ | `cloud-object-storage.object.delete` | custom | none | control |
+| `get_bucket_lifecycle_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_lifecycle` | custom | none | control |
+| `get_bucket_protection_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_protection` | custom | none | control |
+| `get_bucket_versioning` | L1 | ✔ | `cloud-object-storage.bucket.get_versioning` | custom | none | control |
+| `get_object` | L1 | ✔ | `cloud-object-storage.object.get` | custom | none | control |
+| `get_object_lock_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_object_lock` | custom | none | control |
+| `head_bucket` | L1 | ✔ | `cloud-object-storage.bucket.head_bucket` | custom | none | control |
+| `head_object` | L1 | ✔ | `cloud-object-storage.object.head` | custom | none | control |
+| `list_buckets` | L1 | ✔ | `cloud-object-storage.account.list_buckets` | custom | none | control |
+| `list_buckets_extended` | L1 | ✔ | `cloud-object-storage.account.list_buckets` | custom | none | control |
+| `list_object_versions` | L1 | ✔ | `cloud-object-storage.bucket.get_versions` | custom | none | control |
+| `list_objects` | L1 | ✔ | `cloud-object-storage.bucket.get` | custom | none | control |
+| `put_bucket_lifecycle_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_lifecycle` | custom | none | control |
+| `put_bucket_protection_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_protection` | custom | none | control |
+| `put_bucket_versioning` | L1 | ✔ | `cloud-object-storage.bucket.put_versioning` | custom | none | control |
+| `put_object` | L1 | ✔ | `cloud-object-storage.object.put` | custom | none | control |
+| `put_object_lock_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_object_lock` | custom | none | control |
+
+### ibm-cosconfig
+
+Cloud Object Storage Resource Configuration — `mcle-svc-ibm-cosconfig` — spec `specs/ibm/api/cosconfig.json` (openapi, MCLE-authored excerpt (IBM Cloud Object Storage Resource Configuration API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `get_bucket_config` | L1 | ✔ | `cloud-object-storage.bucket.get_bucket_config` | custom | none | control |
+| `update_bucket_config` | L1 | ✔ | `cloud-object-storage.bucket.put_bucket_config` | custom | none | control |
+
 ### ibm-dnssvcs
 
 DNS Services — `mcle-svc-ibm-dnssvcs` — spec `specs/ibm/api/dnssvcs.json` (openapi, MCLE-authored excerpt (IBM Cloud DNS Services API) @ 1), protocol `ibmRest`
@@ -7029,12 +7067,14 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `create_load_balancer` | L1 | ✔ | `is.load-balancer.create` | custom | none | control |
 | `create_load_balancer_listener` | L1 | ✔ | `is.load-balancer.create` | custom | none | control |
 | `create_load_balancer_pool` | L1 | ✔ | `is.load-balancer.create` | custom | none | control |
+| `create_load_balancer_pool_member` | L1 | ✔ | `is.load-balancer.update` | custom | none | control |
 | `create_network_acl` | L1 | ✔ | `is.network-acl.create` | custom | none | control |
 | `create_network_acl_rule` | L1 | ✔ | `is.network-acl.create` | custom | none | control |
 | `create_public_gateway` | L1 | ✔ | `is.public-gateway.create` | custom | none | control |
 | `create_security_group` | L1 | ✔ | `is.security-group.create` | custom | none | control |
 | `create_security_group_rule` | L1 | ✔ | `is.security-group.create` | custom | none | control |
 | `create_subnet` | L1 | ✔ | `is.subnet.create` | custom | none | control |
+| `create_subnet_reserved_ip` | L1 | ✔ | `is.subnet.update` | custom | none | control |
 | `create_volume` | L1 | ✔ | `is.volume.create` | custom | none | control |
 | `create_vpc` | L1 | ✔ | `is.vpc.create` | custom | none | control |
 | `create_vpc_address_prefix` | L1 | ✔ | `is.vpc.create` | custom | none | control |
@@ -7045,12 +7085,14 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `delete_load_balancer` | L1 | ✔ | `is.load-balancer.delete` | custom | none | control |
 | `delete_load_balancer_listener` | L1 | ✔ | `is.load-balancer.delete` | custom | none | control |
 | `delete_load_balancer_pool` | L1 | ✔ | `is.load-balancer.delete` | custom | none | control |
+| `delete_load_balancer_pool_member` | L1 | ✔ | `is.load-balancer.update` | custom | none | control |
 | `delete_network_acl` | L1 | ✔ | `is.network-acl.delete` | custom | none | control |
 | `delete_network_acl_rule` | L1 | ✔ | `is.network-acl.delete` | custom | none | control |
 | `delete_public_gateway` | L1 | ✔ | `is.public-gateway.delete` | custom | none | control |
 | `delete_security_group` | L1 | ✔ | `is.security-group.delete` | custom | none | control |
 | `delete_security_group_rule` | L1 | ✔ | `is.security-group.delete` | custom | none | control |
 | `delete_subnet` | L1 | ✔ | `is.subnet.delete` | custom | none | control |
+| `delete_subnet_reserved_ip` | L1 | ✔ | `is.subnet.update` | custom | none | control |
 | `delete_volume` | L1 | ✔ | `is.volume.delete` | custom | none | control |
 | `delete_vpc` | L1 | ✔ | `is.vpc.delete` | custom | none | control |
 | `delete_vpc_address_prefix` | L1 | ✔ | `is.vpc.delete` | custom | none | control |
@@ -7066,6 +7108,7 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `get_load_balancer` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
 | `get_load_balancer_listener` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
 | `get_load_balancer_pool` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
+| `get_load_balancer_pool_member` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
 | `get_network_acl` | L1 | ✔ | `is.network-acl.read` | custom | none | control |
 | `get_network_acl_rule` | L1 | ✔ | `is.network-acl.read` | custom | none | control |
 | `get_public_gateway` | L1 | ✔ | `is.public-gateway.read` | custom | none | control |
@@ -7089,6 +7132,7 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `list_instances` | L1 | ✔ | `is.instance.read` | custom | none | control |
 | `list_keys` | L1 | ✔ | `is.key.read` | custom | none | control |
 | `list_load_balancer_listeners` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
+| `list_load_balancer_pool_members` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
 | `list_load_balancer_pools` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
 | `list_load_balancer_profiles` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
 | `list_load_balancers` | L1 | ✔ | `is.load-balancer.read` | custom | none | control |
@@ -7115,12 +7159,14 @@ VPC Infrastructure — `mcle-svc-ibm-vpc` — spec `specs/ibm/api/vpc.json` (ope
 | `update_load_balancer` | L1 | ✔ | `is.load-balancer.update` | custom | none | control |
 | `update_load_balancer_listener` | L1 | ✔ | `is.load-balancer.update` | custom | none | control |
 | `update_load_balancer_pool` | L1 | ✔ | `is.load-balancer.update` | custom | none | control |
+| `update_load_balancer_pool_member` | L1 | ✔ | `is.load-balancer.update` | custom | none | control |
 | `update_network_acl` | L1 | ✔ | `is.network-acl.update` | custom | none | control |
 | `update_network_acl_rule` | L1 | ✔ | `is.network-acl.update` | custom | none | control |
 | `update_public_gateway` | L1 | ✔ | `is.public-gateway.update` | custom | none | control |
 | `update_security_group` | L1 | ✔ | `is.security-group.update` | custom | none | control |
 | `update_security_group_rule` | L1 | ✔ | `is.security-group.update` | custom | none | control |
 | `update_subnet` | L1 | ✔ | `is.subnet.update` | custom | none | control |
+| `update_subnet_reserved_ip` | L1 | ✔ | `is.subnet.update` | custom | none | control |
 | `update_volume` | L1 | ✔ | `is.volume.update` | custom | none | control |
 | `update_vpc` | L1 | ✔ | `is.vpc.update` | custom | none | control |
 | `update_vpc_routing_table` | L1 | ✔ | `is.vpc.update` | custom | none | control |

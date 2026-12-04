@@ -1,0 +1,80 @@
+[service]
+cloud = "ibm"
+name = "cos"
+display = "Cloud Object Storage"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmS3"
+signing_name = "cos"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Object Storage S3 API)"
+format = "openapi"
+spec = "specs/ibm/api/cos.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_bucket]
+custom = true
+
+[ops.delete_bucket]
+custom = true
+
+[ops.delete_bucket_lifecycle]
+custom = true
+
+[ops.delete_object]
+custom = true
+
+[ops.get_bucket_lifecycle_configuration]
+custom = true
+
+[ops.get_bucket_protection_configuration]
+custom = true
+
+[ops.get_bucket_versioning]
+custom = true
+
+[ops.get_object]
+custom = true
+
+[ops.get_object_lock_configuration]
+custom = true
+
+[ops.head_bucket]
+custom = true
+
+[ops.head_object]
+custom = true
+
+[ops.list_buckets]
+custom = true
+
+[ops.list_buckets_extended]
+custom = true
+
+[ops.list_object_versions]
+custom = true
+
+[ops.list_objects]
+custom = true
+
+[ops.put_bucket_lifecycle_configuration]
+custom = true
+
+[ops.put_bucket_protection_configuration]
+custom = true
+
+[ops.put_bucket_versioning]
+custom = true
+
+[ops.put_object]
+custom = true
+
+[ops.put_object_lock_configuration]
+custom = true

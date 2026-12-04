@@ -19,10 +19,34 @@ async fn api_key_exchange_returns_decodable_jwt() {
         )
         .await;
     assert_eq!(r.status, 200);
-    let tok = r.json()["access_token"].as_str().unwrap().to_string();
+    let body = r.json();
+    let tok = body["access_token"].as_str().unwrap().to_string();
+    let refresh = body["refresh_token"].as_str().unwrap().to_string();
     let claims = mcle_identity::jwt_claims(&tok).unwrap();
     assert_eq!(claims["iam_id"], "iam-ServiceId-k1");
     assert!(claims["exp"].as_i64().unwrap() > claims["iat"].as_i64().unwrap());
+
+    let form = [("content-type", "application/x-www-form-urlencoded")];
+    let r = s
+        .request(
+            "POST",
+            "/identity/token",
+            &form,
+            format!("grant_type=refresh_token&refresh_token={refresh}"),
+        )
+        .await;
+    assert_eq!(r.status, 200);
+    let again = mcle_identity::jwt_claims(r.json()["access_token"].as_str().unwrap()).unwrap();
+    assert_eq!(again["iam_id"], "iam-ServiceId-k1");
+    let r = s
+        .request(
+            "POST",
+            "/identity/token",
+            &form,
+            format!("grant_type=refresh_token&refresh_token={tok}"),
+        )
+        .await;
+    assert_eq!(r.status, 400);
 
     let bad = s
         .request(

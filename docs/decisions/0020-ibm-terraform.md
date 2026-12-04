@@ -70,6 +70,28 @@ Date: 2026-12-03 · Status: accepted
   adapter decodes form bodies, parsing parts sent as `application/json`.
 - **Transit Gateway**: gateways and their connections. A gateway that still has connections
   cannot be deleted.
+- **Cloud Object Storage**: the S3 API (`s3.<location>.cloud-object-storage.appdomain.cloud`)
+  and the resource configuration API (`config.cloud-object-storage.cloud.ibm.com`). They are two
+  services, `cos` and `cos-config`; the IBM adapter names both from the host. Both read the same
+  bucket records.
+  - S3 requests use the `ibmS3` protocol: XML bodies and XML errors. A body that is not XML
+    reaches the service as raw bytes (object data).
+  - Buckets belong to the instance in `ibm-service-instance-id`. The location constraint is
+    `<location>-<storage class>`, and `ListBucketsExtended` returns it.
+  - Buckets support versioning, lifecycle, protection (read back as `COMPLIANCE`) and object
+    lock. Objects support put, get, head, delete and version listing. A bucket that still has
+    objects cannot be deleted.
+- **VPC additions**: user-created subnet reserved IPs, listed with the addresses that
+  instances and load balancers hold, and load balancer pool members. Deleting a subnet or a
+  pool also deletes these children.
+- **IAM refresh tokens**: the token endpoint issues signed refresh tokens and accepts the
+  `refresh_token` grant. The provider's COS client starts from an already expired token and
+  refreshes it at once; before this grant worked, that client retried without end.
+- **Account id**: the default account is now `6d636c65000000000000000000000000`. The provider
+  checks that COS instance CRNs contain a 32-hex account id.
+- **CA bundle**: the runner sets `AWS_CA_BUNDLE` to the same bundle as `SSL_CERT_FILE`. The
+  COS SDK is derived from the AWS SDK, and when `AWS_CA_BUNDLE` is set it replaces the default
+  client's trusted roots with that bundle.
 
 ## Coverage
 

@@ -88,6 +88,8 @@ mcle-svc-gcp-vpcaccess = { path = "../../services/gcp/vpcaccess", optional = tru
 mcle-svc-ibm-atracker = { path = "../../services/ibm/atracker", optional = true }
 mcle-svc-ibm-codeengine = { path = "../../services/ibm/codeengine", optional = true }
 mcle-svc-ibm-containerregistry = { path = "../../services/ibm/containerregistry", optional = true }
+mcle-svc-ibm-cos = { path = "../../services/ibm/cos", optional = true }
+mcle-svc-ibm-cosconfig = { path = "../../services/ibm/cosconfig", optional = true }
 mcle-svc-ibm-dnssvcs = { path = "../../services/ibm/dnssvcs", optional = true }
 mcle-svc-ibm-eventnotifications = { path = "../../services/ibm/eventnotifications", optional = true }
 mcle-svc-ibm-globalcatalog = { path = "../../services/ibm/globalcatalog", optional = true }
@@ -204,6 +206,8 @@ gcp-vpcaccess = ["cloud-gcp", "dep:mcle-svc-gcp-vpcaccess"]
 ibm-atracker = ["cloud-ibm", "dep:mcle-svc-ibm-atracker"]
 ibm-codeengine = ["cloud-ibm", "dep:mcle-svc-ibm-codeengine"]
 ibm-containerregistry = ["cloud-ibm", "dep:mcle-svc-ibm-containerregistry"]
+ibm-cos = ["cloud-ibm", "dep:mcle-svc-ibm-cos"]
+ibm-cosconfig = ["cloud-ibm", "dep:mcle-svc-ibm-cosconfig"]
 ibm-dnssvcs = ["cloud-ibm", "dep:mcle-svc-ibm-dnssvcs"]
 ibm-eventnotifications = ["cloud-ibm", "dep:mcle-svc-ibm-eventnotifications"]
 ibm-globalcatalog = ["cloud-ibm", "dep:mcle-svc-ibm-globalcatalog"]
@@ -243,7 +247,7 @@ oci-workrequests = ["cloud-oci", "dep:mcle-svc-oci-workrequests"]
 all-aws = ["cloud-aws", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-route53", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
 all-azure = ["cloud-azure", "azure-appinsights", "azure-arm", "azure-authorization", "azure-blob", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventhub", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-managedidentity", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-redis", "azure-servicebus", "azure-sql", "azure-storage", "azure-web"]
 all-gcp = ["cloud-gcp", "gcp-artifactregistry", "gcp-bigquery", "gcp-cloudfunctions", "gcp-cloudkms", "gcp-cloudresourcemanager", "gcp-cloudscheduler", "gcp-cloudtasks", "gcp-compute", "gcp-container", "gcp-dns", "gcp-iam", "gcp-iamcredentials", "gcp-logging", "gcp-metadata", "gcp-monitoring", "gcp-oauth2", "gcp-pubsub", "gcp-redis", "gcp-run", "gcp-runv1", "gcp-secretmanager", "gcp-servicenetworking", "gcp-serviceusage", "gcp-sql", "gcp-storage", "gcp-sts", "gcp-vpcaccess"]
-all-ibm = ["cloud-ibm", "ibm-atracker", "ibm-codeengine", "ibm-containerregistry", "ibm-dnssvcs", "ibm-eventnotifications", "ibm-globalcatalog", "ibm-globaltagging", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-kms", "ibm-resourcecontroller", "ibm-resourcemanager", "ibm-secretsmanager", "ibm-transitgateway", "ibm-usermanagement", "ibm-vpc", "ibm-vpcmetadata"]
+all-ibm = ["cloud-ibm", "ibm-atracker", "ibm-codeengine", "ibm-containerregistry", "ibm-cos", "ibm-cosconfig", "ibm-dnssvcs", "ibm-eventnotifications", "ibm-globalcatalog", "ibm-globaltagging", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-kms", "ibm-resourcecontroller", "ibm-resourcemanager", "ibm-secretsmanager", "ibm-transitgateway", "ibm-usermanagement", "ibm-vpc", "ibm-vpcmetadata"]
 all-oci = ["cloud-oci", "oci-apigateway", "oci-artifacts", "oci-auth", "oci-containerengine", "oci-core", "oci-database", "oci-dns", "oci-events", "oci-functions", "oci-identity", "oci-imds", "oci-kms", "oci-loadbalancer", "oci-logging", "oci-monitoring", "oci-mysql", "oci-objectstorage", "oci-ons", "oci-streaming", "oci-vault", "oci-workrequests"]
 all = ["all-aws", "all-azure", "all-gcp", "all-ibm", "all-oci"]
 default = ["all"]

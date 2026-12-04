@@ -1,0 +1,26 @@
+[service]
+cloud = "ibm"
+name = "cosconfig"
+display = "Cloud Object Storage Resource Configuration"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "cos-config"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Object Storage Resource Configuration API)"
+format = "openapi"
+spec = "specs/ibm/api/cosconfig.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.get_bucket_config]
+custom = true
+
+[ops.update_bucket_config]
+custom = true

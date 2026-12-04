@@ -17,6 +17,8 @@
 // verifies(L1): list_load_balancers, create_load_balancer, get_load_balancer, update_load_balancer, delete_load_balancer
 // verifies(L1): list_load_balancer_pools, create_load_balancer_pool, get_load_balancer_pool, update_load_balancer_pool, delete_load_balancer_pool
 // verifies(L1): list_load_balancer_listeners, create_load_balancer_listener, get_load_balancer_listener, update_load_balancer_listener, delete_load_balancer_listener
+// verifies(L1): create_subnet_reserved_ip, update_subnet_reserved_ip, delete_subnet_reserved_ip
+// verifies(L1): list_load_balancer_pool_members, create_load_balancer_pool_member, get_load_balancer_pool_member, update_load_balancer_pool_member, delete_load_balancer_pool_member
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use mcle_testkit::{TestResponse, TestServer};
@@ -1023,6 +1025,186 @@ async fn load_balancers() {
     ok(&s, "DELETE", &format!("/load_balancers/{l}"), Value::Null).await;
     assert_eq!(
         call(&s, "GET", &format!("/load_balancers/{l}"), Value::Null)
+            .await
+            .status,
+        404
+    );
+}
+
+#[tokio::test]
+async fn reserved_ips_and_pool_members() {
+    let s = server().await;
+    let vpc = ok(&s, "POST", "/vpcs", json!({"name": "v"})).await;
+    let sub = ok(&s, "POST", "/subnets", json!({"vpc": {"id": id(&vpc)}, "zone": {"name": "us-south-1"}, "total_ipv4_address_count": 256})).await;
+    let sid = id(&sub);
+    let block = sub["ipv4_cidr_block"].as_str().unwrap().to_string();
+    let base = block
+        .rsplit_once('.')
+        .unwrap()
+        .0
+        .split('/')
+        .next()
+        .unwrap()
+        .to_string();
+    let rips = format!("/subnets/{sid}/reserved_ips");
+
+    let auto = ok(&s, "POST", &rips, json!({"name": "r1"})).await;
+    assert_eq!(auto["owner"], "user");
+    assert_eq!(auto["auto_delete"], true);
+    let fixed = ok(
+        &s,
+        "POST",
+        &rips,
+        json!({"address": format!("{base}.50"), "auto_delete": false}),
+    )
+    .await;
+    assert_eq!(fixed["address"], format!("{base}.50"));
+    assert_eq!(
+        call(&s, "POST", &rips, json!({"address": format!("{base}.50")}))
+            .await
+            .status,
+        409
+    );
+    assert_eq!(
+        call(&s, "POST", &rips, json!({"address": "192.168.0.9"}))
+            .await
+            .status,
+        400
+    );
+    assert_eq!(
+        call(&s, "POST", &rips, json!({"name": "r1"})).await.status,
+        409
+    );
+    let r1 = id(&auto);
+    assert_eq!(
+        ok(
+            &s,
+            "PATCH",
+            &format!("{rips}/{r1}"),
+            json!({"name": "r2", "auto_delete": false})
+        )
+        .await["name"],
+        "r2"
+    );
+    assert_eq!(
+        ok(&s, "GET", &rips, Value::Null).await["reserved_ips"]
+            .as_array()
+            .unwrap()
+            .len(),
+        2
+    );
+    assert_eq!(
+        ok(&s, "GET", &format!("{rips}/{r1}"), Value::Null).await["name"],
+        "r2"
+    );
+    ok(&s, "DELETE", &format!("{rips}/{r1}"), Value::Null).await;
+    assert_eq!(
+        call(&s, "DELETE", &format!("{rips}/{r1}"), Value::Null)
+            .await
+            .status,
+        404
+    );
+
+    let lb = ok(
+        &s,
+        "POST",
+        "/load_balancers",
+        json!({"name": "lb", "subnets": [{"id": sid}]}),
+    )
+    .await;
+    let l = id(&lb);
+    let lb_ip = &ok(&s, "GET", &rips, Value::Null).await["reserved_ips"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|ip| ip["owner"] == "provider")
+        .unwrap()["id"]
+        .clone();
+    assert_eq!(
+        call(
+            &s,
+            "DELETE",
+            &format!("{rips}/{}", lb_ip.as_str().unwrap()),
+            Value::Null
+        )
+        .await
+        .status,
+        409
+    );
+    let pool = ok(
+        &s,
+        "POST",
+        &format!("/load_balancers/{l}/pools"),
+        json!({"algorithm": "round_robin", "protocol": "http",
+        "health_monitor": {"delay": 5, "max_retries": 2, "timeout": 2, "type": "http"}}),
+    )
+    .await;
+    let members = format!("/load_balancers/{l}/pools/{}/members", id(&pool));
+    assert_eq!(
+        call(
+            &s,
+            "POST",
+            &members,
+            json!({"port": 0, "target": {"address": "10.0.0.1"}})
+        )
+        .await
+        .status,
+        400
+    );
+    let m = ok(
+        &s,
+        "POST",
+        &members,
+        json!({"port": 80, "target": {"address": "10.0.0.1"}}),
+    )
+    .await;
+    assert_eq!(m["weight"], 50);
+    assert_eq!(
+        call(
+            &s,
+            "POST",
+            &members,
+            json!({"port": 80, "target": {"address": "10.0.0.1"}})
+        )
+        .await
+        .status,
+        409
+    );
+    let mid = id(&m);
+    assert_eq!(
+        ok(
+            &s,
+            "PATCH",
+            &format!("{members}/{mid}"),
+            json!({"weight": 10})
+        )
+        .await["weight"],
+        10
+    );
+    assert_eq!(
+        ok(&s, "GET", &format!("{members}/{mid}"), Value::Null).await["port"],
+        80
+    );
+    assert_eq!(
+        ok(&s, "GET", &members, Value::Null).await["members"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    assert_eq!(
+        ok(
+            &s,
+            "GET",
+            &format!("/load_balancers/{l}/pools/{}", id(&pool)),
+            Value::Null
+        )
+        .await["members"][0]["id"],
+        mid.as_str()
+    );
+    ok(&s, "DELETE", &format!("{members}/{mid}"), Value::Null).await;
+    assert_eq!(
+        call(&s, "GET", &format!("{members}/{mid}"), Value::Null)
             .await
             .status,
         404

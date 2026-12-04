@@ -32,6 +32,17 @@ fn show(c: (u32, u32)) -> String {
     format!("{}/{}", Ipv4Addr::from(c.0), c.1)
 }
 
+/// True when `ip` is a usable host address of `cidr_block`.
+pub(crate) fn in_block(cidr_block: &str, ip: &str) -> bool {
+    match (cidr(cidr_block), ip.parse::<Ipv4Addr>()) {
+        (Some((base, len)), Ok(a)) => {
+            let off = u64::from(u32::from(a)).wrapping_sub(u64::from(base));
+            (4..size(len) - 1).contains(&off)
+        }
+        _ => false,
+    }
+}
+
 /// The `n`th usable address of `cidr` (IBM reserves the first four).
 pub(crate) fn host(cidr_block: &str, n: u32) -> String {
     let base = cidr(cidr_block).map_or(0, |c| c.0);

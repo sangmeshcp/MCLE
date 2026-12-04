@@ -547,7 +547,7 @@ impl Vpc {
     }
 
     /// Addresses taken in subnet `subnet`: instance interfaces and load balancer IPs.
-    fn reserved_ips(&self, r: &Req, subnet: &str) -> Vec<Value> {
+    pub(crate) fn reserved_ips(&self, r: &Req, subnet: &str) -> Vec<Value> {
         let mut out = Vec::new();
         for i in self.all(r, &INSTANCE) {
             for n in i["_nics"]
@@ -580,6 +580,11 @@ impl Vpc {
             ip["lifecycle_state"] = json!("stable");
             ip["created_at"] = json!(self.records.now());
         }
+        out.extend(
+            self.children(r, &crate::RESERVED_IP, subnet)
+                .iter()
+                .map(crate::view),
+        );
         out
     }
 

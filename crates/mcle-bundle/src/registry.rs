@@ -77,6 +77,8 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("ibm", "atracker", "ibm-atracker"),
     ("ibm", "codeengine", "ibm-codeengine"),
     ("ibm", "containerregistry", "ibm-containerregistry"),
+    ("ibm", "cos", "ibm-cos"),
+    ("ibm", "cosconfig", "ibm-cosconfig"),
     ("ibm", "dnssvcs", "ibm-dnssvcs"),
     ("ibm", "eventnotifications", "ibm-eventnotifications"),
     ("ibm", "globalcatalog", "ibm-globalcatalog"),
@@ -334,6 +336,11 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "ibm-containerregistry")]
         p.services
             .push(mcle_svc_ibm_containerregistry::facade(host, &*adapter));
+        #[cfg(feature = "ibm-cos")]
+        p.services.push(mcle_svc_ibm_cos::facade(host, &*adapter));
+        #[cfg(feature = "ibm-cosconfig")]
+        p.services
+            .push(mcle_svc_ibm_cosconfig::facade(host, &*adapter));
         #[cfg(feature = "ibm-dnssvcs")]
         p.services
             .push(mcle_svc_ibm_dnssvcs::facade(host, &*adapter));

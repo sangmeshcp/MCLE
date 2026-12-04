@@ -1,0 +1,20 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Object Storage Resource Configuration API (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/cos/cos-configuration and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/v1/b/{bucket}": {
+   "get": {
+    "operationId": "get_bucket_config",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.get_bucket_config"
+   },
+   "patch": {
+    "operationId": "update_bucket_config",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.put_bucket_config"
+   }
+  }
+ }
+}

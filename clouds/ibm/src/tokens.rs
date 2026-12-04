@@ -6,6 +6,7 @@ use serde_json::{json, Map, Value};
 use std::sync::OnceLock;
 
 pub const LIFETIME_SECS: i64 = 3600;
+pub const REFRESH_LIFETIME_SECS: i64 = 30 * 24 * 3600;
 pub const DEFAULT_PROFILE_ID: &str = "Profile-00000000-0000-0000-0000-00000000mcle";
 
 fn sanitize(s: &str) -> String {
