@@ -129,7 +129,7 @@ One service can answer several client generations at once ([RFC 0003](rfcs/0003-
 
 Pushing a tag `v<version>` publishes a release; `v<version>-rc.N` (note the dot, for example
 `v0.1.0-rc.8`) publishes a pre-release. `<version>` must equal `workspace.package.version` in
-`Cargo.toml`; any other tag, such as `v0.1.0-rc7`, fails at the publish step. Each release
+`Cargo.toml`; any other tag, such as `v0.1.0-rc7`, fails within seconds, before any build. Each release
 ships static binaries, a container image, checksums, cosign signatures and build provenance
 ([decision 0005](docs/decisions/0005-release-pipeline.md)).
 
