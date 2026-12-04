@@ -124,17 +124,22 @@ jobs:
         continue-on-error: true
         env:
           TF_PLUGIN_CACHE_DIR: ${{ runner.temp }}/tf-plugins
-          TF_RESULTS: ${{ runner.temp }}/tf-results.json
-          # Floor: the newest release of the previous provider major.
-          TF_PROVIDER_VERSION: ${{ matrix.clients == 'floor' && '~> 5.0' || '' }}
-          # Provider 5.x speaks awsQuery to CloudWatch; MCLE serves rpcv2 CBOR only (RFC 0003).
-          TF_XFAIL: ${{ matrix.clients == 'floor' && 'aws_cloudwatch_metric_alarm' || '' }}
+          FLOOR: ${{ matrix.clients == 'floor' }}
+        # Floor: the newest release of the previous provider major. Expected failures on the floor
+        # are explained in docs/decisions/0016; run.py fails if one of them starts passing.
         run: |
-          python3 tests/terraform/run.py aws
-          # azurerm 5.0 renamed the link's zone arguments (private_dns_zone_id); fixtures use 5.x.
-          TF_PROVIDER_VERSION="${{ matrix.clients == 'floor' && '~> 4.0' || '' }}" \
-            TF_XFAIL="${{ matrix.clients == 'floor' && 'azurerm_private_dns_zone_virtual_network_link' || '' }}" \
-            python3 tests/terraform/run.py azure
+          status=0
+          provider() {  # cloud, floor constraint, floor expected failures
+            if [ "$FLOOR" = true ]; then v="$2"; x="$3"; else v=""; x=""; fi
+            TF_PROVIDER_VERSION="$v" TF_XFAIL="$x" TF_RESULTS="$RUNNER_TEMP/tf-$1.json" \
+              python3 tests/terraform/run.py "$1" || { echo "::error::terraform $1 failed"; status=1; }
+          }
+          provider aws "~> 5.0" aws_cloudwatch_metric_alarm
+          provider azure "~> 4.0" azurerm_private_dns_zone_virtual_network_link
+          provider gcp "~> 7.0" google_secret_manager_secret_version
+          provider oci "~> 8.0" oci_functions_application,oci_functions_function
+          provider ibm "~> 1.0" ""
+          exit $status
       - name: Report
         if: steps.sdk.outcome != 'success' || steps.terraform.outcome != 'success'
         env:
