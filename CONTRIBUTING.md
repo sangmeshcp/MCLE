@@ -13,7 +13,11 @@ Target: a new service at L1 in under an hour, following only this file.
 | `services/<cloud>/<svc>` | Service facades: `service.toml`, generated `gen/` (`mod.rs` routes + op metadata, `shapes.rs` serde types, `api.rs` typed trait), `src/`, `tests/`. |
 | `specs/` | Vendored API specs and IAM catalogs (see `specs/specs.lock`). |
 | `xtask/` | Codegen, bundle, status, lints, scaffolding. |
-| `tests/sdk` | Official-SDK tests (pytest). |
+| `tests/sdk` | Official-SDK tests (pytest); `requirements-floor.txt` pins the oldest supported SDKs. |
+| `tests/terraform` | One fixture per Terraform resource type (`<cloud>/<type>.tf`), the runner `run.py` and published-module cases (`modules.py`). |
+| `coverage/terraform` | `top50.toml` (the P1 target list) and the runners' last results. |
+| `docs/decisions` | Decision records ([index](docs/decisions/README.md)). |
+| `rfcs` | Proposals for changes to the SDK, core types or engine traits. |
 
 ## Add a service
 
@@ -79,6 +83,29 @@ its lines there) before running `cargo xtask bundle`, since cargo must load the 
 
 A new cloud: add `clouds/<name>` exposing `pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter>`,
 then `cargo xtask bundle`.
+
+## Add a Terraform resource type
+
+1. Write `tests/terraform/<cloud>/<type>.tf` with the smallest configuration that creates the
+   resource, plus a marker naming every operation the provider calls:
+   `# verifies(L1): <cloud>/<service>: CreateX, GetX, DeleteX`. The runner fails the fixture if a
+   named operation was not called successfully. The provider block comes from `run.py`.
+2. `python3 tests/terraform/run.py <cloud> <type>` runs init → apply → plan (must be empty) →
+   destroy. On failure the work directory and `terraform.log` are kept; `/_mcle/report` shows
+   what the provider called.
+3. Run the whole provider (`run.py <cloud>`) to refresh `coverage/terraform/results-<cloud>.json`.
+4. If the type needs provider-specific behaviour (polling states, tags, LRO shapes), record it in
+   that provider's decision (`docs/decisions/0017`–`0020`).
+
+## Specs and upstream changes
+
+- Vendored specs are synced daily by `cargo xtask spec-sync` (decision 0016); never edit them by
+  hand. A dropped operation is kept as a retained spec, so do not delete those either.
+- Hand-written excerpts (`status = "excerpt"` in `specs/specs.lock`) record the client SDK they
+  were checked against in `tracks` and `tracks_ref`. When the `spec-excerpt` issue lists one,
+  compare the SDK releases (the issue links the diff), update the excerpt and bump `tracks_ref`.
+- A change a client floor cannot handle needs either a fix or an entry in the canary's
+  `TF_XFAIL` with the reason in decision 0016.
 
 ## Rules
 

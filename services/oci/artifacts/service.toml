@@ -1,0 +1,34 @@
+[service]
+cloud = "oci"
+name = "artifacts"
+display = "Artifacts and Container Registry"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Artifacts and Container Images API 20160918)"
+format = "openapi"
+spec = "specs/oci/api/artifacts.json"
+version = "20160918"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateContainerRepository]
+custom = true
+
+[ops.DeleteContainerRepository]
+custom = true
+
+[ops.GetContainerRepository]
+custom = true
+
+[ops.ListContainerRepositories]
+custom = true
+
+[ops.UpdateContainerRepository]
+custom = true

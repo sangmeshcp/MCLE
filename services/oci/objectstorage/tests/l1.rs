@@ -1,4 +1,4 @@
-// verifies(L1): GetNamespace, CreateBucket, GetBucket, ListBuckets, UpdateBucket, DeleteBucket, ListRetentionRules
+// verifies(L1): GetNamespace, CreateBucket, GetBucket, ListBuckets, UpdateBucket, DeleteBucket, ListRetentionRules, PutObject, GetObject, HeadObject, ListObjects, DeleteObject
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use mcle_testkit::TestServer;
@@ -61,6 +61,42 @@ async fn lifecycle() {
         .json("GET", "/n/mcle/b/nope/retentionRules", &[], &Value::Null)
         .await;
     assert_eq!(r.status, 404);
+
+    let put = s
+        .request(
+            "PUT",
+            "/n/mcle/b/b/o/dir/a.txt",
+            &[("content-type", "text/plain"), ("opc-meta-owner", "me")],
+            "hello",
+        )
+        .await;
+    assert_eq!(put.status, 200);
+    assert_eq!(
+        put.header("opc-content-md5"),
+        Some("XUFAKrxLKna5cZ2REBfFkg==")
+    );
+    let head = s.request("HEAD", "/n/mcle/b/b/o/dir/a.txt", &[], "").await;
+    assert_eq!(head.header("content-length"), Some("5"));
+    assert_eq!(head.header("opc-meta-owner"), Some("me"));
+    let got = s.request("GET", "/n/mcle/b/b/o/dir/a.txt", &[], "").await;
+    assert_eq!(got.text(), "hello");
+    assert_eq!(got.header("content-type"), Some("text/plain"));
+    let listed = s
+        .json("GET", "/n/mcle/b/b/o?prefix=dir/", &[], &Value::Null)
+        .await
+        .json();
+    assert_eq!(listed["objects"][0]["name"], "dir/a.txt");
+    assert_eq!(listed["objects"][0]["size"], 5);
+    let busy = s.json("DELETE", "/n/mcle/b/b/", &[], &Value::Null).await;
+    assert_eq!(busy.json()["code"], "BucketNotEmpty");
+    assert_eq!(
+        s.request("DELETE", "/n/mcle/b/b/o/dir/a.txt", &[], "")
+            .await
+            .status,
+        204
+    );
+    let gone = s.request("HEAD", "/n/mcle/b/b/o/dir/a.txt", &[], "").await;
+    assert_eq!(gone.status, 404);
 
     assert_eq!(
         s.json("DELETE", "/n/mcle/b/b/", &[], &Value::Null)

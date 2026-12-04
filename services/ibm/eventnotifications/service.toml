@@ -1,0 +1,38 @@
+[service]
+cloud = "ibm"
+name = "eventnotifications"
+display = "Event Notifications"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "event-notifications"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Event Notifications API)"
+format = "openapi"
+spec = "specs/ibm/api/eventnotifications.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_destination]
+custom = true
+
+[ops.delete_destination]
+custom = true
+
+[ops.get_destination]
+custom = true
+
+[ops.list_destinations]
+custom = true
+
+[ops.test_destination]
+custom = true
+
+[ops.update_destination]
+custom = true

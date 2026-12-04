@@ -1,0 +1,43 @@
+[service]
+cloud = "oci"
+name = "database"
+display = "Database"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Database Service API 20160918)"
+format = "openapi"
+spec = "specs/oci/api/database.json"
+version = "20160918"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateAutonomousDatabase]
+custom = true
+
+[ops.DeleteAutonomousDatabase]
+custom = true
+
+[ops.GenerateAutonomousDatabaseWallet]
+custom = true
+
+[ops.GetAutonomousDatabase]
+custom = true
+
+[ops.ListAutonomousDatabases]
+custom = true
+
+[ops.StartAutonomousDatabase]
+custom = true
+
+[ops.StopAutonomousDatabase]
+custom = true
+
+[ops.UpdateAutonomousDatabase]
+custom = true

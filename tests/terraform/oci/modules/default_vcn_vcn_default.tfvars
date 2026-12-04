@@ -1,0 +1,9 @@
+# example: terraform-oci-default-vcn/examples/vcn_default
+tenancy_ocid     = "ocid1.tenancy.oc1..mcle"
+user_ocid        = "ocid1.user.oc1..mcle"
+fingerprint      = "00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff"
+private_key_path = "{key_path}"
+region           = "us-ashburn-1"
+compartment_ocid = "ocid1.tenancy.oc1..mcle"
+vcn_display_name = "default-vcn"
+vcn_cidr         = "10.0.0.0/16"

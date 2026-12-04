@@ -1,0 +1,53 @@
+[service]
+cloud = "ibm"
+name = "kms"
+display = "Key Protect"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "kms"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Key Protect API)"
+format = "openapi"
+spec = "specs/ibm/api/kms.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_key]
+custom = true
+
+[ops.create_key_ring]
+custom = true
+
+[ops.delete_key]
+custom = true
+
+[ops.delete_key_ring]
+custom = true
+
+[ops.get_key]
+custom = true
+
+[ops.get_key_metadata]
+custom = true
+
+[ops.key_action]
+custom = true
+
+[ops.list_key_registrations]
+custom = true
+
+[ops.list_key_rings]
+custom = true
+
+[ops.list_keys]
+custom = true
+
+[ops.patch_key]
+custom = true

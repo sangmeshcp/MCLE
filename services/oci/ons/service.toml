@@ -1,0 +1,49 @@
+[service]
+cloud = "oci"
+name = "ons"
+display = "Notifications"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Notifications API 20181201)"
+format = "openapi"
+spec = "specs/oci/api/ons.json"
+version = "20181201"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateSubscription]
+custom = true
+
+[ops.CreateTopic]
+custom = true
+
+[ops.DeleteSubscription]
+custom = true
+
+[ops.DeleteTopic]
+custom = true
+
+[ops.GetSubscription]
+custom = true
+
+[ops.GetTopic]
+custom = true
+
+[ops.ListSubscriptions]
+custom = true
+
+[ops.ListTopics]
+custom = true
+
+[ops.UpdateSubscription]
+custom = true
+
+[ops.UpdateTopic]
+custom = true

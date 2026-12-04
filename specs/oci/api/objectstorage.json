@@ -42,11 +42,19 @@
       },
       "delete": {
         "operationId": "DeleteObject"
+      },
+      "head": {
+        "operationId": "HeadObject"
       }
     },
     "/n/{namespaceName}/b/{bucketName}/retentionRules": {
       "get": {
         "operationId": "ListRetentionRules"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/o": {
+      "get": {
+        "operationId": "ListObjects"
       }
     }
   }

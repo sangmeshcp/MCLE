@@ -38,10 +38,21 @@ custom = true
 custom = true
 
 [ops.PutObject]
+custom = true
 plane = "data"
 
 [ops.GetObject]
+custom = true
 plane = "data"
 
 [ops.DeleteObject]
+custom = true
+plane = "data"
+
+[ops.HeadObject]
+custom = true
+plane = "data"
+
+[ops.ListObjects]
+custom = true
 plane = "data"

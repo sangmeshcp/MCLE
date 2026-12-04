@@ -1,0 +1,266 @@
+{
+  "cloud": "oci",
+  "results": [
+    {
+      "case": "compute_instance_instances_fixed_shape",
+      "example": "terraform-oci-compute-instance/examples/instances_fixed_shape",
+      "commit": "dbd3af89bc3434573bdf27552e67fcdc8a3f1f01",
+      "modules": {
+        "terraform-oci-compute-instance": "dbd3af89bc3434573bdf27552e67fcdc8a3f1f01",
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    },
+    {
+      "case": "compute_instance_instances_flex_shape",
+      "example": "terraform-oci-compute-instance/examples/instances_flex_shape",
+      "commit": "dbd3af89bc3434573bdf27552e67fcdc8a3f1f01",
+      "modules": {
+        "terraform-oci-compute-instance": "dbd3af89bc3434573bdf27552e67fcdc8a3f1f01",
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    },
+    {
+      "case": "default_vcn_vcn_default",
+      "example": "terraform-oci-default-vcn/examples/vcn_default",
+      "commit": "0daa574e78517694b0cfae9fa0421b1656431e02",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "drg_drg",
+      "example": "terraform-oci-drg/examples/drg",
+      "commit": "433faf0339037140ac93a2fc2bd3182151b9152a",
+      "modules": {
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    },
+    {
+      "case": "drg_rpc",
+      "example": "terraform-oci-drg/examples/rpc",
+      "ok": null,
+      "skipped": "the example passes providers oci.requestor and oci.acceptor without defining them"
+    },
+    {
+      "case": "iam_examples",
+      "example": "terraform-oci-iam/examples",
+      "ok": null,
+      "skipped": "the example requires Terraform >= 0.12, < 0.13 and provider < 4.0"
+    },
+    {
+      "case": "logging_vcnflow_log",
+      "example": "terraform-oci-logging/examples/vcnflow_log",
+      "ok": null,
+      "skipped": "the example does not pass the module's required tenancy_id"
+    },
+    {
+      "case": "observability_alarm",
+      "example": "terraform-oci-observability/examples/alarm",
+      "ok": null,
+      "skipped": "the example hard-codes the placeholder \"<compartment id where notification and alarm will be created>\" as its compartment"
+    },
+    {
+      "case": "tdf_iam_compartments_complex_iam_multiple_sub_compartments",
+      "example": "terraform-oci-tdf-iam-compartments/examples/Complex-IAM-multiple-sub-compartments",
+      "commit": "8f0a126d83281130fd09030373d4dd24b5d338c4",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_iam_compartments_simple_iam_multiple_compartments",
+      "example": "terraform-oci-tdf-iam-compartments/examples/Simple-IAM-multiple-compartments",
+      "commit": "8f0a126d83281130fd09030373d4dd24b5d338c4",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_iam_complex_iam_multiple_groups_users",
+      "example": "terraform-oci-tdf-iam/examples/Complex-IAM-multiple-groups-users",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_iam_complex_iam_multiple_sub_compartments",
+      "example": "terraform-oci-tdf-iam/examples/Complex-IAM-multiple-sub-compartments",
+      "commit": "1f223d20e09dabb7d51109550905f7106dff0331",
+      "modules": {
+        "terraform-oci-tdf-iam-compartments@v0.1.9": "8f0a126d83281130fd09030373d4dd24b5d338c4",
+        "terraform-oci-tdf-iam-dynamic-groups@v0.1.9": "38dc4432c1c359d45581514f9d444fc50bf099d8",
+        "terraform-oci-tdf-iam-policies@v0.1.11": "a9cc27c5d0633b4366b257adbcb7ba60dac2d262",
+        "terraform-oci-tdf-iam-users-groups@v0.1.10": "493bead976828133cb7e9023a970889714665ce4"
+      },
+      "ok": true
+    },
+    {
+      "case": "tdf_iam_complex_iam_structure",
+      "example": "terraform-oci-tdf-iam/examples/Complex-IAM-structure",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_iam_complex_iam_submodules_structure",
+      "example": "terraform-oci-tdf-iam/examples/Complex-IAM-submodules-structure",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_iam_dynamic_groups_iam_dynamic_groups",
+      "example": "terraform-oci-tdf-iam-dynamic-groups/examples/IAM-dynamic-groups",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_iam_policies_iam_policies",
+      "example": "terraform-oci-tdf-iam-policies/examples/IAM-policies",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_iam_simple_iam_dynamic_groups",
+      "example": "terraform-oci-tdf-iam/examples/Simple-IAM-dynamic-groups",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_iam_simple_iam_multiple_compartments",
+      "example": "terraform-oci-tdf-iam/examples/Simple-IAM-multiple-compartments",
+      "commit": "1f223d20e09dabb7d51109550905f7106dff0331",
+      "modules": {
+        "terraform-oci-tdf-iam-compartments@v0.1.9": "8f0a126d83281130fd09030373d4dd24b5d338c4",
+        "terraform-oci-tdf-iam-dynamic-groups@v0.1.9": "38dc4432c1c359d45581514f9d444fc50bf099d8",
+        "terraform-oci-tdf-iam-policies@v0.1.11": "a9cc27c5d0633b4366b257adbcb7ba60dac2d262",
+        "terraform-oci-tdf-iam-users-groups@v0.1.10": "493bead976828133cb7e9023a970889714665ce4"
+      },
+      "ok": true
+    },
+    {
+      "case": "tdf_iam_simple_iam_policies",
+      "example": "terraform-oci-tdf-iam/examples/Simple-IAM-policies",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_iam_simple_iam_users_to_existing_group",
+      "example": "terraform-oci-tdf-iam/examples/Simple-IAM-users-to-existing-group",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_iam_users_groups_complex_iam_multiple_groups_users",
+      "example": "terraform-oci-tdf-iam-users-groups/examples/Complex-IAM-multiple-groups-users",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_iam_users_groups_simple_iam_group_users",
+      "example": "terraform-oci-tdf-iam-users-groups/examples/Simple-IAM-group-users",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_iam_users_groups_simple_iam_multiple_empty_groups",
+      "example": "terraform-oci-tdf-iam-users-groups/examples/Simple-IAM-multiple-empty-groups",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_iam_users_groups_simple_iam_users_to_existing_group",
+      "example": "terraform-oci-tdf-iam-users-groups/examples/Simple-IAM-users-to-existing-group",
+      "ok": null,
+      "skipped": "the example's inputs fail the module's variable types under Terraform 1.x"
+    },
+    {
+      "case": "tdf_lb_l7_routing",
+      "example": "terraform-oci-tdf-lb/examples/l7_routing",
+      "commit": "1b1ccce057bf5fabef8ba2d1c0c1601f50bb53e6",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_lb_lb_only",
+      "example": "terraform-oci-tdf-lb/examples/lb_only",
+      "commit": "1b1ccce057bf5fabef8ba2d1c0c1601f50bb53e6",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_lb_no_ssl",
+      "example": "terraform-oci-tdf-lb/examples/no_ssl",
+      "commit": "1b1ccce057bf5fabef8ba2d1c0c1601f50bb53e6",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_lb_ssl",
+      "example": "terraform-oci-tdf-lb/examples/ssl",
+      "ok": null,
+      "skipped": "the example reads certificates from ./certs, which the repo does not include"
+    },
+    {
+      "case": "tdf_network_security_complex",
+      "example": "terraform-oci-tdf-network-security/examples/complex",
+      "commit": "d0d74c8a222cee28e625348abb7bcf3178a4b139",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_network_security_simple",
+      "example": "terraform-oci-tdf-network-security/examples/simple",
+      "commit": "d0d74c8a222cee28e625348abb7bcf3178a4b139",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "tdf_network_security_simple_standalone_rules",
+      "example": "terraform-oci-tdf-network-security/examples/simple-standalone-rules",
+      "commit": "d0d74c8a222cee28e625348abb7bcf3178a4b139",
+      "modules": {},
+      "ok": true
+    },
+    {
+      "case": "vcn_custom_route_rules",
+      "example": "terraform-oci-vcn/examples/custom_route_rules",
+      "commit": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002",
+      "modules": {
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    },
+    {
+      "case": "vcn_drg",
+      "example": "terraform-oci-vcn/examples/drg",
+      "commit": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002",
+      "modules": {
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    },
+    {
+      "case": "vcn_hub_spoke",
+      "example": "terraform-oci-vcn/examples/hub-spoke",
+      "commit": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002",
+      "modules": {
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    },
+    {
+      "case": "vcn_module_composition",
+      "example": "terraform-oci-vcn/examples/module_composition",
+      "commit": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002",
+      "modules": {
+        "terraform-oci-drg": "433faf0339037140ac93a2fc2bd3182151b9152a",
+        "terraform-oci-vcn": "4d6c5559b59a4a9e6fd76f207dee0f795e40c002"
+      },
+      "ok": true
+    }
+  ]
+}

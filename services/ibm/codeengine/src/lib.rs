@@ -1,0 +1,413 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+use mcle_cloud_ibm::access::not_found;
+use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
+use mcle_sdk::{
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Map, Value};
+use std::sync::Arc;
+
+static PROJECT: Kind = Kind::new("codeengine.project", "Project");
+static APP: Kind = Kind::new("codeengine.app", "App");
+static JOB: Kind = Kind::new("codeengine.job", "Job");
+
+/// A field and the value it takes when a request leaves it out.
+type Fill = (&'static str, fn() -> Value);
+
+const RUN_DEFAULTS: [Fill; 5] = [
+    ("run_as_user", || json!(0)),
+    ("run_service_account", || json!("default")),
+    ("scale_cpu_limit", || json!("1")),
+    ("scale_memory_limit", || json!("4G")),
+    ("scale_ephemeral_storage_limit", || json!("400M")),
+];
+
+const APP_DEFAULTS: [Fill; 9] = [
+    ("image_port", || json!(8080)),
+    ("managed_domain_mappings", || json!("local_public")),
+    ("scale_concurrency", || json!(100)),
+    ("scale_concurrency_target", || json!(100)),
+    ("scale_down_delay", || json!(0)),
+    ("scale_initial_instances", || json!(1)),
+    ("scale_max_instances", || json!(10)),
+    ("scale_min_instances", || json!(0)),
+    ("scale_request_timeout", || json!(300)),
+];
+
+const JOB_DEFAULTS: [Fill; 4] = [
+    ("run_mode", || json!("task")),
+    ("scale_array_spec", || json!("0")),
+    ("scale_max_execution_time", || json!(7200)),
+    ("scale_retry_limit", || json!(3)),
+];
+
+pub struct CodeEngine {
+    records: Records,
+}
+
+pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    Arc::new(CodeEngine {
+        records: Records::new(host),
+    })
+}
+
+fn bad(msg: impl Into<String>) -> CloudError {
+    records::invalid(msg).with_code("bad_request")
+}
+
+/// Kubernetes-style names: lowercase letters, digits and `-`, starting with a letter.
+fn valid_name(n: &str, max: usize) -> bool {
+    !n.is_empty()
+        && n.len() <= max
+        && n.starts_with(|c: char| c.is_ascii_lowercase())
+        && !n.ends_with('-')
+        && n.chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+}
+
+fn strip(v: &Value) -> Value {
+    let mut v = v.clone();
+    if let Some(m) = v.as_object_mut() {
+        m.retain(|k, _| !k.starts_with('_'));
+    }
+    v
+}
+
+fn with_etag(v: &Value) -> OpOutput {
+    let mut out = OpOutput::json(strip(v));
+    if let Some(t) = v["entity_tag"].as_str() {
+        out.headers.push(("etag".into(), t.into()));
+    }
+    out
+}
+
+struct Req<'a> {
+    ctx: &'a RequestContext,
+    input: &'a OpInput,
+    region: String,
+}
+
+impl Req<'_> {
+    fn base(&self) -> String {
+        format!("https://api.{}.codeengine.cloud.ibm.com/v2", self.region)
+    }
+}
+
+/// An app or job: its record kind, collection path and `resource_type`.
+struct Workload {
+    kind: &'static Kind,
+    path: &'static str,
+    rtype: &'static str,
+    defaults: &'static [Fill],
+}
+
+static APPS: Workload = Workload {
+    kind: &APP,
+    path: "apps",
+    rtype: "app_v2",
+    defaults: &APP_DEFAULTS,
+};
+static JOBS: Workload = Workload {
+    kind: &JOB,
+    path: "jobs",
+    rtype: "job_v2",
+    defaults: &JOB_DEFAULTS,
+};
+
+impl CodeEngine {
+    fn project(&self, r: &Req, id: &str) -> Result<Value, CloudError> {
+        self.records
+            .find(r.ctx, &PROJECT, id)
+            .filter(|p| p["region"] == r.region.as_str())
+            .ok_or_else(|| not_found("Project", id))
+    }
+
+    fn create_project(&self, r: &Req) -> Result<OpOutput, CloudError> {
+        let body = &r.input.body;
+        let name = body["name"]
+            .as_str()
+            .filter(|n| !n.is_empty() && n.len() <= 128)
+            .ok_or_else(|| bad("name is required"))?;
+        let (account, _, _) = records::scope(r.ctx);
+        if self
+            .records
+            .all(r.ctx, &PROJECT)
+            .iter()
+            .any(|p| p["name"] == name && p["region"] == r.region.as_str())
+        {
+            return Err(conflict(format!(
+                "A project named {name} already exists in {}",
+                r.region
+            ))
+            .with_code("project_name_already_exists"));
+        }
+        let id = self.records.uuid();
+        let p = json!({
+            "id": id, "name": name, "account_id": account, "region": r.region,
+            "crn": records::crn(r.ctx, "codeengine", &r.region, "", "project", &id),
+            "href": format!("{}/projects/{id}", r.base()), "resource_type": "project_v2",
+            "status": "active", "created_at": self.records.now(),
+        });
+        let mut p = p;
+        if let Some(rg) = body["resource_group_id"].as_str() {
+            p["resource_group_id"] = json!(rg);
+        }
+        self.records.create(r.ctx, &PROJECT, &id, p.clone())?;
+        Ok(OpOutput::json_status(202, p))
+    }
+
+    fn delete_project(&self, r: &Req, id: &str) -> Result<OpOutput, CloudError> {
+        self.project(r, id)?;
+        for w in [&APPS, &JOBS] {
+            for x in self.records.children(r.ctx, w.kind, "project_id", id) {
+                self.records.delete(
+                    r.ctx,
+                    w.kind,
+                    &format!("{id}/{}", x["name"].as_str().unwrap_or_default()),
+                )?;
+            }
+        }
+        self.records.delete(r.ctx, &PROJECT, id)?;
+        Ok(OpOutput::empty(202))
+    }
+
+    fn etag(&self) -> String {
+        self.records.uuid().replace('-', "")[..16].to_string()
+    }
+
+    fn create(&self, r: &Req, w: &Workload, project: &Value) -> Result<OpOutput, CloudError> {
+        let body = r.input.body.as_object().cloned().unwrap_or_default();
+        let name = body
+            .get("name")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string();
+        if !valid_name(&name, 63) {
+            return Err(bad(
+                "name must be 1-63 lowercase letters, digits or hyphens, starting with a letter",
+            ));
+        }
+        if body
+            .get("image_reference")
+            .and_then(Value::as_str)
+            .is_none_or(str::is_empty)
+        {
+            return Err(bad("image_reference is required"));
+        }
+        let pid = project["id"].as_str().unwrap_or_default();
+        let id = self.records.uuid();
+        let mut v = body;
+        for (k, d) in RUN_DEFAULTS.iter().chain(w.defaults) {
+            if v.get(*k).is_none_or(Value::is_null) {
+                v.insert((*k).into(), d());
+            }
+        }
+        let short = &pid[..12];
+        v.insert("id".into(), json!(id));
+        v.insert("project_id".into(), json!(pid));
+        v.insert("region".into(), json!(r.region));
+        v.insert("resource_type".into(), json!(w.rtype));
+        v.insert("created_at".into(), json!(self.records.now()));
+        v.insert("entity_tag".into(), json!(self.etag()));
+        v.insert(
+            "href".into(),
+            json!(format!("{}/projects/{pid}/{}/{name}", r.base(), w.path)),
+        );
+        if std::ptr::eq(w, &APPS) {
+            let port = v["image_port"].clone();
+            if let Some(p) = v
+                .get_mut("probe_readiness")
+                .filter(|p| p.get("port").is_none() && p["type"] == "tcp")
+            {
+                p["port"] = port;
+            }
+            v.insert(
+                "endpoint".into(),
+                json!(format!(
+                    "https://{name}.{short}.{}.codeengine.appdomain.cloud",
+                    r.region
+                )),
+            );
+            v.insert(
+                "endpoint_internal".into(),
+                json!(format!("http://{name}.{short}.svc.cluster.local")),
+            );
+            v.insert("status".into(), json!("ready"));
+            v.insert(
+                "status_details".into(),
+                json!({"latest_created_revision": format!("{name}-00001"),
+                "latest_ready_revision": format!("{name}-00001"), "reason": "ready"}),
+            );
+            v.insert("computed_env_variables".into(), json!([
+                {"type": "literal", "name": "CE_API_BASE_URL", "value": format!("https://api.{}.codeengine.cloud.ibm.com", r.region)},
+                {"type": "literal", "name": "CE_APP", "value": name},
+                {"type": "literal", "name": "CE_DOMAIN", "value": format!("{}.codeengine.appdomain.cloud", r.region)},
+                {"type": "literal", "name": "CE_PROJECT_ID", "value": short},
+                {"type": "literal", "name": "CE_REGION", "value": r.region},
+                {"type": "literal", "name": "CE_SUBDOMAIN", "value": short},
+            ]));
+        } else {
+            v.insert(
+                "computed_env_variables".into(),
+                json!([
+                    {"type": "literal", "name": "CE_JOB", "value": name},
+                    {"type": "literal", "name": "CE_PROJECT_ID", "value": short},
+                    {"type": "literal", "name": "CE_REGION", "value": r.region},
+                ]),
+            );
+        }
+        let v = Value::Object(v);
+        let key = format!("{pid}/{name}");
+        if self.records.find(r.ctx, w.kind, &key).is_some() {
+            return Err(conflict(format!("{} {name} already exists", w.kind.noun))
+                .with_code("resource_already_exists"));
+        }
+        self.records.create(r.ctx, w.kind, &key, v.clone())?;
+        let mut out = with_etag(&v);
+        out.status = if std::ptr::eq(w, &APPS) { 202 } else { 201 };
+        Ok(out)
+    }
+
+    fn update(&self, r: &Req, w: &Workload, key: &str) -> Result<OpOutput, CloudError> {
+        let cur = self.records.get(r.ctx, w.kind, key)?;
+        let want = r
+            .input
+            .headers
+            .iter()
+            .find(|(k, _)| k.eq_ignore_ascii_case("if-match"))
+            .map(|(_, v)| v.as_str());
+        if want.is_some_and(|t| t != "*" && cur["entity_tag"] != t) {
+            return Err(conflict("The entity tag does not match")
+                .with_code("precondition_failed")
+                .with_status(412));
+        }
+        let mut patch: Map<String, Value> = r.input.body.as_object().cloned().unwrap_or_default();
+        for k in [
+            "id",
+            "name",
+            "project_id",
+            "region",
+            "resource_type",
+            "created_at",
+            "href",
+            "entity_tag",
+            "endpoint",
+            "endpoint_internal",
+            "status",
+        ] {
+            patch.remove(k);
+        }
+        let tag = self.etag();
+        let (v, ()) = self.records.modify(r.ctx, w.kind, key, |x| {
+            for (k, val) in patch {
+                if val.is_null() {
+                    if let Some(m) = x.as_object_mut() {
+                        m.remove(&k);
+                    }
+                } else {
+                    x[k.as_str()] = val;
+                }
+            }
+            x["entity_tag"] = json!(tag);
+            if x["resource_type"] == "app_v2" {
+                let n = x["name"].as_str().unwrap_or_default().to_string();
+                let rev = x["status_details"]["latest_created_revision"]
+                    .as_str()
+                    .and_then(|s| s.rsplit('-').next())
+                    .and_then(|s| s.parse::<u32>().ok())
+                    .unwrap_or(1)
+                    + 1;
+                x["status_details"]["latest_created_revision"] = json!(format!("{n}-{rev:05}"));
+                x["status_details"]["latest_ready_revision"] = json!(format!("{n}-{rev:05}"));
+            }
+            Ok(())
+        })?;
+        Ok(with_etag(&v))
+    }
+
+    fn workload(&self, r: &Req, w: &Workload, verb: &str) -> Result<OpOutput, CloudError> {
+        let project = self.project(r, r.input.param("project_id").unwrap_or_default())?;
+        let pid = project["id"].as_str().unwrap_or_default();
+        let key = format!("{pid}/{}", r.input.param("name").unwrap_or_default());
+        match verb {
+            "create" => self.create(r, w, &project),
+            "list" => {
+                let items: Vec<Value> = self
+                    .records
+                    .children(r.ctx, w.kind, "project_id", pid)
+                    .iter()
+                    .map(strip)
+                    .collect();
+                Ok(OpOutput::json(json!({w.path: items, "limit": 50})))
+            }
+            "get" => Ok(with_etag(&self.records.get(r.ctx, w.kind, &key)?)),
+            "update" => self.update(r, w, &key),
+            _ => {
+                self.records.delete(r.ctx, w.kind, &key)?;
+                Ok(OpOutput::empty(202))
+            }
+        }
+    }
+
+    fn handle(&self, r: &Req, op: &str) -> Result<OpOutput, CloudError> {
+        let id = r.input.param("id").unwrap_or_default().to_string();
+        match op {
+            "create_project" => self.create_project(r),
+            "list_projects" => {
+                let items: Vec<Value> = self
+                    .records
+                    .all(r.ctx, &PROJECT)
+                    .into_iter()
+                    .filter(|p| p["region"] == r.region.as_str())
+                    .collect();
+                Ok(OpOutput::json(json!({"projects": items, "limit": 100})))
+            }
+            "get_project" => Ok(OpOutput::json(self.project(r, &id)?)),
+            "delete_project" => self.delete_project(r, &id),
+            _ => {
+                let (verb, noun) = op.split_once('_').unwrap_or((op, ""));
+                let w = if noun.starts_with("app") {
+                    &APPS
+                } else {
+                    &JOBS
+                };
+                self.workload(r, w, verb)
+            }
+        }
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for CodeEngine {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let r = Req {
+            ctx,
+            region: records::region(ctx, &input),
+            input: &input,
+        };
+        self.handle(&r, meta.name)
+    }
+}

@@ -1,0 +1,62 @@
+[service]
+cloud = "ibm"
+name = "codeengine"
+display = "Code Engine"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "codeengine"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Code Engine API v2)"
+format = "openapi"
+spec = "specs/ibm/api/codeengine.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_app]
+custom = true
+
+[ops.create_job]
+custom = true
+
+[ops.create_project]
+custom = true
+
+[ops.delete_app]
+custom = true
+
+[ops.delete_job]
+custom = true
+
+[ops.delete_project]
+custom = true
+
+[ops.get_app]
+custom = true
+
+[ops.get_job]
+custom = true
+
+[ops.get_project]
+custom = true
+
+[ops.list_apps]
+custom = true
+
+[ops.list_jobs]
+custom = true
+
+[ops.list_projects]
+custom = true
+
+[ops.update_app]
+custom = true
+
+[ops.update_job]
+custom = true

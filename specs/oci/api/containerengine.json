@@ -1,0 +1,94 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Container Engine for Kubernetes API (excerpt)",
+  "version": "20180222"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Container Engine for Kubernetes API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/containerengine/20180222/) and the OCI SDK.",
+ "paths": {
+  "/20180222/clusters": {
+   "post": {
+    "operationId": "CreateCluster",
+    "x-mcle-iam-action": "CLUSTER_CREATE"
+   },
+   "get": {
+    "operationId": "ListClusters",
+    "x-mcle-iam-action": "CLUSTER_INSPECT"
+   }
+  },
+  "/20180222/clusters/{clusterId}": {
+   "get": {
+    "operationId": "GetCluster",
+    "x-mcle-iam-action": "CLUSTER_READ"
+   },
+   "put": {
+    "operationId": "UpdateCluster",
+    "x-mcle-iam-action": "CLUSTER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteCluster",
+    "x-mcle-iam-action": "CLUSTER_DELETE"
+   }
+  },
+  "/20180222/nodePools": {
+   "post": {
+    "operationId": "CreateNodePool",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_CREATE"
+   },
+   "get": {
+    "operationId": "ListNodePools",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_INSPECT"
+   }
+  },
+  "/20180222/nodePools/{nodePoolId}": {
+   "get": {
+    "operationId": "GetNodePool",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_READ"
+   },
+   "put": {
+    "operationId": "UpdateNodePool",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteNodePool",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_DELETE"
+   }
+  },
+  "/20180222/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  },
+  "/20180222/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  },
+  "/20180222/workRequests/{workRequestId}/logs": {
+   "get": {
+    "operationId": "ListWorkRequestLogs",
+    "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  },
+  "/20180222/clusterOptions/{clusterOptionId}": {
+   "get": {
+    "operationId": "GetClusterOptions",
+    "x-mcle-iam-action": "CLUSTER_INSPECT"
+   }
+  },
+  "/20180222/nodePoolOptions/{nodePoolOptionId}": {
+   "get": {
+    "operationId": "GetNodePoolOptions",
+    "x-mcle-iam-action": "CLUSTER_NODE_POOL_INSPECT"
+   }
+  },
+  "/20180222/clusters/{clusterId}/kubeconfig/content": {
+   "post": {
+    "operationId": "CreateKubeconfig",
+    "x-mcle-iam-action": "CLUSTER_USE"
+   }
+  }
+ }
+}

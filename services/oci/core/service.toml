@@ -1,0 +1,379 @@
+[service]
+cloud = "oci"
+name = "core"
+display = "Core Services (Networking, Compute, Block Volume)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Core Services API 20160918)"
+format = "openapi"
+spec = "specs/oci/api/core.json"
+version = "20160918"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.AddNetworkSecurityGroupSecurityRules]
+custom = true
+
+[ops.AttachVnic]
+custom = true
+
+[ops.AttachVolume]
+custom = true
+
+[ops.ConnectLocalPeeringGateways]
+custom = true
+
+[ops.CreateDhcpOptions]
+custom = true
+
+[ops.CreateDrg]
+custom = true
+
+[ops.CreateDrgAttachment]
+custom = true
+
+[ops.CreateInternetGateway]
+custom = true
+
+[ops.CreateLocalPeeringGateway]
+custom = true
+
+[ops.CreateNatGateway]
+custom = true
+
+[ops.CreateNetworkSecurityGroup]
+custom = true
+
+[ops.CreatePublicIp]
+custom = true
+
+[ops.CreateRemotePeeringConnection]
+custom = true
+
+[ops.CreateRouteTable]
+custom = true
+
+[ops.CreateSecurityList]
+custom = true
+
+[ops.CreateServiceGateway]
+custom = true
+
+[ops.CreateSubnet]
+custom = true
+
+[ops.CreateVcn]
+custom = true
+
+[ops.CreateVolume]
+custom = true
+
+[ops.CreateVolumeBackupPolicyAssignment]
+custom = true
+
+[ops.DeleteBootVolume]
+custom = true
+
+[ops.DeleteDhcpOptions]
+custom = true
+
+[ops.DeleteDrg]
+custom = true
+
+[ops.DeleteDrgAttachment]
+custom = true
+
+[ops.DeleteInternetGateway]
+custom = true
+
+[ops.DeleteLocalPeeringGateway]
+custom = true
+
+[ops.DeleteNatGateway]
+custom = true
+
+[ops.DeleteNetworkSecurityGroup]
+custom = true
+
+[ops.DeletePublicIp]
+custom = true
+
+[ops.DeleteRemotePeeringConnection]
+custom = true
+
+[ops.DeleteRouteTable]
+custom = true
+
+[ops.DeleteSecurityList]
+custom = true
+
+[ops.DeleteServiceGateway]
+custom = true
+
+[ops.DeleteSubnet]
+custom = true
+
+[ops.DeleteVcn]
+custom = true
+
+[ops.DeleteVolume]
+custom = true
+
+[ops.DeleteVolumeBackupPolicyAssignment]
+custom = true
+
+[ops.DetachVnic]
+custom = true
+
+[ops.DetachVolume]
+custom = true
+
+[ops.GetBootVolume]
+custom = true
+
+[ops.GetBootVolumeAttachment]
+custom = true
+
+[ops.GetDhcpOptions]
+custom = true
+
+[ops.GetDrg]
+custom = true
+
+[ops.GetDrgAttachment]
+custom = true
+
+[ops.GetDrgRedundancyStatus]
+custom = true
+
+[ops.GetImage]
+custom = true
+
+[ops.GetInstance]
+custom = true
+
+[ops.GetInternetGateway]
+custom = true
+
+[ops.GetLocalPeeringGateway]
+custom = true
+
+[ops.GetNatGateway]
+custom = true
+
+[ops.GetNetworkSecurityGroup]
+custom = true
+
+[ops.GetPrivateIp]
+custom = true
+
+[ops.GetPublicIp]
+custom = true
+
+[ops.GetPublicIpByIpAddress]
+custom = true
+
+[ops.GetRemotePeeringConnection]
+custom = true
+
+[ops.GetRouteTable]
+custom = true
+
+[ops.GetSecurityList]
+custom = true
+
+[ops.GetService]
+custom = true
+
+[ops.GetServiceGateway]
+custom = true
+
+[ops.GetSubnet]
+custom = true
+
+[ops.GetVcn]
+custom = true
+
+[ops.GetVnic]
+custom = true
+
+[ops.GetVnicAttachment]
+custom = true
+
+[ops.GetVolume]
+custom = true
+
+[ops.GetVolumeAttachment]
+custom = true
+
+[ops.GetVolumeBackupPolicy]
+custom = true
+
+[ops.GetVolumeBackupPolicyAssetAssignment]
+custom = true
+
+[ops.GetVolumeBackupPolicyAssignment]
+custom = true
+
+[ops.InstanceAction]
+custom = true
+
+[ops.LaunchInstance]
+custom = true
+
+[ops.ListBootVolumeAttachments]
+custom = true
+
+[ops.ListBootVolumes]
+custom = true
+
+[ops.ListDhcpOptions]
+custom = true
+
+[ops.ListDrgAttachments]
+custom = true
+
+[ops.ListDrgs]
+custom = true
+
+[ops.ListImages]
+custom = true
+
+[ops.ListInstances]
+custom = true
+
+[ops.ListInternetGateways]
+custom = true
+
+[ops.ListIpv6s]
+custom = true
+
+[ops.ListLocalPeeringGateways]
+custom = true
+
+[ops.ListNatGateways]
+custom = true
+
+[ops.ListNetworkSecurityGroupSecurityRules]
+custom = true
+
+[ops.ListNetworkSecurityGroups]
+custom = true
+
+[ops.ListPrivateIps]
+custom = true
+
+[ops.ListPublicIps]
+custom = true
+
+[ops.ListRemotePeeringConnections]
+custom = true
+
+[ops.ListRouteTables]
+custom = true
+
+[ops.ListSecurityLists]
+custom = true
+
+[ops.ListServiceGateways]
+custom = true
+
+[ops.ListServices]
+custom = true
+
+[ops.ListShapes]
+custom = true
+
+[ops.ListSubnets]
+custom = true
+
+[ops.ListVcns]
+custom = true
+
+[ops.ListVnicAttachments]
+custom = true
+
+[ops.ListVolumeAttachments]
+custom = true
+
+[ops.ListVolumeBackupPolicies]
+custom = true
+
+[ops.ListVolumes]
+custom = true
+
+[ops.RemoveExportDrgRouteDistribution]
+custom = true
+
+[ops.RemoveNetworkSecurityGroupSecurityRules]
+custom = true
+
+[ops.TerminateInstance]
+custom = true
+
+[ops.UpdateBootVolume]
+custom = true
+
+[ops.UpdateDhcpOptions]
+custom = true
+
+[ops.UpdateDrg]
+custom = true
+
+[ops.UpdateDrgAttachment]
+custom = true
+
+[ops.UpdateInstance]
+custom = true
+
+[ops.UpdateInternetGateway]
+custom = true
+
+[ops.UpdateLocalPeeringGateway]
+custom = true
+
+[ops.UpdateNatGateway]
+custom = true
+
+[ops.UpdateNetworkSecurityGroup]
+custom = true
+
+[ops.UpdateNetworkSecurityGroupSecurityRules]
+custom = true
+
+[ops.UpdatePrivateIp]
+custom = true
+
+[ops.UpdatePublicIp]
+custom = true
+
+[ops.UpdateRemotePeeringConnection]
+custom = true
+
+[ops.UpdateRouteTable]
+custom = true
+
+[ops.UpdateSecurityList]
+custom = true
+
+[ops.UpdateServiceGateway]
+custom = true
+
+[ops.UpdateSubnet]
+custom = true
+
+[ops.UpdateVcn]
+custom = true
+
+[ops.UpdateVnic]
+custom = true
+
+[ops.UpdateVolume]
+custom = true

@@ -1,0 +1,102 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Key Management API (excerpt)",
+  "version": "20180608"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Key Management API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/key/release/) and the OCI SDK.",
+ "paths": {
+  "/20180608/vaults": {
+   "post": {
+    "operationId": "CreateVault",
+    "x-mcle-iam-action": "VAULT_CREATE"
+   },
+   "get": {
+    "operationId": "ListVaults",
+    "x-mcle-iam-action": "VAULT_INSPECT"
+   }
+  },
+  "/20180608/vaults/{vaultId}": {
+   "get": {
+    "operationId": "GetVault",
+    "x-mcle-iam-action": "VAULT_READ"
+   },
+   "put": {
+    "operationId": "UpdateVault",
+    "x-mcle-iam-action": "VAULT_UPDATE"
+   }
+  },
+  "/20180608/keys": {
+   "post": {
+    "operationId": "CreateKey",
+    "x-mcle-iam-action": "KEY_CREATE"
+   },
+   "get": {
+    "operationId": "ListKeys",
+    "x-mcle-iam-action": "KEY_INSPECT"
+   }
+  },
+  "/20180608/keys/{keyId}": {
+   "get": {
+    "operationId": "GetKey",
+    "x-mcle-iam-action": "KEY_READ"
+   },
+   "put": {
+    "operationId": "UpdateKey",
+    "x-mcle-iam-action": "KEY_UPDATE"
+   }
+  },
+  "/20180608/vaults/{vaultId}/actions/scheduleDeletion": {
+   "post": {
+    "operationId": "ScheduleVaultDeletion",
+    "x-mcle-iam-action": "VAULT_DELETE"
+   }
+  },
+  "/20180608/vaults/{vaultId}/actions/cancelDeletion": {
+   "post": {
+    "operationId": "CancelVaultDeletion",
+    "x-mcle-iam-action": "VAULT_DELETE"
+   }
+  },
+  "/20180608/keys/{keyId}/actions/scheduleDeletion": {
+   "post": {
+    "operationId": "ScheduleKeyDeletion",
+    "x-mcle-iam-action": "KEY_DELETE"
+   }
+  },
+  "/20180608/keys/{keyId}/actions/cancelDeletion": {
+   "post": {
+    "operationId": "CancelKeyDeletion",
+    "x-mcle-iam-action": "KEY_DELETE"
+   }
+  },
+  "/20180608/keys/{keyId}/actions/enable": {
+   "post": {
+    "operationId": "EnableKey",
+    "x-mcle-iam-action": "KEY_ENABLE"
+   }
+  },
+  "/20180608/keys/{keyId}/actions/disable": {
+   "post": {
+    "operationId": "DisableKey",
+    "x-mcle-iam-action": "KEY_DISABLE"
+   }
+  },
+  "/20180608/keys/{keyId}/keyVersions": {
+   "get": {
+    "operationId": "ListKeyVersions",
+    "x-mcle-iam-action": "KEY_READ"
+   },
+   "post": {
+    "operationId": "CreateKeyVersion",
+    "x-mcle-iam-action": "KEY_ROTATE"
+   }
+  },
+  "/20180608/keys/{keyId}/keyVersions/{keyVersionId}": {
+   "get": {
+    "operationId": "GetKeyVersion",
+    "x-mcle-iam-action": "KEY_READ"
+   }
+  }
+ }
+}

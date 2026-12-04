@@ -1,0 +1,1259 @@
+{
+  "cloud": "ibm",
+  "results": [
+    {
+      "resource": "ibm_atracker_route",
+      "ok": true,
+      "ops": {
+        "ibm/atracker": [
+          "create_route",
+          "create_target",
+          "delete_route",
+          "delete_target",
+          "get_route",
+          "get_target"
+        ],
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_atracker_target",
+      "ok": true,
+      "ops": {
+        "ibm/atracker": [
+          "create_target",
+          "delete_target",
+          "get_target"
+        ],
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_code_engine_app",
+      "ok": true,
+      "ops": {
+        "ibm/codeengine": [
+          "create_app",
+          "create_project",
+          "delete_app",
+          "delete_project",
+          "get_app",
+          "get_project"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_code_engine_job",
+      "ok": true,
+      "ops": {
+        "ibm/codeengine": [
+          "create_job",
+          "create_project",
+          "delete_job",
+          "delete_project",
+          "get_job",
+          "get_project"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_code_engine_project",
+      "ok": true,
+      "ops": {
+        "ibm/codeengine": [
+          "create_project",
+          "delete_project",
+          "get_project"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_cos_bucket",
+      "ok": true,
+      "ops": {
+        "ibm/cos": [
+          "create_bucket",
+          "delete_bucket",
+          "get_bucket_lifecycle_configuration",
+          "get_bucket_protection_configuration",
+          "get_bucket_versioning",
+          "get_object_lock_configuration",
+          "head_bucket",
+          "list_buckets",
+          "list_buckets_extended",
+          "put_bucket_lifecycle_configuration",
+          "put_bucket_versioning"
+        ],
+        "ibm/cosconfig": [
+          "get_bucket_config",
+          "update_bucket_config"
+        ],
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_cos_bucket_object",
+      "ok": true,
+      "ops": {
+        "ibm/cos": [
+          "create_bucket",
+          "delete_bucket",
+          "delete_object",
+          "get_bucket_lifecycle_configuration",
+          "get_bucket_protection_configuration",
+          "get_bucket_versioning",
+          "get_object_lock_configuration",
+          "head_bucket",
+          "head_object",
+          "list_buckets",
+          "list_buckets_extended",
+          "put_object"
+        ],
+        "ibm/cosconfig": [
+          "get_bucket_config"
+        ],
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_cr_namespace",
+      "ok": true,
+      "ops": {
+        "ibm/containerregistry": [
+          "create_namespace",
+          "delete_namespace",
+          "list_namespace_details"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_dns_permitted_network",
+      "ok": true,
+      "ops": {
+        "ibm/dnssvcs": [
+          "create_dnszone",
+          "create_permitted_network",
+          "delete_dnszone",
+          "delete_permitted_network",
+          "get_dnszone",
+          "get_permitted_network"
+        ],
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ],
+        "ibm/vpc": [
+          "create_vpc",
+          "delete_vpc",
+          "get_vpc",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_dns_resource_record",
+      "ok": true,
+      "ops": {
+        "ibm/dnssvcs": [
+          "create_dnszone",
+          "create_resource_record",
+          "delete_dnszone",
+          "delete_resource_record",
+          "get_dnszone",
+          "get_resource_record"
+        ],
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_dns_zone",
+      "ok": true,
+      "ops": {
+        "ibm/dnssvcs": [
+          "create_dnszone",
+          "delete_dnszone",
+          "get_dnszone"
+        ],
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_en_destination_webhook",
+      "ok": true,
+      "ops": {
+        "ibm/eventnotifications": [
+          "create_destination",
+          "delete_destination",
+          "get_destination"
+        ],
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_iam_access_group",
+      "ok": true,
+      "ops": {
+        "ibm/iamaccessgroups": [
+          "create_access_group",
+          "delete_access_group",
+          "get_access_group"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_iam_access_group_members",
+      "ok": true,
+      "ops": {
+        "ibm/iamaccessgroups": [
+          "add_members_to_access_group",
+          "create_access_group",
+          "delete_access_group",
+          "get_access_group",
+          "list_access_group_members",
+          "remove_member_from_access_group"
+        ],
+        "ibm/iamidentity": [
+          "create_service_id",
+          "delete_service_id",
+          "get_service_id",
+          "get_token",
+          "list_profiles",
+          "list_service_ids"
+        ],
+        "ibm/usermanagement": [
+          "list_users"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_iam_access_group_policy",
+      "ok": true,
+      "ops": {
+        "ibm/iamaccessgroups": [
+          "create_access_group",
+          "delete_access_group",
+          "get_access_group"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/iampolicymanagement": [
+          "create_policy",
+          "delete_v2_policy",
+          "get_v2_policy",
+          "list_roles"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_iam_api_key",
+      "ok": true,
+      "ops": {
+        "ibm/iamidentity": [
+          "create_api_key",
+          "delete_api_key",
+          "get_api_key",
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_iam_authorization_policy",
+      "ok": true,
+      "ops": {
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/iampolicymanagement": [
+          "create_v2_policy",
+          "delete_policy",
+          "get_policy",
+          "get_v2_policy",
+          "list_roles"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_iam_service_api_key",
+      "ok": true,
+      "ops": {
+        "ibm/iamidentity": [
+          "create_api_key",
+          "create_service_id",
+          "delete_api_key",
+          "delete_service_id",
+          "get_api_key",
+          "get_service_id",
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_iam_service_id",
+      "ok": true,
+      "ops": {
+        "ibm/iamidentity": [
+          "create_service_id",
+          "delete_service_id",
+          "get_service_id",
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_iam_service_policy",
+      "ok": true,
+      "ops": {
+        "ibm/iamidentity": [
+          "create_service_id",
+          "delete_service_id",
+          "get_service_id",
+          "get_token"
+        ],
+        "ibm/iampolicymanagement": [
+          "create_policy",
+          "delete_v2_policy",
+          "get_v2_policy",
+          "list_roles"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_iam_trusted_profile",
+      "ok": true,
+      "ops": {
+        "ibm/iamidentity": [
+          "create_profile",
+          "delete_profile",
+          "get_profile",
+          "get_token"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_iam_trusted_profile_policy",
+      "ok": true,
+      "ops": {
+        "ibm/iamidentity": [
+          "create_profile",
+          "delete_profile",
+          "get_profile",
+          "get_token"
+        ],
+        "ibm/iampolicymanagement": [
+          "create_policy",
+          "delete_v2_policy",
+          "get_v2_policy",
+          "list_roles"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_floating_ip",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_floating_ip",
+          "delete_floating_ip",
+          "get_floating_ip"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_instance",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_instance",
+          "create_instance_action",
+          "create_key",
+          "create_subnet",
+          "create_vpc",
+          "delete_instance",
+          "delete_key",
+          "delete_subnet",
+          "delete_vpc",
+          "get_instance",
+          "get_instance_initialization",
+          "get_instance_network_interface",
+          "get_instance_volume_attachment",
+          "get_key",
+          "get_subnet",
+          "get_subnet_reserved_ip",
+          "get_volume",
+          "get_vpc",
+          "list_images",
+          "list_instance_volume_attachments",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_lb",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_load_balancer",
+          "create_subnet",
+          "create_vpc",
+          "delete_load_balancer",
+          "delete_subnet",
+          "delete_vpc",
+          "get_load_balancer",
+          "get_subnet",
+          "get_vpc",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_lb_listener",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_load_balancer",
+          "create_load_balancer_listener",
+          "create_load_balancer_pool",
+          "create_subnet",
+          "create_vpc",
+          "delete_load_balancer",
+          "delete_load_balancer_listener",
+          "delete_load_balancer_pool",
+          "delete_subnet",
+          "delete_vpc",
+          "get_load_balancer",
+          "get_load_balancer_listener",
+          "get_load_balancer_pool",
+          "get_subnet",
+          "get_vpc",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_lb_pool",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_load_balancer",
+          "create_load_balancer_pool",
+          "create_subnet",
+          "create_vpc",
+          "delete_load_balancer",
+          "delete_load_balancer_pool",
+          "delete_subnet",
+          "delete_vpc",
+          "get_load_balancer",
+          "get_load_balancer_pool",
+          "get_subnet",
+          "get_vpc",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_lb_pool_member",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_load_balancer",
+          "create_load_balancer_pool",
+          "create_load_balancer_pool_member",
+          "create_subnet",
+          "create_vpc",
+          "delete_load_balancer",
+          "delete_load_balancer_pool",
+          "delete_load_balancer_pool_member",
+          "delete_subnet",
+          "delete_vpc",
+          "get_load_balancer",
+          "get_load_balancer_pool",
+          "get_load_balancer_pool_member",
+          "get_subnet",
+          "get_vpc",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_network_acl",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_network_acl",
+          "create_network_acl_rule",
+          "create_vpc",
+          "delete_network_acl",
+          "delete_network_acl_rule",
+          "delete_vpc",
+          "get_network_acl",
+          "get_vpc",
+          "list_network_acl_rules",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_public_gateway",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_public_gateway",
+          "create_vpc",
+          "delete_public_gateway",
+          "delete_vpc",
+          "get_public_gateway",
+          "get_vpc",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_security_group",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_security_group",
+          "create_vpc",
+          "delete_security_group",
+          "delete_vpc",
+          "get_security_group",
+          "get_vpc",
+          "list_security_group_targets",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_security_group_rule",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_security_group",
+          "create_security_group_rule",
+          "create_vpc",
+          "delete_security_group",
+          "delete_security_group_rule",
+          "delete_vpc",
+          "get_security_group",
+          "get_security_group_rule",
+          "get_vpc",
+          "list_security_group_targets",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_ssh_key",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_key",
+          "delete_key",
+          "get_key"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_subnet",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_subnet",
+          "create_vpc",
+          "delete_subnet",
+          "delete_vpc",
+          "get_subnet",
+          "get_vpc",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_subnet_reserved_ip",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_subnet",
+          "create_subnet_reserved_ip",
+          "create_vpc",
+          "delete_subnet",
+          "delete_subnet_reserved_ip",
+          "delete_vpc",
+          "get_subnet",
+          "get_subnet_reserved_ip",
+          "get_vpc",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_volume",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_volume",
+          "delete_volume",
+          "get_volume"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_vpc",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "attach_tag",
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_vpc",
+          "delete_vpc",
+          "get_vpc",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_vpc_address_prefix",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_vpc",
+          "create_vpc_address_prefix",
+          "delete_vpc",
+          "delete_vpc_address_prefix",
+          "get_vpc",
+          "get_vpc_address_prefix",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_is_vpc_routing_table",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/vpc": [
+          "create_vpc",
+          "create_vpc_routing_table",
+          "delete_vpc",
+          "delete_vpc_routing_table",
+          "get_vpc",
+          "get_vpc_routing_table",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_kms_key",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/kms": [
+          "create_key",
+          "create_key_ring",
+          "delete_key",
+          "delete_key_ring",
+          "get_key",
+          "list_key_registrations",
+          "list_key_rings"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_kms_key_rings",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/kms": [
+          "create_key_ring",
+          "delete_key_ring",
+          "list_key_rings"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_resource_group",
+      "ok": true,
+      "ops": {
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcemanager": [
+          "create_resource_group",
+          "delete_resource_group",
+          "get_resource_group"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_resource_instance",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "attach_tag",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_resource_key",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/iampolicymanagement": [
+          "list_roles"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "create_resource_key",
+          "delete_resource_instance",
+          "delete_resource_key",
+          "get_resource_instance",
+          "get_resource_key"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_resource_tag",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "attach_tag",
+          "detach_tag",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "create_resource_group",
+          "delete_resource_group",
+          "get_resource_group"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_sm_arbitrary_secret",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ],
+        "ibm/secretsmanager": [
+          "create_secret",
+          "create_secret_group",
+          "delete_secret",
+          "delete_secret_group",
+          "get_secret",
+          "get_secret_group",
+          "get_secret_version_metadata"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_sm_secret_group",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ],
+        "ibm/secretsmanager": [
+          "create_secret_group",
+          "delete_secret_group",
+          "get_secret_group"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_sm_username_password_secret",
+      "ok": true,
+      "ops": {
+        "ibm/globalcatalog": [
+          "get_catalog_entry",
+          "get_child_objects",
+          "list_catalog_entries"
+        ],
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/resourcecontroller": [
+          "create_resource_instance",
+          "delete_resource_instance",
+          "get_resource_instance"
+        ],
+        "ibm/resourcemanager": [
+          "list_resource_groups"
+        ],
+        "ibm/secretsmanager": [
+          "create_secret",
+          "delete_secret",
+          "get_secret",
+          "get_secret_version_metadata"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_tg_connection",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "list_tags",
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/transitgateway": [
+          "create_transit_gateway",
+          "create_transit_gateway_connection",
+          "delete_transit_gateway",
+          "delete_transit_gateway_connection",
+          "get_transit_gateway",
+          "get_transit_gateway_connection"
+        ],
+        "ibm/vpc": [
+          "create_vpc",
+          "delete_vpc",
+          "get_vpc",
+          "list_security_groups",
+          "list_subnets",
+          "list_vpc_address_prefixes"
+        ]
+      }
+    },
+    {
+      "resource": "ibm_tg_gateway",
+      "ok": true,
+      "ops": {
+        "ibm/globaltagging": [
+          "search"
+        ],
+        "ibm/iamidentity": [
+          "get_token"
+        ],
+        "ibm/transitgateway": [
+          "create_transit_gateway",
+          "delete_transit_gateway",
+          "get_transit_gateway"
+        ]
+      }
+    }
+  ]
+}

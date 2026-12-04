@@ -1,0 +1,52 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Database Service API (excerpt)",
+  "version": "20160918"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Database Service API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/database/20160918/) and the OCI SDK.",
+ "paths": {
+  "/20160918/autonomousDatabases": {
+   "post": {
+    "operationId": "CreateAutonomousDatabase",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_CREATE"
+   },
+   "get": {
+    "operationId": "ListAutonomousDatabases",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_INSPECT"
+   }
+  },
+  "/20160918/autonomousDatabases/{autonomousDatabaseId}": {
+   "get": {
+    "operationId": "GetAutonomousDatabase",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_READ"
+   },
+   "put": {
+    "operationId": "UpdateAutonomousDatabase",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteAutonomousDatabase",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_DELETE"
+   }
+  },
+  "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/start": {
+   "post": {
+    "operationId": "StartAutonomousDatabase",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_UPDATE"
+   }
+  },
+  "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/stop": {
+   "post": {
+    "operationId": "StopAutonomousDatabase",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_UPDATE"
+   }
+  },
+  "/20160918/autonomousDatabases/{autonomousDatabaseId}/actions/generateWallet": {
+   "post": {
+    "operationId": "GenerateAutonomousDatabaseWallet",
+    "x-mcle-iam-action": "AUTONOMOUS_DATABASE_CONTENT_READ"
+   }
+  }
+ }
+}

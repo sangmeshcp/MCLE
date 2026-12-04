@@ -1,0 +1,58 @@
+[service]
+cloud = "oci"
+name = "logging"
+display = "Logging"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Logging Management API 20200531)"
+format = "openapi"
+spec = "specs/oci/api/logging.json"
+version = "20200531"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateLog]
+custom = true
+
+[ops.CreateLogGroup]
+custom = true
+
+[ops.DeleteLog]
+custom = true
+
+[ops.DeleteLogGroup]
+custom = true
+
+[ops.GetLog]
+custom = true
+
+[ops.GetLogGroup]
+custom = true
+
+[ops.GetWorkRequest]
+custom = true
+
+[ops.ListLogGroups]
+custom = true
+
+[ops.ListLogs]
+custom = true
+
+[ops.ListWorkRequestErrors]
+custom = true
+
+[ops.ListWorkRequestLogs]
+custom = true
+
+[ops.UpdateLog]
+custom = true
+
+[ops.UpdateLogGroup]
+custom = true

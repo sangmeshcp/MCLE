@@ -1,0 +1,228 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Load Balancing API (excerpt)",
+  "version": "20170115"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Load Balancing API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/loadbalancer/20170115/) and the OCI SDK.",
+ "paths": {
+  "/20170115/loadBalancers": {
+   "post": {
+    "operationId": "CreateLoadBalancer",
+    "x-mcle-iam-action": "LOAD_BALANCER_CREATE"
+   },
+   "get": {
+    "operationId": "ListLoadBalancers",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}": {
+   "get": {
+    "operationId": "GetLoadBalancer",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdateLoadBalancer",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteLoadBalancer",
+    "x-mcle-iam-action": "LOAD_BALANCER_DELETE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/backendSets": {
+   "post": {
+    "operationId": "CreateBackendSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_CREATE"
+   },
+   "get": {
+    "operationId": "ListBackendSets",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}": {
+   "get": {
+    "operationId": "GetBackendSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdateBackendSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteBackendSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_DELETE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends": {
+   "post": {
+    "operationId": "CreateBackend",
+    "x-mcle-iam-action": "LOAD_BALANCER_CREATE"
+   },
+   "get": {
+    "operationId": "ListBackends",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/backends/{backendName}": {
+   "get": {
+    "operationId": "GetBackend",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdateBackend",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteBackend",
+    "x-mcle-iam-action": "LOAD_BALANCER_DELETE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/hostnames": {
+   "post": {
+    "operationId": "CreateHostname",
+    "x-mcle-iam-action": "LOAD_BALANCER_CREATE"
+   },
+   "get": {
+    "operationId": "ListHostnames",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/hostnames/{name}": {
+   "get": {
+    "operationId": "GetHostname",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdateHostname",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteHostname",
+    "x-mcle-iam-action": "LOAD_BALANCER_DELETE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets": {
+   "post": {
+    "operationId": "CreatePathRouteSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_CREATE"
+   },
+   "get": {
+    "operationId": "ListPathRouteSets",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/pathRouteSets/{pathRouteSetName}": {
+   "get": {
+    "operationId": "GetPathRouteSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdatePathRouteSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeletePathRouteSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_DELETE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/ruleSets": {
+   "post": {
+    "operationId": "CreateRuleSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_CREATE"
+   },
+   "get": {
+    "operationId": "ListRuleSets",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/ruleSets/{ruleSetName}": {
+   "get": {
+    "operationId": "GetRuleSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   },
+   "put": {
+    "operationId": "UpdateRuleSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteRuleSet",
+    "x-mcle-iam-action": "LOAD_BALANCER_DELETE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/listeners": {
+   "post": {
+    "operationId": "CreateListener",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/listeners/{listenerName}": {
+   "put": {
+    "operationId": "UpdateListener",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteListener",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   }
+  },
+  "/20170115/loadBalancerWorkRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/workRequests": {
+   "get": {
+    "operationId": "ListWorkRequests",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   }
+  },
+  "/20170115/loadBalancerShapes": {
+   "get": {
+    "operationId": "ListShapes",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancerPolicies": {
+   "get": {
+    "operationId": "ListPolicies",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancerProtocols": {
+   "get": {
+    "operationId": "ListProtocols",
+    "x-mcle-iam-action": "LOAD_BALANCER_INSPECT"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/health": {
+   "get": {
+    "operationId": "GetLoadBalancerHealth",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/backendSets/{backendSetName}/health": {
+   "get": {
+    "operationId": "GetBackendSetHealth",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/certificates": {
+   "post": {
+    "operationId": "CreateCertificate",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   },
+   "get": {
+    "operationId": "ListCertificates",
+    "x-mcle-iam-action": "LOAD_BALANCER_READ"
+   }
+  },
+  "/20170115/loadBalancers/{loadBalancerId}/certificates/{certificateName}": {
+   "delete": {
+    "operationId": "DeleteCertificate",
+    "x-mcle-iam-action": "LOAD_BALANCER_UPDATE"
+   }
+  }
+ }
+}

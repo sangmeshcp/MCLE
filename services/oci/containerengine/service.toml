@@ -1,0 +1,67 @@
+[service]
+cloud = "oci"
+name = "containerengine"
+display = "Kubernetes Engine"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Container Engine for Kubernetes API 20180222)"
+format = "openapi"
+spec = "specs/oci/api/containerengine.json"
+version = "20180222"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateCluster]
+custom = true
+
+[ops.CreateKubeconfig]
+custom = true
+
+[ops.CreateNodePool]
+custom = true
+
+[ops.DeleteCluster]
+custom = true
+
+[ops.DeleteNodePool]
+custom = true
+
+[ops.GetCluster]
+custom = true
+
+[ops.GetClusterOptions]
+custom = true
+
+[ops.GetNodePool]
+custom = true
+
+[ops.GetNodePoolOptions]
+custom = true
+
+[ops.GetWorkRequest]
+custom = true
+
+[ops.ListClusters]
+custom = true
+
+[ops.ListNodePools]
+custom = true
+
+[ops.ListWorkRequestErrors]
+custom = true
+
+[ops.ListWorkRequestLogs]
+custom = true
+
+[ops.UpdateCluster]
+custom = true
+
+[ops.UpdateNodePool]
+custom = true

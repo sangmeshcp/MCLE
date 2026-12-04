@@ -1,0 +1,954 @@
+{
+  "cloud": "oci",
+  "results": [
+    {
+      "resource": "oci_apigateway_deployment",
+      "ok": true,
+      "ops": {
+        "oci/apigateway": [
+          "CreateDeployment",
+          "CreateGateway",
+          "DeleteDeployment",
+          "DeleteGateway",
+          "GetDeployment",
+          "GetGateway",
+          "GetWorkRequest"
+        ],
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_apigateway_gateway",
+      "ok": true,
+      "ops": {
+        "oci/apigateway": [
+          "CreateGateway",
+          "DeleteGateway",
+          "GetGateway",
+          "GetWorkRequest"
+        ],
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_artifacts_container_repository",
+      "ok": true,
+      "ops": {
+        "oci/artifacts": [
+          "CreateContainerRepository",
+          "DeleteContainerRepository",
+          "GetContainerRepository"
+        ]
+      }
+    },
+    {
+      "resource": "oci_containerengine_cluster",
+      "ok": true,
+      "ops": {
+        "oci/containerengine": [
+          "CreateCluster",
+          "DeleteCluster",
+          "GetCluster",
+          "GetWorkRequest"
+        ],
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_containerengine_node_pool",
+      "ok": true,
+      "ops": {
+        "oci/containerengine": [
+          "CreateCluster",
+          "CreateNodePool",
+          "DeleteCluster",
+          "DeleteNodePool",
+          "GetCluster",
+          "GetNodePool",
+          "GetNodePoolOptions",
+          "GetWorkRequest"
+        ],
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_default_route_table",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateInternetGateway",
+          "CreateVcn",
+          "DeleteInternetGateway",
+          "DeleteVcn",
+          "GetInternetGateway",
+          "GetRouteTable",
+          "GetVcn",
+          "UpdateRouteTable"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_default_security_list",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateVcn",
+          "DeleteVcn",
+          "GetSecurityList",
+          "GetVcn",
+          "UpdateSecurityList"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_dhcp_options",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateDhcpOptions",
+          "CreateVcn",
+          "DeleteDhcpOptions",
+          "DeleteVcn",
+          "GetDhcpOptions",
+          "GetVcn",
+          "UpdateDhcpOptions"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_drg",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateDrg",
+          "DeleteDrg",
+          "GetDrg",
+          "GetDrgRedundancyStatus"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_drg_attachment",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateDrg",
+          "CreateDrgAttachment",
+          "CreateVcn",
+          "DeleteDrg",
+          "DeleteDrgAttachment",
+          "DeleteVcn",
+          "GetDrg",
+          "GetDrgAttachment",
+          "GetDrgRedundancyStatus",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_instance",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetBootVolume",
+          "GetInstance",
+          "GetSubnet",
+          "GetVcn",
+          "GetVnic",
+          "LaunchInstance",
+          "ListBootVolumeAttachments",
+          "ListImages",
+          "ListIpv6s",
+          "ListVnicAttachments",
+          "TerminateInstance"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_internet_gateway",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateInternetGateway",
+          "CreateVcn",
+          "DeleteInternetGateway",
+          "DeleteVcn",
+          "GetInternetGateway",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_local_peering_gateway",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "ConnectLocalPeeringGateways",
+          "CreateLocalPeeringGateway",
+          "CreateVcn",
+          "DeleteLocalPeeringGateway",
+          "DeleteVcn",
+          "GetLocalPeeringGateway",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_nat_gateway",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateNatGateway",
+          "CreateVcn",
+          "DeleteNatGateway",
+          "DeleteVcn",
+          "GetNatGateway",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_network_security_group",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateNetworkSecurityGroup",
+          "CreateVcn",
+          "DeleteNetworkSecurityGroup",
+          "DeleteVcn",
+          "GetNetworkSecurityGroup",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_network_security_group_security_rule",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "AddNetworkSecurityGroupSecurityRules",
+          "CreateNetworkSecurityGroup",
+          "CreateVcn",
+          "DeleteNetworkSecurityGroup",
+          "DeleteVcn",
+          "GetNetworkSecurityGroup",
+          "GetVcn",
+          "ListNetworkSecurityGroupSecurityRules",
+          "RemoveNetworkSecurityGroupSecurityRules"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_public_ip",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreatePublicIp",
+          "DeletePublicIp",
+          "GetPublicIp"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_remote_peering_connection",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateDrg",
+          "CreateRemotePeeringConnection",
+          "DeleteDrg",
+          "DeleteRemotePeeringConnection",
+          "GetDrg",
+          "GetDrgRedundancyStatus",
+          "GetRemotePeeringConnection"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_route_table",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateInternetGateway",
+          "CreateRouteTable",
+          "CreateVcn",
+          "DeleteInternetGateway",
+          "DeleteRouteTable",
+          "DeleteVcn",
+          "GetInternetGateway",
+          "GetRouteTable",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_security_list",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSecurityList",
+          "CreateVcn",
+          "DeleteSecurityList",
+          "DeleteVcn",
+          "GetSecurityList",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_service_gateway",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateServiceGateway",
+          "CreateVcn",
+          "DeleteServiceGateway",
+          "DeleteVcn",
+          "GetServiceGateway",
+          "GetVcn",
+          "ListServices"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_subnet",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_vcn",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateVcn",
+          "DeleteVcn",
+          "GetVcn"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_vnic_attachment",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "AttachVnic",
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "DetachVnic",
+          "GetBootVolume",
+          "GetInstance",
+          "GetSubnet",
+          "GetVcn",
+          "GetVnic",
+          "GetVnicAttachment",
+          "LaunchInstance",
+          "ListBootVolumeAttachments",
+          "ListImages",
+          "ListIpv6s",
+          "ListVnicAttachments",
+          "TerminateInstance"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_volume",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateVolume",
+          "DeleteVolume",
+          "GetVolume",
+          "GetVolumeBackupPolicyAssetAssignment"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ]
+      }
+    },
+    {
+      "resource": "oci_core_volume_attachment",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "AttachVolume",
+          "CreateSubnet",
+          "CreateVcn",
+          "CreateVolume",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "DeleteVolume",
+          "DetachVolume",
+          "GetBootVolume",
+          "GetInstance",
+          "GetSubnet",
+          "GetVcn",
+          "GetVnic",
+          "GetVolume",
+          "GetVolumeAttachment",
+          "GetVolumeBackupPolicyAssetAssignment",
+          "LaunchInstance",
+          "ListBootVolumeAttachments",
+          "ListImages",
+          "ListIpv6s",
+          "ListVnicAttachments",
+          "TerminateInstance"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ],
+        "oci/workrequests": [
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_database_autonomous_database",
+      "ok": true,
+      "ops": {
+        "oci/database": [
+          "CreateAutonomousDatabase",
+          "DeleteAutonomousDatabase",
+          "GetAutonomousDatabase"
+        ],
+        "oci/workrequests": [
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_dns_rrset",
+      "ok": true,
+      "ops": {
+        "oci/dns": [
+          "CreateZone",
+          "DeleteRRSet",
+          "DeleteZone",
+          "GetRRSet",
+          "GetZone",
+          "PatchRRSet"
+        ]
+      }
+    },
+    {
+      "resource": "oci_dns_zone",
+      "ok": true,
+      "ops": {
+        "oci/dns": [
+          "CreateZone",
+          "DeleteZone",
+          "GetZone"
+        ]
+      }
+    },
+    {
+      "resource": "oci_events_rule",
+      "ok": true,
+      "ops": {
+        "oci/events": [
+          "CreateRule",
+          "DeleteRule",
+          "GetRule"
+        ],
+        "oci/ons": [
+          "CreateTopic",
+          "DeleteTopic",
+          "GetTopic"
+        ]
+      }
+    },
+    {
+      "resource": "oci_functions_application",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/functions": [
+          "CreateApplication",
+          "DeleteApplication",
+          "GetApplication",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_functions_function",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/functions": [
+          "CreateApplication",
+          "CreateFunction",
+          "DeleteApplication",
+          "DeleteFunction",
+          "GetApplication",
+          "GetFunction",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_identity_compartment",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "CreateCompartment",
+          "DeleteCompartment",
+          "GetCompartment"
+        ]
+      }
+    },
+    {
+      "resource": "oci_identity_dynamic_group",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "CreateDynamicGroup",
+          "DeleteDynamicGroup",
+          "GetDynamicGroup"
+        ]
+      }
+    },
+    {
+      "resource": "oci_identity_group",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "CreateGroup",
+          "DeleteGroup",
+          "GetGroup"
+        ]
+      }
+    },
+    {
+      "resource": "oci_identity_policy",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "CreateGroup",
+          "CreatePolicy",
+          "DeleteGroup",
+          "DeletePolicy",
+          "GetGroup",
+          "GetPolicy"
+        ]
+      }
+    },
+    {
+      "resource": "oci_identity_tag",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "CreateTag",
+          "CreateTagNamespace",
+          "DeleteTag",
+          "DeleteTagNamespace",
+          "GetTag",
+          "GetTagNamespace",
+          "GetTaggingWorkRequest",
+          "GetTenancy",
+          "ListAvailabilityDomains",
+          "ListFaultDomains",
+          "ListRegionSubscriptions",
+          "ListRegions",
+          "UpdateTag",
+          "UpdateTagNamespace"
+        ]
+      }
+    },
+    {
+      "resource": "oci_identity_tag_namespace",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "CreateTagNamespace",
+          "DeleteTagNamespace",
+          "GetTagNamespace",
+          "UpdateTagNamespace"
+        ]
+      }
+    },
+    {
+      "resource": "oci_identity_user",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "CreateUser",
+          "DeleteUser",
+          "GetUser"
+        ]
+      }
+    },
+    {
+      "resource": "oci_identity_user_group_membership",
+      "ok": true,
+      "ops": {
+        "oci/identity": [
+          "AddUserToGroup",
+          "CreateGroup",
+          "CreateUser",
+          "DeleteGroup",
+          "DeleteUser",
+          "GetGroup",
+          "GetUser",
+          "GetUserGroupMembership",
+          "RemoveUserFromGroup"
+        ]
+      }
+    },
+    {
+      "resource": "oci_kms_key",
+      "ok": true,
+      "ops": {
+        "oci/kms": [
+          "CreateKey",
+          "CreateVault",
+          "GetKey",
+          "GetVault",
+          "ScheduleKeyDeletion",
+          "ScheduleVaultDeletion"
+        ]
+      }
+    },
+    {
+      "resource": "oci_kms_vault",
+      "ok": true,
+      "ops": {
+        "oci/kms": [
+          "CreateVault",
+          "GetVault",
+          "ScheduleVaultDeletion"
+        ]
+      }
+    },
+    {
+      "resource": "oci_load_balancer_backend",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/loadbalancer": [
+          "CreateBackend",
+          "CreateBackendSet",
+          "CreateLoadBalancer",
+          "DeleteBackend",
+          "DeleteBackendSet",
+          "DeleteLoadBalancer",
+          "GetBackend",
+          "GetBackendSet",
+          "GetLoadBalancer",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_load_balancer_backend_set",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/loadbalancer": [
+          "CreateBackendSet",
+          "CreateLoadBalancer",
+          "DeleteBackendSet",
+          "DeleteLoadBalancer",
+          "GetBackendSet",
+          "GetLoadBalancer",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_load_balancer_listener",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/loadbalancer": [
+          "CreateBackendSet",
+          "CreateListener",
+          "CreateLoadBalancer",
+          "DeleteBackendSet",
+          "DeleteListener",
+          "DeleteLoadBalancer",
+          "GetBackendSet",
+          "GetLoadBalancer",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_load_balancer_load_balancer",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/loadbalancer": [
+          "CreateLoadBalancer",
+          "DeleteLoadBalancer",
+          "GetLoadBalancer",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_logging_log",
+      "ok": true,
+      "ops": {
+        "oci/logging": [
+          "CreateLog",
+          "CreateLogGroup",
+          "DeleteLog",
+          "DeleteLogGroup",
+          "GetLog",
+          "GetLogGroup",
+          "GetWorkRequest"
+        ],
+        "oci/objectstorage": [
+          "CreateBucket",
+          "DeleteBucket",
+          "GetBucket",
+          "ListRetentionRules"
+        ]
+      }
+    },
+    {
+      "resource": "oci_logging_log_group",
+      "ok": true,
+      "ops": {
+        "oci/logging": [
+          "CreateLogGroup",
+          "DeleteLogGroup",
+          "GetLogGroup",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_monitoring_alarm",
+      "ok": true,
+      "ops": {
+        "oci/monitoring": [
+          "CreateAlarm",
+          "DeleteAlarm",
+          "GetAlarm"
+        ],
+        "oci/ons": [
+          "CreateTopic",
+          "DeleteTopic",
+          "GetTopic"
+        ]
+      }
+    },
+    {
+      "resource": "oci_mysql_mysql_db_system",
+      "ok": true,
+      "ops": {
+        "oci/core": [
+          "CreateSubnet",
+          "CreateVcn",
+          "DeleteSubnet",
+          "DeleteVcn",
+          "GetSubnet",
+          "GetVcn"
+        ],
+        "oci/identity": [
+          "ListAvailabilityDomains"
+        ],
+        "oci/mysql": [
+          "CreateDbSystem",
+          "DeleteDbSystem",
+          "GetDbSystem"
+        ]
+      }
+    },
+    {
+      "resource": "oci_objectstorage_bucket",
+      "ok": true,
+      "ops": {
+        "oci/objectstorage": [
+          "CreateBucket",
+          "DeleteBucket",
+          "GetBucket",
+          "GetNamespace",
+          "ListRetentionRules"
+        ]
+      }
+    },
+    {
+      "resource": "oci_objectstorage_object",
+      "ok": true,
+      "ops": {
+        "oci/objectstorage": [
+          "CreateBucket",
+          "DeleteBucket",
+          "DeleteObject",
+          "GetBucket",
+          "GetNamespace",
+          "GetObject",
+          "ListRetentionRules",
+          "PutObject"
+        ]
+      }
+    },
+    {
+      "resource": "oci_ons_notification_topic",
+      "ok": true,
+      "ops": {
+        "oci/ons": [
+          "CreateTopic",
+          "DeleteTopic",
+          "GetTopic"
+        ]
+      }
+    },
+    {
+      "resource": "oci_ons_subscription",
+      "ok": true,
+      "ops": {
+        "oci/ons": [
+          "CreateSubscription",
+          "CreateTopic",
+          "DeleteSubscription",
+          "DeleteTopic",
+          "GetSubscription",
+          "GetTopic"
+        ]
+      }
+    },
+    {
+      "resource": "oci_streaming_stream",
+      "ok": true,
+      "ops": {
+        "oci/streaming": [
+          "CreateStream",
+          "CreateStreamPool",
+          "DeleteStream",
+          "DeleteStreamPool",
+          "GetStream",
+          "GetStreamPool",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_streaming_stream_pool",
+      "ok": true,
+      "ops": {
+        "oci/streaming": [
+          "CreateStreamPool",
+          "DeleteStreamPool",
+          "GetStreamPool",
+          "GetWorkRequest"
+        ]
+      }
+    },
+    {
+      "resource": "oci_vault_secret",
+      "ok": true,
+      "ops": {
+        "oci/kms": [
+          "CreateKey",
+          "CreateVault",
+          "GetKey",
+          "GetVault",
+          "ScheduleKeyDeletion",
+          "ScheduleVaultDeletion"
+        ],
+        "oci/vault": [
+          "CreateSecret",
+          "GetSecret",
+          "ScheduleSecretDeletion"
+        ]
+      }
+    }
+  ]
+}

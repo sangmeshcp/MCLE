@@ -1,0 +1,41 @@
+[service]
+cloud = "ibm"
+name = "resourcemanager"
+display = "Resource Manager"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "resource-controller"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Resource Manager API v2)"
+format = "openapi"
+spec = "specs/ibm/api/resourcemanager.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_resource_group]
+custom = true
+
+[ops.delete_resource_group]
+custom = true
+
+[ops.get_quota_definition]
+custom = true
+
+[ops.get_resource_group]
+custom = true
+
+[ops.list_quota_definitions]
+custom = true
+
+[ops.list_resource_groups]
+custom = true
+
+[ops.update_resource_group]
+custom = true

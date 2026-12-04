@@ -6,7 +6,10 @@
     "resource-controller.instance.retrieve",
     "resource-controller.instance.update",
     "resource-controller.instance.delete",
-    "resource-controller.key.retrieve"
+    "resource-controller.key.retrieve",
+    "resource-controller.key.create",
+    "resource-controller.key.update",
+    "resource-controller.key.delete"
   ],
   "operations": {
     "list_resource_instances": "resource-controller.instance.retrieve",
@@ -17,6 +20,11 @@
     "lock_resource_instance": "resource-controller.instance.update",
     "unlock_resource_instance": "resource-controller.instance.update",
     "cancel_lastop_resource_instance": "resource-controller.instance.delete",
-    "list_resource_keys_for_instance": "resource-controller.key.retrieve"
+    "list_resource_keys_for_instance": "resource-controller.key.retrieve",
+    "list_resource_keys": "resource-controller.key.retrieve",
+    "create_resource_key": "resource-controller.key.create",
+    "get_resource_key": "resource-controller.key.retrieve",
+    "update_resource_key": "resource-controller.key.update",
+    "delete_resource_key": "resource-controller.key.delete"
   }
 }

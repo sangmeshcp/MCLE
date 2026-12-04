@@ -1,0 +1,50 @@
+[service]
+cloud = "ibm"
+name = "atracker"
+display = "Activity Tracker Event Routing"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "atracker"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Activity Tracker Event Routing API v2)"
+format = "openapi"
+spec = "specs/ibm/api/atracker.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_route]
+custom = true
+
+[ops.create_target]
+custom = true
+
+[ops.delete_route]
+custom = true
+
+[ops.delete_target]
+custom = true
+
+[ops.get_route]
+custom = true
+
+[ops.get_target]
+custom = true
+
+[ops.list_routes]
+custom = true
+
+[ops.list_targets]
+custom = true
+
+[ops.replace_route]
+custom = true
+
+[ops.replace_target]
+custom = true

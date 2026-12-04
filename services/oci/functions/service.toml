@@ -1,0 +1,58 @@
+[service]
+cloud = "oci"
+name = "functions"
+display = "Functions"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Functions API 20260325)"
+format = "openapi"
+spec = "specs/oci/api/functions.json"
+version = "20260325"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateApplication]
+custom = true
+
+[ops.CreateFunction]
+custom = true
+
+[ops.DeleteApplication]
+custom = true
+
+[ops.DeleteFunction]
+custom = true
+
+[ops.GetApplication]
+custom = true
+
+[ops.GetFunction]
+custom = true
+
+[ops.GetWorkRequest]
+custom = true
+
+[ops.ListApplications]
+custom = true
+
+[ops.ListFunctions]
+custom = true
+
+[ops.ListWorkRequestErrors]
+custom = true
+
+[ops.ListWorkRequestLogs]
+custom = true
+
+[ops.UpdateApplication]
+custom = true
+
+[ops.UpdateFunction]
+custom = true

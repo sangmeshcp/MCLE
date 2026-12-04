@@ -1,0 +1,28 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Work Requests API (excerpt)",
+  "version": "20160918"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Work Requests API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/workrequests/20160918/) and the OCI SDK.",
+ "paths": {
+  "/20160918/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "WORKREQUEST_READ"
+   }
+  },
+  "/20160918/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "WORKREQUEST_READ"
+   }
+  },
+  "/20160918/workRequests/{workRequestId}/logs": {
+   "get": {
+    "operationId": "ListWorkRequestLogs",
+    "x-mcle-iam-action": "WORKREQUEST_READ"
+   }
+  }
+ }
+}

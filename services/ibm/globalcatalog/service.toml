@@ -1,0 +1,29 @@
+[service]
+cloud = "ibm"
+name = "globalcatalog"
+display = "Global Catalog"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "globalcatalog"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Global Catalog API v1)"
+format = "openapi"
+spec = "specs/ibm/api/globalcatalog.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.get_catalog_entry]
+custom = true
+
+[ops.get_child_objects]
+custom = true
+
+[ops.list_catalog_entries]
+custom = true

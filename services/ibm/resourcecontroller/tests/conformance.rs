@@ -69,6 +69,9 @@ impl CrudDriver for Instances {
             .map(|x| x["name"].as_str().unwrap().to_string())
             .collect()
     }
+    fn deleted(&self, read: &TestResponse) -> bool {
+        read.status == 404 || read.json()["state"] == "removed"
+    }
     fn conflict_on_duplicate(&self) -> bool {
         false
     }

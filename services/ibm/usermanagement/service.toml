@@ -1,0 +1,26 @@
+[service]
+cloud = "ibm"
+name = "usermanagement"
+display = "User Management"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "user-management"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud User Management API v2)"
+format = "openapi"
+spec = "specs/ibm/api/usermanagement.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.get_user_profile]
+custom = true
+
+[ops.list_users]
+custom = true

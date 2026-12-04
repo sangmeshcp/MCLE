@@ -1,0 +1,52 @@
+[service]
+cloud = "oci"
+name = "streaming"
+display = "Streaming"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Streaming API 20180418)"
+format = "openapi"
+spec = "specs/oci/api/streaming.json"
+version = "20180418"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateStream]
+custom = true
+
+[ops.CreateStreamPool]
+custom = true
+
+[ops.DeleteStream]
+custom = true
+
+[ops.DeleteStreamPool]
+custom = true
+
+[ops.GetStream]
+custom = true
+
+[ops.GetStreamPool]
+custom = true
+
+[ops.GetWorkRequest]
+custom = true
+
+[ops.ListStreamPools]
+custom = true
+
+[ops.ListStreams]
+custom = true
+
+[ops.UpdateStream]
+custom = true
+
+[ops.UpdateStreamPool]
+custom = true

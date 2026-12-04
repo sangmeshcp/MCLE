@@ -74,15 +74,47 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "storage", "gcp-storage"),
     ("gcp", "sts", "gcp-sts"),
     ("gcp", "vpcaccess", "gcp-vpcaccess"),
+    ("ibm", "atracker", "ibm-atracker"),
+    ("ibm", "codeengine", "ibm-codeengine"),
+    ("ibm", "containerregistry", "ibm-containerregistry"),
+    ("ibm", "cos", "ibm-cos"),
+    ("ibm", "cosconfig", "ibm-cosconfig"),
+    ("ibm", "dnssvcs", "ibm-dnssvcs"),
+    ("ibm", "eventnotifications", "ibm-eventnotifications"),
+    ("ibm", "globalcatalog", "ibm-globalcatalog"),
+    ("ibm", "globaltagging", "ibm-globaltagging"),
     ("ibm", "iamaccessgroups", "ibm-iamaccessgroups"),
     ("ibm", "iamidentity", "ibm-iamidentity"),
     ("ibm", "iampolicymanagement", "ibm-iampolicymanagement"),
+    ("ibm", "kms", "ibm-kms"),
     ("ibm", "resourcecontroller", "ibm-resourcecontroller"),
+    ("ibm", "resourcemanager", "ibm-resourcemanager"),
+    ("ibm", "secretsmanager", "ibm-secretsmanager"),
+    ("ibm", "transitgateway", "ibm-transitgateway"),
+    ("ibm", "usermanagement", "ibm-usermanagement"),
+    ("ibm", "vpc", "ibm-vpc"),
     ("ibm", "vpcmetadata", "ibm-vpcmetadata"),
+    ("oci", "apigateway", "oci-apigateway"),
+    ("oci", "artifacts", "oci-artifacts"),
     ("oci", "auth", "oci-auth"),
+    ("oci", "containerengine", "oci-containerengine"),
+    ("oci", "core", "oci-core"),
+    ("oci", "database", "oci-database"),
+    ("oci", "dns", "oci-dns"),
+    ("oci", "events", "oci-events"),
+    ("oci", "functions", "oci-functions"),
     ("oci", "identity", "oci-identity"),
     ("oci", "imds", "oci-imds"),
+    ("oci", "kms", "oci-kms"),
+    ("oci", "loadbalancer", "oci-loadbalancer"),
+    ("oci", "logging", "oci-logging"),
+    ("oci", "monitoring", "oci-monitoring"),
+    ("oci", "mysql", "oci-mysql"),
     ("oci", "objectstorage", "oci-objectstorage"),
+    ("oci", "ons", "oci-ons"),
+    ("oci", "streaming", "oci-streaming"),
+    ("oci", "vault", "oci-vault"),
+    ("oci", "workrequests", "oci-workrequests"),
 ];
 
 // `clouds`: cloud names to enable; empty enables every compiled-in cloud.
@@ -295,6 +327,32 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-ibm")]
     if on("ibm") {
         let adapter = mcle_cloud_ibm::adapter(host);
+        #[cfg(feature = "ibm-atracker")]
+        p.services
+            .push(mcle_svc_ibm_atracker::facade(host, &*adapter));
+        #[cfg(feature = "ibm-codeengine")]
+        p.services
+            .push(mcle_svc_ibm_codeengine::facade(host, &*adapter));
+        #[cfg(feature = "ibm-containerregistry")]
+        p.services
+            .push(mcle_svc_ibm_containerregistry::facade(host, &*adapter));
+        #[cfg(feature = "ibm-cos")]
+        p.services.push(mcle_svc_ibm_cos::facade(host, &*adapter));
+        #[cfg(feature = "ibm-cosconfig")]
+        p.services
+            .push(mcle_svc_ibm_cosconfig::facade(host, &*adapter));
+        #[cfg(feature = "ibm-dnssvcs")]
+        p.services
+            .push(mcle_svc_ibm_dnssvcs::facade(host, &*adapter));
+        #[cfg(feature = "ibm-eventnotifications")]
+        p.services
+            .push(mcle_svc_ibm_eventnotifications::facade(host, &*adapter));
+        #[cfg(feature = "ibm-globalcatalog")]
+        p.services
+            .push(mcle_svc_ibm_globalcatalog::facade(host, &*adapter));
+        #[cfg(feature = "ibm-globaltagging")]
+        p.services
+            .push(mcle_svc_ibm_globaltagging::facade(host, &*adapter));
         #[cfg(feature = "ibm-iamaccessgroups")]
         p.services
             .push(mcle_svc_ibm_iamaccessgroups::facade(host, &*adapter));
@@ -304,9 +362,25 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "ibm-iampolicymanagement")]
         p.services
             .push(mcle_svc_ibm_iampolicymanagement::facade(host, &*adapter));
+        #[cfg(feature = "ibm-kms")]
+        p.services.push(mcle_svc_ibm_kms::facade(host, &*adapter));
         #[cfg(feature = "ibm-resourcecontroller")]
         p.services
             .push(mcle_svc_ibm_resourcecontroller::facade(host, &*adapter));
+        #[cfg(feature = "ibm-resourcemanager")]
+        p.services
+            .push(mcle_svc_ibm_resourcemanager::facade(host, &*adapter));
+        #[cfg(feature = "ibm-secretsmanager")]
+        p.services
+            .push(mcle_svc_ibm_secretsmanager::facade(host, &*adapter));
+        #[cfg(feature = "ibm-transitgateway")]
+        p.services
+            .push(mcle_svc_ibm_transitgateway::facade(host, &*adapter));
+        #[cfg(feature = "ibm-usermanagement")]
+        p.services
+            .push(mcle_svc_ibm_usermanagement::facade(host, &*adapter));
+        #[cfg(feature = "ibm-vpc")]
+        p.services.push(mcle_svc_ibm_vpc::facade(host, &*adapter));
         #[cfg(feature = "ibm-vpcmetadata")]
         p.services
             .push(mcle_svc_ibm_vpcmetadata::facade(host, &*adapter));
@@ -316,16 +390,61 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-oci")]
     if on("oci") {
         let adapter = mcle_cloud_oci::adapter(host);
+        #[cfg(feature = "oci-apigateway")]
+        p.services
+            .push(mcle_svc_oci_apigateway::facade(host, &*adapter));
+        #[cfg(feature = "oci-artifacts")]
+        p.services
+            .push(mcle_svc_oci_artifacts::facade(host, &*adapter));
         #[cfg(feature = "oci-auth")]
         p.services.push(mcle_svc_oci_auth::facade(host, &*adapter));
+        #[cfg(feature = "oci-containerengine")]
+        p.services
+            .push(mcle_svc_oci_containerengine::facade(host, &*adapter));
+        #[cfg(feature = "oci-core")]
+        p.services.push(mcle_svc_oci_core::facade(host, &*adapter));
+        #[cfg(feature = "oci-database")]
+        p.services
+            .push(mcle_svc_oci_database::facade(host, &*adapter));
+        #[cfg(feature = "oci-dns")]
+        p.services.push(mcle_svc_oci_dns::facade(host, &*adapter));
+        #[cfg(feature = "oci-events")]
+        p.services
+            .push(mcle_svc_oci_events::facade(host, &*adapter));
+        #[cfg(feature = "oci-functions")]
+        p.services
+            .push(mcle_svc_oci_functions::facade(host, &*adapter));
         #[cfg(feature = "oci-identity")]
         p.services
             .push(mcle_svc_oci_identity::facade(host, &*adapter));
         #[cfg(feature = "oci-imds")]
         p.services.push(mcle_svc_oci_imds::facade(host, &*adapter));
+        #[cfg(feature = "oci-kms")]
+        p.services.push(mcle_svc_oci_kms::facade(host, &*adapter));
+        #[cfg(feature = "oci-loadbalancer")]
+        p.services
+            .push(mcle_svc_oci_loadbalancer::facade(host, &*adapter));
+        #[cfg(feature = "oci-logging")]
+        p.services
+            .push(mcle_svc_oci_logging::facade(host, &*adapter));
+        #[cfg(feature = "oci-monitoring")]
+        p.services
+            .push(mcle_svc_oci_monitoring::facade(host, &*adapter));
+        #[cfg(feature = "oci-mysql")]
+        p.services.push(mcle_svc_oci_mysql::facade(host, &*adapter));
         #[cfg(feature = "oci-objectstorage")]
         p.services
             .push(mcle_svc_oci_objectstorage::facade(host, &*adapter));
+        #[cfg(feature = "oci-ons")]
+        p.services.push(mcle_svc_oci_ons::facade(host, &*adapter));
+        #[cfg(feature = "oci-streaming")]
+        p.services
+            .push(mcle_svc_oci_streaming::facade(host, &*adapter));
+        #[cfg(feature = "oci-vault")]
+        p.services.push(mcle_svc_oci_vault::facade(host, &*adapter));
+        #[cfg(feature = "oci-workrequests")]
+        p.services
+            .push(mcle_svc_oci_workrequests::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_oci::evaluators(host));
         p.adapters.push(adapter);
     }

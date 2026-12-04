@@ -182,6 +182,21 @@ impl ServiceFacade for IamIdentity {
             "urn:ibm:params:oauth:grant-type:assume" => {
                 (tokens::profile_id(profile()?), Value::Null)
             }
+            "refresh_token" => {
+                let now = self.host.clock.now().unix_timestamp();
+                let c = input
+                    .body_str("refresh_token")
+                    .and_then(mcle_identity::jwt_claims)
+                    .filter(|c| c["typ"] == "refresh" && c["exp"].as_i64().is_some_and(|e| e > now))
+                    .ok_or_else(|| {
+                        CloudError::invalid("Provided refresh token is invalid.")
+                            .with_code("BXNIM0407E")
+                    })?;
+                (
+                    c["iam_id"].as_str().unwrap_or_default().to_string(),
+                    c["extra"].clone(),
+                )
+            }
             _ => {
                 return Err(
                     CloudError::invalid(format!("Unsupported grant type `{grant}`."))
@@ -189,11 +204,20 @@ impl ServiceFacade for IamIdentity {
                 )
             }
         };
-        let (token, _, exp) =
-            tokens::access_token(&self.host, &ctx.public_base_url, &iam_id, grant, extra);
+        let (token, iat, exp) = tokens::access_token(
+            &self.host,
+            &ctx.public_base_url,
+            &iam_id,
+            grant,
+            extra.clone(),
+        );
+        let refresh = tokens::sign(&json!({
+            "typ": "refresh", "iam_id": iam_id, "extra": extra, "iat": iat,
+            "exp": iat + tokens::REFRESH_LIFETIME_SECS,
+        }));
         Ok(OpOutput::json(json!({
             "access_token": token,
-            "refresh_token": "not_supported",
+            "refresh_token": refresh,
             "token_type": "Bearer",
             "expires_in": tokens::LIFETIME_SECS,
             "expiration": exp,

@@ -169,11 +169,166 @@ ref = "UNPINNED"
 status = "excerpt"
 
 [[spec]]
+path = "specs/oci/api/core.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/logging.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/ons.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/events.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/monitoring.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/streaming.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/artifacts.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/kms.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/vault.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/dns.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/functions.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/loadbalancer.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/containerengine.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/apigateway.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/database.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/mysql.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/oci/api/workrequests.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
 path = "specs/oci/api/identity.json"
 source = "MCLE-authored (see x-mcle-excerpt in the file)"
 format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
 [[spec]]
 path = "specs/aws/api/sns.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/sns/service/2010-03-31/sns-2010-03-31.json"
@@ -549,6 +704,8 @@ format = "openapi"
 ref = "UNPINNED"
 license = "Oracle Corporation (proprietary; not redistributable)"
 status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
 
 [[spec]]
 path = "specs/ibm/api/resourcecontroller.json"
@@ -557,6 +714,8 @@ format = "openapi"
 ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
+tracks = "https://github.com/IBM/platform-services-go-sdk"
+tracks_ref = "v0.103.2"
 
 [[spec]]
 path = "specs/ibm/api/iamidentity.json"
@@ -565,6 +724,8 @@ format = "openapi"
 ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
+tracks = "https://github.com/IBM/platform-services-go-sdk"
+tracks_ref = "v0.103.2"
 
 [[spec]]
 path = "specs/aws/api/ecr.json"
@@ -623,12 +784,164 @@ ref = "UNPINNED"
 status = "excerpt"
 
 [[spec]]
+path = "specs/ibm/api/resourcemanager.json"
+source = "https://cloud.ibm.com/apidocs/resource-controller/resource-manager (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/platform-services-go-sdk"
+tracks_ref = "v0.103.2"
+
+[[spec]]
+path = "specs/ibm/api/usermanagement.json"
+source = "https://cloud.ibm.com/apidocs/user-management (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/platform-services-go-sdk"
+tracks_ref = "v0.103.2"
+
+[[spec]]
+path = "specs/ibm/api/globalcatalog.json"
+source = "https://cloud.ibm.com/apidocs/resource-catalog/global-catalog (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/platform-services-go-sdk"
+tracks_ref = "v0.103.2"
+
+[[spec]]
+path = "specs/ibm/api/globaltagging.json"
+source = "https://cloud.ibm.com/apidocs/tagging (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/platform-services-go-sdk"
+tracks_ref = "v0.103.2"
+
+[[spec]]
+path = "specs/ibm/api/vpc.json"
+source = "https://cloud.ibm.com/apidocs/vpc/latest (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/vpc-go-sdk"
+tracks_ref = "v0.93.0"
+
+[[spec]]
+path = "specs/ibm/api/kms.json"
+source = "https://cloud.ibm.com/apidocs/key-protect (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/keyprotect-go-client"
+tracks_ref = "v0.17.2"
+
+[[spec]]
+path = "specs/ibm/api/secretsmanager.json"
+source = "https://cloud.ibm.com/apidocs/secrets-manager/secrets-manager-v2 (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/secrets-manager-go-sdk"
+tracks_ref = "v2.0.24"
+
+[[spec]]
+path = "specs/ibm/api/codeengine.json"
+source = "https://cloud.ibm.com/apidocs/codeengine/v2 (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/code-engine-go-sdk"
+tracks_ref = "v6.0.20"
+
+[[spec]]
+path = "specs/ibm/api/containerregistry.json"
+source = "https://cloud.ibm.com/apidocs/container-registry (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/container-registry-go-sdk"
+tracks_ref = "v1.4.0"
+
+[[spec]]
+path = "specs/ibm/api/transitgateway.json"
+source = "https://cloud.ibm.com/apidocs/transit-gateway (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/networking-go-sdk"
+tracks_ref = "v0.55.0"
+
+[[spec]]
+path = "specs/ibm/api/dnssvcs.json"
+source = "https://cloud.ibm.com/apidocs/dns-svcs (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/networking-go-sdk"
+tracks_ref = "v0.55.0"
+
+[[spec]]
+path = "specs/ibm/api/atracker.json"
+source = "https://cloud.ibm.com/apidocs/atracker (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/platform-services-go-sdk"
+tracks_ref = "v0.103.2"
+
+[[spec]]
+path = "specs/ibm/api/eventnotifications.json"
+source = "https://cloud.ibm.com/apidocs/event-notifications (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/event-notifications-go-admin-sdk"
+tracks_ref = "v0.25.0"
+
+[[spec]]
+path = "specs/ibm/api/cos.json"
+source = "https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-compatibility-api (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/ibm-cos-sdk-go"
+tracks_ref = "v1.12.2"
+
+[[spec]]
+path = "specs/ibm/api/cosconfig.json"
+source = "https://cloud.ibm.com/apidocs/cos/cos-configuration (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/ibm-cos-sdk-go-config"
+tracks_ref = "v2.3.0"
+
+[[spec]]
 path = "specs/ibm/api/iamaccessgroups.json"
 source = "https://cloud.ibm.com/apidocs/iam-access-groups (verified against, no OpenAPI published)"
 format = "openapi"
 ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
+tracks = "https://github.com/IBM/platform-services-go-sdk"
+tracks_ref = "v0.103.2"
 
 [[spec]]
 path = "specs/ibm/api/iampolicymanagement.json"
@@ -637,6 +950,8 @@ format = "openapi"
 ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
+tracks = "https://github.com/IBM/platform-services-go-sdk"
+tracks_ref = "v0.103.2"
 
 [[spec]]
 path = "specs/azure/api/appinsights-components.json"

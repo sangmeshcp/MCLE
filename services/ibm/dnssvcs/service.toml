@@ -1,0 +1,62 @@
+[service]
+cloud = "ibm"
+name = "dnssvcs"
+display = "DNS Services"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "dns-svcs"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud DNS Services API)"
+format = "openapi"
+spec = "specs/ibm/api/dnssvcs.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_dnszone]
+custom = true
+
+[ops.create_permitted_network]
+custom = true
+
+[ops.create_resource_record]
+custom = true
+
+[ops.delete_dnszone]
+custom = true
+
+[ops.delete_permitted_network]
+custom = true
+
+[ops.delete_resource_record]
+custom = true
+
+[ops.get_dnszone]
+custom = true
+
+[ops.get_permitted_network]
+custom = true
+
+[ops.get_resource_record]
+custom = true
+
+[ops.list_dnszones]
+custom = true
+
+[ops.list_permitted_networks]
+custom = true
+
+[ops.list_resource_records]
+custom = true
+
+[ops.update_dnszone]
+custom = true
+
+[ops.update_resource_record]
+custom = true

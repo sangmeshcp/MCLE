@@ -1,0 +1,28 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Global Catalog API v1 (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/resource-catalog/global-catalog and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/api/v1": {
+   "get": {
+    "operationId": "list_catalog_entries",
+    "x-mcle-iam-action": "globalcatalog.entry.list"
+   }
+  },
+  "/api/v1/{id}": {
+   "get": {
+    "operationId": "get_catalog_entry",
+    "x-mcle-iam-action": "globalcatalog.entry.read"
+   }
+  },
+  "/api/v1/{id}/{kind}": {
+   "get": {
+    "operationId": "get_child_objects",
+    "x-mcle-iam-action": "globalcatalog.entry.read"
+   }
+  }
+ }
+}

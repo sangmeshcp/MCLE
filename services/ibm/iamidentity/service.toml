@@ -7,6 +7,7 @@ engines = []
 owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
+signing_name = "iam"
 
 [service.api]
 source = "IBM Cloud IAM Identity"

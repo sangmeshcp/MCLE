@@ -61,7 +61,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn head_object(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_buckets(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_objects(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -141,9 +155,17 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.head_bucket(ctx, Request { body, raw: input }).await?)
         }
+        super::op::HEAD_OBJECT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.head_object(ctx, Request { body, raw: input }).await?)
+        }
         super::op::LIST_BUCKETS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_buckets(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_OBJECTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_objects(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_RETENTION_RULES => {
             let body: serde_json::Value = decode(&input.body)?;

@@ -1,0 +1,46 @@
+[service]
+cloud = "oci"
+name = "mysql"
+display = "MySQL HeatWave"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI MySQL Database Service API 20190415)"
+format = "openapi"
+spec = "specs/oci/api/mysql.json"
+version = "20190415"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateDbSystem]
+custom = true
+
+[ops.DeleteDbSystem]
+custom = true
+
+[ops.GetDbSystem]
+custom = true
+
+[ops.ListDbSystems]
+custom = true
+
+[ops.ListShapes]
+custom = true
+
+[ops.ListVersions]
+custom = true
+
+[ops.StartDbSystem]
+custom = true
+
+[ops.StopDbSystem]
+custom = true
+
+[ops.UpdateDbSystem]
+custom = true

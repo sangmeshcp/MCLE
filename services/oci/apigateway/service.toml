@@ -1,0 +1,58 @@
+[service]
+cloud = "oci"
+name = "apigateway"
+display = "API Gateway"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI API Gateway API 20190501)"
+format = "openapi"
+spec = "specs/oci/api/apigateway.json"
+version = "20190501"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateDeployment]
+custom = true
+
+[ops.CreateGateway]
+custom = true
+
+[ops.DeleteDeployment]
+custom = true
+
+[ops.DeleteGateway]
+custom = true
+
+[ops.GetDeployment]
+custom = true
+
+[ops.GetGateway]
+custom = true
+
+[ops.GetWorkRequest]
+custom = true
+
+[ops.ListDeployments]
+custom = true
+
+[ops.ListGateways]
+custom = true
+
+[ops.ListWorkRequestErrors]
+custom = true
+
+[ops.ListWorkRequestLogs]
+custom = true
+
+[ops.UpdateDeployment]
+custom = true
+
+[ops.UpdateGateway]
+custom = true

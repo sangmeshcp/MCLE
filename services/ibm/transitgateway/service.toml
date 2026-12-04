@@ -1,0 +1,53 @@
+[service]
+cloud = "ibm"
+name = "transitgateway"
+display = "Transit Gateway"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "transit"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Transit Gateway API)"
+format = "openapi"
+spec = "specs/ibm/api/transitgateway.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_transit_gateway]
+custom = true
+
+[ops.create_transit_gateway_connection]
+custom = true
+
+[ops.delete_transit_gateway]
+custom = true
+
+[ops.delete_transit_gateway_connection]
+custom = true
+
+[ops.get_transit_gateway]
+custom = true
+
+[ops.get_transit_gateway_connection]
+custom = true
+
+[ops.list_gateway_locations]
+custom = true
+
+[ops.list_transit_gateway_connections]
+custom = true
+
+[ops.list_transit_gateways]
+custom = true
+
+[ops.update_transit_gateway]
+custom = true
+
+[ops.update_transit_gateway_connection]
+custom = true

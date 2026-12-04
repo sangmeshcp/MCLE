@@ -1,0 +1,350 @@
+[service]
+cloud = "ibm"
+name = "vpc"
+display = "VPC Infrastructure"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "iaas"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud VPC API)"
+format = "openapi"
+spec = "specs/ibm/api/vpc.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.create_floating_ip]
+custom = true
+
+[ops.create_instance]
+custom = true
+
+[ops.create_instance_action]
+custom = true
+
+[ops.create_key]
+custom = true
+
+[ops.create_load_balancer]
+custom = true
+
+[ops.create_load_balancer_listener]
+custom = true
+
+[ops.create_load_balancer_pool]
+custom = true
+
+[ops.create_load_balancer_pool_member]
+custom = true
+
+[ops.create_network_acl]
+custom = true
+
+[ops.create_network_acl_rule]
+custom = true
+
+[ops.create_public_gateway]
+custom = true
+
+[ops.create_security_group]
+custom = true
+
+[ops.create_security_group_rule]
+custom = true
+
+[ops.create_subnet]
+custom = true
+
+[ops.create_subnet_reserved_ip]
+custom = true
+
+[ops.create_volume]
+custom = true
+
+[ops.create_vpc]
+custom = true
+
+[ops.create_vpc_address_prefix]
+custom = true
+
+[ops.create_vpc_routing_table]
+custom = true
+
+[ops.delete_floating_ip]
+custom = true
+
+[ops.delete_instance]
+custom = true
+
+[ops.delete_key]
+custom = true
+
+[ops.delete_load_balancer]
+custom = true
+
+[ops.delete_load_balancer_listener]
+custom = true
+
+[ops.delete_load_balancer_pool]
+custom = true
+
+[ops.delete_load_balancer_pool_member]
+custom = true
+
+[ops.delete_network_acl]
+custom = true
+
+[ops.delete_network_acl_rule]
+custom = true
+
+[ops.delete_public_gateway]
+custom = true
+
+[ops.delete_security_group]
+custom = true
+
+[ops.delete_security_group_rule]
+custom = true
+
+[ops.delete_subnet]
+custom = true
+
+[ops.delete_subnet_reserved_ip]
+custom = true
+
+[ops.delete_volume]
+custom = true
+
+[ops.delete_vpc]
+custom = true
+
+[ops.delete_vpc_address_prefix]
+custom = true
+
+[ops.delete_vpc_routing_table]
+custom = true
+
+[ops.get_floating_ip]
+custom = true
+
+[ops.get_image]
+custom = true
+
+[ops.get_instance]
+custom = true
+
+[ops.get_instance_initialization]
+custom = true
+
+[ops.get_instance_network_interface]
+custom = true
+
+[ops.get_instance_profile]
+custom = true
+
+[ops.get_instance_volume_attachment]
+custom = true
+
+[ops.get_key]
+custom = true
+
+[ops.get_load_balancer]
+custom = true
+
+[ops.get_load_balancer_listener]
+custom = true
+
+[ops.get_load_balancer_pool]
+custom = true
+
+[ops.get_load_balancer_pool_member]
+custom = true
+
+[ops.get_network_acl]
+custom = true
+
+[ops.get_network_acl_rule]
+custom = true
+
+[ops.get_public_gateway]
+custom = true
+
+[ops.get_security_group]
+custom = true
+
+[ops.get_security_group_rule]
+custom = true
+
+[ops.get_security_group_target]
+custom = true
+
+[ops.get_subnet]
+custom = true
+
+[ops.get_subnet_reserved_ip]
+custom = true
+
+[ops.get_volume]
+custom = true
+
+[ops.get_vpc]
+custom = true
+
+[ops.get_vpc_address_prefix]
+custom = true
+
+[ops.get_vpc_default_network_acl]
+custom = true
+
+[ops.get_vpc_default_routing_table]
+custom = true
+
+[ops.get_vpc_default_security_group]
+custom = true
+
+[ops.get_vpc_routing_table]
+custom = true
+
+[ops.list_floating_ips]
+custom = true
+
+[ops.list_images]
+custom = true
+
+[ops.list_instance_network_interfaces]
+custom = true
+
+[ops.list_instance_profiles]
+custom = true
+
+[ops.list_instance_volume_attachments]
+custom = true
+
+[ops.list_instances]
+custom = true
+
+[ops.list_keys]
+custom = true
+
+[ops.list_load_balancer_listeners]
+custom = true
+
+[ops.list_load_balancer_pool_members]
+custom = true
+
+[ops.list_load_balancer_pools]
+custom = true
+
+[ops.list_load_balancer_profiles]
+custom = true
+
+[ops.list_load_balancers]
+custom = true
+
+[ops.list_network_acl_rules]
+custom = true
+
+[ops.list_network_acls]
+custom = true
+
+[ops.list_public_gateways]
+custom = true
+
+[ops.list_region_zones]
+custom = true
+
+[ops.list_regions]
+custom = true
+
+[ops.list_security_group_rules]
+custom = true
+
+[ops.list_security_group_targets]
+custom = true
+
+[ops.list_security_groups]
+custom = true
+
+[ops.list_subnet_reserved_ips]
+custom = true
+
+[ops.list_subnets]
+custom = true
+
+[ops.list_volume_profiles]
+custom = true
+
+[ops.list_volumes]
+custom = true
+
+[ops.list_vpc_address_prefixes]
+custom = true
+
+[ops.list_vpc_routing_tables]
+custom = true
+
+[ops.list_vpcs]
+custom = true
+
+[ops.set_subnet_public_gateway]
+custom = true
+
+[ops.unset_subnet_public_gateway]
+custom = true
+
+[ops.update_floating_ip]
+custom = true
+
+[ops.update_instance]
+custom = true
+
+[ops.update_key]
+custom = true
+
+[ops.update_load_balancer]
+custom = true
+
+[ops.update_load_balancer_listener]
+custom = true
+
+[ops.update_load_balancer_pool]
+custom = true
+
+[ops.update_load_balancer_pool_member]
+custom = true
+
+[ops.update_network_acl]
+custom = true
+
+[ops.update_network_acl_rule]
+custom = true
+
+[ops.update_public_gateway]
+custom = true
+
+[ops.update_security_group]
+custom = true
+
+[ops.update_security_group_rule]
+custom = true
+
+[ops.update_subnet]
+custom = true
+
+[ops.update_subnet_reserved_ip]
+custom = true
+
+[ops.update_volume]
+custom = true
+
+[ops.update_vpc]
+custom = true
+
+[ops.update_vpc_routing_table]
+custom = true

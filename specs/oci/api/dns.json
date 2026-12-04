@@ -1,0 +1,66 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI DNS API (excerpt)",
+  "version": "20180115"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI DNS API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/dns/20180115/) and the OCI SDK.",
+ "paths": {
+  "/20180115/zones": {
+   "post": {
+    "operationId": "CreateZone",
+    "x-mcle-iam-action": "DNS_ZONE_CREATE"
+   },
+   "get": {
+    "operationId": "ListZones",
+    "x-mcle-iam-action": "DNS_ZONE_INSPECT"
+   }
+  },
+  "/20180115/zones/{zoneNameOrId}": {
+   "get": {
+    "operationId": "GetZone",
+    "x-mcle-iam-action": "DNS_ZONE_READ"
+   },
+   "put": {
+    "operationId": "UpdateZone",
+    "x-mcle-iam-action": "DNS_ZONE_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteZone",
+    "x-mcle-iam-action": "DNS_ZONE_DELETE"
+   }
+  },
+  "/20180115/zones/{zoneNameOrId}/records": {
+   "get": {
+    "operationId": "GetZoneRecords",
+    "x-mcle-iam-action": "DNS_RECORD_READ"
+   },
+   "patch": {
+    "operationId": "PatchZoneRecords",
+    "x-mcle-iam-action": "DNS_RECORD_UPDATE"
+   },
+   "put": {
+    "operationId": "UpdateZoneRecords",
+    "x-mcle-iam-action": "DNS_RECORD_UPDATE"
+   }
+  },
+  "/20180115/zones/{zoneNameOrId}/records/{domain}/{rtype}": {
+   "get": {
+    "operationId": "GetRRSet",
+    "x-mcle-iam-action": "DNS_RECORD_READ"
+   },
+   "put": {
+    "operationId": "UpdateRRSet",
+    "x-mcle-iam-action": "DNS_RECORD_UPDATE"
+   },
+   "patch": {
+    "operationId": "PatchRRSet",
+    "x-mcle-iam-action": "DNS_RECORD_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteRRSet",
+    "x-mcle-iam-action": "DNS_RECORD_DELETE"
+   }
+  }
+ }
+}

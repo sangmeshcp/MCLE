@@ -1,0 +1,54 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Vault Secret Management API (excerpt)",
+  "version": "20180608"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Vault Secret Management API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/secretmgmt/20180608/) and the OCI SDK.",
+ "paths": {
+  "/20180608/secrets": {
+   "post": {
+    "operationId": "CreateSecret",
+    "x-mcle-iam-action": "SECRET_CREATE"
+   },
+   "get": {
+    "operationId": "ListSecrets",
+    "x-mcle-iam-action": "SECRET_INSPECT"
+   }
+  },
+  "/20180608/secrets/{secretId}": {
+   "get": {
+    "operationId": "GetSecret",
+    "x-mcle-iam-action": "SECRET_READ"
+   },
+   "put": {
+    "operationId": "UpdateSecret",
+    "x-mcle-iam-action": "SECRET_UPDATE"
+   }
+  },
+  "/20180608/secrets/{secretId}/actions/scheduleDeletion": {
+   "post": {
+    "operationId": "ScheduleSecretDeletion",
+    "x-mcle-iam-action": "SECRET_DELETE"
+   }
+  },
+  "/20180608/secrets/{secretId}/actions/cancelDeletion": {
+   "post": {
+    "operationId": "CancelSecretDeletion",
+    "x-mcle-iam-action": "SECRET_DELETE"
+   }
+  },
+  "/20180608/secrets/{secretId}/versions": {
+   "get": {
+    "operationId": "ListSecretVersions",
+    "x-mcle-iam-action": "SECRET_VERSION_INSPECT"
+   }
+  },
+  "/20180608/secrets/{secretId}/version/{secretVersionNumber}": {
+   "get": {
+    "operationId": "GetSecretVersion",
+    "x-mcle-iam-action": "SECRET_VERSION_READ"
+   }
+  }
+ }
+}

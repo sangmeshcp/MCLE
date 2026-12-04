@@ -1,0 +1,838 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+mod compute;
+mod lb;
+mod members;
+mod network;
+mod statics;
+
+use mcle_cloud_ibm::access::not_found;
+use mcle_cloud_ibm::records::{self, conflict, Kind as Store, Records};
+use mcle_sdk::{
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Map, Value};
+use std::sync::Arc;
+
+/// A VPC resource kind: its collection path under `/v1`, the op-name noun, the
+/// `resource_type` it reports, the path parameter of its parent (for nested kinds) and its
+/// status field with the value it settles at.
+pub(crate) struct Kind {
+    pub store: Store,
+    pub path: &'static str,
+    pub noun: &'static str,
+    pub plural: &'static str,
+    pub rtype: &'static str,
+    pub parent: Option<(&'static str, &'static Kind)>,
+    pub status: Option<(&'static str, &'static str)>,
+    pub crn: bool,
+}
+
+macro_rules! kind {
+    ($key:literal, $noun:literal, $plural:literal, $path:literal, $rtype:literal, $parent:expr, $status:expr, $crn:literal) => {
+        Kind {
+            store: Store::new(concat!("vpc.", $key), $noun),
+            path: $path,
+            noun: $key,
+            plural: $plural,
+            rtype: $rtype,
+            parent: $parent,
+            status: $status,
+            crn: $crn,
+        }
+    };
+}
+
+pub(crate) static VPC: Kind = kind!(
+    "vpc",
+    "VPC",
+    "vpcs",
+    "vpcs",
+    "vpc",
+    None,
+    Some(("status", "available")),
+    true
+);
+pub(crate) static PREFIX: Kind = kind!(
+    "vpc_address_prefix",
+    "Address prefix",
+    "vpc_address_prefixes",
+    "address_prefixes",
+    "address_prefix",
+    Some(("vpc_id", &VPC)),
+    None,
+    false
+);
+pub(crate) static TABLE: Kind = kind!(
+    "vpc_routing_table",
+    "Routing table",
+    "vpc_routing_tables",
+    "routing_tables",
+    "routing_table",
+    Some(("vpc_id", &VPC)),
+    Some(("lifecycle_state", "stable")),
+    true
+);
+pub(crate) static SUBNET: Kind = kind!(
+    "subnet",
+    "Subnet",
+    "subnets",
+    "subnets",
+    "subnet",
+    None,
+    Some(("status", "available")),
+    true
+);
+pub(crate) static SG: Kind = kind!(
+    "security_group",
+    "Security group",
+    "security_groups",
+    "security_groups",
+    "security_group",
+    None,
+    None,
+    true
+);
+pub(crate) static SG_RULE: Kind = kind!(
+    "security_group_rule",
+    "Security group rule",
+    "security_group_rules",
+    "rules",
+    "security_group_rule",
+    Some(("security_group_id", &SG)),
+    None,
+    false
+);
+pub(crate) static ACL: Kind = kind!(
+    "network_acl",
+    "Network ACL",
+    "network_acls",
+    "network_acls",
+    "network_acl",
+    None,
+    None,
+    true
+);
+pub(crate) static ACL_RULE: Kind = kind!(
+    "network_acl_rule",
+    "Network ACL rule",
+    "network_acl_rules",
+    "rules",
+    "network_acl_rule",
+    Some(("network_acl_id", &ACL)),
+    None,
+    false
+);
+pub(crate) static PGW: Kind = kind!(
+    "public_gateway",
+    "Public gateway",
+    "public_gateways",
+    "public_gateways",
+    "public_gateway",
+    None,
+    Some(("status", "available")),
+    true
+);
+pub(crate) static FIP: Kind = kind!(
+    "floating_ip",
+    "Floating IP",
+    "floating_ips",
+    "floating_ips",
+    "floating_ip",
+    None,
+    Some(("status", "available")),
+    true
+);
+pub(crate) static KEY: Kind = kind!("key", "Key", "keys", "keys", "key", None, None, true);
+pub(crate) static VOLUME: Kind = kind!(
+    "volume",
+    "Volume",
+    "volumes",
+    "volumes",
+    "volume",
+    None,
+    Some(("status", "available")),
+    true
+);
+pub(crate) static INSTANCE: Kind = kind!(
+    "instance",
+    "Instance",
+    "instances",
+    "instances",
+    "instance",
+    None,
+    Some(("status", "running")),
+    true
+);
+pub(crate) static LB: Kind = kind!(
+    "load_balancer",
+    "Load balancer",
+    "load_balancers",
+    "load_balancers",
+    "load_balancer",
+    None,
+    Some(("provisioning_status", "active")),
+    true
+);
+pub(crate) static POOL: Kind = kind!(
+    "load_balancer_pool",
+    "Load balancer pool",
+    "load_balancer_pools",
+    "pools",
+    "load_balancer_pool",
+    Some(("load_balancer_id", &LB)),
+    Some(("provisioning_status", "active")),
+    false
+);
+pub(crate) static LISTENER: Kind = kind!(
+    "load_balancer_listener",
+    "Load balancer listener",
+    "load_balancer_listeners",
+    "listeners",
+    "load_balancer_listener",
+    Some(("load_balancer_id", &LB)),
+    Some(("provisioning_status", "active")),
+    false
+);
+
+pub(crate) static RESERVED_IP: Kind = kind!(
+    "subnet_reserved_ip",
+    "Reserved IP",
+    "subnet_reserved_ips",
+    "reserved_ips",
+    "subnet_reserved_ip",
+    Some(("subnet_id", &SUBNET)),
+    Some(("lifecycle_state", "stable")),
+    false
+);
+pub(crate) static MEMBER: Kind = kind!(
+    "load_balancer_pool_member",
+    "Load balancer pool member",
+    "load_balancer_pool_members",
+    "members",
+    "load_balancer_pool_member",
+    Some(("pool_id", &POOL)),
+    Some(("provisioning_status", "active")),
+    false
+);
+
+static KINDS: [&Kind; 16] = [
+    &VPC, &PREFIX, &TABLE, &SUBNET, &SG, &SG_RULE, &ACL, &ACL_RULE, &PGW, &FIP, &KEY, &VOLUME,
+    &INSTANCE, &LB, &POOL, &LISTENER,
+];
+
+/// Fields whose value is a reference to another resource, and the kind it names.
+static REFS: [(&str, &Kind); 11] = [
+    ("vpc", &VPC),
+    ("subnet", &SUBNET),
+    ("network_acl", &ACL),
+    ("routing_table", &TABLE),
+    ("public_gateway", &PGW),
+    ("default_pool", &POOL),
+    ("volume", &VOLUME),
+    ("instance", &INSTANCE),
+    ("floating_ip", &FIP),
+    ("load_balancer", &LB),
+    ("security_group", &SG),
+];
+
+pub struct Vpc {
+    pub(crate) records: Records,
+}
+
+pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    Arc::new(Vpc {
+        records: Records::new(host),
+    })
+}
+
+/// Request state shared by the handlers: the region and the base of `href`s.
+pub(crate) struct Req<'a> {
+    pub ctx: &'a RequestContext,
+    pub input: &'a OpInput,
+    pub region: String,
+}
+
+impl Req<'_> {
+    pub fn base(&self) -> String {
+        format!("https://{}.iaas.cloud.ibm.com/v1", self.region)
+    }
+
+    pub fn param(&self, k: &str) -> &str {
+        self.input.param(k).unwrap_or_default()
+    }
+
+    pub fn zone(&self, name: &str) -> Value {
+        json!({"name": name, "href": format!("{}/regions/{}/zones/{name}", self.base(), self.region)})
+    }
+}
+
+pub(crate) fn invalid(msg: impl Into<String>) -> CloudError {
+    records::invalid(msg).with_code("validation_invalid_argument")
+}
+
+/// The body with fields starting with `_` (MCLE's own bookkeeping) removed.
+pub(crate) fn view(v: &Value) -> Value {
+    match v {
+        Value::Object(m) => Value::Object(
+            m.iter()
+                .filter(|(k, _)| !k.starts_with('_'))
+                .map(|(k, v)| (k.clone(), v.clone()))
+                .collect(),
+        ),
+        v => v.clone(),
+    }
+}
+
+pub(crate) fn id_of(v: &Value) -> Option<&str> {
+    v.get("id").and_then(Value::as_str).or_else(|| {
+        v.get("crn")
+            .or_else(|| v.get("href"))
+            .and_then(Value::as_str)
+            .and_then(|s| s.rsplit([':', '/']).next())
+    })
+}
+
+impl Vpc {
+    pub(crate) fn get(&self, r: &Req, kind: &Kind, id: &str) -> Result<Value, CloudError> {
+        self.records.get(r.ctx, &kind.store, id)
+    }
+
+    pub(crate) fn find(&self, r: &Req, kind: &Kind, id: &str) -> Option<Value> {
+        self.records.find(r.ctx, &kind.store, id)
+    }
+
+    pub(crate) fn all(&self, r: &Req, kind: &Kind) -> Vec<Value> {
+        let mut v = self.records.all(r.ctx, &kind.store);
+        v.sort_by(|a, b| a["created_at"].as_str().cmp(&b["created_at"].as_str()));
+        v
+    }
+
+    pub(crate) fn children(&self, r: &Req, kind: &Kind, parent: &str) -> Vec<Value> {
+        self.all(r, kind)
+            .into_iter()
+            .filter(|c| c["_parent"] == parent)
+            .collect()
+    }
+
+    pub(crate) fn put(&self, r: &Req, kind: &Kind, v: &Value) -> Result<(), CloudError> {
+        self.records
+            .put(r.ctx, &kind.store, v["id"].as_str().unwrap_or_default(), v)
+    }
+
+    pub(crate) fn remove(&self, r: &Req, kind: &Kind, id: &str) -> Result<Value, CloudError> {
+        self.records.delete(r.ctx, &kind.store, id)
+    }
+
+    pub(crate) fn remove_children(
+        &self,
+        r: &Req,
+        kind: &Kind,
+        parent: &str,
+    ) -> Result<(), CloudError> {
+        for c in self.children(r, kind, parent) {
+            self.remove(r, kind, c["id"].as_str().unwrap_or_default())?;
+        }
+        Ok(())
+    }
+
+    /// `{id, crn, href, name, resource_type}` of a stored resource.
+    pub(crate) fn reference(&self, v: &Value) -> Value {
+        let mut m = Map::new();
+        for k in ["id", "crn", "href", "name", "resource_type"] {
+            if let Some(x) = v.get(k).filter(|x| !x.is_null()) {
+                m.insert(k.into(), x.clone());
+            }
+        }
+        Value::Object(m)
+    }
+
+    /// The stored resource a request's reference names.
+    pub(crate) fn resolve(&self, r: &Req, kind: &Kind, v: &Value) -> Result<Value, CloudError> {
+        let id = id_of(v).ok_or_else(|| invalid(format!("{} is required", kind.noun)))?;
+        self.get(r, kind, id)
+    }
+
+    /// Replaces request references (`{"id": ...}`) in known fields by full references.
+    pub(crate) fn expand(&self, r: &Req, body: &mut Map<String, Value>) -> Result<(), CloudError> {
+        for (field, kind) in REFS {
+            if let Some(v) = body.get(field).filter(|v| v.is_object()) {
+                let target = self.resolve(r, kind, v)?;
+                body.insert(field.into(), self.reference(&target));
+            }
+        }
+        if let Some(z) = body.get("zone").and_then(|z| z["name"].as_str()) {
+            let z = r.zone(z);
+            body.insert("zone".into(), z);
+        }
+        Ok(())
+    }
+
+    pub(crate) fn resource_group(&self, r: &Req, body: &Map<String, Value>) -> Value {
+        let id = body
+            .get("resource_group")
+            .and_then(id_of)
+            .map(str::to_string)
+            .unwrap_or_else(|| records::scope(r.ctx).1);
+        json!({"id": id, "href": format!("https://resource-controller.cloud.ibm.com/v2/resource_groups/{id}"),
+            "name": if id == mcle_cloud_ibm::DEFAULT_RESOURCE_GROUP { "Default" } else { "mcle" }})
+    }
+
+    /// A new resource of `kind` with the fields every VPC resource has; `parent` for nested kinds.
+    pub(crate) fn skeleton(
+        &self,
+        r: &Req,
+        kind: &Kind,
+        mut body: Map<String, Value>,
+        parent: Option<&str>,
+    ) -> Result<Map<String, Value>, CloudError> {
+        let id = format!("r006-{}", self.records.uuid());
+        let name = body
+            .get("name")
+            .and_then(Value::as_str)
+            .map(str::to_string)
+            .unwrap_or_else(|| format!("mcle-{}-{}", kind.rtype.replace('_', "-"), &id[5..13]));
+        if let Some(n) = body.get("name").and_then(Value::as_str) {
+            let dup = self
+                .all(r, kind)
+                .iter()
+                .any(|o| o["name"] == n && parent.is_none_or(|p| o["_parent"] == p));
+            if dup {
+                return Err(
+                    conflict(format!("{} name {n} is already in use", kind.store.noun))
+                        .with_code("validation_unique_failed"),
+                );
+            }
+        }
+        self.expand(r, &mut body)?;
+        let href = match (parent, kind.parent) {
+            (Some(p), Some((_, pk))) => format!("{}/{}/{p}/{}/{id}", r.base(), pk.path, kind.path),
+            _ => format!("{}/{}/{id}", r.base(), kind.path),
+        };
+        body.insert("id".into(), json!(id));
+        body.insert("name".into(), json!(name));
+        body.insert("href".into(), json!(href));
+        body.insert("created_at".into(), json!(self.records.now()));
+        body.insert("resource_type".into(), json!(kind.rtype));
+        if kind.crn {
+            let loc = body
+                .get("zone")
+                .and_then(|z| z["name"].as_str())
+                .map_or_else(|| r.region.clone(), str::to_string);
+            body.insert(
+                "crn".into(),
+                json!(records::crn(
+                    r.ctx,
+                    "is",
+                    &loc,
+                    "",
+                    kind.rtype.replace('_', "-").as_str(),
+                    &id
+                )),
+            );
+            let rg = self.resource_group(r, &body);
+            body.insert("resource_group".into(), rg);
+        }
+        if let Some((f, v)) = kind.status {
+            body.insert(f.into(), json!(v));
+        }
+        if let Some(p) = parent {
+            body.insert("_parent".into(), json!(p));
+        }
+        Ok(body)
+    }
+
+    fn parent(&self, r: &Req, kind: &Kind) -> Result<Option<String>, CloudError> {
+        let Some((p, pk)) = kind.parent else {
+            return Ok(None);
+        };
+        let id = r.param(p).to_string();
+        self.get(r, pk, &id)?;
+        Ok(Some(id))
+    }
+
+    /// The nested resource `id`, `404` unless it belongs to the request's parent.
+    pub(crate) fn owned(&self, r: &Req, kind: &Kind, id: &str) -> Result<Value, CloudError> {
+        let v = self.get(r, kind, id)?;
+        match kind.parent {
+            Some((p, _)) if v["_parent"] != r.param(p) => Err(not_found(kind.store.noun, id)),
+            _ => Ok(v),
+        }
+    }
+
+    fn list(&self, r: &Req, kind: &Kind) -> Result<OpOutput, CloudError> {
+        let parent = self.parent(r, kind)?;
+        if std::ptr::eq(kind, &ACL_RULE) {
+            let rules = self.acl_rules(r, parent.as_deref().unwrap_or_default());
+            return Ok(page(r, kind.path, rules));
+        }
+        let q = |k: &str| r.input.query(k);
+        let items: Vec<Value> = self
+            .all(r, kind)
+            .into_iter()
+            .filter(|v| parent.as_deref().is_none_or(|p| v["_parent"] == p))
+            .filter(|v| q("name").is_none_or(|n| v["name"] == n))
+            .filter(|v| q("vpc.id").is_none_or(|n| v["vpc"]["id"] == n))
+            .filter(|v| q("zone.name").is_none_or(|n| v["zone"]["name"] == n))
+            .filter(|v| q("resource_group.id").is_none_or(|n| v["resource_group"]["id"] == n))
+            .filter(|v| {
+                q("is_default").is_none_or(|n| v["is_default"].as_bool() == Some(n == "true"))
+            })
+            .map(|v| self.render(r, kind, &v))
+            .collect();
+        Ok(page(r, kind.path, items))
+    }
+
+    /// A stored resource as the API returns it, with the parts other records hold.
+    pub(crate) fn render(&self, r: &Req, kind: &Kind, v: &Value) -> Value {
+        let mut out = view(v);
+        let id = v["id"].as_str().unwrap_or_default();
+        if std::ptr::eq(kind, &SG) {
+            out["rules"] = json!(self
+                .children(r, &SG_RULE, id)
+                .iter()
+                .map(view)
+                .collect::<Vec<_>>());
+        } else if std::ptr::eq(kind, &ACL) {
+            out["rules"] = json!(self.acl_rules(r, id));
+            out["subnets"] = json!(self
+                .all(r, &SUBNET)
+                .iter()
+                .filter(|s| s["network_acl"]["id"] == id)
+                .map(|s| self.reference(s))
+                .collect::<Vec<_>>());
+        } else if std::ptr::eq(kind, &LB) {
+            out["pools"] = json!(self
+                .children(r, &POOL, id)
+                .iter()
+                .map(|p| self.reference(p))
+                .collect::<Vec<_>>());
+            out["listeners"] = json!(self
+                .children(r, &LISTENER, id)
+                .iter()
+                .map(|p| self.reference(p))
+                .collect::<Vec<_>>());
+        } else if std::ptr::eq(kind, &TABLE) {
+            out["subnets"] = json!(self
+                .all(r, &SUBNET)
+                .iter()
+                .filter(|s| s["routing_table"]["id"] == id)
+                .map(|s| self.reference(s))
+                .collect::<Vec<_>>());
+        } else if std::ptr::eq(kind, &ACL_RULE) {
+            let parent = v["_parent"].as_str().unwrap_or_default();
+            if let Some(x) = self
+                .acl_rules(r, parent)
+                .into_iter()
+                .find(|x| x["id"] == id)
+            {
+                out = x;
+            }
+        } else if std::ptr::eq(kind, &POOL) {
+            out["members"] = json!(self
+                .children(r, &MEMBER, id)
+                .iter()
+                .map(|m| json!({"id": m["id"], "href": m["href"]}))
+                .collect::<Vec<_>>());
+        } else if std::ptr::eq(kind, &PREFIX) {
+            let has = self.all(r, &SUBNET).iter().any(|s| s["_prefix"] == id);
+            out["has_subnets"] = json!(has);
+        }
+        out
+    }
+
+    fn create(&self, r: &Req, kind: &Kind) -> Result<OpOutput, CloudError> {
+        let parent = self.parent(r, kind)?;
+        let body = r.input.body.as_object().cloned().unwrap_or_default();
+        let v = match kind.store.key {
+            "vpc.vpc" => self.create_vpc(r, body)?,
+            "vpc.subnet" => self.create_subnet(r, body)?,
+            "vpc.security_group" => self.create_sg(r, body)?,
+            "vpc.security_group_rule" => {
+                self.create_sg_rule(r, body, parent.as_deref().unwrap_or_default())?
+            }
+            "vpc.network_acl" => self.create_acl(r, body)?,
+            "vpc.network_acl_rule" => {
+                self.create_acl_rule(r, body, parent.as_deref().unwrap_or_default())?
+            }
+            "vpc.public_gateway" => self.create_pgw(r, body)?,
+            "vpc.floating_ip" => self.create_fip(r, body)?,
+            "vpc.vpc_address_prefix" => {
+                self.create_prefix(r, body, parent.as_deref().unwrap_or_default(), false)?
+            }
+            "vpc.vpc_routing_table" => {
+                self.create_table(r, body, parent.as_deref().unwrap_or_default(), false)?
+            }
+            "vpc.key" => self.create_key(r, body)?,
+            "vpc.volume" => self.create_volume(r, body)?,
+            "vpc.instance" => self.create_instance(r, body)?,
+            "vpc.load_balancer" => self.create_lb(r, body)?,
+            "vpc.load_balancer_pool" => {
+                self.create_pool(r, body, parent.as_deref().unwrap_or_default())?
+            }
+            "vpc.load_balancer_listener" => {
+                self.create_listener(r, body, parent.as_deref().unwrap_or_default())?
+            }
+            _ => return Err(CloudError::not_implemented("vpc", kind.noun)),
+        };
+        Ok(OpOutput::json_status(201, self.render(r, kind, &v)))
+    }
+
+    fn update(&self, r: &Req, kind: &Kind, id: &str) -> Result<OpOutput, CloudError> {
+        self.owned(r, kind, id)?;
+        let mut patch = r.input.body.as_object().cloned().unwrap_or_default();
+        for k in ["id", "crn", "href", "created_at", "resource_type"] {
+            patch.remove(k);
+        }
+        if let Some(n) = patch.get("name").and_then(Value::as_str) {
+            let parent = self.get(r, kind, id)?["_parent"].clone();
+            if self
+                .all(r, kind)
+                .iter()
+                .any(|o| o["name"] == n && o["id"] != id && o["_parent"] == parent)
+            {
+                return Err(conflict(format!(
+                    "{} name {n} is already in use",
+                    kind.store.noun
+                )));
+            }
+        }
+        self.expand(r, &mut patch)?;
+        let (v, ()) = self.records.modify(r.ctx, &kind.store, id, |b| {
+            records::merge(b, &Value::Object(patch));
+            Ok(())
+        })?;
+        Ok(OpOutput::json(self.render(r, kind, &v)))
+    }
+
+    fn delete(&self, r: &Req, kind: &Kind, id: &str) -> Result<OpOutput, CloudError> {
+        let v = self.owned(r, kind, id)?;
+        self.check_delete(r, kind, &v)?;
+        match kind.store.key {
+            "vpc.vpc" => self.delete_vpc(r, &v)?,
+            "vpc.instance" => self.delete_instance(r, &v)?,
+            "vpc.public_gateway" => self.delete_pgw(r, &v)?,
+            "vpc.load_balancer" => {
+                for k in [&LISTENER, &POOL] {
+                    for c in self.children(r, k, id) {
+                        let cid = c["id"].as_str().unwrap_or_default();
+                        if std::ptr::eq(k, &POOL) {
+                            self.remove_children(r, &MEMBER, cid)?;
+                        }
+                        self.remove(r, k, cid)?;
+                    }
+                }
+                self.remove(r, kind, id)?;
+            }
+            "vpc.load_balancer_pool" => {
+                self.remove_children(r, &MEMBER, id)?;
+                self.remove(r, kind, id)?;
+            }
+            "vpc.subnet" => {
+                self.remove_children(r, &RESERVED_IP, id)?;
+                self.remove(r, kind, id)?;
+            }
+            "vpc.security_group" | "vpc.network_acl" => {
+                let rk = if kind.store.key == "vpc.security_group" {
+                    &SG_RULE
+                } else {
+                    &ACL_RULE
+                };
+                for c in self.children(r, rk, id) {
+                    self.remove(r, rk, c["id"].as_str().unwrap_or_default())?;
+                }
+                self.remove(r, kind, id)?;
+            }
+            _ => {
+                self.remove(r, kind, id)?;
+            }
+        }
+        Ok(OpOutput::empty(if std::ptr::eq(kind, &LB) {
+            202
+        } else {
+            204
+        }))
+    }
+
+    /// `409` while other resources still use `v`.
+    fn check_delete(&self, r: &Req, kind: &Kind, v: &Value) -> Result<(), CloudError> {
+        let id = v["id"].as_str().unwrap_or_default();
+        let users: Vec<(&Kind, &str)> = match kind.store.key {
+            "vpc.vpc" => vec![(&SUBNET, "vpc"), (&INSTANCE, "vpc"), (&PGW, "vpc")],
+            "vpc.subnet" => vec![(&INSTANCE, "_subnets"), (&LB, "_subnets")],
+            "vpc.public_gateway" => vec![(&SUBNET, "public_gateway")],
+            "vpc.network_acl" => vec![(&SUBNET, "network_acl")],
+            "vpc.vpc_routing_table" => vec![(&SUBNET, "routing_table")],
+            "vpc.load_balancer_pool" => vec![(&LISTENER, "default_pool")],
+            "vpc.volume" => vec![(&INSTANCE, "_volumes")],
+            "vpc.key" => vec![],
+            _ => vec![],
+        };
+        for (uk, field) in users {
+            let used = self.all(r, uk).iter().any(|u| match &u[field] {
+                Value::Array(a) => a.iter().any(|x| x == id),
+                o => o["id"] == id,
+            });
+            if used {
+                return Err(conflict(format!(
+                    "{} {id} is in use by a {}",
+                    kind.store.noun, uk.store.noun
+                ))
+                .with_code(format!("{}_in_use", kind.rtype)));
+            }
+        }
+        if std::ptr::eq(kind, &FIP) {
+            self.check_fip_delete(v)?;
+        }
+        if v["is_default"] == true && !std::ptr::eq(kind, &PREFIX) {
+            return Err(conflict(format!(
+                "The default {} of a VPC cannot be deleted",
+                kind.store.noun
+            ))
+            .with_code("cannot_delete_default"));
+        }
+        if std::ptr::eq(kind, &SG) || std::ptr::eq(kind, &ACL) {
+            let vpc = self.find(r, &VPC, v["vpc"]["id"].as_str().unwrap_or_default());
+            let field = if std::ptr::eq(kind, &SG) {
+                "default_security_group"
+            } else {
+                "default_network_acl"
+            };
+            if vpc.is_some_and(|p| p[field]["id"] == id) {
+                return Err(conflict(format!(
+                    "The default {} of a VPC cannot be deleted",
+                    kind.store.noun
+                ))
+                .with_code("cannot_delete_default"));
+            }
+        }
+        Ok(())
+    }
+
+    fn handle(&self, r: &Req, op: &str) -> Result<OpOutput, CloudError> {
+        if let Some(out) = self.special(r, op)? {
+            return Ok(out);
+        }
+        let (verb, noun) = op.split_once('_').unwrap_or((op, ""));
+        let kind = KINDS
+            .iter()
+            .find(|k| {
+                if verb == "list" {
+                    k.plural == noun
+                } else {
+                    k.noun == noun
+                }
+            })
+            .ok_or_else(|| CloudError::not_implemented("vpc", op))?;
+        let id = r.param("id").to_string();
+        match verb {
+            "list" => self.list(r, kind),
+            "create" => self.create(r, kind),
+            "get" => Ok(OpOutput::json(self.render(
+                r,
+                kind,
+                &self.owned(r, kind, &id)?,
+            ))),
+            "update" => self.update(r, kind, &id),
+            "delete" => self.delete(r, kind, &id),
+            _ => Err(CloudError::not_implemented("vpc", op)),
+        }
+    }
+
+    /// Operations outside the create/list/get/update/delete pattern.
+    fn special(&self, r: &Req, op: &str) -> Result<Option<OpOutput>, CloudError> {
+        let id = r.param("id").to_string();
+        Ok(Some(match op {
+            "list_regions" => statics::regions(r),
+            "list_region_zones" => statics::zones(r, r.param("region_name"))?,
+            "list_images" => statics::images(r),
+            "get_image" => statics::image(r, &id)?,
+            "list_instance_profiles" => statics::instance_profiles(r),
+            "get_instance_profile" => statics::instance_profile(r, r.param("name"))?,
+            "list_volume_profiles" => statics::volume_profiles(r),
+            "list_load_balancer_profiles" => statics::lb_profiles(r),
+            "get_vpc_default_network_acl"
+            | "get_vpc_default_security_group"
+            | "get_vpc_default_routing_table" => {
+                let vpc = self.get(r, &VPC, &id)?;
+                let (field, kind) = match op {
+                    "get_vpc_default_network_acl" => ("default_network_acl", &ACL),
+                    "get_vpc_default_security_group" => ("default_security_group", &SG),
+                    _ => ("default_routing_table", &TABLE),
+                };
+                let d = self.get(r, kind, vpc[field]["id"].as_str().unwrap_or_default())?;
+                OpOutput::json(self.render(r, kind, &d))
+            }
+            "set_subnet_public_gateway" | "unset_subnet_public_gateway" => {
+                self.subnet_gateway(r, &id, op.starts_with("set"))?
+            }
+            "get_instance_initialization" => self.instance_initialization(r, &id)?,
+            "create_instance_action" => self.instance_action(r)?,
+            "list_instance_network_interfaces" | "get_instance_network_interface" => {
+                self.instance_nics(r, op)?
+            }
+            "list_instance_volume_attachments" | "get_instance_volume_attachment" => {
+                self.instance_volumes(r, op)?
+            }
+            "list_subnet_reserved_ips" | "get_subnet_reserved_ip" => {
+                self.subnet_reserved_ips(r, op)?
+            }
+            "create_subnet_reserved_ip" => self.create_reserved_ip(r)?,
+            "update_subnet_reserved_ip" | "delete_subnet_reserved_ip" => {
+                self.change_reserved_ip(r, op)?
+            }
+            "list_load_balancer_pool_members"
+            | "create_load_balancer_pool_member"
+            | "get_load_balancer_pool_member"
+            | "update_load_balancer_pool_member"
+            | "delete_load_balancer_pool_member" => self.pool_members(r, op)?,
+            "list_security_group_targets" | "get_security_group_target" => {
+                self.security_group_targets(r, op)?
+            }
+            _ => return Ok(None),
+        }))
+    }
+}
+
+/// A VPC collection page: `{<collection>: [...], limit, first, total_count}`.
+pub(crate) fn page(r: &Req, key: &str, items: Vec<Value>) -> OpOutput {
+    let n = items.len();
+    OpOutput::json(json!({
+        key: items, "limit": 50, "total_count": n,
+        "first": {"href": format!("{}/{}?limit=50", r.base(), r.input.path.trim_start_matches("/v1/"))},
+    }))
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Vpc {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let r = Req {
+            ctx,
+            region: records::region(ctx, &input),
+            input: &input,
+        };
+        self.handle(&r, meta.name)
+    }
+}

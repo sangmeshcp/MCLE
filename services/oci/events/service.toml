@@ -1,0 +1,34 @@
+[service]
+cloud = "oci"
+name = "events"
+display = "Events"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Events API 20181201)"
+format = "openapi"
+spec = "specs/oci/api/events.json"
+version = "20181201"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateRule]
+custom = true
+
+[ops.DeleteRule]
+custom = true
+
+[ops.GetRule]
+custom = true
+
+[ops.ListRules]
+custom = true
+
+[ops.UpdateRule]
+custom = true

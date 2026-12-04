@@ -1,0 +1,28 @@
+[service]
+cloud = "oci"
+name = "workrequests"
+display = "Work Requests"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Work Requests API 20160918)"
+format = "openapi"
+spec = "specs/oci/api/workrequests.json"
+version = "20160918"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.GetWorkRequest]
+custom = true
+
+[ops.ListWorkRequestErrors]
+custom = true
+
+[ops.ListWorkRequestLogs]
+custom = true

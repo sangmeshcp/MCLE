@@ -1,0 +1,78 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Code Engine API v2 (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/codeengine/v2 and the IBM Go SDK used by the Terraform provider.",
+ "paths": {
+  "/v2/projects": {
+   "post": {
+    "operationId": "create_project",
+    "x-mcle-iam-action": "codeengine.tenant.create"
+   },
+   "get": {
+    "operationId": "list_projects",
+    "x-mcle-iam-action": "codeengine.tenant.list"
+   }
+  },
+  "/v2/projects/{id}": {
+   "get": {
+    "operationId": "get_project",
+    "x-mcle-iam-action": "codeengine.tenant.read"
+   },
+   "delete": {
+    "operationId": "delete_project",
+    "x-mcle-iam-action": "codeengine.tenant.delete"
+   }
+  },
+  "/v2/projects/{project_id}/apps": {
+   "post": {
+    "operationId": "create_app",
+    "x-mcle-iam-action": "codeengine.tenant.entities.create"
+   },
+   "get": {
+    "operationId": "list_apps",
+    "x-mcle-iam-action": "codeengine.tenant.entities.read"
+   }
+  },
+  "/v2/projects/{project_id}/apps/{name}": {
+   "get": {
+    "operationId": "get_app",
+    "x-mcle-iam-action": "codeengine.tenant.entities.read"
+   },
+   "patch": {
+    "operationId": "update_app",
+    "x-mcle-iam-action": "codeengine.tenant.entities.update"
+   },
+   "delete": {
+    "operationId": "delete_app",
+    "x-mcle-iam-action": "codeengine.tenant.entities.delete"
+   }
+  },
+  "/v2/projects/{project_id}/jobs": {
+   "post": {
+    "operationId": "create_job",
+    "x-mcle-iam-action": "codeengine.tenant.entities.create"
+   },
+   "get": {
+    "operationId": "list_jobs",
+    "x-mcle-iam-action": "codeengine.tenant.entities.read"
+   }
+  },
+  "/v2/projects/{project_id}/jobs/{name}": {
+   "get": {
+    "operationId": "get_job",
+    "x-mcle-iam-action": "codeengine.tenant.entities.read"
+   },
+   "patch": {
+    "operationId": "update_job",
+    "x-mcle-iam-action": "codeengine.tenant.entities.update"
+   },
+   "delete": {
+    "operationId": "delete_job",
+    "x-mcle-iam-action": "codeengine.tenant.entities.delete"
+   }
+  }
+ }
+}
