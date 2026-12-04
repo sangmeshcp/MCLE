@@ -835,6 +835,7 @@ dependencies = [
  "mcle-svc-aws-logs",
  "mcle-svc-aws-route53",
  "mcle-svc-aws-s3",
+ "mcle-svc-aws-s3control",
  "mcle-svc-aws-secretsmanager",
  "mcle-svc-aws-sns",
  "mcle-svc-aws-sqs",
@@ -929,6 +930,7 @@ dependencies = [
  "mcle-svc-oci-mysql",
  "mcle-svc-oci-objectstorage",
  "mcle-svc-oci-ons",
+ "mcle-svc-oci-secrets",
  "mcle-svc-oci-streaming",
  "mcle-svc-oci-vault",
  "mcle-svc-oci-workrequests",
@@ -939,6 +941,7 @@ name = "mcle-cli"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "base64 0.22.1",
  "bytes",
  "clap",
  "http",
@@ -951,6 +954,7 @@ dependencies = [
  "mcle-persist",
  "mcle-sdk",
  "mcle-testkit",
+ "rsa",
  "serde_json",
  "tokio",
  "tracing",
@@ -1026,6 +1030,7 @@ dependencies = [
  "bytes",
  "mcle-core",
  "mcle-engine-crud",
+ "mcle-engine-secrets",
  "mcle-identity",
  "mcle-sdk",
  "rcgen",
@@ -1058,6 +1063,17 @@ dependencies = [
  "mcle-sdk",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-engine-secrets"
+version = "0.1.0"
+dependencies = [
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
 ]
 
 [[package]]
@@ -1337,12 +1353,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-s3control"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-secretsmanager"
 version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-secrets",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -1591,6 +1622,7 @@ dependencies = [
  "base64 0.22.1",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-engine-secrets",
  "mcle-sdk",
  "mcle-testkit",
  "ring",
@@ -2050,12 +2082,15 @@ name = "mcle-svc-gcp-secretmanager"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-secrets",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2352,10 +2387,12 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
+ "mcle-engine-secrets",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2636,6 +2673,19 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-ons"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-secrets"
 version = "0.1.0"
 dependencies = [
  "async-trait",

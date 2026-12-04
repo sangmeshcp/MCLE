@@ -5,18 +5,24 @@ pub mod gen;
 
 use mcle_cloud_aws::template;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_secrets::{
+    NewVersion, Rotation, Secret, SecretsEngine, SecretsError, Selector, Version, VersionState,
+};
+use mcle_sdk::error::ErrorKind;
 use mcle_sdk::io::Body;
 use mcle_sdk::{
     CloudAdapter, CloudError, CrudRecord, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, Scope, ServiceFacade, ServiceManifest,
 };
-use serde_json::{json, Value};
+use serde_json::{json, Map, Value};
 use std::sync::Arc;
+use time::{Duration, OffsetDateTime};
 
-/// Secret lifecycle is generic CRUD; versions and their staging labels are kept on the secret
-/// record (`_versions`) and served here.
+/// Secret metadata is generic CRUD; versions, staging labels and deletion are the secrets
+/// engine's, keyed by the CRUD record id.
 pub struct SecretsManager {
     generic: GenericCrudFacade,
+    versions: SecretsEngine,
     host: Host,
 }
 
@@ -33,112 +39,223 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        versions: SecretsEngine::new(host),
         host: host.clone(),
     })
 }
 
 const CURRENT: &str = "AWSCURRENT";
 const PREVIOUS: &str = "AWSPREVIOUS";
+const ROTATION: Rotation = Rotation {
+    current: CURRENT,
+    previous: PREVIOUS,
+};
+const DEFAULT_RECOVERY_DAYS: i64 = 30;
 
 fn not_found(msg: &str) -> CloudError {
     CloudError::not_found(msg).with_code("ResourceNotFoundException")
 }
 
-fn epoch(t: time::OffsetDateTime) -> Value {
+fn invalid_request(msg: &str) -> CloudError {
+    CloudError::new(ErrorKind::InvalidArgument, msg).with_code("InvalidRequestException")
+}
+
+fn invalid_parameter(msg: &str) -> CloudError {
+    CloudError::new(ErrorKind::InvalidArgument, msg).with_code("InvalidParameterException")
+}
+
+fn marked_for_deletion() -> CloudError {
+    invalid_request(
+        "You can't perform this operation on the secret because it was marked for deletion.",
+    )
+}
+
+fn engine_error(e: SecretsError) -> CloudError {
+    match e {
+        SecretsError::VersionExists(_) => CloudError::new(
+            ErrorKind::AlreadyExists,
+            "You can't modify an existing version, you can only create a new version.",
+        )
+        .with_code("ResourceExistsException"),
+        SecretsError::NoSuchVersion => {
+            invalid_parameter("The version ID doesn't exist for the specified secret.")
+        }
+        SecretsError::LabelNotOnVersion { label, version } => invalid_parameter(&format!(
+            "The staging label {label} is not attached to version {version}."
+        )),
+        SecretsError::LabelOnOtherVersion { label, holder } => invalid_parameter(&format!(
+            "The parameter RemoveFromVersionId can't be empty. Staging label {label} is currently attached to version {holder}, so you must explicitly reference that version in RemoveFromVersionId."
+        )),
+        SecretsError::Deleted => marked_for_deletion(),
+        SecretsError::Destroyed | SecretsError::NotDeleted => invalid_request("Invalid request."),
+        SecretsError::Store(m) => CloudError::internal(m),
+    }
+}
+
+fn epoch(t: OffsetDateTime) -> Value {
     json!(t.unix_timestamp_nanos() as f64 / 1e9)
 }
 
-fn stages(v: &Value) -> Vec<String> {
-    v["VersionStages"]
-        .as_array()
-        .into_iter()
-        .flatten()
-        .filter_map(|s| s.as_str().map(str::to_string))
+fn version_json(v: &Version) -> Value {
+    json!({"VersionId": v.id, "VersionStages": v.labels, "CreatedDate": epoch(v.created)})
+}
+
+fn stages_map(s: &Secret) -> Map<String, Value> {
+    s.versions
+        .iter()
+        .filter(|v| !v.labels.is_empty())
+        .map(|v| (v.id.clone(), json!(v.labels)))
         .collect()
 }
 
+fn payload(input: &OpInput) -> Option<Value> {
+    let mut p = Map::new();
+    for k in ["SecretString", "SecretBinary"] {
+        if let Some(v) = input.body.get(k) {
+            p.insert(k.into(), v.clone());
+        }
+    }
+    (!p.is_empty()).then_some(Value::Object(p))
+}
+
+fn ident(rec: &CrudRecord) -> Value {
+    json!({"ARN": rec.body["ARN"], "Name": rec.name})
+}
+
 impl SecretsManager {
-    fn record(&self, ctx: &RequestContext, secret_id: &str) -> Result<CrudRecord, CloudError> {
-        let (account, region) = match &ctx.scope {
+    fn scope(ctx: &RequestContext) -> (String, String) {
+        match &ctx.scope {
             Scope::Aws { account, region } => (account.clone(), region.clone()),
             _ => ("000000000000".into(), "us-east-1".into()),
-        };
-        let res = gen::CRUD_RESOURCES.iter().find(|r| r.type_name == "secret");
+        }
+    }
+
+    fn record_id(ctx: &RequestContext, secret_id: &str) -> String {
+        let (account, region) = Self::scope(ctx);
         let name = if secret_id.starts_with("arn:") {
-            res.and_then(|r| r.hint("arn_template"))
+            gen::CRUD_RESOURCES
+                .iter()
+                .find(|r| r.type_name == "secret")
+                .and_then(|r| r.hint("arn_template"))
                 .and_then(|t| template::matches(t, secret_id))
                 .and_then(|m| m.get("name").cloned())
                 .unwrap_or_default()
         } else {
             secret_id.to_string()
         };
+        format!("{account}/{region}/{name}")
+    }
+
+    /// The secret's record, purging it first when its recovery window has passed.
+    fn find(&self, ctx: &RequestContext, secret_id: &str) -> Option<CrudRecord> {
+        let id = Self::record_id(ctx, secret_id);
+        if self.versions.purge_due(&ctx.sandbox, &id) {
+            self.purge(ctx, &id);
+            return None;
+        }
+        let rec = self.generic.engine().get(&ctx.sandbox, "secret", &id)?;
+        Some(self.migrate(ctx, rec))
+    }
+
+    /// Moves versions that snapshots from before the secrets engine kept on the record
+    /// (`_versions`) into the engine.
+    fn migrate(&self, ctx: &RequestContext, rec: CrudRecord) -> CrudRecord {
+        let Some(old) = rec.body.get("_versions").and_then(Value::as_array) else {
+            return rec;
+        };
+        let versions = old
+            .iter()
+            .enumerate()
+            .map(|(i, v)| {
+                let mut payload = Map::new();
+                for k in ["SecretString", "SecretBinary"] {
+                    if let Some(x) = v.get(k) {
+                        payload.insert(k.into(), x.clone());
+                    }
+                }
+                let created = v["CreatedDate"]
+                    .as_f64()
+                    .and_then(|t| OffsetDateTime::from_unix_timestamp_nanos((t * 1e9) as i128).ok())
+                    .unwrap_or(rec.created);
+                Version {
+                    id: v["VersionId"].as_str().unwrap_or_default().to_string(),
+                    seq: i as u64 + 1,
+                    labels: v["VersionStages"]
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .filter_map(|l| l.as_str().map(str::to_string))
+                        .collect(),
+                    state: VersionState::Enabled,
+                    payload: Some(Value::Object(payload)),
+                    created,
+                    destroy_at: None,
+                    destroyed: None,
+                    meta: Value::Null,
+                }
+            })
+            .collect();
+        let secret = Secret {
+            versions,
+            ..Secret::default()
+        };
+        if self.versions.adopt(&ctx.sandbox, &rec.id, secret).is_err() {
+            return rec;
+        }
+        let mut body = rec.body.clone();
+        if let Some(o) = body.as_object_mut() {
+            o.remove("_versions");
+        }
         self.generic
             .engine()
-            .get(
-                &ctx.sandbox,
-                "secret",
-                &format!("{account}/{region}/{name}"),
-            )
+            .replace(&ctx.sandbox, rec.clone(), body)
+            .unwrap_or(rec)
+    }
+
+    fn purge(&self, ctx: &RequestContext, id: &str) {
+        self.generic.engine().delete(&ctx.sandbox, "secret", id);
+        self.versions.purge(&ctx.sandbox, id);
+    }
+
+    fn record(&self, ctx: &RequestContext, secret_id: &str) -> Result<CrudRecord, CloudError> {
+        self.find(ctx, secret_id)
             .ok_or_else(|| not_found("Secrets Manager can't find the specified secret."))
     }
 
-    fn versions(rec: &CrudRecord) -> Vec<Value> {
-        rec.body["_versions"]
-            .as_array()
-            .cloned()
-            .unwrap_or_default()
+    /// The record of a secret that is not scheduled for deletion.
+    fn live(&self, ctx: &RequestContext, secret_id: &str) -> Result<CrudRecord, CloudError> {
+        let rec = self.record(ctx, secret_id)?;
+        if self.versions.get(&ctx.sandbox, &rec.id).deleted.is_some() {
+            return Err(marked_for_deletion());
+        }
+        Ok(rec)
     }
 
-    /// Adds a version (or returns the existing one for a repeated token), moving AWSCURRENT
-    /// and AWSPREVIOUS as Secrets Manager does.
     fn put_version(
         &self,
         ctx: &RequestContext,
-        rec: CrudRecord,
+        rec: &CrudRecord,
         input: &OpInput,
-    ) -> Result<Value, CloudError> {
-        let token = input
-            .body_str("ClientRequestToken")
-            .map(str::to_string)
-            .unwrap_or_else(|| self.host.ids.uuid().to_string());
-        let mut versions = Self::versions(&rec);
-        if let Some(v) = versions.iter().find(|v| v["VersionId"] == token.as_str()) {
-            return Ok(v.clone());
-        }
-        let wanted: Vec<String> = match input.body.get("VersionStages").and_then(Value::as_array) {
-            Some(s) => s
-                .iter()
-                .filter_map(|x| x.as_str().map(str::to_string))
-                .collect(),
-            None => vec![CURRENT.into()],
+        stages: Vec<String>,
+    ) -> Result<Version, CloudError> {
+        let payload = payload(input).ok_or_else(|| {
+            invalid_parameter("You must provide either SecretString or SecretBinary.")
+        })?;
+        let new = NewVersion {
+            id: Some(
+                input
+                    .body_str("ClientRequestToken")
+                    .map(str::to_string)
+                    .unwrap_or_else(|| self.host.ids.uuid().to_string()),
+            ),
+            payload,
+            labels: stages,
+            meta: Value::Null,
         };
-        if wanted.iter().any(|s| s == CURRENT) {
-            for v in &mut versions {
-                let mut st = stages(v);
-                st.retain(|s| s != PREVIOUS);
-                if st.iter().any(|s| s == CURRENT) {
-                    st.retain(|s| s != CURRENT);
-                    st.push(PREVIOUS.into());
-                }
-                v["VersionStages"] = json!(st);
-            }
-        }
-        let mut version = json!({"VersionId": token, "VersionStages": wanted, "CreatedDate": epoch(self.host.clock.now())});
-        for k in ["SecretString", "SecretBinary"] {
-            if let Some(v) = input.body.get(k) {
-                version[k] = v.clone();
-            }
-        }
-        versions.retain(|v| !stages(v).is_empty());
-        versions.push(version.clone());
-        let mut body = rec.body.clone();
-        body["_versions"] = json!(versions);
-        self.generic.engine().replace(&ctx.sandbox, rec, body)?;
-        Ok(version)
-    }
-
-    fn ident(rec: &CrudRecord) -> Value {
-        json!({"ARN": rec.body["ARN"], "Name": rec.name})
+        self.versions
+            .add_version(&ctx.sandbox, &rec.id, new, Some(ROTATION))
+            .map(|(v, _)| v)
+            .map_err(engine_error)
     }
 
     fn versions_op(
@@ -148,78 +265,167 @@ impl SecretsManager {
         input: &OpInput,
     ) -> Result<Value, CloudError> {
         let secret_id = input.body_str("SecretId").unwrap_or_default().to_string();
-        let rec = self.record(ctx, &secret_id)?;
+        let sb = &ctx.sandbox;
         Ok(match op {
             "PutSecretValue" => {
-                let v = self.put_version(ctx, rec.clone(), input)?;
-                let mut out = Self::ident(&rec);
-                out["VersionId"] = v["VersionId"].clone();
-                out["VersionStages"] = v["VersionStages"].clone();
+                let rec = self.live(ctx, &secret_id)?;
+                let stages = match input.body.get("VersionStages").and_then(Value::as_array) {
+                    Some(s) => s
+                        .iter()
+                        .filter_map(|x| x.as_str().map(str::to_string))
+                        .collect(),
+                    None => vec![CURRENT.into()],
+                };
+                let v = self.put_version(ctx, &rec, input, stages)?;
+                let mut out = ident(&rec);
+                out["VersionId"] = json!(v.id);
+                out["VersionStages"] = json!(v.labels);
                 out
             }
             "GetSecretValue" => {
+                let rec = self.live(ctx, &secret_id)?;
+                let s = self.versions.get(sb, &rec.id);
                 let by_id = input.body_str("VersionId");
-                let stage = input.body_str("VersionStage").unwrap_or(CURRENT);
-                let v = Self::versions(&rec)
-                    .into_iter()
-                    .find(|v| match by_id {
-                        Some(id) => v["VersionId"] == id,
-                        None => stages(v).iter().any(|s| s == stage),
-                    })
-                    .ok_or_else(|| not_found(&format!("Secrets Manager can't find the specified secret value for staging label: {stage}")))?;
-                let mut out = Self::ident(&rec);
-                for k in [
-                    "VersionId",
-                    "SecretString",
-                    "SecretBinary",
-                    "VersionStages",
-                    "CreatedDate",
-                ] {
-                    if let Some(x) = v.get(k) {
+                let stage = input.body_str("VersionStage");
+                let v = match (by_id, stage) {
+                    (Some(id), _) => s
+                        .find(Selector::Id(id))
+                        .filter(|v| stage.is_none_or(|l| v.has(l))),
+                    (None, l) => s.find(Selector::Label(l.unwrap_or(CURRENT))),
+                }
+                .ok_or_else(|| {
+                    not_found(&format!(
+                        "Secrets Manager can't find the specified secret value for {}",
+                        match by_id {
+                            Some(id) => format!("VersionId: {id}"),
+                            None => format!("staging label: {}", stage.unwrap_or(CURRENT)),
+                        }
+                    ))
+                })?;
+                let mut out = ident(&rec);
+                out["VersionId"] = json!(v.id);
+                out["VersionStages"] = json!(v.labels);
+                out["CreatedDate"] = epoch(v.created);
+                if let Some(Value::Object(p)) = &v.payload {
+                    for (k, x) in p {
                         out[k] = x.clone();
                     }
                 }
                 out
             }
             "ListSecretVersionIds" => {
-                let mut out = Self::ident(&rec);
-                out["Versions"] = Self::versions(&rec)
-                    .into_iter()
-                    .map(|v| json!({"VersionId": v["VersionId"], "VersionStages": v["VersionStages"], "CreatedDate": v["CreatedDate"]}))
+                let rec = self.record(ctx, &secret_id)?;
+                let deprecated = input.body["IncludeDeprecated"].as_bool().unwrap_or(false);
+                let mut out = ident(&rec);
+                out["Versions"] = self
+                    .versions
+                    .get(sb, &rec.id)
+                    .versions
+                    .iter()
+                    .filter(|v| deprecated || !v.labels.is_empty())
+                    .map(version_json)
                     .collect();
                 out
             }
             "UpdateSecretVersionStage" => {
-                let stage = input
-                    .body_str("VersionStage")
-                    .unwrap_or_default()
-                    .to_string();
+                let rec = self.live(ctx, &secret_id)?;
+                let stage = input.body_str("VersionStage").unwrap_or_default();
                 let from = input.body_str("RemoveFromVersionId");
                 let to = input.body_str("MoveToVersionId");
-                let mut versions = Self::versions(&rec);
-                for v in &mut versions {
-                    let id = v["VersionId"].as_str().unwrap_or_default().to_string();
-                    let mut st = stages(v);
-                    if Some(id.as_str()) == from || (to.is_some() && Some(id.as_str()) != to) {
-                        st.retain(|s| *s != stage);
-                    }
-                    if Some(id.as_str()) == to && !st.contains(&stage) {
-                        st.push(stage.clone());
-                    }
-                    v["VersionStages"] = json!(st);
+                if from.is_none() && to.is_none() {
+                    return Err(invalid_parameter(
+                        "You must specify MoveToVersionId or RemoveFromVersionId.",
+                    ));
                 }
+                self.versions
+                    .move_label(sb, &rec.id, stage, from, to, Some(ROTATION))
+                    .map_err(engine_error)?;
+                ident(&rec)
+            }
+            "DeleteSecret" => {
+                let rec = self.record(ctx, &secret_id)?;
+                let force = input.body["ForceDeleteWithoutRecovery"]
+                    .as_bool()
+                    .unwrap_or(false);
+                let window = input.body["RecoveryWindowInDays"].as_i64();
+                if force && window.is_some() {
+                    return Err(invalid_parameter(
+                        "You can't use ForceDeleteWithoutRecovery in conjunction with RecoveryWindowInDays.",
+                    ));
+                }
+                if window.is_some_and(|d| !(7..=30).contains(&d)) {
+                    return Err(invalid_parameter(
+                        "The RecoveryWindowInDays value must be between 7 and 30 days (inclusive).",
+                    ));
+                }
+                let mut out = ident(&rec);
+                if force {
+                    self.purge(ctx, &rec.id);
+                    out["DeletionDate"] = epoch(self.host.clock.now());
+                    return Ok(out);
+                }
+                if self.versions.get(sb, &rec.id).deleted.is_some() {
+                    return Err(marked_for_deletion());
+                }
+                let window = Duration::days(window.unwrap_or(DEFAULT_RECOVERY_DAYS));
+                let d = self
+                    .versions
+                    .schedule_deletion(sb, &rec.id, window)
+                    .map_err(engine_error)?;
                 let mut body = rec.body.clone();
-                body["_versions"] = json!(versions);
-                self.generic
-                    .engine()
-                    .replace(&ctx.sandbox, rec.clone(), body)?;
-                Self::ident(&rec)
+                body["DeletedDate"] = epoch(d.at);
+                self.generic.engine().replace(sb, rec, body)?;
+                out["DeletionDate"] = epoch(d.purge_at);
+                out
+            }
+            "RestoreSecret" => {
+                let rec = self.record(ctx, &secret_id)?;
+                let _ = self.versions.restore(sb, &rec.id);
+                let mut body = rec.body.clone();
+                if let Some(o) = body.as_object_mut() {
+                    o.remove("DeletedDate");
+                }
+                let out = ident(&rec);
+                self.generic.engine().replace(sb, rec, body)?;
+                out
             }
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         })
     }
 
-    /// Adds `VersionId` (CreateSecret) or `VersionIdsToStages` (DescribeSecret) to a generic response.
+    /// Checks a request before the generic CRUD handling: secrets scheduled for deletion take
+    /// no changes, and their names cannot be reused until purged.
+    fn precheck(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<(), CloudError> {
+        match op {
+            "CreateSecret" => {
+                let name = input.body_str("Name").unwrap_or_default();
+                if let Some(rec) = self.find(ctx, name) {
+                    if self.versions.get(&ctx.sandbox, &rec.id).deleted.is_some() {
+                        return Err(invalid_request(
+                            "You can't create this secret because a secret with this name is already scheduled for deletion.",
+                        ));
+                    }
+                }
+            }
+            "UpdateSecret"
+            | "TagResource"
+            | "UntagResource"
+            | "PutResourcePolicy"
+            | "DeleteResourcePolicy" => {
+                let id = input.body_str("SecretId").unwrap_or_default();
+                if self.find(ctx, id).is_some() {
+                    self.live(ctx, id)?;
+                }
+            }
+            "DescribeSecret" | "GetResourcePolicy" => {
+                self.find(ctx, input.body_str("SecretId").unwrap_or_default());
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
+    /// Adds version details to generic responses and hides deleted secrets from listings.
     fn decorate(
         &self,
         ctx: &RequestContext,
@@ -227,38 +433,48 @@ impl SecretsManager {
         input: &OpInput,
         mut out: OpOutput,
     ) -> Result<OpOutput, CloudError> {
-        if !matches!(op, "CreateSecret" | "DescribeSecret") {
-            return Ok(out);
-        }
         let Body::Json(ref mut v) = out.body else {
             return Ok(out);
         };
-        let name = v["Name"].as_str().unwrap_or_default().to_string();
-        let rec = self.record(ctx, &name)?;
+        let sb = &ctx.sandbox;
         match op {
-            "CreateSecret"
-                if input
-                    .body
-                    .get("SecretString")
-                    .or(input.body.get("SecretBinary"))
-                    .is_some() =>
-            {
-                let version = self.put_version(ctx, rec, input)?;
-                v["VersionId"] = version["VersionId"].clone();
+            "CreateSecret" | "UpdateSecret" if payload(input).is_some() => {
+                let key = v["Name"].as_str().unwrap_or_default().to_string();
+                let rec = self.record(ctx, &key)?;
+                let version = self.put_version(ctx, &rec, input, vec![CURRENT.into()])?;
+                v["VersionId"] = json!(version.id);
             }
             "DescribeSecret" => {
-                let map: serde_json::Map<String, Value> = Self::versions(&rec)
-                    .into_iter()
-                    .filter_map(|x| {
-                        Some((
-                            x["VersionId"].as_str()?.to_string(),
-                            x["VersionStages"].clone(),
-                        ))
-                    })
-                    .collect();
+                let rec = self.record(ctx, v["Name"].as_str().unwrap_or_default())?;
+                let map = stages_map(&self.versions.get(sb, &rec.id));
                 if !map.is_empty() {
                     v["VersionIdsToStages"] = Value::Object(map);
                 }
+            }
+            "ListSecrets" => {
+                let planned = input.body["IncludePlannedDeletion"]
+                    .as_bool()
+                    .unwrap_or(false);
+                let items = v["SecretList"].as_array().cloned().unwrap_or_default();
+                let kept: Vec<Value> = items
+                    .into_iter()
+                    .filter_map(|mut item| {
+                        let rec = self.find(ctx, item["Name"].as_str()?)?;
+                        let s = self.versions.get(sb, &rec.id);
+                        if s.deleted.is_some() {
+                            if !planned {
+                                return None;
+                            }
+                            item["DeletedDate"] = rec.body["DeletedDate"].clone();
+                        }
+                        let map = stages_map(&s);
+                        if !map.is_empty() {
+                            item["SecretVersionsToStages"] = Value::Object(map);
+                        }
+                        Some(item)
+                    })
+                    .collect();
+                v["SecretList"] = json!(kept);
             }
             _ => {}
         }
@@ -290,6 +506,7 @@ impl ServiceFacade for SecretsManager {
         if meta.crud.is_none() {
             return Ok(OpOutput::json(self.versions_op(ctx, meta.name, &input)?));
         }
+        self.precheck(ctx, meta.name, &input)?;
         let keep = input.clone();
         let out = self.generic.serve(ctx, meta, input).await?;
         self.decorate(ctx, meta.name, &keep, out)

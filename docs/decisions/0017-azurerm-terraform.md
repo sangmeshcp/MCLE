@@ -32,8 +32,7 @@ Date: 2026-12-03 · Status: accepted
   apply/plan/destroy (init downloads providers directly); the gateway serves TLS for the SNI
   name and the Azure adapter routes by host: a request to `*.vault.azure.net` carries the
   service hint `vault`, which only `keyvaultdata` (`signing_name = "vault"`) answers. Users get
-  the same by pointing `HTTPS_PROXY` at an equivalent tunnel; a built-in `mcle` proxy listener
-  is a follow-up.
+  the same with `mcle tf` (0021).
 - **Long-running actions.** Custom actions whose spec declares 202 (Key Vault purge) answer
   202 with the `Azure-AsyncOperation`/`Location` headers; a 200 makes go-azure-sdk poll the
   action URL itself.

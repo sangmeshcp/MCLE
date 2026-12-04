@@ -343,3 +343,38 @@ async fn golden_v1_snapshot_still_loads() {
         .json();
     assert_eq!(ibm["resources"][0]["name"], "golden");
 }
+
+#[test]
+fn tf_wrapper_proxies_cloud_hosts_and_keeps_state() {
+    if Command::new("curl").arg("--version").output().is_err() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("mcle-tf-{}", std::process::id()));
+    let state = dir.join("state.json");
+    let tf = |script: &str| {
+        mcle()
+            .args(["tf", "--ca-dir"])
+            .arg(dir.join("ca"))
+            .arg("--state")
+            .arg(&state)
+            .args(["--terraform", "sh", "--", "-c", script])
+            .status()
+            .unwrap()
+            .code()
+    };
+    // Real hostnames reach the emulator through the proxy, without DNS or egress.
+    let sm = |target: &str, body: &str| {
+        format!(
+            "curl -sf https://secretsmanager.us-east-1.amazonaws.com/ -H 'x-amz-target: secretsmanager.{target}' -H 'content-type: application/x-amz-json-1.1' -H 'authorization: AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/secretsmanager/aws4_request, SignedHeaders=host, Signature=x' -d '{body}'"
+        )
+    };
+    let create = format!(
+        r#"test -n "$ARM_SUBSCRIPTION_ID" && test -n "$GOOGLE_OAUTH_ACCESS_TOKEN" && test -f "$OCI_CONFIG_FILE" && test -z "$AWS_ENDPOINT_URL" && {} >/dev/null"#,
+        sm("CreateSecret", r#"{"Name":"kept","SecretString":"v"}"#)
+    );
+    assert_eq!(tf(&create), Some(0));
+    assert!(state.exists());
+    let list = format!("{} | grep -q kept", sm("ListSecrets", "{}"));
+    assert_eq!(tf(&list), Some(0));
+    std::fs::remove_dir_all(dir).ok();
+}

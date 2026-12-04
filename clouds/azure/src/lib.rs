@@ -85,6 +85,7 @@ pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
 
 static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains("management.azure"),
+    DetectionRule::HostContains("login.microsoftonline"),
     DetectionRule::HostContains(".azure."),
     DetectionRule::HostContains(".windows.net"),
     DetectionRule::Header("x-ms-client-request-id"),

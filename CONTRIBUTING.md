@@ -1,6 +1,64 @@
 # Contributing to MCLE
 
-Target: a new service at L1 in under an hour, following only this file.
+Thank you for your interest in contributing. MCLE welcomes contributions of every size: a bug
+report, a missing operation, a new service or a fix to these docs. Everyone taking part is
+expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Ways to contribute
+
+- **Report a bug.** If a client behaves differently against MCLE than against the real cloud,
+  [open a bug report](https://github.com/sangmeshcp/MCLE/issues/new/choose) with the smallest
+  reproduction you can.
+- **Request coverage.** Ask for a service, operation or Terraform resource type.
+  [STATUS.md](STATUS.md) shows what exists today.
+- **Raise a fidelity level.** Most operations are L1 (CRUD). Bringing an operation to L2 with an
+  SDK test is the most valuable kind of contribution.
+- **Add a service or a Terraform resource type.** The steps are below. A new service at L1
+  usually takes under an hour.
+
+For larger changes, open an issue first so the approach can be agreed before you invest time.
+Changes to the plugin SDK, core types or engine traits need an RFC (see [Rules](#rules)).
+
+## Development setup
+
+| Tool | Needed for |
+|---|---|
+| Rust, latest stable | Building and the Rust tests |
+| Python 3.10 or newer | SDK tests (`tests/sdk/requirements.txt`) and the Terraform runner |
+| Terraform 1.5 or newer, or OpenTofu | Terraform fixtures (optional) |
+
+```sh
+git clone https://github.com/sangmeshcp/MCLE.git && cd MCLE
+cargo build --workspace
+cargo test --workspace
+
+python3 -m venv .venv && .venv/bin/pip install -r tests/sdk/requirements.txt
+cargo build -p mcle-cli && .venv/bin/pytest tests/sdk -k aws
+```
+
+Before you push, run the same checks as CI:
+
+```sh
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo xtask ci
+```
+
+## Pull requests
+
+1. Fork the repository and create a branch from `main`.
+2. Make your change with tests. Every fidelity level you claim needs a test marker (see
+   [Add a service](#add-a-service)).
+3. Document user-facing changes in `docs/` and add an entry to [CHANGELOG.md](CHANGELOG.md)
+   under **Unreleased**.
+4. Use [Conventional Commits](https://www.conventionalcommits.org/), e.g.
+   `feat(services/gcp/pubsub): ...`. Sign off each commit for the
+   [Developer Certificate of Origin](https://developercertificate.org/) (`git commit -s`).
+5. Open a pull request and fill in the template. CI must pass. A maintainer from
+   [CODEOWNERS](.github/CODEOWNERS) reviews it.
+
+By contributing, you agree that your contributions are licensed under the
+[Apache License 2.0](LICENSE).
 
 ## Layout
 
@@ -8,14 +66,14 @@ Target: a new service at L1 in under an hour, following only this file.
 |---|---|
 | `crates/mcle-sdk` | The plugin API. The only crate plugins must depend on (plus engines they use). |
 | `crates/mcle-core`, `mcle-gateway`, `mcle-iam`, `mcle-identity`, `mcle-persist`, `mcle-runtime` | Cloud-agnostic core. |
-| `engines/*` | Shared semantics (`crud` today). |
+| `engines/*` | Semantics shared across clouds: `crud` (generic resource lifecycle) and `secrets` (versions, stages, deletion). |
 | `clouds/<cloud>` | One `CloudAdapter` per cloud: detection, errors, LRO rendering, CRUD shaper. |
 | `services/<cloud>/<svc>` | Service facades: `service.toml`, generated `gen/` (`mod.rs` routes + op metadata, `shapes.rs` serde types, `api.rs` typed trait), `src/`, `tests/`. |
 | `specs/` | Vendored API specs and IAM catalogs (see `specs/specs.lock`). |
 | `xtask/` | Codegen, bundle, status, lints, scaffolding. |
 | `tests/sdk` | Official-SDK tests (pytest); `requirements-floor.txt` pins the oldest supported SDKs. |
 | `tests/terraform` | One fixture per Terraform resource type (`<cloud>/<type>.tf`), the runner `run.py` and published-module cases (`modules.py`). |
-| `coverage/terraform` | `top50.toml` (the P1 target list) and the runners' last results. |
+| `coverage/terraform` | `top50.toml` (the tested resource types) and the runners' last results. |
 | `docs/decisions` | Decision records ([index](docs/decisions/README.md)). |
 | `rfcs` | Proposals for changes to the SDK, core types or engine traits. |
 
@@ -125,4 +183,13 @@ then `cargo xtask bundle`.
 - Changes to `mcle-sdk`, core types or engine traits need an RFC (`rfcs/0000-template.md`).
 - Conventional commits (`feat(services/gcp/pubsub): ...`), DCO sign-off (`git commit -s`).
 
-Labels: `good-first-op`, `tier:T0`, `cloud:<x>`, `level:L1→L2`. STATUS.md is the backlog.
+## Issue labels
+
+| Label | Meaning |
+|---|---|
+| `good-first-op` | A self-contained operation, suitable for a first contribution. |
+| `tier:T0`, `tier:T1` | The service's priority tier (see DESIGN.md). |
+| `cloud:<cloud>` | The cloud concerned. |
+| `level:L1→L2` | Raising an operation's fidelity level. |
+
+[STATUS.md](STATUS.md) doubles as the backlog: every L0 operation is open for contribution.

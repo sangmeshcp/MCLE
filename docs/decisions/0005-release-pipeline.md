@@ -23,8 +23,9 @@ container build and smoke test).
 - Tag `v<version>` → build + publish a release; image also tagged `latest`.
 - Tag `v<version>-rc.N` → build + publish a GitHub pre-release; image tagged only with the rc
   version, never `latest`. Used to dry-run the full publish path.
-- Any other tag fails before publishing (`<version>` = `workspace.package.version`). The check
-  runs in `publish`, after the build jobs: `v0.1.0-rc7` (no dot) built and then failed there.
+- Any other tag fails (`<version>` = `workspace.package.version`). A first `tag` job checks it
+  before any build, so a misnamed tag such as `v0.1.0-rc7` (no dot) fails in seconds; `publish`
+  repeats the check.
 - `workflow_dispatch` → build only, or publish when `publish: true`.
 
 After publishing, `verify` and `verify-macos` re-download the release and check it as a user

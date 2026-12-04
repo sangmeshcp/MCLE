@@ -18,6 +18,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "logs", "aws-logs"),
     ("aws", "route53", "aws-route53"),
     ("aws", "s3", "aws-s3"),
+    ("aws", "s3control", "aws-s3control"),
     ("aws", "secretsmanager", "aws-secretsmanager"),
     ("aws", "sns", "aws-sns"),
     ("aws", "sqs", "aws-sqs"),
@@ -112,6 +113,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("oci", "mysql", "oci-mysql"),
     ("oci", "objectstorage", "oci-objectstorage"),
     ("oci", "ons", "oci-ons"),
+    ("oci", "secrets", "oci-secrets"),
     ("oci", "streaming", "oci-streaming"),
     ("oci", "vault", "oci-vault"),
     ("oci", "workrequests", "oci-workrequests"),
@@ -157,6 +159,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_route53::facade(host, &*adapter));
         #[cfg(feature = "aws-s3")]
         p.services.push(mcle_svc_aws_s3::facade(host, &*adapter));
+        #[cfg(feature = "aws-s3control")]
+        p.services
+            .push(mcle_svc_aws_s3control::facade(host, &*adapter));
         #[cfg(feature = "aws-secretsmanager")]
         p.services
             .push(mcle_svc_aws_secretsmanager::facade(host, &*adapter));
@@ -437,6 +442,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_oci_objectstorage::facade(host, &*adapter));
         #[cfg(feature = "oci-ons")]
         p.services.push(mcle_svc_oci_ons::facade(host, &*adapter));
+        #[cfg(feature = "oci-secrets")]
+        p.services
+            .push(mcle_svc_oci_secrets::facade(host, &*adapter));
         #[cfg(feature = "oci-streaming")]
         p.services
             .push(mcle_svc_oci_streaming::facade(host, &*adapter));

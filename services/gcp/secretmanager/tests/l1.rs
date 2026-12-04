@@ -189,8 +189,10 @@ async fn versions() {
         );
         let r = call("POST", format!("{v}/2:disable"), json!({})).await;
         assert_eq!(r.json()["state"], "DISABLED");
+        // `latest` is the newest version, whatever its state.
         let r = call("GET", format!("{v}/latest:access"), Value::Null).await;
-        assert_eq!(r.json()["payload"]["data"], "YQ==");
+        assert_eq!(r.status, 400);
+        assert_eq!(r.json()["error"]["status"], "FAILED_PRECONDITION");
         assert_eq!(
             call("GET", format!("{v}/2:access"), Value::Null)
                 .await
@@ -209,4 +211,56 @@ async fn versions() {
         call("POST", format!("{base}/secrets?secretId=s1"), json!({})).await;
         assert_eq!(call("GET", v, Value::Null).await.json()["totalSize"], 0);
     }
+}
+
+#[tokio::test]
+async fn versions_from_old_snapshots_are_kept() {
+    use mcle_engine_crud::CrudEngine;
+    use mcle_sdk::{CrudTarget, SandboxId};
+    let s = TestServer::start(|host| {
+        let a = mcle_cloud_gcp::adapter(host);
+        (vec![mcle_svc_gcp_secretmanager::facade(host, &*a)], vec![a])
+    })
+    .await;
+    s.json(
+        "POST",
+        "/v1/projects/p/secrets?secretId=old",
+        &[],
+        &json!({}),
+    )
+    .await;
+    let crud = CrudEngine::new(s.gateway().host());
+    let secret = "projects/p/secrets/old";
+    for (n, state, data) in [("1", "DESTROYED", None), ("2", "ENABLED", Some("YQ=="))] {
+        let mut body = json!({"name": format!("{secret}/versions/{n}"), "createTime": "2026-01-01T00:00:00Z", "state": state, "etag": "\"e\""});
+        if let Some(d) = data {
+            body["payload"] = json!({"data": d});
+        }
+        let t = CrudTarget {
+            id: format!("{secret}/versions/{n}"),
+            name: n.into(),
+            parent: secret.into(),
+        };
+        crud.create(&SandboxId::default(), "secret_version", &t, body)
+            .unwrap();
+    }
+    let v = format!("/v1/{secret}/versions");
+    let r = s
+        .json("GET", &format!("{v}/latest:access"), &[], &Value::Null)
+        .await;
+    assert_eq!(r.json()["payload"]["data"], "YQ==", "{}", r.json());
+    let r = s.json("GET", &format!("{v}/1"), &[], &Value::Null).await;
+    assert_eq!(r.json()["state"], "DESTROYED");
+    let r = s
+        .json(
+            "POST",
+            &format!("/v1/{secret}:addVersion"),
+            &[],
+            &json!({"payload": {"data": "Yg=="}}),
+        )
+        .await;
+    assert!(r.json()["name"].as_str().unwrap().ends_with("/versions/3"));
+    assert!(crud
+        .list(&SandboxId::default(), "secret_version", secret)
+        .is_empty());
 }

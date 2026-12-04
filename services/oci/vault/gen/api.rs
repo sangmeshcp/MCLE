@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn cancel_secret_version_deletion(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_secret(
         &self,
         ctx: &RequestContext,
@@ -55,6 +62,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn schedule_secret_deletion(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn schedule_secret_version_deletion(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -99,6 +113,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CANCEL_SECRET_VERSION_DELETION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.cancel_secret_version_deletion(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_SECRET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_secret(ctx, Request { body, raw: input }).await?)
@@ -129,6 +150,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.schedule_secret_deletion(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SCHEDULE_SECRET_VERSION_DELETION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.schedule_secret_version_deletion(ctx, Request { body, raw: input })
                     .await?,
             )
         }

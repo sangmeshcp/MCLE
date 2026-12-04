@@ -3,9 +3,12 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use base64::Engine;
 use mcle_cloud_gcp::iam;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
-use mcle_sdk::crud::CrudTarget;
+use mcle_engine_secrets::{
+    NewVersion, Secret, SecretsEngine, SecretsError, Selector, Version, VersionState,
+};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -14,10 +17,11 @@ use mcle_sdk::{
 use serde_json::{json, Value};
 use std::sync::Arc;
 
-const VERSION: &str = "secret_version";
-
+/// Secret metadata is generic CRUD; versions are the secrets engine's, keyed by the secret's
+/// resource name.
 pub struct SecretManager {
     generic: GenericCrudFacade,
+    versions: SecretsEngine,
     host: Host,
 }
 
@@ -34,6 +38,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        versions: SecretsEngine::new(host),
         host: host.clone(),
     })
 }
@@ -81,13 +86,9 @@ impl ServiceFacade for SecretManager {
         let deleting = meta.name.ends_with("secrets.delete");
         let out = self.generic.serve(ctx, meta, input.clone()).await?;
         if deleting && out.status < 300 {
-            let engine = self.generic.engine();
             let secret = secret_name(&input);
-            for v in engine.list(&ctx.sandbox, VERSION, &secret) {
-                if v.parent == secret {
-                    engine.delete(&ctx.sandbox, VERSION, &v.id);
-                }
-            }
+            self.migrate(&ctx.sandbox, &secret);
+            self.versions.purge(&ctx.sandbox, &secret);
         }
         Ok(out)
     }
@@ -105,30 +106,164 @@ fn secret_name(input: &OpInput) -> String {
     }
 }
 
-fn not_found(what: &str) -> CloudError {
-    CloudError::new(
-        ErrorKind::NotFound,
-        format!("{what} not found or has been destroyed."),
-    )
-    .with_code("NOT_FOUND")
+fn err(kind: ErrorKind, code: &str, msg: String) -> CloudError {
+    CloudError::new(kind, msg).with_code(code)
 }
 
-fn view(body: &Value) -> Value {
-    let mut v = body.clone();
-    if let Some(o) = v.as_object_mut() {
-        o.remove("payload");
+fn not_found(what: &str) -> CloudError {
+    err(
+        ErrorKind::NotFound,
+        "NOT_FOUND",
+        format!("{what} not found or has been destroyed."),
+    )
+}
+
+fn precondition(msg: String) -> CloudError {
+    err(ErrorKind::InvalidArgument, "FAILED_PRECONDITION", msg)
+}
+
+fn engine_error(e: SecretsError, version: &str) -> CloudError {
+    match e {
+        SecretsError::Destroyed => {
+            precondition(format!("Secret Version [{version}] is in DESTROYED state."))
+        }
+        SecretsError::NoSuchVersion => not_found(&format!("Secret Version [{version}]")),
+        other => CloudError::internal(format!("{other:?}")),
     }
-    v
+}
+
+/// CRC32C (Castagnoli), as `dataCrc32c` carries it.
+fn crc32c(data: &[u8]) -> u32 {
+    let mut crc = !0u32;
+    for b in data {
+        crc ^= u32::from(*b);
+        for _ in 0..8 {
+            crc = if crc & 1 == 1 {
+                (crc >> 1) ^ 0x82F6_3B78
+            } else {
+                crc >> 1
+            };
+        }
+    }
+    !crc
+}
+
+fn state_name(s: VersionState) -> &'static str {
+    match s {
+        VersionState::Enabled => "ENABLED",
+        VersionState::Disabled => "DISABLED",
+        VersionState::Destroyed => "DESTROYED",
+    }
+}
+
+/// `"86400s"` (a protobuf Duration in JSON) as seconds.
+fn seconds(v: &Value) -> Option<i64> {
+    let s = v.as_str()?.strip_suffix('s')?;
+    s.parse::<f64>().ok().map(|f| f as i64)
+}
+
+/// Snapshots from before the secrets engine stored each version as a CRUD record.
+const OLD_VERSION: &str = "secret_version";
+
+fn old_time(v: &Value) -> Option<time::OffsetDateTime> {
+    time::OffsetDateTime::parse(v.as_str()?, &time::format_description::well_known::Rfc3339).ok()
 }
 
 impl SecretManager {
+    /// Moves a secret's old version records into the engine.
+    fn migrate(&self, sb: &mcle_sdk::SandboxId, secret: &str) {
+        let crud = self.generic.engine();
+        let old: Vec<_> = crud
+            .list(sb, OLD_VERSION, secret)
+            .into_iter()
+            .filter(|r| r.parent == secret)
+            .collect();
+        if old.is_empty() {
+            return;
+        }
+        let versions = old
+            .iter()
+            .map(|r| {
+                let b = &r.body;
+                let state = match b["state"].as_str() {
+                    Some("DISABLED") => VersionState::Disabled,
+                    Some("DESTROYED") => VersionState::Destroyed,
+                    _ => VersionState::Enabled,
+                };
+                let payload = b["payload"]["data"].as_str().map(|d| {
+                    let crc = base64::engine::general_purpose::STANDARD
+                        .decode(d)
+                        .map(|x| crc32c(&x))
+                        .unwrap_or_default();
+                    json!({"data": d, "dataCrc32c": crc.to_string()})
+                });
+                Version {
+                    id: r.name.clone(),
+                    seq: r.name.parse().unwrap_or(0),
+                    labels: Vec::new(),
+                    state,
+                    payload: payload.filter(|_| state != VersionState::Destroyed),
+                    created: old_time(&b["createTime"]).unwrap_or(r.created),
+                    destroy_at: None,
+                    destroyed: old_time(&b["destroyTime"]),
+                    meta: json!({"etag": b["etag"], "checksum": b["clientSpecifiedPayloadChecksum"]}),
+                }
+            })
+            .collect();
+        let secret_state = Secret {
+            versions,
+            ..Secret::default()
+        };
+        if self.versions.adopt(sb, secret, secret_state).is_ok() {
+            for r in old {
+                crud.delete(sb, OLD_VERSION, &r.id);
+            }
+        }
+    }
+
+    fn view(&self, secret: &str, v: &Version) -> Value {
+        let mut out = json!({
+            "name": format!("{secret}/versions/{}", v.id),
+            "createTime": mcle_cloud_gcp::ts(v.created),
+            "state": state_name(v.state),
+            "replicationStatus": {"automatic": {}},
+            "etag": v.meta["etag"],
+            "clientSpecifiedPayloadChecksum": v.meta["checksum"].as_bool().unwrap_or(false),
+        });
+        if let Some(t) = v.destroyed {
+            out["destroyTime"] = json!(mcle_cloud_gcp::ts(t));
+        }
+        if let Some(t) = v.destroy_at {
+            out["scheduledDestroyTime"] = json!(mcle_cloud_gcp::ts(t));
+        }
+        out
+    }
+
+    fn etag(&self) -> Value {
+        json!(format!("\"{}\"", self.host.ids.hex(12)))
+    }
+
+    /// The version a `versionsId` names: a number, `latest` (the newest), or an alias.
+    fn resolve<'a>(&self, s: &'a Secret, secret: &Value, want: &str) -> Option<&'a Version> {
+        if want == "latest" {
+            return s.find(Selector::Latest);
+        }
+        if let Ok(n) = want.parse::<u64>() {
+            return s.find(Selector::Seq(n));
+        }
+        let n = secret["versionAliases"][want]
+            .as_str()
+            .and_then(|n| n.parse().ok())
+            .or_else(|| secret["versionAliases"][want].as_u64())?;
+        s.find(Selector::Seq(n))
+    }
+
     fn version_op(
         &self,
         ctx: &RequestContext,
         op: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
-        let engine = self.generic.engine();
         let sb = &ctx.sandbox;
         let secret = secret_name(input);
         let secret_ty = if input.param("locationsId").is_some() {
@@ -136,90 +271,111 @@ impl SecretManager {
         } else {
             "secret"
         };
-        if engine.get(sb, secret_ty, &secret).is_none() {
+        let Some(rec) = self.generic.engine().get(sb, secret_ty, &secret) else {
             return Err(not_found(&format!("Secret [{secret}]")));
-        }
-        let prefix = format!("{secret}/versions/");
-        let mut versions: Vec<_> = engine
-            .list(sb, VERSION, &secret)
-            .into_iter()
-            .filter(|r| r.parent == secret)
-            .collect();
-        versions.sort_by_key(|r| r.name.parse::<u64>().unwrap_or(0));
-        let now = mcle_cloud_gcp::ts(self.host.clock.now());
+        };
+        self.migrate(sb, &secret);
         if op.ends_with(".addVersion") {
-            let n = versions.len() + 1;
-            let name = format!("{prefix}{n}");
-            let data = input.body["payload"]["data"].clone();
-            let body = json!({
-                "name": name,
-                "createTime": now,
-                "state": "ENABLED",
-                "replicationStatus": {"automatic": {}},
-                "etag": format!("\"{}\"", self.host.ids.hex(12)),
-                "clientSpecifiedPayloadChecksum": input.body["payload"].get("dataCrc32c").is_some(),
-                "payload": {"data": data},
-            });
-            let t = CrudTarget {
-                id: name.clone(),
-                name: n.to_string(),
-                parent: secret.clone(),
-            };
-            engine.create(sb, VERSION, &t, body.clone())?;
-            return Ok(OpOutput::json(view(&body)));
+            let p = &input.body["payload"];
+            let data = p["data"].as_str().unwrap_or_default();
+            let bytes = base64::engine::general_purpose::STANDARD
+                .decode(data)
+                .map_err(|_| {
+                    err(
+                        ErrorKind::InvalidArgument,
+                        "INVALID_ARGUMENT",
+                        "Invalid value at 'payload.data': not valid base64.".into(),
+                    )
+                })?;
+            let given = p["dataCrc32c"]
+                .as_str()
+                .and_then(|c| c.parse::<u64>().ok())
+                .or_else(|| p["dataCrc32c"].as_u64());
+            if given.is_some_and(|c| c != u64::from(crc32c(&bytes))) {
+                return Err(err(
+                    ErrorKind::InvalidArgument,
+                    "INVALID_ARGUMENT",
+                    "Checksum mismatch.".into(),
+                ));
+            }
+            let (v, _) = self
+                .versions
+                .add_version(
+                    sb,
+                    &secret,
+                    NewVersion {
+                        id: None,
+                        payload: json!({"data": data, "dataCrc32c": crc32c(&bytes).to_string()}),
+                        labels: Vec::new(),
+                        meta: json!({"etag": self.etag(), "checksum": given.is_some()}),
+                    },
+                    None,
+                )
+                .map_err(|e| engine_error(e, &secret))?;
+            return Ok(OpOutput::json(self.view(&secret, &v)));
         }
+        let s = self.versions.get(sb, &secret);
         if op.ends_with("versions.list") {
-            let list: Vec<Value> = versions.iter().rev().map(|r| view(&r.body)).collect();
-            let total = list.len();
-            let mut out = json!({"totalSize": total});
-            if total > 0 {
+            let filter = input.query("filter").unwrap_or_default();
+            let want_state = filter.split_whitespace().find_map(|t| {
+                t.strip_prefix("state:")
+                    .or_else(|| t.strip_prefix("state="))
+            });
+            let list: Vec<Value> = s
+                .versions
+                .iter()
+                .rev()
+                .filter(|v| want_state.is_none_or(|w| state_name(v.state).eq_ignore_ascii_case(w)))
+                .map(|v| self.view(&secret, v))
+                .collect();
+            let mut out = json!({"totalSize": list.len()});
+            if !list.is_empty() {
                 out["versions"] = Value::Array(list);
             }
             return Ok(OpOutput::json(out));
         }
         let want = input.param("versionsId").unwrap_or_default();
-        let rec = if want == "latest" {
-            versions
-                .iter()
-                .rev()
-                .find(|r| r.body["state"] == "ENABLED")
-                .cloned()
-        } else {
-            versions.iter().find(|r| r.name == want).cloned()
-        };
-        let Some(rec) = rec else {
-            return Err(not_found(&format!("Secret Version [{prefix}{want}]")));
-        };
-        let state = match op.rsplit('.').next().unwrap_or_default() {
-            "get" => return Ok(OpOutput::json(view(&rec.body))),
+        let missing = || not_found(&format!("Secret Version [{secret}/versions/{want}]"));
+        let v = self.resolve(&s, &rec.body, want).ok_or_else(missing)?;
+        let full = format!("{secret}/versions/{}", v.id);
+        let id = v.id.clone();
+        let updated = match op.rsplit('.').next().unwrap_or_default() {
+            "get" => return Ok(OpOutput::json(self.view(&secret, v))),
             "access" => {
-                if rec.body["state"] != "ENABLED" {
-                    return Err(CloudError::new(
-                        ErrorKind::InvalidArgument,
-                        format!(
-                            "Secret Version [{}] is in {} state.",
-                            rec.id,
-                            rec.body["state"].as_str().unwrap_or_default()
-                        ),
-                    )
-                    .with_code("FAILED_PRECONDITION"));
+                if v.state != VersionState::Enabled {
+                    return Err(precondition(format!(
+                        "Secret Version [{full}] is in {} state.",
+                        state_name(v.state)
+                    )));
                 }
-                return Ok(OpOutput::json(
-                    json!({"name": rec.id, "payload": rec.body["payload"]}),
-                ));
+                return Ok(OpOutput::json(json!({"name": full, "payload": v.payload})));
             }
-            "enable" => "ENABLED",
-            "disable" => "DISABLED",
-            _ => "DESTROYED",
-        };
-        let mut body = rec.body.clone();
-        body["state"] = json!(state);
-        body["etag"] = json!(format!("\"{}\"", self.host.ids.hex(12)));
-        if state == "DESTROYED" {
-            body["destroyTime"] = json!(now);
-            body.as_object_mut().map(|o| o.remove("payload"));
+            "enable" => self
+                .versions
+                .set_state(sb, &secret, &id, VersionState::Enabled),
+            "disable" => self
+                .versions
+                .set_state(sb, &secret, &id, VersionState::Disabled),
+            _ => {
+                let at = seconds(&rec.body["versionDestroyTtl"])
+                    .filter(|s| *s > 0)
+                    .map(|s| self.host.clock.now() + time::Duration::seconds(s));
+                self.versions.destroy_version(sb, &secret, &id, at)
+            }
         }
-        let body = engine.replace(sb, rec, body)?.body;
-        Ok(OpOutput::json(view(&body)))
+        .map_err(|e| engine_error(e, &full))?;
+        let v = self
+            .versions
+            .set_meta(sb, &secret, &updated.id, json!({"etag": self.etag()}))
+            .map_err(|e| engine_error(e, &full))?;
+        Ok(OpOutput::json(self.view(&secret, &v)))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn crc32c_matches_the_reference_value() {
+        assert_eq!(super::crc32c(b"123456789"), 0xE306_9283);
     }
 }

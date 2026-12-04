@@ -7,9 +7,11 @@ boto3==1.42.1
 azure-mgmt-resource==24.0.0
 azure-core==1.36.0
 azure-identity==1.25.0
+azure-keyvault-secrets==4.10.0
 azure-mgmt-authorization==4.0.0
 google-auth==2.43.0
 google-cloud-secret-manager==2.25.0
 google-cloud-resource-manager==1.15.0
 oci==2.174.0
 ibm-platform-services==0.71.0
+ibm-secrets-manager-sdk==2.1.10

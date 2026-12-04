@@ -3,7 +3,7 @@ cloud = "gcp"
 name = "secretmanager"
 display = "Secret Manager"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "secrets"]
 owners = ["@mcle/gcp"]
 facade = "custom"
 
@@ -68,11 +68,13 @@ resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secr
 plane = "data"
 
 [ops."projects.secrets.addVersion"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 plane = "data"
 
 [ops."projects.secrets.versions.access"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 plane = "data"
@@ -89,6 +91,7 @@ resource = "template:projects/{projectsId}/secrets/{secretsId}"
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.versions.get"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
@@ -97,6 +100,7 @@ custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.versions.list"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
@@ -105,6 +109,7 @@ custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.versions.destroy"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
@@ -113,6 +118,7 @@ custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.versions.disable"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 
@@ -121,6 +127,7 @@ custom = true
 resource = "template:projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}"
 
 [ops."projects.secrets.versions.enable"]
+level = "L2"
 custom = true
 resource = "template:projects/{projectsId}/secrets/{secretsId}"
 

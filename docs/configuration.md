@@ -1,0 +1,105 @@
+# Configuration
+
+Each setting can be passed as a flag or an environment variable. A flag takes precedence over
+its variable. `mcle start`, `mcle run` and `mcle tf` share the server settings below.
+
+## Server settings
+
+| Flag | Environment variable | Default | Description |
+|---|---|---|---|
+| `--bind` | `MCLE_BIND` | `127.0.0.1` | Address to listen on. The container image sets `0.0.0.0`. |
+| `--port` | `MCLE_PORT` | `4700` (`start`); a free port (`run`, `tf`) | Port for HTTP and HTTPS. `0` picks a free port. |
+| `--port-file` | `MCLE_PORT_FILE` | — | Once listening, write `{"http": <port>, "url": ...}` to this file. |
+| `--public-host` | `MCLE_PUBLIC_HOST` | `localhost` | Hostname used in URLs MCLE generates, such as a Compose or CI service alias. |
+| `--clouds` | `MCLE_CLOUDS` | all compiled in | Comma-separated clouds to enable: `aws,azure,gcp,oci,ibm`. |
+| `--iam` | `MCLE_IAM` | `audit` | Access control mode: `off`, `audit` or `enforce` (see [IAM](#iam)). |
+| `--seed` | `MCLE_SEED` | `0` | Seed for generated IDs. The same seed and the same calls give the same IDs. |
+| `--clock` | `MCLE_CLOCK` | `real` | `real`, or `fixed:<RFC 3339 time>` to freeze time. |
+| `--lro-delay-ms` | `MCLE_LRO_DELAY_MS` | `0` | How long long-running operations stay in progress, to exercise client polling. |
+| `--state-import` | `MCLE_STATE_IMPORT` | — | Load a state snapshot at startup (see [State snapshots](testing.md#state-snapshots)). |
+| `--faults` | `MCLE_FAULTS` | — | JSON file of fault rules to load at startup (see [Fault injection](testing.md#fault-injection)). |
+| `--log-format` | `MCLE_LOG_FORMAT` | `text` | `text` or `json`. |
+| `--no-tls` | `MCLE_NO_TLS` | off | Serve plain HTTP only. |
+| `--ca-dir` | `MCLE_CA_DIR` | `$XDG_DATA_HOME/mcle/ca` or `~/.local/share/mcle/ca` | Where the local certificate authority is kept. |
+
+`mcle run` and `mcle tf` add coverage settings ([Testing and CI](testing.md)). `mcle tf` also
+adds Terraform settings ([Terraform](terraform.md)).
+
+The client commands (`mcle env`, `wait`, `healthcheck`, `report`) find a running instance
+through `--url` or `MCLE_ENDPOINT` (default `http://localhost:4700`).
+
+## HTTPS
+
+The same port serves HTTP and HTTPS. MCLE creates a local certificate authority on first start
+and issues certificates for any hostname a client asks for, using TLS SNI. A client can then
+connect to a real cloud hostname, such as `management.azure.com`, routed to the emulator.
+
+The CA's private key never leaves `--ca-dir`. To trust the CA:
+
+- `mcle env` and `mcle run` point the common trust variables at a bundle of the system roots
+  plus the MCLE CA: `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `NODE_EXTRA_CA_CERTS`,
+  `AWS_CA_BUNDLE` and `CURL_CA_BUNDLE`.
+- `mcle ca export --out mcle-ca.pem` writes the CA certificate for anything else, such as a
+  JVM trust store or the macOS keychain.
+- `GET /_mcle/ca.pem` serves the same certificate from a running instance.
+
+The Azure identity libraries require HTTPS. Use `--no-tls` only when no client needs it.
+
+## IAM
+
+Each cloud's own policy language is evaluated: AWS IAM policies, Azure RBAC role assignments,
+Google Cloud IAM policies, OCI policy statements and IBM IAM access policies.
+
+| Mode | Behavior |
+|---|---|
+| `off` | Requests are not evaluated. |
+| `audit` (default) | Requests are evaluated and every decision is recorded, but nothing is denied. Use it to find out which permissions your code needs. |
+| `enforce` | Requests that policy does not allow are denied with the cloud's native access-denied error. |
+
+Every response carries the cloud's usual request ID header, such as `x-amzn-RequestId` or
+`x-ms-request-id`. To see why a request was allowed or denied, look up its ID:
+
+```sh
+curl "http://localhost:4700/_mcle/iam/explain?request_id=<id>"
+```
+
+The decision records describe how each cloud is evaluated:
+
+- AWS: [0010](decisions/0010-aws-iam-evaluation.md)
+- Azure: [0011](decisions/0011-azure-rbac.md)
+- Google Cloud: [0012](decisions/0012-gcp-iam.md)
+- OCI: [0013](decisions/0013-oci-iam.md)
+- IBM Cloud: [0014](decisions/0014-ibm-iam.md)
+
+## Determinism
+
+Use `--seed` and `--clock fixed:...` together for reproducible tests. Generated IDs, ARNs,
+OCIDs, ETags and timestamps then repeat exactly from run to run:
+
+```sh
+mcle start --seed 42 --clock fixed:2030-01-01T00:00:00Z
+```
+
+## Management API
+
+A running instance has a management API under `/_mcle`. Except for `ready`, `health`,
+`ca.pem` and `env`, the requests act on the sandbox named in the `x-mcle-sandbox` header, or
+on the default sandbox ([Sandboxes](testing.md#sandboxes)).
+
+| Method and path | Purpose |
+|---|---|
+| `GET /_mcle/health` | Liveness. |
+| `GET /_mcle/ready` | `200` once the emulator accepts requests, `503` before. |
+| `GET /_mcle/info` | Enabled clouds, services with their fidelity levels, and settings. |
+| `GET /_mcle/env?format=sh\|json&cloud=<cloud>` | The variables `mcle env` prints. |
+| `GET /_mcle/ca.pem` | The local CA certificate. |
+| `POST /_mcle/reset` | Delete all resources (in the sandbox, or everywhere). |
+| `GET /_mcle/state/export`, `POST /_mcle/state/import` | Export or import a state snapshot. |
+| `POST /_mcle/sandboxes`, `GET /_mcle/sandboxes`, `DELETE /_mcle/sandboxes/<id>` | Manage sandboxes. |
+| `GET`, `POST`, `PUT`, `DELETE /_mcle/faults` | Read, add, replace or clear fault rules. |
+| `GET /_mcle/report?format=md\|json\|junit` | Coverage report. |
+| `GET /_mcle/lro`, `GET /_mcle/lro/<id>` | Long-running operations. |
+| `GET /_mcle/iam/explain?request_id=<id>` | The IAM decision for a request. |
+
+The management API is stable in shape but may gain fields before 1.0. Breaking changes are
+listed in the [changelog](../CHANGELOG.md).

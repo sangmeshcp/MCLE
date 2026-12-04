@@ -1,0 +1,31 @@
+[service]
+cloud = "aws"
+name = "s3control"
+display = "S3 Control"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e"
+format = "smithy"
+spec = "specs/aws/api/s3control.json"
+version = "2018-08-20"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+# Tags on S3 buckets, read and written on the S3 bucket record.
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+
+[ops.UntagResource]
+custom = true
+level = "L2"

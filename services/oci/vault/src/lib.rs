@@ -3,7 +3,9 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_cloud_oci::ocid::{self, defaults, Kind, Ocids};
+use mcle_cloud_oci::ocid::{self, defaults, Kind};
+use mcle_cloud_oci::secrets::{self as vs, VaultSecrets, SECRET};
+use mcle_cloud_oci::ts;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -11,32 +13,20 @@ use mcle_sdk::{
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
-const SECRET: usize = 0;
-const VERSION: usize = 1;
-
-static KINDS: [Kind; 2] = [
-    Kind::new("Secret", "Secrets", "secretId", "vaultsecret", "ACTIVE"),
-    Kind::new(
-        "SecretVersion",
-        "SecretVersions",
-        "secretVersionNumber",
-        "secretversion",
-        "CURRENT",
-    ),
-];
+static KINDS: [Kind; 1] = [SECRET];
 
 /// Key Management records this service checks secrets against.
 static VAULT: Kind = Kind::new("Vault", "Vaults", "vaultId", "vault", "ACTIVE");
 static KEY: Kind = Kind::new("Key", "Keys", "keyId", "key", "ENABLED");
 
-/// Vault secrets with their versions, and the secret bundles that hold their contents.
+/// Vault secrets; their versions are on the secrets engine (`mcle_cloud_oci::secrets`).
 pub struct Vault {
-    ocids: Ocids,
+    s: VaultSecrets,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Vault {
-        ocids: Ocids::new(host),
+        s: VaultSecrets::new(host),
     })
 }
 
@@ -49,110 +39,87 @@ fn fill(_kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
 }
 
 impl Vault {
-    /// Stores `content` as the secret's next version and makes it current.
-    fn add_version(
-        &self,
-        ctx: &RequestContext,
-        secret: &Value,
-        content: &Value,
-        number: i64,
-    ) -> Result<(), CloudError> {
-        let id = secret["id"].as_str().unwrap_or_default();
-        for mut v in self.ocids.all(ctx, &KINDS[VERSION], None) {
-            if v["secretId"] == id && v["stages"] != json!(["PREVIOUS"]) {
-                let rec = self
-                    .ocids
-                    .record(ctx, &KINDS[VERSION], v["id"].as_str().unwrap_or_default())
-                    .ok_or_else(|| ocid::not_found("SecretVersion", id))?;
-                v["stages"] = json!(["PREVIOUS"]);
-                self.ocids.put(ctx, rec, v)?;
-            }
-        }
-        let mut v = Map::new();
-        v.insert("id".into(), json!(format!("{id}/{number}")));
-        v.insert("secretId".into(), json!(id));
-        v.insert("versionNumber".into(), json!(number));
-        v.insert("compartmentId".into(), secret["compartmentId"].clone());
-        v.insert("name".into(), content["name"].clone());
-        v.insert("stages".into(), json!(["CURRENT", "LATEST"]));
-        v.insert("contentType".into(), json!("BASE64"));
-        v.insert("x-mcle-content".into(), content["content"].clone());
-        self.ocids.create(ctx, &KINDS[VERSION], v).map(|_| ())
+    /// Records the CURRENT version's number on the secret.
+    fn sync_current(&self, ctx: &RequestContext, id: &str) -> Result<Value, CloudError> {
+        let n = self.s.current_number(ctx, id);
+        self.s
+            .ocids
+            .update(ctx, &SECRET, id, &json!({"currentVersionNumber": n}))
     }
 
     fn create_secret(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
         let mut b = input.body.as_object().cloned().unwrap_or_default();
         let s = Value::Object(b.clone());
-        self.ocids
-            .get(ctx, &VAULT, s["vaultId"].as_str().unwrap_or_default())?;
-        self.ocids
-            .get(ctx, &KEY, s["keyId"].as_str().unwrap_or_default())?;
-        self.ocids
-            .refuse_duplicate(ctx, &KINDS[SECRET], &s, "secretName", "vaultId")?;
-        let content = b.remove("secretContent").unwrap_or(Value::Null);
-        b.insert("currentVersionNumber".into(), json!(1));
-        fill(&KINDS[SECRET], &mut b)?;
-        let secret = self.ocids.create(ctx, &KINDS[SECRET], b)?;
-        self.add_version(ctx, &secret, &content, 1)?;
-        Ok(ocid::one(secret))
+        let o = &self.s.ocids;
+        o.get(ctx, &VAULT, s["vaultId"].as_str().unwrap_or_default())?;
+        o.get(ctx, &KEY, s["keyId"].as_str().unwrap_or_default())?;
+        o.refuse_duplicate(ctx, &SECRET, &s, "secretName", "vaultId")?;
+        let mut content = b.remove("secretContent").unwrap_or(Value::Null);
+        if content.is_null() {
+            return Err(ocid::invalid("secretContent is required."));
+        }
+        content["stage"] = json!(vs::CURRENT);
+        fill(&SECRET, &mut b)?;
+        let secret = o.create(ctx, &SECRET, b)?;
+        let id = secret["id"].as_str().unwrap_or_default().to_string();
+        if let Err(e) = self.s.add(ctx, &id, &content) {
+            let _ = o.delete(ctx, &SECRET, &id);
+            return Err(e);
+        }
+        self.sync_current(ctx, &id).map(ocid::one)
     }
 
     fn update_secret(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
         let id = input.param("secretId").unwrap_or_default();
+        self.s.active(ctx, id)?;
         let mut patch = input.body.clone();
-        let content = patch
-            .as_object_mut()
-            .and_then(|m| m.remove("secretContent"));
-        let mut secret = self.ocids.update(ctx, &KINDS[SECRET], id, &patch)?;
-        if let Some(c) = content.filter(|c| !c.is_null()) {
-            let next = secret["currentVersionNumber"].as_i64().unwrap_or(0) + 1;
-            self.add_version(ctx, &secret, &c, next)?;
-            secret = self.ocids.update(
-                ctx,
-                &KINDS[SECRET],
-                id,
-                &json!({"currentVersionNumber": next}),
-            )?;
+        let (content, promote) = match patch.as_object_mut() {
+            Some(m) => (
+                m.remove("secretContent").filter(|c| !c.is_null()),
+                m.remove("currentVersionNumber").and_then(|n| n.as_u64()),
+            ),
+            None => (None, None),
+        };
+        if let Some(n) = promote {
+            self.s.promote(ctx, id, n)?;
         }
-        Ok(ocid::one(secret))
+        if let Some(c) = content {
+            self.s.add(ctx, id, &c)?;
+        }
+        self.s.ocids.update(ctx, &SECRET, id, &patch)?;
+        self.sync_current(ctx, id).map(ocid::one)
     }
 
-    fn set_state(
+    fn schedule_deletion(
         &self,
         ctx: &RequestContext,
         input: &OpInput,
-        state: &str,
+        cancel: bool,
     ) -> Result<OpOutput, CloudError> {
         let id = input.param("secretId").unwrap_or_default();
-        let when = if state == "PENDING_DELETION" {
-            input.body["timeOfDeletion"].clone()
+        let s = self.s.secret(ctx, id)?;
+        let (from, to, when) = if cancel {
+            ("PENDING_DELETION", "ACTIVE", Value::Null)
         } else {
-            Value::Null
+            let t = vs::deletion_time(&input.body, self.s.now())?;
+            let when = match &input.body["timeOfDeletion"] {
+                Value::String(s) => json!(s),
+                _ => json!(ts(t)),
+            };
+            ("ACTIVE", "PENDING_DELETION", when)
         };
-        let rec = self
-            .ocids
-            .record(ctx, &KINDS[SECRET], id)
-            .ok_or_else(|| ocid::not_found("Secret", id))?;
-        let mut body = rec.body.clone();
-        body["lifecycleState"] = json!(state);
-        body["timeOfDeletion"] = when;
-        self.ocids.put(ctx, rec, body)?;
+        if s["lifecycleState"] != from {
+            return Err(ocid::conflict(format!(
+                "The secret {id} is in lifecycle state {} and must be {from}.",
+                s["lifecycleState"].as_str().unwrap_or_default()
+            )));
+        }
+        self.s.ocids.modify(ctx, &SECRET, id, |b| {
+            b["lifecycleState"] = json!(to);
+            b["timeOfDeletion"] = when;
+            Ok(())
+        })?;
         Ok(OpOutput::empty(200))
-    }
-
-    fn versions(&self, ctx: &RequestContext, secret: &str) -> Vec<Value> {
-        self.ocids
-            .all(ctx, &KINDS[VERSION], None)
-            .into_iter()
-            .filter(|v| v["secretId"] == secret)
-            .map(|mut v| {
-                if let Some(m) = v.as_object_mut() {
-                    m.remove("x-mcle-content");
-                    m.remove("id");
-                }
-                v
-            })
-            .collect()
     }
 
     fn handle(
@@ -162,27 +129,47 @@ impl Vault {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         let secret = input.param("secretId").unwrap_or_default();
+        let number = input.param("secretVersionNumber").unwrap_or_default();
         match op {
             "CreateSecret" => self.create_secret(ctx, input),
             "UpdateSecret" => self.update_secret(ctx, input),
-            "ScheduleSecretDeletion" => self.set_state(ctx, input, "PENDING_DELETION"),
-            "CancelSecretDeletion" => self.set_state(ctx, input, "ACTIVE"),
+            "GetSecret" => self.s.secret(ctx, secret).map(ocid::one),
+            "ScheduleSecretDeletion" => self.schedule_deletion(ctx, input, false),
+            "CancelSecretDeletion" => self.schedule_deletion(ctx, input, true),
             "ListSecretVersions" => {
-                self.ocids.get(ctx, &KINDS[SECRET], secret)?;
-                Ok(OpOutput::json(Value::Array(self.versions(ctx, secret))))
+                self.s.secret(ctx, secret)?;
+                let v = self.s.versions(ctx, secret);
+                let out = vs::live(&v)
+                    .rev()
+                    .map(|v| vs::version_summary(secret, v))
+                    .collect();
+                Ok(OpOutput::json(Value::Array(out)))
             }
             "GetSecretVersion" => {
-                let n = input.param("secretVersionNumber").unwrap_or_default();
-                self.versions(ctx, secret)
-                    .into_iter()
-                    .find(|v| v["versionNumber"].as_i64() == n.parse().ok())
-                    .map(ocid::one)
-                    .ok_or_else(|| ocid::not_found("SecretVersion", n))
+                self.s.secret(ctx, secret)?;
+                let v = self.s.versions(ctx, secret);
+                vs::select(&v, Some(number), None, None)
+                    .map(|v| ocid::one(vs::version_summary(secret, v)))
+                    .ok_or_else(|| ocid::not_found("SecretVersion", number))
             }
-            _ => self
-                .ocids
-                .serve(ctx, &KINDS, op, input, &fill)
-                .unwrap_or_else(|| Err(CloudError::not_implemented("vault", op))),
+            "ScheduleSecretVersionDeletion" | "CancelSecretVersionDeletion" => {
+                self.s.active(ctx, secret)?;
+                let at = if op.starts_with("Schedule") {
+                    Some(vs::deletion_time(&input.body, self.s.now())?)
+                } else {
+                    None
+                };
+                self.s.schedule_version_deletion(ctx, secret, number, at)?;
+                Ok(OpOutput::empty(200))
+            }
+            "ListSecrets" => {
+                self.s.all(ctx);
+                self.s
+                    .ocids
+                    .serve(ctx, &KINDS, op, input, &fill)
+                    .unwrap_or_else(|| Err(CloudError::not_implemented("vault", op)))
+            }
+            _ => Err(CloudError::not_implemented("vault", op)),
         }
     }
 }

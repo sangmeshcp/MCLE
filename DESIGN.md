@@ -643,7 +643,7 @@ Gradle plugin + JUnit 5 extension; Maven/Testcontainers; Pants, Buck2, Nx/Turbor
 ## 17. Terraform and IaC testing
 
 ### 17.1 `mcle tf` / `mcle tofu`
-Temporary `_mcle_override.tf` with endpoints + skip flags for `aws`, `azurerm`, `azuread`, `google`, `oci`, `ibm` (+ backend override); everything else passes through. `[VERIFY attribute names per provider version]`.
+Runs terraform with `HTTPS_PROXY` at a built-in CONNECT proxy: cloud hosts (the adapters' host rules) tunnel to the emulator, everything else to the caller's proxy or directly, so provider blocks stay unmodified. Credentials and provider settings come from the environment; emulator state persists in `--state` between runs. See docs/decisions/0021.
 
 ### 17.2 Remote state backends
 `s3` (DynamoDB lock + native lockfile; also IBM COS), `azurerm` (blob lease), `gcs` (generation lock), `oci` `[VERIFY]` — locking tested with concurrent applies.

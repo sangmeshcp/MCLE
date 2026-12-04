@@ -49,6 +49,18 @@
     "operationId": "GetSecretVersion",
     "x-mcle-iam-action": "SECRET_VERSION_READ"
    }
+  },
+  "/20180608/secrets/{secretId}/version/{secretVersionNumber}/actions/scheduleDeletion": {
+   "post": {
+    "operationId": "ScheduleSecretVersionDeletion",
+    "x-mcle-iam-action": "SECRET_VERSION_DELETE"
+   }
+  },
+  "/20180608/secrets/{secretId}/version/{secretVersionNumber}/actions/cancelDeletion": {
+   "post": {
+    "operationId": "CancelSecretVersionDeletion",
+    "x-mcle-iam-action": "SECRET_VERSION_DELETE"
+   }
   }
  }
 }

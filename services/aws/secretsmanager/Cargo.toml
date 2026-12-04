@@ -11,11 +11,14 @@ serde.workspace = true
 serde_json.workspace = true
 mcle-cloud-aws.workspace = true
 mcle-engine-crud.workspace = true
+mcle-engine-secrets.workspace = true
 mcle-sdk.workspace = true
 async-trait.workspace = true
 
 
 [dev-dependencies]
+mcle-engine-crud.workspace = true
+mcle-sdk.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 mcle-testkit.workspace = true

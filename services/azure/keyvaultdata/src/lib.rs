@@ -2,9 +2,11 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod secrets;
 
 use base64::Engine as _;
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
+use mcle_engine_secrets::SecretsEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -20,9 +22,11 @@ const RETENTION_DAYS: i64 = 90;
 
 /// Key Vault secrets and keys, addressed by the vault's host (`<vault>.vault.azure.net`).
 /// Each object keeps its versions; deleting one keeps it recoverable until it is purged.
-/// Keys are real RSA or EC key pairs; only their public half is ever returned.
+/// Secret versions are the secrets engine's. Keys are real RSA or EC key pairs; only their
+/// public half is ever returned.
 pub struct KeyVaultData {
     generic: GenericCrudFacade,
+    versions: SecretsEngine,
     host: Host,
 }
 
@@ -37,6 +41,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             Arc::new(NoShaper),
         ),
+        versions: SecretsEngine::new(host),
         host: host.clone(),
     })
 }
@@ -478,7 +483,13 @@ impl KeyVaultData {
         if op.ends_with("CertificateContacts") {
             return self.contacts(ctx, op, &vault, &base, &input.body);
         }
-        let kind = if op.contains("Secret") { SECRETS } else { KEYS };
+        if op.contains("Secret") {
+            return Ok(match self.secret_op(ctx, op, input, &vault, &view)? {
+                Value::Null => OpOutput::empty(204),
+                v => OpOutput::json(v),
+            });
+        }
+        let kind = KEYS;
         let name = input
             .param(if kind.ty == SECRET {
                 "secret-name"
@@ -704,6 +715,21 @@ impl ServiceFacade for KeyVaultData {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        // Key Vault clients first send a request without a token and authenticate against
+        // the challenge in the 401 (the SDKs' ChallengeAuthPolicy).
+        if input.header("authorization").is_none() {
+            return Ok(OpOutput::json_status(
+                401,
+                json!({"error": {"code": "Unauthorized", "message": "AKV10000: Request is missing a Bearer or PoP token."}}),
+            )
+            .with_header(
+                "WWW-Authenticate",
+                format!(
+                    "Bearer authorization=\"https://login.microsoftonline.com/{}\", resource=\"https://vault.azure.net\"",
+                    mcle_cloud_azure::DEFAULT_TENANT
+                ),
+            ));
+        }
         self.handle(ctx, meta.name, &input).await
     }
 }

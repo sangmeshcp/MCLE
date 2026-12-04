@@ -274,3 +274,65 @@ async fn certificate_contacts() {
     assert_eq!(call(&s, "DELETE", path, Value::Null).await.status, 200);
     assert_eq!(call(&s, "GET", path, Value::Null).await.status, 404);
 }
+
+#[tokio::test]
+async fn unauthenticated_requests_get_a_challenge() {
+    let s = server().await;
+    let r = s
+        .json(
+            "GET",
+            "/secrets/x?api-version=7.4",
+            &[("host", HOST)],
+            &Value::Null,
+        )
+        .await;
+    assert_eq!(r.status, 401);
+    assert!(r
+        .header("www-authenticate")
+        .unwrap()
+        .contains("resource=\"https://vault.azure.net\""));
+}
+
+#[tokio::test]
+async fn secrets_from_old_snapshots_are_kept() {
+    use mcle_engine_crud::CrudEngine;
+    use mcle_sdk::{CrudTarget, SandboxId};
+    let s = server().await;
+    let crud = CrudEngine::new(s.gateway().host());
+    let sb = SandboxId::default();
+    let version = |v: &str, value: &str, enabled: bool| json!({"version": v, "value": value, "attributes": {"enabled": enabled, "created": 1_700_000_000, "updated": 1_700_000_000}});
+    for (name, deleted) in [
+        ("old", Value::Null),
+        (
+            "binned",
+            json!({"deletedDate": 1_700_000_000, "scheduledPurgeDate": 4_000_000_000_i64}),
+        ),
+    ] {
+        let t = CrudTarget {
+            id: format!("vault:kv1/secrets/{name}"),
+            name: name.into(),
+            parent: "vault:kv1/secrets/".into(),
+        };
+        let mut body = json!({"name": name, "versions": [version("aa", "one", true), version("bb", "two", false)]});
+        if !deleted.is_null() {
+            body["deleted"] = deleted;
+        }
+        crud.create(&sb, "kv_secret", &t, body).unwrap();
+    }
+    let r = call(&s, "GET", "/secrets/old/aa", Value::Null).await;
+    assert_eq!(r.json()["value"], "one");
+    assert_eq!(
+        call(&s, "GET", "/secrets/old", Value::Null).await.status,
+        403
+    );
+    let v = call(&s, "GET", "/secrets/old/versions", Value::Null).await;
+    assert_eq!(v.json()["value"].as_array().unwrap().len(), 2);
+    let d = call(&s, "GET", "/deletedsecrets/binned", Value::Null).await;
+    assert_eq!(d.json()["scheduledPurgeDate"], 4_000_000_000_i64);
+    assert!(crud
+        .get(&sb, "kv_secret", "vault:kv1/secrets/old")
+        .unwrap()
+        .body
+        .get("versions")
+        .is_none());
+}

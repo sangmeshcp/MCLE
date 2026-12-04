@@ -17,7 +17,24 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  # Same rule as `publish`, checked before the builds so a misnamed tag fails in seconds.
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: Cargo.toml
+          sparse-checkout-cone-mode: false
+      - name: Tag must be v<workspace version> or v<workspace version>-rc.N
+        run: |
+          base=$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Cargo.toml)
+          if [[ "$GITHUB_REF" == refs/tags/* && ! "${GITHUB_REF_NAME#v}" =~ ^${base//./\\.}(-rc\.[0-9]+)?$ ]]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match workspace version $base (expected v$base or v$base-rc.N)"
+            exit 1
+          fi
+
   linux:
+    needs: tag
     runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
@@ -46,6 +63,7 @@ jobs:
           path: dist/
 
   macos:
+    needs: tag
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
