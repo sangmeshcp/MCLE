@@ -3,7 +3,7 @@ cloud = "aws"
 name = "secretsmanager"
 display = "Secrets Manager"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "secrets"]
 owners = ["@mcle/aws"]
 facade = "custom"
 
@@ -40,12 +40,12 @@ redact = "SecretString,SecretBinary,ClientRequestToken,ForceOverwriteReplicaSecr
 [ops.GetSecretValue]
 plane = "data"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.PutSecretValue]
 plane = "data"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetResourcePolicy]
 crud = "secret:read"
@@ -58,8 +58,32 @@ crud = "secret:update"
 
 [ops.ListSecretVersionIds]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateSecretVersionStage]
 custom = true
-level = "L1"
+level = "L2"
+
+[ops.DeleteSecret]
+custom = true
+level = "L2"
+
+[ops.RestoreSecret]
+custom = true
+level = "L2"
+
+[ops.CreateSecret]
+crud = "secret:create"
+level = "L2"
+
+[ops.UpdateSecret]
+crud = "secret:update"
+level = "L2"
+
+[ops.DescribeSecret]
+crud = "secret:read"
+level = "L2"
+
+[ops.ListSecrets]
+crud = "secret:list"
+level = "L2"

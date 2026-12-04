@@ -37,6 +37,14 @@ impl CrudDriver for Secrets {
     async fn list(&self, s: &TestServer) -> TestResponse {
         call(s, "ListSecrets", json!({})).await
     }
+    // Deletion is scheduled: the secret stays readable with `DeletedDate` until purged, and
+    // deleting it again is an InvalidRequestException.
+    fn deleted(&self, read: &TestResponse) -> bool {
+        read.status == 200 && read.json()["DeletedDate"].is_number()
+    }
+    fn redelete_status(&self) -> u16 {
+        400
+    }
     fn listed(&self, b: &Value) -> Vec<String> {
         b["SecretList"]
             .as_array()

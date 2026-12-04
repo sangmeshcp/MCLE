@@ -26,3 +26,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0019](0019-oci-terraform.md) | Running the oracle/oci provider and its published modules against MCLE |
 | [0020](0020-ibm-terraform.md) | Running the IBM-Cloud/ibm provider against MCLE |
 | [0021](0021-mcle-tf.md) | `mcle tf`: Terraform with unmodified provider blocks |
+| [0022](0022-secrets-engine.md) | The secrets engine |

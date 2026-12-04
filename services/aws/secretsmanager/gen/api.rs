@@ -141,8 +141,8 @@ pub trait Api: Send + Sync {
     async fn restore_secret(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RestoreSecretRequest>,
+    ) -> Result<RestoreSecretResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn rotate_secret(
@@ -336,7 +336,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESTORE_SECRET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RestoreSecretRequest = decode(&input.body)?;
             encode(
                 api.restore_secret(ctx, Request { body, raw: input })
                     .await?,

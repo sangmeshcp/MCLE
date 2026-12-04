@@ -67,9 +67,13 @@ async fn lifecycle() {
     );
 
     assert_eq!(
-        call(&s, "DeleteSecret", json!({"SecretId": "a"}))
-            .await
-            .status,
+        call(
+            &s,
+            "DeleteSecret",
+            json!({"SecretId": "a", "ForceDeleteWithoutRecovery": true})
+        )
+        .await
+        .status,
         200
     );
     let nf = call(&s, "DescribeSecret", json!({"SecretId": "a"})).await;
@@ -83,4 +87,45 @@ async fn missing_required_field_is_validation_error() {
     let r = call(&s, "CreateSecret", json!({})).await;
     assert_eq!(r.status, 400);
     assert_eq!(r.json()["__type"], "ValidationException");
+}
+
+#[tokio::test]
+async fn versions_from_old_snapshots_are_kept() {
+    use mcle_engine_crud::CrudEngine;
+    use mcle_sdk::SandboxId;
+    let s = server().await;
+    call(&s, "CreateSecret", json!({"Name": "old"})).await;
+    let crud = CrudEngine::new(s.gateway().host());
+    let sb = SandboxId::default();
+    let rec = crud
+        .get(&sb, "secret", "000000000000/us-east-1/old")
+        .unwrap();
+    let mut body = rec.body.clone();
+    body["_versions"] = json!([
+        {"VersionId": "v1", "VersionStages": ["AWSPREVIOUS"], "CreatedDate": 1.7e9, "SecretString": "one"},
+        {"VersionId": "v2", "VersionStages": ["AWSCURRENT"], "CreatedDate": 1.8e9, "SecretString": "two"},
+    ]);
+    crud.replace(&sb, rec, body).unwrap();
+
+    let r = call(&s, "GetSecretValue", json!({"SecretId": "old"}))
+        .await
+        .json();
+    assert_eq!(
+        (r["VersionId"].clone(), r["SecretString"].clone()),
+        (json!("v2"), json!("two"))
+    );
+    assert_eq!(r["CreatedDate"], json!(1.8e9));
+    let r = call(
+        &s,
+        "PutSecretValue",
+        json!({"SecretId": "old", "SecretString": "three"}),
+    )
+    .await
+    .json();
+    assert_eq!(r["VersionStages"], json!(["AWSCURRENT"]));
+    let d = call(&s, "DescribeSecret", json!({"SecretId": "old"}))
+        .await
+        .json();
+    assert_eq!(d["VersionIdsToStages"]["v2"], json!(["AWSPREVIOUS"]));
+    assert!(d.get("_versions").is_none());
 }
