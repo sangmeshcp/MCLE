@@ -6240,7 +6240,7 @@ Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (disco
 
 ### gcp-redis
 
-Memorystore for Redis — `mcle-svc-gcp-redis` — spec `specs/gcp/api/redis.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (redis/v1) @ v1), protocol `gcpRest`
+Memorystore for Redis — `mcle-svc-gcp-redis` — spec `specs/gcp/api/redis.v1.json` (discovery, googleapis/google-api-go-client@1dc0a47a935b0df4191a05093dbe43a0741e8230 (redis/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
