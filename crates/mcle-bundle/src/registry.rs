@@ -18,6 +18,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "logs", "aws-logs"),
     ("aws", "route53", "aws-route53"),
     ("aws", "s3", "aws-s3"),
+    ("aws", "s3control", "aws-s3control"),
     ("aws", "secretsmanager", "aws-secretsmanager"),
     ("aws", "sns", "aws-sns"),
     ("aws", "sqs", "aws-sqs"),
@@ -157,6 +158,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_aws_route53::facade(host, &*adapter));
         #[cfg(feature = "aws-s3")]
         p.services.push(mcle_svc_aws_s3::facade(host, &*adapter));
+        #[cfg(feature = "aws-s3control")]
+        p.services
+            .push(mcle_svc_aws_s3control::facade(host, &*adapter));
         #[cfg(feature = "aws-secretsmanager")]
         p.services
             .push(mcle_svc_aws_secretsmanager::facade(host, &*adapter));

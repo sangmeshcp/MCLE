@@ -24,6 +24,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudWatch Logs](#aws-logs) | T0 | generic | 118 | 109 | 9 | 0 | 0 | 118/118 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 61 | 54 | 0 | 0 | 115/115 |
+| aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 14 | 12 | 0 | 0 | 26/26 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 29 | 13 | 0 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | generic | 23 | 15 | 8 | 0 | 0 | 23/23 |
@@ -2149,6 +2150,110 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `UploadPart` | L0 | — | `s3:UploadPart` | — | none | control |
 | `UploadPartCopy` | L0 | — | `s3:UploadPartCopy` | — | none | control |
 | `WriteGetObjectResponse` | L0 | — | `s3:WriteGetObjectResponse` | — | none | control |
+
+### aws-s3control
+
+S3 Control — `mcle-svc-aws-s3control` — spec `specs/aws/api/s3control.json` (smithy, aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e @ 2018-08-20), protocol `restXml`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateAccessGrantsIdentityCenter` | L0 | — | `s3:AssociateAccessGrantsIdentityCenter` | — | none | control |
+| `CreateAccessGrant` | L0 | — | `s3:CreateAccessGrant` | — | none | control |
+| `CreateAccessGrantsInstance` | L0 | — | `s3:CreateAccessGrantsInstance` | — | none | control |
+| `CreateAccessGrantsLocation` | L0 | — | `s3:CreateAccessGrantsLocation` | — | none | control |
+| `CreateAccessPoint` | L0 | — | `s3:CreateAccessPoint` | — | none | control |
+| `CreateAccessPointForObjectLambda` | L0 | — | `s3:CreateAccessPointForObjectLambda` | — | none | control |
+| `CreateBucket` | L0 | — | `s3:CreateBucket` | — | none | control |
+| `CreateJob` | L0 | — | `s3:CreateJob` | — | none | control |
+| `CreateMultiRegionAccessPoint` | L0 | — | `s3:CreateMultiRegionAccessPoint` | — | none | control |
+| `CreateStorageLensGroup` | L0 | — | `s3:CreateStorageLensGroup` | — | none | control |
+| `DeleteAccessGrant` | L0 | — | `s3:DeleteAccessGrant` | — | none | control |
+| `DeleteAccessGrantsInstance` | L0 | — | `s3:DeleteAccessGrantsInstance` | — | none | control |
+| `DeleteAccessGrantsInstanceResourcePolicy` | L0 | — | `s3:DeleteAccessGrantsInstanceResourcePolicy` | — | none | control |
+| `DeleteAccessGrantsLocation` | L0 | — | `s3:DeleteAccessGrantsLocation` | — | none | control |
+| `DeleteAccessPoint` | L0 | — | `s3:DeleteAccessPoint` | — | none | control |
+| `DeleteAccessPointForObjectLambda` | L0 | — | `s3:DeleteAccessPointForObjectLambda` | — | none | control |
+| `DeleteAccessPointPolicy` | L0 | — | `s3:DeleteAccessPointPolicy` | — | none | control |
+| `DeleteAccessPointPolicyForObjectLambda` | L0 | — | `s3:DeleteAccessPointPolicyForObjectLambda` | — | none | control |
+| `DeleteAccessPointScope` | L0 | — | `s3:DeleteAccessPointScope` | — | none | control |
+| `DeleteBucket` | L0 | — | `s3:DeleteBucket` | — | none | control |
+| `DeleteBucketLifecycleConfiguration` | L0 | — | `s3:DeleteBucketLifecycleConfiguration` | — | none | control |
+| `DeleteBucketPolicy` | L0 | — | `s3:DeleteBucketPolicy` | — | none | control |
+| `DeleteBucketReplication` | L0 | — | `s3:DeleteBucketReplication` | — | none | control |
+| `DeleteBucketTagging` | L0 | — | `s3:DeleteBucketTagging` | — | none | control |
+| `DeleteJobTagging` | L0 | — | `s3:DeleteJobTagging` | — | none | control |
+| `DeleteMultiRegionAccessPoint` | L0 | — | `s3:DeleteMultiRegionAccessPoint` | — | none | control |
+| `DeletePublicAccessBlock` | L0 | — | `s3:DeletePublicAccessBlock` | — | none | control |
+| `DeleteStorageLensConfiguration` | L0 | — | `s3:DeleteStorageLensConfiguration` | — | none | control |
+| `DeleteStorageLensConfigurationTagging` | L0 | — | `s3:DeleteStorageLensConfigurationTagging` | — | none | control |
+| `DeleteStorageLensGroup` | L0 | — | `s3:DeleteStorageLensGroup` | — | none | control |
+| `DescribeJob` | L0 | — | `s3:DescribeJob` | — | none | control |
+| `DescribeMultiRegionAccessPointOperation` | L0 | — | `s3:DescribeMultiRegionAccessPointOperation` | — | none | control |
+| `DissociateAccessGrantsIdentityCenter` | L0 | — | `s3:DissociateAccessGrantsIdentityCenter` | — | none | control |
+| `GetAccessGrant` | L0 | — | `s3:GetAccessGrant` | — | none | control |
+| `GetAccessGrantsInstance` | L0 | — | `s3:GetAccessGrantsInstance` | — | none | control |
+| `GetAccessGrantsInstanceForPrefix` | L0 | — | `s3:GetAccessGrantsInstanceForPrefix` | — | none | control |
+| `GetAccessGrantsInstanceResourcePolicy` | L0 | — | `s3:GetAccessGrantsInstanceResourcePolicy` | — | none | control |
+| `GetAccessGrantsLocation` | L0 | — | `s3:GetAccessGrantsLocation` | — | none | control |
+| `GetAccessPoint` | L0 | — | `s3:GetAccessPoint` | — | none | control |
+| `GetAccessPointConfigurationForObjectLambda` | L0 | — | `s3:GetAccessPointConfigurationForObjectLambda` | — | none | control |
+| `GetAccessPointForObjectLambda` | L0 | — | `s3:GetAccessPointForObjectLambda` | — | none | control |
+| `GetAccessPointPolicy` | L0 | — | `s3:GetAccessPointPolicy` | — | none | control |
+| `GetAccessPointPolicyForObjectLambda` | L0 | — | `s3:GetAccessPointPolicyForObjectLambda` | — | none | control |
+| `GetAccessPointPolicyStatus` | L0 | — | `s3:GetAccessPointPolicyStatus` | — | none | control |
+| `GetAccessPointPolicyStatusForObjectLambda` | L0 | — | `s3:GetAccessPointPolicyStatusForObjectLambda` | — | none | control |
+| `GetAccessPointScope` | L0 | — | `s3:GetAccessPointScope` | — | none | control |
+| `GetBucket` | L0 | — | `s3:GetBucket` | — | none | control |
+| `GetBucketLifecycleConfiguration` | L0 | — | `s3:GetBucketLifecycleConfiguration` | — | none | control |
+| `GetBucketPolicy` | L0 | — | `s3:GetBucketPolicy` | — | none | control |
+| `GetBucketReplication` | L0 | — | `s3:GetBucketReplication` | — | none | control |
+| `GetBucketTagging` | L0 | — | `s3:GetBucketTagging` | — | none | control |
+| `GetBucketVersioning` | L0 | — | `s3:GetBucketVersioning` | — | none | control |
+| `GetDataAccess` | L0 | — | `s3:GetDataAccess` | — | none | control |
+| `GetJobTagging` | L0 | — | `s3:GetJobTagging` | — | none | control |
+| `GetMultiRegionAccessPoint` | L0 | — | `s3:GetMultiRegionAccessPoint` | — | none | control |
+| `GetMultiRegionAccessPointPolicy` | L0 | — | `s3:GetMultiRegionAccessPointPolicy` | — | none | control |
+| `GetMultiRegionAccessPointPolicyStatus` | L0 | — | `s3:GetMultiRegionAccessPointPolicyStatus` | — | none | control |
+| `GetMultiRegionAccessPointRoutes` | L0 | — | `s3:GetMultiRegionAccessPointRoutes` | — | none | control |
+| `GetPublicAccessBlock` | L0 | — | `s3:GetPublicAccessBlock` | — | none | control |
+| `GetStorageLensConfiguration` | L0 | — | `s3:GetStorageLensConfiguration` | — | none | control |
+| `GetStorageLensConfigurationTagging` | L0 | — | `s3:GetStorageLensConfigurationTagging` | — | none | control |
+| `GetStorageLensGroup` | L0 | — | `s3:GetStorageLensGroup` | — | none | control |
+| `ListAccessGrants` | L0 | — | `s3:ListAccessGrants` | — | none | control |
+| `ListAccessGrantsInstances` | L0 | — | `s3:ListAccessGrantsInstances` | — | none | control |
+| `ListAccessGrantsLocations` | L0 | — | `s3:ListAccessGrantsLocations` | — | none | control |
+| `ListAccessPoints` | L0 | — | `s3:ListAccessPoints` | — | none | control |
+| `ListAccessPointsForDirectoryBuckets` | L0 | — | `s3:ListAccessPointsForDirectoryBuckets` | — | none | control |
+| `ListAccessPointsForObjectLambda` | L0 | — | `s3:ListAccessPointsForObjectLambda` | — | none | control |
+| `ListCallerAccessGrants` | L0 | — | `s3:ListCallerAccessGrants` | — | none | control |
+| `ListJobs` | L0 | — | `s3:ListJobs` | — | none | control |
+| `ListMultiRegionAccessPoints` | L0 | — | `s3:ListMultiRegionAccessPoints` | — | none | control |
+| `ListRegionalBuckets` | L0 | — | `s3:ListRegionalBuckets` | — | none | control |
+| `ListStorageLensConfigurations` | L0 | — | `s3:ListStorageLensConfigurations` | — | none | control |
+| `ListStorageLensGroups` | L0 | — | `s3:ListStorageLensGroups` | — | none | control |
+| `ListTagsForResource` | L2 | ✔ | `s3:ListTagsForResource` | custom | none | control |
+| `PutAccessGrantsInstanceResourcePolicy` | L0 | — | `s3:PutAccessGrantsInstanceResourcePolicy` | — | none | control |
+| `PutAccessPointConfigurationForObjectLambda` | L0 | — | `s3:PutAccessPointConfigurationForObjectLambda` | — | none | control |
+| `PutAccessPointPolicy` | L0 | — | `s3:PutAccessPointPolicy` | — | none | control |
+| `PutAccessPointPolicyForObjectLambda` | L0 | — | `s3:PutAccessPointPolicyForObjectLambda` | — | none | control |
+| `PutAccessPointScope` | L0 | — | `s3:PutAccessPointScope` | — | none | control |
+| `PutBucketLifecycleConfiguration` | L0 | — | `s3:PutBucketLifecycleConfiguration` | — | none | control |
+| `PutBucketPolicy` | L0 | — | `s3:PutBucketPolicy` | — | none | control |
+| `PutBucketReplication` | L0 | — | `s3:PutBucketReplication` | — | none | control |
+| `PutBucketTagging` | L0 | — | `s3:PutBucketTagging` | — | none | control |
+| `PutBucketVersioning` | L0 | — | `s3:PutBucketVersioning` | — | none | control |
+| `PutJobTagging` | L0 | — | `s3:PutJobTagging` | — | none | control |
+| `PutMultiRegionAccessPointPolicy` | L0 | — | `s3:PutMultiRegionAccessPointPolicy` | — | none | control |
+| `PutPublicAccessBlock` | L0 | — | `s3:PutPublicAccessBlock` | — | none | control |
+| `PutStorageLensConfiguration` | L0 | — | `s3:PutStorageLensConfiguration` | — | none | control |
+| `PutStorageLensConfigurationTagging` | L0 | — | `s3:PutStorageLensConfigurationTagging` | — | none | control |
+| `SubmitMultiRegionAccessPointRoutes` | L0 | — | `s3:SubmitMultiRegionAccessPointRoutes` | — | none | control |
+| `TagResource` | L2 | ✔ | `s3:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `s3:UntagResource` | custom | none | control |
+| `UpdateAccessGrantsLocation` | L0 | — | `s3:UpdateAccessGrantsLocation` | — | none | control |
+| `UpdateJobPriority` | L0 | — | `s3:UpdateJobPriority` | — | none | control |
+| `UpdateJobStatus` | L0 | — | `s3:UpdateJobStatus` | — | none | control |
+| `UpdateStorageLensGroup` | L0 | — | `s3:UpdateStorageLensGroup` | — | none | control |
 
 ### aws-secretsmanager
 

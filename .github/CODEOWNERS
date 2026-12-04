@@ -17,6 +17,7 @@
 /services/aws/logs/ @mcle/aws
 /services/aws/route53/ @mcle/aws
 /services/aws/s3/ @mcle/aws
+/services/aws/s3control/ @mcle/aws
 /services/aws/secretsmanager/ @mcle/aws
 /services/aws/sns/ @mcle/aws
 /services/aws/sqs/ @mcle/aws

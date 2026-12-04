@@ -29,6 +29,7 @@ mcle-svc-aws-lambda = { path = "../../services/aws/lambda", optional = true }
 mcle-svc-aws-logs = { path = "../../services/aws/logs", optional = true }
 mcle-svc-aws-route53 = { path = "../../services/aws/route53", optional = true }
 mcle-svc-aws-s3 = { path = "../../services/aws/s3", optional = true }
+mcle-svc-aws-s3control = { path = "../../services/aws/s3control", optional = true }
 mcle-svc-aws-secretsmanager = { path = "../../services/aws/secretsmanager", optional = true }
 mcle-svc-aws-sns = { path = "../../services/aws/sns", optional = true }
 mcle-svc-aws-sqs = { path = "../../services/aws/sqs", optional = true }
@@ -147,6 +148,7 @@ aws-lambda = ["cloud-aws", "dep:mcle-svc-aws-lambda"]
 aws-logs = ["cloud-aws", "dep:mcle-svc-aws-logs"]
 aws-route53 = ["cloud-aws", "dep:mcle-svc-aws-route53"]
 aws-s3 = ["cloud-aws", "dep:mcle-svc-aws-s3"]
+aws-s3control = ["cloud-aws", "dep:mcle-svc-aws-s3control"]
 aws-secretsmanager = ["cloud-aws", "dep:mcle-svc-aws-secretsmanager"]
 aws-sns = ["cloud-aws", "dep:mcle-svc-aws-sns"]
 aws-sqs = ["cloud-aws", "dep:mcle-svc-aws-sqs"]
@@ -244,7 +246,7 @@ oci-ons = ["cloud-oci", "dep:mcle-svc-oci-ons"]
 oci-streaming = ["cloud-oci", "dep:mcle-svc-oci-streaming"]
 oci-vault = ["cloud-oci", "dep:mcle-svc-oci-vault"]
 oci-workrequests = ["cloud-oci", "dep:mcle-svc-oci-workrequests"]
-all-aws = ["cloud-aws", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-route53", "aws-s3", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
+all-aws = ["cloud-aws", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-route53", "aws-s3", "aws-s3control", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts"]
 all-azure = ["cloud-azure", "azure-appinsights", "azure-arm", "azure-authorization", "azure-blob", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventhub", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-managedidentity", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-redis", "azure-servicebus", "azure-sql", "azure-storage", "azure-web"]
 all-gcp = ["cloud-gcp", "gcp-artifactregistry", "gcp-bigquery", "gcp-cloudfunctions", "gcp-cloudkms", "gcp-cloudresourcemanager", "gcp-cloudscheduler", "gcp-cloudtasks", "gcp-compute", "gcp-container", "gcp-dns", "gcp-iam", "gcp-iamcredentials", "gcp-logging", "gcp-metadata", "gcp-monitoring", "gcp-oauth2", "gcp-pubsub", "gcp-redis", "gcp-run", "gcp-runv1", "gcp-secretmanager", "gcp-servicenetworking", "gcp-serviceusage", "gcp-sql", "gcp-storage", "gcp-sts", "gcp-vpcaccess"]
 all-ibm = ["cloud-ibm", "ibm-atracker", "ibm-codeengine", "ibm-containerregistry", "ibm-cos", "ibm-cosconfig", "ibm-dnssvcs", "ibm-eventnotifications", "ibm-globalcatalog", "ibm-globaltagging", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-kms", "ibm-resourcecontroller", "ibm-resourcemanager", "ibm-secretsmanager", "ibm-transitgateway", "ibm-usermanagement", "ibm-vpc", "ibm-vpcmetadata"]
