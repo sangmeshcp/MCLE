@@ -60,6 +60,9 @@ changes upstream stays served from the retained previous spec. Remaining:
     argument names.
   - google 7.x `google_secret_manager_secret_version`: apply and destroy succeed, but 7.x never
     reads the version back (`versions.access`), so the fixture's marker is not exercised.
+  - oci 8.x `oci_functions_application`, `oci_functions_function`: apply and destroy succeed
+    over API version `20181201`, but 8.x does not poll work requests, so the `GetWorkRequest`
+    marker is not exercised.
 - Responses are not projected onto the requested API version; clients see the stored superset.
 - `oci` before 2.174 ignores `OCI_METADATA_BASE_URL` for instance principals; the floor is
   2.174.0.
