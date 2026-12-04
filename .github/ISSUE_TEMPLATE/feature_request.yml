@@ -1,0 +1,32 @@
+name: Feature or coverage request
+description: Ask for a service, an operation, a higher fidelity level or a Terraform resource type.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: cloud
+    attributes:
+      label: Cloud
+      options: [AWS, Azure, Google Cloud, OCI, IBM Cloud, Not cloud-specific]
+    validations:
+      required: true
+  - type: input
+    id: what
+    attributes:
+      label: Service, operations or resource types
+      description: As named in the cloud's API or the Terraform provider.
+      placeholder: "secretsmanager: RotateSecret / azurerm_cosmosdb_sql_container"
+    validations:
+      required: true
+  - type: textarea
+    id: usecase
+    attributes:
+      label: Use case
+      description: What you are trying to test or run, and what currently fails. See STATUS.md for the current level of each operation.
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to implement this myself (see CONTRIBUTING.md).

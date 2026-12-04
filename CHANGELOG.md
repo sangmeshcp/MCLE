@@ -1,0 +1,68 @@
+# Changelog
+
+All notable changes to MCLE are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and MCLE uses
+[Semantic Versioning](https://semver.org/). Before 1.0, minor versions may change command-line
+flags and the `/_mcle` management API. Such changes are listed under **Changed**.
+
+## [Unreleased]
+
+### Added
+
+- **Terraform:** `mcle tf` runs Terraform or OpenTofu against the emulator with unmodified
+  provider blocks. Emulator state is kept between runs in `.mcle/state.json`.
+- **Terraform coverage:** the 50 most-used resource types pass `apply`, `plan` and `destroy` for
+  all five major providers, on the current and the previous major version: `hashicorp/aws`,
+  `hashicorp/azurerm`, `hashicorp/google`, `oracle/oci` and `IBM-Cloud/ibm`.
+- **Identity:**
+  - AWS STS and IMDSv2.
+  - Entra ID token endpoints and Azure managed identity.
+  - Google OAuth2, metadata server, STS and IAM Credentials.
+  - OCI instance and resource principals.
+  - IBM IAM tokens, trusted profiles and VPC instance identity.
+  - CI OIDC tokens are accepted at every federation endpoint, optionally verified against
+    `MCLE_OIDC_JWKS`.
+- **IAM:** each cloud's policy language is evaluated in `audit` or `enforce` mode: AWS IAM,
+  Azure RBAC, Google Cloud IAM, OCI policies and IBM IAM. Decisions are available at
+  `/_mcle/iam/explain`.
+- **HTTPS:** the main port serves HTTPS as well as HTTP, with certificates for any hostname
+  from a persistent local CA. `mcle ca export` writes the CA certificate.
+- **Secrets:** one shared secrets engine provides versions, labels and stages, version states,
+  scheduled destruction and soft deletion. It backs, all at L2:
+  - AWS Secrets Manager.
+  - Azure Key Vault secrets.
+  - Google Cloud Secret Manager.
+  - OCI Vault.
+  - IBM Secrets Manager.
+- **OCI Secret Retrieval API:** `GetSecretBundle`, `GetSecretBundleByName` and
+  `ListSecretBundleVersions`.
+- **AWS:** the `awsQuery`, `ec2Query`, `restJson1`, `restXml` and `rpcv2Cbor` protocols. A
+  service answers in every protocol its model declares.
+- **API versions:** older API versions are served alongside current ones, e.g. OCI Functions
+  `20181201` and `20260325`.
+- **Upstream tracking:** vendored API specifications are synced daily, and the official SDKs
+  and Terraform providers are tested at their latest and minimum supported versions.
+- **Documentation:**
+  - User guides for installation, getting started, configuration, testing and CI, Terraform,
+    identity and compatibility.
+  - A security policy, code of conduct, and issue and pull request templates.
+
+### Changed
+
+- OCI timestamps always include milliseconds (`2030-01-01T00:00:00.000Z`), as OCI returns them.
+- Google Cloud Secret Manager: `latest` resolves to the newest version whatever its state, as
+  in Google Cloud. Accessing it while that version is disabled returns `FAILED_PRECONDITION`.
+- AWS Secrets Manager: `DeleteSecret` schedules deletion with a recovery window (30 days by
+  default) instead of deleting at once, unless `ForceDeleteWithoutRecovery` is set.
+
+### Fixed
+
+- A release tag that doesn't match the workspace version now fails the release in seconds,
+  before any build.
+
+## Earlier releases
+
+Release candidates `0.1.0-rc.1` to `0.1.0-rc.6` are described on
+[GitHub Releases](https://github.com/sangmeshcp/MCLE/releases).
+
+[Unreleased]: https://github.com/sangmeshcp/MCLE/commits/main

@@ -1,0 +1,59 @@
+name: Bug report
+description: An SDK, CLI or Terraform provider behaves differently against MCLE than against the real cloud, or MCLE misbehaves.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. For security issues, please follow [SECURITY.md](https://github.com/sangmeshcp/MCLE/blob/main/SECURITY.md) instead.
+  - type: input
+    id: version
+    attributes:
+      label: MCLE version
+      description: Output of `mcle --version`, or the commit you built.
+      placeholder: mcle 0.1.0 (v0.1.0-rc.6)
+    validations:
+      required: true
+  - type: dropdown
+    id: cloud
+    attributes:
+      label: Cloud
+      options: [AWS, Azure, Google Cloud, OCI, IBM Cloud, Not cloud-specific]
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client and version
+      description: The SDK, CLI or Terraform provider and its version.
+      placeholder: boto3 1.40.0 / hashicorp/azurerm 4.81.0
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest code, commands or Terraform configuration that shows the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What the real cloud does. A link to the API reference helps.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What MCLE does, including the error and the request ID if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Coverage report or logs
+      description: Output of `mcle report`, or `mcle start --log-format json` logs, if relevant.
+      render: text
