@@ -3,8 +3,9 @@
 Multi-cloud local emulator: one fast binary that emulates AWS, Azure, GCP, OCI and IBM Cloud
 APIs locally so official SDKs, CLIs and Terraform providers work with endpoint configuration only.
 
-Status: **P1 — Breadth**. Terraform apply/plan/destroy passes for the top-50 resource types of
-every provider (below). See [STATUS.md](STATUS.md) for what works per service,
+Status: **P2 — Tier-0 depth**. P1 is complete: Terraform apply/plan/destroy passes for the
+top-50 resource types of every provider (below). P2 deepens services category by category,
+starting with secrets. See [STATUS.md](STATUS.md) for what works per service,
 [DESIGN.md](DESIGN.md) for the plan and [docs/decisions](docs/decisions/README.md) for why things
 are the way they are.
 
