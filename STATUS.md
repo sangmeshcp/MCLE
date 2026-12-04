@@ -42,7 +42,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T1 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
-| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 38 | 27 | 0 | 0 | 65/65 |
+| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 38 | 17 | 10 | 0 | 65/65 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T1 | custom | 84 | 74 | 10 | 0 | 0 | 84/84 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
@@ -3174,7 +3174,7 @@ Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azur
 | `DeleteCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/delete` | custom | none | data |
 | `DeleteCertificateOperation` | L0 | — | `Microsoft.KeyVault/vaults/certificates/delete` | custom | none | data |
 | `DeleteKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/delete` | custom | none | data |
-| `DeleteSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/delete` | custom | none | data |
+| `DeleteSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/delete` | custom | none | data |
 | `GetCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
 | `GetCertificateContacts` | L1 | ✔ | `Microsoft.KeyVault/vaults/certificatecontacts/read` | custom | none | data |
 | `GetCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/read` | custom | none | data |
@@ -3189,39 +3189,39 @@ Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azur
 | `GetDeletedCertificates` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
 | `GetDeletedKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
 | `GetDeletedKeys` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
-| `GetDeletedSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
-| `GetDeletedSecrets` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
+| `GetDeletedSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
+| `GetDeletedSecrets` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
 | `GetKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
 | `GetKeyRotationPolicy` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/read` | custom | none | data |
 | `GetKeyVersions` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
 | `GetKeys` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
 | `GetRandomBytes` | L0 | — | `Microsoft.KeyVault/vaults/keys/rng/action` | custom | none | data |
-| `GetSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/getSecret/action` | custom | none | data |
-| `GetSecretVersions` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
-| `GetSecrets` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
+| `GetSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/getSecret/action` | custom | none | data |
+| `GetSecretVersions` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
+| `GetSecrets` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
 | `ImportCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `ImportKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/import/action` | custom | none | data |
 | `MergeCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `PurgeDeletedCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/delete` | custom | none | data |
 | `PurgeDeletedKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/purge/action` | custom | none | data |
-| `PurgeDeletedSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/purge/action` | custom | none | data |
+| `PurgeDeletedSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/purge/action` | custom | none | data |
 | `RecoverDeletedCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `RecoverDeletedKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/recover/action` | custom | none | data |
-| `RecoverDeletedSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/recover/action` | custom | none | data |
+| `RecoverDeletedSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/recover/action` | custom | none | data |
 | `RestoreCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `RestoreKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/restore/action` | custom | none | data |
 | `RestoreSecret` | L0 | — | `Microsoft.KeyVault/vaults/secrets/restore/action` | custom | none | data |
 | `RotateKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/rotate/action` | custom | none | data |
 | `SetCertificateContacts` | L1 | ✔ | `Microsoft.KeyVault/vaults/certificatecontacts/write` | custom | none | data |
 | `SetCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/write` | custom | none | data |
-| `SetSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/setSecret/action` | custom | none | data |
+| `SetSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/setSecret/action` | custom | none | data |
 | `UpdateCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `UpdateCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/write` | custom | none | data |
 | `UpdateCertificateOperation` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `UpdateCertificatePolicy` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `UpdateKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/update/action` | custom | none | data |
 | `UpdateKeyRotationPolicy` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/write` | custom | none | data |
-| `UpdateSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/writeMetadata/action` | custom | none | data |
+| `UpdateSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/writeMetadata/action` | custom | none | data |
 | `decrypt` | L0 | — | `Microsoft.KeyVault/vaults/keys/decrypt/action` | custom | none | data |
 | `encrypt` | L0 | — | `Microsoft.KeyVault/vaults/keys/encrypt/action` | custom | none | data |
 | `release` | L0 | — | `Microsoft.KeyVault/vaults/keys/release/action` | custom | none | data |

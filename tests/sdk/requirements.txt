@@ -5,6 +5,7 @@ boto3
 azure-mgmt-resource
 azure-core
 azure-identity
+azure-keyvault-secrets
 azure-mgmt-authorization
 google-auth
 google-cloud-secret-manager

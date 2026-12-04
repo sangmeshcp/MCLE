@@ -1620,6 +1620,7 @@ dependencies = [
  "base64 0.22.1",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-engine-secrets",
  "mcle-sdk",
  "mcle-testkit",
  "ring",

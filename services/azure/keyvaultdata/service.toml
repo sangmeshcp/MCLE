@@ -3,7 +3,7 @@ cloud = "azure"
 name = "keyvaultdata"
 display = "Key Vault secrets, keys and certificate contacts (data plane)"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "secrets"]
 owners = ["@mcle/azure"]
 facade = "custom"
 signing_name = "vault"
@@ -22,52 +22,52 @@ plane = "data"
 [ops.SetSecret]
 iam_action = "Microsoft.KeyVault/vaults/secrets/setSecret/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteSecret]
 iam_action = "Microsoft.KeyVault/vaults/secrets/delete"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateSecret]
 iam_action = "Microsoft.KeyVault/vaults/secrets/writeMetadata/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetSecret]
 iam_action = "Microsoft.KeyVault/vaults/secrets/getSecret/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetSecrets]
 iam_action = "Microsoft.KeyVault/vaults/secrets/readMetadata/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetSecretVersions]
 iam_action = "Microsoft.KeyVault/vaults/secrets/readMetadata/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetDeletedSecrets]
 iam_action = "Microsoft.KeyVault/vaults/secrets/readMetadata/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetDeletedSecret]
 iam_action = "Microsoft.KeyVault/vaults/secrets/readMetadata/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.PurgeDeletedSecret]
 iam_action = "Microsoft.KeyVault/vaults/secrets/purge/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.RecoverDeletedSecret]
 iam_action = "Microsoft.KeyVault/vaults/secrets/recover/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.BackupSecret]
 iam_action = "Microsoft.KeyVault/vaults/secrets/backup/action"

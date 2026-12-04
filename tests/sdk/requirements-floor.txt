@@ -7,6 +7,7 @@ boto3==1.42.1
 azure-mgmt-resource==24.0.0
 azure-core==1.36.0
 azure-identity==1.25.0
+azure-keyvault-secrets==4.10.0
 azure-mgmt-authorization==4.0.0
 google-auth==2.43.0
 google-cloud-secret-manager==2.25.0
