@@ -46,13 +46,46 @@ Manager stored each version as its own CRUD record, with separate rules for labe
   - `payload.dataCrc32c` is verified on add (`INVALID_ARGUMENT` on mismatch) and returned on
     access. `clientSpecifiedPayloadChecksum` records whether the client sent one.
   - `versions.list` honours `filter=state:<STATE>`.
+- **Azure Key Vault secrets (L2).**
+  - The `kv_secret` record keeps only the name. Versions, with `attributes`, `contentType` and
+    `tags` in `meta`, are the engine's, and `attributes.enabled` follows the version's state.
+  - Reading a disabled version is `403 Forbidden`.
+  - `DeleteSecret` is the engine's soft delete with a 90-day window. `RecoverDeletedSecret`
+    restores and `PurgeDeletedSecret` purges.
+  - A request without `Authorization` gets `401` with a `WWW-Authenticate: Bearer` challenge
+    naming the tenant and `https://vault.azure.net`. `azure-keyvault-secrets` waits for that
+    challenge before it sends the token. Without it, the SDK sends its first `PUT` with no
+    body.
+- **OCI Vault (L2) and Secret Retrieval (new, L2).**
+  - Versions are keyed by the secret's OCID, and the stages are labels. CURRENT and PREVIOUS
+    rotate, and LATEST marks the newest version. `secretContent.stage = PENDING` adds a version
+    without making it current, and `UpdateSecret.currentVersionNumber` promotes it.
+  - A version with no CURRENT, PENDING or PREVIOUS stage is DEPRECATED.
+  - `ScheduleSecretDeletion` takes 30 days when no time is given. The secret becomes DELETED,
+    and loses its versions, on first read after that time. While it is PENDING_DELETION,
+    updates are `409`.
+  - New `ScheduleSecretVersionDeletion` and `CancelSecretVersionDeletion` refuse CURRENT and
+    PENDING versions.
+  - A new `oci/secrets` service serves `GetSecretBundle` (by number, name or stage, CURRENT by
+    default), `GetSecretBundleByName` and `ListSecretBundleVersions` from the same versions.
+    The code both services share is `mcle_cloud_oci::secrets`.
+  - OCI times now always carry milliseconds (`…T00:00:00.000Z`), as OCI writes them.
+- **IBM Secrets Manager (L2).**
+  - Versions are keyed `{instance}/{secret}`. `current` and `previous` are labels with
+    rotation, so every new version moves them.
+  - Version metadata (`version_custom_metadata`, `downloaded` and the rest) is the version's
+    `meta`. Reading a version's payload sets its `downloaded`.
+  - Versions are no longer cut at 50.
+- **SDK tests.** `azure-keyvault-secrets` (floor 4.10.0) and `ibm-secrets-manager-sdk` (floor
+  2.1.10, the oldest that accepts urllib3 2) join `tests/sdk/requirements*.txt`. These are
+  test-only Python dependencies.
 
 ## Consequences
 
 - Snapshots from before this change still load (0006). On first use of a secret, the facade
-  moves its old versions into the engine: AWS `_versions` on the record, and GCP
-  `secret_version` records. It uses `SecretsEngine::adopt`, which writes only when the engine
+  moves its old versions into the engine: AWS and IBM `_versions` on the record, Azure
+  `versions` on the record, GCP `secret_version` records, and OCI `SecretVersion` records. It uses `SecretsEngine::adopt`, which writes only when the engine
   has no state for that key.
 - Secret version etags are not checked on enable, disable or destroy.
 - RotateSecret (rotation hooks) and replication status stay as they were (L0 and static).
-- Azure Key Vault secrets, OCI Vault and IBM Secrets Manager move to the engine next.
+- Azure Key Vault keys and certificates do not use the engine.

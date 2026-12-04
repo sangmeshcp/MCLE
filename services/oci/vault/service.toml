@@ -3,7 +3,7 @@ cloud = "oci"
 name = "vault"
 display = "Vault Secrets"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "secrets"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
@@ -20,24 +20,39 @@ plane = "control"
 
 [ops.CancelSecretDeletion]
 custom = true
+level = "L2"
+
+[ops.CancelSecretVersionDeletion]
+custom = true
+level = "L2"
 
 [ops.CreateSecret]
 custom = true
+level = "L2"
 
 [ops.GetSecret]
 custom = true
+level = "L2"
 
 [ops.GetSecretVersion]
 custom = true
+level = "L2"
 
 [ops.ListSecretVersions]
 custom = true
+level = "L2"
 
 [ops.ListSecrets]
 custom = true
 
 [ops.ScheduleSecretDeletion]
 custom = true
+level = "L2"
+
+[ops.ScheduleSecretVersionDeletion]
+custom = true
+level = "L2"
 
 [ops.UpdateSecret]
 custom = true
+level = "L2"

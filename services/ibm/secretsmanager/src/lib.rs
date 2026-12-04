@@ -5,15 +5,27 @@ pub mod gen;
 
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
+use mcle_engine_secrets::{
+    NewVersion, Rotation, Secret, SecretsEngine, SecretsError, Selector, Version, VersionState,
+};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
+use time::format_description::well_known::Rfc3339;
+use time::OffsetDateTime;
 
 static GROUP: Kind = Kind::new("sm.secret_group", "Secret group");
 static SECRET: Kind = Kind::new("sm.secret", "Secret");
+
+const CURRENT: &str = "current";
+const PREVIOUS: &str = "previous";
+const ROTATION: Rotation<'static> = Rotation {
+    current: CURRENT,
+    previous: PREVIOUS,
+};
 
 /// Secret types MCLE stores, and the field holding each one's secret data.
 const TYPES: [(&str, &[&str]); 3] = [
@@ -32,14 +44,37 @@ const COMMON: [&str; 6] = [
     "expiration_date",
 ];
 
+/// Secret metadata is a record; versions are on the secrets engine, keyed `{instance}/{secret}`,
+/// with `current` and `previous` as rotating labels.
 pub struct SecretsManager {
     records: Records,
+    versions: SecretsEngine,
+    host: Host,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(SecretsManager {
         records: Records::new(host),
+        versions: SecretsEngine::new(host),
+        host: host.clone(),
     })
+}
+
+fn engine_error(e: SecretsError) -> CloudError {
+    match e {
+        SecretsError::NoSuchVersion => not_found("Secret version", ""),
+        e => CloudError::internal(format!("{e:?}")),
+    }
+}
+
+fn alias(v: &Version) -> &'static str {
+    if v.has(CURRENT) {
+        CURRENT
+    } else if v.has(PREVIOUS) {
+        PREVIOUS
+    } else {
+        ""
+    }
 }
 
 fn bad(msg: impl Into<String>) -> CloudError {
@@ -114,9 +149,76 @@ impl SecretsManager {
     }
 
     fn secret(&self, r: &Req, id: &str) -> Result<Value, CloudError> {
-        self.records
+        let s = self
+            .records
             .find(r.ctx, &SECRET, &r.key(id))
-            .ok_or_else(|| not_found("Secret", id))
+            .ok_or_else(|| not_found("Secret", id))?;
+        self.migrate(r, id, s)
+    }
+
+    /// Moves versions that records from before the secrets engine kept inline.
+    fn migrate(&self, r: &Req, id: &str, s: Value) -> Result<Value, CloudError> {
+        let Some(old) = s["_versions"].as_array().filter(|_| s.is_object()) else {
+            return Ok(s);
+        };
+        let fields = data_fields(s["secret_type"].as_str().unwrap_or_default());
+        let n = old.len();
+        let versions = old
+            .iter()
+            .enumerate()
+            .map(|(i, v)| {
+                let payload: Map<String, Value> = fields
+                    .iter()
+                    .filter_map(|f| Some(((*f).to_string(), v.get(*f)?.clone())))
+                    .collect();
+                let labels = match n - i {
+                    1 => vec![CURRENT.to_string()],
+                    2 => vec![PREVIOUS.to_string()],
+                    _ => Vec::new(),
+                };
+                let mut meta = strip(v, fields);
+                if let Some(m) = meta.as_object_mut() {
+                    m.remove("id");
+                }
+                Version {
+                    id: v["id"].as_str().unwrap_or_default().to_string(),
+                    seq: i as u64 + 1,
+                    labels,
+                    state: VersionState::Enabled,
+                    payload: Some(Value::Object(payload)),
+                    created: v["created_at"]
+                        .as_str()
+                        .and_then(|t| OffsetDateTime::parse(t, &Rfc3339).ok())
+                        .unwrap_or_else(|| self.host.clock.now()),
+                    destroy_at: None,
+                    destroyed: None,
+                    meta,
+                }
+            })
+            .collect();
+        let adopted = self.versions.adopt(
+            &r.ctx.sandbox,
+            &r.key(id),
+            Secret {
+                versions,
+                next_seq: n as u64,
+                deleted: None,
+            },
+        );
+        if adopted.is_err() {
+            return Ok(s);
+        }
+        let (s, ()) = self.records.modify(r.ctx, &SECRET, &r.key(id), |x| {
+            if let Some(m) = x.as_object_mut() {
+                m.remove("_versions");
+            }
+            Ok(())
+        })?;
+        Ok(s)
+    }
+
+    fn stored(&self, r: &Req, id: &str) -> Secret {
+        self.versions.get(&r.ctx.sandbox, &r.key(id))
     }
 
     fn create_group(&self, r: &Req) -> Result<OpOutput, CloudError> {
@@ -274,43 +376,67 @@ impl SecretsManager {
             records::merge(&mut policy, &body["password_generation_policy"]);
             s["password_generation_policy"] = policy;
         }
-        let version = self.version(r, &id, data, body.get("version_custom_metadata"), &now);
-        s["_versions"] = json!([version]);
         self.records
             .create(r.ctx, &SECRET, &r.key(&id), s.clone())?;
-        Ok(OpOutput::json_status(201, self.render(&s, true)))
+        if let Err(e) = self.add_version(r, &id, data, body.get("version_custom_metadata"), &now) {
+            let _ = self.records.delete(r.ctx, &SECRET, &r.key(&id));
+            return Err(e);
+        }
+        Ok(OpOutput::json_status(201, self.render(r, &s, true)))
     }
 
-    fn version(
+    fn add_version(
         &self,
         r: &Req,
         secret: &str,
         data: Map<String, Value>,
         custom: Option<&Value>,
         now: &str,
-    ) -> Value {
-        let mut v = json!({"id": self.records.uuid(), "secret_id": secret, "created_at": now, "created_by": r.ctx.principal.id,
-            "downloaded": false, "payload_available": true, "auto_rotated": false,
-            "version_custom_metadata": custom.cloned().unwrap_or(json!({}))});
-        for (k, x) in data {
-            v[k] = x;
-        }
-        v
+    ) -> Result<Version, CloudError> {
+        let new = NewVersion {
+            id: Some(self.records.uuid()),
+            payload: Value::Object(data),
+            labels: vec![CURRENT.into()],
+            meta: json!({"secret_id": secret, "created_at": now, "created_by": r.ctx.principal.id,
+                "downloaded": false, "payload_available": true, "auto_rotated": false,
+                "version_custom_metadata": custom.cloned().unwrap_or(json!({}))}),
+        };
+        self.versions
+            .add_version(&r.ctx.sandbox, &r.key(secret), new, Some(ROTATION))
+            .map(|(v, _)| v)
+            .map_err(engine_error)
     }
 
     /// A secret with the current version's data, or its metadata alone.
-    fn render(&self, s: &Value, with_data: bool) -> Value {
+    fn render(&self, r: &Req, s: &Value, with_data: bool) -> Value {
         let ty = s["secret_type"].as_str().unwrap_or_default();
         let fields = data_fields(ty);
         let mut out = strip(s, fields);
         if with_data {
-            if let Some(cur) = s["_versions"].as_array().and_then(|v| v.last()) {
+            let id = s["id"].as_str().unwrap_or_default();
+            let stored = self.stored(r, id);
+            if let Some(Value::Object(p)) = stored
+                .find(Selector::Label(CURRENT))
+                .and_then(|v| v.payload.as_ref())
+            {
                 for f in fields {
-                    out[*f] = cur[*f].clone();
+                    out[*f] = p.get(*f).cloned().unwrap_or(Value::Null);
                 }
             }
         }
         out
+    }
+
+    fn mark_downloaded(&self, r: &Req, secret: &str, version: &str) -> Result<(), CloudError> {
+        self.versions
+            .set_meta(
+                &r.ctx.sandbox,
+                &r.key(secret),
+                version,
+                json!({"downloaded": true}),
+            )
+            .map(|_| ())
+            .map_err(engine_error)
     }
 
     fn get_secret(&self, r: &Req, id: &str, with_data: bool) -> Result<OpOutput, CloudError> {
@@ -320,8 +446,11 @@ impl SecretsManager {
                 x["downloaded"] = json!(true);
                 Ok(())
             })?;
+            if let Some(v) = self.stored(r, id).find(Selector::Label(CURRENT)) {
+                self.mark_downloaded(r, id, &v.id)?;
+            }
         }
-        Ok(OpOutput::json(self.render(&s, with_data)))
+        Ok(OpOutput::json(self.render(r, &s, with_data)))
     }
 
     fn update_metadata(&self, r: &Req, id: &str) -> Result<OpOutput, CloudError> {
@@ -363,7 +492,7 @@ impl SecretsManager {
             x["updated_at"] = json!(now);
             Ok(())
         })?;
-        Ok(OpOutput::json(self.render(&s, false)))
+        Ok(OpOutput::json(self.render(r, &s, false)))
     }
 
     fn create_version(&self, r: &Req, id: &str) -> Result<OpOutput, CloudError> {
@@ -371,110 +500,73 @@ impl SecretsManager {
         let ty = s["secret_type"].as_str().unwrap_or_default().to_string();
         let data = self.version_data(&ty, &r.input.body)?;
         let now = self.now();
-        let v = self.version(
+        let v = self.add_version(
             r,
             id,
             data,
             r.input.body.get("version_custom_metadata"),
             &now,
-        );
-        let vv = v.clone();
+        )?;
+        let total = self.stored(r, id).versions.len();
         self.records.modify(r.ctx, &SECRET, &r.key(id), |x| {
-            if let Some(a) = x["_versions"].as_array_mut() {
-                a.push(vv);
-                if a.len() > 50 {
-                    a.remove(0);
-                }
-            }
-            x["versions_total"] = json!(x["versions_total"].as_u64().unwrap_or(1) + 1);
+            x["versions_total"] = json!(total);
             x["updated_at"] = json!(now);
             Ok(())
         })?;
-        Ok(OpOutput::json_status(
-            201,
-            self.version_view(&s, &v, true, "current"),
-        ))
+        Ok(OpOutput::json_status(201, self.version_view(&s, &v, true)))
     }
 
-    fn version_view(&self, s: &Value, v: &Value, with_data: bool, alias: &str) -> Value {
-        let fields = data_fields(s["secret_type"].as_str().unwrap_or_default());
-        let mut out = if with_data {
-            v.clone()
-        } else {
-            strip(v, fields)
-        };
+    fn version_view(&self, s: &Value, v: &Version, with_data: bool) -> Value {
+        let mut out = v.meta.clone();
+        out["id"] = json!(v.id);
+        if with_data {
+            if let Some(Value::Object(p)) = &v.payload {
+                for (k, x) in p {
+                    out[k.as_str()] = x.clone();
+                }
+            }
+        }
         for k in ["secret_type", "secret_group_id", "name", "crn", "username"] {
             if let Some(x) = s.get(k) {
                 out[k] = x.clone();
             }
         }
-        if !alias.is_empty() {
-            out["alias"] = json!(alias);
+        let a = alias(v);
+        if !a.is_empty() {
+            out["alias"] = json!(a);
         }
         out
-    }
-
-    /// Version `id` of a secret: an id, `current` or `previous`.
-    fn find_version(&self, s: &Value, id: &str) -> Option<(Value, &'static str)> {
-        let vs = s["_versions"].as_array()?;
-        match id {
-            "current" => vs.last().map(|v| (v.clone(), "current")),
-            "previous" => vs
-                .len()
-                .checked_sub(2)
-                .and_then(|i| vs.get(i))
-                .map(|v| (v.clone(), "previous")),
-            _ => {
-                let i = vs.iter().position(|v| v["id"] == id)?;
-                let alias = if i + 1 == vs.len() {
-                    "current"
-                } else if i + 2 == vs.len() {
-                    "previous"
-                } else {
-                    ""
-                };
-                Some((vs[i].clone(), alias))
-            }
-        }
     }
 
     fn versions(&self, r: &Req, op: &str) -> Result<OpOutput, CloudError> {
         let sid = r.input.param("secret_id").unwrap_or_default();
         let s = self.secret(r, sid)?;
+        let stored = self.stored(r, sid);
         if op == "list_secret_versions" {
-            let vs = s["_versions"].as_array().cloned().unwrap_or_default();
-            let n = vs.len();
-            let items: Vec<Value> = vs
+            let items: Vec<Value> = stored
+                .versions
                 .iter()
-                .enumerate()
                 .rev()
-                .map(|(i, v)| {
-                    self.version_view(
-                        &s,
-                        v,
-                        false,
-                        if i + 1 == n {
-                            "current"
-                        } else if i + 2 == n {
-                            "previous"
-                        } else {
-                            ""
-                        },
-                    )
-                })
+                .map(|v| self.version_view(&s, v, false))
                 .collect();
-            return Ok(OpOutput::json(json!({"versions": items, "total_count": n})));
+            return Ok(OpOutput::json(
+                json!({"versions": items, "total_count": stored.versions.len()}),
+            ));
         }
         let id = r.input.param("id").unwrap_or_default();
-        let (v, alias) = self
-            .find_version(&s, id)
+        let sel = match id {
+            CURRENT | PREVIOUS => Selector::Label(id),
+            _ => Selector::Id(id),
+        };
+        let v = stored
+            .find(sel)
             .ok_or_else(|| not_found("Secret version", id))?;
-        let vid = v["id"].clone();
         match op {
-            "get_secret_version" => Ok(OpOutput::json(self.version_view(&s, &v, true, alias))),
-            "get_secret_version_metadata" => {
-                Ok(OpOutput::json(self.version_view(&s, &v, false, alias)))
+            "get_secret_version" => {
+                self.mark_downloaded(r, sid, &v.id)?;
+                Ok(OpOutput::json(self.version_view(&s, v, true)))
             }
+            "get_secret_version_metadata" => Ok(OpOutput::json(self.version_view(&s, v, false))),
             _ => {
                 let custom = r
                     .input
@@ -482,18 +574,13 @@ impl SecretsManager {
                     .get("version_custom_metadata")
                     .cloned()
                     .unwrap_or(json!({}));
-                let (s, ()) = self.records.modify(r.ctx, &SECRET, &r.key(sid), |x| {
-                    for ver in x["_versions"].as_array_mut().into_iter().flatten() {
-                        if ver["id"] == vid {
-                            ver["version_custom_metadata"] = custom.clone();
-                        }
-                    }
-                    Ok(())
-                })?;
-                let (v, alias) = self
-                    .find_version(&s, id)
-                    .ok_or_else(|| not_found("Secret version", id))?;
-                Ok(OpOutput::json(self.version_view(&s, &v, false, alias)))
+                let mut meta = v.meta.clone();
+                meta["version_custom_metadata"] = custom;
+                let v = self
+                    .versions
+                    .set_meta(&r.ctx.sandbox, &r.key(sid), &v.id, meta)
+                    .map_err(engine_error)?;
+                Ok(OpOutput::json(self.version_view(&s, &v, false)))
             }
         }
     }
@@ -533,7 +620,7 @@ impl SecretsManager {
                         q("search")
                             .is_none_or(|t| s["name"].as_str().is_some_and(|n| n.contains(t)))
                     })
-                    .map(|s| self.render(s, false))
+                    .map(|s| self.render(r, s, false))
                     .collect();
                 Ok(OpOutput::json(
                     json!({"total_count": items.len(), "limit": 200, "offset": 0, "secrets": items}),
@@ -545,6 +632,7 @@ impl SecretsManager {
             "delete_secret" => {
                 self.secret(r, &id)?;
                 self.records.delete(r.ctx, &SECRET, &r.key(&id))?;
+                self.versions.purge(&r.ctx.sandbox, &r.key(&id));
                 Ok(OpOutput::empty(204))
             }
             "get_secret_by_name_type" => {
@@ -563,7 +651,8 @@ impl SecretsManager {
                             && s["secret_group_id"] == group["id"]
                     })
                     .ok_or_else(|| not_found("Secret", p("name")))?;
-                Ok(OpOutput::json(self.render(&s, true)))
+                let s = self.secret(r, s["id"].as_str().unwrap_or_default())?;
+                Ok(OpOutput::json(self.render(r, &s, true)))
             }
             "create_secret_version" => {
                 self.create_version(r, r.input.param("secret_id").unwrap_or_default())

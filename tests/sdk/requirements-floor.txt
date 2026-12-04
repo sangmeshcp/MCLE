@@ -14,3 +14,4 @@ google-cloud-secret-manager==2.25.0
 google-cloud-resource-manager==1.15.0
 oci==2.174.0
 ibm-platform-services==0.71.0
+ibm-secrets-manager-sdk==2.1.10

@@ -250,6 +250,15 @@ tracks = "https://github.com/oracle/oci-go-sdk"
 tracks_ref = "v65.132.0"
 
 [[spec]]
+path = "specs/oci/api/secrets.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
 path = "specs/oci/api/dns.json"
 source = "MCLE-authored (see x-mcle-excerpt in the file)"
 format = "openapi"

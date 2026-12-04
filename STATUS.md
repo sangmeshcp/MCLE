@@ -96,7 +96,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Key Protect](#ibm-kms) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
-| ibm | [Secrets Manager](#ibm-secretsmanager) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| ibm | [Secrets Manager](#ibm-secretsmanager) | T1 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
 | ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 110 | 0 | 0 | 110/110 |
@@ -119,8 +119,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 13 | 1 | 12 | 0 | 0 | 13/13 |
 | oci | [Notifications](#oci-ons) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
+| oci | [Vault Secret Retrieval](#oci-secrets) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
-| oci | [Vault Secrets](#oci-vault) | T1 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
+| oci | [Vault Secrets](#oci-vault) | T1 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
 | oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 
 ## Not yet implemented (by phase)
@@ -7114,23 +7115,23 @@ Secrets Manager — `mcle-svc-ibm-secretsmanager` — spec `specs/ibm/api/secret
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_secret` | L1 | ✔ | `secrets-manager.secret.create` | custom | none | control |
+| `create_secret` | L2 | ✔ | `secrets-manager.secret.create` | custom | none | control |
 | `create_secret_group` | L1 | ✔ | `secrets-manager.secret-group.create` | custom | none | control |
-| `create_secret_version` | L1 | ✔ | `secrets-manager.secret.rotate` | custom | none | control |
-| `delete_secret` | L1 | ✔ | `secrets-manager.secret.delete` | custom | none | control |
+| `create_secret_version` | L2 | ✔ | `secrets-manager.secret.rotate` | custom | none | control |
+| `delete_secret` | L2 | ✔ | `secrets-manager.secret.delete` | custom | none | control |
 | `delete_secret_group` | L1 | ✔ | `secrets-manager.secret-group.delete` | custom | none | control |
-| `get_secret` | L1 | ✔ | `secrets-manager.secret.read` | custom | none | control |
-| `get_secret_by_name_type` | L1 | ✔ | `secrets-manager.secret.read` | custom | none | control |
+| `get_secret` | L2 | ✔ | `secrets-manager.secret.read` | custom | none | control |
+| `get_secret_by_name_type` | L2 | ✔ | `secrets-manager.secret.read` | custom | none | control |
 | `get_secret_group` | L1 | ✔ | `secrets-manager.secret-group.read` | custom | none | control |
-| `get_secret_metadata` | L1 | ✔ | `secrets-manager.secret-metadata.read` | custom | none | control |
-| `get_secret_version` | L1 | ✔ | `secrets-manager.secret-version.read` | custom | none | control |
-| `get_secret_version_metadata` | L1 | ✔ | `secrets-manager.secret-version-metadata.read` | custom | none | control |
+| `get_secret_metadata` | L2 | ✔ | `secrets-manager.secret-metadata.read` | custom | none | control |
+| `get_secret_version` | L2 | ✔ | `secrets-manager.secret-version.read` | custom | none | control |
+| `get_secret_version_metadata` | L2 | ✔ | `secrets-manager.secret-version-metadata.read` | custom | none | control |
 | `list_secret_groups` | L1 | ✔ | `secrets-manager.secret-groups.list` | custom | none | control |
-| `list_secret_versions` | L1 | ✔ | `secrets-manager.secret-versions.list` | custom | none | control |
+| `list_secret_versions` | L2 | ✔ | `secrets-manager.secret-versions.list` | custom | none | control |
 | `list_secrets` | L1 | ✔ | `secrets-manager.secrets.list` | custom | none | control |
 | `update_secret_group` | L1 | ✔ | `secrets-manager.secret-group.update` | custom | none | control |
 | `update_secret_metadata` | L1 | ✔ | `secrets-manager.secret-metadata.update` | custom | none | control |
-| `update_secret_version_metadata` | L1 | ✔ | `secrets-manager.secret-version-metadata.update` | custom | none | control |
+| `update_secret_version_metadata` | L2 | ✔ | `secrets-manager.secret-version-metadata.update` | custom | none | control |
 
 ### ibm-transitgateway
 
@@ -7768,6 +7769,16 @@ Notifications — `mcle-svc-oci-ons` — spec `specs/oci/api/ons.json` (openapi,
 | `UpdateSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_UPDATE` | custom | none | control |
 | `UpdateTopic` | L1 | ✔ | `ONS_TOPIC_UPDATE` | custom | none | control |
 
+### oci-secrets
+
+Vault Secret Retrieval — `mcle-svc-oci-secrets` — spec `specs/oci/api/secrets.json` (openapi, MCLE-authored excerpt (OCI Vault Secret Retrieval API 20190301) @ 20190301), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `GetSecretBundle` | L2 | ✔ | `SECRET_BUNDLE_READ` | custom | none | data |
+| `GetSecretBundleByName` | L2 | ✔ | `SECRET_BUNDLE_READ` | custom | none | data |
+| `ListSecretBundleVersions` | L2 | ✔ | `SECRET_BUNDLE_INSPECT` | custom | none | data |
+
 ### oci-streaming
 
 Streaming — `mcle-svc-oci-streaming` — spec `specs/oci/api/streaming.json` (openapi, MCLE-authored excerpt (OCI Streaming API 20180418) @ 20180418), protocol `ociRest`
@@ -7792,14 +7803,16 @@ Vault Secrets — `mcle-svc-oci-vault` — spec `specs/oci/api/vault.json` (open
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CancelSecretDeletion` | L1 | ✔ | `SECRET_DELETE` | custom | none | control |
-| `CreateSecret` | L1 | ✔ | `SECRET_CREATE` | custom | none | control |
-| `GetSecret` | L1 | ✔ | `SECRET_READ` | custom | none | control |
-| `GetSecretVersion` | L1 | ✔ | `SECRET_VERSION_READ` | custom | none | control |
-| `ListSecretVersions` | L1 | ✔ | `SECRET_VERSION_INSPECT` | custom | none | control |
+| `CancelSecretDeletion` | L2 | ✔ | `SECRET_DELETE` | custom | none | control |
+| `CancelSecretVersionDeletion` | L2 | ✔ | `SECRET_VERSION_DELETE` | custom | none | control |
+| `CreateSecret` | L2 | ✔ | `SECRET_CREATE` | custom | none | control |
+| `GetSecret` | L2 | ✔ | `SECRET_READ` | custom | none | control |
+| `GetSecretVersion` | L2 | ✔ | `SECRET_VERSION_READ` | custom | none | control |
+| `ListSecretVersions` | L2 | ✔ | `SECRET_VERSION_INSPECT` | custom | none | control |
 | `ListSecrets` | L1 | ✔ | `SECRET_INSPECT` | custom | none | control |
-| `ScheduleSecretDeletion` | L1 | ✔ | `SECRET_DELETE` | custom | none | control |
-| `UpdateSecret` | L1 | ✔ | `SECRET_UPDATE` | custom | none | control |
+| `ScheduleSecretDeletion` | L2 | ✔ | `SECRET_DELETE` | custom | none | control |
+| `ScheduleSecretVersionDeletion` | L2 | ✔ | `SECRET_VERSION_DELETE` | custom | none | control |
+| `UpdateSecret` | L2 | ✔ | `SECRET_UPDATE` | custom | none | control |
 
 ### oci-workrequests
 

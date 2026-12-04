@@ -12,12 +12,12 @@ use mcle_sdk::{
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
-use time::format_description::well_known::Rfc3339;
 
 pub mod hash;
 pub mod identity;
 pub mod ocid;
 pub mod principals;
+pub mod secrets;
 
 pub const DEFAULT_TENANCY: &str = "ocid1.tenancy.oc1..mcle";
 pub const DEFAULT_REGION: &str = "us-ashburn-1";
@@ -60,11 +60,19 @@ pub fn default_code(kind: ErrorKind) -> &'static str {
     }
 }
 
+/// RFC 3339 in UTC with milliseconds, as OCI writes times: `2030-01-01T00:00:00.000Z`.
 pub fn ts(t: time::OffsetDateTime) -> String {
-    let t = t
-        .replace_nanosecond(t.millisecond() as u32 * 1_000_000)
-        .unwrap_or(t);
-    t.format(&Rfc3339).unwrap_or_default()
+    let t = t.to_offset(time::UtcOffset::UTC);
+    format!(
+        "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}.{:03}Z",
+        t.year(),
+        u8::from(t.month()),
+        t.day(),
+        t.hour(),
+        t.minute(),
+        t.second(),
+        t.millisecond()
+    )
 }
 
 impl CloudAdapter for OciAdapter {

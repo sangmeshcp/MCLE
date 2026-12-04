@@ -3,7 +3,7 @@ cloud = "ibm"
 name = "secretsmanager"
 display = "Secrets Manager"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "secrets"]
 owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
@@ -21,42 +21,51 @@ plane = "control"
 
 [ops.create_secret]
 custom = true
+level = "L2"
 
 [ops.create_secret_group]
 custom = true
 
 [ops.create_secret_version]
 custom = true
+level = "L2"
 
 [ops.delete_secret]
 custom = true
+level = "L2"
 
 [ops.delete_secret_group]
 custom = true
 
 [ops.get_secret]
 custom = true
+level = "L2"
 
 [ops.get_secret_by_name_type]
 custom = true
+level = "L2"
 
 [ops.get_secret_group]
 custom = true
 
 [ops.get_secret_metadata]
 custom = true
+level = "L2"
 
 [ops.get_secret_version]
 custom = true
+level = "L2"
 
 [ops.get_secret_version_metadata]
 custom = true
+level = "L2"
 
 [ops.list_secret_groups]
 custom = true
 
 [ops.list_secret_versions]
 custom = true
+level = "L2"
 
 [ops.list_secrets]
 custom = true
@@ -69,3 +78,4 @@ custom = true
 
 [ops.update_secret_version_metadata]
 custom = true
+level = "L2"

@@ -301,3 +301,79 @@ async fn groups_and_secrets() {
         404
     );
 }
+
+#[tokio::test]
+async fn versions_from_old_snapshots_are_kept() {
+    const SID: &str = "0a0a0a0a-0000-4000-8000-00000000000a";
+    let s = TestServer::start(|host| {
+        let store = Store::new(host.state.clone(), NS);
+        let sb = SandboxId::default();
+        let instance = json!({"guid": GUID, "resource_id": "secrets-manager", "state": "active", "region_id": "us-south"});
+        store
+            .put(&sb, &format!("{}/{GUID}", RESOURCE_INSTANCE.key), &instance)
+            .unwrap();
+        let version = |id: &str, payload: &str| {
+            json!({"id": id, "secret_id": SID, "created_at": "2026-01-01T00:00:00Z", "created_by": "u",
+                "downloaded": false, "payload_available": true, "auto_rotated": false,
+                "version_custom_metadata": {}, "payload": payload})
+        };
+        let secret = json!({"id": SID, "name": "old", "secret_type": "arbitrary", "secret_group_id": "default",
+            "versions_total": 3, "_instance": GUID, "_versions": [
+                version("11111111-0000-4000-8000-000000000001", "one"),
+                version("11111111-0000-4000-8000-000000000002", "two"),
+                version("11111111-0000-4000-8000-000000000003", "three")]});
+        store
+            .put(&sb, &format!("sm.secret/{GUID}/{SID}"), &secret)
+            .unwrap();
+        let a = mcle_cloud_ibm::adapter(host);
+        (vec![mcle_svc_ibm_secretsmanager::facade(host, &*a)], vec![a])
+    })
+    .await;
+    let cur = ok(&s, "GET", &format!("/api/v2/secrets/{SID}"), Value::Null).await;
+    assert_eq!(cur["payload"], "three");
+    assert!(cur.get("_versions").is_none());
+    let prev = ok(
+        &s,
+        "GET",
+        &format!("/api/v2/secrets/{SID}/versions/previous"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(
+        (prev["payload"].as_str(), prev["alias"].as_str()),
+        (Some("two"), Some("previous"))
+    );
+    let list = ok(
+        &s,
+        "GET",
+        &format!("/api/v2/secrets/{SID}/versions"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(list["total_count"], 3);
+    ok(
+        &s,
+        "POST",
+        &format!("/api/v2/secrets/{SID}/versions"),
+        json!({"payload": "four"}),
+    )
+    .await;
+    let prev = ok(
+        &s,
+        "GET",
+        &format!("/api/v2/secrets/{SID}/versions/previous"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(prev["payload"], "three");
+    assert_eq!(
+        ok(
+            &s,
+            "GET",
+            &format!("/api/v2/secrets/{SID}/metadata"),
+            Value::Null
+        )
+        .await["versions_total"],
+        4
+    );
+}

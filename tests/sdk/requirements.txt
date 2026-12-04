@@ -12,3 +12,4 @@ google-cloud-secret-manager
 google-cloud-resource-manager
 oci
 ibm-platform-services
+ibm-secrets-manager-sdk
