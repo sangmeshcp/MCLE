@@ -17,6 +17,10 @@ use time::format_description::well_known::Rfc2822;
 const BLOB: &str = "blob";
 /// Record type the `storage` service keeps blob containers under (`storageAccounts/…/containers/…`).
 const CONTAINER: &str = "container";
+/// Record type the `storage` service keeps accounts under.
+const ACCOUNT: &str = "account";
+const SERVICE: &str = "blob_service";
+const DEFAULT_PROPERTIES: &str = "<?xml version=\"1.0\" encoding=\"utf-8\"?><StorageServiceProperties><Logging><Version>1.0</Version><Read>false</Read><Write>false</Write><Delete>false</Delete><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></Logging><HourMetrics><Version>1.0</Version><Enabled>true</Enabled><IncludeAPIs>true</IncludeAPIs><RetentionPolicy><Enabled>true</Enabled><Days>7</Days></RetentionPolicy></HourMetrics><MinuteMetrics><Version>1.0</Version><Enabled>false</Enabled><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></MinuteMetrics><Cors /><DeleteRetentionPolicy><Enabled>false</Enabled></DeleteRetentionPolicy><StaticWebsite><Enabled>false</Enabled></StaticWebsite></StorageServiceProperties>";
 const VERSION: &str = "2025-11-05";
 /// Content headers a blob keeps, as set on upload (`x-ms-blob-<name>`) and returned (`<name>`).
 const CONTENT: [&str; 5] = [
@@ -112,6 +116,77 @@ impl Blob {
             .list(&ctx.sandbox, CONTAINER, "/")
             .iter()
             .any(|r| r.id.ends_with(&suffix))
+    }
+
+    fn account_exists(&self, ctx: &RequestContext, account: &str) -> bool {
+        let suffix = format!("/storageaccounts/{}", account.to_ascii_lowercase());
+        self.engine()
+            .list(&ctx.sandbox, ACCOUNT, "/")
+            .iter()
+            .any(|r| r.id.ends_with(&suffix))
+    }
+
+    /// `Service_GetProperties` and `Service_SetProperties`. Set replaces the stored document.
+    fn service_properties(
+        &self,
+        ctx: &RequestContext,
+        account: &str,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let method = input.method.as_str();
+        if !self.account_exists(ctx, account) {
+            return Ok(error(
+                method,
+                404,
+                "ResourceNotFound",
+                "The specified resource does not exist.",
+            ));
+        }
+        let engine = self.engine();
+        let sb = &ctx.sandbox;
+        let id = format!("blobservice:{}", account.to_ascii_lowercase());
+        let current = engine.get(sb, SERVICE, &id);
+        let mut out = if op == "Service_SetProperties" {
+            let xml = String::from_utf8_lossy(&input.raw).into_owned();
+            if !xml.contains("<StorageServiceProperties") {
+                return Ok(error(
+                    method,
+                    400,
+                    "InvalidXmlDocument",
+                    "XML specified is not syntactically valid.",
+                ));
+            }
+            let body = json!({ "xml": xml });
+            match current {
+                Some(r) => {
+                    engine.replace(sb, r, body)?;
+                }
+                None => {
+                    let t = CrudTarget {
+                        id,
+                        name: account.to_string(),
+                        parent: "/".into(),
+                    };
+                    engine.create(sb, SERVICE, &t, body)?;
+                }
+            }
+            OpOutput::empty(202)
+        } else {
+            let xml = current
+                .as_ref()
+                .and_then(|r| r.body["xml"].as_str())
+                .unwrap_or(DEFAULT_PROPERTIES)
+                .to_string();
+            let mut o = OpOutput::empty(200);
+            o.body = Body::Text {
+                content_type: "application/xml".into(),
+                data: xml,
+            };
+            o
+        };
+        out.headers.push(("x-ms-version".into(), VERSION.into()));
+        Ok(out)
     }
 
     fn record_id(account: &str, container: &str, name: &str) -> String {
@@ -314,6 +389,9 @@ impl Blob {
         let container = input.param("containerName").unwrap_or_default().to_string();
         let name = input.param("blob").unwrap_or_default().to_string();
         let method = input.method.as_str();
+        if matches!(op, "Service_GetProperties" | "Service_SetProperties") {
+            return self.service_properties(ctx, &account, op, input);
+        }
         if !self.container_exists(ctx, &account, &container) {
             return Ok(error(
                 method,

@@ -97,7 +97,8 @@ Provider-specific behavior is described in the decision records:
 
 Each tested resource type has a fixture at `tests/terraform/<cloud>/<type>.tf`. The fixture
 names the API operations it must exercise, and the runner fails it if any of them wasn't
-called:
+called. That check runs against the latest provider only. With `TF_PROVIDER_VERSION` set, an
+older provider may call different operations, so only `apply`, `plan` and `destroy` must pass:
 
 ```sh
 cargo build -p mcle-cli
