@@ -262,6 +262,35 @@ fn fetch(repo: &str, sha: &str, path: &str) -> Result<Vec<u8>> {
     run(Command::new("curl").args(["-fsSL", "--retry", "3", &format!("{raw}/{sha}/{path}")]))
 }
 
+/// Newest release tag (`vX.Y.Z`, no pre-release) of `repo` sharing `current`'s major version.
+fn latest_tag(repo: &str, current: &str) -> Result<Option<String>> {
+    let out = run(Command::new("git").args(["ls-remote", "--tags", "--refs", repo]))?;
+    let tags: Vec<String> = String::from_utf8_lossy(&out)
+        .lines()
+        .filter_map(|l| l.split("refs/tags/").nth(1).map(str::to_string))
+        .collect();
+    Ok(newest_same_major(current, &tags))
+}
+
+fn semver(tag: &str) -> Option<(u64, u64, u64)> {
+    let mut it = tag
+        .strip_prefix('v')?
+        .split('.')
+        .map(|p| p.parse::<u64>().ok());
+    let v = (it.next()??, it.next()??, it.next()??);
+    it.next().is_none().then_some(v)
+}
+
+/// Go modules change import path on a major bump, so only same-major releases are upgrades.
+fn newest_same_major(current: &str, tags: &[String]) -> Option<String> {
+    let cur = semver(current)?;
+    tags.iter()
+        .filter_map(|t| semver(t).map(|v| (v, t)))
+        .filter(|(v, _)| v.0 == cur.0 && *v > cur)
+        .max()
+        .map(|(_, t)| t.clone())
+}
+
 fn normalize(s: &[u8]) -> String {
     String::from_utf8_lossy(s)
         .split_whitespace()
@@ -278,7 +307,14 @@ struct Entry {
     license_file: String,
 }
 
-fn entries(lock: &toml::Value) -> (Vec<Entry>, Vec<(String, String)>) {
+struct Manual {
+    path: String,
+    source: String,
+    /// Client SDK repository and release the excerpt was checked against.
+    tracks: Option<(String, String)>,
+}
+
+fn entries(lock: &toml::Value) -> (Vec<Entry>, Vec<Manual>) {
     let (mut sync, mut manual) = (vec![], vec![]);
     for s in lock
         .get("spec")
@@ -303,7 +339,12 @@ fn entries(lock: &toml::Value) -> (Vec<Entry>, Vec<(String, String)>) {
                 })
             }
             _ if !get("retained").is_empty() => {}
-            _ => manual.push((get("path").to_string(), source.to_string())),
+            _ => manual.push(Manual {
+                path: get("path").into(),
+                source: source.into(),
+                tracks: (!get("tracks").is_empty())
+                    .then(|| (get("tracks").to_string(), get("tracks_ref").to_string())),
+            }),
         }
     }
     (sync, manual)
@@ -490,9 +531,34 @@ pub fn sync(write: bool, report_path: Option<&str>) -> Result<bool> {
     if changed == 0 {
         report.push_str("All vendored specs match upstream.\n\n");
     }
+    let mut latest: BTreeMap<(String, String), Option<String>> = BTreeMap::new();
+    let mut behind = String::new();
+    for m in &manual {
+        let Some(key) = m.tracks.clone() else {
+            continue;
+        };
+        if !latest.contains_key(&key) {
+            latest.insert(key.clone(), latest_tag(&key.0, &key.1)?);
+        }
+        if let Some(new) = &latest[&key] {
+            behind.push_str(&format!(
+                "- `{}`: {} {} → {new} ({}/compare/{}...{new})\n",
+                m.path,
+                key.0.trim_start_matches("https://github.com/"),
+                key.1,
+                key.0,
+                key.1
+            ));
+        }
+    }
+    if !behind.is_empty() {
+        report.push_str("## Excerpts behind their client SDK\n\nRe-verify each excerpt against the new release, then bump `tracks_ref`:\n\n");
+        report.push_str(&behind);
+        report.push('\n');
+    }
     report.push_str("## Not synced automatically\n\nMCLE-authored excerpts; re-verify against the vendor docs:\n\n");
-    for (p, s) in &manual {
-        report.push_str(&format!("- `{p}`: {s}\n"));
+    for m in &manual {
+        report.push_str(&format!("- `{}`: {}\n", m.path, m.source));
     }
     if write {
         std::fs::write(&lock_path, &lock_text)?;
@@ -502,7 +568,8 @@ pub fn sync(write: bool, report_path: Option<&str>) -> Result<bool> {
         None => print!("{report}"),
     }
     println!(
-        "spec-sync: {changed} spec(s) changed{}",
+        "spec-sync: {changed} spec(s) changed, {} excerpt(s) behind their client SDK{}",
+        behind.lines().count(),
         if any_breaking {
             ", breaking changes found"
         } else {
@@ -563,6 +630,27 @@ mod tests {
         assert!(b.contains(&"added: required In.Name".to_string()));
         let same = diff("smithy", &old, &old).unwrap();
         assert!(same.is_empty() && same.breaking().is_empty());
+    }
+
+    #[test]
+    fn picks_newest_same_major_release() {
+        let tags: Vec<String> = [
+            "v0.103.2",
+            "v0.103.6",
+            "v0.104.0-beta",
+            "v1.0.0",
+            "v0.99.9",
+            "latest",
+        ]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+        assert_eq!(
+            newest_same_major("v0.103.2", &tags).as_deref(),
+            Some("v0.103.6")
+        );
+        assert_eq!(newest_same_major("v1.0.0", &tags), None);
+        assert_eq!(newest_same_major("main", &tags), None);
     }
 
     #[test]

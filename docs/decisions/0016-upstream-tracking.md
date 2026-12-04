@@ -37,8 +37,13 @@ Backward compatibility:
   service's semantics need them.
 - **Floors move deliberately**, in a PR that says which clients stop being supported.
 
-Excerpt specs (OCI, IBM and MCLE-authored subsets) have no machine-readable upstream; the sync
-report lists them for manual re-verification, and the canary covers their clients.
+Excerpt specs (OCI, IBM and MCLE-authored subsets) have no machine-readable upstream. Those
+written from a client SDK record it in `specs.lock` (`tracks` = repository, `tracks_ref` = the
+release they were checked against, taken from the Terraform provider's `go.mod`). Spec sync looks
+up the newest same-major release tag of each and lists excerpts that are behind, with compare
+links, in the report and in one open `spec-excerpt` issue. After re-verifying an excerpt against
+the new release, bump its `tracks_ref`. Identity excerpts (metadata and token endpoints) have no
+SDK to track and stay manual; the canary covers their clients.
 
 ## Known gaps
 

@@ -17,6 +17,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      issues: write
     env:
       # A PR opened with GITHUB_TOKEN does not trigger `ci`; set MCLE_BOT_TOKEN (contents and
       # pull-requests write) so the sync PR is checked like any other.
@@ -33,6 +34,18 @@ jobs:
           if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
           if grep -q "breaking changes found" "$RUNNER_TEMP/summary.txt"; then echo "breaking=true" >> "$GITHUB_OUTPUT"; fi
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      # Excerpts have no upstream file; their client SDK's releases are the signal to re-verify.
+      - name: Excerpts behind their client SDK
+        run: |
+          section=$(sed -n '/^## Excerpts behind their client SDK/,/^## Not synced/{/^## Not synced/d;p}' "$RUNNER_TEMP/report.md")
+          [ -z "$section" ] && exit 0
+          title="Spec excerpts behind their client SDK"
+          n=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=spec-excerpt" --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -z "$n" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -f body="$section" -f "labels[]=spec-excerpt" >/dev/null
+          else
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$n" -f body="$section" >/dev/null
+          fi
       - if: steps.sync.outputs.changed == 'true'
         run: |
           cargo xtask codegen
