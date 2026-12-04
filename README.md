@@ -67,6 +67,28 @@ those issuers with valid RS256/ES256 signatures.
 
 ## Terraform
 
+`mcle tf` runs terraform against the emulator with your configuration unchanged:
+
+```sh
+mcle tf -- init
+mcle tf -- apply -auto-approve
+mcle tf -- plan
+mcle tf -- destroy -auto-approve
+```
+
+Plain provider blocks work, e.g. `provider "aws" { region = "us-east-1" }`,
+`provider "azurerm" { features {} }`, `provider "google" {}`, `provider "oci" {}`,
+`provider "ibm" {}`. Terraform gets `HTTPS_PROXY` pointing at a proxy built into `mcle`:
+connections to cloud hosts go to the emulator, everything else (registry, provider downloads)
+goes out as before, through your own `HTTPS_PROXY` if you have one. Credentials come from
+environment variables `mcle tf` sets. Emulator state is saved in `.mcle/state.json` between
+runs (`--state`), so separate apply, plan and destroy commands see the same resources.
+`--terraform tofu` runs OpenTofu. On macOS, trust the MCLE CA in the keychain first
+(`mcle ca export --out mcle-ca.pem`); Go ignores `SSL_CERT_FILE` there. Details:
+[docs/decisions/0021](docs/decisions/0021-mcle-tf.md).
+
+### Fixtures
+
 Each top-50 resource type (`coverage/terraform/top50.toml`) has a fixture in
 `tests/terraform/<cloud>/<type>.tf`. The runner does init → apply → plan (must be empty) →
 destroy against a fresh emulator and checks that the operations each fixture's `verifies(L1)`

@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 mod client;
+mod tf;
 
 use anyhow::{anyhow, Context, Result};
 use clap::{Args, Parser, Subcommand};
@@ -50,6 +51,29 @@ enum Cmd {
         artifacts: String,
         #[arg(trailing_var_arg = true, required = true)]
         command: Vec<String>,
+    },
+    /// Start the emulator, run terraform against it with plain provider blocks, then stop.
+    Tf {
+        #[command(flatten)]
+        server: ServerArgs,
+        /// Fail with exit code 10 on fidelity gaps: L1 (only L0 calls) or L2 (also L1 data-plane calls).
+        #[arg(long, num_args = 0..=1, default_missing_value = "L2", require_equals = true)]
+        strict: Option<String>,
+        /// Write report.{md,json,xml} and state.json here.
+        #[arg(long, env = "MCLE_ARTIFACTS_DIR")]
+        artifacts_dir: Option<PathBuf>,
+        /// When to write artifacts: always | on-failure.
+        #[arg(long, default_value = "always")]
+        artifacts: String,
+        /// Emulator state kept between runs: loaded at start when present, saved at exit.
+        #[arg(long, env = "MCLE_TF_STATE", default_value = ".mcle/state.json")]
+        state: PathBuf,
+        /// Terraform (or OpenTofu) binary.
+        #[arg(long, env = "TERRAFORM", default_value = "terraform")]
+        terraform: String,
+        /// Arguments passed to terraform, e.g. `mcle tf -- apply -auto-approve`.
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
     },
     /// Print environment exports for SDKs/CLIs.
     Env {
@@ -346,6 +370,7 @@ async fn run_child(
     artifacts_dir: Option<PathBuf>,
     artifacts: String,
     command: Vec<String>,
+    terraform_state: Option<PathBuf>,
 ) -> ExitCode {
     let strict = match strict.as_deref().map(Strict::parse) {
         None => None,
@@ -362,8 +387,28 @@ async fn run_child(
     let Some((prog, args)) = command.split_first() else {
         return failure_code(Failure::Config("missing command after --".into()));
     };
+    let mut env = env_pairs(&gw);
+    if terraform_state.is_some() {
+        match terraform_env(&running).await {
+            Ok(extra) => {
+                // Other AWS services reach their real hostnames through the proxy. S3 keeps an
+                // IP endpoint, which makes clients address buckets by path.
+                if let Some(i) = env.iter().position(|(k, _)| k == "AWS_ENDPOINT_URL") {
+                    env[i] = (
+                        "AWS_ENDPOINT_URL_S3".into(),
+                        format!("http://{}", loopback(running.addr)),
+                    );
+                }
+                env.extend(extra);
+            }
+            Err(e) => {
+                running.shutdown().await;
+                return failure_code(Failure::Bind(format!("terraform proxy: {e}")));
+            }
+        }
+    }
     let mut cmd = tokio::process::Command::new(prog);
-    cmd.args(args).envs(env_pairs(&gw));
+    cmd.args(args).envs(env);
     let mut child = match cmd.spawn() {
         Ok(c) => c,
         Err(e) => {
@@ -390,6 +435,11 @@ async fn run_child(
             }
         }
     }
+    if let Some(p) = &terraform_state {
+        if let Err(e) = save_state(p, &gw) {
+            eprintln!("mcle: saving state to {}: {e}", p.display());
+        }
+    }
     running.shutdown().await;
     if !viol.is_empty() {
         eprintln!("mcle: strict mode violations:");
@@ -401,6 +451,41 @@ async fn run_child(
         }
     }
     ExitCode::from(u8::try_from(child_code).unwrap_or(1))
+}
+
+fn save_state(path: &std::path::Path, gw: &Gateway) -> Result<()> {
+    if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty()) {
+        std::fs::create_dir_all(dir)?;
+    }
+    let snap = mcle_persist::export(&*gw.host().state);
+    std::fs::write(path, serde_json::to_vec_pretty(&snap)?)?;
+    Ok(())
+}
+
+fn loopback(mut addr: SocketAddr) -> SocketAddr {
+    if addr.ip().is_unspecified() {
+        addr.set_ip(IpAddr::from([127, 0, 0, 1]));
+    }
+    addr
+}
+
+async fn terraform_env(running: &RunningGateway) -> std::io::Result<Vec<(String, String)>> {
+    let gw = running.gateway.clone();
+    let proxy = tf::listen(gw.clone(), loopback(running.addr), tf::Upstream::from_env()).await?;
+    let state_dir = gw
+        .ca()
+        .and_then(|c| c.dir.clone())
+        .unwrap_or_else(|| std::env::temp_dir().join(format!("mcle-tf-{}", std::process::id())));
+    let url = format!("http://{proxy}");
+    let mut env = vec![
+        ("HTTPS_PROXY".to_string(), url.clone()),
+        ("https_proxy".to_string(), url),
+        ("NO_PROXY".to_string(), "127.0.0.1,localhost".to_string()),
+        ("no_proxy".to_string(), "127.0.0.1,localhost".to_string()),
+        ("CHECKPOINT_DISABLE".to_string(), "1".to_string()),
+    ];
+    env.extend(tf::provider_env(&gw, &state_dir));
+    Ok(env)
 }
 
 async fn wait_ready(url: &str, timeout: u64) -> ExitCode {
@@ -464,7 +549,32 @@ async fn main() -> ExitCode {
             command,
         } => {
             init_logging(&server.log_format);
-            run_child(server, strict, artifacts_dir, artifacts, command).await
+            run_child(server, strict, artifacts_dir, artifacts, command, None).await
+        }
+        Cmd::Tf {
+            server,
+            strict,
+            artifacts_dir,
+            artifacts,
+            state,
+            terraform,
+            args,
+        } => {
+            init_logging(&server.log_format);
+            let mut server = server;
+            if server.state_import.is_none() && state.exists() {
+                server.state_import = Some(state.clone());
+            }
+            let command = std::iter::once(terraform).chain(args).collect();
+            run_child(
+                server,
+                strict,
+                artifacts_dir,
+                artifacts,
+                command,
+                Some(state),
+            )
+            .await
         }
         Cmd::Env {
             cloud,
