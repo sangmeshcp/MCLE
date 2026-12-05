@@ -314,6 +314,7 @@ impl S3Objects {
                     data,
                     meta: meta_from(input),
                     parts: Vec::new(),
+                    id: None,
                 };
                 let v = self
                     .objects
@@ -823,6 +824,7 @@ impl S3Objects {
             data: src.data.clone(),
             meta,
             parts: Vec::new(),
+            id: None,
         };
         let v = self
             .objects

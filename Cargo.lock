@@ -2279,6 +2279,7 @@ dependencies = [
  "base64 0.22.1",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-object",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

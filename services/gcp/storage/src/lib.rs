@@ -2,38 +2,26 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod objects;
 
-use base64::Engine as _;
-use mcle_cloud_gcp::{hash, iam, ts};
+use mcle_cloud_gcp::{iam, ts};
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
-    Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
-    RouteTable, ServiceFacade, ServiceManifest,
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    ServiceFacade, ServiceManifest,
 };
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 use std::sync::Arc;
 
 const BUCKET: &str = "bucket";
-const OBJECT: &str = "object";
 const BASE: &str = "https://storage.googleapis.com/storage/v1";
-const B64: base64::engine::GeneralPurpose = base64::engine::general_purpose::STANDARD;
-/// Object metadata fields a client sets and Cloud Storage keeps as given.
-const OBJECT_FIELDS: [&str; 7] = [
-    "contentType",
-    "contentEncoding",
-    "contentLanguage",
-    "contentDisposition",
-    "cacheControl",
-    "metadata",
-    "storageClass",
-];
-
 /// Cloud Storage JSON API: buckets (names are global across projects), bucket IAM and objects.
 pub struct Storage {
     engine: CrudEngine,
     host: Host,
+    objects: objects::Objects,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -41,63 +29,12 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     Arc::new(Storage {
         engine: CrudEngine::new(host),
         host: host.clone(),
+        objects: objects::Objects::new(host),
     })
 }
 
 fn error(kind: ErrorKind, msg: impl Into<String>) -> CloudError {
     CloudError::new(kind, msg)
-}
-
-fn header<'a>(input: &'a OpInput, name: &str) -> Option<&'a str> {
-    input
-        .headers
-        .iter()
-        .find(|(k, _)| k.eq_ignore_ascii_case(name))
-        .map(|(_, v)| v.as_str())
-}
-
-/// The JSON part and the media part of a `multipart/related` upload.
-fn multipart(input: &OpInput) -> Option<(Value, Vec<u8>, Option<String>)> {
-    let ct = header(input, "content-type")?;
-    let boundary = ct
-        .split(';')
-        .find_map(|p| p.trim().strip_prefix("boundary="))?
-        .trim_matches('"');
-    let delim = format!("--{boundary}");
-    let raw = &input.raw[..];
-    let mut parts = Vec::new();
-    let mut rest = raw;
-    while let Some(i) = find(rest, delim.as_bytes()) {
-        rest = &rest[i + delim.len()..];
-        if rest.starts_with(b"--") {
-            break;
-        }
-        let end = find(rest, delim.as_bytes()).unwrap_or(rest.len());
-        parts.push(&rest[..end]);
-    }
-    let split = |p: &[u8]| -> (String, Vec<u8>) {
-        let p = p.strip_prefix(b"\r\n").unwrap_or(p);
-        let sep = find(p, b"\r\n\r\n").unwrap_or(0);
-        let head = String::from_utf8_lossy(&p[..sep]).to_string();
-        let mut body = p[(sep + 4).min(p.len())..].to_vec();
-        if body.ends_with(b"\r\n") {
-            body.truncate(body.len() - 2);
-        }
-        (head, body)
-    };
-    let (_, meta) = split(parts.first()?);
-    let (media_head, media) = split(parts.get(1)?);
-    let media_type = media_head.lines().find_map(|l| {
-        let (k, v) = l.split_once(':')?;
-        k.trim()
-            .eq_ignore_ascii_case("content-type")
-            .then(|| v.trim().to_string())
-    });
-    Some((serde_json::from_slice(&meta).ok()?, media, media_type))
-}
-
-fn find(hay: &[u8], needle: &[u8]) -> Option<usize> {
-    hay.windows(needle.len()).position(|w| w == needle)
 }
 
 impl Storage {
@@ -224,87 +161,17 @@ impl Storage {
         Ok(self.engine.replace(&ctx.sandbox, rec, body)?.body)
     }
 
-    fn objects(&self, ctx: &RequestContext, bucket: &str) -> Vec<CrudRecord> {
-        let parent = format!("{bucket}/");
-        self.engine
-            .list(&ctx.sandbox, OBJECT, &parent)
-            .into_iter()
-            .filter(|r| r.parent == parent)
-            .collect()
-    }
-
-    fn insert_object(
+    fn object_bucket(
         &self,
         ctx: &RequestContext,
-        bucket: &str,
-        input: &OpInput,
-    ) -> Result<Value, CloudError> {
-        let b = self.bucket(ctx, bucket)?;
-        let (meta, data, media_type) = match multipart(input) {
-            Some(parts) => parts,
-            None if !input.path.starts_with("/upload/") => (input.body.clone(), Vec::new(), None),
-            None => (
-                json!({"name": input.query("name")}),
-                input.raw.to_vec(),
-                header(input, "content-type").map(str::to_string),
-            ),
-        };
-        let name = meta["name"]
-            .as_str()
-            .or_else(|| input.query("name"))
-            .ok_or_else(|| error(ErrorKind::InvalidArgument, "Required"))?
-            .to_string();
-        let id = format!("{bucket}/{name}");
-        let generation = self.host.clock.now().unix_timestamp_nanos() / 1000;
-        let now = self.now();
-        let mut body = Map::new();
-        for f in OBJECT_FIELDS {
-            if let Some(v) = meta.get(f).filter(|v| !v.is_null()) {
-                body.insert(f.into(), v.clone());
-            }
-        }
-        body.entry("contentType").or_insert(json!(
-            media_type.unwrap_or_else(|| "application/octet-stream".into())
-        ));
-        body.entry("storageClass")
-            .or_insert(b.body["storageClass"].clone());
-        let enc = urlencode(&name);
-        let extra = json!({
-            "kind": "storage#object",
-            "id": format!("{id}/{generation}"),
-            "selfLink": format!("{BASE}/b/{bucket}/o/{enc}"),
-            "mediaLink": format!("https://storage.googleapis.com/download/storage/v1/b/{bucket}/o/{enc}?generation={generation}&alt=media"),
-            "name": name,
-            "bucket": bucket,
-            "generation": generation.to_string(),
-            "metageneration": "1",
-            "size": data.len().to_string(),
-            "md5Hash": B64.encode(hash::md5(&data)),
-            "crc32c": B64.encode(hash::crc32c(&data).to_be_bytes()),
-            "etag": B64.encode(self.host.ids.hex(6)),
-            "timeCreated": now,
-            "updated": now,
-            "timeStorageClassUpdated": now,
-            "data": B64.encode(&data),
-        });
-        for (k, v) in extra.as_object().into_iter().flatten() {
-            body.insert(k.clone(), v.clone());
-        }
-        let body = Value::Object(body);
-        match self.engine.get(&ctx.sandbox, OBJECT, &id) {
-            Some(r) => {
-                self.engine.replace(&ctx.sandbox, r, body.clone())?;
-            }
-            None => {
-                let t = CrudTarget {
-                    id,
-                    name,
-                    parent: format!("{bucket}/"),
-                };
-                self.engine.create(&ctx.sandbox, OBJECT, &t, body.clone())?;
-            }
-        }
-        Ok(object_view(&body))
+        name: &str,
+    ) -> Result<objects::Bucket, CloudError> {
+        let b = self.bucket(ctx, name)?.body;
+        Ok(objects::Bucket {
+            name: name.to_string(),
+            versioning: b.pointer("/versioning/enabled") == Some(&json!(true)),
+            storage_class: b["storageClass"].clone(),
+        })
     }
 
     fn handle(
@@ -333,13 +200,15 @@ impl Storage {
             }
             "buckets.delete" => {
                 let rec = self.bucket(ctx, &bucket)?;
-                if !self.objects(ctx, &bucket).is_empty() {
+                let ob = self.object_bucket(ctx, &bucket)?;
+                if !self.objects.is_empty(ctx, &ob) {
                     return Err(error(
                         ErrorKind::Conflict,
                         "The bucket you tried to delete is not empty.",
                     ));
                 }
                 self.engine.delete(sb, BUCKET, &rec.id);
+                self.objects.purge(ctx, &ob);
                 return Ok(OpOutput::empty(204));
             }
             "buckets.getIamPolicy" | "buckets.setIamPolicy" => {
@@ -364,81 +233,33 @@ impl Storage {
                     .collect();
                 json!({"kind": "storage#testIamPermissionsResponse", "permissions": permissions})
             }
-            "objects.insert" | "objects.insert.media" => self.insert_object(ctx, &bucket, input)?,
-            "objects.list" => {
-                self.bucket(ctx, &bucket)?;
-                let prefix = input.query("prefix").unwrap_or_default();
-                let mut items: Vec<Value> = self
-                    .objects(ctx, &bucket)
-                    .into_iter()
-                    .filter(|r| r.name.starts_with(prefix))
-                    .map(|r| object_view(&r.body))
-                    .collect();
-                items.sort_by(|a, b| a["name"].as_str().cmp(&b["name"].as_str()));
-                json!({"kind": "storage#objects", "items": items})
+            "objects.insert"
+            | "objects.insert.media"
+            | "objects.insert.resumable"
+            | "objects.get"
+            | "objects.download"
+            | "objects.patch"
+            | "objects.update"
+            | "objects.delete"
+            | "objects.list" => {
+                let b = self.object_bucket(ctx, &bucket)?;
+                return self.objects.serve(ctx, op, &b, input);
             }
-            "objects.get" | "objects.patch" | "objects.delete" => {
-                self.bucket(ctx, &bucket)?;
-                let name = input.param("object").unwrap_or_default();
-                let id = format!("{bucket}/{name}");
-                let rec = self
-                    .engine
-                    .get(sb, OBJECT, &id)
-                    .ok_or_else(|| error(ErrorKind::NotFound, format!("No such object: {id}")))?;
-                match op {
-                    "objects.delete" => {
-                        self.engine.delete(sb, OBJECT, &id);
-                        return Ok(OpOutput::empty(204));
-                    }
-                    "objects.patch" => {
-                        let mut body = rec.body.clone();
-                        for f in OBJECT_FIELDS {
-                            if let Some(v) = input.body.get(f) {
-                                body[f] = v.clone();
-                            }
-                        }
-                        let gen = body["metageneration"]
-                            .as_str()
-                            .and_then(|g| g.parse::<u64>().ok())
-                            .unwrap_or(1);
-                        body["metageneration"] = json!((gen + 1).to_string());
-                        body["updated"] = json!(self.now());
-                        object_view(&self.engine.replace(sb, rec, body)?.body)
-                    }
-                    _ if input.query("alt") == Some("media") => {
-                        let data = B64
-                            .decode(rec.body["data"].as_str().unwrap_or_default())
-                            .unwrap_or_default();
-                        let mut out = OpOutput::empty(200);
-                        out.body = Body::Bytes {
-                            content_type: rec.body["contentType"]
-                                .as_str()
-                                .unwrap_or("application/octet-stream")
-                                .into(),
-                            data: data.into(),
-                        };
-                        out.headers.push((
-                            "x-goog-hash".into(),
-                            format!(
-                                "crc32c={},md5={}",
-                                rec.body["crc32c"].as_str().unwrap_or_default(),
-                                rec.body["md5Hash"].as_str().unwrap_or_default()
-                            ),
-                        ));
-                        return Ok(out);
-                    }
-                    _ => object_view(&rec.body),
-                }
+            "objects.copy" | "objects.rewrite" => {
+                let src =
+                    self.object_bucket(ctx, input.param("sourceBucket").unwrap_or_default())?;
+                let dst =
+                    self.object_bucket(ctx, input.param("destinationBucket").unwrap_or_default())?;
+                return self.objects.copy(ctx, op, &src, &dst, input);
+            }
+            "objects.compose" => {
+                let b =
+                    self.object_bucket(ctx, input.param("destinationBucket").unwrap_or_default())?;
+                return self.objects.compose(ctx, &b, input);
             }
             _ => return Err(CloudError::not_implemented("storage", op)),
         }))
     }
-}
-
-fn object_view(body: &Value) -> Value {
-    let mut v = body.clone();
-    v.as_object_mut().map(|o| o.remove("data"));
-    v
 }
 
 fn project_number(project: &str) -> String {
@@ -446,17 +267,6 @@ fn project_number(project: &str) -> String {
         .bytes()
         .fold(0u64, |h, b| h.wrapping_mul(31).wrapping_add(u64::from(b)));
     format!("{}", 100_000_000_000 + n % 900_000_000_000)
-}
-
-fn urlencode(s: &str) -> String {
-    s.bytes()
-        .map(|b| match b {
-            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
-                (b as char).to_string()
-            }
-            _ => format!("%{b:02X}"),
-        })
-        .collect()
 }
 
 #[async_trait::async_trait]

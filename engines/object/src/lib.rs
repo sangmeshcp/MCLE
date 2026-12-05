@@ -87,11 +87,14 @@ impl Entry {
     }
 }
 
+#[derive(Default)]
 pub struct NewObject {
     pub data: Vec<u8>,
     pub etag: String,
     pub meta: Value,
     pub parts: Vec<u64>,
+    /// The version id to use instead of the engine's (Cloud Storage generations).
+    pub id: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -372,10 +375,10 @@ impl ObjectEngine {
         conditions
             .check(entry.latest(), false)
             .map_err(ObjectError::Precondition)?;
-        let id = match versioning {
+        let id = obj.id.unwrap_or_else(|| match versioning {
             Versioning::Enabled => self.version_id(),
             _ => NULL_VERSION.to_string(),
-        };
+        });
         let v = Version {
             id,
             delete_marker: false,
@@ -711,6 +714,7 @@ impl ObjectEngine {
             etag: etag(&parts),
             meta: up.meta.clone(),
             parts: parts.iter().map(|p| p.data.len() as u64).collect(),
+            id: None,
         };
         let v = self.put(sb, bucket, &up.key, obj, versioning, &Conditions::default())?;
         self.uploads.delete(sb, &store_key(bucket, id));
@@ -761,12 +765,35 @@ mod tests {
             etag: format!("\"{data}\""),
             meta: json!({}),
             parts: Vec::new(),
+            id: None,
         }
     }
 
     fn put(e: &ObjectEngine, key: &str, data: &str, v: Versioning) -> Version {
         e.put(&sb(), B, key, obj(data), v, &Conditions::default())
             .unwrap()
+    }
+
+    #[test]
+    fn caller_chosen_version_ids() {
+        let (e, _) = engine();
+        let mut o = obj("a");
+        o.id = Some("1700000000000001".into());
+        let v = e
+            .put(
+                &sb(),
+                B,
+                "k",
+                o,
+                Versioning::Unversioned,
+                &Conditions::default(),
+            )
+            .unwrap();
+        assert_eq!(v.id, "1700000000000001");
+        assert_eq!(
+            e.get(&sb(), B, "k", Some("1700000000000001")).unwrap().data,
+            b"a"
+        );
     }
 
     #[test]

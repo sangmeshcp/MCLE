@@ -302,6 +302,7 @@ impl Objects {
             etag: self.host.ids.uuid().to_string(),
             meta,
             parts: Vec::new(),
+            id: None,
         };
         self.engine
             .put(
@@ -406,6 +407,7 @@ impl Objects {
                     etag: v.etag,
                     meta: v.meta,
                     parts: v.parts,
+                    id: None,
                 };
                 self.engine
                     .put(sb, &key, dst, obj, b.versioning, &cond)

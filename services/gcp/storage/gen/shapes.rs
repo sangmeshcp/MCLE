@@ -134,6 +134,22 @@ pub struct Buckets {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ComposeRequest {
+    #[serde(
+        rename = "deleteSourceObjects",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delete_source_objects: Option<bool>,
+    #[serde(rename = "destination", skip_serializing_if = "Option::is_none")]
+    pub destination: Option<Box<Object>>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "sourceObjects", skip_serializing_if = "Option::is_none")]
+    pub source_objects: Option<Vec<serde_json::Value>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Object {
     #[serde(rename = "acl", skip_serializing_if = "Option::is_none")]
     pub acl: Option<Vec<ObjectAccessControl>>,
@@ -281,6 +297,26 @@ pub struct Policy {
     pub resource_id: Option<String>,
     #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
     pub version: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RewriteResponse {
+    #[serde(rename = "done", skip_serializing_if = "Option::is_none")]
+    pub done: Option<bool>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "objectSize", skip_serializing_if = "Option::is_none")]
+    pub object_size: Option<String>,
+    #[serde(rename = "resource", skip_serializing_if = "Option::is_none")]
+    pub resource: Option<Box<Object>>,
+    #[serde(rename = "rewriteToken", skip_serializing_if = "Option::is_none")]
+    pub rewrite_token: Option<String>,
+    #[serde(
+        rename = "totalBytesRewritten",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_bytes_rewritten: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

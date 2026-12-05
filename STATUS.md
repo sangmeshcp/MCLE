@@ -85,7 +85,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 5 | 0 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
 | gcp | [Cloud SQL](#gcp-sql) | T1 | custom | 85 | 64 | 21 | 0 | 0 | 85/85 |
-| gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 87 | 72 | 15 | 0 | 0 | 87/87 |
+| gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 89 | 68 | 9 | 12 | 0 | 89/89 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
@@ -7373,21 +7373,23 @@ Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json
 | `objectAccessControls.patch` | L0 | — | `storage.objectAccessControls.update` | — | none | control |
 | `objectAccessControls.update` | L0 | — | `storage.objectAccessControls.update` | — | none | control |
 | `objects.bulkRestore` | L0 | — | `storage.objects.bulkRestore` | — | none | control |
-| `objects.compose` | L0 | — | `storage.objects.compose` | — | none | control |
-| `objects.copy` | L0 | — | `storage.objects.copy` | — | none | control |
-| `objects.delete` | L1 | ✔ | `storage.objects.delete` | custom | none | control |
-| `objects.get` | L1 | ✔ | `storage.objects.get` | custom | none | control |
+| `objects.compose` | L2 | ✔ | `storage.objects.compose` | custom | none | data |
+| `objects.copy` | L2 | ✔ | `storage.objects.copy` | custom | none | data |
+| `objects.delete` | L2 | ✔ | `storage.objects.delete` | custom | none | data |
+| `objects.download` | L2 | ✔ | `storage.objects.get` | custom | none | data |
+| `objects.get` | L2 | ✔ | `storage.objects.get` | custom | none | data |
 | `objects.getIamPolicy` | L0 | — | `storage.objects.getIamPolicy` | — | none | control |
-| `objects.insert` | L1 | ✔ | `storage.objects.insert` | custom | none | control |
-| `objects.insert.media` | L1 | ✔ | `storage.objects.insert` | custom | none | control |
-| `objects.list` | L1 | ✔ | `storage.objects.list` | custom | none | control |
+| `objects.insert` | L2 | ✔ | `storage.objects.insert` | custom | none | data |
+| `objects.insert.media` | L2 | ✔ | `storage.objects.insert` | custom | none | data |
+| `objects.insert.resumable` | L2 | ✔ | `storage.objects.create` | custom | none | data |
+| `objects.list` | L2 | ✔ | `storage.objects.list` | custom | none | data |
 | `objects.move` | L0 | — | `storage.objects.move` | — | none | control |
-| `objects.patch` | L1 | ✔ | `storage.objects.update` | custom | none | control |
+| `objects.patch` | L2 | ✔ | `storage.objects.update` | custom | none | data |
 | `objects.restore` | L0 | — | `storage.objects.restore` | — | none | control |
-| `objects.rewrite` | L0 | — | `storage.objects.rewrite` | — | none | control |
+| `objects.rewrite` | L2 | ✔ | `storage.objects.rewrite` | custom | none | data |
 | `objects.setIamPolicy` | L0 | — | `storage.objects.setIamPolicy` | — | none | control |
 | `objects.testIamPermissions` | L0 | — | `storage.objects.testIamPermissions` | — | none | control |
-| `objects.update` | L0 | — | `storage.objects.update` | — | none | control |
+| `objects.update` | L2 | ✔ | `storage.objects.update` | custom | none | data |
 | `objects.viewFullContext` | L0 | — | `storage.objects.viewFullContext` | — | none | control |
 | `projects.hmacKeys.create` | L0 | — | `storage.hmacKeys.create` | — | none | control |
 | `projects.hmacKeys.delete` | L0 | — | `storage.hmacKeys.delete` | — | none | control |
