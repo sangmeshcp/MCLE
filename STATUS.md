@@ -29,7 +29,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 74 | 17 | 0 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
-| aws | [S3](#aws-s3) | T0 | custom | 115 | 59 | 56 | 0 | 0 | 115/115 |
+| aws | [S3](#aws-s3) | T0 | custom | 115 | 50 | 46 | 19 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 29 | 13 | 0 | 0 | 42/42 |
@@ -2536,13 +2536,13 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `AbortMultipartUpload` | L0 | — | `s3:AbortMultipartUpload` | — | none | control |
-| `CompleteMultipartUpload` | L0 | — | `s3:CompleteMultipartUpload` | — | none | control |
-| `CopyObject` | L1 | ✔ | `s3:CopyObject` | custom | none | data |
+| `AbortMultipartUpload` | L2 | ✔ | `s3:AbortMultipartUpload` | custom | none | data |
+| `CompleteMultipartUpload` | L2 | ✔ | `s3:CompleteMultipartUpload` | custom | none | data |
+| `CopyObject` | L2 | ✔ | `s3:CopyObject` | custom | none | data |
 | `CreateBucket` | L1 | ✔ | `s3:CreateBucket` | bucket:Create | none | control |
 | `CreateBucketMetadataConfiguration` | L0 | — | `s3:CreateBucketMetadataConfiguration` | — | none | control |
 | `CreateBucketMetadataTableConfiguration` | L0 | — | `s3:CreateBucketMetadataTableConfiguration` | — | none | control |
-| `CreateMultipartUpload` | L0 | — | `s3:CreateMultipartUpload` | — | none | control |
+| `CreateMultipartUpload` | L2 | ✔ | `s3:CreateMultipartUpload` | custom | none | data |
 | `CreateSession` | L0 | — | `s3:CreateSession` | — | none | control |
 | `DeleteBucket` | L1 | ✔ | `s3:DeleteBucket` | bucket:Delete | none | control |
 | `DeleteBucketAnalyticsConfiguration` | L0 | — | `s3:DeleteBucketAnalyticsConfiguration` | — | none | control |
@@ -2559,10 +2559,10 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `DeleteBucketReplication` | L1 | ✔ | `s3:DeleteBucketReplication` | bucket:Update | none | control |
 | `DeleteBucketTagging` | L1 | ✔ | `s3:DeleteBucketTagging` | bucket:Update | none | control |
 | `DeleteBucketWebsite` | L1 | ✔ | `s3:DeleteBucketWebsite` | bucket:Update | none | control |
-| `DeleteObject` | L1 | ✔ | `s3:DeleteObject` | custom | none | data |
+| `DeleteObject` | L2 | ✔ | `s3:DeleteObject` | custom | none | data |
 | `DeleteObjectAnnotation` | L0 | — | `s3:DeleteObjectAnnotation` | — | none | control |
-| `DeleteObjectTagging` | L1 | ✔ | `s3:DeleteObjectTagging` | custom | none | data |
-| `DeleteObjects` | L0 | — | `s3:DeleteObjects` | — | none | control |
+| `DeleteObjectTagging` | L2 | ✔ | `s3:DeleteObjectTagging` | custom | none | data |
+| `DeleteObjects` | L2 | ✔ | `s3:DeleteObjects` | custom | none | data |
 | `DeletePublicAccessBlock` | L1 | ✔ | `s3:DeletePublicAccessBlock` | bucket:Update | none | control |
 | `GetBucketAbac` | L0 | — | `s3:GetBucketAbac` | — | none | control |
 | `GetBucketAccelerateConfiguration` | L1 | ✔ | `s3:GetBucketAccelerateConfiguration` | bucket:Read | none | control |
@@ -2588,31 +2588,31 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `GetBucketTagging` | L1 | ✔ | `s3:GetBucketTagging` | bucket:Read | none | control |
 | `GetBucketVersioning` | L1 | ✔ | `s3:GetBucketVersioning` | bucket:Read | none | control |
 | `GetBucketWebsite` | L1 | ✔ | `s3:GetBucketWebsite` | bucket:Read | none | control |
-| `GetObject` | L1 | ✔ | `s3:GetObject` | custom | none | data |
+| `GetObject` | L2 | ✔ | `s3:GetObject` | custom | none | data |
 | `GetObjectAcl` | L0 | — | `s3:GetObjectAcl` | — | none | control |
 | `GetObjectAnnotation` | L0 | — | `s3:GetObjectAnnotation` | — | none | control |
 | `GetObjectAttributes` | L0 | — | `s3:GetObjectAttributes` | — | none | control |
 | `GetObjectLegalHold` | L0 | — | `s3:GetObjectLegalHold` | — | none | control |
 | `GetObjectLockConfiguration` | L1 | ✔ | `s3:GetObjectLockConfiguration` | bucket:Read | none | control |
 | `GetObjectRetention` | L0 | — | `s3:GetObjectRetention` | — | none | control |
-| `GetObjectTagging` | L1 | ✔ | `s3:GetObjectTagging` | custom | none | data |
+| `GetObjectTagging` | L2 | ✔ | `s3:GetObjectTagging` | custom | none | data |
 | `GetObjectTorrent` | L0 | — | `s3:GetObjectTorrent` | — | none | control |
 | `GetPart` | L0 | — | `s3:GetPart` | — | none | control |
 | `GetPublicAccessBlock` | L1 | ✔ | `s3:GetPublicAccessBlock` | bucket:Read | none | control |
 | `HeadBucket` | L1 | ✔ | `s3:HeadBucket` | bucket:Read | none | control |
-| `HeadObject` | L1 | ✔ | `s3:HeadObject` | custom | none | data |
+| `HeadObject` | L2 | ✔ | `s3:HeadObject` | custom | none | data |
 | `ListBucketAnalyticsConfigurations` | L0 | — | `s3:ListBucketAnalyticsConfigurations` | — | none | control |
 | `ListBucketIntelligentTieringConfigurations` | L0 | — | `s3:ListBucketIntelligentTieringConfigurations` | — | none | control |
 | `ListBucketInventoryConfigurations` | L0 | — | `s3:ListBucketInventoryConfigurations` | — | none | control |
 | `ListBucketMetricsConfigurations` | L0 | — | `s3:ListBucketMetricsConfigurations` | — | none | control |
 | `ListBuckets` | L1 | ✔ | `s3:ListBuckets` | bucket:List | none | control |
 | `ListDirectoryBuckets` | L0 | — | `s3:ListDirectoryBuckets` | — | none | control |
-| `ListMultipartUploads` | L0 | — | `s3:ListMultipartUploads` | — | none | control |
+| `ListMultipartUploads` | L2 | ✔ | `s3:ListMultipartUploads` | custom | none | data |
 | `ListObjectAnnotations` | L0 | — | `s3:ListObjectAnnotations` | — | none | control |
-| `ListObjectVersions` | L0 | — | `s3:ListObjectVersions` | — | none | control |
-| `ListObjects` | L1 | ✔ | `s3:ListObjects` | custom | none | data |
-| `ListObjectsV2` | L1 | ✔ | `s3:ListObjectsV2` | custom | none | data |
-| `ListParts` | L0 | — | `s3:ListParts` | — | none | control |
+| `ListObjectVersions` | L2 | ✔ | `s3:ListObjectVersions` | custom | none | data |
+| `ListObjects` | L2 | ✔ | `s3:ListObjects` | custom | none | data |
+| `ListObjectsV2` | L2 | ✔ | `s3:ListObjectsV2` | custom | none | data |
+| `ListParts` | L2 | ✔ | `s3:ListParts` | custom | none | data |
 | `PutBucketAbac` | L0 | — | `s3:PutBucketAbac` | — | none | control |
 | `PutBucketAccelerateConfiguration` | L1 | ✔ | `s3:PutBucketAccelerateConfiguration` | bucket:Update | none | control |
 | `PutBucketAcl` | L1 | ✔ | `s3:PutBucketAcl` | bucket:Update | none | control |
@@ -2633,13 +2633,13 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `PutBucketTagging` | L1 | ✔ | `s3:PutBucketTagging` | bucket:Update | none | control |
 | `PutBucketVersioning` | L1 | ✔ | `s3:PutBucketVersioning` | bucket:Update | none | control |
 | `PutBucketWebsite` | L1 | ✔ | `s3:PutBucketWebsite` | bucket:Update | none | control |
-| `PutObject` | L1 | ✔ | `s3:PutObject` | custom | none | data |
+| `PutObject` | L2 | ✔ | `s3:PutObject` | custom | none | data |
 | `PutObjectAcl` | L0 | — | `s3:PutObjectAcl` | — | none | control |
 | `PutObjectAnnotation` | L0 | — | `s3:PutObjectAnnotation` | — | none | control |
 | `PutObjectLegalHold` | L0 | — | `s3:PutObjectLegalHold` | — | none | control |
 | `PutObjectLockConfiguration` | L1 | ✔ | `s3:PutObjectLockConfiguration` | bucket:Update | none | control |
 | `PutObjectRetention` | L0 | — | `s3:PutObjectRetention` | — | none | control |
-| `PutObjectTagging` | L1 | ✔ | `s3:PutObjectTagging` | custom | none | data |
+| `PutObjectTagging` | L2 | ✔ | `s3:PutObjectTagging` | custom | none | data |
 | `PutPublicAccessBlock` | L1 | ✔ | `s3:PutPublicAccessBlock` | bucket:Update | none | control |
 | `RenameObject` | L0 | — | `s3:RenameObject` | — | none | control |
 | `RestoreObject` | L0 | — | `s3:RestoreObject` | — | none | control |
@@ -2648,8 +2648,8 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `UpdateBucketMetadataInventoryTableConfiguration` | L0 | — | `s3:UpdateBucketMetadataInventoryTableConfiguration` | — | none | control |
 | `UpdateBucketMetadataJournalTableConfiguration` | L0 | — | `s3:UpdateBucketMetadataJournalTableConfiguration` | — | none | control |
 | `UpdateObjectEncryption` | L0 | — | `s3:UpdateObjectEncryption` | — | none | control |
-| `UploadPart` | L0 | — | `s3:UploadPart` | — | none | control |
-| `UploadPartCopy` | L0 | — | `s3:UploadPartCopy` | — | none | control |
+| `UploadPart` | L2 | ✔ | `s3:UploadPart` | custom | none | data |
+| `UploadPartCopy` | L2 | ✔ | `s3:UploadPartCopy` | custom | none | data |
 | `WriteGetObjectResponse` | L0 | — | `s3:WriteGetObjectResponse` | — | none | control |
 
 ### aws-s3control

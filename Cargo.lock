@@ -1073,6 +1073,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-object"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+]
+
+[[package]]
 name = "mcle-engine-secrets"
 version = "0.1.0"
 dependencies = [
@@ -1439,6 +1451,7 @@ dependencies = [
  "base64 0.22.1",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-object",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
