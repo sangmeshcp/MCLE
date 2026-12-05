@@ -22,7 +22,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T1 | custom | 77 | 49 | 28 | 0 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 34 | 17 | 0 | 0 | 51/51 |
-| aws | [EventBridge](#aws-events) | T0 | generic | 57 | 48 | 9 | 0 | 0 | 57/57 |
+| aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
 | aws | [IAM](#aws-iam) | T0 | custom | 210 | 158 | 0 | 52 | 0 | 210/210 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Key Management Service](#aws-kms) | T0 | generic | 56 | 40 | 16 | 0 | 0 | 56/56 |
@@ -1905,7 +1905,7 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `ListRules` | L1 | ✔ | `events:ListRules` | rule:List | none | control |
 | `ListTagsForResource` | L1 | ✔ | `events:ListTagsForResource` | rule:Read | none | control |
 | `ListTargetsByRule` | L1 | ✔ | `events:ListTargetsByRule` | rule:Read | none | control |
-| `PutEvents` | L0 | — | `events:PutEvents` | — | none | control |
+| `PutEvents` | L2 | ✔ | `events:PutEvents` | custom | none | data |
 | `PutPartnerEvents` | L0 | — | `events:PutPartnerEvents` | — | none | control |
 | `PutPermission` | L0 | — | `events:PutPermission` | — | none | control |
 | `PutRule` | L1 | ✔ | `events:PutRule` | rule:Upsert | none | control |
@@ -1914,7 +1914,7 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `RemoveTargets` | L1 | ✔ | `events:RemoveTargets` | rule:Update | none | control |
 | `StartReplay` | L0 | — | `events:StartReplay` | — | none | control |
 | `TagResource` | L1 | ✔ | `events:TagResource` | rule:Update | none | control |
-| `TestEventPattern` | L0 | — | `events:TestEventPattern` | — | none | control |
+| `TestEventPattern` | L2 | ✔ | `events:TestEventPattern` | custom | none | control |
 | `UntagResource` | L0 | — | `events:UntagResource` | — | none | control |
 | `UpdateApiDestination` | L0 | — | `events:UpdateApiDestination` | — | none | control |
 | `UpdateArchive` | L0 | — | `events:UpdateArchive` | — | none | control |

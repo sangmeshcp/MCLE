@@ -3,9 +3,9 @@ cloud = "aws"
 name = "events"
 display = "EventBridge"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "pubsub", "queue"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
@@ -73,3 +73,10 @@ level = "L1"
 [ops.TagResource]
 crud = "rule:update"
 level = "L1"
+[ops.PutEvents]
+custom = true
+level = "L2"
+plane = "data"
+[ops.TestEventPattern]
+custom = true
+level = "L2"
