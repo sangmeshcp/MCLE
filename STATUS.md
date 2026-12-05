@@ -12,7 +12,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 |---|---|---|---|---|---|---|---|---|---|
 | aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 45 | 10 | 0 | 0 | 55/55 |
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
-| aws | [Auto Scaling](#aws-autoscaling) | T1 | generic | 68 | 68 | 0 | 0 | 0 | 68/68 |
+| aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 38 | 0 | 0 | 68/68 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 117 | 50 | 0 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 53 | 6 | 0 | 0 | 59/59 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | generic | 62 | 53 | 9 | 0 | 0 | 62/62 |
@@ -229,73 +229,73 @@ Auto Scaling — `mcle-svc-aws-autoscaling` — spec `specs/aws/api/autoscaling.
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AttachInstances` | L0 | — | `autoscaling:AttachInstances` | — | none | control |
-| `AttachLoadBalancerTargetGroups` | L0 | — | `autoscaling:AttachLoadBalancerTargetGroups` | — | none | control |
-| `AttachLoadBalancers` | L0 | — | `autoscaling:AttachLoadBalancers` | — | none | control |
-| `AttachTrafficSources` | L0 | — | `autoscaling:AttachTrafficSources` | — | none | control |
+| `AttachLoadBalancerTargetGroups` | L1 | ✔ | `autoscaling:AttachLoadBalancerTargetGroups` | custom | none | control |
+| `AttachLoadBalancers` | L1 | ✔ | `autoscaling:AttachLoadBalancers` | custom | none | control |
+| `AttachTrafficSources` | L1 | ✔ | `autoscaling:AttachTrafficSources` | custom | none | control |
 | `BatchDeleteScheduledAction` | L0 | — | `autoscaling:BatchDeleteScheduledAction` | — | none | control |
 | `BatchPutScheduledUpdateGroupAction` | L0 | — | `autoscaling:BatchPutScheduledUpdateGroupAction` | — | none | control |
 | `CancelInstanceRefresh` | L0 | — | `autoscaling:CancelInstanceRefresh` | — | none | control |
 | `CompleteLifecycleAction` | L0 | — | `autoscaling:CompleteLifecycleAction` | — | none | control |
-| `CreateAutoScalingGroup` | L0 | — | `autoscaling:CreateAutoScalingGroup` | — | none | control |
+| `CreateAutoScalingGroup` | L1 | ✔ | `autoscaling:CreateAutoScalingGroup` | custom | none | control |
 | `CreateLaunchConfiguration` | L0 | — | `autoscaling:CreateLaunchConfiguration` | — | none | control |
-| `CreateOrUpdateTags` | L0 | — | `autoscaling:CreateOrUpdateTags` | — | none | control |
-| `DeleteAutoScalingGroup` | L0 | — | `autoscaling:DeleteAutoScalingGroup` | — | none | control |
+| `CreateOrUpdateTags` | L1 | ✔ | `autoscaling:CreateOrUpdateTags` | custom | none | control |
+| `DeleteAutoScalingGroup` | L1 | ✔ | `autoscaling:DeleteAutoScalingGroup` | custom | none | control |
 | `DeleteLaunchConfiguration` | L0 | — | `autoscaling:DeleteLaunchConfiguration` | — | none | control |
-| `DeleteLifecycleHook` | L0 | — | `autoscaling:DeleteLifecycleHook` | — | none | control |
-| `DeleteNotificationConfiguration` | L0 | — | `autoscaling:DeleteNotificationConfiguration` | — | none | control |
-| `DeletePolicy` | L0 | — | `autoscaling:DeletePolicy` | — | none | control |
-| `DeleteScheduledAction` | L0 | — | `autoscaling:DeleteScheduledAction` | — | none | control |
-| `DeleteTags` | L0 | — | `autoscaling:DeleteTags` | — | none | control |
+| `DeleteLifecycleHook` | L1 | ✔ | `autoscaling:DeleteLifecycleHook` | custom | none | control |
+| `DeleteNotificationConfiguration` | L1 | ✔ | `autoscaling:DeleteNotificationConfiguration` | custom | none | control |
+| `DeletePolicy` | L1 | ✔ | `autoscaling:DeletePolicy` | custom | none | control |
+| `DeleteScheduledAction` | L1 | ✔ | `autoscaling:DeleteScheduledAction` | custom | none | control |
+| `DeleteTags` | L1 | ✔ | `autoscaling:DeleteTags` | custom | none | control |
 | `DeleteWarmPool` | L0 | — | `autoscaling:DeleteWarmPool` | — | none | control |
 | `DescribeAccountLimits` | L0 | — | `autoscaling:DescribeAccountLimits` | — | none | control |
 | `DescribeAccountSettings` | L0 | — | `autoscaling:DescribeAccountSettings` | — | none | control |
 | `DescribeAdjustmentTypes` | L0 | — | `autoscaling:DescribeAdjustmentTypes` | — | none | control |
-| `DescribeAutoScalingGroups` | L0 | — | `autoscaling:DescribeAutoScalingGroups` | — | none | control |
-| `DescribeAutoScalingInstances` | L0 | — | `autoscaling:DescribeAutoScalingInstances` | — | none | control |
+| `DescribeAutoScalingGroups` | L1 | ✔ | `autoscaling:DescribeAutoScalingGroups` | custom | none | control |
+| `DescribeAutoScalingInstances` | L1 | ✔ | `autoscaling:DescribeAutoScalingInstances` | custom | none | control |
 | `DescribeAutoScalingNotificationTypes` | L0 | — | `autoscaling:DescribeAutoScalingNotificationTypes` | — | none | control |
-| `DescribeInstanceRefreshes` | L0 | — | `autoscaling:DescribeInstanceRefreshes` | — | none | control |
+| `DescribeInstanceRefreshes` | L1 | ✔ | `autoscaling:DescribeInstanceRefreshes` | custom | none | control |
 | `DescribeLaunchConfigurations` | L0 | — | `autoscaling:DescribeLaunchConfigurations` | — | none | control |
 | `DescribeLifecycleHookTypes` | L0 | — | `autoscaling:DescribeLifecycleHookTypes` | — | none | control |
-| `DescribeLifecycleHooks` | L0 | — | `autoscaling:DescribeLifecycleHooks` | — | none | control |
-| `DescribeLoadBalancerTargetGroups` | L0 | — | `autoscaling:DescribeLoadBalancerTargetGroups` | — | none | control |
-| `DescribeLoadBalancers` | L0 | — | `autoscaling:DescribeLoadBalancers` | — | none | control |
+| `DescribeLifecycleHooks` | L1 | ✔ | `autoscaling:DescribeLifecycleHooks` | custom | none | control |
+| `DescribeLoadBalancerTargetGroups` | L1 | ✔ | `autoscaling:DescribeLoadBalancerTargetGroups` | custom | none | control |
+| `DescribeLoadBalancers` | L1 | ✔ | `autoscaling:DescribeLoadBalancers` | custom | none | control |
 | `DescribeMetricCollectionTypes` | L0 | — | `autoscaling:DescribeMetricCollectionTypes` | — | none | control |
-| `DescribeNotificationConfigurations` | L0 | — | `autoscaling:DescribeNotificationConfigurations` | — | none | control |
-| `DescribePolicies` | L0 | — | `autoscaling:DescribePolicies` | — | none | control |
-| `DescribeScalingActivities` | L0 | — | `autoscaling:DescribeScalingActivities` | — | none | control |
+| `DescribeNotificationConfigurations` | L1 | ✔ | `autoscaling:DescribeNotificationConfigurations` | custom | none | control |
+| `DescribePolicies` | L1 | ✔ | `autoscaling:DescribePolicies` | custom | none | control |
+| `DescribeScalingActivities` | L1 | ✔ | `autoscaling:DescribeScalingActivities` | custom | none | control |
 | `DescribeScalingProcessTypes` | L0 | — | `autoscaling:DescribeScalingProcessTypes` | — | none | control |
-| `DescribeScheduledActions` | L0 | — | `autoscaling:DescribeScheduledActions` | — | none | control |
-| `DescribeTags` | L0 | — | `autoscaling:DescribeTags` | — | none | control |
+| `DescribeScheduledActions` | L1 | ✔ | `autoscaling:DescribeScheduledActions` | custom | none | control |
+| `DescribeTags` | L1 | ✔ | `autoscaling:DescribeTags` | custom | none | control |
 | `DescribeTerminationPolicyTypes` | L0 | — | `autoscaling:DescribeTerminationPolicyTypes` | — | none | control |
-| `DescribeTrafficSources` | L0 | — | `autoscaling:DescribeTrafficSources` | — | none | control |
-| `DescribeWarmPool` | L0 | — | `autoscaling:DescribeWarmPool` | — | none | control |
+| `DescribeTrafficSources` | L1 | ✔ | `autoscaling:DescribeTrafficSources` | custom | none | control |
+| `DescribeWarmPool` | L1 | ✔ | `autoscaling:DescribeWarmPool` | custom | none | control |
 | `DetachInstances` | L0 | — | `autoscaling:DetachInstances` | — | none | control |
-| `DetachLoadBalancerTargetGroups` | L0 | — | `autoscaling:DetachLoadBalancerTargetGroups` | — | none | control |
-| `DetachLoadBalancers` | L0 | — | `autoscaling:DetachLoadBalancers` | — | none | control |
-| `DetachTrafficSources` | L0 | — | `autoscaling:DetachTrafficSources` | — | none | control |
-| `DisableMetricsCollection` | L0 | — | `autoscaling:DisableMetricsCollection` | — | none | control |
-| `EnableMetricsCollection` | L0 | — | `autoscaling:EnableMetricsCollection` | — | none | control |
+| `DetachLoadBalancerTargetGroups` | L1 | ✔ | `autoscaling:DetachLoadBalancerTargetGroups` | custom | none | control |
+| `DetachLoadBalancers` | L1 | ✔ | `autoscaling:DetachLoadBalancers` | custom | none | control |
+| `DetachTrafficSources` | L1 | ✔ | `autoscaling:DetachTrafficSources` | custom | none | control |
+| `DisableMetricsCollection` | L1 | ✔ | `autoscaling:DisableMetricsCollection` | custom | none | control |
+| `EnableMetricsCollection` | L1 | ✔ | `autoscaling:EnableMetricsCollection` | custom | none | control |
 | `EnterStandby` | L0 | — | `autoscaling:EnterStandby` | — | none | control |
 | `ExecutePolicy` | L0 | — | `autoscaling:ExecutePolicy` | — | none | control |
 | `ExitStandby` | L0 | — | `autoscaling:ExitStandby` | — | none | control |
 | `GetPredictiveScalingForecast` | L0 | — | `autoscaling:GetPredictiveScalingForecast` | — | none | control |
 | `LaunchInstances` | L0 | — | `autoscaling:LaunchInstances` | — | none | control |
 | `PutAccountSetting` | L0 | — | `autoscaling:PutAccountSetting` | — | none | control |
-| `PutLifecycleHook` | L0 | — | `autoscaling:PutLifecycleHook` | — | none | control |
-| `PutNotificationConfiguration` | L0 | — | `autoscaling:PutNotificationConfiguration` | — | none | control |
-| `PutScalingPolicy` | L0 | — | `autoscaling:PutScalingPolicy` | — | none | control |
-| `PutScheduledUpdateGroupAction` | L0 | — | `autoscaling:PutScheduledUpdateGroupAction` | — | none | control |
+| `PutLifecycleHook` | L1 | ✔ | `autoscaling:PutLifecycleHook` | custom | none | control |
+| `PutNotificationConfiguration` | L1 | ✔ | `autoscaling:PutNotificationConfiguration` | custom | none | control |
+| `PutScalingPolicy` | L1 | ✔ | `autoscaling:PutScalingPolicy` | custom | none | control |
+| `PutScheduledUpdateGroupAction` | L1 | ✔ | `autoscaling:PutScheduledUpdateGroupAction` | custom | none | control |
 | `PutWarmPool` | L0 | — | `autoscaling:PutWarmPool` | — | none | control |
 | `RecordLifecycleActionHeartbeat` | L0 | — | `autoscaling:RecordLifecycleActionHeartbeat` | — | none | control |
-| `ResumeProcesses` | L0 | — | `autoscaling:ResumeProcesses` | — | none | control |
+| `ResumeProcesses` | L1 | ✔ | `autoscaling:ResumeProcesses` | custom | none | control |
 | `RollbackInstanceRefresh` | L0 | — | `autoscaling:RollbackInstanceRefresh` | — | none | control |
-| `SetDesiredCapacity` | L0 | — | `autoscaling:SetDesiredCapacity` | — | none | control |
+| `SetDesiredCapacity` | L1 | ✔ | `autoscaling:SetDesiredCapacity` | custom | none | control |
 | `SetInstanceHealth` | L0 | — | `autoscaling:SetInstanceHealth` | — | none | control |
-| `SetInstanceProtection` | L0 | — | `autoscaling:SetInstanceProtection` | — | none | control |
+| `SetInstanceProtection` | L1 | ✔ | `autoscaling:SetInstanceProtection` | custom | none | control |
 | `StartInstanceRefresh` | L0 | — | `autoscaling:StartInstanceRefresh` | — | none | control |
-| `SuspendProcesses` | L0 | — | `autoscaling:SuspendProcesses` | — | none | control |
+| `SuspendProcesses` | L1 | ✔ | `autoscaling:SuspendProcesses` | custom | none | control |
 | `TerminateInstanceInAutoScalingGroup` | L0 | — | `autoscaling:TerminateInstanceInAutoScalingGroup` | — | none | control |
-| `UpdateAutoScalingGroup` | L0 | — | `autoscaling:UpdateAutoScalingGroup` | — | none | control |
+| `UpdateAutoScalingGroup` | L1 | ✔ | `autoscaling:UpdateAutoScalingGroup` | custom | none | control |
 
 ### aws-cloudfront
 

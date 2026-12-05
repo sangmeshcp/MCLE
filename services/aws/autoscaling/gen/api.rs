@@ -22,22 +22,22 @@ pub trait Api: Send + Sync {
     async fn attach_load_balancer_target_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AttachLoadBalancerTargetGroupsType>,
+    ) -> Result<AttachLoadBalancerTargetGroupsResultType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn attach_load_balancers(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AttachLoadBalancersType>,
+    ) -> Result<AttachLoadBalancersResultType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn attach_traffic_sources(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AttachTrafficSourcesType>,
+    ) -> Result<AttachTrafficSourcesResultType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn batch_delete_scheduled_action(
@@ -71,7 +71,7 @@ pub trait Api: Send + Sync {
     async fn create_auto_scaling_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<CreateAutoScalingGroupType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -85,14 +85,14 @@ pub trait Api: Send + Sync {
     async fn create_or_update_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<CreateOrUpdateTagsType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_auto_scaling_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteAutoScalingGroupType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -106,35 +106,35 @@ pub trait Api: Send + Sync {
     async fn delete_lifecycle_hook(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteLifecycleHookType>,
+    ) -> Result<DeleteLifecycleHookAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_notification_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteNotificationConfigurationType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeletePolicyType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_scheduled_action(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteScheduledActionType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteTagsType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -169,15 +169,15 @@ pub trait Api: Send + Sync {
     async fn describe_auto_scaling_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AutoScalingGroupNamesType>,
+    ) -> Result<AutoScalingGroupsType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_auto_scaling_instances(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAutoScalingInstancesType>,
+    ) -> Result<AutoScalingInstancesType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_auto_scaling_notification_types(
@@ -190,8 +190,8 @@ pub trait Api: Send + Sync {
     async fn describe_instance_refreshes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeInstanceRefreshesType>,
+    ) -> Result<DescribeInstanceRefreshesAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_launch_configurations(
@@ -211,22 +211,22 @@ pub trait Api: Send + Sync {
     async fn describe_lifecycle_hooks(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeLifecycleHooksType>,
+    ) -> Result<DescribeLifecycleHooksAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_load_balancer_target_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeLoadBalancerTargetGroupsRequest>,
+    ) -> Result<DescribeLoadBalancerTargetGroupsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_load_balancers(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeLoadBalancersRequest>,
+    ) -> Result<DescribeLoadBalancersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_metric_collection_types(
@@ -239,22 +239,22 @@ pub trait Api: Send + Sync {
     async fn describe_notification_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeNotificationConfigurationsType>,
+    ) -> Result<DescribeNotificationConfigurationsAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribePoliciesType>,
+    ) -> Result<PoliciesType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_scaling_activities(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeScalingActivitiesType>,
+    ) -> Result<ActivitiesType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_scaling_process_types(
@@ -267,15 +267,15 @@ pub trait Api: Send + Sync {
     async fn describe_scheduled_actions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeScheduledActionsType>,
+    ) -> Result<ScheduledActionsType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTagsType>,
+    ) -> Result<TagsType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_termination_policy_types(
@@ -288,15 +288,15 @@ pub trait Api: Send + Sync {
     async fn describe_traffic_sources(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTrafficSourcesRequest>,
+    ) -> Result<DescribeTrafficSourcesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_warm_pool(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeWarmPoolType>,
+    ) -> Result<DescribeWarmPoolAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn detach_instances(
@@ -309,35 +309,35 @@ pub trait Api: Send + Sync {
     async fn detach_load_balancer_target_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DetachLoadBalancerTargetGroupsType>,
+    ) -> Result<DetachLoadBalancerTargetGroupsResultType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn detach_load_balancers(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DetachLoadBalancersType>,
+    ) -> Result<DetachLoadBalancersResultType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn detach_traffic_sources(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DetachTrafficSourcesType>,
+    ) -> Result<DetachTrafficSourcesResultType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disable_metrics_collection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DisableMetricsCollectionQuery>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_metrics_collection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<EnableMetricsCollectionQuery>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -386,28 +386,28 @@ pub trait Api: Send + Sync {
     async fn put_lifecycle_hook(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutLifecycleHookType>,
+    ) -> Result<PutLifecycleHookAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_notification_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutNotificationConfigurationType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_scaling_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutScalingPolicyType>,
+    ) -> Result<PolicyARNType, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_scheduled_update_group_action(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutScheduledUpdateGroupActionType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -428,7 +428,7 @@ pub trait Api: Send + Sync {
     async fn resume_processes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ScalingProcessQuery>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -442,7 +442,7 @@ pub trait Api: Send + Sync {
     async fn set_desired_capacity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<SetDesiredCapacityType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -456,8 +456,8 @@ pub trait Api: Send + Sync {
     async fn set_instance_protection(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetInstanceProtectionQuery>,
+    ) -> Result<SetInstanceProtectionAnswer, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn start_instance_refresh(
@@ -470,7 +470,7 @@ pub trait Api: Send + Sync {
     async fn suspend_processes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ScalingProcessQuery>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -484,7 +484,7 @@ pub trait Api: Send + Sync {
     async fn update_auto_scaling_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateAutoScalingGroupType>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -520,21 +520,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ATTACH_LOAD_BALANCER_TARGET_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AttachLoadBalancerTargetGroupsType = decode(&input.body)?;
             encode(
                 api.attach_load_balancer_target_groups(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ATTACH_LOAD_BALANCERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AttachLoadBalancersType = decode(&input.body)?;
             encode(
                 api.attach_load_balancers(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ATTACH_TRAFFIC_SOURCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AttachTrafficSourcesType = decode(&input.body)?;
             encode(
                 api.attach_traffic_sources(ctx, Request { body, raw: input })
                     .await?,
@@ -569,7 +569,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_AUTO_SCALING_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateAutoScalingGroupType = decode(&input.body)?;
             encode(
                 api.create_auto_scaling_group(ctx, Request { body, raw: input })
                     .await?,
@@ -583,14 +583,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_OR_UPDATE_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateOrUpdateTagsType = decode(&input.body)?;
             encode(
                 api.create_or_update_tags(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_AUTO_SCALING_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteAutoScalingGroupType = decode(&input.body)?;
             encode(
                 api.delete_auto_scaling_group(ctx, Request { body, raw: input })
                     .await?,
@@ -604,32 +604,32 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_LIFECYCLE_HOOK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteLifecycleHookType = decode(&input.body)?;
             encode(
                 api.delete_lifecycle_hook(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_NOTIFICATION_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteNotificationConfigurationType = decode(&input.body)?;
             encode(
                 api.delete_notification_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeletePolicyType = decode(&input.body)?;
             encode(api.delete_policy(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_SCHEDULED_ACTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteScheduledActionType = decode(&input.body)?;
             encode(
                 api.delete_scheduled_action(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteTagsType = decode(&input.body)?;
             encode(api.delete_tags(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_WARM_POOL => {
@@ -661,14 +661,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_AUTO_SCALING_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AutoScalingGroupNamesType = decode(&input.body)?;
             encode(
                 api.describe_auto_scaling_groups(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_AUTO_SCALING_INSTANCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAutoScalingInstancesType = decode(&input.body)?;
             encode(
                 api.describe_auto_scaling_instances(ctx, Request { body, raw: input })
                     .await?,
@@ -682,7 +682,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_INSTANCE_REFRESHES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeInstanceRefreshesType = decode(&input.body)?;
             encode(
                 api.describe_instance_refreshes(ctx, Request { body, raw: input })
                     .await?,
@@ -703,21 +703,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_LIFECYCLE_HOOKS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeLifecycleHooksType = decode(&input.body)?;
             encode(
                 api.describe_lifecycle_hooks(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_LOAD_BALANCER_TARGET_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeLoadBalancerTargetGroupsRequest = decode(&input.body)?;
             encode(
                 api.describe_load_balancer_target_groups(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_LOAD_BALANCERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeLoadBalancersRequest = decode(&input.body)?;
             encode(
                 api.describe_load_balancers(ctx, Request { body, raw: input })
                     .await?,
@@ -731,21 +731,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_NOTIFICATION_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeNotificationConfigurationsType = decode(&input.body)?;
             encode(
                 api.describe_notification_configurations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribePoliciesType = decode(&input.body)?;
             encode(
                 api.describe_policies(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_SCALING_ACTIVITIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeScalingActivitiesType = decode(&input.body)?;
             encode(
                 api.describe_scaling_activities(ctx, Request { body, raw: input })
                     .await?,
@@ -759,14 +759,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SCHEDULED_ACTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeScheduledActionsType = decode(&input.body)?;
             encode(
                 api.describe_scheduled_actions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTagsType = decode(&input.body)?;
             encode(api.describe_tags(ctx, Request { body, raw: input }).await?)
         }
         super::op::DESCRIBE_TERMINATION_POLICY_TYPES => {
@@ -777,14 +777,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_TRAFFIC_SOURCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTrafficSourcesRequest = decode(&input.body)?;
             encode(
                 api.describe_traffic_sources(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_WARM_POOL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeWarmPoolType = decode(&input.body)?;
             encode(
                 api.describe_warm_pool(ctx, Request { body, raw: input })
                     .await?,
@@ -798,35 +798,35 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DETACH_LOAD_BALANCER_TARGET_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DetachLoadBalancerTargetGroupsType = decode(&input.body)?;
             encode(
                 api.detach_load_balancer_target_groups(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DETACH_LOAD_BALANCERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DetachLoadBalancersType = decode(&input.body)?;
             encode(
                 api.detach_load_balancers(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DETACH_TRAFFIC_SOURCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DetachTrafficSourcesType = decode(&input.body)?;
             encode(
                 api.detach_traffic_sources(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DISABLE_METRICS_COLLECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableMetricsCollectionQuery = decode(&input.body)?;
             encode(
                 api.disable_metrics_collection(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::ENABLE_METRICS_COLLECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableMetricsCollectionQuery = decode(&input.body)?;
             encode(
                 api.enable_metrics_collection(ctx, Request { body, raw: input })
                     .await?,
@@ -869,28 +869,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_LIFECYCLE_HOOK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutLifecycleHookType = decode(&input.body)?;
             encode(
                 api.put_lifecycle_hook(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_NOTIFICATION_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutNotificationConfigurationType = decode(&input.body)?;
             encode(
                 api.put_notification_configuration(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_SCALING_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutScalingPolicyType = decode(&input.body)?;
             encode(
                 api.put_scaling_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_SCHEDULED_UPDATE_GROUP_ACTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutScheduledUpdateGroupActionType = decode(&input.body)?;
             encode(
                 api.put_scheduled_update_group_action(ctx, Request { body, raw: input })
                     .await?,
@@ -908,7 +908,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RESUME_PROCESSES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ScalingProcessQuery = decode(&input.body)?;
             encode(
                 api.resume_processes(ctx, Request { body, raw: input })
                     .await?,
@@ -922,7 +922,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_DESIRED_CAPACITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetDesiredCapacityType = decode(&input.body)?;
             encode(
                 api.set_desired_capacity(ctx, Request { body, raw: input })
                     .await?,
@@ -936,7 +936,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_INSTANCE_PROTECTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetInstanceProtectionQuery = decode(&input.body)?;
             encode(
                 api.set_instance_protection(ctx, Request { body, raw: input })
                     .await?,
@@ -950,7 +950,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SUSPEND_PROCESSES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ScalingProcessQuery = decode(&input.body)?;
             encode(
                 api.suspend_processes(ctx, Request { body, raw: input })
                     .await?,
@@ -964,7 +964,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_AUTO_SCALING_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateAutoScalingGroupType = decode(&input.body)?;
             encode(
                 api.update_auto_scaling_group(ctx, Request { body, raw: input })
                     .await?,
