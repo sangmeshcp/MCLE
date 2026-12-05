@@ -858,6 +858,8 @@ dependencies = [
  "mcle-svc-azure-cosmosdb",
  "mcle-svc-azure-dns",
  "mcle-svc-azure-entra",
+ "mcle-svc-azure-eventgrid",
+ "mcle-svc-azure-eventgriddata",
  "mcle-svc-azure-eventhub",
  "mcle-svc-azure-keyvault",
  "mcle-svc-azure-keyvaultdata",
@@ -1754,6 +1756,37 @@ dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-identity",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-eventgrid"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-eventgriddata"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-engine-pubsub",
+ "mcle-engine-queue",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

@@ -416,6 +416,24 @@ license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
 
 [[spec]]
+path = "specs/azure/api/eventgrid.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/stable/2025-02-15/EventGrid.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/eventgrid-data.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/Azure/azure-rest-api-specs"
+tracks_ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+
+[[spec]]
 path = "specs/azure/api/servicebus.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus/stable/2026-01-01/servicebus.json"
 format = "openapi"

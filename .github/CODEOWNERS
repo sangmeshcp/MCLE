@@ -40,6 +40,8 @@
 /services/azure/cosmosdb/ @mcle/azure
 /services/azure/dns/ @mcle/azure
 /services/azure/entra/ @mcle/azure
+/services/azure/eventgrid/ @mcle/azure
+/services/azure/eventgriddata/ @mcle/azure
 /services/azure/eventhub/ @mcle/azure
 /services/azure/keyvault/ @mcle/azure
 /services/azure/keyvaultdata/ @mcle/azure

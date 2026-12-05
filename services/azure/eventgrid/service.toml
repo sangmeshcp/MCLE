@@ -1,0 +1,93 @@
+[service]
+cloud = "azure"
+name = "eventgrid"
+display = "Event Grid (topics and event subscriptions)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.EventGrid 2025-02-15)"
+format = "openapi"
+spec = "specs/azure/api/eventgrid.json"
+version = "2025-02-15"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[crud.resources.eg_topic]
+delete_status = "202"
+type = "Microsoft.EventGrid/topics"
+defaults = '{"properties":{"provisioningState":"Succeeded","inputSchema":"EventGridSchema","publicNetworkAccess":"Enabled","disableLocalAuth":false,"minimumTlsVersionAllowed":"1.2","dataResidencyBoundary":"WithinGeopair"}}'
+
+[crud.resources.eg_event_subscription]
+delete_status = "202"
+create_status = "201"
+type = "Microsoft.EventGrid/eventSubscriptions"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"provisioningState":"Succeeded","eventDeliverySchema":"EventGridSchema","retryPolicy":{"maxDeliveryAttempts":30,"eventTimeToLiveInMinutes":1440},"filter":{"subjectBeginsWith":"","subjectEndsWith":"","isSubjectCaseSensitive":false,"enableAdvancedFilteringOnArrays":true}}}'
+
+[ops.Topics_CreateOrUpdate]
+crud = "eg_topic:upsert"
+level = "L2"
+
+[ops.Topics_Get]
+crud = "eg_topic:read"
+level = "L2"
+
+[ops.Topics_Update]
+crud = "eg_topic:update"
+level = "L2"
+
+[ops.Topics_Delete]
+crud = "eg_topic:delete"
+level = "L2"
+
+[ops.Topics_ListByResourceGroup]
+crud = "eg_topic:list"
+level = "L2"
+
+[ops.Topics_ListBySubscription]
+crud = "eg_topic:list"
+level = "L2"
+
+[ops.TopicEventSubscriptions_CreateOrUpdate]
+crud = "eg_event_subscription:upsert"
+level = "L2"
+
+[ops.TopicEventSubscriptions_Get]
+crud = "eg_event_subscription:read"
+level = "L2"
+
+[ops.TopicEventSubscriptions_Update]
+crud = "eg_event_subscription:update"
+level = "L2"
+
+[ops.TopicEventSubscriptions_Delete]
+crud = "eg_event_subscription:delete"
+level = "L2"
+
+[ops.TopicEventSubscriptions_List]
+crud = "eg_event_subscription:list"
+level = "L2"
+
+[ops.Topics_ListSharedAccessKeys]
+custom = true
+level = "L2"
+
+[ops.Topics_RegenerateKey]
+custom = true
+level = "L2"
+
+[ops.TopicEventSubscriptions_GetFullUrl]
+custom = true
+level = "L2"
+
+[ops.TopicEventSubscriptions_GetDeliveryAttributes]
+custom = true
+level = "L2"

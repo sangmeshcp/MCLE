@@ -47,6 +47,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T1 | custom | 124 | 104 | 20 | 0 | 0 | 124/124 |
 | azure | [DNS zones and record sets](#azure-dns) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
+| azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T1 | custom | 170 | 155 | 0 | 15 | 0 | 170/170 |
+| azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T1 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 38 | 17 | 10 | 0 | 65/65 |
@@ -3629,6 +3631,191 @@ Entra ID (token and discovery endpoints) — `mcle-svc-azure-entra` — spec `sp
 | `openidConfigurationV1` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `tokenV1` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### azure-eventgrid
+
+Event Grid (topics and event subscriptions) — `mcle-svc-azure-eventgrid` — spec `specs/azure/api/eventgrid.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.EventGrid 2025-02-15) @ 2025-02-15), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CaCertificates_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/caCertificates/write` | — | create | control |
+| `CaCertificates_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/caCertificates/delete` | — | delete | control |
+| `CaCertificates_Get` | L0 | — | `Microsoft.EventGrid/namespaces/caCertificates/read` | — | none | control |
+| `CaCertificates_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/caCertificates/read` | — | none | control |
+| `Channels_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/write` | — | none | control |
+| `Channels_Delete` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/delete` | — | delete | control |
+| `Channels_Get` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/read` | — | none | control |
+| `Channels_GetFullUrl` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/getFullUrl/action` | — | none | control |
+| `Channels_ListByPartnerNamespace` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/read` | — | none | control |
+| `Channels_Update` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/write` | — | none | control |
+| `ClientGroups_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/clientGroups/write` | — | create | control |
+| `ClientGroups_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/clientGroups/delete` | — | delete | control |
+| `ClientGroups_Get` | L0 | — | `Microsoft.EventGrid/namespaces/clientGroups/read` | — | none | control |
+| `ClientGroups_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/clientGroups/read` | — | none | control |
+| `Clients_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/clients/write` | — | create | control |
+| `Clients_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/clients/delete` | — | delete | control |
+| `Clients_Get` | L0 | — | `Microsoft.EventGrid/namespaces/clients/read` | — | none | control |
+| `Clients_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/clients/read` | — | none | control |
+| `DomainEventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/write` | — | create | control |
+| `DomainEventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/delete` | — | delete | control |
+| `DomainEventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/read` | — | none | control |
+| `DomainEventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `DomainEventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `DomainEventSubscriptions_List` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/read` | — | none | control |
+| `DomainEventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/write` | — | update | control |
+| `DomainTopicEventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/write` | — | create | control |
+| `DomainTopicEventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/delete` | — | delete | control |
+| `DomainTopicEventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/read` | — | none | control |
+| `DomainTopicEventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `DomainTopicEventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `DomainTopicEventSubscriptions_List` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/read` | — | none | control |
+| `DomainTopicEventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/write` | — | update | control |
+| `DomainTopics_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/domains/topics/write` | — | create | control |
+| `DomainTopics_Delete` | L0 | — | `Microsoft.EventGrid/domains/topics/delete` | — | delete | control |
+| `DomainTopics_Get` | L0 | — | `Microsoft.EventGrid/domains/topics/read` | — | none | control |
+| `DomainTopics_ListByDomain` | L0 | — | `Microsoft.EventGrid/domains/topics/read` | — | none | control |
+| `Domains_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/domains/write` | — | create | control |
+| `Domains_Delete` | L0 | — | `Microsoft.EventGrid/domains/delete` | — | delete | control |
+| `Domains_Get` | L0 | — | `Microsoft.EventGrid/domains/read` | — | none | control |
+| `Domains_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/domains/read` | — | none | control |
+| `Domains_ListBySubscription` | L0 | — | `Microsoft.EventGrid/domains/read` | — | none | control |
+| `Domains_ListSharedAccessKeys` | L0 | — | `Microsoft.EventGrid/domains/listKeys/action` | — | none | control |
+| `Domains_RegenerateKey` | L0 | — | `Microsoft.EventGrid/domains/regenerateKey/action` | — | none | control |
+| `Domains_Update` | L0 | — | `Microsoft.EventGrid/domains/write` | — | update | control |
+| `EventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/write` | — | create | control |
+| `EventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/delete` | — | delete | control |
+| `EventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `EventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `EventSubscriptions_ListByDomainTopic` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListByResource` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListGlobalByResourceGroup` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListGlobalByResourceGroupForTopicType` | L0 | — | `Microsoft.EventGrid/topicTypes/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListGlobalBySubscription` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListGlobalBySubscriptionForTopicType` | L0 | — | `Microsoft.EventGrid/topicTypes/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListRegionalByResourceGroup` | L0 | — | `Microsoft.EventGrid/locations/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListRegionalByResourceGroupForTopicType` | L0 | — | `Microsoft.EventGrid/locations/topicTypes/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListRegionalBySubscription` | L0 | — | `Microsoft.EventGrid/locations/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListRegionalBySubscriptionForTopicType` | L0 | — | `Microsoft.EventGrid/locations/topicTypes/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/write` | — | update | control |
+| `ExtensionTopics_Get` | L0 | — | `Microsoft.EventGrid/extensionTopics/read` | — | none | control |
+| `NamespaceTopicEventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/write` | — | create | control |
+| `NamespaceTopicEventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/delete` | — | delete | control |
+| `NamespaceTopicEventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/read` | — | none | control |
+| `NamespaceTopicEventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `NamespaceTopicEventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `NamespaceTopicEventSubscriptions_ListByNamespaceTopic` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/read` | — | none | control |
+| `NamespaceTopicEventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/write` | — | update | control |
+| `NamespaceTopics_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/topics/write` | — | create | control |
+| `NamespaceTopics_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/topics/delete` | — | delete | control |
+| `NamespaceTopics_Get` | L0 | — | `Microsoft.EventGrid/namespaces/topics/read` | — | none | control |
+| `NamespaceTopics_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/topics/read` | — | none | control |
+| `NamespaceTopics_ListSharedAccessKeys` | L0 | — | `Microsoft.EventGrid/namespaces/topics/listKeys/action` | — | none | control |
+| `NamespaceTopics_RegenerateKey` | L0 | — | `Microsoft.EventGrid/namespaces/topics/regenerateKey/action` | — | action | control |
+| `NamespaceTopics_Update` | L0 | — | `Microsoft.EventGrid/namespaces/topics/write` | — | update | control |
+| `Namespaces_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/write` | — | create | control |
+| `Namespaces_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/delete` | — | delete | control |
+| `Namespaces_Get` | L0 | — | `Microsoft.EventGrid/namespaces/read` | — | none | control |
+| `Namespaces_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/namespaces/read` | — | none | control |
+| `Namespaces_ListBySubscription` | L0 | — | `Microsoft.EventGrid/namespaces/read` | — | none | control |
+| `Namespaces_ListSharedAccessKeys` | L0 | — | `Microsoft.EventGrid/namespaces/listKeys/action` | — | none | control |
+| `Namespaces_RegenerateKey` | L0 | — | `Microsoft.EventGrid/namespaces/regenerateKey/action` | — | action | control |
+| `Namespaces_Update` | L0 | — | `Microsoft.EventGrid/namespaces/write` | — | update | control |
+| `Namespaces_ValidateCustomDomainOwnership` | L0 | — | `Microsoft.EventGrid/namespaces/validateCustomDomainOwnership/action` | — | action | control |
+| `Operations_List` | L0 | — | `Microsoft.EventGrid/operations/read` | — | none | control |
+| `PartnerConfigurations_AuthorizePartner` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/authorizePartner/action` | — | none | control |
+| `PartnerConfigurations_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/write` | — | create | control |
+| `PartnerConfigurations_Delete` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/delete` | — | delete | control |
+| `PartnerConfigurations_Get` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/read` | — | none | control |
+| `PartnerConfigurations_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/read` | — | none | control |
+| `PartnerConfigurations_ListBySubscription` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/read` | — | none | control |
+| `PartnerConfigurations_UnauthorizePartner` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/unauthorizePartner/action` | — | none | control |
+| `PartnerConfigurations_Update` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/write` | — | update | control |
+| `PartnerNamespaces_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/write` | — | create | control |
+| `PartnerNamespaces_Delete` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/delete` | — | delete | control |
+| `PartnerNamespaces_Get` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/read` | — | none | control |
+| `PartnerNamespaces_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/read` | — | none | control |
+| `PartnerNamespaces_ListBySubscription` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/read` | — | none | control |
+| `PartnerNamespaces_ListSharedAccessKeys` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/listKeys/action` | — | none | control |
+| `PartnerNamespaces_RegenerateKey` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/regenerateKey/action` | — | none | control |
+| `PartnerNamespaces_Update` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/write` | — | update | control |
+| `PartnerRegistrations_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/write` | — | create | control |
+| `PartnerRegistrations_Delete` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/delete` | — | delete | control |
+| `PartnerRegistrations_Get` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/read` | — | none | control |
+| `PartnerRegistrations_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/read` | — | none | control |
+| `PartnerRegistrations_ListBySubscription` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/read` | — | none | control |
+| `PartnerRegistrations_Update` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/write` | — | update | control |
+| `PartnerTopicEventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/write` | — | create | control |
+| `PartnerTopicEventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/delete` | — | delete | control |
+| `PartnerTopicEventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/read` | — | none | control |
+| `PartnerTopicEventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `PartnerTopicEventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `PartnerTopicEventSubscriptions_ListByPartnerTopic` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/read` | — | none | control |
+| `PartnerTopicEventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/write` | — | update | control |
+| `PartnerTopics_Activate` | L0 | — | `Microsoft.EventGrid/partnerTopics/activate/action` | — | none | control |
+| `PartnerTopics_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerTopics/write` | — | none | control |
+| `PartnerTopics_Deactivate` | L0 | — | `Microsoft.EventGrid/partnerTopics/deactivate/action` | — | none | control |
+| `PartnerTopics_Delete` | L0 | — | `Microsoft.EventGrid/partnerTopics/delete` | — | delete | control |
+| `PartnerTopics_Get` | L0 | — | `Microsoft.EventGrid/partnerTopics/read` | — | none | control |
+| `PartnerTopics_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/partnerTopics/read` | — | none | control |
+| `PartnerTopics_ListBySubscription` | L0 | — | `Microsoft.EventGrid/partnerTopics/read` | — | none | control |
+| `PartnerTopics_Update` | L0 | — | `Microsoft.EventGrid/partnerTopics/write` | — | none | control |
+| `PermissionBindings_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/permissionBindings/write` | — | create | control |
+| `PermissionBindings_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/permissionBindings/delete` | — | delete | control |
+| `PermissionBindings_Get` | L0 | — | `Microsoft.EventGrid/namespaces/permissionBindings/read` | — | none | control |
+| `PermissionBindings_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/permissionBindings/read` | — | none | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.EventGrid/privateEndpointConnections/delete` | — | delete | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.EventGrid/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_ListByResource` | L0 | — | `Microsoft.EventGrid/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_Update` | L0 | — | `Microsoft.EventGrid/privateEndpointConnections/write` | — | create | control |
+| `PrivateLinkResources_Get` | L0 | — | `Microsoft.EventGrid/privateLinkResources/read` | — | none | control |
+| `PrivateLinkResources_ListByResource` | L0 | — | `Microsoft.EventGrid/privateLinkResources/read` | — | none | control |
+| `SystemTopicEventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/write` | — | create | control |
+| `SystemTopicEventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/delete` | — | delete | control |
+| `SystemTopicEventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/read` | — | none | control |
+| `SystemTopicEventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `SystemTopicEventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `SystemTopicEventSubscriptions_ListBySystemTopic` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/read` | — | none | control |
+| `SystemTopicEventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/write` | — | update | control |
+| `SystemTopics_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/systemTopics/write` | — | create | control |
+| `SystemTopics_Delete` | L0 | — | `Microsoft.EventGrid/systemTopics/delete` | — | delete | control |
+| `SystemTopics_Get` | L0 | — | `Microsoft.EventGrid/systemTopics/read` | — | none | control |
+| `SystemTopics_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/systemTopics/read` | — | none | control |
+| `SystemTopics_ListBySubscription` | L0 | — | `Microsoft.EventGrid/systemTopics/read` | — | none | control |
+| `SystemTopics_Update` | L0 | — | `Microsoft.EventGrid/systemTopics/write` | — | update | control |
+| `TopicEventSubscriptions_CreateOrUpdate` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/write` | eg_event_subscription:Upsert | create | control |
+| `TopicEventSubscriptions_Delete` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/delete` | eg_event_subscription:Delete | delete | control |
+| `TopicEventSubscriptions_Get` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/read` | eg_event_subscription:Read | none | control |
+| `TopicEventSubscriptions_GetDeliveryAttributes` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/getDeliveryAttributes/action` | custom | none | control |
+| `TopicEventSubscriptions_GetFullUrl` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/getFullUrl/action` | custom | none | control |
+| `TopicEventSubscriptions_List` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/read` | eg_event_subscription:List | none | control |
+| `TopicEventSubscriptions_Update` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/write` | eg_event_subscription:Update | update | control |
+| `TopicSpaces_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/topicSpaces/write` | — | create | control |
+| `TopicSpaces_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/topicSpaces/delete` | — | delete | control |
+| `TopicSpaces_Get` | L0 | — | `Microsoft.EventGrid/namespaces/topicSpaces/read` | — | none | control |
+| `TopicSpaces_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/topicSpaces/read` | — | none | control |
+| `TopicTypes_Get` | L0 | — | `Microsoft.EventGrid/topicTypes/read` | — | none | control |
+| `TopicTypes_List` | L0 | — | `Microsoft.EventGrid/topicTypes/read` | — | none | control |
+| `TopicTypes_ListEventTypes` | L0 | — | `Microsoft.EventGrid/topicTypes/eventTypes/read` | — | none | control |
+| `Topics_CreateOrUpdate` | L2 | ✔ | `Microsoft.EventGrid/topics/write` | eg_topic:Upsert | create | control |
+| `Topics_Delete` | L2 | ✔ | `Microsoft.EventGrid/topics/delete` | eg_topic:Delete | delete | control |
+| `Topics_Get` | L2 | ✔ | `Microsoft.EventGrid/topics/read` | eg_topic:Read | none | control |
+| `Topics_ListByResourceGroup` | L2 | ✔ | `Microsoft.EventGrid/topics/read` | eg_topic:List | none | control |
+| `Topics_ListBySubscription` | L2 | ✔ | `Microsoft.EventGrid/topics/read` | eg_topic:List | none | control |
+| `Topics_ListEventTypes` | L0 | — | `Microsoft.EventGrid/eventTypes/read` | — | none | control |
+| `Topics_ListSharedAccessKeys` | L2 | ✔ | `Microsoft.EventGrid/topics/listKeys/action` | custom | none | control |
+| `Topics_RegenerateKey` | L2 | ✔ | `Microsoft.EventGrid/topics/regenerateKey/action` | custom | action | control |
+| `Topics_Update` | L2 | ✔ | `Microsoft.EventGrid/topics/write` | eg_topic:Update | update | control |
+| `VerifiedPartners_Get` | L0 | — | `Microsoft.EventGrid/verifiedPartners/read` | — | none | control |
+| `VerifiedPartners_List` | L0 | — | `Microsoft.EventGrid/verifiedPartners/read` | — | none | control |
+
+### azure-eventgriddata
+
+Event Grid publishing (data plane) — `mcle-svc-azure-eventgriddata` — spec `specs/azure/api/eventgrid-data.json` (openapi, MCLE-authored excerpt (Event Grid data plane 2018-01-01) @ 2018-01-01), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `PublishEvents` | L2 | ✔ | `Microsoft.EventGrid/topics/events/send/action` | custom | none | data |
 
 ### azure-eventhub
 

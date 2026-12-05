@@ -1,0 +1,22 @@
+[service]
+cloud = "azure"
+name = "eventgriddata"
+display = "Event Grid publishing (data plane)"
+tier = "T1"
+engines = ["crud", "pubsub", "queue"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "eventgrid"
+
+[service.api]
+source = "MCLE-authored excerpt (Event Grid data plane 2018-01-01)"
+format = "openapi"
+spec = "specs/azure/api/eventgrid-data.json"
+version = "2018-01-01"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.PublishEvents]
+custom = true

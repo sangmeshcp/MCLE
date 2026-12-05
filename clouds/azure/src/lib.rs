@@ -28,6 +28,7 @@ const DATA_PLANES: &[(&str, &str)] = &[
     (".vault.azure.net", "vault"),
     (".blob.core.windows.net", "blob"),
     (".queue.core.windows.net", "queue"),
+    (".eventgrid.azure.net", "eventgrid"),
 ];
 
 /// Route keys for a data-plane request: its raw `key=value` query pairs (`comp=metadata`) and
