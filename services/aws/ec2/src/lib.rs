@@ -3,6 +3,7 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod launch_template;
 
 use mcle_cloud_aws::{query, xml};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -592,6 +593,9 @@ impl Ec2 {
         op: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        if op.contains("LaunchTemplate") {
+            return self.launch_template(ctx, op, input);
+        }
         let b = &input.body;
         let s = |k: &str| b[k].as_str().unwrap_or_default().to_string();
         let ok = json!({"Return": true});

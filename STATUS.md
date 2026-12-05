@@ -16,7 +16,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 117 | 50 | 0 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 53 | 6 | 0 | 0 | 59/59 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | generic | 62 | 53 | 9 | 0 | 0 | 62/62 |
-| aws | [EC2](#aws-ec2) | T0 | custom | 862 | 808 | 54 | 0 | 0 | 862/862 |
+| aws | [EC2](#aws-ec2) | T0 | custom | 862 | 801 | 61 | 0 | 0 | 862/862 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | generic | 62 | 55 | 7 | 0 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 9 | 0 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | generic | 70 | 70 | 0 | 0 | 0 | 70/70 |
@@ -719,8 +719,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateIpamRoutingPolicyRegistration` | L0 | — | `ec2:CreateIpamRoutingPolicyRegistration` | — | none | control |
 | `CreateIpamScope` | L0 | — | `ec2:CreateIpamScope` | — | none | control |
 | `CreateKeyPair` | L0 | — | `ec2:CreateKeyPair` | — | none | control |
-| `CreateLaunchTemplate` | L0 | — | `ec2:CreateLaunchTemplate` | — | none | control |
-| `CreateLaunchTemplateVersion` | L0 | — | `ec2:CreateLaunchTemplateVersion` | — | none | control |
+| `CreateLaunchTemplate` | L1 | ✔ | `ec2:CreateLaunchTemplate` | custom | none | control |
+| `CreateLaunchTemplateVersion` | L1 | ✔ | `ec2:CreateLaunchTemplateVersion` | custom | none | control |
 | `CreateLocalGatewayRoute` | L0 | — | `ec2:CreateLocalGatewayRoute` | — | none | control |
 | `CreateLocalGatewayRouteTable` | L0 | — | `ec2:CreateLocalGatewayRouteTable` | — | none | control |
 | `CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | L0 | — | `ec2:CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | — | none | control |
@@ -831,8 +831,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteIpamRoutingPolicyRegistration` | L0 | — | `ec2:DeleteIpamRoutingPolicyRegistration` | — | none | control |
 | `DeleteIpamScope` | L0 | — | `ec2:DeleteIpamScope` | — | none | control |
 | `DeleteKeyPair` | L0 | — | `ec2:DeleteKeyPair` | — | none | control |
-| `DeleteLaunchTemplate` | L0 | — | `ec2:DeleteLaunchTemplate` | — | none | control |
-| `DeleteLaunchTemplateVersions` | L0 | — | `ec2:DeleteLaunchTemplateVersions` | — | none | control |
+| `DeleteLaunchTemplate` | L1 | ✔ | `ec2:DeleteLaunchTemplate` | custom | none | control |
+| `DeleteLaunchTemplateVersions` | L1 | ✔ | `ec2:DeleteLaunchTemplateVersions` | custom | none | control |
 | `DeleteLocalGatewayRoute` | L0 | — | `ec2:DeleteLocalGatewayRoute` | — | none | control |
 | `DeleteLocalGatewayRouteTable` | L0 | — | `ec2:DeleteLocalGatewayRouteTable` | — | none | control |
 | `DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | L0 | — | `ec2:DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | — | none | control |
@@ -1010,8 +1010,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeIpams` | L0 | — | `ec2:DescribeIpams` | — | none | control |
 | `DescribeIpv6Pools` | L0 | — | `ec2:DescribeIpv6Pools` | — | none | control |
 | `DescribeKeyPairs` | L0 | — | `ec2:DescribeKeyPairs` | — | none | control |
-| `DescribeLaunchTemplateVersions` | L0 | — | `ec2:DescribeLaunchTemplateVersions` | — | none | control |
-| `DescribeLaunchTemplates` | L0 | — | `ec2:DescribeLaunchTemplates` | — | none | control |
+| `DescribeLaunchTemplateVersions` | L1 | ✔ | `ec2:DescribeLaunchTemplateVersions` | custom | none | control |
+| `DescribeLaunchTemplates` | L1 | ✔ | `ec2:DescribeLaunchTemplates` | custom | none | control |
 | `DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations` | L0 | — | `ec2:DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations` | — | none | control |
 | `DescribeLocalGatewayRouteTableVpcAssociations` | L0 | — | `ec2:DescribeLocalGatewayRouteTableVpcAssociations` | — | none | control |
 | `DescribeLocalGatewayRouteTables` | L0 | — | `ec2:DescribeLocalGatewayRouteTables` | — | none | control |
@@ -1339,7 +1339,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyIpamResourceDiscovery` | L0 | — | `ec2:ModifyIpamResourceDiscovery` | — | none | control |
 | `ModifyIpamRoutingPolicyRegistration` | L0 | — | `ec2:ModifyIpamRoutingPolicyRegistration` | — | none | control |
 | `ModifyIpamScope` | L0 | — | `ec2:ModifyIpamScope` | — | none | control |
-| `ModifyLaunchTemplate` | L0 | — | `ec2:ModifyLaunchTemplate` | — | none | control |
+| `ModifyLaunchTemplate` | L1 | ✔ | `ec2:ModifyLaunchTemplate` | custom | none | control |
 | `ModifyLocalGatewayRoute` | L0 | — | `ec2:ModifyLocalGatewayRoute` | — | none | control |
 | `ModifyManagedPrefixList` | L0 | — | `ec2:ModifyManagedPrefixList` | — | none | control |
 | `ModifyManagedResourceVisibility` | L0 | — | `ec2:ModifyManagedResourceVisibility` | — | none | control |
