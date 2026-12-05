@@ -4,11 +4,21 @@ use mcle_gateway::Plugins;
 use mcle_sdk::Host;
 
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
+    ("aws", "acm", "aws-acm"),
+    (
+        "aws",
+        "applicationautoscaling",
+        "aws-applicationautoscaling",
+    ),
+    ("aws", "autoscaling", "aws-autoscaling"),
+    ("aws", "cloudfront", "aws-cloudfront"),
     ("aws", "cloudwatch", "aws-cloudwatch"),
     ("aws", "dynamodb", "aws-dynamodb"),
     ("aws", "ec2", "aws-ec2"),
     ("aws", "ecr", "aws-ecr"),
     ("aws", "ecs", "aws-ecs"),
+    ("aws", "eks", "aws-eks"),
+    ("aws", "elasticache", "aws-elasticache"),
     ("aws", "elbv2", "aws-elbv2"),
     ("aws", "events", "aws-events"),
     ("aws", "iam", "aws-iam"),
@@ -24,6 +34,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "sqs", "aws-sqs"),
     ("aws", "ssm", "aws-ssm"),
     ("aws", "sts", "aws-sts"),
+    ("aws", "wafv2", "aws-wafv2"),
     ("azure", "appinsights", "azure-appinsights"),
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
@@ -126,6 +137,17 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-aws")]
     if on("aws") {
         let adapter = mcle_cloud_aws::adapter(host);
+        #[cfg(feature = "aws-acm")]
+        p.services.push(mcle_svc_aws_acm::facade(host, &*adapter));
+        #[cfg(feature = "aws-applicationautoscaling")]
+        p.services
+            .push(mcle_svc_aws_applicationautoscaling::facade(host, &*adapter));
+        #[cfg(feature = "aws-autoscaling")]
+        p.services
+            .push(mcle_svc_aws_autoscaling::facade(host, &*adapter));
+        #[cfg(feature = "aws-cloudfront")]
+        p.services
+            .push(mcle_svc_aws_cloudfront::facade(host, &*adapter));
         #[cfg(feature = "aws-cloudwatch")]
         p.services
             .push(mcle_svc_aws_cloudwatch::facade(host, &*adapter));
@@ -138,6 +160,11 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         p.services.push(mcle_svc_aws_ecr::facade(host, &*adapter));
         #[cfg(feature = "aws-ecs")]
         p.services.push(mcle_svc_aws_ecs::facade(host, &*adapter));
+        #[cfg(feature = "aws-eks")]
+        p.services.push(mcle_svc_aws_eks::facade(host, &*adapter));
+        #[cfg(feature = "aws-elasticache")]
+        p.services
+            .push(mcle_svc_aws_elasticache::facade(host, &*adapter));
         #[cfg(feature = "aws-elbv2")]
         p.services.push(mcle_svc_aws_elbv2::facade(host, &*adapter));
         #[cfg(feature = "aws-events")]
@@ -173,6 +200,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         p.services.push(mcle_svc_aws_ssm::facade(host, &*adapter));
         #[cfg(feature = "aws-sts")]
         p.services.push(mcle_svc_aws_sts::facade(host, &*adapter));
+        #[cfg(feature = "aws-wafv2")]
+        p.services.push(mcle_svc_aws_wafv2::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_aws::evaluators(host));
         p.adapters.push(adapter);
     }

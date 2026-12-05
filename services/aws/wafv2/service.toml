@@ -1,0 +1,18 @@
+[service]
+cloud = "aws"
+name = "wafv2"
+display = "WAF"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/wafv2.json"
+version = "2019-07-29"
+
+[defaults]
+level = "L0"
+plane = "control"

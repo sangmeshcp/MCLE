@@ -1,0 +1,172 @@
+#![forbid(unsafe_code)]
+
+#[path = "../gen/mod.rs"]
+pub mod gen;
+
+use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_sdk::{
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Value};
+use std::hash::{Hash, Hasher};
+use std::sync::Arc;
+
+/// Certificates are issued at once: DNS validation records are generated and already
+/// satisfied, so `aws_acm_certificate_validation` and similar waiters complete.
+pub struct Acm {
+    generic: GenericCrudFacade,
+    host: Host,
+}
+
+pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    let shaper = adapter
+        .crud_shaper(gen::MANIFEST.protocol)
+        .unwrap_or_else(|| Arc::new(NoShaper));
+    Arc::new(Acm {
+        generic: GenericCrudFacade::new(
+            host,
+            &gen::MANIFEST,
+            &gen::ROUTES,
+            &gen::OPS,
+            &gen::CRUD_RESOURCES,
+            shaper,
+        ),
+        host: host.clone(),
+    })
+}
+
+fn token(seed: &str, len: usize) -> String {
+    let mut out = String::new();
+    let mut n = 0u64;
+    while out.len() < len {
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        (seed, n).hash(&mut h);
+        out.push_str(&format!("{:016x}", h.finish()));
+        n += 1;
+    }
+    out.truncate(len);
+    out
+}
+
+fn validation(domain: &str, method: &str) -> Value {
+    let apex = domain.trim_start_matches("*.");
+    let mut v = json!({
+        "DomainName": domain,
+        "ValidationDomain": apex,
+        "ValidationStatus": "SUCCESS",
+        "ValidationMethod": method,
+    });
+    if method == "DNS" {
+        v["ResourceRecord"] = json!({
+            "Name": format!("_{}.{apex}.", token(apex, 32)),
+            "Type": "CNAME",
+            "Value": format!("_{}.{}.acm-validations.aws.", token(&format!("v:{apex}"), 32), token(&format!("z:{apex}"), 10)),
+        });
+    } else {
+        v["ValidationEmails"] = json!([format!("admin@{apex}")]);
+    }
+    v
+}
+
+impl Acm {
+    fn request(&self, input: &mut OpInput) {
+        let now = self.host.clock.now().unix_timestamp() as f64;
+        let Some(body) = input.body.as_object_mut() else {
+            return;
+        };
+        let domain = body
+            .get("DomainName")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string();
+        let mut sans: Vec<String> = body
+            .get("SubjectAlternativeNames")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(|v| v.as_str().map(str::to_string))
+            .collect();
+        if !sans.contains(&domain) {
+            sans.insert(0, domain.clone());
+        }
+        let method = body
+            .get("ValidationMethod")
+            .and_then(Value::as_str)
+            .unwrap_or("DNS")
+            .to_string();
+        let year = 395.0 * 86_400.0;
+        body.insert("SubjectAlternativeNames".into(), json!(sans));
+        body.insert(
+            "SubjectAlternativeNameSummaries".into(),
+            json!(sans.clone()),
+        );
+        body.insert(
+            "DomainValidationOptions".into(),
+            json!(sans
+                .iter()
+                .map(|d| validation(d, &method))
+                .collect::<Vec<_>>()),
+        );
+        body.insert("Subject".into(), json!(format!("CN={domain}")));
+        body.insert("Serial".into(), json!(token(&domain, 32)));
+        body.insert("IssuedAt".into(), json!(now));
+        body.insert("NotBefore".into(), json!(now));
+        body.insert("NotAfter".into(), json!(now + year));
+        body.insert("InUse".into(), json!(false));
+        if body.get("Tags").is_none() {
+            body.insert("Tags".into(), json!([]));
+        }
+    }
+
+    fn import(&self, input: &mut OpInput) {
+        let now = self.host.clock.now().unix_timestamp() as f64;
+        if let Some(body) = input.body.as_object_mut() {
+            body.insert("Type".into(), json!("IMPORTED"));
+            body.insert("Issuer".into(), json!("Imported"));
+            body.insert("DomainValidationOptions".into(), json!([]));
+            body.insert("ImportedAt".into(), json!(now));
+            body.insert("NotBefore".into(), json!(now));
+            body.insert("NotAfter".into(), json!(now + 365.0 * 86_400.0));
+        }
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Acm {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        mut input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        match meta.name {
+            "RequestCertificate" => self.request(&mut input),
+            "ImportCertificate" => self.import(&mut input),
+            "RemoveTagsFromCertificate" => {
+                let keys: Vec<Value> = input.body["Tags"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|t| t["Key"].clone())
+                    .collect();
+                input.body["TagKeys"] = json!(keys);
+            }
+            _ => {}
+        }
+        self.generic.serve(ctx, meta, input).await
+    }
+}

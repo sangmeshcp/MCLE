@@ -1,0 +1,18 @@
+[service]
+cloud = "aws"
+name = "eks"
+display = "Elastic Kubernetes Service"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "generic"
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/eks.json"
+version = "2017-11-01"
+
+[defaults]
+level = "L0"
+plane = "control"

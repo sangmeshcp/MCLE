@@ -1,0 +1,81 @@
+[service]
+cloud = "aws"
+name = "acm"
+display = "Certificate Manager"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/acm.json"
+version = "2015-12-08"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.certificate]
+display = "ACM"
+id_template = "{uuid}"
+id_field = "CertificateArn"
+arn_template = "arn:{partition}:acm:{region}:{account}:certificate/{name}"
+arn_output = "CertificateArn"
+name_output = ""
+defaults = '{"Status":"ISSUED","Type":"AMAZON_ISSUED","KeyAlgorithm":"RSA_2048","SignatureAlgorithm":"SHA256WITHRSA","InUseBy":[],"KeyUsages":[{"Name":"DIGITAL_SIGNATURE"},{"Name":"KEY_ENCIPHERMENT"}],"ExtendedKeyUsages":[{"Name":"TLS_WEB_SERVER_AUTHENTICATION","OID":"1.3.6.1.5.5.7.3.1"},{"Name":"TLS_WEB_CLIENT_AUTHENTICATION","OID":"1.3.6.1.5.5.7.3.2"}],"RenewalEligibility":"INELIGIBLE","Options":{"CertificateTransparencyLoggingPreference":"ENABLED","Export":"DISABLED"},"Issuer":"Amazon","Tags":[]}'
+redact = "IdempotencyToken,ValidationMethod"
+internal = "PrivateKey,CertificateBody"
+created_field = "CreatedAt"
+wrap = "Certificate"
+returns = "record"
+"returns.RequestCertificate" = "fields:CertificateArn"
+"wrap.RequestCertificate" = ""
+"returns.ImportCertificate" = "fields:CertificateArn"
+"wrap.ImportCertificate" = ""
+list_field = "CertificateSummaryList"
+list_item_fields = "CertificateArn,DomainName,SubjectAlternativeNameSummaries,Status,Type,KeyAlgorithm,InUse,CreatedAt,IssuedAt,NotBefore,NotAfter,RenewalEligibility"
+"field.ListTagsForCertificate" = "Tags"
+"out.ListTagsForCertificate" = "Tags"
+"list_upsert.AddTagsToCertificate" = "Tags:Key"
+"returns.AddTagsToCertificate" = "empty"
+"list_remove.RemoveTagsFromCertificate" = "Tags:Key:TagKeys"
+"returns.RemoveTagsFromCertificate" = "empty"
+"field.UpdateCertificateOptions" = "Options"
+"merge.UpdateCertificateOptions" = "true"
+"returns.UpdateCertificateOptions" = "empty"
+"returns.GetCertificate" = "fields:Certificate,CertificateChain"
+"wrap.GetCertificate" = ""
+not_found_code = "ResourceNotFoundException"
+
+[ops.RequestCertificate]
+crud = "certificate:create"
+level = "L1"
+[ops.ImportCertificate]
+crud = "certificate:create"
+level = "L1"
+[ops.DescribeCertificate]
+crud = "certificate:read"
+level = "L1"
+[ops.GetCertificate]
+crud = "certificate:read"
+level = "L1"
+[ops.ListCertificates]
+crud = "certificate:list"
+level = "L1"
+[ops.DeleteCertificate]
+crud = "certificate:delete"
+level = "L1"
+[ops.ListTagsForCertificate]
+crud = "certificate:read"
+level = "L1"
+[ops.AddTagsToCertificate]
+crud = "certificate:update"
+level = "L1"
+[ops.RemoveTagsFromCertificate]
+crud = "certificate:update"
+level = "L1"
+[ops.UpdateCertificateOptions]
+crud = "certificate:update"
+level = "L1"

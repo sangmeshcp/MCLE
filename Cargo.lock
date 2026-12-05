@@ -821,11 +821,17 @@ dependencies = [
  "mcle-cloud-oci",
  "mcle-gateway",
  "mcle-sdk",
+ "mcle-svc-aws-acm",
+ "mcle-svc-aws-applicationautoscaling",
+ "mcle-svc-aws-autoscaling",
+ "mcle-svc-aws-cloudfront",
  "mcle-svc-aws-cloudwatch",
  "mcle-svc-aws-dynamodb",
  "mcle-svc-aws-ec2",
  "mcle-svc-aws-ecr",
  "mcle-svc-aws-ecs",
+ "mcle-svc-aws-eks",
+ "mcle-svc-aws-elasticache",
  "mcle-svc-aws-elbv2",
  "mcle-svc-aws-events",
  "mcle-svc-aws-iam",
@@ -841,6 +847,7 @@ dependencies = [
  "mcle-svc-aws-sqs",
  "mcle-svc-aws-ssm",
  "mcle-svc-aws-sts",
+ "mcle-svc-aws-wafv2",
  "mcle-svc-azure-appinsights",
  "mcle-svc-azure-arm",
  "mcle-svc-azure-authorization",
@@ -1153,6 +1160,62 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-acm"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-applicationautoscaling"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-autoscaling"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-cloudfront"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-cloudwatch"
 version = "0.1.0"
 dependencies = [
@@ -1211,6 +1274,34 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-ecs"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-eks"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-elasticache"
 version = "0.1.0"
 dependencies = [
  "async-trait",
@@ -1431,6 +1522,20 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-identity",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-wafv2"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
