@@ -5,10 +5,10 @@ pub mod gen;
 
 use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine;
-use bytes::Bytes;
 use mcle_cloud_ibm::records::{self, Kind, Records};
 use mcle_cloud_ibm::xml;
-use mcle_sdk::Body;
+use mcle_engine_object::{Entry, ObjectEngine, Version, Versioning};
+use mcle_s3::{Buckets, S3Objects};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -23,11 +23,122 @@ const STORAGE_CLASSES: [&str; 5] = ["standard", "vault", "cold", "smart", "onera
 
 pub struct Cos {
     records: Records,
+    objects: S3Objects,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
+    let buckets = Arc::new(CosBuckets {
+        records: Records::new(host),
+        objects: ObjectEngine::new(host),
+        host: host.clone(),
+    });
     Arc::new(Cos {
         records: Records::new(host),
+        objects: S3Objects::new(host, buckets),
+    })
+}
+
+/// Bucket names are global, so the object-engine key is the name.
+fn bucket_key(bucket: &str) -> String {
+    format!("ibm-cos/{bucket}")
+}
+
+struct CosBuckets {
+    records: Records,
+    objects: ObjectEngine,
+    host: Host,
+}
+
+impl CosBuckets {
+    /// Objects kept as `cos.object` records by earlier releases move into the object engine.
+    fn adopt_legacy(&self, ctx: &RequestContext, bucket: &str) {
+        for o in self.records.children(ctx, &OBJECT, "/bucket", bucket) {
+            let key = o["key"].as_str().unwrap_or_default().to_string();
+            let modified = o["last_modified"]
+                .as_str()
+                .and_then(|t| {
+                    time::OffsetDateTime::parse(t, &time::format_description::well_known::Rfc3339)
+                        .ok()
+                })
+                .unwrap_or_else(|| self.host.clock.now());
+            let entry = Entry {
+                versions: vec![Version {
+                    id: o["version_id"].as_str().unwrap_or("null").to_string(),
+                    delete_marker: false,
+                    etag: format!("\"{}\"", o["etag"].as_str().unwrap_or_default()),
+                    data: B64
+                        .decode(o["data"].as_str().unwrap_or_default())
+                        .unwrap_or_default(),
+                    modified,
+                    parts: Vec::new(),
+                    meta: json!({
+                        "ContentType": o["content_type"],
+                        "Metadata": {},
+                        "Tags": [],
+                        "StorageClass": "STANDARD",
+                    }),
+                }],
+            };
+            if self
+                .objects
+                .adopt(&ctx.sandbox, &bucket_key(bucket), &key, &entry)
+                .is_ok()
+            {
+                let _ = self
+                    .records
+                    .delete(ctx, &OBJECT, &format!("{bucket}/{key}"));
+            }
+        }
+    }
+}
+
+impl Buckets for CosBuckets {
+    fn key(&self, ctx: &RequestContext, bucket: &str) -> Result<String, CloudError> {
+        self.records
+            .find(ctx, &BUCKET, bucket)
+            .ok_or_else(|| no_bucket(bucket))?;
+        self.adopt_legacy(ctx, bucket);
+        Ok(bucket_key(bucket))
+    }
+
+    fn versioning(&self, ctx: &RequestContext, bucket: &str) -> Versioning {
+        match self
+            .records
+            .find(ctx, &BUCKET, bucket)
+            .and_then(|b| b["versioning"].as_str().map(str::to_string))
+            .as_deref()
+        {
+            Some("Enabled") => Versioning::Enabled,
+            Some("Suspended") => Versioning::Suspended,
+            _ => Versioning::Unversioned,
+        }
+    }
+}
+
+/// The S3 operation an IBM COS operation is; `PUT` on a key is a copy with `x-amz-copy-source`.
+fn s3_op(op: &str, input: &OpInput) -> Option<&'static str> {
+    let copy = input.header("x-amz-copy-source").is_some();
+    Some(match op {
+        "put_object" if copy => "CopyObject",
+        "put_object" => "PutObject",
+        "upload_part" if copy => "UploadPartCopy",
+        "upload_part" => "UploadPart",
+        "get_object" => "GetObject",
+        "head_object" => "HeadObject",
+        "delete_object" => "DeleteObject",
+        "delete_objects" => "DeleteObjects",
+        "list_objects" if input.query("list-type") == Some("2") => "ListObjectsV2",
+        "list_objects" => "ListObjects",
+        "list_object_versions" => "ListObjectVersions",
+        "create_multipart_upload" => "CreateMultipartUpload",
+        "complete_multipart_upload" => "CompleteMultipartUpload",
+        "abort_multipart_upload" => "AbortMultipartUpload",
+        "list_parts" => "ListParts",
+        "list_multipart_uploads" => "ListMultipartUploads",
+        "get_object_tagging" => "GetObjectTagging",
+        "put_object_tagging" => "PutObjectTagging",
+        "delete_object_tagging" => "DeleteObjectTagging",
+        _ => return None,
     })
 }
 
@@ -65,87 +176,7 @@ fn host_location(input: &OpInput) -> String {
         .to_string()
 }
 
-fn no_key(key: &str) -> CloudError {
-    s3(
-        404,
-        "NoSuchKey",
-        format!("The specified key does not exist: {key}"),
-    )
-}
-
-/// RFC 7231 date for `Last-Modified` from a stored RFC 3339 timestamp.
-fn http_date(ts: &str) -> String {
-    use time::format_description::well_known::{Rfc2822, Rfc3339};
-    time::OffsetDateTime::parse(ts, &Rfc3339)
-        .ok()
-        .and_then(|t| t.format(&Rfc2822).ok())
-        .map(|d| d.replace("+0000", "GMT"))
-        .unwrap_or_default()
-}
-
-fn object_headers(mut out: OpOutput, o: &Value) -> OpOutput {
-    out = out
-        .with_header(
-            "etag",
-            format!("\"{}\"", o["etag"].as_str().unwrap_or_default()),
-        )
-        .with_header(
-            "last-modified",
-            http_date(o["last_modified"].as_str().unwrap_or_default()),
-        );
-    if let Some(v) = o["version_id"].as_str().filter(|v| *v != "null") {
-        out = out.with_header("x-amz-version-id", v);
-    }
-    out
-}
-
 impl Cos {
-    fn object(&self, ctx: &RequestContext, bucket: &str, key: &str) -> Result<Value, CloudError> {
-        self.bucket(ctx, bucket)?;
-        self.records
-            .find(ctx, &OBJECT, &format!("{bucket}/{key}"))
-            .ok_or_else(|| no_key(key))
-    }
-
-    fn objects(&self, ctx: &RequestContext, bucket: &str, prefix: &str) -> Vec<Value> {
-        let mut os: Vec<Value> = self
-            .records
-            .children(ctx, &OBJECT, "/bucket", bucket)
-            .into_iter()
-            .filter(|o| o["key"].as_str().is_some_and(|k| k.starts_with(prefix)))
-            .collect();
-        os.sort_by(|a, b| a["key"].as_str().cmp(&b["key"].as_str()));
-        os
-    }
-
-    fn put_object(
-        &self,
-        ctx: &RequestContext,
-        input: &OpInput,
-        bucket: &str,
-        key: &str,
-    ) -> Result<OpOutput, CloudError> {
-        let b = self.bucket(ctx, bucket)?;
-        let data = &input.raw;
-        let etag: String = mcle_cloud_ibm::hash::md5(data)
-            .iter()
-            .map(|x| format!("{x:02x}"))
-            .collect();
-        let version = if b["versioning"] == "Enabled" {
-            self.records.uuid()
-        } else {
-            "null".to_string()
-        };
-        let o = json!({
-            "key": key, "bucket": bucket, "size": data.len(), "etag": etag, "version_id": version,
-            "content_type": input.header("content-type").unwrap_or("binary/octet-stream"),
-            "last_modified": self.records.now(), "data": B64.encode(data),
-        });
-        self.records
-            .put(ctx, &OBJECT, &format!("{bucket}/{key}"), &o)?;
-        Ok(object_headers(OpOutput::empty(200), &o))
-    }
-
     fn bucket(&self, ctx: &RequestContext, name: &str) -> Result<Value, CloudError> {
         self.records
             .find(ctx, &BUCKET, name)
@@ -286,6 +317,9 @@ impl Cos {
         let name = input.param("bucket").unwrap_or_default().to_string();
         let key = input.param("key").unwrap_or_default().to_string();
         let body = &input.body;
+        if let Some(op) = s3_op(op, input) {
+            return self.objects.serve(ctx, op, &name, &key, input);
+        }
         match op {
             "list_buckets" => Ok(self.list(ctx, input, false)),
             "list_buckets_extended" => Ok(self.list(ctx, input, true)),
@@ -299,86 +333,10 @@ impl Cos {
                 }
                 Ok(out)
             }
-            "list_objects" => {
-                self.bucket(ctx, &name)?;
-                let prefix = input.query("prefix").unwrap_or_default();
-                let contents: Vec<Value> = self
-                    .objects(ctx, &name, prefix)
-                    .iter()
-                    .map(|o| {
-                        json!({"Key": o["key"], "LastModified": o["last_modified"],
-                        "ETag": format!("\"{}\"", o["etag"].as_str().unwrap_or_default()),
-                        "Size": o["size"], "StorageClass": "STANDARD"})
-                    })
-                    .collect();
-                Ok(xml::output(
-                    200,
-                    "ListBucketResult",
-                    &json!({"Name": name, "Prefix": prefix, "Marker": "", "MaxKeys": 1000,
-                        "IsTruncated": "false", "Contents": contents}),
-                ))
-            }
-            "list_object_versions" => {
-                self.bucket(ctx, &name)?;
-                let prefix = input.query("prefix").unwrap_or_default();
-                let versions: Vec<Value> = self
-                    .objects(ctx, &name, prefix)
-                    .iter()
-                    .map(|o| {
-                        json!({"Key": o["key"], "VersionId": o["version_id"], "IsLatest": "true",
-                        "LastModified": o["last_modified"], "Size": o["size"],
-                        "ETag": format!("\"{}\"", o["etag"].as_str().unwrap_or_default())})
-                    })
-                    .collect();
-                Ok(xml::output(
-                    200,
-                    "ListVersionsResult",
-                    &json!({"Name": name, "Prefix": prefix, "KeyMarker": "", "VersionIdMarker": "",
-                        "MaxKeys": 1000, "IsTruncated": "false", "Version": versions}),
-                ))
-            }
-            "put_object" => self.put_object(ctx, input, &name, &key),
-            "head_object" => {
-                let o = self.object(ctx, &name, &key)?;
-                let out = OpOutput::empty(200)
-                    .with_header(
-                        "content-type",
-                        o["content_type"].as_str().unwrap_or_default(),
-                    )
-                    .with_header("content-length", o["size"].to_string());
-                Ok(object_headers(out, &o))
-            }
-            "get_object" => {
-                let o = self.object(ctx, &name, &key)?;
-                let data = B64
-                    .decode(o["data"].as_str().unwrap_or_default())
-                    .unwrap_or_default();
-                let out = OpOutput {
-                    status: 200,
-                    headers: Vec::new(),
-                    body: Body::Bytes {
-                        content_type: o["content_type"].as_str().unwrap_or_default().to_string(),
-                        data: Bytes::from(data),
-                    },
-                };
-                Ok(object_headers(out, &o))
-            }
-            "delete_object" => {
-                self.bucket(ctx, &name)?;
-                let id = format!("{name}/{key}");
-                let matches = self.records.find(ctx, &OBJECT, &id).is_some_and(|o| {
-                    input
-                        .query("versionId")
-                        .is_none_or(|v| o["version_id"] == v)
-                });
-                if matches {
-                    self.records.delete(ctx, &OBJECT, &id)?;
-                }
-                Ok(OpOutput::empty(204))
-            }
             "delete_bucket" => {
-                self.bucket(ctx, &name)?;
-                if !self.objects(ctx, &name, "").is_empty() {
+                let engine = self.objects.engine();
+                let b = self.objects.buckets().key(ctx, &name)?;
+                if !engine.is_empty(&ctx.sandbox, &b) {
                     return Err(s3(
                         409,
                         "BucketNotEmpty",
@@ -386,6 +344,7 @@ impl Cos {
                     ));
                 }
                 self.records.delete(ctx, &BUCKET, &name)?;
+                engine.purge(&ctx.sandbox, &b);
                 Ok(OpOutput::empty(204))
             }
             "get_bucket_versioning" => {

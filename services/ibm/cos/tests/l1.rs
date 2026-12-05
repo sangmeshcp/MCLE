@@ -140,8 +140,19 @@ async fn buckets() {
         .text()
         .contains("<VersionId>"));
     assert_eq!(call(&s, "DELETE", "/bk1", "").await.status, 409);
-    assert_eq!(call(&s, "DELETE", "/bk1/dir/a.bin", "").await.status, 204);
+    let version = h.header("x-amz-version-id").unwrap().to_string();
+    let marker = call(&s, "DELETE", "/bk1/dir/a.bin", "").await;
+    assert_eq!(marker.status, 204);
     assert_eq!(call(&s, "GET", "/bk1/dir/a.bin", "").await.status, 404);
+    // The bucket is versioned: the old version and the delete marker keep it non-empty.
+    assert_eq!(call(&s, "DELETE", "/bk1", "").await.status, 409);
+    for v in [
+        version,
+        marker.header("x-amz-version-id").unwrap().to_string(),
+    ] {
+        let path = format!("/bk1/dir/a.bin?versionId={v}");
+        assert_eq!(call(&s, "DELETE", &path, "").await.status, 204);
+    }
     assert_eq!(call(&s, "DELETE", "/bk1", "").await.status, 204);
     assert_eq!(call(&s, "DELETE", "/bk1", "").await.status, 404);
 }

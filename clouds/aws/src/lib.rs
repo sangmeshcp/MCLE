@@ -2,14 +2,14 @@
 
 pub mod authz;
 pub mod cbor;
-pub mod chunked;
 pub mod keys;
-pub mod md5;
 pub mod query;
 pub mod sessions;
 pub mod shaper;
 pub mod template;
 pub mod xml;
+
+pub use mcle_s3::{chunked, md5};
 
 use bytes::Bytes;
 use mcle_identity::parse_sigv4;

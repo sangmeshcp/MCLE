@@ -977,6 +977,7 @@ dependencies = [
  "mcle-core",
  "mcle-engine-crud",
  "mcle-identity",
+ "mcle-s3",
  "mcle-sdk",
  "quick-xml",
  "serde",
@@ -1154,6 +1155,17 @@ dependencies = [
  "bytes",
  "mcle-sdk",
  "tokio",
+]
+
+[[package]]
+name = "mcle-s3"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "mcle-engine-object",
+ "mcle-sdk",
+ "serde_json",
+ "time",
 ]
 
 [[package]]
@@ -1452,6 +1464,7 @@ dependencies = [
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-engine-object",
+ "mcle-s3",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2350,6 +2363,8 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-cloud-ibm",
+ "mcle-engine-object",
+ "mcle-s3",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

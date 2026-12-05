@@ -1,7 +1,6 @@
 //! S3 object operations on the shared object engine.
 
-use super::{err, tag_set, tags_from_body, NS, S3};
-use mcle_cloud_aws::{md5, query::xml_output, xml::escape};
+use crate::{err, escape, md5, tag_set, tags_from_body, xml_output, S3Objects, NS};
 use mcle_engine_object::{
     parse_range, Conditions, Deleted, ListQuery, Listed, NewObject, ObjectError, Part,
     Precondition, Version, Versioning,
@@ -57,8 +56,8 @@ fn multipart_etag(parts: &[&Part]) -> String {
 }
 
 fn body_bytes(input: &OpInput) -> Result<Vec<u8>, CloudError> {
-    if mcle_cloud_aws::chunked::is_chunked(&input.headers) {
-        mcle_cloud_aws::chunked::decode(&input.raw).ok_or_else(|| {
+    if crate::chunked::is_chunked(&input.headers) {
+        crate::chunked::decode(&input.raw).ok_or_else(|| {
             CloudError::invalid("malformed aws-chunked body").with_code("IncompleteBody")
         })
     } else {
@@ -105,7 +104,7 @@ fn meta_from(input: &OpInput) -> Value {
     json!({
         "ContentType": h("content-type").unwrap_or_else(|| "binary/octet-stream".into()),
         "CacheControl": h("cache-control"),
-        "ContentEncoding": h("content-encoding").and_then(|e| mcle_cloud_aws::chunked::content_encoding(&e)),
+        "ContentEncoding": h("content-encoding").and_then(|e| crate::chunked::content_encoding(&e)),
         "ContentDisposition": h("content-disposition"),
         "ContentLanguage": h("content-language"),
         "Expires": h("expires"),
@@ -257,77 +256,7 @@ fn max_keys(input: &OpInput, name: &str) -> Result<usize, CloudError> {
     }
 }
 
-impl S3 {
-    pub(crate) fn bucket_key(ctx: &RequestContext, bucket: &str) -> String {
-        format!("{}/{bucket}", Self::scope(ctx).0)
-    }
-
-    pub(crate) fn versioning(&self, ctx: &RequestContext, bucket: &str) -> Versioning {
-        let (account, region) = Self::scope(ctx);
-        let rec = self.generic.engine().get(
-            &ctx.sandbox,
-            "bucket",
-            &format!("{account}/{region}/{bucket}"),
-        );
-        let conf = rec.map(|r| r.body["VersioningConfiguration"].clone());
-        let status = conf
-            .as_ref()
-            .and_then(|c| {
-                c.get("Status")
-                    .or_else(|| c.pointer("/VersioningConfiguration/Status"))
-            })
-            .and_then(Value::as_str);
-        match status {
-            Some("Enabled") => Versioning::Enabled,
-            Some("Suspended") => Versioning::Suspended,
-            _ => Versioning::Unversioned,
-        }
-    }
-
-    /// Objects stored by earlier releases, before the object engine, move into it on first use.
-    pub(crate) fn adopt_legacy(&self, ctx: &RequestContext, bucket: &str) {
-        let owner = format!("{}/", Self::bucket_key(ctx, bucket));
-        for (k, o) in self.legacy.list(&ctx.sandbox, &owner) {
-            let key = k[owner.len()..].to_string();
-            let data = base64_decode(o["Data"].as_str().unwrap_or_default());
-            let modified = o["LastModified"]
-                .as_str()
-                .and_then(|t| OffsetDateTime::parse(t, &Rfc3339).ok())
-                .unwrap_or_else(|| self.host.clock.now());
-            let mut meta = o.clone();
-            if let Some(m) = meta.as_object_mut() {
-                for f in [
-                    "Key",
-                    "ETag",
-                    "Size",
-                    "Data",
-                    "LastModified",
-                    "LastModifiedHttp",
-                ] {
-                    m.remove(f);
-                }
-            }
-            let entry = mcle_engine_object::Entry {
-                versions: vec![Version {
-                    id: mcle_engine_object::NULL_VERSION.into(),
-                    delete_marker: false,
-                    etag: o["ETag"].as_str().unwrap_or_default().to_string(),
-                    data,
-                    modified,
-                    parts: Vec::new(),
-                    meta,
-                }],
-            };
-            if self
-                .objects
-                .adopt(&ctx.sandbox, &Self::bucket_key(ctx, bucket), &key, &entry)
-                .is_ok()
-            {
-                self.legacy.delete(&ctx.sandbox, &k);
-            }
-        }
-    }
-
+impl S3Objects {
     fn object_headers(v: &Version, versioning: Versioning) -> Vec<(String, String)> {
         let m = &v.meta;
         let mut h = vec![
@@ -363,18 +292,18 @@ impl S3 {
         h
     }
 
-    pub(crate) fn object_op(
+    /// Serves object operation `op` (S3's operation name) on `bucket` and `key`.
+    pub fn serve(
         &self,
         ctx: &RequestContext,
         op: &str,
+        bucket: &str,
+        key: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
-        let bucket = input.param("Bucket").unwrap_or_default().to_string();
-        self.check_bucket(ctx, &bucket)?;
-        self.adopt_legacy(ctx, &bucket);
-        let key = input.param("Key").unwrap_or_default().to_string();
-        let b = Self::bucket_key(ctx, &bucket);
-        let versioning = self.versioning(ctx, &bucket);
+        let (bucket, key) = (bucket.to_string(), key.to_string());
+        let b = self.buckets.key(ctx, &bucket)?;
+        let versioning = self.buckets.versioning(ctx, &bucket);
         let version_id = input.query("versionId").filter(|v| !v.is_empty());
         let sb = &ctx.sandbox;
         match op {
@@ -832,11 +761,10 @@ impl S3 {
             .split('&')
             .find_map(|kv| kv.strip_prefix("versionId="))
             .map(percent_decode);
-        self.check_bucket(ctx, sb_name)?;
-        self.adopt_legacy(ctx, sb_name);
+        let src_bucket = self.buckets.key(ctx, sb_name)?;
         let v = self
             .objects
-            .get(&ctx.sandbox, &Self::bucket_key(ctx, sb_name), sk, version.as_deref())
+            .get(&ctx.sandbox, &src_bucket, sk, version.as_deref())
             .map_err(|e| match e {
                 ObjectError::DeleteMarker(_) if version.is_some() => invalid(
                     "InvalidRequest",
@@ -847,8 +775,8 @@ impl S3 {
         conditions(input, "x-amz-copy-source-")
             .check(Some(&v), false)
             .map_err(|_| precondition_failed())?;
-        let reported =
-            (self.versioning(ctx, sb_name) != Versioning::Unversioned).then(|| v.id.clone());
+        let reported = (self.buckets.versioning(ctx, sb_name) != Versioning::Unversioned)
+            .then(|| v.id.clone());
         Ok((v, reported))
     }
 
@@ -900,7 +828,7 @@ impl S3 {
             .objects
             .put(
                 &ctx.sandbox,
-                &Self::bucket_key(ctx, bucket),
+                &self.buckets.key(ctx, bucket)?,
                 key,
                 obj,
                 versioning,

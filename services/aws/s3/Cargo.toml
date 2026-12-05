@@ -13,6 +13,7 @@ serde_json.workspace = true
 mcle-cloud-aws.workspace = true
 mcle-engine-crud.workspace = true
 mcle-engine-object.workspace = true
+mcle-s3.workspace = true
 mcle-sdk.workspace = true
 async-trait.workspace = true
 

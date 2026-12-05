@@ -2,10 +2,12 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
-mod objects;
 
-use mcle_engine_crud::{GenericCrudFacade, NoShaper};
-use mcle_engine_object::ObjectEngine;
+use base64::engine::general_purpose::STANDARD as B64;
+use base64::Engine as _;
+use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
+use mcle_engine_object::{Entry, ObjectEngine, Version, Versioning, NULL_VERSION};
+use mcle_s3::{err, Buckets, S3Objects};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -13,22 +15,25 @@ use mcle_sdk::{
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
-
-const NS: &str = "http://s3.amazonaws.com/doc/2006-03-01/";
+use time::format_description::well_known::Rfc3339;
+use time::OffsetDateTime;
 
 /// Buckets and their sub-resources are generic CRUD; objects are the object engine's.
 pub struct S3 {
     generic: GenericCrudFacade,
-    host: Host,
-    objects: ObjectEngine,
-    /// Objects as stored before the object engine; moved into it on first use of a bucket.
-    legacy: Store<Value>,
+    objects: S3Objects,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let shaper = adapter
         .crud_shaper(gen::MANIFEST.protocol)
         .unwrap_or_else(|| Arc::new(NoShaper));
+    let buckets = Arc::new(S3Buckets {
+        crud: CrudEngine::new(host),
+        objects: ObjectEngine::new(host),
+        legacy: Store::new(host.state.clone(), "aws-s3-objects"),
+        host: host.clone(),
+    });
     Arc::new(S3 {
         generic: GenericCrudFacade::new(
             host,
@@ -38,35 +43,117 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
-        host: host.clone(),
-        objects: ObjectEngine::new(host),
-        legacy: Store::new(host.state.clone(), "aws-s3-objects"),
+        objects: S3Objects::new(host, buckets),
     })
 }
 
-fn err(kind: ErrorKind, code: &str, msg: &str) -> CloudError {
-    CloudError::new(kind, msg).with_code(code)
+fn scope(ctx: &RequestContext) -> (String, String) {
+    match &ctx.scope {
+        Scope::Aws { account, region } => (account.clone(), region.clone()),
+        _ => ("000000000000".into(), "us-east-1".into()),
+    }
 }
 
-/// `key=value&…` (the `x-amz-tagging` header) as an S3 TagSet.
-fn tag_set(header: Option<&str>) -> Value {
-    let tags: Vec<Value> = header
-        .unwrap_or_default()
-        .split('&')
-        .filter(|p| !p.is_empty())
-        .map(|p| {
-            let (k, v) = p.split_once('=').unwrap_or((p, ""));
-            json!({"Key": mcle_sdk::util::percent_decode(k), "Value": mcle_sdk::util::percent_decode(v)})
-        })
-        .collect();
-    json!(tags)
+/// Object-engine keys are `{account}/{bucket}`; bucket records are `{account}/{region}/{bucket}`.
+fn bucket_key(ctx: &RequestContext, bucket: &str) -> String {
+    format!("{}/{bucket}", scope(ctx).0)
 }
 
-fn tags_from_body(body: &Value) -> Value {
-    match body.pointer("/Tagging/TagSet/Tag") {
-        Some(Value::Array(a)) => json!(a),
-        Some(one @ Value::Object(_)) => json!([one]),
-        _ => json!([]),
+fn record_id(ctx: &RequestContext, bucket: &str) -> String {
+    let (account, region) = scope(ctx);
+    format!("{account}/{region}/{bucket}")
+}
+
+fn no_such_bucket() -> CloudError {
+    err(
+        ErrorKind::NotFound,
+        "NoSuchBucket",
+        "The specified bucket does not exist",
+    )
+}
+
+struct S3Buckets {
+    crud: CrudEngine,
+    objects: ObjectEngine,
+    /// Objects as stored before the object engine; moved into it on first use of a bucket.
+    legacy: Store<Value>,
+    host: Host,
+}
+
+impl S3Buckets {
+    fn adopt_legacy(&self, ctx: &RequestContext, bucket: &str) {
+        let key = bucket_key(ctx, bucket);
+        let owner = format!("{key}/");
+        for (k, o) in self.legacy.list(&ctx.sandbox, &owner) {
+            let name = k[owner.len()..].to_string();
+            let data = B64
+                .decode(o["Data"].as_str().unwrap_or_default())
+                .unwrap_or_default();
+            let modified = o["LastModified"]
+                .as_str()
+                .and_then(|t| OffsetDateTime::parse(t, &Rfc3339).ok())
+                .unwrap_or_else(|| self.host.clock.now());
+            let mut meta = o.clone();
+            if let Some(m) = meta.as_object_mut() {
+                for f in [
+                    "Key",
+                    "ETag",
+                    "Size",
+                    "Data",
+                    "LastModified",
+                    "LastModifiedHttp",
+                ] {
+                    m.remove(f);
+                }
+            }
+            let entry = Entry {
+                versions: vec![Version {
+                    id: NULL_VERSION.into(),
+                    delete_marker: false,
+                    etag: o["ETag"].as_str().unwrap_or_default().to_string(),
+                    data,
+                    modified,
+                    parts: Vec::new(),
+                    meta,
+                }],
+            };
+            if self
+                .objects
+                .adopt(&ctx.sandbox, &key, &name, &entry)
+                .is_ok()
+            {
+                self.legacy.delete(&ctx.sandbox, &k);
+            }
+        }
+    }
+}
+
+impl Buckets for S3Buckets {
+    fn key(&self, ctx: &RequestContext, bucket: &str) -> Result<String, CloudError> {
+        self.crud
+            .get(&ctx.sandbox, "bucket", &record_id(ctx, bucket))
+            .ok_or_else(no_such_bucket)?;
+        self.adopt_legacy(ctx, bucket);
+        Ok(bucket_key(ctx, bucket))
+    }
+
+    fn versioning(&self, ctx: &RequestContext, bucket: &str) -> Versioning {
+        let rec = self
+            .crud
+            .get(&ctx.sandbox, "bucket", &record_id(ctx, bucket));
+        let conf = rec.map(|r| r.body["VersioningConfiguration"].clone());
+        let status = conf
+            .as_ref()
+            .and_then(|c| {
+                c.get("Status")
+                    .or_else(|| c.pointer("/VersioningConfiguration/Status"))
+            })
+            .and_then(Value::as_str);
+        match status {
+            Some("Enabled") => Versioning::Enabled,
+            Some("Suspended") => Versioning::Suspended,
+            _ => Versioning::Unversioned,
+        }
     }
 }
 
@@ -89,13 +176,6 @@ fn object_op<'a>(name: &'a str, input: &OpInput) -> &'a str {
 }
 
 impl S3 {
-    fn scope(ctx: &RequestContext) -> (String, String) {
-        match &ctx.scope {
-            Scope::Aws { account, region } => (account.clone(), region.clone()),
-            _ => ("000000000000".into(), "us-east-1".into()),
-        }
-    }
-
     /// Lifecycle rules go through the generic facade; the transition size default is a header,
     /// kept on the bucket and echoed on every lifecycle response.
     async fn lifecycle(
@@ -105,11 +185,7 @@ impl S3 {
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         const HEADER: &str = "x-amz-transition-default-minimum-object-size";
-        let (account, region) = Self::scope(ctx);
-        let id = format!(
-            "{account}/{region}/{}",
-            input.param("Bucket").unwrap_or_default()
-        );
+        let id = record_id(ctx, input.param("Bucket").unwrap_or_default());
         let requested = input.header(HEADER).map(str::to_string);
         let out = self.generic.serve(ctx, meta, input).await?;
         let engine = self.generic.engine();
@@ -130,29 +206,6 @@ impl S3 {
                 .unwrap_or_else(|| "all_storage_classes_128K".into()),
         };
         Ok(out.with_header(HEADER, size))
-    }
-
-    pub(crate) fn check_bucket(
-        &self,
-        ctx: &RequestContext,
-        bucket: &str,
-    ) -> Result<(), CloudError> {
-        let (account, region) = Self::scope(ctx);
-        self.generic
-            .engine()
-            .get(
-                &ctx.sandbox,
-                "bucket",
-                &format!("{account}/{region}/{bucket}"),
-            )
-            .map(|_| ())
-            .ok_or_else(|| {
-                err(
-                    ErrorKind::NotFound,
-                    "NoSuchBucket",
-                    "The specified bucket does not exist",
-                )
-            })
     }
 }
 
@@ -179,9 +232,12 @@ impl ServiceFacade for S3 {
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         if meta.name == "DeleteBucket" {
             let bucket = input.param("Bucket").unwrap_or_default().to_string();
-            self.adopt_legacy(ctx, &bucket);
-            let key = Self::bucket_key(ctx, &bucket);
-            if !self.objects.is_empty(&ctx.sandbox, &key) {
+            let engine = self.objects.engine();
+            let key = match self.objects.buckets().key(ctx, &bucket) {
+                Ok(k) => k,
+                Err(_) => return self.generic.serve(ctx, meta, input).await,
+            };
+            if !engine.is_empty(&ctx.sandbox, &key) {
                 return Err(err(
                     ErrorKind::Conflict,
                     "BucketNotEmpty",
@@ -190,7 +246,7 @@ impl ServiceFacade for S3 {
                 .with_status(409));
             }
             let out = self.generic.serve(ctx, meta, input).await?;
-            self.objects.purge(&ctx.sandbox, &key);
+            engine.purge(&ctx.sandbox, &key);
             return Ok(out);
         }
         if matches!(
@@ -202,6 +258,9 @@ impl ServiceFacade for S3 {
         if meta.crud.is_some() {
             return self.generic.serve(ctx, meta, input).await;
         }
-        self.object_op(ctx, object_op(meta.name, &input), &input)
+        let bucket = input.param("Bucket").unwrap_or_default();
+        let key = input.param("Key").unwrap_or_default();
+        self.objects
+            .serve(ctx, object_op(meta.name, &input), bucket, key, &input)
     }
 }
