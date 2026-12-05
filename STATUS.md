@@ -20,7 +20,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | generic | 62 | 55 | 7 | 0 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 9 | 0 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | generic | 70 | 70 | 0 | 0 | 0 | 70/70 |
-| aws | [ElastiCache](#aws-elasticache) | T1 | generic | 77 | 77 | 0 | 0 | 0 | 77/77 |
+| aws | [ElastiCache](#aws-elasticache) | T1 | custom | 77 | 49 | 28 | 0 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 34 | 17 | 0 | 0 | 51/51 |
 | aws | [EventBridge](#aws-events) | T0 | generic | 57 | 48 | 9 | 0 | 0 | 57/57 |
 | aws | [IAM](#aws-iam) | T0 | custom | 210 | 158 | 0 | 52 | 0 | 210/210 |
@@ -1722,51 +1722,51 @@ ElastiCache — `mcle-svc-aws-elasticache` — spec `specs/aws/api/elasticache.j
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `AddTagsToResource` | L0 | — | `elasticache:AddTagsToResource` | — | none | control |
+| `AddTagsToResource` | L1 | ✔ | `elasticache:AddTagsToResource` | custom | none | control |
 | `AuthorizeCacheSecurityGroupIngress` | L0 | — | `elasticache:AuthorizeCacheSecurityGroupIngress` | — | none | control |
 | `BatchApplyUpdateAction` | L0 | — | `elasticache:BatchApplyUpdateAction` | — | none | control |
 | `BatchStopUpdateAction` | L0 | — | `elasticache:BatchStopUpdateAction` | — | none | control |
 | `CompleteMigration` | L0 | — | `elasticache:CompleteMigration` | — | none | control |
 | `CopyServerlessCacheSnapshot` | L0 | — | `elasticache:CopyServerlessCacheSnapshot` | — | none | control |
 | `CopySnapshot` | L0 | — | `elasticache:CopySnapshot` | — | none | control |
-| `CreateCacheCluster` | L0 | — | `elasticache:CreateCacheCluster` | — | none | control |
-| `CreateCacheParameterGroup` | L0 | — | `elasticache:CreateCacheParameterGroup` | — | none | control |
+| `CreateCacheCluster` | L1 | ✔ | `elasticache:CreateCacheCluster` | custom | none | control |
+| `CreateCacheParameterGroup` | L1 | ✔ | `elasticache:CreateCacheParameterGroup` | custom | none | control |
 | `CreateCacheSecurityGroup` | L0 | — | `elasticache:CreateCacheSecurityGroup` | — | none | control |
-| `CreateCacheSubnetGroup` | L0 | — | `elasticache:CreateCacheSubnetGroup` | — | none | control |
+| `CreateCacheSubnetGroup` | L1 | ✔ | `elasticache:CreateCacheSubnetGroup` | custom | none | control |
 | `CreateGlobalReplicationGroup` | L0 | — | `elasticache:CreateGlobalReplicationGroup` | — | none | control |
-| `CreateReplicationGroup` | L0 | — | `elasticache:CreateReplicationGroup` | — | none | control |
-| `CreateServerlessCache` | L0 | — | `elasticache:CreateServerlessCache` | — | none | control |
+| `CreateReplicationGroup` | L1 | ✔ | `elasticache:CreateReplicationGroup` | custom | none | control |
+| `CreateServerlessCache` | L1 | ✔ | `elasticache:CreateServerlessCache` | custom | none | control |
 | `CreateServerlessCacheSnapshot` | L0 | — | `elasticache:CreateServerlessCacheSnapshot` | — | none | control |
 | `CreateSnapshot` | L0 | — | `elasticache:CreateSnapshot` | — | none | control |
 | `CreateUser` | L0 | — | `elasticache:CreateUser` | — | none | control |
 | `CreateUserGroup` | L0 | — | `elasticache:CreateUserGroup` | — | none | control |
 | `DecreaseNodeGroupsInGlobalReplicationGroup` | L0 | — | `elasticache:DecreaseNodeGroupsInGlobalReplicationGroup` | — | none | control |
-| `DecreaseReplicaCount` | L0 | — | `elasticache:DecreaseReplicaCount` | — | none | control |
-| `DeleteCacheCluster` | L0 | — | `elasticache:DeleteCacheCluster` | — | none | control |
-| `DeleteCacheParameterGroup` | L0 | — | `elasticache:DeleteCacheParameterGroup` | — | none | control |
+| `DecreaseReplicaCount` | L1 | ✔ | `elasticache:DecreaseReplicaCount` | custom | none | control |
+| `DeleteCacheCluster` | L1 | ✔ | `elasticache:DeleteCacheCluster` | custom | none | control |
+| `DeleteCacheParameterGroup` | L1 | ✔ | `elasticache:DeleteCacheParameterGroup` | custom | none | control |
 | `DeleteCacheSecurityGroup` | L0 | — | `elasticache:DeleteCacheSecurityGroup` | — | none | control |
-| `DeleteCacheSubnetGroup` | L0 | — | `elasticache:DeleteCacheSubnetGroup` | — | none | control |
+| `DeleteCacheSubnetGroup` | L1 | ✔ | `elasticache:DeleteCacheSubnetGroup` | custom | none | control |
 | `DeleteGlobalReplicationGroup` | L0 | — | `elasticache:DeleteGlobalReplicationGroup` | — | none | control |
-| `DeleteReplicationGroup` | L0 | — | `elasticache:DeleteReplicationGroup` | — | none | control |
-| `DeleteServerlessCache` | L0 | — | `elasticache:DeleteServerlessCache` | — | none | control |
+| `DeleteReplicationGroup` | L1 | ✔ | `elasticache:DeleteReplicationGroup` | custom | none | control |
+| `DeleteServerlessCache` | L1 | ✔ | `elasticache:DeleteServerlessCache` | custom | none | control |
 | `DeleteServerlessCacheSnapshot` | L0 | — | `elasticache:DeleteServerlessCacheSnapshot` | — | none | control |
 | `DeleteSnapshot` | L0 | — | `elasticache:DeleteSnapshot` | — | none | control |
 | `DeleteUser` | L0 | — | `elasticache:DeleteUser` | — | none | control |
 | `DeleteUserGroup` | L0 | — | `elasticache:DeleteUserGroup` | — | none | control |
-| `DescribeCacheClusters` | L0 | — | `elasticache:DescribeCacheClusters` | — | none | control |
-| `DescribeCacheEngineVersions` | L0 | — | `elasticache:DescribeCacheEngineVersions` | — | none | control |
-| `DescribeCacheParameterGroups` | L0 | — | `elasticache:DescribeCacheParameterGroups` | — | none | control |
-| `DescribeCacheParameters` | L0 | — | `elasticache:DescribeCacheParameters` | — | none | control |
+| `DescribeCacheClusters` | L1 | ✔ | `elasticache:DescribeCacheClusters` | custom | none | control |
+| `DescribeCacheEngineVersions` | L1 | ✔ | `elasticache:DescribeCacheEngineVersions` | custom | none | control |
+| `DescribeCacheParameterGroups` | L1 | ✔ | `elasticache:DescribeCacheParameterGroups` | custom | none | control |
+| `DescribeCacheParameters` | L1 | ✔ | `elasticache:DescribeCacheParameters` | custom | none | control |
 | `DescribeCacheSecurityGroups` | L0 | — | `elasticache:DescribeCacheSecurityGroups` | — | none | control |
-| `DescribeCacheSubnetGroups` | L0 | — | `elasticache:DescribeCacheSubnetGroups` | — | none | control |
+| `DescribeCacheSubnetGroups` | L1 | ✔ | `elasticache:DescribeCacheSubnetGroups` | custom | none | control |
 | `DescribeEngineDefaultParameters` | L0 | — | `elasticache:DescribeEngineDefaultParameters` | — | none | control |
 | `DescribeEvents` | L0 | — | `elasticache:DescribeEvents` | — | none | control |
 | `DescribeGlobalReplicationGroups` | L0 | — | `elasticache:DescribeGlobalReplicationGroups` | — | none | control |
-| `DescribeReplicationGroups` | L0 | — | `elasticache:DescribeReplicationGroups` | — | none | control |
+| `DescribeReplicationGroups` | L1 | ✔ | `elasticache:DescribeReplicationGroups` | custom | none | control |
 | `DescribeReservedCacheNodes` | L0 | — | `elasticache:DescribeReservedCacheNodes` | — | none | control |
 | `DescribeReservedCacheNodesOfferings` | L0 | — | `elasticache:DescribeReservedCacheNodesOfferings` | — | none | control |
 | `DescribeServerlessCacheSnapshots` | L0 | — | `elasticache:DescribeServerlessCacheSnapshots` | — | none | control |
-| `DescribeServerlessCaches` | L0 | — | `elasticache:DescribeServerlessCaches` | — | none | control |
+| `DescribeServerlessCaches` | L1 | ✔ | `elasticache:DescribeServerlessCaches` | custom | none | control |
 | `DescribeServiceUpdates` | L0 | — | `elasticache:DescribeServiceUpdates` | — | none | control |
 | `DescribeSnapshots` | L0 | — | `elasticache:DescribeSnapshots` | — | none | control |
 | `DescribeUpdateActions` | L0 | — | `elasticache:DescribeUpdateActions` | — | none | control |
@@ -1776,24 +1776,24 @@ ElastiCache — `mcle-svc-aws-elasticache` — spec `specs/aws/api/elasticache.j
 | `ExportServerlessCacheSnapshot` | L0 | — | `elasticache:ExportServerlessCacheSnapshot` | — | none | control |
 | `FailoverGlobalReplicationGroup` | L0 | — | `elasticache:FailoverGlobalReplicationGroup` | — | none | control |
 | `IncreaseNodeGroupsInGlobalReplicationGroup` | L0 | — | `elasticache:IncreaseNodeGroupsInGlobalReplicationGroup` | — | none | control |
-| `IncreaseReplicaCount` | L0 | — | `elasticache:IncreaseReplicaCount` | — | none | control |
+| `IncreaseReplicaCount` | L1 | ✔ | `elasticache:IncreaseReplicaCount` | custom | none | control |
 | `ListAllowedNodeTypeModifications` | L0 | — | `elasticache:ListAllowedNodeTypeModifications` | — | none | control |
-| `ListTagsForResource` | L0 | — | `elasticache:ListTagsForResource` | — | none | control |
-| `ModifyCacheCluster` | L0 | — | `elasticache:ModifyCacheCluster` | — | none | control |
-| `ModifyCacheParameterGroup` | L0 | — | `elasticache:ModifyCacheParameterGroup` | — | none | control |
-| `ModifyCacheSubnetGroup` | L0 | — | `elasticache:ModifyCacheSubnetGroup` | — | none | control |
+| `ListTagsForResource` | L1 | ✔ | `elasticache:ListTagsForResource` | custom | none | control |
+| `ModifyCacheCluster` | L1 | ✔ | `elasticache:ModifyCacheCluster` | custom | none | control |
+| `ModifyCacheParameterGroup` | L1 | ✔ | `elasticache:ModifyCacheParameterGroup` | custom | none | control |
+| `ModifyCacheSubnetGroup` | L1 | ✔ | `elasticache:ModifyCacheSubnetGroup` | custom | none | control |
 | `ModifyGlobalReplicationGroup` | L0 | — | `elasticache:ModifyGlobalReplicationGroup` | — | none | control |
-| `ModifyReplicationGroup` | L0 | — | `elasticache:ModifyReplicationGroup` | — | none | control |
+| `ModifyReplicationGroup` | L1 | ✔ | `elasticache:ModifyReplicationGroup` | custom | none | control |
 | `ModifyReplicationGroupShardConfiguration` | L0 | — | `elasticache:ModifyReplicationGroupShardConfiguration` | — | none | control |
-| `ModifyServerlessCache` | L0 | — | `elasticache:ModifyServerlessCache` | — | none | control |
+| `ModifyServerlessCache` | L1 | ✔ | `elasticache:ModifyServerlessCache` | custom | none | control |
 | `ModifyUser` | L0 | — | `elasticache:ModifyUser` | — | none | control |
 | `ModifyUserGroup` | L0 | — | `elasticache:ModifyUserGroup` | — | none | control |
 | `PrepareMigration` | L0 | — | `elasticache:PrepareMigration` | — | none | control |
 | `PurchaseReservedCacheNodesOffering` | L0 | — | `elasticache:PurchaseReservedCacheNodesOffering` | — | none | control |
 | `RebalanceSlotsInGlobalReplicationGroup` | L0 | — | `elasticache:RebalanceSlotsInGlobalReplicationGroup` | — | none | control |
 | `RebootCacheCluster` | L0 | — | `elasticache:RebootCacheCluster` | — | none | control |
-| `RemoveTagsFromResource` | L0 | — | `elasticache:RemoveTagsFromResource` | — | none | control |
-| `ResetCacheParameterGroup` | L0 | — | `elasticache:ResetCacheParameterGroup` | — | none | control |
+| `RemoveTagsFromResource` | L1 | ✔ | `elasticache:RemoveTagsFromResource` | custom | none | control |
+| `ResetCacheParameterGroup` | L1 | ✔ | `elasticache:ResetCacheParameterGroup` | custom | none | control |
 | `RevokeCacheSecurityGroupIngress` | L0 | — | `elasticache:RevokeCacheSecurityGroupIngress` | — | none | control |
 | `StartMigration` | L0 | — | `elasticache:StartMigration` | — | none | control |
 | `StopMigration` | L0 | — | `elasticache:StopMigration` | — | none | control |

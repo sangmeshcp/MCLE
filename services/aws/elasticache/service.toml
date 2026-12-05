@@ -5,7 +5,7 @@ display = "ElastiCache"
 tier = "T1"
 engines = ["crud"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
@@ -16,3 +16,123 @@ version = "2015-02-02"
 [defaults]
 level = "L0"
 plane = "control"
+
+[crud.resources.cache]
+display = "ElastiCache"
+xml_ops = "AddTagsToResource,CreateCacheCluster,CreateCacheParameterGroup,CreateCacheSubnetGroup,CreateReplicationGroup,CreateServerlessCache,DecreaseReplicaCount,DeleteCacheCluster,DeleteCacheParameterGroup,DeleteCacheSubnetGroup,DeleteReplicationGroup,DeleteServerlessCache,DescribeCacheClusters,DescribeCacheEngineVersions,DescribeCacheParameterGroups,DescribeCacheParameters,DescribeCacheSubnetGroups,DescribeReplicationGroups,DescribeServerlessCaches,IncreaseReplicaCount,ListTagsForResource,ModifyCacheCluster,ModifyCacheParameterGroup,ModifyCacheSubnetGroup,ModifyReplicationGroup,ModifyServerlessCache,RemoveTagsFromResource,ResetCacheParameterGroup"
+id_field = "ARN"
+arn_template = "arn:{partition}:elasticache:{region}:{account}:cluster:{name}"
+arn_output = "ARN"
+name_output = ""
+
+[ops.AddTagsToResource]
+custom = true
+level = "L1"
+
+[ops.CreateCacheCluster]
+custom = true
+level = "L1"
+
+[ops.CreateCacheParameterGroup]
+custom = true
+level = "L1"
+
+[ops.CreateCacheSubnetGroup]
+custom = true
+level = "L1"
+
+[ops.CreateReplicationGroup]
+custom = true
+level = "L1"
+
+[ops.CreateServerlessCache]
+custom = true
+level = "L1"
+
+[ops.DecreaseReplicaCount]
+custom = true
+level = "L1"
+
+[ops.DeleteCacheCluster]
+custom = true
+level = "L1"
+
+[ops.DeleteCacheParameterGroup]
+custom = true
+level = "L1"
+
+[ops.DeleteCacheSubnetGroup]
+custom = true
+level = "L1"
+
+[ops.DeleteReplicationGroup]
+custom = true
+level = "L1"
+
+[ops.DeleteServerlessCache]
+custom = true
+level = "L1"
+
+[ops.DescribeCacheClusters]
+custom = true
+level = "L1"
+
+[ops.DescribeCacheEngineVersions]
+custom = true
+level = "L1"
+
+[ops.DescribeCacheParameterGroups]
+custom = true
+level = "L1"
+
+[ops.DescribeCacheParameters]
+custom = true
+level = "L1"
+
+[ops.DescribeCacheSubnetGroups]
+custom = true
+level = "L1"
+
+[ops.DescribeReplicationGroups]
+custom = true
+level = "L1"
+
+[ops.DescribeServerlessCaches]
+custom = true
+level = "L1"
+
+[ops.IncreaseReplicaCount]
+custom = true
+level = "L1"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L1"
+
+[ops.ModifyCacheCluster]
+custom = true
+level = "L1"
+
+[ops.ModifyCacheParameterGroup]
+custom = true
+level = "L1"
+
+[ops.ModifyCacheSubnetGroup]
+custom = true
+level = "L1"
+
+[ops.ModifyReplicationGroup]
+custom = true
+level = "L1"
+
+[ops.ModifyServerlessCache]
+custom = true
+level = "L1"
+
+[ops.RemoveTagsFromResource]
+custom = true
+level = "L1"
+
+[ops.ResetCacheParameterGroup]
+custom = true
+level = "L1"

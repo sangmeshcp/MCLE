@@ -15,8 +15,8 @@ pub trait Api: Send + Sync {
     async fn add_tags_to_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AddTagsToResourceMessage>,
+    ) -> Result<TagListMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn authorize_cache_security_group_ingress(
@@ -64,15 +64,15 @@ pub trait Api: Send + Sync {
     async fn create_cache_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateCacheClusterMessage>,
+    ) -> Result<CreateCacheClusterResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_cache_parameter_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateCacheParameterGroupMessage>,
+    ) -> Result<CreateCacheParameterGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_cache_security_group(
@@ -85,8 +85,8 @@ pub trait Api: Send + Sync {
     async fn create_cache_subnet_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateCacheSubnetGroupMessage>,
+    ) -> Result<CreateCacheSubnetGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_global_replication_group(
@@ -99,15 +99,15 @@ pub trait Api: Send + Sync {
     async fn create_replication_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateReplicationGroupMessage>,
+    ) -> Result<CreateReplicationGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_serverless_cache(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateServerlessCacheRequest>,
+    ) -> Result<CreateServerlessCacheResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_serverless_cache_snapshot(
@@ -148,21 +148,21 @@ pub trait Api: Send + Sync {
     async fn decrease_replica_count(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DecreaseReplicaCountMessage>,
+    ) -> Result<DecreaseReplicaCountResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_cache_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteCacheClusterMessage>,
+    ) -> Result<DeleteCacheClusterResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_cache_parameter_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteCacheParameterGroupMessage>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -176,7 +176,7 @@ pub trait Api: Send + Sync {
     async fn delete_cache_subnet_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteCacheSubnetGroupMessage>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -190,15 +190,15 @@ pub trait Api: Send + Sync {
     async fn delete_replication_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteReplicationGroupMessage>,
+    ) -> Result<DeleteReplicationGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_serverless_cache(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteServerlessCacheRequest>,
+    ) -> Result<DeleteServerlessCacheResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_serverless_cache_snapshot(
@@ -232,29 +232,29 @@ pub trait Api: Send + Sync {
     async fn describe_cache_clusters(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeCacheClustersMessage>,
+    ) -> Result<CacheClusterMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_cache_engine_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeCacheEngineVersionsMessage>,
+    ) -> Result<CacheEngineVersionMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_cache_parameter_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeCacheParameterGroupsMessage>,
+    ) -> Result<CacheParameterGroupsMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_cache_parameters(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeCacheParametersMessage>,
+    ) -> Result<CacheParameterGroupDetails, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_cache_security_groups(
@@ -267,8 +267,8 @@ pub trait Api: Send + Sync {
     async fn describe_cache_subnet_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeCacheSubnetGroupsMessage>,
+    ) -> Result<CacheSubnetGroupMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_engine_default_parameters(
@@ -295,8 +295,8 @@ pub trait Api: Send + Sync {
     async fn describe_replication_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeReplicationGroupsMessage>,
+    ) -> Result<ReplicationGroupMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_reserved_cache_nodes(
@@ -323,8 +323,8 @@ pub trait Api: Send + Sync {
     async fn describe_serverless_caches(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeServerlessCachesRequest>,
+    ) -> Result<DescribeServerlessCachesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_service_updates(
@@ -393,8 +393,8 @@ pub trait Api: Send + Sync {
     async fn increase_replica_count(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<IncreaseReplicaCountMessage>,
+    ) -> Result<IncreaseReplicaCountResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_allowed_node_type_modifications(
@@ -407,29 +407,29 @@ pub trait Api: Send + Sync {
     async fn list_tags_for_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTagsForResourceMessage>,
+    ) -> Result<TagListMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_cache_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyCacheClusterMessage>,
+    ) -> Result<ModifyCacheClusterResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_cache_parameter_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyCacheParameterGroupMessage>,
+    ) -> Result<CacheParameterGroupNameMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_cache_subnet_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyCacheSubnetGroupMessage>,
+    ) -> Result<ModifyCacheSubnetGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_global_replication_group(
@@ -442,8 +442,8 @@ pub trait Api: Send + Sync {
     async fn modify_replication_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyReplicationGroupMessage>,
+    ) -> Result<ModifyReplicationGroupResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_replication_group_shard_configuration(
@@ -456,8 +456,8 @@ pub trait Api: Send + Sync {
     async fn modify_serverless_cache(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyServerlessCacheRequest>,
+    ) -> Result<ModifyServerlessCacheResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_user(
@@ -505,15 +505,15 @@ pub trait Api: Send + Sync {
     async fn remove_tags_from_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RemoveTagsFromResourceMessage>,
+    ) -> Result<TagListMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reset_cache_parameter_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ResetCacheParameterGroupMessage>,
+    ) -> Result<CacheParameterGroupNameMessage, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn revoke_cache_security_group_ingress(
@@ -576,7 +576,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::ADD_TAGS_TO_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AddTagsToResourceMessage = decode(&input.body)?;
             encode(
                 api.add_tags_to_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -622,14 +622,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.copy_snapshot(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_CACHE_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateCacheClusterMessage = decode(&input.body)?;
             encode(
                 api.create_cache_cluster(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_CACHE_PARAMETER_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateCacheParameterGroupMessage = decode(&input.body)?;
             encode(
                 api.create_cache_parameter_group(ctx, Request { body, raw: input })
                     .await?,
@@ -643,7 +643,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CACHE_SUBNET_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateCacheSubnetGroupMessage = decode(&input.body)?;
             encode(
                 api.create_cache_subnet_group(ctx, Request { body, raw: input })
                     .await?,
@@ -657,14 +657,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_REPLICATION_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateReplicationGroupMessage = decode(&input.body)?;
             encode(
                 api.create_replication_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_SERVERLESS_CACHE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateServerlessCacheRequest = decode(&input.body)?;
             encode(
                 api.create_serverless_cache(ctx, Request { body, raw: input })
                     .await?,
@@ -706,21 +706,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DECREASE_REPLICA_COUNT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DecreaseReplicaCountMessage = decode(&input.body)?;
             encode(
                 api.decrease_replica_count(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_CACHE_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteCacheClusterMessage = decode(&input.body)?;
             encode(
                 api.delete_cache_cluster(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_CACHE_PARAMETER_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteCacheParameterGroupMessage = decode(&input.body)?;
             encode(
                 api.delete_cache_parameter_group(ctx, Request { body, raw: input })
                     .await?,
@@ -734,7 +734,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CACHE_SUBNET_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteCacheSubnetGroupMessage = decode(&input.body)?;
             encode(
                 api.delete_cache_subnet_group(ctx, Request { body, raw: input })
                     .await?,
@@ -748,14 +748,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_REPLICATION_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteReplicationGroupMessage = decode(&input.body)?;
             encode(
                 api.delete_replication_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_SERVERLESS_CACHE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteServerlessCacheRequest = decode(&input.body)?;
             encode(
                 api.delete_serverless_cache(ctx, Request { body, raw: input })
                     .await?,
@@ -787,28 +787,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CACHE_CLUSTERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeCacheClustersMessage = decode(&input.body)?;
             encode(
                 api.describe_cache_clusters(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_CACHE_ENGINE_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeCacheEngineVersionsMessage = decode(&input.body)?;
             encode(
                 api.describe_cache_engine_versions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_CACHE_PARAMETER_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeCacheParameterGroupsMessage = decode(&input.body)?;
             encode(
                 api.describe_cache_parameter_groups(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_CACHE_PARAMETERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeCacheParametersMessage = decode(&input.body)?;
             encode(
                 api.describe_cache_parameters(ctx, Request { body, raw: input })
                     .await?,
@@ -822,7 +822,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CACHE_SUBNET_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeCacheSubnetGroupsMessage = decode(&input.body)?;
             encode(
                 api.describe_cache_subnet_groups(ctx, Request { body, raw: input })
                     .await?,
@@ -850,7 +850,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_REPLICATION_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeReplicationGroupsMessage = decode(&input.body)?;
             encode(
                 api.describe_replication_groups(ctx, Request { body, raw: input })
                     .await?,
@@ -878,7 +878,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SERVERLESS_CACHES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeServerlessCachesRequest = decode(&input.body)?;
             encode(
                 api.describe_serverless_caches(ctx, Request { body, raw: input })
                     .await?,
@@ -951,7 +951,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INCREASE_REPLICA_COUNT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: IncreaseReplicaCountMessage = decode(&input.body)?;
             encode(
                 api.increase_replica_count(ctx, Request { body, raw: input })
                     .await?,
@@ -965,28 +965,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TAGS_FOR_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTagsForResourceMessage = decode(&input.body)?;
             encode(
                 api.list_tags_for_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::MODIFY_CACHE_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyCacheClusterMessage = decode(&input.body)?;
             encode(
                 api.modify_cache_cluster(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::MODIFY_CACHE_PARAMETER_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyCacheParameterGroupMessage = decode(&input.body)?;
             encode(
                 api.modify_cache_parameter_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::MODIFY_CACHE_SUBNET_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyCacheSubnetGroupMessage = decode(&input.body)?;
             encode(
                 api.modify_cache_subnet_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1000,7 +1000,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_REPLICATION_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyReplicationGroupMessage = decode(&input.body)?;
             encode(
                 api.modify_replication_group(ctx, Request { body, raw: input })
                     .await?,
@@ -1014,7 +1014,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_SERVERLESS_CACHE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyServerlessCacheRequest = decode(&input.body)?;
             encode(
                 api.modify_serverless_cache(ctx, Request { body, raw: input })
                     .await?,
@@ -1060,14 +1060,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REMOVE_TAGS_FROM_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveTagsFromResourceMessage = decode(&input.body)?;
             encode(
                 api.remove_tags_from_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::RESET_CACHE_PARAMETER_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ResetCacheParameterGroupMessage = decode(&input.body)?;
             encode(
                 api.reset_cache_parameter_group(ctx, Request { body, raw: input })
                     .await?,
