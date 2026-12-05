@@ -125,7 +125,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 21 | 1 | 7 | 13 | 0 | 21/21 |
-| oci | [Notifications](#oci-ons) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
+| oci | [Notifications](#oci-ons) | T1 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | oci | [Vault Secrets](#oci-vault) | T1 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
@@ -8357,6 +8357,7 @@ Notifications — `mcle-svc-oci-ons` — spec `specs/oci/api/ons.json` (openapi,
 | `GetTopic` | L1 | ✔ | `ONS_TOPIC_READ` | custom | none | control |
 | `ListSubscriptions` | L1 | ✔ | `ONS_SUBSCRIPTION_INSPECT` | custom | none | control |
 | `ListTopics` | L1 | ✔ | `ONS_TOPIC_INSPECT` | custom | none | control |
+| `PublishMessage` | L2 | ✔ | `ONS_TOPIC_PUBLISH` | custom | none | data |
 | `UpdateSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_UPDATE` | custom | none | control |
 | `UpdateTopic` | L1 | ✔ | `ONS_TOPIC_UPDATE` | custom | none | control |
 

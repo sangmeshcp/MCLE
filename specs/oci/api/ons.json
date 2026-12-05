@@ -53,6 +53,12 @@
     "operationId": "DeleteSubscription",
     "x-mcle-iam-action": "ONS_SUBSCRIPTION_DELETE"
    }
+  },
+  "/20181201/topics/{topicId}/messages": {
+   "post": {
+    "operationId": "PublishMessage",
+    "x-mcle-iam-action": "ONS_TOPIC_PUBLISH"
+   }
   }
  }
 }

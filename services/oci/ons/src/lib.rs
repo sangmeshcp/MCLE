@@ -4,6 +4,7 @@
 pub mod gen;
 
 use mcle_cloud_oci::ocid::{self, defaults, Kind, Ocids};
+use mcle_engine_pubsub::{Push, Pusher, Retry};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -25,11 +26,13 @@ static KINDS: [Kind; 2] = [
 /// Notifications: topics and their subscriptions.
 pub struct Notifications {
     ocids: Ocids,
+    pusher: Pusher,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Notifications {
         ocids: Ocids::new(host),
+        pusher: Pusher::new(host),
     })
 }
 
@@ -78,6 +81,62 @@ impl Notifications {
         self.ocids.create(ctx, &KINDS[0], b).map(ocid::one)
     }
 
+    /// Delivers to the topic's HTTPS subscriptions; other protocols are accepted and not sent.
+    fn publish(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
+        let topic = input.param("topicId").unwrap_or_default();
+        self.ocids.get(ctx, &KINDS[0], topic)?;
+        let body = input.body["body"].as_str().unwrap_or_default();
+        if body.is_empty() {
+            return Err(ocid::invalid("body must not be empty"));
+        }
+        let kind = input
+            .header("messagetype")
+            .unwrap_or("JSON")
+            .to_ascii_uppercase();
+        let id = self.ocids.new_ocid(ctx, "onsmessage");
+        let at = self.ocids.now();
+        let title = input.body["title"].as_str();
+        for sub in self.ocids.all(ctx, &KINDS[1], None) {
+            let protocol = sub["protocol"].as_str().unwrap_or_default();
+            if sub["topicId"] != topic
+                || sub["lifecycleState"] == "DELETED"
+                || !matches!(protocol, "HTTPS" | "CUSTOM_HTTPS")
+            {
+                continue;
+            }
+            let mut headers = vec![
+                ("x-oci-ns-messageid".to_string(), id.clone()),
+                ("x-oci-ns-messagetype".to_string(), kind.clone()),
+                ("x-oci-ns-topicocid".to_string(), topic.to_string()),
+                ("x-oci-ns-timestamp".to_string(), at.clone()),
+            ];
+            if let Some(t) = title {
+                headers.push(("x-oci-ns-title".to_string(), t.to_string()));
+            }
+            let json = kind == "JSON";
+            headers.push((
+                "content-type".to_string(),
+                if json {
+                    "application/json"
+                } else {
+                    "text/plain"
+                }
+                .to_string(),
+            ));
+            self.pusher.push(
+                &ctx.sandbox,
+                Push {
+                    method: String::new(),
+                    url: sub["endpoint"].as_str().unwrap_or_default().to_string(),
+                    headers,
+                    body: body.to_string(),
+                },
+                Retry::default(),
+            );
+        }
+        Ok(OpOutput::json(json!({"messageId": id, "timeStamp": at})))
+    }
+
     fn handle(
         &self,
         ctx: &RequestContext,
@@ -86,6 +145,9 @@ impl Notifications {
     ) -> Result<OpOutput, CloudError> {
         if op == "CreateTopic" {
             return self.create_topic(ctx, input);
+        }
+        if op == "PublishMessage" {
+            return self.publish(ctx, input);
         }
         let mut input = input.clone();
         match op {
