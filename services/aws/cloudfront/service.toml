@@ -5,7 +5,7 @@ display = "CloudFront"
 tier = "T1"
 engines = ["crud"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
@@ -16,3 +16,154 @@ version = "2020-05-31"
 [defaults]
 level = "L0"
 plane = "control"
+
+[ops.CreateDistribution]
+custom = true
+level = "L1"
+[ops.GetDistribution]
+custom = true
+level = "L1"
+[ops.GetDistributionConfig]
+custom = true
+level = "L1"
+[ops.UpdateDistribution]
+custom = true
+level = "L1"
+[ops.DeleteDistribution]
+custom = true
+level = "L1"
+[ops.ListDistributions]
+custom = true
+level = "L1"
+[ops.CreateCloudFrontOriginAccessIdentity]
+custom = true
+level = "L1"
+[ops.GetCloudFrontOriginAccessIdentity]
+custom = true
+level = "L1"
+[ops.GetCloudFrontOriginAccessIdentityConfig]
+custom = true
+level = "L1"
+[ops.UpdateCloudFrontOriginAccessIdentity]
+custom = true
+level = "L1"
+[ops.DeleteCloudFrontOriginAccessIdentity]
+custom = true
+level = "L1"
+[ops.ListCloudFrontOriginAccessIdentities]
+custom = true
+level = "L1"
+[ops.CreateOriginAccessControl]
+custom = true
+level = "L1"
+[ops.GetOriginAccessControl]
+custom = true
+level = "L1"
+[ops.GetOriginAccessControlConfig]
+custom = true
+level = "L1"
+[ops.UpdateOriginAccessControl]
+custom = true
+level = "L1"
+[ops.DeleteOriginAccessControl]
+custom = true
+level = "L1"
+[ops.ListOriginAccessControls]
+custom = true
+level = "L1"
+[ops.CreateCachePolicy]
+custom = true
+level = "L1"
+[ops.GetCachePolicy]
+custom = true
+level = "L1"
+[ops.GetCachePolicyConfig]
+custom = true
+level = "L1"
+[ops.UpdateCachePolicy]
+custom = true
+level = "L1"
+[ops.DeleteCachePolicy]
+custom = true
+level = "L1"
+[ops.ListCachePolicies]
+custom = true
+level = "L1"
+[ops.CreateOriginRequestPolicy]
+custom = true
+level = "L1"
+[ops.GetOriginRequestPolicy]
+custom = true
+level = "L1"
+[ops.GetOriginRequestPolicyConfig]
+custom = true
+level = "L1"
+[ops.UpdateOriginRequestPolicy]
+custom = true
+level = "L1"
+[ops.DeleteOriginRequestPolicy]
+custom = true
+level = "L1"
+[ops.ListOriginRequestPolicies]
+custom = true
+level = "L1"
+[ops.CreateResponseHeadersPolicy]
+custom = true
+level = "L1"
+[ops.GetResponseHeadersPolicy]
+custom = true
+level = "L1"
+[ops.GetResponseHeadersPolicyConfig]
+custom = true
+level = "L1"
+[ops.UpdateResponseHeadersPolicy]
+custom = true
+level = "L1"
+[ops.DeleteResponseHeadersPolicy]
+custom = true
+level = "L1"
+[ops.ListResponseHeadersPolicies]
+custom = true
+level = "L1"
+[ops.CreateDistributionWithTags]
+custom = true
+level = "L1"
+[ops.ListTagsForResource]
+custom = true
+level = "L1"
+[ops.TagResource]
+custom = true
+level = "L1"
+[ops.UntagResource]
+custom = true
+level = "L1"
+[ops.CreateInvalidation]
+custom = true
+level = "L1"
+[ops.GetInvalidation]
+custom = true
+level = "L1"
+[ops.ListInvalidations]
+custom = true
+level = "L1"
+[ops.CreateFunction]
+custom = true
+level = "L1"
+[ops.DescribeFunction]
+custom = true
+level = "L1"
+[ops.GetFunction]
+custom = true
+level = "L1"
+[ops.UpdateFunction]
+custom = true
+level = "L1"
+[ops.PublishFunction]
+custom = true
+level = "L1"
+[ops.DeleteFunction]
+custom = true
+level = "L1"
+[ops.ListFunctions]
+custom = true
+level = "L1"

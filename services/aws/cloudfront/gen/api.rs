@@ -50,15 +50,15 @@ pub trait Api: Send + Sync {
     async fn create_cache_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateCachePolicyRequest>,
+    ) -> Result<CreateCachePolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_cloud_front_origin_access_identity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateCloudFrontOriginAccessIdentityRequest>,
+    ) -> Result<CreateCloudFrontOriginAccessIdentityResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_connection_function(
@@ -85,8 +85,8 @@ pub trait Api: Send + Sync {
     async fn create_distribution(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDistributionRequest>,
+    ) -> Result<CreateDistributionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_distribution_tenant(
@@ -99,8 +99,8 @@ pub trait Api: Send + Sync {
     async fn create_distribution_with_tags(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDistributionWithTagsRequest>,
+    ) -> Result<CreateDistributionWithTagsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_field_level_encryption_config(
@@ -120,15 +120,15 @@ pub trait Api: Send + Sync {
     async fn create_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateFunctionRequest>,
+    ) -> Result<CreateFunctionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_invalidation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateInvalidationRequest>,
+    ) -> Result<CreateInvalidationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_invalidation_for_distribution_tenant(
@@ -162,15 +162,15 @@ pub trait Api: Send + Sync {
     async fn create_origin_access_control(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateOriginAccessControlRequest>,
+    ) -> Result<CreateOriginAccessControlResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_origin_request_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateOriginRequestPolicyRequest>,
+    ) -> Result<CreateOriginRequestPolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_public_key(
@@ -190,8 +190,8 @@ pub trait Api: Send + Sync {
     async fn create_response_headers_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateResponseHeadersPolicyRequest>,
+    ) -> Result<CreateResponseHeadersPolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_streaming_distribution(
@@ -232,14 +232,14 @@ pub trait Api: Send + Sync {
     async fn delete_cache_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteCachePolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_cloud_front_origin_access_identity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteCloudFrontOriginAccessIdentityRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -267,7 +267,7 @@ pub trait Api: Send + Sync {
     async fn delete_distribution(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteDistributionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -295,7 +295,7 @@ pub trait Api: Send + Sync {
     async fn delete_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteFunctionRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -323,14 +323,14 @@ pub trait Api: Send + Sync {
     async fn delete_origin_access_control(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteOriginAccessControlRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_origin_request_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteOriginRequestPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -358,7 +358,7 @@ pub trait Api: Send + Sync {
     async fn delete_response_headers_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteResponseHeadersPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -393,8 +393,8 @@ pub trait Api: Send + Sync {
     async fn describe_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeFunctionRequest>,
+    ) -> Result<DescribeFunctionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_key_value_store(
@@ -428,29 +428,29 @@ pub trait Api: Send + Sync {
     async fn get_cache_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetCachePolicyRequest>,
+    ) -> Result<GetCachePolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_cache_policy_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetCachePolicyConfigRequest>,
+    ) -> Result<GetCachePolicyConfigResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_cloud_front_origin_access_identity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetCloudFrontOriginAccessIdentityRequest>,
+    ) -> Result<GetCloudFrontOriginAccessIdentityResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_cloud_front_origin_access_identity_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetCloudFrontOriginAccessIdentityConfigRequest>,
+    ) -> Result<GetCloudFrontOriginAccessIdentityConfigResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_connection_function(
@@ -491,15 +491,15 @@ pub trait Api: Send + Sync {
     async fn get_distribution(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDistributionRequest>,
+    ) -> Result<GetDistributionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_distribution_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDistributionConfigRequest>,
+    ) -> Result<GetDistributionConfigResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_distribution_tenant(
@@ -547,15 +547,15 @@ pub trait Api: Send + Sync {
     async fn get_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetFunctionRequest>,
+    ) -> Result<GetFunctionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_invalidation(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetInvalidationRequest>,
+    ) -> Result<GetInvalidationResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_invalidation_for_distribution_tenant(
@@ -596,29 +596,29 @@ pub trait Api: Send + Sync {
     async fn get_origin_access_control(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetOriginAccessControlRequest>,
+    ) -> Result<GetOriginAccessControlResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_origin_access_control_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetOriginAccessControlConfigRequest>,
+    ) -> Result<GetOriginAccessControlConfigResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_origin_request_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetOriginRequestPolicyRequest>,
+    ) -> Result<GetOriginRequestPolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_origin_request_policy_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetOriginRequestPolicyConfigRequest>,
+    ) -> Result<GetOriginRequestPolicyConfigResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_public_key(
@@ -652,15 +652,15 @@ pub trait Api: Send + Sync {
     async fn get_response_headers_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetResponseHeadersPolicyRequest>,
+    ) -> Result<GetResponseHeadersPolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_response_headers_policy_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetResponseHeadersPolicyConfigRequest>,
+    ) -> Result<GetResponseHeadersPolicyConfigResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_streaming_distribution(
@@ -701,15 +701,15 @@ pub trait Api: Send + Sync {
     async fn list_cache_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListCachePoliciesRequest>,
+    ) -> Result<ListCachePoliciesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_cloud_front_origin_access_identities(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListCloudFrontOriginAccessIdentitiesRequest>,
+    ) -> Result<ListCloudFrontOriginAccessIdentitiesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_conflicting_aliases(
@@ -757,8 +757,8 @@ pub trait Api: Send + Sync {
     async fn list_distributions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDistributionsRequest>,
+    ) -> Result<ListDistributionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_distributions_by_anycast_ip_list_id(
@@ -869,15 +869,15 @@ pub trait Api: Send + Sync {
     async fn list_functions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListFunctionsRequest>,
+    ) -> Result<ListFunctionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_invalidations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListInvalidationsRequest>,
+    ) -> Result<ListInvalidationsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_invalidations_for_distribution_tenant(
@@ -904,15 +904,15 @@ pub trait Api: Send + Sync {
     async fn list_origin_access_controls(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListOriginAccessControlsRequest>,
+    ) -> Result<ListOriginAccessControlsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_origin_request_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListOriginRequestPoliciesRequest>,
+    ) -> Result<ListOriginRequestPoliciesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_public_keys(
@@ -932,8 +932,8 @@ pub trait Api: Send + Sync {
     async fn list_response_headers_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListResponseHeadersPoliciesRequest>,
+    ) -> Result<ListResponseHeadersPoliciesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_streaming_distributions(
@@ -946,8 +946,8 @@ pub trait Api: Send + Sync {
     async fn list_tags_for_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTagsForResourceRequest>,
+    ) -> Result<ListTagsForResourceResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_trust_stores(
@@ -974,8 +974,8 @@ pub trait Api: Send + Sync {
     async fn publish_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PublishFunctionRequest>,
+    ) -> Result<PublishFunctionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_resource_policy(
@@ -988,7 +988,7 @@ pub trait Api: Send + Sync {
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<TagResourceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1009,7 +1009,7 @@ pub trait Api: Send + Sync {
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagResourceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1023,15 +1023,15 @@ pub trait Api: Send + Sync {
     async fn update_cache_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateCachePolicyRequest>,
+    ) -> Result<UpdateCachePolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_cloud_front_origin_access_identity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateCloudFrontOriginAccessIdentityRequest>,
+    ) -> Result<UpdateCloudFrontOriginAccessIdentityResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_connection_function(
@@ -1058,8 +1058,8 @@ pub trait Api: Send + Sync {
     async fn update_distribution(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateDistributionRequest>,
+    ) -> Result<UpdateDistributionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_distribution_tenant(
@@ -1100,8 +1100,8 @@ pub trait Api: Send + Sync {
     async fn update_function(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateFunctionRequest>,
+    ) -> Result<UpdateFunctionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_key_group(
@@ -1121,15 +1121,15 @@ pub trait Api: Send + Sync {
     async fn update_origin_access_control(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateOriginAccessControlRequest>,
+    ) -> Result<UpdateOriginAccessControlResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_origin_request_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateOriginRequestPolicyRequest>,
+    ) -> Result<UpdateOriginRequestPolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_public_key(
@@ -1149,8 +1149,8 @@ pub trait Api: Send + Sync {
     async fn update_response_headers_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateResponseHeadersPolicyRequest>,
+    ) -> Result<UpdateResponseHeadersPolicyResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_streaming_distribution(
@@ -1241,14 +1241,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CACHE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateCachePolicyRequest = decode(&input.body)?;
             encode(
                 api.create_cache_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateCloudFrontOriginAccessIdentityRequest = decode(&input.body)?;
             encode(
                 api.create_cloud_front_origin_access_identity(ctx, Request { body, raw: input })
                     .await?,
@@ -1276,7 +1276,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DISTRIBUTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDistributionRequest = decode(&input.body)?;
             encode(
                 api.create_distribution(ctx, Request { body, raw: input })
                     .await?,
@@ -1290,7 +1290,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DISTRIBUTION_WITH_TAGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDistributionWithTagsRequest = decode(&input.body)?;
             encode(
                 api.create_distribution_with_tags(ctx, Request { body, raw: input })
                     .await?,
@@ -1311,14 +1311,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateFunctionRequest = decode(&input.body)?;
             encode(
                 api.create_function(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_INVALIDATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateInvalidationRequest = decode(&input.body)?;
             encode(
                 api.create_invalidation(ctx, Request { body, raw: input })
                     .await?,
@@ -1353,14 +1353,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_ORIGIN_ACCESS_CONTROL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateOriginAccessControlRequest = decode(&input.body)?;
             encode(
                 api.create_origin_access_control(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_ORIGIN_REQUEST_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateOriginRequestPolicyRequest = decode(&input.body)?;
             encode(
                 api.create_origin_request_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1381,7 +1381,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_RESPONSE_HEADERS_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateResponseHeadersPolicyRequest = decode(&input.body)?;
             encode(
                 api.create_response_headers_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1423,14 +1423,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CACHE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteCachePolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_cache_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteCloudFrontOriginAccessIdentityRequest = decode(&input.body)?;
             encode(
                 api.delete_cloud_front_origin_access_identity(ctx, Request { body, raw: input })
                     .await?,
@@ -1458,7 +1458,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DISTRIBUTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDistributionRequest = decode(&input.body)?;
             encode(
                 api.delete_distribution(ctx, Request { body, raw: input })
                     .await?,
@@ -1486,7 +1486,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteFunctionRequest = decode(&input.body)?;
             encode(
                 api.delete_function(ctx, Request { body, raw: input })
                     .await?,
@@ -1514,14 +1514,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ORIGIN_ACCESS_CONTROL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteOriginAccessControlRequest = decode(&input.body)?;
             encode(
                 api.delete_origin_access_control(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_ORIGIN_REQUEST_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteOriginRequestPolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_origin_request_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1549,7 +1549,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_RESPONSE_HEADERS_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteResponseHeadersPolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_response_headers_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -1584,7 +1584,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeFunctionRequest = decode(&input.body)?;
             encode(
                 api.describe_function(ctx, Request { body, raw: input })
                     .await?,
@@ -1619,28 +1619,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_CACHE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetCachePolicyRequest = decode(&input.body)?;
             encode(
                 api.get_cache_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_CACHE_POLICY_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetCachePolicyConfigRequest = decode(&input.body)?;
             encode(
                 api.get_cache_policy_config(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetCloudFrontOriginAccessIdentityRequest = decode(&input.body)?;
             encode(
                 api.get_cloud_front_origin_access_identity(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetCloudFrontOriginAccessIdentityConfigRequest = decode(&input.body)?;
             encode(
                 api.get_cloud_front_origin_access_identity_config(
                     ctx,
@@ -1685,14 +1685,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_DISTRIBUTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDistributionRequest = decode(&input.body)?;
             encode(
                 api.get_distribution(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_DISTRIBUTION_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDistributionConfigRequest = decode(&input.body)?;
             encode(
                 api.get_distribution_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1741,11 +1741,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetFunctionRequest = decode(&input.body)?;
             encode(api.get_function(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_INVALIDATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetInvalidationRequest = decode(&input.body)?;
             encode(
                 api.get_invalidation(ctx, Request { body, raw: input })
                     .await?,
@@ -1784,28 +1784,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_ORIGIN_ACCESS_CONTROL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetOriginAccessControlRequest = decode(&input.body)?;
             encode(
                 api.get_origin_access_control(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_ORIGIN_ACCESS_CONTROL_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetOriginAccessControlConfigRequest = decode(&input.body)?;
             encode(
                 api.get_origin_access_control_config(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_ORIGIN_REQUEST_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetOriginRequestPolicyRequest = decode(&input.body)?;
             encode(
                 api.get_origin_request_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_ORIGIN_REQUEST_POLICY_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetOriginRequestPolicyConfigRequest = decode(&input.body)?;
             encode(
                 api.get_origin_request_policy_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1840,14 +1840,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_RESPONSE_HEADERS_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetResponseHeadersPolicyRequest = decode(&input.body)?;
             encode(
                 api.get_response_headers_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_RESPONSE_HEADERS_POLICY_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetResponseHeadersPolicyConfigRequest = decode(&input.body)?;
             encode(
                 api.get_response_headers_policy_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1889,14 +1889,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_CACHE_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListCachePoliciesRequest = decode(&input.body)?;
             encode(
                 api.list_cache_policies(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListCloudFrontOriginAccessIdentitiesRequest = decode(&input.body)?;
             encode(
                 api.list_cloud_front_origin_access_identities(ctx, Request { body, raw: input })
                     .await?,
@@ -1945,7 +1945,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_DISTRIBUTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDistributionsRequest = decode(&input.body)?;
             encode(
                 api.list_distributions(ctx, Request { body, raw: input })
                     .await?,
@@ -2063,14 +2063,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_FUNCTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListFunctionsRequest = decode(&input.body)?;
             encode(
                 api.list_functions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_INVALIDATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListInvalidationsRequest = decode(&input.body)?;
             encode(
                 api.list_invalidations(ctx, Request { body, raw: input })
                     .await?,
@@ -2098,14 +2098,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ORIGIN_ACCESS_CONTROLS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListOriginAccessControlsRequest = decode(&input.body)?;
             encode(
                 api.list_origin_access_controls(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_ORIGIN_REQUEST_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListOriginRequestPoliciesRequest = decode(&input.body)?;
             encode(
                 api.list_origin_request_policies(ctx, Request { body, raw: input })
                     .await?,
@@ -2126,7 +2126,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_RESPONSE_HEADERS_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListResponseHeadersPoliciesRequest = decode(&input.body)?;
             encode(
                 api.list_response_headers_policies(ctx, Request { body, raw: input })
                     .await?,
@@ -2140,7 +2140,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TAGS_FOR_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTagsForResourceRequest = decode(&input.body)?;
             encode(
                 api.list_tags_for_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -2168,7 +2168,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUBLISH_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PublishFunctionRequest = decode(&input.body)?;
             encode(
                 api.publish_function(ctx, Request { body, raw: input })
                     .await?,
@@ -2182,7 +2182,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagResourceRequest = decode(&input.body)?;
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::TEST_CONNECTION_FUNCTION => {
@@ -2197,7 +2197,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.test_function(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceRequest = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -2211,14 +2211,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CACHE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateCachePolicyRequest = decode(&input.body)?;
             encode(
                 api.update_cache_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateCloudFrontOriginAccessIdentityRequest = decode(&input.body)?;
             encode(
                 api.update_cloud_front_origin_access_identity(ctx, Request { body, raw: input })
                     .await?,
@@ -2246,7 +2246,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_DISTRIBUTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateDistributionRequest = decode(&input.body)?;
             encode(
                 api.update_distribution(ctx, Request { body, raw: input })
                     .await?,
@@ -2288,7 +2288,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_FUNCTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateFunctionRequest = decode(&input.body)?;
             encode(
                 api.update_function(ctx, Request { body, raw: input })
                     .await?,
@@ -2309,14 +2309,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_ORIGIN_ACCESS_CONTROL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateOriginAccessControlRequest = decode(&input.body)?;
             encode(
                 api.update_origin_access_control(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_ORIGIN_REQUEST_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateOriginRequestPolicyRequest = decode(&input.body)?;
             encode(
                 api.update_origin_request_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -2337,7 +2337,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_RESPONSE_HEADERS_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateResponseHeadersPolicyRequest = decode(&input.body)?;
             encode(
                 api.update_response_headers_policy(ctx, Request { body, raw: input })
                     .await?,

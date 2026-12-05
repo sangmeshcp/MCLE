@@ -3,20 +3,1064 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_engine_crud::GenericCrudFacade;
-use mcle_sdk::{CloudAdapter, Host, ServiceFacade};
+mod managed;
+
+use base64::Engine as _;
+use mcle_cloud_aws::{query::xml_output, xml};
+use mcle_engine_crud::CrudEngine;
+use mcle_sdk::crud::{CrudRecord, CrudTarget};
+use mcle_sdk::{
+    error::ErrorKind, Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput,
+    RequestContext, RouteTable, Scope, ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Map, Value};
 use std::sync::Arc;
+use time::format_description::well_known::Rfc3339;
+
+const NS: &str = "http://cloudfront.amazonaws.com/doc/2020-05-31/";
+const API: &str = "https://cloudfront.amazonaws.com/2020-05-31";
+
+/// Distributions, origin access identities and controls, cache, origin request and response
+/// headers policies, functions (development and live stages), invalidations and tags.
+/// Config documents are kept as sent and returned unchanged; every change needs the current
+/// `ETag` in `If-Match`. Distributions deploy at once.
+pub struct CloudFront {
+    engine: CrudEngine,
+    host: Host,
+}
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
-    let shaper = adapter
-        .crud_shaper(gen::MANIFEST.protocol)
-        .unwrap_or_else(|| Arc::new(mcle_engine_crud::NoShaper));
-    Arc::new(GenericCrudFacade::new(
-        host,
-        &gen::MANIFEST,
-        &gen::ROUTES,
-        &gen::OPS,
-        &gen::CRUD_RESOURCES,
-        shaper,
-    ))
+    let _ = adapter;
+    Arc::new(CloudFront {
+        engine: CrudEngine::new(host),
+        host: host.clone(),
+    })
+}
+
+/// A resource kept as one config document.
+#[derive(Clone, Copy)]
+pub(crate) struct Kind {
+    /// Record type, also the path segment after `/2020-05-31/`.
+    ty: &'static str,
+    /// Operation noun (`Create<noun>`, `Get<noun>Config`, …).
+    noun: &'static str,
+    config: &'static str,
+    not_found: &'static str,
+    /// Error when another resource of this kind has the same config `Name`.
+    duplicate: Option<&'static str>,
+    list_root: &'static str,
+    summary: &'static str,
+    plural: &'static str,
+}
+
+const DISTRIBUTION: Kind = Kind {
+    ty: "distribution",
+    noun: "Distribution",
+    config: "DistributionConfig",
+    not_found: "NoSuchDistribution",
+    duplicate: None,
+    list_root: "DistributionList",
+    summary: "DistributionSummary",
+    plural: "Distributions",
+};
+const OAI: Kind = Kind {
+    ty: "origin-access-identity/cloudfront",
+    noun: "CloudFrontOriginAccessIdentity",
+    config: "CloudFrontOriginAccessIdentityConfig",
+    not_found: "NoSuchCloudFrontOriginAccessIdentity",
+    duplicate: None,
+    list_root: "CloudFrontOriginAccessIdentityList",
+    summary: "CloudFrontOriginAccessIdentitySummary",
+    plural: "CloudFrontOriginAccessIdentities",
+};
+const OAC: Kind = Kind {
+    ty: "origin-access-control",
+    noun: "OriginAccessControl",
+    config: "OriginAccessControlConfig",
+    not_found: "NoSuchOriginAccessControl",
+    duplicate: Some("OriginAccessControlAlreadyExists"),
+    list_root: "OriginAccessControlList",
+    summary: "OriginAccessControlSummary",
+    plural: "OriginAccessControls",
+};
+pub(crate) const CACHE_POLICY: Kind = Kind {
+    ty: "cache-policy",
+    noun: "CachePolicy",
+    config: "CachePolicyConfig",
+    not_found: "NoSuchCachePolicy",
+    duplicate: Some("CachePolicyAlreadyExists"),
+    list_root: "CachePolicyList",
+    summary: "CachePolicySummary",
+    plural: "CachePolicies",
+};
+pub(crate) const ORIGIN_REQUEST_POLICY: Kind = Kind {
+    ty: "origin-request-policy",
+    noun: "OriginRequestPolicy",
+    config: "OriginRequestPolicyConfig",
+    not_found: "NoSuchOriginRequestPolicy",
+    duplicate: Some("OriginRequestPolicyAlreadyExists"),
+    list_root: "OriginRequestPolicyList",
+    summary: "OriginRequestPolicySummary",
+    plural: "OriginRequestPolicies",
+};
+pub(crate) const RESPONSE_HEADERS_POLICY: Kind = Kind {
+    ty: "response-headers-policy",
+    noun: "ResponseHeadersPolicy",
+    config: "ResponseHeadersPolicyConfig",
+    not_found: "NoSuchResponseHeadersPolicy",
+    duplicate: Some("ResponseHeadersPolicyAlreadyExists"),
+    list_root: "ResponseHeadersPolicyList",
+    summary: "ResponseHeadersPolicySummary",
+    plural: "ResponseHeadersPolicies",
+};
+const KINDS: [Kind; 6] = [
+    DISTRIBUTION,
+    OAI,
+    OAC,
+    CACHE_POLICY,
+    ORIGIN_REQUEST_POLICY,
+    RESPONSE_HEADERS_POLICY,
+];
+const FUNCTION: &str = "function";
+const INVALIDATION: &str = "invalidation";
+const TAGS: &str = "tags";
+
+fn err(status: u16, code: &str, msg: impl Into<String>) -> CloudError {
+    let kind = match status {
+        404 => ErrorKind::NotFound,
+        409 => ErrorKind::Conflict,
+        412 => ErrorKind::Conflict,
+        _ => ErrorKind::InvalidArgument,
+    };
+    CloudError::new(kind, msg)
+        .with_code(code)
+        .with_status(status)
+}
+
+fn style() -> xml::Style<'static> {
+    xml::Style {
+        default_item: "member",
+        hint: &|_| None,
+        rename: xml::same,
+        wire: true,
+    }
+}
+
+fn document(status: u16, root: &str, body: &Value) -> OpOutput {
+    xml_output(
+        status,
+        format!(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<{root} xmlns=\"{NS}\">{}</{root}>",
+            xml::members(body, &style())
+        ),
+    )
+}
+
+fn str_of<'a>(v: &'a Value, k: &str) -> &'a str {
+    v.get(k).and_then(Value::as_str).unwrap_or_default()
+}
+
+/// Items of a CloudFront list (`<Items><Tag>…</Tag></Items>`), which parses as an object for
+/// one element, an array for several and an empty string for none.
+fn items(list: &Value, item: &str) -> Vec<Value> {
+    match list.get("Items").and_then(|i| i.get(item)) {
+        Some(Value::Array(a)) => a.clone(),
+        Some(v @ Value::Object(_)) => vec![v.clone()],
+        Some(v @ Value::String(s)) if !s.is_empty() => vec![v.clone()],
+        _ => vec![],
+    }
+}
+
+fn quantity_list(item: &str, values: Vec<Value>) -> Value {
+    let n = values.len();
+    if n == 0 {
+        json!({ "Quantity": 0, "Items": "" })
+    } else {
+        json!({ "Quantity": n, "Items": { item: values } })
+    }
+}
+
+fn fill(target: &mut Value, defaults: Value) {
+    let (Some(t), Value::Object(d)) = (target.as_object_mut(), defaults) else {
+        return;
+    };
+    for (k, v) in d {
+        let slot = t.entry(k).or_insert(Value::Null);
+        if slot.is_null() {
+            *slot = v;
+        } else if v.is_object() {
+            fill(slot, v);
+        }
+    }
+}
+
+/// Members CloudFront always returns, even when the request left them out.
+fn normalize(kind: Kind, mut config: Value) -> Value {
+    if kind.noun != "Distribution" {
+        return config;
+    }
+    let empty = json!({ "Quantity": 0 });
+    fill(
+        &mut config,
+        json!({
+            "Aliases": empty, "OriginGroups": empty, "CacheBehaviors": empty,
+            "CustomErrorResponses": empty, "Comment": "", "DefaultRootObject": "",
+            "PriceClass": "PriceClass_All", "HttpVersion": "http2", "IsIPV6Enabled": "false",
+            "WebACLId": "", "Staging": "false", "ContinuousDeploymentPolicyId": "",
+            "Logging": { "Enabled": "false", "IncludeCookies": "false", "Bucket": "", "Prefix": "" },
+            "Restrictions": { "GeoRestriction": { "RestrictionType": "none", "Quantity": 0 } },
+            "ViewerCertificate": {
+                "CloudFrontDefaultCertificate": "true",
+                "MinimumProtocolVersion": "TLSv1",
+                "CertificateSource": "cloudfront",
+            },
+        }),
+    );
+    if let Some(origins) = config.pointer_mut("/Origins/Items/Origin") {
+        let list = match origins {
+            Value::Array(a) => a.as_mut_slice(),
+            o => std::slice::from_mut(o),
+        };
+        for o in list {
+            fill(
+                o,
+                json!({
+                    "OriginPath": "", "CustomHeaders": empty, "ConnectionAttempts": 3,
+                    "ConnectionTimeout": 10, "OriginAccessControlId": "",
+                    "OriginShield": { "Enabled": "false" },
+                }),
+            );
+        }
+    }
+    config
+}
+
+fn account(ctx: &RequestContext) -> String {
+    match &ctx.scope {
+        Scope::Aws { account, .. } => account.clone(),
+        _ => "000000000000".into(),
+    }
+}
+
+fn if_match(input: &OpInput) -> Option<&str> {
+    input
+        .headers
+        .iter()
+        .find(|(k, _)| k.eq_ignore_ascii_case("if-match"))
+        .map(|(_, v)| v.as_str())
+}
+
+impl CloudFront {
+    fn now(&self) -> String {
+        let t = self.host.clock.now();
+        t.replace_nanosecond(t.millisecond() as u32 * 1_000_000)
+            .unwrap_or(t)
+            .format(&Rfc3339)
+            .unwrap_or_default()
+    }
+
+    fn short_id(&self, prefix: &str) -> String {
+        format!("{prefix}{}", self.host.ids.alnum(13).to_ascii_uppercase())
+    }
+
+    fn etag(&self) -> String {
+        self.short_id("E")
+    }
+
+    fn key(ctx: &RequestContext, ty: &str, id: &str) -> String {
+        format!("{}/{ty}/{id}", account(ctx))
+    }
+
+    fn arn(ctx: &RequestContext, segment: &str, id: &str) -> String {
+        format!("arn:aws:cloudfront::{}:{segment}/{id}", account(ctx))
+    }
+
+    fn check_etag(rec_etag: &str, input: &OpInput) -> Result<(), CloudError> {
+        match if_match(input) {
+            None | Some("") => Err(err(
+                400,
+                "InvalidIfMatchVersion",
+                "The If-Match version is missing or not valid for the resource.",
+            )),
+            Some(e) if e == rec_etag => Ok(()),
+            Some(_) => Err(err(
+                412,
+                "PreconditionFailed",
+                "The precondition given in one or more of the request-header fields evaluated to false.",
+            )),
+        }
+    }
+
+    fn record(&self, ctx: &RequestContext, kind: Kind, id: &str) -> Result<CrudRecord, CloudError> {
+        self.engine
+            .get(&ctx.sandbox, kind.ty, &Self::key(ctx, kind.ty, id))
+            .ok_or_else(|| {
+                err(
+                    404,
+                    kind.not_found,
+                    format!("The specified {} does not exist.", kind.noun),
+                )
+            })
+    }
+
+    /// The stored record, or a managed policy (which has no record and never changes).
+    fn body_of(&self, ctx: &RequestContext, kind: Kind, id: &str) -> Result<Value, CloudError> {
+        if let Some(m) = managed::find(kind.ty, id) {
+            return Ok(m);
+        }
+        self.record(ctx, kind, id).map(|r| r.body)
+    }
+
+    /// The resource document (`<Distribution>`, `<CachePolicy>`, …) for a stored body.
+    fn entity(kind: Kind, body: &Value) -> Value {
+        let mut e = Map::new();
+        e.insert("Id".into(), body["Id"].clone());
+        match kind.noun {
+            "Distribution" => {
+                for k in ["ARN", "Status", "LastModifiedTime", "DomainName"] {
+                    e.insert(k.into(), body[k].clone());
+                }
+                e.insert("InProgressInvalidationBatches".into(), json!(0));
+                let signers = json!({ "Enabled": false, "Quantity": 0 });
+                e.insert("ActiveTrustedSigners".into(), signers.clone());
+                e.insert("ActiveTrustedKeyGroups".into(), signers);
+            }
+            "CloudFrontOriginAccessIdentity" => {
+                e.insert(
+                    "S3CanonicalUserId".into(),
+                    body["S3CanonicalUserId"].clone(),
+                );
+            }
+            "OriginAccessControl" => {}
+            _ => {
+                e.insert("LastModifiedTime".into(), body["LastModifiedTime"].clone());
+            }
+        }
+        e.insert(kind.config.into(), body["Config"].clone());
+        Value::Object(e)
+    }
+
+    fn with_etag(out: OpOutput, etag: &str) -> OpOutput {
+        out.with_header("ETag", etag)
+    }
+
+    fn create(
+        &self,
+        ctx: &RequestContext,
+        kind: Kind,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let (config, tags) = if kind.noun == "Distribution" && input.query("WithTags").is_some() {
+            let w = &input.body["DistributionConfigWithTags"];
+            (w["DistributionConfig"].clone(), items(&w["Tags"], "Tag"))
+        } else {
+            (input.body[kind.config].clone(), vec![])
+        };
+        if !config.is_object() {
+            return Err(err(
+                400,
+                "MalformedInput",
+                format!("Missing {}.", kind.config),
+            ));
+        }
+        let existing: Vec<CrudRecord> = self
+            .engine
+            .list(&ctx.sandbox, kind.ty, &account(ctx))
+            .into_iter()
+            .filter(|r| r.parent == account(ctx))
+            .collect();
+        if let Some(code) = kind.duplicate {
+            let name = str_of(&config, "Name");
+            let taken = existing
+                .iter()
+                .any(|r| str_of(&r.body["Config"], "Name") == name)
+                || managed::by_name(kind.ty, name).is_some();
+            if taken {
+                return Err(err(
+                    409,
+                    code,
+                    format!("A {} with this name already exists.", kind.noun),
+                ));
+            }
+        }
+        if let Some(caller) = config.get("CallerReference") {
+            if existing
+                .iter()
+                .any(|r| r.body["Config"].get("CallerReference") == Some(caller))
+            {
+                let code = match kind.noun {
+                    "Distribution" => "DistributionAlreadyExists",
+                    _ => "CloudFrontOriginAccessIdentityAlreadyExists",
+                };
+                return Err(err(409, code, "The caller reference you attempted to create the resource with is associated with another resource."));
+            }
+        }
+        let id = match kind.noun {
+            "Distribution" | "CloudFrontOriginAccessIdentity" | "OriginAccessControl" => {
+                self.short_id("E")
+            }
+            _ => self.host.ids.uuid().to_string(),
+        };
+        let etag = self.etag();
+        let mut body = json!({
+            "Id": id,
+            "Config": normalize(kind, config),
+            "ETag": etag,
+            "LastModifiedTime": self.now(),
+        });
+        match kind.noun {
+            "Distribution" => {
+                body["ARN"] = json!(Self::arn(ctx, "distribution", &id));
+                body["Status"] = json!("Deployed");
+                body["DomainName"] = json!(format!(
+                    "d{}.cloudfront.net",
+                    self.host.ids.alnum(13).to_ascii_lowercase()
+                ));
+            }
+            "CloudFrontOriginAccessIdentity" => {
+                body["S3CanonicalUserId"] = json!(format!(
+                    "{:x}{:x}",
+                    self.host.ids.uuid().as_u128(),
+                    self.host.ids.uuid().as_u128()
+                ));
+            }
+            _ => {}
+        }
+        let t = CrudTarget {
+            id: Self::key(ctx, kind.ty, &id),
+            name: id.clone(),
+            parent: account(ctx),
+        };
+        self.engine
+            .create(&ctx.sandbox, kind.ty, &t, body.clone())?;
+        if let Some(arn) = body.get("ARN").and_then(Value::as_str) {
+            self.set_tags(ctx, arn, tags, &[])?;
+        }
+        Ok(
+            Self::with_etag(document(201, kind.noun, &Self::entity(kind, &body)), &etag)
+                .with_header("Location", format!("{API}/{}/{id}", kind.ty)),
+        )
+    }
+
+    fn get(
+        &self,
+        ctx: &RequestContext,
+        kind: Kind,
+        id: &str,
+        config_only: bool,
+    ) -> Result<OpOutput, CloudError> {
+        let body = self.body_of(ctx, kind, id)?;
+        let etag = str_of(&body, "ETag").to_string();
+        let out = if config_only {
+            document(200, kind.config, &body["Config"])
+        } else {
+            document(200, kind.noun, &Self::entity(kind, &body))
+        };
+        Ok(Self::with_etag(out, &etag))
+    }
+
+    fn update(
+        &self,
+        ctx: &RequestContext,
+        kind: Kind,
+        id: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        if managed::find(kind.ty, id).is_some() {
+            return Err(err(
+                400,
+                "IllegalUpdate",
+                "Managed policies can't be updated.",
+            ));
+        }
+        let rec = self.record(ctx, kind, id)?;
+        Self::check_etag(str_of(&rec.body, "ETag"), input)?;
+        let config = input.body[kind.config].clone();
+        if !config.is_object() {
+            return Err(err(
+                400,
+                "MalformedInput",
+                format!("Missing {}.", kind.config),
+            ));
+        }
+        if let Some(code) = kind.duplicate {
+            let name = str_of(&config, "Name");
+            let taken = self
+                .engine
+                .list(&ctx.sandbox, kind.ty, &account(ctx))
+                .iter()
+                .any(|r| r.id != rec.id && str_of(&r.body["Config"], "Name") == name);
+            if taken {
+                return Err(err(
+                    409,
+                    code,
+                    format!("A {} with this name already exists.", kind.noun),
+                ));
+            }
+        }
+        let etag = self.etag();
+        let mut body = rec.body.clone();
+        body["Config"] = normalize(kind, config);
+        body["ETag"] = json!(etag);
+        body["LastModifiedTime"] = json!(self.now());
+        self.engine.replace(&ctx.sandbox, rec, body.clone())?;
+        Ok(Self::with_etag(
+            document(200, kind.noun, &Self::entity(kind, &body)),
+            &etag,
+        ))
+    }
+
+    fn delete(
+        &self,
+        ctx: &RequestContext,
+        kind: Kind,
+        id: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        if managed::find(kind.ty, id).is_some() {
+            return Err(err(
+                400,
+                "IllegalDelete",
+                "Managed policies can't be deleted.",
+            ));
+        }
+        let rec = self.record(ctx, kind, id)?;
+        Self::check_etag(str_of(&rec.body, "ETag"), input)?;
+        if kind.noun == "Distribution" && rec.body["Config"]["Enabled"] != json!("false") {
+            return Err(err(
+                409,
+                "DistributionNotDisabled",
+                "The distribution you are trying to delete has not been disabled.",
+            ));
+        }
+        if let Some((code, used)) = self.in_use(ctx, kind, id) {
+            if used {
+                return Err(err(
+                    409,
+                    code,
+                    format!("The {} is in use by a distribution.", kind.noun),
+                ));
+            }
+        }
+        self.engine.delete(&ctx.sandbox, kind.ty, &rec.id);
+        if let Some(arn) = rec.body.get("ARN").and_then(Value::as_str) {
+            self.engine.delete(&ctx.sandbox, TAGS, arn);
+        }
+        Ok(OpOutput::empty(204))
+    }
+
+    /// Whether a distribution's config references policy or access control `id`.
+    fn in_use(&self, ctx: &RequestContext, kind: Kind, id: &str) -> Option<(&'static str, bool)> {
+        let code = match kind.noun {
+            "CachePolicy" => "CachePolicyInUse",
+            "OriginRequestPolicy" => "OriginRequestPolicyInUse",
+            "ResponseHeadersPolicy" => "ResponseHeadersPolicyInUse",
+            "OriginAccessControl" => "OriginAccessControlInUse",
+            "CloudFrontOriginAccessIdentity" => "CloudFrontOriginAccessIdentityInUse",
+            _ => return None,
+        };
+        let used = self
+            .engine
+            .list(&ctx.sandbox, DISTRIBUTION.ty, &account(ctx))
+            .iter()
+            .any(|d| {
+                d.body["Config"].to_string().contains(&format!("\"{id}\""))
+                    || d.body["Config"].to_string().contains(&format!("/{id}\""))
+            });
+        Some((code, used))
+    }
+
+    fn list(
+        &self,
+        ctx: &RequestContext,
+        kind: Kind,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let ty_filter = input.query("Type");
+        let mut summaries: Vec<Value> = Vec::new();
+        if ty_filter.is_none_or(|t| t == "managed") {
+            for m in managed::all(kind.ty) {
+                summaries.push(json!({ "Type": "managed", kind.noun: Self::entity(kind, &m) }));
+            }
+        }
+        let mut recs: Vec<CrudRecord> = self
+            .engine
+            .list(&ctx.sandbox, kind.ty, &account(ctx))
+            .into_iter()
+            .filter(|r| r.parent == account(ctx))
+            .collect();
+        recs.sort_by_key(|r| r.created);
+        for r in recs {
+            let b = &r.body;
+            let c = &b["Config"];
+            let s = match kind.noun {
+                "Distribution" => {
+                    let mut s = Map::new();
+                    for k in [
+                        "Id",
+                        "ARN",
+                        "ETag",
+                        "Status",
+                        "LastModifiedTime",
+                        "DomainName",
+                    ] {
+                        s.insert(k.into(), b[k].clone());
+                    }
+                    for k in [
+                        "Aliases",
+                        "Origins",
+                        "OriginGroups",
+                        "DefaultCacheBehavior",
+                        "CacheBehaviors",
+                        "CustomErrorResponses",
+                        "Comment",
+                        "PriceClass",
+                        "Enabled",
+                        "ViewerCertificate",
+                        "Restrictions",
+                        "WebACLId",
+                        "HttpVersion",
+                        "IsIPV6Enabled",
+                        "Staging",
+                    ] {
+                        if let Some(v) = c.get(k) {
+                            s.insert(k.into(), v.clone());
+                        }
+                    }
+                    s.entry("Staging").or_insert(json!("false"));
+                    Value::Object(s)
+                }
+                "CloudFrontOriginAccessIdentity" => json!({
+                    "Id": b["Id"], "S3CanonicalUserId": b["S3CanonicalUserId"], "Comment": c["Comment"],
+                }),
+                "OriginAccessControl" => {
+                    let mut s = c.as_object().cloned().unwrap_or_default();
+                    s.insert("Id".into(), b["Id"].clone());
+                    Value::Object(s)
+                }
+                _ if ty_filter == Some("managed") => continue,
+                _ => json!({ "Type": "custom", kind.noun: Self::entity(kind, b) }),
+            };
+            summaries.push(s);
+        }
+        let mut list = quantity_list(kind.summary, summaries);
+        list["MaxItems"] = json!(100);
+        if matches!(
+            kind.noun,
+            "Distribution" | "CloudFrontOriginAccessIdentity" | "OriginAccessControl"
+        ) {
+            list["Marker"] = json!("");
+            list["IsTruncated"] = json!(false);
+        }
+        Ok(document(200, kind.list_root, &list))
+    }
+
+    fn tags_of(&self, ctx: &RequestContext, arn: &str) -> Vec<Value> {
+        self.engine
+            .get(&ctx.sandbox, TAGS, arn)
+            .and_then(|r| r.body["Tags"].as_array().cloned())
+            .unwrap_or_default()
+    }
+
+    fn set_tags(
+        &self,
+        ctx: &RequestContext,
+        arn: &str,
+        add: Vec<Value>,
+        remove: &[Value],
+    ) -> Result<(), CloudError> {
+        let mut tags = self.tags_of(ctx, arn);
+        for t in add {
+            tags.retain(|x| x["Key"] != t["Key"]);
+            tags.push(t);
+        }
+        tags.retain(|x| !remove.contains(&x["Key"]));
+        let body = json!({ "Tags": tags });
+        match self.engine.get(&ctx.sandbox, TAGS, arn) {
+            Some(r) => {
+                self.engine.replace(&ctx.sandbox, r, body)?;
+            }
+            None => {
+                let t = CrudTarget {
+                    id: arn.to_string(),
+                    name: arn.to_string(),
+                    parent: String::new(),
+                };
+                self.engine.create(&ctx.sandbox, TAGS, &t, body)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn tagging(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+        list: bool,
+    ) -> Result<OpOutput, CloudError> {
+        let arn = input.query("Resource").unwrap_or_default().to_string();
+        let exists = arn
+            .rsplit_once('/')
+            .map(|(_, id)| {
+                self.record(ctx, DISTRIBUTION, id).is_ok()
+                    || self
+                        .engine
+                        .get(&ctx.sandbox, FUNCTION, &Self::key(ctx, FUNCTION, id))
+                        .is_some()
+            })
+            .unwrap_or(false);
+        if !exists {
+            return Err(err(
+                404,
+                "NoSuchResource",
+                "The specified CloudFront resource does not exist.",
+            ));
+        }
+        if list {
+            let tags = self.tags_of(ctx, &arn);
+            return Ok(document(
+                200,
+                "Tags",
+                &json!({ "Items": if tags.is_empty() { json!("") } else { json!({ "Tag": tags }) } }),
+            ));
+        }
+        match input.query("Operation") {
+            Some("Untag") => {
+                let keys: Vec<Value> = match input.body["TagKeys"]
+                    .get("Items")
+                    .and_then(|i| i.get("Key"))
+                {
+                    Some(Value::Array(a)) => a.clone(),
+                    Some(v) => vec![v.clone()],
+                    None => vec![],
+                };
+                self.set_tags(ctx, &arn, vec![], &keys)?;
+            }
+            _ => self.set_tags(ctx, &arn, items(&input.body["Tags"], "Tag"), &[])?,
+        }
+        Ok(OpOutput::empty(204))
+    }
+
+    fn function_record(&self, ctx: &RequestContext, name: &str) -> Result<CrudRecord, CloudError> {
+        self.engine
+            .get(&ctx.sandbox, FUNCTION, &Self::key(ctx, FUNCTION, name))
+            .ok_or_else(|| err(404, "NoSuchFunctionExists", "The function does not exist."))
+    }
+
+    /// One stage of a function (`DEVELOPMENT` or `LIVE`) as `{Config, Code, ETag, …}`.
+    fn stage<'a>(rec: &'a CrudRecord, stage: &str) -> Result<&'a Value, CloudError> {
+        let s = if stage == "LIVE" {
+            &rec.body["Live"]
+        } else {
+            &rec.body["Development"]
+        };
+        if s.is_object() {
+            Ok(s)
+        } else {
+            Err(err(
+                404,
+                "NoSuchFunctionExists",
+                "The function does not exist.",
+            ))
+        }
+    }
+
+    fn function_summary(
+        ctx: &RequestContext,
+        rec: &CrudRecord,
+        stage: &str,
+    ) -> Result<Value, CloudError> {
+        let s = Self::stage(rec, stage)?;
+        let status = if stage == "LIVE"
+            || rec.body["Live"]["Code"] == s["Code"] && rec.body["Live"]["Config"] == s["Config"]
+        {
+            "UNASSOCIATED"
+        } else {
+            "UNPUBLISHED"
+        };
+        Ok(json!({
+            "Name": rec.body["Name"],
+            "Status": status,
+            "FunctionConfig": s["Config"],
+            "FunctionMetadata": {
+                "FunctionARN": Self::arn(ctx, "function", str_of(&rec.body, "Name")),
+                "Stage": stage,
+                "CreatedTime": rec.body["CreatedTime"],
+                "LastModifiedTime": s["LastModifiedTime"],
+            },
+        }))
+    }
+
+    fn functions(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let stage = input.query("Stage").unwrap_or("DEVELOPMENT");
+        match op {
+            "CreateFunction" => {
+                let req = &input.body["CreateFunctionRequest"];
+                let name = str_of(req, "Name").to_string();
+                if self
+                    .engine
+                    .get(&ctx.sandbox, FUNCTION, &Self::key(ctx, FUNCTION, &name))
+                    .is_some()
+                {
+                    return Err(err(
+                        409,
+                        "FunctionAlreadyExists",
+                        "A function with the same name already exists in this AWS account.",
+                    ));
+                }
+                let etag = self.etag();
+                let now = self.now();
+                let body = json!({
+                    "Name": name,
+                    "CreatedTime": now,
+                    "Development": { "Config": req["FunctionConfig"], "Code": req["FunctionCode"], "ETag": etag, "LastModifiedTime": now },
+                    "Live": null,
+                });
+                let t = CrudTarget {
+                    id: Self::key(ctx, FUNCTION, &name),
+                    name: name.clone(),
+                    parent: account(ctx),
+                };
+                let rec = self
+                    .engine
+                    .create(&ctx.sandbox, FUNCTION, &t, body)?
+                    .ok_or_else(|| err(409, "FunctionAlreadyExists", "exists"))?;
+                Ok(Self::with_etag(
+                    document(
+                        201,
+                        "FunctionSummary",
+                        &Self::function_summary(ctx, &rec, "DEVELOPMENT")?,
+                    ),
+                    &etag,
+                )
+                .with_header(
+                    "Location",
+                    format!("{API}/function/{}", Self::arn(ctx, "function", &name)),
+                ))
+            }
+            "ListFunctions" => {
+                let stage = input.query("Stage");
+                let mut out = Vec::new();
+                for r in self.engine.list(&ctx.sandbox, FUNCTION, &account(ctx)) {
+                    for s in ["DEVELOPMENT", "LIVE"] {
+                        if stage.is_none_or(|x| x == s) {
+                            if let Ok(v) = Self::function_summary(ctx, &r, s) {
+                                out.push(v);
+                            }
+                        }
+                    }
+                }
+                let mut list = quantity_list("FunctionSummary", out);
+                list["MaxItems"] = json!(100);
+                Ok(document(200, "FunctionList", &list))
+            }
+            _ => {
+                let name = input.param("Name").unwrap_or_default().to_string();
+                let rec = self.function_record(ctx, &name)?;
+                match op {
+                    "DescribeFunction" => {
+                        let etag = str_of(Self::stage(&rec, stage)?, "ETag").to_string();
+                        Ok(Self::with_etag(
+                            document(
+                                200,
+                                "FunctionSummary",
+                                &Self::function_summary(ctx, &rec, stage)?,
+                            ),
+                            &etag,
+                        ))
+                    }
+                    "GetFunction" => {
+                        let s = Self::stage(&rec, stage)?;
+                        let code = base64::engine::general_purpose::STANDARD
+                            .decode(str_of(s, "Code"))
+                            .unwrap_or_default();
+                        let mut out = OpOutput::empty(200);
+                        out.body = Body::Bytes {
+                            content_type: "application/octet-stream".into(),
+                            data: code.into(),
+                        };
+                        Ok(Self::with_etag(out, str_of(s, "ETag")))
+                    }
+                    "UpdateFunction" => {
+                        Self::check_etag(str_of(&rec.body["Development"], "ETag"), input)?;
+                        let req = &input.body["UpdateFunctionRequest"];
+                        let etag = self.etag();
+                        let mut body = rec.body.clone();
+                        body["Development"] = json!({ "Config": req["FunctionConfig"], "Code": req["FunctionCode"], "ETag": etag, "LastModifiedTime": self.now() });
+                        let rec = self.engine.replace(&ctx.sandbox, rec, body)?;
+                        Ok(Self::with_etag(
+                            document(
+                                200,
+                                "FunctionSummary",
+                                &Self::function_summary(ctx, &rec, "DEVELOPMENT")?,
+                            ),
+                            &etag,
+                        ))
+                    }
+                    "PublishFunction" => {
+                        Self::check_etag(str_of(&rec.body["Development"], "ETag"), input)?;
+                        let mut body = rec.body.clone();
+                        let mut live = rec.body["Development"].clone();
+                        live["ETag"] = json!(self.etag());
+                        live["LastModifiedTime"] = json!(self.now());
+                        body["Live"] = live;
+                        let rec = self.engine.replace(&ctx.sandbox, rec, body)?;
+                        Ok(document(
+                            200,
+                            "FunctionSummary",
+                            &Self::function_summary(ctx, &rec, "LIVE")?,
+                        ))
+                    }
+                    "DeleteFunction" => {
+                        Self::check_etag(str_of(&rec.body["Development"], "ETag"), input)?;
+                        let arn = Self::arn(ctx, "function", &name);
+                        if self
+                            .engine
+                            .list(&ctx.sandbox, DISTRIBUTION.ty, &account(ctx))
+                            .iter()
+                            .any(|d| d.body["Config"].to_string().contains(&format!("\"{arn}\"")))
+                        {
+                            return Err(err(
+                                409,
+                                "FunctionInUse",
+                                "Cannot delete function, it's in use by a distribution.",
+                            ));
+                        }
+                        self.engine.delete(&ctx.sandbox, FUNCTION, &rec.id);
+                        Ok(OpOutput::empty(204))
+                    }
+                    _ => Err(CloudError::not_implemented("cloudfront", op)),
+                }
+            }
+        }
+    }
+
+    fn invalidations(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let dist = input
+            .param("DistributionId")
+            .unwrap_or_default()
+            .to_string();
+        self.record(ctx, DISTRIBUTION, &dist)?;
+        let parent = Self::key(ctx, INVALIDATION, &dist);
+        match op {
+            "CreateInvalidation" => {
+                let id = self.short_id("I");
+                let body = json!({
+                    "Id": id,
+                    "Status": "Completed",
+                    "CreateTime": self.now(),
+                    "InvalidationBatch": input.body["InvalidationBatch"],
+                });
+                let t = CrudTarget {
+                    id: format!("{parent}/{id}"),
+                    name: id.clone(),
+                    parent: parent.clone(),
+                };
+                self.engine
+                    .create(&ctx.sandbox, INVALIDATION, &t, body.clone())?;
+                Ok(document(201, "Invalidation", &body).with_header(
+                    "Location",
+                    format!("{API}/distribution/{dist}/invalidation/{id}"),
+                ))
+            }
+            "GetInvalidation" => {
+                let id = input.param("Id").unwrap_or_default();
+                let rec = self
+                    .engine
+                    .get(&ctx.sandbox, INVALIDATION, &format!("{parent}/{id}"))
+                    .ok_or_else(|| {
+                        err(
+                            404,
+                            "NoSuchInvalidation",
+                            "The specified invalidation does not exist.",
+                        )
+                    })?;
+                Ok(document(200, "Invalidation", &rec.body))
+            }
+            _ => {
+                let mut recs = self.engine.list(&ctx.sandbox, INVALIDATION, &parent);
+                recs.sort_by_key(|r| std::cmp::Reverse(r.created));
+                let items: Vec<Value> = recs
+                    .iter()
+                    .map(|r| json!({ "Id": r.body["Id"], "CreateTime": r.body["CreateTime"], "Status": r.body["Status"] }))
+                    .collect();
+                let mut list = quantity_list("InvalidationSummary", items);
+                list["Marker"] = json!("");
+                list["MaxItems"] = json!(100);
+                list["IsTruncated"] = json!(false);
+                Ok(document(200, "InvalidationList", &list))
+            }
+        }
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for CloudFront {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let name = meta.name;
+        match name {
+            "ListTagsForResource" => return self.tagging(ctx, &input, true),
+            "TagResource" | "UntagResource" => return self.tagging(ctx, &input, false),
+            "CreateInvalidation" | "GetInvalidation" | "ListInvalidations" => {
+                return self.invalidations(ctx, name, &input)
+            }
+            "CreateFunction" | "DescribeFunction" | "GetFunction" | "UpdateFunction"
+            | "PublishFunction" | "DeleteFunction" | "ListFunctions" => {
+                return self.functions(ctx, name, &input)
+            }
+            "CreateDistributionWithTags" => return self.create(ctx, DISTRIBUTION, &input),
+            _ => {}
+        }
+        let id = input.param("Id").unwrap_or_default().to_string();
+        for kind in KINDS {
+            let n = kind.noun;
+            if name == format!("Create{n}") {
+                return self.create(ctx, kind, &input);
+            }
+            if name == format!("Get{n}") {
+                return self.get(ctx, kind, &id, false);
+            }
+            if name == format!("Get{n}Config") {
+                return self.get(ctx, kind, &id, true);
+            }
+            if name == format!("Update{n}") {
+                return self.update(ctx, kind, &id, &input);
+            }
+            if name == format!("Delete{n}") {
+                return self.delete(ctx, kind, &id, &input);
+            }
+            if name == format!("List{}", kind.plural) {
+                return self.list(ctx, kind, &input);
+            }
+        }
+        Err(CloudError::not_implemented("cloudfront", name))
+    }
 }
