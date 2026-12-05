@@ -1,28 +1,77 @@
-//! Objects: bytes and `opc-meta-*` metadata, keyed `<bucket>/<name>` in the shared CRUD store.
+//! Objects on the shared object engine: versions, conditional requests, ranges, delimiter
+//! listings, multipart uploads and renames.
 
 use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine as _;
 use mcle_cloud_oci::hash::md5;
 use mcle_engine_crud::CrudEngine;
-use mcle_sdk::crud::{CrudRecord, CrudTarget};
+use mcle_engine_object::{
+    parse_range, Conditions, Entry, ListQuery, NewObject, ObjectEngine, ObjectError, Part,
+    Precondition, Version, Versioning,
+};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{Body, CloudError, Host, OpInput, OpOutput, RequestContext};
 use serde_json::{json, Map, Value};
 use time::OffsetDateTime;
 
-const OBJECT: &str = "oci.object";
+/// Objects as stored before the object engine, in the CRUD store.
+const LEGACY: &str = "oci.object";
+const MAX_LIMIT: usize = 1000;
+
+/// A bucket as the object operations see it.
+pub struct Bucket {
+    pub namespace: String,
+    pub name: String,
+    pub versioning: Versioning,
+}
+
+impl Bucket {
+    fn key(&self) -> String {
+        format!("oci/{}/{}", self.namespace, self.name)
+    }
+
+    /// From the bucket's `versioning` field: `Enabled`, `Suspended` or `Disabled`.
+    pub fn versioning(field: Option<&str>) -> Versioning {
+        match field {
+            Some("Enabled") => Versioning::Enabled,
+            Some("Suspended") => Versioning::Suspended,
+            _ => Versioning::Unversioned,
+        }
+    }
+}
 
 pub struct Objects {
-    engine: CrudEngine,
+    engine: ObjectEngine,
+    legacy: CrudEngine,
     host: Host,
 }
 
+fn error(kind: ErrorKind, status: u16, code: &str, msg: impl Into<String>) -> CloudError {
+    CloudError::new(kind, msg)
+        .with_code(code)
+        .with_status(status)
+}
+
 fn not_found(bucket: &str, name: &str) -> CloudError {
-    CloudError::new(
+    error(
         ErrorKind::NotFound,
+        404,
+        "ObjectNotFound",
         format!("The object '{name}' was not found in the bucket '{bucket}'"),
     )
-    .with_code("ObjectNotFound")
+}
+
+fn no_upload(id: &str) -> CloudError {
+    error(
+        ErrorKind::NotFound,
+        404,
+        "NoSuchUpload",
+        format!("The upload '{id}' does not exist"),
+    )
+}
+
+fn invalid(msg: impl Into<String>) -> CloudError {
+    error(ErrorKind::InvalidArgument, 400, "InvalidParameter", msg)
 }
 
 /// RFC 7231 date, as `last-modified` carries it.
@@ -43,170 +92,674 @@ fn http_date(t: OffsetDateTime) -> String {
     )
 }
 
-/// Response headers describing a stored object.
-fn headers(out: OpOutput, o: &Value) -> OpOutput {
-    let mut out = out
-        .with_header(
-            "content-type",
-            o["contentType"].as_str().unwrap_or_default(),
-        )
-        .with_header("content-md5", o["md5"].as_str().unwrap_or_default())
-        .with_header("etag", o["etag"].as_str().unwrap_or_default())
-        .with_header(
-            "last-modified",
-            o["lastModified"].as_str().unwrap_or_default(),
-        )
-        .with_header("storage-tier", "Standard");
-    for (k, v) in o["metadata"].as_object().into_iter().flatten() {
-        out = out.with_header(format!("opc-meta-{k}"), v.as_str().unwrap_or_default());
+fn parse_http_date(s: &str) -> Option<OffsetDateTime> {
+    use time::format_description::well_known::Rfc2822;
+    OffsetDateTime::parse(&s.trim().replace("GMT", "+0000"), &Rfc2822).ok()
+}
+
+/// OCI compares ETags without quotes.
+fn conditions(input: &OpInput) -> Conditions {
+    let h = |n: &str| input.header(n).map(|v| v.trim_matches('"').to_string());
+    Conditions {
+        if_match: h("if-match"),
+        if_none_match: h("if-none-match"),
+        ..Default::default()
     }
-    out
+}
+
+fn precondition(input: &OpInput, p: Precondition) -> CloudError {
+    let code = if input.header("if-match").is_some() {
+        "IfMatchFailed"
+    } else {
+        "IfNoneMatchFailed"
+    };
+    match p {
+        Precondition::NotModified => error(ErrorKind::InvalidArgument, 304, "NotModified", ""),
+        Precondition::Failed => error(
+            ErrorKind::InvalidArgument,
+            412,
+            code,
+            "The precondition given in the request header failed",
+        ),
+    }
+}
+
+fn md5_b64(data: &[u8]) -> String {
+    B64.encode(md5(data))
+}
+
+/// `<base64 MD5 of the parts' binary MD5s>-<count>`, OCI's `opc-multipart-md5`.
+fn multipart_md5(parts: &[&Part]) -> String {
+    let joined: Vec<u8> = parts.iter().flat_map(|p| md5(&p.data)).collect();
+    format!("{}-{}", md5_b64(&joined), parts.len())
+}
+
+/// Version meta: content headers, `opc-meta-*` metadata and the MD5.
+fn meta_from(fields: impl Fn(&str) -> Option<String>, metadata: Map<String, Value>) -> Value {
+    json!({
+        "contentType": fields("content-type").unwrap_or_else(|| "application/octet-stream".into()),
+        "contentEncoding": fields("content-encoding"),
+        "contentLanguage": fields("content-language"),
+        "contentDisposition": fields("content-disposition"),
+        "cacheControl": fields("cache-control"),
+        "storageTier": fields("storage-tier").unwrap_or_else(|| "Standard".into()),
+        "metadata": metadata,
+    })
+}
+
+fn header_meta(input: &OpInput) -> Value {
+    let mut metadata = Map::new();
+    for (k, v) in &input.headers {
+        if let Some(m) = k.to_ascii_lowercase().strip_prefix("opc-meta-") {
+            metadata.insert(m.to_string(), json!(v));
+        }
+    }
+    meta_from(|h| input.header(h).map(str::to_string), metadata)
+}
+
+fn body_meta(body: &Value) -> Value {
+    let metadata = body["metadata"]
+        .as_object()
+        .into_iter()
+        .flatten()
+        .map(|(k, v)| {
+            (
+                k.strip_prefix("opc-meta-").unwrap_or(k).to_string(),
+                v.clone(),
+            )
+        })
+        .collect();
+    let field = |h: &str| {
+        let camel = match h {
+            "content-type" => "contentType",
+            "content-encoding" => "contentEncoding",
+            "content-language" => "contentLanguage",
+            "content-disposition" => "contentDisposition",
+            "cache-control" => "cacheControl",
+            _ => "storageTier",
+        };
+        body[camel].as_str().map(str::to_string)
+    };
+    meta_from(field, metadata)
+}
+
+fn summary(name: &str, v: &Version) -> Value {
+    json!({
+        "name": name,
+        "size": v.size(),
+        "md5": v.meta["md5"],
+        "etag": v.etag,
+        "timeCreated": v.meta["timeCreated"],
+        "timeModified": mcle_cloud_oci::ts(v.modified),
+        "storageTier": v.meta["storageTier"].as_str().unwrap_or("Standard"),
+    })
 }
 
 impl Objects {
     pub fn new(host: &Host) -> Self {
         Self {
-            engine: CrudEngine::new(host),
+            engine: ObjectEngine::new(host),
+            legacy: CrudEngine::new(host),
             host: host.clone(),
         }
     }
 
-    fn names(input: &OpInput) -> (String, String) {
-        (
-            input.param("bucketName").unwrap_or_default().to_string(),
-            input.param("objectName").unwrap_or_default().to_string(),
-        )
+    /// Objects kept in the CRUD store by earlier releases move into the object engine.
+    fn adopt_legacy(&self, ctx: &RequestContext, b: &Bucket) {
+        for r in self.legacy.list(&ctx.sandbox, LEGACY, &b.name) {
+            if r.parent != b.name {
+                continue;
+            }
+            let o = &r.body;
+            let mut meta = o.clone();
+            if let Some(m) = meta.as_object_mut() {
+                for f in ["name", "size", "etag", "lastModified", "data"] {
+                    m.remove(f);
+                }
+            }
+            let entry = Entry {
+                versions: vec![Version {
+                    id: mcle_engine_object::NULL_VERSION.into(),
+                    delete_marker: false,
+                    etag: o["etag"].as_str().unwrap_or_default().to_string(),
+                    data: B64
+                        .decode(o["data"].as_str().unwrap_or_default())
+                        .unwrap_or_default(),
+                    modified: o["lastModified"]
+                        .as_str()
+                        .and_then(parse_http_date)
+                        .unwrap_or_else(|| self.host.clock.now()),
+                    parts: Vec::new(),
+                    meta,
+                }],
+            };
+            let name = o["name"].as_str().unwrap_or_default();
+            if self
+                .engine
+                .adopt(&ctx.sandbox, &b.key(), name, &entry)
+                .is_ok()
+            {
+                self.legacy.delete(&ctx.sandbox, LEGACY, &r.id);
+            }
+        }
     }
 
-    fn record(
+    pub fn is_empty(&self, ctx: &RequestContext, b: &Bucket) -> bool {
+        self.adopt_legacy(ctx, b);
+        self.engine.is_empty(&ctx.sandbox, &b.key())
+            && self.engine.uploads(&ctx.sandbox, &b.key()).is_empty()
+    }
+
+    pub fn purge(&self, ctx: &RequestContext, b: &Bucket) {
+        self.engine.purge(&ctx.sandbox, &b.key());
+    }
+
+    fn missing(&self, b: &Bucket, name: &str, e: ObjectError) -> CloudError {
+        match e {
+            ObjectError::NoSuchKey | ObjectError::NoSuchVersion | ObjectError::DeleteMarker(_) => {
+                not_found(&b.name, name)
+            }
+            ObjectError::NoSuchUpload => no_upload(""),
+            ObjectError::InvalidPart(n) => invalid(format!(
+                "Part {n} was not uploaded or its ETag does not match"
+            )),
+            ObjectError::InvalidPartOrder | ObjectError::EntityTooSmall(_) => {
+                invalid("The parts to commit are not valid")
+            }
+            ObjectError::Precondition(_) => error(
+                ErrorKind::InvalidArgument,
+                412,
+                "IfMatchFailed",
+                "The precondition given in the request header failed",
+            ),
+            ObjectError::Store(m) => CloudError::internal(m),
+        }
+    }
+
+    fn version_headers(&self, mut out: OpOutput, v: &Version, b: &Bucket) -> OpOutput {
+        out = out
+            .with_header("etag", v.etag.clone())
+            .with_header("last-modified", http_date(v.modified));
+        if b.versioning != Versioning::Unversioned {
+            out = out.with_header("version-id", v.id.clone());
+        }
+        out
+    }
+
+    fn write(
         &self,
         ctx: &RequestContext,
-        bucket: &str,
+        b: &Bucket,
         name: &str,
-    ) -> Result<CrudRecord, CloudError> {
+        input: &OpInput,
+    ) -> Result<Version, CloudError> {
+        let data = input.raw.to_vec();
+        let mut meta = header_meta(input);
+        meta["md5"] = json!(md5_b64(&data));
+        meta["timeCreated"] = json!(mcle_cloud_oci::ts(self.host.clock.now()));
+        let obj = NewObject {
+            data,
+            etag: self.host.ids.uuid().to_string(),
+            meta,
+            parts: Vec::new(),
+            id: None,
+        };
         self.engine
-            .get(&ctx.sandbox, OBJECT, &format!("{bucket}/{name}"))
-            .ok_or_else(|| not_found(bucket, name))
+            .put(
+                &ctx.sandbox,
+                &b.key(),
+                name,
+                obj,
+                b.versioning,
+                &conditions(input),
+            )
+            .map_err(|e| match e {
+                ObjectError::Precondition(p) => precondition(input, p),
+                e => self.missing(b, name, e),
+            })
     }
 
-    /// Objects in `bucket`, by name.
-    pub fn in_bucket(&self, ctx: &RequestContext, bucket: &str) -> Vec<Value> {
-        let mut v: Vec<Value> = self
-            .engine
-            .list(&ctx.sandbox, OBJECT, bucket)
-            .into_iter()
-            .filter(|r| r.parent == bucket)
-            .map(|r| r.body)
-            .collect();
-        v.sort_by(|a, b| a["name"].as_str().cmp(&b["name"].as_str()));
-        v
-    }
-
-    pub fn put(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
-        let (bucket, name) = Self::names(input);
-        let data = &input.raw[..];
-        let mut metadata = Map::new();
-        for (k, v) in &input.headers {
-            if let Some(m) = k.to_ascii_lowercase().strip_prefix("opc-meta-") {
-                metadata.insert(m.to_string(), json!(v));
+    /// Serves object operation `op` on bucket `b`.
+    pub fn serve(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        self.adopt_legacy(ctx, b);
+        let name = input.param("objectName").unwrap_or_default().to_string();
+        let sb = &ctx.sandbox;
+        let key = b.key();
+        let version_id = input.query("versionId").filter(|v| !v.is_empty());
+        match op {
+            "PutObject" => {
+                let v = self.write(ctx, b, &name, input)?;
+                Ok(self
+                    .version_headers(OpOutput::empty(200), &v, b)
+                    .with_header(
+                        "opc-content-md5",
+                        v.meta["md5"].as_str().unwrap_or_default(),
+                    ))
             }
-        }
-        let header = |h: &str| {
-            input
-                .headers
-                .iter()
-                .find(|(k, _)| k.eq_ignore_ascii_case(h))
-                .map(|(_, v)| v.clone())
-        };
-        let now = self.host.clock.now();
-        let md5 = B64.encode(md5(data));
-        let o = json!({
-            "name": name,
-            "size": data.len(),
-            "md5": md5,
-            "etag": self.host.ids.uuid(),
-            "contentType": header("content-type").unwrap_or_else(|| "application/octet-stream".into()),
-            "contentEncoding": header("content-encoding"),
-            "contentLanguage": header("content-language"),
-            "contentDisposition": header("content-disposition"),
-            "cacheControl": header("cache-control"),
-            "metadata": metadata,
-            "timeCreated": mcle_cloud_oci::ts(now),
-            "lastModified": http_date(now),
-            "data": B64.encode(data),
-        });
-        let id = format!("{bucket}/{name}");
-        match self.engine.get(&ctx.sandbox, OBJECT, &id) {
-            Some(r) => {
-                self.engine.replace(&ctx.sandbox, r, o.clone())?;
+            "GetObject" | "HeadObject" => {
+                self.read(ctx, b, &name, version_id, input, op == "HeadObject")
             }
-            None => {
-                let t = CrudTarget {
-                    id: id.clone(),
-                    name: id,
-                    parent: bucket,
+            "DeleteObject" => {
+                let cond = conditions(input);
+                if !cond.is_empty() {
+                    let current = self.engine.get(sb, &key, &name, version_id).ok();
+                    cond.check(current.as_ref(), false)
+                        .map_err(|p| precondition(input, p))?;
+                }
+                if version_id.is_none() && self.engine.get(sb, &key, &name, None).is_err() {
+                    return Err(not_found(&b.name, &name));
+                }
+                let d = self
+                    .engine
+                    .delete(sb, &key, &name, version_id, b.versioning)
+                    .map_err(|e| self.missing(b, &name, e))?;
+                let mut out = OpOutput::empty(204)
+                    .with_header("last-modified", http_date(self.host.clock.now()))
+                    .with_header("is-delete-marker", d.delete_marker.to_string());
+                if let Some(v) = d
+                    .version
+                    .filter(|_| b.versioning != Versioning::Unversioned)
+                {
+                    out = out.with_header("version-id", v);
+                }
+                Ok(out)
+            }
+            "ListObjects" => self.list(ctx, b, input),
+            "ListObjectVersions" => self.list_versions(ctx, b, input),
+            "RenameObject" => {
+                let body = &input.body;
+                let src = body["sourceName"].as_str().unwrap_or_default();
+                let dst = body["newName"].as_str().unwrap_or_default();
+                if src.is_empty() || dst.is_empty() {
+                    return Err(invalid("sourceName and newName are required"));
+                }
+                let v = self
+                    .engine
+                    .get(sb, &key, src, None)
+                    .map_err(|_| not_found(&b.name, src))?;
+                let s = |f: &str| body[f].as_str().map(str::to_string);
+                Conditions {
+                    if_match: s("srcObjIfMatchETag"),
+                    ..Default::default()
+                }
+                .check(Some(&v), false)
+                .map_err(|_| {
+                    error(
+                        ErrorKind::InvalidArgument,
+                        412,
+                        "IfMatchFailed",
+                        "The source object's ETag does not match",
+                    )
+                })?;
+                let cond = Conditions {
+                    if_match: s("newObjIfMatchETag"),
+                    if_none_match: s("newObjIfNoneMatchETag"),
+                    ..Default::default()
                 };
-                self.engine.create(&ctx.sandbox, OBJECT, &t, o.clone())?;
+                let obj = NewObject {
+                    data: v.data,
+                    etag: v.etag,
+                    meta: v.meta,
+                    parts: v.parts,
+                    id: None,
+                };
+                self.engine
+                    .put(sb, &key, dst, obj, b.versioning, &cond)
+                    .map_err(|e| match e {
+                        ObjectError::Precondition(_) => error(
+                            ErrorKind::InvalidArgument,
+                            412,
+                            "IfMatchFailed",
+                            "The precondition for the new object failed",
+                        ),
+                        e => self.missing(b, dst, e),
+                    })?;
+                self.engine
+                    .delete(sb, &key, src, None, b.versioning)
+                    .map_err(|e| self.missing(b, src, e))?;
+                Ok(OpOutput::empty(200))
             }
+            "CreateMultipartUpload" => {
+                let object = input.body["object"].as_str().unwrap_or_default();
+                if object.is_empty() {
+                    return Err(invalid("object is required"));
+                }
+                let up = self
+                    .engine
+                    .create_upload(sb, &key, object, body_meta(&input.body))
+                    .map_err(|e| self.missing(b, object, e))?;
+                Ok(OpOutput::json(self.upload_view(b, &up)))
+            }
+            "ListMultipartUploads" => {
+                let ups: Vec<Value> = self
+                    .engine
+                    .uploads(sb, &key)
+                    .iter()
+                    .map(|u| self.upload_view(b, u))
+                    .collect();
+                Ok(OpOutput::json(json!(ups)))
+            }
+            "UploadPart"
+            | "CommitMultipartUpload"
+            | "AbortMultipartUpload"
+            | "ListMultipartUploadParts" => {
+                let id = input.query("uploadId").unwrap_or_default();
+                let up = self
+                    .engine
+                    .upload(sb, &key, id)
+                    .ok()
+                    .filter(|u| u.key == name)
+                    .ok_or_else(|| no_upload(id))?;
+                match op {
+                    "UploadPart" => {
+                        let n: u32 = input
+                            .query("uploadPartNum")
+                            .and_then(|n| n.parse().ok())
+                            .filter(|n| (1..=10000).contains(n))
+                            .ok_or_else(|| invalid("uploadPartNum must be between 1 and 10000"))?;
+                        let data = input.raw.to_vec();
+                        let md5 = md5_b64(&data);
+                        let part = self
+                            .engine
+                            .put_part(sb, &key, id, n, data, self.host.ids.uuid().to_string())
+                            .map_err(|_| no_upload(id))?;
+                        Ok(OpOutput::empty(200)
+                            .with_header("etag", part.etag)
+                            .with_header("opc-content-md5", md5))
+                    }
+                    "AbortMultipartUpload" => {
+                        self.engine
+                            .abort_upload(sb, &key, id)
+                            .map_err(|_| no_upload(id))?;
+                        Ok(OpOutput::empty(204))
+                    }
+                    "ListMultipartUploadParts" => {
+                        let parts: Vec<Value> = up
+                            .parts
+                            .values()
+                            .map(|p| json!({"partNumber": p.number, "etag": p.etag, "md5": md5_b64(&p.data), "size": p.data.len()}))
+                            .collect();
+                        Ok(OpOutput::json(json!(parts)))
+                    }
+                    _ => self.commit(ctx, b, &name, id, input),
+                }
+            }
+            _ => Err(CloudError::not_implemented(&ctx.service, op)),
         }
-        Ok(OpOutput::empty(200)
-            .with_header("opc-content-md5", md5)
-            .with_header("etag", o["etag"].as_str().unwrap_or_default())
-            .with_header(
-                "last-modified",
-                o["lastModified"].as_str().unwrap_or_default(),
-            ))
     }
 
-    pub fn head(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
-        let (bucket, name) = Self::names(input);
-        let o = self.record(ctx, &bucket, &name)?.body;
-        Ok(headers(OpOutput::empty(200), &o).with_header("content-length", o["size"].to_string()))
+    fn upload_view(&self, b: &Bucket, u: &mcle_engine_object::Upload) -> Value {
+        json!({
+            "namespace": b.namespace,
+            "bucket": b.name,
+            "object": u.key,
+            "uploadId": u.id,
+            "timeCreated": mcle_cloud_oci::ts(u.initiated),
+            "storageTier": u.meta["storageTier"].as_str().unwrap_or("Standard"),
+        })
     }
 
-    pub fn get(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
-        let (bucket, name) = Self::names(input);
-        let o = self.record(ctx, &bucket, &name)?.body;
-        let data = B64
-            .decode(o["data"].as_str().unwrap_or_default())
-            .unwrap_or_default();
-        let mut out = OpOutput::empty(200);
-        out.body = Body::Bytes {
-            content_type: o["contentType"]
-                .as_str()
-                .unwrap_or("application/octet-stream")
-                .into(),
-            data: data.into(),
-        };
-        Ok(headers(out, &o))
-    }
-
-    pub fn delete(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
-        let (bucket, name) = Self::names(input);
-        let rec = self.record(ctx, &bucket, &name)?;
-        self.engine.delete(&ctx.sandbox, OBJECT, &rec.id);
-        Ok(OpOutput::empty(204))
-    }
-
-    pub fn list(&self, ctx: &RequestContext, input: &OpInput) -> OpOutput {
-        let bucket = input.param("bucketName").unwrap_or_default();
-        let prefix = input.query("prefix").unwrap_or_default();
-        let objects: Vec<Value> = self
-            .in_bucket(ctx, bucket)
+    fn commit(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        name: &str,
+        id: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let mut chosen: Vec<(u32, String)> = input.body["partsToCommit"]
+            .as_array()
             .into_iter()
-            .filter(|o| o["name"].as_str().unwrap_or_default().starts_with(prefix))
-            .map(|o| {
-                json!({
-                    "name": o["name"],
-                    "size": o["size"],
-                    "md5": o["md5"],
-                    "etag": o["etag"],
-                    "timeCreated": o["timeCreated"],
-                    "timeModified": o["timeCreated"],
-                    "storageTier": "Standard",
-                })
+            .flatten()
+            .map(|p| {
+                (
+                    p["partNum"].as_u64().unwrap_or(0) as u32,
+                    p["etag"].as_str().unwrap_or_default().to_string(),
+                )
             })
             .collect();
-        OpOutput::json(json!({"objects": objects, "prefixes": []}))
+        if chosen.is_empty() {
+            return Err(invalid("partsToCommit must name at least one part"));
+        }
+        chosen.sort_by_key(|p| p.0);
+        let cond = conditions(input);
+        if !cond.is_empty() {
+            let current = self.engine.entry(&ctx.sandbox, &b.key(), name);
+            cond.check(current.as_ref().and_then(Entry::latest), false)
+                .map_err(|p| precondition(input, p))?;
+        }
+        let multipart = std::cell::RefCell::new(String::new());
+        let v = self
+            .engine
+            .complete_upload(
+                &ctx.sandbox,
+                &b.key(),
+                id,
+                &chosen,
+                0,
+                |parts| {
+                    *multipart.borrow_mut() = multipart_md5(parts);
+                    self.host.ids.uuid().to_string()
+                },
+                b.versioning,
+            )
+            .map_err(|e| match e {
+                ObjectError::NoSuchUpload => no_upload(id),
+                e => self.missing(b, name, e),
+            })?;
+        let md5 = multipart.into_inner();
+        self.engine
+            .update_meta(&ctx.sandbox, &b.key(), name, Some(&v.id), |m| {
+                m["multipartMd5"] = json!(md5);
+                m["timeCreated"] = json!(mcle_cloud_oci::ts(v.modified));
+            })
+            .map_err(|e| self.missing(b, name, e))?;
+        Ok(self
+            .version_headers(OpOutput::empty(200), &v, b)
+            .with_header("opc-multipart-md5", md5))
+    }
+
+    fn read(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        name: &str,
+        version_id: Option<&str>,
+        input: &OpInput,
+        head: bool,
+    ) -> Result<OpOutput, CloudError> {
+        let v = self
+            .engine
+            .get(&ctx.sandbox, &b.key(), name, version_id)
+            .map_err(|e| self.missing(b, name, e))?;
+        match conditions(input).check(Some(&v), true) {
+            Ok(()) => {}
+            Err(Precondition::NotModified) => {
+                return Ok(self.version_headers(OpOutput::empty(304), &v, b));
+            }
+            Err(p) => return Err(precondition(input, p)),
+        }
+        let size = v.size();
+        let range = parse_range(input.header("range"), size).map_err(|_| {
+            error(
+                ErrorKind::InvalidArgument,
+                416,
+                "InvalidRange",
+                "The requested range is not satisfiable",
+            )
+        })?;
+        let m = &v.meta;
+        let over = |q: &str, field: &str| {
+            input
+                .query(q)
+                .map(str::to_string)
+                .or_else(|| m[field].as_str().map(str::to_string))
+        };
+        let content_type = over("httpResponseContentType", "contentType")
+            .unwrap_or_else(|| "application/octet-stream".into());
+        let mut out = OpOutput::empty(if range.is_some() { 206 } else { 200 });
+        out = self
+            .version_headers(out, &v, b)
+            .with_header("accept-ranges", "bytes")
+            .with_header(
+                "storage-tier",
+                m["storageTier"].as_str().unwrap_or("Standard"),
+            )
+            .with_header("content-type", content_type.clone());
+        out = match m["multipartMd5"].as_str() {
+            Some(mp) => out.with_header("opc-multipart-md5", mp),
+            None => out.with_header("content-md5", m["md5"].as_str().unwrap_or_default()),
+        };
+        for (q, field, h) in [
+            (
+                "httpResponseContentEncoding",
+                "contentEncoding",
+                "content-encoding",
+            ),
+            (
+                "httpResponseContentLanguage",
+                "contentLanguage",
+                "content-language",
+            ),
+            (
+                "httpResponseContentDisposition",
+                "contentDisposition",
+                "content-disposition",
+            ),
+            ("httpResponseCacheControl", "cacheControl", "cache-control"),
+        ] {
+            if let Some(val) = over(q, field) {
+                out = out.with_header(h, val);
+            }
+        }
+        for (k, val) in m["metadata"].as_object().into_iter().flatten() {
+            out = out.with_header(format!("opc-meta-{k}"), val.as_str().unwrap_or_default());
+        }
+        let data = match range {
+            Some((s, e)) => {
+                out = out.with_header("content-range", format!("bytes {s}-{e}/{size}"));
+                v.data[s as usize..=e as usize].to_vec()
+            }
+            None => v.data,
+        };
+        if head {
+            return Ok(out.with_header("content-length", data.len().to_string()));
+        }
+        out.body = Body::Bytes {
+            content_type,
+            data: data.into(),
+        };
+        Ok(out)
+    }
+
+    fn limit(input: &OpInput) -> Result<usize, CloudError> {
+        match input.query("limit") {
+            None => Ok(MAX_LIMIT),
+            Some(l) => l
+                .parse::<usize>()
+                .ok()
+                .filter(|l| (1..=MAX_LIMIT).contains(l))
+                .ok_or_else(|| invalid("limit must be between 1 and 1000")),
+        }
+    }
+
+    /// Names (objects and prefixes, in order) within `start`..`end`, after `startAfter`.
+    fn window<'a>(input: &OpInput, names: impl Iterator<Item = &'a str>) -> Vec<&'a str> {
+        let start = input.query("start");
+        let end = input.query("end");
+        let after = input.query("startAfter");
+        names
+            .filter(|n| start.is_none_or(|s| *n >= s))
+            .filter(|n| end.is_none_or(|e| *n < e))
+            .filter(|n| after.is_none_or(|a| *n > a))
+            .collect()
+    }
+
+    fn list(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let limit = Self::limit(input)?;
+        let q = ListQuery {
+            prefix: input.query("prefix").unwrap_or_default(),
+            delimiter: input.query("delimiter"),
+            max: usize::MAX,
+            ..Default::default()
+        };
+        let l = self.engine.list(&ctx.sandbox, &b.key(), &q);
+        let mut names: Vec<&str> = l
+            .items
+            .iter()
+            .map(|i| i.key.as_str())
+            .chain(l.prefixes.iter().map(String::as_str))
+            .collect();
+        names.sort_unstable();
+        let window = Self::window(input, names.into_iter());
+        let page = &window[..window.len().min(limit)];
+        let objects: Vec<Value> = l
+            .items
+            .iter()
+            .filter(|i| page.contains(&i.key.as_str()))
+            .map(|i| summary(&i.key, &i.version))
+            .collect();
+        let prefixes: Vec<&String> = l
+            .prefixes
+            .iter()
+            .filter(|p| page.contains(&p.as_str()))
+            .collect();
+        let mut body = json!({"objects": objects, "prefixes": prefixes});
+        if let Some(next) = window.get(page.len()) {
+            body["nextStartWith"] = json!(next);
+        }
+        Ok(OpOutput::json(body))
+    }
+
+    fn list_versions(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let limit = Self::limit(input)?;
+        let q = ListQuery {
+            prefix: input.query("prefix").unwrap_or_default(),
+            delimiter: input.query("delimiter"),
+            max: usize::MAX,
+            ..Default::default()
+        };
+        let l = self.engine.list_versions(&ctx.sandbox, &b.key(), &q);
+        let keys = Self::window(input, l.items.iter().map(|i| i.key.as_str()));
+        let rows: Vec<Value> = l
+            .items
+            .iter()
+            .filter(|i| keys.contains(&i.key.as_str()))
+            .map(|i| {
+                let mut s = summary(&i.key, &i.version);
+                s["versionId"] = json!(i.version.id);
+                s["isDeleteMarker"] = json!(i.version.delete_marker);
+                if i.version.delete_marker {
+                    s["size"] = json!(0);
+                }
+                s
+            })
+            .collect();
+        let offset: usize = input
+            .query("page")
+            .and_then(|p| p.parse().ok())
+            .unwrap_or(0);
+        let page: Vec<Value> = rows.iter().skip(offset).take(limit).cloned().collect();
+        let mut out = OpOutput::json(json!({"items": page, "prefixes": l.prefixes}));
+        if offset + page.len() < rows.len() {
+            out = out.with_header("opc-next-page", (offset + page.len()).to_string());
+        }
+        Ok(out)
     }
 }

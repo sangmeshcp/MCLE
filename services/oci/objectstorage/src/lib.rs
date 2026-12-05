@@ -7,8 +7,8 @@ mod objects;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
-    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
+    RouteTable, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;
@@ -63,37 +63,54 @@ impl ServiceFacade for ObjectStorage {
                 .await?;
             return Ok(OpOutput::json(json!({"items": []})));
         }
-        let object_op = [
-            gen::op::PUT_OBJECT,
-            gen::op::GET_OBJECT,
-            gen::op::HEAD_OBJECT,
-            gen::op::DELETE_OBJECT,
-            gen::op::LIST_OBJECTS,
-        ];
-        if object_op.contains(&op) || op == gen::op::DELETE_BUCKET {
-            self.generic
-                .dispatch(ctx, gen::op::GET_BUCKET, input.clone())
-                .await?;
+        let name = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?
+            .name;
+        let object_op = matches!(
+            name,
+            "PutObject"
+                | "GetObject"
+                | "HeadObject"
+                | "DeleteObject"
+                | "ListObjects"
+                | "ListObjectVersions"
+                | "RenameObject"
+                | "CreateMultipartUpload"
+                | "UploadPart"
+                | "CommitMultipartUpload"
+                | "AbortMultipartUpload"
+                | "ListMultipartUploads"
+                | "ListMultipartUploadParts"
+        );
+        if !object_op && op != gen::op::DELETE_BUCKET {
+            return self.generic.dispatch(ctx, op, input).await;
         }
-        match op {
-            o if o == gen::op::PUT_OBJECT => self.objects.put(ctx, &input),
-            o if o == gen::op::GET_OBJECT => self.objects.get(ctx, &input),
-            o if o == gen::op::HEAD_OBJECT => self.objects.head(ctx, &input),
-            o if o == gen::op::DELETE_OBJECT => self.objects.delete(ctx, &input),
-            o if o == gen::op::LIST_OBJECTS => Ok(self.objects.list(ctx, &input)),
-            o if o == gen::op::DELETE_BUCKET
-                && !self
-                    .objects
-                    .in_bucket(ctx, input.param("bucketName").unwrap_or_default())
-                    .is_empty() =>
-            {
-                Err(CloudError::new(
-                    ErrorKind::Conflict,
-                    "Bucket is not empty. Delete all objects before deleting this bucket.",
-                )
-                .with_code("BucketNotEmpty"))
-            }
-            _ => self.generic.dispatch(ctx, op, input).await,
+        let found = self
+            .generic
+            .dispatch(ctx, gen::op::GET_BUCKET, input.clone())
+            .await?;
+        let record = match &found.body {
+            Body::Json(v) => v.clone(),
+            _ => Value::Null,
+        };
+        let bucket = objects::Bucket {
+            namespace: input.param("namespaceName").unwrap_or_default().to_string(),
+            name: input.param("bucketName").unwrap_or_default().to_string(),
+            versioning: objects::Bucket::versioning(record["versioning"].as_str()),
+        };
+        if object_op {
+            return self.objects.serve(ctx, name, &bucket, &input);
         }
+        if !self.objects.is_empty(ctx, &bucket) {
+            return Err(CloudError::new(
+                ErrorKind::Conflict,
+                "Bucket is not empty. Delete all object versions and abort all multipart uploads before deleting this bucket.",
+            )
+            .with_code("BucketNotEmpty"));
+        }
+        let out = self.generic.dispatch(ctx, op, input).await?;
+        self.objects.purge(ctx, &bucket);
+        Ok(out)
     }
 }

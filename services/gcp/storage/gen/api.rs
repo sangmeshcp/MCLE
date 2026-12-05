@@ -435,18 +435,25 @@ pub trait Api: Send + Sync {
     async fn objects_compose(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ComposeRequest>,
+    ) -> Result<Object, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn objects_copy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<Object>,
+    ) -> Result<Object, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn objects_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
-    async fn objects_delete(
+    async fn objects_download(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -475,6 +482,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn objects_insert_media(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn objects_insert_resumable(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -512,8 +526,8 @@ pub trait Api: Send + Sync {
     async fn objects_rewrite(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Object>,
+    ) -> Result<RewriteResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn objects_set_iam_policy(
@@ -533,8 +547,8 @@ pub trait Api: Send + Sync {
     async fn objects_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Object>,
+    ) -> Result<Object, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn objects_view_full_context(
@@ -1051,20 +1065,27 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::OBJECTS_COMPOSE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ComposeRequest = decode(&input.body)?;
             encode(
                 api.objects_compose(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::OBJECTS_COPY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Object = decode(&input.body)?;
             encode(api.objects_copy(ctx, Request { body, raw: input }).await?)
         }
         super::op::OBJECTS_DELETE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.objects_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::OBJECTS_DOWNLOAD => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.objects_download(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1093,6 +1114,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::OBJECTS_INSERT_RESUMABLE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.objects_insert_resumable(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::OBJECTS_LIST => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.objects_list(ctx, Request { body, raw: input }).await?)
@@ -1113,7 +1141,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::OBJECTS_REWRITE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Object = decode(&input.body)?;
             encode(
                 api.objects_rewrite(ctx, Request { body, raw: input })
                     .await?,
@@ -1134,7 +1162,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::OBJECTS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Object = decode(&input.body)?;
             encode(
                 api.objects_update(ctx, Request { body, raw: input })
                     .await?,

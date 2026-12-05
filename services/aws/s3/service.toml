@@ -3,7 +3,7 @@ cloud = "aws"
 name = "s3"
 display = "S3"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "object"]
 owners = ["@mcle/aws"]
 facade = "custom"
 
@@ -309,50 +309,95 @@ level = "L1"
 
 [ops.PutObject]
 custom = true
-level = "L1"
+level = "L2"
 plane = "data"
 
 [ops.CopyObject]
 custom = true
-level = "L1"
+level = "L2"
 plane = "data"
 
 [ops.GetObject]
 custom = true
-level = "L1"
+level = "L2"
 plane = "data"
 
 [ops.HeadObject]
 custom = true
-level = "L1"
+level = "L2"
 plane = "data"
 
 [ops.DeleteObject]
 custom = true
-level = "L1"
+level = "L2"
 plane = "data"
 
 [ops.GetObjectTagging]
 custom = true
-level = "L1"
+level = "L2"
 plane = "data"
 
 [ops.PutObjectTagging]
 custom = true
-level = "L1"
+level = "L2"
 plane = "data"
 
 [ops.DeleteObjectTagging]
 custom = true
-level = "L1"
+level = "L2"
 plane = "data"
 
 [ops.ListObjectsV2]
 custom = true
-level = "L1"
+level = "L2"
 plane = "data"
 
 [ops.ListObjects]
 custom = true
-level = "L1"
+level = "L2"
+plane = "data"
+
+[ops.DeleteObjects]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ListObjectVersions]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.CreateMultipartUpload]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.UploadPart]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.UploadPartCopy]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.CompleteMultipartUpload]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.AbortMultipartUpload]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ListParts]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ListMultipartUploads]
+custom = true
+level = "L2"
 plane = "data"

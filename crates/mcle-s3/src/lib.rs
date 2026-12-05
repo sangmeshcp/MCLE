@@ -1,0 +1,90 @@
+//! The S3 object API on the shared object engine, for the S3-compatible stores (AWS S3 and IBM
+//! Cloud Object Storage). Buckets stay with each facade; it answers the [`Buckets`] questions.
+
+#![forbid(unsafe_code)]
+
+pub mod chunked;
+pub mod md5;
+mod objects;
+
+use mcle_engine_object::{ObjectEngine, Versioning};
+use mcle_sdk::error::ErrorKind;
+use mcle_sdk::io::Body;
+use mcle_sdk::{CloudError, Host, OpOutput, RequestContext};
+use serde_json::{json, Value};
+use std::sync::Arc;
+
+pub const NS: &str = "http://s3.amazonaws.com/doc/2006-03-01/";
+
+/// What the object API needs to know about a facade's buckets.
+pub trait Buckets: Send + Sync {
+    /// The bucket's key in the object engine, or the facade's `NoSuchBucket` error.
+    fn key(&self, ctx: &RequestContext, bucket: &str) -> Result<String, CloudError>;
+    fn versioning(&self, ctx: &RequestContext, bucket: &str) -> Versioning;
+}
+
+pub struct S3Objects {
+    objects: ObjectEngine,
+    buckets: Arc<dyn Buckets>,
+}
+
+impl S3Objects {
+    pub fn new(host: &Host, buckets: Arc<dyn Buckets>) -> Self {
+        S3Objects {
+            objects: ObjectEngine::new(host),
+            buckets,
+        }
+    }
+
+    pub fn engine(&self) -> &ObjectEngine {
+        &self.objects
+    }
+
+    pub fn buckets(&self) -> &dyn Buckets {
+        self.buckets.as_ref()
+    }
+}
+
+pub fn err(kind: ErrorKind, code: &str, msg: &str) -> CloudError {
+    CloudError::new(kind, msg).with_code(code)
+}
+
+pub fn escape(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+}
+
+pub fn xml_output(status: u16, data: String) -> OpOutput {
+    OpOutput {
+        status,
+        headers: vec![],
+        body: Body::Text {
+            content_type: "text/xml".into(),
+            data,
+        },
+    }
+}
+
+/// `key=value&…` (the `x-amz-tagging` header) as an S3 TagSet.
+pub fn tag_set(header: Option<&str>) -> Value {
+    let tags: Vec<Value> = header
+        .unwrap_or_default()
+        .split('&')
+        .filter(|p| !p.is_empty())
+        .map(|p| {
+            let (k, v) = p.split_once('=').unwrap_or((p, ""));
+            json!({"Key": mcle_sdk::util::percent_decode(k), "Value": mcle_sdk::util::percent_decode(v)})
+        })
+        .collect();
+    json!(tags)
+}
+
+pub fn tags_from_body(body: &Value) -> Value {
+    match body.pointer("/Tagging/TagSet/Tag") {
+        Some(Value::Array(a)) => json!(a),
+        Some(one @ Value::Object(_)) => json!([one]),
+        _ => json!([]),
+    }
+}

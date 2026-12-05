@@ -1,0 +1,926 @@
+//! Cloud Storage objects on the shared object engine. Version ids are generations, and the
+//! engine's ETag is the generation, so `ifGenerationMatch` is an atomic conditional write.
+
+use base64::Engine as _;
+use mcle_cloud_gcp::{hash, ts};
+use mcle_engine_crud::CrudEngine;
+use mcle_engine_object::{
+    parse_range, Conditions, Entry, ListQuery, NewObject, ObjectEngine, ObjectError, Version,
+    Versioning,
+};
+use mcle_sdk::error::ErrorKind;
+use mcle_sdk::{Body, CloudError, Host, OpInput, OpOutput, RequestContext};
+use serde_json::{json, Map, Value};
+use time::OffsetDateTime;
+
+const B64: base64::engine::GeneralPurpose = base64::engine::general_purpose::STANDARD;
+const LEGACY: &str = "object";
+/// Object metadata fields a client sets and Cloud Storage keeps as given.
+pub const OBJECT_FIELDS: [&str; 10] = [
+    "contentType",
+    "contentEncoding",
+    "contentLanguage",
+    "contentDisposition",
+    "cacheControl",
+    "metadata",
+    "storageClass",
+    "customTime",
+    "temporaryHold",
+    "eventBasedHold",
+];
+const MAX_COMPOSE: usize = 32;
+
+pub fn error(kind: ErrorKind, status: u16, msg: impl Into<String>) -> CloudError {
+    CloudError::new(kind, msg).with_status(status)
+}
+
+fn no_object(bucket: &str, name: &str) -> CloudError {
+    error(
+        ErrorKind::NotFound,
+        404,
+        format!("No such object: {bucket}/{name}"),
+    )
+}
+
+fn failed() -> CloudError {
+    error(
+        ErrorKind::InvalidArgument,
+        412,
+        "At least one of the pre-conditions you specified did not hold.",
+    )
+    .with_code("FAILED_PRECONDITION")
+}
+
+fn invalid(msg: impl Into<String>) -> CloudError {
+    error(ErrorKind::InvalidArgument, 400, msg)
+}
+
+pub fn urlencode(s: &str) -> String {
+    s.bytes()
+        .map(|b| match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
+                (b as char).to_string()
+            }
+            _ => format!("%{b:02X}"),
+        })
+        .collect()
+}
+
+fn header<'a>(input: &'a OpInput, name: &str) -> Option<&'a str> {
+    input
+        .headers
+        .iter()
+        .find(|(k, _)| k.eq_ignore_ascii_case(name))
+        .map(|(_, v)| v.as_str())
+}
+
+/// The JSON part and the media part of a `multipart/related` upload.
+fn multipart(input: &OpInput) -> Option<(Value, Vec<u8>, Option<String>)> {
+    let ct = header(input, "content-type")?;
+    let boundary = ct
+        .split(';')
+        .find_map(|p| p.trim().strip_prefix("boundary="))?
+        .trim_matches('"');
+    let delim = format!("--{boundary}");
+    let raw = &input.raw[..];
+    let mut parts = Vec::new();
+    let mut rest = raw;
+    while let Some(i) = find(rest, delim.as_bytes()) {
+        rest = &rest[i + delim.len()..];
+        if rest.starts_with(b"--") {
+            break;
+        }
+        let end = find(rest, delim.as_bytes()).unwrap_or(rest.len());
+        parts.push(&rest[..end]);
+    }
+    let split = |p: &[u8]| -> (String, Vec<u8>) {
+        let p = p.strip_prefix(b"\r\n").unwrap_or(p);
+        let sep = find(p, b"\r\n\r\n").unwrap_or(0);
+        let head = String::from_utf8_lossy(&p[..sep]).to_string();
+        let mut body = p[(sep + 4).min(p.len())..].to_vec();
+        if body.ends_with(b"\r\n") {
+            body.truncate(body.len() - 2);
+        }
+        (head, body)
+    };
+    let (_, meta) = split(parts.first()?);
+    let (media_head, media) = split(parts.get(1)?);
+    let media_type = media_head.lines().find_map(|l| {
+        let (k, v) = l.split_once(':')?;
+        k.trim()
+            .eq_ignore_ascii_case("content-type")
+            .then(|| v.trim().to_string())
+    });
+    Some((serde_json::from_slice(&meta).ok()?, media, media_type))
+}
+
+fn find(hay: &[u8], needle: &[u8]) -> Option<usize> {
+    hay.windows(needle.len()).position(|w| w == needle)
+}
+
+fn query_u64(input: &OpInput, name: &str) -> Result<Option<u64>, CloudError> {
+    input
+        .query(name)
+        .map(|v| {
+            v.parse::<u64>()
+                .map_err(|_| invalid(format!("Invalid argument for {name}")))
+        })
+        .transpose()
+}
+
+fn metageneration(v: &Version) -> u64 {
+    v.meta["metageneration"]
+        .as_str()
+        .and_then(|m| m.parse().ok())
+        .unwrap_or(1)
+}
+
+/// `if[Source]Generation[Not]Match` and `if[Source]Metageneration[Not]Match`.
+struct Preconditions {
+    generation: Option<u64>,
+    not_generation: Option<u64>,
+    metageneration: Option<u64>,
+    not_metageneration: Option<u64>,
+}
+
+impl Preconditions {
+    fn of(input: &OpInput, source: bool) -> Result<Self, CloudError> {
+        let p = if source { "ifSource" } else { "if" };
+        Ok(Preconditions {
+            generation: query_u64(input, &format!("{p}GenerationMatch"))?,
+            not_generation: query_u64(input, &format!("{p}GenerationNotMatch"))?,
+            metageneration: query_u64(input, &format!("{p}MetagenerationMatch"))?,
+            not_metageneration: query_u64(input, &format!("{p}MetagenerationNotMatch"))?,
+        })
+    }
+
+    /// Checks against an existing version: `Err(true)` is 304 (reads only), `Err(false)` 412.
+    fn check(&self, v: Option<&Version>, read: bool) -> Result<(), bool> {
+        let gen = v.map(|v| v.id.parse::<u64>().unwrap_or(0)).unwrap_or(0);
+        let meta = v.map(metageneration);
+        if self.generation.is_some_and(|g| g != gen) {
+            return Err(false);
+        }
+        if self.metageneration.is_some() && (meta.is_none() || self.metageneration != meta) {
+            return Err(false);
+        }
+        if self.not_generation.is_some_and(|g| g == gen)
+            || (self.not_metageneration.is_some() && self.not_metageneration == meta)
+        {
+            return Err(read);
+        }
+        Ok(())
+    }
+
+    /// The generation conditions as the engine's ETag conditions, checked under its lock.
+    fn engine(&self) -> Conditions {
+        Conditions {
+            if_match: self.generation.filter(|g| *g != 0).map(|g| g.to_string()),
+            if_none_match: match (self.generation, self.not_generation) {
+                (Some(0), _) => Some("*".into()),
+                (_, Some(g)) => Some(g.to_string()),
+                _ => None,
+            },
+            ..Default::default()
+        }
+    }
+}
+
+pub struct Objects {
+    engine: ObjectEngine,
+    legacy: CrudEngine,
+    host: Host,
+}
+
+pub struct Bucket {
+    pub name: String,
+    pub versioning: bool,
+    pub storage_class: Value,
+}
+
+impl Bucket {
+    fn key(&self) -> String {
+        format!("gcs/{}", self.name)
+    }
+
+    fn versioning(&self) -> Versioning {
+        if self.versioning {
+            Versioning::Enabled
+        } else {
+            Versioning::Unversioned
+        }
+    }
+}
+
+impl Objects {
+    pub fn new(host: &Host) -> Self {
+        Objects {
+            engine: ObjectEngine::new(host),
+            legacy: CrudEngine::new(host),
+            host: host.clone(),
+        }
+    }
+
+    fn now(&self) -> String {
+        ts(self.host.clock.now())
+    }
+
+    /// Microseconds since the epoch, above every generation the key has had.
+    fn generation(&self, ctx: &RequestContext, b: &Bucket, name: &str) -> String {
+        let now = (self.host.clock.now().unix_timestamp_nanos() / 1000) as u64;
+        let last = self
+            .engine
+            .entry(&ctx.sandbox, &b.key(), name)
+            .into_iter()
+            .flat_map(|e| e.versions)
+            .filter_map(|v| v.id.parse::<u64>().ok())
+            .max()
+            .unwrap_or(0);
+        now.max(last + 1).to_string()
+    }
+
+    /// Objects kept as CRUD records by earlier releases move into the object engine.
+    fn adopt_legacy(&self, ctx: &RequestContext, b: &Bucket) {
+        let parent = format!("{}/", b.name);
+        for r in self.legacy.list(&ctx.sandbox, LEGACY, &parent) {
+            if r.parent != parent {
+                continue;
+            }
+            let o = &r.body;
+            let gen = o["generation"].as_str().unwrap_or("1").to_string();
+            let mut meta = o.clone();
+            if let Some(m) = meta.as_object_mut() {
+                for f in [
+                    "data",
+                    "generation",
+                    "name",
+                    "bucket",
+                    "size",
+                    "kind",
+                    "id",
+                    "selfLink",
+                    "mediaLink",
+                ] {
+                    m.remove(f);
+                }
+            }
+            let modified = o["updated"]
+                .as_str()
+                .and_then(|t| {
+                    OffsetDateTime::parse(t, &time::format_description::well_known::Rfc3339).ok()
+                })
+                .unwrap_or_else(|| self.host.clock.now());
+            let entry = Entry {
+                versions: vec![Version {
+                    id: gen.clone(),
+                    delete_marker: false,
+                    etag: gen,
+                    data: B64
+                        .decode(o["data"].as_str().unwrap_or_default())
+                        .unwrap_or_default(),
+                    modified,
+                    parts: Vec::new(),
+                    meta,
+                }],
+            };
+            let name = o["name"].as_str().unwrap_or_default();
+            if self
+                .engine
+                .adopt(&ctx.sandbox, &b.key(), name, &entry)
+                .is_ok()
+            {
+                self.legacy.delete(&ctx.sandbox, LEGACY, &r.id);
+            }
+        }
+    }
+
+    pub fn is_empty(&self, ctx: &RequestContext, b: &Bucket) -> bool {
+        self.adopt_legacy(ctx, b);
+        self.engine.is_empty(&ctx.sandbox, &b.key())
+    }
+
+    pub fn purge(&self, ctx: &RequestContext, b: &Bucket) {
+        self.engine.purge(&ctx.sandbox, &b.key());
+    }
+
+    /// The object resource for `v`; `deleted` is when a noncurrent version stopped being live.
+    fn view(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        name: &str,
+        v: &Version,
+        deleted: Option<OffsetDateTime>,
+    ) -> Value {
+        let enc = urlencode(name);
+        let base = format!("{}/storage/v1", ctx.public_base_url);
+        let mut o = v.meta.as_object().cloned().unwrap_or_default();
+        let fixed = json!({
+            "kind": "storage#object",
+            "id": format!("{}/{name}/{}", b.name, v.id),
+            "selfLink": format!("{base}/b/{}/o/{enc}", b.name),
+            "mediaLink": format!("{}/download/storage/v1/b/{}/o/{enc}?generation={}&alt=media", ctx.public_base_url, b.name, v.id),
+            "name": name,
+            "bucket": b.name,
+            "generation": v.id,
+            "size": v.size().to_string(),
+        });
+        for (k, val) in fixed.as_object().into_iter().flatten() {
+            o.insert(k.clone(), val.clone());
+        }
+        if let Some(t) = deleted {
+            o.insert("timeDeleted".into(), json!(ts(t)));
+        }
+        Value::Object(o)
+    }
+
+    fn version(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        name: &str,
+        gen: Option<&str>,
+    ) -> Result<Version, CloudError> {
+        self.engine
+            .get(&ctx.sandbox, &b.key(), name, gen)
+            .map_err(|_| no_object(&b.name, name))
+    }
+
+    /// Stores `data` as a new generation of `name`, after the request's preconditions.
+    #[allow(clippy::too_many_arguments)]
+    fn write(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        name: &str,
+        data: Vec<u8>,
+        fields: &Value,
+        pre: &Preconditions,
+        component_count: Option<u64>,
+    ) -> Result<Version, CloudError> {
+        if name.is_empty() {
+            return Err(invalid("Required: object name"));
+        }
+        if pre.metageneration.is_some() || pre.not_metageneration.is_some() {
+            let current = self.engine.get(&ctx.sandbox, &b.key(), name, None).ok();
+            pre.check(current.as_ref(), false).map_err(|_| failed())?;
+        }
+        let now = self.now();
+        let mut meta = Map::new();
+        for f in OBJECT_FIELDS {
+            if let Some(v) = fields.get(f).filter(|v| !v.is_null()) {
+                meta.insert(f.into(), v.clone());
+            }
+        }
+        meta.entry("contentType")
+            .or_insert(json!("application/octet-stream"));
+        meta.entry("storageClass")
+            .or_insert(b.storage_class.clone());
+        meta.insert("metageneration".into(), json!("1"));
+        meta.insert(
+            "crc32c".into(),
+            json!(B64.encode(hash::crc32c(&data).to_be_bytes())),
+        );
+        match component_count {
+            Some(n) => {
+                meta.insert("componentCount".into(), json!(n));
+            }
+            None => {
+                meta.insert("md5Hash".into(), json!(B64.encode(hash::md5(&data))));
+            }
+        }
+        meta.insert("etag".into(), json!(B64.encode(self.host.ids.hex(8))));
+        meta.insert("timeCreated".into(), json!(now));
+        meta.insert("updated".into(), json!(now));
+        meta.insert("timeStorageClassUpdated".into(), json!(now));
+        let gen = self.generation(ctx, b, name);
+        let obj = NewObject {
+            data,
+            etag: gen.clone(),
+            meta: Value::Object(meta),
+            parts: Vec::new(),
+            id: Some(gen),
+        };
+        self.engine
+            .put(
+                &ctx.sandbox,
+                &b.key(),
+                name,
+                obj,
+                b.versioning(),
+                &pre.engine(),
+            )
+            .map_err(|e| match e {
+                ObjectError::Precondition(_) => failed(),
+                e => CloudError::internal(format!("{e:?}")),
+            })
+    }
+
+    /// Serves object operation `op` on bucket `b`.
+    pub fn serve(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        self.adopt_legacy(ctx, b);
+        let name = input.param("object").unwrap_or_default().to_string();
+        let gen = input.query("generation").filter(|g| !g.is_empty());
+        match op {
+            "objects.insert" | "objects.insert.media" => self.insert(ctx, b, input),
+            "objects.insert.resumable" => self.resumable(ctx, b, input),
+            "objects.get" | "objects.download" => {
+                let v = self.version(ctx, b, &name, gen)?;
+                match Preconditions::of(input, false)?.check(Some(&v), true) {
+                    Ok(()) => {}
+                    Err(true) => return Ok(OpOutput::empty(304)),
+                    Err(false) => return Err(failed()),
+                }
+                if op == "objects.download" || input.query("alt") == Some("media") {
+                    return self.media(input, v);
+                }
+                Ok(OpOutput::json(self.view(ctx, b, &name, &v, None)))
+            }
+            "objects.patch" | "objects.update" => {
+                let current = self.version(ctx, b, &name, gen)?;
+                Preconditions::of(input, false)?
+                    .check(Some(&current), false)
+                    .map_err(|_| failed())?;
+                let now = self.now();
+                let replace = op == "objects.update";
+                let body = &input.body;
+                let v = self
+                    .engine
+                    .update_meta(&ctx.sandbox, &b.key(), &name, Some(&current.id), |m| {
+                        for f in OBJECT_FIELDS {
+                            match body.get(f) {
+                                Some(Value::Null) => {
+                                    m.as_object_mut().map(|o| o.remove(f));
+                                }
+                                Some(Value::Object(new)) if f == "metadata" && !replace => {
+                                    let meta =
+                                        m["metadata"].as_object().cloned().unwrap_or_default();
+                                    let mut meta = meta;
+                                    for (k, v) in new {
+                                        if v.is_null() {
+                                            meta.remove(k);
+                                        } else {
+                                            meta.insert(k.clone(), v.clone());
+                                        }
+                                    }
+                                    m["metadata"] = Value::Object(meta);
+                                }
+                                Some(v) => m[f] = v.clone(),
+                                None if replace && !matches!(f, "contentType" | "storageClass") => {
+                                    m.as_object_mut().map(|o| o.remove(f));
+                                }
+                                None => {}
+                            }
+                        }
+                        let next = metageneration_of(m) + 1;
+                        m["metageneration"] = json!(next.to_string());
+                        m["updated"] = json!(now);
+                    })
+                    .map_err(|_| no_object(&b.name, &name))?;
+                Ok(OpOutput::json(self.view(ctx, b, &name, &v, None)))
+            }
+            "objects.delete" => {
+                let current = self.version(ctx, b, &name, gen)?;
+                Preconditions::of(input, false)?
+                    .check(Some(&current), false)
+                    .map_err(|_| failed())?;
+                let id = gen.map(|_| current.id.as_str());
+                self.engine
+                    .delete(&ctx.sandbox, &b.key(), &name, id, b.versioning())
+                    .map_err(|e| CloudError::internal(format!("{e:?}")))?;
+                self.drop_bare_markers(ctx, b, &name);
+                Ok(OpOutput::empty(204))
+            }
+            "objects.list" => self.list(ctx, b, input),
+            _ => Err(CloudError::not_implemented("storage", op)),
+        }
+    }
+
+    /// A key left with only delete markers has no versions in Cloud Storage; forget it.
+    fn drop_bare_markers(&self, ctx: &RequestContext, b: &Bucket, name: &str) {
+        let Some(e) = self.engine.entry(&ctx.sandbox, &b.key(), name) else {
+            return;
+        };
+        if e.versions.iter().all(|v| v.delete_marker) {
+            for v in e.versions {
+                let _ =
+                    self.engine
+                        .delete(&ctx.sandbox, &b.key(), name, Some(&v.id), b.versioning());
+            }
+        }
+    }
+
+    fn insert(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let (meta, data, media_type) = match multipart(input) {
+            Some(parts) => parts,
+            None if !input.path.starts_with("/upload/") => (input.body.clone(), Vec::new(), None),
+            None if input.query("uploadType") == Some("resumable") => {
+                return self.start_resumable(ctx, b, input)
+            }
+            None => (
+                json!({}),
+                input.raw.to_vec(),
+                header(input, "content-type").map(str::to_string),
+            ),
+        };
+        let mut fields = meta.clone();
+        if fields.get("contentType").is_none_or(Value::is_null) {
+            if let Some(t) = media_type {
+                fields["contentType"] = json!(t);
+            }
+        }
+        let name = meta["name"]
+            .as_str()
+            .or_else(|| input.query("name"))
+            .unwrap_or_default()
+            .to_string();
+        let pre = Preconditions::of(input, false)?;
+        let v = self.write(ctx, b, &name, data, &fields, &pre, None)?;
+        Ok(OpOutput::json(self.view(ctx, b, &name, &v, None)))
+    }
+
+    /// `uploadType=resumable`: the metadata is the JSON body; the data follows in `PUT`s to the
+    /// session URI returned in `Location`.
+    fn start_resumable(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let mut meta: Value = if input.raw.is_empty() {
+            json!({})
+        } else {
+            serde_json::from_slice(&input.raw).map_err(|e| invalid(format!("Invalid JSON: {e}")))?
+        };
+        let name = meta["name"]
+            .as_str()
+            .or_else(|| input.query("name"))
+            .unwrap_or_default()
+            .to_string();
+        if name.is_empty() {
+            return Err(invalid("Required: object name"));
+        }
+        if meta.get("contentType").is_none_or(Value::is_null) {
+            if let Some(t) = header(input, "x-upload-content-type") {
+                meta["contentType"] = json!(t);
+            }
+        }
+        let pre: Map<String, Value> = [
+            "ifGenerationMatch",
+            "ifGenerationNotMatch",
+            "ifMetagenerationMatch",
+            "ifMetagenerationNotMatch",
+        ]
+        .into_iter()
+        .filter_map(|q| input.query(q).map(|v| (q.to_string(), json!(v))))
+        .collect();
+        let up = self
+            .engine
+            .create_upload(
+                &ctx.sandbox,
+                &b.key(),
+                &name,
+                json!({"fields": meta, "preconditions": pre}),
+            )
+            .map_err(|e| CloudError::internal(format!("{e:?}")))?;
+        let location = format!(
+            "{}/upload/storage/v1/b/{}/o?uploadType=resumable&upload_id={}",
+            ctx.public_base_url, b.name, up.id
+        );
+        Ok(OpOutput::empty(200).with_header("location", location))
+    }
+
+    /// A chunk (`Content-Range: bytes a-b/total|*`), a status query (`bytes */total`) or the
+    /// whole data. Answers `308` with the persisted `Range` until the object is complete.
+    fn resumable(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let id = input.query("upload_id").unwrap_or_default();
+        let sb = &ctx.sandbox;
+        let up = self
+            .engine
+            .upload(sb, &b.key(), id)
+            .map_err(|_| error(ErrorKind::NotFound, 404, "No such upload session"))?;
+        let received: u64 = up.parts.values().map(|p| p.data.len() as u64).sum();
+        let (start, total) = match header(input, "content-range") {
+            None => (Some(0), Some(input.raw.len() as u64)),
+            Some(r) => {
+                let r = r.trim().strip_prefix("bytes ").unwrap_or(r);
+                let (span, total) = r.split_once('/').unwrap_or((r, "*"));
+                let start = span
+                    .split_once('-')
+                    .and_then(|(s, _)| s.parse::<u64>().ok());
+                (start, total.parse::<u64>().ok())
+            }
+        };
+        let mut received = received;
+        if let Some(start) = start {
+            if start > received {
+                return Err(invalid("Content-Range does not continue the upload"));
+            }
+            let skip = (received - start) as usize;
+            if skip < input.raw.len() {
+                let chunk = input.raw[skip..].to_vec();
+                received += chunk.len() as u64;
+                let n = up.parts.keys().max().copied().unwrap_or(0) + 1;
+                self.engine
+                    .put_part(sb, &b.key(), id, n, chunk, String::new())
+                    .map_err(|e| CloudError::internal(format!("{e:?}")))?;
+            }
+        }
+        if total.is_none_or(|t| received < t) {
+            let mut out = OpOutput::empty(308);
+            if received > 0 {
+                out = out.with_header("range", format!("bytes=0-{}", received - 1));
+            }
+            return Ok(out);
+        }
+        let up = self
+            .engine
+            .upload(sb, &b.key(), id)
+            .map_err(|_| error(ErrorKind::NotFound, 404, "No such upload session"))?;
+        let data: Vec<u8> = up
+            .parts
+            .values()
+            .flat_map(|p| p.data.iter().copied())
+            .collect();
+        let pre = &up.meta["preconditions"];
+        let q = |k: &str| pre[k].as_str().and_then(|v| v.parse().ok());
+        let pre = Preconditions {
+            generation: q("ifGenerationMatch"),
+            not_generation: q("ifGenerationNotMatch"),
+            metageneration: q("ifMetagenerationMatch"),
+            not_metageneration: q("ifMetagenerationNotMatch"),
+        };
+        let result = self.write(ctx, b, &up.key, data, &up.meta["fields"], &pre, None);
+        let _ = self.engine.abort_upload(sb, &b.key(), id);
+        let v = result?;
+        Ok(OpOutput::json(self.view(ctx, b, &up.key, &v, None)))
+    }
+
+    fn media(&self, input: &OpInput, v: Version) -> Result<OpOutput, CloudError> {
+        let size = v.size();
+        let range = parse_range(header(input, "range"), size).map_err(|_| {
+            error(
+                ErrorKind::InvalidArgument,
+                416,
+                "The requested range cannot be satisfied.",
+            )
+        })?;
+        let m = &v.meta;
+        let content_type = m["contentType"]
+            .as_str()
+            .unwrap_or("application/octet-stream")
+            .to_string();
+        let mut hashes = format!("crc32c={}", m["crc32c"].as_str().unwrap_or_default());
+        if let Some(md5) = m["md5Hash"].as_str() {
+            hashes.push_str(&format!(",md5={md5}"));
+        }
+        let mut out = OpOutput::empty(if range.is_some() { 206 } else { 200 })
+            .with_header("x-goog-generation", v.id.clone())
+            .with_header("x-goog-metageneration", metageneration(&v).to_string())
+            .with_header("x-goog-hash", hashes)
+            .with_header("x-goog-stored-content-length", size.to_string())
+            .with_header(
+                "x-goog-storage-class",
+                m["storageClass"].as_str().unwrap_or("STANDARD"),
+            )
+            .with_header("etag", m["etag"].as_str().unwrap_or_default())
+            .with_header("accept-ranges", "bytes");
+        for (field, h) in [
+            ("contentEncoding", "content-encoding"),
+            ("contentDisposition", "content-disposition"),
+            ("contentLanguage", "content-language"),
+            ("cacheControl", "cache-control"),
+        ] {
+            if let Some(val) = m[field].as_str() {
+                out = out.with_header(h, val);
+            }
+        }
+        if let Some(enc) = m["contentEncoding"].as_str() {
+            out = out.with_header("x-goog-stored-content-encoding", enc);
+        }
+        let data = match range {
+            Some((s, e)) => {
+                out = out.with_header("content-range", format!("bytes {s}-{e}/{size}"));
+                v.data[s as usize..=e as usize].to_vec()
+            }
+            None => v.data,
+        };
+        out.body = Body::Bytes {
+            content_type,
+            data: data.into(),
+        };
+        Ok(out)
+    }
+
+    /// `objects.copy` and `objects.rewrite`: the source is read whole, the body's fields
+    /// override its metadata.
+    pub fn copy(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        src: &Bucket,
+        dst: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        self.adopt_legacy(ctx, src);
+        self.adopt_legacy(ctx, dst);
+        let src_name = input.param("sourceObject").unwrap_or_default();
+        let dst_name = input.param("destinationObject").unwrap_or_default();
+        let v = self.version(ctx, src, src_name, input.query("sourceGeneration"))?;
+        Preconditions::of(input, true)?
+            .check(Some(&v), false)
+            .map_err(|_| failed())?;
+        let mut fields = v.meta.clone();
+        for (k, val) in input.body.as_object().into_iter().flatten() {
+            fields[k] = val.clone();
+        }
+        if let Some(class) = input.body.get("storageClass") {
+            fields["storageClass"] = class.clone();
+        }
+        let pre = Preconditions::of(input, false)?;
+        let out = self.write(ctx, dst, dst_name, v.data.clone(), &fields, &pre, None)?;
+        let resource = self.view(ctx, dst, dst_name, &out, None);
+        if op == "objects.rewrite" {
+            return Ok(OpOutput::json(json!({
+                "kind": "storage#rewriteResponse",
+                "totalBytesRewritten": out.size().to_string(),
+                "objectSize": out.size().to_string(),
+                "done": true,
+                "resource": resource,
+            })));
+        }
+        Ok(OpOutput::json(resource))
+    }
+
+    pub fn compose(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        self.adopt_legacy(ctx, b);
+        let name = input.param("destinationObject").unwrap_or_default();
+        let sources = input.body["sourceObjects"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
+        if sources.is_empty() || sources.len() > MAX_COMPOSE {
+            return Err(invalid(format!(
+                "The number of source components provided ({}) must be between 1 and {MAX_COMPOSE}.",
+                sources.len()
+            )));
+        }
+        let mut data = Vec::new();
+        let mut components = 0;
+        for s in &sources {
+            let sname = s["name"].as_str().unwrap_or_default();
+            let generation = s["generation"]
+                .as_str()
+                .map(str::to_string)
+                .or_else(|| s["generation"].as_u64().map(|g| g.to_string()));
+            let v = self.version(ctx, b, sname, generation.as_deref())?;
+            let want = s
+                .pointer("/objectPreconditions/ifGenerationMatch")
+                .and_then(|g| {
+                    g.as_str()
+                        .and_then(|g| g.parse::<u64>().ok())
+                        .or_else(|| g.as_u64())
+                });
+            if want.is_some_and(|g| g.to_string() != v.id) {
+                return Err(failed());
+            }
+            components += v.meta["componentCount"].as_u64().unwrap_or(1);
+            data.extend_from_slice(&v.data);
+        }
+        let fields = input
+            .body
+            .get("destination")
+            .cloned()
+            .unwrap_or_else(|| json!({}));
+        let pre = Preconditions::of(input, false)?;
+        let v = self.write(ctx, b, name, data, &fields, &pre, Some(components))?;
+        Ok(OpOutput::json(self.view(ctx, b, name, &v, None)))
+    }
+
+    fn list(
+        &self,
+        ctx: &RequestContext,
+        b: &Bucket,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let max = match query_u64(input, "maxResults")? {
+            Some(0) | None => 1000,
+            Some(n) => (n as usize).min(1000),
+        };
+        let versions = input
+            .query("versions")
+            .is_some_and(|v| v.eq_ignore_ascii_case("true"));
+        let prefix = input.query("prefix").unwrap_or_default();
+        let delimiter = input.query("delimiter").filter(|d| !d.is_empty());
+        let q = ListQuery {
+            prefix,
+            delimiter,
+            max: usize::MAX,
+            ..Default::default()
+        };
+        let l = if versions {
+            self.engine.list_versions(&ctx.sandbox, &b.key(), &q)
+        } else {
+            self.engine.list(&ctx.sandbox, &b.key(), &q)
+        };
+        // Rows in order: (sort key, item); a version's timeDeleted is when the next newer one
+        // (a later generation or a delete) was made.
+        let mut rows: Vec<(String, String, Option<Value>)> = Vec::new();
+        let mut newer: Option<(String, OffsetDateTime)> = None;
+        for i in &l.items {
+            let deleted = newer.as_ref().filter(|(k, _)| *k == i.key).map(|(_, t)| *t);
+            newer = Some((i.key.clone(), i.version.modified));
+            if i.version.delete_marker {
+                continue;
+            }
+            let view = self.view(ctx, b, &i.key, &i.version, deleted);
+            rows.push((i.key.clone(), i.version.id.clone(), Some(view)));
+        }
+        for p in &l.prefixes {
+            rows.push((p.clone(), String::new(), None));
+        }
+        rows.sort_by(|a, b| a.0.cmp(&b.0));
+        let start = input.query("startOffset");
+        let end = input.query("endOffset");
+        let token = input
+            .query("pageToken")
+            .and_then(|t| B64.decode(t).ok())
+            .and_then(|t| String::from_utf8(t).ok());
+        let mut rows: Vec<_> = rows
+            .into_iter()
+            .filter(|r| start.is_none_or(|s| r.0.as_str() >= s))
+            .filter(|r| end.is_none_or(|e| r.0.as_str() < e))
+            .collect();
+        if let Some(t) = token {
+            let (tk, tg) = t.split_once('\n').unwrap_or((&t, ""));
+            let at = rows
+                .iter()
+                .position(|r| r.0 == tk && r.1 == tg)
+                .map(|i| i + 1)
+                .unwrap_or_else(|| {
+                    rows.iter()
+                        .position(|r| r.0.as_str() > tk)
+                        .unwrap_or(rows.len())
+                });
+            rows.drain(..at);
+        }
+        let more = rows.len() > max;
+        rows.truncate(max);
+        let include_trailing = input
+            .query("includeTrailingDelimiter")
+            .is_some_and(|v| v.eq_ignore_ascii_case("true"));
+        let mut items = Vec::new();
+        let mut prefixes = Vec::new();
+        for (key, _, item) in &rows {
+            match item {
+                Some(v) => items.push(v.clone()),
+                None => {
+                    prefixes.push(json!(key));
+                    if include_trailing {
+                        if let Ok(v) = self.engine.get(&ctx.sandbox, &b.key(), key, None) {
+                            items.push(self.view(ctx, b, key, &v, None));
+                        }
+                    }
+                }
+            }
+        }
+        let mut body = json!({"kind": "storage#objects", "items": items});
+        if !prefixes.is_empty() {
+            body["prefixes"] = json!(prefixes);
+        }
+        if more {
+            if let Some((k, g, _)) = rows.last() {
+                body["nextPageToken"] = json!(B64.encode(format!("{k}\n{g}")));
+            }
+        }
+        Ok(OpOutput::json(body))
+    }
+}
+
+fn metageneration_of(m: &Value) -> u64 {
+    m["metageneration"]
+        .as_str()
+        .and_then(|g| g.parse().ok())
+        .unwrap_or(1)
+}

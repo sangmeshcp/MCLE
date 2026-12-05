@@ -3,7 +3,7 @@ cloud = "oci"
 name = "objectstorage"
 display = "Object Storage"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "object"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
@@ -39,20 +39,65 @@ custom = true
 
 [ops.PutObject]
 custom = true
+level = "L2"
 plane = "data"
 
 [ops.GetObject]
 custom = true
+level = "L2"
 plane = "data"
 
 [ops.DeleteObject]
 custom = true
+level = "L2"
 plane = "data"
 
 [ops.HeadObject]
 custom = true
+level = "L2"
 plane = "data"
 
 [ops.ListObjects]
 custom = true
+level = "L2"
+plane = "data"
+
+[ops.CreateMultipartUpload]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.UploadPart]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.CommitMultipartUpload]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.AbortMultipartUpload]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ListMultipartUploads]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ListMultipartUploadParts]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ListObjectVersions]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.RenameObject]
+custom = true
+level = "L2"
 plane = "data"
