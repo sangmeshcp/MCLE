@@ -1289,8 +1289,8 @@ pub trait Api: Send + Sync {
     async fn create_vpc_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateVpcEndpointRequest>,
+    ) -> Result<CreateVpcEndpointResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_vpc_endpoint_connection_notification(
@@ -2073,8 +2073,8 @@ pub trait Api: Send + Sync {
     async fn delete_vpc_endpoints(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteVpcEndpointsRequest>,
+    ) -> Result<DeleteVpcEndpointsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_vpc_peering_connection(
@@ -2990,8 +2990,8 @@ pub trait Api: Send + Sync {
     async fn describe_prefix_lists(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribePrefixListsRequest>,
+    ) -> Result<DescribePrefixListsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_principal_id_format(
@@ -5384,8 +5384,8 @@ pub trait Api: Send + Sync {
     async fn modify_vpc_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyVpcEndpointRequest>,
+    ) -> Result<ModifyVpcEndpointResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_vpc_endpoint_connection_notification(
@@ -7369,7 +7369,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_VPC_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateVpcEndpointRequest = decode(&input.body)?;
             encode(
                 api.create_vpc_endpoint(ctx, Request { body, raw: input })
                     .await?,
@@ -8168,7 +8168,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_VPC_ENDPOINTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteVpcEndpointsRequest = decode(&input.body)?;
             encode(
                 api.delete_vpc_endpoints(ctx, Request { body, raw: input })
                     .await?,
@@ -9136,7 +9136,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_PREFIX_LISTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribePrefixListsRequest = decode(&input.body)?;
             encode(
                 api.describe_prefix_lists(ctx, Request { body, raw: input })
                     .await?,
@@ -11602,7 +11602,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_VPC_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyVpcEndpointRequest = decode(&input.body)?;
             encode(
                 api.modify_vpc_endpoint(ctx, Request { body, raw: input })
                     .await?,

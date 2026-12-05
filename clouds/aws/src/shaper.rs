@@ -700,7 +700,16 @@ impl CrudShaper for AwsShaper {
                         )
                     })
                     .collect();
-                json!({ hint(res, ctx, "list_field").unwrap_or("Items"): items })
+                let mut out = json!({ hint(res, ctx, "list_field").unwrap_or("Items"): items });
+                // `list_extra`: fixed top-level members of the list output (S3 `Owner`).
+                if let Some(Value::Object(extra)) =
+                    hint(res, ctx, "list_extra").and_then(|e| serde_json::from_str(e).ok())
+                {
+                    for (k, v) in extra {
+                        out[k] = v;
+                    }
+                }
+                out
             }
             CrudResult::Deleted(rec) => {
                 if hint(res, ctx, "returns") == Some("empty") {

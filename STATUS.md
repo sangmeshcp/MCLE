@@ -16,7 +16,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 117 | 50 | 0 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 53 | 6 | 0 | 0 | 59/59 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | generic | 62 | 53 | 9 | 0 | 0 | 62/62 |
-| aws | [EC2](#aws-ec2) | T0 | custom | 862 | 801 | 61 | 0 | 0 | 862/862 |
+| aws | [EC2](#aws-ec2) | T0 | custom | 862 | 797 | 65 | 0 | 0 | 862/862 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | generic | 62 | 55 | 7 | 0 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 9 | 0 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
@@ -27,9 +27,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Key Management Service](#aws-kms) | T0 | generic | 56 | 40 | 16 | 0 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 74 | 17 | 0 | 0 | 91/91 |
-| aws | [CloudWatch Logs](#aws-logs) | T0 | generic | 118 | 109 | 9 | 0 | 0 | 118/118 |
+| aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
-| aws | [S3](#aws-s3) | T0 | custom | 115 | 61 | 54 | 0 | 0 | 115/115 |
+| aws | [S3](#aws-s3) | T0 | custom | 115 | 59 | 56 | 0 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 29 | 13 | 0 | 0 | 42/42 |
@@ -794,7 +794,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateVpc` | L1 | ✔ | `ec2:CreateVpc` | vpc:Create | none | control |
 | `CreateVpcBlockPublicAccessExclusion` | L0 | — | `ec2:CreateVpcBlockPublicAccessExclusion` | — | none | control |
 | `CreateVpcEncryptionControl` | L0 | — | `ec2:CreateVpcEncryptionControl` | — | none | control |
-| `CreateVpcEndpoint` | L0 | — | `ec2:CreateVpcEndpoint` | — | none | control |
+| `CreateVpcEndpoint` | L1 | ✔ | `ec2:CreateVpcEndpoint` | custom | none | control |
 | `CreateVpcEndpointConnectionNotification` | L0 | — | `ec2:CreateVpcEndpointConnectionNotification` | — | none | control |
 | `CreateVpcEndpointServiceConfiguration` | L0 | — | `ec2:CreateVpcEndpointServiceConfiguration` | — | none | control |
 | `CreateVpcPeeringConnection` | L0 | — | `ec2:CreateVpcPeeringConnection` | — | none | control |
@@ -906,7 +906,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteVpcEncryptionControl` | L0 | — | `ec2:DeleteVpcEncryptionControl` | — | none | control |
 | `DeleteVpcEndpointConnectionNotifications` | L0 | — | `ec2:DeleteVpcEndpointConnectionNotifications` | — | none | control |
 | `DeleteVpcEndpointServiceConfigurations` | L0 | — | `ec2:DeleteVpcEndpointServiceConfigurations` | — | none | control |
-| `DeleteVpcEndpoints` | L0 | — | `ec2:DeleteVpcEndpoints` | — | none | control |
+| `DeleteVpcEndpoints` | L1 | ✔ | `ec2:DeleteVpcEndpoints` | custom | none | control |
 | `DeleteVpcPeeringConnection` | L0 | — | `ec2:DeleteVpcPeeringConnection` | — | none | control |
 | `DeleteVpnConcentrator` | L0 | — | `ec2:DeleteVpnConcentrator` | — | none | control |
 | `DeleteVpnConnection` | L0 | — | `ec2:DeleteVpnConnection` | — | none | control |
@@ -1037,7 +1037,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeNetworkingFlexCostAllocationPolicyAssociations` | L0 | — | `ec2:DescribeNetworkingFlexCostAllocationPolicyAssociations` | — | none | control |
 | `DescribeOutpostLags` | L0 | — | `ec2:DescribeOutpostLags` | — | none | control |
 | `DescribePlacementGroups` | L0 | — | `ec2:DescribePlacementGroups` | — | none | control |
-| `DescribePrefixLists` | L0 | — | `ec2:DescribePrefixLists` | — | none | control |
+| `DescribePrefixLists` | L1 | ✔ | `ec2:DescribePrefixLists` | custom | none | control |
 | `DescribePrincipalIdFormat` | L0 | — | `ec2:DescribePrincipalIdFormat` | — | none | control |
 | `DescribePublicIpv4Pools` | L0 | — | `ec2:DescribePublicIpv4Pools` | — | none | control |
 | `DescribeRegions` | L0 | — | `ec2:DescribeRegions` | — | none | control |
@@ -1379,7 +1379,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyVpcBlockPublicAccessExclusion` | L0 | — | `ec2:ModifyVpcBlockPublicAccessExclusion` | — | none | control |
 | `ModifyVpcBlockPublicAccessOptions` | L0 | — | `ec2:ModifyVpcBlockPublicAccessOptions` | — | none | control |
 | `ModifyVpcEncryptionControl` | L0 | — | `ec2:ModifyVpcEncryptionControl` | — | none | control |
-| `ModifyVpcEndpoint` | L0 | — | `ec2:ModifyVpcEndpoint` | — | none | control |
+| `ModifyVpcEndpoint` | L1 | ✔ | `ec2:ModifyVpcEndpoint` | custom | none | control |
 | `ModifyVpcEndpointConnectionNotification` | L0 | — | `ec2:ModifyVpcEndpointConnectionNotification` | — | none | control |
 | `ModifyVpcEndpointPayerResponsibility` | L0 | — | `ec2:ModifyVpcEndpointPayerResponsibility` | — | none | control |
 | `ModifyVpcEndpointServiceConfiguration` | L0 | — | `ec2:ModifyVpcEndpointServiceConfiguration` | — | none | control |
@@ -2346,12 +2346,12 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `DeleteLogGroup` | L1 | ✔ | `logs:DeleteLogGroup` | log_group:Delete | none | control |
 | `DeleteLogStream` | L0 | — | `logs:DeleteLogStream` | — | none | control |
 | `DeleteLookupTable` | L0 | — | `logs:DeleteLookupTable` | — | none | control |
-| `DeleteMetricFilter` | L0 | — | `logs:DeleteMetricFilter` | — | none | control |
+| `DeleteMetricFilter` | L1 | ✔ | `logs:DeleteMetricFilter` | custom | none | control |
 | `DeleteQueryDefinition` | L0 | — | `logs:DeleteQueryDefinition` | — | none | control |
 | `DeleteResourcePolicy` | L0 | — | `logs:DeleteResourcePolicy` | — | none | control |
 | `DeleteRetentionPolicy` | L1 | ✔ | `logs:DeleteRetentionPolicy` | log_group:Update | none | control |
 | `DeleteScheduledQuery` | L0 | — | `logs:DeleteScheduledQuery` | — | none | control |
-| `DeleteSubscriptionFilter` | L0 | — | `logs:DeleteSubscriptionFilter` | — | none | control |
+| `DeleteSubscriptionFilter` | L1 | ✔ | `logs:DeleteSubscriptionFilter` | custom | none | control |
 | `DeleteSyslogConfiguration` | L0 | — | `logs:DeleteSyslogConfiguration` | — | none | control |
 | `DeleteTransformer` | L0 | — | `logs:DeleteTransformer` | — | none | control |
 | `DescribeAccountPolicies` | L0 | — | `logs:DescribeAccountPolicies` | — | none | control |
@@ -2368,11 +2368,11 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `DescribeLogGroups` | L1 | ✔ | `logs:DescribeLogGroups` | log_group:List | none | control |
 | `DescribeLogStreams` | L0 | — | `logs:DescribeLogStreams` | — | none | control |
 | `DescribeLookupTables` | L0 | — | `logs:DescribeLookupTables` | — | none | control |
-| `DescribeMetricFilters` | L0 | — | `logs:DescribeMetricFilters` | — | none | control |
+| `DescribeMetricFilters` | L1 | ✔ | `logs:DescribeMetricFilters` | custom | none | control |
 | `DescribeQueries` | L0 | — | `logs:DescribeQueries` | — | none | control |
 | `DescribeQueryDefinitions` | L0 | — | `logs:DescribeQueryDefinitions` | — | none | control |
 | `DescribeResourcePolicies` | L0 | — | `logs:DescribeResourcePolicies` | — | none | control |
-| `DescribeSubscriptionFilters` | L0 | — | `logs:DescribeSubscriptionFilters` | — | none | control |
+| `DescribeSubscriptionFilters` | L1 | ✔ | `logs:DescribeSubscriptionFilters` | custom | none | control |
 | `DisassociateKmsKey` | L0 | — | `logs:DisassociateKmsKey` | — | none | control |
 | `DisassociateSourceFromS3TableIntegration` | L0 | — | `logs:DisassociateSourceFromS3TableIntegration` | — | none | control |
 | `FilterLogEvents` | L0 | — | `logs:FilterLogEvents` | — | none | control |
@@ -2417,12 +2417,12 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `PutIntegration` | L0 | — | `logs:PutIntegration` | — | none | control |
 | `PutLogEvents` | L0 | — | `logs:PutLogEvents` | — | none | control |
 | `PutLogGroupDeletionProtection` | L0 | — | `logs:PutLogGroupDeletionProtection` | — | none | control |
-| `PutMetricFilter` | L0 | — | `logs:PutMetricFilter` | — | none | control |
+| `PutMetricFilter` | L1 | ✔ | `logs:PutMetricFilter` | custom | none | control |
 | `PutQueryDefinition` | L0 | — | `logs:PutQueryDefinition` | — | none | control |
 | `PutResourcePolicy` | L0 | — | `logs:PutResourcePolicy` | — | none | control |
 | `PutRetentionPolicy` | L1 | ✔ | `logs:PutRetentionPolicy` | log_group:Update | none | control |
 | `PutStorageTierPolicy` | L0 | — | `logs:PutStorageTierPolicy` | — | none | control |
-| `PutSubscriptionFilter` | L0 | — | `logs:PutSubscriptionFilter` | — | none | control |
+| `PutSubscriptionFilter` | L1 | ✔ | `logs:PutSubscriptionFilter` | custom | none | control |
 | `PutSyslogConfiguration` | L0 | — | `logs:PutSyslogConfiguration` | — | none | control |
 | `PutTransformer` | L0 | — | `logs:PutTransformer` | — | none | control |
 | `StartLiveTail` | L0 | — | `logs:StartLiveTail` | — | none | control |
@@ -2579,7 +2579,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `GetBucketMetadataConfiguration` | L0 | — | `s3:GetBucketMetadataConfiguration` | — | none | control |
 | `GetBucketMetadataTableConfiguration` | L0 | — | `s3:GetBucketMetadataTableConfiguration` | — | none | control |
 | `GetBucketMetricsConfiguration` | L0 | — | `s3:GetBucketMetricsConfiguration` | — | none | control |
-| `GetBucketNotificationConfiguration` | L0 | — | `s3:GetBucketNotificationConfiguration` | — | none | control |
+| `GetBucketNotificationConfiguration` | L1 | ✔ | `s3:GetBucketNotificationConfiguration` | bucket:Read | none | control |
 | `GetBucketOwnershipControls` | L1 | ✔ | `s3:GetBucketOwnershipControls` | bucket:Read | none | control |
 | `GetBucketPolicy` | L1 | ✔ | `s3:GetBucketPolicy` | bucket:Read | none | control |
 | `GetBucketPolicyStatus` | L0 | — | `s3:GetBucketPolicyStatus` | — | none | control |
@@ -2625,7 +2625,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `PutBucketLifecycleConfiguration` | L1 | ✔ | `s3:PutBucketLifecycleConfiguration` | bucket:Update | none | control |
 | `PutBucketLogging` | L1 | ✔ | `s3:PutBucketLogging` | bucket:Update | none | control |
 | `PutBucketMetricsConfiguration` | L0 | — | `s3:PutBucketMetricsConfiguration` | — | none | control |
-| `PutBucketNotificationConfiguration` | L0 | — | `s3:PutBucketNotificationConfiguration` | — | none | control |
+| `PutBucketNotificationConfiguration` | L1 | ✔ | `s3:PutBucketNotificationConfiguration` | bucket:Update | none | control |
 | `PutBucketOwnershipControls` | L1 | ✔ | `s3:PutBucketOwnershipControls` | bucket:Update | none | control |
 | `PutBucketPolicy` | L1 | ✔ | `s3:PutBucketPolicy` | bucket:Update | none | control |
 | `PutBucketReplication` | L1 | ✔ | `s3:PutBucketReplication` | bucket:Update | none | control |

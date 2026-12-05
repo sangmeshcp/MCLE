@@ -316,8 +316,8 @@ pub trait Api: Send + Sync {
     async fn get_bucket_notification_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketNotificationConfigurationRequest>,
+    ) -> Result<NotificationConfiguration, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_ownership_controls(
@@ -638,7 +638,7 @@ pub trait Api: Send + Sync {
     async fn put_bucket_notification_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketNotificationConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1134,7 +1134,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_NOTIFICATION_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketNotificationConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_notification_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -1438,7 +1438,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_BUCKET_NOTIFICATION_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketNotificationConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_notification_configuration(ctx, Request { body, raw: input })
                     .await?,

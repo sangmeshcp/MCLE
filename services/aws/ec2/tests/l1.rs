@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-// verifies(L1): aws/ec2: CreateLaunchTemplateVersion, ModifyLaunchTemplate, DeleteLaunchTemplateVersions
+// verifies(L1): aws/ec2: CreateLaunchTemplateVersion, ModifyLaunchTemplate, DeleteLaunchTemplateVersions, ModifyVpcEndpoint
 
 use mcle_testkit::{TestResponse, TestServer};
 
@@ -103,4 +103,47 @@ async fn launch_template_versions() {
     )
     .await;
     assert!(text(&gone).contains("InvalidLaunchTemplateName.NotFoundException"));
+}
+
+#[tokio::test]
+async fn vpc_endpoint_modify() {
+    let s = server().await;
+    let vpc = text(&call(&s, "Action=CreateVpc&CidrBlock=10.0.0.0%2F16").await);
+    let vpc_id = vpc
+        .split("<vpcId>")
+        .nth(1)
+        .unwrap()
+        .split('<')
+        .next()
+        .unwrap()
+        .to_string();
+    let ep = text(
+        &call(
+            &s,
+            &format!("Action=CreateVpcEndpoint&VpcId={vpc_id}&ServiceName=com.amazonaws.us-east-1.s3&RouteTableId.1=rtb-a"),
+        )
+        .await,
+    );
+    let id = ep
+        .split("<vpcEndpointId>")
+        .nth(1)
+        .unwrap()
+        .split('<')
+        .next()
+        .unwrap()
+        .to_string();
+    let m = call(
+        &s,
+        &format!("Action=ModifyVpcEndpoint&VpcEndpointId={id}&AddRouteTableId.1=rtb-b&RemoveRouteTableId.1=rtb-a&ResetPolicy=true"),
+    )
+    .await;
+    assert!(text(&m).contains("<return>true</return>"), "{}", text(&m));
+    let d = text(
+        &call(
+            &s,
+            &format!("Action=DescribeVpcEndpoints&VpcEndpointId.1={id}"),
+        )
+        .await,
+    );
+    assert!(d.contains("rtb-b") && !d.contains("rtb-a"), "{d}");
 }

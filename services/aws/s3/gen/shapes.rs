@@ -653,6 +653,10 @@ pub struct ErrorDocument {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct EventBridgeConfiguration {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct EventHoldDuration {
     #[serde(rename = "Days", skip_serializing_if = "Option::is_none")]
     pub days: Option<i64>,
@@ -665,6 +669,15 @@ pub struct EventHoldDuration {
 pub struct ExistingObjectReplication {
     #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FilterRule {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -805,6 +818,18 @@ pub struct GetBucketLoggingOutput {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct GetBucketLoggingRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetBucketNotificationConfigurationRequest {
     #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
     pub bucket: Option<String>,
     #[serde(
@@ -1470,6 +1495,19 @@ pub struct IndexDocument {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct LambdaFunctionConfiguration {
+    #[serde(rename = "Events", skip_serializing_if = "Option::is_none")]
+    pub events: Option<Vec<String>>,
+    #[serde(rename = "Filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<Box<NotificationConfigurationFilter>>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "LambdaFunctionArn", skip_serializing_if = "Option::is_none")]
+    pub lambda_function_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LifecycleExpiration {
     #[serde(rename = "Date", skip_serializing_if = "Option::is_none")]
     pub date: Option<serde_json::Value>,
@@ -1759,6 +1797,38 @@ pub struct NoncurrentVersionTransition {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct NotificationConfiguration {
+    #[serde(
+        rename = "EventBridgeConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub event_bridge_configuration: Option<Box<EventBridgeConfiguration>>,
+    #[serde(
+        rename = "LambdaFunctionConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lambda_function_configurations: Option<Vec<LambdaFunctionConfiguration>>,
+    #[serde(
+        rename = "QueueConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub queue_configurations: Option<Vec<QueueConfiguration>>,
+    #[serde(
+        rename = "TopicConfigurations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub topic_configurations: Option<Vec<TopicConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NotificationConfigurationFilter {
+    #[serde(rename = "Key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<Box<S3KeyFilter>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Object {
     #[serde(rename = "ChecksumAlgorithm", skip_serializing_if = "Option::is_none")]
     pub checksum_algorithm: Option<Vec<String>>,
@@ -1989,6 +2059,28 @@ pub struct PutBucketLoggingRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub expected_bucket_owner: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutBucketNotificationConfigurationRequest {
+    #[serde(rename = "Bucket", skip_serializing_if = "Option::is_none")]
+    pub bucket: Option<String>,
+    #[serde(
+        rename = "ExpectedBucketOwner",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expected_bucket_owner: Option<String>,
+    #[serde(
+        rename = "NotificationConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub notification_configuration: Option<Box<NotificationConfiguration>>,
+    #[serde(
+        rename = "SkipDestinationValidation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub skip_destination_validation: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -2415,6 +2507,19 @@ pub struct PutPublicAccessBlockRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct QueueConfiguration {
+    #[serde(rename = "Events", skip_serializing_if = "Option::is_none")]
+    pub events: Option<Vec<String>>,
+    #[serde(rename = "Filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<Box<NotificationConfigurationFilter>>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "QueueArn", skip_serializing_if = "Option::is_none")]
+    pub queue_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Redirect {
     #[serde(rename = "HostName", skip_serializing_if = "Option::is_none")]
     pub host_name: Option<String>,
@@ -2578,6 +2683,13 @@ pub struct RoutingRule {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct S3KeyFilter {
+    #[serde(rename = "FilterRules", skip_serializing_if = "Option::is_none")]
+    pub filter_rules: Option<Vec<FilterRule>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ServerSideEncryptionByDefault {
     #[serde(rename = "KMSMasterKeyID", skip_serializing_if = "Option::is_none")]
     pub kms_master_key_id: Option<String>,
@@ -2667,6 +2779,19 @@ pub struct TargetObjectKeyFormat {
     pub partitioned_prefix: Option<Box<PartitionedPrefix>>,
     #[serde(rename = "SimplePrefix", skip_serializing_if = "Option::is_none")]
     pub simple_prefix: Option<Box<SimplePrefix>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TopicConfiguration {
+    #[serde(rename = "Events", skip_serializing_if = "Option::is_none")]
+    pub events: Option<Vec<String>>,
+    #[serde(rename = "Filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<Box<NotificationConfigurationFilter>>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

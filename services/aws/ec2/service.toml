@@ -246,6 +246,7 @@ not_found_code = "InvalidVolume.NotFound"
 
 [crud.resources.vpc_endpoint]
 display = "EC2"
+xml_ops = "CreateVpcEndpoint,ModifyVpcEndpoint,DeleteVpcEndpoints,DescribePrefixLists"
 id_template = "vpce-{rand17}"
 id_output = "VpcEndpointId"
 id_field = "VpcEndpointId"
@@ -514,5 +515,21 @@ custom = true
 level = "L1"
 
 [ops.DeleteLaunchTemplate]
+custom = true
+level = "L1"
+
+[ops.CreateVpcEndpoint]
+custom = true
+level = "L1"
+
+[ops.ModifyVpcEndpoint]
+custom = true
+level = "L1"
+
+[ops.DeleteVpcEndpoints]
+custom = true
+level = "L1"
+
+[ops.DescribePrefixLists]
 custom = true
 level = "L1"
