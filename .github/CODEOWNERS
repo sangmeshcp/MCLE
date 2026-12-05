@@ -49,6 +49,7 @@
 /services/azure/msi/ @mcle/azure
 /services/azure/postgresql/ @mcle/azure
 /services/azure/privatedns/ @mcle/azure
+/services/azure/queue/ @mcle/azure
 /services/azure/redis/ @mcle/azure
 /services/azure/servicebus/ @mcle/azure
 /services/azure/sql/ @mcle/azure

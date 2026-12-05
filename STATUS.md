@@ -56,6 +56,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T1 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
 | azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T1 | custom | 74 | 49 | 25 | 0 | 0 | 74/74 |
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| azure | [Queue storage (data plane)](#azure-queue) | T1 | custom | 16 | 0 | 5 | 11 | 0 | 11/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T1 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
 | azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
@@ -4060,6 +4061,29 @@ Private DNS zones, record sets and virtual network links — `mcle-svc-azure-pri
 | `VirtualNetworkLinks_Get` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:Read | none | control |
 | `VirtualNetworkLinks_List` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:List | none | control |
 | `VirtualNetworkLinks_Update` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/write` | virtual_network_link:Update | update | control |
+
+### azure-queue
+
+Queue storage (data plane) — `mcle-svc-azure-queue` — spec `specs/azure/api/storage-queue.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Queue service 2018-03-28) @ 2018-03-28), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `MessageId_Delete` | L2 | ✔ | `` | custom | none | data |
+| `MessageId_Update` | L2 | ✔ | `` | custom | none | data |
+| `Messages_Clear` | L2 | ✔ | `` | custom | none | data |
+| `Messages_Dequeue` | L2 | ✔ | `` | custom | none | data |
+| `Messages_Enqueue` | L2 | ✔ | `` | custom | none | data |
+| `Messages_Peek` | L2 | ✔ | `` | custom | none | data |
+| `Queue_Create` | L2 | ✔ | `` | custom | none | data |
+| `Queue_Delete` | L2 | ✔ | `` | custom | none | data |
+| `Queue_GetAccessPolicy` | L1 | ✘ | `` | custom | none | data |
+| `Queue_GetProperties` | L2 | ✔ | `` | custom | none | data |
+| `Queue_SetAccessPolicy` | L1 | ✘ | `` | custom | none | data |
+| `Queue_SetMetadata` | L2 | ✔ | `` | custom | none | data |
+| `Service_GetProperties` | L1 | ✘ | `` | custom | none | data |
+| `Service_GetStatistics` | L1 | ✘ | `` | custom | none | data |
+| `Service_ListQueuesSegment` | L2 | ✔ | `` | custom | none | data |
+| `Service_SetProperties` | L1 | ✘ | `` | custom | none | data |
 
 ### azure-redis
 

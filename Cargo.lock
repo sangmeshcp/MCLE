@@ -867,6 +867,7 @@ dependencies = [
  "mcle-svc-azure-msi",
  "mcle-svc-azure-postgresql",
  "mcle-svc-azure-privatedns",
+ "mcle-svc-azure-queue",
  "mcle-svc-azure-redis",
  "mcle-svc-azure-servicebus",
  "mcle-svc-azure-sql",
@@ -1892,6 +1893,22 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-queue"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-engine-queue",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 

@@ -27,6 +27,7 @@ pub const DEFAULT_SUBSCRIPTION: &str = "00000000-0000-0000-0000-000000000000";
 const DATA_PLANES: &[(&str, &str)] = &[
     (".vault.azure.net", "vault"),
     (".blob.core.windows.net", "blob"),
+    (".queue.core.windows.net", "queue"),
 ];
 
 /// Route keys for a data-plane request: its raw `key=value` query pairs (`comp=metadata`) and
@@ -173,7 +174,7 @@ impl CloudAdapter for AzureAdapter {
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() || data_plane(head) == Some("blob") {
+        if raw.is_empty() || matches!(data_plane(head), Some("blob" | "queue")) {
             return Ok(Value::Null);
         }
         if head

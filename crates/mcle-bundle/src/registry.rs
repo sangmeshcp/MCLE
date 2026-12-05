@@ -54,6 +54,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "msi", "azure-msi"),
     ("azure", "postgresql", "azure-postgresql"),
     ("azure", "privatedns", "azure-privatedns"),
+    ("azure", "queue", "azure-queue"),
     ("azure", "redis", "azure-redis"),
     ("azure", "servicebus", "azure-servicebus"),
     ("azure", "sql", "azure-sql"),
@@ -263,6 +264,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-privatedns")]
         p.services
             .push(mcle_svc_azure_privatedns::facade(host, &*adapter));
+        #[cfg(feature = "azure-queue")]
+        p.services
+            .push(mcle_svc_azure_queue::facade(host, &*adapter));
         #[cfg(feature = "azure-redis")]
         p.services
             .push(mcle_svc_azure_redis::facade(host, &*adapter));

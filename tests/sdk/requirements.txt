@@ -19,3 +19,4 @@ ibm-cos-sdk
 google-cloud-pubsub
 google-cloud-tasks
 ibm-eventnotifications
+azure-storage-queue

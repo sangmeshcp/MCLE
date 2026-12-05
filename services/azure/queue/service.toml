@@ -1,0 +1,78 @@
+[service]
+cloud = "azure"
+name = "queue"
+display = "Queue storage (data plane)"
+tier = "T1"
+engines = ["crud", "queue"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "queue"
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Queue service 2018-03-28)"
+format = "openapi"
+spec = "specs/azure/api/storage-queue.json"
+version = "2018-03-28"
+
+[defaults]
+level = "L1"
+plane = "data"
+
+[ops.Queue_Create]
+custom = true
+level = "L2"
+
+[ops.Queue_Delete]
+custom = true
+level = "L2"
+
+[ops.Queue_GetProperties]
+custom = true
+level = "L2"
+
+[ops.Queue_SetMetadata]
+custom = true
+level = "L2"
+
+[ops.Service_ListQueuesSegment]
+custom = true
+level = "L2"
+
+[ops.Messages_Enqueue]
+custom = true
+level = "L2"
+
+[ops.Messages_Dequeue]
+custom = true
+level = "L2"
+
+[ops.Messages_Peek]
+custom = true
+level = "L2"
+
+[ops.Messages_Clear]
+custom = true
+level = "L2"
+
+[ops.MessageId_Update]
+custom = true
+level = "L2"
+
+[ops.MessageId_Delete]
+custom = true
+level = "L2"
+
+[ops.Queue_GetAccessPolicy]
+custom = true
+
+[ops.Queue_SetAccessPolicy]
+custom = true
+
+[ops.Service_GetProperties]
+custom = true
+
+[ops.Service_SetProperties]
+custom = true
+
+[ops.Service_GetStatistics]
+custom = true
