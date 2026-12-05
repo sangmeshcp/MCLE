@@ -94,6 +94,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
+| ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
@@ -7751,6 +7752,24 @@ Activity Tracker Event Routing — `mcle-svc-ibm-atracker` — spec `specs/ibm/a
 | `list_targets` | L1 | ✔ | `atracker.target.list` | custom | none | control |
 | `replace_route` | L1 | ✔ | `atracker.route.update` | custom | none | control |
 | `replace_target` | L1 | ✔ | `atracker.target.update` | custom | none | control |
+
+### ibm-cbr
+
+Context Based Restrictions — `mcle-svc-ibm-cbr` — spec `specs/ibm/api/cbr.json` (openapi, MCLE-authored excerpt @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_rule` | L2 | ✔ | `context-based-restrictions.policy.create` | custom | none | control |
+| `create_zone` | L2 | ✔ | `context-based-restrictions.zone.create` | custom | none | control |
+| `delete_rule` | L2 | ✔ | `context-based-restrictions.policy.delete` | custom | none | control |
+| `delete_zone` | L2 | ✔ | `context-based-restrictions.zone.delete` | custom | none | control |
+| `get_account_settings` | L2 | ✔ | `context-based-restrictions.account-settings.read` | custom | none | control |
+| `get_rule` | L2 | ✔ | `context-based-restrictions.policy.read` | custom | none | control |
+| `get_zone` | L2 | ✔ | `context-based-restrictions.zone.read` | custom | none | control |
+| `list_rules` | L2 | ✔ | `context-based-restrictions.policy.read` | custom | none | control |
+| `list_zones` | L2 | ✔ | `context-based-restrictions.zone.read` | custom | none | control |
+| `replace_rule` | L2 | ✔ | `context-based-restrictions.policy.update` | custom | none | control |
+| `replace_zone` | L2 | ✔ | `context-based-restrictions.zone.update` | custom | none | control |
 
 ### ibm-codeengine
 

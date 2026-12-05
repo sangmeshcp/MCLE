@@ -145,6 +145,15 @@ fn resource_of(meta: &OpMeta, input: &OpInput, scope: &Scope) -> Option<String> 
     }
 }
 
+/// The caller's address: the first `X-Forwarded-For` hop, else the TCP peer.
+fn source_ip(head: &RequestHead, peer: std::net::IpAddr) -> String {
+    head.header("x-forwarded-for")
+        .and_then(|v| v.split(',').next())
+        .map(|v| v.trim().to_string())
+        .filter(|v| v.parse::<std::net::IpAddr>().is_ok())
+        .unwrap_or_else(|| peer.to_string())
+}
+
 fn resolve_sandbox(gw: &Gateway, head: &RequestHead, access_key: Option<&str>) -> SandboxId {
     if let Some(h) = head.header("x-mcle-sandbox") {
         return SandboxId(h.to_string());
@@ -162,6 +171,7 @@ pub(crate) async fn handle(
     head: RequestHead,
     raw: Bytes,
     secure: bool,
+    peer: std::net::IpAddr,
 ) -> Response<Full<Bytes>> {
     let request_id = gw.host.ids.uuid().to_string();
     let Some(adapter) = crate::detect::detect(&gw.plugins.adapters, &head) else {
@@ -294,6 +304,7 @@ pub(crate) async fn handle(
                 context: [
                     ("mcle:sandbox".to_string(), sandbox.0.clone()),
                     ("mcle:service".to_string(), manifest.name.to_string()),
+                    ("mcle:source-ip".to_string(), source_ip(&head, peer)),
                 ]
                 .into_iter()
                 .collect(),

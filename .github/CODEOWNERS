@@ -87,6 +87,7 @@
 /services/gcp/sts/ @mcle/gcp
 /services/gcp/vpcaccess/ @mcle/gcp
 /services/ibm/atracker/ @mcle/ibm
+/services/ibm/cbr/ @mcle/ibm
 /services/ibm/codeengine/ @mcle/ibm
 /services/ibm/containerregistry/ @mcle/ibm
 /services/ibm/cos/ @mcle/ibm

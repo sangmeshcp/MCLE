@@ -1,0 +1,43 @@
+[service]
+cloud = "ibm"
+name = "cbr"
+display = "Context Based Restrictions"
+tier = "T1"
+engines = []
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "cbr"
+
+[service.api]
+source = "MCLE-authored excerpt"
+format = "openapi"
+spec = "specs/ibm/api/cbr.json"
+version = "1"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.create_zone]
+custom = true
+[ops.list_zones]
+custom = true
+[ops.get_zone]
+custom = true
+[ops.replace_zone]
+custom = true
+[ops.delete_zone]
+custom = true
+[ops.create_rule]
+custom = true
+[ops.list_rules]
+custom = true
+[ops.get_rule]
+custom = true
+[ops.replace_rule]
+custom = true
+[ops.delete_rule]
+custom = true
+[ops.get_account_settings]
+custom = true

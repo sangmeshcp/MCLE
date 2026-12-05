@@ -197,7 +197,7 @@ impl Gateway {
             loop {
                 tokio::select! {
                     acc = listener.accept() => {
-                        let Ok((stream, _)) = acc else { continue };
+                        let Ok((stream, peer)) = acc else { continue };
                         let gw = gw.clone();
                         let watcher = graceful.watcher();
                         tokio::spawn(async move {
@@ -205,7 +205,7 @@ impl Gateway {
                                 let gw = gw.clone();
                                 service_fn(move |req| {
                                     let gw = gw.clone();
-                                    async move { Ok::<_, std::convert::Infallible>(gw.handle(req, secure).await) }
+                                    async move { Ok::<_, std::convert::Infallible>(gw.handle(req, secure, peer.ip()).await) }
                                 })
                             };
                             let builder = Builder::new(TokioExecutor::new());
@@ -256,6 +256,7 @@ impl Gateway {
         self: Arc<Self>,
         req: Request<Incoming>,
         secure: bool,
+        peer: std::net::IpAddr,
     ) -> Response<Full<Bytes>> {
         let (parts, body) = req.into_parts();
         let raw = match body.collect().await {
@@ -268,6 +269,6 @@ impl Gateway {
         if head.path.starts_with("/_mcle/") || head.path == "/_mcle" {
             return crate::internal::handle(&self, head, raw, secure).await;
         }
-        crate::pipeline::handle(&self, head, raw, secure).await
+        crate::pipeline::handle(&self, head, raw, secure, peer).await
     }
 }

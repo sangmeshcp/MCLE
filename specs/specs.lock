@@ -1030,6 +1030,16 @@ tracks = "https://github.com/IBM/platform-services-go-sdk"
 tracks_ref = "v0.103.2"
 
 [[spec]]
+path = "specs/ibm/api/cbr.json"
+source = "https://cloud.ibm.com/apidocs/context-based-restrictions (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/platform-services-go-sdk"
+tracks_ref = "v0.103.2"
+
+[[spec]]
 path = "specs/azure/api/appinsights-components.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/stable/2020-02-02/components_API.json"
 format = "openapi"

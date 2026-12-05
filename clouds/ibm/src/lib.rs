@@ -17,6 +17,7 @@ use time::format_description::well_known::Rfc3339;
 
 pub mod access;
 pub mod catalog;
+pub mod cbr;
 pub mod hash;
 pub mod records;
 pub mod tokens;
@@ -51,6 +52,9 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v1/profiles"),
     DetectionRule::PathPrefix("/v2/groups"),
     DetectionRule::PathPrefix("/v1/policies"),
+    DetectionRule::PathPrefix("/v1/zones"),
+    DetectionRule::PathPrefix("/v1/rules"),
+    DetectionRule::PathPrefix("/v1/account_settings/"),
     DetectionRule::PathPrefix("/identity/"),
     DetectionRule::PathPrefix("/instance_identity/"),
 ];

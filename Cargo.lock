@@ -905,6 +905,7 @@ dependencies = [
  "mcle-svc-gcp-sts",
  "mcle-svc-gcp-vpcaccess",
  "mcle-svc-ibm-atracker",
+ "mcle-svc-ibm-cbr",
  "mcle-svc-ibm-codeengine",
  "mcle-svc-ibm-containerregistry",
  "mcle-svc-ibm-cos",
@@ -2448,6 +2449,19 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-atracker"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-ibm",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-ibm-cbr"
 version = "0.1.0"
 dependencies = [
  "async-trait",
