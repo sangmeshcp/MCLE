@@ -32,7 +32,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 50 | 46 | 19 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
-| aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 29 | 13 | 0 | 0 | 42/42 |
+| aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 13 | 3 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 8 | 12 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | generic | 154 | 148 | 6 | 0 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
@@ -2797,7 +2797,7 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 |---|---|---|---|---|---|---|
 | `AddPermission` | L0 | — | `sns:AddPermission` | — | none | control |
 | `CheckIfPhoneNumberIsOptedOut` | L0 | — | `sns:CheckIfPhoneNumberIsOptedOut` | — | none | control |
-| `ConfirmSubscription` | L0 | — | `sns:ConfirmSubscription` | — | none | control |
+| `ConfirmSubscription` | L2 | ✔ | `sns:ConfirmSubscription` | custom | none | control |
 | `CreatePlatformApplication` | L0 | — | `sns:CreatePlatformApplication` | — | none | control |
 | `CreatePlatformEndpoint` | L0 | — | `sns:CreatePlatformEndpoint` | — | none | control |
 | `CreateSMSSandboxPhoneNumber` | L0 | — | `sns:CreateSMSSandboxPhoneNumber` | — | none | control |
@@ -2823,8 +2823,8 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `ListTagsForResource` | L1 | ✔ | `sns:ListTagsForResource` | topic:Read | none | control |
 | `ListTopics` | L1 | ✔ | `sns:ListTopics` | topic:List | none | control |
 | `OptInPhoneNumber` | L0 | — | `sns:OptInPhoneNumber` | — | none | control |
-| `Publish` | L0 | — | `sns:Publish` | — | none | control |
-| `PublishBatch` | L0 | — | `sns:PublishBatch` | — | none | control |
+| `Publish` | L2 | ✔ | `sns:Publish` | custom | none | data |
+| `PublishBatch` | L2 | ✔ | `sns:PublishBatch` | custom | none | data |
 | `PutDataProtectionPolicy` | L0 | — | `sns:PutDataProtectionPolicy` | — | none | control |
 | `RemovePermission` | L0 | — | `sns:RemovePermission` | — | none | control |
 | `SetEndpointAttributes` | L0 | — | `sns:SetEndpointAttributes` | — | none | control |

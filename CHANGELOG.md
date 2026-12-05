@@ -79,8 +79,20 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - AWS Secrets Manager: `DeleteSecret` schedules deletion with a recovery window (30 days by
   default) instead of deleting at once, unless `ForceDeleteWithoutRecovery` is set.
 
+- **Messaging:** a shared queue engine and a pub/sub engine.
+  - The queue engine provides visibility timeouts, delays, retention, FIFO groups with
+    deduplication, and dead-letter queues with redrive.
+  - The pub/sub engine provides filter policies and HTTP push delivery with retries.
+  - SQS message operations run on them at L2: sends, receives with long polling, deletes,
+    visibility changes, batches, purges and message move tasks.
+  - SNS `Publish` and `PublishBatch` run on them at L2. They deliver to SQS queues and to
+    confirmed HTTP endpoints, with filter policies, raw delivery, per-protocol messages and
+    FIFO topics.
+
 ### Fixed
 
+- SQS errors raise boto3's modelled exceptions, such as `QueueDoesNotExist`. Error responses
+  now name the error shape and carry the query error code in `x-amzn-query-error`.
 - IBM COS errors are written without an XML namespace. `ibm_boto3` read the previous errors as
   having an empty code.
 - Deleting an IBM COS bucket that still holds objects or versions is refused with

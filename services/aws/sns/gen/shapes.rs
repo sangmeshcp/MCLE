@@ -4,6 +4,40 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BatchResultErrorEntry {
+    #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "SenderFault", skip_serializing_if = "Option::is_none")]
+    pub sender_fault: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConfirmSubscriptionInput {
+    #[serde(
+        rename = "AuthenticateOnUnsubscribe",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authenticate_on_unsubscribe: Option<String>,
+    #[serde(rename = "Token", skip_serializing_if = "Option::is_none")]
+    pub token: Option<String>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ConfirmSubscriptionResponse {
+    #[serde(rename = "SubscriptionArn", skip_serializing_if = "Option::is_none")]
+    pub subscription_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateTopicInput {
     #[serde(rename = "Attributes", skip_serializing_if = "Option::is_none")]
     pub attributes: Option<std::collections::BTreeMap<String, String>>,
@@ -122,6 +156,106 @@ pub struct ListTopicsResponse {
     pub next_token: Option<String>,
     #[serde(rename = "Topics", skip_serializing_if = "Option::is_none")]
     pub topics: Option<Vec<Topic>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MessageAttributeValue {
+    #[serde(rename = "BinaryValue", skip_serializing_if = "Option::is_none")]
+    pub binary_value: Option<String>,
+    #[serde(rename = "DataType", skip_serializing_if = "Option::is_none")]
+    pub data_type: Option<String>,
+    #[serde(rename = "StringValue", skip_serializing_if = "Option::is_none")]
+    pub string_value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublishBatchInput {
+    #[serde(
+        rename = "PublishBatchRequestEntries",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub publish_batch_request_entries: Option<Vec<PublishBatchRequestEntry>>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublishBatchRequestEntry {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "MessageAttributes", skip_serializing_if = "Option::is_none")]
+    pub message_attributes: Option<std::collections::BTreeMap<String, MessageAttributeValue>>,
+    #[serde(
+        rename = "MessageDeduplicationId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_deduplication_id: Option<String>,
+    #[serde(rename = "MessageGroupId", skip_serializing_if = "Option::is_none")]
+    pub message_group_id: Option<String>,
+    #[serde(rename = "MessageStructure", skip_serializing_if = "Option::is_none")]
+    pub message_structure: Option<String>,
+    #[serde(rename = "Subject", skip_serializing_if = "Option::is_none")]
+    pub subject: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublishBatchResponse {
+    #[serde(rename = "Failed", skip_serializing_if = "Option::is_none")]
+    pub failed: Option<Vec<BatchResultErrorEntry>>,
+    #[serde(rename = "Successful", skip_serializing_if = "Option::is_none")]
+    pub successful: Option<Vec<PublishBatchResultEntry>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublishBatchResultEntry {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "MessageId", skip_serializing_if = "Option::is_none")]
+    pub message_id: Option<String>,
+    #[serde(rename = "SequenceNumber", skip_serializing_if = "Option::is_none")]
+    pub sequence_number: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublishInput {
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "MessageAttributes", skip_serializing_if = "Option::is_none")]
+    pub message_attributes: Option<std::collections::BTreeMap<String, MessageAttributeValue>>,
+    #[serde(
+        rename = "MessageDeduplicationId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_deduplication_id: Option<String>,
+    #[serde(rename = "MessageGroupId", skip_serializing_if = "Option::is_none")]
+    pub message_group_id: Option<String>,
+    #[serde(rename = "MessageStructure", skip_serializing_if = "Option::is_none")]
+    pub message_structure: Option<String>,
+    #[serde(rename = "PhoneNumber", skip_serializing_if = "Option::is_none")]
+    pub phone_number: Option<String>,
+    #[serde(rename = "Subject", skip_serializing_if = "Option::is_none")]
+    pub subject: Option<String>,
+    #[serde(rename = "TargetArn", skip_serializing_if = "Option::is_none")]
+    pub target_arn: Option<String>,
+    #[serde(rename = "TopicArn", skip_serializing_if = "Option::is_none")]
+    pub topic_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublishResponse {
+    #[serde(rename = "MessageId", skip_serializing_if = "Option::is_none")]
+    pub message_id: Option<String>,
+    #[serde(rename = "SequenceNumber", skip_serializing_if = "Option::is_none")]
+    pub sequence_number: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

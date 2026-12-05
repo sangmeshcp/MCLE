@@ -1086,6 +1086,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-pubsub"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "http",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-engine-queue"
 version = "0.1.0"
 dependencies = [
@@ -1521,10 +1538,14 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-pubsub",
+ "mcle-engine-queue",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
+ "time",
  "tokio",
 ]
 
