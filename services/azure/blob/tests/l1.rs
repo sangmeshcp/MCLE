@@ -156,3 +156,34 @@ async fn upload_read_update_delete() {
     assert_eq!(r.status, 404);
     assert!(String::from_utf8_lossy(&r.body).contains("<Code>BlobNotFound</Code>"));
 }
+
+// verifies(L1): azure/blob: Service_GetProperties, Service_SetProperties
+#[tokio::test]
+async fn service_properties() {
+    let (s, host) = server().await;
+    let path = "/?restype=service&comp=properties";
+    let r = blob(&s, "GET", path, &[], b"").await;
+    assert_eq!(r.status, 404);
+    assert_eq!(header(&r, "x-ms-error-code"), Some("ResourceNotFound"));
+
+    let t = CrudTarget {
+        id: ACCT.to_ascii_lowercase(),
+        name: "acct1".into(),
+        parent: "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg/".into(),
+    };
+    CrudEngine::new(&host)
+        .create(&SandboxId::default(), "account", &t, json!({}))
+        .unwrap();
+
+    let r = blob(&s, "GET", path, &[], b"").await;
+    assert_eq!(r.status, 200);
+    let xml = String::from_utf8_lossy(&r.body);
+    assert!(xml.contains("<StorageServiceProperties>"));
+    assert!(xml.contains("<DeleteRetentionPolicy><Enabled>false</Enabled>"));
+
+    let set: &[u8] = b"<?xml version=\"1.0\" encoding=\"utf-8\"?><StorageServiceProperties><DeleteRetentionPolicy><Enabled>true</Enabled><Days>7</Days></DeleteRetentionPolicy></StorageServiceProperties>";
+    assert_eq!(blob(&s, "PUT", path, &[], set).await.status, 202);
+    let r = blob(&s, "GET", path, &[], b"").await;
+    assert_eq!(r.body, set);
+    assert_eq!(blob(&s, "PUT", path, &[], b"nope").await.status, 400);
+}

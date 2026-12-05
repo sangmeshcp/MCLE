@@ -190,7 +190,7 @@ pub trait Api: Send + Sync {
     async fn delete_metric_filter(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteMetricFilterRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -225,7 +225,7 @@ pub trait Api: Send + Sync {
     async fn delete_subscription_filter(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteSubscriptionFilterRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -344,8 +344,8 @@ pub trait Api: Send + Sync {
     async fn describe_metric_filters(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeMetricFiltersRequest>,
+    ) -> Result<DescribeMetricFiltersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_queries(
@@ -372,8 +372,8 @@ pub trait Api: Send + Sync {
     async fn describe_subscription_filters(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeSubscriptionFiltersRequest>,
+    ) -> Result<DescribeSubscriptionFiltersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disassociate_kms_key(
@@ -687,7 +687,7 @@ pub trait Api: Send + Sync {
     async fn put_metric_filter(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutMetricFilterRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -722,7 +722,7 @@ pub trait Api: Send + Sync {
     async fn put_subscription_filter(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutSubscriptionFilterRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1038,7 +1038,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_METRIC_FILTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteMetricFilterRequest = decode(&input.body)?;
             encode(
                 api.delete_metric_filter(ctx, Request { body, raw: input })
                     .await?,
@@ -1073,7 +1073,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_SUBSCRIPTION_FILTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteSubscriptionFilterRequest = decode(&input.body)?;
             encode(
                 api.delete_subscription_filter(ctx, Request { body, raw: input })
                     .await?,
@@ -1192,7 +1192,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_METRIC_FILTERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeMetricFiltersRequest = decode(&input.body)?;
             encode(
                 api.describe_metric_filters(ctx, Request { body, raw: input })
                     .await?,
@@ -1220,7 +1220,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_SUBSCRIPTION_FILTERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeSubscriptionFiltersRequest = decode(&input.body)?;
             encode(
                 api.describe_subscription_filters(ctx, Request { body, raw: input })
                     .await?,
@@ -1535,7 +1535,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_METRIC_FILTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutMetricFilterRequest = decode(&input.body)?;
             encode(
                 api.put_metric_filter(ctx, Request { body, raw: input })
                     .await?,
@@ -1570,7 +1570,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_SUBSCRIPTION_FILTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutSubscriptionFilterRequest = decode(&input.body)?;
             encode(
                 api.put_subscription_filter(ctx, Request { body, raw: input })
                     .await?,

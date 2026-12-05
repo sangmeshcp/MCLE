@@ -21,10 +21,12 @@ plane = "data"
 [ops.Service_SetProperties]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/write"
 custom = true
+level = "L1"
 
 [ops.Service_GetProperties]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/read"
 custom = true
+level = "L1"
 
 [ops.Service_GetStatistics]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/read"

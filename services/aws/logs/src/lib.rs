@@ -3,20 +3,243 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use mcle_engine_crud::{GenericCrudFacade, NoShaper};
-use mcle_sdk::{CloudAdapter, Host, ServiceFacade};
+use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
+use mcle_sdk::crud::CrudTarget;
+use mcle_sdk::{
+    error::ErrorKind, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput,
+    RequestContext, RouteTable, Scope, ServiceFacade, ServiceManifest,
+};
+use serde_json::{json, Value};
 use std::sync::Arc;
+
+const LOG_GROUP: &str = "log_group";
+const METRIC_FILTER: &str = "metric_filter";
+const SUBSCRIPTION_FILTER: &str = "subscription_filter";
+
+/// Log groups on the generic CRUD engine, plus metric and subscription filters, which are
+/// keyed by log group and filter name and replaced on every put.
+pub struct Logs {
+    generic: GenericCrudFacade,
+    engine: CrudEngine,
+    host: Host,
+}
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let shaper = adapter
         .crud_shaper(gen::MANIFEST.protocol)
         .unwrap_or_else(|| Arc::new(NoShaper));
-    Arc::new(GenericCrudFacade::new(
-        host,
-        &gen::MANIFEST,
-        &gen::ROUTES,
-        &gen::OPS,
-        &gen::CRUD_RESOURCES,
-        shaper,
-    ))
+    Arc::new(Logs {
+        generic: GenericCrudFacade::new(
+            host,
+            &gen::MANIFEST,
+            &gen::ROUTES,
+            &gen::OPS,
+            &gen::CRUD_RESOURCES,
+            shaper,
+        ),
+        engine: CrudEngine::new(host),
+        host: host.clone(),
+    })
+}
+
+fn error(kind: ErrorKind, code: &str, msg: impl Into<String>) -> CloudError {
+    CloudError::new(kind, msg).with_code(code).with_status(400)
+}
+
+fn str_of<'a>(v: &'a Value, k: &str) -> &'a str {
+    v.get(k).and_then(Value::as_str).unwrap_or_default()
+}
+
+fn parent(ctx: &RequestContext) -> String {
+    match &ctx.scope {
+        Scope::Aws { account, region } => format!("{account}/{region}"),
+        _ => "000000000000/us-east-1".into(),
+    }
+}
+
+impl Logs {
+    fn require_group(&self, ctx: &RequestContext, group: &str) -> Result<(), CloudError> {
+        self.engine
+            .get(&ctx.sandbox, LOG_GROUP, &format!("{}/{group}", parent(ctx)))
+            .map(|_| ())
+            .ok_or_else(|| {
+                error(
+                    ErrorKind::NotFound,
+                    "ResourceNotFoundException",
+                    "The specified log group does not exist.",
+                )
+            })
+    }
+
+    fn key(ctx: &RequestContext, group: &str, name: &str) -> String {
+        format!("{}/{group}:{name}", parent(ctx))
+    }
+
+    fn put(
+        &self,
+        ctx: &RequestContext,
+        ty: &str,
+        b: &Value,
+        fields: &[&str],
+    ) -> Result<OpOutput, CloudError> {
+        let group = str_of(b, "logGroupName");
+        let name = str_of(b, "filterName");
+        self.require_group(ctx, group)?;
+        let key = Self::key(ctx, group, name);
+        let created = self
+            .engine
+            .get(&ctx.sandbox, ty, &key)
+            .map(|r| r.body["creationTime"].clone());
+        if ty == SUBSCRIPTION_FILTER && created.is_none() {
+            let count = self
+                .engine
+                .list(&ctx.sandbox, ty, &parent(ctx))
+                .iter()
+                .filter(|r| r.body["logGroupName"] == group)
+                .count();
+            if count >= 2 {
+                return Err(error(
+                    ErrorKind::Conflict,
+                    "LimitExceededException",
+                    "Resource limit exceeded.",
+                ));
+            }
+        }
+        let mut body = json!({
+            "filterName": name,
+            "logGroupName": group,
+            "filterPattern": b.get("filterPattern").cloned().unwrap_or(json!("")),
+            "creationTime": created.unwrap_or(json!(self.host.clock.now().unix_timestamp() * 1000)),
+        });
+        for f in fields {
+            if let Some(v) = b.get(*f).filter(|v| !v.is_null()) {
+                body[*f] = v.clone();
+            }
+        }
+        if ty == SUBSCRIPTION_FILTER && body.get("distribution").is_none() {
+            body["distribution"] = json!("ByLogStream");
+        }
+        if let Some(rec) = self.engine.get(&ctx.sandbox, ty, &key) {
+            self.engine.replace(&ctx.sandbox, rec, body)?;
+        } else {
+            let t = CrudTarget {
+                id: key,
+                name: name.to_string(),
+                parent: parent(ctx),
+            };
+            self.engine.create(&ctx.sandbox, ty, &t, body)?;
+        }
+        Ok(OpOutput::json(json!({})))
+    }
+
+    fn delete(&self, ctx: &RequestContext, ty: &str, b: &Value) -> Result<OpOutput, CloudError> {
+        let group = str_of(b, "logGroupName");
+        self.require_group(ctx, group)?;
+        let key = Self::key(ctx, group, str_of(b, "filterName"));
+        self.engine.delete(&ctx.sandbox, ty, &key).ok_or_else(|| {
+            error(
+                ErrorKind::NotFound,
+                "ResourceNotFoundException",
+                "The specified filter does not exist.",
+            )
+        })?;
+        Ok(OpOutput::json(json!({})))
+    }
+
+    fn describe(
+        &self,
+        ctx: &RequestContext,
+        ty: &str,
+        b: &Value,
+        field: &str,
+    ) -> Result<OpOutput, CloudError> {
+        let group = b.get("logGroupName").and_then(Value::as_str);
+        if let Some(g) = group {
+            self.require_group(ctx, g)?;
+        }
+        let prefix = str_of(b, "filterNamePrefix");
+        let metric = b.get("metricName").and_then(Value::as_str);
+        let namespace = b.get("metricNamespace").and_then(Value::as_str);
+        let mut recs = self.engine.list(&ctx.sandbox, ty, &parent(ctx));
+        recs.sort_by(|a, b| a.name.cmp(&b.name));
+        let items: Vec<Value> = recs
+            .into_iter()
+            .map(|r| r.body)
+            .filter(|f| group.is_none_or(|g| f["logGroupName"] == g))
+            .filter(|f| str_of(f, "filterName").starts_with(prefix))
+            .filter(|f| {
+                let transforms = f["metricTransformations"]
+                    .as_array()
+                    .cloned()
+                    .unwrap_or_default();
+                metric.is_none_or(|m| transforms.iter().any(|t| t["metricName"] == m))
+                    && namespace
+                        .is_none_or(|n| transforms.iter().any(|t| t["metricNamespace"] == n))
+            })
+            .collect();
+        Ok(OpOutput::json(json!({ field: items })))
+    }
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Logs {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let b = &input.body;
+        match meta.name {
+            "PutMetricFilter" => self.put(
+                ctx,
+                METRIC_FILTER,
+                b,
+                &["metricTransformations", "applyOnTransformedLogs"],
+            ),
+            "DescribeMetricFilters" => self.describe(ctx, METRIC_FILTER, b, "metricFilters"),
+            "DeleteMetricFilter" => self.delete(ctx, METRIC_FILTER, b),
+            "PutSubscriptionFilter" => self.put(
+                ctx,
+                SUBSCRIPTION_FILTER,
+                b,
+                &[
+                    "destinationArn",
+                    "roleArn",
+                    "distribution",
+                    "applyOnTransformedLogs",
+                ],
+            ),
+            "DescribeSubscriptionFilters" => {
+                self.describe(ctx, SUBSCRIPTION_FILTER, b, "subscriptionFilters")
+            }
+            "DeleteSubscriptionFilter" => self.delete(ctx, SUBSCRIPTION_FILTER, b),
+            "DeleteLogGroup" => {
+                let group = str_of(b, "logGroupName").to_string();
+                let out = self.generic.serve(ctx, meta, input).await?;
+                for ty in [METRIC_FILTER, SUBSCRIPTION_FILTER] {
+                    for r in self.engine.list(&ctx.sandbox, ty, &parent(ctx)) {
+                        if r.body["logGroupName"] == group.as_str() {
+                            self.engine.delete(&ctx.sandbox, ty, &r.id);
+                        }
+                    }
+                }
+                Ok(out)
+            }
+            _ => self.generic.serve(ctx, meta, input).await,
+        }
+    }
 }

@@ -391,14 +391,8 @@ async fn run_child(
     if terraform_state.is_some() {
         match terraform_env(&running).await {
             Ok(extra) => {
-                // Other AWS services reach their real hostnames through the proxy. S3 keeps an
-                // IP endpoint, which makes clients address buckets by path.
-                if let Some(i) = env.iter().position(|(k, _)| k == "AWS_ENDPOINT_URL") {
-                    env[i] = (
-                        "AWS_ENDPOINT_URL_S3".into(),
-                        format!("http://{}", loopback(running.addr)),
-                    );
-                }
+                // AWS clients reach their real hostnames, S3 buckets included, through the proxy.
+                env.retain(|(k, _)| k != "AWS_ENDPOINT_URL");
                 env.extend(extra);
             }
             Err(e) => {

@@ -11,6 +11,8 @@ Data-plane hosts (`<vault>.vault.azure.net`, …) reach the emulator through a l
 proxy that tunnels every host to it (HTTPS_PROXY for apply/plan/destroy; init downloads directly).
 Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox. Its
 `# verifies(L1): <cloud>/<service>: Op, …` markers must name operations the run actually called.
+Markers are checked against the latest provider only: with TF_PROVIDER_VERSION set, an older
+provider may call other operations, so only the apply/plan/destroy cycle is checked.
 """
 import json
 import re
@@ -44,7 +46,6 @@ provider "aws" {
   skip_credentials_validation = true
   skip_requesting_account_id  = true
   skip_metadata_api_check     = true
-  s3_use_path_style           = true
 }
 ''',
     "azure": '''
@@ -285,20 +286,35 @@ def provider_config(cloud, url, sb, workdir):
     return cfg
 
 
+def merge_required_providers(cfg, fixture):
+    """A module may declare required_providers once: a fixture that needs another provider
+    (e.g. azapi) declares its own block, and the default provider's entry moves into it."""
+    if "required_providers {" not in fixture:
+        return cfg, fixture
+    block = re.search(r"terraform \{\s*required_providers \{\n(.*?)\n\s*\}\s*\}\n", cfg, re.S)
+    cfg = cfg[:block.start()] + cfg[block.end():]
+    return cfg, fixture.replace("required_providers {\n", "required_providers {\n" + block.group(1) + "\n", 1)
+
+
 def run_fixture(url, cloud, resource, workdir):
     sb = sandbox(url, None if cloud in OWN_EMULATOR else f"tf-{resource.replace('_', '-')}")
     d = os.path.join(workdir, resource)
     os.makedirs(d, exist_ok=True)
+    cfg = provider_config(cloud, url, sb, workdir)
+    with open(os.path.join(HERE, cloud, f"{resource}.tf")) as f:
+        fixture = f.read()
+    cfg, fixture = merge_required_providers(cfg, fixture)
     with open(os.path.join(d, "provider.tf"), "w") as f:
-        f.write(provider_config(cloud, url, sb, workdir))
-    shutil.copy(os.path.join(HERE, cloud, f"{resource}.tf"), os.path.join(d, "main.tf"))
+        f.write(cfg)
+    with open(os.path.join(d, "main.tf"), "w") as f:
+        f.write(fixture)
     log_path = os.path.join(d, "terraform.log")
     failed = cycle(url, d, sb["env"], workdir)
     if failed:
         cleanup(d, keep_log=True)
         return {"resource": resource, "ok": False, "failed": failed, "log": log_path}
     ops = called_ops(url, sb["id"])
-    missing = unexercised(os.path.join(HERE, cloud, f"{resource}.tf"), ops)
+    missing = [] if os.environ.get("TF_PROVIDER_VERSION") else unexercised(os.path.join(HERE, cloud, f"{resource}.tf"), ops)
     if missing:
         cleanup(d, keep_log=True)
         return {"resource": resource, "ok": False, "failed": f"markers not exercised: {', '.join(missing)}", "log": log_path}

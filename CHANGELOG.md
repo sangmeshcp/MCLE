@@ -38,6 +38,20 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   `ListSecretBundleVersions`.
 - **AWS:** the `awsQuery`, `ec2Query`, `restJson1`, `restXml` and `rpcv2Cbor` protocols. A
   service answers in every protocol its model declares.
+- **AWS services:**
+  - CloudFront, ACM, WAFv2, ElastiCache, EKS, Auto Scaling and Application Auto Scaling.
+  - EC2 launch templates and VPC endpoints (gateway and interface).
+  - CloudWatch Logs metric and subscription filters.
+  - S3 bucket notification configuration.
+- **Terraform `azapi` provider:** `azapi_resource`, `azapi_update_resource`,
+  `azapi_resource_action` and the azapi data sources work with `mcle tf`.
+- **Terraform state:** `backend "s3"` with `use_lockfile`, and `terraform_remote_state`, against
+  the emulator's S3, with unmodified backend blocks
+  ([Terraform](docs/terraform.md#state-backends)).
+- **S3 addressing:** virtual-hosted bucket requests (`<bucket>.s3.<region>.amazonaws.com`, and
+  `<bucket>.localhost` signed for S3) are routed like path-style ones, so IAM, fault injection
+  and coverage see the right operation. `aws-chunked` uploads with trailing checksums are
+  decoded. `mcle tf` no longer pins S3 to a path-style endpoint.
 - **API versions:** older API versions are served alongside current ones, e.g. OCI Functions
   `20181201` and `20260325`.
 - **Upstream tracking:** vendored API specifications are synced daily, and the official SDKs
@@ -57,6 +71,15 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- S3 `PutBucketLifecycleConfiguration` and `GetBucketLifecycleConfiguration` return
+  `x-amz-transition-default-minimum-object-size`. `hashicorp/aws` 5.x waited for it, so
+  lifecycle configurations timed out on `apply`.
+- Entra ID discovery documents name the authority the client called, such as
+  `login.microsoftonline.com`. MSAL-based clients, including the `azapi` provider, rejected the
+  previous issuer.
+- Azure Blob storage answers Get and Set Blob Service Properties. `hashicorp/azurerm` 4.x waits
+  on that call after creating a storage account, so `apply` previously hung for storage
+  accounts, containers, blobs and function apps.
 - A release tag that doesn't match the workspace version now fails the release in seconds,
   before any build.
 

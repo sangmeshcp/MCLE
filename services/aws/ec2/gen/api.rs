@@ -764,15 +764,15 @@ pub trait Api: Send + Sync {
     async fn create_launch_template(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateLaunchTemplateRequest>,
+    ) -> Result<CreateLaunchTemplateResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_launch_template_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateLaunchTemplateVersionRequest>,
+    ) -> Result<CreateLaunchTemplateVersionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_local_gateway_route(
@@ -1289,8 +1289,8 @@ pub trait Api: Send + Sync {
     async fn create_vpc_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateVpcEndpointRequest>,
+    ) -> Result<CreateVpcEndpointResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_vpc_endpoint_connection_notification(
@@ -1548,15 +1548,15 @@ pub trait Api: Send + Sync {
     async fn delete_launch_template(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteLaunchTemplateRequest>,
+    ) -> Result<DeleteLaunchTemplateResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_launch_template_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteLaunchTemplateVersionsRequest>,
+    ) -> Result<DeleteLaunchTemplateVersionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_local_gateway_route(
@@ -2073,8 +2073,8 @@ pub trait Api: Send + Sync {
     async fn delete_vpc_endpoints(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteVpcEndpointsRequest>,
+    ) -> Result<DeleteVpcEndpointsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_vpc_peering_connection(
@@ -2801,15 +2801,15 @@ pub trait Api: Send + Sync {
     async fn describe_launch_template_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeLaunchTemplateVersionsRequest>,
+    ) -> Result<DescribeLaunchTemplateVersionsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_launch_templates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeLaunchTemplatesRequest>,
+    ) -> Result<DescribeLaunchTemplatesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_local_gateway_route_table_virtual_interface_group_associations(
@@ -2990,8 +2990,8 @@ pub trait Api: Send + Sync {
     async fn describe_prefix_lists(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribePrefixListsRequest>,
+    ) -> Result<DescribePrefixListsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_principal_id_format(
@@ -5104,8 +5104,8 @@ pub trait Api: Send + Sync {
     async fn modify_launch_template(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyLaunchTemplateRequest>,
+    ) -> Result<ModifyLaunchTemplateResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_local_gateway_route(
@@ -5384,8 +5384,8 @@ pub trait Api: Send + Sync {
     async fn modify_vpc_endpoint(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyVpcEndpointRequest>,
+    ) -> Result<ModifyVpcEndpointResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_vpc_endpoint_connection_notification(
@@ -6829,14 +6829,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_LAUNCH_TEMPLATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateLaunchTemplateRequest = decode(&input.body)?;
             encode(
                 api.create_launch_template(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_LAUNCH_TEMPLATE_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateLaunchTemplateVersionRequest = decode(&input.body)?;
             encode(
                 api.create_launch_template_version(ctx, Request { body, raw: input })
                     .await?,
@@ -7369,7 +7369,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_VPC_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateVpcEndpointRequest = decode(&input.body)?;
             encode(
                 api.create_vpc_endpoint(ctx, Request { body, raw: input })
                     .await?,
@@ -7628,14 +7628,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_LAUNCH_TEMPLATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteLaunchTemplateRequest = decode(&input.body)?;
             encode(
                 api.delete_launch_template(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_LAUNCH_TEMPLATE_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteLaunchTemplateVersionsRequest = decode(&input.body)?;
             encode(
                 api.delete_launch_template_versions(ctx, Request { body, raw: input })
                     .await?,
@@ -8168,7 +8168,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_VPC_ENDPOINTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteVpcEndpointsRequest = decode(&input.body)?;
             encode(
                 api.delete_vpc_endpoints(ctx, Request { body, raw: input })
                     .await?,
@@ -8929,14 +8929,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_LAUNCH_TEMPLATE_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeLaunchTemplateVersionsRequest = decode(&input.body)?;
             encode(
                 api.describe_launch_template_versions(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_LAUNCH_TEMPLATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeLaunchTemplatesRequest = decode(&input.body)?;
             encode(
                 api.describe_launch_templates(ctx, Request { body, raw: input })
                     .await?,
@@ -9136,7 +9136,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_PREFIX_LISTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribePrefixListsRequest = decode(&input.body)?;
             encode(
                 api.describe_prefix_lists(ctx, Request { body, raw: input })
                     .await?,
@@ -11310,7 +11310,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_LAUNCH_TEMPLATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyLaunchTemplateRequest = decode(&input.body)?;
             encode(
                 api.modify_launch_template(ctx, Request { body, raw: input })
                     .await?,
@@ -11602,7 +11602,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_VPC_ENDPOINT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyVpcEndpointRequest = decode(&input.body)?;
             encode(
                 api.modify_vpc_endpoint(ctx, Request { body, raw: input })
                     .await?,

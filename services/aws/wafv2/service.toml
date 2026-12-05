@@ -1,0 +1,109 @@
+[service]
+cloud = "aws"
+name = "wafv2"
+display = "WAF"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/wafv2.json"
+version = "2019-07-29"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateWebACL]
+custom = true
+level = "L1"
+[ops.GetWebACL]
+custom = true
+level = "L1"
+[ops.UpdateWebACL]
+custom = true
+level = "L1"
+[ops.DeleteWebACL]
+custom = true
+level = "L1"
+[ops.ListWebACLs]
+custom = true
+level = "L1"
+[ops.CreateIPSet]
+custom = true
+level = "L1"
+[ops.GetIPSet]
+custom = true
+level = "L1"
+[ops.UpdateIPSet]
+custom = true
+level = "L1"
+[ops.DeleteIPSet]
+custom = true
+level = "L1"
+[ops.ListIPSets]
+custom = true
+level = "L1"
+[ops.CreateRegexPatternSet]
+custom = true
+level = "L1"
+[ops.GetRegexPatternSet]
+custom = true
+level = "L1"
+[ops.UpdateRegexPatternSet]
+custom = true
+level = "L1"
+[ops.DeleteRegexPatternSet]
+custom = true
+level = "L1"
+[ops.ListRegexPatternSets]
+custom = true
+level = "L1"
+[ops.CreateRuleGroup]
+custom = true
+level = "L1"
+[ops.GetRuleGroup]
+custom = true
+level = "L1"
+[ops.UpdateRuleGroup]
+custom = true
+level = "L1"
+[ops.DeleteRuleGroup]
+custom = true
+level = "L1"
+[ops.ListRuleGroups]
+custom = true
+level = "L1"
+[ops.TagResource]
+custom = true
+level = "L1"
+[ops.UntagResource]
+custom = true
+level = "L1"
+[ops.ListTagsForResource]
+custom = true
+level = "L1"
+[ops.AssociateWebACL]
+custom = true
+level = "L1"
+[ops.DisassociateWebACL]
+custom = true
+level = "L1"
+[ops.GetWebACLForResource]
+custom = true
+level = "L1"
+[ops.PutLoggingConfiguration]
+custom = true
+level = "L1"
+[ops.GetLoggingConfiguration]
+custom = true
+level = "L1"
+[ops.DeleteLoggingConfiguration]
+custom = true
+level = "L1"
+[ops.CheckCapacity]
+custom = true
+level = "L1"

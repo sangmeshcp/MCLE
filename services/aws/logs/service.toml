@@ -5,7 +5,7 @@ display = "CloudWatch Logs"
 tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
@@ -73,4 +73,22 @@ crud = "log_group:update"
 level = "L1"
 [ops.TagLogGroup]
 crud = "log_group:update"
+level = "L1"
+[ops.PutMetricFilter]
+custom = true
+level = "L1"
+[ops.DescribeMetricFilters]
+custom = true
+level = "L1"
+[ops.DeleteMetricFilter]
+custom = true
+level = "L1"
+[ops.PutSubscriptionFilter]
+custom = true
+level = "L1"
+[ops.DescribeSubscriptionFilters]
+custom = true
+level = "L1"
+[ops.DeleteSubscriptionFilter]
+custom = true
 level = "L1"

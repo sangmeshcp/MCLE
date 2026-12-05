@@ -246,6 +246,7 @@ not_found_code = "InvalidVolume.NotFound"
 
 [crud.resources.vpc_endpoint]
 display = "EC2"
+xml_ops = "CreateVpcEndpoint,ModifyVpcEndpoint,DeleteVpcEndpoints,DescribePrefixLists"
 id_template = "vpce-{rand17}"
 id_output = "VpcEndpointId"
 id_field = "VpcEndpointId"
@@ -257,6 +258,21 @@ list_field = "VpcEndpoints"
 defaults = '{"Tags":[]}'
 "list_ids.DescribeVpcEndpoints" = "VpcEndpointId=VpcEndpointId"
 not_found_code = "InvalidVpcEndpointId.NotFound"
+
+
+[crud.resources.launch_template]
+display = "EC2"
+xml_ops = "CreateLaunchTemplate,CreateLaunchTemplateVersion,ModifyLaunchTemplate,DescribeLaunchTemplates,DescribeLaunchTemplateVersions,DeleteLaunchTemplateVersions,DeleteLaunchTemplate"
+id_template = "lt-{rand17}"
+id_output = "LaunchTemplateId"
+id_field = "LaunchTemplateId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:launch-template/{name}"
+arn_output = "_arn"
+name_output = ""
+returns = "record"
+list_field = "LaunchTemplates"
+defaults = '{"Tags":[]}'
+not_found_code = "InvalidLaunchTemplateId.NotFound"
 
 [ops.CreateVpc]
 crud = "vpc:create"
@@ -472,4 +488,48 @@ level = "L1"
 
 [ops.DescribeVpcEndpoints]
 crud = "vpc_endpoint:list"
+level = "L1"
+
+[ops.CreateLaunchTemplate]
+custom = true
+level = "L1"
+
+[ops.CreateLaunchTemplateVersion]
+custom = true
+level = "L1"
+
+[ops.ModifyLaunchTemplate]
+custom = true
+level = "L1"
+
+[ops.DescribeLaunchTemplates]
+custom = true
+level = "L1"
+
+[ops.DescribeLaunchTemplateVersions]
+custom = true
+level = "L1"
+
+[ops.DeleteLaunchTemplateVersions]
+custom = true
+level = "L1"
+
+[ops.DeleteLaunchTemplate]
+custom = true
+level = "L1"
+
+[ops.CreateVpcEndpoint]
+custom = true
+level = "L1"
+
+[ops.ModifyVpcEndpoint]
+custom = true
+level = "L1"
+
+[ops.DeleteVpcEndpoints]
+custom = true
+level = "L1"
+
+[ops.DescribePrefixLists]
+custom = true
 level = "L1"

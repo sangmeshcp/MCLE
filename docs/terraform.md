@@ -65,6 +65,119 @@ options ([Testing and CI](testing.md#coverage-report)).
 
 The design is recorded in [decision 0021](decisions/0021-mcle-tf.md).
 
+## AWS credentials and accounts
+
+`mcle tf` sets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` to `test`. The emulator does not
+verify request signatures, so any credential values work. Resources are created in account
+`000000000000` unless the provider assumes a role.
+
+| Provider setting | Behavior |
+|---|---|
+| Static or environment credentials | Accepted whatever their values. |
+| `assume_role { role_arn = ... }` | Works. The session belongs to the account in the role ARN, so resources and ARNs land in that account. The role does not need to exist. |
+| `allowed_account_ids`, `forbidden_account_ids` | Checked against the caller's account: `000000000000`, or the assumed role's account. |
+| `profile` | The profile must exist in a shared credentials or config file. See below. |
+| Credentials read from Vault or another secrets store | Work if the provider can obtain values, since they are not verified. The secrets store itself is not emulated, so supply placeholder values for local runs. |
+
+A configuration that names a profile fails with `failed to get shared config profile` unless
+the profile is defined. Point `AWS_SHARED_CREDENTIALS_FILE` at a file with placeholder keys:
+
+```sh
+cat > mcle-credentials <<'EOF'
+[prod]
+aws_access_key_id = test
+aws_secret_access_key = test
+EOF
+AWS_SHARED_CREDENTIALS_FILE=$PWD/mcle-credentials mcle tf -- apply -auto-approve
+```
+
+To keep production account IDs in `allowed_account_ids`, assume a role in that account, for
+example in a provider block selected for local runs:
+
+```hcl
+provider "aws" {
+  region              = "us-east-1"
+  allowed_account_ids = ["123456789012"]
+
+  assume_role {
+    role_arn = "arn:aws:iam::123456789012:role/deploy"
+  }
+}
+```
+
+## State backends
+
+Terraform state can be kept in the emulator's S3 with `backend "s3"`, and read back with
+`terraform_remote_state`. Backend blocks work as written, with virtual-hosted or path-style
+bucket addressing. Two things differ from AWS:
+
+- The state bucket must exist before `terraform init`. Create it from a separate configuration
+  that shares the same emulator state file (`--state`).
+- Lock with `use_lockfile = true`. DynamoDB locking (`dynamodb_table`, deprecated by Terraform)
+  is not supported, because DynamoDB item operations are not yet emulated.
+
+```hcl
+terraform {
+  backend "s3" {
+    bucket       = "tf-state"
+    key          = "app/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
+  }
+}
+```
+
+The same settings go in the `config` block of a `terraform_remote_state` data source.
+
+To run a configuration whose backend points at real cloud storage, add an override file in
+the CI job instead of editing the configuration. Terraform merges `*_override.tf` files over
+the rest, so this keeps state in a local file:
+
+```sh
+printf 'terraform {\n  backend "local" {}\n}\n' > backend_override.tf
+```
+
+## Continuous integration
+
+`mcle tf` starts and stops the emulator itself, so a CI job only installs `mcle` and Terraform.
+Steps in the same job share `.mcle/state.json`. A CircleCI job that applies the configuration,
+fails on drift and destroys everything:
+
+```yaml
+version: 2.1
+
+jobs:
+  terraform-emulated:
+    docker:
+      - image: cimg/base:current
+    steps:
+      - checkout
+      - run:
+          name: Install Terraform and MCLE
+          command: |
+            curl -fsSLo /tmp/tf.zip https://releases.hashicorp.com/terraform/1.10.5/terraform_1.10.5_linux_amd64.zip
+            sudo unzip -o /tmp/tf.zip terraform -d /usr/local/bin
+            curl -fsSL https://github.com/sangmeshcp/MCLE/releases/download/v0.1.0-rc.6/mcle-0.1.0-x86_64-unknown-linux-musl.tar.gz \
+              | sudo tar -xz --strip-components=1 -C /usr/local/bin --wildcards '*/mcle'
+      - run:
+          name: Apply, check for drift, destroy
+          command: |
+            printf 'terraform {\n  backend "local" {}\n}\n' > backend_override.tf
+            mcle tf -- init -input=false
+            mcle tf -- apply -auto-approve -input=false
+            mcle tf -- plan -input=false -detailed-exitcode
+            mcle tf -- destroy -auto-approve -input=false
+
+workflows:
+  test:
+    jobs:
+      - terraform-emulated
+```
+
+`plan -detailed-exitcode` exits with 2 when the plan shows changes, so the job fails if a
+resource drifts after `apply`. For GitHub Actions, see [Testing and CI](testing.md#github-actions);
+the install step is the same.
+
 ## Supported providers
 
 On every change, the 50 most-used resource types of each provider go through `init`, `apply`,
@@ -78,6 +191,11 @@ provider major version and the previous one.
 | `hashicorp/google` | 8.x, 7.x | 50 of 50 |
 | `oracle/oci` | 9.x, 8.x | 57 of 57, plus 18 examples from Oracle's published modules |
 | `IBM-Cloud/ibm` | 2.x, 1.x | 50 of 50 |
+| `Azure/azapi` | 2.x | `azapi_resource`, `azapi_update_resource`, `azapi_resource_action`, and the `azapi_resource` and `azapi_resource_list` data sources |
+
+`azapi` sends each resource to Azure Resource Manager at the API version named in its `type`,
+for example `Microsoft.Storage/storageAccounts@2023-05-01`. A resource works when MCLE serves
+that resource type at that API version; [STATUS.md](../STATUS.md) lists them.
 
 The tested resource types are listed in
 [`coverage/terraform/top50.toml`](../coverage/terraform/top50.toml), and the latest results per
@@ -97,7 +215,8 @@ Provider-specific behavior is described in the decision records:
 
 Each tested resource type has a fixture at `tests/terraform/<cloud>/<type>.tf`. The fixture
 names the API operations it must exercise, and the runner fails it if any of them wasn't
-called:
+called. That check runs against the latest provider only. With `TF_PROVIDER_VERSION` set, an
+older provider may call different operations, so only `apply`, `plan` and `destroy` must pass:
 
 ```sh
 cargo build -p mcle-cli

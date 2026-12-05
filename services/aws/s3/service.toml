@@ -26,6 +26,7 @@ arn_output = "BucketArn"
 name_output = "Name"
 list_field = "Buckets"
 list_item_fields = "Name,CreationDate,BucketRegion"
+list_extra = '{"Owner":{"ID":"75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a","DisplayName":"mcle"}}'
 created_field = "CreationDate"
 redact = "CreateBucketConfiguration,ACL"
 # Provider v6 sends tags in CreateBucketConfiguration.
@@ -64,6 +65,10 @@ exists_code = "BucketAlreadyOwnedByYou"
 "field.PutBucketEncryption" = "ServerSideEncryptionConfiguration"
 "field.DeleteBucketEncryption" = "ServerSideEncryptionConfiguration"
 "unset.DeleteBucketEncryption" = "1"
+"field.GetBucketNotificationConfiguration" = "NotificationConfiguration"
+"out.GetBucketNotificationConfiguration" = "spread"
+"default.GetBucketNotificationConfiguration" = '{}'
+"field.PutBucketNotificationConfiguration" = "NotificationConfiguration"
 "field.GetBucketCors" = "CORSConfiguration"
 "out.GetBucketCors" = "spread"
 "missing.GetBucketCors" = "NoSuchCORSConfiguration"
@@ -192,6 +197,14 @@ level = "L1"
 
 [ops.GetBucketCors]
 crud = "bucket:read"
+level = "L1"
+
+[ops.GetBucketNotificationConfiguration]
+crud = "bucket:read"
+level = "L1"
+
+[ops.PutBucketNotificationConfiguration]
+crud = "bucket:update"
 level = "L1"
 
 [ops.PutBucketCors]

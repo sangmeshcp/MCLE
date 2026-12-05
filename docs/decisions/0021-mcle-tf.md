@@ -26,8 +26,8 @@ proved the proxy approach for all five providers.
   `login.microsoftonline.com`, where azurerm sends client-credential token requests.
 - **AWS.** `AWS_ENDPOINT_URL` is dropped so every service uses its real hostname through the
   proxy; account-prefixed hosts (`<account>.s3-control.<region>.amazonaws.com`) then work
-  without DNS. S3 gets `AWS_ENDPOINT_URL_S3=http://127.0.0.1:<port>`: an IP endpoint makes
-  clients address buckets by path, since the gateway does not route virtual-hosted buckets.
+  without DNS. S3 included: virtual-hosted bucket hosts are rewritten to path style by the AWS
+  adapter before routing ([RFC 0004](../../rfcs/0004-normalize-request-head.md)).
 - **S3 Control tagging.** With a plain provider block the AWS provider knows the account ID and
   reads bucket tags with S3 Control `ListTagsForResource`, falling back to `GetBucketTagging`
   only on AccessDenied/MethodNotAllowed. `aws/s3control` serves `ListTagsForResource`,
@@ -45,7 +45,9 @@ proved the proxy approach for all five providers.
   google 7.x, oci 9.x and ibm 2.x.
 - Go's TLS on macOS uses the system keychain and ignores `SSL_CERT_FILE`: trust the MCLE CA in
   the keychain (`mcle ca export --out mcle-ca.pem`, then add it as trusted) before `mcle tf`.
-- Virtual-hosted S3 requests (`<bucket>.s3.amazonaws.com`) need the gateway to rewrite the
-  host into the path, which needs an adapter hook (an RFC). Until then S3 is path-style.
+- Virtual-hosted S3 requests (`<bucket>.s3.amazonaws.com`) are routed through
+  `CloudAdapter::normalize_head` (RFC 0004), so Terraform's `s3` backend and the provider's S3
+  resources work without `use_path_style`. Over TLS the AWS SDKs send `aws-chunked` bodies with
+  trailing checksums, which the AWS adapter and S3 decode.
 - The fixture runner keeps its own proxy and explicit provider blocks, which pin the
   configurations the coverage numbers were measured with.

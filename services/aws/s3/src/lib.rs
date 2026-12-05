@@ -77,6 +77,42 @@ impl S3 {
         }
     }
 
+    /// Lifecycle rules go through the generic facade; the transition size default is a header,
+    /// kept on the bucket and echoed on every lifecycle response.
+    async fn lifecycle(
+        &self,
+        ctx: &RequestContext,
+        meta: &OpMeta,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        const HEADER: &str = "x-amz-transition-default-minimum-object-size";
+        let (account, region) = Self::scope(ctx);
+        let id = format!(
+            "{account}/{region}/{}",
+            input.param("Bucket").unwrap_or_default()
+        );
+        let requested = input.header(HEADER).map(str::to_string);
+        let out = self.generic.serve(ctx, meta, input).await?;
+        let engine = self.generic.engine();
+        let rec = engine.get(&ctx.sandbox, "bucket", &id);
+        let size = match (requested, rec) {
+            (Some(v), Some(rec)) if meta.name.starts_with("Put") => {
+                let mut body = rec.body.clone();
+                body["TransitionDefaultMinimumObjectSize"] = json!(v);
+                engine.replace(&ctx.sandbox, rec, body)?;
+                v
+            }
+            (_, rec) => rec
+                .and_then(|r| {
+                    r.body["TransitionDefaultMinimumObjectSize"]
+                        .as_str()
+                        .map(str::to_string)
+                })
+                .unwrap_or_else(|| "all_storage_classes_128K".into()),
+        };
+        Ok(out.with_header(HEADER, size))
+    }
+
     fn check_bucket(&self, ctx: &RequestContext, bucket: &str) -> Result<(), CloudError> {
         let (account, region) = Self::scope(ctx);
         self.generic
@@ -191,7 +227,7 @@ impl S3 {
             "Size": data.len(),
             "ContentType": if copy_meta { base.and_then(|b| b["ContentType"].as_str()).map(str::to_string) } else { header("content-type") }.unwrap_or_else(|| "binary/octet-stream".into()),
             "CacheControl": header("cache-control"),
-            "ContentEncoding": header("content-encoding"),
+            "ContentEncoding": header("content-encoding").and_then(|e| mcle_cloud_aws::chunked::content_encoding(&e)),
             "ContentDisposition": header("content-disposition"),
             "ContentLanguage": header("content-language"),
             "Metadata": if copy_meta { base.map(|b| b["Metadata"].clone()).unwrap_or(json!({})) } else { json!(metadata) },
@@ -223,7 +259,15 @@ impl S3 {
         };
         Ok(match op {
             "PutObject" => {
-                let obj = self.put(ctx, &bucket, &key, &input.raw, input, None)?;
+                let data = if mcle_cloud_aws::chunked::is_chunked(&input.headers) {
+                    mcle_cloud_aws::chunked::decode(&input.raw).ok_or_else(|| {
+                        CloudError::invalid("malformed aws-chunked body")
+                            .with_code("IncompleteBody")
+                    })?
+                } else {
+                    input.raw.to_vec()
+                };
+                let obj = self.put(ctx, &bucket, &key, &data, input, None)?;
                 OpOutput::empty(200).with_header("etag", obj["ETag"].as_str().unwrap_or_default())
             }
             "CopyObject" => {
@@ -366,6 +410,12 @@ impl ServiceFacade for S3 {
                     "The bucket you tried to delete is not empty",
                 ));
             }
+        }
+        if matches!(
+            meta.name,
+            "PutBucketLifecycleConfiguration" | "GetBucketLifecycleConfiguration"
+        ) {
+            return self.lifecycle(ctx, meta, input).await;
         }
         if meta.crud.is_some() {
             return self.generic.serve(ctx, meta, input).await;
