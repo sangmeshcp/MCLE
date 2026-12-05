@@ -1,4 +1,5 @@
 # verifies(L2): azure/queue: Queue_Create, Queue_Delete, Queue_GetProperties, Queue_SetMetadata, Service_ListQueuesSegment
+# verifies(L1): azure/queue: Queue_GetAccessPolicy, Queue_SetAccessPolicy, Service_GetProperties, Service_SetProperties, Service_GetStatistics
 # verifies(L2): azure/queue: Messages_Enqueue, Messages_Dequeue, Messages_Peek, Messages_Clear, MessageId_Update, MessageId_Delete
 import base64
 import json
@@ -79,3 +80,15 @@ def test_messages(svc):
     assert [m.content for m in q.peek_messages(max_messages=5)] == []
     q.clear_messages()
     assert q.get_queue_properties().approximate_message_count == 0
+
+
+def test_access_policy_and_service_properties(svc):
+    from azure.storage.queue import AccessPolicy, QueueSasPermissions, QueueAnalyticsLogging
+    q = svc.create_queue("acl")
+    q.set_queue_access_policy({"read-only": AccessPolicy(permission=QueueSasPermissions(read=True),
+                                                         start="2026-01-01T00:00:00Z", expiry="2027-01-01T00:00:00Z")})
+    ids = q.get_queue_access_policy()
+    assert list(ids) == ["read-only"] and ids["read-only"].permission == "r"
+    svc.set_service_properties(analytics_logging=QueueAnalyticsLogging(read=False))
+    assert svc.get_service_properties()["analytics_logging"].version == "1.0"
+    assert svc.get_service_stats()["geo_replication"]["status"] == "live"

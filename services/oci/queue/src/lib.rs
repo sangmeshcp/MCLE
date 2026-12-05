@@ -364,6 +364,11 @@ impl Queues {
                 Ok(OpOutput::empty(202).with_header(WORK_REQUEST, wr))
             }
             "ListWorkRequests" => Ok(OpOutput::json(json!({"items": []}))),
+            "ListWorkRequestErrors" | "ListWorkRequestLogs" => self
+                .ocids
+                .serve_work_requests(ctx, "GetWorkRequest", input)
+                .unwrap_or_else(|| Err(CloudError::not_implemented("queue", op)))
+                .map(|_| OpOutput::json(json!({"items": []}))),
             _ => self
                 .ocids
                 .serve_work_requests(ctx, op, input)

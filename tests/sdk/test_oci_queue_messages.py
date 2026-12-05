@@ -1,4 +1,5 @@
 # verifies(L2): oci/queue: CreateQueue, GetQueue, ListQueues, UpdateQueue, DeleteQueue, PurgeQueue
+# verifies(L1): oci/queue: ChangeQueueCompartment, GetWorkRequest, ListWorkRequests, ListWorkRequestErrors, ListWorkRequestLogs
 # verifies(L2): oci/queue: PutMessages, GetMessages, DeleteMessage, UpdateMessage, DeleteMessages, UpdateMessages, GetStats
 import time
 
@@ -98,3 +99,18 @@ def test_dead_letters_purge_and_delete(clients):
     with pytest.raises(oci.exceptions.ServiceError) as e:
         q.get_messages(queue.id, timeout_in_seconds=0)
     assert e.value.status == 404
+
+
+def test_compartment_and_work_requests(clients):
+    admin, _ = clients
+    r = admin.create_queue(M.CreateQueueDetails(display_name="wr", compartment_id=COMP))
+    wr = r.headers["opc-work-request-id"]
+    assert admin.get_work_request(wr).data.id == wr
+    assert admin.list_work_request_errors(wr).data.items == []
+    assert admin.list_work_request_logs(wr).data.items == []
+    assert isinstance(admin.list_work_requests(compartment_id=COMP).data.items, list)
+    qid = admin.get_work_request(wr).data.resources[0].identifier
+    other = "ocid1.compartment.oc1..other"
+    admin.change_queue_compartment(qid, M.ChangeQueueCompartmentDetails(compartment_id=other))
+    assert admin.get_queue(qid).data.compartment_id == other
+    admin.delete_queue(qid)

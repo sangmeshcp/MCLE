@@ -218,6 +218,10 @@ impl Queues {
             .next()
             .unwrap_or_default()
             .to_ascii_lowercase();
+        // Read-access geo-redundant requests go to `<account>-secondary`.
+        let account = account
+            .strip_suffix("-secondary")
+            .map_or(account.clone(), str::to_string);
         let method = input.method.as_str();
         if !self.account_exists(sb, &account) {
             return Ok(error(
