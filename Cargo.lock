@@ -2055,12 +2055,15 @@ name = "mcle-svc-gcp-cloudtasks"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-pubsub",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 

@@ -67,7 +67,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 69 | 18 | 0 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T1 | custom | 16 | 8 | 8 | 0 | 0 | 16/16 |
-| gcp | [Cloud Tasks](#gcp-cloudtasks) | T1 | custom | 24 | 13 | 11 | 0 | 0 | 24/24 |
+| gcp | [Cloud Tasks](#gcp-cloudtasks) | T1 | custom | 24 | 8 | 11 | 5 | 0 | 24/24 |
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 75 | 0 | 0 | 1025/1025 |
 | gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 16 | 0 | 0 | 71/71 |
 | gcp | [Cloud DNS](#gcp-dns) | T1 | custom | 51 | 37 | 14 | 0 | 0 | 51/51 |
@@ -5176,11 +5176,11 @@ Cloud Tasks — `mcle-svc-gcp-cloudtasks` — spec `specs/gcp/api/cloudtasks.v2.
 | `projects.locations.queues.tasks.batchCreate` | L0 | — | `cloudtasks.tasks.batchCreate` | — | action | control |
 | `projects.locations.queues.tasks.batchDelete` | L0 | — | `cloudtasks.tasks.batchDelete` | — | action | control |
 | `projects.locations.queues.tasks.buffer` | L0 | — | `cloudtasks.tasks.buffer` | — | none | control |
-| `projects.locations.queues.tasks.create` | L0 | — | `cloudtasks.tasks.create` | — | none | control |
-| `projects.locations.queues.tasks.delete` | L0 | — | `cloudtasks.tasks.delete` | — | none | control |
-| `projects.locations.queues.tasks.get` | L0 | — | `cloudtasks.tasks.get` | — | none | control |
-| `projects.locations.queues.tasks.list` | L0 | — | `cloudtasks.tasks.list` | — | none | control |
-| `projects.locations.queues.tasks.run` | L0 | — | `cloudtasks.tasks.run` | — | none | control |
+| `projects.locations.queues.tasks.create` | L2 | ✔ | `cloudtasks.tasks.create` | custom | none | data |
+| `projects.locations.queues.tasks.delete` | L2 | ✔ | `cloudtasks.tasks.delete` | custom | none | data |
+| `projects.locations.queues.tasks.get` | L2 | ✔ | `cloudtasks.tasks.get` | custom | none | data |
+| `projects.locations.queues.tasks.list` | L2 | ✔ | `cloudtasks.tasks.list` | custom | none | data |
+| `projects.locations.queues.tasks.run` | L2 | ✔ | `cloudtasks.tasks.run` | custom | none | data |
 | `projects.locations.queues.testIamPermissions` | L1 | ✔ | `cloudtasks.queues.testIamPermissions` | custom | none | control |
 | `projects.locations.updateCmekConfig` | L0 | — | `cloudtasks.updateCmekConfig` | — | none | control |
 

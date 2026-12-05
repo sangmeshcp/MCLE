@@ -240,6 +240,7 @@ impl Sns {
         self.pusher.push(
             &ctx.sandbox,
             Push {
+                method: String::new(),
                 url: sub["Endpoint"].as_str().unwrap_or_default().to_string(),
                 headers: vec![
                     ("content-type".into(), "text/plain; charset=UTF-8".into()),
@@ -509,6 +510,7 @@ impl Sns {
                     self.pusher.push(
                         &ctx.sandbox,
                         Push {
+                            method: String::new(),
                             url: s["Endpoint"].as_str().unwrap_or_default().to_string(),
                             headers,
                             body: if raw { text } else { envelope.to_string() },

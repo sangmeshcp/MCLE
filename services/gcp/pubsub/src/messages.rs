@@ -274,6 +274,7 @@ impl PubSub {
         self.pusher.push(
             &ctx.sandbox,
             Push {
+                method: String::new(),
                 url: url.to_string(),
                 headers,
                 body,

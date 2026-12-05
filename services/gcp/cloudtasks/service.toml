@@ -3,7 +3,7 @@ cloud = "gcp"
 name = "cloudtasks"
 display = "Cloud Tasks"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "pubsub"]
 owners = ["@mcle/gcp"]
 facade = "custom"
 
@@ -68,3 +68,28 @@ level = "L1"
 [ops."projects.locations.queues.purge"]
 custom = true
 level = "L1"
+
+[ops."projects.locations.queues.tasks.create"]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."projects.locations.queues.tasks.get"]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."projects.locations.queues.tasks.list"]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."projects.locations.queues.tasks.delete"]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."projects.locations.queues.tasks.run"]
+custom = true
+level = "L2"
+plane = "data"

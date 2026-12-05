@@ -4,6 +4,21 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AppEngineHttpRequest {
+    #[serde(rename = "appEngineRouting", skip_serializing_if = "Option::is_none")]
+    pub app_engine_routing: Option<Box<AppEngineRouting>>,
+    #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    #[serde(rename = "headers", skip_serializing_if = "Option::is_none")]
+    pub headers: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "httpMethod", skip_serializing_if = "Option::is_none")]
+    pub http_method: Option<String>,
+    #[serde(rename = "relativeUri", skip_serializing_if = "Option::is_none")]
+    pub relative_uri: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AppEngineRouting {
     #[serde(rename = "host", skip_serializing_if = "Option::is_none")]
     pub host: Option<String>,
@@ -17,6 +32,19 @@ pub struct AppEngineRouting {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Attempt {
+    #[serde(rename = "dispatchTime", skip_serializing_if = "Option::is_none")]
+    pub dispatch_time: Option<String>,
+    #[serde(rename = "responseStatus", skip_serializing_if = "Option::is_none")]
+    pub response_status: Option<Box<Status>>,
+    #[serde(rename = "responseTime", skip_serializing_if = "Option::is_none")]
+    pub response_time: Option<String>,
+    #[serde(rename = "scheduleTime", skip_serializing_if = "Option::is_none")]
+    pub schedule_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Binding {
     #[serde(rename = "condition", skip_serializing_if = "Option::is_none")]
     pub condition: Option<Box<Expr>>,
@@ -24,6 +52,17 @@ pub struct Binding {
     pub members: Option<Vec<String>>,
     #[serde(rename = "role", skip_serializing_if = "Option::is_none")]
     pub role: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateTaskRequest {
+    #[serde(rename = "parent", skip_serializing_if = "Option::is_none")]
+    pub parent: Option<String>,
+    #[serde(rename = "responseView", skip_serializing_if = "Option::is_none")]
+    pub response_view: Option<String>,
+    #[serde(rename = "task", skip_serializing_if = "Option::is_none")]
+    pub task: Option<Box<Task>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -78,6 +117,23 @@ pub struct HeaderOverride {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct HttpRequest {
+    #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    #[serde(rename = "headers", skip_serializing_if = "Option::is_none")]
+    pub headers: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "httpMethod", skip_serializing_if = "Option::is_none")]
+    pub http_method: Option<String>,
+    #[serde(rename = "oauthToken", skip_serializing_if = "Option::is_none")]
+    pub oauth_token: Option<Box<OAuthToken>>,
+    #[serde(rename = "oidcToken", skip_serializing_if = "Option::is_none")]
+    pub oidc_token: Option<Box<OidcToken>>,
+    #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct HttpTarget {
     #[serde(rename = "headerOverrides", skip_serializing_if = "Option::is_none")]
     pub header_overrides: Option<Vec<HeaderOverride>>,
@@ -98,6 +154,15 @@ pub struct ListQueuesResponse {
     pub next_page_token: Option<String>,
     #[serde(rename = "queues", skip_serializing_if = "Option::is_none")]
     pub queues: Option<Vec<Queue>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTasksResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "tasks", skip_serializing_if = "Option::is_none")]
+    pub tasks: Option<Vec<Task>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -222,6 +287,13 @@ pub struct RetryConfig {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct RunTaskRequest {
+    #[serde(rename = "responseView", skip_serializing_if = "Option::is_none")]
+    pub response_view: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SetIamPolicyRequest {
     #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
     pub policy: Option<Box<Policy>>,
@@ -232,6 +304,49 @@ pub struct SetIamPolicyRequest {
 pub struct StackdriverLoggingConfig {
     #[serde(rename = "samplingRatio", skip_serializing_if = "Option::is_none")]
     pub sampling_ratio: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Status {
+    #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<i64>,
+    #[serde(rename = "details", skip_serializing_if = "Option::is_none")]
+    pub details: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Task {
+    #[serde(
+        rename = "appEngineHttpRequest",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub app_engine_http_request: Option<Box<AppEngineHttpRequest>>,
+    #[serde(rename = "createTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<String>,
+    #[serde(rename = "dispatchCount", skip_serializing_if = "Option::is_none")]
+    pub dispatch_count: Option<i64>,
+    #[serde(rename = "dispatchDeadline", skip_serializing_if = "Option::is_none")]
+    pub dispatch_deadline: Option<String>,
+    #[serde(rename = "firstAttempt", skip_serializing_if = "Option::is_none")]
+    pub first_attempt: Option<Box<Attempt>>,
+    #[serde(rename = "httpRequest", skip_serializing_if = "Option::is_none")]
+    pub http_request: Option<Box<HttpRequest>>,
+    #[serde(rename = "lastAttempt", skip_serializing_if = "Option::is_none")]
+    pub last_attempt: Option<Box<Attempt>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "responseCount", skip_serializing_if = "Option::is_none")]
+    pub response_count: Option<i64>,
+    #[serde(rename = "retryConfig", skip_serializing_if = "Option::is_none")]
+    pub retry_config: Option<Box<RetryConfig>>,
+    #[serde(rename = "scheduleTime", skip_serializing_if = "Option::is_none")]
+    pub schedule_time: Option<String>,
+    #[serde(rename = "view", skip_serializing_if = "Option::is_none")]
+    pub view: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

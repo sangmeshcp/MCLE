@@ -21,6 +21,8 @@ const KEEP: usize = 200;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Push {
+    /// `POST` when empty.
+    pub method: String,
     pub url: String,
     pub headers: Vec<(String, String)>,
     pub body: String,
@@ -136,7 +138,12 @@ async fn send(
     client: &Client<hyper_util::client::legacy::connect::HttpConnector, Full<Bytes>>,
     p: &Push,
 ) -> Option<u16> {
-    let mut req = http::Request::builder().method("POST").uri(&p.url);
+    let method = if p.method.is_empty() {
+        "POST"
+    } else {
+        &p.method
+    };
+    let mut req = http::Request::builder().method(method).uri(&p.url);
     for (k, v) in &p.headers {
         req = req.header(k.as_str(), v.as_str());
     }
@@ -202,6 +209,7 @@ mod tests {
             backoff: Duration::from_millis(1),
         };
         let push = Push {
+            method: String::new(),
             url,
             headers: vec![("content-type".into(), "text/plain".into())],
             body: "hi".into(),
@@ -221,6 +229,7 @@ mod tests {
             backoff: Duration::from_millis(1),
         };
         let push = Push {
+            method: String::new(),
             url,
             headers: vec![],
             body: String::new(),
