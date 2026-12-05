@@ -37,6 +37,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Objects:** one shared object engine provides versions and delete markers, conditional
   requests, byte ranges, prefix and delimiter listings, and multipart uploads. S3 objects run on
   it at L2, including `ListObjectVersions`, `DeleteObjects` and the multipart operations.
+  IBM COS, OCI Object Storage, Google Cloud Storage and Azure Blob storage run on it at L2 too:
+  - IBM COS: the same S3 operations.
+  - OCI: renames, object versions and multipart uploads.
+  - Cloud Storage: generations and their preconditions, resumable uploads, compose and
+    rewrite.
+  - Azure Blob storage: staged blocks and block lists, versions, listings and copies.
 - **OCI Secret Retrieval API:** `GetSecretBundle`, `GetSecretBundleByName` and
   `ListSecretBundleVersions`.
 - **AWS:** the `awsQuery`, `ec2Query`, `restJson1`, `restXml` and `rpcv2Cbor` protocols. A
@@ -75,6 +81,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- IBM COS errors are written without an XML namespace. `ibm_boto3` read the previous errors as
+  having an empty code.
+- Deleting an IBM COS bucket that still holds objects or versions is refused with
+  `409 BucketNotEmpty`, as the service does.
 - S3 `PutBucketLifecycleConfiguration` and `GetBucketLifecycleConfiguration` return
   `x-amz-transition-default-minimum-object-size`. `hashicorp/aws` 5.x waited for it, so
   lifecycle configurations timed out on `apply`.
