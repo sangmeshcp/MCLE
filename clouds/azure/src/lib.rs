@@ -42,6 +42,18 @@ fn route_keys(head: &RequestHead) -> Vec<&str> {
     let has = |h: &str| head.header(h).is_some();
     if has("x-ms-copy-source") {
         keys.extend(["fromUrl", "fromURL"]);
+        // Copy Blob and Copy Blob From URL send no `comp`; the spec's paths say `comp=copy`.
+        if !has("x-ms-blob-type") && !keys.iter().any(|k| k.starts_with("comp=")) {
+            keys.push("comp=copy");
+        }
+    }
+    // List Blobs is one request; the spec splits it by whether a delimiter is given.
+    if keys.contains(&"comp=list") {
+        keys.push(if keys.iter().any(|k| k.starts_with("delimiter=")) {
+            "hierarchy"
+        } else {
+            "flat"
+        });
     }
     if has("x-ms-requires-sync") {
         keys.push("sync");

@@ -40,7 +40,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 13 | 4 | 9 | 0 | 0 | 13/13 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 17 | 7 | 0 | 10 | 0 | 17/17 |
-| azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 64 | 9 | 0 | 0 | 73/73 |
+| azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 2 | 15 | 0 | 73/73 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
@@ -3235,33 +3235,33 @@ Blob storage (data plane) — `mcle-svc-azure-blob` — spec `specs/azure/api/st
 | `Blob_AcquireLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_BreakLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_ChangeLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_CopyFromURL` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `Blob_CopyFromURL` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_CreateSnapshot` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_Delete` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete` | custom | none | data |
+| `Blob_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete` | custom | none | data |
 | `Blob_DeleteImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete` | custom | none | data |
-| `Blob_Download` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
+| `Blob_Download` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
 | `Blob_GetAccountInfo` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
 | `Blob_GetLayout` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
-| `Blob_GetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
+| `Blob_GetProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
 | `Blob_GetTags` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
 | `Blob_Query` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_ReleaseLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_RenewLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_SetExpiry` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_SetHTTPHeaders` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `Blob_SetHTTPHeaders` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_SetImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_SetLegalHold` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_SetMetadata` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `Blob_SetMetadata` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_SetTags` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_SetTier` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_StartCopyFromURL` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `Blob_SetTier` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `Blob_StartCopyFromURL` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_Undelete` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `BlockBlob_CommitBlockList` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `BlockBlob_GetBlockList` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
-| `BlockBlob_PutBlobFromUrl` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `BlockBlob_StageBlock` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `BlockBlob_CommitBlockList` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `BlockBlob_GetBlockList` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
+| `BlockBlob_PutBlobFromUrl` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `BlockBlob_StageBlock` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `BlockBlob_StageBlockFromURL` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `BlockBlob_Upload` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `BlockBlob_Upload` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Container_AcquireLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_BreakLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_ChangeLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
@@ -3272,9 +3272,9 @@ Blob storage (data plane) — `mcle-svc-azure-blob` — spec `specs/azure/api/st
 | `Container_GetAccessPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_GetAccountInfo` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_GetProperties` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
-| `Container_ListBlobFlatSegment` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
+| `Container_ListBlobFlatSegment` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_ListBlobFlatSegment_ApacheArrow` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
-| `Container_ListBlobHierarchySegment` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
+| `Container_ListBlobHierarchySegment` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_ListBlobHierarchySegment_ApacheArrow` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_ReleaseLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_Rename` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |

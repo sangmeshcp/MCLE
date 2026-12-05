@@ -3,7 +3,7 @@ cloud = "azure"
 name = "blob"
 display = "Blob storage (data plane)"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "object"]
 owners = ["@mcle/azure"]
 facade = "custom"
 signing_name = "blob"
@@ -115,6 +115,7 @@ custom = true
 [ops.Container_ListBlobFlatSegment]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
 custom = true
+level = "L2"
 
 [ops.Container_ListBlobFlatSegment_ApacheArrow]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
@@ -123,6 +124,7 @@ custom = true
 [ops.Container_ListBlobHierarchySegment]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
 custom = true
+level = "L2"
 
 [ops.Container_ListBlobHierarchySegment_ApacheArrow]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/read"
@@ -140,19 +142,19 @@ custom = true
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
 custom = true
 path = "/{containerName}/{blob+}"
-level = "L1"
+level = "L2"
 
 [ops.Blob_GetProperties]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
 custom = true
 path = "/{containerName}/{blob+}"
-level = "L1"
+level = "L2"
 
 [ops.Blob_Delete]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete"
 custom = true
 path = "/{containerName}/{blob+}"
-level = "L1"
+level = "L2"
 
 [ops.PageBlob_Create]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
@@ -168,12 +170,13 @@ path = "/{containerName}/{blob+}"
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
 custom = true
 path = "/{containerName}/{blob+}"
-level = "L1"
+level = "L2"
 
 [ops.BlockBlob_PutBlobFromUrl]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
 custom = true
 path = "/{containerName}/{blob+}"
+level = "L2"
 
 [ops.Blob_GetLayout]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
@@ -194,7 +197,7 @@ path = "/{containerName}/{blob+}"
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
 custom = true
 path = "/{containerName}/{blob+}"
-level = "L1"
+level = "L2"
 
 [ops.Blob_SetImmutabilityPolicy]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
@@ -215,7 +218,7 @@ path = "/{containerName}/{blob+}"
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
 custom = true
 path = "/{containerName}/{blob+}"
-level = "L1"
+level = "L2"
 
 [ops.Blob_AcquireLease]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
@@ -251,11 +254,13 @@ path = "/{containerName}/{blob+}"
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
 custom = true
 path = "/{containerName}/{blob+}"
+level = "L2"
 
 [ops.Blob_CopyFromURL]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
 custom = true
 path = "/{containerName}/{blob+}"
+level = "L2"
 
 [ops.Blob_AbortCopyFromURL]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
@@ -266,7 +271,7 @@ path = "/{containerName}/{blob+}"
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
 custom = true
 path = "/{containerName}/{blob+}"
-level = "L1"
+level = "L2"
 
 [ops.Blob_GetAccountInfo]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
@@ -277,6 +282,7 @@ path = "/{containerName}/{blob+}"
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
 custom = true
 path = "/{containerName}/{blob+}"
+level = "L2"
 
 [ops.BlockBlob_StageBlockFromURL]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
@@ -287,11 +293,13 @@ path = "/{containerName}/{blob+}"
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
 custom = true
 path = "/{containerName}/{blob+}"
+level = "L2"
 
 [ops.BlockBlob_GetBlockList]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
 custom = true
 path = "/{containerName}/{blob+}"
+level = "L2"
 
 [ops.PageBlob_UploadPages]
 iam_action = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write"
