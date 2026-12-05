@@ -15,50 +15,50 @@ pub trait Api: Send + Sync {
     async fn delete_scaling_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteScalingPolicyRequest>,
+    ) -> Result<DeleteScalingPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_scheduled_action(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteScheduledActionRequest>,
+    ) -> Result<DeleteScheduledActionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn deregister_scalable_target(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeregisterScalableTargetRequest>,
+    ) -> Result<DeregisterScalableTargetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_scalable_targets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeScalableTargetsRequest>,
+    ) -> Result<DescribeScalableTargetsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_scaling_activities(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeScalingActivitiesRequest>,
+    ) -> Result<DescribeScalingActivitiesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_scaling_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeScalingPoliciesRequest>,
+    ) -> Result<DescribeScalingPoliciesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_scheduled_actions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeScheduledActionsRequest>,
+    ) -> Result<DescribeScheduledActionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_predictive_scaling_forecast(
@@ -71,43 +71,43 @@ pub trait Api: Send + Sync {
     async fn list_tags_for_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTagsForResourceRequest>,
+    ) -> Result<ListTagsForResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_scaling_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutScalingPolicyRequest>,
+    ) -> Result<PutScalingPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_scheduled_action(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutScheduledActionRequest>,
+    ) -> Result<PutScheduledActionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_scalable_target(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterScalableTargetRequest>,
+    ) -> Result<RegisterScalableTargetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TagResourceRequest>,
+    ) -> Result<TagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UntagResourceRequest>,
+    ) -> Result<UntagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -135,49 +135,49 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::DELETE_SCALING_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteScalingPolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_scaling_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_SCHEDULED_ACTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteScheduledActionRequest = decode(&input.body)?;
             encode(
                 api.delete_scheduled_action(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DEREGISTER_SCALABLE_TARGET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeregisterScalableTargetRequest = decode(&input.body)?;
             encode(
                 api.deregister_scalable_target(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_SCALABLE_TARGETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeScalableTargetsRequest = decode(&input.body)?;
             encode(
                 api.describe_scalable_targets(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_SCALING_ACTIVITIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeScalingActivitiesRequest = decode(&input.body)?;
             encode(
                 api.describe_scaling_activities(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_SCALING_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeScalingPoliciesRequest = decode(&input.body)?;
             encode(
                 api.describe_scaling_policies(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_SCHEDULED_ACTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeScheduledActionsRequest = decode(&input.body)?;
             encode(
                 api.describe_scheduled_actions(ctx, Request { body, raw: input })
                     .await?,
@@ -191,39 +191,39 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TAGS_FOR_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTagsForResourceRequest = decode(&input.body)?;
             encode(
                 api.list_tags_for_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_SCALING_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutScalingPolicyRequest = decode(&input.body)?;
             encode(
                 api.put_scaling_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_SCHEDULED_ACTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutScheduledActionRequest = decode(&input.body)?;
             encode(
                 api.put_scheduled_action(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::REGISTER_SCALABLE_TARGET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterScalableTargetRequest = decode(&input.body)?;
             encode(
                 api.register_scalable_target(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::TAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagResourceRequest = decode(&input.body)?;
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceRequest = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,

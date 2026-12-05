@@ -5,7 +5,7 @@ display = "Application Auto Scaling"
 tier = "T1"
 engines = ["crud"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
@@ -16,3 +16,55 @@ version = "2016-02-06"
 [defaults]
 level = "L0"
 plane = "control"
+
+[ops.RegisterScalableTarget]
+custom = true
+level = "L1"
+
+[ops.DeregisterScalableTarget]
+custom = true
+level = "L1"
+
+[ops.DescribeScalableTargets]
+custom = true
+level = "L1"
+
+[ops.PutScalingPolicy]
+custom = true
+level = "L1"
+
+[ops.DeleteScalingPolicy]
+custom = true
+level = "L1"
+
+[ops.DescribeScalingPolicies]
+custom = true
+level = "L1"
+
+[ops.PutScheduledAction]
+custom = true
+level = "L1"
+
+[ops.DeleteScheduledAction]
+custom = true
+level = "L1"
+
+[ops.DescribeScheduledActions]
+custom = true
+level = "L1"
+
+[ops.DescribeScalingActivities]
+custom = true
+level = "L1"
+
+[ops.TagResource]
+custom = true
+level = "L1"
+
+[ops.UntagResource]
+custom = true
+level = "L1"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L1"

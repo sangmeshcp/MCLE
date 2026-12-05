@@ -11,7 +11,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
 | aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 45 | 10 | 0 | 0 | 55/55 |
-| aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | generic | 14 | 14 | 0 | 0 | 0 | 14/14 |
+| aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | generic | 68 | 68 | 0 | 0 | 0 | 68/68 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 117 | 50 | 0 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 53 | 6 | 0 | 0 | 59/59 |
@@ -207,20 +207,20 @@ Application Auto Scaling — `mcle-svc-aws-applicationautoscaling` — spec `spe
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `DeleteScalingPolicy` | L0 | — | `application-autoscaling:DeleteScalingPolicy` | — | none | control |
-| `DeleteScheduledAction` | L0 | — | `application-autoscaling:DeleteScheduledAction` | — | none | control |
-| `DeregisterScalableTarget` | L0 | — | `application-autoscaling:DeregisterScalableTarget` | — | none | control |
-| `DescribeScalableTargets` | L0 | — | `application-autoscaling:DescribeScalableTargets` | — | none | control |
-| `DescribeScalingActivities` | L0 | — | `application-autoscaling:DescribeScalingActivities` | — | none | control |
-| `DescribeScalingPolicies` | L0 | — | `application-autoscaling:DescribeScalingPolicies` | — | none | control |
-| `DescribeScheduledActions` | L0 | — | `application-autoscaling:DescribeScheduledActions` | — | none | control |
+| `DeleteScalingPolicy` | L1 | ✔ | `application-autoscaling:DeleteScalingPolicy` | custom | none | control |
+| `DeleteScheduledAction` | L1 | ✔ | `application-autoscaling:DeleteScheduledAction` | custom | none | control |
+| `DeregisterScalableTarget` | L1 | ✔ | `application-autoscaling:DeregisterScalableTarget` | custom | none | control |
+| `DescribeScalableTargets` | L1 | ✔ | `application-autoscaling:DescribeScalableTargets` | custom | none | control |
+| `DescribeScalingActivities` | L1 | ✔ | `application-autoscaling:DescribeScalingActivities` | custom | none | control |
+| `DescribeScalingPolicies` | L1 | ✔ | `application-autoscaling:DescribeScalingPolicies` | custom | none | control |
+| `DescribeScheduledActions` | L1 | ✔ | `application-autoscaling:DescribeScheduledActions` | custom | none | control |
 | `GetPredictiveScalingForecast` | L0 | — | `application-autoscaling:GetPredictiveScalingForecast` | — | none | control |
-| `ListTagsForResource` | L0 | — | `application-autoscaling:ListTagsForResource` | — | none | control |
-| `PutScalingPolicy` | L0 | — | `application-autoscaling:PutScalingPolicy` | — | none | control |
-| `PutScheduledAction` | L0 | — | `application-autoscaling:PutScheduledAction` | — | none | control |
-| `RegisterScalableTarget` | L0 | — | `application-autoscaling:RegisterScalableTarget` | — | none | control |
-| `TagResource` | L0 | — | `application-autoscaling:TagResource` | — | none | control |
-| `UntagResource` | L0 | — | `application-autoscaling:UntagResource` | — | none | control |
+| `ListTagsForResource` | L1 | ✔ | `application-autoscaling:ListTagsForResource` | custom | none | control |
+| `PutScalingPolicy` | L1 | ✔ | `application-autoscaling:PutScalingPolicy` | custom | none | control |
+| `PutScheduledAction` | L1 | ✔ | `application-autoscaling:PutScheduledAction` | custom | none | control |
+| `RegisterScalableTarget` | L1 | ✔ | `application-autoscaling:RegisterScalableTarget` | custom | none | control |
+| `TagResource` | L1 | ✔ | `application-autoscaling:TagResource` | custom | none | control |
+| `UntagResource` | L1 | ✔ | `application-autoscaling:UntagResource` | custom | none | control |
 
 ### aws-autoscaling
 
