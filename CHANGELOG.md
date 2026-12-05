@@ -88,6 +88,23 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   - SNS `Publish` and `PublishBatch` run on them at L2. They deliver to SQS queues and to
     confirmed HTTP endpoints, with filter policies, raw delivery, per-protocol messages and
     FIFO topics.
+  - EventBridge `PutEvents` matches events against enabled rules' patterns and delivers
+    them to SQS targets, with `Input`, `InputPath` and input transformers.
+    `TestEventPattern` is supported too.
+  - GCP Pub/Sub over REST: publish, pull, acknowledge, ack deadlines, push subscriptions,
+    attribute filters, ordering keys and dead-letter topics.
+  - GCP Cloud Tasks dispatches HTTP tasks at their schedule time. Failed tasks are retried
+    with the queue's backoff, and paused queues hold their tasks.
+  - OCI Queue is a new service. Its admin and message APIs include visibility, batches,
+    stats, purge and dead-letter queues.
+  - OCI Notifications `PublishMessage` delivers to HTTPS subscriptions.
+  - IBM Event Notifications gains sources, topics with rule filters, subscriptions, and
+    `send_notifications` to webhook destinations.
+  - Azure Queue storage is a new data-plane service on `<account>.queue.core.windows.net`.
+    It covers queues, metadata, and messages with visibility, time-to-live, updates and peek.
+  - Azure Event Grid is new. It covers topics and event subscriptions over ARM, and
+    publishing in the Event Grid and CloudEvents schemas to webhooks and storage queues,
+    with subject and advanced filters.
 
 ### Fixed
 
