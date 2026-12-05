@@ -36,7 +36,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Simple Queue Service](#aws-sqs) | T0 | generic | 23 | 15 | 8 | 0 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | generic | 154 | 148 | 6 | 0 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
-| aws | [WAF](#aws-wafv2) | T1 | generic | 64 | 64 | 0 | 0 | 0 | 64/64 |
+| aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 30 | 0 | 0 | 64/64 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 13 | 4 | 9 | 0 | 0 | 13/13 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 17 | 7 | 0 | 10 | 0 | 17/17 |
@@ -3057,70 +3057,70 @@ WAF — `mcle-svc-aws-wafv2` — spec `specs/aws/api/wafv2.json` (smithy, aws/ap
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `AssociateWebACL` | L0 | — | `wafv2:AssociateWebACL` | — | none | control |
-| `CheckCapacity` | L0 | — | `wafv2:CheckCapacity` | — | none | control |
+| `AssociateWebACL` | L1 | ✔ | `wafv2:AssociateWebACL` | custom | none | control |
+| `CheckCapacity` | L1 | ✔ | `wafv2:CheckCapacity` | custom | none | control |
 | `CreateAPIKey` | L0 | — | `wafv2:CreateAPIKey` | — | none | control |
-| `CreateIPSet` | L0 | — | `wafv2:CreateIPSet` | — | none | control |
-| `CreateRegexPatternSet` | L0 | — | `wafv2:CreateRegexPatternSet` | — | none | control |
-| `CreateRuleGroup` | L0 | — | `wafv2:CreateRuleGroup` | — | none | control |
-| `CreateWebACL` | L0 | — | `wafv2:CreateWebACL` | — | none | control |
+| `CreateIPSet` | L1 | ✔ | `wafv2:CreateIPSet` | custom | none | control |
+| `CreateRegexPatternSet` | L1 | ✔ | `wafv2:CreateRegexPatternSet` | custom | none | control |
+| `CreateRuleGroup` | L1 | ✔ | `wafv2:CreateRuleGroup` | custom | none | control |
+| `CreateWebACL` | L1 | ✔ | `wafv2:CreateWebACL` | custom | none | control |
 | `DeleteAPIKey` | L0 | — | `wafv2:DeleteAPIKey` | — | none | control |
 | `DeleteFirewallManagerRuleGroups` | L0 | — | `wafv2:DeleteFirewallManagerRuleGroups` | — | none | control |
-| `DeleteIPSet` | L0 | — | `wafv2:DeleteIPSet` | — | none | control |
-| `DeleteLoggingConfiguration` | L0 | — | `wafv2:DeleteLoggingConfiguration` | — | none | control |
+| `DeleteIPSet` | L1 | ✔ | `wafv2:DeleteIPSet` | custom | none | control |
+| `DeleteLoggingConfiguration` | L1 | ✔ | `wafv2:DeleteLoggingConfiguration` | custom | none | control |
 | `DeletePermissionPolicy` | L0 | — | `wafv2:DeletePermissionPolicy` | — | none | control |
-| `DeleteRegexPatternSet` | L0 | — | `wafv2:DeleteRegexPatternSet` | — | none | control |
-| `DeleteRuleGroup` | L0 | — | `wafv2:DeleteRuleGroup` | — | none | control |
-| `DeleteWebACL` | L0 | — | `wafv2:DeleteWebACL` | — | none | control |
+| `DeleteRegexPatternSet` | L1 | ✔ | `wafv2:DeleteRegexPatternSet` | custom | none | control |
+| `DeleteRuleGroup` | L1 | ✔ | `wafv2:DeleteRuleGroup` | custom | none | control |
+| `DeleteWebACL` | L1 | ✔ | `wafv2:DeleteWebACL` | custom | none | control |
 | `DescribeAllManagedProducts` | L0 | — | `wafv2:DescribeAllManagedProducts` | — | none | control |
 | `DescribeManagedProductsByVendor` | L0 | — | `wafv2:DescribeManagedProductsByVendor` | — | none | control |
 | `DescribeManagedRuleGroup` | L0 | — | `wafv2:DescribeManagedRuleGroup` | — | none | control |
-| `DisassociateWebACL` | L0 | — | `wafv2:DisassociateWebACL` | — | none | control |
+| `DisassociateWebACL` | L1 | ✔ | `wafv2:DisassociateWebACL` | custom | none | control |
 | `GenerateMobileSdkReleaseUrl` | L0 | — | `wafv2:GenerateMobileSdkReleaseUrl` | — | none | control |
 | `GetDecryptedAPIKey` | L0 | — | `wafv2:GetDecryptedAPIKey` | — | none | control |
 | `GetEvent` | L0 | — | `wafv2:GetEvent` | — | none | control |
 | `GetEventActor` | L0 | — | `wafv2:GetEventActor` | — | none | control |
-| `GetIPSet` | L0 | — | `wafv2:GetIPSet` | — | none | control |
-| `GetLoggingConfiguration` | L0 | — | `wafv2:GetLoggingConfiguration` | — | none | control |
+| `GetIPSet` | L1 | ✔ | `wafv2:GetIPSet` | custom | none | control |
+| `GetLoggingConfiguration` | L1 | ✔ | `wafv2:GetLoggingConfiguration` | custom | none | control |
 | `GetManagedRuleSet` | L0 | — | `wafv2:GetManagedRuleSet` | — | none | control |
 | `GetMobileSdkRelease` | L0 | — | `wafv2:GetMobileSdkRelease` | — | none | control |
 | `GetPermissionPolicy` | L0 | — | `wafv2:GetPermissionPolicy` | — | none | control |
 | `GetRateBasedStatementManagedKeys` | L0 | — | `wafv2:GetRateBasedStatementManagedKeys` | — | none | control |
-| `GetRegexPatternSet` | L0 | — | `wafv2:GetRegexPatternSet` | — | none | control |
+| `GetRegexPatternSet` | L1 | ✔ | `wafv2:GetRegexPatternSet` | custom | none | control |
 | `GetRevenueStatistics` | L0 | — | `wafv2:GetRevenueStatistics` | — | none | control |
 | `GetRevenueStatisticsSummary` | L0 | — | `wafv2:GetRevenueStatisticsSummary` | — | none | control |
 | `GetRevenueStatisticsTimeSeries` | L0 | — | `wafv2:GetRevenueStatisticsTimeSeries` | — | none | control |
-| `GetRuleGroup` | L0 | — | `wafv2:GetRuleGroup` | — | none | control |
+| `GetRuleGroup` | L1 | ✔ | `wafv2:GetRuleGroup` | custom | none | control |
 | `GetSampledRequests` | L0 | — | `wafv2:GetSampledRequests` | — | none | control |
 | `GetTopPathStatisticsByTraffic` | L0 | — | `wafv2:GetTopPathStatisticsByTraffic` | — | none | control |
-| `GetWebACL` | L0 | — | `wafv2:GetWebACL` | — | none | control |
-| `GetWebACLForResource` | L0 | — | `wafv2:GetWebACLForResource` | — | none | control |
+| `GetWebACL` | L1 | ✔ | `wafv2:GetWebACL` | custom | none | control |
+| `GetWebACLForResource` | L1 | ✔ | `wafv2:GetWebACLForResource` | custom | none | control |
 | `ListAPIKeys` | L0 | — | `wafv2:ListAPIKeys` | — | none | control |
 | `ListAvailableManagedRuleGroupVersions` | L0 | — | `wafv2:ListAvailableManagedRuleGroupVersions` | — | none | control |
 | `ListAvailableManagedRuleGroups` | L0 | — | `wafv2:ListAvailableManagedRuleGroups` | — | none | control |
 | `ListEventActors` | L0 | — | `wafv2:ListEventActors` | — | none | control |
 | `ListEvents` | L0 | — | `wafv2:ListEvents` | — | none | control |
 | `ListEventsByWebACL` | L0 | — | `wafv2:ListEventsByWebACL` | — | none | control |
-| `ListIPSets` | L0 | — | `wafv2:ListIPSets` | — | none | control |
+| `ListIPSets` | L1 | ✔ | `wafv2:ListIPSets` | custom | none | control |
 | `ListLoggingConfigurations` | L0 | — | `wafv2:ListLoggingConfigurations` | — | none | control |
 | `ListManagedRuleSets` | L0 | — | `wafv2:ListManagedRuleSets` | — | none | control |
 | `ListMobileSdkReleases` | L0 | — | `wafv2:ListMobileSdkReleases` | — | none | control |
-| `ListRegexPatternSets` | L0 | — | `wafv2:ListRegexPatternSets` | — | none | control |
+| `ListRegexPatternSets` | L1 | ✔ | `wafv2:ListRegexPatternSets` | custom | none | control |
 | `ListResourcesForWebACL` | L0 | — | `wafv2:ListResourcesForWebACL` | — | none | control |
-| `ListRuleGroups` | L0 | — | `wafv2:ListRuleGroups` | — | none | control |
+| `ListRuleGroups` | L1 | ✔ | `wafv2:ListRuleGroups` | custom | none | control |
 | `ListSettlementRecords` | L0 | — | `wafv2:ListSettlementRecords` | — | none | control |
-| `ListTagsForResource` | L0 | — | `wafv2:ListTagsForResource` | — | none | control |
-| `ListWebACLs` | L0 | — | `wafv2:ListWebACLs` | — | none | control |
-| `PutLoggingConfiguration` | L0 | — | `wafv2:PutLoggingConfiguration` | — | none | control |
+| `ListTagsForResource` | L1 | ✔ | `wafv2:ListTagsForResource` | custom | none | control |
+| `ListWebACLs` | L1 | ✔ | `wafv2:ListWebACLs` | custom | none | control |
+| `PutLoggingConfiguration` | L1 | ✔ | `wafv2:PutLoggingConfiguration` | custom | none | control |
 | `PutManagedRuleSetVersions` | L0 | — | `wafv2:PutManagedRuleSetVersions` | — | none | control |
 | `PutPermissionPolicy` | L0 | — | `wafv2:PutPermissionPolicy` | — | none | control |
-| `TagResource` | L0 | — | `wafv2:TagResource` | — | none | control |
-| `UntagResource` | L0 | — | `wafv2:UntagResource` | — | none | control |
-| `UpdateIPSet` | L0 | — | `wafv2:UpdateIPSet` | — | none | control |
+| `TagResource` | L1 | ✔ | `wafv2:TagResource` | custom | none | control |
+| `UntagResource` | L1 | ✔ | `wafv2:UntagResource` | custom | none | control |
+| `UpdateIPSet` | L1 | ✔ | `wafv2:UpdateIPSet` | custom | none | control |
 | `UpdateManagedRuleSetVersionExpiryDate` | L0 | — | `wafv2:UpdateManagedRuleSetVersionExpiryDate` | — | none | control |
-| `UpdateRegexPatternSet` | L0 | — | `wafv2:UpdateRegexPatternSet` | — | none | control |
-| `UpdateRuleGroup` | L0 | — | `wafv2:UpdateRuleGroup` | — | none | control |
-| `UpdateWebACL` | L0 | — | `wafv2:UpdateWebACL` | — | none | control |
+| `UpdateRegexPatternSet` | L1 | ✔ | `wafv2:UpdateRegexPatternSet` | custom | none | control |
+| `UpdateRuleGroup` | L1 | ✔ | `wafv2:UpdateRuleGroup` | custom | none | control |
+| `UpdateWebACL` | L1 | ✔ | `wafv2:UpdateWebACL` | custom | none | control |
 
 ### azure-appinsights
 

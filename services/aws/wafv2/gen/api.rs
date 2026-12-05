@@ -15,15 +15,15 @@ pub trait Api: Send + Sync {
     async fn associate_web_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AssociateWebACLRequest>,
+    ) -> Result<AssociateWebACLResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn check_capacity(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CheckCapacityRequest>,
+    ) -> Result<CheckCapacityResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_api_key(
@@ -36,29 +36,29 @@ pub trait Api: Send + Sync {
     async fn create_ip_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateIPSetRequest>,
+    ) -> Result<CreateIPSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_regex_pattern_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateRegexPatternSetRequest>,
+    ) -> Result<CreateRegexPatternSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_rule_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateRuleGroupRequest>,
+    ) -> Result<CreateRuleGroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_web_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateWebACLRequest>,
+    ) -> Result<CreateWebACLResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_api_key(
@@ -78,15 +78,15 @@ pub trait Api: Send + Sync {
     async fn delete_ip_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteIPSetRequest>,
+    ) -> Result<DeleteIPSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_logging_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteLoggingConfigurationRequest>,
+    ) -> Result<DeleteLoggingConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_permission_policy(
@@ -99,22 +99,22 @@ pub trait Api: Send + Sync {
     async fn delete_regex_pattern_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteRegexPatternSetRequest>,
+    ) -> Result<DeleteRegexPatternSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_rule_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteRuleGroupRequest>,
+    ) -> Result<DeleteRuleGroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_web_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteWebACLRequest>,
+    ) -> Result<DeleteWebACLResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_all_managed_products(
@@ -141,8 +141,8 @@ pub trait Api: Send + Sync {
     async fn disassociate_web_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisassociateWebACLRequest>,
+    ) -> Result<DisassociateWebACLResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn generate_mobile_sdk_release_url(
@@ -176,15 +176,15 @@ pub trait Api: Send + Sync {
     async fn get_ip_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetIPSetRequest>,
+    ) -> Result<GetIPSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_logging_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetLoggingConfigurationRequest>,
+    ) -> Result<GetLoggingConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_managed_rule_set(
@@ -218,8 +218,8 @@ pub trait Api: Send + Sync {
     async fn get_regex_pattern_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRegexPatternSetRequest>,
+    ) -> Result<GetRegexPatternSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_revenue_statistics(
@@ -246,8 +246,8 @@ pub trait Api: Send + Sync {
     async fn get_rule_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetRuleGroupRequest>,
+    ) -> Result<GetRuleGroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_sampled_requests(
@@ -267,15 +267,15 @@ pub trait Api: Send + Sync {
     async fn get_web_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetWebACLRequest>,
+    ) -> Result<GetWebACLResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_web_acl_for_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetWebACLForResourceRequest>,
+    ) -> Result<GetWebACLForResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_api_keys(
@@ -323,8 +323,8 @@ pub trait Api: Send + Sync {
     async fn list_ip_sets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListIPSetsRequest>,
+    ) -> Result<ListIPSetsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_logging_configurations(
@@ -351,8 +351,8 @@ pub trait Api: Send + Sync {
     async fn list_regex_pattern_sets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListRegexPatternSetsRequest>,
+    ) -> Result<ListRegexPatternSetsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_resources_for_web_acl(
@@ -365,8 +365,8 @@ pub trait Api: Send + Sync {
     async fn list_rule_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListRuleGroupsRequest>,
+    ) -> Result<ListRuleGroupsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_settlement_records(
@@ -379,22 +379,22 @@ pub trait Api: Send + Sync {
     async fn list_tags_for_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTagsForResourceRequest>,
+    ) -> Result<ListTagsForResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_web_ac_ls(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListWebACLsRequest>,
+    ) -> Result<ListWebACLsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_logging_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutLoggingConfigurationRequest>,
+    ) -> Result<PutLoggingConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_managed_rule_set_versions(
@@ -414,22 +414,22 @@ pub trait Api: Send + Sync {
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TagResourceRequest>,
+    ) -> Result<TagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UntagResourceRequest>,
+    ) -> Result<UntagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_ip_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateIPSetRequest>,
+    ) -> Result<UpdateIPSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_managed_rule_set_version_expiry_date(
@@ -442,22 +442,22 @@ pub trait Api: Send + Sync {
     async fn update_regex_pattern_set(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateRegexPatternSetRequest>,
+    ) -> Result<UpdateRegexPatternSetResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_rule_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateRuleGroupRequest>,
+    ) -> Result<UpdateRuleGroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_web_acl(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateWebACLRequest>,
+    ) -> Result<UpdateWebACLResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -485,14 +485,14 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::ASSOCIATE_WEB_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssociateWebACLRequest = decode(&input.body)?;
             encode(
                 api.associate_web_acl(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CHECK_CAPACITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CheckCapacityRequest = decode(&input.body)?;
             encode(
                 api.check_capacity(ctx, Request { body, raw: input })
                     .await?,
@@ -506,25 +506,25 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_IP_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateIPSetRequest = decode(&input.body)?;
             encode(api.create_ip_set(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_REGEX_PATTERN_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateRegexPatternSetRequest = decode(&input.body)?;
             encode(
                 api.create_regex_pattern_set(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_RULE_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateRuleGroupRequest = decode(&input.body)?;
             encode(
                 api.create_rule_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_WEB_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateWebACLRequest = decode(&input.body)?;
             encode(
                 api.create_web_acl(ctx, Request { body, raw: input })
                     .await?,
@@ -545,11 +545,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_IP_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteIPSetRequest = decode(&input.body)?;
             encode(api.delete_ip_set(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_LOGGING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteLoggingConfigurationRequest = decode(&input.body)?;
             encode(
                 api.delete_logging_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -563,21 +563,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_REGEX_PATTERN_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRegexPatternSetRequest = decode(&input.body)?;
             encode(
                 api.delete_regex_pattern_set(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_RULE_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRuleGroupRequest = decode(&input.body)?;
             encode(
                 api.delete_rule_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_WEB_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteWebACLRequest = decode(&input.body)?;
             encode(
                 api.delete_web_acl(ctx, Request { body, raw: input })
                     .await?,
@@ -605,7 +605,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISASSOCIATE_WEB_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisassociateWebACLRequest = decode(&input.body)?;
             encode(
                 api.disassociate_web_acl(ctx, Request { body, raw: input })
                     .await?,
@@ -637,11 +637,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_IP_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetIPSetRequest = decode(&input.body)?;
             encode(api.get_ip_set(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_LOGGING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetLoggingConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_logging_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -676,7 +676,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_REGEX_PATTERN_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRegexPatternSetRequest = decode(&input.body)?;
             encode(
                 api.get_regex_pattern_set(ctx, Request { body, raw: input })
                     .await?,
@@ -704,7 +704,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_RULE_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetRuleGroupRequest = decode(&input.body)?;
             encode(
                 api.get_rule_group(ctx, Request { body, raw: input })
                     .await?,
@@ -725,11 +725,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_WEB_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetWebACLRequest = decode(&input.body)?;
             encode(api.get_web_acl(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_WEB_ACL_FOR_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetWebACLForResourceRequest = decode(&input.body)?;
             encode(
                 api.get_web_acl_for_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -772,7 +772,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_IP_SETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListIPSetsRequest = decode(&input.body)?;
             encode(api.list_ip_sets(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_LOGGING_CONFIGURATIONS => {
@@ -797,7 +797,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_REGEX_PATTERN_SETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListRegexPatternSetsRequest = decode(&input.body)?;
             encode(
                 api.list_regex_pattern_sets(ctx, Request { body, raw: input })
                     .await?,
@@ -811,7 +811,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_RULE_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListRuleGroupsRequest = decode(&input.body)?;
             encode(
                 api.list_rule_groups(ctx, Request { body, raw: input })
                     .await?,
@@ -825,21 +825,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_TAGS_FOR_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTagsForResourceRequest = decode(&input.body)?;
             encode(
                 api.list_tags_for_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_WEB_AC_LS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListWebACLsRequest = decode(&input.body)?;
             encode(
                 api.list_web_ac_ls(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_LOGGING_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutLoggingConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_logging_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -860,18 +860,18 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagResourceRequest = decode(&input.body)?;
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceRequest = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_IP_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateIPSetRequest = decode(&input.body)?;
             encode(api.update_ip_set(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_MANAGED_RULE_SET_VERSION_EXPIRY_DATE => {
@@ -882,21 +882,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_REGEX_PATTERN_SET => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateRegexPatternSetRequest = decode(&input.body)?;
             encode(
                 api.update_regex_pattern_set(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_RULE_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateRuleGroupRequest = decode(&input.body)?;
             encode(
                 api.update_rule_group(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_WEB_ACL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateWebACLRequest = decode(&input.body)?;
             encode(
                 api.update_web_acl(ctx, Request { body, raw: input })
                     .await?,
