@@ -31,6 +31,14 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   Manager secrets, including cross-account access, `NotPrincipal` and the
   `aws:ResourceTag/*`, `aws:PrincipalTag/*` and `aws:ResourceAccount` condition keys.
   `mcle iam mode` switches the mode of a running instance.
+- **IAM guardrails and conditions:**
+  - AWS: Organizations (L2) with service control policies, permissions boundaries, and session
+    policies and tags.
+  - Azure: deny assignments, and ABAC conditions on role and deny assignments, including blob
+    container and path conditions.
+  - Google Cloud: IAM conditions on version 3 policies, and IAM v2 deny policies (L2).
+  - OCI: dynamic-group matching rules, and policy `where` clauses with tag conditions.
+  - IBM Cloud: context-based restrictions zones and rules (L2), enforced on the caller's IP.
 - **HTTPS:** the main port serves HTTPS as well as HTTP, with certificates for any hostname
   from a persistent local CA. `mcle ca export` writes the CA certificate.
 - **Secrets:** one shared secrets engine provides versions, labels and stages, version states,

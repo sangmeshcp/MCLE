@@ -80,6 +80,19 @@ In `enforce` mode each cloud denies a request with its own error:
 On AWS, the resource policies of S3 buckets, SQS queues, SNS topics, KMS keys and Secrets
 Manager secrets are evaluated with the caller's identity policies.
 
+Guardrails and conditions are evaluated too:
+
+| Cloud | Evaluated |
+|---|---|
+| AWS | Service control policies (AWS Organizations), permissions boundaries, session policies and session tags |
+| Azure | Deny assignments (`DenyAssignmentAuthorizationFailed`), and ABAC conditions on role and deny assignments, including blob container and path conditions |
+| Google Cloud | IAM conditions (a CEL subset) on version 3 policies, and IAM v2 deny policies on projects |
+| OCI | Dynamic-group matching rules for instance and resource principals, and `where` clauses with request, target and tag variables |
+| IBM Cloud | Context-based restrictions: rules allow a request only from an IP in one of their network zones |
+
+The caller's IP, used by IBM context-based restrictions, is the first `X-Forwarded-For` hop,
+or else the connection's address. Set the header to test a call from a particular network.
+
 The decision records describe how each cloud is evaluated:
 
 - AWS: [0010](decisions/0010-aws-iam-evaluation.md)
@@ -88,6 +101,7 @@ The decision records describe how each cloud is evaluated:
 - OCI: [0013](decisions/0013-oci-iam.md)
 - IBM Cloud: [0014](decisions/0014-ibm-iam.md)
 - Enforcement and resource policies: [0025](decisions/0025-iam-enforce.md)
+- Guardrails and conditions: [0026](decisions/0026-iam-guardrails.md)
 
 ## Determinism
 

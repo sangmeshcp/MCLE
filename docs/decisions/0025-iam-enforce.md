@@ -49,6 +49,6 @@ Date: 2026-12-05 · Status: accepted
 
 ## Not yet
 
-Permission boundaries, SCPs, session policies, S3 ACLs and access points, KMS grants, Lambda
-resource policies, Azure deny assignments and ABAC conditions, GCP IAM conditions and deny
-policies, OCI tag conditions, and IBM context-based restrictions.
+S3 ACLs and access points, KMS grants and Lambda resource policies. Permission boundaries,
+SCPs, session policies and the other clouds' guardrails and conditions followed in
+[0026](0026-iam-guardrails.md).
