@@ -77,6 +77,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud DNS](#gcp-dns) | T1 | custom | 51 | 37 | 14 | 0 | 0 | 51/51 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 114 | 11 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
+| gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | gcp | [Cloud Logging](#gcp-logging) | T1 | custom | 254 | 248 | 6 | 0 | 0 | 254/254 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T1 | custom | 56 | 51 | 5 | 0 | 0 | 56/56 |
@@ -6800,6 +6801,19 @@ IAM Service Account Credentials — `mcle-svc-gcp-iamcredentials` — spec `spec
 | `projects.serviceAccounts.getAllowedLocations` | L0 | — | `iamcredentials.serviceAccounts.getAllowedLocations` | — | none | control |
 | `projects.serviceAccounts.signBlob` | L0 | — | `iam.serviceAccounts.signBlob` | — | none | control |
 | `projects.serviceAccounts.signJwt` | L0 | — | `iam.serviceAccounts.signJwt` | — | none | control |
+
+### gcp-iamv2
+
+IAM v2 (deny policies) — `mcle-svc-gcp-iamv2` — spec `specs/gcp/api/iam.v2.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (iam/v2) @ v2), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `policies.createPolicy` | L2 | ✔ | `iam.denypolicies.create` | custom | none | control |
+| `policies.delete` | L2 | ✔ | `iam.denypolicies.delete` | custom | none | control |
+| `policies.get` | L2 | ✔ | `iam.denypolicies.get` | custom | none | control |
+| `policies.listPolicies` | L2 | ✔ | `iam.denypolicies.list` | custom | none | control |
+| `policies.operations.get` | L2 | ✔ | `iam.denypolicies.get` | custom | none | control |
+| `policies.update` | L2 | ✔ | `iam.denypolicies.update` | custom | none | control |
 
 ### gcp-logging
 

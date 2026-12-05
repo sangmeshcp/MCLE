@@ -10,6 +10,7 @@ azure-mgmt-authorization
 google-auth
 google-cloud-secret-manager
 google-cloud-resource-manager
+google-cloud-iam
 oci
 ibm-platform-services
 ibm-secrets-manager-sdk

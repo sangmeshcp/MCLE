@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod cel;
 pub mod hash;
 pub mod iam;
 pub mod tokens;

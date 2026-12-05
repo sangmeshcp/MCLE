@@ -70,6 +70,7 @@
 /services/gcp/dns/ @mcle/gcp
 /services/gcp/iam/ @mcle/gcp
 /services/gcp/iamcredentials/ @mcle/gcp
+/services/gcp/iamv2/ @mcle/gcp
 /services/gcp/logging/ @mcle/gcp
 /services/gcp/metadata/ @mcle/gcp
 /services/gcp/monitoring/ @mcle/gcp

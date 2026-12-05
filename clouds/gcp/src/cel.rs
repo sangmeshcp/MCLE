@@ -1,0 +1,351 @@
+//! The CEL subset IAM conditions use (allow-policy binding conditions and deny-rule
+//! `denialCondition`s).
+//!
+//! Supported: `&&`, `||`, `!`, parentheses, `==`, `!=`, `<`, `<=`, `>`, `>=`, `in [...]`,
+//! string literals, integers, `true`/`false`, `resource.name`, `resource.type`,
+//! `resource.service`, `request.time`, `timestamp('…')`, the string methods `startsWith`,
+//! `endsWith` and `contains`, and the timestamp methods `getFullYear`, `getMonth`, `getDate`,
+//! `getDayOfWeek`, `getHours` and `getMinutes` (UTC). Anything else, `matches()` included, makes
+//! the expression false.
+
+use std::collections::BTreeMap;
+use time::format_description::well_known::Rfc3339;
+use time::OffsetDateTime;
+
+pub struct Env {
+    pub resource_name: String,
+    pub resource_type: String,
+    pub resource_service: String,
+    pub now: OffsetDateTime,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+enum Val {
+    Str(String),
+    Int(i64),
+    Bool(bool),
+    Time(OffsetDateTime),
+    List(Vec<Val>),
+    Map(BTreeMap<String, Val>),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+enum Tok {
+    Str(String),
+    Int(i64),
+    Ident(String),
+    Op(&'static str),
+}
+
+const OPS: &[&str] = &[
+    "&&", "||", "==", "!=", "<=", ">=", "!", "<", ">", "(", ")", "[", "]", ",", ".",
+];
+
+fn lex(src: &str) -> Option<Vec<Tok>> {
+    let c: Vec<char> = src.chars().collect();
+    let mut i = 0;
+    let mut out = Vec::new();
+    while i < c.len() {
+        let rest: String = c[i..c.len().min(i + 2)].iter().collect();
+        if c[i].is_whitespace() {
+            i += 1;
+        } else if c[i] == '\'' || c[i] == '"' {
+            let q = c[i];
+            let mut s = String::new();
+            i += 1;
+            while i < c.len() && c[i] != q {
+                if c[i] == '\\' && i + 1 < c.len() {
+                    i += 1;
+                }
+                s.push(c[i]);
+                i += 1;
+            }
+            if i >= c.len() {
+                return None;
+            }
+            out.push(Tok::Str(s));
+            i += 1;
+        } else if c[i].is_ascii_digit() {
+            let start = i;
+            while i < c.len() && c[i].is_ascii_digit() {
+                i += 1;
+            }
+            out.push(Tok::Int(
+                c[start..i].iter().collect::<String>().parse().ok()?,
+            ));
+        } else if c[i].is_alphabetic() || c[i] == '_' {
+            let start = i;
+            while i < c.len() && (c[i].is_alphanumeric() || c[i] == '_') {
+                i += 1;
+            }
+            out.push(Tok::Ident(c[start..i].iter().collect()));
+        } else {
+            let op = OPS.iter().find(|o| rest.starts_with(**o))?;
+            out.push(Tok::Op(op));
+            i += op.len();
+        }
+    }
+    Some(out)
+}
+
+struct Parser<'a> {
+    toks: Vec<Tok>,
+    at: usize,
+    vars: &'a BTreeMap<String, Val>,
+}
+
+impl Parser<'_> {
+    fn peek_op(&self, op: &str) -> bool {
+        matches!(self.toks.get(self.at), Some(Tok::Op(o)) if *o == op)
+    }
+
+    fn eat_op(&mut self, op: &str) -> bool {
+        let hit = self.peek_op(op);
+        if hit {
+            self.at += 1;
+        }
+        hit
+    }
+
+    fn or(&mut self) -> Option<Val> {
+        let first = self.and()?;
+        if !self.peek_op("||") {
+            return Some(first);
+        }
+        let mut v = truthy(&first)?;
+        while self.eat_op("||") {
+            v |= truthy(&self.and()?)?;
+        }
+        Some(Val::Bool(v))
+    }
+
+    fn and(&mut self) -> Option<Val> {
+        let first = self.not()?;
+        if !self.peek_op("&&") {
+            return Some(first);
+        }
+        let mut v = truthy(&first)?;
+        while self.eat_op("&&") {
+            v &= truthy(&self.not()?)?;
+        }
+        Some(Val::Bool(v))
+    }
+
+    fn not(&mut self) -> Option<Val> {
+        if self.eat_op("!") {
+            return Some(Val::Bool(!truthy(&self.not()?)?));
+        }
+        self.rel()
+    }
+
+    fn rel(&mut self) -> Option<Val> {
+        let a = self.member()?;
+        if matches!(self.toks.get(self.at), Some(Tok::Ident(w)) if w == "in") {
+            self.at += 1;
+            let Val::List(items) = self.member()? else {
+                return None;
+            };
+            return Some(Val::Bool(items.contains(&a)));
+        }
+        for op in ["==", "!=", "<=", ">=", "<", ">"] {
+            if self.eat_op(op) {
+                let b = self.member()?;
+                let ord = match (&a, &b) {
+                    (Val::Int(x), Val::Int(y)) => Some(x.cmp(y)),
+                    (Val::Str(x), Val::Str(y)) => Some(x.cmp(y)),
+                    (Val::Time(x), Val::Time(y)) => Some(x.cmp(y)),
+                    _ => None,
+                };
+                return Some(Val::Bool(match op {
+                    "==" => a == b,
+                    "!=" => a != b,
+                    "<" => ord?.is_lt(),
+                    "<=" => ord?.is_le(),
+                    ">" => ord?.is_gt(),
+                    _ => ord?.is_ge(),
+                }));
+            }
+        }
+        Some(a)
+    }
+
+    fn args(&mut self) -> Option<Vec<Val>> {
+        let mut out = Vec::new();
+        if self.eat_op(")") {
+            return Some(out);
+        }
+        loop {
+            out.push(self.or()?);
+            if self.eat_op(")") {
+                return Some(out);
+            }
+            if !self.eat_op(",") {
+                return None;
+            }
+        }
+    }
+
+    fn member(&mut self) -> Option<Val> {
+        let mut v = self.primary()?;
+        while self.eat_op(".") {
+            let Some(Tok::Ident(name)) = self.toks.get(self.at).cloned() else {
+                return None;
+            };
+            self.at += 1;
+            v = if self.eat_op("(") {
+                let args = self.args()?;
+                method(&v, &name, &args)?
+            } else {
+                match v {
+                    Val::Map(m) => m.get(&name)?.clone(),
+                    _ => return None,
+                }
+            };
+        }
+        Some(v)
+    }
+
+    fn primary(&mut self) -> Option<Val> {
+        let t = self.toks.get(self.at)?.clone();
+        self.at += 1;
+        match t {
+            Tok::Str(s) => Some(Val::Str(s)),
+            Tok::Int(n) => Some(Val::Int(n)),
+            Tok::Op("(") => {
+                let v = self.or()?;
+                self.eat_op(")").then_some(v)
+            }
+            Tok::Op("[") => {
+                let mut items = Vec::new();
+                if !self.eat_op("]") {
+                    loop {
+                        items.push(self.or()?);
+                        if self.eat_op("]") {
+                            break;
+                        }
+                        if !self.eat_op(",") {
+                            return None;
+                        }
+                    }
+                }
+                Some(Val::List(items))
+            }
+            Tok::Ident(w) if w == "true" || w == "false" => Some(Val::Bool(w == "true")),
+            Tok::Ident(w) if self.peek_op("(") => {
+                self.at += 1;
+                let args = self.args()?;
+                match (w.as_str(), args.as_slice()) {
+                    ("timestamp", [Val::Str(s)]) => {
+                        OffsetDateTime::parse(s, &Rfc3339).ok().map(Val::Time)
+                    }
+                    _ => None,
+                }
+            }
+            Tok::Ident(w) => self.vars.get(&w).cloned(),
+            Tok::Op(_) => None,
+        }
+    }
+}
+
+fn truthy(v: &Val) -> Option<bool> {
+    match v {
+        Val::Bool(b) => Some(*b),
+        _ => None,
+    }
+}
+
+fn method(recv: &Val, name: &str, args: &[Val]) -> Option<Val> {
+    match (recv, name, args) {
+        (Val::Str(s), "startsWith", [Val::Str(p)]) => Some(Val::Bool(s.starts_with(p.as_str()))),
+        (Val::Str(s), "endsWith", [Val::Str(p)]) => Some(Val::Bool(s.ends_with(p.as_str()))),
+        (Val::Str(s), "contains", [Val::Str(p)]) => Some(Val::Bool(s.contains(p.as_str()))),
+        (Val::Time(t), _, [] | [Val::Str(_)]) => {
+            let t = t.to_offset(time::UtcOffset::UTC);
+            Some(Val::Int(match name {
+                "getFullYear" => t.year().into(),
+                "getMonth" => i64::from(u8::from(t.month())) - 1,
+                "getDate" => t.day().into(),
+                "getDayOfWeek" => t.weekday().number_days_from_sunday().into(),
+                "getHours" => t.hour().into(),
+                "getMinutes" => t.minute().into(),
+                _ => return None,
+            }))
+        }
+        _ => None,
+    }
+}
+
+/// Whether `expr` evaluates to `true` in `env`.
+pub fn evaluate(expr: &str, env: &Env) -> bool {
+    let Some(toks) = lex(expr) else {
+        return false;
+    };
+    let s = |v: &str| Val::Str(v.to_string());
+    let vars = BTreeMap::from([
+        (
+            "resource".to_string(),
+            Val::Map(BTreeMap::from([
+                ("name".to_string(), s(&env.resource_name)),
+                ("type".to_string(), s(&env.resource_type)),
+                ("service".to_string(), s(&env.resource_service)),
+            ])),
+        ),
+        (
+            "request".to_string(),
+            Val::Map(BTreeMap::from([("time".to_string(), Val::Time(env.now))])),
+        ),
+    ]);
+    let mut p = Parser {
+        toks,
+        at: 0,
+        vars: &vars,
+    };
+    matches!(p.or(), Some(Val::Bool(true))) && p.at == p.toks.len()
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::expect_used)]
+mod tests {
+    use super::*;
+
+    fn env() -> Env {
+        Env {
+            resource_name: "projects/p/secrets/prod-db".into(),
+            resource_type: "secretmanager.googleapis.com/Secret".into(),
+            resource_service: "secretmanager.googleapis.com".into(),
+            now: OffsetDateTime::parse("2025-03-04T10:00:00Z", &Rfc3339).unwrap(),
+        }
+    }
+
+    #[test]
+    fn conditions() {
+        let e = env();
+        assert!(evaluate(
+            "resource.name.startsWith('projects/p/secrets/prod-')",
+            &e
+        ));
+        assert!(!evaluate(
+            "resource.name.startsWith(\"projects/p/secrets/dev-\")",
+            &e
+        ));
+        assert!(evaluate(
+            "resource.type == 'secretmanager.googleapis.com/Secret' && request.time < timestamp('2026-01-01T00:00:00Z')",
+            &e
+        ));
+        assert!(!evaluate(
+            "request.time > timestamp(\"2026-01-01T00:00:00Z\")",
+            &e
+        ));
+        assert!(evaluate(
+            "request.time.getHours('Europe/Berlin') >= 9 && request.time.getDayOfWeek() in [1, 2, 3, 4, 5]",
+            &e
+        ));
+        assert!(evaluate(
+            "!(resource.service == 'storage.googleapis.com') || false",
+            &e
+        ));
+        assert!(!evaluate("resource.name.matches('.*')", &e));
+        assert!(!evaluate("resource.name", &e));
+        assert!(!evaluate("(true", &e));
+    }
+}

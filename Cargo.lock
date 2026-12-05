@@ -888,6 +888,7 @@ dependencies = [
  "mcle-svc-gcp-dns",
  "mcle-svc-gcp-iam",
  "mcle-svc-gcp-iamcredentials",
+ "mcle-svc-gcp-iamv2",
  "mcle-svc-gcp-logging",
  "mcle-svc-gcp-metadata",
  "mcle-svc-gcp-monitoring",
@@ -2199,6 +2200,21 @@ dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
  "mcle-identity",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-iamv2"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-gcp",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
