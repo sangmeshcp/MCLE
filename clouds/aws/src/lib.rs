@@ -61,6 +61,57 @@ pub fn default_code(kind: ErrorKind) -> &'static str {
     }
 }
 
+/// The ARN AWS names in errors for a resource the request identified by name or URL.
+fn resource_arn(service: &str, scope: &Scope, r: &str) -> String {
+    let (account, region) = match scope {
+        Scope::Aws { account, region } => (account.as_str(), region.as_str()),
+        _ => ("", ""),
+    };
+    match service {
+        _ if r.starts_with("arn:") || r == "*" => r.to_string(),
+        "s3" => format!("arn:aws:s3:::{r}"),
+        "sqs" => format!(
+            "arn:aws:sqs:{region}:{account}:{}",
+            r.rsplit('/').next().unwrap_or(r)
+        ),
+        "kms" if !r.starts_with("alias/") => format!("arn:aws:kms:{region}:{account}:key/{r}"),
+        _ => r.to_string(),
+    }
+}
+
+/// The error AWS returns when IAM denies a request (`AccessDenied` for query/XML protocols).
+fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<CloudError> {
+    let d = err.details.get("iamDenied")?;
+    let s = |k: &str| d[k].as_str().unwrap_or_default();
+    let service = ctx.service.as_str();
+    let reason = s("reason");
+    let why = if let Some(r) = reason.strip_prefix("explicit deny") {
+        format!(" with an explicit deny{r}")
+    } else if reason.is_empty() {
+        String::new()
+    } else {
+        format!(" because {reason}")
+    };
+    let code = match protocol {
+        "awsQuery" | "restXml" | "ec2Query" => "AccessDenied",
+        _ => "AccessDeniedException",
+    };
+    Some(
+        CloudError::access_denied(format!(
+            "User: {} is not authorized to perform: {} on resource: {}{why}",
+            s("principal"),
+            s("action"),
+            resource_arn(service, &ctx.scope, s("resource"))
+        ))
+        .with_code(code)
+        // JSON services that keep their query error codes for older clients.
+        .with_details(match service {
+            "sqs" | "cloudwatch" => json!({"queryError": "AccessDenied"}),
+            _ => Value::Null,
+        }),
+    )
+}
+
 fn xml_escape(s: &str) -> String {
     s.replace('&', "&amp;")
         .replace('<', "&lt;")
@@ -242,6 +293,8 @@ impl CloudAdapter for AwsAdapter {
     }
 
     fn render_error(&self, ctx: &RequestContext, protocol: &str, err: &CloudError) -> OpOutput {
+        let denied = iam_denial(err, protocol, ctx);
+        let err = denied.as_ref().unwrap_or(err);
         let code = if err.code.is_empty() {
             default_code(err.kind)
         } else {

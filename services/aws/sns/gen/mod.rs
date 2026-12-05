@@ -397,7 +397,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "Publish",
         iam_action: IamAction("sns:Publish"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("TopicArn"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -408,7 +408,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "PublishBatch",
         iam_action: IamAction("sns:PublishBatch"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("TopicArn"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

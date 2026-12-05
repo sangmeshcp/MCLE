@@ -66,6 +66,13 @@ def test_identity_resources(mcle_oci, tmp_path):
     created = os_.create_bucket(ns, oci.object_storage.models.CreateBucketDetails(name="b", compartment_id=TENANCY))
     denied = explain(created)
     assert denied["label"] == "would-deny" and "BUCKET_CREATE" in denied["decision"]["reason"]
+    requests.post(f"{mcle_oci}/_mcle/iam/mode", json={"mode": "enforce"})
+    try:
+        with pytest.raises(oci.exceptions.ServiceError) as e:
+            os_.create_bucket(ns, oci.object_storage.models.CreateBucketDetails(name="b2", compartment_id=TENANCY))
+    finally:
+        requests.post(f"{mcle_oci}/_mcle/iam/mode", json={"mode": "audit"})
+    assert e.value.status == 404 and e.value.code == "NotAuthorizedOrNotFound"
     assert explain(os_.get_bucket(ns, "b"))["label"] == "allow"
     idc.update_policy(pol.id, M.UpdatePolicyDetails(statements=["Allow group Devs to manage object-family in compartment app"]))
     assert explain(os_.get_bucket(ns, "b"))["label"] == "would-deny"  # bucket is in the tenancy, not `app`

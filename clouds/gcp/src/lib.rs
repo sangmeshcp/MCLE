@@ -228,11 +228,24 @@ impl CloudAdapter for GcpAdapter {
         } else {
             err.code.as_str()
         };
-        OpOutput::json_status(
-            err.http_status,
-            json!({"error": {"code": err.http_status, "message": err.message, "status": status}}),
-        )
-        .with_header("content-type", "application/json; charset=UTF-8")
+        let mut body =
+            json!({"error": {"code": err.http_status, "message": err.message, "status": status}});
+        if let Some(d) = err.details.get("iamDenied") {
+            let s = |k: &str| d[k].as_str().unwrap_or_default();
+            body["error"]["message"] = json!(format!(
+                "Permission '{}' denied on resource '{}' (or it may not exist).",
+                s("action"),
+                s("resource")
+            ));
+            body["error"]["details"] = json!([{
+                "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+                "reason": "IAM_PERMISSION_DENIED",
+                "domain": "iam.googleapis.com",
+                "metadata": {"permission": s("action"), "resource": s("resource")}
+            }]);
+        }
+        OpOutput::json_status(err.http_status, body)
+            .with_header("content-type", "application/json; charset=UTF-8")
     }
 
     fn lro_renderer(&self) -> Option<Arc<dyn LroRenderer>> {

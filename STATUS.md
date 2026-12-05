@@ -58,7 +58,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T1 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
 | azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T1 | custom | 74 | 49 | 25 | 0 | 0 | 74/74 |
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
-| azure | [Queue storage (data plane)](#azure-queue) | T1 | custom | 16 | 0 | 5 | 11 | 0 | 11/16 |
+| azure | [Queue storage (data plane)](#azure-queue) | T1 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T1 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
 | azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
@@ -129,7 +129,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 21 | 1 | 7 | 13 | 0 | 21/21 |
 | oci | [Notifications](#oci-ons) | T1 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
-| oci | [Queue](#oci-queue) | T1 | custom | 18 | 0 | 5 | 13 | 0 | 13/18 |
+| oci | [Queue](#oci-queue) | T1 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | oci | [Vault Secrets](#oci-vault) | T1 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
@@ -4255,22 +4255,22 @@ Queue storage (data plane) — `mcle-svc-azure-queue` — spec `specs/azure/api/
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `MessageId_Delete` | L2 | ✔ | `` | custom | none | data |
-| `MessageId_Update` | L2 | ✔ | `` | custom | none | data |
-| `Messages_Clear` | L2 | ✔ | `` | custom | none | data |
-| `Messages_Dequeue` | L2 | ✔ | `` | custom | none | data |
-| `Messages_Enqueue` | L2 | ✔ | `` | custom | none | data |
-| `Messages_Peek` | L2 | ✔ | `` | custom | none | data |
-| `Queue_Create` | L2 | ✔ | `` | custom | none | data |
-| `Queue_Delete` | L2 | ✔ | `` | custom | none | data |
-| `Queue_GetAccessPolicy` | L1 | ✘ | `` | custom | none | data |
-| `Queue_GetProperties` | L2 | ✔ | `` | custom | none | data |
-| `Queue_SetAccessPolicy` | L1 | ✘ | `` | custom | none | data |
-| `Queue_SetMetadata` | L2 | ✔ | `` | custom | none | data |
-| `Service_GetProperties` | L1 | ✘ | `` | custom | none | data |
-| `Service_GetStatistics` | L1 | ✘ | `` | custom | none | data |
-| `Service_ListQueuesSegment` | L2 | ✔ | `` | custom | none | data |
-| `Service_SetProperties` | L1 | ✘ | `` | custom | none | data |
+| `MessageId_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete` | custom | none | data |
+| `MessageId_Update` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/write` | custom | none | data |
+| `Messages_Clear` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete` | custom | none | data |
+| `Messages_Dequeue` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/process/action` | custom | none | data |
+| `Messages_Enqueue` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/add/action` | custom | none | data |
+| `Messages_Peek` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/read` | custom | none | data |
+| `Queue_Create` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | custom | none | data |
+| `Queue_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/delete` | custom | none | data |
+| `Queue_GetAccessPolicy` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | custom | none | data |
+| `Queue_GetProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | custom | none | data |
+| `Queue_SetAccessPolicy` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | custom | none | data |
+| `Queue_SetMetadata` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | custom | none | data |
+| `Service_GetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | data |
+| `Service_GetStatistics` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | data |
+| `Service_ListQueuesSegment` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | custom | none | data |
+| `Service_SetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/write` | custom | none | data |
 
 ### azure-redis
 
@@ -8595,7 +8595,7 @@ Queue — `mcle-svc-oci-queue` — spec `specs/oci/api/queue.json` (openapi, MCL
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `ChangeQueueCompartment` | L1 | ✘ | `QUEUE_MOVE` | custom | none | control |
+| `ChangeQueueCompartment` | L1 | ✔ | `QUEUE_MOVE` | custom | none | control |
 | `CreateQueue` | L2 | ✔ | `QUEUE_CREATE` | custom | none | control |
 | `DeleteMessage` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
 | `DeleteMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
@@ -8603,11 +8603,11 @@ Queue — `mcle-svc-oci-queue` — spec `specs/oci/api/queue.json` (openapi, MCL
 | `GetMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
 | `GetQueue` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
 | `GetStats` | L2 | ✔ | `QUEUE_READ` | custom | none | data |
-| `GetWorkRequest` | L1 | ✘ | `QUEUE_READ` | custom | none | control |
+| `GetWorkRequest` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
 | `ListQueues` | L2 | ✔ | `QUEUE_INSPECT` | custom | none | control |
-| `ListWorkRequestErrors` | L1 | ✘ | `QUEUE_READ` | custom | none | control |
-| `ListWorkRequestLogs` | L1 | ✘ | `QUEUE_READ` | custom | none | control |
-| `ListWorkRequests` | L1 | ✘ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequestErrors` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequests` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
 | `PurgeQueue` | L2 | ✔ | `QUEUE_PURGE` | custom | none | control |
 | `PutMessages` | L2 | ✔ | `QUEUE_PRODUCE` | custom | none | data |
 | `UpdateMessage` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |

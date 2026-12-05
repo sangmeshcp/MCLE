@@ -161,6 +161,13 @@ impl CloudAdapter for OciAdapter {
     }
 
     fn render_error(&self, _ctx: &RequestContext, _protocol: &str, err: &CloudError) -> OpOutput {
+        // OCI does not reveal whether a resource exists to a caller without access.
+        let denied = err.details.get("iamDenied").map(|_| {
+            CloudError::access_denied("Authorization failed or requested resource not found.")
+                .with_code("NotAuthorizedOrNotFound")
+                .with_status(404)
+        });
+        let err = denied.as_ref().unwrap_or(err);
         let code = if err.code.is_empty() {
             default_code(err.kind)
         } else {

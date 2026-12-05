@@ -68,7 +68,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "ChangeMessageVisibility",
         iam_action: IamAction("sqs:ChangeMessageVisibility"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -79,7 +79,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "ChangeMessageVisibilityBatch",
         iam_action: IamAction("sqs:ChangeMessageVisibilityBatch"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -104,7 +104,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "DeleteMessage",
         iam_action: IamAction("sqs:DeleteMessage"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -115,7 +115,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "DeleteMessageBatch",
         iam_action: IamAction("sqs:DeleteMessageBatch"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -168,7 +168,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "ListDeadLetterSourceQueues",
         iam_action: IamAction("sqs:ListDeadLetterSourceQueues"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -179,7 +179,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "ListMessageMoveTasks",
         iam_action: IamAction("sqs:ListMessageMoveTasks"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("SourceArn"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -218,7 +218,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "PurgeQueue",
         iam_action: IamAction("sqs:PurgeQueue"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -229,7 +229,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "ReceiveMessage",
         iam_action: IamAction("sqs:ReceiveMessage"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -251,7 +251,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "SendMessage",
         iam_action: IamAction("sqs:SendMessage"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -262,7 +262,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "SendMessageBatch",
         iam_action: IamAction("sqs:SendMessageBatch"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -287,7 +287,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "StartMessageMoveTask",
         iam_action: IamAction("sqs:StartMessageMoveTask"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("SourceArn"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

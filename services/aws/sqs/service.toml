@@ -74,43 +74,54 @@ level = "L1"
 crud = "queue:delete"
 level = "L1"
 [ops.SendMessage]
+resource = "body:QueueUrl"
 custom = true
 plane = "data"
 level = "L2"
 [ops.SendMessageBatch]
+resource = "body:QueueUrl"
 custom = true
 plane = "data"
 level = "L2"
 [ops.ReceiveMessage]
+resource = "body:QueueUrl"
 custom = true
 plane = "data"
 level = "L2"
 [ops.DeleteMessage]
+resource = "body:QueueUrl"
 custom = true
 plane = "data"
 level = "L2"
 [ops.DeleteMessageBatch]
+resource = "body:QueueUrl"
 custom = true
 plane = "data"
 level = "L2"
 [ops.ChangeMessageVisibility]
+resource = "body:QueueUrl"
 custom = true
 plane = "data"
 level = "L2"
 [ops.ChangeMessageVisibilityBatch]
+resource = "body:QueueUrl"
 custom = true
 plane = "data"
 level = "L2"
 [ops.PurgeQueue]
+resource = "body:QueueUrl"
 custom = true
 level = "L2"
 [ops.ListDeadLetterSourceQueues]
+resource = "body:QueueUrl"
 custom = true
 level = "L2"
 [ops.StartMessageMoveTask]
+resource = "body:SourceArn"
 custom = true
 level = "L2"
 [ops.ListMessageMoveTasks]
+resource = "body:SourceArn"
 custom = true
 level = "L2"
 [ops.CancelMessageMoveTask]

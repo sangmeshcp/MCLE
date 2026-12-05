@@ -28,3 +28,5 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0021](0021-mcle-tf.md) | `mcle tf`: Terraform with unmodified provider blocks |
 | [0022](0022-secrets-engine.md) | The secrets engine |
 | [0023](0023-object-engine.md) | The object engine |
+| [0024](0024-messaging-engines.md) | Queues and pub/sub on every cloud |
+| [0025](0025-iam-enforce.md) | IAM enforce mode: native errors and AWS resource policies |

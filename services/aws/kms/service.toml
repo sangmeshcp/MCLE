@@ -117,3 +117,45 @@ level = "L1"
 [ops.DeleteAlias]
 crud = "alias:delete"
 level = "L1"
+
+[ops.Encrypt]
+resource = "body:KeyId"
+
+[ops.Decrypt]
+resource = "body:KeyId"
+
+[ops.GenerateDataKey]
+resource = "body:KeyId"
+
+[ops.GenerateDataKeyWithoutPlaintext]
+resource = "body:KeyId"
+
+[ops.GenerateDataKeyPair]
+resource = "body:KeyId"
+
+[ops.Sign]
+resource = "body:KeyId"
+
+[ops.Verify]
+resource = "body:KeyId"
+
+[ops.GenerateMac]
+resource = "body:KeyId"
+
+[ops.VerifyMac]
+resource = "body:KeyId"
+
+[ops.EnableKey]
+resource = "body:KeyId"
+
+[ops.DisableKey]
+resource = "body:KeyId"
+
+[ops.CancelKeyDeletion]
+resource = "body:KeyId"
+
+[ops.UntagResource]
+resource = "body:KeyId"
+
+[ops.GetPublicKey]
+resource = "body:KeyId"

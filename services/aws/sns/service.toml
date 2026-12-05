@@ -104,10 +104,12 @@ crud = "subscription:list"
 level = "L1"
 
 [ops.Publish]
+resource = "body:TopicArn"
 custom = true
 plane = "data"
 level = "L2"
 [ops.PublishBatch]
+resource = "body:TopicArn"
 custom = true
 plane = "data"
 level = "L2"

@@ -16,13 +16,14 @@ Date: 2026-12-02 · Status: accepted
   implicit deny; wildcards, `NotAction`/`NotResource`, string/ARN/bool/null operators with
   `IfExists`; context keys `aws:PrincipalArn`, `aws:PrincipalAccount`, `aws:RequestedRegion`,
   `aws:username`.
-- Root credentials (including the default `test` keys) are unrestricted, so existing setups see
-  no change in any mode. Roles assumed through STS but never created in IAM evaluate as denied.
+- Root credentials (including the default `test` keys) are unrestricted by identity policy, so
+  existing setups see no change in any mode; resource-policy denies apply to them (0025). Roles assumed
+  through STS but never created in IAM evaluate as denied.
 - Each cloud crate exports `evaluators(host)`; `mcle-bundle` registers them. The gateway passes
   `mcle:sandbox` and `mcle:service` in `AuthzRequest.context`.
 
 ## Not yet
 
-Resource-based policies (bucket, topic, key policies), permission boundaries, SCPs, session
-policies, and policy versions beyond `v1`. Resources are matched as ARNs only where a manifest
+Permission boundaries, SCPs, session policies, and policy versions beyond `v1`. Resource
+policies are covered in [0025](0025-iam-enforce.md). Resources are matched as ARNs only where a manifest
 declares an ARN template; otherwise the request's name matches the final ARN segment.

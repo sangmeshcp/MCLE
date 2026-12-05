@@ -79,7 +79,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "CancelKeyDeletion",
         iam_action: IamAction("kms:CancelKeyDeletion"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -162,7 +162,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "Decrypt",
         iam_action: IamAction("kms:Decrypt"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -245,7 +245,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "DisableKey",
         iam_action: IamAction("kms:DisableKey"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -281,7 +281,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "EnableKey",
         iam_action: IamAction("kms:EnableKey"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -317,7 +317,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "Encrypt",
         iam_action: IamAction("kms:Encrypt"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -328,7 +328,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GenerateDataKey",
         iam_action: IamAction("kms:GenerateDataKey"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -339,7 +339,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GenerateDataKeyPair",
         iam_action: IamAction("kms:GenerateDataKeyPair"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -361,7 +361,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GenerateDataKeyWithoutPlaintext",
         iam_action: IamAction("kms:GenerateDataKeyWithoutPlaintext"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -372,7 +372,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GenerateMac",
         iam_action: IamAction("kms:GenerateMac"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -444,7 +444,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetPublicKey",
         iam_action: IamAction("kms:GetPublicKey"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -635,7 +635,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "Sign",
         iam_action: IamAction("kms:Sign"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -660,7 +660,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("kms:UntagResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -721,7 +721,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "Verify",
         iam_action: IamAction("kms:Verify"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -732,7 +732,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "VerifyMac",
         iam_action: IamAction("kms:VerifyMac"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::BodyField("KeyId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

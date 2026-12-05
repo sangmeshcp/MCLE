@@ -24,7 +24,13 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
     `MCLE_OIDC_JWKS`.
 - **IAM:** each cloud's policy language is evaluated in `audit` or `enforce` mode: AWS IAM,
   Azure RBAC, Google Cloud IAM, OCI policies and IBM IAM. Decisions are available at
-  `/_mcle/iam/explain`.
+  `/_mcle/iam/explain` and through `mcle iam explain`.
+- **IAM enforce:** denied requests fail with each cloud's native error (`AccessDenied`,
+  `AuthorizationFailed`, `PERMISSION_DENIED`, `NotAuthorizedOrNotFound`, `forbidden`). AWS also
+  evaluates the resource policies of S3 buckets, SQS queues, SNS topics, KMS keys and Secrets
+  Manager secrets, including cross-account access, `NotPrincipal` and the
+  `aws:ResourceTag/*`, `aws:PrincipalTag/*` and `aws:ResourceAccount` condition keys.
+  `mcle iam mode` switches the mode of a running instance.
 - **HTTPS:** the main port serves HTTPS as well as HTTP, with certificates for any hostname
   from a persistent local CA. `mcle ca export` writes the CA certificate.
 - **Secrets:** one shared secrets engine provides versions, labels and stages, version states,

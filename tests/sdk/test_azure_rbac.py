@@ -88,6 +88,16 @@ def test_rbac_evaluation_in_audit_mode(https, monkeypatch):
         parameters={"location": "eastus", "properties": {}}, raw_response_hook=hook).result()
     denied = label(ids[0])
     assert denied["label"] == "would-deny" and "Microsoft.KeyVault/vaults/write" in denied["decision"]["reason"]
+    requests.post(f"{http}/_mcle/iam/mode", json={"mode": "enforce"})
+    try:
+        with pytest.raises(HttpResponseError) as e:
+            res.resources.begin_create_or_update(
+                "rbac", "Microsoft.KeyVault", "", "vaults", "kv2", api_version="2023-07-01",
+                parameters={"location": "eastus", "properties": {}}).result()
+    finally:
+        requests.post(f"{http}/_mcle/iam/mode", json={"mode": "audit"})
+    assert e.value.status_code == 403 and e.value.error.code == "AuthorizationFailed"
+    assert f"The client '{oid(cred)}' with object id '{oid(cred)}' does not have authorization to perform action 'Microsoft.KeyVault/vaults/write' over scope '" in e.value.error.message
     ids.clear()
     res.resources.get("rbac", "Microsoft.KeyVault", "", "vaults", "kv1", api_version="2023-07-01", raw_response_hook=hook)
     assert label(ids[0])["label"] == "allow"

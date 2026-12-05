@@ -299,12 +299,23 @@ pub(crate) async fn handle(
     };
     let mut fault_label = None;
     let result: Result<OpOutput, CloudError> = if outcome.blocked {
+        let reason = match &outcome.decision {
+            mcle_sdk::Decision::Deny { reason, .. } => reason.clone(),
+            _ => String::new(),
+        };
         Err(CloudError::access_denied(format!(
             "User: {} is not authorized to perform: {} on resource: {}",
             principal.id,
             meta.iam_action.0,
             resource.as_deref().unwrap_or("*")
-        )))
+        ))
+        .with_details(serde_json::json!({"iamDenied": {
+            "principal": principal.id,
+            "action": meta.iam_action.0,
+            "resource": resource.as_deref().unwrap_or("*"),
+            "reason": reason,
+            "requestId": request_id,
+        }})))
     } else {
         let fault = gw.faults.check(FaultKey {
             cloud: adapter.cloud().as_str(),

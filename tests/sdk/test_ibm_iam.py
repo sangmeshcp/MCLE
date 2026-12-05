@@ -70,6 +70,13 @@ def test_identity_groups_policies_and_evaluation(mcle_ibm):
     created = rc.create_resource_instance(name="i", target="us-south", resource_group="rg", resource_plan_id="p")
     out = explain(created)
     assert out["label"] == "would-deny" and sid["iam_id"] in out["decision"]["reason"]
+    requests.post(f"{mcle_ibm}/_mcle/iam/mode", json={"mode": "enforce"})
+    try:
+        with pytest.raises(ApiException) as e:
+            rc.create_resource_instance(name="k", target="us-south", resource_group="rg", resource_plan_id="p")
+    finally:
+        requests.post(f"{mcle_ibm}/_mcle/iam/mode", json={"mode": "audit"})
+    assert e.value.status_code == 403 and e.value.message == "You are not authorized to perform this action."
     assert explain(rc.list_resource_instances())["label"] == "allow"
     pm.replace_policy(policy_id=pol["id"], if_match="*", type="access", subjects=pol["subjects"],
                       roles=[PolicyRole(role_id="crn:v1:bluemix:public:iam::::role:Editor")], resources=pol["resources"])

@@ -308,41 +308,49 @@ crud = "bucket:read"
 level = "L1"
 
 [ops.PutObject]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.CopyObject]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.GetObject]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.HeadObject]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.DeleteObject]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.GetObjectTagging]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.PutObjectTagging]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.DeleteObjectTagging]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
@@ -368,31 +376,37 @@ level = "L2"
 plane = "data"
 
 [ops.CreateMultipartUpload]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.UploadPart]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.UploadPartCopy]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.CompleteMultipartUpload]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.AbortMultipartUpload]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.ListParts]
+resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"

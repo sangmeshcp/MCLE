@@ -138,7 +138,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "AbortMultipartUpload",
         iam_action: IamAction("s3:AbortMultipartUpload"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -149,7 +149,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "CompleteMultipartUpload",
         iam_action: IamAction("s3:CompleteMultipartUpload"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -160,7 +160,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "CopyObject",
         iam_action: IamAction("s3:CopyObject"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -207,7 +207,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "CreateMultipartUpload",
         iam_action: IamAction("s3:CreateMultipartUpload"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -421,7 +421,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "DeleteObject",
         iam_action: IamAction("s3:DeleteObject"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -443,7 +443,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "DeleteObjectTagging",
         iam_action: IamAction("s3:DeleteObjectTagging"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -788,7 +788,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "GetObject",
         iam_action: IamAction("s3:GetObject"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -868,7 +868,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "GetObjectTagging",
         iam_action: IamAction("s3:GetObjectTagging"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -929,7 +929,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "HeadObject",
         iam_action: IamAction("s3:HeadObject"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1064,7 +1064,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "ListParts",
         iam_action: IamAction("s3:ListParts"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1337,7 +1337,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "PutObject",
         iam_action: IamAction("s3:PutObject"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1406,7 +1406,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "PutObjectTagging",
         iam_action: IamAction("s3:PutObjectTagging"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1508,7 +1508,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "UploadPart",
         iam_action: IamAction("s3:UploadPart"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1519,7 +1519,7 @@ pub static OPS: [OpMeta; 115] = [
     OpMeta {
         name: "UploadPartCopy",
         iam_action: IamAction("s3:UploadPartCopy"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

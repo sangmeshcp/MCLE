@@ -101,6 +101,15 @@ def test_project_and_secret_policies_drive_evaluation(mcle_iam):
     assert got.status_code == 200 and explain(got)["label"] == "allow"
     create = requests.post(f"{mcle_iam}/v1/projects/{P}/secrets", params={"secretId": "x"}, json={"replication": {"automatic": {}}}, headers=h)
     assert explain(create)["label"] == "would-deny"
+    requests.post(f"{mcle_iam}/_mcle/iam/mode", json={"mode": "enforce"})
+    try:
+        create = requests.post(f"{mcle_iam}/v1/projects/{P}/secrets", params={"secretId": "y"}, json={"replication": {"automatic": {}}}, headers=h)
+    finally:
+        requests.post(f"{mcle_iam}/_mcle/iam/mode", json={"mode": "audit"})
+    err = create.json()["error"]
+    assert create.status_code == 403 and err["status"] == "PERMISSION_DENIED"
+    assert err["message"].startswith("Permission 'secretmanager.secrets.create' denied on resource '")
+    assert err["details"][0]["reason"] == "IAM_PERMISSION_DENIED"
 
     held = sm.test_iam_permissions(request={"resource": f"projects/{P}/secrets/db",
                                              "permissions": ["secretmanager.versions.access", "secretmanager.secrets.delete"]})

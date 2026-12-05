@@ -147,6 +147,25 @@ pub fn path_scope(path: &str) -> (Option<String>, Option<String>) {
     (sub, rg)
 }
 
+/// ARM's `AuthorizationFailed` for a missing role assignment.
+fn iam_denial(err: &CloudError) -> Option<CloudError> {
+    let d = err.details.get("iamDenied")?;
+    let s = |k: &str| d[k].as_str().unwrap_or_default();
+    let client = s("principal");
+    let scope = s("resource").replace("//", "/");
+    let action = match s("action").strip_prefix("{resourceType}") {
+        Some(verb) => format!("{}{verb}", rbac::resource_type(&scope).unwrap_or_default()),
+        None => s("action").to_string(),
+    };
+    Some(
+        CloudError::access_denied(format!(
+            "The client '{client}' with object id '{client}' does not have authorization to perform action '{}' over scope '{}' or the scope is invalid. If access was recently granted, please refresh your credentials.",
+            action, scope
+        ))
+        .with_code("AuthorizationFailed"),
+    )
+}
+
 impl CloudAdapter for AzureAdapter {
     fn cloud(&self) -> CloudId {
         CloudId::AZURE
@@ -262,6 +281,8 @@ impl CloudAdapter for AzureAdapter {
     }
 
     fn render_error(&self, ctx: &RequestContext, _protocol: &str, err: &CloudError) -> OpOutput {
+        let denied = iam_denial(err);
+        let err = denied.as_ref().unwrap_or(err);
         let code = if err.code.is_empty() {
             default_code(err.kind)
         } else {

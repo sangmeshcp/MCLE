@@ -114,6 +114,11 @@ enum Cmd {
         #[command(subcommand)]
         cmd: StateCmd,
     },
+    /// Inspect or change IAM evaluation on a running instance.
+    Iam {
+        #[command(subcommand)]
+        cmd: IamCmd,
+    },
     /// Print the local CA certificate (PEM) that HTTPS on the shared port uses.
     Ca {
         #[command(subcommand)]
@@ -134,6 +139,23 @@ enum StateCmd {
         url: String,
         #[arg(long)]
         file: PathBuf,
+    },
+}
+
+#[derive(Subcommand)]
+enum IamCmd {
+    /// Show the principal, action, resource and matched policies behind a request's decision.
+    Explain {
+        #[arg(long, env = "MCLE_ENDPOINT", default_value = "http://localhost:4700")]
+        url: String,
+        #[arg(long)]
+        request_id: String,
+    },
+    /// Switch the IAM mode: off | audit | enforce.
+    Mode {
+        #[arg(long, env = "MCLE_ENDPOINT", default_value = "http://localhost:4700")]
+        url: String,
+        mode: String,
     },
 }
 
@@ -632,6 +654,18 @@ async fn main() -> ExitCode {
                     ExitCode::FAILURE
                 }
             }
+        }
+        Cmd::Iam {
+            cmd: IamCmd::Explain { url, request_id },
+        } => {
+            let u = format!("{url}/_mcle/iam/explain?request_id={request_id}");
+            remote(ok_body(client::get(&u).await).await).await
+        }
+        Cmd::Iam {
+            cmd: IamCmd::Mode { url, mode },
+        } => {
+            let body = serde_json::json!({ "mode": mode }).to_string().into_bytes();
+            remote(ok_body(client::post(&format!("{url}/_mcle/iam/mode"), body).await).await).await
         }
         Cmd::Ca {
             cmd: CaCmd::Export { ca_dir, out },
