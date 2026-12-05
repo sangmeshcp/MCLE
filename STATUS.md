@@ -126,6 +126,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 21 | 1 | 7 | 13 | 0 | 21/21 |
 | oci | [Notifications](#oci-ons) | T1 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
+| oci | [Queue](#oci-queue) | T1 | custom | 18 | 0 | 5 | 13 | 0 | 13/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | oci | [Vault Secrets](#oci-vault) | T1 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
@@ -8360,6 +8361,31 @@ Notifications — `mcle-svc-oci-ons` — spec `specs/oci/api/ons.json` (openapi,
 | `PublishMessage` | L2 | ✔ | `ONS_TOPIC_PUBLISH` | custom | none | data |
 | `UpdateSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_UPDATE` | custom | none | control |
 | `UpdateTopic` | L1 | ✔ | `ONS_TOPIC_UPDATE` | custom | none | control |
+
+### oci-queue
+
+Queue — `mcle-svc-oci-queue` — spec `specs/oci/api/queue.json` (openapi, MCLE-authored excerpt (OCI Queue API 20210201) @ 20210201), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ChangeQueueCompartment` | L1 | ✘ | `QUEUE_MOVE` | custom | none | control |
+| `CreateQueue` | L2 | ✔ | `QUEUE_CREATE` | custom | none | control |
+| `DeleteMessage` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
+| `DeleteMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
+| `DeleteQueue` | L2 | ✔ | `QUEUE_DELETE` | custom | none | control |
+| `GetMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
+| `GetQueue` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
+| `GetStats` | L2 | ✔ | `QUEUE_READ` | custom | none | data |
+| `GetWorkRequest` | L1 | ✘ | `QUEUE_READ` | custom | none | control |
+| `ListQueues` | L2 | ✔ | `QUEUE_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L1 | ✘ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L1 | ✘ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequests` | L1 | ✘ | `QUEUE_READ` | custom | none | control |
+| `PurgeQueue` | L2 | ✔ | `QUEUE_PURGE` | custom | none | control |
+| `PutMessages` | L2 | ✔ | `QUEUE_PRODUCE` | custom | none | data |
+| `UpdateMessage` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
+| `UpdateMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
+| `UpdateQueue` | L2 | ✔ | `QUEUE_UPDATE` | custom | none | control |
 
 ### oci-secrets
 

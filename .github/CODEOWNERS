@@ -119,6 +119,7 @@
 /services/oci/mysql/ @mcle/oci
 /services/oci/objectstorage/ @mcle/oci
 /services/oci/ons/ @mcle/oci
+/services/oci/queue/ @mcle/oci
 /services/oci/secrets/ @mcle/oci
 /services/oci/streaming/ @mcle/oci
 /services/oci/vault/ @mcle/oci

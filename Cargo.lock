@@ -937,6 +937,7 @@ dependencies = [
  "mcle-svc-oci-mysql",
  "mcle-svc-oci-objectstorage",
  "mcle-svc-oci-ons",
+ "mcle-svc-oci-queue",
  "mcle-svc-oci-secrets",
  "mcle-svc-oci-streaming",
  "mcle-svc-oci-vault",
@@ -2868,6 +2869,21 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-queue"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-engine-queue",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 
