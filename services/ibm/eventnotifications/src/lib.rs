@@ -3,8 +3,11 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod topics;
+
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
+use mcle_engine_pubsub::Pusher;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -12,7 +15,7 @@ use mcle_sdk::{
 use serde_json::{json, Value};
 use std::sync::Arc;
 
-static DESTINATION: Kind = Kind::new("en.destination", "Destination");
+pub(crate) static DESTINATION: Kind = Kind::new("en.destination", "Destination");
 
 const TYPES: [&str; 10] = [
     "webhook",
@@ -27,21 +30,25 @@ const TYPES: [&str; 10] = [
     "event_streams",
 ];
 
+/// Destinations, sources, topics and subscriptions are records; notifications are routed
+/// through topic rules to webhook destinations.
 pub struct EventNotifications {
     records: Records,
+    pusher: Pusher,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(EventNotifications {
         records: Records::new(host),
+        pusher: Pusher::new(host),
     })
 }
 
-fn bad(msg: impl Into<String>) -> CloudError {
+pub(crate) fn bad(msg: impl Into<String>) -> CloudError {
     records::invalid(msg).with_code("bad_request")
 }
 
-fn view(v: &Value) -> Value {
+pub(crate) fn view(v: &Value) -> Value {
     let mut v = v.clone();
     if let Some(m) = v.as_object_mut() {
         m.retain(|k, _| !k.starts_with('_'));
@@ -163,7 +170,7 @@ impl EventNotifications {
                     json!({"status": "accepted", "notification_id": self.records.uuid()}),
                 ))
             }
-            _ => Err(CloudError::not_implemented("eventnotifications", op)),
+            _ => self.messaging(ctx, input, guid, op),
         }
     }
 }

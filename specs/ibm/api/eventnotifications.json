@@ -35,6 +35,84 @@
     "operationId": "test_destination",
     "x-mcle-iam-action": "event-notifications.destinations.test"
    }
+  },
+  "/event-notifications/v1/instances/{instance_id}/notifications": {
+   "post": {
+    "operationId": "send_notifications",
+    "x-mcle-iam-action": "event-notifications.notifications.send"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/sources": {
+   "post": {
+    "operationId": "create_sources",
+    "x-mcle-iam-action": "event-notifications.sources.create"
+   },
+   "get": {
+    "operationId": "list_sources",
+    "x-mcle-iam-action": "event-notifications.sources.list"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/sources/{id}": {
+   "get": {
+    "operationId": "get_source",
+    "x-mcle-iam-action": "event-notifications.sources.read"
+   },
+   "patch": {
+    "operationId": "update_source",
+    "x-mcle-iam-action": "event-notifications.sources.update"
+   },
+   "delete": {
+    "operationId": "delete_source",
+    "x-mcle-iam-action": "event-notifications.sources.delete"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/topics": {
+   "post": {
+    "operationId": "create_topic",
+    "x-mcle-iam-action": "event-notifications.topics.create"
+   },
+   "get": {
+    "operationId": "list_topics",
+    "x-mcle-iam-action": "event-notifications.topics.list"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/topics/{id}": {
+   "get": {
+    "operationId": "get_topic",
+    "x-mcle-iam-action": "event-notifications.topics.read"
+   },
+   "put": {
+    "operationId": "replace_topic",
+    "x-mcle-iam-action": "event-notifications.topics.update"
+   },
+   "delete": {
+    "operationId": "delete_topic",
+    "x-mcle-iam-action": "event-notifications.topics.delete"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/subscriptions": {
+   "post": {
+    "operationId": "create_subscription",
+    "x-mcle-iam-action": "event-notifications.subscriptions.create"
+   },
+   "get": {
+    "operationId": "list_subscriptions",
+    "x-mcle-iam-action": "event-notifications.subscriptions.list"
+   }
+  },
+  "/event-notifications/v1/instances/{instance_id}/subscriptions/{id}": {
+   "get": {
+    "operationId": "get_subscription",
+    "x-mcle-iam-action": "event-notifications.subscriptions.read"
+   },
+   "patch": {
+    "operationId": "update_subscription",
+    "x-mcle-iam-action": "event-notifications.subscriptions.update"
+   },
+   "delete": {
+    "operationId": "delete_subscription",
+    "x-mcle-iam-action": "event-notifications.subscriptions.delete"
+   }
   }
  }
 }

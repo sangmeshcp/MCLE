@@ -94,7 +94,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
-| ibm | [Event Notifications](#ibm-eventnotifications) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
+| ibm | [Event Notifications](#ibm-eventnotifications) | T1 | custom | 22 | 0 | 6 | 16 | 0 | 22/22 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
@@ -7555,11 +7555,27 @@ Event Notifications — `mcle-svc-ibm-eventnotifications` — spec `specs/ibm/ap
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `create_destination` | L1 | ✔ | `event-notifications.destinations.create` | custom | none | control |
+| `create_sources` | L2 | ✔ | `event-notifications.sources.create` | custom | none | control |
+| `create_subscription` | L2 | ✔ | `event-notifications.subscriptions.create` | custom | none | control |
+| `create_topic` | L2 | ✔ | `event-notifications.topics.create` | custom | none | control |
 | `delete_destination` | L1 | ✔ | `event-notifications.destinations.delete` | custom | none | control |
+| `delete_source` | L2 | ✔ | `event-notifications.sources.delete` | custom | none | control |
+| `delete_subscription` | L2 | ✔ | `event-notifications.subscriptions.delete` | custom | none | control |
+| `delete_topic` | L2 | ✔ | `event-notifications.topics.delete` | custom | none | control |
 | `get_destination` | L1 | ✔ | `event-notifications.destinations.read` | custom | none | control |
+| `get_source` | L2 | ✔ | `event-notifications.sources.read` | custom | none | control |
+| `get_subscription` | L2 | ✔ | `event-notifications.subscriptions.read` | custom | none | control |
+| `get_topic` | L2 | ✔ | `event-notifications.topics.read` | custom | none | control |
 | `list_destinations` | L1 | ✔ | `event-notifications.destinations.list` | custom | none | control |
+| `list_sources` | L2 | ✔ | `event-notifications.sources.list` | custom | none | control |
+| `list_subscriptions` | L2 | ✔ | `event-notifications.subscriptions.list` | custom | none | control |
+| `list_topics` | L2 | ✔ | `event-notifications.topics.list` | custom | none | control |
+| `replace_topic` | L2 | ✔ | `event-notifications.topics.update` | custom | none | control |
+| `send_notifications` | L2 | ✔ | `event-notifications.notifications.send` | custom | none | data |
 | `test_destination` | L1 | ✔ | `event-notifications.destinations.test` | custom | none | control |
 | `update_destination` | L1 | ✔ | `event-notifications.destinations.update` | custom | none | control |
+| `update_source` | L2 | ✔ | `event-notifications.sources.update` | custom | none | control |
+| `update_subscription` | L2 | ✔ | `event-notifications.subscriptions.update` | custom | none | control |
 
 ### ibm-globalcatalog
 
