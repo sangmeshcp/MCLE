@@ -27,6 +27,14 @@
     "GetObject": "OBJECT_READ",
     "HeadObject": "OBJECT_READ",
     "ListObjects": "OBJECT_INSPECT",
-    "DeleteObject": "OBJECT_DELETE"
+    "DeleteObject": "OBJECT_DELETE",
+    "CreateMultipartUpload": "OBJECT_CREATE",
+    "UploadPart": "OBJECT_CREATE",
+    "CommitMultipartUpload": "OBJECT_CREATE",
+    "AbortMultipartUpload": "OBJECT_DELETE",
+    "ListMultipartUploads": "OBJECT_INSPECT",
+    "ListMultipartUploadParts": "OBJECT_INSPECT",
+    "ListObjectVersions": "OBJECT_INSPECT",
+    "RenameObject": "OBJECT_OVERWRITE"
   }
 }

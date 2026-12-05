@@ -10,36 +10,68 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "cos",
     display: "Cloud Object Storage",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "object"],
     protocol: "ibmS3",
     signing_name: "cos",
 };
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_BUCKET: OpId = OpId(0);
-    pub const DELETE_BUCKET: OpId = OpId(1);
-    pub const DELETE_BUCKET_LIFECYCLE: OpId = OpId(2);
-    pub const DELETE_OBJECT: OpId = OpId(3);
-    pub const GET_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(4);
-    pub const GET_BUCKET_PROTECTION_CONFIGURATION: OpId = OpId(5);
-    pub const GET_BUCKET_VERSIONING: OpId = OpId(6);
-    pub const GET_OBJECT: OpId = OpId(7);
-    pub const GET_OBJECT_LOCK_CONFIGURATION: OpId = OpId(8);
-    pub const HEAD_BUCKET: OpId = OpId(9);
-    pub const HEAD_OBJECT: OpId = OpId(10);
-    pub const LIST_BUCKETS: OpId = OpId(11);
-    pub const LIST_BUCKETS_EXTENDED: OpId = OpId(12);
-    pub const LIST_OBJECT_VERSIONS: OpId = OpId(13);
-    pub const LIST_OBJECTS: OpId = OpId(14);
-    pub const PUT_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(15);
-    pub const PUT_BUCKET_PROTECTION_CONFIGURATION: OpId = OpId(16);
-    pub const PUT_BUCKET_VERSIONING: OpId = OpId(17);
-    pub const PUT_OBJECT: OpId = OpId(18);
-    pub const PUT_OBJECT_LOCK_CONFIGURATION: OpId = OpId(19);
+    pub const ABORT_MULTIPART_UPLOAD: OpId = OpId(0);
+    pub const COMPLETE_MULTIPART_UPLOAD: OpId = OpId(1);
+    pub const CREATE_BUCKET: OpId = OpId(2);
+    pub const CREATE_MULTIPART_UPLOAD: OpId = OpId(3);
+    pub const DELETE_BUCKET: OpId = OpId(4);
+    pub const DELETE_BUCKET_LIFECYCLE: OpId = OpId(5);
+    pub const DELETE_OBJECT: OpId = OpId(6);
+    pub const DELETE_OBJECT_TAGGING: OpId = OpId(7);
+    pub const DELETE_OBJECTS: OpId = OpId(8);
+    pub const GET_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(9);
+    pub const GET_BUCKET_PROTECTION_CONFIGURATION: OpId = OpId(10);
+    pub const GET_BUCKET_VERSIONING: OpId = OpId(11);
+    pub const GET_OBJECT: OpId = OpId(12);
+    pub const GET_OBJECT_LOCK_CONFIGURATION: OpId = OpId(13);
+    pub const GET_OBJECT_TAGGING: OpId = OpId(14);
+    pub const HEAD_BUCKET: OpId = OpId(15);
+    pub const HEAD_OBJECT: OpId = OpId(16);
+    pub const LIST_BUCKETS: OpId = OpId(17);
+    pub const LIST_BUCKETS_EXTENDED: OpId = OpId(18);
+    pub const LIST_MULTIPART_UPLOADS: OpId = OpId(19);
+    pub const LIST_OBJECT_VERSIONS: OpId = OpId(20);
+    pub const LIST_OBJECTS: OpId = OpId(21);
+    pub const LIST_PARTS: OpId = OpId(22);
+    pub const PUT_BUCKET_LIFECYCLE_CONFIGURATION: OpId = OpId(23);
+    pub const PUT_BUCKET_PROTECTION_CONFIGURATION: OpId = OpId(24);
+    pub const PUT_BUCKET_VERSIONING: OpId = OpId(25);
+    pub const PUT_OBJECT: OpId = OpId(26);
+    pub const PUT_OBJECT_LOCK_CONFIGURATION: OpId = OpId(27);
+    pub const PUT_OBJECT_TAGGING: OpId = OpId(28);
+    pub const UPLOAD_PART: OpId = OpId(29);
 }
 
-pub static OPS: [OpMeta; 20] = [
+pub static OPS: [OpMeta; 30] = [
+    OpMeta {
+        name: "abort_multipart_upload",
+        iam_action: IamAction("cloud-object-storage.object.delete_upload"),
+        resource: ResourceExtractor::PathParam("bucket"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "complete_multipart_upload",
+        iam_action: IamAction("cloud-object-storage.object.post_complete_upload"),
+        resource: ResourceExtractor::PathParam("bucket"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+    },
     OpMeta {
         name: "create_bucket",
         iam_action: IamAction("cloud-object-storage.bucket.put_bucket"),
@@ -49,6 +81,17 @@ pub static OPS: [OpMeta; 20] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "create_multipart_upload",
+        iam_action: IamAction("cloud-object-storage.object.post_initiate_upload"),
+        resource: ResourceExtractor::PathParam("bucket"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -77,11 +120,33 @@ pub static OPS: [OpMeta; 20] = [
         name: "delete_object",
         iam_action: IamAction("cloud-object-storage.object.delete"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "delete_object_tagging",
+        iam_action: IamAction("cloud-object-storage.object.delete_tagging"),
+        resource: ResourceExtractor::PathParam("bucket"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "delete_objects",
+        iam_action: IamAction("cloud-object-storage.object.post_multi_delete"),
+        resource: ResourceExtractor::PathParam("bucket"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -121,11 +186,11 @@ pub static OPS: [OpMeta; 20] = [
         name: "get_object",
         iam_action: IamAction("cloud-object-storage.object.get"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -137,6 +202,17 @@ pub static OPS: [OpMeta; 20] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "get_object_tagging",
+        iam_action: IamAction("cloud-object-storage.object.get_tagging"),
+        resource: ResourceExtractor::PathParam("bucket"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -154,11 +230,11 @@ pub static OPS: [OpMeta; 20] = [
         name: "head_object",
         iam_action: IamAction("cloud-object-storage.object.head"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -184,25 +260,47 @@ pub static OPS: [OpMeta; 20] = [
         crud: None,
     },
     OpMeta {
-        name: "list_object_versions",
-        iam_action: IamAction("cloud-object-storage.bucket.get_versions"),
+        name: "list_multipart_uploads",
+        iam_action: IamAction("cloud-object-storage.bucket.get_uploads"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "list_object_versions",
+        iam_action: IamAction("cloud-object-storage.bucket.get_versions"),
+        resource: ResourceExtractor::PathParam("bucket"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
         name: "list_objects",
         iam_action: IamAction("cloud-object-storage.bucket.get"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "list_parts",
+        iam_action: IamAction("cloud-object-storage.object.get_parts"),
+        resource: ResourceExtractor::PathParam("bucket"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -242,11 +340,11 @@ pub static OPS: [OpMeta; 20] = [
         name: "put_object",
         iam_action: IamAction("cloud-object-storage.object.put"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -260,6 +358,28 @@ pub static OPS: [OpMeta; 20] = [
         plane: Plane::Control,
         crud: None,
     },
+    OpMeta {
+        name: "put_object_tagging",
+        iam_action: IamAction("cloud-object-storage.object.put_tagging"),
+        resource: ResourceExtractor::PathParam("bucket"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "upload_part",
+        iam_action: IamAction("cloud-object-storage.object.put_part"),
+        resource: ResourceExtractor::PathParam("bucket"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable {
@@ -268,13 +388,37 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(0),
             matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/{bucket}/{key+}",
+                query: &["uploadId"],
+            },
+        },
+        Route {
+            op: OpId(1),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/{bucket}/{key+}",
+                query: &["uploadId"],
+            },
+        },
+        Route {
+            op: OpId(2),
+            matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{bucket}",
                 query: &[],
             },
         },
         Route {
-            op: OpId(1),
+            op: OpId(3),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/{bucket}/{key+}",
+                query: &["uploads"],
+            },
+        },
+        Route {
+            op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{bucket}",
@@ -282,7 +426,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(2),
+            op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{bucket}",
@@ -290,7 +434,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(3),
+            op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/{bucket}/{key+}",
@@ -298,7 +442,23 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(4),
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/{bucket}/{key+}",
+                query: &["tagging"],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/{bucket}",
+                query: &["delete"],
+            },
+        },
+        Route {
+            op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{bucket}",
@@ -306,7 +466,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(5),
+            op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{bucket}",
@@ -314,7 +474,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(6),
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{bucket}",
@@ -322,51 +482,11 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(7),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/{bucket}/{key+}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(8),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/{bucket}",
-                query: &["object-lock"],
-            },
-        },
-        Route {
-            op: OpId(9),
-            matcher: RouteMatch::Rest {
-                method: "HEAD",
-                path: "/{bucket}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(10),
-            matcher: RouteMatch::Rest {
-                method: "HEAD",
-                path: "/{bucket}/{key+}",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(11),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/",
-                query: &[],
-            },
-        },
-        Route {
             op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/",
-                query: &["extended"],
+                path: "/{bucket}/{key+}",
+                query: &[],
             },
         },
         Route {
@@ -374,11 +494,67 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{bucket}",
-                query: &["versions"],
+                query: &["object-lock"],
             },
         },
         Route {
             op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{bucket}/{key+}",
+                query: &["tagging"],
+            },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "HEAD",
+                path: "/{bucket}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "HEAD",
+                path: "/{bucket}/{key+}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/",
+                query: &["extended"],
+            },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{bucket}",
+                query: &["uploads"],
+            },
+        },
+        Route {
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{bucket}",
+                query: &["versions"],
+            },
+        },
+        Route {
+            op: OpId(21),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/{bucket}",
@@ -386,7 +562,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(15),
+            op: OpId(22),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/{bucket}/{key+}",
+                query: &["uploadId"],
+            },
+        },
+        Route {
+            op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{bucket}",
@@ -394,7 +578,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(16),
+            op: OpId(24),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{bucket}",
@@ -402,7 +586,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(17),
+            op: OpId(25),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{bucket}",
@@ -410,7 +594,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(18),
+            op: OpId(26),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{bucket}/{key+}",
@@ -418,11 +602,27 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(19),
+            op: OpId(27),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{bucket}",
                 query: &["object-lock"],
+            },
+        },
+        Route {
+            op: OpId(28),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{bucket}/{key+}",
+                query: &["tagging"],
+            },
+        },
+        Route {
+            op: OpId(29),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/{bucket}/{key+}",
+                query: &["uploadId"],
             },
         },
     ],

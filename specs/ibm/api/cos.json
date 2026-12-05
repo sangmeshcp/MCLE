@@ -103,6 +103,56 @@
     "operationId": "list_object_versions",
     "x-mcle-iam-action": "cloud-object-storage.bucket.get_versions"
    }
+  },
+  "/{bucket}?delete": {
+   "post": {
+    "operationId": "delete_objects",
+    "x-mcle-iam-action": "cloud-object-storage.object.post_multi_delete"
+   }
+  },
+  "/{bucket}?uploads": {
+   "get": {
+    "operationId": "list_multipart_uploads",
+    "x-mcle-iam-action": "cloud-object-storage.bucket.get_uploads"
+   }
+  },
+  "/{bucket}/{key+}?uploads": {
+   "post": {
+    "operationId": "create_multipart_upload",
+    "x-mcle-iam-action": "cloud-object-storage.object.post_initiate_upload"
+   }
+  },
+  "/{bucket}/{key+}?uploadId": {
+   "put": {
+    "operationId": "upload_part",
+    "x-mcle-iam-action": "cloud-object-storage.object.put_part"
+   },
+   "post": {
+    "operationId": "complete_multipart_upload",
+    "x-mcle-iam-action": "cloud-object-storage.object.post_complete_upload"
+   },
+   "get": {
+    "operationId": "list_parts",
+    "x-mcle-iam-action": "cloud-object-storage.object.get_parts"
+   },
+   "delete": {
+    "operationId": "abort_multipart_upload",
+    "x-mcle-iam-action": "cloud-object-storage.object.delete_upload"
+   }
+  },
+  "/{bucket}/{key+}?tagging": {
+   "get": {
+    "operationId": "get_object_tagging",
+    "x-mcle-iam-action": "cloud-object-storage.object.get_tagging"
+   },
+   "put": {
+    "operationId": "put_object_tagging",
+    "x-mcle-iam-action": "cloud-object-storage.object.put_tagging"
+   },
+   "delete": {
+    "operationId": "delete_object_tagging",
+    "x-mcle-iam-action": "cloud-object-storage.object.delete_tagging"
+   }
   }
  }
 }

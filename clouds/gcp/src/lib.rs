@@ -43,6 +43,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v3/projects/"),
     DetectionRule::PathPrefix("/storage/v1/"),
     DetectionRule::PathPrefix("/upload/storage/v1/"),
+    DetectionRule::PathPrefix("/download/storage/v1/"),
     DetectionRule::PathPrefix("/dns/v1/projects/"),
     DetectionRule::PathPrefix("/bigquery/v2/projects/"),
     DetectionRule::PathPrefix("/compute/v1/projects/"),

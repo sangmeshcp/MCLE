@@ -13,3 +13,6 @@ google-cloud-resource-manager
 oci
 ibm-platform-services
 ibm-secrets-manager-sdk
+azure-storage-blob
+google-cloud-storage
+ibm-cos-sdk

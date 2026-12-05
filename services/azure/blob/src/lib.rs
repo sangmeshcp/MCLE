@@ -2,28 +2,27 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod objects;
 
-use base64::Engine as _;
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
-use mcle_sdk::crud::{CrudRecord, CrudTarget};
+use mcle_sdk::crud::CrudTarget;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, ServiceFacade, ServiceManifest,
 };
+use objects::{Container, Objects};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
-use time::format_description::well_known::Rfc2822;
 
-const BLOB: &str = "blob";
 /// Record type the `storage` service keeps blob containers under (`storageAccounts/…/containers/…`).
 const CONTAINER: &str = "container";
 /// Record type the `storage` service keeps accounts under.
 const ACCOUNT: &str = "account";
 const SERVICE: &str = "blob_service";
 const DEFAULT_PROPERTIES: &str = "<?xml version=\"1.0\" encoding=\"utf-8\"?><StorageServiceProperties><Logging><Version>1.0</Version><Read>false</Read><Write>false</Write><Delete>false</Delete><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></Logging><HourMetrics><Version>1.0</Version><Enabled>true</Enabled><IncludeAPIs>true</IncludeAPIs><RetentionPolicy><Enabled>true</Enabled><Days>7</Days></RetentionPolicy></HourMetrics><MinuteMetrics><Version>1.0</Version><Enabled>false</Enabled><RetentionPolicy><Enabled>false</Enabled></RetentionPolicy></MinuteMetrics><Cors /><DeleteRetentionPolicy><Enabled>false</Enabled></DeleteRetentionPolicy><StaticWebsite><Enabled>false</Enabled></StaticWebsite></StorageServiceProperties>";
-const VERSION: &str = "2025-11-05";
+pub(crate) const VERSION: &str = "2025-11-05";
 /// Content headers a blob keeps, as set on upload (`x-ms-blob-<name>`) and returned (`<name>`).
-const CONTENT: [&str; 5] = [
+pub(crate) const CONTENT: [&str; 5] = [
     "content-type",
     "content-encoding",
     "content-language",
@@ -35,7 +34,7 @@ const CONTENT: [&str; 5] = [
 /// service manages; blobs keep their bytes, content headers, metadata and access tier.
 pub struct Blob {
     generic: GenericCrudFacade,
-    host: Host,
+    objects: Objects,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -49,11 +48,11 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             Arc::new(NoShaper),
         ),
-        host: host.clone(),
+        objects: Objects::new(host),
     })
 }
 
-fn header<'a>(input: &'a OpInput, name: &str) -> Option<&'a str> {
+pub(crate) fn header<'a>(input: &'a OpInput, name: &str) -> Option<&'a str> {
     input
         .headers
         .iter()
@@ -61,7 +60,7 @@ fn header<'a>(input: &'a OpInput, name: &str) -> Option<&'a str> {
         .map(|(_, v)| v.as_str())
 }
 
-fn metadata(input: &OpInput) -> Map<String, Value> {
+pub(crate) fn metadata(input: &OpInput) -> Map<String, Value> {
     input
         .headers
         .iter()
@@ -74,7 +73,7 @@ fn metadata(input: &OpInput) -> Map<String, Value> {
 }
 
 /// A storage error: XML body (none for HEAD), code also in `x-ms-error-code`.
-fn error(method: &str, status: u16, code: &str, message: &str) -> OpOutput {
+pub(crate) fn error(method: &str, status: u16, code: &str, message: &str) -> OpOutput {
     let mut out = if method == "HEAD" {
         OpOutput::empty(status)
     } else {
@@ -94,16 +93,6 @@ fn error(method: &str, status: u16, code: &str, message: &str) -> OpOutput {
 impl Blob {
     fn engine(&self) -> &CrudEngine {
         self.generic.engine()
-    }
-
-    fn now(&self) -> (i64, String) {
-        let t = self.host.clock.now();
-        (
-            t.unix_timestamp(),
-            t.format(&Rfc2822)
-                .unwrap_or_default()
-                .replace("+0000", "GMT"),
-        )
     }
 
     fn container_exists(&self, ctx: &RequestContext, account: &str, container: &str) -> bool {
@@ -189,195 +178,6 @@ impl Blob {
         Ok(out)
     }
 
-    fn record_id(account: &str, container: &str, name: &str) -> String {
-        format!(
-            "blob:{}/{}/{name}",
-            account.to_ascii_lowercase(),
-            container.to_ascii_lowercase()
-        )
-    }
-
-    fn headers(&self, b: &Value) -> Vec<(String, String)> {
-        let mut h = vec![
-            (
-                "etag".into(),
-                b["etag"].as_str().unwrap_or_default().to_string(),
-            ),
-            (
-                "last-modified".into(),
-                b["lastModified"].as_str().unwrap_or_default().to_string(),
-            ),
-            (
-                "x-ms-creation-time".into(),
-                b["created"].as_str().unwrap_or_default().to_string(),
-            ),
-            (
-                "x-ms-blob-type".into(),
-                b["type"].as_str().unwrap_or("BlockBlob").to_string(),
-            ),
-            ("x-ms-lease-state".into(), "available".into()),
-            ("x-ms-lease-status".into(), "unlocked".into()),
-            ("x-ms-server-encrypted".into(), "true".into()),
-            ("x-ms-version".into(), VERSION.into()),
-            ("accept-ranges".into(), "bytes".into()),
-        ];
-        if let Some(md5) = b["md5"].as_str().filter(|m| !m.is_empty()) {
-            h.push(("content-md5".into(), md5.into()));
-        }
-        match b["tier"].as_str() {
-            Some(t) => h.push(("x-ms-access-tier".into(), t.into())),
-            None => {
-                h.push(("x-ms-access-tier".into(), "Hot".into()));
-                h.push(("x-ms-access-tier-inferred".into(), "true".into()));
-            }
-        }
-        for name in CONTENT {
-            if let Some(v) = b["content"][name].as_str() {
-                h.push((name.into(), v.into()));
-            }
-        }
-        for (k, v) in b["metadata"].as_object().into_iter().flatten() {
-            h.push((
-                format!("x-ms-meta-{k}"),
-                v.as_str().unwrap_or_default().into(),
-            ));
-        }
-        h
-    }
-
-    fn touch(&self, body: &mut Value) {
-        let (_, http) = self.now();
-        body["lastModified"] = json!(http);
-        body["etag"] = json!(format!(
-            "\"0x{}\"",
-            self.host.ids.hex(15).to_ascii_uppercase()
-        ));
-    }
-
-    fn upload(
-        &self,
-        ctx: &RequestContext,
-        id: &str,
-        name: &str,
-        parent: String,
-        input: &OpInput,
-    ) -> Result<OpOutput, CloudError> {
-        let engine = self.engine();
-        let sb = &ctx.sandbox;
-        let blob_type = header(input, "x-ms-blob-type").unwrap_or("BlockBlob");
-        let data = input.raw.to_vec();
-        let md5 = base64::engine::general_purpose::STANDARD.encode(md5(&data));
-        let mut content = Map::new();
-        for n in CONTENT {
-            if let Some(v) = header(input, &format!("x-ms-blob-{n}")) {
-                content.insert(n.into(), json!(v));
-            }
-        }
-        if !content.contains_key("content-type") {
-            content.insert("content-type".into(), json!("application/octet-stream"));
-        }
-        let (_, http) = self.now();
-        let previous = engine.get(sb, BLOB, id);
-        let mut body = json!({
-            "name": name,
-            "type": blob_type,
-            "data": base64::engine::general_purpose::STANDARD.encode(&data),
-            "md5": md5,
-            "content": content,
-            "metadata": metadata(input),
-            "created": previous.as_ref().map(|p| p.body["created"].clone()).unwrap_or(json!(http)),
-        });
-        if let Some(t) = header(input, "x-ms-access-tier") {
-            body["tier"] = json!(t);
-        }
-        self.touch(&mut body);
-        match previous {
-            Some(r) => {
-                engine.replace(sb, r, body.clone())?;
-            }
-            None => {
-                let t = CrudTarget {
-                    id: id.to_string(),
-                    name: name.to_string(),
-                    parent,
-                };
-                engine.create(sb, BLOB, &t, body.clone())?;
-            }
-        }
-        let mut out = OpOutput::empty(201);
-        out.headers = vec![
-            (
-                "etag".into(),
-                body["etag"].as_str().unwrap_or_default().into(),
-            ),
-            (
-                "last-modified".into(),
-                body["lastModified"].as_str().unwrap_or_default().into(),
-            ),
-            (
-                "content-md5".into(),
-                body["md5"].as_str().unwrap_or_default().into(),
-            ),
-            ("x-ms-request-server-encrypted".into(), "true".into()),
-            ("x-ms-version".into(), VERSION.into()),
-        ];
-        Ok(out)
-    }
-
-    fn update(
-        &self,
-        ctx: &RequestContext,
-        rec: CrudRecord,
-        op: &str,
-        input: &OpInput,
-    ) -> Result<OpOutput, CloudError> {
-        let mut body = rec.body.clone();
-        match op {
-            "Blob_SetMetadata" => body["metadata"] = Value::Object(metadata(input)),
-            "Blob_SetHTTPHeaders" => {
-                let mut content = Map::new();
-                for n in CONTENT {
-                    if let Some(v) = header(input, &format!("x-ms-blob-{n}")) {
-                        content.insert(n.into(), json!(v));
-                    }
-                }
-                body["content"] = Value::Object(content);
-                body["md5"] = json!(header(input, "x-ms-blob-content-md5").unwrap_or_default());
-            }
-            _ => {
-                let tier = header(input, "x-ms-access-tier").unwrap_or("Hot");
-                if !matches!(tier, "Hot" | "Cool" | "Cold" | "Archive") {
-                    return Ok(error(
-                        &input.method,
-                        400,
-                        "InvalidHeaderValue",
-                        "The value for one of the HTTP headers is not in the correct format.",
-                    ));
-                }
-                body["tier"] = json!(tier);
-            }
-        }
-        if op != "Blob_SetTier" {
-            self.touch(&mut body);
-        }
-        let body = self.engine().replace(&ctx.sandbox, rec, body)?.body;
-        let mut out = OpOutput::empty(200);
-        if op != "Blob_SetTier" {
-            out.headers = vec![
-                (
-                    "etag".into(),
-                    body["etag"].as_str().unwrap_or_default().into(),
-                ),
-                (
-                    "last-modified".into(),
-                    body["lastModified"].as_str().unwrap_or_default().into(),
-                ),
-            ];
-        }
-        out.headers.push(("x-ms-version".into(), VERSION.into()));
-        Ok(out)
-    }
-
     fn handle(
         &self,
         ctx: &RequestContext,
@@ -400,60 +200,19 @@ impl Blob {
                 "The specified container does not exist.",
             ));
         }
-        let id = Self::record_id(&account, &container, &name);
-        let parent = format!(
-            "blob:{}/{}/",
-            account.to_ascii_lowercase(),
-            container.to_ascii_lowercase()
-        );
-        if op == "BlockBlob_Upload" {
-            return self.upload(ctx, &id, &name, parent, input);
-        }
-        let Some(rec) = self.engine().get(&ctx.sandbox, BLOB, &id) else {
-            return Ok(error(
-                method,
-                404,
-                "BlobNotFound",
-                "The specified blob does not exist.",
-            ));
+        let c = Container {
+            key: Objects::bucket_key(&account, &container),
+            versioning: Objects::versioning(self.engine(), &ctx.sandbox, &account),
+            account,
+            name: container,
         };
-        Ok(match op {
-            "Blob_GetProperties" | "Blob_Download" => {
-                let data = base64::engine::general_purpose::STANDARD
-                    .decode(rec.body["data"].as_str().unwrap_or_default())
-                    .unwrap_or_default();
-                let mut out = OpOutput::empty(200);
-                out.headers = self.headers(&rec.body);
-                out.headers
-                    .push(("content-length".into(), data.len().to_string()));
-                if op == "Blob_Download" {
-                    out.body = Body::Bytes {
-                        content_type: rec.body["content"]["content-type"]
-                            .as_str()
-                            .unwrap_or("application/octet-stream")
-                            .into(),
-                        data: data.into(),
-                    };
-                }
-                out
-            }
-            "Blob_Delete" => {
-                self.engine().delete(&ctx.sandbox, BLOB, &id);
-                let mut out = OpOutput::empty(202);
-                out.headers
-                    .push(("x-ms-delete-type-permanent".into(), "true".into()));
-                out
-            }
-            "Blob_SetMetadata" | "Blob_SetHTTPHeaders" | "Blob_SetTier" => {
-                return self.update(ctx, rec, op, input)
-            }
-            _ => return Err(CloudError::not_implemented("blob", op)),
-        })
+        self.objects.adopt_legacy(self.engine(), &ctx.sandbox, &c)?;
+        self.objects.serve(ctx, op, &c, &name, input)
     }
 }
 
 /// MD5 of `data` (RFC 1321), for `Content-MD5`.
-fn md5(data: &[u8]) -> [u8; 16] {
+pub(crate) fn md5(data: &[u8]) -> [u8; 16] {
     const S: [u32; 64] = [
         7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5,
         9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10,

@@ -3,7 +3,7 @@ cloud = "gcp"
 name = "storage"
 display = "Cloud Storage"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "object"]
 owners = ["@mcle/gcp"]
 facade = "custom"
 
@@ -55,24 +55,70 @@ level = "L1"
 
 [ops."objects.insert"]
 custom = true
-level = "L1"
+level = "L2"
+plane = "data"
 
 [ops."objects.insert.media"]
 custom = true
-level = "L1"
+level = "L2"
+plane = "data"
 
 [ops."objects.get"]
 custom = true
-level = "L1"
+level = "L2"
+plane = "data"
 
 [ops."objects.patch"]
 custom = true
-level = "L1"
+level = "L2"
+plane = "data"
 
 [ops."objects.delete"]
 custom = true
-level = "L1"
+level = "L2"
+plane = "data"
 
 [ops."objects.list"]
 custom = true
-level = "L1"
+level = "L2"
+plane = "data"
+
+[ops."objects.update"]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."objects.copy"]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."objects.rewrite"]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."objects.compose"]
+custom = true
+level = "L2"
+plane = "data"
+
+[extra_ops."objects.download"]
+method = "GET"
+path = "/download/storage/v1/b/{bucket}/o/{object}"
+iam_action = "storage.objects.get"
+
+[ops."objects.download"]
+custom = true
+level = "L2"
+plane = "data"
+
+[extra_ops."objects.insert.resumable"]
+method = "PUT"
+path = "/upload/storage/v1/b/{bucket}/o"
+iam_action = "storage.objects.create"
+
+[ops."objects.insert.resumable"]
+custom = true
+level = "L2"
+plane = "data"

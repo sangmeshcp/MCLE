@@ -85,7 +85,7 @@ impl CloudAdapter for OciAdapter {
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() || is_object_data(&head.path) {
+        if raw.is_empty() || is_object_data(&head.method, &head.path) {
             return Ok(Value::Null);
         }
         serde_json::from_slice(raw).map_err(|e| {
@@ -367,9 +367,16 @@ impl CrudShaper for OciShaper {
 }
 
 /// Object Storage object and multipart-part paths, whose bodies are object data, not JSON.
-fn is_object_data(path: &str) -> bool {
+/// Object bytes: any body under `/o/`, and upload parts (`PUT /u/{object}`). Other multipart
+/// upload requests carry JSON.
+fn is_object_data(method: &str, path: &str) -> bool {
     let mut segs = path.trim_start_matches('/').split('/');
-    segs.next() == Some("n")
-        && segs.nth(1) == Some("b")
-        && segs.nth(1).is_some_and(|s| s == "o" || s == "u")
+    if segs.next() != Some("n") || segs.nth(1) != Some("b") {
+        return false;
+    }
+    match segs.nth(1) {
+        Some("o") => true,
+        Some("u") => method.eq_ignore_ascii_case("PUT") && segs.next().is_some(),
+        _ => false,
+    }
 }

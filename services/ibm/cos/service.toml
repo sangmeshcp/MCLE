@@ -3,7 +3,7 @@ cloud = "ibm"
 name = "cos"
 display = "Cloud Object Storage"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "object"]
 owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmS3"
@@ -30,6 +30,8 @@ custom = true
 
 [ops.delete_object]
 custom = true
+level = "L2"
+plane = "data"
 
 [ops.get_bucket_lifecycle_configuration]
 custom = true
@@ -42,6 +44,8 @@ custom = true
 
 [ops.get_object]
 custom = true
+level = "L2"
+plane = "data"
 
 [ops.get_object_lock_configuration]
 custom = true
@@ -51,6 +55,8 @@ custom = true
 
 [ops.head_object]
 custom = true
+level = "L2"
+plane = "data"
 
 [ops.list_buckets]
 custom = true
@@ -60,9 +66,13 @@ custom = true
 
 [ops.list_object_versions]
 custom = true
+level = "L2"
+plane = "data"
 
 [ops.list_objects]
 custom = true
+level = "L2"
+plane = "data"
 
 [ops.put_bucket_lifecycle_configuration]
 custom = true
@@ -75,6 +85,58 @@ custom = true
 
 [ops.put_object]
 custom = true
+level = "L2"
+plane = "data"
 
 [ops.put_object_lock_configuration]
 custom = true
+
+[ops.delete_objects]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.list_multipart_uploads]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.create_multipart_upload]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.upload_part]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.complete_multipart_upload]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.list_parts]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.abort_multipart_upload]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.get_object_tagging]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.put_object_tagging]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.delete_object_tagging]
+custom = true
+level = "L2"
+plane = "data"

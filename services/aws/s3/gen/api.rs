@@ -15,15 +15,15 @@ pub trait Api: Send + Sync {
     async fn abort_multipart_upload(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AbortMultipartUploadRequest>,
+    ) -> Result<AbortMultipartUploadOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn complete_multipart_upload(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CompleteMultipartUploadRequest>,
+    ) -> Result<CompleteMultipartUploadOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn copy_object(
@@ -57,8 +57,8 @@ pub trait Api: Send + Sync {
     async fn create_multipart_upload(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateMultipartUploadRequest>,
+    ) -> Result<CreateMultipartUploadOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_session(
@@ -197,8 +197,8 @@ pub trait Api: Send + Sync {
     async fn delete_objects(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteObjectsRequest>,
+    ) -> Result<DeleteObjectsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_public_access_block(
@@ -512,8 +512,8 @@ pub trait Api: Send + Sync {
     async fn list_multipart_uploads(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListMultipartUploadsRequest>,
+    ) -> Result<ListMultipartUploadsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_object_annotations(
@@ -526,8 +526,8 @@ pub trait Api: Send + Sync {
     async fn list_object_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListObjectVersionsRequest>,
+    ) -> Result<ListObjectVersionsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_objects(
@@ -547,8 +547,8 @@ pub trait Api: Send + Sync {
     async fn list_parts(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListPartsRequest>,
+    ) -> Result<ListPartsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_bucket_abac(
@@ -799,15 +799,15 @@ pub trait Api: Send + Sync {
     async fn upload_part(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UploadPartRequest>,
+    ) -> Result<UploadPartOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn upload_part_copy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UploadPartCopyRequest>,
+    ) -> Result<UploadPartCopyOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn write_get_object_response(
@@ -842,14 +842,14 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::ABORT_MULTIPART_UPLOAD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AbortMultipartUploadRequest = decode(&input.body)?;
             encode(
                 api.abort_multipart_upload(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::COMPLETE_MULTIPART_UPLOAD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CompleteMultipartUploadRequest = decode(&input.body)?;
             encode(
                 api.complete_multipart_upload(ctx, Request { body, raw: input })
                     .await?,
@@ -878,7 +878,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_MULTIPART_UPLOAD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateMultipartUploadRequest = decode(&input.body)?;
             encode(
                 api.create_multipart_upload(ctx, Request { body, raw: input })
                     .await?,
@@ -1015,7 +1015,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_OBJECTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteObjectsRequest = decode(&input.body)?;
             encode(
                 api.delete_objects(ctx, Request { body, raw: input })
                     .await?,
@@ -1318,7 +1318,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_MULTIPART_UPLOADS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListMultipartUploadsRequest = decode(&input.body)?;
             encode(
                 api.list_multipart_uploads(ctx, Request { body, raw: input })
                     .await?,
@@ -1332,7 +1332,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_OBJECT_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListObjectVersionsRequest = decode(&input.body)?;
             encode(
                 api.list_object_versions(ctx, Request { body, raw: input })
                     .await?,
@@ -1350,7 +1350,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_PARTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListPartsRequest = decode(&input.body)?;
             encode(api.list_parts(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_BUCKET_ABAC => {
@@ -1602,11 +1602,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPLOAD_PART => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UploadPartRequest = decode(&input.body)?;
             encode(api.upload_part(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPLOAD_PART_COPY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UploadPartCopyRequest = decode(&input.body)?;
             encode(
                 api.upload_part_copy(ctx, Request { body, raw: input })
                     .await?,

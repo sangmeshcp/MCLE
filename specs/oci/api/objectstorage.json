@@ -56,6 +56,38 @@
       "get": {
         "operationId": "ListObjects"
       }
+    },
+    "/n/{namespaceName}/b/{bucketName}/u": {
+      "post": {
+        "operationId": "CreateMultipartUpload"
+      },
+      "get": {
+        "operationId": "ListMultipartUploads"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/u/{objectName+}": {
+      "put": {
+        "operationId": "UploadPart"
+      },
+      "post": {
+        "operationId": "CommitMultipartUpload"
+      },
+      "delete": {
+        "operationId": "AbortMultipartUpload"
+      },
+      "get": {
+        "operationId": "ListMultipartUploadParts"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/objectversions": {
+      "get": {
+        "operationId": "ListObjectVersions"
+      }
+    },
+    "/n/{namespaceName}/b/{bucketName}/actions/renameObject": {
+      "post": {
+        "operationId": "RenameObject"
+      }
     }
   }
 }

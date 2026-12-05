@@ -29,7 +29,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 74 | 17 | 0 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
-| aws | [S3](#aws-s3) | T0 | custom | 115 | 59 | 56 | 0 | 0 | 115/115 |
+| aws | [S3](#aws-s3) | T0 | custom | 115 | 50 | 46 | 19 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 29 | 13 | 0 | 0 | 42/42 |
@@ -40,7 +40,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 13 | 4 | 9 | 0 | 0 | 13/13 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 17 | 7 | 0 | 10 | 0 | 17/17 |
-| azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 64 | 9 | 0 | 0 | 73/73 |
+| azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 2 | 15 | 0 | 73/73 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
@@ -85,13 +85,13 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 5 | 0 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
 | gcp | [Cloud SQL](#gcp-sql) | T1 | custom | 85 | 64 | 21 | 0 | 0 | 85/85 |
-| gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 87 | 72 | 15 | 0 | 0 | 87/87 |
+| gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 89 | 68 | 9 | 12 | 0 | 89/89 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
-| ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 20 | 0 | 20 | 0 | 0 | 20/20 |
+| ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
@@ -124,7 +124,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
-| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 13 | 1 | 12 | 0 | 0 | 13/13 |
+| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 21 | 1 | 7 | 13 | 0 | 21/21 |
 | oci | [Notifications](#oci-ons) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
@@ -2536,13 +2536,13 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `AbortMultipartUpload` | L0 | — | `s3:AbortMultipartUpload` | — | none | control |
-| `CompleteMultipartUpload` | L0 | — | `s3:CompleteMultipartUpload` | — | none | control |
-| `CopyObject` | L1 | ✔ | `s3:CopyObject` | custom | none | data |
+| `AbortMultipartUpload` | L2 | ✔ | `s3:AbortMultipartUpload` | custom | none | data |
+| `CompleteMultipartUpload` | L2 | ✔ | `s3:CompleteMultipartUpload` | custom | none | data |
+| `CopyObject` | L2 | ✔ | `s3:CopyObject` | custom | none | data |
 | `CreateBucket` | L1 | ✔ | `s3:CreateBucket` | bucket:Create | none | control |
 | `CreateBucketMetadataConfiguration` | L0 | — | `s3:CreateBucketMetadataConfiguration` | — | none | control |
 | `CreateBucketMetadataTableConfiguration` | L0 | — | `s3:CreateBucketMetadataTableConfiguration` | — | none | control |
-| `CreateMultipartUpload` | L0 | — | `s3:CreateMultipartUpload` | — | none | control |
+| `CreateMultipartUpload` | L2 | ✔ | `s3:CreateMultipartUpload` | custom | none | data |
 | `CreateSession` | L0 | — | `s3:CreateSession` | — | none | control |
 | `DeleteBucket` | L1 | ✔ | `s3:DeleteBucket` | bucket:Delete | none | control |
 | `DeleteBucketAnalyticsConfiguration` | L0 | — | `s3:DeleteBucketAnalyticsConfiguration` | — | none | control |
@@ -2559,10 +2559,10 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `DeleteBucketReplication` | L1 | ✔ | `s3:DeleteBucketReplication` | bucket:Update | none | control |
 | `DeleteBucketTagging` | L1 | ✔ | `s3:DeleteBucketTagging` | bucket:Update | none | control |
 | `DeleteBucketWebsite` | L1 | ✔ | `s3:DeleteBucketWebsite` | bucket:Update | none | control |
-| `DeleteObject` | L1 | ✔ | `s3:DeleteObject` | custom | none | data |
+| `DeleteObject` | L2 | ✔ | `s3:DeleteObject` | custom | none | data |
 | `DeleteObjectAnnotation` | L0 | — | `s3:DeleteObjectAnnotation` | — | none | control |
-| `DeleteObjectTagging` | L1 | ✔ | `s3:DeleteObjectTagging` | custom | none | data |
-| `DeleteObjects` | L0 | — | `s3:DeleteObjects` | — | none | control |
+| `DeleteObjectTagging` | L2 | ✔ | `s3:DeleteObjectTagging` | custom | none | data |
+| `DeleteObjects` | L2 | ✔ | `s3:DeleteObjects` | custom | none | data |
 | `DeletePublicAccessBlock` | L1 | ✔ | `s3:DeletePublicAccessBlock` | bucket:Update | none | control |
 | `GetBucketAbac` | L0 | — | `s3:GetBucketAbac` | — | none | control |
 | `GetBucketAccelerateConfiguration` | L1 | ✔ | `s3:GetBucketAccelerateConfiguration` | bucket:Read | none | control |
@@ -2588,31 +2588,31 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `GetBucketTagging` | L1 | ✔ | `s3:GetBucketTagging` | bucket:Read | none | control |
 | `GetBucketVersioning` | L1 | ✔ | `s3:GetBucketVersioning` | bucket:Read | none | control |
 | `GetBucketWebsite` | L1 | ✔ | `s3:GetBucketWebsite` | bucket:Read | none | control |
-| `GetObject` | L1 | ✔ | `s3:GetObject` | custom | none | data |
+| `GetObject` | L2 | ✔ | `s3:GetObject` | custom | none | data |
 | `GetObjectAcl` | L0 | — | `s3:GetObjectAcl` | — | none | control |
 | `GetObjectAnnotation` | L0 | — | `s3:GetObjectAnnotation` | — | none | control |
 | `GetObjectAttributes` | L0 | — | `s3:GetObjectAttributes` | — | none | control |
 | `GetObjectLegalHold` | L0 | — | `s3:GetObjectLegalHold` | — | none | control |
 | `GetObjectLockConfiguration` | L1 | ✔ | `s3:GetObjectLockConfiguration` | bucket:Read | none | control |
 | `GetObjectRetention` | L0 | — | `s3:GetObjectRetention` | — | none | control |
-| `GetObjectTagging` | L1 | ✔ | `s3:GetObjectTagging` | custom | none | data |
+| `GetObjectTagging` | L2 | ✔ | `s3:GetObjectTagging` | custom | none | data |
 | `GetObjectTorrent` | L0 | — | `s3:GetObjectTorrent` | — | none | control |
 | `GetPart` | L0 | — | `s3:GetPart` | — | none | control |
 | `GetPublicAccessBlock` | L1 | ✔ | `s3:GetPublicAccessBlock` | bucket:Read | none | control |
 | `HeadBucket` | L1 | ✔ | `s3:HeadBucket` | bucket:Read | none | control |
-| `HeadObject` | L1 | ✔ | `s3:HeadObject` | custom | none | data |
+| `HeadObject` | L2 | ✔ | `s3:HeadObject` | custom | none | data |
 | `ListBucketAnalyticsConfigurations` | L0 | — | `s3:ListBucketAnalyticsConfigurations` | — | none | control |
 | `ListBucketIntelligentTieringConfigurations` | L0 | — | `s3:ListBucketIntelligentTieringConfigurations` | — | none | control |
 | `ListBucketInventoryConfigurations` | L0 | — | `s3:ListBucketInventoryConfigurations` | — | none | control |
 | `ListBucketMetricsConfigurations` | L0 | — | `s3:ListBucketMetricsConfigurations` | — | none | control |
 | `ListBuckets` | L1 | ✔ | `s3:ListBuckets` | bucket:List | none | control |
 | `ListDirectoryBuckets` | L0 | — | `s3:ListDirectoryBuckets` | — | none | control |
-| `ListMultipartUploads` | L0 | — | `s3:ListMultipartUploads` | — | none | control |
+| `ListMultipartUploads` | L2 | ✔ | `s3:ListMultipartUploads` | custom | none | data |
 | `ListObjectAnnotations` | L0 | — | `s3:ListObjectAnnotations` | — | none | control |
-| `ListObjectVersions` | L0 | — | `s3:ListObjectVersions` | — | none | control |
-| `ListObjects` | L1 | ✔ | `s3:ListObjects` | custom | none | data |
-| `ListObjectsV2` | L1 | ✔ | `s3:ListObjectsV2` | custom | none | data |
-| `ListParts` | L0 | — | `s3:ListParts` | — | none | control |
+| `ListObjectVersions` | L2 | ✔ | `s3:ListObjectVersions` | custom | none | data |
+| `ListObjects` | L2 | ✔ | `s3:ListObjects` | custom | none | data |
+| `ListObjectsV2` | L2 | ✔ | `s3:ListObjectsV2` | custom | none | data |
+| `ListParts` | L2 | ✔ | `s3:ListParts` | custom | none | data |
 | `PutBucketAbac` | L0 | — | `s3:PutBucketAbac` | — | none | control |
 | `PutBucketAccelerateConfiguration` | L1 | ✔ | `s3:PutBucketAccelerateConfiguration` | bucket:Update | none | control |
 | `PutBucketAcl` | L1 | ✔ | `s3:PutBucketAcl` | bucket:Update | none | control |
@@ -2633,13 +2633,13 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `PutBucketTagging` | L1 | ✔ | `s3:PutBucketTagging` | bucket:Update | none | control |
 | `PutBucketVersioning` | L1 | ✔ | `s3:PutBucketVersioning` | bucket:Update | none | control |
 | `PutBucketWebsite` | L1 | ✔ | `s3:PutBucketWebsite` | bucket:Update | none | control |
-| `PutObject` | L1 | ✔ | `s3:PutObject` | custom | none | data |
+| `PutObject` | L2 | ✔ | `s3:PutObject` | custom | none | data |
 | `PutObjectAcl` | L0 | — | `s3:PutObjectAcl` | — | none | control |
 | `PutObjectAnnotation` | L0 | — | `s3:PutObjectAnnotation` | — | none | control |
 | `PutObjectLegalHold` | L0 | — | `s3:PutObjectLegalHold` | — | none | control |
 | `PutObjectLockConfiguration` | L1 | ✔ | `s3:PutObjectLockConfiguration` | bucket:Update | none | control |
 | `PutObjectRetention` | L0 | — | `s3:PutObjectRetention` | — | none | control |
-| `PutObjectTagging` | L1 | ✔ | `s3:PutObjectTagging` | custom | none | data |
+| `PutObjectTagging` | L2 | ✔ | `s3:PutObjectTagging` | custom | none | data |
 | `PutPublicAccessBlock` | L1 | ✔ | `s3:PutPublicAccessBlock` | bucket:Update | none | control |
 | `RenameObject` | L0 | — | `s3:RenameObject` | — | none | control |
 | `RestoreObject` | L0 | — | `s3:RestoreObject` | — | none | control |
@@ -2648,8 +2648,8 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `UpdateBucketMetadataInventoryTableConfiguration` | L0 | — | `s3:UpdateBucketMetadataInventoryTableConfiguration` | — | none | control |
 | `UpdateBucketMetadataJournalTableConfiguration` | L0 | — | `s3:UpdateBucketMetadataJournalTableConfiguration` | — | none | control |
 | `UpdateObjectEncryption` | L0 | — | `s3:UpdateObjectEncryption` | — | none | control |
-| `UploadPart` | L0 | — | `s3:UploadPart` | — | none | control |
-| `UploadPartCopy` | L0 | — | `s3:UploadPartCopy` | — | none | control |
+| `UploadPart` | L2 | ✔ | `s3:UploadPart` | custom | none | data |
+| `UploadPartCopy` | L2 | ✔ | `s3:UploadPartCopy` | custom | none | data |
 | `WriteGetObjectResponse` | L0 | — | `s3:WriteGetObjectResponse` | — | none | control |
 
 ### aws-s3control
@@ -3235,33 +3235,33 @@ Blob storage (data plane) — `mcle-svc-azure-blob` — spec `specs/azure/api/st
 | `Blob_AcquireLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_BreakLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_ChangeLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_CopyFromURL` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `Blob_CopyFromURL` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_CreateSnapshot` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_Delete` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete` | custom | none | data |
+| `Blob_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete` | custom | none | data |
 | `Blob_DeleteImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete` | custom | none | data |
-| `Blob_Download` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
+| `Blob_Download` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
 | `Blob_GetAccountInfo` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
 | `Blob_GetLayout` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
-| `Blob_GetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
+| `Blob_GetProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
 | `Blob_GetTags` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
 | `Blob_Query` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_ReleaseLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_RenewLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_SetExpiry` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_SetHTTPHeaders` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `Blob_SetHTTPHeaders` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_SetImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_SetLegalHold` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_SetMetadata` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `Blob_SetMetadata` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_SetTags` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_SetTier` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `Blob_StartCopyFromURL` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `Blob_SetTier` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `Blob_StartCopyFromURL` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Blob_Undelete` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `BlockBlob_CommitBlockList` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `BlockBlob_GetBlockList` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
-| `BlockBlob_PutBlobFromUrl` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `BlockBlob_StageBlock` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `BlockBlob_CommitBlockList` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `BlockBlob_GetBlockList` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read` | custom | none | data |
+| `BlockBlob_PutBlobFromUrl` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `BlockBlob_StageBlock` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `BlockBlob_StageBlockFromURL` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
-| `BlockBlob_Upload` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
+| `BlockBlob_Upload` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Container_AcquireLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_BreakLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_ChangeLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
@@ -3272,9 +3272,9 @@ Blob storage (data plane) — `mcle-svc-azure-blob` — spec `specs/azure/api/st
 | `Container_GetAccessPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_GetAccountInfo` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_GetProperties` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
-| `Container_ListBlobFlatSegment` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
+| `Container_ListBlobFlatSegment` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_ListBlobFlatSegment_ApacheArrow` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
-| `Container_ListBlobHierarchySegment` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
+| `Container_ListBlobHierarchySegment` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_ListBlobHierarchySegment_ApacheArrow` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | custom | none | data |
 | `Container_ReleaseLease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
 | `Container_Rename` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | custom | none | data |
@@ -7373,21 +7373,23 @@ Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json
 | `objectAccessControls.patch` | L0 | — | `storage.objectAccessControls.update` | — | none | control |
 | `objectAccessControls.update` | L0 | — | `storage.objectAccessControls.update` | — | none | control |
 | `objects.bulkRestore` | L0 | — | `storage.objects.bulkRestore` | — | none | control |
-| `objects.compose` | L0 | — | `storage.objects.compose` | — | none | control |
-| `objects.copy` | L0 | — | `storage.objects.copy` | — | none | control |
-| `objects.delete` | L1 | ✔ | `storage.objects.delete` | custom | none | control |
-| `objects.get` | L1 | ✔ | `storage.objects.get` | custom | none | control |
+| `objects.compose` | L2 | ✔ | `storage.objects.compose` | custom | none | data |
+| `objects.copy` | L2 | ✔ | `storage.objects.copy` | custom | none | data |
+| `objects.delete` | L2 | ✔ | `storage.objects.delete` | custom | none | data |
+| `objects.download` | L2 | ✔ | `storage.objects.get` | custom | none | data |
+| `objects.get` | L2 | ✔ | `storage.objects.get` | custom | none | data |
 | `objects.getIamPolicy` | L0 | — | `storage.objects.getIamPolicy` | — | none | control |
-| `objects.insert` | L1 | ✔ | `storage.objects.insert` | custom | none | control |
-| `objects.insert.media` | L1 | ✔ | `storage.objects.insert` | custom | none | control |
-| `objects.list` | L1 | ✔ | `storage.objects.list` | custom | none | control |
+| `objects.insert` | L2 | ✔ | `storage.objects.insert` | custom | none | data |
+| `objects.insert.media` | L2 | ✔ | `storage.objects.insert` | custom | none | data |
+| `objects.insert.resumable` | L2 | ✔ | `storage.objects.create` | custom | none | data |
+| `objects.list` | L2 | ✔ | `storage.objects.list` | custom | none | data |
 | `objects.move` | L0 | — | `storage.objects.move` | — | none | control |
-| `objects.patch` | L1 | ✔ | `storage.objects.update` | custom | none | control |
+| `objects.patch` | L2 | ✔ | `storage.objects.update` | custom | none | data |
 | `objects.restore` | L0 | — | `storage.objects.restore` | — | none | control |
-| `objects.rewrite` | L0 | — | `storage.objects.rewrite` | — | none | control |
+| `objects.rewrite` | L2 | ✔ | `storage.objects.rewrite` | custom | none | data |
 | `objects.setIamPolicy` | L0 | — | `storage.objects.setIamPolicy` | — | none | control |
 | `objects.testIamPermissions` | L0 | — | `storage.objects.testIamPermissions` | — | none | control |
-| `objects.update` | L0 | — | `storage.objects.update` | — | none | control |
+| `objects.update` | L2 | ✔ | `storage.objects.update` | custom | none | data |
 | `objects.viewFullContext` | L0 | — | `storage.objects.viewFullContext` | — | none | control |
 | `projects.hmacKeys.create` | L0 | — | `storage.hmacKeys.create` | — | none | control |
 | `projects.hmacKeys.delete` | L0 | — | `storage.hmacKeys.delete` | — | none | control |
@@ -7484,26 +7486,36 @@ Cloud Object Storage — `mcle-svc-ibm-cos` — spec `specs/ibm/api/cos.json` (o
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `abort_multipart_upload` | L2 | ✔ | `cloud-object-storage.object.delete_upload` | custom | none | data |
+| `complete_multipart_upload` | L2 | ✔ | `cloud-object-storage.object.post_complete_upload` | custom | none | data |
 | `create_bucket` | L1 | ✔ | `cloud-object-storage.bucket.put_bucket` | custom | none | control |
+| `create_multipart_upload` | L2 | ✔ | `cloud-object-storage.object.post_initiate_upload` | custom | none | data |
 | `delete_bucket` | L1 | ✔ | `cloud-object-storage.bucket.delete_bucket` | custom | none | control |
 | `delete_bucket_lifecycle` | L1 | ✔ | `cloud-object-storage.bucket.delete_lifecycle` | custom | none | control |
-| `delete_object` | L1 | ✔ | `cloud-object-storage.object.delete` | custom | none | control |
+| `delete_object` | L2 | ✔ | `cloud-object-storage.object.delete` | custom | none | data |
+| `delete_object_tagging` | L2 | ✔ | `cloud-object-storage.object.delete_tagging` | custom | none | data |
+| `delete_objects` | L2 | ✔ | `cloud-object-storage.object.post_multi_delete` | custom | none | data |
 | `get_bucket_lifecycle_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_lifecycle` | custom | none | control |
 | `get_bucket_protection_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_protection` | custom | none | control |
 | `get_bucket_versioning` | L1 | ✔ | `cloud-object-storage.bucket.get_versioning` | custom | none | control |
-| `get_object` | L1 | ✔ | `cloud-object-storage.object.get` | custom | none | control |
+| `get_object` | L2 | ✔ | `cloud-object-storage.object.get` | custom | none | data |
 | `get_object_lock_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_object_lock` | custom | none | control |
+| `get_object_tagging` | L2 | ✔ | `cloud-object-storage.object.get_tagging` | custom | none | data |
 | `head_bucket` | L1 | ✔ | `cloud-object-storage.bucket.head_bucket` | custom | none | control |
-| `head_object` | L1 | ✔ | `cloud-object-storage.object.head` | custom | none | control |
+| `head_object` | L2 | ✔ | `cloud-object-storage.object.head` | custom | none | data |
 | `list_buckets` | L1 | ✔ | `cloud-object-storage.account.list_buckets` | custom | none | control |
 | `list_buckets_extended` | L1 | ✔ | `cloud-object-storage.account.list_buckets` | custom | none | control |
-| `list_object_versions` | L1 | ✔ | `cloud-object-storage.bucket.get_versions` | custom | none | control |
-| `list_objects` | L1 | ✔ | `cloud-object-storage.bucket.get` | custom | none | control |
+| `list_multipart_uploads` | L2 | ✔ | `cloud-object-storage.bucket.get_uploads` | custom | none | data |
+| `list_object_versions` | L2 | ✔ | `cloud-object-storage.bucket.get_versions` | custom | none | data |
+| `list_objects` | L2 | ✔ | `cloud-object-storage.bucket.get` | custom | none | data |
+| `list_parts` | L2 | ✔ | `cloud-object-storage.object.get_parts` | custom | none | data |
 | `put_bucket_lifecycle_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_lifecycle` | custom | none | control |
 | `put_bucket_protection_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_protection` | custom | none | control |
 | `put_bucket_versioning` | L1 | ✔ | `cloud-object-storage.bucket.put_versioning` | custom | none | control |
-| `put_object` | L1 | ✔ | `cloud-object-storage.object.put` | custom | none | control |
+| `put_object` | L2 | ✔ | `cloud-object-storage.object.put` | custom | none | data |
 | `put_object_lock_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_object_lock` | custom | none | control |
+| `put_object_tagging` | L2 | ✔ | `cloud-object-storage.object.put_tagging` | custom | none | data |
+| `upload_part` | L2 | ✔ | `cloud-object-storage.object.put_part` | custom | none | data |
 
 ### ibm-cosconfig
 
@@ -8309,19 +8321,27 @@ Object Storage — `mcle-svc-oci-objectstorage` — spec `specs/oci/api/objectst
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `AbortMultipartUpload` | L2 | ✔ | `OBJECT_DELETE` | custom | none | data |
+| `CommitMultipartUpload` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
 | `CreateBucket` | L1 | ✔ | `BUCKET_CREATE` | bucket:Create | none | control |
+| `CreateMultipartUpload` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
 | `DeleteBucket` | L1 | ✔ | `BUCKET_DELETE` | bucket:Delete | none | control |
-| `DeleteObject` | L1 | ✔ | `OBJECT_DELETE` | custom | none | data |
+| `DeleteObject` | L2 | ✔ | `OBJECT_DELETE` | custom | none | data |
 | `GetBucket` | L1 | ✔ | `BUCKET_READ` | bucket:Read | none | control |
 | `GetNamespace` | L1 | ✔ | `OBJECTSTORAGE_NAMESPACE_READ` | custom | none | control |
-| `GetObject` | L1 | ✔ | `OBJECT_READ` | custom | none | data |
+| `GetObject` | L2 | ✔ | `OBJECT_READ` | custom | none | data |
 | `HeadBucket` | L0 | — | `BUCKET_INSPECT` | — | none | control |
-| `HeadObject` | L1 | ✔ | `OBJECT_READ` | custom | none | data |
+| `HeadObject` | L2 | ✔ | `OBJECT_READ` | custom | none | data |
 | `ListBuckets` | L1 | ✔ | `BUCKET_INSPECT` | bucket:List | none | control |
-| `ListObjects` | L1 | ✔ | `OBJECT_INSPECT` | custom | none | data |
+| `ListMultipartUploadParts` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
+| `ListMultipartUploads` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
+| `ListObjectVersions` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
+| `ListObjects` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
 | `ListRetentionRules` | L1 | ✔ | `BUCKET_READ` | custom | none | control |
-| `PutObject` | L1 | ✔ | `OBJECT_CREATE` | custom | none | data |
+| `PutObject` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
+| `RenameObject` | L2 | ✔ | `OBJECT_OVERWRITE` | custom | none | data |
 | `UpdateBucket` | L1 | ✔ | `BUCKET_UPDATE` | bucket:Update | none | control |
+| `UploadPart` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
 
 ### oci-ons
 

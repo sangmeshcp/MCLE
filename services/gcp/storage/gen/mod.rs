@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "storage",
     display: "Cloud Storage",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "object"],
     protocol: "gcpRest",
     signing_name: "storage",
 };
@@ -80,33 +80,35 @@ pub mod op {
     pub const OBJECTS_COMPOSE: OpId = OpId(60);
     pub const OBJECTS_COPY: OpId = OpId(61);
     pub const OBJECTS_DELETE: OpId = OpId(62);
-    pub const OBJECTS_GET: OpId = OpId(63);
-    pub const OBJECTS_GET_IAM_POLICY: OpId = OpId(64);
-    pub const OBJECTS_INSERT: OpId = OpId(65);
-    pub const OBJECTS_INSERT_MEDIA: OpId = OpId(66);
-    pub const OBJECTS_LIST: OpId = OpId(67);
-    pub const OBJECTS_MOVE: OpId = OpId(68);
-    pub const OBJECTS_PATCH: OpId = OpId(69);
-    pub const OBJECTS_RESTORE: OpId = OpId(70);
-    pub const OBJECTS_REWRITE: OpId = OpId(71);
-    pub const OBJECTS_SET_IAM_POLICY: OpId = OpId(72);
-    pub const OBJECTS_TEST_IAM_PERMISSIONS: OpId = OpId(73);
-    pub const OBJECTS_UPDATE: OpId = OpId(74);
-    pub const OBJECTS_VIEW_FULL_CONTEXT: OpId = OpId(75);
-    pub const PROJECTS_HMAC_KEYS_CREATE: OpId = OpId(76);
-    pub const PROJECTS_HMAC_KEYS_DELETE: OpId = OpId(77);
-    pub const PROJECTS_HMAC_KEYS_GET: OpId = OpId(78);
-    pub const PROJECTS_HMAC_KEYS_LIST: OpId = OpId(79);
-    pub const PROJECTS_HMAC_KEYS_UPDATE: OpId = OpId(80);
-    pub const PROJECTS_SERVICE_ACCOUNT_GET: OpId = OpId(81);
-    pub const RAPID_CACHES_DISABLE: OpId = OpId(82);
-    pub const RAPID_CACHES_GET: OpId = OpId(83);
-    pub const RAPID_CACHES_INSERT: OpId = OpId(84);
-    pub const RAPID_CACHES_LIST: OpId = OpId(85);
-    pub const RAPID_CACHES_UPDATE: OpId = OpId(86);
+    pub const OBJECTS_DOWNLOAD: OpId = OpId(63);
+    pub const OBJECTS_GET: OpId = OpId(64);
+    pub const OBJECTS_GET_IAM_POLICY: OpId = OpId(65);
+    pub const OBJECTS_INSERT: OpId = OpId(66);
+    pub const OBJECTS_INSERT_MEDIA: OpId = OpId(67);
+    pub const OBJECTS_INSERT_RESUMABLE: OpId = OpId(68);
+    pub const OBJECTS_LIST: OpId = OpId(69);
+    pub const OBJECTS_MOVE: OpId = OpId(70);
+    pub const OBJECTS_PATCH: OpId = OpId(71);
+    pub const OBJECTS_RESTORE: OpId = OpId(72);
+    pub const OBJECTS_REWRITE: OpId = OpId(73);
+    pub const OBJECTS_SET_IAM_POLICY: OpId = OpId(74);
+    pub const OBJECTS_TEST_IAM_PERMISSIONS: OpId = OpId(75);
+    pub const OBJECTS_UPDATE: OpId = OpId(76);
+    pub const OBJECTS_VIEW_FULL_CONTEXT: OpId = OpId(77);
+    pub const PROJECTS_HMAC_KEYS_CREATE: OpId = OpId(78);
+    pub const PROJECTS_HMAC_KEYS_DELETE: OpId = OpId(79);
+    pub const PROJECTS_HMAC_KEYS_GET: OpId = OpId(80);
+    pub const PROJECTS_HMAC_KEYS_LIST: OpId = OpId(81);
+    pub const PROJECTS_HMAC_KEYS_UPDATE: OpId = OpId(82);
+    pub const PROJECTS_SERVICE_ACCOUNT_GET: OpId = OpId(83);
+    pub const RAPID_CACHES_DISABLE: OpId = OpId(84);
+    pub const RAPID_CACHES_GET: OpId = OpId(85);
+    pub const RAPID_CACHES_INSERT: OpId = OpId(86);
+    pub const RAPID_CACHES_LIST: OpId = OpId(87);
+    pub const RAPID_CACHES_UPDATE: OpId = OpId(88);
 }
 
-pub static OPS: [OpMeta; 87] = [
+pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "anywhereCaches.disable",
         iam_action: IamAction("storage.anywhereCaches.disable"),
@@ -771,44 +773,55 @@ pub static OPS: [OpMeta; 87] = [
         name: "objects.compose",
         iam_action: IamAction("storage.objects.compose"),
         resource: ResourceExtractor::PathParam("destinationObject"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
         name: "objects.copy",
         iam_action: IamAction("storage.objects.copy"),
         resource: ResourceExtractor::PathParam("destinationObject"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
         name: "objects.delete",
         iam_action: IamAction("storage.objects.delete"),
         resource: ResourceExtractor::PathParam("object"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "objects.download",
+        iam_action: IamAction("storage.objects.get"),
+        resource: ResourceExtractor::PathParam("object"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
         name: "objects.get",
         iam_action: IamAction("storage.objects.get"),
         resource: ResourceExtractor::PathParam("object"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -826,33 +839,44 @@ pub static OPS: [OpMeta; 87] = [
         name: "objects.insert",
         iam_action: IamAction("storage.objects.insert"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
         name: "objects.insert.media",
         iam_action: IamAction("storage.objects.insert"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "objects.insert.resumable",
+        iam_action: IamAction("storage.objects.create"),
+        resource: ResourceExtractor::PathParam("bucket"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
         name: "objects.list",
         iam_action: IamAction("storage.objects.list"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -870,11 +894,11 @@ pub static OPS: [OpMeta; 87] = [
         name: "objects.patch",
         iam_action: IamAction("storage.objects.update"),
         resource: ResourceExtractor::PathParam("object"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -892,11 +916,11 @@ pub static OPS: [OpMeta; 87] = [
         name: "objects.rewrite",
         iam_action: IamAction("storage.objects.rewrite"),
         resource: ResourceExtractor::PathParam("destinationObject"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -925,11 +949,11 @@ pub static OPS: [OpMeta; 87] = [
         name: "objects.update",
         iam_action: IamAction("storage.objects.update"),
         resource: ResourceExtractor::PathParam("object"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
-        plane: Plane::Control,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -1130,30 +1154,32 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(60), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{destinationBucket}/o/{destinationObject}/compose", query: &[] } },
     Route { op: OpId(61), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{sourceBucket}/o/{sourceObject}/copyTo/b/{destinationBucket}/o/{destinationObject}", query: &[] } },
     Route { op: OpId(62), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
-    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
-    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/iam", query: &[] } },
-    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o", query: &[] } },
-    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "POST", path: "/upload/storage/v1/b/{bucket}/o", query: &[] } },
-    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o", query: &[] } },
-    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/{sourceObject}/moveTo/o/{destinationObject}", query: &[] } },
-    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
-    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/{object}/restore", query: &[] } },
-    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{sourceBucket}/o/{sourceObject}/rewriteTo/b/{destinationBucket}/o/{destinationObject}", query: &[] } },
-    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/o/{object}/iam", query: &[] } },
-    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/iam/testPermissions", query: &[] } },
-    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
-    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/viewFullContext", query: &[] } },
-    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/projects/{projectId}/hmacKeys", query: &[] } },
-    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
-    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
-    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/hmacKeys", query: &[] } },
-    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
-    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/serviceAccount", query: &[] } },
-    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}/disable", query: &[] } },
-    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}", query: &[] } },
-    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/rapidCaches", query: &[] } },
-    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/rapidCaches", query: &[] } },
-    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}", query: &[] } },
+    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/download/storage/v1/b/{bucket}/o/{object}", query: &[] } },
+    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
+    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/iam", query: &[] } },
+    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o", query: &[] } },
+    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "POST", path: "/upload/storage/v1/b/{bucket}/o", query: &[] } },
+    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "PUT", path: "/upload/storage/v1/b/{bucket}/o", query: &[] } },
+    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o", query: &[] } },
+    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/{sourceObject}/moveTo/o/{destinationObject}", query: &[] } },
+    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
+    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/o/{object}/restore", query: &[] } },
+    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{sourceBucket}/o/{sourceObject}/rewriteTo/b/{destinationBucket}/o/{destinationObject}", query: &[] } },
+    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/o/{object}/iam", query: &[] } },
+    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/iam/testPermissions", query: &[] } },
+    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/b/{bucket}/o/{object}", query: &[] } },
+    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/o/{object}/viewFullContext", query: &[] } },
+    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/projects/{projectId}/hmacKeys", query: &[] } },
+    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "DELETE", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
+    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
+    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/hmacKeys", query: &[] } },
+    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "PUT", path: "/storage/v1/projects/{projectId}/hmacKeys/{accessId}", query: &[] } },
+    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/projects/{projectId}/serviceAccount", query: &[] } },
+    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}/disable", query: &[] } },
+    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}", query: &[] } },
+    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "POST", path: "/storage/v1/b/{bucket}/rapidCaches", query: &[] } },
+    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "GET", path: "/storage/v1/b/{bucket}/rapidCaches", query: &[] } },
+    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "PATCH", path: "/storage/v1/b/{bucket}/rapidCaches/{rapidCacheId}", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

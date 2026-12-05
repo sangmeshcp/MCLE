@@ -115,13 +115,19 @@ fn element(out: &mut String, name: &str, v: &Value) {
 
 /// An XML response whose root element wraps `body`'s members.
 pub fn output(status: u16, root: &str, body: &Value) -> OpOutput {
+    // S3 error documents carry no namespace; S3 clients do not find a namespaced `Code`.
+    let ns = if root == "Error" {
+        ""
+    } else {
+        " xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\""
+    };
     OpOutput {
         status,
         headers: Vec::new(),
         body: Body::Text {
             content_type: "application/xml".into(),
             data: format!(
-                "<?xml version=\"1.0\" encoding=\"UTF-8\"?><{root} xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">{}</{root}>",
+                "<?xml version=\"1.0\" encoding=\"UTF-8\"?><{root}{ns}>{}</{root}>",
                 members(body)
             ),
         },

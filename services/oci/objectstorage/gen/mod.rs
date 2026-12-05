@@ -10,29 +10,59 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "objectstorage",
     display: "Object Storage",
     tier: Tier::T0,
-    engines: &["crud"],
+    engines: &["crud", "object"],
     protocol: "ociRest",
     signing_name: "",
 };
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_BUCKET: OpId = OpId(0);
-    pub const DELETE_BUCKET: OpId = OpId(1);
-    pub const DELETE_OBJECT: OpId = OpId(2);
-    pub const GET_BUCKET: OpId = OpId(3);
-    pub const GET_NAMESPACE: OpId = OpId(4);
-    pub const GET_OBJECT: OpId = OpId(5);
-    pub const HEAD_BUCKET: OpId = OpId(6);
-    pub const HEAD_OBJECT: OpId = OpId(7);
-    pub const LIST_BUCKETS: OpId = OpId(8);
-    pub const LIST_OBJECTS: OpId = OpId(9);
-    pub const LIST_RETENTION_RULES: OpId = OpId(10);
-    pub const PUT_OBJECT: OpId = OpId(11);
-    pub const UPDATE_BUCKET: OpId = OpId(12);
+    pub const ABORT_MULTIPART_UPLOAD: OpId = OpId(0);
+    pub const COMMIT_MULTIPART_UPLOAD: OpId = OpId(1);
+    pub const CREATE_BUCKET: OpId = OpId(2);
+    pub const CREATE_MULTIPART_UPLOAD: OpId = OpId(3);
+    pub const DELETE_BUCKET: OpId = OpId(4);
+    pub const DELETE_OBJECT: OpId = OpId(5);
+    pub const GET_BUCKET: OpId = OpId(6);
+    pub const GET_NAMESPACE: OpId = OpId(7);
+    pub const GET_OBJECT: OpId = OpId(8);
+    pub const HEAD_BUCKET: OpId = OpId(9);
+    pub const HEAD_OBJECT: OpId = OpId(10);
+    pub const LIST_BUCKETS: OpId = OpId(11);
+    pub const LIST_MULTIPART_UPLOAD_PARTS: OpId = OpId(12);
+    pub const LIST_MULTIPART_UPLOADS: OpId = OpId(13);
+    pub const LIST_OBJECT_VERSIONS: OpId = OpId(14);
+    pub const LIST_OBJECTS: OpId = OpId(15);
+    pub const LIST_RETENTION_RULES: OpId = OpId(16);
+    pub const PUT_OBJECT: OpId = OpId(17);
+    pub const RENAME_OBJECT: OpId = OpId(18);
+    pub const UPDATE_BUCKET: OpId = OpId(19);
+    pub const UPLOAD_PART: OpId = OpId(20);
 }
 
-pub static OPS: [OpMeta; 13] = [
+pub static OPS: [OpMeta; 21] = [
+    OpMeta {
+        name: "AbortMultipartUpload",
+        iam_action: IamAction("OBJECT_DELETE"),
+        resource: ResourceExtractor::PathParam("bucketName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "CommitMultipartUpload",
+        iam_action: IamAction("OBJECT_CREATE"),
+        resource: ResourceExtractor::PathParam("bucketName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+    },
     OpMeta {
         name: "CreateBucket",
         iam_action: IamAction("BUCKET_CREATE"),
@@ -46,6 +76,17 @@ pub static OPS: [OpMeta; 13] = [
             resource: "bucket",
             verb: CrudVerb::Create,
         }),
+    },
+    OpMeta {
+        name: "CreateMultipartUpload",
+        iam_action: IamAction("OBJECT_CREATE"),
+        resource: ResourceExtractor::PathParam("bucketName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
     },
     OpMeta {
         name: "DeleteBucket",
@@ -65,7 +106,7 @@ pub static OPS: [OpMeta; 13] = [
         name: "DeleteObject",
         iam_action: IamAction("OBJECT_DELETE"),
         resource: ResourceExtractor::PathParam("bucketName"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -101,7 +142,7 @@ pub static OPS: [OpMeta; 13] = [
         name: "GetObject",
         iam_action: IamAction("OBJECT_READ"),
         resource: ResourceExtractor::PathParam("bucketName"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -123,7 +164,7 @@ pub static OPS: [OpMeta; 13] = [
         name: "HeadObject",
         iam_action: IamAction("OBJECT_READ"),
         resource: ResourceExtractor::PathParam("bucketName"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -145,10 +186,43 @@ pub static OPS: [OpMeta; 13] = [
         }),
     },
     OpMeta {
+        name: "ListMultipartUploadParts",
+        iam_action: IamAction("OBJECT_INSPECT"),
+        resource: ResourceExtractor::PathParam("bucketName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListMultipartUploads",
+        iam_action: IamAction("OBJECT_INSPECT"),
+        resource: ResourceExtractor::PathParam("bucketName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListObjectVersions",
+        iam_action: IamAction("OBJECT_INSPECT"),
+        resource: ResourceExtractor::PathParam("bucketName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
         name: "ListObjects",
         iam_action: IamAction("OBJECT_INSPECT"),
         resource: ResourceExtractor::PathParam("bucketName"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -170,10 +244,21 @@ pub static OPS: [OpMeta; 13] = [
         name: "PutObject",
         iam_action: IamAction("OBJECT_CREATE"),
         resource: ResourceExtractor::PathParam("bucketName"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "RenameObject",
+        iam_action: IamAction("OBJECT_OVERWRITE"),
+        resource: ResourceExtractor::PathParam("bucketName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Data,
         crud: None,
     },
@@ -191,6 +276,17 @@ pub static OPS: [OpMeta; 13] = [
             verb: CrudVerb::Update,
         }),
     },
+    OpMeta {
+        name: "UploadPart",
+        iam_action: IamAction("OBJECT_CREATE"),
+        resource: ResourceExtractor::PathParam("bucketName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable {
@@ -199,47 +295,47 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(0),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/n/{namespaceName}/b/",
+                method: "DELETE",
+                path: "/n/{namespaceName}/b/{bucketName}/u/{objectName+}",
                 query: &[],
             },
         },
         Route {
             op: OpId(1),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/n/{namespaceName}/b/{bucketName}/",
+                method: "POST",
+                path: "/n/{namespaceName}/b/{bucketName}/u/{objectName+}",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
+                method: "POST",
+                path: "/n/{namespaceName}/b/",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/n/{namespaceName}/b/{bucketName}/",
+                method: "POST",
+                path: "/n/{namespaceName}/b/{bucketName}/u",
                 query: &[],
             },
         },
         Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/n/",
+                method: "DELETE",
+                path: "/n/{namespaceName}/b/{bucketName}/",
                 query: &[],
             },
         },
         Route {
             op: OpId(5),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
                 query: &[],
             },
@@ -247,7 +343,7 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(6),
             matcher: RouteMatch::Rest {
-                method: "HEAD",
+                method: "GET",
                 path: "/n/{namespaceName}/b/{bucketName}/",
                 query: &[],
             },
@@ -255,8 +351,8 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(7),
             matcher: RouteMatch::Rest {
-                method: "HEAD",
-                path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
+                method: "GET",
+                path: "/n/",
                 query: &[],
             },
         },
@@ -264,12 +360,60 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/n/{namespaceName}/b/",
+                path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
                 query: &[],
             },
         },
         Route {
             op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "HEAD",
+                path: "/n/{namespaceName}/b/{bucketName}/",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "HEAD",
+                path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/n/{namespaceName}/b/",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/n/{namespaceName}/b/{bucketName}/u/{objectName+}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/n/{namespaceName}/b/{bucketName}/u",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/n/{namespaceName}/b/{bucketName}/objectversions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/n/{namespaceName}/b/{bucketName}/o",
@@ -277,7 +421,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(10),
+            op: OpId(16),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/n/{namespaceName}/b/{bucketName}/retentionRules",
@@ -285,7 +429,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(11),
+            op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/n/{namespaceName}/b/{bucketName}/o/{objectName+}",
@@ -293,10 +437,26 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(12),
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/n/{namespaceName}/b/{bucketName}/actions/renameObject",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/n/{namespaceName}/b/{bucketName}/",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/n/{namespaceName}/b/{bucketName}/u/{objectName+}",
                 query: &[],
             },
         },

@@ -12,7 +12,28 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn abort_multipart_upload(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn commit_multipart_upload(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_bucket(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_multipart_upload(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -75,6 +96,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_multipart_upload_parts(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_multipart_uploads(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_object_versions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_objects(
         &self,
         ctx: &RequestContext,
@@ -96,7 +138,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn rename_object(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_bucket(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn upload_part(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -127,9 +183,30 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::ABORT_MULTIPART_UPLOAD => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.abort_multipart_upload(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::COMMIT_MULTIPART_UPLOAD => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.commit_multipart_upload(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_BUCKET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_bucket(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_MULTIPART_UPLOAD => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_multipart_upload(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::DELETE_BUCKET => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -163,6 +240,27 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_buckets(ctx, Request { body, raw: input }).await?)
         }
+        super::op::LIST_MULTIPART_UPLOAD_PARTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_multipart_upload_parts(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_MULTIPART_UPLOADS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_multipart_uploads(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_OBJECT_VERSIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_object_versions(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_OBJECTS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_objects(ctx, Request { body, raw: input }).await?)
@@ -178,9 +276,17 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.put_object(ctx, Request { body, raw: input }).await?)
         }
+        super::op::RENAME_OBJECT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.rename_object(ctx, Request { body, raw: input }).await?)
+        }
         super::op::UPDATE_BUCKET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_bucket(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPLOAD_PART => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.upload_part(ctx, Request { body, raw: input }).await?)
         }
         _ => Err(CloudError::internal("unknown op id")),
     }
