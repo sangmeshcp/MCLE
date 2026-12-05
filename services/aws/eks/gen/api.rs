@@ -22,8 +22,8 @@ pub trait Api: Send + Sync {
     async fn associate_access_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AssociateAccessPolicyRequest>,
+    ) -> Result<AssociateAccessPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn associate_encryption_config(
@@ -50,15 +50,15 @@ pub trait Api: Send + Sync {
     async fn create_access_entry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateAccessEntryRequest>,
+    ) -> Result<CreateAccessEntryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_addon(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateAddonRequest>,
+    ) -> Result<CreateAddonResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_capability(
@@ -78,8 +78,8 @@ pub trait Api: Send + Sync {
     async fn create_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateClusterRequest>,
+    ) -> Result<CreateClusterResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_eks_anywhere_subscription(
@@ -92,36 +92,36 @@ pub trait Api: Send + Sync {
     async fn create_fargate_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateFargateProfileRequest>,
+    ) -> Result<CreateFargateProfileResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_nodegroup(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateNodegroupRequest>,
+    ) -> Result<CreateNodegroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_pod_identity_association(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreatePodIdentityAssociationRequest>,
+    ) -> Result<CreatePodIdentityAssociationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_access_entry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteAccessEntryRequest>,
+    ) -> Result<DeleteAccessEntryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_addon(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteAddonRequest>,
+    ) -> Result<DeleteAddonResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_capability(
@@ -141,8 +141,8 @@ pub trait Api: Send + Sync {
     async fn delete_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteClusterRequest>,
+    ) -> Result<DeleteClusterResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_eks_anywhere_subscription(
@@ -155,22 +155,22 @@ pub trait Api: Send + Sync {
     async fn delete_fargate_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteFargateProfileRequest>,
+    ) -> Result<DeleteFargateProfileResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_nodegroup(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteNodegroupRequest>,
+    ) -> Result<DeleteNodegroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_pod_identity_association(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeletePodIdentityAssociationRequest>,
+    ) -> Result<DeletePodIdentityAssociationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn deregister_cluster(
@@ -183,15 +183,15 @@ pub trait Api: Send + Sync {
     async fn describe_access_entry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAccessEntryRequest>,
+    ) -> Result<DescribeAccessEntryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_addon(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAddonRequest>,
+    ) -> Result<DescribeAddonResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_addon_configuration(
@@ -204,8 +204,8 @@ pub trait Api: Send + Sync {
     async fn describe_addon_versions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAddonVersionsRequest>,
+    ) -> Result<DescribeAddonVersionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_capability(
@@ -225,8 +225,8 @@ pub trait Api: Send + Sync {
     async fn describe_cluster(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeClusterRequest>,
+    ) -> Result<DescribeClusterResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_cluster_versions(
@@ -246,8 +246,8 @@ pub trait Api: Send + Sync {
     async fn describe_fargate_profile(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeFargateProfileRequest>,
+    ) -> Result<DescribeFargateProfileResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_identity_provider_config(
@@ -274,29 +274,29 @@ pub trait Api: Send + Sync {
     async fn describe_nodegroup(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeNodegroupRequest>,
+    ) -> Result<DescribeNodegroupResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_pod_identity_association(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribePodIdentityAssociationRequest>,
+    ) -> Result<DescribePodIdentityAssociationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeUpdateRequest>,
+    ) -> Result<DescribeUpdateResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disassociate_access_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DisassociateAccessPolicyRequest>,
+    ) -> Result<DisassociateAccessPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disassociate_identity_provider_config(
@@ -309,29 +309,29 @@ pub trait Api: Send + Sync {
     async fn list_access_entries(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListAccessEntriesRequest>,
+    ) -> Result<ListAccessEntriesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_access_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListAccessPoliciesRequest>,
+    ) -> Result<ListAccessPoliciesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_addons(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListAddonsRequest>,
+    ) -> Result<ListAddonsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_associated_access_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListAssociatedAccessPoliciesRequest>,
+    ) -> Result<ListAssociatedAccessPoliciesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_capabilities(
@@ -351,8 +351,8 @@ pub trait Api: Send + Sync {
     async fn list_clusters(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListClustersRequest>,
+    ) -> Result<ListClustersResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_eks_anywhere_subscriptions(
@@ -365,8 +365,8 @@ pub trait Api: Send + Sync {
     async fn list_fargate_profiles(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListFargateProfilesRequest>,
+    ) -> Result<ListFargateProfilesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_identity_provider_configs(
@@ -386,29 +386,29 @@ pub trait Api: Send + Sync {
     async fn list_nodegroups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListNodegroupsRequest>,
+    ) -> Result<ListNodegroupsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_pod_identity_associations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListPodIdentityAssociationsRequest>,
+    ) -> Result<ListPodIdentityAssociationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_tags_for_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListTagsForResourceRequest>,
+    ) -> Result<ListTagsForResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_updates(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListUpdatesRequest>,
+    ) -> Result<ListUpdatesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn register_cluster(
@@ -428,29 +428,29 @@ pub trait Api: Send + Sync {
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TagResourceRequest>,
+    ) -> Result<TagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UntagResourceRequest>,
+    ) -> Result<UntagResourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_access_entry(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateAccessEntryRequest>,
+    ) -> Result<UpdateAccessEntryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_addon(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateAddonRequest>,
+    ) -> Result<UpdateAddonResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_capability(
@@ -463,15 +463,15 @@ pub trait Api: Send + Sync {
     async fn update_cluster_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateClusterConfigRequest>,
+    ) -> Result<UpdateClusterConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_cluster_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateClusterVersionRequest>,
+    ) -> Result<UpdateClusterVersionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_eks_anywhere_subscription(
@@ -484,22 +484,22 @@ pub trait Api: Send + Sync {
     async fn update_nodegroup_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateNodegroupConfigRequest>,
+    ) -> Result<UpdateNodegroupConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_nodegroup_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateNodegroupVersionRequest>,
+    ) -> Result<UpdateNodegroupVersionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_pod_identity_association(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdatePodIdentityAssociationRequest>,
+    ) -> Result<UpdatePodIdentityAssociationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -534,7 +534,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ASSOCIATE_ACCESS_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AssociateAccessPolicyRequest = decode(&input.body)?;
             encode(
                 api.associate_access_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -559,14 +559,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.cancel_update(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_ACCESS_ENTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateAccessEntryRequest = decode(&input.body)?;
             encode(
                 api.create_access_entry(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_ADDON => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateAddonRequest = decode(&input.body)?;
             encode(api.create_addon(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_CAPABILITY => {
@@ -584,7 +584,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateClusterRequest = decode(&input.body)?;
             encode(
                 api.create_cluster(ctx, Request { body, raw: input })
                     .await?,
@@ -598,35 +598,35 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_FARGATE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateFargateProfileRequest = decode(&input.body)?;
             encode(
                 api.create_fargate_profile(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_NODEGROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateNodegroupRequest = decode(&input.body)?;
             encode(
                 api.create_nodegroup(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CREATE_POD_IDENTITY_ASSOCIATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreatePodIdentityAssociationRequest = decode(&input.body)?;
             encode(
                 api.create_pod_identity_association(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_ACCESS_ENTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteAccessEntryRequest = decode(&input.body)?;
             encode(
                 api.delete_access_entry(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_ADDON => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteAddonRequest = decode(&input.body)?;
             encode(api.delete_addon(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_CAPABILITY => {
@@ -644,7 +644,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteClusterRequest = decode(&input.body)?;
             encode(
                 api.delete_cluster(ctx, Request { body, raw: input })
                     .await?,
@@ -658,21 +658,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_FARGATE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteFargateProfileRequest = decode(&input.body)?;
             encode(
                 api.delete_fargate_profile(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_NODEGROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteNodegroupRequest = decode(&input.body)?;
             encode(
                 api.delete_nodegroup(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_POD_IDENTITY_ASSOCIATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeletePodIdentityAssociationRequest = decode(&input.body)?;
             encode(
                 api.delete_pod_identity_association(ctx, Request { body, raw: input })
                     .await?,
@@ -686,14 +686,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ACCESS_ENTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAccessEntryRequest = decode(&input.body)?;
             encode(
                 api.describe_access_entry(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_ADDON => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAddonRequest = decode(&input.body)?;
             encode(
                 api.describe_addon(ctx, Request { body, raw: input })
                     .await?,
@@ -707,7 +707,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ADDON_VERSIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAddonVersionsRequest = decode(&input.body)?;
             encode(
                 api.describe_addon_versions(ctx, Request { body, raw: input })
                     .await?,
@@ -728,7 +728,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_CLUSTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeClusterRequest = decode(&input.body)?;
             encode(
                 api.describe_cluster(ctx, Request { body, raw: input })
                     .await?,
@@ -749,7 +749,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_FARGATE_PROFILE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeFargateProfileRequest = decode(&input.body)?;
             encode(
                 api.describe_fargate_profile(ctx, Request { body, raw: input })
                     .await?,
@@ -777,28 +777,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_NODEGROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeNodegroupRequest = decode(&input.body)?;
             encode(
                 api.describe_nodegroup(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_POD_IDENTITY_ASSOCIATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribePodIdentityAssociationRequest = decode(&input.body)?;
             encode(
                 api.describe_pod_identity_association(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeUpdateRequest = decode(&input.body)?;
             encode(
                 api.describe_update(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DISASSOCIATE_ACCESS_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisassociateAccessPolicyRequest = decode(&input.body)?;
             encode(
                 api.disassociate_access_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -812,25 +812,25 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ACCESS_ENTRIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListAccessEntriesRequest = decode(&input.body)?;
             encode(
                 api.list_access_entries(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_ACCESS_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListAccessPoliciesRequest = decode(&input.body)?;
             encode(
                 api.list_access_policies(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_ADDONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListAddonsRequest = decode(&input.body)?;
             encode(api.list_addons(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_ASSOCIATED_ACCESS_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListAssociatedAccessPoliciesRequest = decode(&input.body)?;
             encode(
                 api.list_associated_access_policies(ctx, Request { body, raw: input })
                     .await?,
@@ -851,7 +851,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_CLUSTERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListClustersRequest = decode(&input.body)?;
             encode(api.list_clusters(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_EKS_ANYWHERE_SUBSCRIPTIONS => {
@@ -862,7 +862,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_FARGATE_PROFILES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListFargateProfilesRequest = decode(&input.body)?;
             encode(
                 api.list_fargate_profiles(ctx, Request { body, raw: input })
                     .await?,
@@ -880,28 +880,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_insights(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_NODEGROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListNodegroupsRequest = decode(&input.body)?;
             encode(
                 api.list_nodegroups(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_POD_IDENTITY_ASSOCIATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListPodIdentityAssociationsRequest = decode(&input.body)?;
             encode(
                 api.list_pod_identity_associations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_TAGS_FOR_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListTagsForResourceRequest = decode(&input.body)?;
             encode(
                 api.list_tags_for_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_UPDATES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListUpdatesRequest = decode(&input.body)?;
             encode(api.list_updates(ctx, Request { body, raw: input }).await?)
         }
         super::op::REGISTER_CLUSTER => {
@@ -919,25 +919,25 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::TAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TagResourceRequest = decode(&input.body)?;
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceRequest = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_ACCESS_ENTRY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateAccessEntryRequest = decode(&input.body)?;
             encode(
                 api.update_access_entry(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_ADDON => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateAddonRequest = decode(&input.body)?;
             encode(api.update_addon(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_CAPABILITY => {
@@ -948,14 +948,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CLUSTER_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateClusterConfigRequest = decode(&input.body)?;
             encode(
                 api.update_cluster_config(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_CLUSTER_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateClusterVersionRequest = decode(&input.body)?;
             encode(
                 api.update_cluster_version(ctx, Request { body, raw: input })
                     .await?,
@@ -969,21 +969,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_NODEGROUP_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateNodegroupConfigRequest = decode(&input.body)?;
             encode(
                 api.update_nodegroup_config(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_NODEGROUP_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateNodegroupVersionRequest = decode(&input.body)?;
             encode(
                 api.update_nodegroup_version(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_POD_IDENTITY_ASSOCIATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdatePodIdentityAssociationRequest = decode(&input.body)?;
             encode(
                 api.update_pod_identity_association(ctx, Request { body, raw: input })
                     .await?,

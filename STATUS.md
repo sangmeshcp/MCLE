@@ -19,7 +19,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EC2](#aws-ec2) | T0 | custom | 862 | 801 | 61 | 0 | 0 | 862/862 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | generic | 62 | 55 | 7 | 0 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 9 | 0 | 0 | 88/88 |
-| aws | [Elastic Kubernetes Service](#aws-eks) | T1 | generic | 70 | 70 | 0 | 0 | 0 | 70/70 |
+| aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T1 | custom | 77 | 49 | 28 | 0 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 34 | 17 | 0 | 0 | 51/51 |
 | aws | [EventBridge](#aws-events) | T0 | generic | 57 | 48 | 9 | 0 | 0 | 57/57 |
@@ -1646,75 +1646,75 @@ Elastic Kubernetes Service — `mcle-svc-aws-eks` — spec `specs/aws/api/eks.js
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `ActivateCertificateAuthority` | L0 | — | `eks:ActivateCertificateAuthority` | — | none | control |
-| `AssociateAccessPolicy` | L0 | — | `eks:AssociateAccessPolicy` | — | none | control |
+| `AssociateAccessPolicy` | L1 | ✔ | `eks:AssociateAccessPolicy` | custom | none | control |
 | `AssociateEncryptionConfig` | L0 | — | `eks:AssociateEncryptionConfig` | — | none | control |
 | `AssociateIdentityProviderConfig` | L0 | — | `eks:AssociateIdentityProviderConfig` | — | none | control |
 | `CancelUpdate` | L0 | — | `eks:CancelUpdate` | — | none | control |
-| `CreateAccessEntry` | L0 | — | `eks:CreateAccessEntry` | — | none | control |
-| `CreateAddon` | L0 | — | `eks:CreateAddon` | — | none | control |
+| `CreateAccessEntry` | L1 | ✔ | `eks:CreateAccessEntry` | custom | none | control |
+| `CreateAddon` | L1 | ✔ | `eks:CreateAddon` | custom | none | control |
 | `CreateCapability` | L0 | — | `eks:CreateCapability` | — | none | control |
 | `CreateCertificateAuthority` | L0 | — | `eks:CreateCertificateAuthority` | — | none | control |
-| `CreateCluster` | L0 | — | `eks:CreateCluster` | — | none | control |
+| `CreateCluster` | L1 | ✔ | `eks:CreateCluster` | custom | none | control |
 | `CreateEksAnywhereSubscription` | L0 | — | `eks:CreateEksAnywhereSubscription` | — | none | control |
-| `CreateFargateProfile` | L0 | — | `eks:CreateFargateProfile` | — | none | control |
-| `CreateNodegroup` | L0 | — | `eks:CreateNodegroup` | — | none | control |
-| `CreatePodIdentityAssociation` | L0 | — | `eks:CreatePodIdentityAssociation` | — | none | control |
-| `DeleteAccessEntry` | L0 | — | `eks:DeleteAccessEntry` | — | none | control |
-| `DeleteAddon` | L0 | — | `eks:DeleteAddon` | — | none | control |
+| `CreateFargateProfile` | L1 | ✔ | `eks:CreateFargateProfile` | custom | none | control |
+| `CreateNodegroup` | L1 | ✔ | `eks:CreateNodegroup` | custom | none | control |
+| `CreatePodIdentityAssociation` | L1 | ✔ | `eks:CreatePodIdentityAssociation` | custom | none | control |
+| `DeleteAccessEntry` | L1 | ✔ | `eks:DeleteAccessEntry` | custom | none | control |
+| `DeleteAddon` | L1 | ✔ | `eks:DeleteAddon` | custom | none | control |
 | `DeleteCapability` | L0 | — | `eks:DeleteCapability` | — | none | control |
 | `DeleteCertificateAuthority` | L0 | — | `eks:DeleteCertificateAuthority` | — | none | control |
-| `DeleteCluster` | L0 | — | `eks:DeleteCluster` | — | none | control |
+| `DeleteCluster` | L1 | ✔ | `eks:DeleteCluster` | custom | none | control |
 | `DeleteEksAnywhereSubscription` | L0 | — | `eks:DeleteEksAnywhereSubscription` | — | none | control |
-| `DeleteFargateProfile` | L0 | — | `eks:DeleteFargateProfile` | — | none | control |
-| `DeleteNodegroup` | L0 | — | `eks:DeleteNodegroup` | — | none | control |
-| `DeletePodIdentityAssociation` | L0 | — | `eks:DeletePodIdentityAssociation` | — | none | control |
+| `DeleteFargateProfile` | L1 | ✔ | `eks:DeleteFargateProfile` | custom | none | control |
+| `DeleteNodegroup` | L1 | ✔ | `eks:DeleteNodegroup` | custom | none | control |
+| `DeletePodIdentityAssociation` | L1 | ✔ | `eks:DeletePodIdentityAssociation` | custom | none | control |
 | `DeregisterCluster` | L0 | — | `eks:DeregisterCluster` | — | none | control |
-| `DescribeAccessEntry` | L0 | — | `eks:DescribeAccessEntry` | — | none | control |
-| `DescribeAddon` | L0 | — | `eks:DescribeAddon` | — | none | control |
+| `DescribeAccessEntry` | L1 | ✔ | `eks:DescribeAccessEntry` | custom | none | control |
+| `DescribeAddon` | L1 | ✔ | `eks:DescribeAddon` | custom | none | control |
 | `DescribeAddonConfiguration` | L0 | — | `eks:DescribeAddonConfiguration` | — | none | control |
-| `DescribeAddonVersions` | L0 | — | `eks:DescribeAddonVersions` | — | none | control |
+| `DescribeAddonVersions` | L1 | ✔ | `eks:DescribeAddonVersions` | custom | none | control |
 | `DescribeCapability` | L0 | — | `eks:DescribeCapability` | — | none | control |
 | `DescribeCertificateAuthority` | L0 | — | `eks:DescribeCertificateAuthority` | — | none | control |
-| `DescribeCluster` | L0 | — | `eks:DescribeCluster` | — | none | control |
+| `DescribeCluster` | L1 | ✔ | `eks:DescribeCluster` | custom | none | control |
 | `DescribeClusterVersions` | L0 | — | `eks:DescribeClusterVersions` | — | none | control |
 | `DescribeEksAnywhereSubscription` | L0 | — | `eks:DescribeEksAnywhereSubscription` | — | none | control |
-| `DescribeFargateProfile` | L0 | — | `eks:DescribeFargateProfile` | — | none | control |
+| `DescribeFargateProfile` | L1 | ✔ | `eks:DescribeFargateProfile` | custom | none | control |
 | `DescribeIdentityProviderConfig` | L0 | — | `eks:DescribeIdentityProviderConfig` | — | none | control |
 | `DescribeInsight` | L0 | — | `eks:DescribeInsight` | — | none | control |
 | `DescribeInsightsRefresh` | L0 | — | `eks:DescribeInsightsRefresh` | — | none | control |
-| `DescribeNodegroup` | L0 | — | `eks:DescribeNodegroup` | — | none | control |
-| `DescribePodIdentityAssociation` | L0 | — | `eks:DescribePodIdentityAssociation` | — | none | control |
-| `DescribeUpdate` | L0 | — | `eks:DescribeUpdate` | — | none | control |
-| `DisassociateAccessPolicy` | L0 | — | `eks:DisassociateAccessPolicy` | — | none | control |
+| `DescribeNodegroup` | L1 | ✔ | `eks:DescribeNodegroup` | custom | none | control |
+| `DescribePodIdentityAssociation` | L1 | ✔ | `eks:DescribePodIdentityAssociation` | custom | none | control |
+| `DescribeUpdate` | L1 | ✔ | `eks:DescribeUpdate` | custom | none | control |
+| `DisassociateAccessPolicy` | L1 | ✔ | `eks:DisassociateAccessPolicy` | custom | none | control |
 | `DisassociateIdentityProviderConfig` | L0 | — | `eks:DisassociateIdentityProviderConfig` | — | none | control |
-| `ListAccessEntries` | L0 | — | `eks:ListAccessEntries` | — | none | control |
-| `ListAccessPolicies` | L0 | — | `eks:ListAccessPolicies` | — | none | control |
-| `ListAddons` | L0 | — | `eks:ListAddons` | — | none | control |
-| `ListAssociatedAccessPolicies` | L0 | — | `eks:ListAssociatedAccessPolicies` | — | none | control |
+| `ListAccessEntries` | L1 | ✔ | `eks:ListAccessEntries` | custom | none | control |
+| `ListAccessPolicies` | L1 | ✔ | `eks:ListAccessPolicies` | custom | none | control |
+| `ListAddons` | L1 | ✔ | `eks:ListAddons` | custom | none | control |
+| `ListAssociatedAccessPolicies` | L1 | ✔ | `eks:ListAssociatedAccessPolicies` | custom | none | control |
 | `ListCapabilities` | L0 | — | `eks:ListCapabilities` | — | none | control |
 | `ListCertificateAuthorities` | L0 | — | `eks:ListCertificateAuthorities` | — | none | control |
-| `ListClusters` | L0 | — | `eks:ListClusters` | — | none | control |
+| `ListClusters` | L1 | ✔ | `eks:ListClusters` | custom | none | control |
 | `ListEksAnywhereSubscriptions` | L0 | — | `eks:ListEksAnywhereSubscriptions` | — | none | control |
-| `ListFargateProfiles` | L0 | — | `eks:ListFargateProfiles` | — | none | control |
+| `ListFargateProfiles` | L1 | ✔ | `eks:ListFargateProfiles` | custom | none | control |
 | `ListIdentityProviderConfigs` | L0 | — | `eks:ListIdentityProviderConfigs` | — | none | control |
 | `ListInsights` | L0 | — | `eks:ListInsights` | — | none | control |
-| `ListNodegroups` | L0 | — | `eks:ListNodegroups` | — | none | control |
-| `ListPodIdentityAssociations` | L0 | — | `eks:ListPodIdentityAssociations` | — | none | control |
-| `ListTagsForResource` | L0 | — | `eks:ListTagsForResource` | — | none | control |
-| `ListUpdates` | L0 | — | `eks:ListUpdates` | — | none | control |
+| `ListNodegroups` | L1 | ✔ | `eks:ListNodegroups` | custom | none | control |
+| `ListPodIdentityAssociations` | L1 | ✔ | `eks:ListPodIdentityAssociations` | custom | none | control |
+| `ListTagsForResource` | L1 | ✔ | `eks:ListTagsForResource` | custom | none | control |
+| `ListUpdates` | L1 | ✔ | `eks:ListUpdates` | custom | none | control |
 | `RegisterCluster` | L0 | — | `eks:RegisterCluster` | — | none | control |
 | `StartInsightsRefresh` | L0 | — | `eks:StartInsightsRefresh` | — | none | control |
-| `TagResource` | L0 | — | `eks:TagResource` | — | none | control |
-| `UntagResource` | L0 | — | `eks:UntagResource` | — | none | control |
-| `UpdateAccessEntry` | L0 | — | `eks:UpdateAccessEntry` | — | none | control |
-| `UpdateAddon` | L0 | — | `eks:UpdateAddon` | — | none | control |
+| `TagResource` | L1 | ✔ | `eks:TagResource` | custom | none | control |
+| `UntagResource` | L1 | ✔ | `eks:UntagResource` | custom | none | control |
+| `UpdateAccessEntry` | L1 | ✔ | `eks:UpdateAccessEntry` | custom | none | control |
+| `UpdateAddon` | L1 | ✔ | `eks:UpdateAddon` | custom | none | control |
 | `UpdateCapability` | L0 | — | `eks:UpdateCapability` | — | none | control |
-| `UpdateClusterConfig` | L0 | — | `eks:UpdateClusterConfig` | — | none | control |
-| `UpdateClusterVersion` | L0 | — | `eks:UpdateClusterVersion` | — | none | control |
+| `UpdateClusterConfig` | L1 | ✔ | `eks:UpdateClusterConfig` | custom | none | control |
+| `UpdateClusterVersion` | L1 | ✔ | `eks:UpdateClusterVersion` | custom | none | control |
 | `UpdateEksAnywhereSubscription` | L0 | — | `eks:UpdateEksAnywhereSubscription` | — | none | control |
-| `UpdateNodegroupConfig` | L0 | — | `eks:UpdateNodegroupConfig` | — | none | control |
-| `UpdateNodegroupVersion` | L0 | — | `eks:UpdateNodegroupVersion` | — | none | control |
-| `UpdatePodIdentityAssociation` | L0 | — | `eks:UpdatePodIdentityAssociation` | — | none | control |
+| `UpdateNodegroupConfig` | L1 | ✔ | `eks:UpdateNodegroupConfig` | custom | none | control |
+| `UpdateNodegroupVersion` | L1 | ✔ | `eks:UpdateNodegroupVersion` | custom | none | control |
+| `UpdatePodIdentityAssociation` | L1 | ✔ | `eks:UpdatePodIdentityAssociation` | custom | none | control |
 
 ### aws-elasticache
 

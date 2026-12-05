@@ -5,7 +5,7 @@ display = "Elastic Kubernetes Service"
 tier = "T1"
 engines = ["crud"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
@@ -16,3 +16,167 @@ version = "2017-11-01"
 [defaults]
 level = "L0"
 plane = "control"
+
+[ops.CreateCluster]
+custom = true
+level = "L1"
+
+[ops.DescribeCluster]
+custom = true
+level = "L1"
+
+[ops.UpdateClusterConfig]
+custom = true
+level = "L1"
+
+[ops.UpdateClusterVersion]
+custom = true
+level = "L1"
+
+[ops.DeleteCluster]
+custom = true
+level = "L1"
+
+[ops.ListClusters]
+custom = true
+level = "L1"
+
+[ops.DescribeUpdate]
+custom = true
+level = "L1"
+
+[ops.ListUpdates]
+custom = true
+level = "L1"
+
+[ops.TagResource]
+custom = true
+level = "L1"
+
+[ops.UntagResource]
+custom = true
+level = "L1"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L1"
+
+[ops.DescribeAddonVersions]
+custom = true
+level = "L1"
+
+[ops.ListAccessPolicies]
+custom = true
+level = "L1"
+
+[ops.CreateAddon]
+custom = true
+level = "L1"
+
+[ops.DescribeAddon]
+custom = true
+level = "L1"
+
+[ops.UpdateAddon]
+custom = true
+level = "L1"
+
+[ops.DeleteAddon]
+custom = true
+level = "L1"
+
+[ops.ListAddons]
+custom = true
+level = "L1"
+
+[ops.CreateAccessEntry]
+custom = true
+level = "L1"
+
+[ops.DescribeAccessEntry]
+custom = true
+level = "L1"
+
+[ops.UpdateAccessEntry]
+custom = true
+level = "L1"
+
+[ops.DeleteAccessEntry]
+custom = true
+level = "L1"
+
+[ops.ListAccessEntries]
+custom = true
+level = "L1"
+
+[ops.AssociateAccessPolicy]
+custom = true
+level = "L1"
+
+[ops.DisassociateAccessPolicy]
+custom = true
+level = "L1"
+
+[ops.ListAssociatedAccessPolicies]
+custom = true
+level = "L1"
+
+[ops.CreateNodegroup]
+custom = true
+level = "L1"
+
+[ops.DescribeNodegroup]
+custom = true
+level = "L1"
+
+[ops.UpdateNodegroupConfig]
+custom = true
+level = "L1"
+
+[ops.UpdateNodegroupVersion]
+custom = true
+level = "L1"
+
+[ops.DeleteNodegroup]
+custom = true
+level = "L1"
+
+[ops.ListNodegroups]
+custom = true
+level = "L1"
+
+[ops.CreateFargateProfile]
+custom = true
+level = "L1"
+
+[ops.DescribeFargateProfile]
+custom = true
+level = "L1"
+
+[ops.DeleteFargateProfile]
+custom = true
+level = "L1"
+
+[ops.ListFargateProfiles]
+custom = true
+level = "L1"
+
+[ops.CreatePodIdentityAssociation]
+custom = true
+level = "L1"
+
+[ops.DescribePodIdentityAssociation]
+custom = true
+level = "L1"
+
+[ops.UpdatePodIdentityAssociation]
+custom = true
+level = "L1"
+
+[ops.DeletePodIdentityAssociation]
+custom = true
+level = "L1"
+
+[ops.ListPodIdentityAssociations]
+custom = true
+level = "L1"
