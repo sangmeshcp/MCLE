@@ -23,11 +23,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [ElastiCache](#aws-elasticache) | T1 | custom | 77 | 49 | 28 | 0 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 34 | 17 | 0 | 0 | 51/51 |
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
-| aws | [IAM](#aws-iam) | T0 | custom | 210 | 158 | 0 | 52 | 0 | 210/210 |
+| aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Key Management Service](#aws-kms) | T0 | generic | 56 | 40 | 16 | 0 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 74 | 17 | 0 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
+| aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 50 | 46 | 19 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
@@ -1972,7 +1973,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DeletePolicy` | L2 | ✔ | `iam:DeletePolicy` | policy:Delete | none | control |
 | `DeletePolicyVersion` | L0 | — | `iam:DeletePolicyVersion` | — | none | control |
 | `DeleteRole` | L2 | ✔ | `iam:DeleteRole` | role:Delete | none | control |
-| `DeleteRolePermissionsBoundary` | L0 | — | `iam:DeleteRolePermissionsBoundary` | — | none | control |
+| `DeleteRolePermissionsBoundary` | L2 | ✔ | `iam:DeleteRolePermissionsBoundary` | custom | none | control |
 | `DeleteRolePolicy` | L2 | ✔ | `iam:DeleteRolePolicy` | custom | none | control |
 | `DeleteSAMLProvider` | L0 | — | `iam:DeleteSAMLProvider` | — | none | control |
 | `DeleteSSHPublicKey` | L0 | — | `iam:DeleteSSHPublicKey` | — | none | control |
@@ -1981,7 +1982,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DeleteServiceSpecificCredential` | L0 | — | `iam:DeleteServiceSpecificCredential` | — | none | control |
 | `DeleteSigningCertificate` | L0 | — | `iam:DeleteSigningCertificate` | — | none | control |
 | `DeleteUser` | L2 | ✔ | `iam:DeleteUser` | user:Delete | none | control |
-| `DeleteUserPermissionsBoundary` | L0 | — | `iam:DeleteUserPermissionsBoundary` | — | none | control |
+| `DeleteUserPermissionsBoundary` | L2 | ✔ | `iam:DeleteUserPermissionsBoundary` | custom | none | control |
 | `DeleteUserPolicy` | L2 | ✔ | `iam:DeleteUserPolicy` | custom | none | control |
 | `DeleteVirtualMFADevice` | L0 | — | `iam:DeleteVirtualMFADevice` | — | none | control |
 | `DeleteWorkloadIdentityProvider` | L0 | — | `iam:DeleteWorkloadIdentityProvider` | — | none | control |
@@ -2085,9 +2086,9 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListWorkloadIdentityTemplates` | L0 | — | `iam:ListWorkloadIdentityTemplates` | — | none | control |
 | `PutAccountProperties` | L0 | — | `iam:PutAccountProperties` | — | none | control |
 | `PutGroupPolicy` | L0 | — | `iam:PutGroupPolicy` | — | none | control |
-| `PutRolePermissionsBoundary` | L0 | — | `iam:PutRolePermissionsBoundary` | — | none | control |
+| `PutRolePermissionsBoundary` | L2 | ✔ | `iam:PutRolePermissionsBoundary` | custom | none | control |
 | `PutRolePolicy` | L2 | ✔ | `iam:PutRolePolicy` | custom | none | control |
-| `PutUserPermissionsBoundary` | L0 | — | `iam:PutUserPermissionsBoundary` | — | none | control |
+| `PutUserPermissionsBoundary` | L2 | ✔ | `iam:PutUserPermissionsBoundary` | custom | none | control |
 | `PutUserPolicy` | L2 | ✔ | `iam:PutUserPolicy` | custom | none | control |
 | `PutWorkloadIdentityProviderResourcePolicy` | L0 | — | `iam:PutWorkloadIdentityProviderResourcePolicy` | — | none | control |
 | `PutWorkloadIdentityTemplateAttestationPolicy` | L0 | — | `iam:PutWorkloadIdentityTemplateAttestationPolicy` | — | none | control |
@@ -2443,6 +2444,76 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `UpdateLogAnomalyDetector` | L0 | — | `logs:UpdateLogAnomalyDetector` | — | none | control |
 | `UpdateLookupTable` | L0 | — | `logs:UpdateLookupTable` | — | none | control |
 | `UpdateScheduledQuery` | L0 | — | `logs:UpdateScheduledQuery` | — | none | control |
+
+### aws-organizations
+
+Organizations — `mcle-svc-aws-organizations` — spec `specs/aws/api/organizations.json` (smithy, aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e @ 2016-11-28), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AcceptHandshake` | L0 | — | `organizations:AcceptHandshake` | — | none | control |
+| `AttachPolicy` | L2 | ✔ | `organizations:AttachPolicy` | custom | none | control |
+| `CancelHandshake` | L0 | — | `organizations:CancelHandshake` | — | none | control |
+| `CloseAccount` | L2 | ✔ | `organizations:CloseAccount` | custom | none | control |
+| `CreateAccount` | L2 | ✔ | `organizations:CreateAccount` | custom | none | control |
+| `CreateGovCloudAccount` | L0 | — | `organizations:CreateGovCloudAccount` | — | none | control |
+| `CreateOrganization` | L2 | ✔ | `organizations:CreateOrganization` | custom | none | control |
+| `CreateOrganizationalUnit` | L2 | ✔ | `organizations:CreateOrganizationalUnit` | custom | none | control |
+| `CreatePolicy` | L2 | ✔ | `organizations:CreatePolicy` | custom | none | control |
+| `DeclineHandshake` | L0 | — | `organizations:DeclineHandshake` | — | none | control |
+| `DeleteOrganization` | L2 | ✔ | `organizations:DeleteOrganization` | custom | none | control |
+| `DeleteOrganizationalUnit` | L2 | ✔ | `organizations:DeleteOrganizationalUnit` | custom | none | control |
+| `DeletePolicy` | L2 | ✔ | `organizations:DeletePolicy` | custom | none | control |
+| `DeleteResourcePolicy` | L0 | — | `organizations:DeleteResourcePolicy` | — | none | control |
+| `DeregisterDelegatedAdministrator` | L0 | — | `organizations:DeregisterDelegatedAdministrator` | — | none | control |
+| `DescribeAccount` | L2 | ✔ | `organizations:DescribeAccount` | custom | none | control |
+| `DescribeCreateAccountStatus` | L2 | ✔ | `organizations:DescribeCreateAccountStatus` | custom | none | control |
+| `DescribeEffectivePolicy` | L0 | — | `organizations:DescribeEffectivePolicy` | — | none | control |
+| `DescribeHandshake` | L0 | — | `organizations:DescribeHandshake` | — | none | control |
+| `DescribeOrganization` | L2 | ✔ | `organizations:DescribeOrganization` | custom | none | control |
+| `DescribeOrganizationalUnit` | L2 | ✔ | `organizations:DescribeOrganizationalUnit` | custom | none | control |
+| `DescribePolicy` | L2 | ✔ | `organizations:DescribePolicy` | custom | none | control |
+| `DescribeResourcePolicy` | L0 | — | `organizations:DescribeResourcePolicy` | — | none | control |
+| `DescribeResponsibilityTransfer` | L0 | — | `organizations:DescribeResponsibilityTransfer` | — | none | control |
+| `DetachPolicy` | L2 | ✔ | `organizations:DetachPolicy` | custom | none | control |
+| `DisableAWSServiceAccess` | L2 | ✔ | `organizations:DisableAWSServiceAccess` | custom | none | control |
+| `DisablePolicyType` | L2 | ✔ | `organizations:DisablePolicyType` | custom | none | control |
+| `EnableAWSServiceAccess` | L2 | ✔ | `organizations:EnableAWSServiceAccess` | custom | none | control |
+| `EnableAllFeatures` | L0 | — | `organizations:EnableAllFeatures` | — | none | control |
+| `EnablePolicyType` | L2 | ✔ | `organizations:EnablePolicyType` | custom | none | control |
+| `InviteAccountToOrganization` | L0 | — | `organizations:InviteAccountToOrganization` | — | none | control |
+| `InviteOrganizationToTransferResponsibility` | L0 | — | `organizations:InviteOrganizationToTransferResponsibility` | — | none | control |
+| `LeaveOrganization` | L0 | — | `organizations:LeaveOrganization` | — | none | control |
+| `ListAWSServiceAccessForOrganization` | L2 | ✔ | `organizations:ListAWSServiceAccessForOrganization` | custom | none | control |
+| `ListAccounts` | L2 | ✔ | `organizations:ListAccounts` | custom | none | control |
+| `ListAccountsForParent` | L2 | ✔ | `organizations:ListAccountsForParent` | custom | none | control |
+| `ListAccountsWithInvalidEffectivePolicy` | L0 | — | `organizations:ListAccountsWithInvalidEffectivePolicy` | — | none | control |
+| `ListChildren` | L2 | ✔ | `organizations:ListChildren` | custom | none | control |
+| `ListCreateAccountStatus` | L2 | ✔ | `organizations:ListCreateAccountStatus` | custom | none | control |
+| `ListDelegatedAdministrators` | L0 | — | `organizations:ListDelegatedAdministrators` | — | none | control |
+| `ListDelegatedServicesForAccount` | L0 | — | `organizations:ListDelegatedServicesForAccount` | — | none | control |
+| `ListEffectivePolicyValidationErrors` | L0 | — | `organizations:ListEffectivePolicyValidationErrors` | — | none | control |
+| `ListHandshakesForAccount` | L0 | — | `organizations:ListHandshakesForAccount` | — | none | control |
+| `ListHandshakesForOrganization` | L0 | — | `organizations:ListHandshakesForOrganization` | — | none | control |
+| `ListInboundResponsibilityTransfers` | L0 | — | `organizations:ListInboundResponsibilityTransfers` | — | none | control |
+| `ListOrganizationalUnitsForParent` | L2 | ✔ | `organizations:ListOrganizationalUnitsForParent` | custom | none | control |
+| `ListOutboundResponsibilityTransfers` | L0 | — | `organizations:ListOutboundResponsibilityTransfers` | — | none | control |
+| `ListParents` | L2 | ✔ | `organizations:ListParents` | custom | none | control |
+| `ListPolicies` | L2 | ✔ | `organizations:ListPolicies` | custom | none | control |
+| `ListPoliciesForTarget` | L2 | ✔ | `organizations:ListPoliciesForTarget` | custom | none | control |
+| `ListRoots` | L2 | ✔ | `organizations:ListRoots` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `organizations:ListTagsForResource` | custom | none | control |
+| `ListTargetsForPolicy` | L2 | ✔ | `organizations:ListTargetsForPolicy` | custom | none | control |
+| `MoveAccount` | L2 | ✔ | `organizations:MoveAccount` | custom | none | control |
+| `PutResourcePolicy` | L0 | — | `organizations:PutResourcePolicy` | — | none | control |
+| `RegisterDelegatedAdministrator` | L0 | — | `organizations:RegisterDelegatedAdministrator` | — | none | control |
+| `RemoveAccountFromOrganization` | L2 | ✔ | `organizations:RemoveAccountFromOrganization` | custom | none | control |
+| `TagResource` | L2 | ✔ | `organizations:TagResource` | custom | none | control |
+| `TerminateResponsibilityTransfer` | L0 | — | `organizations:TerminateResponsibilityTransfer` | — | none | control |
+| `UntagResource` | L2 | ✔ | `organizations:UntagResource` | custom | none | control |
+| `UpdateOrganizationalUnit` | L2 | ✔ | `organizations:UpdateOrganizationalUnit` | custom | none | control |
+| `UpdatePolicy` | L2 | ✔ | `organizations:UpdatePolicy` | custom | none | control |
+| `UpdateResponsibilityTransfer` | L0 | — | `organizations:UpdateResponsibilityTransfer` | — | none | control |
 
 ### aws-route53
 

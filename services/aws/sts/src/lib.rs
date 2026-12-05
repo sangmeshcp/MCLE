@@ -64,6 +64,16 @@ fn credentials(s: &sessions::Session) -> Value {
     })
 }
 
+/// Query lists arrive as an array, or as a single object when they have one member.
+fn list(v: &Value) -> Vec<Value> {
+    match v {
+        Value::Array(a) => a.clone(),
+        Value::Object(o) if o.contains_key("member") => list(&o["member"]),
+        Value::Null => vec![],
+        other => vec![other.clone()],
+    }
+}
+
 impl Sts {
     fn assume(&self, input: &OpInput, web_identity: bool) -> Result<Value, CloudError> {
         let role_arn = input
@@ -81,7 +91,25 @@ impl Sts {
         );
         let arn = format!("arn:aws:sts::{acct}:assumed-role/{role}/{session}");
         let user_id = format!("{role_id}:{session}");
-        let s = sessions::mint(&self.host, &acct, &arn, &user_id, duration(input)?);
+        let mut s = sessions::mint(&self.host, &acct, &arn, &user_id, duration(input)?);
+        s.policy = input.body_str("Policy").map(str::to_string);
+        s.policy_arns = list(&input.body["PolicyArns"])
+            .iter()
+            .filter_map(|p| p["arn"].as_str().or(p.as_str()).map(str::to_string))
+            .collect();
+        s.tags = list(&input.body["Tags"])
+            .iter()
+            .filter_map(|t| Some((t["Key"].as_str()?.into(), t["Value"].as_str()?.into())))
+            .collect();
+        if let Some(p) = &s.policy {
+            if serde_json::from_str::<Value>(p).is_err() {
+                return Err(
+                    CloudError::invalid("The policy is not in the valid JSON format.")
+                        .with_code("MalformedPolicyDocument"),
+                );
+            }
+        }
+        sessions::save(&self.host, &s);
         let mut out = json!({
             "Credentials": credentials(&s),
             "AssumedRoleUser": {"AssumedRoleId": user_id, "Arn": arn},

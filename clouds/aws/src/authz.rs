@@ -20,14 +20,48 @@ use std::collections::BTreeMap;
 
 pub struct AwsEvaluator {
     crud: CrudEngine,
+    host: Host,
 }
 
 impl AwsEvaluator {
     pub fn new(host: &Host) -> Self {
         AwsEvaluator {
             crud: CrudEngine::new(host),
+            host: host.clone(),
         }
     }
+}
+
+/// Policies that cap what the others allow: a permissions boundary or session policies.
+struct Limit {
+    kind: &'static str,
+    docs: Vec<(String, Value)>,
+}
+
+fn apply_limits(
+    d: Decision,
+    limits: &[Limit],
+    action: &str,
+    resource: Option<&str>,
+    ctx: &BTreeMap<String, String>,
+) -> Decision {
+    let Decision::Allow { mut matched } = d else {
+        return d;
+    };
+    for l in limits {
+        match evaluate_documents(&l.docs, action, resource, ctx) {
+            Decision::Deny { reason, matched } => {
+                let reason = if reason == "explicit deny" {
+                    format!("explicit deny in a {}", l.kind)
+                } else {
+                    format!("no {} allows the {action} action", l.kind)
+                };
+                return Decision::Deny { reason, matched };
+            }
+            Decision::Allow { matched: m } => matched.extend(m),
+        }
+    }
+    Decision::Allow { matched }
 }
 
 /// AWS managed policies MCLE knows by name (approximations of the real documents).
@@ -284,6 +318,17 @@ fn parse_doc(v: &Value) -> Option<Value> {
 }
 
 impl AwsEvaluator {
+    /// The document of an AWS managed or customer managed policy.
+    fn policy_doc(&self, sb: &SandboxId, account: &str, arn: &str) -> Option<Value> {
+        let pname = arn.rsplit('/').next().unwrap_or_default();
+        if arn.contains(":iam::aws:policy/") {
+            return managed_policy(pname);
+        }
+        self.crud
+            .get(sb, "policy", &format!("{account}/{pname}"))
+            .and_then(|p| p.body.get("_PolicyDocument").and_then(parse_doc))
+    }
+
     /// Policy documents attached to the role or user with `body` (a stored IAM record).
     fn documents(
         &self,
@@ -295,15 +340,7 @@ impl AwsEvaluator {
     ) -> Vec<(String, Value)> {
         let mut docs = Vec::new();
         for arn in strings(body.get("_attached")) {
-            let pname = arn.rsplit('/').next().unwrap_or_default();
-            let doc = if arn.contains(":iam::aws:policy/") {
-                managed_policy(pname)
-            } else {
-                self.crud
-                    .get(sb, "policy", &format!("{account}/{pname}"))
-                    .and_then(|p| p.body.get("_PolicyDocument").and_then(parse_doc))
-            };
-            if let Some(d) = doc {
+            if let Some(d) = self.policy_doc(sb, account, arn) {
                 docs.push((arn.to_string(), d));
             }
         }
@@ -478,6 +515,46 @@ impl AuthzEvaluator for AwsEvaluator {
             }
         }
 
+        if let Some(d @ Decision::Deny { .. }) = crate::orgs::scp_decision(
+            &self.host,
+            &sb,
+            &account,
+            &req.action,
+            resource.as_deref(),
+            &ctx,
+        ) {
+            return d;
+        }
+        let mut limits = Vec::new();
+        let session = req
+            .principal
+            .access_key
+            .as_deref()
+            .and_then(|k| crate::sessions::lookup(&self.host, k));
+        if let Some(s) = &session {
+            for (k, v) in &s.tags {
+                ctx.insert(format!("aws:PrincipalTag/{k}"), v.clone());
+            }
+            let mut docs: Vec<(String, Value)> = s
+                .policy
+                .as_deref()
+                .and_then(|p| serde_json::from_str(p).ok())
+                .map(|d| ("session/inline".to_string(), d))
+                .into_iter()
+                .collect();
+            for a in &s.policy_arns {
+                if let Some(d) = self.policy_doc(&sb, &account, a) {
+                    docs.push((a.clone(), d));
+                }
+            }
+            if s.policy.is_some() || !s.policy_arns.is_empty() {
+                limits.push(Limit {
+                    kind: "session policy",
+                    docs,
+                });
+            }
+        }
+
         let root = format!("arn:aws:iam::{account}:root");
         let (kind, name) = if arn.ends_with(":root") {
             ("root", "")
@@ -513,7 +590,17 @@ impl AuthzEvaluator for AwsEvaluator {
                 .to_string();
             ctx.insert("aws:PrincipalArn".into(), principal_arn.clone());
             for (k, v) in tag_pairs(rec.body.get("Tags")) {
-                ctx.insert(format!("aws:PrincipalTag/{k}"), v);
+                ctx.entry(format!("aws:PrincipalTag/{k}")).or_insert(v);
+            }
+            if let Some(b) = rec.body["PermissionsBoundary"]["PermissionsBoundaryArn"].as_str() {
+                limits.push(Limit {
+                    kind: "permissions boundary",
+                    docs: self
+                        .policy_doc(&sb, &account, b)
+                        .map(|d| (b.to_string(), d))
+                        .into_iter()
+                        .collect(),
+                });
             }
             if kind == "user" {
                 ctx.insert("aws:username".into(), name.to_string());
@@ -531,8 +618,9 @@ impl AuthzEvaluator for AwsEvaluator {
             (principal_arn, d)
         };
 
+        let action = req.action.as_str();
         let Some(target) = target else {
-            return identity;
+            return apply_limits(identity, &limits, action, resource.as_deref(), &ctx);
         };
         let caller = Caller {
             arn: &caller_arn,
@@ -556,7 +644,7 @@ impl AuthzEvaluator for AwsEvaluator {
             };
         }
         let cross_account = target.account != account && !target.account.is_empty();
-        match (identity, allows.is_empty(), cross_account) {
+        let d = match (identity, allows.is_empty(), cross_account) {
             (Decision::Allow { mut matched }, false, _) => {
                 matched.extend(allows);
                 Decision::Allow { matched }
@@ -568,7 +656,8 @@ impl AuthzEvaluator for AwsEvaluator {
                 matched: vec![],
             },
             (d, _, _) => d,
-        }
+        };
+        apply_limits(d, &limits, action, resource.as_deref(), &ctx)
     }
 }
 

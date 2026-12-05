@@ -3,6 +3,7 @@
 pub mod authz;
 pub mod cbor;
 pub mod keys;
+pub mod orgs;
 pub mod query;
 pub mod sessions;
 pub mod shaper;
@@ -208,6 +209,9 @@ impl CloudAdapter for AwsAdapter {
                         user_id: k.user_id,
                         account: k.account,
                         expiration: String::new(),
+                        policy: None,
+                        policy_arns: vec![],
+                        tags: vec![],
                     })
                 });
                 Principal {

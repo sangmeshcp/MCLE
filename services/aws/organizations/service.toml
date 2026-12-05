@@ -1,0 +1,166 @@
+[service]
+cloud = "aws"
+name = "organizations"
+display = "Organizations"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e"
+format = "smithy"
+spec = "specs/aws/api/organizations.json"
+version = "2016-11-28"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateOrganization]
+custom = true
+level = "L2"
+
+[ops.DescribeOrganization]
+custom = true
+level = "L2"
+
+[ops.DeleteOrganization]
+custom = true
+level = "L2"
+
+[ops.ListRoots]
+custom = true
+level = "L2"
+
+[ops.EnablePolicyType]
+custom = true
+level = "L2"
+
+[ops.DisablePolicyType]
+custom = true
+level = "L2"
+
+[ops.CreatePolicy]
+custom = true
+level = "L2"
+
+[ops.DescribePolicy]
+custom = true
+level = "L2"
+
+[ops.UpdatePolicy]
+custom = true
+level = "L2"
+
+[ops.DeletePolicy]
+custom = true
+level = "L2"
+
+[ops.ListPolicies]
+custom = true
+level = "L2"
+
+[ops.AttachPolicy]
+custom = true
+level = "L2"
+
+[ops.DetachPolicy]
+custom = true
+level = "L2"
+
+[ops.ListPoliciesForTarget]
+custom = true
+level = "L2"
+
+[ops.ListTargetsForPolicy]
+custom = true
+level = "L2"
+
+[ops.CreateOrganizationalUnit]
+custom = true
+level = "L2"
+
+[ops.DescribeOrganizationalUnit]
+custom = true
+level = "L2"
+
+[ops.UpdateOrganizationalUnit]
+custom = true
+level = "L2"
+
+[ops.DeleteOrganizationalUnit]
+custom = true
+level = "L2"
+
+[ops.ListOrganizationalUnitsForParent]
+custom = true
+level = "L2"
+
+[ops.ListAccountsForParent]
+custom = true
+level = "L2"
+
+[ops.ListChildren]
+custom = true
+level = "L2"
+
+[ops.ListParents]
+custom = true
+level = "L2"
+
+[ops.CreateAccount]
+custom = true
+level = "L2"
+
+[ops.DescribeCreateAccountStatus]
+custom = true
+level = "L2"
+
+[ops.ListCreateAccountStatus]
+custom = true
+level = "L2"
+
+[ops.DescribeAccount]
+custom = true
+level = "L2"
+
+[ops.ListAccounts]
+custom = true
+level = "L2"
+
+[ops.MoveAccount]
+custom = true
+level = "L2"
+
+[ops.RemoveAccountFromOrganization]
+custom = true
+level = "L2"
+
+[ops.CloseAccount]
+custom = true
+level = "L2"
+
+[ops.ListAWSServiceAccessForOrganization]
+custom = true
+level = "L2"
+
+[ops.EnableAWSServiceAccess]
+custom = true
+level = "L2"
+
+[ops.DisableAWSServiceAccess]
+custom = true
+level = "L2"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+
+[ops.UntagResource]
+custom = true
+level = "L2"

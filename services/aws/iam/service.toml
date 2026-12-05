@@ -278,3 +278,15 @@ level = "L2"
 [ops.ListOpenIDConnectProviderTags]
 crud = "oidc_provider:read"
 level = "L2"
+[ops.PutRolePermissionsBoundary]
+custom = true
+level = "L2"
+[ops.PutUserPermissionsBoundary]
+custom = true
+level = "L2"
+[ops.DeleteRolePermissionsBoundary]
+custom = true
+level = "L2"
+[ops.DeleteUserPermissionsBoundary]
+custom = true
+level = "L2"

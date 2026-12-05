@@ -295,7 +295,7 @@ pub trait Api: Send + Sync {
     async fn delete_role_permissions_boundary(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteRolePermissionsBoundaryRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -358,7 +358,7 @@ pub trait Api: Send + Sync {
     async fn delete_user_permissions_boundary(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteUserPermissionsBoundaryRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1086,7 +1086,7 @@ pub trait Api: Send + Sync {
     async fn put_role_permissions_boundary(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutRolePermissionsBoundaryRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1100,7 +1100,7 @@ pub trait Api: Send + Sync {
     async fn put_user_permissions_boundary(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutUserPermissionsBoundaryRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -1766,7 +1766,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_role(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_ROLE_PERMISSIONS_BOUNDARY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRolePermissionsBoundaryRequest = decode(&input.body)?;
             encode(
                 api.delete_role_permissions_boundary(ctx, Request { body, raw: input })
                     .await?,
@@ -1826,7 +1826,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_user(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_USER_PERMISSIONS_BOUNDARY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteUserPermissionsBoundaryRequest = decode(&input.body)?;
             encode(
                 api.delete_user_permissions_boundary(ctx, Request { body, raw: input })
                     .await?,
@@ -2566,7 +2566,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_ROLE_PERMISSIONS_BOUNDARY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutRolePermissionsBoundaryRequest = decode(&input.body)?;
             encode(
                 api.put_role_permissions_boundary(ctx, Request { body, raw: input })
                     .await?,
@@ -2580,7 +2580,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_USER_PERMISSIONS_BOUNDARY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutUserPermissionsBoundaryRequest = decode(&input.body)?;
             encode(
                 api.put_user_permissions_boundary(ctx, Request { body, raw: input })
                     .await?,
