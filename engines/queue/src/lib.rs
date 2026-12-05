@@ -290,7 +290,8 @@ impl QueueEngine {
     }
 
     /// Hands out up to `max` visible messages, hiding each for `visibility` seconds (the
-    /// queue's default when `None`). A FIFO queue skips groups with a message in flight.
+    /// queue's default when `None`). A FIFO queue skips groups with a message in flight;
+    /// messages without a group are not ordered.
     pub fn receive(
         &self,
         sb: &SandboxId,
@@ -320,11 +321,11 @@ impl QueueEngine {
             if out.len() == max {
                 break;
             }
-            if q.config.fifo && blocked.contains(&m.group) {
+            if q.config.fifo && m.group.is_some() && blocked.contains(&m.group) {
                 continue;
             }
             if m.visible_at > now {
-                if q.config.fifo {
+                if q.config.fifo && m.group.is_some() {
                     // A delayed message holds back the rest of its group.
                     blocked.push(m.group.clone());
                 }

@@ -77,7 +77,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T1 | custom | 56 | 51 | 5 | 0 | 0 | 56/56 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 30 | 16 | 0 | 0 | 46/46 |
+| gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 25 | 16 | 5 | 0 | 46/46 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T1 | custom | 47 | 42 | 5 | 0 | 0 | 47/47 |
 | gcp | [Cloud Run](#gcp-run) | T1 | custom | 60 | 52 | 8 | 0 | 0 | 60/60 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T1 | custom | 76 | 73 | 3 | 0 | 0 | 76/76 |
@@ -6889,17 +6889,17 @@ Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (disco
 | `projects.snapshots.patch` | L0 | — | `pubsub.snapshots.update` | — | none | control |
 | `projects.snapshots.setIamPolicy` | L0 | — | `pubsub.snapshots.setIamPolicy` | — | none | control |
 | `projects.snapshots.testIamPermissions` | L0 | — | `pubsub.snapshots.testIamPermissions` | — | none | control |
-| `projects.subscriptions.acknowledge` | L0 | — | `pubsub.subscriptions.acknowledge` | — | none | control |
+| `projects.subscriptions.acknowledge` | L2 | ✔ | `pubsub.subscriptions.acknowledge` | custom | none | data |
 | `projects.subscriptions.create` | L1 | ✔ | `pubsub.subscriptions.create` | subscription:Create | none | control |
 | `projects.subscriptions.delete` | L1 | ✔ | `pubsub.subscriptions.delete` | subscription:Delete | none | control |
 | `projects.subscriptions.detach` | L0 | — | `pubsub.subscriptions.detach` | — | none | control |
 | `projects.subscriptions.get` | L1 | ✔ | `pubsub.subscriptions.get` | subscription:Read | none | control |
 | `projects.subscriptions.getIamPolicy` | L1 | ✔ | `pubsub.subscriptions.getIamPolicy` | custom | none | control |
 | `projects.subscriptions.list` | L1 | ✔ | `pubsub.subscriptions.list` | subscription:List | none | control |
-| `projects.subscriptions.modifyAckDeadline` | L0 | — | `pubsub.subscriptions.modifyAckDeadline` | — | none | control |
-| `projects.subscriptions.modifyPushConfig` | L0 | — | `pubsub.subscriptions.modifyPushConfig` | — | none | control |
+| `projects.subscriptions.modifyAckDeadline` | L2 | ✔ | `pubsub.subscriptions.modifyAckDeadline` | custom | none | data |
+| `projects.subscriptions.modifyPushConfig` | L2 | ✔ | `pubsub.subscriptions.modifyPushConfig` | custom | none | data |
 | `projects.subscriptions.patch` | L1 | ✔ | `pubsub.subscriptions.update` | subscription:Update | none | control |
-| `projects.subscriptions.pull` | L0 | — | `pubsub.subscriptions.pull` | — | none | control |
+| `projects.subscriptions.pull` | L2 | ✔ | `pubsub.subscriptions.pull` | custom | none | data |
 | `projects.subscriptions.seek` | L0 | — | `pubsub.subscriptions.seek` | — | none | control |
 | `projects.subscriptions.setIamPolicy` | L1 | ✔ | `pubsub.subscriptions.setIamPolicy` | custom | none | control |
 | `projects.subscriptions.testIamPermissions` | L1 | ✔ | `pubsub.subscriptions.testIamPermissions` | custom | none | control |
@@ -6909,7 +6909,7 @@ Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (disco
 | `projects.topics.getIamPolicy` | L1 | ✔ | `pubsub.topics.getIamPolicy` | custom | none | control |
 | `projects.topics.list` | L1 | ✔ | `pubsub.topics.list` | topic:List | none | control |
 | `projects.topics.patch` | L1 | ✔ | `pubsub.topics.update` | topic:Update | none | control |
-| `projects.topics.publish` | L0 | — | `pubsub.topics.publish` | — | none | control |
+| `projects.topics.publish` | L2 | ✔ | `pubsub.topics.publish` | custom | none | data |
 | `projects.topics.setIamPolicy` | L1 | ✔ | `pubsub.topics.setIamPolicy` | custom | none | control |
 | `projects.topics.snapshots.list` | L0 | — | `pubsub.snapshots.list` | — | none | control |
 | `projects.topics.subscriptions.list` | L0 | — | `pubsub.subscriptions.list` | — | none | control |

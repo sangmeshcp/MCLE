@@ -16,3 +16,4 @@ ibm-secrets-manager-sdk
 azure-storage-blob
 google-cloud-storage
 ibm-cos-sdk
+google-cloud-pubsub

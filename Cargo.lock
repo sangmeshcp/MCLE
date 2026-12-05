@@ -2201,12 +2201,16 @@ name = "mcle-svc-gcp-pubsub"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-pubsub",
+ "mcle-engine-queue",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 

@@ -18,3 +18,4 @@ ibm-secrets-manager-sdk==2.1.10
 azure-storage-blob==12.27.1
 google-cloud-storage==3.7.0
 ibm-cos-sdk==2.15.0
+google-cloud-pubsub==2.31.0
