@@ -4,6 +4,83 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BatchResultErrorEntry {
+    #[serde(rename = "Code", skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "SenderFault", skip_serializing_if = "Option::is_none")]
+    pub sender_fault: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelMessageMoveTaskRequest {
+    #[serde(rename = "TaskHandle", skip_serializing_if = "Option::is_none")]
+    pub task_handle: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelMessageMoveTaskResult {
+    #[serde(
+        rename = "ApproximateNumberOfMessagesMoved",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approximate_number_of_messages_moved: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ChangeMessageVisibilityBatchRequest {
+    #[serde(rename = "Entries", skip_serializing_if = "Option::is_none")]
+    pub entries: Option<Vec<ChangeMessageVisibilityBatchRequestEntry>>,
+    #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
+    pub queue_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ChangeMessageVisibilityBatchRequestEntry {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "ReceiptHandle", skip_serializing_if = "Option::is_none")]
+    pub receipt_handle: Option<String>,
+    #[serde(rename = "VisibilityTimeout", skip_serializing_if = "Option::is_none")]
+    pub visibility_timeout: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ChangeMessageVisibilityBatchResult {
+    #[serde(rename = "Failed", skip_serializing_if = "Option::is_none")]
+    pub failed: Option<Vec<BatchResultErrorEntry>>,
+    #[serde(rename = "Successful", skip_serializing_if = "Option::is_none")]
+    pub successful: Option<Vec<ChangeMessageVisibilityBatchResultEntry>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ChangeMessageVisibilityBatchResultEntry {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ChangeMessageVisibilityRequest {
+    #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
+    pub queue_url: Option<String>,
+    #[serde(rename = "ReceiptHandle", skip_serializing_if = "Option::is_none")]
+    pub receipt_handle: Option<String>,
+    #[serde(rename = "VisibilityTimeout", skip_serializing_if = "Option::is_none")]
+    pub visibility_timeout: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateQueueRequest {
     #[serde(rename = "Attributes", skip_serializing_if = "Option::is_none")]
     pub attributes: Option<std::collections::BTreeMap<String, String>>,
@@ -18,6 +95,49 @@ pub struct CreateQueueRequest {
 pub struct CreateQueueResult {
     #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
     pub queue_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMessageBatchRequest {
+    #[serde(rename = "Entries", skip_serializing_if = "Option::is_none")]
+    pub entries: Option<Vec<DeleteMessageBatchRequestEntry>>,
+    #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
+    pub queue_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMessageBatchRequestEntry {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "ReceiptHandle", skip_serializing_if = "Option::is_none")]
+    pub receipt_handle: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMessageBatchResult {
+    #[serde(rename = "Failed", skip_serializing_if = "Option::is_none")]
+    pub failed: Option<Vec<BatchResultErrorEntry>>,
+    #[serde(rename = "Successful", skip_serializing_if = "Option::is_none")]
+    pub successful: Option<Vec<DeleteMessageBatchResultEntry>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMessageBatchResultEntry {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteMessageRequest {
+    #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
+    pub queue_url: Option<String>,
+    #[serde(rename = "ReceiptHandle", skip_serializing_if = "Option::is_none")]
+    pub receipt_handle: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -64,6 +184,74 @@ pub struct GetQueueUrlResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListDeadLetterSourceQueuesRequest {
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
+    pub queue_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListDeadLetterSourceQueuesResult {
+    #[serde(rename = "NextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "queueUrls", skip_serializing_if = "Option::is_none")]
+    pub queue_urls: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListMessageMoveTasksRequest {
+    #[serde(rename = "MaxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "SourceArn", skip_serializing_if = "Option::is_none")]
+    pub source_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListMessageMoveTasksResult {
+    #[serde(rename = "Results", skip_serializing_if = "Option::is_none")]
+    pub results: Option<Vec<ListMessageMoveTasksResultEntry>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListMessageMoveTasksResultEntry {
+    #[serde(
+        rename = "ApproximateNumberOfMessagesMoved",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approximate_number_of_messages_moved: Option<i64>,
+    #[serde(
+        rename = "ApproximateNumberOfMessagesToMove",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approximate_number_of_messages_to_move: Option<i64>,
+    #[serde(rename = "DestinationArn", skip_serializing_if = "Option::is_none")]
+    pub destination_arn: Option<String>,
+    #[serde(rename = "FailureReason", skip_serializing_if = "Option::is_none")]
+    pub failure_reason: Option<String>,
+    #[serde(
+        rename = "MaxNumberOfMessagesPerSecond",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_number_of_messages_per_second: Option<i64>,
+    #[serde(rename = "SourceArn", skip_serializing_if = "Option::is_none")]
+    pub source_arn: Option<String>,
+    #[serde(rename = "StartedTimestamp", skip_serializing_if = "Option::is_none")]
+    pub started_timestamp: Option<i64>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "TaskHandle", skip_serializing_if = "Option::is_none")]
+    pub task_handle: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListQueueTagsRequest {
     #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
     pub queue_url: Option<String>,
@@ -98,11 +286,245 @@ pub struct ListQueuesResult {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Message {
+    #[serde(rename = "Attributes", skip_serializing_if = "Option::is_none")]
+    pub attributes: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "Body", skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    #[serde(rename = "MD5OfBody", skip_serializing_if = "Option::is_none")]
+    pub md5_of_body: Option<String>,
+    #[serde(
+        rename = "MD5OfMessageAttributes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub md5_of_message_attributes: Option<String>,
+    #[serde(rename = "MessageAttributes", skip_serializing_if = "Option::is_none")]
+    pub message_attributes: Option<std::collections::BTreeMap<String, MessageAttributeValue>>,
+    #[serde(rename = "MessageId", skip_serializing_if = "Option::is_none")]
+    pub message_id: Option<String>,
+    #[serde(rename = "ReceiptHandle", skip_serializing_if = "Option::is_none")]
+    pub receipt_handle: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MessageAttributeValue {
+    #[serde(rename = "BinaryListValues", skip_serializing_if = "Option::is_none")]
+    pub binary_list_values: Option<Vec<String>>,
+    #[serde(rename = "BinaryValue", skip_serializing_if = "Option::is_none")]
+    pub binary_value: Option<String>,
+    #[serde(rename = "DataType", skip_serializing_if = "Option::is_none")]
+    pub data_type: Option<String>,
+    #[serde(rename = "StringListValues", skip_serializing_if = "Option::is_none")]
+    pub string_list_values: Option<Vec<String>>,
+    #[serde(rename = "StringValue", skip_serializing_if = "Option::is_none")]
+    pub string_value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MessageSystemAttributeValue {
+    #[serde(rename = "BinaryListValues", skip_serializing_if = "Option::is_none")]
+    pub binary_list_values: Option<Vec<String>>,
+    #[serde(rename = "BinaryValue", skip_serializing_if = "Option::is_none")]
+    pub binary_value: Option<String>,
+    #[serde(rename = "DataType", skip_serializing_if = "Option::is_none")]
+    pub data_type: Option<String>,
+    #[serde(rename = "StringListValues", skip_serializing_if = "Option::is_none")]
+    pub string_list_values: Option<Vec<String>>,
+    #[serde(rename = "StringValue", skip_serializing_if = "Option::is_none")]
+    pub string_value: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PurgeQueueRequest {
+    #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
+    pub queue_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReceiveMessageRequest {
+    #[serde(rename = "AttributeNames", skip_serializing_if = "Option::is_none")]
+    pub attribute_names: Option<Vec<String>>,
+    #[serde(
+        rename = "MaxNumberOfMessages",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_number_of_messages: Option<i64>,
+    #[serde(
+        rename = "MessageAttributeNames",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_attribute_names: Option<Vec<String>>,
+    #[serde(
+        rename = "MessageSystemAttributeNames",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_system_attribute_names: Option<Vec<String>>,
+    #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
+    pub queue_url: Option<String>,
+    #[serde(
+        rename = "ReceiveRequestAttemptId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub receive_request_attempt_id: Option<String>,
+    #[serde(rename = "VisibilityTimeout", skip_serializing_if = "Option::is_none")]
+    pub visibility_timeout: Option<i64>,
+    #[serde(rename = "WaitTimeSeconds", skip_serializing_if = "Option::is_none")]
+    pub wait_time_seconds: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReceiveMessageResult {
+    #[serde(rename = "Messages", skip_serializing_if = "Option::is_none")]
+    pub messages: Option<Vec<Message>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SendMessageBatchRequest {
+    #[serde(rename = "Entries", skip_serializing_if = "Option::is_none")]
+    pub entries: Option<Vec<SendMessageBatchRequestEntry>>,
+    #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
+    pub queue_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SendMessageBatchRequestEntry {
+    #[serde(rename = "DelaySeconds", skip_serializing_if = "Option::is_none")]
+    pub delay_seconds: Option<i64>,
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "MessageAttributes", skip_serializing_if = "Option::is_none")]
+    pub message_attributes: Option<std::collections::BTreeMap<String, MessageAttributeValue>>,
+    #[serde(rename = "MessageBody", skip_serializing_if = "Option::is_none")]
+    pub message_body: Option<String>,
+    #[serde(
+        rename = "MessageDeduplicationId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_deduplication_id: Option<String>,
+    #[serde(rename = "MessageGroupId", skip_serializing_if = "Option::is_none")]
+    pub message_group_id: Option<String>,
+    #[serde(
+        rename = "MessageSystemAttributes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_system_attributes:
+        Option<std::collections::BTreeMap<String, MessageSystemAttributeValue>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SendMessageBatchResult {
+    #[serde(rename = "Failed", skip_serializing_if = "Option::is_none")]
+    pub failed: Option<Vec<BatchResultErrorEntry>>,
+    #[serde(rename = "Successful", skip_serializing_if = "Option::is_none")]
+    pub successful: Option<Vec<SendMessageBatchResultEntry>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SendMessageBatchResultEntry {
+    #[serde(rename = "Id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(
+        rename = "MD5OfMessageAttributes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub md5_of_message_attributes: Option<String>,
+    #[serde(rename = "MD5OfMessageBody", skip_serializing_if = "Option::is_none")]
+    pub md5_of_message_body: Option<String>,
+    #[serde(
+        rename = "MD5OfMessageSystemAttributes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub md5_of_message_system_attributes: Option<String>,
+    #[serde(rename = "MessageId", skip_serializing_if = "Option::is_none")]
+    pub message_id: Option<String>,
+    #[serde(rename = "SequenceNumber", skip_serializing_if = "Option::is_none")]
+    pub sequence_number: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SendMessageRequest {
+    #[serde(rename = "DelaySeconds", skip_serializing_if = "Option::is_none")]
+    pub delay_seconds: Option<i64>,
+    #[serde(rename = "MessageAttributes", skip_serializing_if = "Option::is_none")]
+    pub message_attributes: Option<std::collections::BTreeMap<String, MessageAttributeValue>>,
+    #[serde(rename = "MessageBody", skip_serializing_if = "Option::is_none")]
+    pub message_body: Option<String>,
+    #[serde(
+        rename = "MessageDeduplicationId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_deduplication_id: Option<String>,
+    #[serde(rename = "MessageGroupId", skip_serializing_if = "Option::is_none")]
+    pub message_group_id: Option<String>,
+    #[serde(
+        rename = "MessageSystemAttributes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub message_system_attributes:
+        Option<std::collections::BTreeMap<String, MessageSystemAttributeValue>>,
+    #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
+    pub queue_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SendMessageResult {
+    #[serde(
+        rename = "MD5OfMessageAttributes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub md5_of_message_attributes: Option<String>,
+    #[serde(rename = "MD5OfMessageBody", skip_serializing_if = "Option::is_none")]
+    pub md5_of_message_body: Option<String>,
+    #[serde(
+        rename = "MD5OfMessageSystemAttributes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub md5_of_message_system_attributes: Option<String>,
+    #[serde(rename = "MessageId", skip_serializing_if = "Option::is_none")]
+    pub message_id: Option<String>,
+    #[serde(rename = "SequenceNumber", skip_serializing_if = "Option::is_none")]
+    pub sequence_number: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SetQueueAttributesRequest {
     #[serde(rename = "Attributes", skip_serializing_if = "Option::is_none")]
     pub attributes: Option<std::collections::BTreeMap<String, String>>,
     #[serde(rename = "QueueUrl", skip_serializing_if = "Option::is_none")]
     pub queue_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StartMessageMoveTaskRequest {
+    #[serde(rename = "DestinationArn", skip_serializing_if = "Option::is_none")]
+    pub destination_arn: Option<String>,
+    #[serde(
+        rename = "MaxNumberOfMessagesPerSecond",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_number_of_messages_per_second: Option<i64>,
+    #[serde(rename = "SourceArn", skip_serializing_if = "Option::is_none")]
+    pub source_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct StartMessageMoveTaskResult {
+    #[serde(rename = "TaskHandle", skip_serializing_if = "Option::is_none")]
+    pub task_handle: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

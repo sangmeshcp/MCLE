@@ -3,9 +3,9 @@ cloud = "aws"
 name = "sqs"
 display = "Simple Queue Service"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "queue"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
@@ -73,3 +73,46 @@ level = "L1"
 [ops.DeleteQueue]
 crud = "queue:delete"
 level = "L1"
+[ops.SendMessage]
+custom = true
+plane = "data"
+level = "L2"
+[ops.SendMessageBatch]
+custom = true
+plane = "data"
+level = "L2"
+[ops.ReceiveMessage]
+custom = true
+plane = "data"
+level = "L2"
+[ops.DeleteMessage]
+custom = true
+plane = "data"
+level = "L2"
+[ops.DeleteMessageBatch]
+custom = true
+plane = "data"
+level = "L2"
+[ops.ChangeMessageVisibility]
+custom = true
+plane = "data"
+level = "L2"
+[ops.ChangeMessageVisibilityBatch]
+custom = true
+plane = "data"
+level = "L2"
+[ops.PurgeQueue]
+custom = true
+level = "L2"
+[ops.ListDeadLetterSourceQueues]
+custom = true
+level = "L2"
+[ops.StartMessageMoveTask]
+custom = true
+level = "L2"
+[ops.ListMessageMoveTasks]
+custom = true
+level = "L2"
+[ops.CancelMessageMoveTask]
+custom = true
+level = "L2"

@@ -33,7 +33,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 29 | 13 | 0 | 0 | 42/42 |
-| aws | [Simple Queue Service](#aws-sqs) | T0 | generic | 23 | 15 | 8 | 0 | 0 | 23/23 |
+| aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 8 | 12 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | generic | 154 | 148 | 6 | 0 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 30 | 0 | 0 | 64/64 |
@@ -2845,26 +2845,26 @@ Simple Queue Service — `mcle-svc-aws-sqs` — spec `specs/aws/api/sqs.json` (s
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AddPermission` | L0 | — | `sqs:AddPermission` | — | none | control |
-| `CancelMessageMoveTask` | L0 | — | `sqs:CancelMessageMoveTask` | — | none | control |
-| `ChangeMessageVisibility` | L0 | — | `sqs:ChangeMessageVisibility` | — | none | control |
-| `ChangeMessageVisibilityBatch` | L0 | — | `sqs:ChangeMessageVisibilityBatch` | — | none | control |
+| `CancelMessageMoveTask` | L2 | ✔ | `sqs:CancelMessageMoveTask` | custom | none | control |
+| `ChangeMessageVisibility` | L2 | ✔ | `sqs:ChangeMessageVisibility` | custom | none | data |
+| `ChangeMessageVisibilityBatch` | L2 | ✔ | `sqs:ChangeMessageVisibilityBatch` | custom | none | data |
 | `CreateQueue` | L1 | ✔ | `sqs:CreateQueue` | queue:Create | none | control |
-| `DeleteMessage` | L0 | — | `sqs:DeleteMessage` | — | none | control |
-| `DeleteMessageBatch` | L0 | — | `sqs:DeleteMessageBatch` | — | none | control |
+| `DeleteMessage` | L2 | ✔ | `sqs:DeleteMessage` | custom | none | data |
+| `DeleteMessageBatch` | L2 | ✔ | `sqs:DeleteMessageBatch` | custom | none | data |
 | `DeleteQueue` | L1 | ✔ | `sqs:DeleteQueue` | queue:Delete | none | control |
 | `GetQueueAttributes` | L1 | ✔ | `sqs:GetQueueAttributes` | queue:Read | none | control |
 | `GetQueueUrl` | L1 | ✔ | `sqs:GetQueueUrl` | queue:Read | none | control |
-| `ListDeadLetterSourceQueues` | L0 | — | `sqs:ListDeadLetterSourceQueues` | — | none | control |
-| `ListMessageMoveTasks` | L0 | — | `sqs:ListMessageMoveTasks` | — | none | control |
+| `ListDeadLetterSourceQueues` | L2 | ✔ | `sqs:ListDeadLetterSourceQueues` | custom | none | control |
+| `ListMessageMoveTasks` | L2 | ✔ | `sqs:ListMessageMoveTasks` | custom | none | control |
 | `ListQueueTags` | L1 | ✔ | `sqs:ListQueueTags` | queue:Read | none | control |
 | `ListQueues` | L1 | ✔ | `sqs:ListQueues` | queue:List | none | control |
-| `PurgeQueue` | L0 | — | `sqs:PurgeQueue` | — | none | control |
-| `ReceiveMessage` | L0 | — | `sqs:ReceiveMessage` | — | none | control |
+| `PurgeQueue` | L2 | ✔ | `sqs:PurgeQueue` | custom | none | control |
+| `ReceiveMessage` | L2 | ✔ | `sqs:ReceiveMessage` | custom | none | data |
 | `RemovePermission` | L0 | — | `sqs:RemovePermission` | — | none | control |
-| `SendMessage` | L0 | — | `sqs:SendMessage` | — | none | control |
-| `SendMessageBatch` | L0 | — | `sqs:SendMessageBatch` | — | none | control |
+| `SendMessage` | L2 | ✔ | `sqs:SendMessage` | custom | none | data |
+| `SendMessageBatch` | L2 | ✔ | `sqs:SendMessageBatch` | custom | none | data |
 | `SetQueueAttributes` | L1 | ✔ | `sqs:SetQueueAttributes` | queue:Update | none | control |
-| `StartMessageMoveTask` | L0 | — | `sqs:StartMessageMoveTask` | — | none | control |
+| `StartMessageMoveTask` | L2 | ✔ | `sqs:StartMessageMoveTask` | custom | none | control |
 | `TagQueue` | L1 | ✔ | `sqs:TagQueue` | queue:Update | none | control |
 | `UntagQueue` | L0 | — | `sqs:UntagQueue` | — | none | control |
 

@@ -29,6 +29,7 @@ mcle-testkit = { path = "crates/mcle-testkit" }
 mcle-bundle = { path = "crates/mcle-bundle", default-features = false }
 mcle-engine-crud = { path = "engines/crud" }
 mcle-engine-object = { path = "engines/object" }
+mcle-engine-queue = { path = "engines/queue" }
 mcle-s3 = { path = "crates/mcle-s3" }
 mcle-engine-secrets = { path = "engines/secrets" }
 mcle-cloud-aws = { path = "clouds/aws" }

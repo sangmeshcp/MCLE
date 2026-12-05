@@ -22,22 +22,22 @@ pub trait Api: Send + Sync {
     async fn cancel_message_move_task(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelMessageMoveTaskRequest>,
+    ) -> Result<CancelMessageMoveTaskResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn change_message_visibility(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<ChangeMessageVisibilityRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn change_message_visibility_batch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ChangeMessageVisibilityBatchRequest>,
+    ) -> Result<ChangeMessageVisibilityBatchResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_queue(
@@ -50,15 +50,15 @@ pub trait Api: Send + Sync {
     async fn delete_message(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteMessageRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_message_batch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteMessageBatchRequest>,
+    ) -> Result<DeleteMessageBatchResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_queue(
@@ -85,15 +85,15 @@ pub trait Api: Send + Sync {
     async fn list_dead_letter_source_queues(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListDeadLetterSourceQueuesRequest>,
+    ) -> Result<ListDeadLetterSourceQueuesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_message_move_tasks(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListMessageMoveTasksRequest>,
+    ) -> Result<ListMessageMoveTasksResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_queue_tags(
@@ -113,15 +113,15 @@ pub trait Api: Send + Sync {
     async fn purge_queue(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PurgeQueueRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn receive_message(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ReceiveMessageRequest>,
+    ) -> Result<ReceiveMessageResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_permission(
@@ -134,15 +134,15 @@ pub trait Api: Send + Sync {
     async fn send_message(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SendMessageRequest>,
+    ) -> Result<SendMessageResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn send_message_batch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SendMessageBatchRequest>,
+    ) -> Result<SendMessageBatchResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_queue_attributes(
@@ -155,8 +155,8 @@ pub trait Api: Send + Sync {
     async fn start_message_move_task(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<StartMessageMoveTaskRequest>,
+    ) -> Result<StartMessageMoveTaskResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_queue(
@@ -205,21 +205,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CANCEL_MESSAGE_MOVE_TASK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelMessageMoveTaskRequest = decode(&input.body)?;
             encode(
                 api.cancel_message_move_task(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CHANGE_MESSAGE_VISIBILITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ChangeMessageVisibilityRequest = decode(&input.body)?;
             encode(
                 api.change_message_visibility(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::CHANGE_MESSAGE_VISIBILITY_BATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ChangeMessageVisibilityBatchRequest = decode(&input.body)?;
             encode(
                 api.change_message_visibility_batch(ctx, Request { body, raw: input })
                     .await?,
@@ -230,14 +230,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.create_queue(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_MESSAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteMessageRequest = decode(&input.body)?;
             encode(
                 api.delete_message(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_MESSAGE_BATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteMessageBatchRequest = decode(&input.body)?;
             encode(
                 api.delete_message_batch(ctx, Request { body, raw: input })
                     .await?,
@@ -259,14 +259,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_queue_url(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_DEAD_LETTER_SOURCE_QUEUES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListDeadLetterSourceQueuesRequest = decode(&input.body)?;
             encode(
                 api.list_dead_letter_source_queues(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_MESSAGE_MOVE_TASKS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListMessageMoveTasksRequest = decode(&input.body)?;
             encode(
                 api.list_message_move_tasks(ctx, Request { body, raw: input })
                     .await?,
@@ -284,11 +284,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_queues(ctx, Request { body, raw: input }).await?)
         }
         super::op::PURGE_QUEUE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PurgeQueueRequest = decode(&input.body)?;
             encode(api.purge_queue(ctx, Request { body, raw: input }).await?)
         }
         super::op::RECEIVE_MESSAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReceiveMessageRequest = decode(&input.body)?;
             encode(
                 api.receive_message(ctx, Request { body, raw: input })
                     .await?,
@@ -302,11 +302,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SEND_MESSAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SendMessageRequest = decode(&input.body)?;
             encode(api.send_message(ctx, Request { body, raw: input }).await?)
         }
         super::op::SEND_MESSAGE_BATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SendMessageBatchRequest = decode(&input.body)?;
             encode(
                 api.send_message_batch(ctx, Request { body, raw: input })
                     .await?,
@@ -320,7 +320,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::START_MESSAGE_MOVE_TASK => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: StartMessageMoveTaskRequest = decode(&input.body)?;
             encode(
                 api.start_message_move_task(ctx, Request { body, raw: input })
                     .await?,

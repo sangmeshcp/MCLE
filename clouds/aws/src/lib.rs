@@ -247,6 +247,9 @@ impl CloudAdapter for AwsAdapter {
         } else {
             err.code.as_str()
         };
+        // Query-compatible services name the error shape in JSON and keep the query code
+        // (`details.queryError`) for query clients and `x-amzn-query-error`.
+        let query_code = err.details["queryError"].as_str().unwrap_or(code);
         match protocol {
             "rpcv2Cbor" => {
                 let body = serde_json::json!({
@@ -264,6 +267,7 @@ impl CloudAdapter for AwsAdapter {
                 o
             }
             "awsQuery" | "restXml" | "ec2Query" => {
+                let code = query_code;
                 let ty = if err.http_status < 500 {
                     "Sender"
                 } else {
@@ -298,6 +302,18 @@ impl CloudAdapter for AwsAdapter {
                 status: err.http_status,
                 headers: vec![
                     ("x-amzn-errortype".into(), code.to_string()),
+                    // Query-compatible JSON services (SQS) take the error code from here.
+                    (
+                        "x-amzn-query-error".into(),
+                        format!(
+                            "{query_code};{}",
+                            if err.http_status < 500 {
+                                "Sender"
+                            } else {
+                                "Receiver"
+                            }
+                        ),
+                    ),
                     (
                         "content-type".into(),
                         json_content_type(protocol)
