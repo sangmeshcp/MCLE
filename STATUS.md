@@ -124,7 +124,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
-| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 13 | 1 | 12 | 0 | 0 | 13/13 |
+| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 21 | 1 | 7 | 13 | 0 | 21/21 |
 | oci | [Notifications](#oci-ons) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
@@ -8319,19 +8319,27 @@ Object Storage — `mcle-svc-oci-objectstorage` — spec `specs/oci/api/objectst
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `AbortMultipartUpload` | L2 | ✔ | `OBJECT_DELETE` | custom | none | data |
+| `CommitMultipartUpload` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
 | `CreateBucket` | L1 | ✔ | `BUCKET_CREATE` | bucket:Create | none | control |
+| `CreateMultipartUpload` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
 | `DeleteBucket` | L1 | ✔ | `BUCKET_DELETE` | bucket:Delete | none | control |
-| `DeleteObject` | L1 | ✔ | `OBJECT_DELETE` | custom | none | data |
+| `DeleteObject` | L2 | ✔ | `OBJECT_DELETE` | custom | none | data |
 | `GetBucket` | L1 | ✔ | `BUCKET_READ` | bucket:Read | none | control |
 | `GetNamespace` | L1 | ✔ | `OBJECTSTORAGE_NAMESPACE_READ` | custom | none | control |
-| `GetObject` | L1 | ✔ | `OBJECT_READ` | custom | none | data |
+| `GetObject` | L2 | ✔ | `OBJECT_READ` | custom | none | data |
 | `HeadBucket` | L0 | — | `BUCKET_INSPECT` | — | none | control |
-| `HeadObject` | L1 | ✔ | `OBJECT_READ` | custom | none | data |
+| `HeadObject` | L2 | ✔ | `OBJECT_READ` | custom | none | data |
 | `ListBuckets` | L1 | ✔ | `BUCKET_INSPECT` | bucket:List | none | control |
-| `ListObjects` | L1 | ✔ | `OBJECT_INSPECT` | custom | none | data |
+| `ListMultipartUploadParts` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
+| `ListMultipartUploads` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
+| `ListObjectVersions` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
+| `ListObjects` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
 | `ListRetentionRules` | L1 | ✔ | `BUCKET_READ` | custom | none | control |
-| `PutObject` | L1 | ✔ | `OBJECT_CREATE` | custom | none | data |
+| `PutObject` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
+| `RenameObject` | L2 | ✔ | `OBJECT_OVERWRITE` | custom | none | data |
 | `UpdateBucket` | L1 | ✔ | `BUCKET_UPDATE` | bucket:Update | none | control |
+| `UploadPart` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
 
 ### oci-ons
 
