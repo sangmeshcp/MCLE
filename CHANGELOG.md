@@ -43,6 +43,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   - EC2 launch templates and VPC endpoints (gateway and interface).
   - CloudWatch Logs metric and subscription filters.
   - S3 bucket notification configuration.
+- **Terraform `azapi` provider:** `azapi_resource`, `azapi_update_resource`,
+  `azapi_resource_action` and the azapi data sources work with `mcle tf`.
 - **Terraform state:** `backend "s3"` with `use_lockfile`, and `terraform_remote_state`, against
   the emulator's S3 ([Terraform](docs/terraform.md#state-backends)).
 - **API versions:** older API versions are served alongside current ones, e.g. OCI Functions
@@ -64,6 +66,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- Entra ID discovery documents name the authority the client called, such as
+  `login.microsoftonline.com`. MSAL-based clients, including the `azapi` provider, rejected the
+  previous issuer.
 - Azure Blob storage answers Get and Set Blob Service Properties. `hashicorp/azurerm` 4.x waits
   on that call after creating a storage account, so `apply` previously hung for storage
   accounts, containers, blobs and function apps.

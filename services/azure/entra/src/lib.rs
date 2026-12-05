@@ -103,6 +103,21 @@ impl Entra {
     }
 }
 
+/// Discovery documents name the authority the client called: MSAL rejects an issuer whose host
+/// differs from it, which happens when `login.microsoftonline.com` is routed to the emulator.
+fn authority(ctx: &RequestContext, input: &OpInput) -> String {
+    const HOSTS: [&str; 4] = [
+        "login.microsoftonline.com",
+        "login.microsoftonline.us",
+        "login.chinacloudapi.cn",
+        "login.windows.net",
+    ];
+    match input.header("host") {
+        Some(h) if HOSTS.contains(&h.split(':').next().unwrap_or(h)) => format!("https://{h}"),
+        _ => ctx.public_base_url.clone(),
+    }
+}
+
 #[async_trait::async_trait]
 impl ServiceFacade for Entra {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -122,7 +137,7 @@ impl ServiceFacade for Entra {
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         use gen::op::*;
-        let base = &ctx.public_base_url;
+        let base = &authority(ctx, &input);
         let tid = tenant(&input);
         let raw_tenant = input.param("tenant").unwrap_or("common");
         let host = base.split("://").nth(1).unwrap_or(base);

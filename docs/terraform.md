@@ -193,6 +193,11 @@ provider major version and the previous one.
 | `hashicorp/google` | 8.x, 7.x | 50 of 50 |
 | `oracle/oci` | 9.x, 8.x | 57 of 57, plus 18 examples from Oracle's published modules |
 | `IBM-Cloud/ibm` | 2.x, 1.x | 50 of 50 |
+| `Azure/azapi` | 2.x | `azapi_resource`, `azapi_update_resource`, `azapi_resource_action`, and the `azapi_resource` and `azapi_resource_list` data sources |
+
+`azapi` sends each resource to Azure Resource Manager at the API version named in its `type`,
+for example `Microsoft.Storage/storageAccounts@2023-05-01`. A resource works when MCLE serves
+that resource type at that API version; [STATUS.md](../STATUS.md) lists them.
 
 The tested resource types are listed in
 [`coverage/terraform/top50.toml`](../coverage/terraform/top50.toml), and the latest results per
