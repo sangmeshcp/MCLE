@@ -2,6 +2,7 @@
 
 pub mod authz;
 pub mod cbor;
+pub mod chunked;
 pub mod keys;
 pub mod md5;
 pub mod query;
@@ -83,6 +84,27 @@ impl CloudAdapter for AwsAdapter {
         if raw.is_empty() {
             return Ok(Value::Null);
         }
+        if chunked::is_chunked(&head.headers) {
+            let Some(payload) = chunked::decode(raw) else {
+                return Err(
+                    CloudError::invalid("malformed aws-chunked body").with_code("IncompleteBody")
+                );
+            };
+            let mut plain = head.clone();
+            plain.headers.retain(|(k, _)| {
+                !k.eq_ignore_ascii_case("content-encoding")
+                    && !k.eq_ignore_ascii_case("x-amz-content-sha256")
+            });
+            return self.parse_body(&plain, &Bytes::from(payload));
+        }
+        // S3 object bodies are opaque: content that only looks like JSON is not an error.
+        if signing_service(head) == Some("s3") && head.header("x-amz-target").is_none() {
+            let ct = head.header("content-type").unwrap_or("");
+            if ct.contains("xml") || raw.first() == Some(&b'<') {
+                return Ok(xml::parse(raw).unwrap_or(Value::Null));
+            }
+            return Ok(Value::Null);
+        }
         let ct = head.header("content-type").unwrap_or("");
         if ct.starts_with("application/cbor") {
             return cbor::decode(raw).map_err(|e| {
@@ -105,6 +127,10 @@ impl CloudAdapter for AwsAdapter {
             });
         }
         Ok(Value::Null)
+    }
+
+    fn normalize_head(&self, head: RequestHead) -> RequestHead {
+        path_style(head)
     }
 
     fn route_request<'a>(&self, head: &'a RequestHead, body: &'a Value) -> RouteRequest<'a> {
@@ -332,6 +358,45 @@ fn signing_service(head: &RequestHead) -> Option<&str> {
         .filter(|s| !s.is_empty() && !s.contains('%'))
 }
 
+fn path_style(mut head: RequestHead) -> RequestHead {
+    let signed_s3 = signing_service(&head) == Some("s3");
+    if let Some((bucket, host)) = virtual_bucket(&head.host, signed_s3) {
+        head.path = match head.path.as_str() {
+            "" | "/" => format!("/{bucket}"),
+            p => format!("/{bucket}{p}"),
+        };
+        head.host = host;
+    }
+    head
+}
+
+/// Splits a virtual-hosted S3 host into the bucket and the service host:
+/// `<bucket>.s3[.-]<rest>.amazonaws.com`, or `<bucket>.localhost` signed for S3.
+fn virtual_bucket(host: &str, signed_s3: bool) -> Option<(String, String)> {
+    let (name, port) = match host.rsplit_once(':') {
+        Some((n, p)) if p.bytes().all(|b| b.is_ascii_digit()) => (n, &host[n.len()..]),
+        _ => (host, ""),
+    };
+    let name = name.to_ascii_lowercase();
+    let split = if name.ends_with(".amazonaws.com") || name.contains(".amazonaws.") {
+        let at = [".s3.", ".s3-"].iter().filter_map(|l| name.find(l)).min()?;
+        let rest = &name[at + 1..];
+        if ["s3-control", "s3-accesspoint", "s3-object-lambda"]
+            .iter()
+            .any(|p| rest.starts_with(p))
+        {
+            return None;
+        }
+        at
+    } else if signed_s3 {
+        name.strip_suffix(".localhost")?.len()
+    } else {
+        return None;
+    };
+    let bucket = &name[..split];
+    (!bucket.is_empty()).then(|| (bucket.to_string(), format!("{}{port}", &name[split + 1..])))
+}
+
 /// RPC protocols are told apart by their headers; REST services keep their manifest protocol.
 fn request_protocol<'a>(head: &RequestHead, manifest: &'a str) -> &'a str {
     if !matches!(
@@ -386,6 +451,56 @@ mod tests {
                 .map(|a| vec![("authorization".into(), a.into())])
                 .unwrap_or_default(),
         }
+    }
+
+    #[test]
+    fn virtual_hosted_buckets() {
+        let v = |h: &str, s3| virtual_bucket(h, s3);
+        let pair = |b: &str, h: &str| Some((b.to_string(), h.to_string()));
+        assert_eq!(
+            v("b.s3.amazonaws.com", false),
+            pair("b", "s3.amazonaws.com")
+        );
+        assert_eq!(
+            v("my.bucket.s3.us-east-1.amazonaws.com", false),
+            pair("my.bucket", "s3.us-east-1.amazonaws.com")
+        );
+        assert_eq!(
+            v("b.s3.dualstack.eu-west-1.amazonaws.com", false),
+            pair("b", "s3.dualstack.eu-west-1.amazonaws.com")
+        );
+        assert_eq!(
+            v("b.s3-eu-west-1.amazonaws.com", false),
+            pair("b", "s3-eu-west-1.amazonaws.com")
+        );
+        assert_eq!(v("b.localhost:4700", true), pair("b", "localhost:4700"));
+        assert_eq!(v("b.localhost:4700", false), None);
+        assert_eq!(v("s3.amazonaws.com", false), None);
+        assert_eq!(v("sqs.us-east-1.amazonaws.com", false), None);
+        assert_eq!(
+            v("123456789012.s3-control.us-east-1.amazonaws.com", false),
+            None
+        );
+        assert_eq!(
+            v(
+                "ap-111122223333.s3-accesspoint.us-east-1.amazonaws.com",
+                false
+            ),
+            None
+        );
+    }
+
+    #[test]
+    fn normalize_moves_bucket_into_path() {
+        let mut h = head(None, "");
+        h.host = "b.s3.us-east-1.amazonaws.com".into();
+        let n = path_style(h.clone());
+        assert_eq!(
+            (n.path.as_str(), n.host.as_str()),
+            ("/b", "s3.us-east-1.amazonaws.com")
+        );
+        h.path = "/dir/k.txt".into();
+        assert_eq!(path_style(h).path, "/b/dir/k.txt");
     }
 
     #[test]

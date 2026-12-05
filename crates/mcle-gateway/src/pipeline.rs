@@ -164,6 +164,7 @@ pub(crate) async fn handle(
     let Some(adapter) = crate::detect::detect(&gw.plugins.adapters, &head) else {
         return crate::internal::plain(404, "MCLE: no enabled cloud adapter matches this request");
     };
+    let head = adapter.normalize_head(head);
     let principal = adapter.principal(&head);
     let sandbox = resolve_sandbox(gw, &head, principal.access_key.as_deref());
     let api_version = adapter.api_version(&head);

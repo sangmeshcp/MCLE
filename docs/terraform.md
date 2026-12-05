@@ -108,10 +108,9 @@ provider "aws" {
 ## State backends
 
 Terraform state can be kept in the emulator's S3 with `backend "s3"`, and read back with
-`terraform_remote_state`. The current limitations:
+`terraform_remote_state`. Backend blocks work as written, with virtual-hosted or path-style
+bucket addressing. Two things differ from AWS:
 
-- Set `use_path_style = true`. Virtual-hosted bucket addressing is not yet supported for
-  backends.
 - The state bucket must exist before `terraform init`. Create it from a separate configuration
   that shares the same emulator state file (`--state`).
 - Lock with `use_lockfile = true`. DynamoDB locking (`dynamodb_table`, deprecated by Terraform)
@@ -120,11 +119,10 @@ Terraform state can be kept in the emulator's S3 with `backend "s3"`, and read b
 ```hcl
 terraform {
   backend "s3" {
-    bucket         = "tf-state"
-    key            = "app/terraform.tfstate"
-    region         = "us-east-1"
-    use_path_style = true
-    use_lockfile   = true
+    bucket       = "tf-state"
+    key          = "app/terraform.tfstate"
+    region       = "us-east-1"
+    use_lockfile = true
   }
 }
 ```

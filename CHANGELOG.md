@@ -46,7 +46,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Terraform `azapi` provider:** `azapi_resource`, `azapi_update_resource`,
   `azapi_resource_action` and the azapi data sources work with `mcle tf`.
 - **Terraform state:** `backend "s3"` with `use_lockfile`, and `terraform_remote_state`, against
-  the emulator's S3 ([Terraform](docs/terraform.md#state-backends)).
+  the emulator's S3, with unmodified backend blocks
+  ([Terraform](docs/terraform.md#state-backends)).
+- **S3 addressing:** virtual-hosted bucket requests (`<bucket>.s3.<region>.amazonaws.com`, and
+  `<bucket>.localhost` signed for S3) are routed like path-style ones, so IAM, fault injection
+  and coverage see the right operation. `aws-chunked` uploads with trailing checksums are
+  decoded. `mcle tf` no longer pins S3 to a path-style endpoint.
 - **API versions:** older API versions are served alongside current ones, e.g. OCI Functions
   `20181201` and `20260325`.
 - **Upstream tracking:** vendored API specifications are synced daily, and the official SDKs
@@ -66,6 +71,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- S3 `PutBucketLifecycleConfiguration` and `GetBucketLifecycleConfiguration` return
+  `x-amz-transition-default-minimum-object-size`. `hashicorp/aws` 5.x waited for it, so
+  lifecycle configurations timed out on `apply`.
 - Entra ID discovery documents name the authority the client called, such as
   `login.microsoftonline.com`. MSAL-based clients, including the `azapi` provider, rejected the
   previous issuer.

@@ -63,6 +63,11 @@ pub trait CloudAdapter: Send + Sync + 'static {
     fn is_fallback(&self) -> bool {
         false
     }
+    /// Rewrites a request into the form the route tables use, before anything else reads it
+    /// (AWS: a virtual-hosted S3 bucket becomes the first path segment).
+    fn normalize_head(&self, head: RequestHead) -> RequestHead {
+        head
+    }
     fn route_request<'a>(&self, head: &'a RequestHead, body: &'a Value) -> RouteRequest<'a> {
         let _ = body;
         RouteRequest {

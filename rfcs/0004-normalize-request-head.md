@@ -1,6 +1,6 @@
 # RFC 0004: Adapter request normalization
 
-- Status: draft
+- Status: accepted
 - Author: Sangamesh patil
 - Affects: `mcle-sdk` (`CloudAdapter::normalize_head`, default method), `mcle-gateway` pipeline,
   AWS adapter, `mcle tf`
