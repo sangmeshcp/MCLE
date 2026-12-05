@@ -40,7 +40,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 30 | 0 | 0 | 64/64 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 13 | 4 | 9 | 0 | 0 | 13/13 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
-| azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 17 | 7 | 0 | 10 | 0 | 17/17 |
+| azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 2 | 15 | 0 | 73/73 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
@@ -3278,6 +3278,14 @@ Authorization (RBAC role assignments and definitions) — `mcle-svc-azure-author
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `DenyAssignments_Create` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/write` | custom | none | control |
+| `DenyAssignments_Delete` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/delete` | custom | none | control |
+| `DenyAssignments_Get` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/read` | custom | none | control |
+| `DenyAssignments_GetById` | L0 | — | `Microsoft.Authorization/denyAssignments/read` | — | none | control |
+| `DenyAssignments_List` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/read` | custom | none | control |
+| `DenyAssignments_ListForResource` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/read` | custom | none | control |
+| `DenyAssignments_ListForResourceGroup` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/read` | custom | none | control |
+| `DenyAssignments_ListForScope` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/read` | custom | none | control |
 | `Permissions_ListForResource` | L0 | — | `Microsoft.Authorization/permissions/read` | — | none | control |
 | `Permissions_ListForResourceGroup` | L0 | — | `Microsoft.Authorization/permissions/read` | — | none | control |
 | `RoleAssignments_Create` | L2 | ✔ | `Microsoft.Authorization/roleAssignments/write` | custom | none | control |

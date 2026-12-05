@@ -13,13 +13,38 @@ case_insensitive_paths = true
 source = "Azure/azure-rest-api-specs@a4cb6169f575877aabf70fd232d610d118b938e9 (Microsoft.Authorization 2022-04-01)"
 format = "openapi"
 spec = "specs/azure/api/authorization-roleassignments.json"
-extra_specs = ["specs/azure/api/authorization-roledefinitions.json"]
+extra_specs = [
+    "specs/azure/api/authorization-roledefinitions.json",
+    "specs/azure/api/authorization-denyassignments.json",
+    "specs/azure/api/authorization-denyassignments-write.json",
+]
 version = "2022-04-01"
 
 [defaults]
 level = "L0"
 plane = "control"
 
+[ops.DenyAssignments_Create]
+custom = true
+level = "L2"
+[ops.DenyAssignments_Delete]
+custom = true
+level = "L2"
+[ops.DenyAssignments_Get]
+custom = true
+level = "L2"
+[ops.DenyAssignments_List]
+custom = true
+level = "L2"
+[ops.DenyAssignments_ListForResourceGroup]
+custom = true
+level = "L2"
+[ops.DenyAssignments_ListForResource]
+custom = true
+level = "L2"
+[ops.DenyAssignments_ListForScope]
+custom = true
+level = "L2"
 [ops.RoleAssignments_Create]
 custom = true
 level = "L2"
@@ -60,3 +85,5 @@ iam_action = "Microsoft.Authorization/roleAssignments/write"
 iam_action = "Microsoft.Authorization/roleAssignments/delete"
 [ops.RoleDefinitions_GetById]
 iam_action = "Microsoft.Authorization/roleDefinitions/read"
+[ops.DenyAssignments_GetById]
+iam_action = "Microsoft.Authorization/denyAssignments/read"

@@ -1,0 +1,33 @@
+{
+ "swagger": "2.0",
+ "info": {
+  "title": "Deny assignment writes (excerpt)",
+  "version": "2022-04-01"
+ },
+ "x-mcle-excerpt": "MCLE-authored. Azure creates deny assignments only through deployment stacks, blueprints and managed applications, none of which MCLE emulates; these PUT and DELETE operations at the vendored GET path let tests seed them. Bodies use the vendored DenyAssignment shape.",
+ "paths": {
+  "/{scope}/providers/Microsoft.Authorization/denyAssignments/{denyAssignmentId}": {
+   "put": {
+    "operationId": "DenyAssignments_Create",
+    "x-mcle-iam-action": "Microsoft.Authorization/denyAssignments/write",
+    "parameters": [
+     { "name": "scope", "in": "path", "required": true, "type": "string", "x-ms-skip-url-encoding": true },
+     { "name": "denyAssignmentId", "in": "path", "required": true, "type": "string" },
+     { "name": "api-version", "in": "query", "required": true, "type": "string" },
+     { "name": "parameters", "in": "body", "required": true, "schema": { "type": "object" } }
+    ],
+    "responses": { "201": { "description": "Created" } }
+   },
+   "delete": {
+    "operationId": "DenyAssignments_Delete",
+    "x-mcle-iam-action": "Microsoft.Authorization/denyAssignments/delete",
+    "parameters": [
+     { "name": "scope", "in": "path", "required": true, "type": "string", "x-ms-skip-url-encoding": true },
+     { "name": "denyAssignmentId", "in": "path", "required": true, "type": "string" },
+     { "name": "api-version", "in": "query", "required": true, "type": "string" }
+    ],
+    "responses": { "200": { "description": "OK" }, "204": { "description": "No Content" } }
+   }
+  }
+ }
+}

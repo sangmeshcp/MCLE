@@ -131,6 +131,9 @@ fn resource_of(meta: &OpMeta, input: &OpInput, scope: &Scope) -> Option<String> 
                     ("subscription", Scope::Azure { subscription, .. }) => {
                         Some(subscription.to_string())
                     }
+                    ("host", _) => input
+                        .header("host")
+                        .map(|h| h.split(':').next().unwrap_or(h).to_ascii_lowercase()),
                     _ => input.lookup(key),
                 };
                 out.push_str(&val.unwrap_or_else(|| "*".into()));

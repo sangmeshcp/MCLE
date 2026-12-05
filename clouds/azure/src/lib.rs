@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod abac;
 pub mod rbac;
 pub mod sas;
 pub mod shaper;
@@ -157,6 +158,14 @@ fn iam_denial(err: &CloudError) -> Option<CloudError> {
         Some(verb) => format!("{}{verb}", rbac::resource_type(&scope).unwrap_or_default()),
         None => s("action").to_string(),
     };
+    if let Some(deny) = s("reason").strip_prefix("deny assignment ") {
+        return Some(
+            CloudError::access_denied(format!(
+                "The client '{client}' with object id '{client}' has permission to perform action '{action}' on scope '{scope}'; however, the access is denied because of the deny assignment {deny}."
+            ))
+            .with_code("DenyAssignmentAuthorizationFailed"),
+        );
+    }
     Some(
         CloudError::access_denied(format!(
             "The client '{client}' with object id '{client}' does not have authorization to perform action '{}' over scope '{}' or the scope is invalid. If access was recently granted, please refresh your credentials.",
@@ -164,6 +173,25 @@ fn iam_denial(err: &CloudError) -> Option<CloudError> {
         ))
         .with_code("AuthorizationFailed"),
     )
+}
+
+/// Storage data planes answer an RBAC denial with their XML error.
+fn storage_denial(ctx: &RequestContext) -> OpOutput {
+    let code = "AuthorizationPermissionMismatch";
+    OpOutput {
+        status: 403,
+        headers: vec![
+            ("x-ms-error-code".into(), code.into()),
+            ("x-ms-request-id".into(), ctx.request_id.clone()),
+        ],
+        body: Body::Text {
+            content_type: "application/xml".into(),
+            data: format!(
+                "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>{code}</Code><Message>This request is not authorized to perform this operation using this permission.\nRequestId:{}</Message></Error>",
+                ctx.request_id
+            ),
+        },
+    }
 }
 
 impl CloudAdapter for AzureAdapter {
@@ -281,6 +309,11 @@ impl CloudAdapter for AzureAdapter {
     }
 
     fn render_error(&self, ctx: &RequestContext, _protocol: &str, err: &CloudError) -> OpOutput {
+        if matches!(ctx.service.as_str(), "blob" | "queue")
+            && err.details.get("iamDenied").is_some()
+        {
+            return storage_denial(ctx);
+        }
         let denied = iam_denial(err);
         let err = denied.as_ref().unwrap_or(err);
         let code = if err.code.is_empty() {

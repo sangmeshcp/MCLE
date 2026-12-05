@@ -541,6 +541,22 @@ ref = "a4cb6169f575877aabf70fd232d610d118b938e9"
 license = "MIT"
 license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/authorization-denyassignments.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/stable/2022-04-01/authorization-DenyAssignmentCalls.json"
+format = "openapi"
+ref = "a4cb6169f575877aabf70fd232d610d118b938e9"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/authorization-denyassignments-write.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
 [[spec]]
 path = "specs/gcp/api/pubsub.v1.json"
 source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/pubsub/v1/pubsub-api.json"

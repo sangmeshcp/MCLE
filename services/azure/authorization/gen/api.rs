@@ -12,6 +12,62 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn deny_assignments_create(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deny_assignments_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deny_assignments_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<DenyAssignment, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deny_assignments_get_by_id(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deny_assignments_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<DenyAssignmentListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deny_assignments_list_for_resource(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<DenyAssignmentListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deny_assignments_list_for_resource_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<DenyAssignmentListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deny_assignments_list_for_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<DenyAssignmentListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn permissions_list_for_resource(
         &self,
         ctx: &RequestContext,
@@ -155,6 +211,62 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::DENY_ASSIGNMENTS_CREATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deny_assignments_create(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DENY_ASSIGNMENTS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deny_assignments_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DENY_ASSIGNMENTS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deny_assignments_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DENY_ASSIGNMENTS_GET_BY_ID => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deny_assignments_get_by_id(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DENY_ASSIGNMENTS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deny_assignments_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DENY_ASSIGNMENTS_LIST_FOR_RESOURCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deny_assignments_list_for_resource(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DENY_ASSIGNMENTS_LIST_FOR_RESOURCE_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deny_assignments_list_for_resource_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DENY_ASSIGNMENTS_LIST_FOR_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deny_assignments_list_for_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::PERMISSIONS_LIST_FOR_RESOURCE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
