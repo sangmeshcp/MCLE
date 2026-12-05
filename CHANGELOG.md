@@ -38,6 +38,13 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   `ListSecretBundleVersions`.
 - **AWS:** the `awsQuery`, `ec2Query`, `restJson1`, `restXml` and `rpcv2Cbor` protocols. A
   service answers in every protocol its model declares.
+- **AWS services:**
+  - CloudFront, ACM, WAFv2, ElastiCache, EKS, Auto Scaling and Application Auto Scaling.
+  - EC2 launch templates and VPC endpoints (gateway and interface).
+  - CloudWatch Logs metric and subscription filters.
+  - S3 bucket notification configuration.
+- **Terraform state:** `backend "s3"` with `use_lockfile`, and `terraform_remote_state`, against
+  the emulator's S3 ([Terraform](docs/terraform.md#state-backends)).
 - **API versions:** older API versions are served alongside current ones, e.g. OCI Functions
   `20181201` and `20260325`.
 - **Upstream tracking:** vendored API specifications are synced daily, and the official SDKs
