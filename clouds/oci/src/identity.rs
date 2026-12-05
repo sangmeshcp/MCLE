@@ -4,11 +4,14 @@
 //! Statements: `Allow <subject> to <verb> <resource-type> in <location> [where …]` with subjects
 //! `group <name>`, `group id <ocid>`, `dynamic-group <name>`, `any-user`; verbs
 //! inspect < read < use < manage; locations `tenancy`, `compartment <name>`,
-//! `compartment id <ocid>` (covering sub-compartments). `where` clauses are not evaluated (the
-//! statement applies). A permission such as `BUCKET_UPDATE` maps to resource type `buckets` and the
-//! verb its suffix needs. A sandbox with no policies is treated as "IAM not modelled"; members of
+//! `compartment id <ocid>` (covering sub-compartments). `where` clauses and dynamic-group
+//! matching rules are evaluated by `conditions` (request, target and tag variables; see
+//! `OciEvaluator::vars`). A permission such as `BUCKET_UPDATE` maps to resource type `buckets` and
+//! the verb its suffix needs. A sandbox with no policies is treated as "IAM not modelled"; members of
 //! the `Administrators` group are always allowed, as in a new tenancy.
 
+use crate::conditions;
+use mcle_engine_crud::CrudEngine;
 use mcle_sdk::{
     AuthzEvaluator, AuthzRequest, CloudId, Decision, Host, PolicySet, SandboxId, Scope, Store,
 };
@@ -77,6 +80,8 @@ pub struct Statement {
     pub verb: u8,
     pub resource: String,
     pub location: Location,
+    /// The `where` clause, if any.
+    pub condition: Option<String>,
 }
 
 #[derive(Debug, PartialEq)]
@@ -133,11 +138,13 @@ pub fn parse(stmt: &str) -> Option<Statement> {
         ),
         _ => return None,
     };
+    let condition = (end < words.len()).then(|| words[end + 1..].join(" "));
     Some(Statement {
         subject,
         verb,
         resource,
         location,
+        condition,
     })
 }
 
@@ -172,6 +179,102 @@ impl OciEvaluator {
             out.push(cur.clone());
         }
         out
+    }
+}
+
+/// `{ns}.{key}` → value for every defined tag on `body`.
+fn defined_tags(body: &Value) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    for (ns, keys) in body["definedTags"].as_object().into_iter().flatten() {
+        for (k, v) in keys.as_object().into_iter().flatten() {
+            let v = v
+                .as_str()
+                .map(str::to_string)
+                .unwrap_or_else(|| v.to_string());
+            out.push((format!("{ns}.{k}").to_ascii_lowercase(), v));
+        }
+    }
+    out
+}
+
+fn tag_lookup(bodies: &[Value], key: &str) -> Option<Vec<String>> {
+    let vals: Vec<String> = bodies
+        .iter()
+        .flat_map(defined_tags)
+        .filter(|(k, _)| k == key)
+        .map(|(_, v)| v)
+        .collect();
+    (!vals.is_empty()).then_some(vals)
+}
+
+/// OCI region key (`iad`) for a region identifier.
+fn region_key(region: &str) -> &str {
+    match region {
+        "us-ashburn-1" => "iad",
+        "us-phoenix-1" => "phx",
+        "us-sanjose-1" => "sjc",
+        "us-chicago-1" => "ord",
+        "ca-toronto-1" => "yyz",
+        "eu-frankfurt-1" => "fra",
+        "eu-amsterdam-1" => "ams",
+        "uk-london-1" => "lhr",
+        "ap-tokyo-1" => "nrt",
+        "ap-mumbai-1" => "bom",
+        "ap-sydney-1" => "syd",
+        _ => region,
+    }
+}
+
+impl OciEvaluator {
+    /// The crud record a request targets: by OCID, or an Object Storage bucket by name.
+    fn target_record(&self, sb: &SandboxId, req: &AuthzRequest) -> Option<Value> {
+        let r = req.resource.as_deref()?;
+        let crud = CrudEngine::new(&self.host);
+        if r.starts_with("ocid1.") {
+            return crud
+                .list_all_with_id_prefix(sb, r)
+                .into_iter()
+                .find(|x| x.id == r)
+                .map(|x| x.body);
+        }
+        crud.list(sb, "bucket", "")
+            .into_iter()
+            .find(|x| x.name == r)
+            .map(|x| x.body)
+    }
+
+    /// Variables a matching rule sees for the calling instance or resource principal.
+    fn principal_vars(
+        &self,
+        sb: &SandboxId,
+        req: &AuthzRequest,
+        name: &str,
+    ) -> Option<Vec<String>> {
+        let p = &req.principal;
+        let claim = |k: &str| p.claims.get(k).and_then(Value::as_str).map(str::to_string);
+        let compartment = claim("res_compartment").or_else(|| claim("opc-compartment"));
+        let one = |v: Option<String>| v.map(|v| vec![v]);
+        match (p.kind.as_str(), name) {
+            ("instance", "instance.id") | ("resource", "resource.id") => one(Some(p.id.clone())),
+            ("instance", "instance.compartment.id") | ("resource", "resource.compartment.id") => {
+                one(compartment)
+            }
+            ("resource", "resource.type") => one(claim("res_type").or_else(|| {
+                p.id.strip_prefix("ocid1.")?
+                    .split('.')
+                    .next()
+                    .map(str::to_string)
+            })),
+            ("instance" | "resource", n) => {
+                let key = n.strip_prefix("tag.")?.strip_suffix(".value")?;
+                let rec = CrudEngine::new(&self.host)
+                    .list_all_with_id_prefix(sb, &p.id)
+                    .into_iter()
+                    .find(|x| x.id == p.id)?;
+                tag_lookup(&[rec.body], key)
+            }
+            _ => None,
+        }
     }
 }
 
@@ -213,12 +316,10 @@ impl AuthzEvaluator for OciEvaluator {
                 matched: vec!["group Administrators".into()],
             };
         }
+        let pvars = |n: &str| self.principal_vars(&sb, req, n);
         let dynamic: Vec<String> = all(&self.host, &sb, "dynamicGroup")
             .into_iter()
-            .filter(|d| {
-                let rule = s(d, "matchingRule");
-                !principal.is_empty() && rule.contains(principal)
-            })
+            .filter(|d| conditions::evaluate(&s(d, "matchingRule"), &pvars))
             .map(|d| s(&d, "name"))
             .collect();
         let compartment = match &req.scope {
@@ -232,6 +333,48 @@ impl AuthzEvaluator for OciEvaluator {
             .map(|c| s(&c, "name"))
             .collect();
         let (ty, need) = permission_needs(&req.action);
+        let comps = all(&self.host, &sb, "compartment");
+        let own = comps.iter().find(|c| s(c, "id") == compartment).cloned();
+        let my_groups: Vec<Value> = groups
+            .iter()
+            .filter(|g| member_of.contains(&s(g, "id")))
+            .cloned()
+            .collect();
+        let target = self.target_record(&sb, req);
+        let region = match &req.scope {
+            Scope::Oci { region, .. } => region.clone(),
+            _ => String::new(),
+        };
+        let service = req.context.get("mcle:service").cloned().unwrap_or_default();
+        let wvars = |n: &str| -> Option<Vec<String>> {
+            let one = |v: String| Some(vec![v]);
+            match n {
+                "request.permission" => one(req.action.clone()),
+                "request.principal.id" => one(principal.to_string()),
+                "request.principal.type" => one(req.principal.kind.clone()),
+                "request.user.id" if req.principal.kind == "user" => one(principal.to_string()),
+                "request.groups.id" => Some(member_of.clone()),
+                "request.region" => Some(vec![region_key(&region).to_string(), region.clone()]),
+                "target.compartment.id" => one(compartment.clone()),
+                "target.compartment.name" => own.as_ref().map(|c| vec![s(c, "name")]),
+                "target.bucket.name" if service == "objectstorage" => req
+                    .resource
+                    .clone()
+                    .filter(|r| !r.starts_with("ocid1.") && !r.contains(':'))
+                    .map(|r| vec![r]),
+                _ => {
+                    if let Some(k) = n.strip_prefix("target.resource.compartment.tag.") {
+                        tag_lookup(own.as_slice(), k)
+                    } else if let Some(k) = n.strip_prefix("target.resource.tag.") {
+                        tag_lookup(target.as_slice(), k)
+                    } else if let Some(k) = n.strip_prefix("request.principal.group.tag.") {
+                        tag_lookup(&my_groups, k)
+                    } else {
+                        None
+                    }
+                }
+            }
+        };
         let mut matched = Vec::new();
         for p in &policies {
             for raw in p
@@ -253,7 +396,11 @@ impl AuthzEvaluator for OciEvaluator {
                     Location::CompartmentId(id) => ancestry.contains(id),
                     Location::Compartment(n) => names.iter().any(|c| c.eq_ignore_ascii_case(n)),
                 };
-                if who && whre && st.verb >= need && family_contains(&st.resource, &ty) {
+                let cond = st
+                    .condition
+                    .as_deref()
+                    .is_none_or(|c| conditions::evaluate(c, &wvars));
+                if who && whre && cond && st.verb >= need && family_contains(&st.resource, &ty) {
                     matched.push(format!("{}: {raw}", s(p, "name")));
                 }
             }
@@ -278,7 +425,7 @@ mod tests {
     fn parses_statements_and_permissions() {
         assert_eq!(
             parse("Allow group Devs to manage object-family in compartment app where request.region = 'iad'").unwrap(),
-            Statement { subject: Subject::Group("Devs".into()), verb: 4, resource: "object-family".into(), location: Location::Compartment("app".into()) }
+            Statement { subject: Subject::Group("Devs".into()), verb: 4, resource: "object-family".into(), location: Location::Compartment("app".into()), condition: Some("request.region = 'iad'".into()) }
         );
         assert_eq!(
             parse("allow any-user to read buckets in tenancy")
