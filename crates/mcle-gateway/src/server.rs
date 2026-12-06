@@ -155,6 +155,41 @@ impl Gateway {
         &self.plugins.services
     }
 
+    /// Binds `addr` for a wire protocol server, runs it in the background and lists its port
+    /// in `/_mcle/info` under the server's name.
+    pub fn serve_wire(
+        &self,
+        server: Arc<dyn mcle_sdk::WireServer>,
+        addr: SocketAddr,
+    ) -> std::io::Result<SocketAddr> {
+        let listener = std::net::TcpListener::bind(addr)?;
+        let bound = listener.local_addr()?;
+        if let Ok(mut p) = self.ports.write() {
+            p.insert(server.name().into(), bound.port());
+        }
+        tokio::spawn(async move {
+            if let Err(e) = server.serve(listener).await {
+                tracing::warn!(server = server.name(), error = %e, "wire server stopped");
+            }
+        });
+        Ok(bound)
+    }
+
+    /// The port a listener registered under `name` (`http`, `kafka`, ...).
+    pub fn port(&self, name: &str) -> Option<u16> {
+        self.ports.read().ok()?.get(name).copied()
+    }
+
+    /// The sandbox whose access key is `key`.
+    pub fn sandbox_by_access_key(&self, key: &str) -> Option<mcle_sdk::SandboxId> {
+        self.sandboxes.by_access_key(key)
+    }
+
+    /// The TLS acceptor for the local CA, when TLS is enabled.
+    pub fn tls_acceptor(&self) -> Option<tokio_rustls::TlsAcceptor> {
+        self.tls.as_ref().map(|(_, a)| a.clone())
+    }
+
     pub async fn serve(self: &Arc<Self>, addr: SocketAddr) -> std::io::Result<RunningGateway> {
         let listener = TcpListener::bind(addr).await?;
         let addr = listener.local_addr()?;

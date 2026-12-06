@@ -18,7 +18,7 @@ fn classify(name: &str, manifest: &str) -> Class {
     let rel = manifest.replace('\\', "/");
     if name == "mcle-sdk" {
         Class::Sdk
-    } else if rel.contains("/engines/") {
+    } else if rel.contains("/engines/") || rel.contains("/wire/") {
         Class::Engine
     } else if rel.contains("/clouds/") {
         Class::Cloud

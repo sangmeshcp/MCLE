@@ -2,6 +2,7 @@
 *                       @mcle/core
 /crates/                @mcle/core
 /engines/               @mcle/core
+/wire/                  @mcle/core
 /xtask/                 @mcle/core
 /services/aws/acm/ @mcle/aws
 /services/aws/appconfig/ @mcle/aws

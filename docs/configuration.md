@@ -9,7 +9,7 @@ its variable. `mcle start`, `mcle run` and `mcle tf` share the server settings b
 |---|---|---|---|
 | `--bind` | `MCLE_BIND` | `127.0.0.1` | Address to listen on. The container image sets `0.0.0.0`. |
 | `--port` | `MCLE_PORT` | `4700` (`start`); a free port (`run`, `tf`) | Port for HTTP and HTTPS. `0` picks a free port. |
-| `--port-file` | `MCLE_PORT_FILE` | — | Once listening, write `{"http": <port>, "url": ...}` to this file. |
+| `--port-file` | `MCLE_PORT_FILE` | — | Once listening, write `{"http": <port>, "url": ..., "kafka": <port>}` to this file. |
 | `--public-host` | `MCLE_PUBLIC_HOST` | `localhost` | Hostname used in URLs MCLE generates, such as a Compose or CI service alias. |
 | `--clouds` | `MCLE_CLOUDS` | all compiled in | Comma-separated clouds to enable: `aws,azure,gcp,oci,ibm`. |
 | `--iam` | `MCLE_IAM` | `audit` | Access control mode: `off`, `audit` or `enforce` (see [IAM](#iam)). |
@@ -21,6 +21,8 @@ its variable. `mcle start`, `mcle run` and `mcle tf` share the server settings b
 | `--log-format` | `MCLE_LOG_FORMAT` | `text` | `text` or `json`. |
 | `--no-tls` | `MCLE_NO_TLS` | off | Serve plain HTTP only. |
 | `--ca-dir` | `MCLE_CA_DIR` | `$XDG_DATA_HOME/mcle/ca` or `~/.local/share/mcle/ca` | Where the local certificate authority is kept. |
+| `--kafka-port` | `MCLE_KAFKA_PORT` | `9092` (`start`); a free port (`run`, `tf`, `--port 0`) | Port for the Kafka protocol. `0` picks a free port. |
+| `--no-kafka` | `MCLE_NO_KAFKA` | off | Do not serve the Kafka protocol. |
 
 `mcle run` and `mcle tf` add coverage settings ([Testing and CI](testing.md)). `mcle tf` also
 adds Terraform settings ([Terraform](terraform.md)).
@@ -116,6 +118,21 @@ processes. See [0030](decisions/0030-functions-runtime.md).
 
 Functions inherit only a minimal environment plus their own configuration. A function's own
 SDK calls are sent back to the emulator, into the caller's sandbox.
+
+## Kafka
+
+`mcle start` serves the Kafka protocol on port 9092. With `--port 0`, and under `mcle run` and
+`mcle tf`, it uses a free port, given as `ports.kafka` in `/_mcle/info` and as
+`MCLE_KAFKA_BOOTSTRAP` in the command's environment. See
+[0032](decisions/0032-kafka-wire.md).
+
+Clients are given the address they connected to as the broker address. Set
+`MCLE_PUBLIC_HOST` to give another host name instead. When MCLE listens on all interfaces, as
+the container image does, the default is `localhost`.
+
+TLS clients (`SSL`, `SASL_SSL`) use the same port and trust the local CA. SASL `PLAIN` and
+`OAUTHBEARER` accept any credentials. A `PLAIN` user name that is a sandbox access key selects
+that sandbox.
 
 ## Determinism
 

@@ -33,3 +33,5 @@ ibm-appconfiguration-python-sdk
 azure-mgmt-web
 google-cloud-functions
 ibm-code-engine-sdk
+kafka-python
+confluent-kafka

@@ -14,6 +14,7 @@ use serde_json::{json, Value};
 use std::net::{IpAddr, SocketAddr};
 use std::path::PathBuf;
 use std::process::ExitCode;
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 const EXIT_CONFIG: u8 = 2;
@@ -177,7 +178,7 @@ struct ServerArgs {
     /// 0 picks a free port; see --port-file.
     #[arg(long, env = "MCLE_PORT")]
     port: Option<u16>,
-    /// Write `{"http": <port>, "url": ...}` here once listening.
+    /// Write `{"http": <port>, "url": ..., "kafka": <port>}` here once listening.
     #[arg(long, env = "MCLE_PORT_FILE")]
     port_file: Option<PathBuf>,
     /// Host used in generated URLs (e.g. a CI service alias).
@@ -211,11 +212,49 @@ struct ServerArgs {
     /// Directory holding the local CA (default: $XDG_DATA_HOME/mcle/ca or ~/.local/share/mcle/ca).
     #[arg(long, env = "MCLE_CA_DIR")]
     ca_dir: Option<PathBuf>,
+    /// Kafka protocol port: 9092 for `start`, otherwise (or with `--port 0`) a free port.
+    #[arg(long, env = "MCLE_KAFKA_PORT")]
+    kafka_port: Option<u16>,
+    /// Do not serve the Kafka protocol.
+    #[arg(long, env = "MCLE_NO_KAFKA")]
+    no_kafka: bool,
 }
 
 enum Failure {
     Config(String),
     Bind(String),
+}
+
+fn start_kafka(a: &ServerArgs, gw: &Arc<Gateway>, default_port: u16) -> Result<(), Failure> {
+    let resolver = {
+        let gw = Arc::downgrade(gw);
+        Arc::new(move |user: &str| gw.upgrade()?.sandbox_by_access_key(user))
+    };
+    let mut server = mcle_wire_kafka::KafkaServer::new(gw.host()).with_resolver(resolver);
+    if let Some(t) = gw.tls_acceptor() {
+        server = server.with_tls(t);
+    }
+    if let Some(h) = &a.public_host {
+        server = server.with_advertised_host(h.split("://").last().unwrap_or(h).to_string());
+    } else if a.bind.is_unspecified() {
+        server = server.with_advertised_host("localhost".into());
+    }
+    let port = match a.kafka_port {
+        Some(p) => p,
+        None if default_port == 0 || a.port == Some(0) => 0,
+        None => 9092,
+    };
+    match gw.serve_wire(Arc::new(server), SocketAddr::new(a.bind, port)) {
+        Ok(_) => Ok(()),
+        Err(e) if a.kafka_port.is_none() && port != 0 => {
+            eprintln!("mcle: Kafka not served, cannot bind {}:{port}: {e}", a.bind);
+            Ok(())
+        }
+        Err(e) => Err(Failure::Bind(format!(
+            "cannot bind Kafka {}:{port}: {e}",
+            a.bind
+        ))),
+    }
 }
 
 fn init_logging(format: &str) {
@@ -290,8 +329,15 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
         .serve(SocketAddr::new(a.bind, port))
         .await
         .map_err(|e| Failure::Bind(format!("cannot bind {}:{port}: {e}", a.bind)))?;
+    if !a.no_kafka {
+        start_kafka(a, &gw, default_port)?;
+    }
     if let Some(pf) = &a.port_file {
-        let doc = json!({"http": running.addr.port(), "url": gw.host().config().public_base_url});
+        let doc = json!({
+            "http": running.addr.port(),
+            "url": gw.host().config().public_base_url,
+            "kafka": gw.port("kafka"),
+        });
         std::fs::write(pf, doc.to_string())
             .map_err(|e| Failure::Config(format!("port file: {e}")))?;
     }
@@ -340,6 +386,14 @@ fn env_pairs(gw: &Gateway) -> Vec<(String, String)> {
     let mut out = vec![("MCLE_ENDPOINT".to_string(), base.clone())];
     for a in gw.adapters() {
         out.extend(a.env(&base));
+    }
+    if let Some(p) = gw.port("kafka") {
+        let host = base
+            .split("://")
+            .last()
+            .and_then(|h| h.rsplit_once(':').map(|(h, _)| h))
+            .unwrap_or("localhost");
+        out.push(("MCLE_KAFKA_BOOTSTRAP".to_string(), format!("{host}:{p}")));
     }
     if let Some(ca) = gw.ca() {
         out.extend(trust_env(&ca));

@@ -36,3 +36,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0029](0029-config-engine.md) | The config engine |
 | [0030](0030-functions-runtime.md) | The functions runtime |
 | [0031](0031-log-engine.md) | The log engine |
+| [0032](0032-kafka-wire.md) | The Kafka wire server |

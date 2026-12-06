@@ -5,6 +5,7 @@ members = [
     "engines/*",
     "clouds/*",
     "services/*/*",
+    "wire/*",
     "xtask",
 ]
 
@@ -31,6 +32,7 @@ mcle-engine-crud = { path = "engines/crud" }
 mcle-engine-object = { path = "engines/object" }
 mcle-engine-pubsub = { path = "engines/pubsub" }
 mcle-engine-log = { path = "engines/log" }
+mcle-wire-kafka = { path = "wire/kafka" }
 mcle-engine-queue = { path = "engines/queue" }
 mcle-s3 = { path = "crates/mcle-s3" }
 mcle-engine-secrets = { path = "engines/secrets" }

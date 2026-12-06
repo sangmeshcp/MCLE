@@ -101,6 +101,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
     stream consumers.
   - OCI Streaming messages (L2): `PutMessages`, partition and group cursors, `GetMessages`,
     commits and group resets.
+  - A Kafka protocol server (port 9092, or a free port under `mcle run`) with topics, produce
+    and fetch, offsets by time, consumer groups with rebalancing, SASL PLAIN and OAUTHBEARER,
+    and TLS on the same port.
 - **Objects:** one shared object engine provides versions and delete markers, conditional
   requests, byte ranges, prefix and delimiter listings, and multipart uploads. S3 objects run on
   it at L2, including `ListObjectVersions`, `DeleteObjects` and the multipart operations.

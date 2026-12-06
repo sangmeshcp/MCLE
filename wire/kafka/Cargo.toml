@@ -1,0 +1,26 @@
+[package]
+name = "mcle-wire-kafka"
+description = "MCLE wire server: the Kafka protocol over the log engine."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+bytes.workspace = true
+kafka-protocol = { version = "0.18.0", default-features = false, features = ["broker", "messages_enums"] }
+mcle-engine-log.workspace = true
+mcle-sdk.workspace = true
+serde_json.workspace = true
+time.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+kafka-protocol = { version = "0.18.0", default-features = false, features = ["client", "broker", "messages_enums"] }
+mcle-core.workspace = true
+
+[lints]
+workspace = true
