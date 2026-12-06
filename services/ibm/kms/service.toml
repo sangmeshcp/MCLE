@@ -3,7 +3,7 @@ cloud = "ibm"
 name = "kms"
 display = "Key Protect"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "kms"]
 owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
@@ -16,7 +16,7 @@ spec = "specs/ibm/api/kms.json"
 version = "1"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [ops.create_key]
