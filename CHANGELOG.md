@@ -39,6 +39,16 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   - Google Cloud: IAM conditions on version 3 policies, and IAM v2 deny policies (L2).
   - OCI: dynamic-group matching rules, and policy `where` clauses with tag conditions.
   - IBM Cloud: context-based restrictions zones and rules (L2), enforced on the caller's IP.
+- **Object notifications and lifecycle** (L2):
+  - S3: notifications to SQS, SNS and EventBridge, and lifecycle expiration. IBM COS uses the
+    same lifecycle.
+  - Cloud Storage: Pub/Sub notifications and lifecycle `Delete` rules.
+  - Azure Blob: `BlobCreated` and `BlobDeleted` on Event Grid system topics, and lifecycle
+    management policies.
+  - OCI Object Storage: object events through Events rules to Notifications topics, and
+    lifecycle policies.
+  - Rules run against the emulator clock, so `MCLE_CLOCK` and `/_mcle/clock/advance` can
+    age objects in tests.
 - **HTTPS:** the main port serves HTTPS as well as HTTP, with certificates for any hostname
   from a persistent local CA. `mcle ca export` writes the CA certificate.
 - **Secrets:** one shared secrets engine provides versions, labels and stages, version states,

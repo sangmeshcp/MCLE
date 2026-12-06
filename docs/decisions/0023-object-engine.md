@@ -104,6 +104,5 @@ in it.
 
 ## Later
 
-Lifecycle with compressed time; notifications; presigned, SAS and PAR URLs; page and append
-blobs; data-plane container operations; removing a container's blobs when the `storage` service
-deletes the container.
+Presigned, SAS and PAR URLs; page and append blobs; data-plane container operations; removing a
+container's blobs when the `storage` service deletes the container. Notifications and lifecycle are covered by decision 0027.
