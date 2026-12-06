@@ -2,10 +2,11 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod keys;
 mod secrets;
 
-use base64::Engine as _;
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
+use mcle_engine_kms::KmsEngine;
 use mcle_engine_secrets::SecretsEngine;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::{
@@ -22,11 +23,12 @@ const RETENTION_DAYS: i64 = 90;
 
 /// Key Vault secrets and keys, addressed by the vault's host (`<vault>.vault.azure.net`).
 /// Each object keeps its versions; deleting one keeps it recoverable until it is purged.
-/// Secret versions are the secrets engine's. Keys are real RSA or EC key pairs; only their
-/// public half is ever returned.
+/// Secret versions are the secrets engine's. Each key version is a key in the kms engine;
+/// only its public half is ever returned.
 pub struct KeyVaultData {
     generic: GenericCrudFacade,
     versions: SecretsEngine,
+    keys: KmsEngine,
     host: Host,
 }
 
@@ -42,6 +44,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             Arc::new(NoShaper),
         ),
         versions: SecretsEngine::new(host),
+        keys: KmsEngine::new(host),
         host: host.clone(),
     })
 }
@@ -68,117 +71,6 @@ const KEYS: Kind = Kind {
     noun: "Key",
 };
 
-fn b64(bytes: &[u8]) -> String {
-    base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(bytes)
-}
-
-fn strip_zeros(b: &[u8]) -> &[u8] {
-    let i = b.iter().position(|x| *x != 0).unwrap_or(b.len());
-    &b[i..]
-}
-
-/// The public half of a new key, as a JSON Web Key (without `kid`).
-fn generate(kty: &str, size: Option<u64>, crv: Option<&str>) -> Result<Value, CloudError> {
-    match kty {
-        "RSA" | "RSA-HSM" => {
-            use rsa::traits::PublicKeyParts;
-            let bits = size.unwrap_or(2048);
-            if ![2048, 3072, 4096].contains(&bits) {
-                return Err(CloudError::invalid(format!("Invalid key size {bits}."))
-                    .with_code("BadParameter"));
-            }
-            let key = rsa::PrivateKey::new(&mut SystemRng, bits as usize)
-                .map_err(|e| CloudError::internal(e.to_string()))?;
-            Ok(json!({
-                "kty": kty,
-                "n": b64(strip_zeros(&key.n().to_be_bytes())),
-                "e": b64(strip_zeros(&key.e().to_be_bytes())),
-            }))
-        }
-        "EC" | "EC-HSM" => {
-            use ring::signature::{
-                EcdsaKeyPair, KeyPair, ECDSA_P256_SHA256_FIXED_SIGNING,
-                ECDSA_P384_SHA384_FIXED_SIGNING,
-            };
-            let crv = crv.unwrap_or("P-256");
-            let (alg, len) = match crv {
-                "P-256" => (&ECDSA_P256_SHA256_FIXED_SIGNING, 32),
-                "P-384" => (&ECDSA_P384_SHA384_FIXED_SIGNING, 48),
-                other => {
-                    return Err(CloudError::invalid(format!(
-                        "The curve '{other}' is not supported by this emulator."
-                    ))
-                    .with_code("BadParameter"))
-                }
-            };
-            let rng = ring::rand::SystemRandom::new();
-            let pkcs8 = EcdsaKeyPair::generate_pkcs8(alg, &rng)
-                .map_err(|_| CloudError::internal("EC key generation failed"))?;
-            let pair = EcdsaKeyPair::from_pkcs8(alg, pkcs8.as_ref(), &rng)
-                .map_err(|_| CloudError::internal("EC key generation failed"))?;
-            let point = pair.public_key().as_ref();
-            Ok(json!({
-                "kty": kty,
-                "crv": crv,
-                "x": b64(&point[1..1 + len]),
-                "y": b64(&point[1 + len..]),
-            }))
-        }
-        other => Err(
-            CloudError::invalid(format!("The key type '{other}' is not supported."))
-                .with_code("BadParameter"),
-        ),
-    }
-}
-
-/// The system RNG (through `ring`) for RSA key generation.
-struct SystemRng;
-
-#[derive(Debug)]
-struct RngFailed;
-
-impl std::fmt::Display for RngFailed {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("system RNG failed")
-    }
-}
-
-impl std::error::Error for RngFailed {}
-
-impl rsa::rand_core::TryRng for SystemRng {
-    type Error = RngFailed;
-    fn try_next_u32(&mut self) -> Result<u32, RngFailed> {
-        let mut b = [0u8; 4];
-        self.try_fill_bytes(&mut b)?;
-        Ok(u32::from_le_bytes(b))
-    }
-    fn try_next_u64(&mut self) -> Result<u64, RngFailed> {
-        let mut b = [0u8; 8];
-        self.try_fill_bytes(&mut b)?;
-        Ok(u64::from_le_bytes(b))
-    }
-    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), RngFailed> {
-        ring::rand::SecureRandom::fill(&ring::rand::SystemRandom::new(), dst).map_err(|_| RngFailed)
-    }
-}
-
-impl rsa::rand_core::TryCryptoRng for SystemRng {}
-
-fn default_ops(kty: &str) -> Value {
-    if kty.starts_with("EC") {
-        json!(["sign", "verify"])
-    } else {
-        json!([
-            "encrypt",
-            "decrypt",
-            "sign",
-            "verify",
-            "wrapKey",
-            "unwrapKey"
-        ])
-    }
-}
-
 impl KeyVaultData {
     fn engine(&self) -> &CrudEngine {
         self.generic.engine()
@@ -202,6 +94,16 @@ impl KeyVaultData {
             vault.to_ascii_lowercase(),
             kind.path,
             name.to_ascii_lowercase()
+        )
+    }
+
+    /// The kms engine key that holds one key version's material.
+    fn material(vault: &str, name: &str, version: &str) -> String {
+        format!(
+            "azure/{}/{}/{}",
+            vault.to_ascii_lowercase(),
+            name.to_ascii_lowercase(),
+            version.to_ascii_lowercase()
         )
     }
 
@@ -522,24 +424,99 @@ impl KeyVaultData {
                 self.add_version(ctx, &vault, kind, &name, v.clone())?;
                 view.secret(&name, &v, true)
             }
-            "CreateKey" => {
-                let kty = b["kty"].as_str().unwrap_or("RSA");
-                let mut jwk = generate(kty, b["key_size"].as_u64(), b["crv"].as_str())?;
-                jwk["key_ops"] = if b["key_ops"].is_array() {
-                    b["key_ops"].clone()
+            "CreateKey" | "ImportKey" | "RotateKey" => {
+                let version = new_version();
+                let material = Self::material(&vault, &name, &version);
+                let (kty, spec, imported) = match op {
+                    "CreateKey" => {
+                        let kty = b["kty"].as_str().unwrap_or("RSA");
+                        (
+                            kty.to_string(),
+                            keys::spec(kty, b["key_size"].as_u64(), b["crv"].as_str())?,
+                            None,
+                        )
+                    }
+                    "ImportKey" => {
+                        let jwk = &b["key"];
+                        let (spec, der) = keys::import_material(jwk)?;
+                        let mut kty = jwk["kty"]
+                            .as_str()
+                            .unwrap_or("RSA")
+                            .trim_end_matches("-HSM")
+                            .to_string();
+                        if b["Hsm"] == json!(true) {
+                            kty.push_str("-HSM");
+                        }
+                        (kty, spec, Some(der))
+                    }
+                    _ => {
+                        let r = self.live(ctx, &vault, kind, &name)?;
+                        let last = Self::version(&r, None)
+                            .ok_or_else(|| Self::not_found(kind, &name, &vault))?;
+                        let kty = last["key"]["kty"].as_str().unwrap_or("RSA").to_string();
+                        (kty, keys::spec_of(&last["key"])?, None)
+                    }
+                };
+                self.keys
+                    .create(sb, &material, spec, imported)
+                    .map_err(keys::engine_error)?;
+                let mut jwk = self
+                    .keys
+                    .public_key(sb, &material, None)
+                    .map_err(keys::engine_error)?
+                    .jwk;
+                jwk["kty"] = json!(kty);
+                let ops = if op == "ImportKey" {
+                    &b["key"]["key_ops"]
                 } else {
-                    default_ops(kty)
+                    &b["key_ops"]
+                };
+                jwk["key_ops"] = if ops.is_array() {
+                    ops.clone()
+                } else {
+                    keys::default_ops(&kty)
                 };
                 let mut v = json!({
-                    "version": new_version(),
+                    "version": version,
                     "key": jwk,
                     "attributes": self.attributes(&b["attributes"], None),
                 });
                 if !b["tags"].is_null() {
                     v["tags"] = b["tags"].clone();
                 }
-                self.add_version(ctx, &vault, kind, &name, v.clone())?;
+                if let Err(e) = self.add_version(ctx, &vault, kind, &name, v.clone()) {
+                    self.keys.delete(sb, &material);
+                    return Err(e);
+                }
                 view.key(&name, &v)
+            }
+            "encrypt" | "decrypt" | "sign" | "verify" | "wrapKey" | "unwrapKey" => {
+                let r = self.live(ctx, &vault, kind, &name)?;
+                let v = Self::version(&r, wanted)
+                    .ok_or_else(|| Self::not_found(kind, &name, &vault))?;
+                let version = v["version"].as_str().unwrap_or_default();
+                let kid = format!("{base}/keys/{name}/{version}");
+                keys::operate(
+                    &self.keys,
+                    sb,
+                    op,
+                    &Self::material(&vault, &name, version),
+                    v,
+                    &kid,
+                    b,
+                )?
+            }
+            "GetRandomBytes" => {
+                let count = b["count"].as_u64().unwrap_or(0);
+                if !(1..=128).contains(&count) {
+                    return Err(CloudError::invalid("The count must be between 1 and 128.")
+                        .with_code("BadParameter"));
+                }
+                let bytes = self
+                    .keys
+                    .random(count as usize)
+                    .map_err(keys::engine_error)?;
+                json!({"value": keys::b64(&bytes)})
             }
             "GetSecret" | "GetKey" | "GetCurrentSecret" | "GetCurrentKey" => {
                 let r = self.live(ctx, &vault, kind, &name)?;
@@ -645,6 +622,13 @@ impl KeyVaultData {
             }
             "PurgeDeletedSecret" | "PurgeDeletedKey" => {
                 let r = self.deleted(ctx, &vault, kind, &name)?;
+                if kind.ty == KEY {
+                    for v in r.body["versions"].as_array().into_iter().flatten() {
+                        let version = v["version"].as_str().unwrap_or_default();
+                        self.keys
+                            .delete(sb, &Self::material(&vault, &name, version));
+                    }
+                }
                 engine.delete(sb, kind.ty, &r.id);
                 return Ok(OpOutput::empty(204));
             }
@@ -731,24 +715,5 @@ impl ServiceFacade for KeyVaultData {
             ));
         }
         self.handle(ctx, meta.name, &input).await
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn generates_public_keys() {
-        let ec = generate("EC", None, Some("P-256")).unwrap();
-        assert_eq!(
-            base64::engine::general_purpose::URL_SAFE_NO_PAD
-                .decode(ec["x"].as_str().unwrap())
-                .unwrap()
-                .len(),
-            32
-        );
-        assert!(generate("EC", None, Some("P-521")).is_err());
-        assert!(generate("oct", None, None).is_err());
     }
 }

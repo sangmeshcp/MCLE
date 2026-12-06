@@ -23,3 +23,6 @@ ibm-eventnotifications
 azure-storage-queue
 azure-eventgrid
 azure-mgmt-eventgrid
+azure-keyvault-keys
+google-cloud-kms
+keyprotect
