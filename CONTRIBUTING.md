@@ -59,7 +59,8 @@ cargo xtask ci
 
 An automated review (`.github/workflows/claude-review.yml`) comments on each non-draft pull
 request from a branch in this repository. Its comments are advisory; a maintainer's review
-decides. Pull requests from forks are skipped.
+decides. Pull requests from forks are skipped, and so is every pull request while the
+`CLAUDE_CODE_OAUTH_TOKEN` repository secret is unset (create one with `claude setup-token`).
 
 By contributing, you agree that your contributions are licensed under the
 [Apache License 2.0](LICENSE).
