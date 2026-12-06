@@ -57,6 +57,10 @@ cargo xtask ci
 5. Open a pull request and fill in the template. CI must pass. A maintainer from
    [CODEOWNERS](.github/CODEOWNERS) reviews it.
 
+An automated review (`.github/workflows/claude-review.yml`) comments on each non-draft pull
+request from a branch in this repository. Its comments are advisory; a maintainer's review
+decides. Pull requests from forks are skipped.
+
 By contributing, you agree that your contributions are licensed under the
 [Apache License 2.0](LICENSE).
 
