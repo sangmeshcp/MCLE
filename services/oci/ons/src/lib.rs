@@ -4,7 +4,7 @@
 pub mod gen;
 
 use mcle_cloud_oci::ocid::{self, defaults, Kind, Ocids};
-use mcle_engine_pubsub::{Push, Pusher, Retry};
+use mcle_engine_pubsub::{relay, Push, Pusher, Retry};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -30,10 +30,23 @@ pub struct Notifications {
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
-    Arc::new(Notifications {
+    let f = Arc::new(Notifications {
         ocids: Ocids::new(host),
         pusher: Pusher::new(host),
-    })
+    });
+    let handler = f.clone();
+    relay::on(host, "ons", "oci:ons:Publish", move |ctx, input| {
+        handler
+            .send(
+                ctx,
+                input["topicId"].as_str().unwrap_or_default(),
+                input["body"].as_str().unwrap_or_default(),
+                input["messageType"].as_str().unwrap_or("JSON"),
+                input["title"].as_str(),
+            )
+            .map(|_| ())
+    });
+    f
 }
 
 fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
@@ -84,18 +97,30 @@ impl Notifications {
     /// Delivers to the topic's HTTPS subscriptions; other protocols are accepted and not sent.
     fn publish(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
         let topic = input.param("topicId").unwrap_or_default();
-        self.ocids.get(ctx, &KINDS[0], topic)?;
         let body = input.body["body"].as_str().unwrap_or_default();
-        if body.is_empty() {
-            return Err(ocid::invalid("body must not be empty"));
-        }
         let kind = input
             .header("messagetype")
             .unwrap_or("JSON")
             .to_ascii_uppercase();
+        let out = self.send(ctx, topic, body, &kind, input.body["title"].as_str())?;
+        Ok(OpOutput::json(out))
+    }
+
+    fn send(
+        &self,
+        ctx: &RequestContext,
+        topic: &str,
+        body: &str,
+        kind: &str,
+        title: Option<&str>,
+    ) -> Result<Value, CloudError> {
+        self.ocids.get(ctx, &KINDS[0], topic)?;
+        if body.is_empty() {
+            return Err(ocid::invalid("body must not be empty"));
+        }
+        let kind = kind.to_string();
         let id = self.ocids.new_ocid(ctx, "onsmessage");
         let at = self.ocids.now();
-        let title = input.body["title"].as_str();
         for sub in self.ocids.all(ctx, &KINDS[1], None) {
             let protocol = sub["protocol"].as_str().unwrap_or_default();
             if sub["topicId"] != topic
@@ -134,7 +159,7 @@ impl Notifications {
                 Retry::default(),
             );
         }
-        Ok(OpOutput::json(json!({"messageId": id, "timeStamp": at})))
+        Ok(json!({"messageId": id, "timeStamp": at}))
     }
 
     fn handle(

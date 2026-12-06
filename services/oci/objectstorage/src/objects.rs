@@ -1,6 +1,7 @@
 //! Objects on the shared object engine: versions, conditional requests, ranges, delimiter
 //! listings, multipart uploads and renames.
 
+use crate::events;
 use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine as _;
 use mcle_cloud_oci::hash::md5;
@@ -23,10 +24,14 @@ pub struct Bucket {
     pub namespace: String,
     pub name: String,
     pub versioning: Versioning,
+    pub id: String,
+    pub compartment: String,
+    /// `objectEventsEnabled`.
+    pub events: bool,
 }
 
 impl Bucket {
-    fn key(&self) -> String {
+    pub(crate) fn key(&self) -> String {
         format!("oci/{}/{}", self.namespace, self.name)
     }
 
@@ -41,9 +46,9 @@ impl Bucket {
 }
 
 pub struct Objects {
-    engine: ObjectEngine,
-    legacy: CrudEngine,
-    host: Host,
+    pub(crate) engine: ObjectEngine,
+    pub(crate) legacy: CrudEngine,
+    pub(crate) host: Host,
 }
 
 fn error(kind: ErrorKind, status: u16, code: &str, msg: impl Into<String>) -> CloudError {
@@ -328,13 +333,21 @@ impl Objects {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         self.adopt_legacy(ctx, b);
+        self.sweep(ctx, b);
         let name = input.param("objectName").unwrap_or_default().to_string();
         let sb = &ctx.sandbox;
         let key = b.key();
         let version_id = input.query("versionId").filter(|v| !v.is_empty());
         match op {
             "PutObject" => {
+                let existed = self.engine.get(sb, &key, &name, None).is_ok();
                 let v = self.write(ctx, b, &name, input)?;
+                let event = if existed {
+                    events::UPDATE
+                } else {
+                    events::CREATE
+                };
+                self.emit(ctx, b, event, &name, &v);
                 Ok(self
                     .version_headers(OpOutput::empty(200), &v, b)
                     .with_header(
@@ -352,13 +365,17 @@ impl Objects {
                     cond.check(current.as_ref(), false)
                         .map_err(|p| precondition(input, p))?;
                 }
-                if version_id.is_none() && self.engine.get(sb, &key, &name, None).is_err() {
+                let before = self.engine.get(sb, &key, &name, version_id);
+                if version_id.is_none() && before.is_err() {
                     return Err(not_found(&b.name, &name));
                 }
                 let d = self
                     .engine
                     .delete(sb, &key, &name, version_id, b.versioning)
                     .map_err(|e| self.missing(b, &name, e))?;
+                if let Ok(v) = &before {
+                    self.emit(ctx, b, events::DELETE, &name, v);
+                }
                 let mut out = OpOutput::empty(204)
                     .with_header("last-modified", http_date(self.host.clock.now()))
                     .with_header("is-delete-marker", d.delete_marker.to_string());
@@ -402,6 +419,7 @@ impl Objects {
                     if_none_match: s("newObjIfNoneMatchETag"),
                     ..Default::default()
                 };
+                let source = v.clone();
                 let obj = NewObject {
                     data: v.data,
                     etag: v.etag,
@@ -409,7 +427,8 @@ impl Objects {
                     parts: v.parts,
                     id: None,
                 };
-                self.engine
+                let written = self
+                    .engine
                     .put(sb, &key, dst, obj, b.versioning, &cond)
                     .map_err(|e| match e {
                         ObjectError::Precondition(_) => error(
@@ -423,6 +442,8 @@ impl Objects {
                 self.engine
                     .delete(sb, &key, src, None, b.versioning)
                     .map_err(|e| self.missing(b, src, e))?;
+                self.emit(ctx, b, events::DELETE, src, &source);
+                self.emit(ctx, b, events::CREATE, dst, &written);
                 Ok(OpOutput::empty(200))
             }
             "CreateMultipartUpload" => {
@@ -487,7 +508,19 @@ impl Objects {
                             .collect();
                         Ok(OpOutput::json(json!(parts)))
                     }
-                    _ => self.commit(ctx, b, &name, id, input),
+                    _ => {
+                        let existed = self.engine.get(sb, &key, &name, None).is_ok();
+                        let out = self.commit(ctx, b, &name, id, input)?;
+                        if let Ok(v) = self.engine.get(sb, &key, &name, None) {
+                            let event = if existed {
+                                events::UPDATE
+                            } else {
+                                events::CREATE
+                            };
+                            self.emit(ctx, b, event, &name, &v);
+                        }
+                        Ok(out)
+                    }
                 }
             }
             _ => Err(CloudError::not_implemented(&ctx.service, op)),

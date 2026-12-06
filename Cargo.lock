@@ -2830,6 +2830,7 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
+ "mcle-engine-pubsub",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2951,6 +2952,7 @@ dependencies = [
  "mcle-cloud-oci",
  "mcle-engine-crud",
  "mcle-engine-object",
+ "mcle-engine-pubsub",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

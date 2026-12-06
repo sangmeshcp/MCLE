@@ -101,3 +101,15 @@ plane = "data"
 custom = true
 level = "L2"
 plane = "data"
+
+[ops.PutObjectLifecyclePolicy]
+custom = true
+level = "L2"
+
+[ops.GetObjectLifecyclePolicy]
+custom = true
+level = "L2"
+
+[ops.DeleteObjectLifecyclePolicy]
+custom = true
+level = "L2"
