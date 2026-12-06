@@ -3,7 +3,7 @@ cloud = "aws"
 name = "lambda"
 display = "Lambda"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "object", "queue", "pubsub"]
 owners = ["@mcle/aws"]
 facade = "custom"
 
@@ -40,8 +40,6 @@ generate = "RevisionId={uuid}"
 "returns.TagResource" = "empty"
 "field.GetFunctionCodeSigningConfig" = "_CodeSigningConfig"
 "default.GetFunctionCodeSigningConfig" = '{"CodeSigningConfigArn":""}'
-"field.GetFunctionConcurrency" = "_Concurrency"
-"default.GetFunctionConcurrency" = '{}'
 "field.GetRuntimeManagementConfig" = "_RuntimeManagement"
 "default.GetRuntimeManagementConfig" = '{"UpdateRuntimeOn":"Auto"}'
 "field.GetFunctionRecursionConfig" = "_Recursion"
@@ -49,44 +47,48 @@ generate = "RevisionId={uuid}"
 "field.GetFunctionEventInvokeConfig" = "_EventInvokeConfig"
 "missing.GetFunctionEventInvokeConfig" = "ResourceNotFoundException"
 returns = "record"
-"wrap.GetFunction" = "Configuration"
-"returns.DeleteFunction" = "empty"
 not_found_code = "ResourceNotFoundException"
 exists_code = "ResourceConflictException"
 
 [ops.CreateFunction]
 crud = "function:create"
+level = "L2"
 
 [ops.GetFunction]
-crud = "function:read"
+custom = true
+level = "L2"
 
 [ops.GetFunctionConfiguration]
-crud = "function:read"
+custom = true
+level = "L2"
 
 [ops.ListFunctions]
 crud = "function:list"
+level = "L2"
 
 [ops.UpdateFunctionConfiguration]
 crud = "function:update"
+level = "L2"
 
 [ops.DeleteFunction]
-crud = "function:delete"
+custom = true
+level = "L2"
 
 [ops.ListTags]
 crud = "function:read"
-level = "L1"
+level = "L2"
 
 [ops.TagResource]
 crud = "function:update"
-level = "L1"
+level = "L2"
 
 [ops.GetFunctionCodeSigningConfig]
 crud = "function:read"
 level = "L1"
 
 [ops.GetFunctionConcurrency]
-crud = "function:read"
-level = "L1"
+custom = true
+level = "L2"
 
 [ops.GetRuntimeManagementConfig]
 crud = "function:read"
@@ -102,16 +104,88 @@ level = "L1"
 
 [ops.AddPermission]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetPolicy]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.RemovePermission]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListVersionsByFunction]
 custom = true
-level = "L1"
+level = "L2"
+
+[ops.Invoke]
+custom = true
+level = "L2"
+
+[ops.InvokeAsync]
+custom = true
+level = "L2"
+
+[ops.UpdateFunctionCode]
+custom = true
+level = "L2"
+
+[ops.PublishVersion]
+custom = true
+level = "L2"
+
+[ops.CreateAlias]
+custom = true
+level = "L2"
+
+[ops.GetAlias]
+custom = true
+level = "L2"
+
+[ops.UpdateAlias]
+custom = true
+level = "L2"
+
+[ops.DeleteAlias]
+custom = true
+level = "L2"
+
+[ops.ListAliases]
+custom = true
+level = "L2"
+
+[ops.PutFunctionConcurrency]
+custom = true
+level = "L2"
+
+[ops.DeleteFunctionConcurrency]
+custom = true
+level = "L2"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+
+[ops.GetAccountSettings]
+custom = true
+level = "L2"
+
+[ops.CreateEventSourceMapping]
+custom = true
+level = "L2"
+
+[ops.GetEventSourceMapping]
+custom = true
+level = "L2"
+
+[ops.ListEventSourceMappings]
+custom = true
+level = "L2"
+
+[ops.UpdateEventSourceMapping]
+custom = true
+level = "L2"
+
+[ops.DeleteEventSourceMapping]
+custom = true
+level = "L2"

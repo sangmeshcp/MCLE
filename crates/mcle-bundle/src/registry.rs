@@ -53,6 +53,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "eventgrid", "azure-eventgrid"),
     ("azure", "eventgriddata", "azure-eventgriddata"),
     ("azure", "eventhub", "azure-eventhub"),
+    ("azure", "functions", "azure-functions"),
     ("azure", "keyvault", "azure-keyvault"),
     ("azure", "keyvaultdata", "azure-keyvaultdata"),
     ("azure", "loadbalancer", "azure-loadbalancer"),
@@ -273,6 +274,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-eventhub")]
         p.services
             .push(mcle_svc_azure_eventhub::facade(host, &*adapter));
+        #[cfg(feature = "azure-functions")]
+        p.services
+            .push(mcle_svc_azure_functions::facade(host, &*adapter));
         #[cfg(feature = "azure-keyvault")]
         p.services
             .push(mcle_svc_azure_keyvault::facade(host, &*adapter));

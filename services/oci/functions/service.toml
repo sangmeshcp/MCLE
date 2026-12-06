@@ -57,3 +57,7 @@ custom = true
 
 [ops.UpdateFunction]
 custom = true
+
+[ops.InvokeFunction]
+custom = true
+plane = "data"

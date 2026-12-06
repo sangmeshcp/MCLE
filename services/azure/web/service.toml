@@ -133,3 +133,18 @@ level = "L1"
 [ops.WebApps_DeleteSwiftVirtualNetwork]
 custom = true
 level = "L1"
+[ops.WebApps_ListFunctions]
+custom = true
+level = "L2"
+[ops.WebApps_GetFunction]
+custom = true
+level = "L2"
+[ops.WebApps_ListFunctionKeys]
+custom = true
+level = "L2"
+[ops.WebApps_ListHostKeys]
+custom = true
+level = "L2"
+[ops.WebApps_SyncFunctionTriggers]
+custom = true
+level = "L2"

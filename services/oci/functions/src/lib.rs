@@ -4,9 +4,10 @@
 pub mod gen;
 
 use mcle_cloud_oci::ocid::{defaults, Kind, Ocids};
+use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
-    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
+    RouteTable, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -59,6 +60,41 @@ fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
 }
 
 impl Functions {
+    /// Function images are not run; a synchronous call returns its request body.
+    fn invoke(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
+        let f = self.ocids.get(
+            ctx,
+            &KINDS[FUNCTION],
+            input.param("functionId").unwrap_or_default(),
+        )?;
+        if f["lifecycleState"] != "ACTIVE" {
+            return Err(CloudError::new(
+                ErrorKind::Conflict,
+                "The function is not in the ACTIVE state".to_string(),
+            )
+            .with_code("IncorrectState"));
+        }
+        let call = self.ocids.new_ocid(ctx, "fncall");
+        if input
+            .header("fn-invoke-type")
+            .is_some_and(|t| t.eq_ignore_ascii_case("detached"))
+        {
+            return Ok(OpOutput::empty(202).with_header("fn-call-id", call));
+        }
+        let content_type = input
+            .header("content-type")
+            .unwrap_or("application/octet-stream")
+            .to_string();
+        Ok(OpOutput {
+            status: 200,
+            headers: vec![("fn-call-id".into(), call)],
+            body: Body::Bytes {
+                content_type,
+                data: input.raw.clone(),
+            },
+        })
+    }
+
     fn handle(
         &self,
         ctx: &RequestContext,
@@ -67,6 +103,9 @@ impl Functions {
     ) -> Result<OpOutput, CloudError> {
         if let Some(out) = self.ocids.serve_work_requests(ctx, op, input) {
             return out;
+        }
+        if op == "InvokeFunction" {
+            return self.invoke(ctx, input);
         }
         let mut input = input.clone();
         match op {

@@ -5,9 +5,9 @@ resource "aws_s3_bucket" "code" {
 }
 
 resource "aws_s3_object" "zip" {
-  bucket  = aws_s3_bucket.code.id
-  key     = "fn.zip"
-  content = "PK placeholder"
+  bucket         = aws_s3_bucket.code.id
+  key            = "fn.zip"
+  content_base64 = "UEsDBBQAAAAIAAAAIVC0CHBpKwAAAC4AAAAGAAAAYXBwLnB5S0lNU8hIzEvJSS3SSC1LzSvRUUjOzytJrSjRtOJSAIKi1JLSojwFsBwXAFBLAQIUAxQAAAAIAAAAIVC0CHBpKwAAAC4AAAAGAAAAAAAAAAAAAACAAQAAAABhcHAucHlQSwUGAAAAAAEAAQA0AAAATwAAAAAA"
 }
 
 resource "aws_iam_role" "fn" {

@@ -1,0 +1,104 @@
+{
+ "kind": "discovery#restDescription",
+ "x-mcle-excerpt": "MCLE-authored excerpt: function endpoints are user code, not a Google API, so no upstream document describes them. Hosts and paths follow cloud.google.com/functions/docs: serviceConfig.uri (https://<name>-<hash>-<region>.a.run.app) and url (https://<region>-<project>.cloudfunctions.net/<name>). uploadSource stands in for the signed Cloud Storage URL that generateUploadUrl returns.",
+ "name": "cloudfunctions",
+ "version": "v2",
+ "rootUrl": "https://cloudfunctions.googleapis.com/",
+ "servicePath": "",
+ "resources": {
+  "projects": {
+   "resources": {
+    "locations": {
+     "resources": {
+      "functions": {
+       "methods": {
+        "uploadSource": {
+         "id": "cloudfunctions.projects.locations.functions.uploadSource",
+         "httpMethod": "PUT",
+         "flatPath": "v2/projects/{projectsId}/locations/{locationsId}/functions:uploadSource",
+         "path": "v2/{+parent}/functions:uploadSource",
+         "description": "Receives the archive PUT to the URL generateUploadUrl returned."
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "invoke": {
+   "methods": {
+    "get": {
+     "id": "cloudfunctions.invoke.get",
+     "httpMethod": "GET",
+     "flatPath": "{path+}",
+     "path": "{+path}",
+     "description": "Calls the function addressed by the request host."
+    },
+    "getRoot": {
+     "id": "cloudfunctions.invoke.getRoot",
+     "httpMethod": "GET",
+     "flatPath": "",
+     "path": "",
+     "description": "Calls the function addressed by the request host at its root path."
+    },
+    "post": {
+     "id": "cloudfunctions.invoke.post",
+     "httpMethod": "POST",
+     "flatPath": "{path+}",
+     "path": "{+path}",
+     "description": "Calls the function addressed by the request host."
+    },
+    "postRoot": {
+     "id": "cloudfunctions.invoke.postRoot",
+     "httpMethod": "POST",
+     "flatPath": "",
+     "path": "",
+     "description": "Calls the function addressed by the request host at its root path."
+    },
+    "put": {
+     "id": "cloudfunctions.invoke.put",
+     "httpMethod": "PUT",
+     "flatPath": "{path+}",
+     "path": "{+path}",
+     "description": "Calls the function addressed by the request host."
+    },
+    "putRoot": {
+     "id": "cloudfunctions.invoke.putRoot",
+     "httpMethod": "PUT",
+     "flatPath": "",
+     "path": "",
+     "description": "Calls the function addressed by the request host at its root path."
+    },
+    "patch": {
+     "id": "cloudfunctions.invoke.patch",
+     "httpMethod": "PATCH",
+     "flatPath": "{path+}",
+     "path": "{+path}",
+     "description": "Calls the function addressed by the request host."
+    },
+    "patchRoot": {
+     "id": "cloudfunctions.invoke.patchRoot",
+     "httpMethod": "PATCH",
+     "flatPath": "",
+     "path": "",
+     "description": "Calls the function addressed by the request host at its root path."
+    },
+    "delete": {
+     "id": "cloudfunctions.invoke.delete",
+     "httpMethod": "DELETE",
+     "flatPath": "{path+}",
+     "path": "{+path}",
+     "description": "Calls the function addressed by the request host."
+    },
+    "deleteRoot": {
+     "id": "cloudfunctions.invoke.deleteRoot",
+     "httpMethod": "DELETE",
+     "flatPath": "",
+     "path": "",
+     "description": "Calls the function addressed by the request host at its root path."
+    }
+   }
+  }
+ },
+ "schemas": {}
+}

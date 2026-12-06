@@ -81,6 +81,19 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
     Manager references.
   - IBM App Configuration: the admin API (L1) and the configuration the client SDKs evaluate
     (L2).
+- **Functions:** one shared function host runs Python and Node.js code, and `provided`
+  runtimes, as local processes with warm workers, timeouts and log capture. No container
+  engine is needed. It backs:
+  - AWS Lambda (L2): zip and S3 code, versions and aliases, synchronous, event and dry-run
+    invocations, concurrency, and triggers from SQS event source mappings, SNS, S3
+    notifications and EventBridge.
+  - Google Cloud Functions (L2): source uploads, deployment, HTTP calls on the function URL,
+    and Pub/Sub event triggers.
+  - Azure Functions (L2): Kudu zip deploy, HTTP triggers on `azurewebsites.net`, and function
+    listing and keys through ARM.
+  - IBM Code Engine functions (L2): inline and zipped code, and calls on the function
+    endpoint.
+  - OCI Functions: `InvokeFunction` (L1), which returns the request body.
 - **Objects:** one shared object engine provides versions and delete markers, conditional
   requests, byte ranges, prefix and delimiter listings, and multipart uploads. S3 objects run on
   it at L2, including `ListObjectVersions`, `DeleteObjects` and the multipart operations.

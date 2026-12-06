@@ -73,6 +73,9 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
     if host.ends_with(".icr.io") || host == "icr.io" {
         return Some("icr");
     }
+    if host.ends_with(".codeengine.appdomain.cloud") {
+        return Some("codeengine");
+    }
     let host = host
         .strip_suffix(".cloud.ibm.com")
         .or_else(|| host.strip_suffix(".appdomain.cloud"))?;
@@ -88,6 +91,18 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
             && !is_region(l)
             && !(l.len() == 36 && l.matches('-').count() == 4)
     })
+}
+
+fn head_is_function(head: &RequestHead) -> bool {
+    let host = if head.host.is_empty() {
+        head.header("host").unwrap_or("")
+    } else {
+        &head.host
+    };
+    host.split(':')
+        .next()
+        .unwrap_or("")
+        .ends_with(".codeengine.appdomain.cloud")
 }
 
 pub(crate) fn is_region(label: &str) -> bool {
@@ -178,7 +193,7 @@ impl CloudAdapter for IbmAdapter {
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() {
+        if raw.is_empty() || api_host(head) == Some("codeengine") && head_is_function(head) {
             return Ok(Value::Null);
         }
         // S3 bodies are XML documents or object data, which services read from the raw bytes.

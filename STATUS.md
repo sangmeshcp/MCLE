@@ -28,7 +28,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
-| aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 74 | 17 | 0 | 0 | 91/91 |
+| aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 56 | 4 | 31 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
@@ -55,6 +55,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T1 | custom | 170 | 142 | 0 | 28 | 0 | 170/170 |
 | azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T1 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
+| azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 6 | 30 | 0 | 65/65 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
@@ -68,10 +69,10 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
 | azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
-| azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 423 | 36 | 0 | 0 | 459/459 |
+| azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 36 | 5 | 0 | 459/459 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T1 | custom | 76 | 68 | 8 | 0 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
-| gcp | [Cloud Functions](#gcp-cloudfunctions) | T1 | custom | 21 | 13 | 8 | 0 | 0 | 21/21 |
+| gcp | [Cloud Functions](#gcp-cloudfunctions) | T1 | custom | 32 | 11 | 4 | 17 | 0 | 32/32 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 55 | 6 | 26 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T1 | custom | 16 | 8 | 8 | 0 | 0 | 16/16 |
@@ -101,7 +102,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [App Configuration](#ibm-appconfiguration) | T1 | custom | 29 | 0 | 28 | 1 | 0 | 29/29 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
+| ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
 | ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
@@ -128,7 +129,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Database](#oci-database) | T1 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
 | oci | [DNS](#oci-dns) | T1 | custom | 12 | 0 | 12 | 0 | 0 | 12/12 |
 | oci | [Events](#oci-events) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
-| oci | [Functions](#oci-functions) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
+| oci | [Functions](#oci-functions) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | oci | [Key Management](#oci-kms) | T1 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
@@ -2309,39 +2310,39 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AddLayerVersionPermission` | L0 | — | `lambda:AddLayerVersionPermission` | — | none | control |
-| `AddPermission` | L1 | ✔ | `lambda:AddPermission` | custom | none | control |
+| `AddPermission` | L2 | ✔ | `lambda:AddPermission` | custom | none | control |
 | `CheckpointDurableExecution` | L0 | — | `lambda:CheckpointDurableExecution` | — | none | control |
-| `CreateAlias` | L0 | — | `lambda:CreateAlias` | — | none | control |
+| `CreateAlias` | L2 | ✔ | `lambda:CreateAlias` | custom | none | control |
 | `CreateCapacityProvider` | L0 | — | `lambda:CreateCapacityProvider` | — | none | control |
 | `CreateCodeSigningConfig` | L0 | — | `lambda:CreateCodeSigningConfig` | — | none | control |
-| `CreateEventSourceMapping` | L0 | — | `lambda:CreateEventSourceMapping` | — | none | control |
-| `CreateFunction` | L1 | ✔ | `lambda:CreateFunction` | function:Create | none | control |
+| `CreateEventSourceMapping` | L2 | ✔ | `lambda:CreateEventSourceMapping` | custom | none | control |
+| `CreateFunction` | L2 | ✔ | `lambda:CreateFunction` | function:Create | none | control |
 | `CreateFunctionUrlConfig` | L0 | — | `lambda:CreateFunctionUrlConfig` | — | none | control |
-| `DeleteAlias` | L0 | — | `lambda:DeleteAlias` | — | none | control |
+| `DeleteAlias` | L2 | ✔ | `lambda:DeleteAlias` | custom | none | control |
 | `DeleteCapacityProvider` | L0 | — | `lambda:DeleteCapacityProvider` | — | none | control |
 | `DeleteCodeSigningConfig` | L0 | — | `lambda:DeleteCodeSigningConfig` | — | none | control |
 | `DeleteDurableExecution` | L0 | — | `lambda:DeleteDurableExecution` | — | none | control |
-| `DeleteEventSourceMapping` | L0 | — | `lambda:DeleteEventSourceMapping` | — | none | control |
-| `DeleteFunction` | L1 | ✔ | `lambda:DeleteFunction` | function:Delete | none | control |
+| `DeleteEventSourceMapping` | L2 | ✔ | `lambda:DeleteEventSourceMapping` | custom | none | control |
+| `DeleteFunction` | L2 | ✔ | `lambda:DeleteFunction` | custom | none | control |
 | `DeleteFunctionCodeSigningConfig` | L0 | — | `lambda:DeleteFunctionCodeSigningConfig` | — | none | control |
-| `DeleteFunctionConcurrency` | L0 | — | `lambda:DeleteFunctionConcurrency` | — | none | control |
+| `DeleteFunctionConcurrency` | L2 | ✔ | `lambda:DeleteFunctionConcurrency` | custom | none | control |
 | `DeleteFunctionEventInvokeConfig` | L0 | — | `lambda:DeleteFunctionEventInvokeConfig` | — | none | control |
 | `DeleteFunctionUrlConfig` | L0 | — | `lambda:DeleteFunctionUrlConfig` | — | none | control |
 | `DeleteLayerVersion` | L0 | — | `lambda:DeleteLayerVersion` | — | none | control |
 | `DeleteProvisionedConcurrencyConfig` | L0 | — | `lambda:DeleteProvisionedConcurrencyConfig` | — | none | control |
 | `DeleteResourcePolicy` | L0 | — | `lambda:DeleteResourcePolicy` | — | none | control |
-| `GetAccountSettings` | L0 | — | `lambda:GetAccountSettings` | — | none | control |
-| `GetAlias` | L0 | — | `lambda:GetAlias` | — | none | control |
+| `GetAccountSettings` | L2 | ✔ | `lambda:GetAccountSettings` | custom | none | control |
+| `GetAlias` | L2 | ✔ | `lambda:GetAlias` | custom | none | control |
 | `GetCapacityProvider` | L0 | — | `lambda:GetCapacityProvider` | — | none | control |
 | `GetCodeSigningConfig` | L0 | — | `lambda:GetCodeSigningConfig` | — | none | control |
 | `GetDurableExecution` | L0 | — | `lambda:GetDurableExecution` | — | none | control |
 | `GetDurableExecutionHistory` | L0 | — | `lambda:GetDurableExecutionHistory` | — | none | control |
 | `GetDurableExecutionState` | L0 | — | `lambda:GetDurableExecutionState` | — | none | control |
-| `GetEventSourceMapping` | L0 | — | `lambda:GetEventSourceMapping` | — | none | control |
-| `GetFunction` | L1 | ✔ | `lambda:GetFunction` | function:Read | none | control |
+| `GetEventSourceMapping` | L2 | ✔ | `lambda:GetEventSourceMapping` | custom | none | control |
+| `GetFunction` | L2 | ✔ | `lambda:GetFunction` | custom | none | control |
 | `GetFunctionCodeSigningConfig` | L1 | ✔ | `lambda:GetFunctionCodeSigningConfig` | function:Read | none | control |
-| `GetFunctionConcurrency` | L1 | ✔ | `lambda:GetFunctionConcurrency` | function:Read | none | control |
-| `GetFunctionConfiguration` | L1 | ✔ | `lambda:GetFunctionConfiguration` | function:Read | none | control |
+| `GetFunctionConcurrency` | L2 | ✔ | `lambda:GetFunctionConcurrency` | custom | none | control |
+| `GetFunctionConfiguration` | L2 | ✔ | `lambda:GetFunctionConfiguration` | custom | none | control |
 | `GetFunctionEventInvokeConfig` | L1 | ✔ | `lambda:GetFunctionEventInvokeConfig` | function:Read | none | control |
 | `GetFunctionRecursionConfig` | L1 | ✔ | `lambda:GetFunctionRecursionConfig` | function:Read | none | control |
 | `GetFunctionScalingConfig` | L0 | — | `lambda:GetFunctionScalingConfig` | — | none | control |
@@ -2349,33 +2350,33 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `GetLayerVersion` | L0 | — | `lambda:GetLayerVersion` | — | none | control |
 | `GetLayerVersionByArn` | L0 | — | `lambda:GetLayerVersionByArn` | — | none | control |
 | `GetLayerVersionPolicy` | L0 | — | `lambda:GetLayerVersionPolicy` | — | none | control |
-| `GetPolicy` | L1 | ✔ | `lambda:GetPolicy` | custom | none | control |
+| `GetPolicy` | L2 | ✔ | `lambda:GetPolicy` | custom | none | control |
 | `GetProvisionedConcurrencyConfig` | L0 | — | `lambda:GetProvisionedConcurrencyConfig` | — | none | control |
 | `GetResourcePolicy` | L0 | — | `lambda:GetResourcePolicy` | — | none | control |
 | `GetRuntimeManagementConfig` | L1 | ✔ | `lambda:GetRuntimeManagementConfig` | function:Read | none | control |
-| `Invoke` | L0 | — | `lambda:Invoke` | — | none | control |
-| `InvokeAsync` | L0 | — | `lambda:InvokeAsync` | — | none | control |
+| `Invoke` | L2 | ✔ | `lambda:Invoke` | custom | none | control |
+| `InvokeAsync` | L2 | ✔ | `lambda:InvokeAsync` | custom | none | control |
 | `InvokeWithResponseStream` | L0 | — | `lambda:InvokeWithResponseStream` | — | none | control |
-| `ListAliases` | L0 | — | `lambda:ListAliases` | — | none | control |
+| `ListAliases` | L2 | ✔ | `lambda:ListAliases` | custom | none | control |
 | `ListCapacityProviders` | L0 | — | `lambda:ListCapacityProviders` | — | none | control |
 | `ListCodeSigningConfigs` | L0 | — | `lambda:ListCodeSigningConfigs` | — | none | control |
 | `ListDurableExecutionsByFunction` | L0 | — | `lambda:ListDurableExecutionsByFunction` | — | none | control |
-| `ListEventSourceMappings` | L0 | — | `lambda:ListEventSourceMappings` | — | none | control |
+| `ListEventSourceMappings` | L2 | ✔ | `lambda:ListEventSourceMappings` | custom | none | control |
 | `ListFunctionEventInvokeConfigs` | L0 | — | `lambda:ListFunctionEventInvokeConfigs` | — | none | control |
 | `ListFunctionUrlConfigs` | L0 | — | `lambda:ListFunctionUrlConfigs` | — | none | control |
 | `ListFunctionVersionsByCapacityProvider` | L0 | — | `lambda:ListFunctionVersionsByCapacityProvider` | — | none | control |
-| `ListFunctions` | L1 | ✔ | `lambda:ListFunctions` | function:List | none | control |
+| `ListFunctions` | L2 | ✔ | `lambda:ListFunctions` | function:List | none | control |
 | `ListFunctionsByCodeSigningConfig` | L0 | — | `lambda:ListFunctionsByCodeSigningConfig` | — | none | control |
 | `ListLayerVersions` | L0 | — | `lambda:ListLayerVersions` | — | none | control |
 | `ListLayers` | L0 | — | `lambda:ListLayers` | — | none | control |
 | `ListProvisionedConcurrencyConfigs` | L0 | — | `lambda:ListProvisionedConcurrencyConfigs` | — | none | control |
-| `ListTags` | L1 | ✔ | `lambda:ListTags` | function:Read | none | control |
-| `ListVersionsByFunction` | L1 | ✔ | `lambda:ListVersionsByFunction` | custom | none | control |
+| `ListTags` | L2 | ✔ | `lambda:ListTags` | function:Read | none | control |
+| `ListVersionsByFunction` | L2 | ✔ | `lambda:ListVersionsByFunction` | custom | none | control |
 | `PauseDurableExecution` | L0 | — | `lambda:PauseDurableExecution` | — | none | control |
 | `PublishLayerVersion` | L0 | — | `lambda:PublishLayerVersion` | — | none | control |
-| `PublishVersion` | L0 | — | `lambda:PublishVersion` | — | none | control |
+| `PublishVersion` | L2 | ✔ | `lambda:PublishVersion` | custom | none | control |
 | `PutFunctionCodeSigningConfig` | L0 | — | `lambda:PutFunctionCodeSigningConfig` | — | none | control |
-| `PutFunctionConcurrency` | L0 | — | `lambda:PutFunctionConcurrency` | — | none | control |
+| `PutFunctionConcurrency` | L2 | ✔ | `lambda:PutFunctionConcurrency` | custom | none | control |
 | `PutFunctionEventInvokeConfig` | L0 | — | `lambda:PutFunctionEventInvokeConfig` | — | none | control |
 | `PutFunctionRecursionConfig` | L0 | — | `lambda:PutFunctionRecursionConfig` | — | none | control |
 | `PutFunctionScalingConfig` | L0 | — | `lambda:PutFunctionScalingConfig` | — | none | control |
@@ -2383,20 +2384,20 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `PutResourcePolicy` | L0 | — | `lambda:PutResourcePolicy` | — | none | control |
 | `PutRuntimeManagementConfig` | L0 | — | `lambda:PutRuntimeManagementConfig` | — | none | control |
 | `RemoveLayerVersionPermission` | L0 | — | `lambda:RemoveLayerVersionPermission` | — | none | control |
-| `RemovePermission` | L1 | ✔ | `lambda:RemovePermission` | custom | none | control |
+| `RemovePermission` | L2 | ✔ | `lambda:RemovePermission` | custom | none | control |
 | `ResumeDurableExecution` | L0 | — | `lambda:ResumeDurableExecution` | — | none | control |
 | `SendDurableExecutionCallbackFailure` | L0 | — | `lambda:SendDurableExecutionCallbackFailure` | — | none | control |
 | `SendDurableExecutionCallbackHeartbeat` | L0 | — | `lambda:SendDurableExecutionCallbackHeartbeat` | — | none | control |
 | `SendDurableExecutionCallbackSuccess` | L0 | — | `lambda:SendDurableExecutionCallbackSuccess` | — | none | control |
 | `StopDurableExecution` | L0 | — | `lambda:StopDurableExecution` | — | none | control |
-| `TagResource` | L1 | ✔ | `lambda:TagResource` | function:Update | none | control |
-| `UntagResource` | L0 | — | `lambda:UntagResource` | — | none | control |
-| `UpdateAlias` | L0 | — | `lambda:UpdateAlias` | — | none | control |
+| `TagResource` | L2 | ✔ | `lambda:TagResource` | function:Update | none | control |
+| `UntagResource` | L2 | ✔ | `lambda:UntagResource` | custom | none | control |
+| `UpdateAlias` | L2 | ✔ | `lambda:UpdateAlias` | custom | none | control |
 | `UpdateCapacityProvider` | L0 | — | `lambda:UpdateCapacityProvider` | — | none | control |
 | `UpdateCodeSigningConfig` | L0 | — | `lambda:UpdateCodeSigningConfig` | — | none | control |
-| `UpdateEventSourceMapping` | L0 | — | `lambda:UpdateEventSourceMapping` | — | none | control |
-| `UpdateFunctionCode` | L0 | — | `lambda:UpdateFunctionCode` | — | none | control |
-| `UpdateFunctionConfiguration` | L1 | ✔ | `lambda:UpdateFunctionConfiguration` | function:Update | none | control |
+| `UpdateEventSourceMapping` | L2 | ✔ | `lambda:UpdateEventSourceMapping` | custom | none | control |
+| `UpdateFunctionCode` | L2 | ✔ | `lambda:UpdateFunctionCode` | custom | none | control |
+| `UpdateFunctionConfiguration` | L2 | ✔ | `lambda:UpdateFunctionConfiguration` | function:Update | none | control |
 | `UpdateFunctionEventInvokeConfig` | L0 | — | `lambda:UpdateFunctionEventInvokeConfig` | — | none | control |
 | `UpdateFunctionUrlConfig` | L0 | — | `lambda:UpdateFunctionUrlConfig` | — | none | control |
 
@@ -4087,6 +4088,23 @@ Event Hubs (namespaces, event hubs, consumer groups) — `mcle-svc-azure-eventhu
 | `PrivateEndpointConnections_List` | L0 | — | `Microsoft.EventHub/namespaces/privateEndpointConnections/read` | — | none | control |
 | `PrivateLinkResources_Get` | L0 | — | `Microsoft.EventHub/namespaces/privateLinkResources/read` | — | none | control |
 
+### azure-functions
+
+Azure Functions host: zip deploy and HTTP triggers (data plane) — `mcle-svc-azure-functions` — spec `specs/azure/api/functions-endpoints.json` (openapi, MCLE-authored excerpt (Kudu and Functions host endpoints) @ 2023-01-01), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Functions_InvokeDelete` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Functions_InvokeGet` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Functions_InvokePatch` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Functions_InvokePost` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Functions_InvokePut` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Host_GetStatus` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Kudu_GetDeployment` | L2 | ✔ | `Microsoft.Web/sites/deployments/Read` | custom | none | data |
+| `Kudu_GetLatestDeployment` | L2 | ✔ | `Microsoft.Web/sites/deployments/Read` | custom | none | data |
+| `Kudu_Publish` | L2 | ✔ | `Microsoft.Web/sites/publish/Action` | custom | none | data |
+| `Kudu_ZipDeploy` | L2 | ✔ | `Microsoft.Web/sites/publish/Action` | custom | none | data |
+
 ### azure-keyvault
 
 Key Vault vaults (control plane) — `mcle-svc-azure-keyvault` — spec `specs/azure/api/keyvault.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.KeyVault 2026-02-01) @ 2026-02-01), protocol `arm`
@@ -4945,7 +4963,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_GetDomainOwnershipIdentifierSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/read` | — | none | control |
 | `WebApps_GetFtpAllowed` | L1 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/read` | custom | none | control |
 | `WebApps_GetFtpAllowedSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/read` | — | none | control |
-| `WebApps_GetFunction` | L0 | — | `Microsoft.Web/sites/functions/read` | — | none | control |
+| `WebApps_GetFunction` | L2 | ✔ | `Microsoft.Web/sites/functions/read` | custom | none | control |
 | `WebApps_GetFunctionsAdminToken` | L0 | — | `Microsoft.Web/sites/functions/token/read` | — | none | control |
 | `WebApps_GetFunctionsAdminTokenSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/token/read` | — | none | control |
 | `WebApps_GetHostNameBinding` | L0 | — | `Microsoft.Web/sites/hostNameBindings/read` | — | none | control |
@@ -5063,12 +5081,12 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_ListDeploymentsSlot` | L0 | — | `Microsoft.Web/sites/slots/deployments/read` | — | none | control |
 | `WebApps_ListDomainOwnershipIdentifiers` | L0 | — | `Microsoft.Web/sites/domainOwnershipIdentifiers/read` | — | none | control |
 | `WebApps_ListDomainOwnershipIdentifiersSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/read` | — | none | control |
-| `WebApps_ListFunctionKeys` | L0 | — | `Microsoft.Web/sites/functions/listkeys/action` | — | none | control |
+| `WebApps_ListFunctionKeys` | L2 | ✔ | `Microsoft.Web/sites/functions/listkeys/action` | custom | none | control |
 | `WebApps_ListFunctionKeysSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/listkeys/action` | — | none | control |
 | `WebApps_ListFunctionSecrets` | L0 | — | `Microsoft.Web/sites/functions/listsecrets/action` | — | none | control |
 | `WebApps_ListFunctionSecretsSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/listsecrets/action` | — | none | control |
-| `WebApps_ListFunctions` | L0 | — | `Microsoft.Web/sites/functions/read` | — | none | control |
-| `WebApps_ListHostKeys` | L0 | — | `Microsoft.Web/sites/host/listkeys/action` | — | none | control |
+| `WebApps_ListFunctions` | L2 | ✔ | `Microsoft.Web/sites/functions/read` | custom | none | control |
+| `WebApps_ListHostKeys` | L2 | ✔ | `Microsoft.Web/sites/host/listkeys/action` | custom | none | control |
 | `WebApps_ListHostKeysSlot` | L0 | — | `Microsoft.Web/sites/slots/host/listkeys/action` | — | none | control |
 | `WebApps_ListHostNameBindings` | L0 | — | `Microsoft.Web/sites/hostNameBindings/read` | — | none | control |
 | `WebApps_ListHostNameBindingsSlot` | L0 | — | `Microsoft.Web/sites/slots/hostNameBindings/read` | — | none | control |
@@ -5181,7 +5199,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_StopWebSiteNetworkTraceSlot` | L0 | — | `Microsoft.Web/sites/slots/networkTrace/action` | — | none | control |
 | `WebApps_SwapSlotSlot` | L0 | — | `Microsoft.Web/sites/slots/slotsswap/action` | — | action | control |
 | `WebApps_SwapSlotWithProduction` | L0 | — | `Microsoft.Web/sites/slotsswap/action` | — | action | control |
-| `WebApps_SyncFunctionTriggers` | L0 | — | `Microsoft.Web/sites/syncfunctiontriggers/action` | — | none | control |
+| `WebApps_SyncFunctionTriggers` | L2 | ✔ | `Microsoft.Web/sites/syncfunctiontriggers/action` | custom | none | control |
 | `WebApps_SyncFunctionTriggersSlot` | L0 | — | `Microsoft.Web/sites/slots/syncfunctiontriggers/action` | — | none | control |
 | `WebApps_SyncFunctions` | L0 | — | `Microsoft.Web/sites/host/sync/action` | — | none | control |
 | `WebApps_SyncFunctionsSlot` | L0 | — | `Microsoft.Web/sites/slots/host/sync/action` | — | none | control |
@@ -5400,23 +5418,34 @@ Cloud Functions — `mcle-svc-gcp-cloudfunctions` — spec `specs/gcp/api/cloudf
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `invoke.delete` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.deleteRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.get` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.getRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.patch` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.patchRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.post` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.postRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.put` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.putRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
 | `projects.locations.functions.abortFunctionUpgrade` | L0 | — | `cloudfunctions.functions.abortFunctionUpgrade` | — | action | control |
 | `projects.locations.functions.commitFunctionUpgrade` | L0 | — | `cloudfunctions.functions.commitFunctionUpgrade` | — | action | control |
 | `projects.locations.functions.commitFunctionUpgradeAsGen2` | L0 | — | `cloudfunctions.functions.commitFunctionUpgradeAsGen2` | — | action | control |
-| `projects.locations.functions.create` | L1 | ✔ | `cloudfunctions.functions.create` | function:Create | create | control |
-| `projects.locations.functions.delete` | L1 | ✔ | `cloudfunctions.functions.delete` | function:Delete | delete | control |
+| `projects.locations.functions.create` | L2 | ✔ | `cloudfunctions.functions.create` | function:Create | create | control |
+| `projects.locations.functions.delete` | L2 | ✔ | `cloudfunctions.functions.delete` | function:Delete | delete | control |
 | `projects.locations.functions.detachFunction` | L0 | — | `cloudfunctions.functions.detachFunction` | — | action | control |
-| `projects.locations.functions.generateDownloadUrl` | L0 | — | `cloudfunctions.functions.generateDownloadUrl` | — | none | control |
-| `projects.locations.functions.generateUploadUrl` | L0 | — | `cloudfunctions.functions.generateUploadUrl` | — | none | control |
-| `projects.locations.functions.get` | L1 | ✔ | `cloudfunctions.functions.get` | function:Read | none | control |
+| `projects.locations.functions.generateDownloadUrl` | L1 | ✔ | `cloudfunctions.functions.generateDownloadUrl` | custom | none | control |
+| `projects.locations.functions.generateUploadUrl` | L2 | ✔ | `cloudfunctions.functions.generateUploadUrl` | custom | none | control |
+| `projects.locations.functions.get` | L2 | ✔ | `cloudfunctions.functions.get` | function:Read | none | control |
 | `projects.locations.functions.getIamPolicy` | L1 | ✔ | `cloudfunctions.functions.getIamPolicy` | custom | none | control |
-| `projects.locations.functions.list` | L1 | ✔ | `cloudfunctions.functions.list` | function:List | none | control |
-| `projects.locations.functions.patch` | L1 | ✔ | `cloudfunctions.functions.update` | function:Update | update | control |
+| `projects.locations.functions.list` | L2 | ✔ | `cloudfunctions.functions.list` | function:List | none | control |
+| `projects.locations.functions.patch` | L2 | ✔ | `cloudfunctions.functions.update` | function:Update | update | control |
 | `projects.locations.functions.redirectFunctionUpgradeTraffic` | L0 | — | `cloudfunctions.functions.redirectFunctionUpgradeTraffic` | — | action | control |
 | `projects.locations.functions.rollbackFunctionUpgradeTraffic` | L0 | — | `cloudfunctions.functions.rollbackFunctionUpgradeTraffic` | — | action | control |
 | `projects.locations.functions.setIamPolicy` | L1 | ✔ | `cloudfunctions.functions.setIamPolicy` | custom | none | control |
 | `projects.locations.functions.setupFunctionUpgradeConfig` | L0 | — | `cloudfunctions.functions.setupFunctionUpgradeConfig` | — | action | control |
 | `projects.locations.functions.testIamPermissions` | L1 | ✔ | `cloudfunctions.functions.testIamPermissions` | custom | none | control |
+| `projects.locations.functions.uploadSource` | L2 | ✔ | `cloudfunctions.functions.uploadSource` | custom | none | data |
 | `projects.locations.list` | L0 | — | `cloudfunctions.list` | — | none | control |
 | `projects.locations.operations.get` | L0 | — | `cloudfunctions.operations.get` | — | action | control |
 | `projects.locations.operations.list` | L0 | — | `cloudfunctions.operations.list` | — | none | control |
@@ -7987,18 +8016,34 @@ Code Engine — `mcle-svc-ibm-codeengine` — spec `specs/ibm/api/codeengine.jso
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `create_app` | L1 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
+| `create_function` | L2 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
 | `create_job` | L1 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
 | `create_project` | L1 | ✔ | `codeengine.tenant.create` | custom | none | control |
 | `delete_app` | L1 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
+| `delete_function` | L2 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
 | `delete_job` | L1 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
 | `delete_project` | L1 | ✔ | `codeengine.tenant.delete` | custom | none | control |
 | `get_app` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `get_function` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `get_job` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `get_project` | L1 | ✔ | `codeengine.tenant.read` | custom | none | control |
+| `invoke_function_delete` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_delete_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_get` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_get_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_patch` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_patch_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_post` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_post_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_put` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_put_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
 | `list_apps` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `list_function_runtimes` | L2 | ✔ | `codeengine.tenant.list` | custom | none | control |
+| `list_functions` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `list_jobs` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `list_projects` | L1 | ✔ | `codeengine.tenant.list` | custom | none | control |
 | `update_app` | L1 | ✔ | `codeengine.tenant.entities.update` | custom | none | control |
+| `update_function` | L2 | ✔ | `codeengine.tenant.entities.update` | custom | none | control |
 | `update_job` | L1 | ✔ | `codeengine.tenant.entities.update` | custom | none | control |
 
 ### ibm-containerregistry
@@ -8669,6 +8714,7 @@ Functions — `mcle-svc-oci-functions` — spec `specs/oci/api/functions.json` (
 | `GetApplication` | L1 | ✔ | `FN_APP_READ` | custom | none | control |
 | `GetFunction` | L1 | ✔ | `FN_FUNCTION_READ` | custom | none | control |
 | `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `InvokeFunction` | L1 | ✔ | `FN_INVOCATION` | custom | none | data |
 | `ListApplications` | L1 | ✔ | `FN_APP_INSPECT` | custom | none | control |
 | `ListFunctions` | L1 | ✔ | `FN_FUNCTION_INSPECT` | custom | none | control |
 | `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |

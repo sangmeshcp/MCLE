@@ -1,3 +1,4 @@
+// verifies(L1): InvokeFunction
 // verifies(L1): GetWorkRequest, ListWorkRequestErrors, ListWorkRequestLogs, CreateApplication, ListApplications, GetApplication, UpdateApplication, DeleteApplication, CreateFunction, ListFunctions, GetFunction, UpdateFunction, DeleteFunction
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
@@ -162,6 +163,31 @@ async fn applications_and_functions() {
         ok(&s, "GET", &format!("/functions/{fid}"), Value::Null).await["memoryInMBs"],
         512
     );
+    let host = f["invokeEndpoint"]
+        .as_str()
+        .unwrap()
+        .trim_start_matches("https://")
+        .to_string();
+    let path = format!("/20181201/functions/{fid}/actions/invoke");
+    let r = s
+        .request(
+            "POST",
+            &path,
+            &[("host", host.as_str()), ("content-type", "text/plain")],
+            "not json",
+        )
+        .await;
+    assert_eq!((r.status, r.text()), (200, "not json".to_string()));
+    assert!(r.header("fn-call-id").is_some());
+    let r = s
+        .request(
+            "POST",
+            &path,
+            &[("host", host.as_str()), ("fn-invoke-type", "detached")],
+            "{}",
+        )
+        .await;
+    assert_eq!(r.status, 202);
     assert_eq!(
         call(&s, "DELETE", &format!("/applications/{aid}"), Value::Null)
             .await

@@ -36,8 +36,8 @@ pub trait Api: Send + Sync {
     async fn create_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateAliasRequest>,
+    ) -> Result<AliasConfiguration, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_capacity_provider(
@@ -57,8 +57,8 @@ pub trait Api: Send + Sync {
     async fn create_event_source_mapping(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateEventSourceMappingRequest>,
+    ) -> Result<EventSourceMappingConfiguration, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_function(
@@ -78,7 +78,7 @@ pub trait Api: Send + Sync {
     async fn delete_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteAliasRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -106,8 +106,8 @@ pub trait Api: Send + Sync {
     async fn delete_event_source_mapping(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteEventSourceMappingRequest>,
+    ) -> Result<EventSourceMappingConfiguration, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_function(
@@ -127,7 +127,7 @@ pub trait Api: Send + Sync {
     async fn delete_function_concurrency(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteFunctionConcurrencyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -169,15 +169,15 @@ pub trait Api: Send + Sync {
     async fn get_account_settings(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetAccountSettingsRequest>,
+    ) -> Result<GetAccountSettingsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetAliasRequest>,
+    ) -> Result<AliasConfiguration, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_capacity_provider(
@@ -218,8 +218,8 @@ pub trait Api: Send + Sync {
     async fn get_event_source_mapping(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetEventSourceMappingRequest>,
+    ) -> Result<EventSourceMappingConfiguration, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_function(
@@ -330,15 +330,15 @@ pub trait Api: Send + Sync {
     async fn invoke(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InvocationRequest>,
+    ) -> Result<InvocationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn invoke_async(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InvokeAsyncRequest>,
+    ) -> Result<InvokeAsyncResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn invoke_with_response_stream(
@@ -351,8 +351,8 @@ pub trait Api: Send + Sync {
     async fn list_aliases(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListAliasesRequest>,
+    ) -> Result<ListAliasesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_capacity_providers(
@@ -379,8 +379,8 @@ pub trait Api: Send + Sync {
     async fn list_event_source_mappings(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListEventSourceMappingsRequest>,
+    ) -> Result<ListEventSourceMappingsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_function_event_invoke_configs(
@@ -470,8 +470,8 @@ pub trait Api: Send + Sync {
     async fn publish_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PublishVersionRequest>,
+    ) -> Result<FunctionConfiguration, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_function_code_signing_config(
@@ -484,8 +484,8 @@ pub trait Api: Send + Sync {
     async fn put_function_concurrency(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutFunctionConcurrencyRequest>,
+    ) -> Result<Concurrency, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_function_event_invoke_config(
@@ -589,15 +589,15 @@ pub trait Api: Send + Sync {
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagResourceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_alias(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateAliasRequest>,
+    ) -> Result<AliasConfiguration, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_capacity_provider(
@@ -617,15 +617,15 @@ pub trait Api: Send + Sync {
     async fn update_event_source_mapping(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateEventSourceMappingRequest>,
+    ) -> Result<EventSourceMappingConfiguration, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_function_code(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateFunctionCodeRequest>,
+    ) -> Result<FunctionConfiguration, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_function_configuration(
@@ -695,7 +695,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateAliasRequest = decode(&input.body)?;
             encode(api.create_alias(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_CAPACITY_PROVIDER => {
@@ -713,7 +713,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_EVENT_SOURCE_MAPPING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateEventSourceMappingRequest = decode(&input.body)?;
             encode(
                 api.create_event_source_mapping(ctx, Request { body, raw: input })
                     .await?,
@@ -734,7 +734,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteAliasRequest = decode(&input.body)?;
             encode(api.delete_alias(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_CAPACITY_PROVIDER => {
@@ -759,7 +759,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_EVENT_SOURCE_MAPPING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteEventSourceMappingRequest = decode(&input.body)?;
             encode(
                 api.delete_event_source_mapping(ctx, Request { body, raw: input })
                     .await?,
@@ -780,7 +780,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_FUNCTION_CONCURRENCY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteFunctionConcurrencyRequest = decode(&input.body)?;
             encode(
                 api.delete_function_concurrency(ctx, Request { body, raw: input })
                     .await?,
@@ -822,14 +822,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_ACCOUNT_SETTINGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetAccountSettingsRequest = decode(&input.body)?;
             encode(
                 api.get_account_settings(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetAliasRequest = decode(&input.body)?;
             encode(api.get_alias(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_CAPACITY_PROVIDER => {
@@ -868,7 +868,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_EVENT_SOURCE_MAPPING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetEventSourceMappingRequest = decode(&input.body)?;
             encode(
                 api.get_event_source_mapping(ctx, Request { body, raw: input })
                     .await?,
@@ -974,11 +974,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INVOKE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InvocationRequest = decode(&input.body)?;
             encode(api.invoke(ctx, Request { body, raw: input }).await?)
         }
         super::op::INVOKE_ASYNC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InvokeAsyncRequest = decode(&input.body)?;
             encode(api.invoke_async(ctx, Request { body, raw: input }).await?)
         }
         super::op::INVOKE_WITH_RESPONSE_STREAM => {
@@ -989,7 +989,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_ALIASES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListAliasesRequest = decode(&input.body)?;
             encode(api.list_aliases(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_CAPACITY_PROVIDERS => {
@@ -1014,7 +1014,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_EVENT_SOURCE_MAPPINGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListEventSourceMappingsRequest = decode(&input.body)?;
             encode(
                 api.list_event_source_mappings(ctx, Request { body, raw: input })
                     .await?,
@@ -1099,7 +1099,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUBLISH_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PublishVersionRequest = decode(&input.body)?;
             encode(
                 api.publish_version(ctx, Request { body, raw: input })
                     .await?,
@@ -1113,7 +1113,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_FUNCTION_CONCURRENCY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutFunctionConcurrencyRequest = decode(&input.body)?;
             encode(
                 api.put_function_concurrency(ctx, Request { body, raw: input })
                     .await?,
@@ -1215,14 +1215,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceRequest = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_ALIAS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateAliasRequest = decode(&input.body)?;
             encode(api.update_alias(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_CAPACITY_PROVIDER => {
@@ -1240,14 +1240,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_EVENT_SOURCE_MAPPING => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateEventSourceMappingRequest = decode(&input.body)?;
             encode(
                 api.update_event_source_mapping(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::UPDATE_FUNCTION_CODE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateFunctionCodeRequest = decode(&input.body)?;
             encode(
                 api.update_function_code(ctx, Request { body, raw: input })
                     .await?,

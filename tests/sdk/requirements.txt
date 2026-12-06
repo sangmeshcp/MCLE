@@ -30,3 +30,6 @@ azure-appconfiguration
 azure-mgmt-appconfiguration
 google-cloud-parametermanager
 ibm-appconfiguration-python-sdk
+azure-mgmt-web
+google-cloud-functions
+ibm-code-engine-sdk

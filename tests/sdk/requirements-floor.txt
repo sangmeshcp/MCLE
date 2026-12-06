@@ -32,3 +32,6 @@ azure-appconfiguration==1.7.0
 azure-mgmt-appconfiguration==3.0.0
 google-cloud-parametermanager==0.1.0
 ibm-appconfiguration-python-sdk==0.5.2
+azure-mgmt-web==10.1.0
+google-cloud-functions==1.21.0
+ibm-code-engine-sdk==4.21.2

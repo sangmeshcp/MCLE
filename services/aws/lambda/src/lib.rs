@@ -2,28 +2,41 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod triggers;
 
+use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
+use bytes::Bytes;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_object::ObjectEngine;
+use mcle_runtime::{Flavor, Functions, Invocation, Outcome};
+use mcle_sdk::error::ErrorKind;
 use mcle_sdk::io::Body;
 use mcle_sdk::{
     CloudAdapter, CloudError, CrudRecord, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, Scope, ServiceFacade, ServiceManifest,
 };
-use serde_json::{json, Value};
+use serde_json::{json, Map, Value};
+use sha2::{Digest, Sha256};
 use std::sync::Arc;
+use std::time::Duration;
 
-/// Function lifecycle is generic CRUD; the resource policy (permissions), versions and the
-/// `GetFunction` envelope are served here.
+const CODE_NS: &str = "lambda-code";
+const MAX_PAYLOAD: usize = 6 * 1024 * 1024;
+
+/// Function records hold `$LATEST`; published versions, aliases, the resource policy and the
+/// code digest live beside it in the record. Code bytes are kept once per digest.
 pub struct Lambda {
     generic: GenericCrudFacade,
     host: Host,
+    queues: mcle_engine_queue::QueueEngine,
+    pollers: triggers::Pollers,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let shaper = adapter
         .crud_shaper(gen::MANIFEST.protocol)
         .unwrap_or_else(|| Arc::new(NoShaper));
-    Arc::new(Lambda {
+    let lam = Arc::new(Lambda {
         generic: GenericCrudFacade::new(
             host,
             &gen::MANIFEST,
@@ -33,14 +46,29 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         host: host.clone(),
-    })
+        queues: mcle_engine_queue::QueueEngine::new(host),
+        pollers: triggers::Pollers::default(),
+    });
+    triggers::register(&lam);
+    Arc::new(Facade(lam))
 }
 
-fn not_found(msg: String) -> CloudError {
+/// The registered facade; the relay handler and pollers hold weak references to the inner state.
+struct Facade(Arc<Lambda>);
+
+pub(crate) fn not_found(msg: String) -> CloudError {
     CloudError::not_found(msg).with_code("ResourceNotFoundException")
 }
 
-fn public(body: &Value) -> Value {
+pub(crate) fn invalid(msg: impl Into<String>) -> CloudError {
+    CloudError::invalid(msg.into()).with_code("InvalidParameterValueException")
+}
+
+fn conflict(msg: impl Into<String>) -> CloudError {
+    CloudError::new(ErrorKind::Conflict, msg.into()).with_code("ResourceConflictException")
+}
+
+pub(crate) fn public(body: &Value) -> Value {
     let mut v = body.clone();
     if let Some(o) = v.as_object_mut() {
         o.retain(|k, _| !k.starts_with('_'));
@@ -48,18 +76,42 @@ fn public(body: &Value) -> Value {
     v
 }
 
+pub(crate) fn scope(ctx: &RequestContext) -> (String, String) {
+    match &ctx.scope {
+        Scope::Aws { account, region } => (account.clone(), region.clone()),
+        _ => ("000000000000".into(), "us-east-1".into()),
+    }
+}
+
+/// Splits a name, partial ARN or ARN into the function name and an optional qualifier.
+pub(crate) fn parse_name(s: &str) -> (String, Option<String>) {
+    let rest = s.split(":function:").nth(1).unwrap_or(s);
+    match rest.split_once(':') {
+        Some((n, q)) => (n.to_string(), Some(q.to_string())),
+        None => (rest.to_string(), None),
+    }
+}
+
+pub(crate) fn now_iso(host: &Host) -> String {
+    let t = host.clock.now();
+    format!(
+        "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}.000+0000",
+        t.year(),
+        t.month() as u8,
+        t.day(),
+        t.hour(),
+        t.minute(),
+        t.second()
+    )
+}
+
 impl Lambda {
-    fn function(&self, ctx: &RequestContext, name_or_arn: &str) -> Result<CrudRecord, CloudError> {
-        let (account, region) = match &ctx.scope {
-            Scope::Aws { account, region } => (account.clone(), region.clone()),
-            _ => ("000000000000".into(), "us-east-1".into()),
-        };
-        // Accepts a name, partial ARN or full ARN (`…:function:name[:qualifier]`).
-        let name = name_or_arn
-            .split(":function:")
-            .nth(1)
-            .map(|r| r.split(':').next().unwrap_or(r))
-            .unwrap_or(name_or_arn);
+    pub(crate) fn record(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+    ) -> Result<CrudRecord, CloudError> {
+        let (account, region) = scope(ctx);
         self.generic
             .engine()
             .get(
@@ -74,30 +126,655 @@ impl Lambda {
             })
     }
 
-    fn policy_doc(rec: &CrudRecord) -> Option<Value> {
-        let statements = rec.body["_policy"].as_array().filter(|a| !a.is_empty())?;
-        Some(json!({"Version": "2012-10-17", "Id": "default", "Statement": statements}))
+    /// The function and qualifier named by the `FunctionName` path parameter and `Qualifier`.
+    fn target(
+        &self,
+        ctx: &RequestContext,
+        input: &OpInput,
+    ) -> Result<(CrudRecord, Option<String>), CloudError> {
+        let (name, q) = parse_name(
+            input
+                .param("FunctionName")
+                .or(input.param("Resource"))
+                .unwrap_or_default(),
+        );
+        let q = input.query("Qualifier").map(str::to_string).or(q);
+        Ok((self.record(ctx, &name)?, q))
     }
 
-    fn custom(
+    fn save(
+        &self,
+        ctx: &RequestContext,
+        rec: CrudRecord,
+        body: Value,
+    ) -> Result<CrudRecord, CloudError> {
+        self.generic.engine().replace(&ctx.sandbox, rec, body)
+    }
+
+    fn store_code(&self, ctx: &RequestContext, zip: &[u8]) -> (String, String) {
+        let digest = Sha256::digest(zip);
+        let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+        self.host
+            .state
+            .put(CODE_NS, &ctx.sandbox, &hex, Value::String(B64.encode(zip)));
+        (hex, B64.encode(digest))
+    }
+
+    fn load_code(&self, ctx: &RequestContext, key: &str) -> Bytes {
+        self.host
+            .state
+            .get(CODE_NS, &ctx.sandbox, key)
+            .and_then(|v| v.as_str().and_then(|s| B64.decode(s).ok()))
+            .map(Bytes::from)
+            .unwrap_or_default()
+    }
+
+    /// Reads `Code` (`ZipFile`, `S3Bucket`/`S3Key`, or `ImageUri`) into configuration fields.
+    fn apply_code(
+        &self,
+        ctx: &RequestContext,
+        code: &Value,
+        body: &mut Map<String, Value>,
+    ) -> Result<(), CloudError> {
+        if let Some(uri) = code["ImageUri"].as_str() {
+            body.insert("PackageType".into(), json!("Image"));
+            body.insert("CodeSize".into(), json!(0));
+            body.insert("_ImageUri".into(), json!(uri));
+            body.insert(
+                "CodeSha256".into(),
+                json!(B64.encode(Sha256::digest(uri.as_bytes()))),
+            );
+            return Ok(());
+        }
+        let zip = if let Some(z) = code["ZipFile"].as_str() {
+            B64.decode(z)
+                .map_err(|_| invalid("Could not unzip uploaded file. Please check your file, then try to upload again."))?
+        } else if let (Some(bucket), Some(key)) =
+            (code["S3Bucket"].as_str(), code["S3Key"].as_str())
+        {
+            let (account, _) = scope(ctx);
+            ObjectEngine::new(&self.host)
+                .get(&ctx.sandbox, &format!("{account}/{bucket}"), key, code["S3ObjectVersion"].as_str())
+                .map_err(|_| {
+                    invalid(format!("Error occurred while GetObject. S3 Error Code: NoSuchKey. S3 Error Message: The specified key does not exist. (bucket {bucket}, key {key})"))
+                })?
+                .data
+        } else {
+            return Ok(());
+        };
+        if !mcle_runtime::zip::is_zip(&zip) || mcle_runtime::zip::read(&zip).is_err() {
+            return Err(invalid(
+                "Could not unzip uploaded file. Please check your file, then try to upload again.",
+            ));
+        }
+        let (key, sha) = self.store_code(ctx, &zip);
+        body.insert("_code".into(), json!(key));
+        body.insert("CodeSha256".into(), json!(sha));
+        body.insert("CodeSize".into(), json!(zip.len()));
+        Ok(())
+    }
+
+    fn versions(rec: &CrudRecord) -> Vec<Value> {
+        rec.body["_versions"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default()
+    }
+
+    /// The configuration a qualifier selects and the version it resolves to.
+    pub(crate) fn resolve(
+        &self,
+        rec: &CrudRecord,
+        q: Option<&str>,
+    ) -> Result<(Value, String), CloudError> {
+        let arn = rec.body["FunctionArn"].as_str().unwrap_or_default();
+        let missing = |q: &str| not_found(format!("Function not found: {arn}:{q}"));
+        match q {
+            None | Some("$LATEST") => Ok((rec.body.clone(), "$LATEST".into())),
+            Some(v) if v.chars().all(|c| c.is_ascii_digit()) => Self::versions(rec)
+                .into_iter()
+                .find(|x| x["Version"] == v)
+                .map(|x| (x, v.to_string()))
+                .ok_or_else(|| missing(v)),
+            Some(alias) => {
+                let a = rec.body["_aliases"]
+                    .get(alias)
+                    .ok_or_else(|| missing(alias))?;
+                let mut version = a["FunctionVersion"]
+                    .as_str()
+                    .unwrap_or("$LATEST")
+                    .to_string();
+                if let Some(weights) = a["RoutingConfig"]["AdditionalVersionWeights"].as_object() {
+                    let roll = (self.host.ids.next_u64() % 10_000) as f64 / 10_000.0;
+                    let mut acc = 0.0;
+                    for (v, w) in weights {
+                        acc += w.as_f64().unwrap_or(0.0);
+                        if roll < acc {
+                            version = v.clone();
+                            break;
+                        }
+                    }
+                }
+                self.resolve(rec, Some(&version))
+            }
+        }
+    }
+
+    fn version_view(rec: &CrudRecord, cfg: &Value, version: &str) -> Value {
+        let mut v = public(cfg);
+        if version != "$LATEST" {
+            v["FunctionArn"] = json!(format!(
+                "{}:{version}",
+                rec.body["FunctionArn"].as_str().unwrap_or_default()
+            ));
+        }
+        v
+    }
+
+    fn publish(
+        &self,
+        ctx: &RequestContext,
+        rec: CrudRecord,
+        expect_sha: Option<&str>,
+        desc: Option<&str>,
+    ) -> Result<Value, CloudError> {
+        if let Some(sha) = expect_sha {
+            if rec.body["CodeSha256"] != sha {
+                return Err(CloudError::new(ErrorKind::InvalidArgument, format!("CodeSHA256 ({sha}) is different from current CodeSHA256 in $LATEST ({}). Please try again with the CodeSHA256 in $LATEST.", rec.body["CodeSha256"].as_str().unwrap_or_default()))
+                    .with_code("InvalidParameterValueException"));
+            }
+        }
+        let mut versions = Self::versions(&rec);
+        let same = |v: &Value| {
+            v["CodeSha256"] == rec.body["CodeSha256"] && v["_config_rev"] == rec.body["RevisionId"]
+        };
+        if let Some(v) = versions.last().filter(|v| same(v)) {
+            let n = v["Version"].as_str().unwrap_or("1").to_string();
+            return Ok(Self::version_view(&rec, v, &n));
+        }
+        let n = rec.body["_next_version"].as_u64().unwrap_or(1);
+        let mut snap = rec.body.clone();
+        if let Some(o) = snap.as_object_mut() {
+            o.retain(|k, _| {
+                !matches!(
+                    k.as_str(),
+                    "_versions" | "_aliases" | "_policy" | "_next_version"
+                )
+            });
+        }
+        snap["Version"] = json!(n.to_string());
+        snap["_config_rev"] = rec.body["RevisionId"].clone();
+        snap["RevisionId"] = json!(self.host.ids.uuid().to_string());
+        snap["LastModified"] = json!(now_iso(&self.host));
+        if let Some(d) = desc {
+            snap["Description"] = json!(d);
+        }
+        versions.push(snap.clone());
+        let mut body = rec.body.clone();
+        body["_versions"] = json!(versions);
+        body["_next_version"] = json!(n + 1);
+        let rec = self.save(ctx, rec, body)?;
+        Ok(Self::version_view(&rec, &snap, &n.to_string()))
+    }
+
+    fn alias_view(rec: &CrudRecord, name: &str, a: &Value) -> Value {
+        let mut v = json!({
+            "AliasArn": format!("{}:{name}", rec.body["FunctionArn"].as_str().unwrap_or_default()),
+            "Name": name,
+            "FunctionVersion": a["FunctionVersion"],
+            "Description": a["Description"].as_str().unwrap_or(""),
+            "RevisionId": a["RevisionId"],
+        });
+        if a["RoutingConfig"].is_object() {
+            v["RoutingConfig"] = a["RoutingConfig"].clone();
+        }
+        v
+    }
+
+    async fn invoke(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
+        let (rec, q) = self.target(ctx, input)?;
+        let (cfg, version) = self.resolve(&rec, q.as_deref())?;
+        if input.raw.len() > MAX_PAYLOAD {
+            return Err(CloudError::new(ErrorKind::InvalidArgument, format!("Request must be smaller than {MAX_PAYLOAD} bytes for the InvokeFunction operation"))
+                .with_code("RequestTooLargeException")
+                .with_status(413));
+        }
+        if !input.raw.is_empty() && serde_json::from_slice::<Value>(&input.raw).is_err() {
+            return Err(CloudError::invalid(
+                "Could not parse request body into json: Could not parse payload into json"
+                    .to_string(),
+            )
+            .with_code("InvalidRequestContentException"));
+        }
+        if rec.body["_Concurrency"]["ReservedConcurrentExecutions"] == 0 {
+            return Err(
+                CloudError::new(ErrorKind::Throttled, "Rate Exceeded.".to_string())
+                    .with_code("TooManyRequestsException")
+                    .with_status(429),
+            );
+        }
+        let kind = input
+            .header("x-amz-invocation-type")
+            .unwrap_or("RequestResponse");
+        if kind == "DryRun" {
+            return Ok(OpOutput::empty(204));
+        }
+        let inv = self.invocation(ctx, &rec, &cfg, &version, input);
+        if kind == "Event" {
+            tokio::spawn(async move {
+                Functions::global().invoke(&inv).await;
+            });
+            return Ok(OpOutput::empty(202).with_header("X-Amz-Executed-Version", version));
+        }
+        let out = Functions::global().invoke(&inv).await;
+        let mut resp = OpOutput {
+            status: 200,
+            headers: vec![("X-Amz-Executed-Version".into(), version)],
+            body: Body::Bytes {
+                content_type: "application/json".into(),
+                data: timed_out_payload(&out, &self.host),
+            },
+        };
+        if out.error.is_some() {
+            resp.headers
+                .push(("X-Amz-Function-Error".into(), "Unhandled".into()));
+        }
+        if input.header("x-amz-log-type") == Some("Tail") {
+            resp.headers
+                .push(("X-Amz-Log-Result".into(), tail(&out, &cfg, &inv)));
+        }
+        Ok(resp)
+    }
+
+    pub(crate) fn invocation(
+        &self,
+        ctx: &RequestContext,
+        rec: &CrudRecord,
+        cfg: &Value,
+        version: &str,
+        input: &OpInput,
+    ) -> Invocation {
+        let (account, region) = scope(ctx);
+        let name = rec.body["FunctionName"].as_str().unwrap_or_default();
+        let runtime = cfg["Runtime"].as_str().unwrap_or_default();
+        let mut env: std::collections::BTreeMap<String, String> = [
+            ("AWS_LAMBDA_FUNCTION_NAME", name.to_string()),
+            ("AWS_LAMBDA_FUNCTION_VERSION", version.to_string()),
+            (
+                "AWS_LAMBDA_FUNCTION_MEMORY_SIZE",
+                cfg["MemorySize"].as_u64().unwrap_or(128).to_string(),
+            ),
+            ("AWS_LAMBDA_LOG_GROUP_NAME", format!("/aws/lambda/{name}")),
+            (
+                "AWS_LAMBDA_LOG_STREAM_NAME",
+                format!(
+                    "{}/[{version}]{}",
+                    now_iso(&self.host)
+                        .get(..10)
+                        .unwrap_or_default()
+                        .replace('-', "/"),
+                    self.host.ids.hex(32)
+                ),
+            ),
+            ("AWS_REGION", region.clone()),
+            ("AWS_DEFAULT_REGION", region),
+            ("AWS_EXECUTION_ENV", format!("AWS_Lambda_{runtime}")),
+            ("AWS_ACCESS_KEY_ID", sandbox_key(ctx, input)),
+            ("AWS_SECRET_ACCESS_KEY", "test".into()),
+            ("AWS_ENDPOINT_URL", ctx.public_base_url.clone()),
+            ("TZ", ":UTC".into()),
+        ]
+        .into_iter()
+        .map(|(k, v)| (k.to_string(), v))
+        .collect();
+        if let Some(vars) = cfg["Environment"]["Variables"].as_object() {
+            for (k, v) in vars {
+                env.insert(
+                    k.clone(),
+                    v.as_str()
+                        .map(str::to_string)
+                        .unwrap_or_else(|| v.to_string()),
+                );
+            }
+        }
+        let image = cfg["PackageType"] == "Image";
+        Invocation {
+            function: format!("{account}/{name}:{version}"),
+            arn: rec.body["FunctionArn"]
+                .as_str()
+                .map(|a| {
+                    if version == "$LATEST" {
+                        a.to_string()
+                    } else {
+                        format!("{a}:{version}")
+                    }
+                })
+                .unwrap_or_default(),
+            request_id: self.host.ids.uuid().to_string(),
+            runtime: if image {
+                "image".into()
+            } else {
+                runtime.to_string()
+            },
+            handler: cfg["Handler"].as_str().unwrap_or_default().to_string(),
+            flavor: Flavor::Lambda,
+            code: cfg["_code"]
+                .as_str()
+                .map(|k| self.load_code(ctx, k))
+                .unwrap_or_default(),
+            files: Vec::new(),
+            env,
+            timeout: Duration::from_secs(cfg["Timeout"].as_u64().unwrap_or(3)),
+            payload: if input.raw.is_empty() {
+                Bytes::from_static(b"{}")
+            } else {
+                input.raw.clone()
+            },
+            client_context: input.header("x-amz-client-context").map(str::to_string),
+        }
+    }
+
+    async fn custom(
         &self,
         ctx: &RequestContext,
         op: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
-        let rec = self.function(ctx, input.param("FunctionName").unwrap_or_default())?;
+        if op == "GetAccountSettings" {
+            let fns = self
+                .generic
+                .engine()
+                .list(&ctx.sandbox, "function", "")
+                .len();
+            return Ok(OpOutput::json(json!({
+                "AccountLimit": {"TotalCodeSize": 80530636800u64, "CodeSizeUnzipped": 262144000, "CodeSizeZipped": 52428800, "ConcurrentExecutions": 1000, "UnreservedConcurrentExecutions": 1000},
+                "AccountUsage": {"TotalCodeSize": 0, "FunctionCount": fns},
+            })));
+        }
+        if op == "Invoke" {
+            return self.invoke(ctx, input).await;
+        }
+        if op == "InvokeAsync" {
+            let (rec, _) = self.target(ctx, input)?;
+            let (cfg, version) = self.resolve(&rec, None)?;
+            let inv = self.invocation(ctx, &rec, &cfg, &version, input);
+            tokio::spawn(async move {
+                Functions::global().invoke(&inv).await;
+            });
+            return Ok(OpOutput::json_status(202, json!({"Status": 202})));
+        }
+        let (rec, q) = self.target(ctx, input)?;
         let arn = rec.body["FunctionArn"]
             .as_str()
             .unwrap_or_default()
             .to_string();
+        let b = &input.body;
+        Ok(match op {
+            "GetFunction" | "GetFunctionConfiguration" => {
+                let (cfg, version) = self.resolve(&rec, q.as_deref())?;
+                let conf = Self::version_view(&rec, &cfg, &version);
+                if op == "GetFunctionConfiguration" {
+                    return Ok(OpOutput::json(conf));
+                }
+                let mut out = json!({"Configuration": conf, "Tags": rec.body["_Tags"]});
+                out["Code"] = match cfg["_ImageUri"].as_str() {
+                    Some(uri) => {
+                        json!({"RepositoryType": "ECR", "ImageUri": uri, "ResolvedImageUri": uri})
+                    }
+                    None => {
+                        json!({"RepositoryType": "S3", "Location": format!("{}/lambda-code/{}", ctx.public_base_url, cfg["_code"].as_str().unwrap_or_default())})
+                    }
+                };
+                if rec.body["_Concurrency"].is_object() {
+                    out["Concurrency"] = rec.body["_Concurrency"].clone();
+                }
+                OpOutput::json(out)
+            }
+            "UpdateFunctionCode" => {
+                if let Some(rid) = b["RevisionId"].as_str() {
+                    if rec.body["RevisionId"] != rid {
+                        return Err(CloudError::new(ErrorKind::Conflict, "The Revision Id provided does not match the latest Revision Id. Call the GetFunction/GetAlias API to retrieve the latest Revision Id".to_string()).with_code("PreconditionFailedException").with_status(412));
+                    }
+                }
+                let mut fields = Map::new();
+                self.apply_code(ctx, b, &mut fields)?;
+                if fields.is_empty() {
+                    return Err(invalid("Please provide a source for function code."));
+                }
+                if b["DryRun"] == true {
+                    let mut v = public(&rec.body);
+                    for (k, x) in fields.iter().filter(|(k, _)| !k.starts_with('_')) {
+                        v[k] = x.clone();
+                    }
+                    return Ok(OpOutput::json(v));
+                }
+                let mut body = rec.body.clone();
+                for (k, v) in fields {
+                    body[k] = v;
+                }
+                body["LastModified"] = json!(now_iso(&self.host));
+                body["RevisionId"] = json!(self.host.ids.uuid().to_string());
+                body["LastUpdateStatus"] = json!("Successful");
+                let rec = self.save(ctx, rec, body)?;
+                Functions::global().evict(&self.pool_prefix(ctx, &rec));
+                if b["Publish"] == true {
+                    return Ok(OpOutput::json(self.publish(ctx, rec, None, None)?));
+                }
+                OpOutput::json(public(&rec.body))
+            }
+            "PublishVersion" => {
+                if let Some(rid) = b["RevisionId"].as_str() {
+                    if rec.body["RevisionId"] != rid {
+                        return Err(CloudError::new(
+                            ErrorKind::Conflict,
+                            "The Revision Id provided does not match the latest Revision Id."
+                                .to_string(),
+                        )
+                        .with_code("PreconditionFailedException")
+                        .with_status(412));
+                    }
+                }
+                OpOutput::json_status(
+                    201,
+                    self.publish(
+                        ctx,
+                        rec,
+                        b["CodeSha256"].as_str(),
+                        b["Description"].as_str(),
+                    )?,
+                )
+            }
+            "ListVersionsByFunction" => {
+                let mut all = vec![public(&rec.body)];
+                for v in Self::versions(&rec) {
+                    let n = v["Version"].as_str().unwrap_or_default().to_string();
+                    all.push(Self::version_view(&rec, &v, &n));
+                }
+                OpOutput::json(json!({ "Versions": all }))
+            }
+            "DeleteFunction" => {
+                match q.as_deref() {
+                    None | Some("$LATEST") => {
+                        self.generic
+                            .engine()
+                            .delete(&ctx.sandbox, "function", &rec.id);
+                        Functions::global().evict(&self.pool_prefix(ctx, &rec));
+                    }
+                    Some(v) => {
+                        let aliased = rec.body["_aliases"]
+                            .as_object()
+                            .is_some_and(|a| a.values().any(|x| x["FunctionVersion"] == v));
+                        if aliased {
+                            return Err(conflict(format!("Unable to delete version because the following aliases reference it: {:?}", rec.body["_aliases"].as_object().map(|a| a.keys().cloned().collect::<Vec<_>>()).unwrap_or_default())));
+                        }
+                        let mut versions = Self::versions(&rec);
+                        let before = versions.len();
+                        versions.retain(|x| x["Version"] != v);
+                        if versions.len() == before {
+                            return Err(not_found(format!("Function not found: {arn}:{v}")));
+                        }
+                        let mut body = rec.body.clone();
+                        body["_versions"] = json!(versions);
+                        self.save(ctx, rec, body)?;
+                    }
+                }
+                OpOutput::empty(204)
+            }
+            "CreateAlias" | "UpdateAlias" => {
+                let name = if op == "CreateAlias" {
+                    b["Name"].as_str().unwrap_or_default().to_string()
+                } else {
+                    input.param("Name").unwrap_or_default().to_string()
+                };
+                let mut aliases = rec.body["_aliases"]
+                    .as_object()
+                    .cloned()
+                    .unwrap_or_default();
+                let existing = aliases.get(&name).cloned();
+                match (&existing, op) {
+                    (Some(_), "CreateAlias") => {
+                        return Err(conflict(format!("Alias already exists: {arn}:{name}")))
+                    }
+                    (None, "UpdateAlias") => {
+                        return Err(not_found(format!("Alias not found: {arn}:{name}")))
+                    }
+                    _ => {}
+                }
+                let mut a = existing.unwrap_or_else(|| json!({"Description": ""}));
+                if let (Some(rid), "UpdateAlias") = (b["RevisionId"].as_str(), op) {
+                    if a["RevisionId"] != rid {
+                        return Err(CloudError::new(
+                            ErrorKind::Conflict,
+                            "The Revision Id provided does not match the latest Revision Id."
+                                .to_string(),
+                        )
+                        .with_code("PreconditionFailedException")
+                        .with_status(412));
+                    }
+                }
+                for k in ["FunctionVersion", "Description", "RoutingConfig"] {
+                    if !b[k].is_null() {
+                        a[k] = b[k].clone();
+                    }
+                }
+                let fv = a["FunctionVersion"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string();
+                if fv != "$LATEST"
+                    && !Self::versions(&rec)
+                        .iter()
+                        .any(|v| v["Version"] == fv.as_str())
+                {
+                    return Err(not_found(format!("Function not found: {arn}:{fv}")));
+                }
+                a["RevisionId"] = json!(self.host.ids.uuid().to_string());
+                aliases.insert(name.clone(), a.clone());
+                let mut body = rec.body.clone();
+                body["_aliases"] = Value::Object(aliases);
+                let rec = self.save(ctx, rec, body)?;
+                OpOutput::json_status(
+                    if op == "CreateAlias" { 201 } else { 200 },
+                    Self::alias_view(&rec, &name, &a),
+                )
+            }
+            "GetAlias" => {
+                let name = input.param("Name").unwrap_or_default();
+                let a = rec.body["_aliases"]
+                    .get(name)
+                    .ok_or_else(|| not_found(format!("Cannot find alias arn: {arn}:{name}")))?;
+                OpOutput::json(Self::alias_view(&rec, name, a))
+            }
+            "DeleteAlias" => {
+                let name = input.param("Name").unwrap_or_default();
+                let mut body = rec.body.clone();
+                if let Some(o) = body["_aliases"].as_object_mut() {
+                    o.remove(name);
+                }
+                self.save(ctx, rec, body)?;
+                OpOutput::empty(204)
+            }
+            "ListAliases" => {
+                let want = input.query("FunctionVersion");
+                let aliases: Vec<Value> = rec.body["_aliases"]
+                    .as_object()
+                    .map(|m| {
+                        m.iter()
+                            .filter(|(_, a)| want.is_none_or(|w| a["FunctionVersion"] == w))
+                            .map(|(n, a)| Self::alias_view(&rec, n, a))
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                OpOutput::json(json!({ "Aliases": aliases }))
+            }
+            "PutFunctionConcurrency" => {
+                let n = b["ReservedConcurrentExecutions"]
+                    .as_u64()
+                    .ok_or_else(|| invalid("ReservedConcurrentExecutions is required"))?;
+                if n > 900 {
+                    return Err(invalid("Specified ReservedConcurrentExecutions for function decreases account's UnreservedConcurrentExecution below its minimum value of [100]."));
+                }
+                let mut body = rec.body.clone();
+                body["_Concurrency"] = json!({"ReservedConcurrentExecutions": n});
+                self.save(ctx, rec, body)?;
+                OpOutput::json(json!({"ReservedConcurrentExecutions": n}))
+            }
+            "GetFunctionConcurrency" => OpOutput::json(
+                rec.body["_Concurrency"]
+                    .as_object()
+                    .map(|o| Value::Object(o.clone()))
+                    .unwrap_or_else(|| json!({})),
+            ),
+            "DeleteFunctionConcurrency" => {
+                let mut body = rec.body.clone();
+                if let Some(o) = body.as_object_mut() {
+                    o.remove("_Concurrency");
+                }
+                self.save(ctx, rec, body)?;
+                OpOutput::empty(204)
+            }
+            "UntagResource" => {
+                let mut body = rec.body.clone();
+                for (k, v) in &input.query {
+                    if k == "tagKeys" {
+                        if let Some(o) = body["_Tags"].as_object_mut() {
+                            o.remove(v);
+                        }
+                    }
+                }
+                self.save(ctx, rec, body)?;
+                OpOutput::empty(204)
+            }
+            "AddPermission" | "GetPolicy" | "RemovePermission" => {
+                self.policy(ctx, op, rec, &arn, input)?
+            }
+            _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
+        })
+    }
+
+    fn pool_prefix(&self, ctx: &RequestContext, rec: &CrudRecord) -> String {
+        let (account, _) = scope(ctx);
+        format!(
+            "{account}/{}:",
+            rec.body["FunctionName"].as_str().unwrap_or_default()
+        )
+    }
+
+    fn policy(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        rec: CrudRecord,
+        arn: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
         Ok(match op {
             "AddPermission" => {
                 let b = &input.body;
                 let sid = b["StatementId"].as_str().unwrap_or_default().to_string();
                 let mut statements = rec.body["_policy"].as_array().cloned().unwrap_or_default();
                 if statements.iter().any(|s| s["Sid"] == sid.as_str()) {
-                    return Err(CloudError::new(mcle_sdk::error::ErrorKind::Conflict, format!("The statement id ({sid}) provided already exists. Please provide a new statement id, or remove the existing statement."))
-                        .with_code("ResourceConflictException"));
+                    return Err(conflict(format!("The statement id ({sid}) provided already exists. Please provide a new statement id, or remove the existing statement.")));
                 }
                 let principal = b["Principal"].as_str().unwrap_or("*");
                 let principal = if principal.ends_with(".amazonaws.com") {
@@ -108,7 +785,7 @@ impl Lambda {
                     json!({"AWS": principal})
                 };
                 let mut statement = json!({"Sid": sid, "Effect": "Allow", "Principal": principal, "Action": b["Action"], "Resource": arn});
-                let mut cond = serde_json::Map::new();
+                let mut cond = Map::new();
                 if let Some(v) = b.get("SourceArn") {
                     cond.insert("ArnLike".into(), json!({"AWS:SourceArn": v}));
                 }
@@ -122,18 +799,23 @@ impl Lambda {
                 let mut body = rec.body.clone();
                 body["_policy"] = json!(statements);
                 body["RevisionId"] = json!(self.host.ids.uuid().to_string());
-                self.generic.engine().replace(&ctx.sandbox, rec, body)?;
+                self.save(ctx, rec, body)?;
                 OpOutput::json_status(201, json!({ "Statement": statement.to_string() }))
             }
             "GetPolicy" => {
-                let doc = Self::policy_doc(&rec).ok_or_else(|| {
-                    not_found("The resource you requested does not exist.".into())
-                })?;
+                let statements = rec.body["_policy"]
+                    .as_array()
+                    .filter(|a| !a.is_empty())
+                    .ok_or_else(|| {
+                        not_found("The resource you requested does not exist.".into())
+                    })?;
+                let doc =
+                    json!({"Version": "2012-10-17", "Id": "default", "Statement": statements});
                 OpOutput::json(
                     json!({"Policy": doc.to_string(), "RevisionId": rec.body["RevisionId"]}),
                 )
             }
-            "RemovePermission" => {
+            _ => {
                 let sid = input.param("StatementId").unwrap_or_default();
                 let mut statements = rec.body["_policy"].as_array().cloned().unwrap_or_default();
                 let before = statements.len();
@@ -145,17 +827,65 @@ impl Lambda {
                 }
                 let mut body = rec.body.clone();
                 body["_policy"] = json!(statements);
-                self.generic.engine().replace(&ctx.sandbox, rec, body)?;
+                self.save(ctx, rec, body)?;
                 OpOutput::empty(204)
             }
-            "ListVersionsByFunction" => OpOutput::json(json!({ "Versions": [public(&rec.body)] })),
-            _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         })
     }
 }
 
+/// A key id that routes the function's own SDK calls to the invoking sandbox: the caller's,
+/// or the sandbox's derived key for invocations from triggers.
+fn sandbox_key(ctx: &RequestContext, input: &OpInput) -> String {
+    if let Some(k) = input
+        .header("authorization")
+        .and_then(|a| a.split("Credential=").nth(1))
+        .and_then(|c| c.split('/').next())
+    {
+        return k.to_string();
+    }
+    if ctx.sandbox == mcle_sdk::SandboxId::default() {
+        "test".into()
+    } else {
+        format!("MCLESBX{}", ctx.sandbox.0.to_ascii_uppercase())
+    }
+}
+
+fn timed_out_payload(out: &Outcome, host: &Host) -> Bytes {
+    if out.error.as_deref() == Some("Sandbox.Timedout") {
+        let msg = serde_json::from_slice::<Value>(&out.payload)
+            .ok()
+            .and_then(|v| v["errorMessage"].as_str().map(str::to_string))
+            .unwrap_or_default();
+        let at = now_iso(host);
+        return Bytes::from(
+            json!({"errorType": "Sandbox.Timedout", "errorMessage": format!("{at} {} {msg}", out.request_id)}).to_string(),
+        );
+    }
+    out.payload.clone()
+}
+
+/// The last 4 KB of the invocation log, framed as Lambda frames it.
+fn tail(out: &Outcome, cfg: &Value, inv: &Invocation) -> String {
+    let version = inv
+        .env
+        .get("AWS_LAMBDA_FUNCTION_VERSION")
+        .cloned()
+        .unwrap_or_default();
+    let ms = out.duration.as_secs_f64() * 1000.0;
+    let log = format!(
+        "START RequestId: {id} Version: {version}\n{logs}END RequestId: {id}\nREPORT RequestId: {id}\tDuration: {ms:.2} ms\tBilled Duration: {billed} ms\tMemory Size: {mem} MB\tMax Memory Used: {mem} MB\t\n",
+        id = out.request_id,
+        logs = out.logs,
+        billed = ms.ceil() as u64,
+        mem = cfg["MemorySize"].as_u64().unwrap_or(128),
+    );
+    let bytes = log.as_bytes();
+    B64.encode(&bytes[bytes.len().saturating_sub(4096)..])
+}
+
 #[async_trait::async_trait]
-impl ServiceFacade for Lambda {
+impl ServiceFacade for Facade {
     fn manifest(&self) -> &'static ServiceManifest {
         &gen::MANIFEST
     }
@@ -175,18 +905,60 @@ impl ServiceFacade for Lambda {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let lam = &self.0;
+        lam.ensure_pollers(&ctx.sandbox);
+        if meta.name.contains("EventSourceMapping") {
+            return lam.esm_op(ctx, meta.name, &input);
+        }
         if meta.crud.is_none() {
-            return self.custom(ctx, meta.name, &input);
+            return lam.custom(ctx, meta.name, &input).await;
         }
-        let name = input.param("FunctionName").map(str::to_string);
-        let mut out = self.generic.serve(ctx, meta, input).await?;
-        if meta.name == "GetFunction" {
-            if let (Body::Json(v), Some(name)) = (&mut out.body, name) {
-                let rec = self.function(ctx, &name)?;
-                v["Code"] = json!({"RepositoryType": "S3", "Location": format!("{}/lambda-code/{}", ctx.public_base_url, rec.name)});
-                v["Tags"] = rec.body["_Tags"].clone();
+        lam.crud(ctx, meta, input).await
+    }
+}
+
+impl Lambda {
+    async fn crud(
+        &self,
+        ctx: &RequestContext,
+        meta: &'static OpMeta,
+        mut input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        match meta.name {
+            "CreateFunction" => {
+                let code = input.body["Code"].clone();
+                let image = !code["ImageUri"].is_null() || input.body["PackageType"] == "Image";
+                if !image && (input.body["Runtime"].is_null() || input.body["Handler"].is_null()) {
+                    return Err(invalid("Runtime and Handler are mandatory parameters for functions created with deployment packages."));
+                }
+                let mut fields = Map::new();
+                self.apply_code(ctx, &code, &mut fields)?;
+                if let Some(o) = input.body.as_object_mut() {
+                    o.extend(fields);
+                }
+                let publish = input.body["Publish"] == true;
+                let name = input.body["FunctionName"].as_str().map(|n| parse_name(n).0);
+                let out = self.generic.serve(ctx, meta, input).await?;
+                if let (true, Some(name)) = (publish, name) {
+                    let rec = self.record(ctx, &name)?;
+                    return Ok(OpOutput::json_status(
+                        201,
+                        self.publish(ctx, rec, None, None)?,
+                    ));
+                }
+                Ok(out)
             }
+            "UpdateFunctionConfiguration" => {
+                let name = input.param("FunctionName").map(|n| parse_name(n).0);
+                let out = self.generic.serve(ctx, meta, input).await?;
+                if let Some(name) = name {
+                    if let Ok(rec) = self.record(ctx, &name) {
+                        Functions::global().evict(&self.pool_prefix(ctx, &rec));
+                    }
+                }
+                Ok(out)
+            }
+            _ => self.generic.serve(ctx, meta, input).await,
         }
-        Ok(out)
     }
 }

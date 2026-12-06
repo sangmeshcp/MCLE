@@ -1,0 +1,60 @@
+[service]
+cloud = "azure"
+name = "functions"
+display = "Azure Functions host: zip deploy and HTTP triggers (data plane)"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "rest"
+signing_name = "functions"
+
+[service.api]
+source = "MCLE-authored excerpt (Kudu and Functions host endpoints)"
+format = "openapi"
+spec = "specs/azure/api/functions-endpoints.json"
+version = "2023-01-01"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.Kudu_ZipDeploy]
+iam_action = "Microsoft.Web/sites/publish/Action"
+custom = true
+
+[ops.Kudu_Publish]
+iam_action = "Microsoft.Web/sites/publish/Action"
+custom = true
+
+[ops.Kudu_GetLatestDeployment]
+iam_action = "Microsoft.Web/sites/deployments/Read"
+custom = true
+
+[ops.Kudu_GetDeployment]
+iam_action = "Microsoft.Web/sites/deployments/Read"
+custom = true
+
+[ops.Host_GetStatus]
+iam_action = "none:function-key"
+custom = true
+
+[ops.Functions_InvokeGet]
+iam_action = "none:function-key"
+custom = true
+
+[ops.Functions_InvokePost]
+iam_action = "none:function-key"
+custom = true
+
+[ops.Functions_InvokePut]
+iam_action = "none:function-key"
+custom = true
+
+[ops.Functions_InvokePatch]
+iam_action = "none:function-key"
+custom = true
+
+[ops.Functions_InvokeDelete]
+iam_action = "none:function-key"
+custom = true

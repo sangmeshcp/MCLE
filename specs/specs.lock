@@ -1415,3 +1415,17 @@ license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/appconfiguration-go-admin-sdk"
 tracks_ref = "v1.1.1"
+
+[[spec]]
+path = "specs/gcp/api/cloudfunctions-endpoints.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "discovery"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/azure/api/functions-endpoints.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"

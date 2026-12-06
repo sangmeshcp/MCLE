@@ -28,7 +28,7 @@ def test_sns_topics_aws_query(mcle):
 def test_lambda_functions_rest_json(mcle):
     lam = client(mcle, "lambda")
     f = lam.create_function(FunctionName="fn1", Runtime="python3.12", Role="arn:aws:iam::000000000000:role/r",
-                            Handler="app.handler", Code={"ZipFile": b"PK\x03\x04"})
+                            Handler="app.handler", Code={"ZipFile": b"PK\x05\x06" + bytes(18)})
     assert f["ResponseMetadata"]["HTTPStatusCode"] == 201
     assert f["FunctionArn"] == "arn:aws:lambda:us-east-1:000000000000:function:fn1" and f["State"] == "Active"
     assert lam.get_function(FunctionName="fn1")["Configuration"]["Runtime"] == "python3.12"

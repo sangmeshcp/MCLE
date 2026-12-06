@@ -31,6 +31,7 @@ const DATA_PLANES: &[(&str, &str)] = &[
     (".queue.core.windows.net", "queue"),
     (".eventgrid.azure.net", "eventgrid"),
     (".azconfig.io", "appconfig"),
+    (".azurewebsites.net", "functions"),
 ];
 
 /// Route keys for a data-plane request: its raw `key=value` query pairs (`comp=metadata`) and
@@ -110,6 +111,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains(".azure."),
     DetectionRule::HostContains(".windows.net"),
     DetectionRule::HostContains(".azconfig.io"),
+    DetectionRule::HostSuffix(".azurewebsites.net"),
     DetectionRule::Header("x-ms-client-request-id"),
     DetectionRule::Header("x-client-sku"),
     DetectionRule::Header("x-identity-header"),
@@ -229,7 +231,7 @@ impl CloudAdapter for AzureAdapter {
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() || matches!(data_plane(head), Some("blob" | "queue")) {
+        if raw.is_empty() || matches!(data_plane(head), Some("blob" | "queue" | "functions")) {
             return Ok(Value::Null);
         }
         if head

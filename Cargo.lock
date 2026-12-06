@@ -927,6 +927,7 @@ dependencies = [
  "mcle-svc-azure-eventgrid",
  "mcle-svc-azure-eventgriddata",
  "mcle-svc-azure-eventhub",
+ "mcle-svc-azure-functions",
  "mcle-svc-azure-keyvault",
  "mcle-svc-azure-keyvaultdata",
  "mcle-svc-azure-loadbalancer",
@@ -1281,8 +1282,11 @@ name = "mcle-runtime"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "bytes",
  "mcle-sdk",
+ "serde_json",
+ "sha2 0.10.9",
  "tokio",
 ]
 
@@ -1588,12 +1592,19 @@ name = "mcle-svc-aws-lambda"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
+ "bytes",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-object",
+ "mcle-engine-pubsub",
+ "mcle-engine-queue",
+ "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tokio",
 ]
 
@@ -1998,6 +2009,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-functions"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-runtime",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-keyvault"
 version = "0.1.0"
 dependencies = [
@@ -2198,8 +2227,10 @@ name = "mcle-svc-azure-web"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2241,12 +2272,18 @@ name = "mcle-svc-gcp-cloudfunctions"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
+ "bytes",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-object",
+ "mcle-engine-pubsub",
+ "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tokio",
 ]
 
@@ -2686,7 +2723,10 @@ name = "mcle-svc-ibm-codeengine"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
+ "bytes",
  "mcle-cloud-ibm",
+ "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

@@ -255,7 +255,41 @@ impl PubSub {
                 )
                 .map_err(engine_err)?;
         }
+        self.trigger_functions(ctx, topic, &msg);
         Ok(id)
+    }
+
+    /// Cloud Functions with a Pub/Sub `eventTrigger` on `topic` receive the message as a
+    /// CloudEvent, as their Eventarc subscription would deliver it.
+    fn trigger_functions(&self, ctx: &RequestContext, topic: &str, msg: &Value) {
+        let functions = self
+            .generic
+            .engine()
+            .list(&ctx.sandbox, "function", "projects/");
+        for f in functions {
+            if f.body["eventTrigger"]["pubsubTopic"].as_str() != Some(topic) {
+                continue;
+            }
+            let id = f.id.rsplit('/').next().unwrap_or_default();
+            let project = topic.split('/').nth(1).unwrap_or_default();
+            let event = json!({
+                "specversion": "1.0",
+                "id": msg["messageId"],
+                "source": format!("//pubsub.googleapis.com/{topic}"),
+                "type": "google.cloud.pubsub.topic.v1.messagePublished",
+                "datacontenttype": "application/json",
+                "time": msg["publishTime"],
+                "data": {"message": msg, "subscription": format!("projects/{project}/subscriptions/eventarc-{id}")},
+            });
+            mcle_engine_pubsub::relay::send(
+                &self.host,
+                ctx,
+                &ctx.scope,
+                "gcp:cloudfunctions:Invoke",
+                &f.id,
+                json!({"name": f.id, "event": event}),
+            );
+        }
     }
 
     fn push(&self, ctx: &RequestContext, sub: &CrudRecord, url: &str, msg: &Value) {

@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 #![recursion_limit = "256"]
 
+mod functions;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
@@ -191,6 +192,7 @@ fn default_setting(path: &str) -> Option<Value> {
 /// and policies are separate resources under it; the site's own `siteConfig` feeds them.
 pub struct Web {
     generic: GenericCrudFacade,
+    host: Host,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -206,6 +208,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        host: host.clone(),
     })
 }
 
@@ -400,6 +403,9 @@ impl Web {
         }
         let site = site_of(id);
         let body = self.site_body(ctx, &site)?;
+        if let Some(out) = functions::serve(&self.host, ctx, name, &site, &body, input)? {
+            return Ok(out);
+        }
         let state = match name {
             "WebApps_Start" | "WebApps_Restart" => "Running",
             "WebApps_Stop" => "Stopped",

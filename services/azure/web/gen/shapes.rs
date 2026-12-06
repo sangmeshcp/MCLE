@@ -41,6 +41,33 @@ pub struct CsmPublishingCredentialsPoliciesEntity {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct FunctionEnvelope {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FunctionEnvelopeCollection {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<FunctionEnvelope>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HostKeys {
+    #[serde(rename = "functionKeys", skip_serializing_if = "Option::is_none")]
+    pub function_keys: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "masterKey", skip_serializing_if = "Option::is_none")]
+    pub master_key: Option<String>,
+    #[serde(rename = "systemKeys", skip_serializing_if = "Option::is_none")]
+    pub system_keys: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ResourceNameAvailability {
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,

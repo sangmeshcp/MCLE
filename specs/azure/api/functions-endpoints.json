@@ -1,0 +1,115 @@
+{
+ "swagger": "2.0",
+ "x-mcle-excerpt": "MCLE-authored excerpt: a function app's own endpoints have no published OpenAPI. Paths follow learn.microsoft.com: Kudu zip deploy and OneDeploy on <app>.scm.azurewebsites.net (/api/zipdeploy, /api/publish, /api/deployments) and HTTP triggers on <app>.azurewebsites.net/api/<route>.",
+ "info": {
+  "title": "Azure Functions endpoints",
+  "version": "2023-01-01"
+ },
+ "host": "azurewebsites.net",
+ "schemes": [
+  "https"
+ ],
+ "paths": {
+  "/api/zipdeploy": {
+   "post": {
+    "operationId": "Kudu_ZipDeploy",
+    "description": "Deploys a zip archive to the function app (Kudu zip deploy)."
+   }
+  },
+  "/api/publish": {
+   "post": {
+    "operationId": "Kudu_Publish",
+    "description": "Deploys an artifact to the function app (OneDeploy)."
+   }
+  },
+  "/api/deployments/latest": {
+   "get": {
+    "operationId": "Kudu_GetLatestDeployment",
+    "description": "Status of the latest deployment."
+   }
+  },
+  "/api/deployments/{id}": {
+   "get": {
+    "operationId": "Kudu_GetDeployment",
+    "description": "Status of a deployment.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ]
+   }
+  },
+  "/admin/host/status": {
+   "get": {
+    "operationId": "Host_GetStatus",
+    "description": "Functions host status."
+   }
+  },
+  "/api/{route+}": {
+   "get": {
+    "operationId": "Functions_InvokeGet",
+    "description": "Calls the HTTP-triggered function whose route matches.",
+    "parameters": [
+     {
+      "name": "route",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ]
+   },
+   "post": {
+    "operationId": "Functions_InvokePost",
+    "description": "Calls the HTTP-triggered function whose route matches.",
+    "parameters": [
+     {
+      "name": "route",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ]
+   },
+   "put": {
+    "operationId": "Functions_InvokePut",
+    "description": "Calls the HTTP-triggered function whose route matches.",
+    "parameters": [
+     {
+      "name": "route",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ]
+   },
+   "patch": {
+    "operationId": "Functions_InvokePatch",
+    "description": "Calls the HTTP-triggered function whose route matches.",
+    "parameters": [
+     {
+      "name": "route",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "Functions_InvokeDelete",
+    "description": "Calls the HTTP-triggered function whose route matches.",
+    "parameters": [
+     {
+      "name": "route",
+      "in": "path",
+      "required": true,
+      "type": "string"
+     }
+    ]
+   }
+  }
+ },
+ "definitions": {}
+}

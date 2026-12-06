@@ -103,6 +103,20 @@ The decision records describe how each cloud is evaluated:
 - Enforcement and resource policies: [0025](decisions/0025-iam-enforce.md)
 - Guardrails and conditions: [0026](decisions/0026-iam-guardrails.md)
 
+## Functions
+
+Lambda, Cloud Functions, Azure Functions and Code Engine functions run their code as local
+processes. See [0030](decisions/0030-functions-runtime.md).
+
+| Environment variable | Default | Description |
+|---|---|---|
+| `MCLE_FUNCTIONS` | `auto` | `auto` or `process` runs function code; `mock` returns each payload unchanged. |
+| `MCLE_PYTHON` | `python3` | Interpreter for Python runtimes. |
+| `MCLE_NODE` | `node` | Interpreter for Node.js runtimes. |
+
+Functions inherit only a minimal environment plus their own configuration. A function's own
+SDK calls are sent back to the emulator, into the caller's sandbox.
+
 ## Determinism
 
 Use `--seed` and `--clock fixed:...` together for reproducible tests. Generated IDs, ARNs,
