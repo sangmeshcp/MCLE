@@ -26,3 +26,7 @@ azure-mgmt-eventgrid
 azure-keyvault-keys
 google-cloud-kms
 keyprotect
+azure-appconfiguration
+azure-mgmt-appconfiguration
+google-cloud-parametermanager
+ibm-appconfiguration-python-sdk

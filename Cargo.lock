@@ -883,6 +883,8 @@ dependencies = [
  "mcle-gateway",
  "mcle-sdk",
  "mcle-svc-aws-acm",
+ "mcle-svc-aws-appconfig",
+ "mcle-svc-aws-appconfigdata",
  "mcle-svc-aws-applicationautoscaling",
  "mcle-svc-aws-autoscaling",
  "mcle-svc-aws-cloudfront",
@@ -910,6 +912,8 @@ dependencies = [
  "mcle-svc-aws-ssm",
  "mcle-svc-aws-sts",
  "mcle-svc-aws-wafv2",
+ "mcle-svc-azure-appconfigdata",
+ "mcle-svc-azure-appconfiguration",
  "mcle-svc-azure-appinsights",
  "mcle-svc-azure-arm",
  "mcle-svc-azure-authorization",
@@ -954,6 +958,7 @@ dependencies = [
  "mcle-svc-gcp-metadata",
  "mcle-svc-gcp-monitoring",
  "mcle-svc-gcp-oauth2",
+ "mcle-svc-gcp-parametermanager",
  "mcle-svc-gcp-pubsub",
  "mcle-svc-gcp-redis",
  "mcle-svc-gcp-run",
@@ -965,6 +970,7 @@ dependencies = [
  "mcle-svc-gcp-storage",
  "mcle-svc-gcp-sts",
  "mcle-svc-gcp-vpcaccess",
+ "mcle-svc-ibm-appconfiguration",
  "mcle-svc-ibm-atracker",
  "mcle-svc-ibm-cbr",
  "mcle-svc-ibm-codeengine",
@@ -1128,6 +1134,17 @@ dependencies = [
  "time",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "mcle-engine-config"
+version = "0.1.0"
+dependencies = [
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
 ]
 
 [[package]]
@@ -1300,6 +1317,41 @@ name = "mcle-svc-aws-acm"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-appconfig"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-config",
+ "mcle-engine-crud",
+ "mcle-engine-secrets",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-appconfigdata"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-sdk",
@@ -1678,12 +1730,17 @@ name = "mcle-svc-aws-ssm"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-aws",
+ "mcle-engine-config",
  "mcle-engine-crud",
+ "mcle-engine-kms",
+ "mcle-engine-secrets",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -1712,6 +1769,37 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-appconfigdata"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-config",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-appconfiguration"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-config",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2369,6 +2457,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-gcp-parametermanager"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-gcp",
+ "mcle-engine-config",
+ "mcle-engine-crud",
+ "mcle-engine-secrets",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-gcp-pubsub"
 version = "0.1.0"
 dependencies = [
@@ -2531,6 +2637,21 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-ibm-appconfiguration"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-ibm",
+ "mcle-engine-config",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 

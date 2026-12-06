@@ -1,0 +1,19 @@
+[package]
+name = "mcle-engine-config"
+description = "MCLE engine: configuration values with revisions, ETags, version labels, locks and snapshots."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mcle-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+mcle-core.workspace = true
+
+[lints]
+workspace = true

@@ -4,6 +4,8 @@
 /engines/               @mcle/core
 /xtask/                 @mcle/core
 /services/aws/acm/ @mcle/aws
+/services/aws/appconfig/ @mcle/aws
+/services/aws/appconfigdata/ @mcle/aws
 /services/aws/applicationautoscaling/ @mcle/aws
 /services/aws/autoscaling/ @mcle/aws
 /services/aws/cloudfront/ @mcle/aws
@@ -31,6 +33,8 @@
 /services/aws/ssm/ @mcle/aws
 /services/aws/sts/ @mcle/aws
 /services/aws/wafv2/ @mcle/aws
+/services/azure/appconfigdata/ @mcle/azure
+/services/azure/appconfiguration/ @mcle/azure
 /services/azure/appinsights/ @mcle/azure
 /services/azure/arm/ @mcle/azure
 /services/azure/authorization/ @mcle/azure
@@ -75,6 +79,7 @@
 /services/gcp/metadata/ @mcle/gcp
 /services/gcp/monitoring/ @mcle/gcp
 /services/gcp/oauth2/ @mcle/gcp
+/services/gcp/parametermanager/ @mcle/gcp
 /services/gcp/pubsub/ @mcle/gcp
 /services/gcp/redis/ @mcle/gcp
 /services/gcp/run/ @mcle/gcp
@@ -86,6 +91,7 @@
 /services/gcp/storage/ @mcle/gcp
 /services/gcp/sts/ @mcle/gcp
 /services/gcp/vpcaccess/ @mcle/gcp
+/services/ibm/appconfiguration/ @mcle/ibm
 /services/ibm/atracker/ @mcle/ibm
 /services/ibm/cbr/ @mcle/ibm
 /services/ibm/codeengine/ @mcle/ibm

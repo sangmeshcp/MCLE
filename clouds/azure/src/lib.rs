@@ -30,6 +30,7 @@ const DATA_PLANES: &[(&str, &str)] = &[
     (".blob.core.windows.net", "blob"),
     (".queue.core.windows.net", "queue"),
     (".eventgrid.azure.net", "eventgrid"),
+    (".azconfig.io", "appconfig"),
 ];
 
 /// Route keys for a data-plane request: its raw `key=value` query pairs (`comp=metadata`) and
@@ -79,10 +80,15 @@ pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
         &head.host
     };
     let host = host.split(':').next().unwrap_or(host).to_ascii_lowercase();
+    // App Configuration connection strings sign with HMAC, which no other Azure API uses.
+    let hmac = head
+        .header("authorization")
+        .is_some_and(|a| a.starts_with("HMAC-SHA256"));
     DATA_PLANES
         .iter()
         .find(|(suffix, _)| host.ends_with(suffix))
         .map(|(_, name)| *name)
+        .or(hmac.then_some("appconfig"))
 }
 
 pub struct AzureAdapter {
@@ -103,6 +109,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains("login.microsoftonline"),
     DetectionRule::HostContains(".azure."),
     DetectionRule::HostContains(".windows.net"),
+    DetectionRule::HostContains(".azconfig.io"),
     DetectionRule::Header("x-ms-client-request-id"),
     DetectionRule::Header("x-client-sku"),
     DetectionRule::Header("x-identity-header"),
@@ -444,5 +451,6 @@ mod tests {
         };
         assert_eq!(data_plane(&head("KV1.vault.azure.net:443")), Some("vault"));
         assert_eq!(data_plane(&head("management.azure.com")), None);
+        assert_eq!(data_plane(&head("cfg.azconfig.io")), Some("appconfig"));
     }
 }

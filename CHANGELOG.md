@@ -69,6 +69,18 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
     destruction and import jobs.
   - OCI Vault keys: the crypto endpoint, key version deletion and key import.
   - IBM Key Protect: wrap, unwrap and rewrap with AAD, rotation and imported root keys.
+- **Configuration:** one shared config engine provides revisions, ETag preconditions, labels,
+  locks, history limits and snapshots. It backs:
+  - AWS Systems Manager parameters (L2): versions, labels, paths and filters, `SecureString`
+    through the KMS engine, and Secrets Manager references.
+  - AWS AppConfig and AppConfig Data (L2): hosted versions, deployments from hosted, SSM and
+    Secrets Manager sources, feature flags and configuration sessions.
+  - Azure App Configuration (L2): stores, access keys and the `azconfig.io` data plane, with
+    labels, locks, revisions, time travel and snapshots.
+  - Google Cloud Parameter Manager (L2): parameters, named versions and rendering of Secret
+    Manager references.
+  - IBM App Configuration: the admin API (L1) and the configuration the client SDKs evaluate
+    (L2).
 - **Objects:** one shared object engine provides versions and delete markers, conditional
   requests, byte ranges, prefix and delimiter listings, and multipart uploads. S3 objects run on
   it at L2, including `ListObjectVersions`, `DeleteObjects` and the multipart operations.
