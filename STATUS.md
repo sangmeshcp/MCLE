@@ -5479,7 +5479,7 @@ Cloud Tasks — `mcle-svc-gcp-cloudtasks` — spec `specs/gcp/api/cloudtasks.v2.
 
 ### gcp-compute
 
-Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (compute/v1) @ v1), protocol `gcpRest`
+Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.json` (discovery, googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (compute/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -7223,7 +7223,7 @@ Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (disco
 
 ### gcp-redis
 
-Memorystore for Redis — `mcle-svc-gcp-redis` — spec `specs/gcp/api/redis.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (redis/v1) @ v1), protocol `gcpRest`
+Memorystore for Redis — `mcle-svc-gcp-redis` — spec `specs/gcp/api/redis.v1.json` (discovery, googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (redis/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -7615,7 +7615,7 @@ Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` 
 
 ### gcp-storage
 
-Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (storage/v1) @ v1), protocol `gcpRest`
+Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json` (discovery, googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (storage/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
