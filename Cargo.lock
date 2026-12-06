@@ -3658,6 +3658,7 @@ dependencies = [
  "mcle-core",
  "mcle-engine-crud",
  "mcle-engine-log",
+ "mcle-engine-queue",
  "mcle-sdk",
  "serde_amqp",
  "serde_json",

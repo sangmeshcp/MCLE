@@ -107,6 +107,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   - An AMQP 1.0 server for the Event Hubs SDKs (port 5672, or a free port under `mcle run`):
     send, partition keys, batches, receive from an offset, sequence number or time, and hub
     and partition properties. Event hubs share their logs with Kafka topics.
+  - Service Bus over the same AMQP port, on the queue engine: queues, topics and
+    subscriptions, peek-lock and receive-and-delete, complete, abandon, dead-letter, lock
+    renewal, peek and scheduled messages.
 - **Objects:** one shared object engine provides versions and delete markers, conditional
   requests, byte ranges, prefix and delimiter listings, and multipart uploads. S3 objects run on
   it at L2, including `ListObjectVersions`, `DeleteObjects` and the multipart operations.

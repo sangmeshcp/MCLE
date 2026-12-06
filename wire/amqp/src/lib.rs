@@ -3,15 +3,15 @@
 
 mod eventhubs;
 mod pad;
+mod servicebus;
 
 use fe2o3_amqp::acceptor::sasl_acceptor::SaslServerFrame;
-use fe2o3_amqp::acceptor::SupportedReceiverSettleModes;
 use fe2o3_amqp::acceptor::{
     ConnectionAcceptor, LinkAcceptor, LinkEndpoint, ListenerConnectionHandle,
     ListenerSessionHandle, SaslAcceptor, SessionAcceptor,
 };
 use fe2o3_amqp::link::{Receiver, Sender};
-use fe2o3_amqp_types::definitions::{AmqpError, ErrorCondition, ReceiverSettleMode};
+use fe2o3_amqp_types::definitions::{AmqpError, ErrorCondition};
 use fe2o3_amqp_types::messaging::{ApplicationProperties, Body, Message, MessageId, Properties};
 use fe2o3_amqp_types::primitives::{Array, SimpleValue, Symbol, Value};
 use fe2o3_amqp_types::sasl::{SaslCode, SaslInit, SaslOutcome, SaslResponse};
@@ -69,6 +69,7 @@ impl WireServer for AmqpServer {
         let l = tokio::net::TcpListener::from_std(listener).map_err(|e| e.to_string())?;
         let broker = Arc::new(Broker {
             hubs: eventhubs::EventHubs::new(&self.host),
+            bus: Arc::new(servicebus::ServiceBus::new(&self.host)),
             resolve: self.resolve.clone(),
             tls: self.tls.clone(),
         });
@@ -131,6 +132,7 @@ fn ok() -> SaslServerFrame {
 
 struct Broker {
     hubs: eventhubs::EventHubs,
+    bus: Arc<servicebus::ServiceBus>,
     resolve: Option<Resolver>,
     tls: Option<tokio_rustls::TlsAcceptor>,
 }
@@ -145,12 +147,36 @@ pub(crate) struct Conn {
 }
 
 impl Conn {
+    /// Whether the client attached link `name` with sender settle mode `settled`.
+    pub(crate) fn presettled(&self, name: &str) -> bool {
+        self.sniff.lock().is_ok_and(|s| s.presettled.contains(name))
+    }
+
+    pub(crate) fn sniff(&self) -> Sniff {
+        self.sniff.clone()
+    }
+
+    /// Waits briefly for outcomes the client already sent to be applied, so a request that
+    /// follows a settlement on another link observes it.
+    pub(crate) async fn settlements_applied(&self) {
+        let deadline = tokio::time::Instant::now() + Duration::from_millis(500);
+        while self.sniff.lock().is_ok_and(|s| s.settled < s.settling)
+            && tokio::time::Instant::now() < deadline
+        {
+            tokio::time::sleep(Duration::from_millis(2)).await;
+        }
+    }
+
     pub(crate) fn sandbox(&self) -> SandboxId {
         self.sandbox.lock().map(|s| s.clone()).unwrap_or_default()
     }
 
     fn is_service_bus(&self) -> bool {
-        let s = self.sniff.lock().map(|s| s.clone()).unwrap_or_default();
+        let s = self
+            .sniff
+            .lock()
+            .map(|s| s.bytes.clone())
+            .unwrap_or_default();
         let s = String::from_utf8_lossy(&s).to_ascii_lowercase();
         !s.contains("eventhub") && (s.contains("servicebus") || s.contains("service-bus"))
     }
@@ -247,10 +273,7 @@ impl Broker {
     }
 
     async fn links(self: Arc<Self>, mut session: ListenerSessionHandle, state: Arc<Conn>) {
-        let acceptor = LinkAcceptor::builder()
-            .supported_receiver_settle_modes(SupportedReceiverSettleModes::First)
-            .fallback_receiver_settle_mode(ReceiverSettleMode::First)
-            .build();
+        let acceptor = LinkAcceptor::new();
         loop {
             let link = match acceptor.accept(&mut session).await {
                 Ok(l) => l,
@@ -285,6 +308,9 @@ impl Broker {
             while let Ok(d) = r.recv::<Body<Value>>().await {
                 let _ = r.accept(&d).await;
                 let (_, msg) = d.into_parts();
+                if st.is_service_bus() {
+                    st.settlements_applied().await;
+                }
                 let reply = self.request(&addr, &msg, &st);
                 if let Some(tx) = st.reply_channel(&addr).await {
                     let _ = tx.send(reply).await;
@@ -294,7 +320,7 @@ impl Broker {
             return;
         }
         if st.is_service_bus() {
-            let _ = r.close_with_error(not_implemented()).await;
+            self.bus.produce(r, &addr, &st).await;
             return;
         }
         self.hubs.produce(r, &addr, &st).await;
@@ -316,7 +342,7 @@ impl Broker {
             st.attached.notify_waiters();
             let mut s = s;
             while let Some(msg) = rx.recv().await {
-                if s.send(msg).await.is_err() {
+                if s.send_batchable(msg).await.is_err() {
                     break;
                 }
             }
@@ -324,7 +350,19 @@ impl Broker {
             return;
         }
         if st.is_service_bus() {
-            let _ = s.close_with_error(not_implemented()).await;
+            let sessions = s
+                .source()
+                .as_ref()
+                .and_then(|src| src.filter.as_ref())
+                .is_some_and(|f| {
+                    f.keys()
+                        .any(|k| k.as_str() == "com.microsoft:session-filter")
+                });
+            if sessions {
+                let _ = s.close_with_error(not_implemented()).await;
+                return;
+            }
+            self.bus.consume(s, &addr, &st).await;
             return;
         }
         self.hubs.consume(s, &addr, &st).await;
@@ -349,6 +387,18 @@ impl Broker {
                 }
             }
             (202, "Accepted".to_string(), Value::Null)
+        } else if st.is_service_bus() && props("operation").as_deref() != Some("READ") {
+            let body = match &msg.body {
+                Body::Value(v) => v.0.clone(),
+                _ => Value::Null,
+            };
+            match self
+                .bus
+                .management(&st.sandbox(), addr, props("operation").as_deref(), &body)
+            {
+                Ok(v) => (200, "OK".to_string(), v),
+                Err((code, desc)) => (code, desc, Value::Null),
+            }
         } else {
             match self.hubs.management(
                 &st.sandbox(),
@@ -409,7 +459,7 @@ fn is_request_node(addr: &str) -> bool {
 fn not_implemented() -> fe2o3_amqp_types::definitions::Error {
     fe2o3_amqp_types::definitions::Error::new(
         ErrorCondition::AmqpError(AmqpError::NotImplemented),
-        Some("Service Bus entities are not served over AMQP yet".to_string()),
+        Some("Service Bus sessions are not supported".to_string()),
         None,
     )
 }

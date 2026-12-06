@@ -13,6 +13,7 @@ fe2o3-amqp = { version = "0.14", default-features = false, features = ["acceptor
 fe2o3-amqp-types = "0.14"
 mcle-engine-crud.workspace = true
 mcle-engine-log.workspace = true
+mcle-engine-queue.workspace = true
 mcle-sdk.workspace = true
 serde_amqp = "0.14"
 serde_json.workspace = true

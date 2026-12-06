@@ -39,6 +39,51 @@ fn default(code: u64, index: usize) -> &'static [u8] {
     }
 }
 
+const LOCK_MARKER: &[u8] = b"\xa3\x10x-opt-lock-token\x98";
+
+/// The lock token a Service Bus delivery carries in its delivery annotations. It becomes the
+/// transfer's delivery tag, which clients read as the lock token.
+fn lock_token(payload: &[u8]) -> Option<&[u8]> {
+    let head = &payload[..payload.len().min(256)];
+    let at = head
+        .windows(LOCK_MARKER.len())
+        .position(|w| w == LOCK_MARKER)?;
+    payload.get(at + LOCK_MARKER.len()..at + LOCK_MARKER.len() + 16)
+}
+
+/// Encoded length of the AMQP value at the start of `b`.
+fn value_len(b: &[u8]) -> Option<usize> {
+    let c = *b.first()?;
+    let n = match c {
+        0x00 => {
+            let d = value_len(b.get(1..)?)?;
+            return Some(1 + d + value_len(b.get(1 + d..)?)?);
+        }
+        0x40..=0x45 => 1,
+        0x50..=0x56 => 2,
+        0x60 | 0x61 => 3,
+        0x70..=0x74 => 5,
+        0x80..=0x84 => 9,
+        0x94 => 17,
+        0x98 => 17,
+        0xa0 | 0xa1 | 0xa3 | 0xc0 | 0xc1 | 0xe0 => 2 + usize::from(*b.get(1)?),
+        0xb0 | 0xb1 | 0xb3 | 0xd0 | 0xd1 | 0xf0 => {
+            5 + u32::from_be_bytes(b.get(1..5)?.try_into().ok()?) as usize
+        }
+        _ => return None,
+    };
+    (b.len() >= n).then_some(n)
+}
+
+/// Byte range of field `index` in an encoded list body.
+fn field_span(list: &[u8], index: usize) -> Option<(usize, usize)> {
+    let mut at = 0;
+    for _ in 0..index {
+        at += value_len(list.get(at..)?)?;
+    }
+    Some((at, at + value_len(list.get(at..)?)?))
+}
+
 /// Rewrites one frame body (after the 8-byte frame header) so its performative list has every field.
 pub fn pad(body: &[u8]) -> Option<Vec<u8>> {
     if body.first() != Some(&0x00) {
@@ -72,13 +117,30 @@ pub fn pad(body: &[u8]) -> Option<Vec<u8>> {
         }
         _ => return None,
     };
-    if count >= want {
+    let tag = if code == 0x14 {
+        lock_token(&body[end..])
+    } else {
+        None
+    };
+    let header = if code == 0x14 {
+        full_header(&body[end..])
+    } else {
+        None
+    };
+    if count >= want && tag.is_none() && header.is_none() {
         return None;
     }
     let mut list = items.to_vec();
     for index in count..want {
         list.extend_from_slice(default(code, index));
     }
+    if let Some(token) = tag {
+        let (a, b) = field_span(&list, 2)?;
+        let mut enc = vec![0xa0, 16];
+        enc.extend_from_slice(token);
+        list.splice(a..b, enc);
+    }
+    let want = want.max(count);
     let mut out = desc.to_vec();
     if list.len() < 255 {
         out.push(0xc0);
@@ -90,12 +152,200 @@ pub fn pad(body: &[u8]) -> Option<Vec<u8>> {
         out.extend((want as u32).to_be_bytes());
     }
     out.extend(list);
-    out.extend(&body[end..]);
+    match header {
+        Some((section, used)) => {
+            out.extend(section);
+            out.extend(&body[end + used..]);
+        }
+        None => out.extend(&body[end..]),
+    }
     Some(out)
 }
 
-/// The first bytes a client sent, kept to tell which SDK opened the connection.
-pub type Sniff = Arc<Mutex<Vec<u8>>>;
+/// A message's header section with all five fields, when the payload starts with a shorter
+/// one; clients read the delivery count by position. Returns the section and the bytes it
+/// replaces.
+fn full_header(payload: &[u8]) -> Option<(Vec<u8>, usize)> {
+    if payload.get(..3)? != [0x00, 0x53, 0x70] {
+        return None;
+    }
+    let (count, items, used) = match payload.get(3)? {
+        0x45 => (0, &payload[4..4], 4),
+        0xc0 => {
+            let size = usize::from(*payload.get(4)?);
+            (
+                usize::from(*payload.get(5)?),
+                payload.get(6..5 + size)?,
+                5 + size,
+            )
+        }
+        _ => return None,
+    };
+    if count >= 5 {
+        return None;
+    }
+    const DEFAULTS: [&[u8]; 5] = [&[0x42], &[0x50, 0x04], &[0x40], &[0x42], &[0x43]];
+    let mut list = items.to_vec();
+    for d in &DEFAULTS[count..] {
+        list.extend_from_slice(d);
+    }
+    let mut out = vec![0x00, 0x53, 0x70, 0xc0, (list.len() + 1) as u8, 5];
+    out.extend(list);
+    Some((out, used))
+}
+
+/// What the server has seen of a connection's incoming bytes.
+#[derive(Debug, Default)]
+pub struct Seen {
+    /// The first bytes the client sent, which name the SDK that opened the connection.
+    pub bytes: Vec<u8>,
+    /// Names of links the client attached with sender settle mode `settled`.
+    pub presettled: std::collections::HashSet<String>,
+    /// Deliveries the client has settled with an outcome, as read off the wire.
+    pub settling: u64,
+    /// Of those, the ones the broker has applied.
+    pub settled: u64,
+}
+
+pub type Sniff = Arc<Mutex<Seen>>;
+
+/// Offset, within an attach body, of the receiver-settle-mode byte when a client sender asks
+/// for mode `second`. Event Hubs and Service Bus settle these deliveries at once, and
+/// clients ignore the unsettled dispositions mode `second` produces.
+fn sender_second_mode(body: &[u8]) -> Option<usize> {
+    let i = match body.get(1)? {
+        0x53 => 3,
+        _ => 10,
+    };
+    let start = match body.get(i)? {
+        0xc0 => i + 3,
+        0xd0 => i + 9,
+        _ => return None,
+    };
+    let list = body.get(start..)?;
+    let (role, _) = field_span(list, 2)?;
+    let (mode, _) = field_span(list, 4)?;
+    let sender = list.get(role) == Some(&0x42) || list.get(role..role + 2) == Some(&[0x56, 0x00]);
+    (sender && list.get(mode..mode + 2) == Some(&[0x50, 0x01])).then_some(start + mode + 1)
+}
+
+/// The encoded list of a performative body: where it starts.
+fn list_start(body: &[u8]) -> Option<usize> {
+    let i = match body.get(1)? {
+        0x53 => 3,
+        _ => 10,
+    };
+    match body.get(i)? {
+        0xc0 => Some(i + 3),
+        0xd0 => Some(i + 9),
+        _ => None,
+    }
+}
+
+fn is_true(b: &[u8]) -> bool {
+    b.first() == Some(&0x41) || b.get(..2) == Some(&[0x56, 0x01])
+}
+
+fn begin_remote_channel(body: &[u8]) -> Option<u16> {
+    let list = body.get(list_start(body)?..)?;
+    let (a, _) = field_span(list, 0)?;
+    match list.get(a)? {
+        0x60 => Some(u16::from_be_bytes(list.get(a + 1..a + 3)?.try_into().ok()?)),
+        _ => None,
+    }
+}
+
+/// For a receiver's unsettled disposition with a terminal state (receiver settle mode
+/// `second`): the offset of its `settled` field, and the settled disposition the sender
+/// answers with. The library does not always send that answer itself.
+fn unsettled_terminal(body: &[u8]) -> Option<(usize, Vec<u8>)> {
+    let start = list_start(body)?;
+    let list = body.get(start..)?;
+    let span = |i| field_span(list, i).map(|(a, b)| &list[a..b]);
+    if !is_true(span(0)?) {
+        return None;
+    }
+    let (settled_at, _) = field_span(list, 3)?;
+    let settled = span(3)?;
+    if is_true(settled) || !matches!(settled.first(), Some(0x40 | 0x42 | 0x56)) {
+        return None;
+    }
+    let state = span(4)?;
+    if state.first() != Some(&0x00) {
+        return None;
+    }
+    let mut items = vec![0x42];
+    items.extend_from_slice(span(1)?);
+    items.extend_from_slice(span(2)?);
+    items.push(0x41);
+    // A rejection echoed with its error reads as a failed settlement; echo it bare.
+    if state.get(..3) == Some(&[0x00, 0x53, 0x25]) {
+        items.extend_from_slice(&[0x00, 0x53, 0x25, 0x45]);
+    } else {
+        items.extend_from_slice(state);
+    }
+    items.push(0x42);
+    let mut out = vec![0x00, 0x53, 0x15, 0xc0, (items.len() + 1) as u8, 6];
+    out.extend(items);
+    Some((start + settled_at, out))
+}
+
+fn uint(b: &[u8]) -> Option<u64> {
+    match *b.first()? {
+        0x43 | 0x44 => Some(0),
+        0x52 | 0x53 => Some(u64::from(*b.get(1)?)),
+        0x70 => Some(u64::from(u32::from_be_bytes(b.get(1..5)?.try_into().ok()?))),
+        _ => None,
+    }
+}
+
+/// How many deliveries a receiver's disposition gives an outcome for.
+fn receiver_outcomes(body: &[u8]) -> u64 {
+    let count = || {
+        let list = body.get(list_start(body)?..)?;
+        let span = |i| field_span(list, i).map(|(a, b)| &list[a..b]);
+        if !is_true(span(0)?) || span(4)?.first() != Some(&0x00) {
+            return None;
+        }
+        let first = uint(span(1)?)?;
+        let last = span(2).and_then(uint).unwrap_or(first);
+        Some(last.saturating_sub(first) + 1)
+    };
+    count().unwrap_or(0)
+}
+
+/// An AMQP frame on `channel` carrying `body`.
+fn frame(channel: u16, body: &[u8]) -> Vec<u8> {
+    let mut out = ((body.len() + 8) as u32).to_be_bytes().to_vec();
+    out.extend([2, 0]);
+    out.extend(channel.to_be_bytes());
+    out.extend_from_slice(body);
+    out
+}
+
+/// The link name and sender settle mode of an incoming attach.
+fn attach_settle_mode(body: &[u8]) -> Option<(String, Option<u8>)> {
+    let i = match body.get(1)? {
+        0x53 => 3,
+        _ => 10,
+    };
+    let start = match body.get(i)? {
+        0xc0 => i + 3,
+        0xd0 => i + 9,
+        _ => return None,
+    };
+    let list = body.get(start..)?;
+    let (a, b) = field_span(list, 0)?;
+    let name = match list.get(a)? {
+        0xa1 => String::from_utf8_lossy(list.get(a + 2..b)?).to_string(),
+        0xb1 => String::from_utf8_lossy(list.get(a + 5..b)?).to_string(),
+        _ => return None,
+    };
+    let mode = field_span(list, 3)
+        .and_then(|(c, _)| (list.get(c) == Some(&0x50)).then(|| list.get(c + 1).copied()))
+        .flatten();
+    Some((name, mode))
+}
 
 const SNIFF_BYTES: usize = 4096;
 
@@ -135,6 +385,8 @@ pub struct Padded<S> {
     begins_in: usize,
     begins_out: usize,
     closing: bool,
+    /// The server's channel for each client channel, from the server's `begin` replies.
+    channels: std::collections::HashMap<u16, u16>,
     reader: Option<Waker>,
 }
 
@@ -152,6 +404,7 @@ impl<S> Padded<S> {
             begins_in: 0,
             begins_out: 0,
             closing: false,
+            channels: std::collections::HashMap::new(),
             reader: None,
         }
     }
@@ -166,19 +419,53 @@ impl<S> Padded<S> {
             let rest = &self.rbuf[self.ready..];
             let Some(n) = unit_len(rest) else { return };
             let doff = usize::from(rest.get(4).copied().unwrap_or(2)) * 4;
-            if n > 8
-                && rest.get(5) == Some(&0)
-                && rest.get(doff..n).and_then(performative) == Some(0x11)
-            {
-                self.begins_in += 1;
+            if n > 8 && rest.get(5) == Some(&0) {
+                let body = rest.get(doff..n).unwrap_or_default();
+                match performative(body) {
+                    Some(0x11) => self.begins_in += 1,
+                    Some(0x15) => {
+                        let channel = u16::from_be_bytes([rest[6], rest[7]]);
+                        if let Ok(mut seen) = self.sniff.lock() {
+                            seen.settling += receiver_outcomes(body);
+                        }
+                        if let Some((at, echo)) = unsettled_terminal(body) {
+                            let abs = self.ready + doff + at;
+                            if self.rbuf[abs] == 0x56 {
+                                self.rbuf[abs + 1] = 0x01;
+                            } else {
+                                self.rbuf[abs] = 0x41;
+                            }
+                            if let Some(ours) = self.channels.get(&channel) {
+                                self.out.extend(frame(*ours, &echo));
+                            }
+                        }
+                    }
+                    Some(0x12) => {
+                        if let (Some((name, Some(1))), Ok(mut seen)) =
+                            (attach_settle_mode(body), self.sniff.lock())
+                        {
+                            seen.presettled.insert(name);
+                        }
+                        if let Some(at) = sender_second_mode(body) {
+                            let abs = self.ready + doff + at;
+                            self.rbuf[abs] = 0x00;
+                        }
+                    }
+                    _ => {}
+                }
             }
             self.ready += n;
         }
     }
 
-    fn sent(&mut self, frame_body: &[u8]) {
+    fn sent(&mut self, channel: u16, frame_body: &[u8]) {
         match performative(frame_body) {
-            Some(0x11) => self.begins_out += 1,
+            Some(0x11) => {
+                self.begins_out += 1;
+                if let Some(remote) = begin_remote_channel(frame_body) {
+                    self.channels.insert(remote, channel);
+                }
+            }
             Some(0x17 | 0x18) => self.closing = true,
             _ => return,
         }
@@ -212,7 +499,7 @@ impl<S> Padded<S> {
             let doff = usize::from(frame[4]) * 4;
             if frame[5] == 0 {
                 if let Some(body) = frame.get(doff..) {
-                    self.sent(body);
+                    self.sent(u16::from_be_bytes([frame[6], frame[7]]), body);
                 }
             }
             match frame.get(doff..).and_then(pad) {
@@ -244,7 +531,7 @@ impl<S> Padded<S> {
     }
 }
 
-impl<S: AsyncRead + Unpin> AsyncRead for Padded<S> {
+impl<S: AsyncRead + AsyncWrite + Unpin> AsyncRead for Padded<S> {
     fn poll_read(
         mut self: Pin<&mut Self>,
         cx: &mut Context<'_>,
@@ -253,6 +540,9 @@ impl<S: AsyncRead + Unpin> AsyncRead for Padded<S> {
         let this = &mut *self;
         loop {
             this.release();
+            if let Poll::Ready(Err(e)) = this.flush_out(cx) {
+                return Poll::Ready(Err(e));
+            }
             if this.ready > 0 {
                 let n = this.ready.min(buf.remaining());
                 buf.put_slice(&this.rbuf[..n]);
@@ -283,8 +573,8 @@ impl<S: AsyncRead + Unpin> AsyncRead for Padded<S> {
                         continue;
                     }
                     if let Ok(mut s) = this.sniff.lock() {
-                        let take = new.len().min(SNIFF_BYTES.saturating_sub(s.len()));
-                        s.extend_from_slice(&new[..take]);
+                        let take = new.len().min(SNIFF_BYTES.saturating_sub(s.bytes.len()));
+                        s.bytes.extend_from_slice(&new[..take]);
                     }
                     this.rbuf.extend_from_slice(new);
                 }
@@ -329,6 +619,31 @@ impl<S: AsyncWrite + Unpin> AsyncWrite for Padded<S> {
 mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
+
+    #[test]
+    fn counts_receiver_outcomes() {
+        // disposition: role receiver, first 2, last 4, settled, accepted.
+        let ranged = [
+            0x00, 0x53, 0x15, 0xc0, 0x0b, 0x05, 0x41, 0x52, 0x02, 0x52, 0x04, 0x41, 0x00, 0x53,
+            0x24, 0x45,
+        ];
+        assert_eq!(receiver_outcomes(&ranged), 3);
+        // first 7, last null, unsettled (`0x56 0x00`), accepted.
+        let single = [
+            0x00, 0x53, 0x15, 0xc0, 0x0b, 0x05, 0x41, 0x52, 0x07, 0x40, 0x56, 0x00, 0x00, 0x53,
+            0x24, 0x45,
+        ];
+        assert_eq!(receiver_outcomes(&single), 1);
+        // A sender's disposition and one without a state count nothing.
+        let sender = [
+            0x00, 0x53, 0x15, 0xc0, 0x0a, 0x05, 0x42, 0x43, 0x40, 0x41, 0x00, 0x53, 0x24, 0x45,
+        ];
+        assert_eq!(receiver_outcomes(&sender), 0);
+        let stateless = [
+            0x00, 0x53, 0x15, 0xc0, 0x06, 0x05, 0x41, 0x43, 0x40, 0x41, 0x40,
+        ];
+        assert_eq!(receiver_outcomes(&stateless), 0);
+    }
 
     #[test]
     fn pads_begin_with_defaults() {

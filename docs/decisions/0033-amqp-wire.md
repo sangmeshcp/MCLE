@@ -47,9 +47,7 @@ log engine ([0031](0031-log-engine.md)) under the same key as the Kafka topic of
   enqueue time, emptiness).
 - **Partitions.** A hub created through the Event Hubs ARM API takes its `partitionCount`.
   Other hubs are created on first use with four partitions and seven days of retention.
-- **Service Bus.** Service Bus clients are recognised by the product name they send, and
-  their links are refused with `amqp:not-implemented` until the queue engine is served over
-  AMQP.
+- **Service Bus.** Served on the same port; see [0034](0034-service-bus-amqp.md).
 
 ## Consequences
 

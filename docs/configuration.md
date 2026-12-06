@@ -23,7 +23,7 @@ its variable. `mcle start`, `mcle run` and `mcle tf` share the server settings b
 | `--ca-dir` | `MCLE_CA_DIR` | `$XDG_DATA_HOME/mcle/ca` or `~/.local/share/mcle/ca` | Where the local certificate authority is kept. |
 | `--kafka-port` | `MCLE_KAFKA_PORT` | `9092` (`start`); a free port (`run`, `tf`, `--port 0`) | Port for the Kafka protocol. `0` picks a free port. |
 | `--no-kafka` | `MCLE_NO_KAFKA` | off | Do not serve the Kafka protocol. |
-| `--amqp-port` | `MCLE_AMQP_PORT` | `5672` (`start`); a free port (`run`, `tf`, `--port 0`) | Port for AMQP 1.0 (Event Hubs). `0` picks a free port. |
+| `--amqp-port` | `MCLE_AMQP_PORT` | `5672` (`start`); a free port (`run`, `tf`, `--port 0`) | Port for AMQP 1.0 (Event Hubs and Service Bus). `0` picks a free port. |
 | `--no-amqp` | `MCLE_NO_AMQP` | off | Do not serve AMQP. |
 
 `mcle run` and `mcle tf` add coverage settings ([Testing and CI](testing.md)). `mcle tf` also
@@ -136,12 +136,12 @@ TLS clients (`SSL`, `SASL_SSL`) use the same port and trust the local CA. SASL `
 `OAUTHBEARER` accept any credentials. A `PLAIN` user name that is a sandbox access key selects
 that sandbox.
 
-## Event Hubs over AMQP
+## Event Hubs and Service Bus over AMQP
 
-`mcle start` serves AMQP 1.0 on port 5672, for the Event Hubs SDKs. Like Kafka, it uses a free
+`mcle start` serves AMQP 1.0 on port 5672, for the Event Hubs and Service Bus SDKs. Like Kafka, it uses a free
 port with `--port 0` and under `mcle run` and `mcle tf`. The port is `ports.amqp` in
-`/_mcle/info`. `mcle run` exports `MCLE_AMQP_ENDPOINT` and a ready-made
-`MCLE_EVENTHUB_CONNECTION_STRING`:
+`/_mcle/info`. `mcle run` exports `MCLE_AMQP_ENDPOINT` and ready-made
+`MCLE_EVENTHUB_CONNECTION_STRING` and `MCLE_SERVICEBUS_CONNECTION_STRING`, which are the same:
 
 ```
 Endpoint=sb://localhost:5672;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=mcle;UseDevelopmentEmulator=true
@@ -153,8 +153,16 @@ name that is a sandbox access key selects that sandbox.
 
 Event hubs and Kafka topics are the same logs, so events sent over AMQP can be read with a
 Kafka client and the other way round. A hub created through Azure Resource Manager takes its
-`partitionCount`; other hubs are created on first use with four partitions. Service Bus is not
-yet served over AMQP. See [0033](decisions/0033-amqp-wire.md).
+`partitionCount`; other hubs are created on first use with four partitions. See
+[0033](decisions/0033-amqp-wire.md).
+
+Service Bus queues, topics and subscriptions run on the queue engine. Peek-lock and
+receive-and-delete, complete, abandon, dead-letter, lock renewal, peek, and scheduled messages
+work. A queue or subscription created through Azure Resource Manager takes its `lockDuration`
+and `maxDeliveryCount`; others are created on first use with a 60-second lock and ten
+deliveries. A topic's messages go to its subscriptions, which are read at
+`{topic}/Subscriptions/{name}`. Sessions, deferral and filter rules are not supported yet. See
+[0034](decisions/0034-service-bus-amqp.md).
 
 ## Determinism
 

@@ -437,13 +437,12 @@ fn env_pairs(gw: &Gateway) -> Vec<(String, String)> {
             "MCLE_AMQP_ENDPOINT".to_string(),
             format!("amqp://{host}:{p}"),
         ));
-        out.push((
-            "MCLE_EVENTHUB_CONNECTION_STRING".to_string(),
-            format!(
-                "Endpoint=sb://{host}:{p};SharedAccessKeyName=RootManageSharedAccessKey;\
-                 SharedAccessKey=mcle;UseDevelopmentEmulator=true"
-            ),
-        ));
+        let cs = format!(
+            "Endpoint=sb://{host}:{p};SharedAccessKeyName=RootManageSharedAccessKey;\
+             SharedAccessKey=mcle;UseDevelopmentEmulator=true"
+        );
+        out.push(("MCLE_EVENTHUB_CONNECTION_STRING".to_string(), cs.clone()));
+        out.push(("MCLE_SERVICEBUS_CONNECTION_STRING".to_string(), cs));
     }
     if let Some(ca) = gw.ca() {
         out.extend(trust_env(&ca));

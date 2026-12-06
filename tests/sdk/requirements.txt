@@ -36,3 +36,4 @@ ibm-code-engine-sdk
 kafka-python
 confluent-kafka
 azure-eventhub
+azure-servicebus
