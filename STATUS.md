@@ -25,7 +25,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
 | aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
-| aws | [Key Management Service](#aws-kms) | T0 | generic | 56 | 40 | 16 | 0 | 0 | 56/56 |
+| aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 74 | 17 | 0 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
@@ -2167,62 +2167,62 @@ Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` 
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CancelKeyDeletion` | L0 | — | `kms:CancelKeyDeletion` | — | none | control |
+| `CancelKeyDeletion` | L2 | ✔ | `kms:CancelKeyDeletion` | custom | none | control |
 | `ConnectCustomKeyStore` | L0 | — | `kms:ConnectCustomKeyStore` | — | none | control |
-| `CreateAlias` | L1 | ✔ | `kms:CreateAlias` | alias:Create | none | control |
+| `CreateAlias` | L2 | ✔ | `kms:CreateAlias` | alias:Create | none | control |
 | `CreateCustomKeyStore` | L0 | — | `kms:CreateCustomKeyStore` | — | none | control |
 | `CreateGrant` | L0 | — | `kms:CreateGrant` | — | none | control |
-| `CreateKey` | L1 | ✔ | `kms:CreateKey` | key:Create | none | control |
+| `CreateKey` | L2 | ✔ | `kms:CreateKey` | key:Create | none | control |
 | `Decapsulate` | L0 | — | `kms:Decapsulate` | — | none | control |
-| `Decrypt` | L0 | — | `kms:Decrypt` | — | none | control |
-| `DeleteAlias` | L1 | ✔ | `kms:DeleteAlias` | alias:Delete | none | control |
+| `Decrypt` | L2 | ✔ | `kms:Decrypt` | custom | none | control |
+| `DeleteAlias` | L2 | ✔ | `kms:DeleteAlias` | alias:Delete | none | control |
 | `DeleteCustomKeyStore` | L0 | — | `kms:DeleteCustomKeyStore` | — | none | control |
-| `DeleteImportedKeyMaterial` | L0 | — | `kms:DeleteImportedKeyMaterial` | — | none | control |
+| `DeleteImportedKeyMaterial` | L2 | ✔ | `kms:DeleteImportedKeyMaterial` | custom | none | control |
 | `DeriveSharedSecret` | L0 | — | `kms:DeriveSharedSecret` | — | none | control |
 | `DescribeCustomKeyStores` | L0 | — | `kms:DescribeCustomKeyStores` | — | none | control |
-| `DescribeKey` | L1 | ✔ | `kms:DescribeKey` | key:Read | none | control |
-| `DisableKey` | L0 | — | `kms:DisableKey` | — | none | control |
-| `DisableKeyRotation` | L1 | ✔ | `kms:DisableKeyRotation` | key:Update | none | control |
+| `DescribeKey` | L2 | ✔ | `kms:DescribeKey` | key:Read | none | control |
+| `DisableKey` | L2 | ✔ | `kms:DisableKey` | custom | none | control |
+| `DisableKeyRotation` | L2 | ✔ | `kms:DisableKeyRotation` | custom | none | control |
 | `DisconnectCustomKeyStore` | L0 | — | `kms:DisconnectCustomKeyStore` | — | none | control |
-| `EnableKey` | L0 | — | `kms:EnableKey` | — | none | control |
-| `EnableKeyRotation` | L1 | ✔ | `kms:EnableKeyRotation` | key:Update | none | control |
+| `EnableKey` | L2 | ✔ | `kms:EnableKey` | custom | none | control |
+| `EnableKeyRotation` | L2 | ✔ | `kms:EnableKeyRotation` | custom | none | control |
 | `Encapsulate` | L0 | — | `kms:Encapsulate` | — | none | control |
-| `Encrypt` | L0 | — | `kms:Encrypt` | — | none | control |
-| `GenerateDataKey` | L0 | — | `kms:GenerateDataKey` | — | none | control |
-| `GenerateDataKeyPair` | L0 | — | `kms:GenerateDataKeyPair` | — | none | control |
-| `GenerateDataKeyPairWithoutPlaintext` | L0 | — | `kms:GenerateDataKeyPairWithoutPlaintext` | — | none | control |
-| `GenerateDataKeyWithoutPlaintext` | L0 | — | `kms:GenerateDataKeyWithoutPlaintext` | — | none | control |
-| `GenerateMac` | L0 | — | `kms:GenerateMac` | — | none | control |
-| `GenerateRandom` | L0 | — | `kms:GenerateRandom` | — | none | control |
+| `Encrypt` | L2 | ✔ | `kms:Encrypt` | custom | none | control |
+| `GenerateDataKey` | L2 | ✔ | `kms:GenerateDataKey` | custom | none | control |
+| `GenerateDataKeyPair` | L2 | ✔ | `kms:GenerateDataKeyPair` | custom | none | control |
+| `GenerateDataKeyPairWithoutPlaintext` | L2 | ✔ | `kms:GenerateDataKeyPairWithoutPlaintext` | custom | none | control |
+| `GenerateDataKeyWithoutPlaintext` | L2 | ✔ | `kms:GenerateDataKeyWithoutPlaintext` | custom | none | control |
+| `GenerateMac` | L2 | ✔ | `kms:GenerateMac` | custom | none | control |
+| `GenerateRandom` | L2 | ✔ | `kms:GenerateRandom` | custom | none | control |
 | `GetKeyLastUsage` | L0 | — | `kms:GetKeyLastUsage` | — | none | control |
-| `GetKeyPolicy` | L1 | ✔ | `kms:GetKeyPolicy` | key:Read | none | control |
-| `GetKeyRotationStatus` | L1 | ✔ | `kms:GetKeyRotationStatus` | key:Read | none | control |
-| `GetParametersForImport` | L0 | — | `kms:GetParametersForImport` | — | none | control |
-| `GetPublicKey` | L0 | — | `kms:GetPublicKey` | — | none | control |
-| `ImportKeyMaterial` | L0 | — | `kms:ImportKeyMaterial` | — | none | control |
-| `ListAliases` | L1 | ✔ | `kms:ListAliases` | alias:List | none | control |
+| `GetKeyPolicy` | L2 | ✔ | `kms:GetKeyPolicy` | key:Read | none | control |
+| `GetKeyRotationStatus` | L2 | ✔ | `kms:GetKeyRotationStatus` | custom | none | control |
+| `GetParametersForImport` | L2 | ✔ | `kms:GetParametersForImport` | custom | none | control |
+| `GetPublicKey` | L2 | ✔ | `kms:GetPublicKey` | custom | none | control |
+| `ImportKeyMaterial` | L2 | ✔ | `kms:ImportKeyMaterial` | custom | none | control |
+| `ListAliases` | L2 | ✔ | `kms:ListAliases` | alias:List | none | control |
 | `ListGrants` | L0 | — | `kms:ListGrants` | — | none | control |
-| `ListKeyPolicies` | L0 | — | `kms:ListKeyPolicies` | — | none | control |
-| `ListKeyRotations` | L0 | — | `kms:ListKeyRotations` | — | none | control |
-| `ListKeys` | L1 | ✔ | `kms:ListKeys` | key:List | none | control |
-| `ListResourceTags` | L1 | ✔ | `kms:ListResourceTags` | key:Read | none | control |
+| `ListKeyPolicies` | L2 | ✔ | `kms:ListKeyPolicies` | custom | none | control |
+| `ListKeyRotations` | L2 | ✔ | `kms:ListKeyRotations` | custom | none | control |
+| `ListKeys` | L2 | ✔ | `kms:ListKeys` | key:List | none | control |
+| `ListResourceTags` | L2 | ✔ | `kms:ListResourceTags` | key:Read | none | control |
 | `ListRetirableGrants` | L0 | — | `kms:ListRetirableGrants` | — | none | control |
-| `PutKeyPolicy` | L1 | ✔ | `kms:PutKeyPolicy` | key:Update | none | control |
-| `ReEncrypt` | L0 | — | `kms:ReEncrypt` | — | none | control |
+| `PutKeyPolicy` | L2 | ✔ | `kms:PutKeyPolicy` | key:Update | none | control |
+| `ReEncrypt` | L2 | ✔ | `kms:ReEncrypt` | custom | none | control |
 | `ReplicateKey` | L0 | — | `kms:ReplicateKey` | — | none | control |
 | `RetireGrant` | L0 | — | `kms:RetireGrant` | — | none | control |
 | `RevokeGrant` | L0 | — | `kms:RevokeGrant` | — | none | control |
-| `RotateKeyOnDemand` | L0 | — | `kms:RotateKeyOnDemand` | — | none | control |
-| `ScheduleKeyDeletion` | L1 | ✔ | `kms:ScheduleKeyDeletion` | key:Delete | none | control |
-| `Sign` | L0 | — | `kms:Sign` | — | none | control |
-| `TagResource` | L1 | ✔ | `kms:TagResource` | key:Update | none | control |
-| `UntagResource` | L0 | — | `kms:UntagResource` | — | none | control |
-| `UpdateAlias` | L1 | ✔ | `kms:UpdateAlias` | alias:Update | none | control |
+| `RotateKeyOnDemand` | L2 | ✔ | `kms:RotateKeyOnDemand` | custom | none | control |
+| `ScheduleKeyDeletion` | L2 | ✔ | `kms:ScheduleKeyDeletion` | custom | none | control |
+| `Sign` | L2 | ✔ | `kms:Sign` | custom | none | control |
+| `TagResource` | L2 | ✔ | `kms:TagResource` | key:Update | none | control |
+| `UntagResource` | L2 | ✔ | `kms:UntagResource` | custom | none | control |
+| `UpdateAlias` | L2 | ✔ | `kms:UpdateAlias` | alias:Update | none | control |
 | `UpdateCustomKeyStore` | L0 | — | `kms:UpdateCustomKeyStore` | — | none | control |
-| `UpdateKeyDescription` | L1 | ✔ | `kms:UpdateKeyDescription` | key:Update | none | control |
+| `UpdateKeyDescription` | L2 | ✔ | `kms:UpdateKeyDescription` | key:Update | none | control |
 | `UpdatePrimaryRegion` | L0 | — | `kms:UpdatePrimaryRegion` | — | none | control |
-| `Verify` | L0 | — | `kms:Verify` | — | none | control |
-| `VerifyMac` | L0 | — | `kms:VerifyMac` | — | none | control |
+| `Verify` | L2 | ✔ | `kms:Verify` | custom | none | control |
+| `VerifyMac` | L2 | ✔ | `kms:VerifyMac` | custom | none | control |
 
 ### aws-lambda
 

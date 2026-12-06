@@ -19,6 +19,20 @@ pub struct AliasListEntry {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CancelKeyDeletionRequest {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CancelKeyDeletionResponse {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateAliasRequest {
     #[serde(rename = "AliasName", skip_serializing_if = "Option::is_none")]
     pub alias_name: Option<String>,
@@ -68,9 +82,72 @@ pub struct CreateKeyResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DecryptRequest {
+    #[serde(rename = "CiphertextBlob", skip_serializing_if = "Option::is_none")]
+    pub ciphertext_blob: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "DryRunModifiers", skip_serializing_if = "Option::is_none")]
+    pub dry_run_modifiers: Option<Vec<String>>,
+    #[serde(
+        rename = "EncryptionAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_algorithm: Option<String>,
+    #[serde(rename = "EncryptionContext", skip_serializing_if = "Option::is_none")]
+    pub encryption_context: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Recipient", skip_serializing_if = "Option::is_none")]
+    pub recipient: Option<Box<RecipientInfo>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DecryptResponse {
+    #[serde(
+        rename = "CiphertextForRecipient",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ciphertext_for_recipient: Option<String>,
+    #[serde(
+        rename = "EncryptionAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_algorithm: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeyMaterialId", skip_serializing_if = "Option::is_none")]
+    pub key_material_id: Option<String>,
+    #[serde(rename = "Plaintext", skip_serializing_if = "Option::is_none")]
+    pub plaintext: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DeleteAliasRequest {
     #[serde(rename = "AliasName", skip_serializing_if = "Option::is_none")]
     pub alias_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteImportedKeyMaterialRequest {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeyMaterialId", skip_serializing_if = "Option::is_none")]
+    pub key_material_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteImportedKeyMaterialResponse {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeyMaterialId", skip_serializing_if = "Option::is_none")]
+    pub key_material_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -91,7 +168,21 @@ pub struct DescribeKeyResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DisableKeyRequest {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DisableKeyRotationRequest {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EnableKeyRequest {
     #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
     pub key_id: Option<String>,
 }
@@ -106,6 +197,232 @@ pub struct EnableKeyRotationRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub rotation_period_in_days: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EncryptRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(
+        rename = "EncryptionAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_algorithm: Option<String>,
+    #[serde(rename = "EncryptionContext", skip_serializing_if = "Option::is_none")]
+    pub encryption_context: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Plaintext", skip_serializing_if = "Option::is_none")]
+    pub plaintext: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EncryptResponse {
+    #[serde(rename = "CiphertextBlob", skip_serializing_if = "Option::is_none")]
+    pub ciphertext_blob: Option<String>,
+    #[serde(
+        rename = "EncryptionAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_algorithm: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateDataKeyPairRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "EncryptionContext", skip_serializing_if = "Option::is_none")]
+    pub encryption_context: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeyPairSpec", skip_serializing_if = "Option::is_none")]
+    pub key_pair_spec: Option<String>,
+    #[serde(rename = "Recipient", skip_serializing_if = "Option::is_none")]
+    pub recipient: Option<Box<RecipientInfo>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateDataKeyPairResponse {
+    #[serde(
+        rename = "CiphertextForRecipient",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ciphertext_for_recipient: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeyMaterialId", skip_serializing_if = "Option::is_none")]
+    pub key_material_id: Option<String>,
+    #[serde(rename = "KeyPairSpec", skip_serializing_if = "Option::is_none")]
+    pub key_pair_spec: Option<String>,
+    #[serde(
+        rename = "PrivateKeyCiphertextBlob",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_key_ciphertext_blob: Option<String>,
+    #[serde(
+        rename = "PrivateKeyPlaintext",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_key_plaintext: Option<String>,
+    #[serde(rename = "PublicKey", skip_serializing_if = "Option::is_none")]
+    pub public_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateDataKeyPairWithoutPlaintextRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "EncryptionContext", skip_serializing_if = "Option::is_none")]
+    pub encryption_context: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeyPairSpec", skip_serializing_if = "Option::is_none")]
+    pub key_pair_spec: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateDataKeyPairWithoutPlaintextResponse {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeyMaterialId", skip_serializing_if = "Option::is_none")]
+    pub key_material_id: Option<String>,
+    #[serde(rename = "KeyPairSpec", skip_serializing_if = "Option::is_none")]
+    pub key_pair_spec: Option<String>,
+    #[serde(
+        rename = "PrivateKeyCiphertextBlob",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_key_ciphertext_blob: Option<String>,
+    #[serde(rename = "PublicKey", skip_serializing_if = "Option::is_none")]
+    pub public_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateDataKeyRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "EncryptionContext", skip_serializing_if = "Option::is_none")]
+    pub encryption_context: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeySpec", skip_serializing_if = "Option::is_none")]
+    pub key_spec: Option<String>,
+    #[serde(rename = "NumberOfBytes", skip_serializing_if = "Option::is_none")]
+    pub number_of_bytes: Option<i64>,
+    #[serde(rename = "Recipient", skip_serializing_if = "Option::is_none")]
+    pub recipient: Option<Box<RecipientInfo>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateDataKeyResponse {
+    #[serde(rename = "CiphertextBlob", skip_serializing_if = "Option::is_none")]
+    pub ciphertext_blob: Option<String>,
+    #[serde(
+        rename = "CiphertextForRecipient",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ciphertext_for_recipient: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeyMaterialId", skip_serializing_if = "Option::is_none")]
+    pub key_material_id: Option<String>,
+    #[serde(rename = "Plaintext", skip_serializing_if = "Option::is_none")]
+    pub plaintext: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateDataKeyWithoutPlaintextRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "EncryptionContext", skip_serializing_if = "Option::is_none")]
+    pub encryption_context: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeySpec", skip_serializing_if = "Option::is_none")]
+    pub key_spec: Option<String>,
+    #[serde(rename = "NumberOfBytes", skip_serializing_if = "Option::is_none")]
+    pub number_of_bytes: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateDataKeyWithoutPlaintextResponse {
+    #[serde(rename = "CiphertextBlob", skip_serializing_if = "Option::is_none")]
+    pub ciphertext_blob: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeyMaterialId", skip_serializing_if = "Option::is_none")]
+    pub key_material_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateMacRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "MacAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub mac_algorithm: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateMacResponse {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Mac", skip_serializing_if = "Option::is_none")]
+    pub mac: Option<String>,
+    #[serde(rename = "MacAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub mac_algorithm: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateRandomRequest {
+    #[serde(rename = "CustomKeyStoreId", skip_serializing_if = "Option::is_none")]
+    pub custom_key_store_id: Option<String>,
+    #[serde(rename = "NumberOfBytes", skip_serializing_if = "Option::is_none")]
+    pub number_of_bytes: Option<i64>,
+    #[serde(rename = "Recipient", skip_serializing_if = "Option::is_none")]
+    pub recipient: Option<Box<RecipientInfo>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateRandomResponse {
+    #[serde(
+        rename = "CiphertextForRecipient",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ciphertext_for_recipient: Option<String>,
+    #[serde(rename = "Plaintext", skip_serializing_if = "Option::is_none")]
+    pub plaintext: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -152,6 +469,110 @@ pub struct GetKeyRotationStatusResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub rotation_period_in_days: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetParametersForImportRequest {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "WrappingAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub wrapping_algorithm: Option<String>,
+    #[serde(rename = "WrappingKeySpec", skip_serializing_if = "Option::is_none")]
+    pub wrapping_key_spec: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetParametersForImportResponse {
+    #[serde(rename = "ImportToken", skip_serializing_if = "Option::is_none")]
+    pub import_token: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "ParametersValidTo", skip_serializing_if = "Option::is_none")]
+    pub parameters_valid_to: Option<serde_json::Value>,
+    #[serde(rename = "PublicKey", skip_serializing_if = "Option::is_none")]
+    pub public_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPublicKeyRequest {
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetPublicKeyResponse {
+    #[serde(
+        rename = "CustomerMasterKeySpec",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub customer_master_key_spec: Option<String>,
+    #[serde(
+        rename = "EncapsulationAlgorithms",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encapsulation_algorithms: Option<Vec<String>>,
+    #[serde(
+        rename = "EncryptionAlgorithms",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encryption_algorithms: Option<Vec<String>>,
+    #[serde(
+        rename = "KeyAgreementAlgorithms",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub key_agreement_algorithms: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeySpec", skip_serializing_if = "Option::is_none")]
+    pub key_spec: Option<String>,
+    #[serde(rename = "KeyUsage", skip_serializing_if = "Option::is_none")]
+    pub key_usage: Option<String>,
+    #[serde(rename = "PublicKey", skip_serializing_if = "Option::is_none")]
+    pub public_key: Option<String>,
+    #[serde(rename = "SigningAlgorithms", skip_serializing_if = "Option::is_none")]
+    pub signing_algorithms: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImportKeyMaterialRequest {
+    #[serde(
+        rename = "EncryptedKeyMaterial",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encrypted_key_material: Option<String>,
+    #[serde(rename = "ExpirationModel", skip_serializing_if = "Option::is_none")]
+    pub expiration_model: Option<String>,
+    #[serde(rename = "ImportToken", skip_serializing_if = "Option::is_none")]
+    pub import_token: Option<String>,
+    #[serde(rename = "ImportType", skip_serializing_if = "Option::is_none")]
+    pub import_type: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(
+        rename = "KeyMaterialDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub key_material_description: Option<String>,
+    #[serde(rename = "KeyMaterialId", skip_serializing_if = "Option::is_none")]
+    pub key_material_id: Option<String>,
+    #[serde(rename = "ValidTo", skip_serializing_if = "Option::is_none")]
+    pub valid_to: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImportKeyMaterialResponse {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "KeyMaterialId", skip_serializing_if = "Option::is_none")]
+    pub key_material_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -270,6 +691,52 @@ pub struct ListAliasesResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListKeyPoliciesRequest {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListKeyPoliciesResponse {
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(rename = "PolicyNames", skip_serializing_if = "Option::is_none")]
+    pub policy_names: Option<Vec<String>>,
+    #[serde(rename = "Truncated", skip_serializing_if = "Option::is_none")]
+    pub truncated: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListKeyRotationsRequest {
+    #[serde(rename = "IncludeKeyMaterial", skip_serializing_if = "Option::is_none")]
+    pub include_key_material: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListKeyRotationsResponse {
+    #[serde(rename = "NextMarker", skip_serializing_if = "Option::is_none")]
+    pub next_marker: Option<String>,
+    #[serde(rename = "Rotations", skip_serializing_if = "Option::is_none")]
+    pub rotations: Option<Vec<RotationsListEntry>>,
+    #[serde(rename = "Truncated", skip_serializing_if = "Option::is_none")]
+    pub truncated: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListKeysRequest {
     #[serde(rename = "Limit", skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -350,6 +817,129 @@ pub struct PutKeyPolicyRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ReEncryptRequest {
+    #[serde(rename = "CiphertextBlob", skip_serializing_if = "Option::is_none")]
+    pub ciphertext_blob: Option<String>,
+    #[serde(
+        rename = "DestinationEncryptionAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_encryption_algorithm: Option<String>,
+    #[serde(
+        rename = "DestinationEncryptionContext",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_encryption_context: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "DestinationKeyId", skip_serializing_if = "Option::is_none")]
+    pub destination_key_id: Option<String>,
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "DryRunModifiers", skip_serializing_if = "Option::is_none")]
+    pub dry_run_modifiers: Option<Vec<String>>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(
+        rename = "SourceEncryptionAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_encryption_algorithm: Option<String>,
+    #[serde(
+        rename = "SourceEncryptionContext",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_encryption_context: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "SourceKeyId", skip_serializing_if = "Option::is_none")]
+    pub source_key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReEncryptResponse {
+    #[serde(rename = "CiphertextBlob", skip_serializing_if = "Option::is_none")]
+    pub ciphertext_blob: Option<String>,
+    #[serde(
+        rename = "DestinationEncryptionAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_encryption_algorithm: Option<String>,
+    #[serde(
+        rename = "DestinationKeyMaterialId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_key_material_id: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(
+        rename = "SourceEncryptionAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_encryption_algorithm: Option<String>,
+    #[serde(rename = "SourceKeyId", skip_serializing_if = "Option::is_none")]
+    pub source_key_id: Option<String>,
+    #[serde(
+        rename = "SourceKeyMaterialId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_key_material_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RecipientInfo {
+    #[serde(
+        rename = "AttestationDocument",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attestation_document: Option<String>,
+    #[serde(
+        rename = "KeyEncryptionAlgorithm",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub key_encryption_algorithm: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RotateKeyOnDemandRequest {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RotateKeyOnDemandResponse {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct RotationsListEntry {
+    #[serde(rename = "ExpirationModel", skip_serializing_if = "Option::is_none")]
+    pub expiration_model: Option<String>,
+    #[serde(rename = "ImportState", skip_serializing_if = "Option::is_none")]
+    pub import_state: Option<String>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(
+        rename = "KeyMaterialDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub key_material_description: Option<String>,
+    #[serde(rename = "KeyMaterialId", skip_serializing_if = "Option::is_none")]
+    pub key_material_id: Option<String>,
+    #[serde(rename = "KeyMaterialState", skip_serializing_if = "Option::is_none")]
+    pub key_material_state: Option<String>,
+    #[serde(rename = "RotationDate", skip_serializing_if = "Option::is_none")]
+    pub rotation_date: Option<serde_json::Value>,
+    #[serde(rename = "RotationType", skip_serializing_if = "Option::is_none")]
+    pub rotation_type: Option<String>,
+    #[serde(rename = "ValidTo", skip_serializing_if = "Option::is_none")]
+    pub valid_to: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ScheduleKeyDeletionRequest {
     #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
     pub key_id: Option<String>,
@@ -378,6 +968,34 @@ pub struct ScheduleKeyDeletionResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SignRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "MessageType", skip_serializing_if = "Option::is_none")]
+    pub message_type: Option<String>,
+    #[serde(rename = "SigningAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub signing_algorithm: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SignResponse {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Signature", skip_serializing_if = "Option::is_none")]
+    pub signature: Option<String>,
+    #[serde(rename = "SigningAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub signing_algorithm: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Tag {
     #[serde(rename = "TagKey", skip_serializing_if = "Option::is_none")]
     pub tag_key: Option<String>,
@@ -396,6 +1014,15 @@ pub struct TagResourceRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct UntagResourceRequest {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "TagKeys", skip_serializing_if = "Option::is_none")]
+    pub tag_keys: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct UpdateAliasRequest {
     #[serde(rename = "AliasName", skip_serializing_if = "Option::is_none")]
     pub alias_name: Option<String>,
@@ -410,6 +1037,64 @@ pub struct UpdateKeyDescriptionRequest {
     pub description: Option<String>,
     #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
     pub key_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VerifyMacRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Mac", skip_serializing_if = "Option::is_none")]
+    pub mac: Option<String>,
+    #[serde(rename = "MacAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub mac_algorithm: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VerifyMacResponse {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "MacAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub mac_algorithm: Option<String>,
+    #[serde(rename = "MacValid", skip_serializing_if = "Option::is_none")]
+    pub mac_valid: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VerifyRequest {
+    #[serde(rename = "DryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "GrantTokens", skip_serializing_if = "Option::is_none")]
+    pub grant_tokens: Option<Vec<String>>,
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "MessageType", skip_serializing_if = "Option::is_none")]
+    pub message_type: Option<String>,
+    #[serde(rename = "Signature", skip_serializing_if = "Option::is_none")]
+    pub signature: Option<String>,
+    #[serde(rename = "SigningAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub signing_algorithm: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VerifyResponse {
+    #[serde(rename = "KeyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "SignatureValid", skip_serializing_if = "Option::is_none")]
+    pub signature_valid: Option<bool>,
+    #[serde(rename = "SigningAlgorithm", skip_serializing_if = "Option::is_none")]
+    pub signing_algorithm: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

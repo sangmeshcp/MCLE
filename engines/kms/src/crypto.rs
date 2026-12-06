@@ -484,6 +484,23 @@ pub fn public(spec: KeySpec, m: &[u8]) -> Result<PublicKey, KmsError> {
     }
 }
 
+/// A fresh key pair outside any key: PKCS#8 DER of the private key, and the public key.
+pub fn key_pair(spec: KeySpec) -> Result<(Vec<u8>, PublicKey), KmsError> {
+    let m = generate(spec)?;
+    let pk = public(spec, &m)?;
+    let der = match spec {
+        KeySpec::EcP256 => {
+            use p256::pkcs8::EncodePrivateKey as _;
+            p256_key(&m)?
+                .to_pkcs8_der()
+                .map(|d| d.as_bytes().to_vec())
+                .map_err(|e| KmsError::Store(e.to_string()))?
+        }
+        _ => m,
+    };
+    Ok((der, pk))
+}
+
 fn ec_public(prefix: &[u8], crv: &str, point: &[u8], len: usize) -> PublicKey {
     let mut der = prefix.to_vec();
     der.extend_from_slice(point);

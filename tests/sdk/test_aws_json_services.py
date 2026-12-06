@@ -1,5 +1,4 @@
 # Operations of the JSON-protocol services that Terraform fixtures don't reach.
-# verifies(L1): aws/kms: DisableKeyRotation, EnableKeyRotation, ListKeys, PutKeyPolicy, TagResource, UpdateAlias, UpdateKeyDescription
 # verifies(L1): aws/logs: DeleteRetentionPolicy, ListTagsLogGroup, TagLogGroup, TagResource
 # verifies(L1): aws/sqs: GetQueueUrl, ListQueues, TagQueue
 # verifies(L1): aws/ssm: AddTagsToResource
