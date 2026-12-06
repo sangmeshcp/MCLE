@@ -6,6 +6,7 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+mcle-engine-pubsub.workspace = true
 async-trait.workspace = true
 mcle-cloud-oci.workspace = true
 mcle-sdk.workspace = true

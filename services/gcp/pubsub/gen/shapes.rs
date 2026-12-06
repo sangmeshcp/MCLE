@@ -21,6 +21,13 @@ pub struct AIInference {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AcknowledgeRequest {
+    #[serde(rename = "ackIds", skip_serializing_if = "Option::is_none")]
+    pub ack_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AnalyticsHubSubscriptionInfo {
     #[serde(rename = "listing", skip_serializing_if = "Option::is_none")]
     pub listing: Option<String>,
@@ -362,6 +369,22 @@ pub struct MessageTransform {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ModifyAckDeadlineRequest {
+    #[serde(rename = "ackDeadlineSeconds", skip_serializing_if = "Option::is_none")]
+    pub ack_deadline_seconds: Option<i64>,
+    #[serde(rename = "ackIds", skip_serializing_if = "Option::is_none")]
+    pub ack_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyPushConfigRequest {
+    #[serde(rename = "pushConfig", skip_serializing_if = "Option::is_none")]
+    pub push_config: Option<Box<PushConfig>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct NoWrapper {
     #[serde(rename = "writeMetadata", skip_serializing_if = "Option::is_none")]
     pub write_metadata: Option<bool>,
@@ -403,7 +426,52 @@ pub struct PubSubAvroFormat {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PublishRequest {
+    #[serde(rename = "messages", skip_serializing_if = "Option::is_none")]
+    pub messages: Option<Vec<PubsubMessage>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublishResponse {
+    #[serde(rename = "messageIds", skip_serializing_if = "Option::is_none")]
+    pub message_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PubsubMessage {
+    #[serde(rename = "attributes", skip_serializing_if = "Option::is_none")]
+    pub attributes: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
+    #[serde(rename = "messageId", skip_serializing_if = "Option::is_none")]
+    pub message_id: Option<String>,
+    #[serde(rename = "orderingKey", skip_serializing_if = "Option::is_none")]
+    pub ordering_key: Option<String>,
+    #[serde(rename = "publishTime", skip_serializing_if = "Option::is_none")]
+    pub publish_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PubsubWrapper {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PullRequest {
+    #[serde(rename = "maxMessages", skip_serializing_if = "Option::is_none")]
+    pub max_messages: Option<i64>,
+    #[serde(rename = "returnImmediately", skip_serializing_if = "Option::is_none")]
+    pub return_immediately: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PullResponse {
+    #[serde(rename = "receivedMessages", skip_serializing_if = "Option::is_none")]
+    pub received_messages: Option<Vec<ReceivedMessage>>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -418,6 +486,17 @@ pub struct PushConfig {
     pub pubsub_wrapper: Option<Box<PubsubWrapper>>,
     #[serde(rename = "pushEndpoint", skip_serializing_if = "Option::is_none")]
     pub push_endpoint: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReceivedMessage {
+    #[serde(rename = "ackId", skip_serializing_if = "Option::is_none")]
+    pub ack_id: Option<String>,
+    #[serde(rename = "deliveryAttempt", skip_serializing_if = "Option::is_none")]
+    pub delivery_attempt: Option<i64>,
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<Box<PubsubMessage>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

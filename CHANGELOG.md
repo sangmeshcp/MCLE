@@ -24,7 +24,21 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
     `MCLE_OIDC_JWKS`.
 - **IAM:** each cloud's policy language is evaluated in `audit` or `enforce` mode: AWS IAM,
   Azure RBAC, Google Cloud IAM, OCI policies and IBM IAM. Decisions are available at
-  `/_mcle/iam/explain`.
+  `/_mcle/iam/explain` and through `mcle iam explain`.
+- **IAM enforce:** denied requests fail with each cloud's native error (`AccessDenied`,
+  `AuthorizationFailed`, `PERMISSION_DENIED`, `NotAuthorizedOrNotFound`, `forbidden`). AWS also
+  evaluates the resource policies of S3 buckets, SQS queues, SNS topics, KMS keys and Secrets
+  Manager secrets, including cross-account access, `NotPrincipal` and the
+  `aws:ResourceTag/*`, `aws:PrincipalTag/*` and `aws:ResourceAccount` condition keys.
+  `mcle iam mode` switches the mode of a running instance.
+- **IAM guardrails and conditions:**
+  - AWS: Organizations (L2) with service control policies, permissions boundaries, and session
+    policies and tags.
+  - Azure: deny assignments, and ABAC conditions on role and deny assignments, including blob
+    container and path conditions.
+  - Google Cloud: IAM conditions on version 3 policies, and IAM v2 deny policies (L2).
+  - OCI: dynamic-group matching rules, and policy `where` clauses with tag conditions.
+  - IBM Cloud: context-based restrictions zones and rules (L2), enforced on the caller's IP.
 - **HTTPS:** the main port serves HTTPS as well as HTTP, with certificates for any hostname
   from a persistent local CA. `mcle ca export` writes the CA certificate.
 - **Secrets:** one shared secrets engine provides versions, labels and stages, version states,
@@ -79,8 +93,37 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - AWS Secrets Manager: `DeleteSecret` schedules deletion with a recovery window (30 days by
   default) instead of deleting at once, unless `ForceDeleteWithoutRecovery` is set.
 
+- **Messaging:** a shared queue engine and a pub/sub engine.
+  - The queue engine provides visibility timeouts, delays, retention, FIFO groups with
+    deduplication, and dead-letter queues with redrive.
+  - The pub/sub engine provides filter policies and HTTP push delivery with retries.
+  - SQS message operations run on them at L2: sends, receives with long polling, deletes,
+    visibility changes, batches, purges and message move tasks.
+  - SNS `Publish` and `PublishBatch` run on them at L2. They deliver to SQS queues and to
+    confirmed HTTP endpoints, with filter policies, raw delivery, per-protocol messages and
+    FIFO topics.
+  - EventBridge `PutEvents` matches events against enabled rules' patterns and delivers
+    them to SQS targets, with `Input`, `InputPath` and input transformers.
+    `TestEventPattern` is supported too.
+  - GCP Pub/Sub over REST: publish, pull, acknowledge, ack deadlines, push subscriptions,
+    attribute filters, ordering keys and dead-letter topics.
+  - GCP Cloud Tasks dispatches HTTP tasks at their schedule time. Failed tasks are retried
+    with the queue's backoff, and paused queues hold their tasks.
+  - OCI Queue is a new service. Its admin and message APIs include visibility, batches,
+    stats, purge and dead-letter queues.
+  - OCI Notifications `PublishMessage` delivers to HTTPS subscriptions.
+  - IBM Event Notifications gains sources, topics with rule filters, subscriptions, and
+    `send_notifications` to webhook destinations.
+  - Azure Queue storage is a new data-plane service on `<account>.queue.core.windows.net`.
+    It covers queues, metadata, and messages with visibility, time-to-live, updates and peek.
+  - Azure Event Grid is new. It covers topics and event subscriptions over ARM, and
+    publishing in the Event Grid and CloudEvents schemas to webhooks and storage queues,
+    with subject and advanced filters.
+
 ### Fixed
 
+- SQS errors raise boto3's modelled exceptions, such as `QueueDoesNotExist`. Error responses
+  now name the error shape and carry the query error code in `x-amzn-query-error`.
 - IBM COS errors are written without an XML namespace. `ibm_boto3` read the previous errors as
   having an empty code.
 - Deleting an IBM COS bucket that still holds objects or versions is refused with

@@ -22,24 +22,25 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T1 | custom | 77 | 49 | 28 | 0 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 34 | 17 | 0 | 0 | 51/51 |
-| aws | [EventBridge](#aws-events) | T0 | generic | 57 | 48 | 9 | 0 | 0 | 57/57 |
-| aws | [IAM](#aws-iam) | T0 | custom | 210 | 158 | 0 | 52 | 0 | 210/210 |
+| aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
+| aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Key Management Service](#aws-kms) | T0 | generic | 56 | 40 | 16 | 0 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 74 | 17 | 0 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
+| aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 50 | 46 | 19 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
-| aws | [Simple Notification Service](#aws-sns) | T0 | generic | 42 | 29 | 13 | 0 | 0 | 42/42 |
-| aws | [Simple Queue Service](#aws-sqs) | T0 | generic | 23 | 15 | 8 | 0 | 0 | 23/23 |
+| aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 13 | 3 | 0 | 42/42 |
+| aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 8 | 12 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | generic | 154 | 148 | 6 | 0 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 30 | 0 | 0 | 64/64 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 13 | 4 | 9 | 0 | 0 | 13/13 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
-| azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 17 | 7 | 0 | 10 | 0 | 17/17 |
+| azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 2 | 15 | 0 | 73/73 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
@@ -47,6 +48,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T1 | custom | 124 | 104 | 20 | 0 | 0 | 124/124 |
 | azure | [DNS zones and record sets](#azure-dns) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
+| azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T1 | custom | 170 | 155 | 0 | 15 | 0 | 170/170 |
+| azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T1 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 38 | 17 | 10 | 0 | 65/65 |
@@ -56,6 +59,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T1 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
 | azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T1 | custom | 74 | 49 | 25 | 0 | 0 | 74/74 |
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| azure | [Queue storage (data plane)](#azure-queue) | T1 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T1 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
 | azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
@@ -67,17 +71,18 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 69 | 18 | 0 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T1 | custom | 16 | 8 | 8 | 0 | 0 | 16/16 |
-| gcp | [Cloud Tasks](#gcp-cloudtasks) | T1 | custom | 24 | 13 | 11 | 0 | 0 | 24/24 |
+| gcp | [Cloud Tasks](#gcp-cloudtasks) | T1 | custom | 24 | 8 | 11 | 5 | 0 | 24/24 |
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 75 | 0 | 0 | 1025/1025 |
 | gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 16 | 0 | 0 | 71/71 |
 | gcp | [Cloud DNS](#gcp-dns) | T1 | custom | 51 | 37 | 14 | 0 | 0 | 51/51 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 114 | 11 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
+| gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | gcp | [Cloud Logging](#gcp-logging) | T1 | custom | 254 | 248 | 6 | 0 | 0 | 254/254 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T1 | custom | 56 | 51 | 5 | 0 | 0 | 56/56 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 30 | 16 | 0 | 0 | 46/46 |
+| gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 25 | 16 | 5 | 0 | 46/46 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T1 | custom | 47 | 42 | 5 | 0 | 0 | 47/47 |
 | gcp | [Cloud Run](#gcp-run) | T1 | custom | 60 | 52 | 8 | 0 | 0 | 60/60 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T1 | custom | 76 | 73 | 3 | 0 | 0 | 76/76 |
@@ -89,12 +94,13 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
+| ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
-| ibm | [Event Notifications](#ibm-eventnotifications) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
+| ibm | [Event Notifications](#ibm-eventnotifications) | T1 | custom | 22 | 0 | 6 | 16 | 0 | 22/22 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
@@ -125,7 +131,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 21 | 1 | 7 | 13 | 0 | 21/21 |
-| oci | [Notifications](#oci-ons) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
+| oci | [Notifications](#oci-ons) | T1 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
+| oci | [Queue](#oci-queue) | T1 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | oci | [Vault Secrets](#oci-vault) | T1 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
@@ -1905,7 +1912,7 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `ListRules` | L1 | ✔ | `events:ListRules` | rule:List | none | control |
 | `ListTagsForResource` | L1 | ✔ | `events:ListTagsForResource` | rule:Read | none | control |
 | `ListTargetsByRule` | L1 | ✔ | `events:ListTargetsByRule` | rule:Read | none | control |
-| `PutEvents` | L0 | — | `events:PutEvents` | — | none | control |
+| `PutEvents` | L2 | ✔ | `events:PutEvents` | custom | none | data |
 | `PutPartnerEvents` | L0 | — | `events:PutPartnerEvents` | — | none | control |
 | `PutPermission` | L0 | — | `events:PutPermission` | — | none | control |
 | `PutRule` | L1 | ✔ | `events:PutRule` | rule:Upsert | none | control |
@@ -1914,7 +1921,7 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `RemoveTargets` | L1 | ✔ | `events:RemoveTargets` | rule:Update | none | control |
 | `StartReplay` | L0 | — | `events:StartReplay` | — | none | control |
 | `TagResource` | L1 | ✔ | `events:TagResource` | rule:Update | none | control |
-| `TestEventPattern` | L0 | — | `events:TestEventPattern` | — | none | control |
+| `TestEventPattern` | L2 | ✔ | `events:TestEventPattern` | custom | none | control |
 | `UntagResource` | L0 | — | `events:UntagResource` | — | none | control |
 | `UpdateApiDestination` | L0 | — | `events:UpdateApiDestination` | — | none | control |
 | `UpdateArchive` | L0 | — | `events:UpdateArchive` | — | none | control |
@@ -1968,7 +1975,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DeletePolicy` | L2 | ✔ | `iam:DeletePolicy` | policy:Delete | none | control |
 | `DeletePolicyVersion` | L0 | — | `iam:DeletePolicyVersion` | — | none | control |
 | `DeleteRole` | L2 | ✔ | `iam:DeleteRole` | role:Delete | none | control |
-| `DeleteRolePermissionsBoundary` | L0 | — | `iam:DeleteRolePermissionsBoundary` | — | none | control |
+| `DeleteRolePermissionsBoundary` | L2 | ✔ | `iam:DeleteRolePermissionsBoundary` | custom | none | control |
 | `DeleteRolePolicy` | L2 | ✔ | `iam:DeleteRolePolicy` | custom | none | control |
 | `DeleteSAMLProvider` | L0 | — | `iam:DeleteSAMLProvider` | — | none | control |
 | `DeleteSSHPublicKey` | L0 | — | `iam:DeleteSSHPublicKey` | — | none | control |
@@ -1977,7 +1984,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `DeleteServiceSpecificCredential` | L0 | — | `iam:DeleteServiceSpecificCredential` | — | none | control |
 | `DeleteSigningCertificate` | L0 | — | `iam:DeleteSigningCertificate` | — | none | control |
 | `DeleteUser` | L2 | ✔ | `iam:DeleteUser` | user:Delete | none | control |
-| `DeleteUserPermissionsBoundary` | L0 | — | `iam:DeleteUserPermissionsBoundary` | — | none | control |
+| `DeleteUserPermissionsBoundary` | L2 | ✔ | `iam:DeleteUserPermissionsBoundary` | custom | none | control |
 | `DeleteUserPolicy` | L2 | ✔ | `iam:DeleteUserPolicy` | custom | none | control |
 | `DeleteVirtualMFADevice` | L0 | — | `iam:DeleteVirtualMFADevice` | — | none | control |
 | `DeleteWorkloadIdentityProvider` | L0 | — | `iam:DeleteWorkloadIdentityProvider` | — | none | control |
@@ -2081,9 +2088,9 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListWorkloadIdentityTemplates` | L0 | — | `iam:ListWorkloadIdentityTemplates` | — | none | control |
 | `PutAccountProperties` | L0 | — | `iam:PutAccountProperties` | — | none | control |
 | `PutGroupPolicy` | L0 | — | `iam:PutGroupPolicy` | — | none | control |
-| `PutRolePermissionsBoundary` | L0 | — | `iam:PutRolePermissionsBoundary` | — | none | control |
+| `PutRolePermissionsBoundary` | L2 | ✔ | `iam:PutRolePermissionsBoundary` | custom | none | control |
 | `PutRolePolicy` | L2 | ✔ | `iam:PutRolePolicy` | custom | none | control |
-| `PutUserPermissionsBoundary` | L0 | — | `iam:PutUserPermissionsBoundary` | — | none | control |
+| `PutUserPermissionsBoundary` | L2 | ✔ | `iam:PutUserPermissionsBoundary` | custom | none | control |
 | `PutUserPolicy` | L2 | ✔ | `iam:PutUserPolicy` | custom | none | control |
 | `PutWorkloadIdentityProviderResourcePolicy` | L0 | — | `iam:PutWorkloadIdentityProviderResourcePolicy` | — | none | control |
 | `PutWorkloadIdentityTemplateAttestationPolicy` | L0 | — | `iam:PutWorkloadIdentityTemplateAttestationPolicy` | — | none | control |
@@ -2439,6 +2446,76 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `UpdateLogAnomalyDetector` | L0 | — | `logs:UpdateLogAnomalyDetector` | — | none | control |
 | `UpdateLookupTable` | L0 | — | `logs:UpdateLookupTable` | — | none | control |
 | `UpdateScheduledQuery` | L0 | — | `logs:UpdateScheduledQuery` | — | none | control |
+
+### aws-organizations
+
+Organizations — `mcle-svc-aws-organizations` — spec `specs/aws/api/organizations.json` (smithy, aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e @ 2016-11-28), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AcceptHandshake` | L0 | — | `organizations:AcceptHandshake` | — | none | control |
+| `AttachPolicy` | L2 | ✔ | `organizations:AttachPolicy` | custom | none | control |
+| `CancelHandshake` | L0 | — | `organizations:CancelHandshake` | — | none | control |
+| `CloseAccount` | L2 | ✔ | `organizations:CloseAccount` | custom | none | control |
+| `CreateAccount` | L2 | ✔ | `organizations:CreateAccount` | custom | none | control |
+| `CreateGovCloudAccount` | L0 | — | `organizations:CreateGovCloudAccount` | — | none | control |
+| `CreateOrganization` | L2 | ✔ | `organizations:CreateOrganization` | custom | none | control |
+| `CreateOrganizationalUnit` | L2 | ✔ | `organizations:CreateOrganizationalUnit` | custom | none | control |
+| `CreatePolicy` | L2 | ✔ | `organizations:CreatePolicy` | custom | none | control |
+| `DeclineHandshake` | L0 | — | `organizations:DeclineHandshake` | — | none | control |
+| `DeleteOrganization` | L2 | ✔ | `organizations:DeleteOrganization` | custom | none | control |
+| `DeleteOrganizationalUnit` | L2 | ✔ | `organizations:DeleteOrganizationalUnit` | custom | none | control |
+| `DeletePolicy` | L2 | ✔ | `organizations:DeletePolicy` | custom | none | control |
+| `DeleteResourcePolicy` | L0 | — | `organizations:DeleteResourcePolicy` | — | none | control |
+| `DeregisterDelegatedAdministrator` | L0 | — | `organizations:DeregisterDelegatedAdministrator` | — | none | control |
+| `DescribeAccount` | L2 | ✔ | `organizations:DescribeAccount` | custom | none | control |
+| `DescribeCreateAccountStatus` | L2 | ✔ | `organizations:DescribeCreateAccountStatus` | custom | none | control |
+| `DescribeEffectivePolicy` | L0 | — | `organizations:DescribeEffectivePolicy` | — | none | control |
+| `DescribeHandshake` | L0 | — | `organizations:DescribeHandshake` | — | none | control |
+| `DescribeOrganization` | L2 | ✔ | `organizations:DescribeOrganization` | custom | none | control |
+| `DescribeOrganizationalUnit` | L2 | ✔ | `organizations:DescribeOrganizationalUnit` | custom | none | control |
+| `DescribePolicy` | L2 | ✔ | `organizations:DescribePolicy` | custom | none | control |
+| `DescribeResourcePolicy` | L0 | — | `organizations:DescribeResourcePolicy` | — | none | control |
+| `DescribeResponsibilityTransfer` | L0 | — | `organizations:DescribeResponsibilityTransfer` | — | none | control |
+| `DetachPolicy` | L2 | ✔ | `organizations:DetachPolicy` | custom | none | control |
+| `DisableAWSServiceAccess` | L2 | ✔ | `organizations:DisableAWSServiceAccess` | custom | none | control |
+| `DisablePolicyType` | L2 | ✔ | `organizations:DisablePolicyType` | custom | none | control |
+| `EnableAWSServiceAccess` | L2 | ✔ | `organizations:EnableAWSServiceAccess` | custom | none | control |
+| `EnableAllFeatures` | L0 | — | `organizations:EnableAllFeatures` | — | none | control |
+| `EnablePolicyType` | L2 | ✔ | `organizations:EnablePolicyType` | custom | none | control |
+| `InviteAccountToOrganization` | L0 | — | `organizations:InviteAccountToOrganization` | — | none | control |
+| `InviteOrganizationToTransferResponsibility` | L0 | — | `organizations:InviteOrganizationToTransferResponsibility` | — | none | control |
+| `LeaveOrganization` | L0 | — | `organizations:LeaveOrganization` | — | none | control |
+| `ListAWSServiceAccessForOrganization` | L2 | ✔ | `organizations:ListAWSServiceAccessForOrganization` | custom | none | control |
+| `ListAccounts` | L2 | ✔ | `organizations:ListAccounts` | custom | none | control |
+| `ListAccountsForParent` | L2 | ✔ | `organizations:ListAccountsForParent` | custom | none | control |
+| `ListAccountsWithInvalidEffectivePolicy` | L0 | — | `organizations:ListAccountsWithInvalidEffectivePolicy` | — | none | control |
+| `ListChildren` | L2 | ✔ | `organizations:ListChildren` | custom | none | control |
+| `ListCreateAccountStatus` | L2 | ✔ | `organizations:ListCreateAccountStatus` | custom | none | control |
+| `ListDelegatedAdministrators` | L0 | — | `organizations:ListDelegatedAdministrators` | — | none | control |
+| `ListDelegatedServicesForAccount` | L0 | — | `organizations:ListDelegatedServicesForAccount` | — | none | control |
+| `ListEffectivePolicyValidationErrors` | L0 | — | `organizations:ListEffectivePolicyValidationErrors` | — | none | control |
+| `ListHandshakesForAccount` | L0 | — | `organizations:ListHandshakesForAccount` | — | none | control |
+| `ListHandshakesForOrganization` | L0 | — | `organizations:ListHandshakesForOrganization` | — | none | control |
+| `ListInboundResponsibilityTransfers` | L0 | — | `organizations:ListInboundResponsibilityTransfers` | — | none | control |
+| `ListOrganizationalUnitsForParent` | L2 | ✔ | `organizations:ListOrganizationalUnitsForParent` | custom | none | control |
+| `ListOutboundResponsibilityTransfers` | L0 | — | `organizations:ListOutboundResponsibilityTransfers` | — | none | control |
+| `ListParents` | L2 | ✔ | `organizations:ListParents` | custom | none | control |
+| `ListPolicies` | L2 | ✔ | `organizations:ListPolicies` | custom | none | control |
+| `ListPoliciesForTarget` | L2 | ✔ | `organizations:ListPoliciesForTarget` | custom | none | control |
+| `ListRoots` | L2 | ✔ | `organizations:ListRoots` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `organizations:ListTagsForResource` | custom | none | control |
+| `ListTargetsForPolicy` | L2 | ✔ | `organizations:ListTargetsForPolicy` | custom | none | control |
+| `MoveAccount` | L2 | ✔ | `organizations:MoveAccount` | custom | none | control |
+| `PutResourcePolicy` | L0 | — | `organizations:PutResourcePolicy` | — | none | control |
+| `RegisterDelegatedAdministrator` | L0 | — | `organizations:RegisterDelegatedAdministrator` | — | none | control |
+| `RemoveAccountFromOrganization` | L2 | ✔ | `organizations:RemoveAccountFromOrganization` | custom | none | control |
+| `TagResource` | L2 | ✔ | `organizations:TagResource` | custom | none | control |
+| `TerminateResponsibilityTransfer` | L0 | — | `organizations:TerminateResponsibilityTransfer` | — | none | control |
+| `UntagResource` | L2 | ✔ | `organizations:UntagResource` | custom | none | control |
+| `UpdateOrganizationalUnit` | L2 | ✔ | `organizations:UpdateOrganizationalUnit` | custom | none | control |
+| `UpdatePolicy` | L2 | ✔ | `organizations:UpdatePolicy` | custom | none | control |
+| `UpdateResponsibilityTransfer` | L0 | — | `organizations:UpdateResponsibilityTransfer` | — | none | control |
 
 ### aws-route53
 
@@ -2797,7 +2874,7 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 |---|---|---|---|---|---|---|
 | `AddPermission` | L0 | — | `sns:AddPermission` | — | none | control |
 | `CheckIfPhoneNumberIsOptedOut` | L0 | — | `sns:CheckIfPhoneNumberIsOptedOut` | — | none | control |
-| `ConfirmSubscription` | L0 | — | `sns:ConfirmSubscription` | — | none | control |
+| `ConfirmSubscription` | L2 | ✔ | `sns:ConfirmSubscription` | custom | none | control |
 | `CreatePlatformApplication` | L0 | — | `sns:CreatePlatformApplication` | — | none | control |
 | `CreatePlatformEndpoint` | L0 | — | `sns:CreatePlatformEndpoint` | — | none | control |
 | `CreateSMSSandboxPhoneNumber` | L0 | — | `sns:CreateSMSSandboxPhoneNumber` | — | none | control |
@@ -2823,8 +2900,8 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `ListTagsForResource` | L1 | ✔ | `sns:ListTagsForResource` | topic:Read | none | control |
 | `ListTopics` | L1 | ✔ | `sns:ListTopics` | topic:List | none | control |
 | `OptInPhoneNumber` | L0 | — | `sns:OptInPhoneNumber` | — | none | control |
-| `Publish` | L0 | — | `sns:Publish` | — | none | control |
-| `PublishBatch` | L0 | — | `sns:PublishBatch` | — | none | control |
+| `Publish` | L2 | ✔ | `sns:Publish` | custom | none | data |
+| `PublishBatch` | L2 | ✔ | `sns:PublishBatch` | custom | none | data |
 | `PutDataProtectionPolicy` | L0 | — | `sns:PutDataProtectionPolicy` | — | none | control |
 | `RemovePermission` | L0 | — | `sns:RemovePermission` | — | none | control |
 | `SetEndpointAttributes` | L0 | — | `sns:SetEndpointAttributes` | — | none | control |
@@ -2845,26 +2922,26 @@ Simple Queue Service — `mcle-svc-aws-sqs` — spec `specs/aws/api/sqs.json` (s
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AddPermission` | L0 | — | `sqs:AddPermission` | — | none | control |
-| `CancelMessageMoveTask` | L0 | — | `sqs:CancelMessageMoveTask` | — | none | control |
-| `ChangeMessageVisibility` | L0 | — | `sqs:ChangeMessageVisibility` | — | none | control |
-| `ChangeMessageVisibilityBatch` | L0 | — | `sqs:ChangeMessageVisibilityBatch` | — | none | control |
+| `CancelMessageMoveTask` | L2 | ✔ | `sqs:CancelMessageMoveTask` | custom | none | control |
+| `ChangeMessageVisibility` | L2 | ✔ | `sqs:ChangeMessageVisibility` | custom | none | data |
+| `ChangeMessageVisibilityBatch` | L2 | ✔ | `sqs:ChangeMessageVisibilityBatch` | custom | none | data |
 | `CreateQueue` | L1 | ✔ | `sqs:CreateQueue` | queue:Create | none | control |
-| `DeleteMessage` | L0 | — | `sqs:DeleteMessage` | — | none | control |
-| `DeleteMessageBatch` | L0 | — | `sqs:DeleteMessageBatch` | — | none | control |
+| `DeleteMessage` | L2 | ✔ | `sqs:DeleteMessage` | custom | none | data |
+| `DeleteMessageBatch` | L2 | ✔ | `sqs:DeleteMessageBatch` | custom | none | data |
 | `DeleteQueue` | L1 | ✔ | `sqs:DeleteQueue` | queue:Delete | none | control |
 | `GetQueueAttributes` | L1 | ✔ | `sqs:GetQueueAttributes` | queue:Read | none | control |
 | `GetQueueUrl` | L1 | ✔ | `sqs:GetQueueUrl` | queue:Read | none | control |
-| `ListDeadLetterSourceQueues` | L0 | — | `sqs:ListDeadLetterSourceQueues` | — | none | control |
-| `ListMessageMoveTasks` | L0 | — | `sqs:ListMessageMoveTasks` | — | none | control |
+| `ListDeadLetterSourceQueues` | L2 | ✔ | `sqs:ListDeadLetterSourceQueues` | custom | none | control |
+| `ListMessageMoveTasks` | L2 | ✔ | `sqs:ListMessageMoveTasks` | custom | none | control |
 | `ListQueueTags` | L1 | ✔ | `sqs:ListQueueTags` | queue:Read | none | control |
 | `ListQueues` | L1 | ✔ | `sqs:ListQueues` | queue:List | none | control |
-| `PurgeQueue` | L0 | — | `sqs:PurgeQueue` | — | none | control |
-| `ReceiveMessage` | L0 | — | `sqs:ReceiveMessage` | — | none | control |
+| `PurgeQueue` | L2 | ✔ | `sqs:PurgeQueue` | custom | none | control |
+| `ReceiveMessage` | L2 | ✔ | `sqs:ReceiveMessage` | custom | none | data |
 | `RemovePermission` | L0 | — | `sqs:RemovePermission` | — | none | control |
-| `SendMessage` | L0 | — | `sqs:SendMessage` | — | none | control |
-| `SendMessageBatch` | L0 | — | `sqs:SendMessageBatch` | — | none | control |
+| `SendMessage` | L2 | ✔ | `sqs:SendMessage` | custom | none | data |
+| `SendMessageBatch` | L2 | ✔ | `sqs:SendMessageBatch` | custom | none | data |
 | `SetQueueAttributes` | L1 | ✔ | `sqs:SetQueueAttributes` | queue:Update | none | control |
-| `StartMessageMoveTask` | L0 | — | `sqs:StartMessageMoveTask` | — | none | control |
+| `StartMessageMoveTask` | L2 | ✔ | `sqs:StartMessageMoveTask` | custom | none | control |
 | `TagQueue` | L1 | ✔ | `sqs:TagQueue` | queue:Update | none | control |
 | `UntagQueue` | L0 | — | `sqs:UntagQueue` | — | none | control |
 
@@ -3203,6 +3280,14 @@ Authorization (RBAC role assignments and definitions) — `mcle-svc-azure-author
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `DenyAssignments_Create` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/write` | custom | none | control |
+| `DenyAssignments_Delete` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/delete` | custom | none | control |
+| `DenyAssignments_Get` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/read` | custom | none | control |
+| `DenyAssignments_GetById` | L0 | — | `Microsoft.Authorization/denyAssignments/read` | — | none | control |
+| `DenyAssignments_List` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/read` | custom | none | control |
+| `DenyAssignments_ListForResource` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/read` | custom | none | control |
+| `DenyAssignments_ListForResourceGroup` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/read` | custom | none | control |
+| `DenyAssignments_ListForScope` | L2 | ✔ | `Microsoft.Authorization/denyAssignments/read` | custom | none | control |
 | `Permissions_ListForResource` | L0 | — | `Microsoft.Authorization/permissions/read` | — | none | control |
 | `Permissions_ListForResourceGroup` | L0 | — | `Microsoft.Authorization/permissions/read` | — | none | control |
 | `RoleAssignments_Create` | L2 | ✔ | `Microsoft.Authorization/roleAssignments/write` | custom | none | control |
@@ -3627,6 +3712,191 @@ Entra ID (token and discovery endpoints) — `mcle-svc-azure-entra` — spec `sp
 | `openidConfigurationV1` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `token` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `tokenV1` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### azure-eventgrid
+
+Event Grid (topics and event subscriptions) — `mcle-svc-azure-eventgrid` — spec `specs/azure/api/eventgrid.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.EventGrid 2025-02-15) @ 2025-02-15), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CaCertificates_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/caCertificates/write` | — | create | control |
+| `CaCertificates_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/caCertificates/delete` | — | delete | control |
+| `CaCertificates_Get` | L0 | — | `Microsoft.EventGrid/namespaces/caCertificates/read` | — | none | control |
+| `CaCertificates_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/caCertificates/read` | — | none | control |
+| `Channels_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/write` | — | none | control |
+| `Channels_Delete` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/delete` | — | delete | control |
+| `Channels_Get` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/read` | — | none | control |
+| `Channels_GetFullUrl` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/getFullUrl/action` | — | none | control |
+| `Channels_ListByPartnerNamespace` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/read` | — | none | control |
+| `Channels_Update` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/channels/write` | — | none | control |
+| `ClientGroups_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/clientGroups/write` | — | create | control |
+| `ClientGroups_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/clientGroups/delete` | — | delete | control |
+| `ClientGroups_Get` | L0 | — | `Microsoft.EventGrid/namespaces/clientGroups/read` | — | none | control |
+| `ClientGroups_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/clientGroups/read` | — | none | control |
+| `Clients_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/clients/write` | — | create | control |
+| `Clients_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/clients/delete` | — | delete | control |
+| `Clients_Get` | L0 | — | `Microsoft.EventGrid/namespaces/clients/read` | — | none | control |
+| `Clients_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/clients/read` | — | none | control |
+| `DomainEventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/write` | — | create | control |
+| `DomainEventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/delete` | — | delete | control |
+| `DomainEventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/read` | — | none | control |
+| `DomainEventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `DomainEventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `DomainEventSubscriptions_List` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/read` | — | none | control |
+| `DomainEventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/domains/eventSubscriptions/write` | — | update | control |
+| `DomainTopicEventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/write` | — | create | control |
+| `DomainTopicEventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/delete` | — | delete | control |
+| `DomainTopicEventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/read` | — | none | control |
+| `DomainTopicEventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `DomainTopicEventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `DomainTopicEventSubscriptions_List` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/read` | — | none | control |
+| `DomainTopicEventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/domains/topics/eventSubscriptions/write` | — | update | control |
+| `DomainTopics_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/domains/topics/write` | — | create | control |
+| `DomainTopics_Delete` | L0 | — | `Microsoft.EventGrid/domains/topics/delete` | — | delete | control |
+| `DomainTopics_Get` | L0 | — | `Microsoft.EventGrid/domains/topics/read` | — | none | control |
+| `DomainTopics_ListByDomain` | L0 | — | `Microsoft.EventGrid/domains/topics/read` | — | none | control |
+| `Domains_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/domains/write` | — | create | control |
+| `Domains_Delete` | L0 | — | `Microsoft.EventGrid/domains/delete` | — | delete | control |
+| `Domains_Get` | L0 | — | `Microsoft.EventGrid/domains/read` | — | none | control |
+| `Domains_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/domains/read` | — | none | control |
+| `Domains_ListBySubscription` | L0 | — | `Microsoft.EventGrid/domains/read` | — | none | control |
+| `Domains_ListSharedAccessKeys` | L0 | — | `Microsoft.EventGrid/domains/listKeys/action` | — | none | control |
+| `Domains_RegenerateKey` | L0 | — | `Microsoft.EventGrid/domains/regenerateKey/action` | — | none | control |
+| `Domains_Update` | L0 | — | `Microsoft.EventGrid/domains/write` | — | update | control |
+| `EventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/write` | — | create | control |
+| `EventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/delete` | — | delete | control |
+| `EventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `EventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `EventSubscriptions_ListByDomainTopic` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListByResource` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListGlobalByResourceGroup` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListGlobalByResourceGroupForTopicType` | L0 | — | `Microsoft.EventGrid/topicTypes/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListGlobalBySubscription` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListGlobalBySubscriptionForTopicType` | L0 | — | `Microsoft.EventGrid/topicTypes/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListRegionalByResourceGroup` | L0 | — | `Microsoft.EventGrid/locations/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListRegionalByResourceGroupForTopicType` | L0 | — | `Microsoft.EventGrid/locations/topicTypes/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListRegionalBySubscription` | L0 | — | `Microsoft.EventGrid/locations/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_ListRegionalBySubscriptionForTopicType` | L0 | — | `Microsoft.EventGrid/locations/topicTypes/eventSubscriptions/read` | — | none | control |
+| `EventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/eventSubscriptions/write` | — | update | control |
+| `ExtensionTopics_Get` | L0 | — | `Microsoft.EventGrid/extensionTopics/read` | — | none | control |
+| `NamespaceTopicEventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/write` | — | create | control |
+| `NamespaceTopicEventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/delete` | — | delete | control |
+| `NamespaceTopicEventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/read` | — | none | control |
+| `NamespaceTopicEventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `NamespaceTopicEventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `NamespaceTopicEventSubscriptions_ListByNamespaceTopic` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/read` | — | none | control |
+| `NamespaceTopicEventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/namespaces/topics/eventSubscriptions/write` | — | update | control |
+| `NamespaceTopics_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/topics/write` | — | create | control |
+| `NamespaceTopics_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/topics/delete` | — | delete | control |
+| `NamespaceTopics_Get` | L0 | — | `Microsoft.EventGrid/namespaces/topics/read` | — | none | control |
+| `NamespaceTopics_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/topics/read` | — | none | control |
+| `NamespaceTopics_ListSharedAccessKeys` | L0 | — | `Microsoft.EventGrid/namespaces/topics/listKeys/action` | — | none | control |
+| `NamespaceTopics_RegenerateKey` | L0 | — | `Microsoft.EventGrid/namespaces/topics/regenerateKey/action` | — | action | control |
+| `NamespaceTopics_Update` | L0 | — | `Microsoft.EventGrid/namespaces/topics/write` | — | update | control |
+| `Namespaces_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/write` | — | create | control |
+| `Namespaces_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/delete` | — | delete | control |
+| `Namespaces_Get` | L0 | — | `Microsoft.EventGrid/namespaces/read` | — | none | control |
+| `Namespaces_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/namespaces/read` | — | none | control |
+| `Namespaces_ListBySubscription` | L0 | — | `Microsoft.EventGrid/namespaces/read` | — | none | control |
+| `Namespaces_ListSharedAccessKeys` | L0 | — | `Microsoft.EventGrid/namespaces/listKeys/action` | — | none | control |
+| `Namespaces_RegenerateKey` | L0 | — | `Microsoft.EventGrid/namespaces/regenerateKey/action` | — | action | control |
+| `Namespaces_Update` | L0 | — | `Microsoft.EventGrid/namespaces/write` | — | update | control |
+| `Namespaces_ValidateCustomDomainOwnership` | L0 | — | `Microsoft.EventGrid/namespaces/validateCustomDomainOwnership/action` | — | action | control |
+| `Operations_List` | L0 | — | `Microsoft.EventGrid/operations/read` | — | none | control |
+| `PartnerConfigurations_AuthorizePartner` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/authorizePartner/action` | — | none | control |
+| `PartnerConfigurations_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/write` | — | create | control |
+| `PartnerConfigurations_Delete` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/delete` | — | delete | control |
+| `PartnerConfigurations_Get` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/read` | — | none | control |
+| `PartnerConfigurations_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/read` | — | none | control |
+| `PartnerConfigurations_ListBySubscription` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/read` | — | none | control |
+| `PartnerConfigurations_UnauthorizePartner` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/unauthorizePartner/action` | — | none | control |
+| `PartnerConfigurations_Update` | L0 | — | `Microsoft.EventGrid/partnerConfigurations/write` | — | update | control |
+| `PartnerNamespaces_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/write` | — | create | control |
+| `PartnerNamespaces_Delete` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/delete` | — | delete | control |
+| `PartnerNamespaces_Get` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/read` | — | none | control |
+| `PartnerNamespaces_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/read` | — | none | control |
+| `PartnerNamespaces_ListBySubscription` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/read` | — | none | control |
+| `PartnerNamespaces_ListSharedAccessKeys` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/listKeys/action` | — | none | control |
+| `PartnerNamespaces_RegenerateKey` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/regenerateKey/action` | — | none | control |
+| `PartnerNamespaces_Update` | L0 | — | `Microsoft.EventGrid/partnerNamespaces/write` | — | update | control |
+| `PartnerRegistrations_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/write` | — | create | control |
+| `PartnerRegistrations_Delete` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/delete` | — | delete | control |
+| `PartnerRegistrations_Get` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/read` | — | none | control |
+| `PartnerRegistrations_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/read` | — | none | control |
+| `PartnerRegistrations_ListBySubscription` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/read` | — | none | control |
+| `PartnerRegistrations_Update` | L0 | — | `Microsoft.EventGrid/partnerRegistrations/write` | — | update | control |
+| `PartnerTopicEventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/write` | — | create | control |
+| `PartnerTopicEventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/delete` | — | delete | control |
+| `PartnerTopicEventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/read` | — | none | control |
+| `PartnerTopicEventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `PartnerTopicEventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `PartnerTopicEventSubscriptions_ListByPartnerTopic` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/read` | — | none | control |
+| `PartnerTopicEventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/partnerTopics/eventSubscriptions/write` | — | update | control |
+| `PartnerTopics_Activate` | L0 | — | `Microsoft.EventGrid/partnerTopics/activate/action` | — | none | control |
+| `PartnerTopics_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/partnerTopics/write` | — | none | control |
+| `PartnerTopics_Deactivate` | L0 | — | `Microsoft.EventGrid/partnerTopics/deactivate/action` | — | none | control |
+| `PartnerTopics_Delete` | L0 | — | `Microsoft.EventGrid/partnerTopics/delete` | — | delete | control |
+| `PartnerTopics_Get` | L0 | — | `Microsoft.EventGrid/partnerTopics/read` | — | none | control |
+| `PartnerTopics_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/partnerTopics/read` | — | none | control |
+| `PartnerTopics_ListBySubscription` | L0 | — | `Microsoft.EventGrid/partnerTopics/read` | — | none | control |
+| `PartnerTopics_Update` | L0 | — | `Microsoft.EventGrid/partnerTopics/write` | — | none | control |
+| `PermissionBindings_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/permissionBindings/write` | — | create | control |
+| `PermissionBindings_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/permissionBindings/delete` | — | delete | control |
+| `PermissionBindings_Get` | L0 | — | `Microsoft.EventGrid/namespaces/permissionBindings/read` | — | none | control |
+| `PermissionBindings_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/permissionBindings/read` | — | none | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.EventGrid/privateEndpointConnections/delete` | — | delete | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.EventGrid/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_ListByResource` | L0 | — | `Microsoft.EventGrid/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_Update` | L0 | — | `Microsoft.EventGrid/privateEndpointConnections/write` | — | create | control |
+| `PrivateLinkResources_Get` | L0 | — | `Microsoft.EventGrid/privateLinkResources/read` | — | none | control |
+| `PrivateLinkResources_ListByResource` | L0 | — | `Microsoft.EventGrid/privateLinkResources/read` | — | none | control |
+| `SystemTopicEventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/write` | — | create | control |
+| `SystemTopicEventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/delete` | — | delete | control |
+| `SystemTopicEventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/read` | — | none | control |
+| `SystemTopicEventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
+| `SystemTopicEventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/getFullUrl/action` | — | none | control |
+| `SystemTopicEventSubscriptions_ListBySystemTopic` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/read` | — | none | control |
+| `SystemTopicEventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/write` | — | update | control |
+| `SystemTopics_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/systemTopics/write` | — | create | control |
+| `SystemTopics_Delete` | L0 | — | `Microsoft.EventGrid/systemTopics/delete` | — | delete | control |
+| `SystemTopics_Get` | L0 | — | `Microsoft.EventGrid/systemTopics/read` | — | none | control |
+| `SystemTopics_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/systemTopics/read` | — | none | control |
+| `SystemTopics_ListBySubscription` | L0 | — | `Microsoft.EventGrid/systemTopics/read` | — | none | control |
+| `SystemTopics_Update` | L0 | — | `Microsoft.EventGrid/systemTopics/write` | — | update | control |
+| `TopicEventSubscriptions_CreateOrUpdate` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/write` | eg_event_subscription:Upsert | create | control |
+| `TopicEventSubscriptions_Delete` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/delete` | eg_event_subscription:Delete | delete | control |
+| `TopicEventSubscriptions_Get` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/read` | eg_event_subscription:Read | none | control |
+| `TopicEventSubscriptions_GetDeliveryAttributes` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/getDeliveryAttributes/action` | custom | none | control |
+| `TopicEventSubscriptions_GetFullUrl` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/getFullUrl/action` | custom | none | control |
+| `TopicEventSubscriptions_List` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/read` | eg_event_subscription:List | none | control |
+| `TopicEventSubscriptions_Update` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/write` | eg_event_subscription:Update | update | control |
+| `TopicSpaces_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/namespaces/topicSpaces/write` | — | create | control |
+| `TopicSpaces_Delete` | L0 | — | `Microsoft.EventGrid/namespaces/topicSpaces/delete` | — | delete | control |
+| `TopicSpaces_Get` | L0 | — | `Microsoft.EventGrid/namespaces/topicSpaces/read` | — | none | control |
+| `TopicSpaces_ListByNamespace` | L0 | — | `Microsoft.EventGrid/namespaces/topicSpaces/read` | — | none | control |
+| `TopicTypes_Get` | L0 | — | `Microsoft.EventGrid/topicTypes/read` | — | none | control |
+| `TopicTypes_List` | L0 | — | `Microsoft.EventGrid/topicTypes/read` | — | none | control |
+| `TopicTypes_ListEventTypes` | L0 | — | `Microsoft.EventGrid/topicTypes/eventTypes/read` | — | none | control |
+| `Topics_CreateOrUpdate` | L2 | ✔ | `Microsoft.EventGrid/topics/write` | eg_topic:Upsert | create | control |
+| `Topics_Delete` | L2 | ✔ | `Microsoft.EventGrid/topics/delete` | eg_topic:Delete | delete | control |
+| `Topics_Get` | L2 | ✔ | `Microsoft.EventGrid/topics/read` | eg_topic:Read | none | control |
+| `Topics_ListByResourceGroup` | L2 | ✔ | `Microsoft.EventGrid/topics/read` | eg_topic:List | none | control |
+| `Topics_ListBySubscription` | L2 | ✔ | `Microsoft.EventGrid/topics/read` | eg_topic:List | none | control |
+| `Topics_ListEventTypes` | L0 | — | `Microsoft.EventGrid/eventTypes/read` | — | none | control |
+| `Topics_ListSharedAccessKeys` | L2 | ✔ | `Microsoft.EventGrid/topics/listKeys/action` | custom | none | control |
+| `Topics_RegenerateKey` | L2 | ✔ | `Microsoft.EventGrid/topics/regenerateKey/action` | custom | action | control |
+| `Topics_Update` | L2 | ✔ | `Microsoft.EventGrid/topics/write` | eg_topic:Update | update | control |
+| `VerifiedPartners_Get` | L0 | — | `Microsoft.EventGrid/verifiedPartners/read` | — | none | control |
+| `VerifiedPartners_List` | L0 | — | `Microsoft.EventGrid/verifiedPartners/read` | — | none | control |
+
+### azure-eventgriddata
+
+Event Grid publishing (data plane) — `mcle-svc-azure-eventgriddata` — spec `specs/azure/api/eventgrid-data.json` (openapi, MCLE-authored excerpt (Event Grid data plane 2018-01-01) @ 2018-01-01), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `PublishEvents` | L2 | ✔ | `Microsoft.EventGrid/topics/events/send/action` | custom | none | data |
 
 ### azure-eventhub
 
@@ -4059,6 +4329,29 @@ Private DNS zones, record sets and virtual network links — `mcle-svc-azure-pri
 | `VirtualNetworkLinks_Get` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:Read | none | control |
 | `VirtualNetworkLinks_List` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:List | none | control |
 | `VirtualNetworkLinks_Update` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/write` | virtual_network_link:Update | update | control |
+
+### azure-queue
+
+Queue storage (data plane) — `mcle-svc-azure-queue` — spec `specs/azure/api/storage-queue.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Queue service 2018-03-28) @ 2018-03-28), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `MessageId_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete` | custom | none | data |
+| `MessageId_Update` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/write` | custom | none | data |
+| `Messages_Clear` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete` | custom | none | data |
+| `Messages_Dequeue` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/process/action` | custom | none | data |
+| `Messages_Enqueue` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/add/action` | custom | none | data |
+| `Messages_Peek` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/messages/read` | custom | none | data |
+| `Queue_Create` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | custom | none | data |
+| `Queue_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/delete` | custom | none | data |
+| `Queue_GetAccessPolicy` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | custom | none | data |
+| `Queue_GetProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | custom | none | data |
+| `Queue_SetAccessPolicy` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | custom | none | data |
+| `Queue_SetMetadata` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | custom | none | data |
+| `Service_GetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | data |
+| `Service_GetStatistics` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | data |
+| `Service_ListQueuesSegment` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | custom | none | data |
+| `Service_SetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/write` | custom | none | data |
 
 ### azure-redis
 
@@ -5176,11 +5469,11 @@ Cloud Tasks — `mcle-svc-gcp-cloudtasks` — spec `specs/gcp/api/cloudtasks.v2.
 | `projects.locations.queues.tasks.batchCreate` | L0 | — | `cloudtasks.tasks.batchCreate` | — | action | control |
 | `projects.locations.queues.tasks.batchDelete` | L0 | — | `cloudtasks.tasks.batchDelete` | — | action | control |
 | `projects.locations.queues.tasks.buffer` | L0 | — | `cloudtasks.tasks.buffer` | — | none | control |
-| `projects.locations.queues.tasks.create` | L0 | — | `cloudtasks.tasks.create` | — | none | control |
-| `projects.locations.queues.tasks.delete` | L0 | — | `cloudtasks.tasks.delete` | — | none | control |
-| `projects.locations.queues.tasks.get` | L0 | — | `cloudtasks.tasks.get` | — | none | control |
-| `projects.locations.queues.tasks.list` | L0 | — | `cloudtasks.tasks.list` | — | none | control |
-| `projects.locations.queues.tasks.run` | L0 | — | `cloudtasks.tasks.run` | — | none | control |
+| `projects.locations.queues.tasks.create` | L2 | ✔ | `cloudtasks.tasks.create` | custom | none | data |
+| `projects.locations.queues.tasks.delete` | L2 | ✔ | `cloudtasks.tasks.delete` | custom | none | data |
+| `projects.locations.queues.tasks.get` | L2 | ✔ | `cloudtasks.tasks.get` | custom | none | data |
+| `projects.locations.queues.tasks.list` | L2 | ✔ | `cloudtasks.tasks.list` | custom | none | data |
+| `projects.locations.queues.tasks.run` | L2 | ✔ | `cloudtasks.tasks.run` | custom | none | data |
 | `projects.locations.queues.testIamPermissions` | L1 | ✔ | `cloudtasks.queues.testIamPermissions` | custom | none | control |
 | `projects.locations.updateCmekConfig` | L0 | — | `cloudtasks.updateCmekConfig` | — | none | control |
 
@@ -6510,6 +6803,19 @@ IAM Service Account Credentials — `mcle-svc-gcp-iamcredentials` — spec `spec
 | `projects.serviceAccounts.signBlob` | L0 | — | `iam.serviceAccounts.signBlob` | — | none | control |
 | `projects.serviceAccounts.signJwt` | L0 | — | `iam.serviceAccounts.signJwt` | — | none | control |
 
+### gcp-iamv2
+
+IAM v2 (deny policies) — `mcle-svc-gcp-iamv2` — spec `specs/gcp/api/iam.v2.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (iam/v2) @ v2), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `policies.createPolicy` | L2 | ✔ | `iam.denypolicies.create` | custom | none | control |
+| `policies.delete` | L2 | ✔ | `iam.denypolicies.delete` | custom | none | control |
+| `policies.get` | L2 | ✔ | `iam.denypolicies.get` | custom | none | control |
+| `policies.listPolicies` | L2 | ✔ | `iam.denypolicies.list` | custom | none | control |
+| `policies.operations.get` | L2 | ✔ | `iam.denypolicies.get` | custom | none | control |
+| `policies.update` | L2 | ✔ | `iam.denypolicies.update` | custom | none | control |
+
 ### gcp-logging
 
 Cloud Logging — `mcle-svc-gcp-logging` — spec `specs/gcp/api/logging.v2.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (logging/v2) @ v2), protocol `gcpRest`
@@ -6889,17 +7195,17 @@ Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (disco
 | `projects.snapshots.patch` | L0 | — | `pubsub.snapshots.update` | — | none | control |
 | `projects.snapshots.setIamPolicy` | L0 | — | `pubsub.snapshots.setIamPolicy` | — | none | control |
 | `projects.snapshots.testIamPermissions` | L0 | — | `pubsub.snapshots.testIamPermissions` | — | none | control |
-| `projects.subscriptions.acknowledge` | L0 | — | `pubsub.subscriptions.acknowledge` | — | none | control |
+| `projects.subscriptions.acknowledge` | L2 | ✔ | `pubsub.subscriptions.acknowledge` | custom | none | data |
 | `projects.subscriptions.create` | L1 | ✔ | `pubsub.subscriptions.create` | subscription:Create | none | control |
 | `projects.subscriptions.delete` | L1 | ✔ | `pubsub.subscriptions.delete` | subscription:Delete | none | control |
 | `projects.subscriptions.detach` | L0 | — | `pubsub.subscriptions.detach` | — | none | control |
 | `projects.subscriptions.get` | L1 | ✔ | `pubsub.subscriptions.get` | subscription:Read | none | control |
 | `projects.subscriptions.getIamPolicy` | L1 | ✔ | `pubsub.subscriptions.getIamPolicy` | custom | none | control |
 | `projects.subscriptions.list` | L1 | ✔ | `pubsub.subscriptions.list` | subscription:List | none | control |
-| `projects.subscriptions.modifyAckDeadline` | L0 | — | `pubsub.subscriptions.modifyAckDeadline` | — | none | control |
-| `projects.subscriptions.modifyPushConfig` | L0 | — | `pubsub.subscriptions.modifyPushConfig` | — | none | control |
+| `projects.subscriptions.modifyAckDeadline` | L2 | ✔ | `pubsub.subscriptions.modifyAckDeadline` | custom | none | data |
+| `projects.subscriptions.modifyPushConfig` | L2 | ✔ | `pubsub.subscriptions.modifyPushConfig` | custom | none | data |
 | `projects.subscriptions.patch` | L1 | ✔ | `pubsub.subscriptions.update` | subscription:Update | none | control |
-| `projects.subscriptions.pull` | L0 | — | `pubsub.subscriptions.pull` | — | none | control |
+| `projects.subscriptions.pull` | L2 | ✔ | `pubsub.subscriptions.pull` | custom | none | data |
 | `projects.subscriptions.seek` | L0 | — | `pubsub.subscriptions.seek` | — | none | control |
 | `projects.subscriptions.setIamPolicy` | L1 | ✔ | `pubsub.subscriptions.setIamPolicy` | custom | none | control |
 | `projects.subscriptions.testIamPermissions` | L1 | ✔ | `pubsub.subscriptions.testIamPermissions` | custom | none | control |
@@ -6909,7 +7215,7 @@ Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (disco
 | `projects.topics.getIamPolicy` | L1 | ✔ | `pubsub.topics.getIamPolicy` | custom | none | control |
 | `projects.topics.list` | L1 | ✔ | `pubsub.topics.list` | topic:List | none | control |
 | `projects.topics.patch` | L1 | ✔ | `pubsub.topics.update` | topic:Update | none | control |
-| `projects.topics.publish` | L0 | — | `pubsub.topics.publish` | — | none | control |
+| `projects.topics.publish` | L2 | ✔ | `pubsub.topics.publish` | custom | none | data |
 | `projects.topics.setIamPolicy` | L1 | ✔ | `pubsub.topics.setIamPolicy` | custom | none | control |
 | `projects.topics.snapshots.list` | L0 | — | `pubsub.snapshots.list` | — | none | control |
 | `projects.topics.subscriptions.list` | L0 | — | `pubsub.subscriptions.list` | — | none | control |
@@ -7447,6 +7753,24 @@ Activity Tracker Event Routing — `mcle-svc-ibm-atracker` — spec `specs/ibm/a
 | `replace_route` | L1 | ✔ | `atracker.route.update` | custom | none | control |
 | `replace_target` | L1 | ✔ | `atracker.target.update` | custom | none | control |
 
+### ibm-cbr
+
+Context Based Restrictions — `mcle-svc-ibm-cbr` — spec `specs/ibm/api/cbr.json` (openapi, MCLE-authored excerpt @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_rule` | L2 | ✔ | `context-based-restrictions.policy.create` | custom | none | control |
+| `create_zone` | L2 | ✔ | `context-based-restrictions.zone.create` | custom | none | control |
+| `delete_rule` | L2 | ✔ | `context-based-restrictions.policy.delete` | custom | none | control |
+| `delete_zone` | L2 | ✔ | `context-based-restrictions.zone.delete` | custom | none | control |
+| `get_account_settings` | L2 | ✔ | `context-based-restrictions.account-settings.read` | custom | none | control |
+| `get_rule` | L2 | ✔ | `context-based-restrictions.policy.read` | custom | none | control |
+| `get_zone` | L2 | ✔ | `context-based-restrictions.zone.read` | custom | none | control |
+| `list_rules` | L2 | ✔ | `context-based-restrictions.policy.read` | custom | none | control |
+| `list_zones` | L2 | ✔ | `context-based-restrictions.zone.read` | custom | none | control |
+| `replace_rule` | L2 | ✔ | `context-based-restrictions.policy.update` | custom | none | control |
+| `replace_zone` | L2 | ✔ | `context-based-restrictions.zone.update` | custom | none | control |
+
 ### ibm-codeengine
 
 Code Engine — `mcle-svc-ibm-codeengine` — spec `specs/ibm/api/codeengine.json` (openapi, MCLE-authored excerpt (IBM Cloud Code Engine API v2) @ 1), protocol `ibmRest`
@@ -7554,11 +7878,27 @@ Event Notifications — `mcle-svc-ibm-eventnotifications` — spec `specs/ibm/ap
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `create_destination` | L1 | ✔ | `event-notifications.destinations.create` | custom | none | control |
+| `create_sources` | L2 | ✔ | `event-notifications.sources.create` | custom | none | control |
+| `create_subscription` | L2 | ✔ | `event-notifications.subscriptions.create` | custom | none | control |
+| `create_topic` | L2 | ✔ | `event-notifications.topics.create` | custom | none | control |
 | `delete_destination` | L1 | ✔ | `event-notifications.destinations.delete` | custom | none | control |
+| `delete_source` | L2 | ✔ | `event-notifications.sources.delete` | custom | none | control |
+| `delete_subscription` | L2 | ✔ | `event-notifications.subscriptions.delete` | custom | none | control |
+| `delete_topic` | L2 | ✔ | `event-notifications.topics.delete` | custom | none | control |
 | `get_destination` | L1 | ✔ | `event-notifications.destinations.read` | custom | none | control |
+| `get_source` | L2 | ✔ | `event-notifications.sources.read` | custom | none | control |
+| `get_subscription` | L2 | ✔ | `event-notifications.subscriptions.read` | custom | none | control |
+| `get_topic` | L2 | ✔ | `event-notifications.topics.read` | custom | none | control |
 | `list_destinations` | L1 | ✔ | `event-notifications.destinations.list` | custom | none | control |
+| `list_sources` | L2 | ✔ | `event-notifications.sources.list` | custom | none | control |
+| `list_subscriptions` | L2 | ✔ | `event-notifications.subscriptions.list` | custom | none | control |
+| `list_topics` | L2 | ✔ | `event-notifications.topics.list` | custom | none | control |
+| `replace_topic` | L2 | ✔ | `event-notifications.topics.update` | custom | none | control |
+| `send_notifications` | L2 | ✔ | `event-notifications.notifications.send` | custom | none | data |
 | `test_destination` | L1 | ✔ | `event-notifications.destinations.test` | custom | none | control |
 | `update_destination` | L1 | ✔ | `event-notifications.destinations.update` | custom | none | control |
+| `update_source` | L2 | ✔ | `event-notifications.sources.update` | custom | none | control |
+| `update_subscription` | L2 | ✔ | `event-notifications.subscriptions.update` | custom | none | control |
 
 ### ibm-globalcatalog
 
@@ -8357,8 +8697,34 @@ Notifications — `mcle-svc-oci-ons` — spec `specs/oci/api/ons.json` (openapi,
 | `GetTopic` | L1 | ✔ | `ONS_TOPIC_READ` | custom | none | control |
 | `ListSubscriptions` | L1 | ✔ | `ONS_SUBSCRIPTION_INSPECT` | custom | none | control |
 | `ListTopics` | L1 | ✔ | `ONS_TOPIC_INSPECT` | custom | none | control |
+| `PublishMessage` | L2 | ✔ | `ONS_TOPIC_PUBLISH` | custom | none | data |
 | `UpdateSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_UPDATE` | custom | none | control |
 | `UpdateTopic` | L1 | ✔ | `ONS_TOPIC_UPDATE` | custom | none | control |
+
+### oci-queue
+
+Queue — `mcle-svc-oci-queue` — spec `specs/oci/api/queue.json` (openapi, MCLE-authored excerpt (OCI Queue API 20210201) @ 20210201), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ChangeQueueCompartment` | L1 | ✔ | `QUEUE_MOVE` | custom | none | control |
+| `CreateQueue` | L2 | ✔ | `QUEUE_CREATE` | custom | none | control |
+| `DeleteMessage` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
+| `DeleteMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
+| `DeleteQueue` | L2 | ✔ | `QUEUE_DELETE` | custom | none | control |
+| `GetMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
+| `GetQueue` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
+| `GetStats` | L2 | ✔ | `QUEUE_READ` | custom | none | data |
+| `GetWorkRequest` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
+| `ListQueues` | L2 | ✔ | `QUEUE_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequests` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
+| `PurgeQueue` | L2 | ✔ | `QUEUE_PURGE` | custom | none | control |
+| `PutMessages` | L2 | ✔ | `QUEUE_PRODUCE` | custom | none | data |
+| `UpdateMessage` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
+| `UpdateMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
+| `UpdateQueue` | L2 | ✔ | `QUEUE_UPDATE` | custom | none | control |
 
 ### oci-secrets
 

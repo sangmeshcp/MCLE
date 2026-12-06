@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod tasks;
+
 use mcle_cloud_gcp::iam;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::error::ErrorKind;
@@ -13,8 +15,10 @@ use mcle_sdk::{
 use serde_json::json;
 use std::sync::Arc;
 
+/// Queues are CRUD records; tasks are kept by name and pushed to their HTTP targets.
 pub struct CloudTasks {
     generic: GenericCrudFacade,
+    tasks: tasks::Tasks,
     host: Host,
 }
 
@@ -31,6 +35,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        tasks: tasks::Tasks::new(host),
         host: host.clone(),
     })
 }
@@ -56,6 +61,13 @@ impl ServiceFacade for CloudTasks {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if meta.name.contains(".tasks.") {
+            let name = iam::resource_name(&input);
+            return self
+                .tasks
+                .task_op(ctx, meta.name, &name, &input)
+                .map(OpOutput::json);
+        }
         if meta.name.ends_with("IamPolicy") || meta.name.ends_with(".testIamPermissions") {
             let name = iam::resource_name(&input);
             let exists = self
@@ -98,12 +110,20 @@ impl ServiceFacade for CloudTasks {
             match action {
                 "pause" => body["state"] = json!("PAUSED"),
                 "resume" => body["state"] = json!("RUNNING"),
-                "purge" => body["purgeTime"] = json!(mcle_cloud_gcp::ts(self.host.clock.now())),
+                "purge" => {
+                    body["purgeTime"] = json!(mcle_cloud_gcp::ts(self.host.clock.now()));
+                    self.tasks.purge(&ctx.sandbox, &name);
+                }
                 _ => return Err(CloudError::not_implemented("cloudtasks", meta.name)),
             }
             engine.replace(&ctx.sandbox, rec, body)?;
             return self.generic.serve(ctx, get, input).await;
         }
-        self.generic.serve(ctx, meta, input).await
+        let name = iam::resource_name(&input);
+        let out = self.generic.serve(ctx, meta, input).await?;
+        if meta.name == "projects.locations.queues.delete" {
+            self.tasks.purge(&ctx.sandbox, &name);
+        }
+        Ok(out)
     }
 }

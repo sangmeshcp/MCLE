@@ -131,6 +131,9 @@ fn resource_of(meta: &OpMeta, input: &OpInput, scope: &Scope) -> Option<String> 
                     ("subscription", Scope::Azure { subscription, .. }) => {
                         Some(subscription.to_string())
                     }
+                    ("host", _) => input
+                        .header("host")
+                        .map(|h| h.split(':').next().unwrap_or(h).to_ascii_lowercase()),
                     _ => input.lookup(key),
                 };
                 out.push_str(&val.unwrap_or_else(|| "*".into()));
@@ -140,6 +143,15 @@ fn resource_of(meta: &OpMeta, input: &OpInput, scope: &Scope) -> Option<String> 
             Some(out)
         }
     }
+}
+
+/// The caller's address: the first `X-Forwarded-For` hop, else the TCP peer.
+fn source_ip(head: &RequestHead, peer: std::net::IpAddr) -> String {
+    head.header("x-forwarded-for")
+        .and_then(|v| v.split(',').next())
+        .map(|v| v.trim().to_string())
+        .filter(|v| v.parse::<std::net::IpAddr>().is_ok())
+        .unwrap_or_else(|| peer.to_string())
 }
 
 fn resolve_sandbox(gw: &Gateway, head: &RequestHead, access_key: Option<&str>) -> SandboxId {
@@ -159,6 +171,7 @@ pub(crate) async fn handle(
     head: RequestHead,
     raw: Bytes,
     secure: bool,
+    peer: std::net::IpAddr,
 ) -> Response<Full<Bytes>> {
     let request_id = gw.host.ids.uuid().to_string();
     let Some(adapter) = crate::detect::detect(&gw.plugins.adapters, &head) else {
@@ -291,6 +304,7 @@ pub(crate) async fn handle(
                 context: [
                     ("mcle:sandbox".to_string(), sandbox.0.clone()),
                     ("mcle:service".to_string(), manifest.name.to_string()),
+                    ("mcle:source-ip".to_string(), source_ip(&head, peer)),
                 ]
                 .into_iter()
                 .collect(),
@@ -299,12 +313,23 @@ pub(crate) async fn handle(
     };
     let mut fault_label = None;
     let result: Result<OpOutput, CloudError> = if outcome.blocked {
+        let reason = match &outcome.decision {
+            mcle_sdk::Decision::Deny { reason, .. } => reason.clone(),
+            _ => String::new(),
+        };
         Err(CloudError::access_denied(format!(
             "User: {} is not authorized to perform: {} on resource: {}",
             principal.id,
             meta.iam_action.0,
             resource.as_deref().unwrap_or("*")
-        )))
+        ))
+        .with_details(serde_json::json!({"iamDenied": {
+            "principal": principal.id,
+            "action": meta.iam_action.0,
+            "resource": resource.as_deref().unwrap_or("*"),
+            "reason": reason,
+            "requestId": request_id,
+        }})))
     } else {
         let fault = gw.faults.check(FaultKey {
             cloud: adapter.cloud().as_str(),

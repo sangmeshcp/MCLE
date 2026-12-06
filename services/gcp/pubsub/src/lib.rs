@@ -3,8 +3,13 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod filter;
+mod messages;
+
 use mcle_cloud_gcp::iam;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_pubsub::Pusher;
+use mcle_engine_queue::QueueEngine;
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -12,8 +17,12 @@ use mcle_sdk::{
 };
 use std::sync::Arc;
 
+/// Topics and subscriptions are CRUD records; each pull subscription's messages live in the
+/// queue engine under `pubsub/{subscription}`, and push subscriptions are delivered over HTTP.
 pub struct PubSub {
     generic: GenericCrudFacade,
+    queues: QueueEngine,
+    pusher: Pusher,
     host: Host,
 }
 
@@ -30,6 +39,8 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        queues: QueueEngine::new(host),
+        pusher: Pusher::new(host),
         host: host.clone(),
     })
 }
@@ -74,6 +85,16 @@ impl ServiceFacade for PubSub {
                 return out;
             }
         }
-        self.generic.serve(ctx, meta, input).await
+        let name = iam::resource_name(&input);
+        if meta.crud.is_none() {
+            return self
+                .data_op(ctx, meta.name, &name, &input)
+                .await
+                .map(OpOutput::json);
+        }
+        self.before_crud(ctx, meta.name, &input)?;
+        let out = self.generic.serve(ctx, meta, input).await?;
+        self.after_crud(ctx, meta.name, &name);
+        Ok(out)
     }
 }

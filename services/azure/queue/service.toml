@@ -1,0 +1,94 @@
+[service]
+cloud = "azure"
+name = "queue"
+display = "Queue storage (data plane)"
+tier = "T1"
+engines = ["crud", "queue"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "queue"
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Queue service 2018-03-28)"
+format = "openapi"
+spec = "specs/azure/api/storage-queue.json"
+version = "2018-03-28"
+
+[defaults]
+level = "L1"
+plane = "data"
+
+[ops.Queue_Create]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/write"
+custom = true
+level = "L2"
+
+[ops.Queue_Delete]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/delete"
+custom = true
+level = "L2"
+
+[ops.Queue_GetProperties]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/read"
+custom = true
+level = "L2"
+
+[ops.Queue_SetMetadata]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/write"
+custom = true
+level = "L2"
+
+[ops.Service_ListQueuesSegment]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/read"
+custom = true
+level = "L2"
+
+[ops.Messages_Enqueue]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/messages/add/action"
+custom = true
+level = "L2"
+
+[ops.Messages_Dequeue]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/messages/process/action"
+custom = true
+level = "L2"
+
+[ops.Messages_Peek]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/messages/read"
+custom = true
+level = "L2"
+
+[ops.Messages_Clear]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete"
+custom = true
+level = "L2"
+
+[ops.MessageId_Update]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/messages/write"
+custom = true
+level = "L2"
+
+[ops.MessageId_Delete]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete"
+custom = true
+level = "L2"
+
+[ops.Queue_GetAccessPolicy]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/read"
+custom = true
+
+[ops.Queue_SetAccessPolicy]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/queues/write"
+custom = true
+
+[ops.Service_GetProperties]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/read"
+custom = true
+
+[ops.Service_SetProperties]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/write"
+custom = true
+
+[ops.Service_GetStatistics]
+iam_action = "Microsoft.Storage/storageAccounts/queueServices/read"
+custom = true

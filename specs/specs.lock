@@ -214,6 +214,15 @@ tracks = "https://github.com/oracle/oci-go-sdk"
 tracks_ref = "v65.132.0"
 
 [[spec]]
+path = "specs/oci/api/queue.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"
+
+[[spec]]
 path = "specs/oci/api/streaming.json"
 source = "MCLE-authored (see x-mcle-excerpt in the file)"
 format = "openapi"
@@ -407,6 +416,24 @@ license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
 
 [[spec]]
+path = "specs/azure/api/eventgrid.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid/stable/2025-02-15/EventGrid.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/eventgrid-data.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/Azure/azure-rest-api-specs"
+tracks_ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+
+[[spec]]
 path = "specs/azure/api/servicebus.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus/stable/2026-01-01/servicebus.json"
 format = "openapi"
@@ -514,6 +541,22 @@ ref = "a4cb6169f575877aabf70fd232d610d118b938e9"
 license = "MIT"
 license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/authorization-denyassignments.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/stable/2022-04-01/authorization-DenyAssignmentCalls.json"
+format = "openapi"
+ref = "a4cb6169f575877aabf70fd232d610d118b938e9"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/authorization-denyassignments-write.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
 [[spec]]
 path = "specs/gcp/api/pubsub.v1.json"
 source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/pubsub/v1/pubsub-api.json"
@@ -716,6 +759,15 @@ status = "vendored"
 [[spec]]
 path = "specs/gcp/api/iam.v1.json"
 source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/iam/v1/iam-api.json"
+format = "discovery"
+ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/iam.v2.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/iam/v2/iam-api.json"
 format = "discovery"
 ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
 license = "BSD-3-Clause"
@@ -978,6 +1030,16 @@ tracks = "https://github.com/IBM/platform-services-go-sdk"
 tracks_ref = "v0.103.2"
 
 [[spec]]
+path = "specs/ibm/api/cbr.json"
+source = "https://cloud.ibm.com/apidocs/context-based-restrictions (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/platform-services-go-sdk"
+tracks_ref = "v0.103.2"
+
+[[spec]]
 path = "specs/azure/api/appinsights-components.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/stable/2020-02-02/components_API.json"
 format = "openapi"
@@ -1210,6 +1272,15 @@ license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
 
 [[spec]]
+path = "specs/azure/api/storage-queue.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/storage/data-plane/QueueStorage/stable/2018-03-28/queue.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/azure/api/storage-blob.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/storage/data-plane/BlobStorage/stable/2027-03-07/blob.json"
 format = "openapi"
@@ -1277,6 +1348,15 @@ path = "specs/aws/api/applicationautoscaling.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/application-auto-scaling/service/2016-02-06/application-auto-scaling-2016-02-06.json"
 format = "smithy"
 ref = "81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/organizations.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/organizations/service/2016-11-28/organizations-2016-11-28.json"
+format = "smithy"
+ref = "55c751ae4746cb336ca88feed4c6bbeb5553527e"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"

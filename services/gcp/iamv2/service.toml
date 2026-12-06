@@ -1,0 +1,44 @@
+[service]
+cloud = "gcp"
+name = "iamv2"
+display = "IAM v2 (deny policies)"
+tier = "T1"
+engines = []
+owners = ["@mcle/gcp"]
+facade = "custom"
+signing_name = "iam"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (iam/v2)"
+format = "discovery"
+spec = "specs/gcp/api/iam.v2.json"
+version = "v2"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."policies.createPolicy"]
+iam_action = "iam.denypolicies.create"
+custom = true
+level = "L2"
+[ops."policies.get"]
+iam_action = "iam.denypolicies.get"
+custom = true
+level = "L2"
+[ops."policies.listPolicies"]
+iam_action = "iam.denypolicies.list"
+custom = true
+level = "L2"
+[ops."policies.update"]
+iam_action = "iam.denypolicies.update"
+custom = true
+level = "L2"
+[ops."policies.delete"]
+iam_action = "iam.denypolicies.delete"
+custom = true
+level = "L2"
+[ops."policies.operations.get"]
+iam_action = "iam.denypolicies.get"
+custom = true
+level = "L2"

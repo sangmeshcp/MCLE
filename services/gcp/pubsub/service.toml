@@ -3,7 +3,7 @@ cloud = "gcp"
 name = "pubsub"
 display = "Pub/Sub"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "pubsub", "queue"]
 owners = ["@mcle/gcp"]
 facade = "custom"
 
@@ -95,3 +95,28 @@ level = "L1"
 [ops."projects.subscriptions.testIamPermissions"]
 custom = true
 level = "L1"
+
+[ops."projects.topics.publish"]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."projects.subscriptions.pull"]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."projects.subscriptions.acknowledge"]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."projects.subscriptions.modifyAckDeadline"]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops."projects.subscriptions.modifyPushConfig"]
+custom = true
+level = "L2"
+plane = "data"

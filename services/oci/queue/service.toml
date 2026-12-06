@@ -1,0 +1,93 @@
+[service]
+cloud = "oci"
+name = "queue"
+display = "Queue"
+tier = "T1"
+engines = ["crud", "queue"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Queue API 20210201)"
+format = "openapi"
+spec = "specs/oci/api/queue.json"
+version = "20210201"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.CreateQueue]
+custom = true
+level = "L2"
+
+[ops.ListQueues]
+custom = true
+level = "L2"
+
+[ops.GetQueue]
+custom = true
+level = "L2"
+
+[ops.UpdateQueue]
+custom = true
+level = "L2"
+
+[ops.DeleteQueue]
+custom = true
+level = "L2"
+
+[ops.PurgeQueue]
+custom = true
+level = "L2"
+
+[ops.ChangeQueueCompartment]
+custom = true
+
+[ops.GetWorkRequest]
+custom = true
+
+[ops.ListWorkRequests]
+custom = true
+
+[ops.ListWorkRequestErrors]
+custom = true
+
+[ops.ListWorkRequestLogs]
+custom = true
+
+[ops.PutMessages]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetMessages]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.DeleteMessage]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.UpdateMessage]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.DeleteMessages]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.UpdateMessages]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetStats]
+custom = true
+level = "L2"
+plane = "data"

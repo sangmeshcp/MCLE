@@ -3,20 +3,138 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod messages;
+
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
-use mcle_sdk::{CloudAdapter, Host, ServiceFacade};
+use mcle_engine_queue::QueueEngine;
+use mcle_sdk::{
+    Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
+    RouteTable, ServiceFacade, ServiceManifest,
+};
 use std::sync::Arc;
+
+/// SQS queues are CRUD records; their messages live in the queue engine under
+/// `sqs/{account}/{region}/{name}`.
+pub struct Sqs {
+    generic: GenericCrudFacade,
+    queues: QueueEngine,
+    host: Host,
+}
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let shaper = adapter
         .crud_shaper(gen::MANIFEST.protocol)
         .unwrap_or_else(|| Arc::new(NoShaper));
-    Arc::new(GenericCrudFacade::new(
-        host,
-        &gen::MANIFEST,
-        &gen::ROUTES,
-        &gen::OPS,
-        &gen::CRUD_RESOURCES,
-        shaper,
-    ))
+    Arc::new(Sqs {
+        generic: GenericCrudFacade::new(
+            host,
+            &gen::MANIFEST,
+            &gen::ROUTES,
+            &gen::OPS,
+            &gen::CRUD_RESOURCES,
+            shaper,
+        ),
+        queues: QueueEngine::new(host),
+        host: host.clone(),
+    })
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Sqs {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let out = if meta.crud.is_none() {
+            self.message_op(ctx, meta.name, &input).await
+        } else {
+            let keep = input.clone();
+            match self.generic.serve(ctx, meta, input).await {
+                Ok(mut out) => {
+                    if let Body::Json(v) = &mut out.body {
+                        self.after_crud(ctx, meta.name, &keep, v).map(|_| out)
+                    } else {
+                        Ok(out)
+                    }
+                }
+                Err(e) => Err(e),
+            }
+        };
+        out.map_err(shape_error)
+    }
+}
+
+/// Error shapes of the SQS model and the query codes they answer to.
+const ERRORS: [(&str, &str); 14] = [
+    (
+        "BatchEntryIdsNotDistinct",
+        "AWS.SimpleQueueService.BatchEntryIdsNotDistinct",
+    ),
+    (
+        "BatchRequestTooLong",
+        "AWS.SimpleQueueService.BatchRequestTooLong",
+    ),
+    (
+        "EmptyBatchRequest",
+        "AWS.SimpleQueueService.EmptyBatchRequest",
+    ),
+    (
+        "InvalidBatchEntryId",
+        "AWS.SimpleQueueService.InvalidBatchEntryId",
+    ),
+    (
+        "MessageNotInflight",
+        "AWS.SimpleQueueService.MessageNotInflight",
+    ),
+    (
+        "PurgeQueueInProgress",
+        "AWS.SimpleQueueService.PurgeQueueInProgress",
+    ),
+    (
+        "QueueDeletedRecently",
+        "AWS.SimpleQueueService.QueueDeletedRecently",
+    ),
+    (
+        "QueueDoesNotExist",
+        "AWS.SimpleQueueService.NonExistentQueue",
+    ),
+    ("QueueNameExists", "QueueAlreadyExists"),
+    ("ReceiptHandleIsInvalid", "ReceiptHandleIsInvalid"),
+    (
+        "TooManyEntriesInBatchRequest",
+        "AWS.SimpleQueueService.TooManyEntriesInBatchRequest",
+    ),
+    (
+        "UnsupportedOperation",
+        "AWS.SimpleQueueService.UnsupportedOperation",
+    ),
+    ("ResourceNotFoundException", "ResourceNotFoundException"),
+    ("OverLimit", "OverLimit"),
+];
+
+/// SQS's JSON errors name the model's error shape; the query code goes in `queryError`.
+fn shape_error(e: CloudError) -> CloudError {
+    match ERRORS.iter().find(|(_, q)| *q == e.code) {
+        Some((shape, q)) => {
+            let q = q.to_string();
+            e.with_code(*shape)
+                .with_details(serde_json::json!({ "queryError": q }))
+        }
+        None => e,
+    }
 }

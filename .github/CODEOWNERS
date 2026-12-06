@@ -21,6 +21,7 @@
 /services/aws/kms/ @mcle/aws
 /services/aws/lambda/ @mcle/aws
 /services/aws/logs/ @mcle/aws
+/services/aws/organizations/ @mcle/aws
 /services/aws/route53/ @mcle/aws
 /services/aws/s3/ @mcle/aws
 /services/aws/s3control/ @mcle/aws
@@ -40,6 +41,8 @@
 /services/azure/cosmosdb/ @mcle/azure
 /services/azure/dns/ @mcle/azure
 /services/azure/entra/ @mcle/azure
+/services/azure/eventgrid/ @mcle/azure
+/services/azure/eventgriddata/ @mcle/azure
 /services/azure/eventhub/ @mcle/azure
 /services/azure/keyvault/ @mcle/azure
 /services/azure/keyvaultdata/ @mcle/azure
@@ -49,6 +52,7 @@
 /services/azure/msi/ @mcle/azure
 /services/azure/postgresql/ @mcle/azure
 /services/azure/privatedns/ @mcle/azure
+/services/azure/queue/ @mcle/azure
 /services/azure/redis/ @mcle/azure
 /services/azure/servicebus/ @mcle/azure
 /services/azure/sql/ @mcle/azure
@@ -66,6 +70,7 @@
 /services/gcp/dns/ @mcle/gcp
 /services/gcp/iam/ @mcle/gcp
 /services/gcp/iamcredentials/ @mcle/gcp
+/services/gcp/iamv2/ @mcle/gcp
 /services/gcp/logging/ @mcle/gcp
 /services/gcp/metadata/ @mcle/gcp
 /services/gcp/monitoring/ @mcle/gcp
@@ -82,6 +87,7 @@
 /services/gcp/sts/ @mcle/gcp
 /services/gcp/vpcaccess/ @mcle/gcp
 /services/ibm/atracker/ @mcle/ibm
+/services/ibm/cbr/ @mcle/ibm
 /services/ibm/codeengine/ @mcle/ibm
 /services/ibm/containerregistry/ @mcle/ibm
 /services/ibm/cos/ @mcle/ibm
@@ -119,6 +125,7 @@
 /services/oci/mysql/ @mcle/oci
 /services/oci/objectstorage/ @mcle/oci
 /services/oci/ons/ @mcle/oci
+/services/oci/queue/ @mcle/oci
 /services/oci/secrets/ @mcle/oci
 /services/oci/streaming/ @mcle/oci
 /services/oci/vault/ @mcle/oci

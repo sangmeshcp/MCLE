@@ -3,9 +3,9 @@ cloud = "aws"
 name = "sns"
 display = "Simple Notification Service"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "pubsub", "queue"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
@@ -102,3 +102,17 @@ level = "L1"
 [ops.ListSubscriptionsByTopic]
 crud = "subscription:list"
 level = "L1"
+
+[ops.Publish]
+resource = "body:TopicArn"
+custom = true
+plane = "data"
+level = "L2"
+[ops.PublishBatch]
+resource = "body:TopicArn"
+custom = true
+plane = "data"
+level = "L2"
+[ops.ConfirmSubscription]
+custom = true
+level = "L2"

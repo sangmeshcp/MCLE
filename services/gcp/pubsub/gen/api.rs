@@ -162,8 +162,8 @@ pub trait Api: Send + Sync {
     async fn projects_subscriptions_acknowledge(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AcknowledgeRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_subscriptions_create(
@@ -211,15 +211,15 @@ pub trait Api: Send + Sync {
     async fn projects_subscriptions_modify_ack_deadline(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyAckDeadlineRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_subscriptions_modify_push_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyPushConfigRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_subscriptions_patch(
@@ -232,8 +232,8 @@ pub trait Api: Send + Sync {
     async fn projects_subscriptions_pull(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PullRequest>,
+    ) -> Result<PullResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_subscriptions_seek(
@@ -302,8 +302,8 @@ pub trait Api: Send + Sync {
     async fn projects_topics_publish(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PublishRequest>,
+    ) -> Result<PublishResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_topics_set_iam_policy(
@@ -506,7 +506,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SUBSCRIPTIONS_ACKNOWLEDGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AcknowledgeRequest = decode(&input.body)?;
             encode(
                 api.projects_subscriptions_acknowledge(ctx, Request { body, raw: input })
                     .await?,
@@ -555,14 +555,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SUBSCRIPTIONS_MODIFY_ACK_DEADLINE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyAckDeadlineRequest = decode(&input.body)?;
             encode(
                 api.projects_subscriptions_modify_ack_deadline(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PROJECTS_SUBSCRIPTIONS_MODIFY_PUSH_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyPushConfigRequest = decode(&input.body)?;
             encode(
                 api.projects_subscriptions_modify_push_config(ctx, Request { body, raw: input })
                     .await?,
@@ -576,7 +576,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_SUBSCRIPTIONS_PULL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PullRequest = decode(&input.body)?;
             encode(
                 api.projects_subscriptions_pull(ctx, Request { body, raw: input })
                     .await?,
@@ -646,7 +646,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_TOPICS_PUBLISH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PublishRequest = decode(&input.body)?;
             encode(
                 api.projects_topics_publish(ctx, Request { body, raw: input })
                     .await?,

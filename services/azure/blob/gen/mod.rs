@@ -98,7 +98,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -111,7 +111,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -124,7 +124,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -137,7 +137,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -150,7 +150,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -163,7 +163,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -176,7 +176,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -189,7 +189,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -202,7 +202,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -215,7 +215,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -228,7 +228,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -241,7 +241,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -254,7 +254,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -267,7 +267,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -280,7 +280,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -293,7 +293,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -306,7 +306,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -319,7 +319,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -332,7 +332,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -345,7 +345,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -358,7 +358,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -371,7 +371,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -384,7 +384,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -397,7 +397,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -410,7 +410,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -423,7 +423,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -436,7 +436,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -449,7 +449,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -462,7 +462,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -475,7 +475,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -488,7 +488,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -501,7 +501,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -514,7 +514,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -527,7 +527,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -540,7 +540,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -551,7 +551,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_AcquireLease",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -562,7 +562,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_BreakLease",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -573,7 +573,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_ChangeLease",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -584,7 +584,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_Create",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -595,7 +595,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_CreateSession",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -606,7 +606,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_Delete",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/delete"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -617,7 +617,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_FilterBlobs",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/read"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -628,7 +628,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_GetAccessPolicy",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/read"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -639,7 +639,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_GetAccountInfo",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/read"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -650,7 +650,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_GetProperties",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/read"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -661,7 +661,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_ListBlobFlatSegment",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/read"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -672,7 +672,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_ListBlobFlatSegment_ApacheArrow",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/read"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -683,7 +683,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_ListBlobHierarchySegment",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/read"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -694,7 +694,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_ListBlobHierarchySegment_ApacheArrow",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/read"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -705,7 +705,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_ReleaseLease",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -716,7 +716,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_Rename",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -727,7 +727,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_RenewLease",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -738,7 +738,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_Restore",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -749,7 +749,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_SetAccessPolicy",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -760,7 +760,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_SetMetadata",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -771,7 +771,7 @@ pub static OPS: [OpMeta; 73] = [
     OpMeta {
         name: "Container_SubmitBatch",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/blobServices/containers/write"),
-        resource: ResourceExtractor::PathParam("containerName"),
+        resource: ResourceExtractor::Template("{host}/{containerName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -784,7 +784,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -797,7 +797,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -810,7 +810,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -823,7 +823,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -836,7 +836,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -849,7 +849,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -862,7 +862,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -875,7 +875,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -888,7 +888,7 @@ pub static OPS: [OpMeta; 73] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write",
         ),
-        resource: ResourceExtractor::PathParam("blob"),
+        resource: ResourceExtractor::Template("{host}/{containerName}/{blob}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

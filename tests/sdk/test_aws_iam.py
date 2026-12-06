@@ -96,7 +96,7 @@ def test_audit_mode_records_would_deny(mcle):
                                      params={"request_id": r["ResponseMetadata"]["RequestId"]}).json()
     assert explain(created)["outcome"]["label"] == "allow"
     denied = explain(deleted)["outcome"]
-    assert denied["label"] == "would-deny" and denied["decision"]["reason"] == "explicit deny"
+    assert denied["label"] == "would-deny" and denied["decision"]["reason"] == "explicit deny in an identity-based policy"
     assert explain(deleted)["request"]["principal"]["id"] == "arn:aws:iam::000000000000:user/ci"
 
 
@@ -114,3 +114,58 @@ def test_enforce_mode_blocks(enforcing):
     with pytest.raises(ClientError) as e:
         sm.get_secret_value(SecretId="s")
     assert e.value.response["Error"]["Code"] == "AccessDeniedException"
+
+
+def user_creds(url, name, policy=None):
+    iam = client(url, "iam")
+    iam.create_user(UserName=name)
+    if policy:
+        iam.put_user_policy(UserName=name, PolicyName="p", PolicyDocument=json.dumps(policy))
+    k = iam.create_access_key(UserName=name)["AccessKey"]
+    return {"aws_access_key_id": k["AccessKeyId"], "aws_secret_access_key": k["SecretAccessKey"]}
+
+
+def test_enforce_queue_policy_grants(enforcing):
+    creds = user_creds(enforcing, "producer")
+    sqs = client(enforcing, "sqs")
+    q = sqs.create_queue(QueueName="orders")["QueueUrl"]
+    qarn = sqs.get_queue_attributes(QueueUrl=q, AttributeNames=["QueueArn"])["Attributes"]["QueueArn"]
+    sqs.set_queue_attributes(QueueUrl=q, Attributes={"Policy": json.dumps({"Statement": [{
+        "Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::000000000000:user/producer"},
+        "Action": "sqs:SendMessage", "Resource": qarn}]})})
+    producer = client(enforcing, "sqs", **creds)
+    producer.send_message(QueueUrl=q, MessageBody="x")
+    with pytest.raises(ClientError) as e:
+        producer.receive_message(QueueUrl=q)
+    err = e.value.response["Error"]
+    assert err["Code"] == "AccessDenied"
+    assert err["Message"] == ("User: arn:aws:iam::000000000000:user/producer is not authorized to perform: "
+                              f"sqs:ReceiveMessage on resource: {qarn} because no identity-based policy "
+                              "allows the sqs:ReceiveMessage action")
+
+
+def test_enforce_bucket_policy_denies_and_explain_cli(enforcing):
+    import subprocess
+    from conftest import _binary
+    creds = user_creds(enforcing, "reader", {"Statement": [{"Effect": "Allow", "Action": "s3:*", "Resource": "*"}]})
+    s3 = client(enforcing, "s3")
+    s3.create_bucket(Bucket="docs")
+    s3.put_object(Bucket="docs", Key="public/a", Body=b"a")
+    s3.put_object(Bucket="docs", Key="secret/b", Body=b"b")
+    s3.put_bucket_policy(Bucket="docs", Policy=json.dumps({"Statement": [{
+        "Sid": "NoSecrets", "Effect": "Deny", "Principal": {"AWS": "arn:aws:iam::000000000000:user/reader"},
+        "Action": "s3:GetObject", "Resource": "arn:aws:s3:::docs/secret/*"}]}))
+    reader = client(enforcing, "s3", **creds)
+    assert reader.get_object(Bucket="docs", Key="public/a")["Body"].read() == b"a"
+    with pytest.raises(ClientError) as e:
+        reader.get_object(Bucket="docs", Key="secret/b")
+    err = e.value.response["Error"]
+    assert err["Code"] == "AccessDenied"
+    assert err["Message"].endswith("on resource: arn:aws:s3:::docs/secret/b with an explicit deny in a resource-based policy")
+
+    rid = e.value.response["ResponseMetadata"]["RequestId"]
+    out = subprocess.run([_binary(), "iam", "explain", "--url", enforcing, "--request-id", rid],
+                         capture_output=True, text=True, check=True).stdout
+    explained = json.loads(out)
+    assert explained["outcome"]["label"] == "deny"
+    assert explained["outcome"]["decision"]["matched"] == ["arn:aws:s3:::docs/secret/b#policy#NoSecrets"]

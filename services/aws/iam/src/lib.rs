@@ -468,8 +468,33 @@ impl Iam {
                 }
                 json!({})
             }
+            "PutRolePermissionsBoundary"
+            | "PutUserPermissionsBoundary"
+            | "DeleteRolePermissionsBoundary"
+            | "DeleteUserPermissionsBoundary" => {
+                let rec = self.load(ctx, kind, required(input, name_field)?)?;
+                let mut body = rec.body.clone();
+                if op.starts_with("Put") {
+                    let arn = required(input, "PermissionsBoundary")?;
+                    body["PermissionsBoundary"] = self.boundary(ctx, arn)?;
+                } else if let Some(o) = body.as_object_mut() {
+                    o.remove("PermissionsBoundary");
+                }
+                self.save(ctx, rec, body)?;
+                json!({})
+            }
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         })
+    }
+
+    /// The `PermissionsBoundary` element IAM returns for a boundary policy ARN.
+    fn boundary(&self, ctx: &RequestContext, arn: &str) -> Result<Value, CloudError> {
+        self.policy(ctx, arn).map_err(|_| {
+            no_such_entity(format!(
+                "Scope ARN: {arn} does not exist or is not attachable."
+            ))
+        })?;
+        Ok(json!({"PermissionsBoundaryType": "Policy", "PermissionsBoundaryArn": arn}))
     }
 }
 
@@ -495,6 +520,12 @@ impl ServiceFacade for Iam {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         if meta.crud.is_some() {
+            let mut input = input;
+            if matches!(meta.name, "CreateRole" | "CreateUser") {
+                if let Some(arn) = input.body_str("PermissionsBoundary").map(str::to_string) {
+                    input.body["PermissionsBoundary"] = self.boundary(ctx, &arn)?;
+                }
+            }
             return self.generic.serve(ctx, meta, input).await;
         }
         let value = self.custom(ctx, meta.name, &input)?;

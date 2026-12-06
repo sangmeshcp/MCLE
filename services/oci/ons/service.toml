@@ -3,7 +3,7 @@ cloud = "oci"
 name = "ons"
 display = "Notifications"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "pubsub"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
@@ -47,3 +47,8 @@ custom = true
 
 [ops.UpdateTopic]
 custom = true
+
+[ops.PublishMessage]
+custom = true
+level = "L2"
+plane = "data"

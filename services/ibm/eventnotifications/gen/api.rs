@@ -19,7 +19,49 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_sources(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_subscription(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_topic(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_destination(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_source(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_subscription(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_topic(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -33,7 +75,63 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_source(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_subscription(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_topic(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_destinations(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_sources(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_subscriptions(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_topics(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn replace_topic(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn send_notifications(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -48,6 +146,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_destination(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_source(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_subscription(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -85,12 +197,45 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_SOURCES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_sources(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_SUBSCRIPTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_subscription(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_TOPIC => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_topic(ctx, Request { body, raw: input }).await?)
+        }
         super::op::DELETE_DESTINATION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_destination(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::DELETE_SOURCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_source(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_SUBSCRIPTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_subscription(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DELETE_TOPIC => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_topic(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_DESTINATION => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -99,10 +244,51 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_SOURCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_source(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_SUBSCRIPTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_subscription(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_TOPIC => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_topic(ctx, Request { body, raw: input }).await?)
+        }
         super::op::LIST_DESTINATIONS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_destinations(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_SOURCES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_sources(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_SUBSCRIPTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_subscriptions(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_TOPICS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_topics(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::REPLACE_TOPIC => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.replace_topic(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::SEND_NOTIFICATIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.send_notifications(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -117,6 +303,17 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.update_destination(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::UPDATE_SOURCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_source(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_SUBSCRIPTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_subscription(ctx, Request { body, raw: input })
                     .await?,
             )
         }

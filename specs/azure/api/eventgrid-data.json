@@ -1,0 +1,29 @@
+{
+ "swagger": "2.0",
+ "info": {
+  "title": "Event Grid publishing (excerpt)",
+  "version": "2018-01-01"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt of the MIT-licensed Event Grid data-plane spec (azure-rest-api-specs specification/eventgrid/data-plane/EventGrid/stable/2018-01-01/EventGrid.json). Upstream models the three event schemas as ?overload= paths; clients send all of them to POST /api/events and tell them apart by content type.",
+ "paths": {
+  "/api/events": {
+   "post": {
+    "operationId": "PublishEvents",
+    "x-mcle-iam-action": "Microsoft.EventGrid/topics/events/send/action",
+    "parameters": [
+     {
+      "name": "api-version",
+      "in": "query",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

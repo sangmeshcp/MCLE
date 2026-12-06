@@ -17,6 +17,15 @@ pub struct Session {
     pub account: String,
     /// RFC 3339, whole seconds.
     pub expiration: String,
+    /// Inline session policy passed to AssumeRole.
+    #[serde(default)]
+    pub policy: Option<String>,
+    /// Managed session policies passed to AssumeRole.
+    #[serde(default)]
+    pub policy_arns: Vec<String>,
+    /// Session tags, which become `aws:PrincipalTag/<key>`.
+    #[serde(default)]
+    pub tags: Vec<(String, String)>,
 }
 
 fn store(host: &Host) -> Store<Session> {
@@ -39,9 +48,16 @@ pub fn mint(host: &Host, account: &str, arn: &str, user_id: &str, duration_secs:
         user_id: user_id.to_string(),
         account: account.to_string(),
         expiration: exp.format(&Rfc3339).unwrap_or_default(),
+        policy: None,
+        policy_arns: vec![],
+        tags: vec![],
     };
-    let _ = store(host).put(&SandboxId::default(), &s.access_key_id, &s);
+    save(host, &s);
     s
+}
+
+pub fn save(host: &Host, s: &Session) {
+    let _ = store(host).put(&SandboxId::default(), &s.access_key_id, s);
 }
 
 pub fn lookup(host: &Host, access_key_id: &str) -> Option<Session> {

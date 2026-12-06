@@ -279,6 +279,54 @@ pub struct PlacementStrategy {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PutEventsRequest {
+    #[serde(rename = "EndpointId", skip_serializing_if = "Option::is_none")]
+    pub endpoint_id: Option<String>,
+    #[serde(rename = "Entries", skip_serializing_if = "Option::is_none")]
+    pub entries: Option<Vec<PutEventsRequestEntry>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEventsRequestEntry {
+    #[serde(rename = "Detail", skip_serializing_if = "Option::is_none")]
+    pub detail: Option<String>,
+    #[serde(rename = "DetailType", skip_serializing_if = "Option::is_none")]
+    pub detail_type: Option<String>,
+    #[serde(rename = "EventBusName", skip_serializing_if = "Option::is_none")]
+    pub event_bus_name: Option<String>,
+    #[serde(rename = "Resources", skip_serializing_if = "Option::is_none")]
+    pub resources: Option<Vec<String>>,
+    #[serde(rename = "Source", skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+    #[serde(rename = "Time", skip_serializing_if = "Option::is_none")]
+    pub time: Option<serde_json::Value>,
+    #[serde(rename = "TraceHeader", skip_serializing_if = "Option::is_none")]
+    pub trace_header: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEventsResponse {
+    #[serde(rename = "Entries", skip_serializing_if = "Option::is_none")]
+    pub entries: Option<Vec<PutEventsResultEntry>>,
+    #[serde(rename = "FailedEntryCount", skip_serializing_if = "Option::is_none")]
+    pub failed_entry_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutEventsResultEntry {
+    #[serde(rename = "ErrorCode", skip_serializing_if = "Option::is_none")]
+    pub error_code: Option<String>,
+    #[serde(rename = "ErrorMessage", skip_serializing_if = "Option::is_none")]
+    pub error_message: Option<String>,
+    #[serde(rename = "EventId", skip_serializing_if = "Option::is_none")]
+    pub event_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PutRuleRequest {
     #[serde(rename = "Description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
@@ -536,4 +584,20 @@ pub struct Target {
     pub sage_maker_pipeline_parameters: Option<Box<SageMakerPipelineParameters>>,
     #[serde(rename = "SqsParameters", skip_serializing_if = "Option::is_none")]
     pub sqs_parameters: Option<Box<SqsParameters>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TestEventPatternRequest {
+    #[serde(rename = "Event", skip_serializing_if = "Option::is_none")]
+    pub event: Option<String>,
+    #[serde(rename = "EventPattern", skip_serializing_if = "Option::is_none")]
+    pub event_pattern: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TestEventPatternResponse {
+    #[serde(rename = "Result", skip_serializing_if = "Option::is_none")]
+    pub result: Option<bool>,
 }

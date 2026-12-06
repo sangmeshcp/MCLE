@@ -10,9 +10,16 @@ azure-mgmt-authorization
 google-auth
 google-cloud-secret-manager
 google-cloud-resource-manager
+google-cloud-iam
 oci
 ibm-platform-services
 ibm-secrets-manager-sdk
 azure-storage-blob
 google-cloud-storage
 ibm-cos-sdk
+google-cloud-pubsub
+google-cloud-tasks
+ibm-eventnotifications
+azure-storage-queue
+azure-eventgrid
+azure-mgmt-eventgrid

@@ -3,8 +3,11 @@
 //!
 //! Policies are keyed by full resource name (`projects/p`, `projects/p/secrets/s`). A request is
 //! allowed when a binding on the resource or any ancestor grants the caller a role containing the
-//! permission. A sandbox with no policies set is treated as "IAM not modelled" and allows all.
+//! permission and whose `condition`, if any, holds. A sandbox with no policies set is treated as
+//! "IAM not modelled" and allows all. IAM v2 deny policies attached to a project are checked
+//! first and apply whether or not allow policies exist.
 
+use crate::cel;
 use mcle_sdk::{
     AuthzEvaluator, AuthzRequest, CloudError, CloudId, Decision, Host, OpInput, OpOutput,
     PolicySet, RequestContext, SandboxId, Scope, Store,
@@ -12,9 +15,40 @@ use mcle_sdk::{
 use serde_json::{json, Value};
 
 pub const NS: &str = "gcp-iam-policies";
+pub const DENY_NS: &str = "gcp-iam-deny-policies";
 
 fn store(host: &Host) -> Store<Value> {
     Store::new(host.state.clone(), NS)
+}
+
+pub fn deny_store(host: &Host) -> Store<Value> {
+    Store::new(host.state.clone(), DENY_NS)
+}
+
+fn has_conditions(policy: &Value) -> bool {
+    policy["bindings"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .any(|b| b.get("condition").is_some_and(|c| !c.is_null()))
+}
+
+/// `policy` as a caller asking for `version` sees it: below 3, conditional bindings become
+/// `{role}_withcond_{hash}` with the condition removed.
+pub fn at_version(mut policy: Value, version: i64) -> Value {
+    if version >= 3 || !has_conditions(&policy) {
+        return policy;
+    }
+    policy["version"] = json!(1);
+    for b in policy["bindings"].as_array_mut().into_iter().flatten() {
+        if let Some(c) = b.as_object_mut().and_then(|o| o.remove("condition")) {
+            let digest = crate::hash::md5(c.to_string().as_bytes());
+            let hex: String = digest[..10].iter().map(|x| format!("{x:02x}")).collect();
+            let role = b["role"].as_str().unwrap_or_default().to_string();
+            b["role"] = json!(format!("{role}_withcond_{hex}"));
+        }
+    }
+    policy
 }
 
 /// The policy on `resource`, or an empty version-1 policy.
@@ -48,6 +82,12 @@ pub fn set_policy(
     policy["etag"] = json!(etag);
     if policy.get("version").is_none() {
         policy["version"] = json!(1);
+    }
+    if has_conditions(&policy) && policy["version"].as_i64().unwrap_or(1) < 3 {
+        return Err(CloudError::new(
+            mcle_sdk::error::ErrorKind::InvalidArgument,
+            "Invalid IAM policy: conditional role bindings require policy version 3.",
+        ));
     }
     if let Some(o) = policy.as_object_mut() {
         o.retain(|k, _| matches!(k.as_str(), "version" | "etag" | "bindings" | "auditConfigs"));
@@ -169,6 +209,7 @@ pub fn granted(
     resource: &str,
     permission: &str,
 ) -> Vec<String> {
+    let env = cel_env(host, resource, permission);
     let mut matched = Vec::new();
     for name in lineage(resource) {
         let policy = get_policy(host, sb, &name);
@@ -190,12 +231,131 @@ pub fn granted(
                         || m == "allUsers"
                         || (m == "allAuthenticatedUsers" && member != "allUsers")
                 });
-            if hit && grants(role, permission) {
+            let holds = b
+                .pointer("/condition/expression")
+                .and_then(Value::as_str)
+                .is_none_or(|e| cel::evaluate(e, &env));
+            if hit && holds && grants(role, permission) {
                 matched.push(format!("{name}: {role}"));
             }
         }
     }
     matched
+}
+
+/// `secretmanager.googleapis.com/Secret` for `projects/p/secrets/s`.
+fn resource_type(resource: &str, service: &str) -> String {
+    let segs: Vec<&str> = resource.split('/').collect();
+    let coll = |i: usize| segs.get(i).map(|c| c.trim_end_matches('s')).unwrap_or("");
+    let n = segs.len();
+    let kind: String = if n < 2 {
+        String::new()
+    } else if n >= 4 && coll(n - 2) == "version" {
+        format!("{}{}", cap(coll(n - 4)), "Version")
+    } else {
+        cap(coll(n - 2))
+    };
+    let service = if n == 2 {
+        "cloudresourcemanager"
+    } else {
+        service
+    };
+    format!("{service}.googleapis.com/{kind}")
+}
+
+fn cap(s: &str) -> String {
+    let mut c = s.chars();
+    c.next()
+        .map(|f| f.to_uppercase().chain(c).collect())
+        .unwrap_or_default()
+}
+
+fn cel_env(host: &Host, resource: &str, permission: &str) -> cel::Env {
+    let service = permission.split('.').next().unwrap_or_default();
+    cel::Env {
+        resource_name: resource.to_string(),
+        resource_type: resource_type(resource, service),
+        resource_service: format!("{service}.googleapis.com"),
+        now: host.clock.now(),
+    }
+}
+
+/// Deny-policy principals that stand for `member`.
+fn deny_principals(member: &str) -> Vec<String> {
+    let mut out = vec!["principalSet://goog/public:all".to_string()];
+    if let Some(e) = member.strip_prefix("serviceAccount:") {
+        out.push(format!(
+            "principal://iam.googleapis.com/projects/-/serviceAccounts/{e}"
+        ));
+        out.push(format!("principal://goog/subject/{e}"));
+    } else if let Some(e) = member.strip_prefix("user:") {
+        out.push(format!("principal://goog/subject/{e}"));
+    } else if member.starts_with("principal") {
+        out.push(member.to_string());
+    }
+    out
+}
+
+/// `secretmanager.googleapis.com/secrets.create` for `secretmanager.secrets.create`.
+pub fn deny_permission(permission: &str) -> String {
+    match permission.split_once('.') {
+        Some((svc, rest)) => format!("{svc}.googleapis.com/{rest}"),
+        None => permission.to_string(),
+    }
+}
+
+/// The project an attachment point (`cloudresourcemanager.googleapis.com%2Fprojects%2Fp`) names.
+pub fn attachment_project(attachment: &str) -> Option<String> {
+    let decoded = attachment.replace("%2F", "/").replace("%2f", "/");
+    decoded
+        .strip_prefix("cloudresourcemanager.googleapis.com/projects/")
+        .map(|p| p.trim_end_matches('/').to_string())
+}
+
+/// The deny policy and rule that block `member` from `permission` on `resource`, if any.
+pub fn denied(
+    host: &Host,
+    sb: &SandboxId,
+    member: &str,
+    resource: &str,
+    permission: &str,
+) -> Option<String> {
+    let project = lineage(resource).last().cloned()?;
+    let fq = deny_permission(permission);
+    let who = deny_principals(member);
+    let env = cel_env(host, resource, permission);
+    let strs = |v: &Value, k: &str| -> Vec<String> {
+        v[k].as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .map(str::to_string)
+            .collect()
+    };
+    for (_, p) in deny_store(host).list(sb, "") {
+        let name = p["name"].as_str().unwrap_or_default();
+        let attach = name.split('/').nth(1).unwrap_or_default();
+        if attachment_project(attach).map(|x| format!("projects/{x}")) != Some(project.clone()) {
+            continue;
+        }
+        for rule in p["rules"].as_array().into_iter().flatten() {
+            let r = &rule["denyRule"];
+            let principal = strs(r, "deniedPrincipals").iter().any(|d| who.contains(d))
+                && !strs(r, "exceptionPrincipals")
+                    .iter()
+                    .any(|d| who.contains(d));
+            let perm = strs(r, "deniedPermissions").iter().any(|d| glob(d, &fq))
+                && !strs(r, "exceptionPermissions").iter().any(|d| glob(d, &fq));
+            let cond = r
+                .pointer("/denialCondition/expression")
+                .and_then(Value::as_str)
+                .is_none_or(|e| cel::evaluate(e, &env));
+            if principal && perm && cond {
+                return Some(name.to_string());
+            }
+        }
+    }
+    None
 }
 
 /// Full resource name from discovery path params: `projectsId=p, secretsId=s` →
@@ -227,7 +387,23 @@ pub fn serve_policy_op(
 ) -> Option<Result<OpOutput, CloudError>> {
     let sb = &ctx.sandbox;
     Some(if op.ends_with(".getIamPolicy") {
-        Ok(OpOutput::json(get_policy(host, sb, resource)))
+        let requested = input
+            .body
+            .pointer("/options/requestedPolicyVersion")
+            .and_then(Value::as_i64)
+            .or_else(|| {
+                [
+                    "options.requestedPolicyVersion",
+                    "optionsRequestedPolicyVersion",
+                ]
+                .iter()
+                .find_map(|k| input.query(k)?.parse().ok())
+            })
+            .unwrap_or(1);
+        Ok(OpOutput::json(at_version(
+            get_policy(host, sb, resource),
+            requested,
+        )))
     } else if op.ends_with(".setIamPolicy") {
         let policy = input
             .body
@@ -272,17 +448,23 @@ impl AuthzEvaluator for GcpEvaluator {
                 .cloned()
                 .unwrap_or_else(|| "default".into()),
         );
-        if !modelled(&self.host, &sb) {
-            return Decision::Allow {
-                matched: vec!["no IAM policies (IAM not modelled)".into()],
-            };
-        }
         let resource = match (&req.resource, &req.scope) {
             (Some(r), _) if r.starts_with("projects/") => r.clone(),
             (_, Scope::Gcp { project, .. }) => format!("projects/{project}"),
             _ => String::new(),
         };
         let member = req.principal.id.as_str();
+        if let Some(policy) = denied(&self.host, &sb, member, &resource, &req.action) {
+            return Decision::Deny {
+                reason: format!("denied by IAM deny policy {policy}"),
+                matched: vec![policy],
+            };
+        }
+        if !modelled(&self.host, &sb) {
+            return Decision::Allow {
+                matched: vec!["no IAM policies (IAM not modelled)".into()],
+            };
+        }
         let matched = granted(&self.host, &sb, member, &resource, &req.action);
         if matched.is_empty() {
             Decision::Deny {

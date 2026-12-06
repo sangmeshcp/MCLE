@@ -14,6 +14,7 @@ use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
 const ASSIGNMENT_TYPE: &str = "Microsoft.Authorization/roleAssignments";
+const DENY_TYPE: &str = "Microsoft.Authorization/denyAssignments";
 
 pub struct Authorization {
     host: Host,
@@ -46,6 +47,13 @@ fn scope_of(input: &OpInput) -> String {
 fn assignment_id(scope: &str, name: &str) -> String {
     format!(
         "{}/providers/Microsoft.Authorization/roleAssignments/{name}",
+        scope.trim_end_matches('/')
+    )
+}
+
+fn deny_id(scope: &str, name: &str) -> String {
+    format!(
+        "{}/providers/Microsoft.Authorization/denyAssignments/{name}",
         scope.trim_end_matches('/')
     )
 }
@@ -178,6 +186,87 @@ impl Authorization {
         Ok(OpOutput::json_status(201, doc))
     }
 
+    fn list_denies(&self, ctx: &RequestContext, scope: &str, input: &OpInput) -> Value {
+        let filter = input.query("$filter").unwrap_or("");
+        let at_scope = filter.contains("atScope()");
+        let name = filter_value(filter, "denyAssignmentName eq");
+        let principal = filter_value(filter, "principalId eq");
+        let items: Vec<Value> = rbac::deny_assignments(&self.host)
+            .list(&ctx.sandbox, "")
+            .into_iter()
+            .map(|(_, d)| d)
+            .filter(|d| {
+                let p = &d["properties"];
+                let s = p["scope"].as_str().unwrap_or("/");
+                (rbac::contains(s, scope) || (!at_scope && rbac::contains(scope, s)))
+                    && name.is_none_or(|n| p["denyAssignmentName"].as_str() == Some(n))
+                    && principal.is_none_or(|w| {
+                        p["principals"].as_array().into_iter().flatten().any(|x| {
+                            x["id"].as_str().is_some_and(|id| {
+                                id.eq_ignore_ascii_case(w) || id == rbac::EVERYONE
+                            })
+                        })
+                    })
+            })
+            .collect();
+        json!({ "value": items })
+    }
+
+    fn create_deny(
+        &self,
+        ctx: &RequestContext,
+        scope: &str,
+        name: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let mut props = input
+            .body
+            .get("properties")
+            .cloned()
+            .unwrap_or_else(|| json!({}));
+        let has_principals = props["principals"]
+            .as_array()
+            .is_some_and(|a| !a.is_empty());
+        let has_permissions = props["permissions"]
+            .as_array()
+            .is_some_and(|a| !a.is_empty());
+        if !has_principals || !has_permissions {
+            return Err(err(
+                ErrorKind::InvalidArgument,
+                "InvalidDenyAssignment",
+                "A deny assignment needs at least one principal and one permission.",
+            ));
+        }
+        let id = deny_id(scope, name);
+        let store = rbac::deny_assignments(&self.host);
+        let now = self.now();
+        let created = store
+            .get(&ctx.sandbox, &key(&id))
+            .and_then(|d| d.pointer("/properties/createdOn").cloned())
+            .unwrap_or_else(|| json!(now));
+        props["scope"] = json!(scope);
+        props["isSystemProtected"] = json!(false);
+        props["createdOn"] = created;
+        props["updatedOn"] = json!(now);
+        props["createdBy"] = json!(ctx.principal.id);
+        props["updatedBy"] = json!(ctx.principal.id);
+        for k in ["denyAssignmentName", "description"] {
+            if props.get(k).is_none() {
+                props[k] = json!(if k == "denyAssignmentName" { name } else { "" });
+            }
+        }
+        for perm in props["permissions"].as_array_mut().into_iter().flatten() {
+            for k in ["actions", "notActions", "dataActions", "notDataActions"] {
+                if perm.get(k).is_none() {
+                    perm[k] = json!([]);
+                }
+            }
+        }
+        let doc = json!({ "id": id, "name": name, "type": DENY_TYPE, "properties": props });
+        store.put(&ctx.sandbox, &key(&id), &doc)?;
+        Ok(OpOutput::json_status(201, doc))
+    }
+
     fn definitions_at(&self, ctx: &RequestContext, scope: &str) -> Vec<Value> {
         let mut out: Vec<Value> = rbac::built_in()
             .into_iter()
@@ -222,6 +311,44 @@ impl ServiceFacade for Authorization {
             )
         };
         match op {
+            DENY_ASSIGNMENTS_CREATE => {
+                let name = input
+                    .param("denyAssignmentId")
+                    .unwrap_or_default()
+                    .to_string();
+                self.create_deny(ctx, &scope, &name, &input)
+            }
+            DENY_ASSIGNMENTS_GET => {
+                let id = deny_id(&scope, input.param("denyAssignmentId").unwrap_or_default());
+                rbac::deny_assignments(&self.host)
+                    .get(sb, &key(&id))
+                    .map(OpOutput::json)
+                    .ok_or_else(|| not_found("DenyAssignment"))
+            }
+            DENY_ASSIGNMENTS_DELETE => {
+                let id = deny_id(&scope, input.param("denyAssignmentId").unwrap_or_default());
+                Ok(
+                    match rbac::deny_assignments(&self.host).delete(sb, &key(&id)) {
+                        Some(doc) => OpOutput::json(doc),
+                        None => OpOutput::json_status(204, Value::Null),
+                    },
+                )
+            }
+            DENY_ASSIGNMENTS_LIST
+            | DENY_ASSIGNMENTS_LIST_FOR_RESOURCE_GROUP
+            | DENY_ASSIGNMENTS_LIST_FOR_RESOURCE
+            | DENY_ASSIGNMENTS_LIST_FOR_SCOPE => {
+                let scope = match op {
+                    DENY_ASSIGNMENTS_LIST_FOR_RESOURCE => input
+                        .path
+                        .split("/providers/Microsoft.Authorization/")
+                        .next()
+                        .unwrap_or("/")
+                        .to_string(),
+                    _ => scope,
+                };
+                Ok(OpOutput::json(self.list_denies(ctx, &scope, &input)))
+            }
             ROLE_ASSIGNMENTS_CREATE => {
                 let name = input
                     .param("roleAssignmentName")

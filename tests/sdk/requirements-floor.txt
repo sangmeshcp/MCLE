@@ -12,9 +12,16 @@ azure-mgmt-authorization==4.0.0
 google-auth==2.43.0
 google-cloud-secret-manager==2.25.0
 google-cloud-resource-manager==1.15.0
+google-cloud-iam==2.20.0
 oci==2.174.0
 ibm-platform-services==0.71.0
 ibm-secrets-manager-sdk==2.1.10
 azure-storage-blob==12.27.1
 google-cloud-storage==3.7.0
 ibm-cos-sdk==2.15.0
+google-cloud-pubsub==2.31.0
+google-cloud-tasks==2.19.0
+ibm-eventnotifications==0.20.0
+azure-storage-queue==12.13.0
+azure-eventgrid==4.20.0
+azure-mgmt-eventgrid==10.2.0

@@ -1,0 +1,108 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Queue API (excerpt)",
+  "version": "20210201"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Queue API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/queue/20210201/) and the OCI SDK.",
+ "paths": {
+  "/20210201/queues": {
+   "post": {
+    "operationId": "CreateQueue",
+    "x-mcle-iam-action": "QUEUE_CREATE"
+   },
+   "get": {
+    "operationId": "ListQueues",
+    "x-mcle-iam-action": "QUEUE_INSPECT"
+   }
+  },
+  "/20210201/queues/{queueId}": {
+   "get": {
+    "operationId": "GetQueue",
+    "x-mcle-iam-action": "QUEUE_READ"
+   },
+   "put": {
+    "operationId": "UpdateQueue",
+    "x-mcle-iam-action": "QUEUE_UPDATE"
+   },
+   "delete": {
+    "operationId": "DeleteQueue",
+    "x-mcle-iam-action": "QUEUE_DELETE"
+   }
+  },
+  "/20210201/queues/{queueId}/actions/purge": {
+   "post": {
+    "operationId": "PurgeQueue",
+    "x-mcle-iam-action": "QUEUE_PURGE"
+   }
+  },
+  "/20210201/queues/{queueId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeQueueCompartment",
+    "x-mcle-iam-action": "QUEUE_MOVE"
+   }
+  },
+  "/20210201/queues/{queueId}/messages": {
+   "post": {
+    "operationId": "PutMessages",
+    "x-mcle-iam-action": "QUEUE_PRODUCE"
+   },
+   "get": {
+    "operationId": "GetMessages",
+    "x-mcle-iam-action": "QUEUE_CONSUME"
+   }
+  },
+  "/20210201/queues/{queueId}/messages/{messageReceipt}": {
+   "delete": {
+    "operationId": "DeleteMessage",
+    "x-mcle-iam-action": "QUEUE_CONSUME"
+   },
+   "put": {
+    "operationId": "UpdateMessage",
+    "x-mcle-iam-action": "QUEUE_CONSUME"
+   }
+  },
+  "/20210201/queues/{queueId}/messages/actions/deleteMessages": {
+   "post": {
+    "operationId": "DeleteMessages",
+    "x-mcle-iam-action": "QUEUE_CONSUME"
+   }
+  },
+  "/20210201/queues/{queueId}/messages/actions/updateMessages": {
+   "post": {
+    "operationId": "UpdateMessages",
+    "x-mcle-iam-action": "QUEUE_CONSUME"
+   }
+  },
+  "/20210201/queues/{queueId}/stats": {
+   "get": {
+    "operationId": "GetStats",
+    "x-mcle-iam-action": "QUEUE_READ"
+   }
+  },
+  "/20210201/workRequests": {
+   "get": {
+    "operationId": "ListWorkRequests",
+    "x-mcle-iam-action": "QUEUE_READ"
+   }
+  },
+  "/20210201/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "QUEUE_READ"
+   }
+  },
+  "/20210201/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "QUEUE_READ"
+   }
+  },
+  "/20210201/workRequests/{workRequestId}/logs": {
+   "get": {
+    "operationId": "ListWorkRequestLogs",
+    "x-mcle-iam-action": "QUEUE_READ"
+   }
+  }
+ }
+}

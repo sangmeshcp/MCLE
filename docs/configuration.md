@@ -60,8 +60,38 @@ Every response carries the cloud's usual request ID header, such as `x-amzn-Requ
 `x-ms-request-id`. To see why a request was allowed or denied, look up its ID:
 
 ```sh
+mcle iam explain --request-id <id>
+# or
 curl "http://localhost:4700/_mcle/iam/explain?request_id=<id>"
 ```
+
+`mcle iam mode enforce` switches the mode of a running instance.
+
+In `enforce` mode each cloud denies a request with its own error:
+
+| Cloud | Status | Error |
+|---|---|---|
+| AWS | 403 | `AccessDenied` (query and XML protocols, S3) or `AccessDeniedException` (JSON protocols) |
+| Azure | 403 | `AuthorizationFailed` |
+| Google Cloud | 403 | `PERMISSION_DENIED`, with an `IAM_PERMISSION_DENIED` error detail |
+| OCI | 404 | `NotAuthorizedOrNotFound` |
+| IBM Cloud | 403 | `forbidden` (`AccessDenied` for Cloud Object Storage) |
+
+On AWS, the resource policies of S3 buckets, SQS queues, SNS topics, KMS keys and Secrets
+Manager secrets are evaluated with the caller's identity policies.
+
+Guardrails and conditions are evaluated too:
+
+| Cloud | Evaluated |
+|---|---|
+| AWS | Service control policies (AWS Organizations), permissions boundaries, session policies and session tags |
+| Azure | Deny assignments (`DenyAssignmentAuthorizationFailed`), and ABAC conditions on role and deny assignments, including blob container and path conditions |
+| Google Cloud | IAM conditions (a CEL subset) on version 3 policies, and IAM v2 deny policies on projects |
+| OCI | Dynamic-group matching rules for instance and resource principals, and `where` clauses with request, target and tag variables |
+| IBM Cloud | Context-based restrictions: rules allow a request only from an IP in one of their network zones |
+
+The caller's IP, used by IBM context-based restrictions, is the first `X-Forwarded-For` hop,
+or else the connection's address. Set the header to test a call from a particular network.
 
 The decision records describe how each cloud is evaluated:
 
@@ -70,6 +100,8 @@ The decision records describe how each cloud is evaluated:
 - Google Cloud: [0012](decisions/0012-gcp-iam.md)
 - OCI: [0013](decisions/0013-oci-iam.md)
 - IBM Cloud: [0014](decisions/0014-ibm-iam.md)
+- Enforcement and resource policies: [0025](decisions/0025-iam-enforce.md)
+- Guardrails and conditions: [0026](decisions/0026-iam-guardrails.md)
 
 ## Determinism
 

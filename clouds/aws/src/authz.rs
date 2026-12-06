@@ -1,9 +1,11 @@
 //! IAM policy evaluation for AWS principals (DESIGN.md §9.3, day-1 coverage).
 //!
-//! Identity-based policies only: managed (customer and the built-ins below) and inline
-//! policies of the calling IAM role or user, as stored by the `iam` service. Explicit deny
-//! wins, then any allow, else implicit deny. Supports wildcards, `NotAction`/`NotResource`
-//! and the common string/ARN/bool condition operators with `IfExists`.
+//! Identity-based policies (managed, customer and the built-ins below, and inline policies of
+//! the calling IAM role or user, as stored by the `iam` service) and the resource policies of
+//! S3 buckets, SQS queues, SNS topics, KMS keys and Secrets Manager secrets. Explicit deny
+//! wins, then any allow, else implicit deny; cross-account access needs the resource policy
+//! to allow it too. Supports wildcards, `NotAction`/`NotResource`/`NotPrincipal` and the
+//! common string/ARN/bool condition operators with `IfExists`.
 //!
 //! Resources: ops whose manifest declares an ARN template are matched as ARNs; for others the
 //! request carries only a name, which matches `*`, a pattern equal to it, or a pattern whose
@@ -18,14 +20,48 @@ use std::collections::BTreeMap;
 
 pub struct AwsEvaluator {
     crud: CrudEngine,
+    host: Host,
 }
 
 impl AwsEvaluator {
     pub fn new(host: &Host) -> Self {
         AwsEvaluator {
             crud: CrudEngine::new(host),
+            host: host.clone(),
         }
     }
+}
+
+/// Policies that cap what the others allow: a permissions boundary or session policies.
+struct Limit {
+    kind: &'static str,
+    docs: Vec<(String, Value)>,
+}
+
+fn apply_limits(
+    d: Decision,
+    limits: &[Limit],
+    action: &str,
+    resource: Option<&str>,
+    ctx: &BTreeMap<String, String>,
+) -> Decision {
+    let Decision::Allow { mut matched } = d else {
+        return d;
+    };
+    for l in limits {
+        match evaluate_documents(&l.docs, action, resource, ctx) {
+            Decision::Deny { reason, matched } => {
+                let reason = if reason == "explicit deny" {
+                    format!("explicit deny in a {}", l.kind)
+                } else {
+                    format!("no {} allows the {action} action", l.kind)
+                };
+                return Decision::Deny { reason, matched };
+            }
+            Decision::Allow { matched: m } => matched.extend(m),
+        }
+    }
+    Decision::Allow { matched }
 }
 
 /// AWS managed policies MCLE knows by name (approximations of the real documents).
@@ -200,12 +236,77 @@ pub fn evaluate_documents(
     }
     if allows.is_empty() {
         Decision::Deny {
-            reason: format!("no identity-based policy allows {action}"),
+            reason: format!("no identity-based policy allows the {action} action"),
             matched: docs.iter().map(|(l, _)| l.clone()).collect(),
         }
     } else {
         Decision::Allow { matched: allows }
     }
+}
+
+/// The caller as resource-policy `Principal` elements name it.
+pub struct Caller<'a> {
+    /// Role ARN for assumed roles, user ARN for users, `arn:aws:iam::<acct>:root` for root.
+    pub arn: &'a str,
+    pub account: &'a str,
+}
+
+/// Whether a resource-policy statement names the caller. An account principal grants nothing
+/// to the account's users and roles by itself (it delegates to their identity policies) but
+/// its denies apply to all of them.
+fn names_caller(stmt: &Value, caller: &Caller, deny: bool) -> bool {
+    let matches = |p: &Value| -> bool {
+        let aws = match p {
+            Value::String(s) if s == "*" => return true,
+            Value::Object(o) => o.get("AWS"),
+            _ => None,
+        };
+        strings(aws).iter().any(|a| {
+            let root = format!("arn:aws:iam::{}:root", caller.account);
+            *a == "*"
+                || a.eq_ignore_ascii_case(caller.arn)
+                || ((*a == caller.account || *a == root) && (deny || caller.arn == root))
+        })
+    };
+    match (stmt.get("Principal"), stmt.get("NotPrincipal")) {
+        (Some(p), _) => matches(p),
+        (None, Some(n)) => !matches(n),
+        _ => false,
+    }
+}
+
+/// Statements of a resource policy that name `caller`: (explicit deny, allow) labels.
+pub fn evaluate_resource_policy(
+    label: &str,
+    doc: &Value,
+    caller: &Caller,
+    action: &str,
+    resource: Option<&str>,
+    ctx: &BTreeMap<String, String>,
+) -> (Option<String>, Vec<String>) {
+    let stmts = match doc.get("Statement") {
+        Some(Value::Array(a)) => a.clone(),
+        Some(s @ Value::Object(_)) => vec![s.clone()],
+        _ => vec![],
+    };
+    let mut allows = Vec::new();
+    for (i, s) in stmts.iter().enumerate() {
+        let deny = s.get("Effect").and_then(Value::as_str) == Some("Deny");
+        if !names_caller(s, caller, deny) || !applies(s, action, resource, ctx) {
+            continue;
+        }
+        let sid = s
+            .get("Sid")
+            .and_then(Value::as_str)
+            .map(str::to_string)
+            .unwrap_or_else(|| i.to_string());
+        let at = format!("{label}#{sid}");
+        if deny {
+            return (Some(at), allows);
+        }
+        allows.push(at);
+    }
+    (None, allows)
 }
 
 fn parse_doc(v: &Value) -> Option<Value> {
@@ -217,6 +318,17 @@ fn parse_doc(v: &Value) -> Option<Value> {
 }
 
 impl AwsEvaluator {
+    /// The document of an AWS managed or customer managed policy.
+    fn policy_doc(&self, sb: &SandboxId, account: &str, arn: &str) -> Option<Value> {
+        let pname = arn.rsplit('/').next().unwrap_or_default();
+        if arn.contains(":iam::aws:policy/") {
+            return managed_policy(pname);
+        }
+        self.crud
+            .get(sb, "policy", &format!("{account}/{pname}"))
+            .and_then(|p| p.body.get("_PolicyDocument").and_then(parse_doc))
+    }
+
     /// Policy documents attached to the role or user with `body` (a stored IAM record).
     fn documents(
         &self,
@@ -228,15 +340,7 @@ impl AwsEvaluator {
     ) -> Vec<(String, Value)> {
         let mut docs = Vec::new();
         for arn in strings(body.get("_attached")) {
-            let pname = arn.rsplit('/').next().unwrap_or_default();
-            let doc = if arn.contains(":iam::aws:policy/") {
-                managed_policy(pname)
-            } else {
-                self.crud
-                    .get(sb, "policy", &format!("{account}/{pname}"))
-                    .and_then(|p| p.body.get("_PolicyDocument").and_then(parse_doc))
-            };
-            if let Some(d) = doc {
+            if let Some(d) = self.policy_doc(sb, account, arn) {
                 docs.push((arn.to_string(), d));
             }
         }
@@ -248,6 +352,123 @@ impl AwsEvaluator {
             }
         }
         docs
+    }
+}
+
+/// The resource a request names, resolved to its ARN and stored resource policy.
+struct Target {
+    arn: String,
+    account: String,
+    policy: Option<Value>,
+    tags: Vec<(String, String)>,
+}
+
+fn tag_pairs(v: Option<&Value>) -> Vec<(String, String)> {
+    match v {
+        Some(Value::Array(a)) => a
+            .iter()
+            .filter_map(|t| Some((t["Key"].as_str()?.into(), t["Value"].as_str()?.into())))
+            .collect(),
+        Some(Value::Object(o)) => o
+            .iter()
+            .filter_map(|(k, v)| Some((k.clone(), v.as_str()?.into())))
+            .collect(),
+        _ => vec![],
+    }
+}
+
+impl AwsEvaluator {
+    fn find(&self, sb: &SandboxId, ty: &str, field: &str, arn: &str) -> Option<Value> {
+        self.crud
+            .list(sb, ty, "")
+            .into_iter()
+            .find(|r| r.body.get(field).and_then(Value::as_str) == Some(arn))
+            .map(|r| r.body)
+    }
+
+    /// Resolves the request's resource for services that keep resource policies.
+    fn target(
+        &self,
+        sb: &SandboxId,
+        service: &str,
+        account: &str,
+        region: &str,
+        resource: &str,
+    ) -> Option<Target> {
+        let arn_of = |kind: &str, name: &str| format!("arn:aws:{kind}:{region}:{account}:{name}");
+        let (arn, ty, field, policy_at, tags_at): (String, &str, &str, &[&str], &str) =
+            match service {
+                "s3" => {
+                    let path = resource.strip_prefix("arn:aws:s3:::").unwrap_or(resource);
+                    let bucket = path.split('/').next().unwrap_or_default();
+                    let body =
+                        self.find(sb, "bucket", "BucketArn", &format!("arn:aws:s3:::{bucket}"));
+                    return Some(Target {
+                        arn: format!("arn:aws:s3:::{path}"),
+                        account: account.to_string(),
+                        policy: body
+                            .as_ref()
+                            .and_then(|b| b.get("Policy"))
+                            .and_then(parse_doc),
+                        tags: tag_pairs(body.as_ref().and_then(|b| b.get("Tags"))),
+                    });
+                }
+                "sqs" => {
+                    let arn = if resource.starts_with("arn:") {
+                        resource.to_string()
+                    } else {
+                        arn_of("sqs", resource.rsplit('/').next().unwrap_or(resource))
+                    };
+                    (arn, "queue", "QueueArn", &["Attributes", "Policy"], "Tags")
+                }
+                "sns" => (
+                    resource.to_string(),
+                    "topic",
+                    "TopicArn",
+                    &["Attributes", "Policy"],
+                    "Tags",
+                ),
+                "kms" => {
+                    let arn = if resource.starts_with("arn:") && resource.contains(":key/") {
+                        resource.to_string()
+                    } else if let Some(i) = resource.find("alias/") {
+                        let target = self
+                            .find(sb, "alias", "AliasName", &resource[i..])
+                            .and_then(|a| a["TargetKeyId"].as_str().map(str::to_string))?;
+                        arn_of("kms", &format!("key/{target}"))
+                    } else {
+                        arn_of("kms", &format!("key/{resource}"))
+                    };
+                    (arn, "key", "Arn", &["Policy"], "Tags")
+                }
+                "secretsmanager" => {
+                    let body = self.crud.list(sb, "secret", "").into_iter().find(|r| {
+                        r.body["ARN"].as_str() == Some(resource)
+                            || r.body["Name"].as_str() == Some(resource)
+                    })?;
+                    return Some(Target {
+                        arn: body.body["ARN"].as_str().unwrap_or(resource).to_string(),
+                        account: account.to_string(),
+                        policy: body.body.get("ResourcePolicy").and_then(parse_doc),
+                        tags: tag_pairs(body.body.get("Tags")),
+                    });
+                }
+                _ => return None,
+            };
+        let body = self.find(sb, ty, field, &arn);
+        let policy = body
+            .as_ref()
+            .and_then(|b| policy_at.iter().try_fold(b, |v, k| v.get(*k)))
+            .and_then(parse_doc)
+            // The default key policy only delegates to IAM in the key's account.
+            .filter(|d| d["Id"] != "key-default-1");
+        let owner = arn.split(':').nth(4).unwrap_or(account).to_string();
+        Some(Target {
+            tags: tag_pairs(body.as_ref().and_then(|b| b.get(tags_at))),
+            arn,
+            account: owner,
+            policy,
+        })
     }
 }
 
@@ -263,13 +484,81 @@ impl AuthzEvaluator for AwsEvaluator {
             _ => (String::new(), String::new()),
         };
         let account = req.principal.account.clone().unwrap_or(account);
-        // Root and unauthenticated callers (the default test credentials) are not restricted.
-        if arn.ends_with(":root") || arn.is_empty() || req.principal.kind == "anonymous" {
+        // Unauthenticated callers (the default test credentials) are not restricted.
+        if arn.is_empty() || req.principal.kind == "anonymous" {
             return Decision::Allow {
-                matched: vec!["root".into()],
+                matched: vec!["anonymous".into()],
             };
         }
-        let (kind, name) = if let Some(rest) = arn.split(":assumed-role/").nth(1) {
+        let sb = SandboxId(
+            req.context
+                .get("mcle:sandbox")
+                .cloned()
+                .unwrap_or_else(|| "default".into()),
+        );
+        let service = req.context.get("mcle:service").map_or("", String::as_str);
+        let target = req
+            .resource
+            .as_deref()
+            .and_then(|r| self.target(&sb, service, &account, &region, r));
+        let resource = target
+            .as_ref()
+            .map(|t| t.arn.clone())
+            .or_else(|| req.resource.clone());
+        let mut ctx = req.context.clone();
+        ctx.insert("aws:PrincipalAccount".into(), account.clone());
+        ctx.insert("aws:RequestedRegion".into(), region);
+        if let Some(t) = &target {
+            ctx.insert("aws:ResourceAccount".into(), t.account.clone());
+            for (k, v) in &t.tags {
+                ctx.insert(format!("aws:ResourceTag/{k}"), v.clone());
+            }
+        }
+
+        if let Some(d @ Decision::Deny { .. }) = crate::orgs::scp_decision(
+            &self.host,
+            &sb,
+            &account,
+            &req.action,
+            resource.as_deref(),
+            &ctx,
+        ) {
+            return d;
+        }
+        let mut limits = Vec::new();
+        let session = req
+            .principal
+            .access_key
+            .as_deref()
+            .and_then(|k| crate::sessions::lookup(&self.host, k));
+        if let Some(s) = &session {
+            for (k, v) in &s.tags {
+                ctx.insert(format!("aws:PrincipalTag/{k}"), v.clone());
+            }
+            let mut docs: Vec<(String, Value)> = s
+                .policy
+                .as_deref()
+                .and_then(|p| serde_json::from_str(p).ok())
+                .map(|d| ("session/inline".to_string(), d))
+                .into_iter()
+                .collect();
+            for a in &s.policy_arns {
+                if let Some(d) = self.policy_doc(&sb, &account, a) {
+                    docs.push((a.clone(), d));
+                }
+            }
+            if s.policy.is_some() || !s.policy_arns.is_empty() {
+                limits.push(Limit {
+                    kind: "session policy",
+                    docs,
+                });
+            }
+        }
+
+        let root = format!("arn:aws:iam::{account}:root");
+        let (kind, name) = if arn.ends_with(":root") {
+            ("root", "")
+        } else if let Some(rest) = arn.split(":assumed-role/").nth(1) {
             ("role", rest.split('/').next().unwrap_or_default())
         } else if arn.contains(":user/") {
             ("user", arn.rsplit('/').next().unwrap_or_default())
@@ -278,34 +567,97 @@ impl AuthzEvaluator for AwsEvaluator {
                 matched: vec![format!("unrestricted principal {arn}")],
             };
         };
-        let sb = SandboxId(
-            req.context
-                .get("mcle:sandbox")
-                .cloned()
-                .unwrap_or_else(|| "default".into()),
-        );
-        let Some(rec) = self.crud.get(&sb, kind, &format!("{account}/{name}")) else {
-            return Decision::Deny {
-                reason: format!("IAM {kind} {name} does not exist"),
-                matched: vec![],
+        let (caller_arn, identity) = if kind == "root" {
+            ctx.insert("aws:PrincipalArn".into(), root.clone());
+            (
+                root.clone(),
+                Decision::Allow {
+                    matched: vec!["root".into()],
+                },
+            )
+        } else {
+            let Some(rec) = self.crud.get(&sb, kind, &format!("{account}/{name}")) else {
+                return Decision::Deny {
+                    reason: format!("IAM {kind} {name} does not exist"),
+                    matched: vec![],
+                };
             };
-        };
-        let docs = self.documents(&sb, &account, kind, name, &rec.body);
-        let mut ctx = req.context.clone();
-        ctx.insert(
-            "aws:PrincipalArn".into(),
-            rec.body
+            let principal_arn = rec
+                .body
                 .get("Arn")
                 .and_then(Value::as_str)
                 .unwrap_or(arn)
-                .to_string(),
-        );
-        ctx.insert("aws:PrincipalAccount".into(), account);
-        ctx.insert("aws:RequestedRegion".into(), region);
-        if kind == "user" {
-            ctx.insert("aws:username".into(), name.to_string());
+                .to_string();
+            ctx.insert("aws:PrincipalArn".into(), principal_arn.clone());
+            for (k, v) in tag_pairs(rec.body.get("Tags")) {
+                ctx.entry(format!("aws:PrincipalTag/{k}")).or_insert(v);
+            }
+            if let Some(b) = rec.body["PermissionsBoundary"]["PermissionsBoundaryArn"].as_str() {
+                limits.push(Limit {
+                    kind: "permissions boundary",
+                    docs: self
+                        .policy_doc(&sb, &account, b)
+                        .map(|d| (b.to_string(), d))
+                        .into_iter()
+                        .collect(),
+                });
+            }
+            if kind == "user" {
+                ctx.insert("aws:username".into(), name.to_string());
+            }
+            let docs = self.documents(&sb, &account, kind, name, &rec.body);
+            let d = evaluate_documents(&docs, &req.action, resource.as_deref(), &ctx);
+            if let Decision::Deny { reason, matched } = &d {
+                if reason == "explicit deny" {
+                    return Decision::Deny {
+                        reason: "explicit deny in an identity-based policy".into(),
+                        matched: matched.clone(),
+                    };
+                }
+            }
+            (principal_arn, d)
+        };
+
+        let action = req.action.as_str();
+        let Some(target) = target else {
+            return apply_limits(identity, &limits, action, resource.as_deref(), &ctx);
+        };
+        let caller = Caller {
+            arn: &caller_arn,
+            account: &account,
+        };
+        let (deny, allows) = match &target.policy {
+            Some(doc) => evaluate_resource_policy(
+                &format!("{}#policy", target.arn),
+                doc,
+                &caller,
+                &req.action,
+                resource.as_deref(),
+                &ctx,
+            ),
+            None => (None, vec![]),
+        };
+        if let Some(at) = deny {
+            return Decision::Deny {
+                reason: "explicit deny in a resource-based policy".into(),
+                matched: vec![at],
+            };
         }
-        evaluate_documents(&docs, &req.action, req.resource.as_deref(), &ctx)
+        let cross_account = target.account != account && !target.account.is_empty();
+        let d = match (identity, allows.is_empty(), cross_account) {
+            (Decision::Allow { mut matched }, false, _) => {
+                matched.extend(allows);
+                Decision::Allow { matched }
+            }
+            (Decision::Allow { matched }, true, false) => Decision::Allow { matched },
+            (_, false, false) => Decision::Allow { matched: allows },
+            (Decision::Allow { .. }, true, true) => Decision::Deny {
+                reason: format!("no resource-based policy allows the {} action", req.action),
+                matched: vec![],
+            },
+            (d, _, _) => d,
+        };
+        apply_limits(d, &limits, action, resource.as_deref(), &ctx)
     }
 }
 
@@ -350,5 +702,29 @@ mod tests {
         assert!(eval(doc.clone(), "s3:GetObject", Some("arn:aws:s3:::logs")));
         assert!(!eval(doc, "iam:GetRole", Some("arn:aws:s3:::logs")));
         assert!(glob("a*b?d", "aXXbcd", false) && !glob("a*b", "ab c", false));
+    }
+
+    #[test]
+    fn resource_policy_principals() {
+        let ctx = BTreeMap::new();
+        let doc = json!({"Statement": [
+            {"Sid": "role", "Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::1:role/app"}, "Action": "sqs:SendMessage", "Resource": "*"},
+            {"Sid": "acct", "Effect": "Allow", "Principal": {"AWS": "1"}, "Action": "sqs:*", "Resource": "*"},
+            {"Sid": "deny", "Effect": "Deny", "Principal": {"AWS": "arn:aws:iam::1:root"}, "Action": "sqs:PurgeQueue", "Resource": "*"},
+        ]});
+        let app = Caller {
+            arn: "arn:aws:iam::1:role/app",
+            account: "1",
+        };
+        let other = Caller {
+            arn: "arn:aws:iam::1:role/other",
+            account: "1",
+        };
+        let run = |c: &Caller, a: &str| {
+            evaluate_resource_policy("q", &doc, c, a, Some("arn:aws:sqs:r:1:q"), &ctx)
+        };
+        assert_eq!(run(&app, "sqs:SendMessage").1, vec!["q#role".to_string()]);
+        assert!(run(&other, "sqs:SendMessage").1.is_empty());
+        assert_eq!(run(&other, "sqs:PurgeQueue").0.as_deref(), Some("q#deny"));
     }
 }

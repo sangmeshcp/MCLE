@@ -6,6 +6,7 @@
 //! (if set; compared with the action's service prefix, e.g. `resource-controller`). Roles:
 //! Viewer/Reader grant read verbs (`retrieve`, `list`, `read`, `get`), Operator/Editor/Writer add
 //! write verbs, Administrator/Manager grant everything. A sandbox with no policies allows all.
+//! Context-based restriction rules (`cbr`) are checked first and apply either way.
 
 use mcle_sdk::{
     AuthzEvaluator, AuthzRequest, CloudId, Decision, Host, PolicySet, SandboxId, Store,
@@ -77,6 +78,25 @@ impl AuthzEvaluator for IbmEvaluator {
                 .cloned()
                 .unwrap_or_else(|| "default".into()),
         );
+        let account = req.principal.account.clone().unwrap_or_default();
+        if let Some(rule) = req.context.get("mcle:source-ip").and_then(|ip| {
+            crate::cbr::denied(
+                &self.host,
+                &sb,
+                &account,
+                &req.action,
+                req.resource.as_deref(),
+                ip,
+            )
+        }) {
+            return Decision::Deny {
+                reason: format!(
+                    "context-based restriction rule {rule} denies requests from {}",
+                    req.context["mcle:source-ip"]
+                ),
+                matched: vec![rule],
+            };
+        }
         let policies = all(&self.host, &sb, "policy");
         if policies.is_empty() {
             return Decision::Allow {
@@ -89,7 +109,6 @@ impl AuthzEvaluator for IbmEvaluator {
             .filter(|m| m["iam_id"] == me)
             .filter_map(|m| m["group_id"].as_str().map(str::to_string))
             .collect();
-        let account = req.principal.account.clone().unwrap_or_default();
         let service = req.action.split('.').next().unwrap_or_default();
         let mut matched = Vec::new();
         for p in &policies {

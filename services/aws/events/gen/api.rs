@@ -302,8 +302,8 @@ pub trait Api: Send + Sync {
     async fn put_events(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutEventsRequest>,
+    ) -> Result<PutEventsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_partner_events(
@@ -365,8 +365,8 @@ pub trait Api: Send + Sync {
     async fn test_event_pattern(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestEventPatternRequest>,
+    ) -> Result<TestEventPatternResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_resource(
@@ -699,7 +699,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_EVENTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutEventsRequest = decode(&input.body)?;
             encode(api.put_events(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_PARTNER_EVENTS => {
@@ -747,7 +747,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::TEST_EVENT_PATTERN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestEventPatternRequest = decode(&input.body)?;
             encode(
                 api.test_event_pattern(ctx, Request { body, raw: input })
                     .await?,

@@ -3,7 +3,7 @@ cloud = "ibm"
 name = "eventnotifications"
 display = "Event Notifications"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "pubsub"]
 owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
@@ -36,3 +36,68 @@ custom = true
 
 [ops.update_destination]
 custom = true
+
+[ops.send_notifications]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.create_sources]
+custom = true
+level = "L2"
+
+[ops.list_sources]
+custom = true
+level = "L2"
+
+[ops.get_source]
+custom = true
+level = "L2"
+
+[ops.update_source]
+custom = true
+level = "L2"
+
+[ops.delete_source]
+custom = true
+level = "L2"
+
+[ops.create_topic]
+custom = true
+level = "L2"
+
+[ops.list_topics]
+custom = true
+level = "L2"
+
+[ops.get_topic]
+custom = true
+level = "L2"
+
+[ops.replace_topic]
+custom = true
+level = "L2"
+
+[ops.delete_topic]
+custom = true
+level = "L2"
+
+[ops.create_subscription]
+custom = true
+level = "L2"
+
+[ops.list_subscriptions]
+custom = true
+level = "L2"
+
+[ops.get_subscription]
+custom = true
+level = "L2"
+
+[ops.update_subscription]
+custom = true
+level = "L2"
+
+[ops.delete_subscription]
+custom = true
+level = "L2"

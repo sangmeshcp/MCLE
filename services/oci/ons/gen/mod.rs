@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "ons",
     display: "Notifications",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "pubsub"],
     protocol: "ociRest",
     signing_name: "",
 };
@@ -25,11 +25,12 @@ pub mod op {
     pub const GET_TOPIC: OpId = OpId(5);
     pub const LIST_SUBSCRIPTIONS: OpId = OpId(6);
     pub const LIST_TOPICS: OpId = OpId(7);
-    pub const UPDATE_SUBSCRIPTION: OpId = OpId(8);
-    pub const UPDATE_TOPIC: OpId = OpId(9);
+    pub const PUBLISH_MESSAGE: OpId = OpId(8);
+    pub const UPDATE_SUBSCRIPTION: OpId = OpId(9);
+    pub const UPDATE_TOPIC: OpId = OpId(10);
 }
 
-pub static OPS: [OpMeta; 10] = [
+pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "CreateSubscription",
         iam_action: IamAction("ONS_SUBSCRIPTION_CREATE"),
@@ -116,6 +117,17 @@ pub static OPS: [OpMeta; 10] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "PublishMessage",
+        iam_action: IamAction("ONS_TOPIC_PUBLISH"),
+        resource: ResourceExtractor::PathParam("topicId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -212,13 +224,21 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(8),
             matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20181201/topics/{topicId}/messages",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
+            matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20181201/subscriptions/{subscriptionId}",
                 query: &[],
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20181201/topics/{topicId}",

@@ -17,6 +17,7 @@ use time::format_description::well_known::Rfc3339;
 
 pub mod access;
 pub mod catalog;
+pub mod cbr;
 pub mod hash;
 pub mod records;
 pub mod tokens;
@@ -51,6 +52,9 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v1/profiles"),
     DetectionRule::PathPrefix("/v2/groups"),
     DetectionRule::PathPrefix("/v1/policies"),
+    DetectionRule::PathPrefix("/v1/zones"),
+    DetectionRule::PathPrefix("/v1/rules"),
+    DetectionRule::PathPrefix("/v1/account_settings/"),
     DetectionRule::PathPrefix("/identity/"),
     DetectionRule::PathPrefix("/instance_identity/"),
 ];
@@ -264,6 +268,15 @@ impl CloudAdapter for IbmAdapter {
     }
 
     fn render_error(&self, ctx: &RequestContext, protocol: &str, err: &CloudError) -> OpOutput {
+        let denied = err.details.get("iamDenied").map(|_| {
+            if protocol == "ibmS3" {
+                CloudError::access_denied("Access Denied").with_code("AccessDenied")
+            } else {
+                CloudError::access_denied("You are not authorized to perform this action.")
+                    .with_code("forbidden")
+            }
+        });
+        let err = denied.as_ref().unwrap_or(err);
         let code = if err.code.is_empty() {
             default_code(err.kind)
         } else {

@@ -29,8 +29,8 @@ pub trait Api: Send + Sync {
     async fn confirm_subscription(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ConfirmSubscriptionInput>,
+    ) -> Result<ConfirmSubscriptionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_platform_application(
@@ -211,15 +211,15 @@ pub trait Api: Send + Sync {
     async fn publish(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PublishInput>,
+    ) -> Result<PublishResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn publish_batch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PublishBatchInput>,
+    ) -> Result<PublishBatchResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_data_protection_policy(
@@ -345,7 +345,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CONFIRM_SUBSCRIPTION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ConfirmSubscriptionInput = decode(&input.body)?;
             encode(
                 api.confirm_subscription(ctx, Request { body, raw: input })
                     .await?,
@@ -518,11 +518,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUBLISH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PublishInput = decode(&input.body)?;
             encode(api.publish(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUBLISH_BATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PublishBatchInput = decode(&input.body)?;
             encode(api.publish_batch(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_DATA_PROTECTION_POLICY => {

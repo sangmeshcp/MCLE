@@ -68,6 +68,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn publish_message(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn update_subscription(
         &self,
         ctx: &RequestContext,
@@ -149,6 +156,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_TOPICS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_topics(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::PUBLISH_MESSAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.publish_message(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_SUBSCRIPTION => {
             let body: serde_json::Value = decode(&input.body)?;

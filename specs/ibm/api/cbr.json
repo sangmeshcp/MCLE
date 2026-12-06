@@ -1,0 +1,64 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Context Based Restrictions (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/context-based-restrictions and the ibm-platform-services Python SDK (ContextBasedRestrictionsV1).",
+ "paths": {
+  "/v1/zones": {
+   "post": {
+    "operationId": "create_zone",
+    "x-mcle-iam-action": "context-based-restrictions.zone.create"
+   },
+   "get": {
+    "operationId": "list_zones",
+    "x-mcle-iam-action": "context-based-restrictions.zone.read"
+   }
+  },
+  "/v1/zones/{zone_id}": {
+   "get": {
+    "operationId": "get_zone",
+    "x-mcle-iam-action": "context-based-restrictions.zone.read"
+   },
+   "put": {
+    "operationId": "replace_zone",
+    "x-mcle-iam-action": "context-based-restrictions.zone.update"
+   },
+   "delete": {
+    "operationId": "delete_zone",
+    "x-mcle-iam-action": "context-based-restrictions.zone.delete"
+   }
+  },
+  "/v1/rules": {
+   "post": {
+    "operationId": "create_rule",
+    "x-mcle-iam-action": "context-based-restrictions.policy.create"
+   },
+   "get": {
+    "operationId": "list_rules",
+    "x-mcle-iam-action": "context-based-restrictions.policy.read"
+   }
+  },
+  "/v1/rules/{rule_id}": {
+   "get": {
+    "operationId": "get_rule",
+    "x-mcle-iam-action": "context-based-restrictions.policy.read"
+   },
+   "put": {
+    "operationId": "replace_rule",
+    "x-mcle-iam-action": "context-based-restrictions.policy.update"
+   },
+   "delete": {
+    "operationId": "delete_rule",
+    "x-mcle-iam-action": "context-based-restrictions.policy.delete"
+   }
+  },
+  "/v1/account_settings/{account_id}": {
+   "get": {
+    "operationId": "get_account_settings",
+    "x-mcle-iam-action": "context-based-restrictions.account-settings.read"
+   }
+  }
+ }
+}

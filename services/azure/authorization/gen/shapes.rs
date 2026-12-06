@@ -4,6 +4,81 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DenyAssignment {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<DenyAssignmentProperties>>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DenyAssignmentListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<DenyAssignment>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DenyAssignmentPermission {
+    #[serde(rename = "actions", skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<String>>,
+    #[serde(rename = "condition", skip_serializing_if = "Option::is_none")]
+    pub condition: Option<String>,
+    #[serde(rename = "conditionVersion", skip_serializing_if = "Option::is_none")]
+    pub condition_version: Option<String>,
+    #[serde(rename = "dataActions", skip_serializing_if = "Option::is_none")]
+    pub data_actions: Option<Vec<String>>,
+    #[serde(rename = "notActions", skip_serializing_if = "Option::is_none")]
+    pub not_actions: Option<Vec<String>>,
+    #[serde(rename = "notDataActions", skip_serializing_if = "Option::is_none")]
+    pub not_data_actions: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DenyAssignmentProperties {
+    #[serde(rename = "condition", skip_serializing_if = "Option::is_none")]
+    pub condition: Option<String>,
+    #[serde(rename = "conditionVersion", skip_serializing_if = "Option::is_none")]
+    pub condition_version: Option<String>,
+    #[serde(rename = "createdBy", skip_serializing_if = "Option::is_none")]
+    pub created_by: Option<String>,
+    #[serde(rename = "createdOn", skip_serializing_if = "Option::is_none")]
+    pub created_on: Option<String>,
+    #[serde(rename = "denyAssignmentName", skip_serializing_if = "Option::is_none")]
+    pub deny_assignment_name: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(
+        rename = "doNotApplyToChildScopes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub do_not_apply_to_child_scopes: Option<bool>,
+    #[serde(rename = "excludePrincipals", skip_serializing_if = "Option::is_none")]
+    pub exclude_principals: Option<Vec<serde_json::Value>>,
+    #[serde(rename = "isSystemProtected", skip_serializing_if = "Option::is_none")]
+    pub is_system_protected: Option<bool>,
+    #[serde(rename = "permissions", skip_serializing_if = "Option::is_none")]
+    pub permissions: Option<Vec<DenyAssignmentPermission>>,
+    #[serde(rename = "principals", skip_serializing_if = "Option::is_none")]
+    pub principals: Option<Vec<serde_json::Value>>,
+    #[serde(rename = "scope", skip_serializing_if = "Option::is_none")]
+    pub scope: Option<String>,
+    #[serde(rename = "updatedBy", skip_serializing_if = "Option::is_none")]
+    pub updated_by: Option<String>,
+    #[serde(rename = "updatedOn", skip_serializing_if = "Option::is_none")]
+    pub updated_on: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Permission {
     #[serde(rename = "actions", skip_serializing_if = "Option::is_none")]
     pub actions: Option<Vec<String>>,

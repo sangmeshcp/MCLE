@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod abac;
 pub mod rbac;
 pub mod sas;
 pub mod shaper;
@@ -27,6 +28,8 @@ pub const DEFAULT_SUBSCRIPTION: &str = "00000000-0000-0000-0000-000000000000";
 const DATA_PLANES: &[(&str, &str)] = &[
     (".vault.azure.net", "vault"),
     (".blob.core.windows.net", "blob"),
+    (".queue.core.windows.net", "queue"),
+    (".eventgrid.azure.net", "eventgrid"),
 ];
 
 /// Route keys for a data-plane request: its raw `key=value` query pairs (`comp=metadata`) and
@@ -145,6 +148,52 @@ pub fn path_scope(path: &str) -> (Option<String>, Option<String>) {
     (sub, rg)
 }
 
+/// ARM's `AuthorizationFailed` for a missing role assignment.
+fn iam_denial(err: &CloudError) -> Option<CloudError> {
+    let d = err.details.get("iamDenied")?;
+    let s = |k: &str| d[k].as_str().unwrap_or_default();
+    let client = s("principal");
+    let scope = s("resource").replace("//", "/");
+    let action = match s("action").strip_prefix("{resourceType}") {
+        Some(verb) => format!("{}{verb}", rbac::resource_type(&scope).unwrap_or_default()),
+        None => s("action").to_string(),
+    };
+    if let Some(deny) = s("reason").strip_prefix("deny assignment ") {
+        return Some(
+            CloudError::access_denied(format!(
+                "The client '{client}' with object id '{client}' has permission to perform action '{action}' on scope '{scope}'; however, the access is denied because of the deny assignment {deny}."
+            ))
+            .with_code("DenyAssignmentAuthorizationFailed"),
+        );
+    }
+    Some(
+        CloudError::access_denied(format!(
+            "The client '{client}' with object id '{client}' does not have authorization to perform action '{}' over scope '{}' or the scope is invalid. If access was recently granted, please refresh your credentials.",
+            action, scope
+        ))
+        .with_code("AuthorizationFailed"),
+    )
+}
+
+/// Storage data planes answer an RBAC denial with their XML error.
+fn storage_denial(ctx: &RequestContext) -> OpOutput {
+    let code = "AuthorizationPermissionMismatch";
+    OpOutput {
+        status: 403,
+        headers: vec![
+            ("x-ms-error-code".into(), code.into()),
+            ("x-ms-request-id".into(), ctx.request_id.clone()),
+        ],
+        body: Body::Text {
+            content_type: "application/xml".into(),
+            data: format!(
+                "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>{code}</Code><Message>This request is not authorized to perform this operation using this permission.\nRequestId:{}</Message></Error>",
+                ctx.request_id
+            ),
+        },
+    }
+}
+
 impl CloudAdapter for AzureAdapter {
     fn cloud(&self) -> CloudId {
         CloudId::AZURE
@@ -173,7 +222,7 @@ impl CloudAdapter for AzureAdapter {
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() || data_plane(head) == Some("blob") {
+        if raw.is_empty() || matches!(data_plane(head), Some("blob" | "queue")) {
             return Ok(Value::Null);
         }
         if head
@@ -260,6 +309,13 @@ impl CloudAdapter for AzureAdapter {
     }
 
     fn render_error(&self, ctx: &RequestContext, _protocol: &str, err: &CloudError) -> OpOutput {
+        if matches!(ctx.service.as_str(), "blob" | "queue")
+            && err.details.get("iamDenied").is_some()
+        {
+            return storage_denial(ctx);
+        }
+        let denied = iam_denial(err);
+        let err = denied.as_ref().unwrap_or(err);
         let code = if err.code.is_empty() {
             default_code(err.kind)
         } else {

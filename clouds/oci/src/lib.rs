@@ -13,6 +13,7 @@ use mcle_sdk::{
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
+pub mod conditions;
 pub mod hash;
 pub mod identity;
 pub mod ocid;
@@ -95,11 +96,8 @@ impl CloudAdapter for OciAdapter {
 
     fn principal(&self, head: &RequestHead) -> Principal {
         let key = head.header("authorization").and_then(parse_oci_signature);
-        if let Some((sub, tenancy, ptype)) = key
-            .as_ref()
-            .and_then(|k| k.tenancy.strip_prefix("ST$"))
-            .and_then(principals::from_security_token)
-        {
+        let token = key.as_ref().and_then(|k| k.tenancy.strip_prefix("ST$"));
+        if let Some((sub, tenancy, ptype)) = token.and_then(principals::from_security_token) {
             return Principal {
                 cloud: Some(CloudId::OCI),
                 id: sub,
@@ -107,7 +105,9 @@ impl CloudAdapter for OciAdapter {
                 access_key: None,
                 account: Some(tenancy),
                 region: None,
-                claims: Value::Null,
+                claims: token
+                    .and_then(mcle_identity::jwt_claims)
+                    .unwrap_or(Value::Null),
             };
         }
         match key {
@@ -161,6 +161,13 @@ impl CloudAdapter for OciAdapter {
     }
 
     fn render_error(&self, _ctx: &RequestContext, _protocol: &str, err: &CloudError) -> OpOutput {
+        // OCI does not reveal whether a resource exists to a caller without access.
+        let denied = err.details.get("iamDenied").map(|_| {
+            CloudError::access_denied("Authorization failed or requested resource not found.")
+                .with_code("NotAuthorizedOrNotFound")
+                .with_status(404)
+        });
+        let err = denied.as_ref().unwrap_or(err);
         let code = if err.code.is_empty() {
             default_code(err.kind)
         } else {

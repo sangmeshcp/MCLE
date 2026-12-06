@@ -3,6 +3,7 @@
 pub mod authz;
 pub mod cbor;
 pub mod keys;
+pub mod orgs;
 pub mod query;
 pub mod sessions;
 pub mod shaper;
@@ -59,6 +60,57 @@ pub fn default_code(kind: ErrorKind) -> &'static str {
         ErrorKind::NotImplemented => "NotImplementedException",
         ErrorKind::Internal => "InternalFailure",
     }
+}
+
+/// The ARN AWS names in errors for a resource the request identified by name or URL.
+fn resource_arn(service: &str, scope: &Scope, r: &str) -> String {
+    let (account, region) = match scope {
+        Scope::Aws { account, region } => (account.as_str(), region.as_str()),
+        _ => ("", ""),
+    };
+    match service {
+        _ if r.starts_with("arn:") || r == "*" => r.to_string(),
+        "s3" => format!("arn:aws:s3:::{r}"),
+        "sqs" => format!(
+            "arn:aws:sqs:{region}:{account}:{}",
+            r.rsplit('/').next().unwrap_or(r)
+        ),
+        "kms" if !r.starts_with("alias/") => format!("arn:aws:kms:{region}:{account}:key/{r}"),
+        _ => r.to_string(),
+    }
+}
+
+/// The error AWS returns when IAM denies a request (`AccessDenied` for query/XML protocols).
+fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<CloudError> {
+    let d = err.details.get("iamDenied")?;
+    let s = |k: &str| d[k].as_str().unwrap_or_default();
+    let service = ctx.service.as_str();
+    let reason = s("reason");
+    let why = if let Some(r) = reason.strip_prefix("explicit deny") {
+        format!(" with an explicit deny{r}")
+    } else if reason.is_empty() {
+        String::new()
+    } else {
+        format!(" because {reason}")
+    };
+    let code = match protocol {
+        "awsQuery" | "restXml" | "ec2Query" => "AccessDenied",
+        _ => "AccessDeniedException",
+    };
+    Some(
+        CloudError::access_denied(format!(
+            "User: {} is not authorized to perform: {} on resource: {}{why}",
+            s("principal"),
+            s("action"),
+            resource_arn(service, &ctx.scope, s("resource"))
+        ))
+        .with_code(code)
+        // JSON services that keep their query error codes for older clients.
+        .with_details(match service {
+            "sqs" | "cloudwatch" => json!({"queryError": "AccessDenied"}),
+            _ => Value::Null,
+        }),
+    )
 }
 
 fn xml_escape(s: &str) -> String {
@@ -157,6 +209,9 @@ impl CloudAdapter for AwsAdapter {
                         user_id: k.user_id,
                         account: k.account,
                         expiration: String::new(),
+                        policy: None,
+                        policy_arns: vec![],
+                        tags: vec![],
                     })
                 });
                 Principal {
@@ -242,11 +297,16 @@ impl CloudAdapter for AwsAdapter {
     }
 
     fn render_error(&self, ctx: &RequestContext, protocol: &str, err: &CloudError) -> OpOutput {
+        let denied = iam_denial(err, protocol, ctx);
+        let err = denied.as_ref().unwrap_or(err);
         let code = if err.code.is_empty() {
             default_code(err.kind)
         } else {
             err.code.as_str()
         };
+        // Query-compatible services name the error shape in JSON and keep the query code
+        // (`details.queryError`) for query clients and `x-amzn-query-error`.
+        let query_code = err.details["queryError"].as_str().unwrap_or(code);
         match protocol {
             "rpcv2Cbor" => {
                 let body = serde_json::json!({
@@ -264,6 +324,7 @@ impl CloudAdapter for AwsAdapter {
                 o
             }
             "awsQuery" | "restXml" | "ec2Query" => {
+                let code = query_code;
                 let ty = if err.http_status < 500 {
                     "Sender"
                 } else {
@@ -298,6 +359,18 @@ impl CloudAdapter for AwsAdapter {
                 status: err.http_status,
                 headers: vec![
                     ("x-amzn-errortype".into(), code.to_string()),
+                    // Query-compatible JSON services (SQS) take the error code from here.
+                    (
+                        "x-amzn-query-error".into(),
+                        format!(
+                            "{query_code};{}",
+                            if err.http_status < 500 {
+                                "Sender"
+                            } else {
+                                "Receiver"
+                            }
+                        ),
+                    ),
                     (
                         "content-type".into(),
                         json_content_type(protocol)

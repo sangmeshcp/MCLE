@@ -4,8 +4,12 @@
 //! Evaluation: when a sandbox has no role assignments at all, RBAC is treated as unmodelled and
 //! every call is allowed. Otherwise the caller (token `oid`) needs an assignment whose scope
 //! contains the request's resource ID and whose role grants the action through
-//! `actions`/`dataActions` without a matching `notActions`/`notDataActions`.
+//! `actions`/`dataActions` without a matching `notActions`/`notDataActions`, and whose ABAC
+//! `condition`, if any, holds. Deny assignments are checked first and apply even when there are
+//! no role assignments.
 
+use crate::abac;
+use mcle_engine_crud::CrudEngine;
 use mcle_sdk::{
     AuthzEvaluator, AuthzRequest, CloudId, Decision, Host, PolicySet, SandboxId, Scope, Store,
 };
@@ -13,6 +17,9 @@ use serde_json::{json, Value};
 
 pub const ASSIGNMENTS: &str = "azure-rbac-assignments";
 pub const DEFINITIONS: &str = "azure-rbac-definitions";
+pub const DENY: &str = "azure-rbac-deny-assignments";
+/// The principal ID that stands for everyone in a deny assignment.
+pub const EVERYONE: &str = "00000000-0000-0000-0000-000000000000";
 
 /// (name, id, actions, notActions, dataActions).
 type BuiltIn = (
@@ -105,6 +112,10 @@ pub fn assignments(host: &Host) -> Store<Value> {
     Store::new(host.state.clone(), ASSIGNMENTS)
 }
 
+pub fn deny_assignments(host: &Host) -> Store<Value> {
+    Store::new(host.state.clone(), DENY)
+}
+
 pub fn definitions(host: &Host) -> Store<Value> {
     Store::new(host.state.clone(), DEFINITIONS)
 }
@@ -183,9 +194,8 @@ fn list<'a>(perm: &'a Value, key: &str) -> Vec<&'a str> {
         .collect()
 }
 
-/// Whether a role definition grants `action`.
-pub fn grants(def: &Value, action: &str) -> bool {
-    def.pointer("/properties/permissions")
+fn permits(perms: Option<&Value>, action: &str) -> bool {
+    perms
         .and_then(Value::as_array)
         .into_iter()
         .flatten()
@@ -196,6 +206,50 @@ pub fn grants(def: &Value, action: &str) -> bool {
                 && !list(p, "notDataActions").iter().any(|a| glob(a, action));
             control || data
         })
+}
+
+/// Whether a role definition grants `action`.
+pub fn grants(def: &Value, action: &str) -> bool {
+    permits(def.pointer("/properties/permissions"), action)
+}
+
+fn condition_holds(props: &Value, env: &abac::Env) -> bool {
+    match props["condition"].as_str().filter(|c| !c.trim().is_empty()) {
+        Some(c) => abac::evaluate(c, env),
+        None => true,
+    }
+}
+
+fn names(props: &Value, key: &str, who: &str) -> bool {
+    props[key].as_array().into_iter().flatten().any(|p| {
+        p["id"]
+            .as_str()
+            .is_some_and(|id| id.eq_ignore_ascii_case(who) || id == EVERYONE)
+    })
+}
+
+/// Whether deny assignment `d` blocks `who` from `env.action` on `env.id`.
+pub fn denies(d: &Value, who: &str, env: &abac::Env) -> bool {
+    let p = &d["properties"];
+    let scope = p["scope"].as_str().unwrap_or("/");
+    let in_scope = if p["doNotApplyToChildScopes"].as_bool() == Some(true) {
+        scope.trim_end_matches('/').eq_ignore_ascii_case(env.id)
+    } else {
+        contains(scope, env.id)
+    };
+    in_scope
+        && names(p, "principals", who)
+        && !p["excludePrincipals"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|x| {
+                x["id"]
+                    .as_str()
+                    .is_some_and(|id| id.eq_ignore_ascii_case(who))
+            })
+        && permits(p.get("permissions"), env.action)
+        && condition_holds(p, env)
 }
 
 /// `Microsoft.KeyVault/vaults` from `/subscriptions/…/providers/Microsoft.KeyVault/vaults/kv`.
@@ -238,14 +292,17 @@ impl AuthzEvaluator for AzureEvaluator {
                 .cloned()
                 .unwrap_or_else(|| "default".into()),
         );
-        let all = assignments(&self.host).list(&sb, "");
-        if all.is_empty() {
+        let service = req.context.get("mcle:service").map(String::as_str);
+        if req.principal.kind == "anonymous" && matches!(service, Some("blob" | "queue")) {
             return Decision::Allow {
-                matched: vec!["no role assignments (RBAC not modelled)".into()],
+                matched: vec!["shared key or SAS (RBAC does not apply)".into()],
             };
         }
         let id = match (&req.resource, &req.scope) {
             (Some(r), _) if r.starts_with("/subscriptions/") => r.clone(),
+            (Some(r), Scope::Azure { subscription, .. }) if r.contains(".blob.") => {
+                self.blob_id(&sb, &subscription.to_string(), r)
+            }
             (
                 _,
                 Scope::Azure {
@@ -264,16 +321,42 @@ impl AuthzEvaluator for AzureEvaluator {
             ),
             None => req.action.clone(),
         };
+        let env = abac::Env {
+            action: &action,
+            id: &id,
+            now: self.host.clock.now(),
+        };
+        let who = &req.principal.id;
+        for (_, d) in deny_assignments(&self.host).list(&sb, "") {
+            if denies(&d, who, &env) {
+                let p = &d["properties"];
+                return Decision::Deny {
+                    reason: format!(
+                        "deny assignment with name '{}' and Id '{}' at scope '{}'",
+                        p["denyAssignmentName"].as_str().unwrap_or_default(),
+                        d["name"].as_str().unwrap_or_default(),
+                        p["scope"].as_str().unwrap_or_default(),
+                    ),
+                    matched: vec![d["id"].as_str().unwrap_or_default().to_string()],
+                };
+            }
+        }
+        let all = assignments(&self.host).list(&sb, "");
+        if all.is_empty() {
+            return Decision::Allow {
+                matched: vec!["no role assignments (RBAC not modelled)".into()],
+            };
+        }
         let mut matched = Vec::new();
         for (_, a) in &all {
             let p = &a["properties"];
             if !p["principalId"]
                 .as_str()
-                .is_some_and(|x| x.eq_ignore_ascii_case(&req.principal.id))
+                .is_some_and(|x| x.eq_ignore_ascii_case(who))
             {
                 continue;
             }
-            if !contains(p["scope"].as_str().unwrap_or("/"), &id) {
+            if !contains(p["scope"].as_str().unwrap_or("/"), &id) || !condition_holds(p, &env) {
                 continue;
             }
             let guid = p["roleDefinitionId"]
@@ -300,6 +383,45 @@ impl AuthzEvaluator for AzureEvaluator {
         } else {
             Decision::Allow { matched }
         }
+    }
+}
+
+impl AzureEvaluator {
+    /// The ARM ID behind a blob data-plane resource (`acct.blob.core.windows.net/c/b`).
+    fn blob_id(&self, sb: &SandboxId, subscription: &str, resource: &str) -> String {
+        let (host, path) = resource.split_once('/').unwrap_or((resource, ""));
+        let account = host.split('.').next().unwrap_or_default();
+        let account = account.strip_suffix("-secondary").unwrap_or(account);
+        let suffix = format!("/storageaccounts/{}", account.to_ascii_lowercase());
+        let base = CrudEngine::new(&self.host)
+            .list(sb, "account", "/")
+            .into_iter()
+            .find(|r| r.id.to_ascii_lowercase().ends_with(&suffix))
+            .and_then(|r| {
+                let (prefix, _) = r.id.rsplit_once("/providers/")?;
+                let segs: Vec<&str> = prefix.split('/').collect();
+                let rg = segs
+                    .iter()
+                    .position(|x| x.eq_ignore_ascii_case("resourceGroups"))
+                    .and_then(|i| segs.get(i + 1))?;
+                Some(format!(
+                    "/subscriptions/{}/resourceGroups/{rg}/providers/Microsoft.Storage/storageAccounts/{}",
+                    segs.get(2)?,
+                    r.name
+                ))
+            })
+            .unwrap_or_else(|| {
+                format!("/subscriptions/{subscription}/providers/Microsoft.Storage/storageAccounts/{account}")
+            });
+        let mut out = format!("{base}/blobServices/default");
+        let (container, blob) = path.split_once('/').unwrap_or((path, ""));
+        if !container.is_empty() && container != "*" {
+            out.push_str(&format!("/containers/{container}"));
+            if !blob.is_empty() && blob != "*" {
+                out.push_str(&format!("/blobs/{blob}"));
+            }
+        }
+        out
     }
 }
 

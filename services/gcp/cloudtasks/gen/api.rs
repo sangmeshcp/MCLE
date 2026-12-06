@@ -134,36 +134,36 @@ pub trait Api: Send + Sync {
     async fn projects_locations_queues_tasks_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateTaskRequest>,
+    ) -> Result<Task, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_queues_tasks_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_queues_tasks_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Task, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_queues_tasks_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListTasksResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_queues_tasks_run(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RunTaskRequest>,
+    ) -> Result<Task, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_queues_test_iam_permissions(
@@ -324,7 +324,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_QUEUES_TASKS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateTaskRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_queues_tasks_create(ctx, Request { body, raw: input })
                     .await?,
@@ -352,7 +352,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_QUEUES_TASKS_RUN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RunTaskRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_queues_tasks_run(ctx, Request { body, raw: input })
                     .await?,
