@@ -33,6 +33,7 @@ mcle-engine-pubsub = { path = "engines/pubsub" }
 mcle-engine-queue = { path = "engines/queue" }
 mcle-s3 = { path = "crates/mcle-s3" }
 mcle-engine-secrets = { path = "engines/secrets" }
+mcle-engine-kms = { path = "engines/kms" }
 mcle-cloud-aws = { path = "clouds/aws" }
 mcle-cloud-azure = { path = "clouds/azure" }
 mcle-cloud-gcp = { path = "clouds/gcp" }
@@ -50,7 +51,8 @@ http-body-util = "0.1"
 hyper = { version = "1", features = ["server", "client", "http1", "http2"] }
 hyper-util = { version = "0.1", features = ["tokio", "server", "server-auto", "server-graceful", "client-legacy", "http1", "http2"] }
 proptest = "1"
-rsa = "0.10"
+rsa = { version = "0.10", features = ["pkcs1v15", "hazmat"] }
+p256 = { version = "0.14", default-features = false, features = ["ecdsa", "pkcs8", "std"] }
 quick-xml = "0.42"
 ring = "0.17"
 rcgen = { version = "0.14", default-features = false, features = ["ring", "pem", "crypto"] }

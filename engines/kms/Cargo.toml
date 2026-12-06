@@ -1,0 +1,23 @@
+[package]
+name = "mcle-engine-kms"
+description = "MCLE engine: key versions and cryptographic operations."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mcle-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+base64.workspace = true
+ring.workspace = true
+rsa.workspace = true
+p256.workspace = true
+
+[dev-dependencies]
+mcle-core.workspace = true
+
+[lints]
+workspace = true
