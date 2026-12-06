@@ -32,6 +32,7 @@ mcle-engine-crud = { path = "engines/crud" }
 mcle-engine-object = { path = "engines/object" }
 mcle-engine-pubsub = { path = "engines/pubsub" }
 mcle-engine-log = { path = "engines/log" }
+mcle-wire-amqp = { path = "wire/amqp" }
 mcle-wire-kafka = { path = "wire/kafka" }
 mcle-engine-queue = { path = "engines/queue" }
 mcle-s3 = { path = "crates/mcle-s3" }

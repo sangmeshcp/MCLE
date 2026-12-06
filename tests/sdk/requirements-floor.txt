@@ -37,3 +37,4 @@ google-cloud-functions==1.21.0
 ibm-code-engine-sdk==4.21.2
 kafka-python==2.0.3
 confluent-kafka==2.6.0
+azure-eventhub==5.12.0

@@ -1,0 +1,28 @@
+[package]
+name = "mcle-wire-amqp"
+description = "MCLE wire server: AMQP 1.0 for Event Hubs over the log engine."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+fe2o3-amqp = { version = "0.14", default-features = false, features = ["acceptor"] }
+fe2o3-amqp-types = "0.14"
+mcle-engine-crud.workspace = true
+mcle-engine-log.workspace = true
+mcle-sdk.workspace = true
+serde_amqp = "0.14"
+serde_json.workspace = true
+time.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+mcle-core.workspace = true
+
+[lints]
+workspace = true

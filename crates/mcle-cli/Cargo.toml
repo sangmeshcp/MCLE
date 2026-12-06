@@ -25,6 +25,7 @@ mcle-core.workspace = true
 mcle-gateway.workspace = true
 mcle-persist.workspace = true
 mcle-sdk.workspace = true
+mcle-wire-amqp.workspace = true
 mcle-wire-kafka.workspace = true
 rsa.workspace = true
 tokio.workspace = true

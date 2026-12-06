@@ -9,7 +9,7 @@ use mcle_core::coverage::{render, violations, Strict};
 use mcle_core::CoreOptions;
 use mcle_gateway::{Gateway, GatewayConfig, RunningGateway, TlsSettings};
 use mcle_sdk::host::HostConfig;
-use mcle_sdk::IamMode;
+use mcle_sdk::{IamMode, SandboxId, WireServer};
 use serde_json::{json, Value};
 use std::net::{IpAddr, SocketAddr};
 use std::path::PathBuf;
@@ -178,7 +178,7 @@ struct ServerArgs {
     /// 0 picks a free port; see --port-file.
     #[arg(long, env = "MCLE_PORT")]
     port: Option<u16>,
-    /// Write `{"http": <port>, "url": ..., "kafka": <port>}` here once listening.
+    /// Write `{"http": <port>, "url": ..., "kafka": <port>, "amqp": <port>}` here once listening.
     #[arg(long, env = "MCLE_PORT_FILE")]
     port_file: Option<PathBuf>,
     /// Host used in generated URLs (e.g. a CI service alias).
@@ -218,6 +218,12 @@ struct ServerArgs {
     /// Do not serve the Kafka protocol.
     #[arg(long, env = "MCLE_NO_KAFKA")]
     no_kafka: bool,
+    /// AMQP 1.0 port (Event Hubs): 5672 for `start`, otherwise (or with `--port 0`) a free port.
+    #[arg(long, env = "MCLE_AMQP_PORT")]
+    amqp_port: Option<u16>,
+    /// Do not serve AMQP.
+    #[arg(long, env = "MCLE_NO_AMQP")]
+    no_amqp: bool,
 }
 
 enum Failure {
@@ -225,12 +231,46 @@ enum Failure {
     Bind(String),
 }
 
-fn start_kafka(a: &ServerArgs, gw: &Arc<Gateway>, default_port: u16) -> Result<(), Failure> {
-    let resolver = {
-        let gw = Arc::downgrade(gw);
-        Arc::new(move |user: &str| gw.upgrade()?.sandbox_by_access_key(user))
+type Resolver = Arc<dyn Fn(&str) -> Option<SandboxId> + Send + Sync>;
+
+fn resolver(gw: &Arc<Gateway>) -> Resolver {
+    let gw = Arc::downgrade(gw);
+    Arc::new(move |user: &str| gw.upgrade()?.sandbox_by_access_key(user))
+}
+
+/// Binds a wire server on its explicit port, or its standard one when the HTTP port is fixed.
+/// A busy standard port is a warning, not a failure.
+fn serve_wire(
+    a: &ServerArgs,
+    gw: &Gateway,
+    server: Arc<dyn WireServer>,
+    explicit: Option<u16>,
+    default_port: u16,
+    label: &str,
+) -> Result<(), Failure> {
+    let port = match explicit {
+        Some(p) => p,
+        None if default_port == 0 || a.port == Some(0) => 0,
+        None => server.default_port(),
     };
-    let mut server = mcle_wire_kafka::KafkaServer::new(gw.host()).with_resolver(resolver);
+    match gw.serve_wire(server, SocketAddr::new(a.bind, port)) {
+        Ok(_) => Ok(()),
+        Err(e) if explicit.is_none() && port != 0 => {
+            eprintln!(
+                "mcle: {label} not served, cannot bind {}:{port}: {e}",
+                a.bind
+            );
+            Ok(())
+        }
+        Err(e) => Err(Failure::Bind(format!(
+            "cannot bind {label} {}:{port}: {e}",
+            a.bind
+        ))),
+    }
+}
+
+fn start_kafka(a: &ServerArgs, gw: &Arc<Gateway>, default_port: u16) -> Result<(), Failure> {
+    let mut server = mcle_wire_kafka::KafkaServer::new(gw.host()).with_resolver(resolver(gw));
     if let Some(t) = gw.tls_acceptor() {
         server = server.with_tls(t);
     }
@@ -239,22 +279,15 @@ fn start_kafka(a: &ServerArgs, gw: &Arc<Gateway>, default_port: u16) -> Result<(
     } else if a.bind.is_unspecified() {
         server = server.with_advertised_host("localhost".into());
     }
-    let port = match a.kafka_port {
-        Some(p) => p,
-        None if default_port == 0 || a.port == Some(0) => 0,
-        None => 9092,
-    };
-    match gw.serve_wire(Arc::new(server), SocketAddr::new(a.bind, port)) {
-        Ok(_) => Ok(()),
-        Err(e) if a.kafka_port.is_none() && port != 0 => {
-            eprintln!("mcle: Kafka not served, cannot bind {}:{port}: {e}", a.bind);
-            Ok(())
-        }
-        Err(e) => Err(Failure::Bind(format!(
-            "cannot bind Kafka {}:{port}: {e}",
-            a.bind
-        ))),
+    serve_wire(a, gw, Arc::new(server), a.kafka_port, default_port, "Kafka")
+}
+
+fn start_amqp(a: &ServerArgs, gw: &Arc<Gateway>, default_port: u16) -> Result<(), Failure> {
+    let mut server = mcle_wire_amqp::AmqpServer::new(gw.host()).with_resolver(resolver(gw));
+    if let Some(t) = gw.tls_acceptor() {
+        server = server.with_tls(t);
     }
+    serve_wire(a, gw, Arc::new(server), a.amqp_port, default_port, "AMQP")
 }
 
 fn init_logging(format: &str) {
@@ -332,11 +365,15 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
     if !a.no_kafka {
         start_kafka(a, &gw, default_port)?;
     }
+    if !a.no_amqp {
+        start_amqp(a, &gw, default_port)?;
+    }
     if let Some(pf) = &a.port_file {
         let doc = json!({
             "http": running.addr.port(),
             "url": gw.host().config().public_base_url,
             "kafka": gw.port("kafka"),
+            "amqp": gw.port("amqp"),
         });
         std::fs::write(pf, doc.to_string())
             .map_err(|e| Failure::Config(format!("port file: {e}")))?;
@@ -387,13 +424,26 @@ fn env_pairs(gw: &Gateway) -> Vec<(String, String)> {
     for a in gw.adapters() {
         out.extend(a.env(&base));
     }
+    let host = base
+        .split("://")
+        .last()
+        .and_then(|h| h.rsplit_once(':').map(|(h, _)| h))
+        .unwrap_or("localhost");
     if let Some(p) = gw.port("kafka") {
-        let host = base
-            .split("://")
-            .last()
-            .and_then(|h| h.rsplit_once(':').map(|(h, _)| h))
-            .unwrap_or("localhost");
         out.push(("MCLE_KAFKA_BOOTSTRAP".to_string(), format!("{host}:{p}")));
+    }
+    if let Some(p) = gw.port("amqp") {
+        out.push((
+            "MCLE_AMQP_ENDPOINT".to_string(),
+            format!("amqp://{host}:{p}"),
+        ));
+        out.push((
+            "MCLE_EVENTHUB_CONNECTION_STRING".to_string(),
+            format!(
+                "Endpoint=sb://{host}:{p};SharedAccessKeyName=RootManageSharedAccessKey;\
+                 SharedAccessKey=mcle;UseDevelopmentEmulator=true"
+            ),
+        ));
     }
     if let Some(ca) = gw.ca() {
         out.extend(trust_env(&ca));

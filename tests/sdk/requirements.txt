@@ -35,3 +35,4 @@ google-cloud-functions
 ibm-code-engine-sdk
 kafka-python
 confluent-kafka
+azure-eventhub
