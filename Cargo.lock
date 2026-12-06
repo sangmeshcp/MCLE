@@ -1689,6 +1689,7 @@ dependencies = [
  "mcle-cloud-azure",
  "mcle-engine-crud",
  "mcle-engine-object",
+ "mcle-engine-pubsub",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

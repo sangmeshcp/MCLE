@@ -58,6 +58,14 @@ fn hide_url(v: &mut Value) {
     }
 }
 
+fn subscription_type(op: &str) -> &'static str {
+    if op.starts_with("SystemTopic") {
+        "eg_system_topic_subscription"
+    } else {
+        "eg_event_subscription"
+    }
+}
+
 impl EventGrid {
     fn custom(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
         let id = arm_id(&input.path);
@@ -71,16 +79,17 @@ impl EventGrid {
                     .ok_or_else(|| not_found("topic", parent))?;
                 Ok(json!({"key1": key(parent, 1), "key2": key(parent, 2)}))
             }
-            "TopicEventSubscriptions_GetFullUrl" => {
+            "TopicEventSubscriptions_GetFullUrl" | "SystemTopicEventSubscriptions_GetFullUrl" => {
                 let rec = engine
-                    .get(sb, "eg_event_subscription", &parent.to_ascii_lowercase())
+                    .get(sb, subscription_type(op), &parent.to_ascii_lowercase())
                     .ok_or_else(|| not_found("event subscription", parent))?;
                 let url = &rec.body["properties"]["destination"]["properties"]["endpointUrl"];
                 Ok(json!({"endpointUrl": url}))
             }
-            "TopicEventSubscriptions_GetDeliveryAttributes" => {
+            "TopicEventSubscriptions_GetDeliveryAttributes"
+            | "SystemTopicEventSubscriptions_GetDeliveryAttributes" => {
                 engine
-                    .get(sb, "eg_event_subscription", &parent.to_ascii_lowercase())
+                    .get(sb, subscription_type(op), &parent.to_ascii_lowercase())
                     .ok_or_else(|| not_found("event subscription", parent))?;
                 Ok(json!({"value": []}))
             }
@@ -116,8 +125,19 @@ impl ServiceFacade for EventGrid {
         let id = arm_id(&input.path);
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
-        let mut out = self.generic.serve(ctx, meta, input).await?;
         let verb = binding.verb;
+        // Subscription update parameters are the properties themselves, and the API answers 201.
+        let sub_update = verb == CrudVerb::Update
+            && binding.resource != "eg_topic"
+            && binding.resource != "eg_system_topic";
+        let mut input = input;
+        if sub_update && input.method.eq_ignore_ascii_case("PATCH") {
+            input.body = json!({"properties": input.body});
+        }
+        let mut out = self.generic.serve(ctx, meta, input).await?;
+        if sub_update && out.status == 200 {
+            out.status = 201;
+        }
         if verb == CrudVerb::Delete {
             delete_descendants(engine, sb, &id);
             return Ok(out);
@@ -140,7 +160,7 @@ impl ServiceFacade for EventGrid {
                 "https://{name}.{location}-1.eventgrid.azure.net/api/events"
             ));
             body["properties"]["metricResourceId"] = json!(rec.id.clone());
-        } else {
+        } else if ty != "eg_system_topic" {
             let dest = &mut body["properties"]["destination"]["properties"];
             if let Some(url) = dest["endpointUrl"].as_str() {
                 let base = url.split('?').next().unwrap_or(url).to_string();

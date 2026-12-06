@@ -939,8 +939,8 @@ pub trait Api: Send + Sync {
     async fn system_topic_event_subscriptions_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EventSubscription>,
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn system_topic_event_subscriptions_delete(
@@ -954,42 +954,42 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn system_topic_event_subscriptions_get_delivery_attributes(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<DeliveryAttributeListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn system_topic_event_subscriptions_get_full_url(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EventSubscriptionFullUrl, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn system_topic_event_subscriptions_list_by_system_topic(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<EventSubscriptionsListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn system_topic_event_subscriptions_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EventSubscriptionUpdateParameters>,
+    ) -> Result<EventSubscription, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn system_topics_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SystemTopic>,
+    ) -> Result<SystemTopic, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn system_topics_delete(
@@ -1003,28 +1003,28 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SystemTopic, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn system_topics_list_by_resource_group(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SystemTopicsListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn system_topics_list_by_subscription(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SystemTopicsListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn system_topics_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SystemTopicUpdateParameters>,
+    ) -> Result<SystemTopic, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn topic_event_subscriptions_create_or_update(
@@ -2208,7 +2208,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SYSTEM_TOPIC_EVENT_SUBSCRIPTIONS_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EventSubscription = decode(&input.body)?;
             encode(
                 api.system_topic_event_subscriptions_create_or_update(
                     ctx,
@@ -2262,14 +2262,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SYSTEM_TOPIC_EVENT_SUBSCRIPTIONS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EventSubscriptionUpdateParameters = decode(&input.body)?;
             encode(
                 api.system_topic_event_subscriptions_update(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::SYSTEM_TOPICS_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SystemTopic = decode(&input.body)?;
             encode(
                 api.system_topics_create_or_update(ctx, Request { body, raw: input })
                     .await?,
@@ -2304,7 +2304,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SYSTEM_TOPICS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SystemTopicUpdateParameters = decode(&input.body)?;
             encode(
                 api.system_topics_update(ctx, Request { body, raw: input })
                     .await?,

@@ -32,6 +32,18 @@ no_tags = "true"
 no_location = "true"
 defaults = '{"properties":{"provisioningState":"Succeeded","eventDeliverySchema":"EventGridSchema","retryPolicy":{"maxDeliveryAttempts":30,"eventTimeToLiveInMinutes":1440},"filter":{"subjectBeginsWith":"","subjectEndsWith":"","isSubjectCaseSensitive":false,"enableAdvancedFilteringOnArrays":true}}}'
 
+[crud.resources.eg_system_topic]
+type = "Microsoft.EventGrid/systemTopics"
+defaults = '{"properties":{"provisioningState":"Succeeded"}}'
+
+[crud.resources.eg_system_topic_subscription]
+delete_status = "202"
+create_status = "201"
+type = "Microsoft.EventGrid/systemTopics/eventSubscriptions"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"provisioningState":"Succeeded","eventDeliverySchema":"EventGridSchema","retryPolicy":{"maxDeliveryAttempts":30,"eventTimeToLiveInMinutes":1440},"filter":{"subjectBeginsWith":"","subjectEndsWith":"","isSubjectCaseSensitive":false,"enableAdvancedFilteringOnArrays":true}}}'
+
 [ops.Topics_CreateOrUpdate]
 crud = "eg_topic:upsert"
 level = "L2"
@@ -89,5 +101,57 @@ custom = true
 level = "L2"
 
 [ops.TopicEventSubscriptions_GetDeliveryAttributes]
+custom = true
+level = "L2"
+
+[ops.SystemTopics_CreateOrUpdate]
+crud = "eg_system_topic:upsert"
+level = "L2"
+
+[ops.SystemTopics_Get]
+crud = "eg_system_topic:read"
+level = "L2"
+
+[ops.SystemTopics_Update]
+crud = "eg_system_topic:update"
+level = "L2"
+
+[ops.SystemTopics_Delete]
+crud = "eg_system_topic:delete"
+level = "L2"
+
+[ops.SystemTopics_ListBySubscription]
+crud = "eg_system_topic:list"
+level = "L2"
+
+[ops.SystemTopics_ListByResourceGroup]
+crud = "eg_system_topic:list"
+level = "L2"
+
+[ops.SystemTopicEventSubscriptions_CreateOrUpdate]
+crud = "eg_system_topic_subscription:upsert"
+level = "L2"
+
+[ops.SystemTopicEventSubscriptions_Get]
+crud = "eg_system_topic_subscription:read"
+level = "L2"
+
+[ops.SystemTopicEventSubscriptions_Update]
+crud = "eg_system_topic_subscription:update"
+level = "L2"
+
+[ops.SystemTopicEventSubscriptions_Delete]
+crud = "eg_system_topic_subscription:delete"
+level = "L2"
+
+[ops.SystemTopicEventSubscriptions_ListBySystemTopic]
+crud = "eg_system_topic_subscription:list"
+level = "L2"
+
+[ops.SystemTopicEventSubscriptions_GetFullUrl]
+custom = true
+level = "L2"
+
+[ops.SystemTopicEventSubscriptions_GetDeliveryAttributes]
 custom = true
 level = "L2"

@@ -407,8 +407,8 @@ pub trait Api: Send + Sync {
     async fn management_policies_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ManagementPolicy>,
+    ) -> Result<ManagementPolicy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn management_policies_delete(
@@ -422,7 +422,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ManagementPolicy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn network_security_perimeter_configurations_get(
@@ -1244,7 +1244,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MANAGEMENT_POLICIES_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ManagementPolicy = decode(&input.body)?;
             encode(
                 api.management_policies_create_or_update(ctx, Request { body, raw: input })
                     .await?,

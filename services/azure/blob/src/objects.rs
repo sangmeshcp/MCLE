@@ -23,8 +23,8 @@ pub(crate) struct Container {
 }
 
 pub(crate) struct Objects {
-    engine: ObjectEngine,
-    host: Host,
+    pub(crate) engine: ObjectEngine,
+    pub(crate) host: Host,
 }
 
 fn http_date(t: OffsetDateTime) -> String {
@@ -33,7 +33,7 @@ fn http_date(t: OffsetDateTime) -> String {
         .replace("+0000", "GMT")
 }
 
-fn parse_http_date(s: &str) -> Option<OffsetDateTime> {
+pub(crate) fn parse_http_date(s: &str) -> Option<OffsetDateTime> {
     let s = s.trim().replace("GMT", "+0000");
     OffsetDateTime::parse(&s, &Rfc2822).ok()
 }

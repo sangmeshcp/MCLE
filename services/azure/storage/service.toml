@@ -30,6 +30,11 @@ no_location = "true"
 no_tags = "true"
 defaults = '{"properties":{"publicAccess":"None","defaultEncryptionScope":"$account-encryption-key","denyEncryptionScopeOverride":false,"hasImmutabilityPolicy":false,"hasLegalHold":false,"leaseState":"Available","leaseStatus":"Unlocked","deleted":false,"remainingRetentionDays":0,"metadata":{}}}'
 
+[crud.resources.management_policy]
+type = "Microsoft.Storage/storageAccounts/managementPolicies"
+no_location = "true"
+no_tags = "true"
+
 [ops.StorageAccounts_Create]
 crud = "account:upsert"
 level = "L1"
@@ -113,3 +118,15 @@ level = "L1"
 [ops.BlobContainers_List]
 crud = "container:list"
 level = "L1"
+
+[ops.ManagementPolicies_CreateOrUpdate]
+crud = "management_policy:upsert"
+level = "L2"
+
+[ops.ManagementPolicies_Get]
+crud = "management_policy:read"
+level = "L2"
+
+[ops.ManagementPolicies_Delete]
+crud = "management_policy:delete"
+level = "L2"
