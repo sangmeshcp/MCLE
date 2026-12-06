@@ -27,4 +27,4 @@ azure-eventgrid==4.20.0
 azure-mgmt-eventgrid==10.2.0
 azure-keyvault-keys==4.10.0
 google-cloud-kms==3.6.0
-keyprotect==2.3.1
+keyprotect==3.0.1

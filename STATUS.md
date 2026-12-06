@@ -106,7 +106,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
-| ibm | [Key Protect](#ibm-kms) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
+| ibm | [Key Protect](#ibm-kms) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T1 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
@@ -7985,17 +7985,17 @@ Key Protect — `mcle-svc-ibm-kms` — spec `specs/ibm/api/kms.json` (openapi, M
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_key` | L1 | ✔ | `kms.secrets.create` | custom | none | control |
-| `create_key_ring` | L1 | ✔ | `kms.keyrings.create` | custom | none | control |
-| `delete_key` | L1 | ✔ | `kms.secrets.delete` | custom | none | control |
-| `delete_key_ring` | L1 | ✔ | `kms.keyrings.delete` | custom | none | control |
-| `get_key` | L1 | ✔ | `kms.secrets.read` | custom | none | control |
-| `get_key_metadata` | L1 | ✔ | `kms.secrets.readmetadata` | custom | none | control |
-| `key_action` | L1 | ✔ | `kms.secrets.wrap` | custom | none | control |
-| `list_key_registrations` | L1 | ✔ | `kms.registrations.list` | custom | none | control |
-| `list_key_rings` | L1 | ✔ | `kms.keyrings.list` | custom | none | control |
-| `list_keys` | L1 | ✔ | `kms.secrets.list` | custom | none | control |
-| `patch_key` | L1 | ✔ | `kms.secrets.patch` | custom | none | control |
+| `create_key` | L2 | ✔ | `kms.secrets.create` | custom | none | control |
+| `create_key_ring` | L2 | ✔ | `kms.keyrings.create` | custom | none | control |
+| `delete_key` | L2 | ✔ | `kms.secrets.delete` | custom | none | control |
+| `delete_key_ring` | L2 | ✔ | `kms.keyrings.delete` | custom | none | control |
+| `get_key` | L2 | ✔ | `kms.secrets.read` | custom | none | control |
+| `get_key_metadata` | L2 | ✔ | `kms.secrets.readmetadata` | custom | none | control |
+| `key_action` | L2 | ✔ | `kms.secrets.wrap` | custom | none | control |
+| `list_key_registrations` | L2 | ✔ | `kms.registrations.list` | custom | none | control |
+| `list_key_rings` | L2 | ✔ | `kms.keyrings.list` | custom | none | control |
+| `list_keys` | L2 | ✔ | `kms.secrets.list` | custom | none | control |
+| `patch_key` | L2 | ✔ | `kms.secrets.patch` | custom | none | control |
 
 ### ibm-resourcecontroller
 
