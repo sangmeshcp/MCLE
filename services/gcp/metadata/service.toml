@@ -6,6 +6,7 @@ tier = "T0"
 engines = []
 owners = ["@mcle/gcp"]
 facade = "custom"
+signing_name = "metadata"
 
 [service.api]
 source = "MCLE-authored (Compute Engine VM metadata)"

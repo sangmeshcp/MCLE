@@ -307,11 +307,11 @@ impl ServiceFacade for Facade {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let host = request_host(&input);
-        if meta.name.starts_with("invoke.")
-            || host.ends_with(".a.run.app")
-            || host.ends_with(".cloudfunctions.net")
-        {
+        if host.ends_with(".a.run.app") || host.ends_with(".cloudfunctions.net") {
             return cf.invoke(ctx, &input).await;
+        }
+        if meta.name.starts_with("invoke.") {
+            return Err(CloudError::not_implemented("gcp", &input.path));
         }
         let parent = || {
             format!(

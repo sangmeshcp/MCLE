@@ -123,6 +123,9 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
     if host.ends_with(".a.run.app") || host.ends_with(".cloudfunctions.net") {
         return Some("cloudfunctions");
     }
+    if head.header("metadata-flavor").is_some() || host == "metadata.google.internal" {
+        return Some("metadata");
+    }
     host.strip_suffix(".googleapis.com")
         .filter(|h| !h.contains('.') && *h != "www")
 }

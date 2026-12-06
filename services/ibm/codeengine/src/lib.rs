@@ -430,7 +430,7 @@ impl ServiceFacade for CodeEngine {
             return self.invoke(ctx, &input, &host).await;
         }
         if meta.name.starts_with("invoke_function") {
-            return Err(not_found("Function", &input.path));
+            return Err(CloudError::not_implemented("ibm", &input.path));
         }
         let r = Req {
             ctx,

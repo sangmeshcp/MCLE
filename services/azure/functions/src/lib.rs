@@ -232,6 +232,16 @@ impl ServiceFacade for AzureFunctions {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let host = input
+            .header("host")
+            .unwrap_or_default()
+            .split(':')
+            .next()
+            .unwrap_or_default()
+            .to_ascii_lowercase();
+        if !host.ends_with(".azurewebsites.net") {
+            return Err(CloudError::not_implemented("azure", &input.path));
+        }
         let (site, scm) = self.site(ctx, &input)?;
         if !scm {
             if meta.name == "Host_GetStatus" {
