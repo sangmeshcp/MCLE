@@ -25,3 +25,6 @@ ibm-eventnotifications==0.20.0
 azure-storage-queue==12.13.0
 azure-eventgrid==4.20.0
 azure-mgmt-eventgrid==10.2.0
+azure-keyvault-keys==4.10.0
+google-cloud-kms==3.6.0
+keyprotect==3.0.1

@@ -155,8 +155,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_generate_random_bytes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GenerateRandomBytesRequest>,
+    ) -> Result<GenerateRandomBytesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_get(
@@ -211,15 +211,15 @@ pub trait Api: Send + Sync {
     async fn projects_locations_key_rings_crypto_keys_crypto_key_versions_asymmetric_decrypt(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AsymmetricDecryptRequest>,
+    ) -> Result<AsymmetricDecryptResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_crypto_keys_crypto_key_versions_asymmetric_sign(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<AsymmetricSignRequest>,
+    ) -> Result<AsymmetricSignResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_crypto_keys_crypto_key_versions_create(
@@ -268,14 +268,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<PublicKey, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_crypto_keys_crypto_key_versions_import(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ImportCryptoKeyVersionRequest>,
+    ) -> Result<CryptoKeyVersion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_crypto_keys_crypto_key_versions_import_trusted_key_wrapped_crypto_key_version(
@@ -295,22 +295,22 @@ pub trait Api: Send + Sync {
     async fn projects_locations_key_rings_crypto_keys_crypto_key_versions_mac_sign(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<MacSignRequest>,
+    ) -> Result<MacSignResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_crypto_keys_crypto_key_versions_mac_verify(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<MacVerifyRequest>,
+    ) -> Result<MacVerifyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_crypto_keys_crypto_key_versions_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CryptoKeyVersion>,
+    ) -> Result<CryptoKeyVersion, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_crypto_keys_crypto_key_versions_raw_decrypt(
@@ -337,8 +337,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_key_rings_crypto_keys_decrypt(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DecryptRequest>,
+    ) -> Result<DecryptResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_crypto_keys_delete(
@@ -351,8 +351,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_key_rings_crypto_keys_encrypt(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EncryptRequest>,
+    ) -> Result<EncryptResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_crypto_keys_get(
@@ -400,8 +400,8 @@ pub trait Api: Send + Sync {
     async fn projects_locations_key_rings_crypto_keys_update_primary_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateCryptoKeyPrimaryVersionRequest>,
+    ) -> Result<CryptoKey, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_delete(
@@ -428,15 +428,15 @@ pub trait Api: Send + Sync {
     async fn projects_locations_key_rings_import_jobs_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ImportJob>,
+    ) -> Result<ImportJob, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_import_jobs_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ImportJob, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_import_jobs_get_iam_policy(
@@ -450,7 +450,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListImportJobsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_key_rings_import_jobs_set_iam_policy(
@@ -726,7 +726,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_ekm_connections_verify_connectivity(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_GENERATE_RANDOM_BYTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GenerateRandomBytesRequest = decode(&input.body)?;
             encode(api.projects_locations_generate_random_bytes(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_GET => {
@@ -758,11 +758,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_key_rings_crypto_keys_create(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS_ASYMMETRIC_DECRYPT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AsymmetricDecryptRequest = decode(&input.body)?;
             encode(api.projects_locations_key_rings_crypto_keys_crypto_key_versions_asymmetric_decrypt(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS_ASYMMETRIC_SIGN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: AsymmetricSignRequest = decode(&input.body)?;
             encode(api.projects_locations_key_rings_crypto_keys_crypto_key_versions_asymmetric_sign(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS_CREATE => {
@@ -794,7 +794,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_key_rings_crypto_keys_crypto_key_versions_get_public_key(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS_IMPORT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ImportCryptoKeyVersionRequest = decode(&input.body)?;
             encode(api.projects_locations_key_rings_crypto_keys_crypto_key_versions_import(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS_IMPORT_TRUSTED_KEY_WRAPPED_CRYPTO_KEY_VERSION => {
@@ -806,15 +806,15 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_key_rings_crypto_keys_crypto_key_versions_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS_MAC_SIGN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: MacSignRequest = decode(&input.body)?;
             encode(api.projects_locations_key_rings_crypto_keys_crypto_key_versions_mac_sign(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS_MAC_VERIFY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: MacVerifyRequest = decode(&input.body)?;
             encode(api.projects_locations_key_rings_crypto_keys_crypto_key_versions_mac_verify(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CryptoKeyVersion = decode(&input.body)?;
             encode(api.projects_locations_key_rings_crypto_keys_crypto_key_versions_patch(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_CRYPTO_KEY_VERSIONS_RAW_DECRYPT => {
@@ -830,7 +830,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_key_rings_crypto_keys_crypto_key_versions_restore(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_DECRYPT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DecryptRequest = decode(&input.body)?;
             encode(api.projects_locations_key_rings_crypto_keys_decrypt(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_DELETE => {
@@ -838,7 +838,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_key_rings_crypto_keys_delete(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_ENCRYPT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EncryptRequest = decode(&input.body)?;
             encode(api.projects_locations_key_rings_crypto_keys_encrypt(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_GET => {
@@ -866,7 +866,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_key_rings_crypto_keys_test_iam_permissions(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_CRYPTO_KEYS_UPDATE_PRIMARY_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateCryptoKeyPrimaryVersionRequest = decode(&input.body)?;
             encode(api.projects_locations_key_rings_crypto_keys_update_primary_version(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_DELETE => {
@@ -882,7 +882,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_key_rings_get_iam_policy(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_IMPORT_JOBS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ImportJob = decode(&input.body)?;
             encode(api.projects_locations_key_rings_import_jobs_create(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_LOCATIONS_KEY_RINGS_IMPORT_JOBS_GET => {

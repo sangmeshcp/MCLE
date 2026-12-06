@@ -4,6 +4,64 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AsymmetricDecryptRequest {
+    #[serde(rename = "ciphertext", skip_serializing_if = "Option::is_none")]
+    pub ciphertext: Option<String>,
+    #[serde(rename = "ciphertextCrc32c", skip_serializing_if = "Option::is_none")]
+    pub ciphertext_crc32c: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AsymmetricDecryptResponse {
+    #[serde(rename = "plaintext", skip_serializing_if = "Option::is_none")]
+    pub plaintext: Option<String>,
+    #[serde(rename = "plaintextCrc32c", skip_serializing_if = "Option::is_none")]
+    pub plaintext_crc32c: Option<String>,
+    #[serde(rename = "protectionLevel", skip_serializing_if = "Option::is_none")]
+    pub protection_level: Option<String>,
+    #[serde(
+        rename = "verifiedCiphertextCrc32c",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub verified_ciphertext_crc32c: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AsymmetricSignRequest {
+    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
+    #[serde(rename = "dataCrc32c", skip_serializing_if = "Option::is_none")]
+    pub data_crc32c: Option<String>,
+    #[serde(rename = "digest", skip_serializing_if = "Option::is_none")]
+    pub digest: Option<Box<Digest>>,
+    #[serde(rename = "digestCrc32c", skip_serializing_if = "Option::is_none")]
+    pub digest_crc32c: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AsymmetricSignResponse {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "protectionLevel", skip_serializing_if = "Option::is_none")]
+    pub protection_level: Option<String>,
+    #[serde(rename = "signature", skip_serializing_if = "Option::is_none")]
+    pub signature: Option<String>,
+    #[serde(rename = "signatureCrc32c", skip_serializing_if = "Option::is_none")]
+    pub signature_crc32c: Option<String>,
+    #[serde(rename = "verifiedDataCrc32c", skip_serializing_if = "Option::is_none")]
+    pub verified_data_crc32c: Option<bool>,
+    #[serde(
+        rename = "verifiedDigestCrc32c",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub verified_digest_crc32c: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AuditConfig {
     #[serde(rename = "auditLogConfigs", skip_serializing_if = "Option::is_none")]
     pub audit_log_configs: Option<Vec<AuditLogConfig>>,
@@ -43,6 +101,15 @@ pub struct CertificateChains {
         skip_serializing_if = "Option::is_none"
     )]
     pub google_partition_certs: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ChecksummedData {
+    #[serde(rename = "crc32cChecksum", skip_serializing_if = "Option::is_none")]
+    pub crc32c_checksum: Option<String>,
+    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -147,7 +214,94 @@ pub struct CryptoKeyVersionTemplate {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DecryptRequest {
+    #[serde(
+        rename = "additionalAuthenticatedData",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_authenticated_data: Option<String>,
+    #[serde(
+        rename = "additionalAuthenticatedDataCrc32c",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_authenticated_data_crc32c: Option<String>,
+    #[serde(rename = "ciphertext", skip_serializing_if = "Option::is_none")]
+    pub ciphertext: Option<String>,
+    #[serde(rename = "ciphertextCrc32c", skip_serializing_if = "Option::is_none")]
+    pub ciphertext_crc32c: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DecryptResponse {
+    #[serde(rename = "plaintext", skip_serializing_if = "Option::is_none")]
+    pub plaintext: Option<String>,
+    #[serde(rename = "plaintextCrc32c", skip_serializing_if = "Option::is_none")]
+    pub plaintext_crc32c: Option<String>,
+    #[serde(rename = "protectionLevel", skip_serializing_if = "Option::is_none")]
+    pub protection_level: Option<String>,
+    #[serde(rename = "usedPrimary", skip_serializing_if = "Option::is_none")]
+    pub used_primary: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DestroyCryptoKeyVersionRequest {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Digest {
+    #[serde(rename = "externalMu", skip_serializing_if = "Option::is_none")]
+    pub external_mu: Option<String>,
+    #[serde(rename = "sha256", skip_serializing_if = "Option::is_none")]
+    pub sha256: Option<String>,
+    #[serde(rename = "sha384", skip_serializing_if = "Option::is_none")]
+    pub sha384: Option<String>,
+    #[serde(rename = "sha512", skip_serializing_if = "Option::is_none")]
+    pub sha512: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EncryptRequest {
+    #[serde(
+        rename = "additionalAuthenticatedData",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_authenticated_data: Option<String>,
+    #[serde(
+        rename = "additionalAuthenticatedDataCrc32c",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub additional_authenticated_data_crc32c: Option<String>,
+    #[serde(rename = "plaintext", skip_serializing_if = "Option::is_none")]
+    pub plaintext: Option<String>,
+    #[serde(rename = "plaintextCrc32c", skip_serializing_if = "Option::is_none")]
+    pub plaintext_crc32c: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EncryptResponse {
+    #[serde(rename = "ciphertext", skip_serializing_if = "Option::is_none")]
+    pub ciphertext: Option<String>,
+    #[serde(rename = "ciphertextCrc32c", skip_serializing_if = "Option::is_none")]
+    pub ciphertext_crc32c: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "protectionLevel", skip_serializing_if = "Option::is_none")]
+    pub protection_level: Option<String>,
+    #[serde(
+        rename = "verifiedAdditionalAuthenticatedDataCrc32c",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub verified_additional_authenticated_data_crc32c: Option<bool>,
+    #[serde(
+        rename = "verifiedPlaintextCrc32c",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub verified_plaintext_crc32c: Option<bool>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -177,6 +331,73 @@ pub struct ExternalProtectionLevelOptions {
     pub ekm_connection_key_path: Option<String>,
     #[serde(rename = "externalKeyUri", skip_serializing_if = "Option::is_none")]
     pub external_key_uri: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateRandomBytesRequest {
+    #[serde(rename = "lengthBytes", skip_serializing_if = "Option::is_none")]
+    pub length_bytes: Option<i64>,
+    #[serde(rename = "protectionLevel", skip_serializing_if = "Option::is_none")]
+    pub protection_level: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GenerateRandomBytesResponse {
+    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
+    #[serde(rename = "dataCrc32c", skip_serializing_if = "Option::is_none")]
+    pub data_crc32c: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImportCryptoKeyVersionRequest {
+    #[serde(rename = "algorithm", skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<String>,
+    #[serde(rename = "cryptoKeyVersion", skip_serializing_if = "Option::is_none")]
+    pub crypto_key_version: Option<String>,
+    #[serde(rename = "importJob", skip_serializing_if = "Option::is_none")]
+    pub import_job: Option<String>,
+    #[serde(rename = "rsaAesWrappedKey", skip_serializing_if = "Option::is_none")]
+    pub rsa_aes_wrapped_key: Option<String>,
+    #[serde(
+        rename = "trustedWrappingEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub trusted_wrapping_enabled: Option<bool>,
+    #[serde(rename = "wrappedKey", skip_serializing_if = "Option::is_none")]
+    pub wrapped_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImportJob {
+    #[serde(rename = "attestation", skip_serializing_if = "Option::is_none")]
+    pub attestation: Option<Box<KeyOperationAttestation>>,
+    #[serde(rename = "createTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<String>,
+    #[serde(rename = "cryptoKeyBackend", skip_serializing_if = "Option::is_none")]
+    pub crypto_key_backend: Option<String>,
+    #[serde(rename = "expireEventTime", skip_serializing_if = "Option::is_none")]
+    pub expire_event_time: Option<String>,
+    #[serde(rename = "expireTime", skip_serializing_if = "Option::is_none")]
+    pub expire_time: Option<String>,
+    #[serde(rename = "generateTime", skip_serializing_if = "Option::is_none")]
+    pub generate_time: Option<String>,
+    #[serde(rename = "importMethod", skip_serializing_if = "Option::is_none")]
+    pub import_method: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "protectionLevel", skip_serializing_if = "Option::is_none")]
+    pub protection_level: Option<String>,
+    #[serde(rename = "publicKey", skip_serializing_if = "Option::is_none")]
+    pub public_key: Option<Box<WrappingPublicKey>>,
+    #[serde(rename = "publicKeyFormat", skip_serializing_if = "Option::is_none")]
+    pub public_key_format: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -233,6 +454,17 @@ pub struct ListCryptoKeysResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListImportJobsResponse {
+    #[serde(rename = "importJobs", skip_serializing_if = "Option::is_none")]
+    pub import_jobs: Option<Vec<ImportJob>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "totalSize", skip_serializing_if = "Option::is_none")]
+    pub total_size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListKeyRingsResponse {
     #[serde(rename = "keyRings", skip_serializing_if = "Option::is_none")]
     pub key_rings: Option<Vec<KeyRing>>,
@@ -240,6 +472,63 @@ pub struct ListKeyRingsResponse {
     pub next_page_token: Option<String>,
     #[serde(rename = "totalSize", skip_serializing_if = "Option::is_none")]
     pub total_size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MacSignRequest {
+    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
+    #[serde(rename = "dataCrc32c", skip_serializing_if = "Option::is_none")]
+    pub data_crc32c: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MacSignResponse {
+    #[serde(rename = "mac", skip_serializing_if = "Option::is_none")]
+    pub mac: Option<String>,
+    #[serde(rename = "macCrc32c", skip_serializing_if = "Option::is_none")]
+    pub mac_crc32c: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "protectionLevel", skip_serializing_if = "Option::is_none")]
+    pub protection_level: Option<String>,
+    #[serde(rename = "verifiedDataCrc32c", skip_serializing_if = "Option::is_none")]
+    pub verified_data_crc32c: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MacVerifyRequest {
+    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
+    #[serde(rename = "dataCrc32c", skip_serializing_if = "Option::is_none")]
+    pub data_crc32c: Option<String>,
+    #[serde(rename = "mac", skip_serializing_if = "Option::is_none")]
+    pub mac: Option<String>,
+    #[serde(rename = "macCrc32c", skip_serializing_if = "Option::is_none")]
+    pub mac_crc32c: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MacVerifyResponse {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "protectionLevel", skip_serializing_if = "Option::is_none")]
+    pub protection_level: Option<String>,
+    #[serde(rename = "success", skip_serializing_if = "Option::is_none")]
+    pub success: Option<bool>,
+    #[serde(rename = "verifiedDataCrc32c", skip_serializing_if = "Option::is_none")]
+    pub verified_data_crc32c: Option<bool>,
+    #[serde(rename = "verifiedMacCrc32c", skip_serializing_if = "Option::is_none")]
+    pub verified_mac_crc32c: Option<bool>,
+    #[serde(
+        rename = "verifiedSuccessIntegrity",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub verified_success_integrity: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -253,6 +542,25 @@ pub struct Policy {
     pub etag: Option<String>,
     #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
     pub version: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PublicKey {
+    #[serde(rename = "algorithm", skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "pem", skip_serializing_if = "Option::is_none")]
+    pub pem: Option<String>,
+    #[serde(rename = "pemCrc32c", skip_serializing_if = "Option::is_none")]
+    pub pem_crc32c: Option<String>,
+    #[serde(rename = "protectionLevel", skip_serializing_if = "Option::is_none")]
+    pub protection_level: Option<String>,
+    #[serde(rename = "publicKey", skip_serializing_if = "Option::is_none")]
+    pub public_key: Option<Box<ChecksummedData>>,
+    #[serde(rename = "publicKeyFormat", skip_serializing_if = "Option::is_none")]
+    pub public_key_format: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -280,4 +588,20 @@ pub struct TestIamPermissionsRequest {
 pub struct TestIamPermissionsResponse {
     #[serde(rename = "permissions", skip_serializing_if = "Option::is_none")]
     pub permissions: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateCryptoKeyPrimaryVersionRequest {
+    #[serde(rename = "cryptoKeyVersionId", skip_serializing_if = "Option::is_none")]
+    pub crypto_key_version_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WrappingPublicKey {
+    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
+    #[serde(rename = "pem", skip_serializing_if = "Option::is_none")]
+    pub pem: Option<String>,
 }

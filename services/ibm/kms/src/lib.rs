@@ -7,6 +7,7 @@ use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine;
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
+use mcle_engine_kms::{KeySpec, KmsEngine, KmsError};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -22,13 +23,17 @@ const RING_TYPE: &str = "application/vnd.ibm.kms.key_ring+json";
 const ACTIVE: u64 = 1;
 const DESTROYED: u64 = 5;
 
+/// Key Protect. Root keys' material is a kms engine key (`ibm/<instance>/<key id>`) whose
+/// versions carry their key version ids; standard keys keep their payload on the record.
 pub struct Kms {
     records: Records,
+    keys: KmsEngine,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Kms {
         records: Records::new(host),
+        keys: KmsEngine::new(host),
     })
 }
 
@@ -42,6 +47,42 @@ fn header<'a>(input: &'a OpInput, name: &str) -> Option<&'a str> {
 
 fn collection(ty: &str, items: Vec<Value>) -> Value {
     json!({"metadata": {"collectionType": ty, "collectionTotal": items.len()}, "resources": items})
+}
+
+fn material(guid: &str, id: &str) -> String {
+    format!("ibm/{guid}/{id}")
+}
+
+fn engine_error(e: KmsError) -> CloudError {
+    match e {
+        KmsError::InvalidCiphertext => {
+            records::invalid("The ciphertext was not wrapped with this key")
+                .with_code("UNPROCESSABLE_CIPHERTEXT_ERR")
+        }
+        KmsError::NotEnabled(_) => {
+            conflict("The key version is not active").with_code("KEY_ACTION_INVALID_STATE_ERR")
+        }
+        KmsError::InvalidInput(m) => bad(m).with_code("INVALID_PAYLOAD_ERR"),
+        other => CloudError::internal(format!("{other:?}")),
+    }
+}
+
+/// The `aad` strings as additional authenticated data.
+fn aad(body: &Value) -> Vec<u8> {
+    match body["aad"].as_array() {
+        Some(a) if !a.is_empty() => serde_json::to_vec(a).unwrap_or_default(),
+        _ => Vec::new(),
+    }
+}
+
+fn b64_field(body: &Value, field: &str) -> Result<Option<Vec<u8>>, CloudError> {
+    match body[field].as_str() {
+        None => Ok(None),
+        Some(s) => B64
+            .decode(s)
+            .map(Some)
+            .map_err(|_| bad(format!("{field} must be base64")).with_code("INVALID_FIELD_ERR")),
+    }
 }
 
 fn bad(msg: impl Into<String>) -> CloudError {
@@ -95,6 +136,18 @@ impl Kms {
             .ok_or_else(|| not_found("Key", id).with_code("KEY_NOT_FOUND_ERR"))
     }
 
+    /// `{id, creationDate}` of an engine version (the primary by default).
+    fn version_of(&self, r: &Req, mat: &str, id: Option<&str>) -> Result<Value, CloudError> {
+        let k = self
+            .keys
+            .get(&r.ctx.sandbox, mat)
+            .ok_or_else(|| CloudError::internal("missing key material"))?;
+        let v = k
+            .version(id.unwrap_or(&k.primary))
+            .ok_or_else(|| engine_error(KmsError::InvalidCiphertext))?;
+        Ok(json!({"id": v.meta["uuid"], "creationDate": mcle_cloud_ibm::ts(v.created)}))
+    }
+
     fn create_key(&self, r: &Req) -> Result<OpOutput, CloudError> {
         let req = r.input.body["resources"]
             .get(0)
@@ -123,6 +176,32 @@ impl Kms {
             return Err(bad("payload must be base64").with_code("INVALID_PAYLOAD_ERR"));
         }
         let id = self.records.uuid();
+        if !extractable {
+            let payload = b64_field(&req, "payload")?.filter(|p| !p.is_empty());
+            if payload.as_ref().is_some_and(|p| p.len() != 32) {
+                return Err(
+                    bad("Only 256-bit root keys can be imported into this emulator")
+                        .with_code("INVALID_PAYLOAD_ERR"),
+                );
+            }
+            let v = self
+                .keys
+                .create(
+                    &r.ctx.sandbox,
+                    &material(r.guid(), &id),
+                    KeySpec::Symmetric,
+                    payload,
+                )
+                .map_err(engine_error)?;
+            self.keys
+                .set_meta(
+                    &r.ctx.sandbox,
+                    &material(r.guid(), &id),
+                    &v.id,
+                    json!({"uuid": id}),
+                )
+                .map_err(engine_error)?;
+        }
         let (account, _, _) = records::scope(r.ctx);
         let location = r.instance["region_id"].as_str().unwrap_or("us-south");
         let now = self.records.now();
@@ -136,8 +215,14 @@ impl Kms {
             "keyVersion": {"id": id, "creationDate": now},
             "dualAuthDelete": {"enabled": false},
             "_instance": r.guid(),
-            "_material": if imported { req["payload"].clone() } else { json!(B64.encode(self.records.uuid())) },
         });
+        if extractable {
+            key["_material"] = if imported {
+                req["payload"].clone()
+            } else {
+                json!(B64.encode(self.records.uuid()))
+            };
+        }
         if let Some(e) = req["expirationDate"].as_str() {
             key["expirationDate"] = json!(e);
         }
@@ -189,6 +274,10 @@ impl Kms {
                     }
                     Ok(())
                 })?;
+        self.keys.delete(
+            &r.ctx.sandbox,
+            &material(r.guid(), k["id"].as_str().unwrap_or_default()),
+        );
         let prefer = header(r.input, "prefer").unwrap_or_default();
         Ok(if prefer.contains("representation") {
             OpOutput::json(collection(KEY_TYPE, vec![view(&k)]))
@@ -233,48 +322,81 @@ impl Kms {
         }
         let body = &r.input.body;
         match action {
+            "wrap" | "unwrap" | "rewrap" | "rotate" if k["extractable"] == true => {
+                Err(bad("Standard keys cannot be used for key actions")
+                    .with_code("KEY_ACTION_INVALID_ERR"))
+            }
             "wrap" => {
-                if k["extractable"] == true {
-                    return Err(
-                        bad("standard keys cannot wrap").with_code("KEY_ACTION_INVALID_ERR")
-                    );
-                }
-                let plain = match body["plaintext"].as_str() {
-                    Some(p) => p.to_string(),
-                    None => B64.encode(self.records.uuid()),
+                let sb = &r.ctx.sandbox;
+                let mat = material(r.guid(), &kid);
+                let given = b64_field(body, "plaintext")?;
+                let plain = match &given {
+                    Some(p) => p.clone(),
+                    None => self.keys.random(32).map_err(engine_error)?,
                 };
-                let ciphertext =
-                    B64.encode(json!({"k": kid, "p": plain, "a": body["aad"]}).to_string());
-                let mut out = json!({"ciphertext": ciphertext, "keyVersion": {"id": kid}});
-                if body["plaintext"].is_null() {
-                    out["plaintext"] = json!(plain);
+                let ct = self
+                    .keys
+                    .encrypt(sb, &mat, None, &plain, &aad(body))
+                    .map_err(engine_error)?;
+                let mut out = json!({"ciphertext": B64.encode(ct), "keyVersion": self.version_of(r, &mat, None)?});
+                if given.is_none() {
+                    out["plaintext"] = json!(B64.encode(plain));
                 }
                 Ok(OpOutput::json(out))
             }
             "unwrap" | "rewrap" => {
-                let raw = body["ciphertext"].as_str().and_then(|c| B64.decode(c).ok());
-                let env: Value = raw
-                    .and_then(|b| serde_json::from_slice(&b).ok())
-                    .unwrap_or(Value::Null);
-                if env["k"] != kid.as_str() || env["a"] != body["aad"] {
-                    return Err(
-                        records::invalid("The ciphertext was not wrapped with this key")
-                            .with_code("UNPROCESSABLE_CIPHERTEXT_ERR"),
-                    );
-                }
-                let mut out = json!({"keyVersion": {"id": kid}});
+                let sb = &r.ctx.sandbox;
+                let mat = material(r.guid(), &kid);
+                let ct = b64_field(body, "ciphertext")?.unwrap_or_default();
+                let owner = KmsEngine::ciphertext_key(&ct)
+                    .filter(|(m, _, _)| *m == mat)
+                    .ok_or_else(|| engine_error(KmsError::InvalidCiphertext))?;
+                let d = self
+                    .keys
+                    .decrypt(sb, &ct, &aad(body))
+                    .map_err(engine_error)?;
+                let used = self.version_of(r, &mat, Some(&owner.1))?;
                 if action == "unwrap" {
-                    out["plaintext"] = env["p"].clone();
-                } else {
-                    out["ciphertext"] = body["ciphertext"].clone();
+                    return Ok(OpOutput::json(
+                        json!({"plaintext": B64.encode(d.plaintext), "keyVersion": used}),
+                    ));
                 }
-                Ok(OpOutput::json(out))
+                let new = self
+                    .keys
+                    .encrypt(sb, &mat, None, &d.plaintext, &aad(body))
+                    .map_err(engine_error)?;
+                let latest = self.version_of(r, &mat, None)?;
+                Ok(OpOutput::json(json!({
+                    "ciphertext": B64.encode(new),
+                    "keyVersion": latest,
+                    "rewrappedKeyVersion": latest,
+                })))
             }
             "rotate" => {
+                let sb = &r.ctx.sandbox;
+                let mat = material(r.guid(), &kid);
+                let payload = b64_field(body, "payload")?;
+                if k["imported"] == true && payload.is_none() {
+                    return Err(bad("A payload is required to rotate an imported key")
+                        .with_code("MISSING_PAYLOAD_ERR"));
+                }
+                if k["imported"] != true && payload.is_some() {
+                    return Err(bad("A payload cannot be given to rotate a generated key")
+                        .with_code("INVALID_PAYLOAD_ERR"));
+                }
+                let v = self
+                    .keys
+                    .add_version(sb, &mat, payload, true)
+                    .map_err(engine_error)?;
+                let uuid = self.records.uuid();
+                self.keys
+                    .set_meta(sb, &mat, &v.id, json!({"uuid": uuid}))
+                    .map_err(engine_error)?;
                 let now = self.records.now();
                 self.records.modify(r.ctx, &KEY, &kid, |k| {
                     k["lastRotateDate"] = json!(now);
                     k["lastUpdateDate"] = json!(now);
+                    k["keyVersion"] = json!({"id": uuid, "creationDate": now});
                     Ok(())
                 })?;
                 Ok(OpOutput::empty(204))
@@ -341,10 +463,14 @@ impl Kms {
         match op {
             "create_key" => self.create_key(r),
             "list_keys" => {
-                let state: Vec<u64> = r.input.query("state").map_or_else(
-                    || vec![0, 1, 2, 3],
-                    |s| s.split(',').filter_map(|x| x.parse().ok()).collect(),
-                );
+                let state: Vec<u64> = r
+                    .input
+                    .query("state")
+                    .filter(|s| !s.is_empty())
+                    .map_or_else(
+                        || vec![0, 1, 2, 3],
+                        |s| s.split(',').filter_map(|x| x.parse().ok()).collect(),
+                    );
                 let keys = self
                     .keys(r)
                     .into_iter()

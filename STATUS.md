@@ -25,7 +25,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
 | aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
-| aws | [Key Management Service](#aws-kms) | T0 | generic | 56 | 40 | 16 | 0 | 0 | 56/56 |
+| aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 74 | 17 | 0 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
@@ -52,7 +52,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T1 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
-| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 38 | 17 | 10 | 0 | 65/65 |
+| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 6 | 30 | 0 | 65/65 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T1 | custom | 84 | 74 | 10 | 0 | 0 | 84/84 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
@@ -68,7 +68,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T1 | custom | 76 | 68 | 8 | 0 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T1 | custom | 21 | 13 | 8 | 0 | 0 | 21/21 |
-| gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 69 | 18 | 0 | 0 | 87/87 |
+| gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 55 | 6 | 26 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T1 | custom | 16 | 8 | 8 | 0 | 0 | 16/16 |
 | gcp | [Cloud Tasks](#gcp-cloudtasks) | T1 | custom | 24 | 8 | 11 | 5 | 0 | 24/24 |
@@ -106,7 +106,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
-| ibm | [Key Protect](#ibm-kms) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
+| ibm | [Key Protect](#ibm-kms) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T1 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
@@ -125,7 +125,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Functions](#oci-functions) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
-| oci | [Key Management](#oci-kms) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| oci | [Key Management](#oci-kms) | T1 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
 | oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 43 | 0 | 43 | 0 | 0 | 43/43 |
 | oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
@@ -2167,62 +2167,62 @@ Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` 
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CancelKeyDeletion` | L0 | — | `kms:CancelKeyDeletion` | — | none | control |
+| `CancelKeyDeletion` | L2 | ✔ | `kms:CancelKeyDeletion` | custom | none | control |
 | `ConnectCustomKeyStore` | L0 | — | `kms:ConnectCustomKeyStore` | — | none | control |
-| `CreateAlias` | L1 | ✔ | `kms:CreateAlias` | alias:Create | none | control |
+| `CreateAlias` | L2 | ✔ | `kms:CreateAlias` | alias:Create | none | control |
 | `CreateCustomKeyStore` | L0 | — | `kms:CreateCustomKeyStore` | — | none | control |
 | `CreateGrant` | L0 | — | `kms:CreateGrant` | — | none | control |
-| `CreateKey` | L1 | ✔ | `kms:CreateKey` | key:Create | none | control |
+| `CreateKey` | L2 | ✔ | `kms:CreateKey` | key:Create | none | control |
 | `Decapsulate` | L0 | — | `kms:Decapsulate` | — | none | control |
-| `Decrypt` | L0 | — | `kms:Decrypt` | — | none | control |
-| `DeleteAlias` | L1 | ✔ | `kms:DeleteAlias` | alias:Delete | none | control |
+| `Decrypt` | L2 | ✔ | `kms:Decrypt` | custom | none | control |
+| `DeleteAlias` | L2 | ✔ | `kms:DeleteAlias` | alias:Delete | none | control |
 | `DeleteCustomKeyStore` | L0 | — | `kms:DeleteCustomKeyStore` | — | none | control |
-| `DeleteImportedKeyMaterial` | L0 | — | `kms:DeleteImportedKeyMaterial` | — | none | control |
+| `DeleteImportedKeyMaterial` | L2 | ✔ | `kms:DeleteImportedKeyMaterial` | custom | none | control |
 | `DeriveSharedSecret` | L0 | — | `kms:DeriveSharedSecret` | — | none | control |
 | `DescribeCustomKeyStores` | L0 | — | `kms:DescribeCustomKeyStores` | — | none | control |
-| `DescribeKey` | L1 | ✔ | `kms:DescribeKey` | key:Read | none | control |
-| `DisableKey` | L0 | — | `kms:DisableKey` | — | none | control |
-| `DisableKeyRotation` | L1 | ✔ | `kms:DisableKeyRotation` | key:Update | none | control |
+| `DescribeKey` | L2 | ✔ | `kms:DescribeKey` | key:Read | none | control |
+| `DisableKey` | L2 | ✔ | `kms:DisableKey` | custom | none | control |
+| `DisableKeyRotation` | L2 | ✔ | `kms:DisableKeyRotation` | custom | none | control |
 | `DisconnectCustomKeyStore` | L0 | — | `kms:DisconnectCustomKeyStore` | — | none | control |
-| `EnableKey` | L0 | — | `kms:EnableKey` | — | none | control |
-| `EnableKeyRotation` | L1 | ✔ | `kms:EnableKeyRotation` | key:Update | none | control |
+| `EnableKey` | L2 | ✔ | `kms:EnableKey` | custom | none | control |
+| `EnableKeyRotation` | L2 | ✔ | `kms:EnableKeyRotation` | custom | none | control |
 | `Encapsulate` | L0 | — | `kms:Encapsulate` | — | none | control |
-| `Encrypt` | L0 | — | `kms:Encrypt` | — | none | control |
-| `GenerateDataKey` | L0 | — | `kms:GenerateDataKey` | — | none | control |
-| `GenerateDataKeyPair` | L0 | — | `kms:GenerateDataKeyPair` | — | none | control |
-| `GenerateDataKeyPairWithoutPlaintext` | L0 | — | `kms:GenerateDataKeyPairWithoutPlaintext` | — | none | control |
-| `GenerateDataKeyWithoutPlaintext` | L0 | — | `kms:GenerateDataKeyWithoutPlaintext` | — | none | control |
-| `GenerateMac` | L0 | — | `kms:GenerateMac` | — | none | control |
-| `GenerateRandom` | L0 | — | `kms:GenerateRandom` | — | none | control |
+| `Encrypt` | L2 | ✔ | `kms:Encrypt` | custom | none | control |
+| `GenerateDataKey` | L2 | ✔ | `kms:GenerateDataKey` | custom | none | control |
+| `GenerateDataKeyPair` | L2 | ✔ | `kms:GenerateDataKeyPair` | custom | none | control |
+| `GenerateDataKeyPairWithoutPlaintext` | L2 | ✔ | `kms:GenerateDataKeyPairWithoutPlaintext` | custom | none | control |
+| `GenerateDataKeyWithoutPlaintext` | L2 | ✔ | `kms:GenerateDataKeyWithoutPlaintext` | custom | none | control |
+| `GenerateMac` | L2 | ✔ | `kms:GenerateMac` | custom | none | control |
+| `GenerateRandom` | L2 | ✔ | `kms:GenerateRandom` | custom | none | control |
 | `GetKeyLastUsage` | L0 | — | `kms:GetKeyLastUsage` | — | none | control |
-| `GetKeyPolicy` | L1 | ✔ | `kms:GetKeyPolicy` | key:Read | none | control |
-| `GetKeyRotationStatus` | L1 | ✔ | `kms:GetKeyRotationStatus` | key:Read | none | control |
-| `GetParametersForImport` | L0 | — | `kms:GetParametersForImport` | — | none | control |
-| `GetPublicKey` | L0 | — | `kms:GetPublicKey` | — | none | control |
-| `ImportKeyMaterial` | L0 | — | `kms:ImportKeyMaterial` | — | none | control |
-| `ListAliases` | L1 | ✔ | `kms:ListAliases` | alias:List | none | control |
+| `GetKeyPolicy` | L2 | ✔ | `kms:GetKeyPolicy` | key:Read | none | control |
+| `GetKeyRotationStatus` | L2 | ✔ | `kms:GetKeyRotationStatus` | custom | none | control |
+| `GetParametersForImport` | L2 | ✔ | `kms:GetParametersForImport` | custom | none | control |
+| `GetPublicKey` | L2 | ✔ | `kms:GetPublicKey` | custom | none | control |
+| `ImportKeyMaterial` | L2 | ✔ | `kms:ImportKeyMaterial` | custom | none | control |
+| `ListAliases` | L2 | ✔ | `kms:ListAliases` | alias:List | none | control |
 | `ListGrants` | L0 | — | `kms:ListGrants` | — | none | control |
-| `ListKeyPolicies` | L0 | — | `kms:ListKeyPolicies` | — | none | control |
-| `ListKeyRotations` | L0 | — | `kms:ListKeyRotations` | — | none | control |
-| `ListKeys` | L1 | ✔ | `kms:ListKeys` | key:List | none | control |
-| `ListResourceTags` | L1 | ✔ | `kms:ListResourceTags` | key:Read | none | control |
+| `ListKeyPolicies` | L2 | ✔ | `kms:ListKeyPolicies` | custom | none | control |
+| `ListKeyRotations` | L2 | ✔ | `kms:ListKeyRotations` | custom | none | control |
+| `ListKeys` | L2 | ✔ | `kms:ListKeys` | key:List | none | control |
+| `ListResourceTags` | L2 | ✔ | `kms:ListResourceTags` | key:Read | none | control |
 | `ListRetirableGrants` | L0 | — | `kms:ListRetirableGrants` | — | none | control |
-| `PutKeyPolicy` | L1 | ✔ | `kms:PutKeyPolicy` | key:Update | none | control |
-| `ReEncrypt` | L0 | — | `kms:ReEncrypt` | — | none | control |
+| `PutKeyPolicy` | L2 | ✔ | `kms:PutKeyPolicy` | key:Update | none | control |
+| `ReEncrypt` | L2 | ✔ | `kms:ReEncrypt` | custom | none | control |
 | `ReplicateKey` | L0 | — | `kms:ReplicateKey` | — | none | control |
 | `RetireGrant` | L0 | — | `kms:RetireGrant` | — | none | control |
 | `RevokeGrant` | L0 | — | `kms:RevokeGrant` | — | none | control |
-| `RotateKeyOnDemand` | L0 | — | `kms:RotateKeyOnDemand` | — | none | control |
-| `ScheduleKeyDeletion` | L1 | ✔ | `kms:ScheduleKeyDeletion` | key:Delete | none | control |
-| `Sign` | L0 | — | `kms:Sign` | — | none | control |
-| `TagResource` | L1 | ✔ | `kms:TagResource` | key:Update | none | control |
-| `UntagResource` | L0 | — | `kms:UntagResource` | — | none | control |
-| `UpdateAlias` | L1 | ✔ | `kms:UpdateAlias` | alias:Update | none | control |
+| `RotateKeyOnDemand` | L2 | ✔ | `kms:RotateKeyOnDemand` | custom | none | control |
+| `ScheduleKeyDeletion` | L2 | ✔ | `kms:ScheduleKeyDeletion` | custom | none | control |
+| `Sign` | L2 | ✔ | `kms:Sign` | custom | none | control |
+| `TagResource` | L2 | ✔ | `kms:TagResource` | key:Update | none | control |
+| `UntagResource` | L2 | ✔ | `kms:UntagResource` | custom | none | control |
+| `UpdateAlias` | L2 | ✔ | `kms:UpdateAlias` | alias:Update | none | control |
 | `UpdateCustomKeyStore` | L0 | — | `kms:UpdateCustomKeyStore` | — | none | control |
-| `UpdateKeyDescription` | L1 | ✔ | `kms:UpdateKeyDescription` | key:Update | none | control |
+| `UpdateKeyDescription` | L2 | ✔ | `kms:UpdateKeyDescription` | key:Update | none | control |
 | `UpdatePrimaryRegion` | L0 | — | `kms:UpdatePrimaryRegion` | — | none | control |
-| `Verify` | L0 | — | `kms:Verify` | — | none | control |
-| `VerifyMac` | L0 | — | `kms:VerifyMac` | — | none | control |
+| `Verify` | L2 | ✔ | `kms:Verify` | custom | none | control |
+| `VerifyMac` | L2 | ✔ | `kms:VerifyMac` | custom | none | control |
 
 ### aws-lambda
 
@@ -4010,12 +4010,12 @@ Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azur
 | `BackupKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/backup/action` | custom | none | data |
 | `BackupSecret` | L0 | — | `Microsoft.KeyVault/vaults/secrets/backup/action` | custom | none | data |
 | `CreateCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
-| `CreateKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/create/action` | custom | none | data |
+| `CreateKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/create/action` | custom | none | data |
 | `DeleteCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/delete` | custom | none | data |
 | `DeleteCertificateContacts` | L1 | ✔ | `Microsoft.KeyVault/vaults/certificatecontacts/delete` | custom | none | data |
 | `DeleteCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/delete` | custom | none | data |
 | `DeleteCertificateOperation` | L0 | — | `Microsoft.KeyVault/vaults/certificates/delete` | custom | none | data |
-| `DeleteKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/delete` | custom | none | data |
+| `DeleteKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/delete` | custom | none | data |
 | `DeleteSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/delete` | custom | none | data |
 | `GetCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
 | `GetCertificateContacts` | L1 | ✔ | `Microsoft.KeyVault/vaults/certificatecontacts/read` | custom | none | data |
@@ -4025,35 +4025,35 @@ Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azur
 | `GetCertificatePolicy` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
 | `GetCertificateVersions` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
 | `GetCertificates` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
-| `GetCurrentKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetCurrentKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
 | `GetCurrentSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/getSecret/action` | custom | none | data |
 | `GetDeletedCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
 | `GetDeletedCertificates` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
-| `GetDeletedKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
-| `GetDeletedKeys` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetDeletedKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetDeletedKeys` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
 | `GetDeletedSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
 | `GetDeletedSecrets` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
-| `GetKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
 | `GetKeyRotationPolicy` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/read` | custom | none | data |
-| `GetKeyVersions` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
-| `GetKeys` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
-| `GetRandomBytes` | L0 | — | `Microsoft.KeyVault/vaults/keys/rng/action` | custom | none | data |
+| `GetKeyVersions` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetKeys` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
+| `GetRandomBytes` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/rng/action` | custom | none | data |
 | `GetSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/getSecret/action` | custom | none | data |
 | `GetSecretVersions` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
 | `GetSecrets` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
 | `ImportCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
-| `ImportKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/import/action` | custom | none | data |
+| `ImportKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/import/action` | custom | none | data |
 | `MergeCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `PurgeDeletedCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/delete` | custom | none | data |
-| `PurgeDeletedKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/purge/action` | custom | none | data |
+| `PurgeDeletedKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/purge/action` | custom | none | data |
 | `PurgeDeletedSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/purge/action` | custom | none | data |
 | `RecoverDeletedCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
-| `RecoverDeletedKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/recover/action` | custom | none | data |
+| `RecoverDeletedKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/recover/action` | custom | none | data |
 | `RecoverDeletedSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/recover/action` | custom | none | data |
 | `RestoreCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `RestoreKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/restore/action` | custom | none | data |
 | `RestoreSecret` | L0 | — | `Microsoft.KeyVault/vaults/secrets/restore/action` | custom | none | data |
-| `RotateKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/rotate/action` | custom | none | data |
+| `RotateKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/rotate/action` | custom | none | data |
 | `SetCertificateContacts` | L1 | ✔ | `Microsoft.KeyVault/vaults/certificatecontacts/write` | custom | none | data |
 | `SetCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/write` | custom | none | data |
 | `SetSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/setSecret/action` | custom | none | data |
@@ -4061,16 +4061,16 @@ Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azur
 | `UpdateCertificateIssuer` | L0 | — | `Microsoft.KeyVault/vaults/certificatecas/write` | custom | none | data |
 | `UpdateCertificateOperation` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `UpdateCertificatePolicy` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
-| `UpdateKey` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/update/action` | custom | none | data |
+| `UpdateKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/update/action` | custom | none | data |
 | `UpdateKeyRotationPolicy` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/write` | custom | none | data |
 | `UpdateSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/writeMetadata/action` | custom | none | data |
-| `decrypt` | L0 | — | `Microsoft.KeyVault/vaults/keys/decrypt/action` | custom | none | data |
-| `encrypt` | L0 | — | `Microsoft.KeyVault/vaults/keys/encrypt/action` | custom | none | data |
+| `decrypt` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/decrypt/action` | custom | none | data |
+| `encrypt` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/encrypt/action` | custom | none | data |
 | `release` | L0 | — | `Microsoft.KeyVault/vaults/keys/release/action` | custom | none | data |
-| `sign` | L0 | — | `Microsoft.KeyVault/vaults/keys/sign/action` | custom | none | data |
-| `unwrapKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/unwrap/action` | custom | none | data |
-| `verify` | L0 | — | `Microsoft.KeyVault/vaults/keys/verify/action` | custom | none | data |
-| `wrapKey` | L0 | — | `Microsoft.KeyVault/vaults/keys/wrap/action` | custom | none | data |
+| `sign` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/sign/action` | custom | none | data |
+| `unwrapKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/unwrap/action` | custom | none | data |
+| `verify` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/verify/action` | custom | none | data |
+| `wrapKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/wrap/action` | custom | none | data |
 
 ### azure-loadbalancer
 
@@ -5306,52 +5306,52 @@ Cloud KMS — `mcle-svc-gcp-cloudkms` — spec `specs/gcp/api/cloudkms.v1.json` 
 | `projects.locations.ekmConnections.setIamPolicy` | L0 | — | `cloudkms.ekmConnections.setIamPolicy` | — | none | control |
 | `projects.locations.ekmConnections.testIamPermissions` | L0 | — | `cloudkms.ekmConnections.testIamPermissions` | — | none | control |
 | `projects.locations.ekmConnections.verifyConnectivity` | L0 | — | `cloudkms.ekmConnections.verifyConnectivity` | — | none | control |
-| `projects.locations.generateRandomBytes` | L0 | — | `cloudkms.generateRandomBytes` | — | none | control |
+| `projects.locations.generateRandomBytes` | L2 | ✔ | `cloudkms.generateRandomBytes` | custom | none | control |
 | `projects.locations.get` | L0 | — | `cloudkms.get` | — | none | control |
 | `projects.locations.getEkmConfig` | L0 | — | `cloudkms.getEkmConfig` | — | none | control |
 | `projects.locations.keyHandles.create` | L0 | — | `cloudkms.keyHandles.create` | — | create | control |
 | `projects.locations.keyHandles.get` | L0 | — | `cloudkms.keyHandles.get` | — | none | control |
 | `projects.locations.keyHandles.list` | L0 | — | `cloudkms.keyHandles.list` | — | none | control |
-| `projects.locations.keyRings.create` | L1 | ✔ | `cloudkms.keyRings.create` | key_ring:Create | none | control |
-| `projects.locations.keyRings.cryptoKeys.create` | L1 | ✔ | `cloudkms.cryptoKeys.create` | crypto_key:Create | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricDecrypt` | L0 | — | `cloudkms.cryptoKeyVersions.asymmetricDecrypt` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricSign` | L0 | — | `cloudkms.cryptoKeyVersions.asymmetricSign` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.create` | L1 | ✔ | `cloudkms.cryptoKeyVersions.create` | custom | none | control |
+| `projects.locations.keyRings.create` | L2 | ✔ | `cloudkms.keyRings.create` | key_ring:Create | none | control |
+| `projects.locations.keyRings.cryptoKeys.create` | L2 | ✔ | `cloudkms.cryptoKeys.create` | crypto_key:Create | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricDecrypt` | L2 | ✔ | `cloudkms.cryptoKeyVersions.asymmetricDecrypt` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricSign` | L2 | ✔ | `cloudkms.cryptoKeyVersions.asymmetricSign` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.create` | L2 | ✔ | `cloudkms.cryptoKeyVersions.create` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.decapsulate` | L0 | — | `cloudkms.cryptoKeyVersions.decapsulate` | — | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.delete` | L0 | — | `cloudkms.cryptoKeyVersions.delete` | — | delete | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.destroy` | L1 | ✔ | `cloudkms.cryptoKeyVersions.destroy` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.destroy` | L2 | ✔ | `cloudkms.cryptoKeyVersions.destroy` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.exportTrustedKeyWrappedCryptoKeyVersion` | L0 | — | `cloudkms.cryptoKeyVersions.exportTrustedKeyWrappedCryptoKeyVersion` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.get` | L1 | ✔ | `cloudkms.cryptoKeyVersions.get` | crypto_key_version:Read | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.getPublicKey` | L0 | — | `cloudkms.cryptoKeyVersions.getPublicKey` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.import` | L0 | — | `cloudkms.cryptoKeyVersions.import` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.get` | L2 | ✔ | `cloudkms.cryptoKeyVersions.get` | crypto_key_version:Read | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.getPublicKey` | L2 | ✔ | `cloudkms.cryptoKeyVersions.getPublicKey` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.import` | L2 | ✔ | `cloudkms.cryptoKeyVersions.import` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.importTrustedKeyWrappedCryptoKeyVersion` | L0 | — | `cloudkms.cryptoKeyVersions.importTrustedKeyWrappedCryptoKeyVersion` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.list` | L1 | ✔ | `cloudkms.cryptoKeyVersions.list` | crypto_key_version:List | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macSign` | L0 | — | `cloudkms.cryptoKeyVersions.macSign` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macVerify` | L0 | — | `cloudkms.cryptoKeyVersions.macVerify` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.patch` | L0 | — | `cloudkms.cryptoKeyVersions.update` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.list` | L2 | ✔ | `cloudkms.cryptoKeyVersions.list` | crypto_key_version:List | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macSign` | L2 | ✔ | `cloudkms.cryptoKeyVersions.macSign` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macVerify` | L2 | ✔ | `cloudkms.cryptoKeyVersions.macVerify` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.patch` | L2 | ✔ | `cloudkms.cryptoKeyVersions.update` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.rawDecrypt` | L0 | — | `cloudkms.cryptoKeyVersions.rawDecrypt` | — | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.rawEncrypt` | L0 | — | `cloudkms.cryptoKeyVersions.rawEncrypt` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.restore` | L1 | ✔ | `cloudkms.cryptoKeyVersions.restore` | custom | none | control |
-| `projects.locations.keyRings.cryptoKeys.decrypt` | L0 | — | `cloudkms.cryptoKeys.decrypt` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.restore` | L2 | ✔ | `cloudkms.cryptoKeyVersions.restore` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.decrypt` | L2 | ✔ | `cloudkms.cryptoKeys.decrypt` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.delete` | L0 | — | `cloudkms.cryptoKeys.delete` | — | delete | control |
-| `projects.locations.keyRings.cryptoKeys.encrypt` | L0 | — | `cloudkms.cryptoKeys.encrypt` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.get` | L1 | ✔ | `cloudkms.cryptoKeys.get` | crypto_key:Read | none | control |
+| `projects.locations.keyRings.cryptoKeys.encrypt` | L2 | ✔ | `cloudkms.cryptoKeys.encrypt` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.get` | L2 | ✔ | `cloudkms.cryptoKeys.get` | crypto_key:Read | none | control |
 | `projects.locations.keyRings.cryptoKeys.getIamPolicy` | L1 | ✔ | `cloudkms.cryptoKeys.getIamPolicy` | custom | none | control |
-| `projects.locations.keyRings.cryptoKeys.list` | L1 | ✔ | `cloudkms.cryptoKeys.list` | crypto_key:List | none | control |
-| `projects.locations.keyRings.cryptoKeys.patch` | L1 | ✔ | `cloudkms.cryptoKeys.update` | crypto_key:Update | none | control |
+| `projects.locations.keyRings.cryptoKeys.list` | L2 | ✔ | `cloudkms.cryptoKeys.list` | crypto_key:List | none | control |
+| `projects.locations.keyRings.cryptoKeys.patch` | L2 | ✔ | `cloudkms.cryptoKeys.update` | crypto_key:Update | none | control |
 | `projects.locations.keyRings.cryptoKeys.setIamPolicy` | L1 | ✔ | `cloudkms.cryptoKeys.setIamPolicy` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.testIamPermissions` | L1 | ✔ | `cloudkms.cryptoKeys.testIamPermissions` | custom | none | control |
-| `projects.locations.keyRings.cryptoKeys.updatePrimaryVersion` | L0 | — | `cloudkms.cryptoKeys.updatePrimaryVersion` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.updatePrimaryVersion` | L2 | ✔ | `cloudkms.cryptoKeys.updatePrimaryVersion` | custom | none | control |
 | `projects.locations.keyRings.delete` | L0 | — | `cloudkms.keyRings.delete` | — | delete | control |
-| `projects.locations.keyRings.get` | L1 | ✔ | `cloudkms.keyRings.get` | key_ring:Read | none | control |
+| `projects.locations.keyRings.get` | L2 | ✔ | `cloudkms.keyRings.get` | key_ring:Read | none | control |
 | `projects.locations.keyRings.getIamPolicy` | L1 | ✔ | `cloudkms.keyRings.getIamPolicy` | custom | none | control |
-| `projects.locations.keyRings.importJobs.create` | L0 | — | `cloudkms.importJobs.create` | — | none | control |
-| `projects.locations.keyRings.importJobs.get` | L0 | — | `cloudkms.importJobs.get` | — | none | control |
+| `projects.locations.keyRings.importJobs.create` | L2 | ✔ | `cloudkms.importJobs.create` | import_job:Create | none | control |
+| `projects.locations.keyRings.importJobs.get` | L2 | ✔ | `cloudkms.importJobs.get` | import_job:Read | none | control |
 | `projects.locations.keyRings.importJobs.getIamPolicy` | L0 | — | `cloudkms.importJobs.getIamPolicy` | — | none | control |
-| `projects.locations.keyRings.importJobs.list` | L0 | — | `cloudkms.importJobs.list` | — | none | control |
+| `projects.locations.keyRings.importJobs.list` | L2 | ✔ | `cloudkms.importJobs.list` | import_job:List | none | control |
 | `projects.locations.keyRings.importJobs.setIamPolicy` | L0 | — | `cloudkms.importJobs.setIamPolicy` | — | none | control |
 | `projects.locations.keyRings.importJobs.testIamPermissions` | L0 | — | `cloudkms.importJobs.testIamPermissions` | — | none | control |
-| `projects.locations.keyRings.list` | L1 | ✔ | `cloudkms.keyRings.list` | key_ring:List | none | control |
+| `projects.locations.keyRings.list` | L2 | ✔ | `cloudkms.keyRings.list` | key_ring:List | none | control |
 | `projects.locations.keyRings.setIamPolicy` | L1 | ✔ | `cloudkms.keyRings.setIamPolicy` | custom | none | control |
 | `projects.locations.keyRings.testIamPermissions` | L1 | ✔ | `cloudkms.keyRings.testIamPermissions` | custom | none | control |
 | `projects.locations.list` | L0 | — | `cloudkms.list` | — | none | control |
@@ -7985,17 +7985,17 @@ Key Protect — `mcle-svc-ibm-kms` — spec `specs/ibm/api/kms.json` (openapi, M
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_key` | L1 | ✔ | `kms.secrets.create` | custom | none | control |
-| `create_key_ring` | L1 | ✔ | `kms.keyrings.create` | custom | none | control |
-| `delete_key` | L1 | ✔ | `kms.secrets.delete` | custom | none | control |
-| `delete_key_ring` | L1 | ✔ | `kms.keyrings.delete` | custom | none | control |
-| `get_key` | L1 | ✔ | `kms.secrets.read` | custom | none | control |
-| `get_key_metadata` | L1 | ✔ | `kms.secrets.readmetadata` | custom | none | control |
-| `key_action` | L1 | ✔ | `kms.secrets.wrap` | custom | none | control |
-| `list_key_registrations` | L1 | ✔ | `kms.registrations.list` | custom | none | control |
-| `list_key_rings` | L1 | ✔ | `kms.keyrings.list` | custom | none | control |
-| `list_keys` | L1 | ✔ | `kms.secrets.list` | custom | none | control |
-| `patch_key` | L1 | ✔ | `kms.secrets.patch` | custom | none | control |
+| `create_key` | L2 | ✔ | `kms.secrets.create` | custom | none | control |
+| `create_key_ring` | L2 | ✔ | `kms.keyrings.create` | custom | none | control |
+| `delete_key` | L2 | ✔ | `kms.secrets.delete` | custom | none | control |
+| `delete_key_ring` | L2 | ✔ | `kms.keyrings.delete` | custom | none | control |
+| `get_key` | L2 | ✔ | `kms.secrets.read` | custom | none | control |
+| `get_key_metadata` | L2 | ✔ | `kms.secrets.readmetadata` | custom | none | control |
+| `key_action` | L2 | ✔ | `kms.secrets.wrap` | custom | none | control |
+| `list_key_registrations` | L2 | ✔ | `kms.registrations.list` | custom | none | control |
+| `list_key_rings` | L2 | ✔ | `kms.keyrings.list` | custom | none | control |
+| `list_keys` | L2 | ✔ | `kms.secrets.list` | custom | none | control |
+| `patch_key` | L2 | ✔ | `kms.secrets.patch` | custom | none | control |
 
 ### ibm-resourcecontroller
 
@@ -8539,23 +8539,33 @@ Key Management — `mcle-svc-oci-kms` — spec `specs/oci/api/kms.json` (openapi
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CancelKeyDeletion` | L1 | ✔ | `KEY_DELETE` | custom | none | control |
-| `CancelVaultDeletion` | L1 | ✔ | `VAULT_DELETE` | custom | none | control |
-| `CreateKey` | L1 | ✔ | `KEY_CREATE` | custom | none | control |
-| `CreateKeyVersion` | L1 | ✔ | `KEY_ROTATE` | custom | none | control |
-| `CreateVault` | L1 | ✔ | `VAULT_CREATE` | custom | none | control |
-| `DisableKey` | L1 | ✔ | `KEY_DISABLE` | custom | none | control |
-| `EnableKey` | L1 | ✔ | `KEY_ENABLE` | custom | none | control |
-| `GetKey` | L1 | ✔ | `KEY_READ` | custom | none | control |
-| `GetKeyVersion` | L1 | ✔ | `KEY_READ` | custom | none | control |
-| `GetVault` | L1 | ✔ | `VAULT_READ` | custom | none | control |
-| `ListKeyVersions` | L1 | ✔ | `KEY_READ` | custom | none | control |
-| `ListKeys` | L1 | ✔ | `KEY_INSPECT` | custom | none | control |
-| `ListVaults` | L1 | ✔ | `VAULT_INSPECT` | custom | none | control |
-| `ScheduleKeyDeletion` | L1 | ✔ | `KEY_DELETE` | custom | none | control |
-| `ScheduleVaultDeletion` | L1 | ✔ | `VAULT_DELETE` | custom | none | control |
-| `UpdateKey` | L1 | ✔ | `KEY_UPDATE` | custom | none | control |
-| `UpdateVault` | L1 | ✔ | `VAULT_UPDATE` | custom | none | control |
+| `CancelKeyDeletion` | L2 | ✔ | `KEY_DELETE` | custom | none | control |
+| `CancelKeyVersionDeletion` | L2 | ✔ | `KEY_DELETE` | custom | none | control |
+| `CancelVaultDeletion` | L2 | ✔ | `VAULT_DELETE` | custom | none | control |
+| `CreateKey` | L2 | ✔ | `KEY_CREATE` | custom | none | control |
+| `CreateKeyVersion` | L2 | ✔ | `KEY_ROTATE` | custom | none | control |
+| `CreateVault` | L2 | ✔ | `VAULT_CREATE` | custom | none | control |
+| `Decrypt` | L2 | ✔ | `KEY_DECRYPT` | custom | none | control |
+| `DisableKey` | L2 | ✔ | `KEY_DISABLE` | custom | none | control |
+| `EnableKey` | L2 | ✔ | `KEY_ENABLE` | custom | none | control |
+| `Encrypt` | L2 | ✔ | `KEY_ENCRYPT` | custom | none | control |
+| `GenerateDataEncryptionKey` | L2 | ✔ | `KEY_ENCRYPT` | custom | none | control |
+| `GetKey` | L2 | ✔ | `KEY_READ` | custom | none | control |
+| `GetKeyVersion` | L2 | ✔ | `KEY_READ` | custom | none | control |
+| `GetVault` | L2 | ✔ | `VAULT_READ` | custom | none | control |
+| `GetWrappingKey` | L2 | ✔ | `VAULT_READ` | custom | none | control |
+| `ImportKey` | L2 | ✔ | `KEY_IMPORT` | custom | none | control |
+| `ImportKeyVersion` | L2 | ✔ | `KEY_IMPORT` | custom | none | control |
+| `ListKeyVersions` | L2 | ✔ | `KEY_READ` | custom | none | control |
+| `ListKeys` | L2 | ✔ | `KEY_INSPECT` | custom | none | control |
+| `ListVaults` | L2 | ✔ | `VAULT_INSPECT` | custom | none | control |
+| `ScheduleKeyDeletion` | L2 | ✔ | `KEY_DELETE` | custom | none | control |
+| `ScheduleKeyVersionDeletion` | L2 | ✔ | `KEY_DELETE` | custom | none | control |
+| `ScheduleVaultDeletion` | L2 | ✔ | `VAULT_DELETE` | custom | none | control |
+| `Sign` | L2 | ✔ | `KEY_SIGN` | custom | none | control |
+| `UpdateKey` | L2 | ✔ | `KEY_UPDATE` | custom | none | control |
+| `UpdateVault` | L2 | ✔ | `VAULT_UPDATE` | custom | none | control |
+| `Verify` | L2 | ✔ | `KEY_VERIFY` | custom | none | control |
 
 ### oci-loadbalancer
 
