@@ -12,6 +12,7 @@ base64.workspace = true
 mcle-cloud-azure.workspace = true
 mcle-engine-crud.workspace = true
 mcle-engine-object.workspace = true
+mcle-engine-pubsub.workspace = true
 mcle-sdk.workspace = true
 serde.workspace = true
 serde_json.workspace = true

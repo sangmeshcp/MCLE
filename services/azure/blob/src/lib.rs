@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod events;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod objects;
@@ -207,7 +208,42 @@ impl Blob {
             name: container,
         };
         self.objects.adopt_legacy(self.engine(), &ctx.sandbox, &c)?;
-        self.objects.serve(ctx, op, &c, &name, input)
+        self.objects.sweep(self.engine(), ctx, &c);
+        let version = input.query("versionid").filter(|v| !v.is_empty());
+        let before = (op == "Blob_Delete")
+            .then(|| {
+                self.objects
+                    .engine
+                    .get(&ctx.sandbox, &c.key, &name, version)
+                    .ok()
+            })
+            .flatten();
+        let out = self.objects.serve(ctx, op, &c, &name, input)?;
+        if !(200..300).contains(&out.status) {
+            return Ok(out);
+        }
+        let api = match op {
+            "BlockBlob_Upload" => "PutBlob",
+            "BlockBlob_CommitBlockList" => "PutBlockList",
+            "BlockBlob_PutBlobFromUrl" => "PutBlobFromUrl",
+            "Blob_CopyFromURL" | "Blob_StartCopyFromURL" => "CopyBlob",
+            "Blob_Delete" => "DeleteBlob",
+            _ => return Ok(out),
+        };
+        let created = op != "Blob_Delete";
+        let v = if created {
+            self.objects
+                .engine
+                .get(&ctx.sandbox, &c.key, &name, None)
+                .ok()
+        } else {
+            before
+        };
+        if let Some(v) = v {
+            self.objects
+                .raise(self.engine(), ctx, &c, &name, created, api, &v);
+        }
+        Ok(out)
     }
 }
 

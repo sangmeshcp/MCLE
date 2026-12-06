@@ -25,7 +25,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     let shaper = adapter
         .crud_shaper(gen::MANIFEST.protocol)
         .unwrap_or_else(|| Arc::new(NoShaper));
-    Arc::new(Events {
+    let f = Arc::new(Events {
         generic: GenericCrudFacade::new(
             host,
             &gen::MANIFEST,
@@ -36,7 +36,12 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         queues: QueueEngine::new(host),
         host: host.clone(),
-    })
+    });
+    let handler = f.clone();
+    mcle_engine_pubsub::relay::on(host, "events", "aws:events:PutEvents", move |ctx, input| {
+        handler.put_events(ctx, input).map(|_| ())
+    });
+    f
 }
 
 #[async_trait::async_trait]

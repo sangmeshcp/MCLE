@@ -119,7 +119,11 @@ impl Events {
         }
     }
 
-    fn put_events(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
+    pub(crate) fn put_events(
+        &self,
+        ctx: &RequestContext,
+        body: &Value,
+    ) -> Result<Value, CloudError> {
         let entries = body["Entries"].as_array().cloned().unwrap_or_default();
         if entries.is_empty() || entries.len() > 10 {
             return Err(CloudError::invalid(

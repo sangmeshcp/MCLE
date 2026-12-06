@@ -122,3 +122,23 @@ iam_action = "storage.objects.create"
 custom = true
 level = "L2"
 plane = "data"
+
+[ops."notifications.insert"]
+iam_action = "storage.buckets.update"
+custom = true
+level = "L2"
+
+[ops."notifications.get"]
+iam_action = "storage.buckets.get"
+custom = true
+level = "L2"
+
+[ops."notifications.list"]
+iam_action = "storage.buckets.get"
+custom = true
+level = "L2"
+
+[ops."notifications.delete"]
+iam_action = "storage.buckets.update"
+custom = true
+level = "L2"

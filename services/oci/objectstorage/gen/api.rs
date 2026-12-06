@@ -54,6 +54,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_object_lifecycle_policy(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_bucket(
         &self,
         ctx: &RequestContext,
@@ -69,6 +76,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_object(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_object_lifecycle_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -132,6 +146,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_object(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_object_lifecycle_policy(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -216,6 +237,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_object(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DELETE_OBJECT_LIFECYCLE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_object_lifecycle_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_BUCKET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_bucket(ctx, Request { body, raw: input }).await?)
@@ -227,6 +255,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_OBJECT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_object(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_OBJECT_LIFECYCLE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_object_lifecycle_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::HEAD_BUCKET => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -275,6 +310,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::PUT_OBJECT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.put_object(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::PUT_OBJECT_LIFECYCLE_POLICY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.put_object_lifecycle_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::RENAME_OBJECT => {
             let body: serde_json::Value = decode(&input.body)?;

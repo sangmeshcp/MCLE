@@ -1,6 +1,8 @@
 //! S3 object operations on the shared object engine.
 
-use crate::{err, escape, md5, tag_set, tags_from_body, xml_output, S3Objects, NS};
+use crate::{
+    err, escape, lifecycle, md5, tag_set, tags_from_body, xml_output, Change, S3Objects, NS,
+};
 use mcle_engine_object::{
     parse_range, Conditions, Deleted, ListQuery, Listed, NewObject, ObjectError, Part,
     Precondition, Version, Versioning,
@@ -301,6 +303,56 @@ impl S3Objects {
         key: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        let b = self.buckets.key(ctx, bucket)?;
+        let versioning = self.buckets.versioning(ctx, bucket);
+        if let Some(config) = self.buckets.lifecycle(ctx, bucket) {
+            let expired = lifecycle::sweep(&self.objects, &ctx.sandbox, &b, versioning, &config);
+            if !expired.is_empty() {
+                self.buckets.changed(ctx, bucket, expired);
+            }
+        }
+        let mut changes = Vec::new();
+        let out = self.serve_op(ctx, op, bucket, key, input, &mut changes)?;
+        if !changes.is_empty() {
+            self.buckets.changed(ctx, bucket, changes);
+        }
+        Ok(out)
+    }
+
+    fn created(event: &'static str, key: &str, v: &Version, versioning: Versioning) -> Change {
+        Change {
+            event,
+            key: key.to_string(),
+            version: (versioning != Versioning::Unversioned).then(|| v.id.clone()),
+            size: Some(v.size()),
+            etag: Some(v.etag.trim_matches('"').to_string()),
+        }
+    }
+
+    /// `explicit`: the request named the version to remove.
+    fn removed(key: &str, d: &Deleted, explicit: bool) -> Change {
+        Change {
+            event: if d.delete_marker && !explicit {
+                "ObjectRemoved:DeleteMarkerCreated"
+            } else {
+                "ObjectRemoved:Delete"
+            },
+            key: key.to_string(),
+            version: d.version.clone(),
+            size: None,
+            etag: None,
+        }
+    }
+
+    fn serve_op(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        bucket: &str,
+        key: &str,
+        input: &OpInput,
+        changes: &mut Vec<Change>,
+    ) -> Result<OpOutput, CloudError> {
         let (bucket, key) = (bucket.to_string(), key.to_string());
         let b = self.buckets.key(ctx, &bucket)?;
         let versioning = self.buckets.versioning(ctx, &bucket);
@@ -320,9 +372,16 @@ impl S3Objects {
                     .objects
                     .put(sb, &b, &key, obj, versioning, &conditions(input, ""))
                     .map_err(object_error)?;
+                changes.push(Self::created("ObjectCreated:Put", &key, &v, versioning));
                 Ok(self.write_output(OpOutput::empty(200), &v, versioning))
             }
-            "CopyObject" => self.copy_object(ctx, &bucket, &key, input, versioning),
+            "CopyObject" => {
+                let out = self.copy_object(ctx, &bucket, &key, input, versioning)?;
+                if let Ok(v) = self.objects.get(sb, &b, &key, None) {
+                    changes.push(Self::created("ObjectCreated:Copy", &key, &v, versioning));
+                }
+                Ok(out)
+            }
             "GetObject" | "HeadObject" => self.read_object(
                 ctx,
                 &b,
@@ -337,9 +396,10 @@ impl S3Objects {
                     .objects
                     .delete(sb, &b, &key, version_id, versioning)
                     .map_err(object_error)?;
+                changes.push(Self::removed(&key, &d, version_id.is_some()));
                 Ok(delete_headers(OpOutput::empty(204), &d))
             }
-            "DeleteObjects" => self.delete_objects(ctx, &b, input, versioning),
+            "DeleteObjects" => self.delete_objects(ctx, &b, input, versioning, changes),
             "GetObjectTagging" => {
                 let v = self.version(ctx, &b, &key, version_id)?;
                 let tags: String = v.meta["Tags"]
@@ -380,6 +440,17 @@ impl S3Objects {
                     .objects
                     .update_meta(sb, &b, &key, version_id, |m| m["Tags"] = tags)
                     .map_err(|e| self.missing(e))?;
+                changes.push(Change {
+                    event: if op == "PutObjectTagging" {
+                        "ObjectTagging:Put"
+                    } else {
+                        "ObjectTagging:Delete"
+                    },
+                    key: key.clone(),
+                    version: (versioning != Versioning::Unversioned).then(|| v.id.clone()),
+                    size: Some(v.size()),
+                    etag: Some(v.etag.trim_matches('"').to_string()),
+                });
                 let mut out = OpOutput::empty(if op == "PutObjectTagging" { 200 } else { 204 });
                 if versioning != Versioning::Unversioned {
                     out.headers.push(("x-amz-version-id".into(), v.id));
@@ -485,6 +556,12 @@ impl S3Objects {
                         versioning,
                     )
                     .map_err(object_error)?;
+                changes.push(Self::created(
+                    "ObjectCreated:CompleteMultipartUpload",
+                    &key,
+                    &v,
+                    versioning,
+                ));
                 let location = format!(
                     "{}/{}/{}",
                     ctx.public_base_url,
@@ -857,6 +934,7 @@ impl S3Objects {
         b: &str,
         input: &OpInput,
         versioning: Versioning,
+        changes: &mut Vec<Change>,
     ) -> Result<OpOutput, CloudError> {
         let req = input.body.get("Delete").cloned().unwrap_or(Value::Null);
         let quiet = text(&req["Quiet"]) == "true";
@@ -875,7 +953,9 @@ impl S3Objects {
                 .objects
                 .delete(&ctx.sandbox, b, &key, vid.as_deref(), versioning)
             {
-                Ok(d) if !quiet => {
+                Ok(d) if quiet => changes.push(Self::removed(&key, &d, vid.is_some())),
+                Ok(d) => {
+                    changes.push(Self::removed(&key, &d, vid.is_some()));
                     let mut x = format!("<Deleted><Key>{}</Key>", escape(&key));
                     if let Some(v) = &vid {
                         x.push_str(&format!("<VersionId>{}</VersionId>", escape(v)));
@@ -892,7 +972,6 @@ impl S3Objects {
                     x.push_str("</Deleted>");
                     out.push_str(&x);
                 }
-                Ok(_) => {}
                 Err(e) => {
                     let e = object_error(e);
                     out.push_str(&format!(

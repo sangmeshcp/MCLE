@@ -292,6 +292,46 @@ pub struct CustomDomain {
     pub use_sub_domain_name: Option<bool>,
 }
 
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DateAfterCreation {
+    #[serde(
+        rename = "daysAfterCreationGreaterThan",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub days_after_creation_greater_than: Option<f64>,
+    #[serde(
+        rename = "daysAfterLastTierChangeGreaterThan",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub days_after_last_tier_change_greater_than: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DateAfterModification {
+    #[serde(
+        rename = "daysAfterCreationGreaterThan",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub days_after_creation_greater_than: Option<f64>,
+    #[serde(
+        rename = "daysAfterLastAccessTimeGreaterThan",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub days_after_last_access_time_greater_than: Option<f64>,
+    #[serde(
+        rename = "daysAfterLastTierChangeGreaterThan",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub days_after_last_tier_change_greater_than: Option<f64>,
+    #[serde(
+        rename = "daysAfterModificationGreaterThan",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub days_after_modification_greater_than: Option<f64>,
+}
+
 pub type DefaultSharePermission = String;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -687,6 +727,123 @@ pub struct ListTableServices {
     pub value: Option<Vec<TableServiceProperties>>,
 }
 
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagementPolicy {
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<ManagementPolicyProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagementPolicyAction {
+    #[serde(rename = "baseBlob", skip_serializing_if = "Option::is_none")]
+    pub base_blob: Option<Box<ManagementPolicyBaseBlob>>,
+    #[serde(rename = "snapshot", skip_serializing_if = "Option::is_none")]
+    pub snapshot: Option<Box<ManagementPolicySnapShot>>,
+    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<Box<ManagementPolicyVersion>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagementPolicyBaseBlob {
+    #[serde(rename = "delete", skip_serializing_if = "Option::is_none")]
+    pub delete: Option<Box<DateAfterModification>>,
+    #[serde(
+        rename = "enableAutoTierToHotFromCool",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_auto_tier_to_hot_from_cool: Option<bool>,
+    #[serde(rename = "tierToArchive", skip_serializing_if = "Option::is_none")]
+    pub tier_to_archive: Option<Box<DateAfterModification>>,
+    #[serde(rename = "tierToCold", skip_serializing_if = "Option::is_none")]
+    pub tier_to_cold: Option<Box<DateAfterModification>>,
+    #[serde(rename = "tierToCool", skip_serializing_if = "Option::is_none")]
+    pub tier_to_cool: Option<Box<DateAfterModification>>,
+    #[serde(rename = "tierToHot", skip_serializing_if = "Option::is_none")]
+    pub tier_to_hot: Option<Box<DateAfterModification>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagementPolicyDefinition {
+    #[serde(rename = "actions", skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Box<ManagementPolicyAction>>,
+    #[serde(rename = "filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Box<ManagementPolicyFilter>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagementPolicyFilter {
+    #[serde(rename = "blobIndexMatch", skip_serializing_if = "Option::is_none")]
+    pub blob_index_match: Option<Vec<TagFilter>>,
+    #[serde(rename = "blobTypes", skip_serializing_if = "Option::is_none")]
+    pub blob_types: Option<Vec<String>>,
+    #[serde(rename = "prefixMatch", skip_serializing_if = "Option::is_none")]
+    pub prefix_match: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagementPolicyProperties {
+    #[serde(rename = "lastModifiedTime", skip_serializing_if = "Option::is_none")]
+    pub last_modified_time: Option<String>,
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<Box<ManagementPolicySchema>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagementPolicyRule {
+    #[serde(rename = "definition", skip_serializing_if = "Option::is_none")]
+    pub definition: Option<Box<ManagementPolicyDefinition>>,
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<Box<RuleType>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagementPolicySchema {
+    #[serde(rename = "rules", skip_serializing_if = "Option::is_none")]
+    pub rules: Option<Vec<ManagementPolicyRule>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagementPolicySnapShot {
+    #[serde(rename = "delete", skip_serializing_if = "Option::is_none")]
+    pub delete: Option<Box<DateAfterCreation>>,
+    #[serde(rename = "tierToArchive", skip_serializing_if = "Option::is_none")]
+    pub tier_to_archive: Option<Box<DateAfterCreation>>,
+    #[serde(rename = "tierToCold", skip_serializing_if = "Option::is_none")]
+    pub tier_to_cold: Option<Box<DateAfterCreation>>,
+    #[serde(rename = "tierToCool", skip_serializing_if = "Option::is_none")]
+    pub tier_to_cool: Option<Box<DateAfterCreation>>,
+    #[serde(rename = "tierToHot", skip_serializing_if = "Option::is_none")]
+    pub tier_to_hot: Option<Box<DateAfterCreation>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ManagementPolicyVersion {
+    #[serde(rename = "delete", skip_serializing_if = "Option::is_none")]
+    pub delete: Option<Box<DateAfterCreation>>,
+    #[serde(rename = "tierToArchive", skip_serializing_if = "Option::is_none")]
+    pub tier_to_archive: Option<Box<DateAfterCreation>>,
+    #[serde(rename = "tierToCold", skip_serializing_if = "Option::is_none")]
+    pub tier_to_cold: Option<Box<DateAfterCreation>>,
+    #[serde(rename = "tierToCool", skip_serializing_if = "Option::is_none")]
+    pub tier_to_cool: Option<Box<DateAfterCreation>>,
+    #[serde(rename = "tierToHot", skip_serializing_if = "Option::is_none")]
+    pub tier_to_hot: Option<Box<DateAfterCreation>>,
+}
+
 pub type MigrationState = String;
 
 pub type MigrationStatus = String;
@@ -875,6 +1032,8 @@ pub struct RoutingPreference {
     #[serde(rename = "routingChoice", skip_serializing_if = "Option::is_none")]
     pub routing_choice: Option<Box<RoutingChoice>>,
 }
+
+pub type RuleType = String;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -1568,6 +1727,17 @@ pub struct TableServiceProperties {
 pub struct TableServicePropertiesProperties {
     #[serde(rename = "cors", skip_serializing_if = "Option::is_none")]
     pub cors: Option<Box<CorsRules>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TagFilter {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "op", skip_serializing_if = "Option::is_none")]
+    pub op: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

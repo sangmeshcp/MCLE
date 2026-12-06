@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod events;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod objects;
@@ -16,6 +17,7 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 
 const BUCKET: &str = "bucket";
+const NOTIFICATION: &str = "notification";
 const BASE: &str = "https://storage.googleapis.com/storage/v1";
 /// Cloud Storage JSON API: buckets (names are global across projects), bucket IAM and objects.
 pub struct Storage {
@@ -171,7 +173,96 @@ impl Storage {
             name: name.to_string(),
             versioning: b.pointer("/versioning/enabled") == Some(&json!(true)),
             storage_class: b["storageClass"].clone(),
+            notifications: self
+                .engine
+                .list(&ctx.sandbox, NOTIFICATION, &format!("{name}/"))
+                .into_iter()
+                .map(|r| r.body)
+                .collect(),
+            lifecycle: b
+                .pointer("/lifecycle/rule")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default(),
         })
+    }
+
+    fn notification(
+        &self,
+        ctx: &RequestContext,
+        bucket: &str,
+        id: &str,
+    ) -> Result<CrudRecord, CloudError> {
+        self.bucket(ctx, bucket)?;
+        self.engine
+            .get(&ctx.sandbox, NOTIFICATION, &format!("{bucket}/{id}"))
+            .ok_or_else(|| error(ErrorKind::NotFound, "Not Found"))
+    }
+
+    fn insert_notification(
+        &self,
+        ctx: &RequestContext,
+        bucket: &str,
+        input: &OpInput,
+    ) -> Result<Value, CloudError> {
+        self.bucket(ctx, bucket)?;
+        let body = &input.body;
+        let topic = body["topic"].as_str().unwrap_or_default();
+        let short = events::topic_name(topic);
+        let parts: Vec<&str> = short.split('/').collect();
+        if parts.len() != 4 || parts[0] != "projects" || parts[2] != "topics" {
+            return Err(error(
+                ErrorKind::InvalidArgument,
+                "Invalid Google Cloud Pub/Sub topic. It should look like '//pubsub.googleapis.com/projects/*/topics/*'.",
+            ));
+        }
+        let format = body["payload_format"].as_str().unwrap_or("JSON_API_V1");
+        if !matches!(format, "JSON_API_V1" | "NONE") {
+            return Err(error(
+                ErrorKind::InvalidArgument,
+                format!("Invalid argument: payload_format {format}"),
+            ));
+        }
+        for t in body["event_types"].as_array().into_iter().flatten() {
+            if !t.as_str().is_some_and(|t| events::EVENT_TYPES.contains(&t)) {
+                return Err(error(
+                    ErrorKind::InvalidArgument,
+                    format!("Invalid event type: {t}"),
+                ));
+            }
+        }
+        let id = (self
+            .engine
+            .list(&ctx.sandbox, NOTIFICATION, &format!("{bucket}/"))
+            .iter()
+            .filter_map(|r| r.name.parse::<u64>().ok())
+            .max()
+            .unwrap_or(0)
+            + 1)
+        .to_string();
+        let mut n = json!({
+            "kind": "storage#notification",
+            "id": id,
+            "selfLink": format!("{BASE}/b/{bucket}/notificationConfigs/{id}"),
+            "topic": format!("//pubsub.googleapis.com/{short}"),
+            "payload_format": format,
+            "etag": id,
+        });
+        for k in ["event_types", "object_name_prefix", "custom_attributes"] {
+            if let Some(v) = body.get(k).filter(|v| !v.is_null()) {
+                n[k] = v.clone();
+            }
+        }
+        let t = CrudTarget {
+            id: format!("{bucket}/{id}"),
+            name: id,
+            parent: format!("{bucket}/"),
+        };
+        Ok(self
+            .engine
+            .create(&ctx.sandbox, NOTIFICATION, &t, n)?
+            .map(|r| r.body)
+            .unwrap_or_default())
     }
 
     fn handle(
@@ -209,6 +300,9 @@ impl Storage {
                 }
                 self.engine.delete(sb, BUCKET, &rec.id);
                 self.objects.purge(ctx, &ob);
+                for n in self.engine.list(sb, NOTIFICATION, &format!("{bucket}/")) {
+                    self.engine.delete(sb, NOTIFICATION, &n.id);
+                }
                 return Ok(OpOutput::empty(204));
             }
             "buckets.getIamPolicy" | "buckets.setIamPolicy" => {
@@ -256,6 +350,28 @@ impl Storage {
                 let b =
                     self.object_bucket(ctx, input.param("destinationBucket").unwrap_or_default())?;
                 return self.objects.compose(ctx, &b, input);
+            }
+            "notifications.insert" => self.insert_notification(ctx, &bucket, input)?,
+            "notifications.get" => {
+                self.notification(
+                    ctx,
+                    &bucket,
+                    input.param("notification").unwrap_or_default(),
+                )?
+                .body
+            }
+            "notifications.list" => {
+                let b = self.object_bucket(ctx, &bucket)?;
+                json!({"kind": "storage#notifications", "items": b.notifications})
+            }
+            "notifications.delete" => {
+                let rec = self.notification(
+                    ctx,
+                    &bucket,
+                    input.param("notification").unwrap_or_default(),
+                )?;
+                self.engine.delete(sb, NOTIFICATION, &rec.id);
+                return Ok(OpOutput::empty(204));
             }
             _ => return Err(CloudError::not_implemented("storage", op)),
         }))

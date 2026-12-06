@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod events;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod objects;
@@ -83,7 +84,11 @@ impl ServiceFacade for ObjectStorage {
                 | "ListMultipartUploads"
                 | "ListMultipartUploadParts"
         );
-        if !object_op && op != gen::op::DELETE_BUCKET {
+        let policy_op = matches!(
+            name,
+            "PutObjectLifecyclePolicy" | "GetObjectLifecyclePolicy" | "DeleteObjectLifecyclePolicy"
+        );
+        if !object_op && !policy_op && op != gen::op::DELETE_BUCKET {
             return self.generic.dispatch(ctx, op, input).await;
         }
         let found = self
@@ -98,9 +103,23 @@ impl ServiceFacade for ObjectStorage {
             namespace: input.param("namespaceName").unwrap_or_default().to_string(),
             name: input.param("bucketName").unwrap_or_default().to_string(),
             versioning: objects::Bucket::versioning(record["versioning"].as_str()),
+            id: record["id"].as_str().unwrap_or_default().to_string(),
+            compartment: record["compartmentId"]
+                .as_str()
+                .unwrap_or_default()
+                .to_string(),
+            events: record["objectEventsEnabled"] == true,
         };
         if object_op {
             return self.objects.serve(ctx, name, &bucket, &input);
+        }
+        if policy_op {
+            let v = self.objects.serve_policy(ctx, name, &bucket, &input)?;
+            return Ok(if v.is_null() {
+                OpOutput::empty(204)
+            } else {
+                OpOutput::json(v)
+            });
         }
         if !self.objects.is_empty(ctx, &bucket) {
             return Err(CloudError::new(

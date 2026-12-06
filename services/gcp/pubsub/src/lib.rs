@@ -30,7 +30,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     let shaper = adapter
         .crud_shaper(gen::MANIFEST.protocol)
         .unwrap_or_else(|| Arc::new(NoShaper));
-    Arc::new(PubSub {
+    let f = Arc::new(PubSub {
         generic: GenericCrudFacade::new(
             host,
             &gen::MANIFEST,
@@ -42,7 +42,15 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         queues: QueueEngine::new(host),
         pusher: Pusher::new(host),
         host: host.clone(),
-    })
+    });
+    let handler = f.clone();
+    mcle_engine_pubsub::relay::on(host, "pubsub", "gcp:pubsub:Publish", move |ctx, input| {
+        let topic = input["topic"].as_str().unwrap_or_default();
+        handler
+            .publish(ctx, topic, input["message"].clone())
+            .map(|_| ())
+    });
+    f
 }
 
 #[async_trait::async_trait]

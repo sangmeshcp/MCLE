@@ -30,7 +30,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
-| aws | [S3](#aws-s3) | T0 | custom | 115 | 50 | 46 | 19 | 0 | 115/115 |
+| aws | [S3](#aws-s3) | T0 | custom | 115 | 50 | 41 | 24 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 13 | 3 | 0 | 42/42 |
@@ -48,7 +48,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T1 | custom | 124 | 104 | 20 | 0 | 0 | 124/124 |
 | azure | [DNS zones and record sets](#azure-dns) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
-| azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T1 | custom | 170 | 155 | 0 | 15 | 0 | 170/170 |
+| azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T1 | custom | 170 | 142 | 0 | 28 | 0 | 170/170 |
 | azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T1 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
@@ -63,7 +63,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T1 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
 | azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
-| azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 89 | 27 | 0 | 0 | 116/116 |
+| azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 423 | 36 | 0 | 0 | 459/459 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T1 | custom | 76 | 68 | 8 | 0 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
@@ -90,14 +90,14 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 5 | 0 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
 | gcp | [Cloud SQL](#gcp-sql) | T1 | custom | 85 | 64 | 21 | 0 | 0 | 85/85 |
-| gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 89 | 68 | 9 | 12 | 0 | 89/89 |
+| gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 89 | 64 | 9 | 16 | 0 | 89/89 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
-| ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
+| ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T1 | custom | 22 | 0 | 6 | 16 | 0 | 22/22 |
@@ -130,7 +130,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
-| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 21 | 1 | 7 | 13 | 0 | 21/21 |
+| oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 7 | 16 | 0 | 24/24 |
 | oci | [Notifications](#oci-ons) | T1 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
 | oci | [Queue](#oci-queue) | T1 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
@@ -2627,7 +2627,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `DeleteBucketEncryption` | L1 | ✔ | `s3:DeleteBucketEncryption` | bucket:Update | none | control |
 | `DeleteBucketIntelligentTieringConfiguration` | L0 | — | `s3:DeleteBucketIntelligentTieringConfiguration` | — | none | control |
 | `DeleteBucketInventoryConfiguration` | L0 | — | `s3:DeleteBucketInventoryConfiguration` | — | none | control |
-| `DeleteBucketLifecycle` | L1 | ✔ | `s3:DeleteBucketLifecycle` | bucket:Update | none | control |
+| `DeleteBucketLifecycle` | L2 | ✔ | `s3:DeleteBucketLifecycle` | bucket:Update | none | control |
 | `DeleteBucketMetadataConfiguration` | L0 | — | `s3:DeleteBucketMetadataConfiguration` | — | none | control |
 | `DeleteBucketMetadataTableConfiguration` | L0 | — | `s3:DeleteBucketMetadataTableConfiguration` | — | none | control |
 | `DeleteBucketMetricsConfiguration` | L0 | — | `s3:DeleteBucketMetricsConfiguration` | — | none | control |
@@ -2650,13 +2650,13 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `GetBucketEncryption` | L1 | ✔ | `s3:GetBucketEncryption` | bucket:Read | none | control |
 | `GetBucketIntelligentTieringConfiguration` | L0 | — | `s3:GetBucketIntelligentTieringConfiguration` | — | none | control |
 | `GetBucketInventoryConfiguration` | L0 | — | `s3:GetBucketInventoryConfiguration` | — | none | control |
-| `GetBucketLifecycleConfiguration` | L1 | ✔ | `s3:GetBucketLifecycleConfiguration` | bucket:Read | none | control |
+| `GetBucketLifecycleConfiguration` | L2 | ✔ | `s3:GetBucketLifecycleConfiguration` | bucket:Read | none | control |
 | `GetBucketLocation` | L1 | ✔ | `s3:GetBucketLocation` | bucket:Read | none | control |
 | `GetBucketLogging` | L1 | ✔ | `s3:GetBucketLogging` | bucket:Read | none | control |
 | `GetBucketMetadataConfiguration` | L0 | — | `s3:GetBucketMetadataConfiguration` | — | none | control |
 | `GetBucketMetadataTableConfiguration` | L0 | — | `s3:GetBucketMetadataTableConfiguration` | — | none | control |
 | `GetBucketMetricsConfiguration` | L0 | — | `s3:GetBucketMetricsConfiguration` | — | none | control |
-| `GetBucketNotificationConfiguration` | L1 | ✔ | `s3:GetBucketNotificationConfiguration` | bucket:Read | none | control |
+| `GetBucketNotificationConfiguration` | L2 | ✔ | `s3:GetBucketNotificationConfiguration` | bucket:Read | none | control |
 | `GetBucketOwnershipControls` | L1 | ✔ | `s3:GetBucketOwnershipControls` | bucket:Read | none | control |
 | `GetBucketPolicy` | L1 | ✔ | `s3:GetBucketPolicy` | bucket:Read | none | control |
 | `GetBucketPolicyStatus` | L0 | — | `s3:GetBucketPolicyStatus` | — | none | control |
@@ -2699,10 +2699,10 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `PutBucketEncryption` | L1 | ✔ | `s3:PutBucketEncryption` | bucket:Update | none | control |
 | `PutBucketIntelligentTieringConfiguration` | L0 | — | `s3:PutBucketIntelligentTieringConfiguration` | — | none | control |
 | `PutBucketInventoryConfiguration` | L0 | — | `s3:PutBucketInventoryConfiguration` | — | none | control |
-| `PutBucketLifecycleConfiguration` | L1 | ✔ | `s3:PutBucketLifecycleConfiguration` | bucket:Update | none | control |
+| `PutBucketLifecycleConfiguration` | L2 | ✔ | `s3:PutBucketLifecycleConfiguration` | bucket:Update | none | control |
 | `PutBucketLogging` | L1 | ✔ | `s3:PutBucketLogging` | bucket:Update | none | control |
 | `PutBucketMetricsConfiguration` | L0 | — | `s3:PutBucketMetricsConfiguration` | — | none | control |
-| `PutBucketNotificationConfiguration` | L1 | ✔ | `s3:PutBucketNotificationConfiguration` | bucket:Update | none | control |
+| `PutBucketNotificationConfiguration` | L2 | ✔ | `s3:PutBucketNotificationConfiguration` | bucket:Update | none | control |
 | `PutBucketOwnershipControls` | L1 | ✔ | `s3:PutBucketOwnershipControls` | bucket:Update | none | control |
 | `PutBucketPolicy` | L1 | ✔ | `s3:PutBucketPolicy` | bucket:Update | none | control |
 | `PutBucketReplication` | L1 | ✔ | `s3:PutBucketReplication` | bucket:Update | none | control |
@@ -3851,19 +3851,19 @@ Event Grid (topics and event subscriptions) — `mcle-svc-azure-eventgrid` — s
 | `PrivateEndpointConnections_Update` | L0 | — | `Microsoft.EventGrid/privateEndpointConnections/write` | — | create | control |
 | `PrivateLinkResources_Get` | L0 | — | `Microsoft.EventGrid/privateLinkResources/read` | — | none | control |
 | `PrivateLinkResources_ListByResource` | L0 | — | `Microsoft.EventGrid/privateLinkResources/read` | — | none | control |
-| `SystemTopicEventSubscriptions_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/write` | — | create | control |
-| `SystemTopicEventSubscriptions_Delete` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/delete` | — | delete | control |
-| `SystemTopicEventSubscriptions_Get` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/read` | — | none | control |
-| `SystemTopicEventSubscriptions_GetDeliveryAttributes` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/getDeliveryAttributes/action` | — | none | control |
-| `SystemTopicEventSubscriptions_GetFullUrl` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/getFullUrl/action` | — | none | control |
-| `SystemTopicEventSubscriptions_ListBySystemTopic` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/read` | — | none | control |
-| `SystemTopicEventSubscriptions_Update` | L0 | — | `Microsoft.EventGrid/systemTopics/eventSubscriptions/write` | — | update | control |
-| `SystemTopics_CreateOrUpdate` | L0 | — | `Microsoft.EventGrid/systemTopics/write` | — | create | control |
-| `SystemTopics_Delete` | L0 | — | `Microsoft.EventGrid/systemTopics/delete` | — | delete | control |
-| `SystemTopics_Get` | L0 | — | `Microsoft.EventGrid/systemTopics/read` | — | none | control |
-| `SystemTopics_ListByResourceGroup` | L0 | — | `Microsoft.EventGrid/systemTopics/read` | — | none | control |
-| `SystemTopics_ListBySubscription` | L0 | — | `Microsoft.EventGrid/systemTopics/read` | — | none | control |
-| `SystemTopics_Update` | L0 | — | `Microsoft.EventGrid/systemTopics/write` | — | update | control |
+| `SystemTopicEventSubscriptions_CreateOrUpdate` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/eventSubscriptions/write` | eg_system_topic_subscription:Upsert | create | control |
+| `SystemTopicEventSubscriptions_Delete` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/eventSubscriptions/delete` | eg_system_topic_subscription:Delete | delete | control |
+| `SystemTopicEventSubscriptions_Get` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/eventSubscriptions/read` | eg_system_topic_subscription:Read | none | control |
+| `SystemTopicEventSubscriptions_GetDeliveryAttributes` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/eventSubscriptions/getDeliveryAttributes/action` | custom | none | control |
+| `SystemTopicEventSubscriptions_GetFullUrl` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/eventSubscriptions/getFullUrl/action` | custom | none | control |
+| `SystemTopicEventSubscriptions_ListBySystemTopic` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/eventSubscriptions/read` | eg_system_topic_subscription:List | none | control |
+| `SystemTopicEventSubscriptions_Update` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/eventSubscriptions/write` | eg_system_topic_subscription:Update | update | control |
+| `SystemTopics_CreateOrUpdate` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/write` | eg_system_topic:Upsert | create | control |
+| `SystemTopics_Delete` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/delete` | eg_system_topic:Delete | delete | control |
+| `SystemTopics_Get` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/read` | eg_system_topic:Read | none | control |
+| `SystemTopics_ListByResourceGroup` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/read` | eg_system_topic:List | none | control |
+| `SystemTopics_ListBySubscription` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/read` | eg_system_topic:List | none | control |
+| `SystemTopics_Update` | L2 | ✔ | `Microsoft.EventGrid/systemTopics/write` | eg_system_topic:Update | update | control |
 | `TopicEventSubscriptions_CreateOrUpdate` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/write` | eg_event_subscription:Upsert | create | control |
 | `TopicEventSubscriptions_Delete` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/delete` | eg_event_subscription:Delete | delete | control |
 | `TopicEventSubscriptions_Get` | L2 | ✔ | `Microsoft.EventGrid/topics/eventSubscriptions/read` | eg_event_subscription:Read | none | control |
@@ -4587,9 +4587,9 @@ Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage
 | `LocalUsers_List` | L0 | — | `Microsoft.Storage/storageAccounts/localUsers/read` | — | none | control |
 | `LocalUsers_ListKeys` | L0 | — | `Microsoft.Storage/storageAccounts/localUsers/listKeys/action` | — | none | control |
 | `LocalUsers_RegeneratePassword` | L0 | — | `Microsoft.Storage/storageAccounts/localUsers/regeneratePassword/action` | — | none | control |
-| `ManagementPolicies_CreateOrUpdate` | L0 | — | `Microsoft.Storage/storageAccounts/managementPolicies/write` | — | none | control |
-| `ManagementPolicies_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/managementPolicies/delete` | — | none | control |
-| `ManagementPolicies_Get` | L0 | — | `Microsoft.Storage/storageAccounts/managementPolicies/read` | — | none | control |
+| `ManagementPolicies_CreateOrUpdate` | L2 | ✔ | `Microsoft.Storage/storageAccounts/managementPolicies/write` | management_policy:Upsert | none | control |
+| `ManagementPolicies_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/managementPolicies/delete` | management_policy:Delete | none | control |
+| `ManagementPolicies_Get` | L2 | ✔ | `Microsoft.Storage/storageAccounts/managementPolicies/read` | management_policy:Read | none | control |
 | `NetworkSecurityPerimeterConfigurations_Get` | L0 | — | `Microsoft.Storage/storageAccounts/networkSecurityPerimeterConfigurations/read` | — | none | control |
 | `NetworkSecurityPerimeterConfigurations_List` | L0 | — | `Microsoft.Storage/storageAccounts/networkSecurityPerimeterConfigurations/read` | — | none | control |
 | `NetworkSecurityPerimeterConfigurations_Reconcile` | L0 | — | `Microsoft.Storage/storageAccounts/networkSecurityPerimeterConfigurations/reconcile/action` | — | action | control |
@@ -7668,10 +7668,10 @@ Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json
 | `managedFolders.setIamPolicy` | L0 | — | `storage.managedFolders.setIamPolicy` | — | none | control |
 | `managedFolders.testIamPermissions` | L0 | — | `storage.managedFolders.testIamPermissions` | — | none | control |
 | `managedFolders.update` | L0 | — | `storage.managedFolders.update` | — | none | control |
-| `notifications.delete` | L0 | — | `storage.notifications.delete` | — | none | control |
-| `notifications.get` | L0 | — | `storage.notifications.get` | — | none | control |
-| `notifications.insert` | L0 | — | `storage.notifications.insert` | — | none | control |
-| `notifications.list` | L0 | — | `storage.notifications.list` | — | none | control |
+| `notifications.delete` | L2 | ✔ | `storage.buckets.update` | custom | none | control |
+| `notifications.get` | L2 | ✔ | `storage.buckets.get` | custom | none | control |
+| `notifications.insert` | L2 | ✔ | `storage.buckets.update` | custom | none | control |
+| `notifications.list` | L2 | ✔ | `storage.buckets.get` | custom | none | control |
 | `objectAccessControls.delete` | L0 | — | `storage.objectAccessControls.delete` | — | none | control |
 | `objectAccessControls.get` | L0 | — | `storage.objectAccessControls.get` | — | none | control |
 | `objectAccessControls.insert` | L0 | — | `storage.objectAccessControls.insert` | — | none | control |
@@ -7815,11 +7815,11 @@ Cloud Object Storage — `mcle-svc-ibm-cos` — spec `specs/ibm/api/cos.json` (o
 | `create_bucket` | L1 | ✔ | `cloud-object-storage.bucket.put_bucket` | custom | none | control |
 | `create_multipart_upload` | L2 | ✔ | `cloud-object-storage.object.post_initiate_upload` | custom | none | data |
 | `delete_bucket` | L1 | ✔ | `cloud-object-storage.bucket.delete_bucket` | custom | none | control |
-| `delete_bucket_lifecycle` | L1 | ✔ | `cloud-object-storage.bucket.delete_lifecycle` | custom | none | control |
+| `delete_bucket_lifecycle` | L2 | ✔ | `cloud-object-storage.bucket.delete_lifecycle` | custom | none | control |
 | `delete_object` | L2 | ✔ | `cloud-object-storage.object.delete` | custom | none | data |
 | `delete_object_tagging` | L2 | ✔ | `cloud-object-storage.object.delete_tagging` | custom | none | data |
 | `delete_objects` | L2 | ✔ | `cloud-object-storage.object.post_multi_delete` | custom | none | data |
-| `get_bucket_lifecycle_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_lifecycle` | custom | none | control |
+| `get_bucket_lifecycle_configuration` | L2 | ✔ | `cloud-object-storage.bucket.get_lifecycle` | custom | none | control |
 | `get_bucket_protection_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_protection` | custom | none | control |
 | `get_bucket_versioning` | L1 | ✔ | `cloud-object-storage.bucket.get_versioning` | custom | none | control |
 | `get_object` | L2 | ✔ | `cloud-object-storage.object.get` | custom | none | data |
@@ -7833,7 +7833,7 @@ Cloud Object Storage — `mcle-svc-ibm-cos` — spec `specs/ibm/api/cos.json` (o
 | `list_object_versions` | L2 | ✔ | `cloud-object-storage.bucket.get_versions` | custom | none | data |
 | `list_objects` | L2 | ✔ | `cloud-object-storage.bucket.get` | custom | none | data |
 | `list_parts` | L2 | ✔ | `cloud-object-storage.object.get_parts` | custom | none | data |
-| `put_bucket_lifecycle_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_lifecycle` | custom | none | control |
+| `put_bucket_lifecycle_configuration` | L2 | ✔ | `cloud-object-storage.bucket.put_lifecycle` | custom | none | control |
 | `put_bucket_protection_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_protection` | custom | none | control |
 | `put_bucket_versioning` | L1 | ✔ | `cloud-object-storage.bucket.put_versioning` | custom | none | control |
 | `put_object` | L2 | ✔ | `cloud-object-storage.object.put` | custom | none | data |
@@ -8667,9 +8667,11 @@ Object Storage — `mcle-svc-oci-objectstorage` — spec `specs/oci/api/objectst
 | `CreateMultipartUpload` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
 | `DeleteBucket` | L1 | ✔ | `BUCKET_DELETE` | bucket:Delete | none | control |
 | `DeleteObject` | L2 | ✔ | `OBJECT_DELETE` | custom | none | data |
+| `DeleteObjectLifecyclePolicy` | L2 | ✔ | `BUCKET_UPDATE` | custom | none | control |
 | `GetBucket` | L1 | ✔ | `BUCKET_READ` | bucket:Read | none | control |
 | `GetNamespace` | L1 | ✔ | `OBJECTSTORAGE_NAMESPACE_READ` | custom | none | control |
 | `GetObject` | L2 | ✔ | `OBJECT_READ` | custom | none | data |
+| `GetObjectLifecyclePolicy` | L2 | ✔ | `BUCKET_READ` | custom | none | control |
 | `HeadBucket` | L0 | — | `BUCKET_INSPECT` | — | none | control |
 | `HeadObject` | L2 | ✔ | `OBJECT_READ` | custom | none | data |
 | `ListBuckets` | L1 | ✔ | `BUCKET_INSPECT` | bucket:List | none | control |
@@ -8679,6 +8681,7 @@ Object Storage — `mcle-svc-oci-objectstorage` — spec `specs/oci/api/objectst
 | `ListObjects` | L2 | ✔ | `OBJECT_INSPECT` | custom | none | data |
 | `ListRetentionRules` | L1 | ✔ | `BUCKET_READ` | custom | none | control |
 | `PutObject` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |
+| `PutObjectLifecyclePolicy` | L2 | ✔ | `BUCKET_UPDATE` | custom | none | control |
 | `RenameObject` | L2 | ✔ | `OBJECT_OVERWRITE` | custom | none | data |
 | `UpdateBucket` | L1 | ✔ | `BUCKET_UPDATE` | bucket:Update | none | control |
 | `UploadPart` | L2 | ✔ | `OBJECT_CREATE` | custom | none | data |

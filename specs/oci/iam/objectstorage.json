@@ -35,6 +35,9 @@
     "ListMultipartUploads": "OBJECT_INSPECT",
     "ListMultipartUploadParts": "OBJECT_INSPECT",
     "ListObjectVersions": "OBJECT_INSPECT",
-    "RenameObject": "OBJECT_OVERWRITE"
+    "RenameObject": "OBJECT_OVERWRITE",
+    "PutObjectLifecyclePolicy": "BUCKET_UPDATE",
+    "GetObjectLifecyclePolicy": "BUCKET_READ",
+    "DeleteObjectLifecyclePolicy": "BUCKET_UPDATE"
   }
 }

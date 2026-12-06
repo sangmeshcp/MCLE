@@ -88,6 +88,17 @@
       "post": {
         "operationId": "RenameObject"
       }
+    },
+    "/n/{namespaceName}/b/{bucketName}/l": {
+      "put": {
+        "operationId": "PutObjectLifecyclePolicy"
+      },
+      "get": {
+        "operationId": "GetObjectLifecyclePolicy"
+      },
+      "delete": {
+        "operationId": "DeleteObjectLifecyclePolicy"
+      }
     }
   }
 }

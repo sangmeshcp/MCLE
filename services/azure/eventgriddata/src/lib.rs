@@ -22,10 +22,34 @@ pub struct EventGridData {
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
-    Arc::new(EventGridData {
+    let f = Arc::new(EventGridData {
         crud: CrudEngine::new(host),
         queues: QueueEngine::new(host),
         pusher: Pusher::new(host),
+    });
+    let handler = f.clone();
+    mcle_engine_pubsub::relay::on(
+        host,
+        "eventgriddata",
+        "azure:eventgrid:SystemEvent",
+        move |ctx, input| {
+            handler.system_event(&ctx.sandbox, input);
+            Ok(())
+        },
+    );
+    f
+}
+
+/// An Event Grid schema event as a CloudEvents 1.0 event.
+fn to_cloud_event(ev: &Value) -> Value {
+    json!({
+        "specversion": "1.0",
+        "id": ev["id"],
+        "source": ev["topic"],
+        "subject": ev["subject"],
+        "type": ev["eventType"],
+        "time": ev["eventTime"],
+        "data": ev["data"],
     })
 }
 
@@ -219,6 +243,39 @@ impl EventGridData {
             }
         }
         Ok(OpOutput::empty(200))
+    }
+
+    /// Delivers an event a service raised about resource `source` to the event subscriptions
+    /// of the system topics on that resource.
+    fn system_event(&self, sb: &SandboxId, input: &Value) {
+        let source = input["source"].as_str().unwrap_or_default();
+        let ev = &input["event"];
+        for topic in self.crud.list(sb, "eg_system_topic", "") {
+            let p = &topic.body["properties"];
+            if !p["source"]
+                .as_str()
+                .is_some_and(|s| s.eq_ignore_ascii_case(source))
+                || !p["topicType"].as_str().is_some_and(|t| {
+                    t.eq_ignore_ascii_case(input["topicType"].as_str().unwrap_or_default())
+                })
+            {
+                continue;
+            }
+            let prefix = format!("{}/eventsubscriptions/", topic.id.to_ascii_lowercase());
+            for s in self.crud.list(sb, "eg_system_topic_subscription", "") {
+                if !s.id.to_ascii_lowercase().starts_with(&prefix)
+                    || !passes(&s.body["properties"]["filter"], ev)
+                {
+                    continue;
+                }
+                let schema = s.body["properties"]["eventDeliverySchema"].as_str();
+                if schema == Some("CloudEventSchemaV1_0") {
+                    self.deliver(sb, &s, &to_cloud_event(ev), true);
+                } else {
+                    self.deliver(sb, &s, ev, false);
+                }
+            }
+        }
     }
 
     /// Webhooks and storage queues are delivered to; other destinations are accepted and

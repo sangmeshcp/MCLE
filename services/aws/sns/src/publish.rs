@@ -345,7 +345,7 @@ impl Sns {
         Ok(OpOutput::json(out))
     }
 
-    fn publish(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
+    pub(crate) fn publish(&self, ctx: &RequestContext, body: &Value) -> Result<Value, CloudError> {
         let arn = body["TopicArn"]
             .as_str()
             .or_else(|| body["TargetArn"].as_str())

@@ -20,6 +20,9 @@ pub const NULL_VERSION: &str = "null";
 
 static WRITE: Mutex<()> = Mutex::new(());
 
+mod lifecycle;
+pub use lifecycle::{Candidate, Expired};
+
 mod b64 {
     use base64::Engine as _;
     use serde::{Deserialize, Deserializer, Serializer};
@@ -1068,6 +1071,60 @@ mod tests {
         e.create_upload(&sb(), B, "u", json!({})).unwrap();
         e.purge(&sb(), B);
         assert!(e.is_empty(&sb(), B));
+        assert!(e.uploads(&sb(), B).is_empty());
+    }
+
+    #[test]
+    fn lifecycle_expiry() {
+        let (e, host) = engine();
+        let day = Duration::days(1);
+        put(&e, "logs/a", "1", Versioning::Enabled);
+        host.clock.advance(day);
+        put(&e, "logs/a", "2", Versioning::Enabled);
+        put(&e, "keep/b", "1", Versioning::Enabled);
+        host.clock.advance(day);
+        put(&e, "logs/a", "3", Versioning::Enabled);
+        e.create_upload(&sb(), B, "logs/u", json!({})).unwrap();
+        host.clock.advance(day * 2);
+
+        // Noncurrent for at least three days: only the first version (replaced on day 1).
+        let gone = e
+            .expire(&sb(), B, Versioning::Enabled, |c| {
+                c.noncurrent_days().is_some_and(|d| d >= 3)
+            })
+            .unwrap();
+        assert_eq!(gone.len(), 1);
+        assert!(!gone[0].current && gone[0].key == "logs/a");
+
+        // Current versions under logs/ at least two days old become delete markers.
+        let gone = e
+            .expire(&sb(), B, Versioning::Enabled, |c| {
+                c.current && c.key.starts_with("logs/") && c.age_days() >= 2
+            })
+            .unwrap();
+        assert!(gone[0].current && gone[0].delete_marker);
+        assert_eq!(e.entry(&sb(), B, "logs/a").unwrap().versions.len(), 3);
+        assert_eq!(e.entry(&sb(), B, "keep/b").unwrap().versions.len(), 1);
+
+        // Keep only the newest noncurrent version.
+        let gone = e
+            .expire(&sb(), B, Versioning::Enabled, |c| !c.current && c.newer > 1)
+            .unwrap();
+        assert_eq!(gone.len(), 1);
+        let left = e.entry(&sb(), B, "logs/a").unwrap().versions;
+        assert_eq!(left.len(), 2);
+        assert_eq!(left[0].data, b"3");
+
+        e.delete(&sb(), B, "logs/a", Some(&left[0].id), Versioning::Enabled)
+            .unwrap();
+        let gone = e
+            .expire(&sb(), B, Versioning::Enabled, |c| c.lone_marker)
+            .unwrap();
+        assert_eq!(gone.len(), 1);
+        assert!(e.entry(&sb(), B, "logs/a").is_none());
+
+        let aborted = e.expire_uploads(&sb(), B, |u, now| (now - u.initiated).whole_days() >= 2);
+        assert_eq!(aborted.len(), 1);
         assert!(e.uploads(&sb(), B).is_empty());
     }
 }
