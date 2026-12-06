@@ -899,6 +899,7 @@ dependencies = [
  "mcle-svc-aws-events",
  "mcle-svc-aws-iam",
  "mcle-svc-aws-imds",
+ "mcle-svc-aws-kinesis",
  "mcle-svc-aws-kms",
  "mcle-svc-aws-lambda",
  "mcle-svc-aws-logs",
@@ -1169,6 +1170,18 @@ dependencies = [
  "p256",
  "ring",
  "rsa",
+ "serde",
+ "serde_json",
+ "time",
+]
+
+[[package]]
+name = "mcle-engine-log"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "mcle-core",
+ "mcle-sdk",
  "serde",
  "serde_json",
  "time",
@@ -1562,6 +1575,22 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-kinesis"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-engine-log",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -3254,11 +3283,14 @@ name = "mcle-svc-oci-streaming"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-oci",
+ "mcle-engine-log",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 

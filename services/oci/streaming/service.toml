@@ -3,7 +3,7 @@ cloud = "oci"
 name = "streaming"
 display = "Streaming"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "log"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
@@ -50,3 +50,43 @@ custom = true
 
 [ops.UpdateStreamPool]
 custom = true
+
+[ops.PutMessages]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetMessages]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.CreateCursor]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.CreateGroupCursor]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetGroup]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.UpdateGroup]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ConsumerCommit]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ConsumerHeartbeat]
+custom = true
+level = "L2"
+plane = "data"

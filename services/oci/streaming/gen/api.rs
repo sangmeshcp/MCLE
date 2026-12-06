@@ -12,6 +12,34 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn consumer_commit(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn consumer_heartbeat(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_cursor(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn create_group_cursor(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_stream(
         &self,
         ctx: &RequestContext,
@@ -34,6 +62,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_stream_pool(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_messages(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -69,6 +111,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_streams(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn put_messages(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_group(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -113,6 +169,31 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::CONSUMER_COMMIT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.consumer_commit(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CONSUMER_HEARTBEAT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.consumer_heartbeat(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CREATE_CURSOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_cursor(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::CREATE_GROUP_CURSOR => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_group_cursor(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_STREAM => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_stream(ctx, Request { body, raw: input }).await?)
@@ -134,6 +215,14 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.delete_stream_pool(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::GET_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_group(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_MESSAGES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_messages(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_STREAM => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -163,6 +252,14 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LIST_STREAMS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_streams(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::PUT_MESSAGES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.put_messages(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_group(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_STREAM => {
             let body: serde_json::Value = decode(&input.body)?;

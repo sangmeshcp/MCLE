@@ -94,6 +94,13 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   - IBM Code Engine functions (L2): inline and zipped code, and calls on the function
     endpoint.
   - OCI Functions: `InvokeFunction` (L1), which returns the request body.
+- **Streams:** one shared log engine provides partitioned logs with offsets, retention,
+  timestamps and consumer group offsets. It backs:
+  - AWS Kinesis Data Streams (L2): shards routed by hash key, every shard iterator type,
+    resharding, retention, encryption and monitoring settings, tags, resource policies and
+    stream consumers.
+  - OCI Streaming messages (L2): `PutMessages`, partition and group cursors, `GetMessages`,
+    commits and group resets.
 - **Objects:** one shared object engine provides versions and delete markers, conditional
   requests, byte ranges, prefix and delimiter listings, and multipart uploads. S3 objects run on
   it at L2, including `ListObjectVersions`, `DeleteObjects` and the multipart operations.

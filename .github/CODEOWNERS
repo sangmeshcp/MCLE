@@ -20,6 +20,7 @@
 /services/aws/events/ @mcle/aws
 /services/aws/iam/ @mcle/aws
 /services/aws/imds/ @mcle/aws
+/services/aws/kinesis/ @mcle/aws
 /services/aws/kms/ @mcle/aws
 /services/aws/lambda/ @mcle/aws
 /services/aws/logs/ @mcle/aws

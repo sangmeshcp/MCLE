@@ -4,7 +4,7 @@
   "title": "OCI Streaming API (excerpt)",
   "version": "20180418"
  },
- "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Streaming API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/streaming/20180418/) and the OCI SDK.",
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Streaming API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/streaming/20180418/) and the OCI SDK. Message operations follow the StreamClient of the OCI SDK and are served on the stream's messagesEndpoint.",
  "paths": {
   "/20180418/streams": {
    "post": {
@@ -58,6 +58,146 @@
    "get": {
     "operationId": "GetWorkRequest",
     "x-mcle-iam-action": "WORK_REQUEST_READ"
+   }
+  },
+  "/20180418/streams/{streamId}/messages": {
+   "post": {
+    "operationId": "PutMessages",
+    "x-mcle-iam-action": "STREAM_PRODUCE",
+    "parameters": [
+     {
+      "name": "streamId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "operationId": "GetMessages",
+    "x-mcle-iam-action": "STREAM_CONSUME",
+    "parameters": [
+     {
+      "name": "streamId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20180418/streams/{streamId}/cursors": {
+   "post": {
+    "operationId": "CreateCursor",
+    "x-mcle-iam-action": "STREAM_CONSUME",
+    "parameters": [
+     {
+      "name": "streamId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20180418/streams/{streamId}/groupCursors": {
+   "post": {
+    "operationId": "CreateGroupCursor",
+    "x-mcle-iam-action": "STREAM_CONSUME",
+    "parameters": [
+     {
+      "name": "streamId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20180418/streams/{streamId}/groups/{groupName}": {
+   "get": {
+    "operationId": "GetGroup",
+    "x-mcle-iam-action": "STREAM_CONSUME",
+    "parameters": [
+     {
+      "name": "streamId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "groupName",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "UpdateGroup",
+    "x-mcle-iam-action": "STREAM_CONSUME",
+    "parameters": [
+     {
+      "name": "streamId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "groupName",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20180418/streams/{streamId}/commit": {
+   "post": {
+    "operationId": "ConsumerCommit",
+    "x-mcle-iam-action": "STREAM_CONSUME",
+    "parameters": [
+     {
+      "name": "streamId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/20180418/streams/{streamId}/heartbeat": {
+   "post": {
+    "operationId": "ConsumerHeartbeat",
+    "x-mcle-iam-action": "STREAM_CONSUME",
+    "parameters": [
+     {
+      "name": "streamId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
    }
   }
  }

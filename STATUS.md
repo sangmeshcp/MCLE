@@ -27,6 +27,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
 | aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
+| aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 56 | 4 | 31 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
@@ -141,7 +142,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Notifications](#oci-ons) | T1 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
 | oci | [Queue](#oci-queue) | T1 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| oci | [Streaming](#oci-streaming) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
+| oci | [Streaming](#oci-streaming) | T1 | custom | 19 | 0 | 11 | 8 | 0 | 19/19 |
 | oci | [Vault Secrets](#oci-vault) | T1 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
 | oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 
@@ -2239,6 +2240,70 @@ EC2 Instance Metadata Service (IMDSv2) — `mcle-svc-aws-imds` — spec `specs/a
 | `GetRoleCredentials` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `ListRoles` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `PutToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### aws-kinesis
+
+Kinesis Data Streams — `mcle-svc-aws-kinesis` — spec `specs/aws/api/kinesis.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2013-12-02), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AcknowledgeDeadLetterQueueRecords` | L0 | — | `kinesis:AcknowledgeDeadLetterQueueRecords` | — | none | control |
+| `AcknowledgeQueueRecords` | L0 | — | `kinesis:AcknowledgeQueueRecords` | — | none | control |
+| `AddTagsToStream` | L2 | ✔ | `kinesis:AddTagsToStream` | custom | none | control |
+| `CreateChannel` | L0 | — | `kinesis:CreateChannel` | — | none | control |
+| `CreateQueue` | L0 | — | `kinesis:CreateQueue` | — | none | control |
+| `CreateStream` | L2 | ✔ | `kinesis:CreateStream` | custom | none | control |
+| `DecreaseStreamRetentionPeriod` | L2 | ✔ | `kinesis:DecreaseStreamRetentionPeriod` | custom | none | control |
+| `DeleteChannel` | L0 | — | `kinesis:DeleteChannel` | — | none | control |
+| `DeleteQueue` | L0 | — | `kinesis:DeleteQueue` | — | none | control |
+| `DeleteResourcePolicy` | L2 | ✔ | `kinesis:DeleteResourcePolicy` | custom | none | control |
+| `DeleteStream` | L2 | ✔ | `kinesis:DeleteStream` | custom | none | control |
+| `DeregisterStreamConsumer` | L2 | ✔ | `kinesis:DeregisterStreamConsumer` | custom | none | control |
+| `DescribeAccountSettings` | L0 | — | `kinesis:DescribeAccountSettings` | — | none | control |
+| `DescribeChannel` | L0 | — | `kinesis:DescribeChannel` | — | none | control |
+| `DescribeLimits` | L2 | ✔ | `kinesis:DescribeLimits` | custom | none | control |
+| `DescribeQueue` | L0 | — | `kinesis:DescribeQueue` | — | none | control |
+| `DescribeStream` | L2 | ✔ | `kinesis:DescribeStream` | custom | none | control |
+| `DescribeStreamConsumer` | L2 | ✔ | `kinesis:DescribeStreamConsumer` | custom | none | control |
+| `DescribeStreamSummary` | L2 | ✔ | `kinesis:DescribeStreamSummary` | custom | none | control |
+| `DisableEnhancedMonitoring` | L2 | ✔ | `kinesis:DisableEnhancedMonitoring` | custom | none | control |
+| `EnableEnhancedMonitoring` | L2 | ✔ | `kinesis:EnableEnhancedMonitoring` | custom | none | control |
+| `GetRecords` | L2 | ✔ | `kinesis:GetRecords` | custom | none | data |
+| `GetResourcePolicy` | L2 | ✔ | `kinesis:GetResourcePolicy` | custom | none | control |
+| `GetShardIterator` | L2 | ✔ | `kinesis:GetShardIterator` | custom | none | data |
+| `IncreaseStreamRetentionPeriod` | L2 | ✔ | `kinesis:IncreaseStreamRetentionPeriod` | custom | none | control |
+| `ListChannels` | L0 | — | `kinesis:ListChannels` | — | none | control |
+| `ListQueues` | L0 | — | `kinesis:ListQueues` | — | none | control |
+| `ListShards` | L2 | ✔ | `kinesis:ListShards` | custom | none | control |
+| `ListStreamConsumers` | L2 | ✔ | `kinesis:ListStreamConsumers` | custom | none | control |
+| `ListStreams` | L2 | ✔ | `kinesis:ListStreams` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `kinesis:ListTagsForResource` | custom | none | control |
+| `ListTagsForStream` | L2 | ✔ | `kinesis:ListTagsForStream` | custom | none | control |
+| `MergeShards` | L2 | ✔ | `kinesis:MergeShards` | custom | none | control |
+| `PutRecord` | L2 | ✔ | `kinesis:PutRecord` | custom | none | data |
+| `PutRecords` | L2 | ✔ | `kinesis:PutRecords` | custom | none | data |
+| `PutResourcePolicy` | L2 | ✔ | `kinesis:PutResourcePolicy` | custom | none | control |
+| `ReceiveDeadLetterQueueRecords` | L0 | — | `kinesis:ReceiveDeadLetterQueueRecords` | — | none | control |
+| `ReceiveQueueRecords` | L0 | — | `kinesis:ReceiveQueueRecords` | — | none | control |
+| `RegisterStreamConsumer` | L2 | ✔ | `kinesis:RegisterStreamConsumer` | custom | none | control |
+| `RemoveTagsFromStream` | L2 | ✔ | `kinesis:RemoveTagsFromStream` | custom | none | control |
+| `RestoreDeadLetterQueueRecords` | L0 | — | `kinesis:RestoreDeadLetterQueueRecords` | — | none | control |
+| `SplitShard` | L2 | ✔ | `kinesis:SplitShard` | custom | none | control |
+| `StartStreamEncryption` | L2 | ✔ | `kinesis:StartStreamEncryption` | custom | none | control |
+| `StopStreamEncryption` | L2 | ✔ | `kinesis:StopStreamEncryption` | custom | none | control |
+| `SubscribeToShard` | L0 | — | `kinesis:SubscribeToShard` | — | none | control |
+| `TagResource` | L2 | ✔ | `kinesis:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `kinesis:UntagResource` | custom | none | control |
+| `UpdateAccountSettings` | L0 | — | `kinesis:UpdateAccountSettings` | — | none | control |
+| `UpdateChannel` | L0 | — | `kinesis:UpdateChannel` | — | none | control |
+| `UpdateDeadLetterQueueRecordsVisibility` | L0 | — | `kinesis:UpdateDeadLetterQueueRecordsVisibility` | — | none | control |
+| `UpdateMaxRecordSize` | L0 | — | `kinesis:UpdateMaxRecordSize` | — | none | control |
+| `UpdateQueue` | L0 | — | `kinesis:UpdateQueue` | — | none | control |
+| `UpdateQueueRecordsVisibility` | L0 | — | `kinesis:UpdateQueueRecordsVisibility` | — | none | control |
+| `UpdateShardCount` | L2 | ✔ | `kinesis:UpdateShardCount` | custom | none | control |
+| `UpdateStreamMode` | L2 | ✔ | `kinesis:UpdateStreamMode` | custom | none | control |
+| `UpdateStreamRecordDistributionStrategy` | L0 | — | `kinesis:UpdateStreamRecordDistributionStrategy` | — | none | control |
+| `UpdateStreamWarmThroughput` | L0 | — | `kinesis:UpdateStreamWarmThroughput` | — | none | control |
 
 ### aws-kms
 
@@ -9010,15 +9075,23 @@ Streaming — `mcle-svc-oci-streaming` — spec `specs/oci/api/streaming.json` (
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `ConsumerCommit` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
+| `ConsumerHeartbeat` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
+| `CreateCursor` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
+| `CreateGroupCursor` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `CreateStream` | L1 | ✔ | `STREAM_CREATE` | custom | none | control |
 | `CreateStreamPool` | L1 | ✔ | `STREAM_POOL_CREATE` | custom | none | control |
 | `DeleteStream` | L1 | ✔ | `STREAM_DELETE` | custom | none | control |
 | `DeleteStreamPool` | L1 | ✔ | `STREAM_POOL_DELETE` | custom | none | control |
+| `GetGroup` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
+| `GetMessages` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `GetStream` | L1 | ✔ | `STREAM_READ` | custom | none | control |
 | `GetStreamPool` | L1 | ✔ | `STREAM_POOL_READ` | custom | none | control |
 | `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
 | `ListStreamPools` | L1 | ✔ | `STREAM_POOL_INSPECT` | custom | none | control |
 | `ListStreams` | L1 | ✔ | `STREAM_INSPECT` | custom | none | control |
+| `PutMessages` | L2 | ✔ | `STREAM_PRODUCE` | custom | none | data |
+| `UpdateGroup` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `UpdateStream` | L1 | ✔ | `STREAM_UPDATE` | custom | none | control |
 | `UpdateStreamPool` | L1 | ✔ | `STREAM_POOL_UPDATE` | custom | none | control |
 

@@ -1429,3 +1429,12 @@ source = "MCLE-authored (see x-mcle-excerpt in the file)"
 format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
+
+[[spec]]
+path = "specs/aws/api/kinesis.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/kinesis/service/2013-12-02/kinesis-2013-12-02.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"

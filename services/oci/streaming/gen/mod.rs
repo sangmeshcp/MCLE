@@ -10,27 +10,79 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "streaming",
     display: "Streaming",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "log"],
     protocol: "ociRest",
     signing_name: "",
 };
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const CREATE_STREAM: OpId = OpId(0);
-    pub const CREATE_STREAM_POOL: OpId = OpId(1);
-    pub const DELETE_STREAM: OpId = OpId(2);
-    pub const DELETE_STREAM_POOL: OpId = OpId(3);
-    pub const GET_STREAM: OpId = OpId(4);
-    pub const GET_STREAM_POOL: OpId = OpId(5);
-    pub const GET_WORK_REQUEST: OpId = OpId(6);
-    pub const LIST_STREAM_POOLS: OpId = OpId(7);
-    pub const LIST_STREAMS: OpId = OpId(8);
-    pub const UPDATE_STREAM: OpId = OpId(9);
-    pub const UPDATE_STREAM_POOL: OpId = OpId(10);
+    pub const CONSUMER_COMMIT: OpId = OpId(0);
+    pub const CONSUMER_HEARTBEAT: OpId = OpId(1);
+    pub const CREATE_CURSOR: OpId = OpId(2);
+    pub const CREATE_GROUP_CURSOR: OpId = OpId(3);
+    pub const CREATE_STREAM: OpId = OpId(4);
+    pub const CREATE_STREAM_POOL: OpId = OpId(5);
+    pub const DELETE_STREAM: OpId = OpId(6);
+    pub const DELETE_STREAM_POOL: OpId = OpId(7);
+    pub const GET_GROUP: OpId = OpId(8);
+    pub const GET_MESSAGES: OpId = OpId(9);
+    pub const GET_STREAM: OpId = OpId(10);
+    pub const GET_STREAM_POOL: OpId = OpId(11);
+    pub const GET_WORK_REQUEST: OpId = OpId(12);
+    pub const LIST_STREAM_POOLS: OpId = OpId(13);
+    pub const LIST_STREAMS: OpId = OpId(14);
+    pub const PUT_MESSAGES: OpId = OpId(15);
+    pub const UPDATE_GROUP: OpId = OpId(16);
+    pub const UPDATE_STREAM: OpId = OpId(17);
+    pub const UPDATE_STREAM_POOL: OpId = OpId(18);
 }
 
-pub static OPS: [OpMeta; 11] = [
+pub static OPS: [OpMeta; 19] = [
+    OpMeta {
+        name: "ConsumerCommit",
+        iam_action: IamAction("STREAM_CONSUME"),
+        resource: ResourceExtractor::PathParam("streamId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "ConsumerHeartbeat",
+        iam_action: IamAction("STREAM_CONSUME"),
+        resource: ResourceExtractor::PathParam("streamId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "CreateCursor",
+        iam_action: IamAction("STREAM_CONSUME"),
+        resource: ResourceExtractor::PathParam("streamId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "CreateGroupCursor",
+        iam_action: IamAction("STREAM_CONSUME"),
+        resource: ResourceExtractor::PathParam("streamId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+    },
     OpMeta {
         name: "CreateStream",
         iam_action: IamAction("STREAM_CREATE"),
@@ -73,6 +125,28 @@ pub static OPS: [OpMeta; 11] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "GetGroup",
+        iam_action: IamAction("STREAM_CONSUME"),
+        resource: ResourceExtractor::PathParam("groupName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "GetMessages",
+        iam_action: IamAction("STREAM_CONSUME"),
+        resource: ResourceExtractor::PathParam("streamId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -131,6 +205,28 @@ pub static OPS: [OpMeta; 11] = [
         crud: None,
     },
     OpMeta {
+        name: "PutMessages",
+        iam_action: IamAction("STREAM_PRODUCE"),
+        resource: ResourceExtractor::PathParam("streamId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "UpdateGroup",
+        iam_action: IamAction("STREAM_CONSUME"),
+        resource: ResourceExtractor::PathParam("groupName"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
         name: "UpdateStream",
         iam_action: IamAction("STREAM_UPDATE"),
         resource: ResourceExtractor::PathParam("streamId"),
@@ -161,7 +257,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(0),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180418/streams",
+                path: "/20180418/streams/{streamId}/commit",
                 query: &[],
             },
         },
@@ -169,55 +265,55 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180418/streampools",
+                path: "/20180418/streams/{streamId}/heartbeat",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20180418/streams/{streamId}",
+                method: "POST",
+                path: "/20180418/streams/{streamId}/cursors",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/20180418/streampools/{streamPoolId}",
+                method: "POST",
+                path: "/20180418/streams/{streamId}/groupCursors",
                 query: &[],
             },
         },
         Route {
             op: OpId(4),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180418/streams/{streamId}",
+                method: "POST",
+                path: "/20180418/streams",
                 query: &[],
             },
         },
         Route {
             op: OpId(5),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180418/streampools/{streamPoolId}",
+                method: "POST",
+                path: "/20180418/streampools",
                 query: &[],
             },
         },
         Route {
             op: OpId(6),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180418/workRequests/{workRequestId}",
+                method: "DELETE",
+                path: "/20180418/streams/{streamId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(7),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180418/streampools",
+                method: "DELETE",
+                path: "/20180418/streampools/{streamPoolId}",
                 query: &[],
             },
         },
@@ -225,12 +321,76 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180418/streams",
+                path: "/20180418/streams/{streamId}/groups/{groupName}",
                 query: &[],
             },
         },
         Route {
             op: OpId(9),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180418/streams/{streamId}/messages",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(10),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180418/streams/{streamId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180418/streampools/{streamPoolId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(12),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180418/workRequests/{workRequestId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180418/streampools",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180418/streams",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180418/streams/{streamId}/messages",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/20180418/streams/{streamId}/groups/{groupName}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180418/streams/{streamId}",
@@ -238,7 +398,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(10),
+            op: OpId(18),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180418/streampools/{streamPoolId}",
