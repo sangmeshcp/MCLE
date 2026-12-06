@@ -1,0 +1,169 @@
+[service]
+cloud = "aws"
+name = "appconfig"
+display = "AppConfig"
+tier = "T0"
+engines = ["crud", "config", "secrets"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/appconfig.json"
+version = "2019-10-09"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateApplication]
+custom = true
+level = "L2"
+
+[ops.GetApplication]
+custom = true
+resource = "path:ApplicationId"
+level = "L2"
+
+[ops.UpdateApplication]
+custom = true
+resource = "path:ApplicationId"
+level = "L2"
+
+[ops.DeleteApplication]
+custom = true
+resource = "path:ApplicationId"
+level = "L2"
+
+[ops.ListApplications]
+custom = true
+level = "L2"
+
+[ops.CreateEnvironment]
+custom = true
+resource = "path:ApplicationId"
+level = "L2"
+
+[ops.GetEnvironment]
+custom = true
+resource = "path:EnvironmentId"
+level = "L2"
+
+[ops.UpdateEnvironment]
+custom = true
+resource = "path:EnvironmentId"
+level = "L2"
+
+[ops.DeleteEnvironment]
+custom = true
+resource = "path:EnvironmentId"
+level = "L2"
+
+[ops.ListEnvironments]
+custom = true
+resource = "path:ApplicationId"
+level = "L2"
+
+[ops.CreateConfigurationProfile]
+custom = true
+resource = "path:ApplicationId"
+level = "L2"
+
+[ops.GetConfigurationProfile]
+custom = true
+resource = "path:ConfigurationProfileId"
+level = "L2"
+
+[ops.UpdateConfigurationProfile]
+custom = true
+resource = "path:ConfigurationProfileId"
+level = "L2"
+
+[ops.DeleteConfigurationProfile]
+custom = true
+resource = "path:ConfigurationProfileId"
+level = "L2"
+
+[ops.ListConfigurationProfiles]
+custom = true
+resource = "path:ApplicationId"
+level = "L2"
+
+[ops.CreateHostedConfigurationVersion]
+custom = true
+resource = "path:ConfigurationProfileId"
+level = "L2"
+
+[ops.GetHostedConfigurationVersion]
+custom = true
+resource = "path:ConfigurationProfileId"
+level = "L2"
+
+[ops.DeleteHostedConfigurationVersion]
+custom = true
+resource = "path:ConfigurationProfileId"
+level = "L2"
+
+[ops.ListHostedConfigurationVersions]
+custom = true
+resource = "path:ConfigurationProfileId"
+level = "L2"
+
+[ops.CreateDeploymentStrategy]
+custom = true
+level = "L2"
+
+[ops.GetDeploymentStrategy]
+custom = true
+resource = "path:DeploymentStrategyId"
+level = "L2"
+
+[ops.UpdateDeploymentStrategy]
+custom = true
+resource = "path:DeploymentStrategyId"
+level = "L2"
+
+[ops.DeleteDeploymentStrategy]
+custom = true
+resource = "path:DeploymentStrategyId"
+level = "L2"
+
+[ops.ListDeploymentStrategies]
+custom = true
+level = "L2"
+
+[ops.StartDeployment]
+custom = true
+resource = "path:EnvironmentId"
+level = "L2"
+
+[ops.GetDeployment]
+custom = true
+resource = "path:EnvironmentId"
+level = "L2"
+
+[ops.StopDeployment]
+custom = true
+resource = "path:EnvironmentId"
+level = "L2"
+
+[ops.ListDeployments]
+custom = true
+resource = "path:EnvironmentId"
+level = "L2"
+
+[ops.TagResource]
+custom = true
+resource = "path:ResourceArn"
+level = "L2"
+
+[ops.UntagResource]
+custom = true
+resource = "path:ResourceArn"
+level = "L2"
+
+[ops.ListTagsForResource]
+custom = true
+resource = "path:ResourceArn"
+level = "L2"

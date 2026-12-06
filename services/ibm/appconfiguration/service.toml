@@ -1,0 +1,109 @@
+[service]
+cloud = "ibm"
+name = "appconfiguration"
+display = "App Configuration"
+tier = "T1"
+engines = ["config"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "apprapp"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud App Configuration API v1)"
+format = "openapi"
+spec = "specs/ibm/api/appconfiguration.json"
+version = "1"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.list_environments]
+custom = true
+
+[ops.create_environment]
+custom = true
+
+[ops.get_environment]
+custom = true
+
+[ops.update_environment]
+custom = true
+
+[ops.delete_environment]
+custom = true
+
+[ops.list_collections]
+custom = true
+
+[ops.create_collection]
+custom = true
+
+[ops.get_collection]
+custom = true
+
+[ops.update_collection]
+custom = true
+
+[ops.delete_collection]
+custom = true
+
+[ops.list_segments]
+custom = true
+
+[ops.create_segment]
+custom = true
+
+[ops.get_segment]
+custom = true
+
+[ops.update_segment]
+custom = true
+
+[ops.delete_segment]
+custom = true
+
+[ops.list_features]
+custom = true
+
+[ops.create_feature]
+custom = true
+
+[ops.get_feature]
+custom = true
+
+[ops.update_feature]
+custom = true
+
+[ops.update_feature_values]
+custom = true
+
+[ops.delete_feature]
+custom = true
+
+[ops.list_properties]
+custom = true
+
+[ops.create_property]
+custom = true
+
+[ops.get_property]
+custom = true
+
+[ops.update_property]
+custom = true
+
+[ops.update_property_values]
+custom = true
+
+[ops.delete_property]
+custom = true
+
+[ops.toggle_feature]
+custom = true
+
+[ops.get_config]
+custom = true
+level = "L2"
+plane = "data"

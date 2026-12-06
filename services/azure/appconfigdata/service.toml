@@ -1,0 +1,103 @@
+[service]
+cloud = "azure"
+name = "appconfigdata"
+display = "App Configuration key-values, labels and snapshots (data plane)"
+tier = "T0"
+engines = ["config"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "appconfig"
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (App Configuration data plane 2024-09-01)"
+format = "openapi"
+spec = "specs/azure/api/appconfigdata.json"
+version = "2024-09-01"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.GetKeys]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/read"
+custom = true
+
+[ops.CheckKeys]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/read"
+custom = true
+
+[ops.GetKeyValues]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/read"
+custom = true
+
+[ops.CheckKeyValues]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/read"
+custom = true
+
+[ops.GetKeyValue]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/read"
+custom = true
+
+[ops.PutKeyValue]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/write"
+custom = true
+
+[ops.DeleteKeyValue]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/delete"
+custom = true
+
+[ops.CheckKeyValue]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/read"
+custom = true
+
+[ops.GetLabels]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/read"
+custom = true
+
+[ops.CheckLabels]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/read"
+custom = true
+
+[ops.PutLock]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/write"
+custom = true
+
+[ops.DeleteLock]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/write"
+custom = true
+
+[ops.GetOperationDetails]
+iam_action = "Microsoft.AppConfiguration/configurationStores/snapshots/read"
+custom = true
+
+[ops.GetRevisions]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/read"
+custom = true
+
+[ops.CheckRevisions]
+iam_action = "Microsoft.AppConfiguration/configurationStores/keyValues/read"
+custom = true
+
+[ops.GetSnapshots]
+iam_action = "Microsoft.AppConfiguration/configurationStores/snapshots/read"
+custom = true
+
+[ops.CheckSnapshots]
+iam_action = "Microsoft.AppConfiguration/configurationStores/snapshots/read"
+custom = true
+
+[ops.GetSnapshot]
+iam_action = "Microsoft.AppConfiguration/configurationStores/snapshots/read"
+custom = true
+
+[ops.CreateSnapshot]
+iam_action = "Microsoft.AppConfiguration/configurationStores/snapshots/write"
+custom = true
+
+[ops.UpdateSnapshot]
+iam_action = "Microsoft.AppConfiguration/configurationStores/snapshots/write"
+custom = true
+
+[ops.CheckSnapshot]
+iam_action = "Microsoft.AppConfiguration/configurationStores/snapshots/read"
+custom = true

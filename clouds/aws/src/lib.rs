@@ -172,6 +172,11 @@ impl CloudAdapter for AwsAdapter {
             // Object payloads may be any bytes; services that need the XML reject a null body.
             return Ok(xml::parse(raw).unwrap_or(Value::Null));
         }
+        // REST operations may take an opaque payload (a hosted configuration, a function
+        // zip) under a JSON content type; only JSON-protocol requests must parse.
+        if head.header("x-amz-target").is_none() && ct.contains("json") {
+            return Ok(serde_json::from_slice(raw).unwrap_or(Value::Null));
+        }
         if ct.contains("json") || head.header("x-amz-target").is_some() {
             return serde_json::from_slice(raw).map_err(|e| {
                 CloudError::invalid(format!("malformed JSON body: {e}"))

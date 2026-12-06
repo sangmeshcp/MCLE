@@ -1,0 +1,77 @@
+[service]
+cloud = "gcp"
+name = "parametermanager"
+display = "Parameter Manager"
+tier = "T1"
+engines = ["crud", "config", "secrets"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (parametermanager/v1)"
+format = "discovery"
+spec = "specs/gcp/api/parametermanager.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops."projects.locations.parameters.create"]
+iam_action = "parametermanager.parameters.create"
+custom = true
+level = "L2"
+[ops."projects.locations.parameters.get"]
+iam_action = "parametermanager.parameters.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}"
+custom = true
+level = "L2"
+[ops."projects.locations.parameters.list"]
+iam_action = "parametermanager.parameters.list"
+custom = true
+level = "L2"
+[ops."projects.locations.parameters.patch"]
+iam_action = "parametermanager.parameters.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}"
+custom = true
+level = "L2"
+[ops."projects.locations.parameters.delete"]
+iam_action = "parametermanager.parameters.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}"
+custom = true
+level = "L2"
+[ops."projects.locations.parameters.versions.create"]
+iam_action = "parametermanager.parameterVersions.create"
+resource = "template:projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}"
+custom = true
+level = "L2"
+[ops."projects.locations.parameters.versions.get"]
+iam_action = "parametermanager.parameterVersions.get"
+resource = "template:projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}"
+custom = true
+level = "L2"
+[ops."projects.locations.parameters.versions.list"]
+iam_action = "parametermanager.parameterVersions.list"
+resource = "template:projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}"
+custom = true
+level = "L2"
+[ops."projects.locations.parameters.versions.patch"]
+iam_action = "parametermanager.parameterVersions.update"
+resource = "template:projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}"
+custom = true
+level = "L2"
+[ops."projects.locations.parameters.versions.delete"]
+iam_action = "parametermanager.parameterVersions.delete"
+resource = "template:projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}"
+custom = true
+level = "L2"
+[ops."projects.locations.parameters.versions.render"]
+iam_action = "parametermanager.parameterVersions.render"
+resource = "template:projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}"
+custom = true
+level = "L2"
+plane = "data"
+[ops."projects.locations.get"]
+crud = "none"
+[ops."projects.locations.list"]
+crud = "none"

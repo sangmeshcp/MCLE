@@ -33,3 +33,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0026](0026-iam-guardrails.md) | IAM guardrails and conditions on every cloud |
 | [0027](0027-object-events-lifecycle.md) | Object notifications and lifecycle on every cloud |
 | [0028](0028-kms-engine.md) | The KMS engine |
+| [0029](0029-config-engine.md) | The config engine |

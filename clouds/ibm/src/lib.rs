@@ -53,6 +53,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v2/groups"),
     DetectionRule::PathPrefix("/v1/policies"),
     DetectionRule::PathPrefix("/v1/zones"),
+    DetectionRule::PathPrefix("/apprapp/"),
     DetectionRule::PathPrefix("/v1/rules"),
     DetectionRule::PathPrefix("/v1/account_settings/"),
     DetectionRule::PathPrefix("/identity/"),

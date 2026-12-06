@@ -16,6 +16,8 @@ mcle-cloud-gcp = { workspace = true, optional = true }
 mcle-cloud-ibm = { workspace = true, optional = true }
 mcle-cloud-oci = { workspace = true, optional = true }
 mcle-svc-aws-acm = { path = "../../services/aws/acm", optional = true }
+mcle-svc-aws-appconfig = { path = "../../services/aws/appconfig", optional = true }
+mcle-svc-aws-appconfigdata = { path = "../../services/aws/appconfigdata", optional = true }
 mcle-svc-aws-applicationautoscaling = { path = "../../services/aws/applicationautoscaling", optional = true }
 mcle-svc-aws-autoscaling = { path = "../../services/aws/autoscaling", optional = true }
 mcle-svc-aws-cloudfront = { path = "../../services/aws/cloudfront", optional = true }
@@ -43,6 +45,8 @@ mcle-svc-aws-sqs = { path = "../../services/aws/sqs", optional = true }
 mcle-svc-aws-ssm = { path = "../../services/aws/ssm", optional = true }
 mcle-svc-aws-sts = { path = "../../services/aws/sts", optional = true }
 mcle-svc-aws-wafv2 = { path = "../../services/aws/wafv2", optional = true }
+mcle-svc-azure-appconfigdata = { path = "../../services/azure/appconfigdata", optional = true }
+mcle-svc-azure-appconfiguration = { path = "../../services/azure/appconfiguration", optional = true }
 mcle-svc-azure-appinsights = { path = "../../services/azure/appinsights", optional = true }
 mcle-svc-azure-arm = { path = "../../services/azure/arm", optional = true }
 mcle-svc-azure-authorization = { path = "../../services/azure/authorization", optional = true }
@@ -87,6 +91,7 @@ mcle-svc-gcp-logging = { path = "../../services/gcp/logging", optional = true }
 mcle-svc-gcp-metadata = { path = "../../services/gcp/metadata", optional = true }
 mcle-svc-gcp-monitoring = { path = "../../services/gcp/monitoring", optional = true }
 mcle-svc-gcp-oauth2 = { path = "../../services/gcp/oauth2", optional = true }
+mcle-svc-gcp-parametermanager = { path = "../../services/gcp/parametermanager", optional = true }
 mcle-svc-gcp-pubsub = { path = "../../services/gcp/pubsub", optional = true }
 mcle-svc-gcp-redis = { path = "../../services/gcp/redis", optional = true }
 mcle-svc-gcp-run = { path = "../../services/gcp/run", optional = true }
@@ -98,6 +103,7 @@ mcle-svc-gcp-sql = { path = "../../services/gcp/sql", optional = true }
 mcle-svc-gcp-storage = { path = "../../services/gcp/storage", optional = true }
 mcle-svc-gcp-sts = { path = "../../services/gcp/sts", optional = true }
 mcle-svc-gcp-vpcaccess = { path = "../../services/gcp/vpcaccess", optional = true }
+mcle-svc-ibm-appconfiguration = { path = "../../services/ibm/appconfiguration", optional = true }
 mcle-svc-ibm-atracker = { path = "../../services/ibm/atracker", optional = true }
 mcle-svc-ibm-cbr = { path = "../../services/ibm/cbr", optional = true }
 mcle-svc-ibm-codeengine = { path = "../../services/ibm/codeengine", optional = true }
@@ -150,6 +156,8 @@ cloud-gcp = ["dep:mcle-cloud-gcp"]
 cloud-ibm = ["dep:mcle-cloud-ibm"]
 cloud-oci = ["dep:mcle-cloud-oci"]
 aws-acm = ["cloud-aws", "dep:mcle-svc-aws-acm"]
+aws-appconfig = ["cloud-aws", "dep:mcle-svc-aws-appconfig"]
+aws-appconfigdata = ["cloud-aws", "dep:mcle-svc-aws-appconfigdata"]
 aws-applicationautoscaling = ["cloud-aws", "dep:mcle-svc-aws-applicationautoscaling"]
 aws-autoscaling = ["cloud-aws", "dep:mcle-svc-aws-autoscaling"]
 aws-cloudfront = ["cloud-aws", "dep:mcle-svc-aws-cloudfront"]
@@ -177,6 +185,8 @@ aws-sqs = ["cloud-aws", "dep:mcle-svc-aws-sqs"]
 aws-ssm = ["cloud-aws", "dep:mcle-svc-aws-ssm"]
 aws-sts = ["cloud-aws", "dep:mcle-svc-aws-sts"]
 aws-wafv2 = ["cloud-aws", "dep:mcle-svc-aws-wafv2"]
+azure-appconfigdata = ["cloud-azure", "dep:mcle-svc-azure-appconfigdata"]
+azure-appconfiguration = ["cloud-azure", "dep:mcle-svc-azure-appconfiguration"]
 azure-appinsights = ["cloud-azure", "dep:mcle-svc-azure-appinsights"]
 azure-arm = ["cloud-azure", "dep:mcle-svc-azure-arm"]
 azure-authorization = ["cloud-azure", "dep:mcle-svc-azure-authorization"]
@@ -221,6 +231,7 @@ gcp-logging = ["cloud-gcp", "dep:mcle-svc-gcp-logging"]
 gcp-metadata = ["cloud-gcp", "dep:mcle-svc-gcp-metadata"]
 gcp-monitoring = ["cloud-gcp", "dep:mcle-svc-gcp-monitoring"]
 gcp-oauth2 = ["cloud-gcp", "dep:mcle-svc-gcp-oauth2"]
+gcp-parametermanager = ["cloud-gcp", "dep:mcle-svc-gcp-parametermanager"]
 gcp-pubsub = ["cloud-gcp", "dep:mcle-svc-gcp-pubsub"]
 gcp-redis = ["cloud-gcp", "dep:mcle-svc-gcp-redis"]
 gcp-run = ["cloud-gcp", "dep:mcle-svc-gcp-run"]
@@ -232,6 +243,7 @@ gcp-sql = ["cloud-gcp", "dep:mcle-svc-gcp-sql"]
 gcp-storage = ["cloud-gcp", "dep:mcle-svc-gcp-storage"]
 gcp-sts = ["cloud-gcp", "dep:mcle-svc-gcp-sts"]
 gcp-vpcaccess = ["cloud-gcp", "dep:mcle-svc-gcp-vpcaccess"]
+ibm-appconfiguration = ["cloud-ibm", "dep:mcle-svc-ibm-appconfiguration"]
 ibm-atracker = ["cloud-ibm", "dep:mcle-svc-ibm-atracker"]
 ibm-cbr = ["cloud-ibm", "dep:mcle-svc-ibm-cbr"]
 ibm-codeengine = ["cloud-ibm", "dep:mcle-svc-ibm-codeengine"]
@@ -276,10 +288,10 @@ oci-secrets = ["cloud-oci", "dep:mcle-svc-oci-secrets"]
 oci-streaming = ["cloud-oci", "dep:mcle-svc-oci-streaming"]
 oci-vault = ["cloud-oci", "dep:mcle-svc-oci-vault"]
 oci-workrequests = ["cloud-oci", "dep:mcle-svc-oci-workrequests"]
-all-aws = ["cloud-aws", "aws-acm", "aws-applicationautoscaling", "aws-autoscaling", "aws-cloudfront", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-eks", "aws-elasticache", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-organizations", "aws-route53", "aws-s3", "aws-s3control", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts", "aws-wafv2"]
-all-azure = ["cloud-azure", "azure-appinsights", "azure-arm", "azure-authorization", "azure-blob", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventgrid", "azure-eventgriddata", "azure-eventhub", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-managedidentity", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-queue", "azure-redis", "azure-servicebus", "azure-sql", "azure-storage", "azure-web"]
-all-gcp = ["cloud-gcp", "gcp-artifactregistry", "gcp-bigquery", "gcp-cloudfunctions", "gcp-cloudkms", "gcp-cloudresourcemanager", "gcp-cloudscheduler", "gcp-cloudtasks", "gcp-compute", "gcp-container", "gcp-dns", "gcp-iam", "gcp-iamcredentials", "gcp-iamv2", "gcp-logging", "gcp-metadata", "gcp-monitoring", "gcp-oauth2", "gcp-pubsub", "gcp-redis", "gcp-run", "gcp-runv1", "gcp-secretmanager", "gcp-servicenetworking", "gcp-serviceusage", "gcp-sql", "gcp-storage", "gcp-sts", "gcp-vpcaccess"]
-all-ibm = ["cloud-ibm", "ibm-atracker", "ibm-cbr", "ibm-codeengine", "ibm-containerregistry", "ibm-cos", "ibm-cosconfig", "ibm-dnssvcs", "ibm-eventnotifications", "ibm-globalcatalog", "ibm-globaltagging", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-kms", "ibm-resourcecontroller", "ibm-resourcemanager", "ibm-secretsmanager", "ibm-transitgateway", "ibm-usermanagement", "ibm-vpc", "ibm-vpcmetadata"]
+all-aws = ["cloud-aws", "aws-acm", "aws-appconfig", "aws-appconfigdata", "aws-applicationautoscaling", "aws-autoscaling", "aws-cloudfront", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-eks", "aws-elasticache", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kms", "aws-lambda", "aws-logs", "aws-organizations", "aws-route53", "aws-s3", "aws-s3control", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts", "aws-wafv2"]
+all-azure = ["cloud-azure", "azure-appconfigdata", "azure-appconfiguration", "azure-appinsights", "azure-arm", "azure-authorization", "azure-blob", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventgrid", "azure-eventgriddata", "azure-eventhub", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-managedidentity", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-queue", "azure-redis", "azure-servicebus", "azure-sql", "azure-storage", "azure-web"]
+all-gcp = ["cloud-gcp", "gcp-artifactregistry", "gcp-bigquery", "gcp-cloudfunctions", "gcp-cloudkms", "gcp-cloudresourcemanager", "gcp-cloudscheduler", "gcp-cloudtasks", "gcp-compute", "gcp-container", "gcp-dns", "gcp-iam", "gcp-iamcredentials", "gcp-iamv2", "gcp-logging", "gcp-metadata", "gcp-monitoring", "gcp-oauth2", "gcp-parametermanager", "gcp-pubsub", "gcp-redis", "gcp-run", "gcp-runv1", "gcp-secretmanager", "gcp-servicenetworking", "gcp-serviceusage", "gcp-sql", "gcp-storage", "gcp-sts", "gcp-vpcaccess"]
+all-ibm = ["cloud-ibm", "ibm-appconfiguration", "ibm-atracker", "ibm-cbr", "ibm-codeengine", "ibm-containerregistry", "ibm-cos", "ibm-cosconfig", "ibm-dnssvcs", "ibm-eventnotifications", "ibm-globalcatalog", "ibm-globaltagging", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-kms", "ibm-resourcecontroller", "ibm-resourcemanager", "ibm-secretsmanager", "ibm-transitgateway", "ibm-usermanagement", "ibm-vpc", "ibm-vpcmetadata"]
 all-oci = ["cloud-oci", "oci-apigateway", "oci-artifacts", "oci-auth", "oci-containerengine", "oci-core", "oci-database", "oci-dns", "oci-events", "oci-functions", "oci-identity", "oci-imds", "oci-kms", "oci-loadbalancer", "oci-logging", "oci-monitoring", "oci-mysql", "oci-objectstorage", "oci-ons", "oci-queue", "oci-secrets", "oci-streaming", "oci-vault", "oci-workrequests"]
 all = ["all-aws", "all-azure", "all-gcp", "all-ibm", "all-oci"]
 default = ["all"]
