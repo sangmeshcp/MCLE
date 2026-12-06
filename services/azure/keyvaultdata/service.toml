@@ -3,7 +3,7 @@ cloud = "azure"
 name = "keyvaultdata"
 display = "Key Vault secrets, keys and certificate contacts (data plane)"
 tier = "T0"
-engines = ["crud", "secrets"]
+engines = ["crud", "secrets", "kms"]
 owners = ["@mcle/azure"]
 facade = "custom"
 signing_name = "vault"
@@ -80,40 +80,42 @@ custom = true
 [ops.CreateKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/create/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.RotateKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/rotate/action"
 custom = true
+level = "L2"
 
 [ops.ImportKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/import/action"
 custom = true
+level = "L2"
 
 [ops.DeleteKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/delete"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/update/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/read"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetKeyVersions]
 iam_action = "Microsoft.KeyVault/vaults/keys/read"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetKeys]
 iam_action = "Microsoft.KeyVault/vaults/keys/read"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.BackupKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/backup/action"
@@ -126,26 +128,32 @@ custom = true
 [ops.encrypt]
 iam_action = "Microsoft.KeyVault/vaults/keys/encrypt/action"
 custom = true
+level = "L2"
 
 [ops.decrypt]
 iam_action = "Microsoft.KeyVault/vaults/keys/decrypt/action"
 custom = true
+level = "L2"
 
 [ops.sign]
 iam_action = "Microsoft.KeyVault/vaults/keys/sign/action"
 custom = true
+level = "L2"
 
 [ops.verify]
 iam_action = "Microsoft.KeyVault/vaults/keys/verify/action"
 custom = true
+level = "L2"
 
 [ops.wrapKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/wrap/action"
 custom = true
+level = "L2"
 
 [ops.unwrapKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/unwrap/action"
 custom = true
+level = "L2"
 
 [ops.release]
 iam_action = "Microsoft.KeyVault/vaults/keys/release/action"
@@ -154,22 +162,22 @@ custom = true
 [ops.GetDeletedKeys]
 iam_action = "Microsoft.KeyVault/vaults/keys/read"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetDeletedKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/read"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.PurgeDeletedKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/purge/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.RecoverDeletedKey]
 iam_action = "Microsoft.KeyVault/vaults/keys/recover/action"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetKeyRotationPolicy]
 iam_action = "Microsoft.KeyVault/vaults/keys/rotationPolicy/read"
@@ -184,6 +192,7 @@ level = "L1"
 [ops.GetRandomBytes]
 iam_action = "Microsoft.KeyVault/vaults/keys/rng/action"
 custom = true
+level = "L2"
 
 [ops.GetCurrentSecret]
 custom = true
@@ -191,7 +200,7 @@ level = "L1"
 
 [ops.GetCurrentKey]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetCertificates]
 iam_action = "Microsoft.KeyVault/vaults/certificates/read"
