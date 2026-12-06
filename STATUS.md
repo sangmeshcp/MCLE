@@ -90,7 +90,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 5 | 0 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
 | gcp | [Cloud SQL](#gcp-sql) | T1 | custom | 85 | 64 | 21 | 0 | 0 | 85/85 |
-| gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 89 | 68 | 9 | 12 | 0 | 89/89 |
+| gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 89 | 64 | 9 | 16 | 0 | 89/89 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
@@ -7668,10 +7668,10 @@ Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json
 | `managedFolders.setIamPolicy` | L0 | — | `storage.managedFolders.setIamPolicy` | — | none | control |
 | `managedFolders.testIamPermissions` | L0 | — | `storage.managedFolders.testIamPermissions` | — | none | control |
 | `managedFolders.update` | L0 | — | `storage.managedFolders.update` | — | none | control |
-| `notifications.delete` | L0 | — | `storage.notifications.delete` | — | none | control |
-| `notifications.get` | L0 | — | `storage.notifications.get` | — | none | control |
-| `notifications.insert` | L0 | — | `storage.notifications.insert` | — | none | control |
-| `notifications.list` | L0 | — | `storage.notifications.list` | — | none | control |
+| `notifications.delete` | L2 | ✔ | `storage.buckets.update` | custom | none | control |
+| `notifications.get` | L2 | ✔ | `storage.buckets.get` | custom | none | control |
+| `notifications.insert` | L2 | ✔ | `storage.buckets.update` | custom | none | control |
+| `notifications.list` | L2 | ✔ | `storage.buckets.get` | custom | none | control |
 | `objectAccessControls.delete` | L0 | — | `storage.objectAccessControls.delete` | — | none | control |
 | `objectAccessControls.get` | L0 | — | `storage.objectAccessControls.get` | — | none | control |
 | `objectAccessControls.insert` | L0 | — | `storage.objectAccessControls.insert` | — | none | control |

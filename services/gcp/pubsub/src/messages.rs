@@ -200,7 +200,12 @@ impl PubSub {
         }
     }
 
-    fn publish(&self, ctx: &RequestContext, topic: &str, m: Value) -> Result<String, CloudError> {
+    pub(crate) fn publish(
+        &self,
+        ctx: &RequestContext,
+        topic: &str,
+        m: Value,
+    ) -> Result<String, CloudError> {
         let id = self.message_id();
         let mut msg = json!({
             "data": m["data"].as_str().unwrap_or_default(),

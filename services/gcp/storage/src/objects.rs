@@ -196,6 +196,8 @@ pub struct Bucket {
     pub name: String,
     pub versioning: bool,
     pub storage_class: Value,
+    pub notifications: Vec<Value>,
+    pub lifecycle: Vec<Value>,
 }
 
 impl Bucket {
@@ -223,6 +225,48 @@ impl Objects {
 
     fn now(&self) -> String {
         ts(self.host.clock.now())
+    }
+
+    pub(crate) fn clock_now(&self) -> OffsetDateTime {
+        self.host.clock.now()
+    }
+
+    pub(crate) fn host(&self) -> &Host {
+        &self.host
+    }
+
+    /// Applies the bucket's lifecycle rules, notifying for each object version they delete.
+    fn sweep(&self, ctx: &RequestContext, b: &Bucket) {
+        if b.lifecycle.is_empty() {
+            return;
+        }
+        let hit = std::cell::RefCell::new(Vec::new());
+        let expired = self
+            .engine
+            .expire(&ctx.sandbox, &b.key(), b.versioning(), |c| {
+                let yes = crate::events::expires(&b.lifecycle, c);
+                if yes && !c.version.delete_marker {
+                    let at = c.noncurrent_since;
+                    hit.borrow_mut()
+                        .push((c.key.to_string(), c.version.clone(), c.current, at));
+                }
+                yes
+            });
+        if expired.is_err() {
+            return;
+        }
+        for (name, v, current, at) in hit.into_inner() {
+            let archived = current && b.versioning;
+            let event = if archived {
+                "OBJECT_ARCHIVE"
+            } else {
+                "OBJECT_DELETE"
+            };
+            let when = if archived { Some(self.clock_now()) } else { at };
+            let res = self.view(ctx, b, &name, &v, when);
+            self.notify(ctx, b, event, &name, &res, &[]);
+            self.drop_bare_markers(ctx, b, &name);
+        }
     }
 
     /// Microseconds since the epoch, above every generation the key has had.
@@ -394,6 +438,7 @@ impl Objects {
         meta.insert("updated".into(), json!(now));
         meta.insert("timeStorageClassUpdated".into(), json!(now));
         let gen = self.generation(ctx, b, name);
+        let previous = self.engine.get(&ctx.sandbox, &b.key(), name, None).ok();
         let obj = NewObject {
             data,
             etag: gen.clone(),
@@ -401,7 +446,8 @@ impl Objects {
             parts: Vec::new(),
             id: Some(gen),
         };
-        self.engine
+        let v = self
+            .engine
             .put(
                 &ctx.sandbox,
                 &b.key(),
@@ -413,7 +459,28 @@ impl Objects {
             .map_err(|e| match e {
                 ObjectError::Precondition(_) => failed(),
                 e => CloudError::internal(format!("{e:?}")),
-            })
+            })?;
+        let mut extra = Vec::new();
+        if let Some(old) = &previous {
+            let (event, when) = if b.versioning {
+                ("OBJECT_ARCHIVE", Some(v.modified))
+            } else {
+                ("OBJECT_DELETE", None)
+            };
+            let res = self.view(ctx, b, name, old, when);
+            self.notify(
+                ctx,
+                b,
+                event,
+                name,
+                &res,
+                &[("overwrittenByGeneration", v.id.clone())],
+            );
+            extra.push(("overwroteGeneration", old.id.clone()));
+        }
+        let res = self.view(ctx, b, name, &v, None);
+        self.notify(ctx, b, "OBJECT_FINALIZE", name, &res, &extra);
+        Ok(v)
     }
 
     /// Serves object operation `op` on bucket `b`.
@@ -425,6 +492,7 @@ impl Objects {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         self.adopt_legacy(ctx, b);
+        self.sweep(ctx, b);
         let name = input.param("object").unwrap_or_default().to_string();
         let gen = input.query("generation").filter(|g| !g.is_empty());
         match op {
@@ -483,7 +551,9 @@ impl Objects {
                         m["updated"] = json!(now);
                     })
                     .map_err(|_| no_object(&b.name, &name))?;
-                Ok(OpOutput::json(self.view(ctx, b, &name, &v, None)))
+                let res = self.view(ctx, b, &name, &v, None);
+                self.notify(ctx, b, "OBJECT_METADATA_UPDATE", &name, &res, &[]);
+                Ok(OpOutput::json(res))
             }
             "objects.delete" => {
                 let current = self.version(ctx, b, &name, gen)?;
@@ -495,6 +565,14 @@ impl Objects {
                     .delete(&ctx.sandbox, &b.key(), &name, id, b.versioning())
                     .map_err(|e| CloudError::internal(format!("{e:?}")))?;
                 self.drop_bare_markers(ctx, b, &name);
+                let archived = b.versioning && gen.is_none();
+                let event = if archived {
+                    "OBJECT_ARCHIVE"
+                } else {
+                    "OBJECT_DELETE"
+                };
+                let res = self.view(ctx, b, &name, &current, archived.then(|| self.clock_now()));
+                self.notify(ctx, b, event, &name, &res, &[]);
                 Ok(OpOutput::empty(204))
             }
             "objects.list" => self.list(ctx, b, input),

@@ -366,21 +366,21 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Notification, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn notifications_insert(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Notification>,
+    ) -> Result<Notification, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn notifications_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Notifications, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn object_access_controls_delete(
@@ -1002,7 +1002,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::NOTIFICATIONS_INSERT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Notification = decode(&input.body)?;
             encode(
                 api.notifications_insert(ctx, Request { body, raw: input })
                     .await?,

@@ -14,6 +14,8 @@ pub struct Candidate<'a> {
     pub current: bool,
     /// Versions of the same key newer than this one.
     pub newer: usize,
+    /// Of those, the ones that are not delete markers.
+    pub newer_objects: usize,
     /// When a newer version replaced this one; `None` for the current version.
     pub noncurrent_since: Option<OffsetDateTime>,
     /// The current version is a delete marker with no other versions behind it.
@@ -67,6 +69,10 @@ impl ObjectEngine {
                     version: v,
                     current,
                     newer: n - 1 - i,
+                    newer_objects: entry.versions[i + 1..]
+                        .iter()
+                        .filter(|x| !x.delete_marker)
+                        .count(),
                     noncurrent_since: entry.versions.get(i + 1).map(|next| next.modified),
                     lone_marker: current && v.delete_marker && n == 1,
                     now,
