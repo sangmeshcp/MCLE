@@ -49,6 +49,15 @@ jobs:
   # Terraform fixtures (DESIGN.md §19.1 P1 exit). Providers come from the public registry.
   terraform:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cloud: aws
+            jobs: 4
+          # azurerm spends most of each fixture in fixed polling delays, not CPU.
+          - cloud: azure
+            jobs: 8
     env:
       TERRAFORM_VERSION: "1.17.3"
     steps:
@@ -63,12 +72,10 @@ jobs:
           unzip -q "terraform_${TERRAFORM_VERSION}_linux_amd64.zip" -d "$RUNNER_TEMP/bin"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - run: cargo build -p mcle-cli
-      - run: python3 tests/terraform/run.py aws
+      - run: python3 tests/terraform/run.py ${{ matrix.cloud }}
         env:
           TF_PLUGIN_CACHE_DIR: ${{ runner.temp }}/tf-plugins
-      - run: python3 tests/terraform/run.py azure
-        env:
-          TF_PLUGIN_CACHE_DIR: ${{ runner.temp }}/tf-plugins
+          TF_JOBS: ${{ matrix.jobs }}
       - name: Fixture logs
         if: failure()
         run: find /tmp -name terraform.log -path '*tmp*' -exec sh -c 'echo "== $1"; tail -40 "$1"' _ {} \;
