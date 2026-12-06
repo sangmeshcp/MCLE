@@ -6,17 +6,20 @@ Env: TERRAFORM (binary, default `terraform`), TF_CLI_CONFIG_FILE (e.g. a provide
      TF_RESULTS (JSON results path, default coverage/terraform/results-<cloud>.json),
      TF_KEEP (keep work dirs; by default only failing fixtures' logs are kept),
      TF_PROVIDER_VERSION (provider version constraint, e.g. `~> 5.0`; default the latest),
-     TF_STEP_TIMEOUT (seconds per terraform command, default 600), TF_XFAIL (expected failures).
+     TF_STEP_TIMEOUT (seconds per terraform command, default 600), TF_XFAIL (expected failures),
+     TF_JOBS (fixtures run at once, default the CPU count).
 Data-plane hosts (`<vault>.vault.azure.net`, …) reach the emulator through a local CONNECT
 proxy that tunnels every host to it (HTTPS_PROXY for apply/plan/destroy; init downloads directly).
-Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox. Its
+Each fixture `tests/terraform/<cloud>/<resource>.tf` runs in its own sandbox; the first fixture for
+each set of providers runs alone so the plugin cache is filled before the others run at once. Its
 `# verifies(L1): <cloud>/<service>: Op, …` markers must name operations the run actually called.
 Markers are checked against the latest provider only: with TF_PROVIDER_VERSION set, an older
 provider may call other operations, so only the apply/plan/destroy cycle is checked.
 """
+import concurrent.futures
 import json
-import re
 import os
+import re
 import shutil
 import signal
 import socket
@@ -247,9 +250,10 @@ def outputs_only(d, env):
 
 def cycle(url, d, sb_env, workdir):
     """init, apply, an empty plan, destroy in `d`; returns the failed step's name, or None."""
+    # Without a lock file Terraform ignores the plugin cache and downloads every provider again.
     env = {**os.environ, **sb_env, "AWS_ENDPOINT_URL": url, "TF_IN_AUTOMATION": "1", "CHECKPOINT_DISABLE": "1",
            "TF_PLUGIN_CACHE_DIR": os.environ.get("TF_PLUGIN_CACHE_DIR") or os.path.join(workdir, ".plugins"),
-           "SSL_CERT_FILE": ca_bundle(url, workdir)}
+           "TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE": "true", "SSL_CERT_FILE": ca_bundle(url, d)}
     # AWS-derived SDKs (IBM COS) replace the default roots with this bundle when it is set.
     env["AWS_CA_BUNDLE"] = env["SSL_CERT_FILE"]
     os.makedirs(env["TF_PLUGIN_CACHE_DIR"], exist_ok=True)
@@ -331,27 +335,55 @@ def cleanup(d, keep_log):
         shutil.rmtree(d, ignore_errors=True)
 
 
+def stop(proc):
+    proc.terminate()
+    proc.wait(timeout=5)
+
+
+def providers(cloud, resource):
+    with open(os.path.join(HERE, cloud, f"{resource}.tf")) as f:
+        return tuple(sorted(re.findall(r'source\s*=\s*"([^"]+)"', f.read())))
+
+
 def main():
     cloud = sys.argv[1] if len(sys.argv) > 1 else "aws"
     wanted = sys.argv[2:] or sorted(f[:-3] for f in os.listdir(os.path.join(HERE, cloud)) if f.endswith(".tf"))
     # Known failures (TF_XFAIL=a,b): reported, not fatal; an unexpected pass is fatal so the list shrinks.
     xfail = {x for x in os.environ.get("TF_XFAIL", "").split(",") if x}
-    proc, url, d = start_mcle()
-    results = []
-    try:
-        for r in wanted:
-            if cloud in OWN_EMULATOR and results:
-                proc.terminate()
-                proc.wait(timeout=5)
-                proc, url, _ = start_mcle()
-            res = run_fixture(url, cloud, r, d)
-            results.append(res)
-            tag = ("XPASS " if r in xfail else "PASS ") if res["ok"] else ("XFAIL" if r in xfail else "FAIL") + f" ({res['failed']}) "
+    jobs = int(os.environ.get("TF_JOBS") or os.cpu_count() or 1)
+    d = tempfile.mkdtemp()
+    signing_key(d)
+    shared = None if cloud in OWN_EMULATOR else start_mcle()
+    out_lock = threading.Lock()
+
+    def one(r):
+        if shared:
+            res = run_fixture(shared[1], cloud, r, d)
+        else:
+            proc, url, _ = start_mcle()
+            try:
+                res = run_fixture(url, cloud, r, d)
+            finally:
+                stop(proc)
+        tag = ("XPASS " if r in xfail else "PASS ") if res["ok"] else ("XFAIL" if r in xfail else "FAIL") + f" ({res['failed']}) "
+        with out_lock:
             print(tag + r + ("" if res["ok"] else f"  {res['log']}"), flush=True)
+        return res
+
+    seen, first, rest = set(), [], []
+    for r in wanted:
+        key = providers(cloud, r)
+        (rest if key in seen else first).append(r)
+        seen.add(key)
+    try:
+        done = {r: one(r) for r in first}
+        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+            done.update(zip(rest, pool.map(one, rest)))
     finally:
-        proc.terminate()
-        proc.wait(timeout=5)
+        if shared:
+            stop(shared[0])
         shutil.rmtree(os.path.join(d, ".plugins"), ignore_errors=True)
+    results = [done[r] for r in wanted]
     out = os.environ.get("TF_RESULTS") or os.path.join(ROOT, "coverage", "terraform", f"results-{cloud}.json")
     if not sys.argv[2:] or os.environ.get("TF_RESULTS"):
         with open(out, "w") as f:

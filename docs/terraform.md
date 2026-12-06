@@ -227,4 +227,4 @@ python3 tests/terraform/modules.py oci                            # Oracle's mod
 ```
 
 The top of `tests/terraform/run.py` documents the other runner settings: provider mirror,
-plugin cache, timeouts and expected failures.
+plugin cache, timeouts, parallel jobs (`TF_JOBS`) and expected failures.
