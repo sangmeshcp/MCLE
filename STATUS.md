@@ -68,7 +68,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T1 | custom | 76 | 68 | 8 | 0 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T1 | custom | 21 | 13 | 8 | 0 | 0 | 21/21 |
-| gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 69 | 18 | 0 | 0 | 87/87 |
+| gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 55 | 6 | 26 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T1 | custom | 16 | 8 | 8 | 0 | 0 | 16/16 |
 | gcp | [Cloud Tasks](#gcp-cloudtasks) | T1 | custom | 24 | 8 | 11 | 5 | 0 | 24/24 |
@@ -5306,52 +5306,52 @@ Cloud KMS — `mcle-svc-gcp-cloudkms` — spec `specs/gcp/api/cloudkms.v1.json` 
 | `projects.locations.ekmConnections.setIamPolicy` | L0 | — | `cloudkms.ekmConnections.setIamPolicy` | — | none | control |
 | `projects.locations.ekmConnections.testIamPermissions` | L0 | — | `cloudkms.ekmConnections.testIamPermissions` | — | none | control |
 | `projects.locations.ekmConnections.verifyConnectivity` | L0 | — | `cloudkms.ekmConnections.verifyConnectivity` | — | none | control |
-| `projects.locations.generateRandomBytes` | L0 | — | `cloudkms.generateRandomBytes` | — | none | control |
+| `projects.locations.generateRandomBytes` | L2 | ✔ | `cloudkms.generateRandomBytes` | custom | none | control |
 | `projects.locations.get` | L0 | — | `cloudkms.get` | — | none | control |
 | `projects.locations.getEkmConfig` | L0 | — | `cloudkms.getEkmConfig` | — | none | control |
 | `projects.locations.keyHandles.create` | L0 | — | `cloudkms.keyHandles.create` | — | create | control |
 | `projects.locations.keyHandles.get` | L0 | — | `cloudkms.keyHandles.get` | — | none | control |
 | `projects.locations.keyHandles.list` | L0 | — | `cloudkms.keyHandles.list` | — | none | control |
-| `projects.locations.keyRings.create` | L1 | ✔ | `cloudkms.keyRings.create` | key_ring:Create | none | control |
-| `projects.locations.keyRings.cryptoKeys.create` | L1 | ✔ | `cloudkms.cryptoKeys.create` | crypto_key:Create | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricDecrypt` | L0 | — | `cloudkms.cryptoKeyVersions.asymmetricDecrypt` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricSign` | L0 | — | `cloudkms.cryptoKeyVersions.asymmetricSign` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.create` | L1 | ✔ | `cloudkms.cryptoKeyVersions.create` | custom | none | control |
+| `projects.locations.keyRings.create` | L2 | ✔ | `cloudkms.keyRings.create` | key_ring:Create | none | control |
+| `projects.locations.keyRings.cryptoKeys.create` | L2 | ✔ | `cloudkms.cryptoKeys.create` | crypto_key:Create | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricDecrypt` | L2 | ✔ | `cloudkms.cryptoKeyVersions.asymmetricDecrypt` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricSign` | L2 | ✔ | `cloudkms.cryptoKeyVersions.asymmetricSign` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.create` | L2 | ✔ | `cloudkms.cryptoKeyVersions.create` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.decapsulate` | L0 | — | `cloudkms.cryptoKeyVersions.decapsulate` | — | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.delete` | L0 | — | `cloudkms.cryptoKeyVersions.delete` | — | delete | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.destroy` | L1 | ✔ | `cloudkms.cryptoKeyVersions.destroy` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.destroy` | L2 | ✔ | `cloudkms.cryptoKeyVersions.destroy` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.exportTrustedKeyWrappedCryptoKeyVersion` | L0 | — | `cloudkms.cryptoKeyVersions.exportTrustedKeyWrappedCryptoKeyVersion` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.get` | L1 | ✔ | `cloudkms.cryptoKeyVersions.get` | crypto_key_version:Read | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.getPublicKey` | L0 | — | `cloudkms.cryptoKeyVersions.getPublicKey` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.import` | L0 | — | `cloudkms.cryptoKeyVersions.import` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.get` | L2 | ✔ | `cloudkms.cryptoKeyVersions.get` | crypto_key_version:Read | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.getPublicKey` | L2 | ✔ | `cloudkms.cryptoKeyVersions.getPublicKey` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.import` | L2 | ✔ | `cloudkms.cryptoKeyVersions.import` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.importTrustedKeyWrappedCryptoKeyVersion` | L0 | — | `cloudkms.cryptoKeyVersions.importTrustedKeyWrappedCryptoKeyVersion` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.list` | L1 | ✔ | `cloudkms.cryptoKeyVersions.list` | crypto_key_version:List | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macSign` | L0 | — | `cloudkms.cryptoKeyVersions.macSign` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macVerify` | L0 | — | `cloudkms.cryptoKeyVersions.macVerify` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.patch` | L0 | — | `cloudkms.cryptoKeyVersions.update` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.list` | L2 | ✔ | `cloudkms.cryptoKeyVersions.list` | crypto_key_version:List | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macSign` | L2 | ✔ | `cloudkms.cryptoKeyVersions.macSign` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macVerify` | L2 | ✔ | `cloudkms.cryptoKeyVersions.macVerify` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.patch` | L2 | ✔ | `cloudkms.cryptoKeyVersions.update` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.rawDecrypt` | L0 | — | `cloudkms.cryptoKeyVersions.rawDecrypt` | — | none | control |
 | `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.rawEncrypt` | L0 | — | `cloudkms.cryptoKeyVersions.rawEncrypt` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.restore` | L1 | ✔ | `cloudkms.cryptoKeyVersions.restore` | custom | none | control |
-| `projects.locations.keyRings.cryptoKeys.decrypt` | L0 | — | `cloudkms.cryptoKeys.decrypt` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.restore` | L2 | ✔ | `cloudkms.cryptoKeyVersions.restore` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.decrypt` | L2 | ✔ | `cloudkms.cryptoKeys.decrypt` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.delete` | L0 | — | `cloudkms.cryptoKeys.delete` | — | delete | control |
-| `projects.locations.keyRings.cryptoKeys.encrypt` | L0 | — | `cloudkms.cryptoKeys.encrypt` | — | none | control |
-| `projects.locations.keyRings.cryptoKeys.get` | L1 | ✔ | `cloudkms.cryptoKeys.get` | crypto_key:Read | none | control |
+| `projects.locations.keyRings.cryptoKeys.encrypt` | L2 | ✔ | `cloudkms.cryptoKeys.encrypt` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.get` | L2 | ✔ | `cloudkms.cryptoKeys.get` | crypto_key:Read | none | control |
 | `projects.locations.keyRings.cryptoKeys.getIamPolicy` | L1 | ✔ | `cloudkms.cryptoKeys.getIamPolicy` | custom | none | control |
-| `projects.locations.keyRings.cryptoKeys.list` | L1 | ✔ | `cloudkms.cryptoKeys.list` | crypto_key:List | none | control |
-| `projects.locations.keyRings.cryptoKeys.patch` | L1 | ✔ | `cloudkms.cryptoKeys.update` | crypto_key:Update | none | control |
+| `projects.locations.keyRings.cryptoKeys.list` | L2 | ✔ | `cloudkms.cryptoKeys.list` | crypto_key:List | none | control |
+| `projects.locations.keyRings.cryptoKeys.patch` | L2 | ✔ | `cloudkms.cryptoKeys.update` | crypto_key:Update | none | control |
 | `projects.locations.keyRings.cryptoKeys.setIamPolicy` | L1 | ✔ | `cloudkms.cryptoKeys.setIamPolicy` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.testIamPermissions` | L1 | ✔ | `cloudkms.cryptoKeys.testIamPermissions` | custom | none | control |
-| `projects.locations.keyRings.cryptoKeys.updatePrimaryVersion` | L0 | — | `cloudkms.cryptoKeys.updatePrimaryVersion` | — | none | control |
+| `projects.locations.keyRings.cryptoKeys.updatePrimaryVersion` | L2 | ✔ | `cloudkms.cryptoKeys.updatePrimaryVersion` | custom | none | control |
 | `projects.locations.keyRings.delete` | L0 | — | `cloudkms.keyRings.delete` | — | delete | control |
-| `projects.locations.keyRings.get` | L1 | ✔ | `cloudkms.keyRings.get` | key_ring:Read | none | control |
+| `projects.locations.keyRings.get` | L2 | ✔ | `cloudkms.keyRings.get` | key_ring:Read | none | control |
 | `projects.locations.keyRings.getIamPolicy` | L1 | ✔ | `cloudkms.keyRings.getIamPolicy` | custom | none | control |
-| `projects.locations.keyRings.importJobs.create` | L0 | — | `cloudkms.importJobs.create` | — | none | control |
-| `projects.locations.keyRings.importJobs.get` | L0 | — | `cloudkms.importJobs.get` | — | none | control |
+| `projects.locations.keyRings.importJobs.create` | L2 | ✔ | `cloudkms.importJobs.create` | import_job:Create | none | control |
+| `projects.locations.keyRings.importJobs.get` | L2 | ✔ | `cloudkms.importJobs.get` | import_job:Read | none | control |
 | `projects.locations.keyRings.importJobs.getIamPolicy` | L0 | — | `cloudkms.importJobs.getIamPolicy` | — | none | control |
-| `projects.locations.keyRings.importJobs.list` | L0 | — | `cloudkms.importJobs.list` | — | none | control |
+| `projects.locations.keyRings.importJobs.list` | L2 | ✔ | `cloudkms.importJobs.list` | import_job:List | none | control |
 | `projects.locations.keyRings.importJobs.setIamPolicy` | L0 | — | `cloudkms.importJobs.setIamPolicy` | — | none | control |
 | `projects.locations.keyRings.importJobs.testIamPermissions` | L0 | — | `cloudkms.importJobs.testIamPermissions` | — | none | control |
-| `projects.locations.keyRings.list` | L1 | ✔ | `cloudkms.keyRings.list` | key_ring:List | none | control |
+| `projects.locations.keyRings.list` | L2 | ✔ | `cloudkms.keyRings.list` | key_ring:List | none | control |
 | `projects.locations.keyRings.setIamPolicy` | L1 | ✔ | `cloudkms.keyRings.setIamPolicy` | custom | none | control |
 | `projects.locations.keyRings.testIamPermissions` | L1 | ✔ | `cloudkms.keyRings.testIamPermissions` | custom | none | control |
 | `projects.locations.list` | L0 | — | `cloudkms.list` | — | none | control |
