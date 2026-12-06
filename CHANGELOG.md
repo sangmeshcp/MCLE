@@ -58,6 +58,17 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   - Google Cloud Secret Manager.
   - OCI Vault.
   - IBM Secrets Manager.
+- **Keys:** one shared KMS engine does real cryptography: AES-256-GCM, RSA-OAEP and PKCS #1
+  v1.5, RSA and ECDSA signatures, HMAC, key versions, scheduled destruction and imported
+  material. It backs, all at L2:
+  - AWS KMS: encryption contexts, data keys and key pairs, signing, MACs, rotation, aliases as
+    key ids, and imported key material.
+  - Azure Key Vault keys: encrypt, decrypt, wrap, unwrap, sign, verify, rotate, import and
+    random bytes.
+  - Google Cloud KMS: CRC32C checks, asymmetric and MAC keys, primary versions, scheduled
+    destruction and import jobs.
+  - OCI Vault keys: the crypto endpoint, key version deletion and key import.
+  - IBM Key Protect: wrap, unwrap and rewrap with AAD, rotation and imported root keys.
 - **Objects:** one shared object engine provides versions and delete markers, conditional
   requests, byte ranges, prefix and delimiter listings, and multipart uploads. S3 objects run on
   it at L2, including `ListObjectVersions`, `DeleteObjects` and the multipart operations.
