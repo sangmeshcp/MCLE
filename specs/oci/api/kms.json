@@ -97,6 +97,66 @@
     "operationId": "GetKeyVersion",
     "x-mcle-iam-action": "KEY_READ"
    }
+  },
+  "/20180608/keys/import": {
+   "post": {
+    "operationId": "ImportKey",
+    "x-mcle-iam-action": "KEY_IMPORT"
+   }
+  },
+  "/20180608/keys/{keyId}/keyVersions/import": {
+   "post": {
+    "operationId": "ImportKeyVersion",
+    "x-mcle-iam-action": "KEY_IMPORT"
+   }
+  },
+  "/20180608/keys/{keyId}/keyVersions/{keyVersionId}/actions/scheduleDeletion": {
+   "post": {
+    "operationId": "ScheduleKeyVersionDeletion",
+    "x-mcle-iam-action": "KEY_DELETE"
+   }
+  },
+  "/20180608/keys/{keyId}/keyVersions/{keyVersionId}/actions/cancelDeletion": {
+   "post": {
+    "operationId": "CancelKeyVersionDeletion",
+    "x-mcle-iam-action": "KEY_DELETE"
+   }
+  },
+  "/20180608/wrappingKeys": {
+   "get": {
+    "operationId": "GetWrappingKey",
+    "x-mcle-iam-action": "VAULT_READ"
+   }
+  },
+  "/20180608/encrypt": {
+   "post": {
+    "operationId": "Encrypt",
+    "x-mcle-iam-action": "KEY_ENCRYPT"
+   }
+  },
+  "/20180608/decrypt": {
+   "post": {
+    "operationId": "Decrypt",
+    "x-mcle-iam-action": "KEY_DECRYPT"
+   }
+  },
+  "/20180608/generateDataEncryptionKey": {
+   "post": {
+    "operationId": "GenerateDataEncryptionKey",
+    "x-mcle-iam-action": "KEY_ENCRYPT"
+   }
+  },
+  "/20180608/sign": {
+   "post": {
+    "operationId": "Sign",
+    "x-mcle-iam-action": "KEY_SIGN"
+   }
+  },
+  "/20180608/verify": {
+   "post": {
+    "operationId": "Verify",
+    "x-mcle-iam-action": "KEY_VERIFY"
+   }
   }
  }
 }

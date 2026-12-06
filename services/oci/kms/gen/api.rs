@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn cancel_key_version_deletion(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn cancel_vault_deletion(
         &self,
         ctx: &RequestContext,
@@ -47,6 +54,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn decrypt(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn disable_key(
         &self,
         ctx: &RequestContext,
@@ -55,6 +69,20 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn enable_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn encrypt(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn generate_data_encryption_key(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -76,6 +104,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_vault(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_wrapping_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn import_key(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn import_key_version(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -110,7 +159,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn schedule_key_version_deletion(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn schedule_vault_deletion(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn sign(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -125,6 +188,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_vault(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn verify(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -162,6 +232,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CANCEL_KEY_VERSION_DELETION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.cancel_key_version_deletion(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CANCEL_VAULT_DELETION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -184,6 +261,10 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_vault(ctx, Request { body, raw: input }).await?)
         }
+        super::op::DECRYPT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.decrypt(ctx, Request { body, raw: input }).await?)
+        }
         super::op::DISABLE_KEY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.disable_key(ctx, Request { body, raw: input }).await?)
@@ -191,6 +272,17 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::ENABLE_KEY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.enable_key(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::ENCRYPT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.encrypt(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GENERATE_DATA_ENCRYPTION_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.generate_data_encryption_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::GET_KEY => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -206,6 +298,24 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::GET_VAULT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_vault(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::GET_WRAPPING_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_wrapping_key(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::IMPORT_KEY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.import_key(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::IMPORT_KEY_VERSION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.import_key_version(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::LIST_KEY_VERSIONS => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -229,12 +339,23 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::SCHEDULE_KEY_VERSION_DELETION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.schedule_key_version_deletion(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::SCHEDULE_VAULT_DELETION => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.schedule_vault_deletion(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::SIGN => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.sign(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_KEY => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -243,6 +364,10 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UPDATE_VAULT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_vault(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::VERIFY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.verify(ctx, Request { body, raw: input }).await?)
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

@@ -3,7 +3,7 @@ cloud = "oci"
 name = "kms"
 display = "Key Management"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "kms"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
@@ -15,7 +15,7 @@ spec = "specs/oci/api/kms.json"
 version = "20180608"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [ops.CancelKeyDeletion]
@@ -67,4 +67,34 @@ custom = true
 custom = true
 
 [ops.UpdateVault]
+custom = true
+
+[ops.ImportKey]
+custom = true
+
+[ops.ImportKeyVersion]
+custom = true
+
+[ops.ScheduleKeyVersionDeletion]
+custom = true
+
+[ops.CancelKeyVersionDeletion]
+custom = true
+
+[ops.GetWrappingKey]
+custom = true
+
+[ops.Encrypt]
+custom = true
+
+[ops.Decrypt]
+custom = true
+
+[ops.GenerateDataEncryptionKey]
+custom = true
+
+[ops.Sign]
+custom = true
+
+[ops.Verify]
 custom = true

@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "kms",
     display: "Key Management",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "kms"],
     protocol: "ociRest",
     signing_name: "",
 };
@@ -18,30 +18,51 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const CANCEL_KEY_DELETION: OpId = OpId(0);
-    pub const CANCEL_VAULT_DELETION: OpId = OpId(1);
-    pub const CREATE_KEY: OpId = OpId(2);
-    pub const CREATE_KEY_VERSION: OpId = OpId(3);
-    pub const CREATE_VAULT: OpId = OpId(4);
-    pub const DISABLE_KEY: OpId = OpId(5);
-    pub const ENABLE_KEY: OpId = OpId(6);
-    pub const GET_KEY: OpId = OpId(7);
-    pub const GET_KEY_VERSION: OpId = OpId(8);
-    pub const GET_VAULT: OpId = OpId(9);
-    pub const LIST_KEY_VERSIONS: OpId = OpId(10);
-    pub const LIST_KEYS: OpId = OpId(11);
-    pub const LIST_VAULTS: OpId = OpId(12);
-    pub const SCHEDULE_KEY_DELETION: OpId = OpId(13);
-    pub const SCHEDULE_VAULT_DELETION: OpId = OpId(14);
-    pub const UPDATE_KEY: OpId = OpId(15);
-    pub const UPDATE_VAULT: OpId = OpId(16);
+    pub const CANCEL_KEY_VERSION_DELETION: OpId = OpId(1);
+    pub const CANCEL_VAULT_DELETION: OpId = OpId(2);
+    pub const CREATE_KEY: OpId = OpId(3);
+    pub const CREATE_KEY_VERSION: OpId = OpId(4);
+    pub const CREATE_VAULT: OpId = OpId(5);
+    pub const DECRYPT: OpId = OpId(6);
+    pub const DISABLE_KEY: OpId = OpId(7);
+    pub const ENABLE_KEY: OpId = OpId(8);
+    pub const ENCRYPT: OpId = OpId(9);
+    pub const GENERATE_DATA_ENCRYPTION_KEY: OpId = OpId(10);
+    pub const GET_KEY: OpId = OpId(11);
+    pub const GET_KEY_VERSION: OpId = OpId(12);
+    pub const GET_VAULT: OpId = OpId(13);
+    pub const GET_WRAPPING_KEY: OpId = OpId(14);
+    pub const IMPORT_KEY: OpId = OpId(15);
+    pub const IMPORT_KEY_VERSION: OpId = OpId(16);
+    pub const LIST_KEY_VERSIONS: OpId = OpId(17);
+    pub const LIST_KEYS: OpId = OpId(18);
+    pub const LIST_VAULTS: OpId = OpId(19);
+    pub const SCHEDULE_KEY_DELETION: OpId = OpId(20);
+    pub const SCHEDULE_KEY_VERSION_DELETION: OpId = OpId(21);
+    pub const SCHEDULE_VAULT_DELETION: OpId = OpId(22);
+    pub const SIGN: OpId = OpId(23);
+    pub const UPDATE_KEY: OpId = OpId(24);
+    pub const UPDATE_VAULT: OpId = OpId(25);
+    pub const VERIFY: OpId = OpId(26);
 }
 
-pub static OPS: [OpMeta; 17] = [
+pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "CancelKeyDeletion",
         iam_action: IamAction("KEY_DELETE"),
         resource: ResourceExtractor::PathParam("keyId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "CancelKeyVersionDeletion",
+        iam_action: IamAction("KEY_DELETE"),
+        resource: ResourceExtractor::PathParam("keyVersionId"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -52,7 +73,7 @@ pub static OPS: [OpMeta; 17] = [
         name: "CancelVaultDeletion",
         iam_action: IamAction("VAULT_DELETE"),
         resource: ResourceExtractor::PathParam("vaultId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -63,7 +84,7 @@ pub static OPS: [OpMeta; 17] = [
         name: "CreateKey",
         iam_action: IamAction("KEY_CREATE"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -74,7 +95,7 @@ pub static OPS: [OpMeta; 17] = [
         name: "CreateKeyVersion",
         iam_action: IamAction("KEY_ROTATE"),
         resource: ResourceExtractor::PathParam("keyId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -85,7 +106,18 @@ pub static OPS: [OpMeta; 17] = [
         name: "CreateVault",
         iam_action: IamAction("VAULT_CREATE"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "Decrypt",
+        iam_action: IamAction("KEY_DECRYPT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -96,7 +128,7 @@ pub static OPS: [OpMeta; 17] = [
         name: "DisableKey",
         iam_action: IamAction("KEY_DISABLE"),
         resource: ResourceExtractor::PathParam("keyId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -107,7 +139,29 @@ pub static OPS: [OpMeta; 17] = [
         name: "EnableKey",
         iam_action: IamAction("KEY_ENABLE"),
         resource: ResourceExtractor::PathParam("keyId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "Encrypt",
+        iam_action: IamAction("KEY_ENCRYPT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "GenerateDataEncryptionKey",
+        iam_action: IamAction("KEY_ENCRYPT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -118,7 +172,7 @@ pub static OPS: [OpMeta; 17] = [
         name: "GetKey",
         iam_action: IamAction("KEY_READ"),
         resource: ResourceExtractor::PathParam("keyId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -129,7 +183,7 @@ pub static OPS: [OpMeta; 17] = [
         name: "GetKeyVersion",
         iam_action: IamAction("KEY_READ"),
         resource: ResourceExtractor::PathParam("keyVersionId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -140,7 +194,7 @@ pub static OPS: [OpMeta; 17] = [
         name: "GetVault",
         iam_action: IamAction("VAULT_READ"),
         resource: ResourceExtractor::PathParam("vaultId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -148,10 +202,43 @@ pub static OPS: [OpMeta; 17] = [
         crud: None,
     },
     OpMeta {
+        name: "GetWrappingKey",
+        iam_action: IamAction("VAULT_READ"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ImportKey",
+        iam_action: IamAction("KEY_IMPORT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ImportKeyVersion",
+        iam_action: IamAction("KEY_IMPORT"),
+        resource: ResourceExtractor::PathParam("keyId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "ListKeyVersions",
         iam_action: IamAction("KEY_READ"),
         resource: ResourceExtractor::PathParam("keyId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -162,7 +249,7 @@ pub static OPS: [OpMeta; 17] = [
         name: "ListKeys",
         iam_action: IamAction("KEY_INSPECT"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -173,7 +260,7 @@ pub static OPS: [OpMeta; 17] = [
         name: "ListVaults",
         iam_action: IamAction("VAULT_INSPECT"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -184,7 +271,18 @@ pub static OPS: [OpMeta; 17] = [
         name: "ScheduleKeyDeletion",
         iam_action: IamAction("KEY_DELETE"),
         resource: ResourceExtractor::PathParam("keyId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ScheduleKeyVersionDeletion",
+        iam_action: IamAction("KEY_DELETE"),
+        resource: ResourceExtractor::PathParam("keyVersionId"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -195,7 +293,18 @@ pub static OPS: [OpMeta; 17] = [
         name: "ScheduleVaultDeletion",
         iam_action: IamAction("VAULT_DELETE"),
         resource: ResourceExtractor::PathParam("vaultId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "Sign",
+        iam_action: IamAction("KEY_SIGN"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -206,7 +315,7 @@ pub static OPS: [OpMeta; 17] = [
         name: "UpdateKey",
         iam_action: IamAction("KEY_UPDATE"),
         resource: ResourceExtractor::PathParam("keyId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -217,10 +326,21 @@ pub static OPS: [OpMeta; 17] = [
         name: "UpdateVault",
         iam_action: IamAction("VAULT_UPDATE"),
         resource: ResourceExtractor::PathParam("vaultId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "Verify",
+        iam_action: IamAction("KEY_VERIFY"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
     },
@@ -241,7 +361,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/vaults/{vaultId}/actions/cancelDeletion",
+                path: "/20180608/keys/{keyId}/keyVersions/{keyVersionId}/actions/cancelDeletion",
                 query: &[],
             },
         },
@@ -249,7 +369,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/keys",
+                path: "/20180608/vaults/{vaultId}/actions/cancelDeletion",
                 query: &[],
             },
         },
@@ -257,7 +377,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/keys/{keyId}/keyVersions",
+                path: "/20180608/keys",
                 query: &[],
             },
         },
@@ -265,7 +385,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(4),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/vaults",
+                path: "/20180608/keys/{keyId}/keyVersions",
                 query: &[],
             },
         },
@@ -273,7 +393,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(5),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/keys/{keyId}/actions/disable",
+                path: "/20180608/vaults",
                 query: &[],
             },
         },
@@ -281,39 +401,39 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(6),
             matcher: RouteMatch::Rest {
                 method: "POST",
-                path: "/20180608/keys/{keyId}/actions/enable",
+                path: "/20180608/decrypt",
                 query: &[],
             },
         },
         Route {
             op: OpId(7),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180608/keys/{keyId}",
+                method: "POST",
+                path: "/20180608/keys/{keyId}/actions/disable",
                 query: &[],
             },
         },
         Route {
             op: OpId(8),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180608/keys/{keyId}/keyVersions/{keyVersionId}",
+                method: "POST",
+                path: "/20180608/keys/{keyId}/actions/enable",
                 query: &[],
             },
         },
         Route {
             op: OpId(9),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180608/vaults/{vaultId}",
+                method: "POST",
+                path: "/20180608/encrypt",
                 query: &[],
             },
         },
         Route {
             op: OpId(10),
             matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/20180608/keys/{keyId}/keyVersions",
+                method: "POST",
+                path: "/20180608/generateDataEncryptionKey",
                 query: &[],
             },
         },
@@ -321,7 +441,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180608/keys",
+                path: "/20180608/keys/{keyId}",
                 query: &[],
             },
         },
@@ -329,12 +449,68 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180608/vaults",
+                path: "/20180608/keys/{keyId}/keyVersions/{keyVersionId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(13),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180608/vaults/{vaultId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(14),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180608/wrappingKeys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(15),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180608/keys/import",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(16),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180608/keys/{keyId}/keyVersions/import",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(17),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180608/keys/{keyId}/keyVersions",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(18),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180608/keys",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(19),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180608/vaults",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(20),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20180608/keys/{keyId}/actions/scheduleDeletion",
@@ -342,7 +518,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(14),
+            op: OpId(21),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180608/keys/{keyId}/keyVersions/{keyVersionId}/actions/scheduleDeletion",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(22),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/20180608/vaults/{vaultId}/actions/scheduleDeletion",
@@ -350,7 +534,15 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(15),
+            op: OpId(23),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180608/sign",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(24),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180608/keys/{keyId}",
@@ -358,10 +550,18 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(16),
+            op: OpId(25),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180608/vaults/{vaultId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(26),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180608/verify",
                 query: &[],
             },
         },
