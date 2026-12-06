@@ -604,6 +604,14 @@ impl KmsEngine {
         self.public_of(k.spec, v)
     }
 
+    /// A key pair that is not stored: the private key as PKCS#8 DER, and the public key.
+    pub fn key_pair(&self, spec: KeySpec) -> Result<(Vec<u8>, PublicKey), KmsError> {
+        if !spec.is_asymmetric() {
+            return Err(KmsError::WrongKeyType);
+        }
+        crypto::key_pair(spec)
+    }
+
     /// `n` random bytes.
     pub fn random(&self, n: usize) -> Result<Vec<u8>, KmsError> {
         crypto::random(n)

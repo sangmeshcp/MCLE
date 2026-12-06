@@ -15,8 +15,8 @@ pub trait Api: Send + Sync {
     async fn cancel_key_deletion(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CancelKeyDeletionRequest>,
+    ) -> Result<CancelKeyDeletionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn connect_custom_key_store(
@@ -64,8 +64,8 @@ pub trait Api: Send + Sync {
     async fn decrypt(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DecryptRequest>,
+    ) -> Result<DecryptResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_alias(
@@ -85,8 +85,8 @@ pub trait Api: Send + Sync {
     async fn delete_imported_key_material(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteImportedKeyMaterialRequest>,
+    ) -> Result<DeleteImportedKeyMaterialResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn derive_shared_secret(
@@ -113,7 +113,7 @@ pub trait Api: Send + Sync {
     async fn disable_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DisableKeyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -134,7 +134,7 @@ pub trait Api: Send + Sync {
     async fn enable_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<EnableKeyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -155,50 +155,50 @@ pub trait Api: Send + Sync {
     async fn encrypt(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<EncryptRequest>,
+    ) -> Result<EncryptResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn generate_data_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GenerateDataKeyRequest>,
+    ) -> Result<GenerateDataKeyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn generate_data_key_pair(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GenerateDataKeyPairRequest>,
+    ) -> Result<GenerateDataKeyPairResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn generate_data_key_pair_without_plaintext(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GenerateDataKeyPairWithoutPlaintextRequest>,
+    ) -> Result<GenerateDataKeyPairWithoutPlaintextResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn generate_data_key_without_plaintext(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GenerateDataKeyWithoutPlaintextRequest>,
+    ) -> Result<GenerateDataKeyWithoutPlaintextResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn generate_mac(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GenerateMacRequest>,
+    ) -> Result<GenerateMacResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn generate_random(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GenerateRandomRequest>,
+    ) -> Result<GenerateRandomResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_key_last_usage(
@@ -225,22 +225,22 @@ pub trait Api: Send + Sync {
     async fn get_parameters_for_import(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetParametersForImportRequest>,
+    ) -> Result<GetParametersForImportResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_public_key(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetPublicKeyRequest>,
+    ) -> Result<GetPublicKeyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn import_key_material(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ImportKeyMaterialRequest>,
+    ) -> Result<ImportKeyMaterialResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_aliases(
@@ -260,15 +260,15 @@ pub trait Api: Send + Sync {
     async fn list_key_policies(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListKeyPoliciesRequest>,
+    ) -> Result<ListKeyPoliciesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_key_rotations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListKeyRotationsRequest>,
+    ) -> Result<ListKeyRotationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_keys(
@@ -302,8 +302,8 @@ pub trait Api: Send + Sync {
     async fn re_encrypt(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ReEncryptRequest>,
+    ) -> Result<ReEncryptResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn replicate_key(
@@ -330,8 +330,8 @@ pub trait Api: Send + Sync {
     async fn rotate_key_on_demand(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RotateKeyOnDemandRequest>,
+    ) -> Result<RotateKeyOnDemandResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn schedule_key_deletion(
@@ -344,8 +344,8 @@ pub trait Api: Send + Sync {
     async fn sign(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SignRequest>,
+    ) -> Result<SignResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn tag_resource(
@@ -358,7 +358,7 @@ pub trait Api: Send + Sync {
     async fn untag_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UntagResourceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -393,15 +393,15 @@ pub trait Api: Send + Sync {
     async fn verify(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<VerifyRequest>,
+    ) -> Result<VerifyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn verify_mac(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<VerifyMacRequest>,
+    ) -> Result<VerifyMacResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -429,7 +429,7 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::CANCEL_KEY_DELETION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CancelKeyDeletionRequest = decode(&input.body)?;
             encode(
                 api.cancel_key_deletion(ctx, Request { body, raw: input })
                     .await?,
@@ -466,7 +466,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.decapsulate(ctx, Request { body, raw: input }).await?)
         }
         super::op::DECRYPT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DecryptRequest = decode(&input.body)?;
             encode(api.decrypt(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_ALIAS => {
@@ -481,7 +481,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_IMPORTED_KEY_MATERIAL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteImportedKeyMaterialRequest = decode(&input.body)?;
             encode(
                 api.delete_imported_key_material(ctx, Request { body, raw: input })
                     .await?,
@@ -506,7 +506,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.describe_key(ctx, Request { body, raw: input }).await?)
         }
         super::op::DISABLE_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableKeyRequest = decode(&input.body)?;
             encode(api.disable_key(ctx, Request { body, raw: input }).await?)
         }
         super::op::DISABLE_KEY_ROTATION => {
@@ -524,7 +524,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENABLE_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableKeyRequest = decode(&input.body)?;
             encode(api.enable_key(ctx, Request { body, raw: input }).await?)
         }
         super::op::ENABLE_KEY_ROTATION => {
@@ -539,43 +539,43 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.encapsulate(ctx, Request { body, raw: input }).await?)
         }
         super::op::ENCRYPT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EncryptRequest = decode(&input.body)?;
             encode(api.encrypt(ctx, Request { body, raw: input }).await?)
         }
         super::op::GENERATE_DATA_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GenerateDataKeyRequest = decode(&input.body)?;
             encode(
                 api.generate_data_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GENERATE_DATA_KEY_PAIR => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GenerateDataKeyPairRequest = decode(&input.body)?;
             encode(
                 api.generate_data_key_pair(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GENERATE_DATA_KEY_PAIR_WITHOUT_PLAINTEXT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GenerateDataKeyPairWithoutPlaintextRequest = decode(&input.body)?;
             encode(
                 api.generate_data_key_pair_without_plaintext(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GENERATE_DATA_KEY_WITHOUT_PLAINTEXT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GenerateDataKeyWithoutPlaintextRequest = decode(&input.body)?;
             encode(
                 api.generate_data_key_without_plaintext(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GENERATE_MAC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GenerateMacRequest = decode(&input.body)?;
             encode(api.generate_mac(ctx, Request { body, raw: input }).await?)
         }
         super::op::GENERATE_RANDOM => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GenerateRandomRequest = decode(&input.body)?;
             encode(
                 api.generate_random(ctx, Request { body, raw: input })
                     .await?,
@@ -603,21 +603,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_PARAMETERS_FOR_IMPORT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetParametersForImportRequest = decode(&input.body)?;
             encode(
                 api.get_parameters_for_import(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_PUBLIC_KEY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetPublicKeyRequest = decode(&input.body)?;
             encode(
                 api.get_public_key(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::IMPORT_KEY_MATERIAL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ImportKeyMaterialRequest = decode(&input.body)?;
             encode(
                 api.import_key_material(ctx, Request { body, raw: input })
                     .await?,
@@ -632,14 +632,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_grants(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_KEY_POLICIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListKeyPoliciesRequest = decode(&input.body)?;
             encode(
                 api.list_key_policies(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::LIST_KEY_ROTATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListKeyRotationsRequest = decode(&input.body)?;
             encode(
                 api.list_key_rotations(ctx, Request { body, raw: input })
                     .await?,
@@ -671,7 +671,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::RE_ENCRYPT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ReEncryptRequest = decode(&input.body)?;
             encode(api.re_encrypt(ctx, Request { body, raw: input }).await?)
         }
         super::op::REPLICATE_KEY => {
@@ -687,7 +687,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.revoke_grant(ctx, Request { body, raw: input }).await?)
         }
         super::op::ROTATE_KEY_ON_DEMAND => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RotateKeyOnDemandRequest = decode(&input.body)?;
             encode(
                 api.rotate_key_on_demand(ctx, Request { body, raw: input })
                     .await?,
@@ -701,7 +701,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SIGN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SignRequest = decode(&input.body)?;
             encode(api.sign(ctx, Request { body, raw: input }).await?)
         }
         super::op::TAG_RESOURCE => {
@@ -709,7 +709,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::UNTAG_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UntagResourceRequest = decode(&input.body)?;
             encode(
                 api.untag_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -741,11 +741,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::VERIFY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: VerifyRequest = decode(&input.body)?;
             encode(api.verify(ctx, Request { body, raw: input }).await?)
         }
         super::op::VERIFY_MAC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: VerifyMacRequest = decode(&input.body)?;
             encode(api.verify_mac(ctx, Request { body, raw: input }).await?)
         }
         _ => Err(CloudError::internal("unknown op id")),
