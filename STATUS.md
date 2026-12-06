@@ -30,7 +30,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
-| aws | [S3](#aws-s3) | T0 | custom | 115 | 50 | 46 | 19 | 0 | 115/115 |
+| aws | [S3](#aws-s3) | T0 | custom | 115 | 50 | 41 | 24 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 13 | 3 | 0 | 42/42 |
@@ -97,7 +97,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
-| ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
+| ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T1 | custom | 22 | 0 | 6 | 16 | 0 | 22/22 |
@@ -2627,7 +2627,7 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `DeleteBucketEncryption` | L1 | ✔ | `s3:DeleteBucketEncryption` | bucket:Update | none | control |
 | `DeleteBucketIntelligentTieringConfiguration` | L0 | — | `s3:DeleteBucketIntelligentTieringConfiguration` | — | none | control |
 | `DeleteBucketInventoryConfiguration` | L0 | — | `s3:DeleteBucketInventoryConfiguration` | — | none | control |
-| `DeleteBucketLifecycle` | L1 | ✔ | `s3:DeleteBucketLifecycle` | bucket:Update | none | control |
+| `DeleteBucketLifecycle` | L2 | ✔ | `s3:DeleteBucketLifecycle` | bucket:Update | none | control |
 | `DeleteBucketMetadataConfiguration` | L0 | — | `s3:DeleteBucketMetadataConfiguration` | — | none | control |
 | `DeleteBucketMetadataTableConfiguration` | L0 | — | `s3:DeleteBucketMetadataTableConfiguration` | — | none | control |
 | `DeleteBucketMetricsConfiguration` | L0 | — | `s3:DeleteBucketMetricsConfiguration` | — | none | control |
@@ -2650,13 +2650,13 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `GetBucketEncryption` | L1 | ✔ | `s3:GetBucketEncryption` | bucket:Read | none | control |
 | `GetBucketIntelligentTieringConfiguration` | L0 | — | `s3:GetBucketIntelligentTieringConfiguration` | — | none | control |
 | `GetBucketInventoryConfiguration` | L0 | — | `s3:GetBucketInventoryConfiguration` | — | none | control |
-| `GetBucketLifecycleConfiguration` | L1 | ✔ | `s3:GetBucketLifecycleConfiguration` | bucket:Read | none | control |
+| `GetBucketLifecycleConfiguration` | L2 | ✔ | `s3:GetBucketLifecycleConfiguration` | bucket:Read | none | control |
 | `GetBucketLocation` | L1 | ✔ | `s3:GetBucketLocation` | bucket:Read | none | control |
 | `GetBucketLogging` | L1 | ✔ | `s3:GetBucketLogging` | bucket:Read | none | control |
 | `GetBucketMetadataConfiguration` | L0 | — | `s3:GetBucketMetadataConfiguration` | — | none | control |
 | `GetBucketMetadataTableConfiguration` | L0 | — | `s3:GetBucketMetadataTableConfiguration` | — | none | control |
 | `GetBucketMetricsConfiguration` | L0 | — | `s3:GetBucketMetricsConfiguration` | — | none | control |
-| `GetBucketNotificationConfiguration` | L1 | ✔ | `s3:GetBucketNotificationConfiguration` | bucket:Read | none | control |
+| `GetBucketNotificationConfiguration` | L2 | ✔ | `s3:GetBucketNotificationConfiguration` | bucket:Read | none | control |
 | `GetBucketOwnershipControls` | L1 | ✔ | `s3:GetBucketOwnershipControls` | bucket:Read | none | control |
 | `GetBucketPolicy` | L1 | ✔ | `s3:GetBucketPolicy` | bucket:Read | none | control |
 | `GetBucketPolicyStatus` | L0 | — | `s3:GetBucketPolicyStatus` | — | none | control |
@@ -2699,10 +2699,10 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `PutBucketEncryption` | L1 | ✔ | `s3:PutBucketEncryption` | bucket:Update | none | control |
 | `PutBucketIntelligentTieringConfiguration` | L0 | — | `s3:PutBucketIntelligentTieringConfiguration` | — | none | control |
 | `PutBucketInventoryConfiguration` | L0 | — | `s3:PutBucketInventoryConfiguration` | — | none | control |
-| `PutBucketLifecycleConfiguration` | L1 | ✔ | `s3:PutBucketLifecycleConfiguration` | bucket:Update | none | control |
+| `PutBucketLifecycleConfiguration` | L2 | ✔ | `s3:PutBucketLifecycleConfiguration` | bucket:Update | none | control |
 | `PutBucketLogging` | L1 | ✔ | `s3:PutBucketLogging` | bucket:Update | none | control |
 | `PutBucketMetricsConfiguration` | L0 | — | `s3:PutBucketMetricsConfiguration` | — | none | control |
-| `PutBucketNotificationConfiguration` | L1 | ✔ | `s3:PutBucketNotificationConfiguration` | bucket:Update | none | control |
+| `PutBucketNotificationConfiguration` | L2 | ✔ | `s3:PutBucketNotificationConfiguration` | bucket:Update | none | control |
 | `PutBucketOwnershipControls` | L1 | ✔ | `s3:PutBucketOwnershipControls` | bucket:Update | none | control |
 | `PutBucketPolicy` | L1 | ✔ | `s3:PutBucketPolicy` | bucket:Update | none | control |
 | `PutBucketReplication` | L1 | ✔ | `s3:PutBucketReplication` | bucket:Update | none | control |
@@ -7815,11 +7815,11 @@ Cloud Object Storage — `mcle-svc-ibm-cos` — spec `specs/ibm/api/cos.json` (o
 | `create_bucket` | L1 | ✔ | `cloud-object-storage.bucket.put_bucket` | custom | none | control |
 | `create_multipart_upload` | L2 | ✔ | `cloud-object-storage.object.post_initiate_upload` | custom | none | data |
 | `delete_bucket` | L1 | ✔ | `cloud-object-storage.bucket.delete_bucket` | custom | none | control |
-| `delete_bucket_lifecycle` | L1 | ✔ | `cloud-object-storage.bucket.delete_lifecycle` | custom | none | control |
+| `delete_bucket_lifecycle` | L2 | ✔ | `cloud-object-storage.bucket.delete_lifecycle` | custom | none | control |
 | `delete_object` | L2 | ✔ | `cloud-object-storage.object.delete` | custom | none | data |
 | `delete_object_tagging` | L2 | ✔ | `cloud-object-storage.object.delete_tagging` | custom | none | data |
 | `delete_objects` | L2 | ✔ | `cloud-object-storage.object.post_multi_delete` | custom | none | data |
-| `get_bucket_lifecycle_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_lifecycle` | custom | none | control |
+| `get_bucket_lifecycle_configuration` | L2 | ✔ | `cloud-object-storage.bucket.get_lifecycle` | custom | none | control |
 | `get_bucket_protection_configuration` | L1 | ✔ | `cloud-object-storage.bucket.get_protection` | custom | none | control |
 | `get_bucket_versioning` | L1 | ✔ | `cloud-object-storage.bucket.get_versioning` | custom | none | control |
 | `get_object` | L2 | ✔ | `cloud-object-storage.object.get` | custom | none | data |
@@ -7833,7 +7833,7 @@ Cloud Object Storage — `mcle-svc-ibm-cos` — spec `specs/ibm/api/cos.json` (o
 | `list_object_versions` | L2 | ✔ | `cloud-object-storage.bucket.get_versions` | custom | none | data |
 | `list_objects` | L2 | ✔ | `cloud-object-storage.bucket.get` | custom | none | data |
 | `list_parts` | L2 | ✔ | `cloud-object-storage.object.get_parts` | custom | none | data |
-| `put_bucket_lifecycle_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_lifecycle` | custom | none | control |
+| `put_bucket_lifecycle_configuration` | L2 | ✔ | `cloud-object-storage.bucket.put_lifecycle` | custom | none | control |
 | `put_bucket_protection_configuration` | L1 | ✔ | `cloud-object-storage.bucket.put_protection` | custom | none | control |
 | `put_bucket_versioning` | L1 | ✔ | `cloud-object-storage.bucket.put_versioning` | custom | none | control |
 | `put_object` | L2 | ✔ | `cloud-object-storage.object.put` | custom | none | data |

@@ -1096,6 +1096,7 @@ dependencies = [
 name = "mcle-engine-pubsub"
 version = "0.1.0"
 dependencies = [
+ "async-trait",
  "bytes",
  "http",
  "http-body-util",
@@ -1516,6 +1517,8 @@ dependencies = [
  "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-engine-object",
+ "mcle-engine-pubsub",
+ "mcle-engine-queue",
  "mcle-s3",
  "mcle-sdk",
  "mcle-testkit",

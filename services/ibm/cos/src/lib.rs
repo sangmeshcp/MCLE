@@ -113,6 +113,12 @@ impl Buckets for CosBuckets {
             _ => Versioning::Unversioned,
         }
     }
+
+    fn lifecycle(&self, ctx: &RequestContext, bucket: &str) -> Option<Value> {
+        self.records
+            .find(ctx, &BUCKET, bucket)
+            .and_then(|b| b.get("lifecycle").cloned())
+    }
 }
 
 /// The S3 operation an IBM COS operation is; `PUT` on a key is a copy with `x-amz-copy-source`.

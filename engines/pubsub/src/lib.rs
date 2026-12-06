@@ -5,6 +5,7 @@
 //! the queue engine.
 
 pub mod filter;
+pub mod relay;
 
 use bytes::Bytes;
 use http_body_util::{BodyExt, Full};

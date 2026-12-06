@@ -27,6 +27,7 @@ custom = true
 
 [ops.delete_bucket_lifecycle]
 custom = true
+level = "L2"
 
 [ops.delete_object]
 custom = true
@@ -35,6 +36,7 @@ plane = "data"
 
 [ops.get_bucket_lifecycle_configuration]
 custom = true
+level = "L2"
 
 [ops.get_bucket_protection_configuration]
 custom = true
@@ -76,6 +78,7 @@ plane = "data"
 
 [ops.put_bucket_lifecycle_configuration]
 custom = true
+level = "L2"
 
 [ops.put_bucket_protection_configuration]
 custom = true

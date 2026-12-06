@@ -4,6 +4,7 @@
 #![forbid(unsafe_code)]
 
 pub mod chunked;
+pub mod lifecycle;
 pub mod md5;
 mod objects;
 
@@ -21,6 +22,23 @@ pub trait Buckets: Send + Sync {
     /// The bucket's key in the object engine, or the facade's `NoSuchBucket` error.
     fn key(&self, ctx: &RequestContext, bucket: &str) -> Result<String, CloudError>;
     fn versioning(&self, ctx: &RequestContext, bucket: &str) -> Versioning;
+    /// The bucket's lifecycle configuration, applied before each object request.
+    fn lifecycle(&self, _ctx: &RequestContext, _bucket: &str) -> Option<Value> {
+        None
+    }
+    /// Objects created, removed or retagged by a request or by lifecycle expiration.
+    fn changed(&self, _ctx: &RequestContext, _bucket: &str, _changes: Vec<Change>) {}
+}
+
+/// An object change, named as S3 event notifications name it (`ObjectCreated:Put`,
+/// `ObjectRemoved:DeleteMarkerCreated`, `LifecycleExpiration:Delete`, …).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Change {
+    pub event: &'static str,
+    pub key: String,
+    pub version: Option<String>,
+    pub size: Option<u64>,
+    pub etag: Option<String>,
 }
 
 pub struct S3Objects {

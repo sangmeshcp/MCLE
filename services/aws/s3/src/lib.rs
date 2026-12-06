@@ -3,16 +3,20 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod notify;
+
 use base64::engine::general_purpose::STANDARD as B64;
 use base64::Engine as _;
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
 use mcle_engine_object::{Entry, ObjectEngine, Version, Versioning, NULL_VERSION};
-use mcle_s3::{err, Buckets, S3Objects};
+use mcle_engine_queue::QueueEngine;
+use mcle_s3::{err, Buckets, Change, S3Objects};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     Scope, ServiceFacade, ServiceManifest, Store,
 };
+use notify::{Bucket, Notifier};
 use serde_json::{json, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
@@ -22,6 +26,7 @@ use time::OffsetDateTime;
 pub struct S3 {
     generic: GenericCrudFacade,
     objects: S3Objects,
+    buckets: Arc<S3Buckets>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -33,6 +38,10 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         objects: ObjectEngine::new(host),
         legacy: Store::new(host.state.clone(), "aws-s3-objects"),
         host: host.clone(),
+        notifier: Notifier {
+            host: host.clone(),
+            queues: QueueEngine::new(host),
+        },
     });
     Arc::new(S3 {
         generic: GenericCrudFacade::new(
@@ -43,7 +52,8 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
-        objects: S3Objects::new(host, buckets),
+        objects: S3Objects::new(host, buckets.clone()),
+        buckets,
     })
 }
 
@@ -78,9 +88,29 @@ struct S3Buckets {
     /// Objects as stored before the object engine; moved into it on first use of a bucket.
     legacy: Store<Value>,
     host: Host,
+    notifier: Notifier,
 }
 
 impl S3Buckets {
+    fn field(&self, ctx: &RequestContext, bucket: &str, name: &str) -> Option<Value> {
+        let rec = self
+            .crud
+            .get(&ctx.sandbox, "bucket", &record_id(ctx, bucket))?;
+        Some(rec.body.get(name)?.clone()).filter(|v| !v.is_null())
+    }
+
+    fn test_event(&self, ctx: &RequestContext, bucket: &str) {
+        if let Some(config) = self.field(ctx, bucket, "NotificationConfiguration") {
+            let (account, region) = scope(ctx);
+            let b = Bucket {
+                name: bucket,
+                account: &account,
+                region: &region,
+            };
+            self.notifier.test_event(ctx, &b, &config);
+        }
+    }
+
     fn adopt_legacy(&self, ctx: &RequestContext, bucket: &str) {
         let key = bucket_key(ctx, bucket);
         let owner = format!("{key}/");
@@ -154,6 +184,23 @@ impl Buckets for S3Buckets {
             Some("Suspended") => Versioning::Suspended,
             _ => Versioning::Unversioned,
         }
+    }
+
+    fn lifecycle(&self, ctx: &RequestContext, bucket: &str) -> Option<Value> {
+        self.field(ctx, bucket, "LifecycleConfiguration")
+    }
+
+    fn changed(&self, ctx: &RequestContext, bucket: &str, changes: Vec<Change>) {
+        let Some(config) = self.field(ctx, bucket, "NotificationConfiguration") else {
+            return;
+        };
+        let (account, region) = scope(ctx);
+        let b = Bucket {
+            name: bucket,
+            account: &account,
+            region: &region,
+        };
+        self.notifier.notify(ctx, &b, &config, &changes);
     }
 }
 
@@ -254,6 +301,12 @@ impl ServiceFacade for S3 {
             "PutBucketLifecycleConfiguration" | "GetBucketLifecycleConfiguration"
         ) {
             return self.lifecycle(ctx, meta, input).await;
+        }
+        if meta.name == "PutBucketNotificationConfiguration" {
+            let bucket = input.param("Bucket").unwrap_or_default().to_string();
+            let out = self.generic.serve(ctx, meta, input).await?;
+            self.buckets.test_event(ctx, &bucket);
+            return Ok(out);
         }
         if meta.crud.is_some() {
             return self.generic.serve(ctx, meta, input).await;
