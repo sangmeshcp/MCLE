@@ -125,7 +125,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Functions](#oci-functions) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
-| oci | [Key Management](#oci-kms) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| oci | [Key Management](#oci-kms) | T1 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
 | oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 43 | 0 | 43 | 0 | 0 | 43/43 |
 | oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
@@ -8539,23 +8539,33 @@ Key Management — `mcle-svc-oci-kms` — spec `specs/oci/api/kms.json` (openapi
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CancelKeyDeletion` | L1 | ✔ | `KEY_DELETE` | custom | none | control |
-| `CancelVaultDeletion` | L1 | ✔ | `VAULT_DELETE` | custom | none | control |
-| `CreateKey` | L1 | ✔ | `KEY_CREATE` | custom | none | control |
-| `CreateKeyVersion` | L1 | ✔ | `KEY_ROTATE` | custom | none | control |
-| `CreateVault` | L1 | ✔ | `VAULT_CREATE` | custom | none | control |
-| `DisableKey` | L1 | ✔ | `KEY_DISABLE` | custom | none | control |
-| `EnableKey` | L1 | ✔ | `KEY_ENABLE` | custom | none | control |
-| `GetKey` | L1 | ✔ | `KEY_READ` | custom | none | control |
-| `GetKeyVersion` | L1 | ✔ | `KEY_READ` | custom | none | control |
-| `GetVault` | L1 | ✔ | `VAULT_READ` | custom | none | control |
-| `ListKeyVersions` | L1 | ✔ | `KEY_READ` | custom | none | control |
-| `ListKeys` | L1 | ✔ | `KEY_INSPECT` | custom | none | control |
-| `ListVaults` | L1 | ✔ | `VAULT_INSPECT` | custom | none | control |
-| `ScheduleKeyDeletion` | L1 | ✔ | `KEY_DELETE` | custom | none | control |
-| `ScheduleVaultDeletion` | L1 | ✔ | `VAULT_DELETE` | custom | none | control |
-| `UpdateKey` | L1 | ✔ | `KEY_UPDATE` | custom | none | control |
-| `UpdateVault` | L1 | ✔ | `VAULT_UPDATE` | custom | none | control |
+| `CancelKeyDeletion` | L2 | ✔ | `KEY_DELETE` | custom | none | control |
+| `CancelKeyVersionDeletion` | L2 | ✔ | `KEY_DELETE` | custom | none | control |
+| `CancelVaultDeletion` | L2 | ✔ | `VAULT_DELETE` | custom | none | control |
+| `CreateKey` | L2 | ✔ | `KEY_CREATE` | custom | none | control |
+| `CreateKeyVersion` | L2 | ✔ | `KEY_ROTATE` | custom | none | control |
+| `CreateVault` | L2 | ✔ | `VAULT_CREATE` | custom | none | control |
+| `Decrypt` | L2 | ✔ | `KEY_DECRYPT` | custom | none | control |
+| `DisableKey` | L2 | ✔ | `KEY_DISABLE` | custom | none | control |
+| `EnableKey` | L2 | ✔ | `KEY_ENABLE` | custom | none | control |
+| `Encrypt` | L2 | ✔ | `KEY_ENCRYPT` | custom | none | control |
+| `GenerateDataEncryptionKey` | L2 | ✔ | `KEY_ENCRYPT` | custom | none | control |
+| `GetKey` | L2 | ✔ | `KEY_READ` | custom | none | control |
+| `GetKeyVersion` | L2 | ✔ | `KEY_READ` | custom | none | control |
+| `GetVault` | L2 | ✔ | `VAULT_READ` | custom | none | control |
+| `GetWrappingKey` | L2 | ✔ | `VAULT_READ` | custom | none | control |
+| `ImportKey` | L2 | ✔ | `KEY_IMPORT` | custom | none | control |
+| `ImportKeyVersion` | L2 | ✔ | `KEY_IMPORT` | custom | none | control |
+| `ListKeyVersions` | L2 | ✔ | `KEY_READ` | custom | none | control |
+| `ListKeys` | L2 | ✔ | `KEY_INSPECT` | custom | none | control |
+| `ListVaults` | L2 | ✔ | `VAULT_INSPECT` | custom | none | control |
+| `ScheduleKeyDeletion` | L2 | ✔ | `KEY_DELETE` | custom | none | control |
+| `ScheduleKeyVersionDeletion` | L2 | ✔ | `KEY_DELETE` | custom | none | control |
+| `ScheduleVaultDeletion` | L2 | ✔ | `VAULT_DELETE` | custom | none | control |
+| `Sign` | L2 | ✔ | `KEY_SIGN` | custom | none | control |
+| `UpdateKey` | L2 | ✔ | `KEY_UPDATE` | custom | none | control |
+| `UpdateVault` | L2 | ✔ | `VAULT_UPDATE` | custom | none | control |
+| `Verify` | L2 | ✔ | `KEY_VERIFY` | custom | none | control |
 
 ### oci-loadbalancer
 

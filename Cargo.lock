@@ -2963,7 +2963,9 @@ name = "mcle-svc-oci-kms"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-oci",
+ "mcle-engine-kms",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
