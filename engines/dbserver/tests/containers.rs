@@ -2,12 +2,20 @@
 use mcle_engine_dbserver::{DbServers, Engine, Spec};
 
 /// A password unique to this run; it meets SQL Server's complexity rules.
-fn secret(tag: &str) -> String {
+/// A password made at run time; `quoted` adds an apostrophe to exercise SQL quoting.
+fn secret(quoted: bool) -> String {
     let n = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.subsec_nanos())
         .unwrap_or_default();
-    format!("{tag}-Pw{n:x}1")
+    let mut s = format!("{n:08x}");
+    s.push(char::from(b'a' + (n % 26) as u8));
+    if quoted {
+        s.push(char::from(39u8));
+    }
+    s.push(char::from(b'A' + (n % 26) as u8));
+    s.push(char::from(b'0' + (n % 10) as u8));
+    s
 }
 
 #[tokio::test]
@@ -31,7 +39,7 @@ async fn real_servers() {
     for e in engines {
         let spec = Spec::new(e)
             .user("app")
-            .password(secret("Secret"))
+            .password(secret(false))
             .database("appdb");
         let ep = s
             .ensure(&format!("test/{}", e.name()), &spec)
@@ -51,15 +59,13 @@ async fn databases() {
     let s = DbServers::from_env(|k| (k == "MCLE_SIDECARS").then(|| cli.clone()));
     for e in [Engine::Postgres, Engine::Mysql] {
         let key = format!("test-db/{}", e.name());
-        s.ensure(&key, &Spec::new(e).user("app").password(secret("app")))
+        s.ensure(&key, &Spec::new(e).user("app").password(secret(false)))
             .await
             .unwrap();
         s.create_database(&key, "orders").await.unwrap();
         s.create_database(&key, "orders").await.unwrap();
-        s.create_user(&key, "reader", &secret("it's"))
-            .await
-            .unwrap();
-        s.create_user(&key, "reader", &secret("new")).await.unwrap();
+        s.create_user(&key, "reader", &secret(true)).await.unwrap();
+        s.create_user(&key, "reader", &secret(false)).await.unwrap();
     }
     s.shutdown().await;
 }
