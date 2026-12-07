@@ -83,24 +83,23 @@ impl ApiManagement {
         id: &str,
         input: &OpInput,
     ) -> Result<Option<OpOutput>, CloudError> {
-        let id = id
-            .trim_end_matches("/listSecrets")
-            .trim_end_matches("/listsecrets");
+        let id = match op.rsplit('_').next() {
+            Some("ListSecrets" | "RegeneratePrimaryKey" | "RegenerateSecondaryKey") => {
+                id.rsplit_once('/').map(|(a, _)| a).unwrap_or(id)
+            }
+            _ => id,
+        };
         let name = id.rsplit('/').next().unwrap_or_default();
         let Some((kind, default)) = setting_default(op, name) else {
             return Ok(None);
         };
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
-        let service = id.split("/service/").next().unwrap_or_default();
         let service = format!(
-            "{service}/service/{}",
-            id.split("/service/")
-                .nth(1)
-                .unwrap_or_default()
-                .split('/')
-                .next()
-                .unwrap_or_default()
+            "/subscriptions/{}/resourceGroups/{}/providers/Microsoft.ApiManagement/service/{}",
+            input.param("subscriptionId").unwrap_or_default(),
+            input.param("resourceGroupName").unwrap_or_default(),
+            input.param("serviceName").unwrap_or_default(),
         );
         if engine
             .get(sb, SERVICE, &service.to_ascii_lowercase())
@@ -118,7 +117,21 @@ impl ApiManagement {
             .as_ref()
             .map(|r| r.body["properties"].clone())
             .unwrap_or(default);
-        let view = |props: &serde_json::Value| json!({"id": id, "name": name, "type": format!("Microsoft.ApiManagement/service/{kind}"), "properties": props});
+        let view = |props: &serde_json::Value| {
+            let mut shown = props.clone();
+            if let Some(o) = shown.as_object_mut() {
+                o.remove("validationKey");
+            }
+            json!({"id": id, "name": name, "type": format!("Microsoft.ApiManagement/service/{kind}"), "properties": shown})
+        };
+        let generation = stored
+            .as_ref()
+            .map(|r| r.body["_keys"].clone())
+            .unwrap_or(json!({}));
+        let slot_key = |slot: u8, label: &str| {
+            let n = generation[label].as_u64().unwrap_or(0);
+            mcle_cloud_azure::sas::key(&format!("{id}#{n}"), slot)
+        };
         let verb = op.rsplit('_').next().unwrap_or_default();
         match verb {
             "CreateOrUpdate" | "Update" | "Create" => {
@@ -127,7 +140,7 @@ impl ApiManagement {
                         props[k] = v.clone();
                     }
                 }
-                let body = view(&props);
+                let mut body = json!({"id": id, "name": name, "type": format!("Microsoft.ApiManagement/service/{kind}"), "properties": props, "_keys": generation});
                 match stored {
                     Some(r) => {
                         engine.replace(sb, r, body.clone())?;
@@ -141,7 +154,11 @@ impl ApiManagement {
                         engine.create(sb, SETTING, &t, body.clone())?;
                     }
                 }
-                Ok(Some(if verb == "Update" {
+                body["properties"] = view(&props)["properties"].clone();
+                if let Some(o) = body.as_object_mut() {
+                    o.remove("_keys");
+                }
+                Ok(Some(if verb == "Update" && kind == "portalsettings" {
                     OpOutput::empty(204)
                 } else {
                     OpOutput::json(body)
@@ -154,11 +171,41 @@ impl ApiManagement {
                 Ok(Some(OpOutput::json(json!({}))))
             }
             "GetEntityTag" => Ok(Some(OpOutput::json(json!({})))),
+            "RegeneratePrimaryKey" | "RegenerateSecondaryKey" => {
+                let label = if verb == "RegeneratePrimaryKey" {
+                    "primary"
+                } else {
+                    "secondary"
+                };
+                let mut keys = generation.clone();
+                keys[label] = json!(keys[label].as_u64().unwrap_or(0) + 1);
+                let mut body = view(&props);
+                body["properties"] = props.clone();
+                body["_keys"] = keys;
+                match stored {
+                    Some(r) => {
+                        engine.replace(sb, r, body)?;
+                    }
+                    None => {
+                        let t = CrudTarget {
+                            id: key,
+                            name: name.to_string(),
+                            parent: service.to_ascii_lowercase(),
+                        };
+                        engine.create(sb, SETTING, &t, body)?;
+                    }
+                }
+                Ok(Some(OpOutput::empty(204)))
+            }
             "ListSecrets" => {
+                let validation = props["validationKey"]
+                    .as_str()
+                    .map(String::from)
+                    .unwrap_or_else(|| mcle_cloud_azure::sas::key(id, 3));
                 let keys = json!({
-                    "primaryKey": mcle_cloud_azure::sas::key(id, 1),
-                    "secondaryKey": mcle_cloud_azure::sas::key(id, 2),
-                    "validationKey": mcle_cloud_azure::sas::key(id, 3),
+                    "primaryKey": slot_key(1, "primary"),
+                    "secondaryKey": slot_key(2, "secondary"),
+                    "validationKey": validation,
                 });
                 let mut out = props.clone();
                 if let (Some(o), Some(k)) = (out.as_object_mut(), keys.as_object()) {
@@ -206,11 +253,14 @@ impl ServiceFacade for ApiManagement {
         if meta.name.starts_with("DeletedServices_") {
             if meta.name == "DeletedServices_ListBySubscription" {
                 let prefix = id.to_ascii_lowercase();
-                let prefix = &prefix[..prefix.find("/providers").unwrap_or(0)];
+                let prefix = format!(
+                    "{}/providers/",
+                    &prefix[..prefix.find("/providers").unwrap_or(0)]
+                );
                 let items: Vec<_> = engine
                     .list(sb, DELETED, "")
                     .into_iter()
-                    .filter(|r| r.id.starts_with(prefix))
+                    .filter(|r| r.id.starts_with(&prefix))
                     .map(|r| r.body)
                     .collect();
                 return Ok(OpOutput::json(json!({ "value": items })));
@@ -237,7 +287,42 @@ impl ServiceFacade for ApiManagement {
             .crud
             .ok_or_else(|| CloudError::not_implemented("apimanagement", meta.name))?;
         let previous = engine.get(sb, SERVICE, &id.to_ascii_lowercase());
+        if binding.resource == SERVICE && binding.verb == CrudVerb::Upsert && previous.is_none() {
+            let name = id.rsplit('/').next().unwrap_or_default();
+            let sub = input
+                .param("subscriptionId")
+                .unwrap_or_default()
+                .to_ascii_lowercase();
+            let prefix = format!("/subscriptions/{sub}/providers/");
+            if engine
+                .list(sb, DELETED, "")
+                .iter()
+                .any(|r| r.id.starts_with(&prefix) && r.name.eq_ignore_ascii_case(name))
+            {
+                return Err(CloudError::new(
+                    mcle_sdk::error::ErrorKind::Conflict,
+                    format!("Api Management service {name} is soft-deleted. Purge or restore it before creating it again."),
+                )
+                .with_code("ServiceAlreadyExistsInSoftDeletedState")
+                .with_status(409));
+            }
+        }
         let mut out = self.generic.serve(ctx, meta, input).await?;
+        if binding.resource == "named_value" {
+            let redact = |v: &mut serde_json::Value| {
+                if v["properties"]["secret"] == true {
+                    if let Some(p) = v["properties"].as_object_mut() {
+                        p.remove("value");
+                    }
+                }
+            };
+            if let Body::Json(body) = &mut out.body {
+                match body["value"].as_array_mut() {
+                    Some(items) => items.iter_mut().for_each(redact),
+                    None => redact(body),
+                }
+            }
+        }
         match (binding.resource, binding.verb) {
             (SERVICE, CrudVerb::Upsert | CrudVerb::Update) => {
                 if let Some(rec) = engine.get(sb, SERVICE, &id.to_ascii_lowercase()) {
@@ -267,11 +352,13 @@ impl ServiceFacade for ApiManagement {
                         json!(format!("https://{name}.management.azure-api.net"));
                     p["scmUrl"] = json!(format!("https://{name}.scm.azure-api.net"));
                     p["publicIPAddresses"] = json!(["20.0.0.1"]);
-                    p["hostnameConfigurations"] = json!([{
-                        "type": "Proxy", "hostName": format!("{name}.azure-api.net"),
-                        "negotiateClientCertificate": false, "defaultSslBinding": true,
-                        "certificateSource": "BuiltIn",
-                    }]);
+                    if p["hostnameConfigurations"].is_null() {
+                        p["hostnameConfigurations"] = json!([{
+                            "type": "Proxy", "hostName": format!("{name}.azure-api.net"),
+                            "negotiateClientCertificate": false, "defaultSslBinding": true,
+                            "certificateSource": "BuiltIn",
+                        }]);
+                    }
                     let rec = engine.replace(sb, rec, body)?;
                     out.body = Body::Json(rec.body);
                 }

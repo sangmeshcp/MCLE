@@ -44,7 +44,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 30 | 0 | 0 | 64/64 |
-| azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 24 | 35 | 0 | 0 | 59/59 |
+| azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 22 | 37 | 0 | 0 | 59/59 |
 | azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T1 | custom | 29 | 12 | 4 | 13 | 0 | 29/29 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 21 | 7 | 14 | 0 | 0 | 21/21 |
@@ -3654,8 +3654,8 @@ API Management (control plane) — `mcle-svc-azure-apimanagement` — spec `spec
 | `TenantAccess_GetEntityTag` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/read` | custom | none | control |
 | `TenantAccess_ListByService` | L0 | — | `Microsoft.ApiManagement/service/tenant/read` | — | none | control |
 | `TenantAccess_ListSecrets` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/listSecrets/action` | custom | none | control |
-| `TenantAccess_RegeneratePrimaryKey` | L0 | — | `Microsoft.ApiManagement/service/tenant/regeneratePrimaryKey/action` | — | none | control |
-| `TenantAccess_RegenerateSecondaryKey` | L0 | — | `Microsoft.ApiManagement/service/tenant/regenerateSecondaryKey/action` | — | none | control |
+| `TenantAccess_RegeneratePrimaryKey` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/regeneratePrimaryKey/action` | custom | none | control |
+| `TenantAccess_RegenerateSecondaryKey` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/regenerateSecondaryKey/action` | custom | none | control |
 | `TenantAccess_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/write` | custom | none | control |
 | `TenantConfiguration_Deploy` | L0 | — | `Microsoft.ApiManagement/service/tenant/deploy/action` | — | action | control |
 | `TenantConfiguration_GetSyncState` | L0 | — | `Microsoft.ApiManagement/service/tenant/syncState/read` | — | none | control |

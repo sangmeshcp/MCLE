@@ -4,6 +4,7 @@
 # verifies(L1): azure/apimanagement: SignInSettings_Update, SignInSettings_GetEntityTag, SignUpSettings_Update, SignUpSettings_GetEntityTag
 # verifies(L1): azure/apimanagement: TenantAccess_Get, TenantAccess_Create, TenantAccess_Update, TenantAccess_GetEntityTag
 # verifies(L1): azure/apimanagement: Policy_CreateOrUpdate, Policy_GetEntityTag, Policy_Delete, DeletedServices_ListBySubscription
+# verifies(L1): azure/apimanagement: TenantAccess_RegeneratePrimaryKey, TenantAccess_RegenerateSecondaryKey
 # verifies(L1): azure/appinsights: Workbooks_Update, Workbooks_ListByResourceGroup
 # verifies(L1): azure/cognitiveservices: Accounts_Update, Accounts_ListByResourceGroup, Accounts_RegenerateKey, DeletedAccounts_List, Deployments_Update, Deployments_List
 # verifies(L1): azure/consumption: Budgets_List
@@ -55,14 +56,17 @@ def test_api_management(sandbox):
     call("PATCH", f"{svc}/namedValues/nv", api, {"properties": {"value": "b"}})
     values = call("GET", f"{svc}/namedValues", api)["value"]
     assert [v["properties"]["value"] for v in values] == ["b"]
+    call("PUT", f"{svc}/namedValues/hidden", api, {"properties": {"displayName": "hidden", "value": "s", "secret": True}})
+    assert "value" not in call("GET", f"{svc}/namedValues/hidden", api)["properties"]
 
     d = f"{svc}/portalsettings/delegation"
-    call("PUT", d, api, {"properties": {"url": "https://d.example.com"}})
+    call("PUT", d, api, {"properties": {"url": "https://d.example.com", "validationKey": "dmFs"}})
     call("PATCH", d, api, {"properties": {"subscriptions": {"enabled": True}}})
     call("HEAD", d, api)
     got = call("GET", d, api)["properties"]
     assert got["url"] == "https://d.example.com" and got["subscriptions"]["enabled"] is True
-    assert call("POST", f"{d}/listSecrets", api)["validationKey"]
+    assert "validationKey" not in got
+    assert call("POST", f"{d}/listSecrets", api)["validationKey"] == "dmFs"
     for kind in ["signin", "signup"]:
         call("PATCH", f"{svc}/portalsettings/{kind}", api, {"properties": {"enabled": True}})
         call("HEAD", f"{svc}/portalsettings/{kind}", api)
@@ -71,7 +75,13 @@ def test_api_management(sandbox):
     t = f"{svc}/tenant/access"
     assert call("GET", t, api)["properties"]["enabled"] is False
     call("PUT", t, api, {"properties": {"enabled": True}})
-    call("PATCH", t, api, {"properties": {"enabled": False}})
+    assert call("PATCH", t, api, {"properties": {"enabled": False}})["properties"]["enabled"] is False
+    before = call("POST", f"{t}/listSecrets", api)
+    call("POST", f"{t}/regeneratePrimaryKey", api)
+    after = call("POST", f"{t}/listSecrets", api)
+    assert after["primaryKey"] != before["primaryKey"] and after["secondaryKey"] == before["secondaryKey"]
+    call("POST", f"{t}/regenerateSecondaryKey", api)
+    assert call("POST", f"{t}/listSecrets", api)["secondaryKey"] != before["secondaryKey"]
     call("HEAD", t, api)
     assert call("GET", t, api)["properties"]["enabled"] is False
 
@@ -85,6 +95,8 @@ def test_api_management(sandbox):
     call("DELETE", svc, api)
     deleted = call("GET", f"{SUB}/providers/Microsoft.ApiManagement/deletedservices", api)["value"]
     assert [x["name"] for x in deleted] == ["apim1"]
+    call("PUT", svc, api, {"location": "eastus", "sku": {"name": "Developer", "capacity": 1},
+                          "properties": {"publisherName": "p", "publisherEmail": "p@example.com"}}, ok=(409,))
 
 
 def test_cognitive_workbook_budget_saved_search(sandbox):
@@ -96,8 +108,11 @@ def test_cognitive_workbook_budget_saved_search(sandbox):
     assert a["tags"] == {"a": "b"} and a["properties"]["endpoint"] == "https://ai1.cognitiveservices.azure.com/"
     listed = call("GET", f"{RG}/providers/Microsoft.CognitiveServices/accounts", api)["value"]
     assert [x["name"] for x in listed] == ["ai1"]
+    before = call("POST", f"{acct}/listKeys", api)
     keys = call("POST", f"{acct}/regenerateKey", api, {"keyName": "Key1"})
-    assert keys["key1"] and keys["key2"]
+    assert keys["key1"] != before["key1"] and keys["key2"] == before["key2"]
+    assert call("POST", f"{acct}/listKeys", api) == keys
+    assert "_keys" not in call("GET", acct, api)
     dep = f"{acct}/deployments/d1"
     call("PUT", dep, api, {"sku": {"name": "Standard", "capacity": 1},
                           "properties": {"model": {"format": "OpenAI", "name": "m", "version": "1"}}})

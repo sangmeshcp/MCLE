@@ -4,7 +4,7 @@
 pub mod gen;
 
 use mcle_cloud_azure::sas::key;
-use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
+use mcle_cloud_azure::shaper::{adopt, arm_id, delete_descendants};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::crud::CrudTarget;
 use mcle_sdk::{
@@ -16,6 +16,7 @@ use std::sync::Arc;
 
 const ACCOUNT: &str = "account";
 const DELETED: &str = "deleted-account";
+const KEYS: &str = "account-keys";
 
 /// `/subscriptions/{s}/resourceGroups/{rg}/providers/{ns}/accounts/{name}` as the id the
 /// soft-deleted account is read and purged by.
@@ -89,7 +90,10 @@ impl ServiceFacade for CognitiveServices {
                     .list(sb, DELETED, "")
                     .into_iter()
                     .filter(|r| {
-                        r.id.starts_with(&key[..key.find("/providers").unwrap_or(0)])
+                        r.id.starts_with(&format!(
+                            "{}/providers/",
+                            &key[..key.find("/providers").unwrap_or(0)]
+                        ))
                     })
                     .map(|r| r.body)
                     .collect();
@@ -104,21 +108,57 @@ impl ServiceFacade for CognitiveServices {
             }
             return Ok(OpOutput::json(rec.body));
         }
+        adopt(engine, sb, "Microsoft.CognitiveServices/accounts", ACCOUNT)?;
         if matches!(meta.name, "Accounts_ListKeys" | "Accounts_RegenerateKey") {
             let account = id.rsplit_once('/').map(|(a, _)| a).unwrap_or_default();
-            if engine
-                .get(sb, ACCOUNT, &account.to_ascii_lowercase())
-                .is_none()
-            {
-                return Err(not_found(account.rsplit('/').next().unwrap_or_default()));
+            let akey = account.to_ascii_lowercase();
+            engine
+                .get(sb, ACCOUNT, &akey)
+                .ok_or_else(|| not_found(account.rsplit('/').next().unwrap_or_default()))?;
+            let stored = engine.get(sb, KEYS, &akey);
+            let mut gens = stored.as_ref().map(|r| r.body.clone()).unwrap_or(json!({}));
+            if meta.name == "Accounts_RegenerateKey" {
+                let slot = match input.body["keyName"].as_str() {
+                    Some(k) if k.eq_ignore_ascii_case("Key1") => "key1",
+                    Some(k) if k.eq_ignore_ascii_case("Key2") => "key2",
+                    _ => {
+                        return Err(CloudError::invalid("keyName must be Key1 or Key2.")
+                            .with_code("InvalidRequestContent"))
+                    }
+                };
+                gens[slot] = json!(gens[slot].as_u64().unwrap_or(0) + 1);
+                match stored {
+                    Some(r) => {
+                        engine.replace(sb, r, gens.clone())?;
+                    }
+                    None => {
+                        let t = CrudTarget {
+                            id: akey.clone(),
+                            name: account.rsplit('/').next().unwrap_or_default().to_string(),
+                            parent: akey.clone(),
+                        };
+                        engine.create(sb, KEYS, &t, gens.clone())?;
+                    }
+                }
             }
+            let k = |slot: u8, label: &str| {
+                let n = gens[label].as_u64().unwrap_or(0);
+                key(&format!("{account}#{n}"), slot)
+            };
             return Ok(OpOutput::json(
-                json!({"key1": key(account, 1), "key2": key(account, 2)}),
+                json!({"key1": k(1, "key1"), "key2": k(2, "key2")}),
             ));
         }
         let binding = meta
             .crud
             .ok_or_else(|| CloudError::not_implemented("cognitiveservices", meta.name))?;
+        if binding.resource == ACCOUNT {
+            let p = &input.body["properties"];
+            if !p.is_null() && !p.is_object() {
+                return Err(CloudError::invalid("properties must be an object.")
+                    .with_code("InvalidRequestContent"));
+            }
+        }
         let previous = engine.get(sb, ACCOUNT, &id.to_ascii_lowercase());
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
@@ -143,6 +183,7 @@ impl ServiceFacade for CognitiveServices {
             }
             (ACCOUNT, CrudVerb::Delete) => {
                 delete_descendants(engine, sb, &id);
+                engine.delete(sb, KEYS, &id.to_ascii_lowercase());
                 if let Some(prev) = previous {
                     let location = prev.body["location"].as_str().unwrap_or("eastus");
                     if let Some(did) = deleted_id(&id, location) {
