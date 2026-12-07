@@ -42,3 +42,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0035](0035-registry.md) | The registry engine and OCI distribution server |
 | [0036](0036-kvdoc.md) | The kvdoc engine and DynamoDB items |
 | [0037](0037-dbserver.md) | Database and cache servers |
+| [0038](0038-telemetry.md) | The telemetry engine and OTLP export |

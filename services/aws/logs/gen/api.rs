@@ -78,7 +78,7 @@ pub trait Api: Send + Sync {
     async fn create_log_stream(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<CreateLogStreamRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -176,7 +176,7 @@ pub trait Api: Send + Sync {
     async fn delete_log_stream(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteLogStreamRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -330,8 +330,8 @@ pub trait Api: Send + Sync {
     async fn describe_log_streams(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeLogStreamsRequest>,
+    ) -> Result<DescribeLogStreamsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_lookup_tables(
@@ -393,8 +393,8 @@ pub trait Api: Send + Sync {
     async fn filter_log_events(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<FilterLogEventsRequest>,
+    ) -> Result<FilterLogEventsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_data_protection_policy(
@@ -449,8 +449,8 @@ pub trait Api: Send + Sync {
     async fn get_log_events(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetLogEventsRequest>,
+    ) -> Result<GetLogEventsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_log_fields(
@@ -673,8 +673,8 @@ pub trait Api: Send + Sync {
     async fn put_log_events(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutLogEventsRequest>,
+    ) -> Result<PutLogEventsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_log_group_deletion_protection(
@@ -778,8 +778,8 @@ pub trait Api: Send + Sync {
     async fn test_metric_filter(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TestMetricFilterRequest>,
+    ) -> Result<TestMetricFilterResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn test_transformer(
@@ -926,7 +926,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_LOG_STREAM => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateLogStreamRequest = decode(&input.body)?;
             encode(
                 api.create_log_stream(ctx, Request { body, raw: input })
                     .await?,
@@ -1024,7 +1024,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_LOG_STREAM => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteLogStreamRequest = decode(&input.body)?;
             encode(
                 api.delete_log_stream(ctx, Request { body, raw: input })
                     .await?,
@@ -1178,7 +1178,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_LOG_STREAMS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeLogStreamsRequest = decode(&input.body)?;
             encode(
                 api.describe_log_streams(ctx, Request { body, raw: input })
                     .await?,
@@ -1244,7 +1244,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::FILTER_LOG_EVENTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: FilterLogEventsRequest = decode(&input.body)?;
             encode(
                 api.filter_log_events(ctx, Request { body, raw: input })
                     .await?,
@@ -1297,7 +1297,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_LOG_EVENTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetLogEventsRequest = decode(&input.body)?;
             encode(
                 api.get_log_events(ctx, Request { body, raw: input })
                     .await?,
@@ -1521,7 +1521,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_LOG_EVENTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutLogEventsRequest = decode(&input.body)?;
             encode(
                 api.put_log_events(ctx, Request { body, raw: input })
                     .await?,
@@ -1614,7 +1614,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::TEST_METRIC_FILTER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TestMetricFilterRequest = decode(&input.body)?;
             encode(
                 api.test_metric_filter(ctx, Request { body, raw: input })
                     .await?,

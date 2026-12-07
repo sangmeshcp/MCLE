@@ -236,6 +236,10 @@ struct ServerArgs {
     /// managed database instances. Off by default.
     #[arg(long, env = "MCLE_SIDECARS")]
     sidecars: Option<String>,
+    /// OTLP/HTTP collector (`http://localhost:4318`) to export ingested logs, metrics and
+    /// traces to. Off by default.
+    #[arg(long, env = "MCLE_OTLP_ENDPOINT")]
+    otlp_endpoint: Option<String>,
 }
 
 enum Failure {
@@ -362,6 +366,10 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
         .reap_orphans()
         .await
         .map_err(|e| Failure::Config(format!("--sidecars: {e}")))?;
+    if let Some(ep) = a.otlp_endpoint.as_deref().filter(|e| !e.is_empty()) {
+        mcle_engine_telemetry::otlp::install(ep)
+            .map_err(|e| Failure::Config(format!("--otlp-endpoint: {e}")))?;
+    }
     let plugins = mcle_bundle::plugins(&host, &a.clouds);
     if plugins.adapters.is_empty() {
         return Err(Failure::Config(format!(

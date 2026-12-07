@@ -16,7 +16,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 38 | 0 | 0 | 68/68 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 117 | 50 | 0 | 0 | 167/167 |
-| aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 53 | 6 | 0 | 0 | 59/59 |
+| aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 44 | 7 | 8 | 0 | 59/59 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 4 | 16 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 862 | 797 | 65 | 0 | 0 | 862/862 |
@@ -31,7 +31,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 56 | 4 | 31 | 0 | 91/91 |
-| aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
+| aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 96 | 8 | 14 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
 | aws | [RDS](#aws-rds) | T1 | custom | 193 | 152 | 35 | 6 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
@@ -584,23 +584,23 @@ CloudWatch — `mcle-svc-aws-cloudwatch` — spec `specs/aws/api/cloudwatch.json
 | `DeleteMetricStream` | L0 | — | `monitoring:DeleteMetricStream` | — | none | control |
 | `DeleteResourceMetricsConfiguration` | L0 | — | `monitoring:DeleteResourceMetricsConfiguration` | — | none | control |
 | `DescribeAlarmContributors` | L0 | — | `monitoring:DescribeAlarmContributors` | — | none | control |
-| `DescribeAlarmHistory` | L0 | — | `monitoring:DescribeAlarmHistory` | — | none | control |
-| `DescribeAlarms` | L1 | ✔ | `monitoring:DescribeAlarms` | alarm:List | none | control |
-| `DescribeAlarmsForMetric` | L0 | — | `monitoring:DescribeAlarmsForMetric` | — | none | control |
+| `DescribeAlarmHistory` | L2 | ✔ | `monitoring:DescribeAlarmHistory` | custom | none | control |
+| `DescribeAlarms` | L2 | ✔ | `monitoring:DescribeAlarms` | alarm:List | none | control |
+| `DescribeAlarmsForMetric` | L1 | ✔ | `monitoring:DescribeAlarmsForMetric` | custom | none | control |
 | `DescribeAnomalyDetectors` | L0 | — | `monitoring:DescribeAnomalyDetectors` | — | none | control |
 | `DescribeInsightRules` | L0 | — | `monitoring:DescribeInsightRules` | — | none | control |
-| `DisableAlarmActions` | L0 | — | `monitoring:DisableAlarmActions` | — | none | control |
+| `DisableAlarmActions` | L1 | ✔ | `monitoring:DisableAlarmActions` | custom | none | control |
 | `DisableInsightRules` | L0 | — | `monitoring:DisableInsightRules` | — | none | control |
 | `DisassociateDatasetKmsKey` | L0 | — | `monitoring:DisassociateDatasetKmsKey` | — | none | control |
-| `EnableAlarmActions` | L0 | — | `monitoring:EnableAlarmActions` | — | none | control |
+| `EnableAlarmActions` | L1 | ✔ | `monitoring:EnableAlarmActions` | custom | none | control |
 | `EnableInsightRules` | L0 | — | `monitoring:EnableInsightRules` | — | none | control |
 | `GetAlarmMuteRule` | L0 | — | `monitoring:GetAlarmMuteRule` | — | none | control |
 | `GetDashboard` | L0 | — | `monitoring:GetDashboard` | — | none | control |
 | `GetDataset` | L0 | — | `monitoring:GetDataset` | — | none | control |
 | `GetInsightRuleReport` | L0 | — | `monitoring:GetInsightRuleReport` | — | none | control |
-| `GetMetricData` | L0 | — | `monitoring:GetMetricData` | — | none | control |
+| `GetMetricData` | L2 | ✔ | `monitoring:GetMetricData` | custom | none | control |
 | `GetMetricDataQueryDefinition` | L0 | — | `monitoring:GetMetricDataQueryDefinition` | — | none | control |
-| `GetMetricStatistics` | L0 | — | `monitoring:GetMetricStatistics` | — | none | control |
+| `GetMetricStatistics` | L2 | ✔ | `monitoring:GetMetricStatistics` | custom | none | control |
 | `GetMetricStream` | L0 | — | `monitoring:GetMetricStream` | — | none | control |
 | `GetMetricWidgetImage` | L0 | — | `monitoring:GetMetricWidgetImage` | — | none | control |
 | `GetOTelEnrichment` | L0 | — | `monitoring:GetOTelEnrichment` | — | none | control |
@@ -610,7 +610,7 @@ CloudWatch — `mcle-svc-aws-cloudwatch` — spec `specs/aws/api/cloudwatch.json
 | `ListManagedInsightRules` | L0 | — | `monitoring:ListManagedInsightRules` | — | none | control |
 | `ListMetricDataQueryDefinitions` | L0 | — | `monitoring:ListMetricDataQueryDefinitions` | — | none | control |
 | `ListMetricStreams` | L0 | — | `monitoring:ListMetricStreams` | — | none | control |
-| `ListMetrics` | L0 | — | `monitoring:ListMetrics` | — | none | control |
+| `ListMetrics` | L2 | ✔ | `monitoring:ListMetrics` | custom | none | control |
 | `ListTagsForResource` | L1 | ✔ | `monitoring:ListTagsForResource` | alarm:Read | none | control |
 | `PutAlarmMuteRule` | L0 | — | `monitoring:PutAlarmMuteRule` | — | none | control |
 | `PutAnomalyDetector` | L0 | — | `monitoring:PutAnomalyDetector` | — | none | control |
@@ -619,11 +619,11 @@ CloudWatch — `mcle-svc-aws-cloudwatch` — spec `specs/aws/api/cloudwatch.json
 | `PutInsightRule` | L0 | — | `monitoring:PutInsightRule` | — | none | control |
 | `PutLogAlarm` | L0 | — | `monitoring:PutLogAlarm` | — | none | control |
 | `PutManagedInsightRules` | L0 | — | `monitoring:PutManagedInsightRules` | — | none | control |
-| `PutMetricAlarm` | L1 | ✔ | `monitoring:PutMetricAlarm` | alarm:Upsert | none | control |
-| `PutMetricData` | L0 | — | `monitoring:PutMetricData` | — | none | control |
+| `PutMetricAlarm` | L2 | ✔ | `monitoring:PutMetricAlarm` | alarm:Upsert | none | control |
+| `PutMetricData` | L2 | ✔ | `monitoring:PutMetricData` | custom | none | control |
 | `PutMetricDataQueryDefinition` | L0 | — | `monitoring:PutMetricDataQueryDefinition` | — | none | control |
 | `PutMetricStream` | L0 | — | `monitoring:PutMetricStream` | — | none | control |
-| `SetAlarmState` | L0 | — | `monitoring:SetAlarmState` | — | none | control |
+| `SetAlarmState` | L2 | ✔ | `monitoring:SetAlarmState` | custom | none | control |
 | `StartMetricStreams` | L0 | — | `monitoring:StartMetricStreams` | — | none | control |
 | `StartOTelEnrichment` | L0 | — | `monitoring:StartOTelEnrichment` | — | none | control |
 | `StopMetricStreams` | L0 | — | `monitoring:StopMetricStreams` | — | none | control |
@@ -2500,8 +2500,8 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `CreateExportTask` | L0 | — | `logs:CreateExportTask` | — | none | control |
 | `CreateImportTask` | L0 | — | `logs:CreateImportTask` | — | none | control |
 | `CreateLogAnomalyDetector` | L0 | — | `logs:CreateLogAnomalyDetector` | — | none | control |
-| `CreateLogGroup` | L1 | ✔ | `logs:CreateLogGroup` | log_group:Create | none | control |
-| `CreateLogStream` | L0 | — | `logs:CreateLogStream` | — | none | control |
+| `CreateLogGroup` | L2 | ✔ | `logs:CreateLogGroup` | log_group:Create | none | control |
+| `CreateLogStream` | L2 | ✔ | `logs:CreateLogStream` | custom | none | control |
 | `CreateLookupTable` | L0 | — | `logs:CreateLookupTable` | — | none | control |
 | `CreateScheduledQuery` | L0 | — | `logs:CreateScheduledQuery` | — | none | control |
 | `DeleteAccountPolicy` | L0 | — | `logs:DeleteAccountPolicy` | — | none | control |
@@ -2514,10 +2514,10 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `DeleteIndexPolicy` | L0 | — | `logs:DeleteIndexPolicy` | — | none | control |
 | `DeleteIntegration` | L0 | — | `logs:DeleteIntegration` | — | none | control |
 | `DeleteLogAnomalyDetector` | L0 | — | `logs:DeleteLogAnomalyDetector` | — | none | control |
-| `DeleteLogGroup` | L1 | ✔ | `logs:DeleteLogGroup` | log_group:Delete | none | control |
-| `DeleteLogStream` | L0 | — | `logs:DeleteLogStream` | — | none | control |
+| `DeleteLogGroup` | L2 | ✔ | `logs:DeleteLogGroup` | log_group:Delete | none | control |
+| `DeleteLogStream` | L2 | ✔ | `logs:DeleteLogStream` | custom | none | control |
 | `DeleteLookupTable` | L0 | — | `logs:DeleteLookupTable` | — | none | control |
-| `DeleteMetricFilter` | L1 | ✔ | `logs:DeleteMetricFilter` | custom | none | control |
+| `DeleteMetricFilter` | L2 | ✔ | `logs:DeleteMetricFilter` | custom | none | control |
 | `DeleteQueryDefinition` | L0 | — | `logs:DeleteQueryDefinition` | — | none | control |
 | `DeleteResourcePolicy` | L0 | — | `logs:DeleteResourcePolicy` | — | none | control |
 | `DeleteRetentionPolicy` | L1 | ✔ | `logs:DeleteRetentionPolicy` | log_group:Update | none | control |
@@ -2536,17 +2536,17 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `DescribeImportTaskBatches` | L0 | — | `logs:DescribeImportTaskBatches` | — | none | control |
 | `DescribeImportTasks` | L0 | — | `logs:DescribeImportTasks` | — | none | control |
 | `DescribeIndexPolicies` | L0 | — | `logs:DescribeIndexPolicies` | — | none | control |
-| `DescribeLogGroups` | L1 | ✔ | `logs:DescribeLogGroups` | log_group:List | none | control |
-| `DescribeLogStreams` | L0 | — | `logs:DescribeLogStreams` | — | none | control |
+| `DescribeLogGroups` | L2 | ✔ | `logs:DescribeLogGroups` | log_group:List | none | control |
+| `DescribeLogStreams` | L2 | ✔ | `logs:DescribeLogStreams` | custom | none | control |
 | `DescribeLookupTables` | L0 | — | `logs:DescribeLookupTables` | — | none | control |
-| `DescribeMetricFilters` | L1 | ✔ | `logs:DescribeMetricFilters` | custom | none | control |
+| `DescribeMetricFilters` | L2 | ✔ | `logs:DescribeMetricFilters` | custom | none | control |
 | `DescribeQueries` | L0 | — | `logs:DescribeQueries` | — | none | control |
 | `DescribeQueryDefinitions` | L0 | — | `logs:DescribeQueryDefinitions` | — | none | control |
 | `DescribeResourcePolicies` | L0 | — | `logs:DescribeResourcePolicies` | — | none | control |
 | `DescribeSubscriptionFilters` | L1 | ✔ | `logs:DescribeSubscriptionFilters` | custom | none | control |
 | `DisassociateKmsKey` | L0 | — | `logs:DisassociateKmsKey` | — | none | control |
 | `DisassociateSourceFromS3TableIntegration` | L0 | — | `logs:DisassociateSourceFromS3TableIntegration` | — | none | control |
-| `FilterLogEvents` | L0 | — | `logs:FilterLogEvents` | — | none | control |
+| `FilterLogEvents` | L2 | ✔ | `logs:FilterLogEvents` | custom | none | control |
 | `GetDataProtectionPolicy` | L0 | — | `logs:GetDataProtectionPolicy` | — | none | control |
 | `GetDelivery` | L0 | — | `logs:GetDelivery` | — | none | control |
 | `GetDeliveryDestination` | L0 | — | `logs:GetDeliveryDestination` | — | none | control |
@@ -2554,7 +2554,7 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `GetDeliverySource` | L0 | — | `logs:GetDeliverySource` | — | none | control |
 | `GetIntegration` | L0 | — | `logs:GetIntegration` | — | none | control |
 | `GetLogAnomalyDetector` | L0 | — | `logs:GetLogAnomalyDetector` | — | none | control |
-| `GetLogEvents` | L0 | — | `logs:GetLogEvents` | — | none | control |
+| `GetLogEvents` | L2 | ✔ | `logs:GetLogEvents` | custom | none | control |
 | `GetLogFields` | L0 | — | `logs:GetLogFields` | — | none | control |
 | `GetLogGroupFields` | L0 | — | `logs:GetLogGroupFields` | — | none | control |
 | `GetLogObject` | L0 | — | `logs:GetLogObject` | — | none | control |
@@ -2586,12 +2586,12 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `PutDestinationPolicy` | L0 | — | `logs:PutDestinationPolicy` | — | none | control |
 | `PutIndexPolicy` | L0 | — | `logs:PutIndexPolicy` | — | none | control |
 | `PutIntegration` | L0 | — | `logs:PutIntegration` | — | none | control |
-| `PutLogEvents` | L0 | — | `logs:PutLogEvents` | — | none | control |
+| `PutLogEvents` | L2 | ✔ | `logs:PutLogEvents` | custom | none | control |
 | `PutLogGroupDeletionProtection` | L0 | — | `logs:PutLogGroupDeletionProtection` | — | none | control |
-| `PutMetricFilter` | L1 | ✔ | `logs:PutMetricFilter` | custom | none | control |
+| `PutMetricFilter` | L2 | ✔ | `logs:PutMetricFilter` | custom | none | control |
 | `PutQueryDefinition` | L0 | — | `logs:PutQueryDefinition` | — | none | control |
 | `PutResourcePolicy` | L0 | — | `logs:PutResourcePolicy` | — | none | control |
-| `PutRetentionPolicy` | L1 | ✔ | `logs:PutRetentionPolicy` | log_group:Update | none | control |
+| `PutRetentionPolicy` | L2 | ✔ | `logs:PutRetentionPolicy` | log_group:Update | none | control |
 | `PutStorageTierPolicy` | L0 | — | `logs:PutStorageTierPolicy` | — | none | control |
 | `PutSubscriptionFilter` | L1 | ✔ | `logs:PutSubscriptionFilter` | custom | none | control |
 | `PutSyslogConfiguration` | L0 | — | `logs:PutSyslogConfiguration` | — | none | control |
@@ -2601,7 +2601,7 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `StopQuery` | L0 | — | `logs:StopQuery` | — | none | control |
 | `TagLogGroup` | L1 | ✔ | `logs:TagLogGroup` | log_group:Update | none | control |
 | `TagResource` | L1 | ✔ | `logs:TagResource` | log_group:Update | none | control |
-| `TestMetricFilter` | L0 | — | `logs:TestMetricFilter` | — | none | control |
+| `TestMetricFilter` | L2 | ✔ | `logs:TestMetricFilter` | custom | none | control |
 | `TestTransformer` | L0 | — | `logs:TestTransformer` | — | none | control |
 | `UntagLogGroup` | L0 | — | `logs:UntagLogGroup` | — | none | control |
 | `UntagResource` | L0 | — | `logs:UntagResource` | — | none | control |

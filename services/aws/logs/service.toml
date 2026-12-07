@@ -3,7 +3,7 @@ cloud = "aws"
 name = "logs"
 display = "CloudWatch Logs"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "telemetry"]
 owners = ["@mcle/aws"]
 facade = "custom"
 
@@ -49,16 +49,16 @@ exists_code = "ResourceAlreadyExistsException"
 
 [ops.CreateLogGroup]
 crud = "log_group:create"
-level = "L1"
+level = "L2"
 [ops.DescribeLogGroups]
 crud = "log_group:list"
-level = "L1"
+level = "L2"
 [ops.DeleteLogGroup]
 crud = "log_group:delete"
-level = "L1"
+level = "L2"
 [ops.PutRetentionPolicy]
 crud = "log_group:update"
-level = "L1"
+level = "L2"
 [ops.DeleteRetentionPolicy]
 crud = "log_group:update"
 level = "L1"
@@ -76,13 +76,13 @@ crud = "log_group:update"
 level = "L1"
 [ops.PutMetricFilter]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DescribeMetricFilters]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteMetricFilter]
 custom = true
-level = "L1"
+level = "L2"
 [ops.PutSubscriptionFilter]
 custom = true
 level = "L1"
@@ -92,3 +92,24 @@ level = "L1"
 [ops.DeleteSubscriptionFilter]
 custom = true
 level = "L1"
+[ops.CreateLogStream]
+custom = true
+level = "L2"
+[ops.DeleteLogStream]
+custom = true
+level = "L2"
+[ops.DescribeLogStreams]
+custom = true
+level = "L2"
+[ops.PutLogEvents]
+custom = true
+level = "L2"
+[ops.GetLogEvents]
+custom = true
+level = "L2"
+[ops.FilterLogEvents]
+custom = true
+level = "L2"
+[ops.TestMetricFilter]
+custom = true
+level = "L2"
