@@ -8,6 +8,7 @@ import zipfile
 from urllib.parse import urlparse
 
 import boto3
+import pytest
 import requests
 
 ROLE = "arn:aws:iam::000000000000:role/fn"
@@ -46,8 +47,19 @@ def clients(mcle, *names):
                          aws_access_key_id="test", aws_secret_access_key="test") for n in names]
 
 
-def test_alb_routes_to_lambda(mcle):
-    lam, elb = clients(mcle, "lambda", "elbv2")
+@pytest.fixture
+def lam(mcle):
+    """Lambda client that deletes the functions the test created in the shared default sandbox."""
+    (c,) = clients(mcle, "lambda")
+    before = {f["FunctionName"] for f in c.list_functions()["Functions"]}
+    yield c
+    for f in c.list_functions()["Functions"]:
+        if f["FunctionName"] not in before:
+            c.delete_function(FunctionName=f["FunctionName"])
+
+
+def test_alb_routes_to_lambda(mcle, lam):
+    (elb,) = clients(mcle, "elbv2")
     fn = lam.create_function(FunctionName="alb-target", Runtime="python3.12", Role=ROLE, Handler="app.handler",
                              Code={"ZipFile": zipped({"app.py": HANDLER})})["FunctionArn"]
     lb = elb.create_load_balancer(Name="web", Subnets=["subnet-1", "subnet-2"])["LoadBalancers"][0]
@@ -87,10 +99,11 @@ def test_alb_routes_to_lambda(mcle):
     assert requests.get(f"{mcle}/api/items", headers=host).status_code == 503
     elb.delete_rule(RuleArn=rule["RuleArn"])
     assert len(elb.describe_rules(ListenerArn=larn)["Rules"]) == 1
+    elb.delete_load_balancer(LoadBalancerArn=lb["LoadBalancerArn"])
+    elb.delete_target_group(TargetGroupArn=tg)
 
 
-def test_function_url(mcle):
-    (lam,) = clients(mcle, "lambda")
+def test_function_url(mcle, lam):
     lam.create_function(FunctionName="url-fn", Runtime="python3.12", Role=ROLE, Handler="app.handler",
                         Code={"ZipFile": zipped({"app.py": HANDLER})})
     cfg = lam.create_function_url_config(FunctionName="url-fn", AuthType="NONE")
