@@ -14,11 +14,11 @@ Windows is not supported.
 ## Release binary
 
 Download an archive from [GitHub Releases](https://github.com/sangmeshcp/MCLE/releases) and put
-`mcle` on your `PATH`. Archives are named after the crate version (`0.1.0`). Release
-candidates are tagged with their full version (`v0.1.0-rc.6`).
+`mcle` on your `PATH`. Archives are named after the crate version (`0.1.0`). Releases are
+tagged `v<version>` (`v0.1.0`); release candidates carry an `-rc.N` suffix.
 
 ```sh
-TAG=v0.1.0-rc.6
+TAG=v0.1.0
 TARGET=x86_64-unknown-linux-musl      # or aarch64-unknown-linux-musl, universal-apple-darwin
 curl -fsSLO "https://github.com/sangmeshcp/MCLE/releases/download/${TAG}/mcle-0.1.0-${TARGET}.tar.gz"
 tar -xzf "mcle-0.1.0-${TARGET}.tar.gz"
@@ -29,7 +29,7 @@ mcle --version
 ## Container image
 
 ```sh
-docker run --rm -p 4700:4700 ghcr.io/sangmeshcp/mcle:0.1.0-rc.6
+docker run --rm -p 4700:4700 ghcr.io/sangmeshcp/mcle:0.1.0
 ```
 
 The image listens on `0.0.0.0:4700`, serves Kafka on `0.0.0.0:9092` and AMQP (Event Hubs) on
@@ -44,7 +44,7 @@ URLs, long-running operation links, OIDC issuers and the Kafka broker address.
 ```yaml
 services:
   mcle:
-    image: ghcr.io/sangmeshcp/mcle:0.1.0-rc.6
+    image: ghcr.io/sangmeshcp/mcle:0.1.0
     command: ["start", "--public-host", "mcle"]
     ports: ["4700:4700", "9092:9092"]
 ```

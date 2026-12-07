@@ -7,6 +7,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-07
+
 ### Added
 
 - **Load balancers and function URLs:** ELBv2 listener rules and target registration, and
@@ -265,7 +267,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## Earlier releases
 
-Release candidates `0.1.0-rc.1` to `0.1.0-rc.6` are described on
+Release candidates `0.1.0-rc.1` to `0.1.0-rc.8` are described on
 [GitHub Releases](https://github.com/sangmeshcp/MCLE/releases).
 
-[Unreleased]: https://github.com/sangmeshcp/MCLE/commits/main
+[Unreleased]: https://github.com/sangmeshcp/MCLE/compare/v0.1.0...main
+[0.1.0]: https://github.com/sangmeshcp/MCLE/releases/tag/v0.1.0
