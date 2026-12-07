@@ -5,6 +5,7 @@ pub mod gen;
 
 use mcle_cloud_gcp::{digits, ts};
 use mcle_engine_crud::CrudEngine;
+use mcle_engine_dns::{DnsEngine, RecordSet};
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
@@ -21,6 +22,7 @@ const CHANGE: &str = "dns_change";
 /// Cloud DNS managed zones, record sets and changes. A new zone carries its SOA and NS sets.
 pub struct Dns {
     engine: CrudEngine,
+    dns: DnsEngine,
     host: Host,
 }
 
@@ -28,6 +30,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     let _ = adapter;
     Arc::new(Dns {
         engine: CrudEngine::new(host),
+        dns: DnsEngine::new(host),
         host: host.clone(),
     })
 }
@@ -49,6 +52,50 @@ fn rrset_key(zone: &str, name: &str, ty: &str) -> String {
 }
 
 impl Dns {
+    /// Publishes every managed zone to the DNS server and drops deleted ones.
+    fn publish(&self, ctx: &RequestContext) -> Result<(), CloudError> {
+        let sb = &ctx.sandbox;
+        let zones = self.engine.list(sb, ZONE, "");
+        let keys: Vec<String> = zones.iter().map(|z| format!("gcp/{}", z.id)).collect();
+        for (k, _) in self.dns.zones(sb) {
+            if k.starts_with("gcp/") && !keys.contains(&k) {
+                self.dns.delete_zone(sb, &k);
+            }
+        }
+        for (z, key) in zones.iter().zip(keys) {
+            let records = self
+                .rrsets(ctx, &z.id)
+                .iter()
+                .filter_map(|r| {
+                    let b = &r.body;
+                    let ttl = b["ttl"]
+                        .as_u64()
+                        .and_then(|t| u32::try_from(t).ok())
+                        .unwrap_or(300);
+                    let values = b["rrdatas"]
+                        .as_array()?
+                        .iter()
+                        .filter_map(|v| v.as_str().map(str::to_string))
+                        .collect();
+                    Some(RecordSet::new(
+                        b["name"].as_str()?,
+                        b["type"].as_str()?,
+                        ttl,
+                        values,
+                    ))
+                })
+                .collect();
+            self.dns.put_zone(
+                sb,
+                &key,
+                z.body["dnsName"].as_str().unwrap_or_default(),
+                z.body["visibility"] == "private",
+                records,
+            )?;
+        }
+        Ok(())
+    }
+
     fn zone(&self, ctx: &RequestContext, input: &OpInput) -> Result<CrudRecord, CloudError> {
         let key = format!(
             "projects/{}/managedZones/{}",
@@ -428,6 +475,10 @@ impl ServiceFacade for Dns {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        self.handle(ctx, meta.name, &input)
+        let out = self.handle(ctx, meta.name, &input)?;
+        if input.method != "GET" {
+            self.publish(ctx)?;
+        }
+        Ok(out)
     }
 }

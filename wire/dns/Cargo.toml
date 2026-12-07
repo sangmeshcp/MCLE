@@ -1,0 +1,20 @@
+[package]
+name = "mcle-wire-dns"
+description = "MCLE wire server: DNS over UDP and TCP, answering from the dns engine."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+mcle-engine-dns.workspace = true
+mcle-sdk.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+mcle-core.workspace = true
+
+[lints]
+workspace = true

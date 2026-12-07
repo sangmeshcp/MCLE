@@ -9,6 +9,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **DNS server:** an authoritative DNS server over UDP and TCP (port 5353, `--dns-port`) that
+  answers for zones created through Route 53, Azure DNS and Private DNS, Cloud DNS, OCI DNS and
+  IBM DNS Services, so applications can resolve the names they create.
 - **Azure Monitor:** Log Analytics queries in KQL (execute, batch and metadata), the Logs
   Ingestion API, and Application Insights `track` for every telemetry type, so
   `azure-monitor-query`, `azure-monitor-ingestion` and the OpenTelemetry exporter work.

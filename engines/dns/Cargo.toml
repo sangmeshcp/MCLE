@@ -1,0 +1,18 @@
+[package]
+name = "mcle-engine-dns"
+description = "MCLE engine: DNS zones and record sets that every cloud's DNS service writes and the DNS server answers from."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mcle-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mcle-core.workspace = true
+
+[lints]
+workspace = true

@@ -34,6 +34,7 @@ mcle-engine-pubsub = { path = "engines/pubsub" }
 mcle-engine-log = { path = "engines/log" }
 mcle-wire-amqp = { path = "wire/amqp" }
 mcle-wire-gzip = { path = "wire/gzip" }
+mcle-wire-dns = { path = "wire/dns" }
 mcle-wire-kafka = { path = "wire/kafka" }
 mcle-wire-oci-distribution = { path = "wire/oci-distribution" }
 mcle-engine-queue = { path = "engines/queue" }
@@ -41,6 +42,7 @@ mcle-s3 = { path = "crates/mcle-s3" }
 mcle-engine-secrets = { path = "engines/secrets" }
 mcle-engine-kms = { path = "engines/kms" }
 mcle-engine-config = { path = "engines/config" }
+mcle-engine-dns = { path = "engines/dns" }
 mcle-engine-kvdoc = { path = "engines/kvdoc" }
 mcle-engine-dbserver = { path = "engines/dbserver" }
 mcle-engine-telemetry = { path = "engines/telemetry" }

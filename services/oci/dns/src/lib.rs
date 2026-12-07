@@ -4,6 +4,7 @@
 pub mod gen;
 
 use mcle_cloud_oci::ocid::{self, defaults, Kind, Ocids};
+use mcle_engine_dns::{DnsEngine, RecordSet};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -29,11 +30,13 @@ const NAMESERVERS: [&str; 4] = [
 /// DNS: zones and their resource record sets.
 pub struct Dns {
     ocids: Ocids,
+    dns: DnsEngine,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Dns {
         ocids: Ocids::new(host),
+        dns: DnsEngine::new(host),
     })
 }
 
@@ -76,6 +79,61 @@ fn items(records: Vec<Value>) -> OpOutput {
 }
 
 impl Dns {
+    /// Publishes the zones in scope to the DNS server and drops deleted ones.
+    fn publish(&self, ctx: &RequestContext) -> Result<(), CloudError> {
+        let sb = &ctx.sandbox;
+        let zones: Vec<Value> = self
+            .ocids
+            .all(ctx, &KINDS[ZONE], None)
+            .into_iter()
+            .filter(|z| z["lifecycleState"] != "DELETED")
+            .collect();
+        let keys: Vec<String> = zones
+            .iter()
+            .map(|z| format!("oci/{}", z["id"].as_str().unwrap_or_default()))
+            .collect();
+        for (k, _) in self.dns.zones(sb) {
+            if k.starts_with("oci/") && !keys.contains(&k) {
+                self.dns.delete_zone(sb, &k);
+            }
+        }
+        for (z, key) in zones.iter().zip(keys) {
+            let mut sets: Vec<RecordSet> = vec![];
+            for r in self.records(ctx, z) {
+                let (Some(d), Some(t), Some(v)) = (
+                    r["domain"].as_str(),
+                    r["rtype"].as_str(),
+                    r["rdata"].as_str(),
+                ) else {
+                    continue;
+                };
+                let ttl = r["ttl"]
+                    .as_u64()
+                    .and_then(|t| u32::try_from(t).ok())
+                    .unwrap_or(300);
+                let set = RecordSet::new(d, t, ttl, vec![]);
+                match sets
+                    .iter_mut()
+                    .find(|s| s.name == set.name && s.rtype == set.rtype)
+                {
+                    Some(s) => s.values.push(v.to_string()),
+                    None => sets.push(RecordSet {
+                        values: vec![v.to_string()],
+                        ..set
+                    }),
+                }
+            }
+            self.dns.put_zone(
+                sb,
+                &key,
+                z["name"].as_str().unwrap_or_default(),
+                z["scope"] == "PRIVATE",
+                sets,
+            )?;
+        }
+        Ok(())
+    }
+
     /// The zone a `zoneNameOrId` path parameter names.
     fn zone(&self, ctx: &RequestContext, input: &OpInput) -> Result<Value, CloudError> {
         let key = input.param("zoneNameOrId").unwrap_or_default();
@@ -379,6 +437,10 @@ impl ServiceFacade for Dns {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        self.handle(ctx, meta.name, &input)
+        let out = self.handle(ctx, meta.name, &input)?;
+        if input.method != "GET" {
+            self.publish(ctx)?;
+        }
+        Ok(out)
     }
 }

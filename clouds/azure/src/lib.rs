@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod abac;
+pub mod dns;
 pub mod monitor;
 pub mod rbac;
 pub mod sas;

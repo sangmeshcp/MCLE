@@ -5,6 +5,7 @@ pub mod gen;
 
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
+use mcle_engine_dns::{DnsEngine, RecordSet};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -30,11 +31,13 @@ const TYPES: [(&str, &[&str]); 7] = [
 
 pub struct DnsSvcs {
     records: Records,
+    dns: DnsEngine,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(DnsSvcs {
         records: Records::new(host),
+        dns: DnsEngine::new(host),
     })
 }
 
@@ -409,6 +412,85 @@ impl ServiceFacade for DnsSvcs {
             input: &input,
             instance: instance["guid"].as_str().unwrap_or(guid).to_string(),
         };
-        self.handle(&r, meta.name)
+        let out = self.handle(&r, meta.name)?;
+        if input.method != "GET" {
+            self.publish(ctx)?;
+        }
+        Ok(out)
+    }
+}
+
+/// An IBM `rdata` object in presentation format.
+fn present(ty: &str, d: &Value) -> Option<String> {
+    let s = |k: &str| match &d[k] {
+        Value::String(x) => Some(x.clone()),
+        Value::Number(n) => Some(n.to_string()),
+        _ => None,
+    };
+    let host = |h: String| if h.ends_with('.') { h } else { format!("{h}.") };
+    Some(match ty {
+        "A" | "AAAA" => s("ip")?,
+        "CNAME" => host(s("cname")?),
+        "PTR" => host(s("ptrdname")?),
+        "MX" => format!("{} {}", s("preference")?, host(s("exchange")?)),
+        "SRV" => format!(
+            "{} {} {} {}",
+            s("priority")?,
+            s("weight")?,
+            s("port")?,
+            host(s("target")?)
+        ),
+        "TXT" => format!(
+            "\"{}\"",
+            s("text")?.replace('\\', "\\\\").replace('"', "\\\"")
+        ),
+        _ => return None,
+    })
+}
+
+impl DnsSvcs {
+    /// Publishes the account's zones to the DNS server and drops deleted ones.
+    fn publish(&self, ctx: &RequestContext) -> Result<(), CloudError> {
+        let sb = &ctx.sandbox;
+        let zones = self.records.all(ctx, &ZONE);
+        let keys: Vec<String> = zones
+            .iter()
+            .map(|z| format!("ibm/{}", z["id"].as_str().unwrap_or_default()))
+            .collect();
+        for (k, _) in self.dns.zones(sb) {
+            if k.starts_with("ibm/") && !keys.contains(&k) {
+                self.dns.delete_zone(sb, &k);
+            }
+        }
+        for (z, key) in zones.iter().zip(keys) {
+            let zid = z["id"].as_str().unwrap_or_default();
+            let mut sets: Vec<RecordSet> = vec![];
+            for r in self.records.children(ctx, &RECORD, "/_zone", zid) {
+                let (Some(name), Some(ty)) = (r["name"].as_str(), r["type"].as_str()) else {
+                    continue;
+                };
+                let Some(v) = present(ty, &r["rdata"]) else {
+                    continue;
+                };
+                let ttl = r["ttl"]
+                    .as_u64()
+                    .and_then(|t| u32::try_from(t).ok())
+                    .unwrap_or(900);
+                let set = RecordSet::new(name, ty, ttl, vec![]);
+                match sets
+                    .iter_mut()
+                    .find(|s| s.name == set.name && s.rtype == set.rtype)
+                {
+                    Some(s) => s.values.push(v),
+                    None => sets.push(RecordSet {
+                        values: vec![v],
+                        ..set
+                    }),
+                }
+            }
+            self.dns
+                .put_zone(sb, &key, z["name"].as_str().unwrap_or_default(), true, sets)?;
+        }
+        Ok(())
     }
 }
