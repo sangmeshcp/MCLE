@@ -42,6 +42,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "ssm", "aws-ssm"),
     ("aws", "sts", "aws-sts"),
     ("aws", "wafv2", "aws-wafv2"),
+    ("azure", "apimanagement", "azure-apimanagement"),
     ("azure", "appconfigdata", "azure-appconfigdata"),
     ("azure", "appconfiguration", "azure-appconfiguration"),
     ("azure", "appinsights", "azure-appinsights"),
@@ -49,7 +50,9 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
     ("azure", "blob", "azure-blob"),
+    ("azure", "cognitiveservices", "azure-cognitiveservices"),
     ("azure", "compute", "azure-compute"),
+    ("azure", "consumption", "azure-consumption"),
     ("azure", "containerapps", "azure-containerapps"),
     ("azure", "containerservice", "azure-containerservice"),
     ("azure", "cosmosdata", "azure-cosmosdata"),
@@ -97,6 +100,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "logging", "gcp-logging"),
     ("gcp", "metadata", "gcp-metadata"),
     ("gcp", "monitoring", "gcp-monitoring"),
+    ("gcp", "monitoringv1", "gcp-monitoringv1"),
     ("gcp", "oauth2", "gcp-oauth2"),
     ("gcp", "parametermanager", "gcp-parametermanager"),
     ("gcp", "pubsub", "gcp-pubsub"),
@@ -262,6 +266,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-azure")]
     if on("azure") {
         let adapter = mcle_cloud_azure::adapter(host);
+        #[cfg(feature = "azure-apimanagement")]
+        p.services
+            .push(mcle_svc_azure_apimanagement::facade(host, &*adapter));
         #[cfg(feature = "azure-appconfigdata")]
         p.services
             .push(mcle_svc_azure_appconfigdata::facade(host, &*adapter));
@@ -282,9 +289,15 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-blob")]
         p.services
             .push(mcle_svc_azure_blob::facade(host, &*adapter));
+        #[cfg(feature = "azure-cognitiveservices")]
+        p.services
+            .push(mcle_svc_azure_cognitiveservices::facade(host, &*adapter));
         #[cfg(feature = "azure-compute")]
         p.services
             .push(mcle_svc_azure_compute::facade(host, &*adapter));
+        #[cfg(feature = "azure-consumption")]
+        p.services
+            .push(mcle_svc_azure_consumption::facade(host, &*adapter));
         #[cfg(feature = "azure-containerapps")]
         p.services
             .push(mcle_svc_azure_containerapps::facade(host, &*adapter));
@@ -425,6 +438,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-monitoring")]
         p.services
             .push(mcle_svc_gcp_monitoring::facade(host, &*adapter));
+        #[cfg(feature = "gcp-monitoringv1")]
+        p.services
+            .push(mcle_svc_gcp_monitoringv1::facade(host, &*adapter));
         #[cfg(feature = "gcp-oauth2")]
         p.services
             .push(mcle_svc_gcp_oauth2::facade(host, &*adapter));

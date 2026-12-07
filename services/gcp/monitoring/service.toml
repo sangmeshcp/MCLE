@@ -26,6 +26,15 @@ list_field = "alertPolicies"
 total_size = "true"
 defaults = '{"enabled": true}'
 
+[crud.resources.notification_channel]
+parent_template = "projects/{projectsId}"
+collection = "notificationChannels"
+generate_id = "true"
+id_param = "notificationChannelsId"
+list_field = "notificationChannels"
+total_size = "true"
+defaults = '{"enabled": true, "verificationStatus": "VERIFICATION_STATUS_UNSPECIFIED"}'
+
 [ops."projects.alertPolicies.create"]
 crud = "alert_policy:create"
 level = "L1"
@@ -81,4 +90,24 @@ level = "L2"
 
 [ops."projects.monitoredResourceDescriptors.get"]
 custom = true
+level = "L1"
+
+[ops."projects.notificationChannels.create"]
+crud = "notification_channel:create"
+level = "L1"
+
+[ops."projects.notificationChannels.get"]
+crud = "notification_channel:read"
+level = "L1"
+
+[ops."projects.notificationChannels.list"]
+crud = "notification_channel:list"
+level = "L1"
+
+[ops."projects.notificationChannels.patch"]
+crud = "notification_channel:update"
+level = "L1"
+
+[ops."projects.notificationChannels.delete"]
+crud = "notification_channel:delete"
 level = "L1"

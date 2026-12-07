@@ -35,7 +35,8 @@ observability services.
   `workload.googleapis.com` types), `timeSeries.create` and `timeSeries.list` with filters
   (`=`, `!=`, `starts_with`, `ends_with`, `has_substring`, `one_of`), per-series aligners (mean,
   sum, min, max, count, delta, rate, percentiles), cross-series reducers with `groupByFields`, and
-  the `HEADERS` view. Alert policies are stored but not evaluated.
+  the `HEADERS` view. Alert policies are stored but not evaluated. Notification channels
+  and dashboards (v1 API) are stored at L1; channels are never verified or sent to.
 - Cloud Trace: v2 `batchWrite` and `createSpan`, read back through v1 `traces.get` and
   `traces.list` (views, `root:`, `span:`, `latency:` and label filters, ordering), and v1
   `patchTraces`. The Logging and Monitoring GAPIC clients for Python, Go and Java use gRPC,

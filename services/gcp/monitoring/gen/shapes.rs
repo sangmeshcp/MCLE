@@ -284,6 +284,20 @@ pub struct ListMonitoredResourceDescriptorsResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListNotificationChannelsResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(
+        rename = "notificationChannels",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub notification_channels: Option<Vec<NotificationChannel>>,
+    #[serde(rename = "totalSize", skip_serializing_if = "Option::is_none")]
+    pub total_size: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListTimeSeriesResponse {
     #[serde(rename = "executionErrors", skip_serializing_if = "Option::is_none")]
     pub execution_errors: Option<Vec<Status>>,
@@ -470,6 +484,31 @@ pub struct MutationRecord {
     pub mutate_time: Option<String>,
     #[serde(rename = "mutatedBy", skip_serializing_if = "Option::is_none")]
     pub mutated_by: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NotificationChannel {
+    #[serde(rename = "creationRecord", skip_serializing_if = "Option::is_none")]
+    pub creation_record: Option<Box<MutationRecord>>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "mutationRecords", skip_serializing_if = "Option::is_none")]
+    pub mutation_records: Option<Vec<MutationRecord>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "userLabels", skip_serializing_if = "Option::is_none")]
+    pub user_labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "verificationStatus", skip_serializing_if = "Option::is_none")]
+    pub verification_status: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

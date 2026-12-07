@@ -764,36 +764,36 @@ pub trait Api: Send + Sync {
     async fn projects_roles_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateRoleRequest>,
+    ) -> Result<Role, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_roles_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Role, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_roles_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Role, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_roles_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListRolesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_roles_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<Role>,
+    ) -> Result<Role, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_roles_undelete(
@@ -1424,7 +1424,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_locations_workload_identity_pools_undelete(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_ROLES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateRoleRequest = decode(&input.body)?;
             encode(api.projects_roles_create(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_ROLES_DELETE => {
@@ -1440,7 +1440,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.projects_roles_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_ROLES_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: Role = decode(&input.body)?;
             encode(api.projects_roles_patch(ctx, Request { body, raw: input }).await?)
         }
         super::op::PROJECTS_ROLES_UNDELETE => {

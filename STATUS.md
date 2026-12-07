@@ -44,14 +44,17 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 30 | 0 | 0 | 64/64 |
+| azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 22 | 37 | 0 | 0 | 59/59 |
 | azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T1 | custom | 29 | 12 | 4 | 13 | 0 | 29/29 |
-| azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 13 | 4 | 9 | 0 | 0 | 13/13 |
+| azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 21 | 7 | 14 | 0 | 0 | 21/21 |
 | azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T1 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 2 | 15 | 0 | 73/73 |
+| azure | [Cognitive Services accounts (control plane)](#azure-cognitiveservices) | T2 | custom | 99 | 84 | 15 | 0 | 0 | 99/99 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
+| azure | [Consumption budgets](#azure-consumption) | T2 | generic | 29 | 25 | 4 | 0 | 0 | 29/29 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
 | azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T1 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
@@ -65,7 +68,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 6 | 30 | 0 | 65/65 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
-| azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T1 | custom | 84 | 74 | 10 | 0 | 0 | 84/84 |
+| azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T1 | custom | 84 | 70 | 14 | 0 | 0 | 84/84 |
 | azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T1 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
@@ -93,12 +96,13 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T1 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
 | gcp | [Cloud DNS](#gcp-dns) | T1 | custom | 51 | 37 | 14 | 0 | 0 | 51/51 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T1 | custom | 60 | 46 | 0 | 14 | 0 | 60/60 |
-| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 114 | 11 | 12 | 0 | 137/137 |
+| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 109 | 16 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | gcp | [Cloud Logging](#gcp-logging) | T1 | custom | 254 | 239 | 6 | 9 | 0 | 254/254 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| gcp | [Cloud Monitoring](#gcp-monitoring) | T1 | custom | 56 | 43 | 7 | 6 | 0 | 56/56 |
+| gcp | [Cloud Monitoring](#gcp-monitoring) | T1 | custom | 56 | 38 | 12 | 6 | 0 | 56/56 |
+| gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | generic | 17 | 12 | 5 | 0 | 0 | 17/17 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T1 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 25 | 16 | 5 | 0 | 46/46 |
@@ -3592,6 +3596,72 @@ WAF — `mcle-svc-aws-wafv2` — spec `specs/aws/api/wafv2.json` (smithy, aws/ap
 | `UpdateRuleGroup` | L1 | ✔ | `wafv2:UpdateRuleGroup` | custom | none | control |
 | `UpdateWebACL` | L1 | ✔ | `wafv2:UpdateWebACL` | custom | none | control |
 
+### azure-apimanagement
+
+API Management (control plane) — `mcle-svc-azure-apimanagement` — spec `specs/azure/api/apimanagement-service.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.ApiManagement 2022-08-01) @ 2022-08-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ApiManagementOperations_List` | L0 | — | `Microsoft.ApiManagement/operations/read` | — | none | control |
+| `ApiManagementServiceSkus_ListAvailableServiceSkus` | L0 | — | `Microsoft.ApiManagement/service/skus/read` | — | none | control |
+| `ApiManagementService_ApplyNetworkConfigurationUpdates` | L0 | — | `Microsoft.ApiManagement/service/applynetworkconfigurationupdates/action` | — | action | control |
+| `ApiManagementService_Backup` | L0 | — | `Microsoft.ApiManagement/service/backup/action` | — | action | control |
+| `ApiManagementService_CheckNameAvailability` | L0 | — | `Microsoft.ApiManagement/checkNameAvailability/action` | — | none | control |
+| `ApiManagementService_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/write` | service:Upsert | create | control |
+| `ApiManagementService_Delete` | L1 | ✔ | `Microsoft.ApiManagement/service/delete` | service:Delete | delete | control |
+| `ApiManagementService_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/read` | service:Read | none | control |
+| `ApiManagementService_GetDomainOwnershipIdentifier` | L0 | — | `Microsoft.ApiManagement/getDomainOwnershipIdentifier/action` | — | none | control |
+| `ApiManagementService_GetSsoToken` | L0 | — | `Microsoft.ApiManagement/service/getssotoken/action` | — | none | control |
+| `ApiManagementService_List` | L0 | — | `Microsoft.ApiManagement/service/read` | — | none | control |
+| `ApiManagementService_ListByResourceGroup` | L1 | ✔ | `Microsoft.ApiManagement/service/read` | service:List | none | control |
+| `ApiManagementService_MigrateToStv2` | L0 | — | `Microsoft.ApiManagement/service/migrateToStv2/action` | — | action | control |
+| `ApiManagementService_Restore` | L0 | — | `Microsoft.ApiManagement/service/restore/action` | — | action | control |
+| `ApiManagementService_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/write` | service:Update | update | control |
+| `DelegationSettings_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `DelegationSettings_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `DelegationSettings_GetEntityTag` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `DelegationSettings_ListSecrets` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/listSecrets/action` | custom | none | control |
+| `DelegationSettings_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `DeletedServices_GetByName` | L1 | ✔ | `Microsoft.ApiManagement/locations/deletedservices/read` | custom | none | control |
+| `DeletedServices_ListBySubscription` | L1 | ✔ | `Microsoft.ApiManagement/deletedservices/read` | custom | none | control |
+| `DeletedServices_Purge` | L1 | ✔ | `Microsoft.ApiManagement/locations/deletedservices/delete` | custom | delete | control |
+| `NamedValue_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/namedValues/write` | named_value:Upsert | create | control |
+| `NamedValue_Delete` | L1 | ✔ | `Microsoft.ApiManagement/service/namedValues/delete` | named_value:Delete | none | control |
+| `NamedValue_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/namedValues/read` | named_value:Read | none | control |
+| `NamedValue_GetEntityTag` | L0 | — | `Microsoft.ApiManagement/service/namedValues/read` | — | none | control |
+| `NamedValue_ListByService` | L1 | ✔ | `Microsoft.ApiManagement/service/namedValues/read` | named_value:List | none | control |
+| `NamedValue_ListValue` | L0 | — | `Microsoft.ApiManagement/service/namedValues/listValue/action` | — | none | control |
+| `NamedValue_RefreshSecret` | L0 | — | `Microsoft.ApiManagement/service/namedValues/refreshSecret/action` | — | action | control |
+| `NamedValue_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/namedValues/write` | named_value:Update | update | control |
+| `Policy_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/policies/write` | custom | none | control |
+| `Policy_Delete` | L1 | ✔ | `Microsoft.ApiManagement/service/policies/delete` | custom | none | control |
+| `Policy_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/policies/read` | custom | none | control |
+| `Policy_GetEntityTag` | L1 | ✔ | `Microsoft.ApiManagement/service/policies/read` | custom | none | control |
+| `Policy_ListByService` | L0 | — | `Microsoft.ApiManagement/service/policies/read` | — | none | control |
+| `PortalSettings_ListByService` | L0 | — | `Microsoft.ApiManagement/service/portalsettings/read` | — | none | control |
+| `SignInSettings_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `SignInSettings_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `SignInSettings_GetEntityTag` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `SignInSettings_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `SignUpSettings_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `SignUpSettings_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `SignUpSettings_GetEntityTag` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `SignUpSettings_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `TenantAccessGit_RegeneratePrimaryKey` | L0 | — | `Microsoft.ApiManagement/service/tenant/git/action` | — | none | control |
+| `TenantAccessGit_RegenerateSecondaryKey` | L0 | — | `Microsoft.ApiManagement/service/tenant/git/action` | — | none | control |
+| `TenantAccess_Create` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/write` | custom | none | control |
+| `TenantAccess_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/read` | custom | none | control |
+| `TenantAccess_GetEntityTag` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/read` | custom | none | control |
+| `TenantAccess_ListByService` | L0 | — | `Microsoft.ApiManagement/service/tenant/read` | — | none | control |
+| `TenantAccess_ListSecrets` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/listSecrets/action` | custom | none | control |
+| `TenantAccess_RegeneratePrimaryKey` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/regeneratePrimaryKey/action` | custom | none | control |
+| `TenantAccess_RegenerateSecondaryKey` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/regenerateSecondaryKey/action` | custom | none | control |
+| `TenantAccess_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/write` | custom | none | control |
+| `TenantConfiguration_Deploy` | L0 | — | `Microsoft.ApiManagement/service/tenant/deploy/action` | — | action | control |
+| `TenantConfiguration_GetSyncState` | L0 | — | `Microsoft.ApiManagement/service/tenant/syncState/read` | — | none | control |
+| `TenantConfiguration_Save` | L0 | — | `Microsoft.ApiManagement/service/tenant/save/action` | — | action | control |
+| `TenantConfiguration_Validate` | L0 | — | `Microsoft.ApiManagement/service/tenant/validate/action` | — | action | control |
+
 ### azure-appconfigdata
 
 App Configuration key-values, labels and snapshots (data plane) — `mcle-svc-azure-appconfigdata` — spec `specs/azure/api/appconfigdata.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (App Configuration data plane 2024-09-01) @ 2024-09-01), protocol `rest`
@@ -3658,7 +3728,7 @@ App Configuration stores (control plane) — `mcle-svc-azure-appconfiguration` �
 
 ### azure-appinsights
 
-Application Insights components (control plane) — `mcle-svc-azure-appinsights` — spec `specs/azure/api/appinsights-components.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Insights components 2020-02-02, billing 2015-05-01) @ 2020-02-02), protocol `arm`
+Application Insights components (control plane) — `mcle-svc-azure-appinsights` — spec `specs/azure/api/appinsights-components.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Insights components 2020-02-02, billing 2015-05-01, workbooks 2022-04-01) @ 2020-02-02), protocol `arm`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -3675,6 +3745,14 @@ Application Insights components (control plane) — `mcle-svc-azure-appinsights`
 | `Components_ListByResourceGroup` | L1 | ✔ | `Microsoft.Insights/components/read` | component:List | none | control |
 | `Components_Purge` | L0 | — | `Microsoft.Insights/components/purge/action` | — | none | control |
 | `Components_UpdateTags` | L1 | ✔ | `Microsoft.Insights/components/write` | component:Update | none | control |
+| `Workbooks_CreateOrUpdate` | L1 | ✔ | `Microsoft.Insights/workbooks/write` | workbook:Upsert | none | control |
+| `Workbooks_Delete` | L1 | ✔ | `Microsoft.Insights/workbooks/delete` | workbook:Delete | none | control |
+| `Workbooks_Get` | L1 | ✔ | `Microsoft.Insights/workbooks/read` | workbook:Read | none | control |
+| `Workbooks_ListByResourceGroup` | L1 | ✔ | `Microsoft.Insights/workbooks/read` | workbook:List | none | control |
+| `Workbooks_ListBySubscription` | L0 | — | `Microsoft.Insights/workbooks/read` | — | none | control |
+| `Workbooks_RevisionGet` | L0 | — | `Microsoft.Insights/workbooks/revisions/read` | — | none | control |
+| `Workbooks_RevisionsList` | L0 | — | `Microsoft.Insights/workbooks/revisions/read` | — | none | control |
+| `Workbooks_Update` | L1 | ✔ | `Microsoft.Insights/workbooks/write` | workbook:Update | none | control |
 
 ### azure-appinsightsdata
 
@@ -3852,6 +3930,112 @@ Blob storage (data plane) — `mcle-svc-azure-blob` — spec `specs/azure/api/st
 | `Service_SetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | data |
 | `Service_SubmitBatch` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | data |
 
+### azure-cognitiveservices
+
+Cognitive Services accounts (control plane) — `mcle-svc-azure-cognitiveservices` — spec `specs/azure/api/cognitiveservices.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.CognitiveServices 2025-06-01) @ 2025-06-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AccountCapabilityHosts_CreateOrUpdate` | L0 | — | `Microsoft.CognitiveServices/accounts/capabilityHosts/write` | — | create | control |
+| `AccountCapabilityHosts_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/capabilityHosts/delete` | — | delete | control |
+| `AccountCapabilityHosts_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/capabilityHosts/read` | — | none | control |
+| `AccountCapabilityHosts_List` | L0 | — | `Microsoft.CognitiveServices/accounts/capabilityHosts/read` | — | none | control |
+| `AccountConnections_Create` | L0 | — | `Microsoft.CognitiveServices/accounts/connections/write` | — | none | control |
+| `AccountConnections_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/connections/delete` | — | none | control |
+| `AccountConnections_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/connections/read` | — | none | control |
+| `AccountConnections_List` | L0 | — | `Microsoft.CognitiveServices/accounts/connections/read` | — | none | control |
+| `AccountConnections_Update` | L0 | — | `Microsoft.CognitiveServices/accounts/connections/write` | — | none | control |
+| `Accounts_Create` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/write` | account:Upsert | create | control |
+| `Accounts_Delete` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/delete` | account:Delete | delete | control |
+| `Accounts_Get` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/read` | account:Read | none | control |
+| `Accounts_List` | L0 | — | `Microsoft.CognitiveServices/accounts/read` | — | none | control |
+| `Accounts_ListByResourceGroup` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/read` | account:List | none | control |
+| `Accounts_ListKeys` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/listKeys/action` | custom | none | control |
+| `Accounts_ListModels` | L0 | — | `Microsoft.CognitiveServices/accounts/models/read` | — | none | control |
+| `Accounts_ListSkus` | L0 | — | `Microsoft.CognitiveServices/accounts/skus/read` | — | none | control |
+| `Accounts_ListUsages` | L0 | — | `Microsoft.CognitiveServices/accounts/usages/read` | — | none | control |
+| `Accounts_RegenerateKey` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/regenerateKey/action` | custom | none | control |
+| `Accounts_Update` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/write` | account:Update | update | control |
+| `CheckDomainAvailability` | L0 | — | `Microsoft.CognitiveServices/checkDomainAvailability/action` | — | none | control |
+| `CheckSkuAvailability` | L0 | — | `Microsoft.CognitiveServices/locations/checkSkuAvailability/action` | — | none | control |
+| `CommitmentPlans_CreateOrUpdate` | L0 | — | `Microsoft.CognitiveServices/accounts/commitmentPlans/write` | — | none | control |
+| `CommitmentPlans_CreateOrUpdateAssociation` | L0 | — | `Microsoft.CognitiveServices/commitmentPlans/accountAssociations/write` | — | create | control |
+| `CommitmentPlans_CreateOrUpdatePlan` | L0 | — | `Microsoft.CognitiveServices/commitmentPlans/write` | — | create | control |
+| `CommitmentPlans_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/commitmentPlans/delete` | — | delete | control |
+| `CommitmentPlans_DeleteAssociation` | L0 | — | `Microsoft.CognitiveServices/commitmentPlans/accountAssociations/delete` | — | delete | control |
+| `CommitmentPlans_DeletePlan` | L0 | — | `Microsoft.CognitiveServices/commitmentPlans/delete` | — | delete | control |
+| `CommitmentPlans_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/commitmentPlans/read` | — | none | control |
+| `CommitmentPlans_GetAssociation` | L0 | — | `Microsoft.CognitiveServices/commitmentPlans/accountAssociations/read` | — | none | control |
+| `CommitmentPlans_GetPlan` | L0 | — | `Microsoft.CognitiveServices/commitmentPlans/read` | — | none | control |
+| `CommitmentPlans_List` | L0 | — | `Microsoft.CognitiveServices/accounts/commitmentPlans/read` | — | none | control |
+| `CommitmentPlans_ListAssociations` | L0 | — | `Microsoft.CognitiveServices/commitmentPlans/accountAssociations/read` | — | none | control |
+| `CommitmentPlans_ListPlansByResourceGroup` | L0 | — | `Microsoft.CognitiveServices/commitmentPlans/read` | — | none | control |
+| `CommitmentPlans_ListPlansBySubscription` | L0 | — | `Microsoft.CognitiveServices/commitmentPlans/read` | — | none | control |
+| `CommitmentPlans_UpdatePlan` | L0 | — | `Microsoft.CognitiveServices/commitmentPlans/write` | — | update | control |
+| `CommitmentTiers_List` | L0 | — | `Microsoft.CognitiveServices/locations/commitmentTiers/read` | — | none | control |
+| `DefenderForAISettings_CreateOrUpdate` | L0 | — | `Microsoft.CognitiveServices/accounts/defenderForAISettings/write` | — | none | control |
+| `DefenderForAISettings_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/defenderForAISettings/read` | — | none | control |
+| `DefenderForAISettings_List` | L0 | — | `Microsoft.CognitiveServices/accounts/defenderForAISettings/read` | — | none | control |
+| `DefenderForAISettings_Update` | L0 | — | `Microsoft.CognitiveServices/accounts/defenderForAISettings/write` | — | none | control |
+| `DeletedAccounts_Get` | L1 | ✔ | `Microsoft.CognitiveServices/locations/resourceGroups/deletedAccounts/read` | custom | none | control |
+| `DeletedAccounts_List` | L1 | ✔ | `Microsoft.CognitiveServices/deletedAccounts/read` | custom | none | control |
+| `DeletedAccounts_Purge` | L1 | ✔ | `Microsoft.CognitiveServices/locations/resourceGroups/deletedAccounts/delete` | custom | delete | control |
+| `Deployments_CreateOrUpdate` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/write` | deployment:Upsert | create | control |
+| `Deployments_Delete` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/delete` | deployment:Delete | delete | control |
+| `Deployments_Get` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/read` | deployment:Read | none | control |
+| `Deployments_List` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/read` | deployment:List | none | control |
+| `Deployments_ListSkus` | L0 | — | `Microsoft.CognitiveServices/accounts/deployments/skus/read` | — | none | control |
+| `Deployments_Update` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/write` | deployment:Update | update | control |
+| `EncryptionScopes_CreateOrUpdate` | L0 | — | `Microsoft.CognitiveServices/accounts/encryptionScopes/write` | — | none | control |
+| `EncryptionScopes_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/encryptionScopes/delete` | — | delete | control |
+| `EncryptionScopes_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/encryptionScopes/read` | — | none | control |
+| `EncryptionScopes_List` | L0 | — | `Microsoft.CognitiveServices/accounts/encryptionScopes/read` | — | none | control |
+| `LocationBasedModelCapacities_List` | L0 | — | `Microsoft.CognitiveServices/locations/modelCapacities/read` | — | none | control |
+| `ModelCapacities_List` | L0 | — | `Microsoft.CognitiveServices/modelCapacities/read` | — | none | control |
+| `Models_List` | L0 | — | `Microsoft.CognitiveServices/locations/models/read` | — | none | control |
+| `NetworkSecurityPerimeterConfigurations_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `NetworkSecurityPerimeterConfigurations_List` | L0 | — | `Microsoft.CognitiveServices/accounts/networkSecurityPerimeterConfigurations/read` | — | none | control |
+| `NetworkSecurityPerimeterConfigurations_Reconcile` | L0 | — | `Microsoft.CognitiveServices/accounts/networkSecurityPerimeterConfigurations/reconcile/action` | — | action | control |
+| `Operations_List` | L0 | — | `Microsoft.CognitiveServices/operations/read` | — | none | control |
+| `PrivateEndpointConnections_CreateOrUpdate` | L0 | — | `Microsoft.CognitiveServices/accounts/privateEndpointConnections/write` | — | create | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/privateEndpointConnections/delete` | — | delete | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_List` | L0 | — | `Microsoft.CognitiveServices/accounts/privateEndpointConnections/read` | — | none | control |
+| `PrivateLinkResources_List` | L0 | — | `Microsoft.CognitiveServices/accounts/privateLinkResources/read` | — | none | control |
+| `ProjectCapabilityHosts_CreateOrUpdate` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/capabilityHosts/write` | — | create | control |
+| `ProjectCapabilityHosts_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/capabilityHosts/delete` | — | delete | control |
+| `ProjectCapabilityHosts_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/capabilityHosts/read` | — | none | control |
+| `ProjectCapabilityHosts_List` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/capabilityHosts/read` | — | none | control |
+| `ProjectConnections_Create` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/connections/write` | — | none | control |
+| `ProjectConnections_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/connections/delete` | — | none | control |
+| `ProjectConnections_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/connections/read` | — | none | control |
+| `ProjectConnections_List` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/connections/read` | — | none | control |
+| `ProjectConnections_Update` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/connections/write` | — | none | control |
+| `Projects_Create` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/write` | — | create | control |
+| `Projects_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/delete` | — | delete | control |
+| `Projects_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/read` | — | none | control |
+| `Projects_List` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/read` | — | none | control |
+| `Projects_Update` | L0 | — | `Microsoft.CognitiveServices/accounts/projects/write` | — | update | control |
+| `RaiBlocklistItems_BatchAdd` | L0 | — | `Microsoft.CognitiveServices/accounts/raiBlocklists/addRaiBlocklistItems/action` | — | none | control |
+| `RaiBlocklistItems_BatchDelete` | L0 | — | `Microsoft.CognitiveServices/accounts/raiBlocklists/deleteRaiBlocklistItems/action` | — | none | control |
+| `RaiBlocklistItems_CreateOrUpdate` | L0 | — | `Microsoft.CognitiveServices/accounts/raiBlocklists/raiBlocklistItems/write` | — | none | control |
+| `RaiBlocklistItems_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/raiBlocklists/raiBlocklistItems/delete` | — | delete | control |
+| `RaiBlocklistItems_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/raiBlocklists/raiBlocklistItems/read` | — | none | control |
+| `RaiBlocklistItems_List` | L0 | — | `Microsoft.CognitiveServices/accounts/raiBlocklists/raiBlocklistItems/read` | — | none | control |
+| `RaiBlocklists_CreateOrUpdate` | L0 | — | `Microsoft.CognitiveServices/accounts/raiBlocklists/write` | — | none | control |
+| `RaiBlocklists_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/raiBlocklists/delete` | — | delete | control |
+| `RaiBlocklists_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/raiBlocklists/read` | — | none | control |
+| `RaiBlocklists_List` | L0 | — | `Microsoft.CognitiveServices/accounts/raiBlocklists/read` | — | none | control |
+| `RaiContentFilters_Get` | L0 | — | `Microsoft.CognitiveServices/locations/raiContentFilters/read` | — | none | control |
+| `RaiContentFilters_List` | L0 | — | `Microsoft.CognitiveServices/locations/raiContentFilters/read` | — | none | control |
+| `RaiPolicies_CreateOrUpdate` | L0 | — | `Microsoft.CognitiveServices/accounts/raiPolicies/write` | — | none | control |
+| `RaiPolicies_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/raiPolicies/delete` | — | delete | control |
+| `RaiPolicies_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/raiPolicies/read` | — | none | control |
+| `RaiPolicies_List` | L0 | — | `Microsoft.CognitiveServices/accounts/raiPolicies/read` | — | none | control |
+| `ResourceSkus_List` | L0 | — | `Microsoft.CognitiveServices/skus/read` | — | none | control |
+| `Usages_List` | L0 | — | `Microsoft.CognitiveServices/locations/usages/read` | — | none | control |
+| `calculateModelCapacity` | L0 | — | `Microsoft.CognitiveServices/calculateModelCapacity/action` | — | none | control |
+
 ### azure-compute
 
 Azure virtual machines and managed disks (control plane) — `mcle-svc-azure-compute` — spec `specs/azure/api/compute-vm.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Compute virtual machines 2024-03-01, disks 2023-04-02) @ 2024-03-01), protocol `arm`
@@ -3896,6 +4080,42 @@ Azure virtual machines and managed disks (control plane) — `mcle-svc-azure-com
 | `VirtualMachines_SimulateEviction` | L0 | — | `Microsoft.Compute/virtualMachines/simulateEviction/action` | — | none | control |
 | `VirtualMachines_Start` | L1 | ✔ | `Microsoft.Compute/virtualMachines/start/action` | custom | action | control |
 | `VirtualMachines_Update` | L1 | ✔ | `Microsoft.Compute/virtualMachines/write` | virtual_machine:Update | update | control |
+
+### azure-consumption
+
+Consumption budgets — `mcle-svc-azure-consumption` — spec `specs/azure/api/consumption.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Consumption 2019-10-01) @ 2019-10-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AggregatedCost_GetByManagementGroup` | L0 | — | `Microsoft.Consumption/aggregatedcost/read` | — | none | control |
+| `AggregatedCost_GetForBillingPeriodByManagementGroup` | L0 | — | `Microsoft.Billing/billingPeriods/Microsoft.Consumption/read` | — | none | control |
+| `Balances_GetByBillingAccount` | L0 | — | `Microsoft.Consumption/balances/read` | — | none | control |
+| `Balances_GetForBillingPeriodByBillingAccount` | L0 | — | `Microsoft.Consumption/balances/read` | — | none | control |
+| `Budgets_CreateOrUpdate` | L1 | ✔ | `Microsoft.Consumption/budgets/write` | budget:Upsert | none | control |
+| `Budgets_Delete` | L1 | ✔ | `Microsoft.Consumption/budgets/delete` | budget:Delete | none | control |
+| `Budgets_Get` | L1 | ✔ | `Microsoft.Consumption/budgets/read` | budget:Read | none | control |
+| `Budgets_List` | L1 | ✔ | `Microsoft.Consumption/budgets/read` | budget:List | none | control |
+| `Charges_List` | L0 | — | `Microsoft.Consumption/charges/read` | — | none | control |
+| `Credits_Get` | L0 | — | `Microsoft.Consumption/credits/read` | — | none | control |
+| `Events_List` | L0 | — | `Microsoft.Consumption/events/read` | — | none | control |
+| `Forecasts_List` | L0 | — | `Microsoft.Consumption/forecasts/read` | — | none | control |
+| `Lots_List` | L0 | — | `Microsoft.Consumption/lots/read` | — | none | control |
+| `Marketplaces_List` | L0 | — | `Microsoft.Consumption/marketplaces/read` | — | none | control |
+| `Operations_List` | L0 | — | `Microsoft.Consumption/operations/read` | — | none | control |
+| `PriceSheet_Get` | L0 | — | `Microsoft.Consumption/pricesheets/read` | — | none | control |
+| `PriceSheet_GetByBillingPeriod` | L0 | — | `Microsoft.Consumption/pricesheets/read` | — | none | control |
+| `ReservationRecommendationDetails_Get` | L0 | — | `Microsoft.Consumption/reservationRecommendationDetails/read` | — | none | control |
+| `ReservationRecommendations_List` | L0 | — | `Microsoft.Consumption/reservationRecommendations/read` | — | none | control |
+| `ReservationTransactions_List` | L0 | — | `Microsoft.Consumption/reservationTransactions/read` | — | none | control |
+| `ReservationTransactions_ListByBillingProfile` | L0 | — | `Microsoft.Consumption/reservationTransactions/read` | — | none | control |
+| `ReservationsDetails_List` | L0 | — | `Microsoft.Consumption/reservationDetails/read` | — | none | control |
+| `ReservationsDetails_ListByReservationOrder` | L0 | — | `Microsoft.Consumption/reservationDetails/read` | — | none | control |
+| `ReservationsDetails_ListByReservationOrderAndReservation` | L0 | — | `Microsoft.Consumption/reservationDetails/read` | — | none | control |
+| `ReservationsSummaries_List` | L0 | — | `Microsoft.Consumption/reservationSummaries/read` | — | none | control |
+| `ReservationsSummaries_ListByReservationOrder` | L0 | — | `Microsoft.Consumption/reservationSummaries/read` | — | none | control |
+| `ReservationsSummaries_ListByReservationOrderAndReservation` | L0 | — | `Microsoft.Consumption/reservationSummaries/read` | — | none | control |
+| `Tags_Get` | L0 | — | `Microsoft.Consumption/tags/read` | — | none | control |
+| `UsageDetails_List` | L0 | — | `Microsoft.Consumption/usageDetails/read` | — | none | control |
 
 ### azure-containerapps
 
@@ -4664,10 +4884,10 @@ Log Analytics workspaces (control plane) — `mcle-svc-azure-loganalytics` — s
 | `QueryPacks_List` | L0 | — | `Microsoft.OperationalInsights/queryPacks/read` | — | none | control |
 | `QueryPacks_ListByResourceGroup` | L0 | — | `Microsoft.OperationalInsights/queryPacks/read` | — | none | control |
 | `QueryPacks_UpdateTags` | L0 | — | `Microsoft.OperationalInsights/queryPacks/write` | — | none | control |
-| `SavedSearches_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/workspaces/savedSearches/write` | — | none | control |
-| `SavedSearches_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/savedSearches/delete` | — | none | control |
-| `SavedSearches_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/savedSearches/read` | — | none | control |
-| `SavedSearches_ListByWorkspace` | L0 | — | `Microsoft.OperationalInsights/workspaces/savedSearches/read` | — | none | control |
+| `SavedSearches_CreateOrUpdate` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/write` | saved_search:Upsert | none | control |
+| `SavedSearches_Delete` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/delete` | saved_search:Delete | none | control |
+| `SavedSearches_Get` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/read` | saved_search:Read | none | control |
+| `SavedSearches_ListByWorkspace` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/read` | saved_search:List | none | control |
 | `Schema_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/schema/action` | — | none | control |
 | `SharedKeys_GetSharedKeys` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/sharedKeys/action` | custom | none | control |
 | `SharedKeys_Regenerate` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/regenerateSharedKey/action` | custom | none | control |
@@ -7439,11 +7659,11 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `projects.locations.workloadIdentityPools.setIamPolicy` | L0 | — | `iam.workloadIdentityPools.setIamPolicy` | — | none | control |
 | `projects.locations.workloadIdentityPools.testIamPermissions` | L0 | — | `iam.workloadIdentityPools.testIamPermissions` | — | none | control |
 | `projects.locations.workloadIdentityPools.undelete` | L0 | — | `iam.workloadIdentityPools.undelete` | — | action | control |
-| `projects.roles.create` | L0 | — | `iam.roles.create` | — | none | control |
-| `projects.roles.delete` | L0 | — | `iam.roles.delete` | — | none | control |
-| `projects.roles.get` | L0 | — | `iam.roles.get` | — | none | control |
-| `projects.roles.list` | L0 | — | `iam.roles.list` | — | none | control |
-| `projects.roles.patch` | L0 | — | `iam.roles.update` | — | none | control |
+| `projects.roles.create` | L1 | ✔ | `iam.roles.create` | project_role:Create | none | control |
+| `projects.roles.delete` | L1 | ✔ | `iam.roles.delete` | project_role:Delete | none | control |
+| `projects.roles.get` | L1 | ✔ | `iam.roles.get` | project_role:Read | none | control |
+| `projects.roles.list` | L1 | ✔ | `iam.roles.list` | project_role:List | none | control |
+| `projects.roles.patch` | L1 | ✔ | `iam.roles.update` | project_role:Update | none | control |
 | `projects.roles.undelete` | L0 | — | `iam.roles.undelete` | — | none | control |
 | `projects.serviceAccounts.create` | L2 | ✔ | `iam.serviceAccounts.create` | custom | none | control |
 | `projects.serviceAccounts.delete` | L2 | ✔ | `iam.serviceAccounts.delete` | custom | none | control |
@@ -7806,12 +8026,12 @@ Cloud Monitoring — `mcle-svc-gcp-monitoring` — spec `specs/gcp/api/monitorin
 | `projects.monitoredResourceDescriptors.list` | L2 | ✔ | `monitoring.monitoredResourceDescriptors.list` | custom | none | control |
 | `projects.notificationChannelDescriptors.get` | L0 | — | `monitoring.notificationChannelDescriptors.get` | — | none | control |
 | `projects.notificationChannelDescriptors.list` | L0 | — | `monitoring.notificationChannelDescriptors.list` | — | none | control |
-| `projects.notificationChannels.create` | L0 | — | `monitoring.notificationChannels.create` | — | none | control |
-| `projects.notificationChannels.delete` | L0 | — | `monitoring.notificationChannels.delete` | — | none | control |
-| `projects.notificationChannels.get` | L0 | — | `monitoring.notificationChannels.get` | — | none | control |
+| `projects.notificationChannels.create` | L1 | ✔ | `monitoring.notificationChannels.create` | notification_channel:Create | none | control |
+| `projects.notificationChannels.delete` | L1 | ✔ | `monitoring.notificationChannels.delete` | notification_channel:Delete | none | control |
+| `projects.notificationChannels.get` | L1 | ✔ | `monitoring.notificationChannels.get` | notification_channel:Read | none | control |
 | `projects.notificationChannels.getVerificationCode` | L0 | — | `monitoring.notificationChannels.getVerificationCode` | — | none | control |
-| `projects.notificationChannels.list` | L0 | — | `monitoring.notificationChannels.list` | — | none | control |
-| `projects.notificationChannels.patch` | L0 | — | `monitoring.notificationChannels.update` | — | none | control |
+| `projects.notificationChannels.list` | L1 | ✔ | `monitoring.notificationChannels.list` | notification_channel:List | none | control |
+| `projects.notificationChannels.patch` | L1 | ✔ | `monitoring.notificationChannels.update` | notification_channel:Update | none | control |
 | `projects.notificationChannels.sendVerificationCode` | L0 | — | `monitoring.notificationChannels.sendVerificationCode` | — | none | control |
 | `projects.notificationChannels.verify` | L0 | — | `monitoring.notificationChannels.verify` | — | none | control |
 | `projects.snoozes.create` | L0 | — | `monitoring.snoozes.create` | — | none | control |
@@ -7838,6 +8058,30 @@ Cloud Monitoring — `mcle-svc-gcp-monitoring` — spec `specs/gcp/api/monitorin
 | `services.serviceLevelObjectives.list` | L0 | — | `monitoring.serviceLevelObjectives.list` | — | none | control |
 | `services.serviceLevelObjectives.patch` | L0 | — | `monitoring.serviceLevelObjectives.update` | — | none | control |
 | `uptimeCheckIps.list` | L0 | — | `monitoring.uptimeCheckIps.list` | — | none | control |
+
+### gcp-monitoringv1
+
+Cloud Monitoring dashboards (v1) — `mcle-svc-gcp-monitoringv1` — spec `specs/gcp/api/monitoring.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (monitoring/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `locations.global.metricsScopes.get` | L0 | — | `monitoring.metricsScopes.get` | — | none | control |
+| `locations.global.metricsScopes.listMetricsScopesByMonitoredProject` | L0 | — | `monitoring.metricsScopes.listMetricsScopesByMonitoredProject` | — | none | control |
+| `locations.global.metricsScopes.projects.create` | L0 | — | `monitoring.metricsScopes.create` | — | create | control |
+| `locations.global.metricsScopes.projects.delete` | L0 | — | `monitoring.metricsScopes.delete` | — | delete | control |
+| `operations.get` | L0 | — | `monitoring.operations.get` | — | action | control |
+| `projects.dashboards.create` | L1 | ✔ | `monitoring.dashboards.create` | dashboard:Create | none | control |
+| `projects.dashboards.delete` | L1 | ✔ | `monitoring.dashboards.delete` | dashboard:Delete | none | control |
+| `projects.dashboards.get` | L1 | ✔ | `monitoring.dashboards.get` | dashboard:Read | none | control |
+| `projects.dashboards.list` | L1 | ✔ | `monitoring.dashboards.list` | dashboard:List | none | control |
+| `projects.dashboards.patch` | L1 | ✔ | `monitoring.dashboards.update` | dashboard:Update | none | control |
+| `projects.location.prometheus.api.v1.label.values` | L0 | — | `monitoring.label.values` | — | none | control |
+| `projects.location.prometheus.api.v1.labels` | L0 | — | `monitoring.v1.labels` | — | none | control |
+| `projects.location.prometheus.api.v1.metadata.list` | L0 | — | `monitoring.metadata.list` | — | none | control |
+| `projects.location.prometheus.api.v1.query` | L0 | — | `monitoring.v1.query` | — | none | control |
+| `projects.location.prometheus.api.v1.query_exemplars` | L0 | — | `monitoring.v1.query_exemplars` | — | none | control |
+| `projects.location.prometheus.api.v1.query_range` | L0 | — | `monitoring.v1.query_range` | — | none | control |
+| `projects.location.prometheus.api.v1.series` | L0 | — | `monitoring.v1.series` | — | none | control |
 
 ### gcp-oauth2
 

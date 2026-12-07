@@ -330,8 +330,8 @@ pub trait Api: Send + Sync {
     async fn saved_searches_create_or_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SavedSearch>,
+    ) -> Result<SavedSearch, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn saved_searches_delete(
@@ -345,14 +345,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SavedSearch, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn saved_searches_list_by_workspace(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<SavedSearchesListResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn schema_get(
@@ -925,7 +925,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SAVED_SEARCHES_CREATE_OR_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SavedSearch = decode(&input.body)?;
             encode(
                 api.saved_searches_create_or_update(ctx, Request { body, raw: input })
                     .await?,

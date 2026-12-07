@@ -103,6 +103,62 @@ pub trait Api: Send + Sync {
     ) -> Result<ApplicationInsightsComponent, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn workbooks_create_or_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<Workbook>,
+    ) -> Result<Workbook, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn workbooks_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn workbooks_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<Workbook, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn workbooks_list_by_resource_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<WorkbooksListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn workbooks_list_by_subscription(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn workbooks_revision_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn workbooks_revisions_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn workbooks_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<WorkbookUpdateParameters>,
+    ) -> Result<Workbook, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
 }
 
 /// Decodes the JSON body into the op's input type, calls `api`, and encodes the output.
@@ -215,6 +271,59 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: ApplicationInsightsCommonTypesTagsResource = decode(&input.body)?;
             encode(
                 api.components_update_tags(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::WORKBOOKS_CREATE_OR_UPDATE => {
+            let body: Workbook = decode(&input.body)?;
+            encode(
+                api.workbooks_create_or_update(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::WORKBOOKS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.workbooks_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::WORKBOOKS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.workbooks_get(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::WORKBOOKS_LIST_BY_RESOURCE_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.workbooks_list_by_resource_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::WORKBOOKS_LIST_BY_SUBSCRIPTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.workbooks_list_by_subscription(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::WORKBOOKS_REVISION_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.workbooks_revision_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::WORKBOOKS_REVISIONS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.workbooks_revisions_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::WORKBOOKS_UPDATE => {
+            let body: WorkbookUpdateParameters = decode(&input.body)?;
+            encode(
+                api.workbooks_update(ctx, Request { body, raw: input })
                     .await?,
             )
         }

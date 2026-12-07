@@ -358,35 +358,44 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannels.create",
         iam_action: IamAction("monitoring.notificationChannels.create"),
-        resource: ResourceExtractor::PathParam("projectsId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "notification_channel",
+            verb: CrudVerb::Create,
+        }),
     },
     OpMeta {
         name: "projects.notificationChannels.delete",
         iam_action: IamAction("monitoring.notificationChannels.delete"),
         resource: ResourceExtractor::PathParam("notificationChannelsId"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "notification_channel",
+            verb: CrudVerb::Delete,
+        }),
     },
     OpMeta {
         name: "projects.notificationChannels.get",
         iam_action: IamAction("monitoring.notificationChannels.get"),
         resource: ResourceExtractor::PathParam("notificationChannelsId"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "notification_channel",
+            verb: CrudVerb::Read,
+        }),
     },
     OpMeta {
         name: "projects.notificationChannels.getVerificationCode",
@@ -402,24 +411,30 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannels.list",
         iam_action: IamAction("monitoring.notificationChannels.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "notification_channel",
+            verb: CrudVerb::List,
+        }),
     },
     OpMeta {
         name: "projects.notificationChannels.patch",
         iam_action: IamAction("monitoring.notificationChannels.update"),
         resource: ResourceExtractor::PathParam("notificationChannelsId"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "notification_channel",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "projects.notificationChannels.sendVerificationCode",
@@ -768,15 +783,32 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(55), matcher: RouteMatch::Rest { method: "GET", path: "/v3/uptimeCheckIps", query: &[] } },
 ] };
 
-pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {
-    type_name: "alert_policy",
-    hints: &[
-        ("collection", "alertPolicies"),
-        ("defaults", "{\"enabled\": true}"),
-        ("generate_id", "true"),
-        ("id_param", "alertPoliciesId"),
-        ("list_field", "alertPolicies"),
-        ("parent_template", "projects/{projectsId}"),
-        ("total_size", "true"),
-    ],
-}];
+pub static CRUD_RESOURCES: [CrudResource; 2] = [
+    CrudResource {
+        type_name: "alert_policy",
+        hints: &[
+            ("collection", "alertPolicies"),
+            ("defaults", "{\"enabled\": true}"),
+            ("generate_id", "true"),
+            ("id_param", "alertPoliciesId"),
+            ("list_field", "alertPolicies"),
+            ("parent_template", "projects/{projectsId}"),
+            ("total_size", "true"),
+        ],
+    },
+    CrudResource {
+        type_name: "notification_channel",
+        hints: &[
+            ("collection", "notificationChannels"),
+            (
+                "defaults",
+                "{\"enabled\": true, \"verificationStatus\": \"VERIFICATION_STATUS_UNSPECIFIED\"}",
+            ),
+            ("generate_id", "true"),
+            ("id_param", "notificationChannelsId"),
+            ("list_field", "notificationChannels"),
+            ("parent_template", "projects/{projectsId}"),
+            ("total_size", "true"),
+        ],
+    },
+];
