@@ -1,0 +1,190 @@
+[service]
+cloud = "aws"
+name = "rds"
+display = "RDS"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/rds.json"
+version = "2014-10-31"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.db]
+display = "RDS"
+xml_ops = "AddTagsToResource,CreateDBCluster,CreateDBClusterParameterGroup,CreateDBClusterSnapshot,CreateDBInstance,CreateDBInstanceReadReplica,CreateDBParameterGroup,CreateDBSnapshot,CreateDBSubnetGroup,DeleteDBCluster,DeleteDBClusterParameterGroup,DeleteDBClusterSnapshot,DeleteDBInstance,DeleteDBParameterGroup,DeleteDBSnapshot,DeleteDBSubnetGroup,DescribeDBClusterParameterGroups,DescribeDBClusterParameters,DescribeDBClusterSnapshots,DescribeDBClusters,DescribeDBEngineVersions,DescribeDBInstances,DescribeDBParameterGroups,DescribeDBParameters,DescribeDBSnapshots,DescribeDBSubnetGroups,FailoverDBCluster,ListTagsForResource,ModifyDBCluster,ModifyDBClusterParameterGroup,ModifyDBInstance,ModifyDBParameterGroup,ModifyDBSubnetGroup,RebootDBInstance,RemoveTagsFromResource,ResetDBClusterParameterGroup,ResetDBParameterGroup,StartDBCluster,StartDBInstance,StopDBCluster,StopDBInstance"
+id_field = "DBInstanceArn"
+arn_template = "arn:{partition}:rds:{region}:{account}:db:{name}"
+arn_output = "DBInstanceArn"
+name_output = ""
+
+[ops.AddTagsToResource]
+custom = true
+level = "L1"
+
+[ops.CreateDBCluster]
+custom = true
+level = "L2"
+
+[ops.CreateDBClusterParameterGroup]
+custom = true
+level = "L1"
+
+[ops.CreateDBClusterSnapshot]
+custom = true
+level = "L1"
+
+[ops.CreateDBInstance]
+custom = true
+level = "L2"
+
+[ops.CreateDBInstanceReadReplica]
+custom = true
+level = "L1"
+
+[ops.CreateDBParameterGroup]
+custom = true
+level = "L1"
+
+[ops.CreateDBSnapshot]
+custom = true
+level = "L1"
+
+[ops.CreateDBSubnetGroup]
+custom = true
+level = "L1"
+
+[ops.DeleteDBCluster]
+custom = true
+level = "L2"
+
+[ops.DeleteDBClusterParameterGroup]
+custom = true
+level = "L1"
+
+[ops.DeleteDBClusterSnapshot]
+custom = true
+level = "L1"
+
+[ops.DeleteDBInstance]
+custom = true
+level = "L2"
+
+[ops.DeleteDBParameterGroup]
+custom = true
+level = "L1"
+
+[ops.DeleteDBSnapshot]
+custom = true
+level = "L1"
+
+[ops.DeleteDBSubnetGroup]
+custom = true
+level = "L1"
+
+[ops.DescribeDBClusterParameterGroups]
+custom = true
+level = "L1"
+
+[ops.DescribeDBClusterParameters]
+custom = true
+level = "L1"
+
+[ops.DescribeDBClusterSnapshots]
+custom = true
+level = "L1"
+
+[ops.DescribeDBClusters]
+custom = true
+level = "L2"
+
+[ops.DescribeDBEngineVersions]
+custom = true
+level = "L1"
+
+[ops.DescribeDBInstances]
+custom = true
+level = "L2"
+
+[ops.DescribeDBParameterGroups]
+custom = true
+level = "L1"
+
+[ops.DescribeDBParameters]
+custom = true
+level = "L1"
+
+[ops.DescribeDBSnapshots]
+custom = true
+level = "L1"
+
+[ops.DescribeDBSubnetGroups]
+custom = true
+level = "L1"
+
+[ops.FailoverDBCluster]
+custom = true
+level = "L1"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L1"
+
+[ops.ModifyDBCluster]
+custom = true
+level = "L1"
+
+[ops.ModifyDBClusterParameterGroup]
+custom = true
+level = "L1"
+
+[ops.ModifyDBInstance]
+custom = true
+level = "L1"
+
+[ops.ModifyDBParameterGroup]
+custom = true
+level = "L1"
+
+[ops.ModifyDBSubnetGroup]
+custom = true
+level = "L1"
+
+[ops.RebootDBInstance]
+custom = true
+level = "L1"
+
+[ops.RemoveTagsFromResource]
+custom = true
+level = "L1"
+
+[ops.ResetDBClusterParameterGroup]
+custom = true
+level = "L1"
+
+[ops.ResetDBParameterGroup]
+custom = true
+level = "L1"
+
+[ops.StartDBCluster]
+custom = true
+level = "L1"
+
+[ops.StartDBInstance]
+custom = true
+level = "L1"
+
+[ops.StopDBCluster]
+custom = true
+level = "L1"
+
+[ops.StopDBInstance]
+custom = true
+level = "L1"

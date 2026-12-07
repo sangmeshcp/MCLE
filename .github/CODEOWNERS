@@ -27,6 +27,7 @@
 /services/aws/lambda/ @mcle/aws
 /services/aws/logs/ @mcle/aws
 /services/aws/organizations/ @mcle/aws
+/services/aws/rds/ @mcle/aws
 /services/aws/route53/ @mcle/aws
 /services/aws/s3/ @mcle/aws
 /services/aws/s3control/ @mcle/aws
@@ -103,6 +104,7 @@
 /services/ibm/atracker/ @mcle/ibm
 /services/ibm/cbr/ @mcle/ibm
 /services/ibm/cloudant/ @mcle/ibm
+/services/ibm/clouddatabases/ @mcle/ibm
 /services/ibm/codeengine/ @mcle/ibm
 /services/ibm/containerregistry/ @mcle/ibm
 /services/ibm/cos/ @mcle/ibm

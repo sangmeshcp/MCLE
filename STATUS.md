@@ -33,6 +33,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 56 | 4 | 31 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
+| aws | [RDS](#aws-rds) | T1 | custom | 193 | 152 | 35 | 6 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 50 | 41 | 24 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
@@ -109,6 +110,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloudant](#ibm-cloudant) | T1 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
+| ibm | [Cloud Databases](#ibm-clouddatabases) | T1 | custom | 25 | 0 | 25 | 0 | 0 | 25/25 |
 | ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
 | ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
@@ -2678,6 +2680,206 @@ Organizations — `mcle-svc-aws-organizations` — spec `specs/aws/api/organizat
 | `UpdateOrganizationalUnit` | L2 | ✔ | `organizations:UpdateOrganizationalUnit` | custom | none | control |
 | `UpdatePolicy` | L2 | ✔ | `organizations:UpdatePolicy` | custom | none | control |
 | `UpdateResponsibilityTransfer` | L0 | — | `organizations:UpdateResponsibilityTransfer` | — | none | control |
+
+### aws-rds
+
+RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2014-10-31), protocol `awsQuery`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AddDBClusterToDBClusterGroup` | L0 | — | `rds:AddDBClusterToDBClusterGroup` | — | none | control |
+| `AddRoleToDBCluster` | L0 | — | `rds:AddRoleToDBCluster` | — | none | control |
+| `AddRoleToDBInstance` | L0 | — | `rds:AddRoleToDBInstance` | — | none | control |
+| `AddSourceIdentifierToSubscription` | L0 | — | `rds:AddSourceIdentifierToSubscription` | — | none | control |
+| `AddTagsToResource` | L1 | ✔ | `rds:AddTagsToResource` | custom | none | control |
+| `ApplyPendingMaintenanceAction` | L0 | — | `rds:ApplyPendingMaintenanceAction` | — | none | control |
+| `AuthorizeDBSecurityGroupIngress` | L0 | — | `rds:AuthorizeDBSecurityGroupIngress` | — | none | control |
+| `BacktrackDBCluster` | L0 | — | `rds:BacktrackDBCluster` | — | none | control |
+| `CancelDBCapacityReservation` | L0 | — | `rds:CancelDBCapacityReservation` | — | none | control |
+| `CancelExportTask` | L0 | — | `rds:CancelExportTask` | — | none | control |
+| `CopyDBClusterParameterGroup` | L0 | — | `rds:CopyDBClusterParameterGroup` | — | none | control |
+| `CopyDBClusterSnapshot` | L0 | — | `rds:CopyDBClusterSnapshot` | — | none | control |
+| `CopyDBParameterGroup` | L0 | — | `rds:CopyDBParameterGroup` | — | none | control |
+| `CopyDBSnapshot` | L0 | — | `rds:CopyDBSnapshot` | — | none | control |
+| `CopyOptionGroup` | L0 | — | `rds:CopyOptionGroup` | — | none | control |
+| `CreateBlueGreenDeployment` | L0 | — | `rds:CreateBlueGreenDeployment` | — | none | control |
+| `CreateBranch` | L0 | — | `rds:CreateBranch` | — | none | control |
+| `CreateCustomDBEngineVersion` | L0 | — | `rds:CreateCustomDBEngineVersion` | — | none | control |
+| `CreateDBCapacityReservation` | L0 | — | `rds:CreateDBCapacityReservation` | — | none | control |
+| `CreateDBCluster` | L2 | ✔ | `rds:CreateDBCluster` | custom | none | control |
+| `CreateDBClusterEndpoint` | L0 | — | `rds:CreateDBClusterEndpoint` | — | none | control |
+| `CreateDBClusterGroup` | L0 | — | `rds:CreateDBClusterGroup` | — | none | control |
+| `CreateDBClusterGroupSnapshot` | L0 | — | `rds:CreateDBClusterGroupSnapshot` | — | none | control |
+| `CreateDBClusterParameterGroup` | L1 | ✔ | `rds:CreateDBClusterParameterGroup` | custom | none | control |
+| `CreateDBClusterSnapshot` | L1 | ✔ | `rds:CreateDBClusterSnapshot` | custom | none | control |
+| `CreateDBInstance` | L2 | ✔ | `rds:CreateDBInstance` | custom | none | control |
+| `CreateDBInstanceReadReplica` | L1 | ✔ | `rds:CreateDBInstanceReadReplica` | custom | none | control |
+| `CreateDBParameterGroup` | L1 | ✔ | `rds:CreateDBParameterGroup` | custom | none | control |
+| `CreateDBProxy` | L0 | — | `rds:CreateDBProxy` | — | none | control |
+| `CreateDBProxyEndpoint` | L0 | — | `rds:CreateDBProxyEndpoint` | — | none | control |
+| `CreateDBSecurityGroup` | L0 | — | `rds:CreateDBSecurityGroup` | — | none | control |
+| `CreateDBShardGroup` | L0 | — | `rds:CreateDBShardGroup` | — | none | control |
+| `CreateDBSnapshot` | L1 | ✔ | `rds:CreateDBSnapshot` | custom | none | control |
+| `CreateDBSubnetGroup` | L1 | ✔ | `rds:CreateDBSubnetGroup` | custom | none | control |
+| `CreateDataGroup` | L0 | — | `rds:CreateDataGroup` | — | none | control |
+| `CreateEventSubscription` | L0 | — | `rds:CreateEventSubscription` | — | none | control |
+| `CreateGlobalCluster` | L0 | — | `rds:CreateGlobalCluster` | — | none | control |
+| `CreateIntegration` | L0 | — | `rds:CreateIntegration` | — | none | control |
+| `CreateOptionGroup` | L0 | — | `rds:CreateOptionGroup` | — | none | control |
+| `CreateTenantDatabase` | L0 | — | `rds:CreateTenantDatabase` | — | none | control |
+| `DeleteBlueGreenDeployment` | L0 | — | `rds:DeleteBlueGreenDeployment` | — | none | control |
+| `DeleteBranch` | L0 | — | `rds:DeleteBranch` | — | none | control |
+| `DeleteCustomDBEngineVersion` | L0 | — | `rds:DeleteCustomDBEngineVersion` | — | none | control |
+| `DeleteDBCluster` | L2 | ✔ | `rds:DeleteDBCluster` | custom | none | control |
+| `DeleteDBClusterAutomatedBackup` | L0 | — | `rds:DeleteDBClusterAutomatedBackup` | — | none | control |
+| `DeleteDBClusterEndpoint` | L0 | — | `rds:DeleteDBClusterEndpoint` | — | none | control |
+| `DeleteDBClusterGroup` | L0 | — | `rds:DeleteDBClusterGroup` | — | none | control |
+| `DeleteDBClusterGroupAutomatedBackup` | L0 | — | `rds:DeleteDBClusterGroupAutomatedBackup` | — | none | control |
+| `DeleteDBClusterGroupSnapshot` | L0 | — | `rds:DeleteDBClusterGroupSnapshot` | — | none | control |
+| `DeleteDBClusterParameterGroup` | L1 | ✔ | `rds:DeleteDBClusterParameterGroup` | custom | none | control |
+| `DeleteDBClusterSnapshot` | L1 | ✔ | `rds:DeleteDBClusterSnapshot` | custom | none | control |
+| `DeleteDBInstance` | L2 | ✔ | `rds:DeleteDBInstance` | custom | none | control |
+| `DeleteDBInstanceAutomatedBackup` | L0 | — | `rds:DeleteDBInstanceAutomatedBackup` | — | none | control |
+| `DeleteDBParameterGroup` | L1 | ✔ | `rds:DeleteDBParameterGroup` | custom | none | control |
+| `DeleteDBProxy` | L0 | — | `rds:DeleteDBProxy` | — | none | control |
+| `DeleteDBProxyEndpoint` | L0 | — | `rds:DeleteDBProxyEndpoint` | — | none | control |
+| `DeleteDBSecurityGroup` | L0 | — | `rds:DeleteDBSecurityGroup` | — | none | control |
+| `DeleteDBShardGroup` | L0 | — | `rds:DeleteDBShardGroup` | — | none | control |
+| `DeleteDBSnapshot` | L1 | ✔ | `rds:DeleteDBSnapshot` | custom | none | control |
+| `DeleteDBSubnetGroup` | L1 | ✔ | `rds:DeleteDBSubnetGroup` | custom | none | control |
+| `DeleteDataGroup` | L0 | — | `rds:DeleteDataGroup` | — | none | control |
+| `DeleteEventSubscription` | L0 | — | `rds:DeleteEventSubscription` | — | none | control |
+| `DeleteGlobalCluster` | L0 | — | `rds:DeleteGlobalCluster` | — | none | control |
+| `DeleteIntegration` | L0 | — | `rds:DeleteIntegration` | — | none | control |
+| `DeleteOptionGroup` | L0 | — | `rds:DeleteOptionGroup` | — | none | control |
+| `DeleteTenantDatabase` | L0 | — | `rds:DeleteTenantDatabase` | — | none | control |
+| `DeregisterDBProxyTargets` | L0 | — | `rds:DeregisterDBProxyTargets` | — | none | control |
+| `DescribeAccountAttributes` | L0 | — | `rds:DescribeAccountAttributes` | — | none | control |
+| `DescribeBlueGreenDeployments` | L0 | — | `rds:DescribeBlueGreenDeployments` | — | none | control |
+| `DescribeBranches` | L0 | — | `rds:DescribeBranches` | — | none | control |
+| `DescribeCertificates` | L0 | — | `rds:DescribeCertificates` | — | none | control |
+| `DescribeDBCapacityReservations` | L0 | — | `rds:DescribeDBCapacityReservations` | — | none | control |
+| `DescribeDBClusterAutomatedBackups` | L0 | — | `rds:DescribeDBClusterAutomatedBackups` | — | none | control |
+| `DescribeDBClusterBacktracks` | L0 | — | `rds:DescribeDBClusterBacktracks` | — | none | control |
+| `DescribeDBClusterEndpoints` | L0 | — | `rds:DescribeDBClusterEndpoints` | — | none | control |
+| `DescribeDBClusterGroupAutomatedBackupMembers` | L0 | — | `rds:DescribeDBClusterGroupAutomatedBackupMembers` | — | none | control |
+| `DescribeDBClusterGroupAutomatedBackups` | L0 | — | `rds:DescribeDBClusterGroupAutomatedBackups` | — | none | control |
+| `DescribeDBClusterGroupSnapshots` | L0 | — | `rds:DescribeDBClusterGroupSnapshots` | — | none | control |
+| `DescribeDBClusterGroups` | L0 | — | `rds:DescribeDBClusterGroups` | — | none | control |
+| `DescribeDBClusterParameterGroups` | L1 | ✔ | `rds:DescribeDBClusterParameterGroups` | custom | none | control |
+| `DescribeDBClusterParameters` | L1 | ✔ | `rds:DescribeDBClusterParameters` | custom | none | control |
+| `DescribeDBClusterSnapshotAttributes` | L0 | — | `rds:DescribeDBClusterSnapshotAttributes` | — | none | control |
+| `DescribeDBClusterSnapshotDataGroups` | L0 | — | `rds:DescribeDBClusterSnapshotDataGroups` | — | none | control |
+| `DescribeDBClusterSnapshots` | L1 | ✔ | `rds:DescribeDBClusterSnapshots` | custom | none | control |
+| `DescribeDBClusters` | L2 | ✔ | `rds:DescribeDBClusters` | custom | none | control |
+| `DescribeDBEngineVersions` | L1 | ✔ | `rds:DescribeDBEngineVersions` | custom | none | control |
+| `DescribeDBInstanceAutomatedBackups` | L0 | — | `rds:DescribeDBInstanceAutomatedBackups` | — | none | control |
+| `DescribeDBInstances` | L2 | ✔ | `rds:DescribeDBInstances` | custom | none | control |
+| `DescribeDBLogFiles` | L0 | — | `rds:DescribeDBLogFiles` | — | none | control |
+| `DescribeDBMajorEngineVersions` | L0 | — | `rds:DescribeDBMajorEngineVersions` | — | none | control |
+| `DescribeDBParameterGroups` | L1 | ✔ | `rds:DescribeDBParameterGroups` | custom | none | control |
+| `DescribeDBParameters` | L1 | ✔ | `rds:DescribeDBParameters` | custom | none | control |
+| `DescribeDBProxies` | L0 | — | `rds:DescribeDBProxies` | — | none | control |
+| `DescribeDBProxyEndpoints` | L0 | — | `rds:DescribeDBProxyEndpoints` | — | none | control |
+| `DescribeDBProxyTargetGroups` | L0 | — | `rds:DescribeDBProxyTargetGroups` | — | none | control |
+| `DescribeDBProxyTargets` | L0 | — | `rds:DescribeDBProxyTargets` | — | none | control |
+| `DescribeDBRecommendations` | L0 | — | `rds:DescribeDBRecommendations` | — | none | control |
+| `DescribeDBSecurityGroups` | L0 | — | `rds:DescribeDBSecurityGroups` | — | none | control |
+| `DescribeDBShardGroups` | L0 | — | `rds:DescribeDBShardGroups` | — | none | control |
+| `DescribeDBSnapshotAttributes` | L0 | — | `rds:DescribeDBSnapshotAttributes` | — | none | control |
+| `DescribeDBSnapshotTenantDatabases` | L0 | — | `rds:DescribeDBSnapshotTenantDatabases` | — | none | control |
+| `DescribeDBSnapshots` | L1 | ✔ | `rds:DescribeDBSnapshots` | custom | none | control |
+| `DescribeDBSubnetGroups` | L1 | ✔ | `rds:DescribeDBSubnetGroups` | custom | none | control |
+| `DescribeDataGroupRestoreWindows` | L0 | — | `rds:DescribeDataGroupRestoreWindows` | — | none | control |
+| `DescribeDataGroups` | L0 | — | `rds:DescribeDataGroups` | — | none | control |
+| `DescribeEngineDefaultClusterParameters` | L0 | — | `rds:DescribeEngineDefaultClusterParameters` | — | none | control |
+| `DescribeEngineDefaultParameters` | L0 | — | `rds:DescribeEngineDefaultParameters` | — | none | control |
+| `DescribeEventCategories` | L0 | — | `rds:DescribeEventCategories` | — | none | control |
+| `DescribeEventSubscriptions` | L0 | — | `rds:DescribeEventSubscriptions` | — | none | control |
+| `DescribeEvents` | L0 | — | `rds:DescribeEvents` | — | none | control |
+| `DescribeExportTasks` | L0 | — | `rds:DescribeExportTasks` | — | none | control |
+| `DescribeGlobalClusters` | L0 | — | `rds:DescribeGlobalClusters` | — | none | control |
+| `DescribeIntegrations` | L0 | — | `rds:DescribeIntegrations` | — | none | control |
+| `DescribeOptionGroupOptions` | L0 | — | `rds:DescribeOptionGroupOptions` | — | none | control |
+| `DescribeOptionGroups` | L0 | — | `rds:DescribeOptionGroups` | — | none | control |
+| `DescribeOrderableDBInstanceOptions` | L0 | — | `rds:DescribeOrderableDBInstanceOptions` | — | none | control |
+| `DescribePendingMaintenanceActions` | L0 | — | `rds:DescribePendingMaintenanceActions` | — | none | control |
+| `DescribeReservedDBInstances` | L0 | — | `rds:DescribeReservedDBInstances` | — | none | control |
+| `DescribeReservedDBInstancesOfferings` | L0 | — | `rds:DescribeReservedDBInstancesOfferings` | — | none | control |
+| `DescribeServerlessV2PlatformVersions` | L0 | — | `rds:DescribeServerlessV2PlatformVersions` | — | none | control |
+| `DescribeSourceRegions` | L0 | — | `rds:DescribeSourceRegions` | — | none | control |
+| `DescribeTenantDatabases` | L0 | — | `rds:DescribeTenantDatabases` | — | none | control |
+| `DescribeValidDBInstanceModifications` | L0 | — | `rds:DescribeValidDBInstanceModifications` | — | none | control |
+| `DisableHttpEndpoint` | L0 | — | `rds:DisableHttpEndpoint` | — | none | control |
+| `DownloadDBLogFilePortion` | L0 | — | `rds:DownloadDBLogFilePortion` | — | none | control |
+| `EnableHttpEndpoint` | L0 | — | `rds:EnableHttpEndpoint` | — | none | control |
+| `FailoverDBCluster` | L1 | ✔ | `rds:FailoverDBCluster` | custom | none | control |
+| `FailoverGlobalCluster` | L0 | — | `rds:FailoverGlobalCluster` | — | none | control |
+| `ListTagsForResource` | L1 | ✔ | `rds:ListTagsForResource` | custom | none | control |
+| `ModifyActivityStream` | L0 | — | `rds:ModifyActivityStream` | — | none | control |
+| `ModifyCertificates` | L0 | — | `rds:ModifyCertificates` | — | none | control |
+| `ModifyCurrentDBClusterCapacity` | L0 | — | `rds:ModifyCurrentDBClusterCapacity` | — | none | control |
+| `ModifyCustomDBEngineVersion` | L0 | — | `rds:ModifyCustomDBEngineVersion` | — | none | control |
+| `ModifyDBCapacityReservation` | L0 | — | `rds:ModifyDBCapacityReservation` | — | none | control |
+| `ModifyDBCluster` | L1 | ✔ | `rds:ModifyDBCluster` | custom | none | control |
+| `ModifyDBClusterEndpoint` | L0 | — | `rds:ModifyDBClusterEndpoint` | — | none | control |
+| `ModifyDBClusterGroup` | L0 | — | `rds:ModifyDBClusterGroup` | — | none | control |
+| `ModifyDBClusterParameterGroup` | L1 | ✔ | `rds:ModifyDBClusterParameterGroup` | custom | none | control |
+| `ModifyDBClusterSnapshotAttribute` | L0 | — | `rds:ModifyDBClusterSnapshotAttribute` | — | none | control |
+| `ModifyDBInstance` | L1 | ✔ | `rds:ModifyDBInstance` | custom | none | control |
+| `ModifyDBParameterGroup` | L1 | ✔ | `rds:ModifyDBParameterGroup` | custom | none | control |
+| `ModifyDBProxy` | L0 | — | `rds:ModifyDBProxy` | — | none | control |
+| `ModifyDBProxyEndpoint` | L0 | — | `rds:ModifyDBProxyEndpoint` | — | none | control |
+| `ModifyDBProxyTargetGroup` | L0 | — | `rds:ModifyDBProxyTargetGroup` | — | none | control |
+| `ModifyDBRecommendation` | L0 | — | `rds:ModifyDBRecommendation` | — | none | control |
+| `ModifyDBShardGroup` | L0 | — | `rds:ModifyDBShardGroup` | — | none | control |
+| `ModifyDBSnapshot` | L0 | — | `rds:ModifyDBSnapshot` | — | none | control |
+| `ModifyDBSnapshotAttribute` | L0 | — | `rds:ModifyDBSnapshotAttribute` | — | none | control |
+| `ModifyDBSubnetGroup` | L1 | ✔ | `rds:ModifyDBSubnetGroup` | custom | none | control |
+| `ModifyDataGroup` | L0 | — | `rds:ModifyDataGroup` | — | none | control |
+| `ModifyEventSubscription` | L0 | — | `rds:ModifyEventSubscription` | — | none | control |
+| `ModifyGlobalCluster` | L0 | — | `rds:ModifyGlobalCluster` | — | none | control |
+| `ModifyIntegration` | L0 | — | `rds:ModifyIntegration` | — | none | control |
+| `ModifyOptionGroup` | L0 | — | `rds:ModifyOptionGroup` | — | none | control |
+| `ModifyTenantDatabase` | L0 | — | `rds:ModifyTenantDatabase` | — | none | control |
+| `MoveDataGroup` | L0 | — | `rds:MoveDataGroup` | — | none | control |
+| `PromoteReadReplica` | L0 | — | `rds:PromoteReadReplica` | — | none | control |
+| `PromoteReadReplicaDBCluster` | L0 | — | `rds:PromoteReadReplicaDBCluster` | — | none | control |
+| `PurchaseReservedDBInstancesOffering` | L0 | — | `rds:PurchaseReservedDBInstancesOffering` | — | none | control |
+| `RebootDBCluster` | L0 | — | `rds:RebootDBCluster` | — | none | control |
+| `RebootDBInstance` | L1 | ✔ | `rds:RebootDBInstance` | custom | none | control |
+| `RebootDBShardGroup` | L0 | — | `rds:RebootDBShardGroup` | — | none | control |
+| `RegisterDBProxyTargets` | L0 | — | `rds:RegisterDBProxyTargets` | — | none | control |
+| `RemoveDBClusterFromDBClusterGroup` | L0 | — | `rds:RemoveDBClusterFromDBClusterGroup` | — | none | control |
+| `RemoveFromGlobalCluster` | L0 | — | `rds:RemoveFromGlobalCluster` | — | none | control |
+| `RemoveRoleFromDBCluster` | L0 | — | `rds:RemoveRoleFromDBCluster` | — | none | control |
+| `RemoveRoleFromDBInstance` | L0 | — | `rds:RemoveRoleFromDBInstance` | — | none | control |
+| `RemoveSourceIdentifierFromSubscription` | L0 | — | `rds:RemoveSourceIdentifierFromSubscription` | — | none | control |
+| `RemoveTagsFromResource` | L1 | ✔ | `rds:RemoveTagsFromResource` | custom | none | control |
+| `ResetDBClusterParameterGroup` | L1 | ✔ | `rds:ResetDBClusterParameterGroup` | custom | none | control |
+| `ResetDBParameterGroup` | L1 | ✔ | `rds:ResetDBParameterGroup` | custom | none | control |
+| `RestoreDBClusterFromS3` | L0 | — | `rds:RestoreDBClusterFromS3` | — | none | control |
+| `RestoreDBClusterFromSnapshot` | L0 | — | `rds:RestoreDBClusterFromSnapshot` | — | none | control |
+| `RestoreDBClusterGroupFromSnapshot` | L0 | — | `rds:RestoreDBClusterGroupFromSnapshot` | — | none | control |
+| `RestoreDBClusterGroupToPointInTime` | L0 | — | `rds:RestoreDBClusterGroupToPointInTime` | — | none | control |
+| `RestoreDBClusterToPointInTime` | L0 | — | `rds:RestoreDBClusterToPointInTime` | — | none | control |
+| `RestoreDBInstanceFromDBSnapshot` | L0 | — | `rds:RestoreDBInstanceFromDBSnapshot` | — | none | control |
+| `RestoreDBInstanceFromS3` | L0 | — | `rds:RestoreDBInstanceFromS3` | — | none | control |
+| `RestoreDBInstanceToPointInTime` | L0 | — | `rds:RestoreDBInstanceToPointInTime` | — | none | control |
+| `ResyncIntegration` | L0 | — | `rds:ResyncIntegration` | — | none | control |
+| `RevokeDBSecurityGroupIngress` | L0 | — | `rds:RevokeDBSecurityGroupIngress` | — | none | control |
+| `StartActivityStream` | L0 | — | `rds:StartActivityStream` | — | none | control |
+| `StartDBCluster` | L1 | ✔ | `rds:StartDBCluster` | custom | none | control |
+| `StartDBInstance` | L1 | ✔ | `rds:StartDBInstance` | custom | none | control |
+| `StartDBInstanceAutomatedBackupsReplication` | L0 | — | `rds:StartDBInstanceAutomatedBackupsReplication` | — | none | control |
+| `StartExportTask` | L0 | — | `rds:StartExportTask` | — | none | control |
+| `StopActivityStream` | L0 | — | `rds:StopActivityStream` | — | none | control |
+| `StopDBCluster` | L1 | ✔ | `rds:StopDBCluster` | custom | none | control |
+| `StopDBInstance` | L1 | ✔ | `rds:StopDBInstance` | custom | none | control |
+| `StopDBInstanceAutomatedBackupsReplication` | L0 | — | `rds:StopDBInstanceAutomatedBackupsReplication` | — | none | control |
+| `SwitchoverBlueGreenDeployment` | L0 | — | `rds:SwitchoverBlueGreenDeployment` | — | none | control |
+| `SwitchoverGlobalCluster` | L0 | — | `rds:SwitchoverGlobalCluster` | — | none | control |
+| `SwitchoverReadReplica` | L0 | — | `rds:SwitchoverReadReplica` | — | none | control |
 
 ### aws-route53
 
@@ -8268,6 +8470,38 @@ Cloudant — `mcle-svc-ibm-cloudant` — spec `specs/ibm/api/cloudant.json` (ope
 | `post_index` | L2 | ✔ | `cloudantnosqldb.any-document.write` | custom | none | data |
 | `put_database` | L2 | ✔ | `cloudantnosqldb.database.create` | custom | none | data |
 | `put_document` | L2 | ✔ | `cloudantnosqldb.any-document.write` | custom | none | data |
+
+### ibm-clouddatabases
+
+Cloud Databases — `mcle-svc-ibm-clouddatabases` — spec `specs/ibm/api/clouddatabases.json` (openapi, MCLE-authored excerpt (IBM Cloud Databases API v5) @ 5), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `add_allowlist_entry` | L1 | ✔ | `databases.allowlist.update` | custom | none | control |
+| `complete_connection` | L1 | ✔ | `databases.connection.read` | custom | none | control |
+| `create_database_user` | L1 | ✔ | `databases.users.create` | custom | none | control |
+| `delete_allowlist_entry` | L1 | ✔ | `databases.allowlist.update` | custom | none | control |
+| `delete_database_user` | L1 | ✔ | `databases.users.delete` | custom | none | control |
+| `get_allowlist` | L1 | ✔ | `databases.allowlist.read` | custom | none | control |
+| `get_autoscaling_conditions` | L1 | ✔ | `databases.autoscaling.read` | custom | none | control |
+| `get_backup_info` | L1 | ✔ | `databases.backups.read` | custom | none | control |
+| `get_connection` | L1 | ✔ | `databases.connection.read` | custom | none | control |
+| `get_default_scaling_groups` | L1 | ✔ | `databases.groups.read` | custom | none | control |
+| `get_deployment_info` | L1 | ✔ | `databases.deployment.read` | custom | none | control |
+| `get_pitr_data` | L1 | ✔ | `databases.deployment.read` | custom | none | control |
+| `get_task` | L1 | ✔ | `databases.tasks.read` | custom | none | control |
+| `list_deployables` | L1 | ✔ | `databases.deployables.read` | custom | none | control |
+| `list_deployment_backups` | L1 | ✔ | `databases.backups.read` | custom | none | control |
+| `list_deployment_scaling_groups` | L1 | ✔ | `databases.groups.read` | custom | none | control |
+| `list_deployment_tasks` | L1 | ✔ | `databases.tasks.read` | custom | none | control |
+| `list_regions` | L1 | ✔ | `databases.regions.read` | custom | none | control |
+| `list_remotes` | L1 | ✔ | `databases.deployment.read` | custom | none | control |
+| `set_allowlist` | L1 | ✔ | `databases.allowlist.update` | custom | none | control |
+| `set_autoscaling_conditions` | L1 | ✔ | `databases.autoscaling.update` | custom | none | control |
+| `set_deployment_scaling_group` | L1 | ✔ | `databases.groups.update` | custom | none | control |
+| `start_ondemand_backup` | L1 | ✔ | `databases.backups.create` | custom | none | control |
+| `update_database_configuration` | L1 | ✔ | `databases.configuration.update` | custom | none | control |
+| `update_user` | L1 | ✔ | `databases.users.update` | custom | none | control |
 
 ### ibm-codeengine
 

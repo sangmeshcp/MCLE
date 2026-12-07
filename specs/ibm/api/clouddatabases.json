@@ -1,0 +1,148 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "IBM Cloud Databases API v5 (excerpt)",
+    "version": "5"
+  },
+  "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI for Cloud Databases. Operation ids, paths and fields follow cloud.ibm.com/apidocs/cloud-databases-api/cloud-databases-api-v5 and the cloud-databases-go-sdk.",
+  "paths": {
+    "/v5/ibm/deployables": {
+      "get": {
+        "operationId": "list_deployables",
+        "x-mcle-iam-action": "databases.deployables.read"
+      }
+    },
+    "/v5/ibm/regions": {
+      "get": {
+        "operationId": "list_regions",
+        "x-mcle-iam-action": "databases.regions.read"
+      }
+    },
+    "/v5/ibm/deployments/{id}": {
+      "get": {
+        "operationId": "get_deployment_info",
+        "x-mcle-iam-action": "databases.deployment.read"
+      }
+    },
+    "/v5/ibm/deployments/{id}/users/{user_type}": {
+      "post": {
+        "operationId": "create_database_user",
+        "x-mcle-iam-action": "databases.users.create"
+      }
+    },
+    "/v5/ibm/deployments/{id}/users/{user_type}/{username}": {
+      "patch": {
+        "operationId": "update_user",
+        "x-mcle-iam-action": "databases.users.update"
+      },
+      "delete": {
+        "operationId": "delete_database_user",
+        "x-mcle-iam-action": "databases.users.delete"
+      }
+    },
+    "/v5/ibm/deployments/{id}/users/{user_type}/{user_id}/connections/{endpoint_type}": {
+      "get": {
+        "operationId": "get_connection",
+        "x-mcle-iam-action": "databases.connection.read"
+      },
+      "post": {
+        "operationId": "complete_connection",
+        "x-mcle-iam-action": "databases.connection.read"
+      }
+    },
+    "/v5/ibm/deployments/{id}/configuration": {
+      "patch": {
+        "operationId": "update_database_configuration",
+        "x-mcle-iam-action": "databases.configuration.update"
+      }
+    },
+    "/v5/ibm/deployments/{id}/remotes": {
+      "get": {
+        "operationId": "list_remotes",
+        "x-mcle-iam-action": "databases.deployment.read"
+      }
+    },
+    "/v5/ibm/deployments/{id}/tasks": {
+      "get": {
+        "operationId": "list_deployment_tasks",
+        "x-mcle-iam-action": "databases.tasks.read"
+      }
+    },
+    "/v5/ibm/tasks/{id}": {
+      "get": {
+        "operationId": "get_task",
+        "x-mcle-iam-action": "databases.tasks.read"
+      }
+    },
+    "/v5/ibm/deployments/{id}/backups": {
+      "get": {
+        "operationId": "list_deployment_backups",
+        "x-mcle-iam-action": "databases.backups.read"
+      },
+      "post": {
+        "operationId": "start_ondemand_backup",
+        "x-mcle-iam-action": "databases.backups.create"
+      }
+    },
+    "/v5/ibm/backups/{backup_id}": {
+      "get": {
+        "operationId": "get_backup_info",
+        "x-mcle-iam-action": "databases.backups.read"
+      }
+    },
+    "/v5/ibm/deployments/{id}/point_in_time_recovery_data": {
+      "get": {
+        "operationId": "get_pitr_data",
+        "x-mcle-iam-action": "databases.deployment.read"
+      }
+    },
+    "/v5/ibm/deployments/{id}/groups": {
+      "get": {
+        "operationId": "list_deployment_scaling_groups",
+        "x-mcle-iam-action": "databases.groups.read"
+      }
+    },
+    "/v5/ibm/deployment_types/{type}/groups": {
+      "get": {
+        "operationId": "get_default_scaling_groups",
+        "x-mcle-iam-action": "databases.groups.read"
+      }
+    },
+    "/v5/ibm/deployments/{id}/groups/{group_id}": {
+      "patch": {
+        "operationId": "set_deployment_scaling_group",
+        "x-mcle-iam-action": "databases.groups.update"
+      }
+    },
+    "/v5/ibm/deployments/{id}/groups/{group_id}/autoscaling": {
+      "get": {
+        "operationId": "get_autoscaling_conditions",
+        "x-mcle-iam-action": "databases.autoscaling.read"
+      },
+      "patch": {
+        "operationId": "set_autoscaling_conditions",
+        "x-mcle-iam-action": "databases.autoscaling.update"
+      }
+    },
+    "/v5/ibm/deployments/{id}/allowlists/ip_addresses": {
+      "get": {
+        "operationId": "get_allowlist",
+        "x-mcle-iam-action": "databases.allowlist.read"
+      },
+      "put": {
+        "operationId": "set_allowlist",
+        "x-mcle-iam-action": "databases.allowlist.update"
+      },
+      "post": {
+        "operationId": "add_allowlist_entry",
+        "x-mcle-iam-action": "databases.allowlist.update"
+      }
+    },
+    "/v5/ibm/deployments/{id}/allowlists/ip_addresses/{ipaddress}": {
+      "delete": {
+        "operationId": "delete_allowlist_entry",
+        "x-mcle-iam-action": "databases.allowlist.update"
+      }
+    }
+  }
+}
