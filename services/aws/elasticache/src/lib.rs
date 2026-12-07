@@ -79,6 +79,9 @@ const SERVERLESS: Kind = Kind {
     not_found: ("ServerlessCacheNotFoundFault", 404),
     exists: "ServerlessCacheAlreadyExistsFault",
 };
+/// Every region has a built-in user named "default" that user groups may list.
+const DEFAULT_USER: &str = "default";
+
 const USER: Kind = Kind {
     ty: "user",
     id_field: "UserId",
@@ -848,6 +851,22 @@ impl ElastiCache {
                         })
                         .collect::<Vec<_>>());
                 }
+                let add = strings(b.get("UserGroupIdsToAdd"));
+                let remove = strings(b.get("UserGroupIdsToRemove"));
+                let _guard =
+                    (!add.is_empty() || !remove.is_empty()).then(|| self.lock_membership());
+                if _guard.is_some() {
+                    let mut groups = strings(body.get("UserGroupIds"));
+                    groups.retain(|g| !remove.iter().any(|r| r.eq_ignore_ascii_case(g)));
+                    for g in add {
+                        let g = str_of(&self.find(ctx, USER_GROUP, &g)?.body, "UserGroupId")
+                            .to_string();
+                        if !groups.iter().any(|x| x.eq_ignore_ascii_case(&g)) {
+                            groups.push(g);
+                        }
+                    }
+                    body["UserGroupIds"] = json!(groups);
+                }
                 if let Some(s) = body["_settings"].as_object_mut() {
                     for (k, v) in b.as_object().into_iter().flatten() {
                         s.insert(k.clone(), v.clone());
@@ -1081,7 +1100,11 @@ impl ElastiCache {
     fn user_ids(&self, ctx: &RequestContext, ids: &[String]) -> Result<Vec<String>, CloudError> {
         let mut out: Vec<String> = Vec::new();
         for u in ids {
-            let id = str_of(&self.find(ctx, USER, u)?.body, "UserId").to_string();
+            let id = match self.find(ctx, USER, u) {
+                Ok(rec) => str_of(&rec.body, "UserId").to_string(),
+                Err(_) if u.eq_ignore_ascii_case(DEFAULT_USER) => DEFAULT_USER.to_string(),
+                Err(e) => return Err(e),
+            };
             if !out.iter().any(|o| o.eq_ignore_ascii_case(&id)) {
                 out.push(id);
             }

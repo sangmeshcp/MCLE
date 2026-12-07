@@ -32,6 +32,50 @@ fn destination_type(resource: &str) -> &'static str {
     }
 }
 
+fn one_or_many(v: &Value) -> Vec<&Value> {
+    match v {
+        Value::Array(a) => a.iter().collect(),
+        Value::Null => Vec::new(),
+        v => vec![v],
+    }
+}
+
+/// Whether a destination policy lets `account` call CreateDelivery: a matching Allow and no matching Deny.
+fn policy_allows(policy: &str, account: &str) -> bool {
+    let Ok(doc) = serde_json::from_str::<Value>(policy) else {
+        return false;
+    };
+    let principal_matches = |p: &Value| {
+        let names = match p {
+            Value::Object(o) => o.get("AWS").map(one_or_many).unwrap_or_default(),
+            p => vec![p],
+        };
+        names
+            .iter()
+            .filter_map(|n| n.as_str())
+            .any(|n| n == "*" || n == account || n.split(':').nth(4) == Some(account))
+    };
+    let action_matches = |a: &Value| {
+        one_or_many(a).iter().filter_map(|a| a.as_str()).any(|a| {
+            a == "*"
+                || a.eq_ignore_ascii_case("logs:*")
+                || a.eq_ignore_ascii_case("logs:CreateDelivery")
+        })
+    };
+    let mut allowed = false;
+    for st in one_or_many(&doc["Statement"]) {
+        if !principal_matches(&st["Principal"]) || !action_matches(&st["Action"]) {
+            continue;
+        }
+        match st["Effect"].as_str() {
+            Some("Deny") => return false,
+            Some("Allow") => allowed = true,
+            _ => {}
+        }
+    }
+    allowed
+}
+
 fn tags(b: &Value) -> Value {
     b.get("tags")
         .filter(|t| t.is_object())
@@ -248,7 +292,7 @@ impl Logs {
                     let caller = parent(ctx);
                     let caller = caller.split('/').next().unwrap_or_default();
                     let policy = dest.body["_policy"].as_str().unwrap_or_default();
-                    if !policy.contains(caller) && !policy.contains("\"*\"") {
+                    if !policy_allows(policy, caller) {
                         return Err(error(
                             ErrorKind::AccessDenied,
                             "AccessDeniedException",
@@ -332,9 +376,15 @@ impl Logs {
         } else {
             rec.body["arn"].clone()
         };
+        // Deliveries in other accounts can point at this destination.
+        let scope = if field == "deliverySourceName" {
+            parent(ctx)
+        } else {
+            String::new()
+        };
         let in_use = self
             .engine
-            .list(&ctx.sandbox, DELIVERY, &parent(ctx))
+            .list(&ctx.sandbox, DELIVERY, &scope)
             .iter()
             .any(|d| d.body[field] == key);
         if in_use {
@@ -346,5 +396,32 @@ impl Logs {
         }
         self.engine.delete(&ctx.sandbox, ty, &rec.id);
         Ok(json!({}))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::policy_allows;
+    use serde_json::json;
+
+    fn doc(statements: serde_json::Value) -> String {
+        json!({"Version": "2012-10-17", "Statement": statements}).to_string()
+    }
+
+    #[test]
+    fn destination_policy_needs_a_matching_allow_without_deny() {
+        let allow = json!({"Effect": "Allow", "Principal": {"AWS": "111111111111"},
+                           "Action": "logs:CreateDelivery", "Resource": "*"});
+        assert!(policy_allows(&doc(allow.clone()), "111111111111"));
+        assert!(!policy_allows(&doc(allow.clone()), "222222222222"));
+        let root = json!({"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::222222222222:root"]},
+                          "Action": ["logs:*"]});
+        assert!(policy_allows(&doc(root), "222222222222"));
+        let other_action =
+            json!({"Effect": "Allow", "Principal": "*", "Action": "logs:PutLogEvents"});
+        assert!(!policy_allows(&doc(other_action), "111111111111"));
+        let deny = json!({"Effect": "Deny", "Principal": "*", "Action": "*"});
+        assert!(!policy_allows(&doc(json!([allow, deny])), "111111111111"));
+        assert!(!policy_allows("111111111111", "111111111111"));
     }
 }

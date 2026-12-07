@@ -195,7 +195,16 @@ impl Dax {
         if names.is_empty() {
             let mut recs = self.engine.list(&ctx.sandbox, kind.ty, &parent(ctx));
             recs.sort_by_key(|r| r.created);
-            return Ok(recs.into_iter().map(|r| public(r.body)).collect());
+            let builtin = (kind.ty == PARAMETER_GROUP.ty)
+                .then(|| {
+                    self.parameter_body(ctx, DEFAULT_PARAMETER_GROUP)
+                        .map(public)
+                })
+                .transpose()?;
+            return Ok(builtin
+                .into_iter()
+                .chain(recs.into_iter().map(|r| public(r.body)))
+                .collect());
         }
         names
             .iter()
@@ -324,6 +333,23 @@ impl Dax {
         b: &Value,
     ) -> Result<Value, CloudError> {
         let name = str_of(b, "ParameterGroupName");
+        if name.eq_ignore_ascii_case(DEFAULT_PARAMETER_GROUP) {
+            match op {
+                "CreateParameterGroup" => {
+                    return Err(fault(
+                        "ParameterGroupAlreadyExistsFault",
+                        format!("Parameter group {name} already exists."),
+                    ))
+                }
+                "UpdateParameterGroup" | "DeleteParameterGroup" => {
+                    return Err(fault(
+                        "InvalidParameterGroupStateFault",
+                        "The default parameter group cannot be modified or deleted.",
+                    ))
+                }
+                _ => {}
+            }
+        }
         match op {
             "CreateParameterGroup" => {
                 let body = json!({

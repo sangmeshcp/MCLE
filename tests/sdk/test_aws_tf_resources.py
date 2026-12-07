@@ -40,6 +40,12 @@ def test_dax(sandbox):
     assert params == {"query-ttl-millis": "1000", "record-ttl-millis": "300000"}
     assert len(dax.describe_default_parameters()["Parameters"]) == 2
     assert dax.describe_events()["Events"] == []
+    groups = [g["ParameterGroupName"] for g in dax.describe_parameter_groups()["ParameterGroups"]]
+    assert groups == ["default.dax1.0", "pg"]
+    for call in (lambda: dax.create_parameter_group(ParameterGroupName="default.dax1.0"),
+                 lambda: dax.delete_parameter_group(ParameterGroupName="default.dax1.0")):
+        with pytest.raises(ClientError):
+            call()
 
     c = dax.create_cluster(ClusterName="c", NodeType="dax.t3.small", ReplicationFactor=1, IamRoleArn=ROLE,
                            SubnetGroupName="sn", Tags=[{"Key": "a", "Value": "1"}])["Cluster"]
@@ -133,6 +139,16 @@ def test_ecr_elasticache_s3_cloudfront(sandbox):
     assert ec.describe_users(UserId="u2")["Users"][0]["Authentication"]["Type"] == "no-password"
     ec.delete_user(UserId="u2")
     assert ec.describe_user_groups(UserGroupId="g")["UserGroups"][0]["UserIds"] == ["u1"]
+    ec.create_user_group(UserGroupId="d", Engine="redis", UserIds=["default"])
+    ec.create_replication_group(ReplicationGroupId="rg", ReplicationGroupDescription="r",
+                                CacheNodeType="cache.t3.micro", Engine="redis")
+    rg = ec.modify_replication_group(ReplicationGroupId="rg", UserGroupIdsToAdd=["G"])["ReplicationGroup"]
+    assert rg["UserGroupIds"] == ["g"]
+    with pytest.raises(ClientError):
+        ec.delete_user_group(UserGroupId="g")
+    rg = ec.modify_replication_group(ReplicationGroupId="rg", UserGroupIdsToRemove=["g"])["ReplicationGroup"]
+    assert rg["UserGroupIds"] == []
+    ec.delete_user_group(UserGroupId="g")
 
     s3 = client(sandbox, "s3")
     s3.create_bucket(Bucket="m")
@@ -189,3 +205,6 @@ def test_log_deliveries(sandbox):
     assert [s["name"] for s in logs.describe_delivery_sources()["deliverySources"]] == ["src"]
     assert [s["name"] for s in logs.describe_delivery_destinations()["deliveryDestinations"]] == ["dst"]
     assert [x["id"] for x in logs.describe_deliveries()["deliveries"]] == [d["id"]]
+    with pytest.raises(ClientError) as e:
+        logs.delete_delivery_destination(name="dst")
+    assert e.value.response["Error"]["Code"] == "ConflictException"
