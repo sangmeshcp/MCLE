@@ -807,7 +807,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/platform-services-go-sdk"
-tracks_ref = "v0.103.2"
+tracks_ref = "v0.103.6"
 
 [[spec]]
 path = "specs/ibm/api/iamidentity.json"
@@ -817,7 +817,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/platform-services-go-sdk"
-tracks_ref = "v0.103.2"
+tracks_ref = "v0.103.6"
 
 [[spec]]
 path = "specs/aws/api/ecr.json"
@@ -883,7 +883,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/platform-services-go-sdk"
-tracks_ref = "v0.103.2"
+tracks_ref = "v0.103.6"
 
 [[spec]]
 path = "specs/ibm/api/usermanagement.json"
@@ -893,7 +893,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/platform-services-go-sdk"
-tracks_ref = "v0.103.2"
+tracks_ref = "v0.103.6"
 
 [[spec]]
 path = "specs/ibm/api/globalcatalog.json"
@@ -903,7 +903,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/platform-services-go-sdk"
-tracks_ref = "v0.103.2"
+tracks_ref = "v0.103.6"
 
 [[spec]]
 path = "specs/ibm/api/globaltagging.json"
@@ -913,7 +913,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/platform-services-go-sdk"
-tracks_ref = "v0.103.2"
+tracks_ref = "v0.103.6"
 
 [[spec]]
 path = "specs/ibm/api/vpc.json"
@@ -933,7 +933,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/keyprotect-go-client"
-tracks_ref = "v0.17.2"
+tracks_ref = "v0.17.4"
 
 [[spec]]
 path = "specs/ibm/api/secretsmanager.json"
@@ -943,7 +943,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/secrets-manager-go-sdk"
-tracks_ref = "v2.0.24"
+tracks_ref = "v2.0.27"
 
 [[spec]]
 path = "specs/ibm/api/codeengine.json"
@@ -953,7 +953,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/code-engine-go-sdk"
-tracks_ref = "v6.0.20"
+tracks_ref = "v6.0.37"
 
 [[spec]]
 path = "specs/ibm/api/containerregistry.json"
@@ -963,7 +963,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/container-registry-go-sdk"
-tracks_ref = "v1.4.0"
+tracks_ref = "v1.4.1"
 
 [[spec]]
 path = "specs/ibm/api/transitgateway.json"
@@ -973,7 +973,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/networking-go-sdk"
-tracks_ref = "v0.55.0"
+tracks_ref = "v0.56.3"
 
 [[spec]]
 path = "specs/ibm/api/dnssvcs.json"
@@ -983,7 +983,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/networking-go-sdk"
-tracks_ref = "v0.55.0"
+tracks_ref = "v0.56.3"
 
 [[spec]]
 path = "specs/ibm/api/atracker.json"
@@ -993,7 +993,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/platform-services-go-sdk"
-tracks_ref = "v0.103.2"
+tracks_ref = "v0.103.6"
 
 [[spec]]
 path = "specs/ibm/api/eventnotifications.json"
@@ -1003,7 +1003,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/event-notifications-go-admin-sdk"
-tracks_ref = "v0.25.0"
+tracks_ref = "v0.26.0"
 
 [[spec]]
 path = "specs/ibm/api/cos.json"
@@ -1013,7 +1013,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/ibm-cos-sdk-go"
-tracks_ref = "v1.12.2"
+tracks_ref = "v1.15.2"
 
 [[spec]]
 path = "specs/ibm/api/cosconfig.json"
@@ -1023,7 +1023,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/ibm-cos-sdk-go-config"
-tracks_ref = "v2.3.0"
+tracks_ref = "v2.3.1"
 
 [[spec]]
 path = "specs/ibm/api/iamaccessgroups.json"
@@ -1033,7 +1033,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/platform-services-go-sdk"
-tracks_ref = "v0.103.2"
+tracks_ref = "v0.103.6"
 
 [[spec]]
 path = "specs/ibm/api/iampolicymanagement.json"
@@ -1043,7 +1043,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/platform-services-go-sdk"
-tracks_ref = "v0.103.2"
+tracks_ref = "v0.103.6"
 
 [[spec]]
 path = "specs/ibm/api/cbr.json"
@@ -1053,7 +1053,7 @@ ref = "UNPINNED"
 license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/platform-services-go-sdk"
-tracks_ref = "v0.103.2"
+tracks_ref = "v0.103.6"
 
 [[spec]]
 path = "specs/azure/api/appinsights-components.json"
