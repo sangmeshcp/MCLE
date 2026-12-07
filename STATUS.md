@@ -71,7 +71,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 36 | 5 | 0 | 459/459 |
-| gcp | [Artifact Registry](#gcp-artifactregistry) | T1 | custom | 76 | 68 | 8 | 0 | 0 | 76/76 |
+| gcp | [Artifact Registry](#gcp-artifactregistry) | T1 | custom | 76 | 55 | 8 | 13 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T1 | custom | 32 | 11 | 4 | 17 | 0 | 32/32 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 55 | 6 | 26 | 0 | 87/87 |
@@ -104,7 +104,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
-| ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
+| ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
@@ -123,7 +123,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 110 | 0 | 0 | 110/110 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
-| oci | [Artifacts and Container Registry](#oci-artifacts) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
+| oci | [Artifacts and Container Registry](#oci-artifacts) | T1 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 16 | 0 | 0 | 16/16 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 120 | 0 | 0 | 120/120 |
@@ -5362,8 +5362,8 @@ Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/ar
 | `projects.locations.repositories.checkPrewarmedArtifact` | L0 | — | `artifactregistry.repositories.checkPrewarmedArtifact` | — | none | control |
 | `projects.locations.repositories.create` | L1 | ✔ | `artifactregistry.repositories.create` | repository:Create | create | control |
 | `projects.locations.repositories.delete` | L1 | ✔ | `artifactregistry.repositories.delete` | repository:Delete | delete | control |
-| `projects.locations.repositories.dockerImages.get` | L0 | — | `artifactregistry.dockerImages.get` | — | none | control |
-| `projects.locations.repositories.dockerImages.list` | L0 | — | `artifactregistry.dockerImages.list` | — | none | control |
+| `projects.locations.repositories.dockerImages.get` | L2 | ✔ | `artifactregistry.dockerImages.get` | custom | none | control |
+| `projects.locations.repositories.dockerImages.list` | L2 | ✔ | `artifactregistry.dockerImages.list` | custom | none | control |
 | `projects.locations.repositories.exportArtifact` | L0 | — | `artifactregistry.repositories.exportArtifact` | — | action | control |
 | `projects.locations.repositories.files.delete` | L0 | — | `artifactregistry.files.delete` | — | delete | control |
 | `projects.locations.repositories.files.download` | L0 | — | `artifactregistry.files.download` | — | none | control |
@@ -5388,19 +5388,19 @@ Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/ar
 | `projects.locations.repositories.mavenArtifacts.list` | L0 | — | `artifactregistry.mavenArtifacts.list` | — | none | control |
 | `projects.locations.repositories.npmPackages.get` | L0 | — | `artifactregistry.npmPackages.get` | — | none | control |
 | `projects.locations.repositories.npmPackages.list` | L0 | — | `artifactregistry.npmPackages.list` | — | none | control |
-| `projects.locations.repositories.packages.delete` | L0 | — | `artifactregistry.packages.delete` | — | delete | control |
-| `projects.locations.repositories.packages.get` | L0 | — | `artifactregistry.packages.get` | — | none | control |
-| `projects.locations.repositories.packages.list` | L0 | — | `artifactregistry.packages.list` | — | none | control |
+| `projects.locations.repositories.packages.delete` | L2 | ✔ | `artifactregistry.packages.delete` | custom | delete | control |
+| `projects.locations.repositories.packages.get` | L2 | ✔ | `artifactregistry.packages.get` | custom | none | control |
+| `projects.locations.repositories.packages.list` | L2 | ✔ | `artifactregistry.packages.list` | custom | none | control |
 | `projects.locations.repositories.packages.patch` | L0 | — | `artifactregistry.packages.update` | — | none | control |
-| `projects.locations.repositories.packages.tags.create` | L0 | — | `artifactregistry.tags.create` | — | none | control |
-| `projects.locations.repositories.packages.tags.delete` | L0 | — | `artifactregistry.tags.delete` | — | none | control |
-| `projects.locations.repositories.packages.tags.get` | L0 | — | `artifactregistry.tags.get` | — | none | control |
-| `projects.locations.repositories.packages.tags.list` | L0 | — | `artifactregistry.tags.list` | — | none | control |
-| `projects.locations.repositories.packages.tags.patch` | L0 | — | `artifactregistry.tags.update` | — | none | control |
+| `projects.locations.repositories.packages.tags.create` | L2 | ✔ | `artifactregistry.tags.create` | custom | none | control |
+| `projects.locations.repositories.packages.tags.delete` | L2 | ✔ | `artifactregistry.tags.delete` | custom | none | control |
+| `projects.locations.repositories.packages.tags.get` | L2 | ✔ | `artifactregistry.tags.get` | custom | none | control |
+| `projects.locations.repositories.packages.tags.list` | L2 | ✔ | `artifactregistry.tags.list` | custom | none | control |
+| `projects.locations.repositories.packages.tags.patch` | L2 | ✔ | `artifactregistry.tags.update` | custom | none | control |
 | `projects.locations.repositories.packages.versions.batchDelete` | L0 | — | `artifactregistry.versions.batchDelete` | — | action | control |
-| `projects.locations.repositories.packages.versions.delete` | L0 | — | `artifactregistry.versions.delete` | — | delete | control |
-| `projects.locations.repositories.packages.versions.get` | L0 | — | `artifactregistry.versions.get` | — | none | control |
-| `projects.locations.repositories.packages.versions.list` | L0 | — | `artifactregistry.versions.list` | — | none | control |
+| `projects.locations.repositories.packages.versions.delete` | L2 | ✔ | `artifactregistry.versions.delete` | custom | delete | control |
+| `projects.locations.repositories.packages.versions.get` | L2 | ✔ | `artifactregistry.versions.get` | custom | none | control |
+| `projects.locations.repositories.packages.versions.list` | L2 | ✔ | `artifactregistry.versions.list` | custom | none | control |
 | `projects.locations.repositories.packages.versions.patch` | L0 | — | `artifactregistry.versions.update` | — | none | control |
 | `projects.locations.repositories.patch` | L1 | ✔ | `artifactregistry.repositories.update` | repository:Update | none | control |
 | `projects.locations.repositories.prewarmArtifact` | L0 | — | `artifactregistry.repositories.prewarmArtifact` | — | action | control |
@@ -8119,9 +8119,16 @@ Container Registry — `mcle-svc-ibm-containerregistry` — spec `specs/ibm/api/
 |---|---|---|---|---|---|---|
 | `assign_namespace` | L1 | ✔ | `container-registry.namespace.update` | custom | none | control |
 | `create_namespace` | L1 | ✔ | `container-registry.namespace.create` | custom | none | control |
+| `delete_image` | L2 | ✔ | `container-registry.image.delete` | custom | none | control |
+| `delete_image_tag` | L2 | ✔ | `container-registry.image.untag` | custom | none | control |
 | `delete_namespace` | L1 | ✔ | `container-registry.namespace.delete` | custom | none | control |
+| `get_image_manifest` | L2 | ✔ | `container-registry.image.inspect` | custom | none | control |
+| `inspect_image` | L2 | ✔ | `container-registry.image.inspect` | custom | none | control |
+| `list_image_digests` | L2 | ✔ | `container-registry.image.list` | custom | none | control |
+| `list_images` | L2 | ✔ | `container-registry.image.list` | custom | none | control |
 | `list_namespace_details` | L1 | ✔ | `container-registry.namespace.list` | custom | none | control |
 | `list_namespaces` | L1 | ✔ | `container-registry.namespace.list` | custom | none | control |
+| `tag_image` | L2 | ✔ | `container-registry.image.tag` | custom | none | control |
 
 ### ibm-cos
 
@@ -8556,10 +8563,14 @@ Artifacts and Container Registry — `mcle-svc-oci-artifacts` — spec `specs/oc
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateContainerRepository` | L1 | ✔ | `REPOSITORY_CREATE` | custom | none | control |
-| `DeleteContainerRepository` | L1 | ✔ | `REPOSITORY_DELETE` | custom | none | control |
-| `GetContainerRepository` | L1 | ✔ | `REPOSITORY_READ` | custom | none | control |
-| `ListContainerRepositories` | L1 | ✔ | `REPOSITORY_INSPECT` | custom | none | control |
+| `CreateContainerRepository` | L2 | ✔ | `REPOSITORY_CREATE` | custom | none | control |
+| `DeleteContainerImage` | L2 | ✔ | `REPOSITORY_MANAGE` | custom | none | control |
+| `DeleteContainerRepository` | L2 | ✔ | `REPOSITORY_DELETE` | custom | none | control |
+| `GetContainerImage` | L2 | ✔ | `REPOSITORY_READ` | custom | none | control |
+| `GetContainerRepository` | L2 | ✔ | `REPOSITORY_READ` | custom | none | control |
+| `ListContainerImages` | L2 | ✔ | `REPOSITORY_INSPECT` | custom | none | control |
+| `ListContainerRepositories` | L2 | ✔ | `REPOSITORY_INSPECT` | custom | none | control |
+| `RemoveContainerVersion` | L2 | ✔ | `REPOSITORY_MANAGE` | custom | none | control |
 | `UpdateContainerRepository` | L1 | ✔ | `REPOSITORY_UPDATE` | custom | none | control |
 
 ### oci-auth

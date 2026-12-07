@@ -2602,10 +2602,12 @@ dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-registry",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -3096,6 +3098,7 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
+ "mcle-engine-registry",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -3354,10 +3357,12 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
+ "mcle-engine-registry",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -3717,6 +3722,7 @@ dependencies = [
  "mcle-engine-registry",
  "mcle-sdk",
  "serde_json",
+ "time",
  "tokio",
  "tokio-rustls",
  "tracing",

@@ -1,5 +1,11 @@
 # verifies(L2): aws/ecr: CreateRepository, DescribeRepositories, DeleteRepository, GetAuthorizationToken
 # verifies(L2): aws/ecr: DescribeImages, ListImages, BatchGetImage, BatchDeleteImage, PutImage
+# verifies(L2): gcp/artifactregistry: projects.locations.repositories.dockerImages.list, projects.locations.repositories.dockerImages.get, projects.locations.repositories.packages.list, projects.locations.repositories.packages.get, projects.locations.repositories.packages.delete
+# verifies(L2): gcp/artifactregistry: projects.locations.repositories.packages.versions.list, projects.locations.repositories.packages.versions.get, projects.locations.repositories.packages.versions.delete
+# verifies(L2): gcp/artifactregistry: projects.locations.repositories.packages.tags.list, projects.locations.repositories.packages.tags.get, projects.locations.repositories.packages.tags.create, projects.locations.repositories.packages.tags.patch, projects.locations.repositories.packages.tags.delete
+# verifies(L2): oci/artifacts: CreateContainerRepository, GetContainerRepository, ListContainerRepositories, DeleteContainerRepository
+# verifies(L2): oci/artifacts: ListContainerImages, GetContainerImage, DeleteContainerImage, RemoveContainerVersion
+# verifies(L2): ibm/containerregistry: list_images, list_image_digests, tag_image, delete_image, inspect_image, get_image_manifest, delete_image_tag
 # verifies(L2): aws/ecr: BatchCheckLayerAvailability, InitiateLayerUpload, UploadLayerPart, CompleteLayerUpload, GetDownloadUrlForLayer
 import base64
 import hashlib
@@ -9,6 +15,7 @@ import urllib.error
 import urllib.request
 
 import boto3
+import oci
 import oras.client
 import pytest
 from botocore.exceptions import ClientError
@@ -38,11 +45,12 @@ def code(e):
     return e.value.response["Error"]["Code"]
 
 
-def oras_login(ecr, registry):
+def oras_login(ecr, registry, tmp_path):
     token = ecr.get_authorization_token()["authorizationData"][0]
     user, password = base64.b64decode(token["authorizationToken"]).decode().split(":", 1)
     c = oras.client.OrasClient(hostname=registry, insecure=True)
-    c.login(username=user, password=password, hostname=registry)
+    c.login(username=user, password=password, hostname=registry,
+            config_path=str(tmp_path / "docker.json"))
     return c, token
 
 
@@ -89,7 +97,7 @@ def test_oras_push_pull_catalog_and_referrers(registry, tmp_path):
 def test_ecr_images_pushed_through_the_registry(ecr, registry, tmp_path):
     repo = ecr.create_repository(repositoryName="web")["repository"]
     assert repo["repositoryUri"] == f"{registry}/web"
-    c, token = oras_login(ecr, registry)
+    c, token = oras_login(ecr, registry, tmp_path)
     assert token["proxyEndpoint"] == f"http://{registry}"
     os.chdir(tmp_path)
     (tmp_path / "app.bin").write_bytes(b"binary")
@@ -171,3 +179,176 @@ def test_ecr_layer_upload_api(ecr):
         ecr.put_image(repositoryName="api", imageManifest=json.dumps(bad), imageTag="v3")
     assert code(e) == "LayersNotFoundException"
     ecr.delete_repository(repositoryName="api", force=True)
+
+
+def push(registry, repo, tag, files, tmp_path):
+    c = oras.client.OrasClient(hostname=registry, insecure=True)
+    os.chdir(tmp_path)
+    for name, data in files.items():
+        (tmp_path / name).write_bytes(data)
+    c.push(target=f"{registry}/{repo}:{tag}", files=list(files))
+    return c
+
+
+def test_artifact_registry_docker_images(mcle, registry, tmp_path):
+    from google.api_core import exceptions as ex
+    from google.api_core.client_options import ClientOptions
+    from google.auth.credentials import AnonymousCredentials
+    from google.cloud import artifactregistry_v1 as ar
+
+    c = ar.ArtifactRegistryClient(transport="rest", credentials=AnonymousCredentials(),
+                                  client_options=ClientOptions(api_endpoint=mcle))
+    parent = "projects/p1/locations/us-central1"
+    c.create_repository(parent=parent, repository_id="images",
+                        repository=ar.Repository(format_=ar.Repository.Format.DOCKER)).result()
+    repo = c.get_repository(name=f"{parent}/repositories/images")
+    assert repo.registry_uri == f"{registry}/p1/images"
+    push(registry, "p1/images/web/api", "v1", {"a.txt": b"one"}, tmp_path)
+    push(registry, "p1/images/worker", "v1", {"b.txt": b"two"}, tmp_path)
+
+    imgs = list(c.list_docker_images(parent=repo.name))
+    assert sorted(i.uri.split("@")[0] for i in imgs) == [f"{registry}/p1/images/web/api",
+                                                         f"{registry}/p1/images/worker"]
+    web = next(i for i in imgs if "web" in i.uri)
+    assert list(web.tags) == ["v1"]
+    assert web.image_size_bytes > 0
+    assert c.get_docker_image(name=web.name).uri == web.uri
+
+    pkgs = sorted(p.name for p in c.list_packages(parent=repo.name))
+    assert pkgs == [f"{repo.name}/packages/web%2Fapi", f"{repo.name}/packages/worker"]
+    pkg = pkgs[0]
+    versions = list(c.list_versions(parent=pkg))
+    digest = web.uri.split("@")[1]
+    assert [v.name for v in versions] == [f"{pkg}/versions/{digest}"]
+    c.create_tag(parent=pkg, tag_id="stable", tag=ar.Tag(version=versions[0].name))
+    assert sorted(t.name.rsplit("/", 1)[1] for t in c.list_tags(parent=pkg)) == ["stable", "v1"]
+    assert c.get_tag(name=f"{pkg}/tags/stable").version == versions[0].name
+    c.update_tag(tag=ar.Tag(name=f"{pkg}/tags/stable", version=versions[0].name), update_mask={"paths": ["version"]})
+    c.delete_tag(name=f"{pkg}/tags/stable")
+    with pytest.raises(ex.Conflict):
+        c.delete_version(name=versions[0].name).result()
+    c.delete_version(request=ar.DeleteVersionRequest(name=versions[0].name, force=True)).result()
+    assert list(c.list_versions(parent=pkg)) == []
+    c.delete_package(name=f"{repo.name}/packages/worker").result()
+    with pytest.raises(ex.NotFound):
+        c.get_package(name=f"{repo.name}/packages/worker")
+    with pytest.raises(ex.NotFound):
+        list(c.list_docker_images(parent=f"{parent}/repositories/missing"))
+
+
+def test_acr_data_plane(mcle, registry, tmp_path):
+    from azure.containerregistry import ContainerRegistryClient
+    from azure.core.exceptions import ResourceNotFoundError
+
+    ca = tmp_path / "ca.pem"
+    ca.write_bytes(urllib.request.urlopen(f"{mcle}/_mcle/ca.pem").read())
+    push(registry, "acr/app", "v1", {"c.txt": b"three"}, tmp_path)
+    c = ContainerRegistryClient(f"https://{registry}", audience="https://management.azure.com",
+                                connection_verify=str(ca))
+    assert "acr/app" in list(c.list_repository_names())
+    props = c.get_repository_properties("acr/app")
+    assert (props.tag_count, props.manifest_count) == (1, 1)
+    tag = c.get_tag_properties("acr/app", "v1")
+    manifests = list(c.list_manifest_properties("acr/app"))
+    assert [m.digest for m in manifests] == [tag.digest]
+    assert manifests[0].tags == ["v1"]
+
+    c.update_tag_properties("acr/app", "v1", can_write=False)
+    assert c.get_tag_properties("acr/app", "v1").can_write is False
+    c.update_manifest_properties("acr/app", tag.digest, can_delete=False)
+    assert c.get_manifest_properties("acr/app", tag.digest).can_delete is False
+
+    got = c.get_manifest("acr/app", "v1")
+    assert got.digest == tag.digest
+    with open(tmp_path / "blob.bin", "wb") as f:
+        f.write(b"payload")
+    with open(tmp_path / "blob.bin", "rb") as f:
+        digest, size = c.upload_blob("acr/app", f)
+    assert size == 7
+    assert b"".join(c.download_blob("acr/app", digest)) == b"payload"
+    c.set_manifest("acr/app", got.manifest, tag="v2")
+    assert sorted(t.name for t in c.list_tag_properties("acr/app")) == ["v1", "v2"]
+    c.delete_tag("acr/app", "v2")
+    c.delete_repository("acr/app")
+    with pytest.raises(ResourceNotFoundError):
+        c.get_repository_properties("acr/app")
+
+
+def test_oci_container_images(mcle, registry, tmp_path):
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    key_file = tmp_path / "key.pem"
+    key_file.write_bytes(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.TraditionalOpenSSL,
+                                           serialization.NoEncryption()))
+    fp = "aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99"
+    cfg = {"region": "us-ashburn-1", "tenancy": "ocid1.tenancy.oc1..t", "user": "ocid1.user.oc1..u",
+           "fingerprint": fp, "key_file": str(key_file)}
+    signer = oci.signer.Signer(cfg["tenancy"], cfg["user"], fp, str(key_file))
+    c = oci.artifacts.ArtifactsClient(cfg, signer=signer, service_endpoint=mcle)
+    comp = "ocid1.compartment.oc1..reg"
+    repo = c.create_container_repository(oci.artifacts.models.CreateContainerRepositoryDetails(
+        compartment_id=comp, display_name="team/web")).data
+    assert repo.namespace == "mcle"
+    push(registry, "mcle/team/web", "v1", {"a.txt": b"one"}, tmp_path)
+    push(registry, "mcle/team/web", "v2", {"b.txt": b"two"}, tmp_path)
+
+    repos = c.list_container_repositories(compartment_id=comp).data
+    assert (repos.repository_count, repos.image_count) == (1, 2)
+    assert c.get_container_repository(repo.id).data.image_count == 2
+    imgs = c.list_container_images(compartment_id=comp, repository_name="team/web").data.items
+    assert sorted(i.display_name for i in imgs) == ["team/web:v1", "team/web:v2"]
+    v1 = next(i for i in imgs if i.version == "v1")
+    img = c.get_container_image(v1.id).data
+    assert img.digest == v1.digest and [v.version for v in img.versions] == ["v1"]
+    assert len(img.layers) == 1 and img.layers[0].size_in_bytes == 3
+    assert [i.version for i in c.list_container_images(compartment_id=comp, version="v2").data.items] == ["v2"]
+
+    c.remove_container_version(v1.id, oci.artifacts.models.RemoveContainerVersionDetails(version="v1"))
+    assert c.get_container_image(v1.id).data.versions == []
+    c.delete_container_image(v1.id)
+    with pytest.raises(oci.exceptions.ServiceError) as e:
+        c.get_container_image(v1.id)
+    assert e.value.status == 404
+    assert len(c.list_container_images(compartment_id=comp).data.items) == 1
+    c.delete_container_repository(repo.id)
+    assert "mcle/team/web" not in json.load(urllib.request.urlopen(authed(f"http://{registry}/v2/_catalog")))["repositories"]
+
+
+def test_ibm_container_registry_images(mcle, registry, tmp_path):
+    from ibm_cloud_sdk_core import ApiException
+    from ibm_cloud_sdk_core.authenticators import IAMAuthenticator
+    from ibm_container_registry.container_registry_v1 import ContainerRegistryV1
+
+    c = ContainerRegistryV1(authenticator=IAMAuthenticator("any-api-key", url=mcle), account="acct")
+    c.set_service_url(mcle)
+    c.set_default_headers({"Host": "us.icr.io"})
+    c.create_namespace(name="icrimages")
+    push(registry, "icrimages/app", "1.0", {"a.txt": b"one"}, tmp_path)
+    push(registry, "elsewhere/app", "1.0", {"a.txt": b"one"}, tmp_path)
+
+    imgs = c.list_images().get_result()
+    assert [i["RepoTags"] for i in imgs] == [["us.icr.io/icrimages/app:1.0"]]
+    digest = imgs[0]["Id"]
+    c.tag_image(fromimage="us.icr.io/icrimages/app:1.0", toimage="us.icr.io/icrimages/app:stable")
+    c.tag_image(fromimage="us.icr.io/icrimages/app:1.0", toimage="us.icr.io/icrimages/copy:1.0")
+    assert sorted(t for i in c.list_images(namespace="icrimages").get_result() for t in i["RepoTags"]) == [
+        "us.icr.io/icrimages/app:1.0", "us.icr.io/icrimages/app:stable", "us.icr.io/icrimages/copy:1.0"]
+    digests = c.list_image_digests(repositories=["us.icr.io/icrimages/app"]).get_result()
+    assert [d["id"] for d in digests] == [digest]
+    assert sorted(digests[0]["repoTags"]["us.icr.io/icrimages/app"]) == ["1.0", "stable"]
+
+    assert c.inspect_image(image="us.icr.io/icrimages/app:1.0").get_result()["Size"] == 3
+    assert c.get_image_manifest(image="us.icr.io/icrimages/app:stable").get_result()["layers"][0]["size"] == 3
+    assert c.delete_image_tag(image="us.icr.io/icrimages/app:stable").get_result()["Untagged"] == "us.icr.io/icrimages/app:stable"
+    res = c.delete_image(image="us.icr.io/icrimages/app:1.0").get_result()
+    assert res["Untagged"] == f"us.icr.io/icrimages/app@{digest}"
+    with pytest.raises(ApiException) as e:
+        c.inspect_image(image="us.icr.io/icrimages/app:1.0")
+    assert e.value.code == 404
+    with pytest.raises(ApiException) as e:
+        c.inspect_image(image="us.icr.io/elsewhere/app:1.0")
+    assert e.value.code == 404
+    c.delete_namespace(name="icrimages")
+    assert "icrimages/copy" not in json.load(urllib.request.urlopen(authed(f"http://{registry}/v2/_catalog")))["repositories"]

@@ -19,7 +19,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_container_image(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_container_repository(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_container_image(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -33,7 +47,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_container_images(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_container_repositories(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn remove_container_version(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -78,10 +106,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_CONTAINER_IMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_container_image(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_CONTAINER_REPOSITORY => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_container_repository(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_CONTAINER_IMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_container_image(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -92,10 +134,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_CONTAINER_IMAGES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_container_images(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_CONTAINER_REPOSITORIES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_container_repositories(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::REMOVE_CONTAINER_VERSION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.remove_container_version(ctx, Request { body, raw: input })
                     .await?,
             )
         }

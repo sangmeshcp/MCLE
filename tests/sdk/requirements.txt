@@ -38,3 +38,6 @@ confluent-kafka
 azure-eventhub
 azure-servicebus
 oras
+azure-containerregistry
+google-cloud-artifact-registry
+ibm-container-registry

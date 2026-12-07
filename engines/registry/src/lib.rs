@@ -154,6 +154,10 @@ struct Repo {
     created: Option<OffsetDateTime>,
     manifests: BTreeMap<String, Manifest>,
     tags: BTreeMap<String, String>,
+    /// Facade attributes of the repository (key ``), a tag (`tag:<name>`) or a manifest
+    /// (`manifest:<digest>`).
+    #[serde(default)]
+    meta: BTreeMap<String, Value>,
 }
 
 /// One manifest in a repository, as registry facades list images.
@@ -534,6 +538,27 @@ impl RegistryEngine {
         Ok((digest, m))
     }
 
+    /// Points `tag` at the manifest `digest`, which must exist.
+    pub fn set_tag(
+        &self,
+        sb: &SandboxId,
+        repo: &str,
+        tag: &str,
+        digest: &str,
+    ) -> Result<(), RegistryError> {
+        if !valid_tag(tag) {
+            return Err(RegistryError::TagInvalid);
+        }
+        let _g = WRITE.lock();
+        let mut r = self.repo(sb, repo)?;
+        if !r.manifests.contains_key(digest) {
+            return Err(RegistryError::ManifestUnknown);
+        }
+        r.tags.insert(tag.to_string(), digest.to_string());
+        self.repos.put(sb, repo, &r)?;
+        Ok(())
+    }
+
     /// Deletes a manifest by digest, with the tags that point at it, or just a tag.
     pub fn delete_manifest(
         &self,
@@ -615,6 +640,24 @@ impl RegistryEngine {
                 })
             })
             .collect())
+    }
+
+    pub fn meta(&self, sb: &SandboxId, repo: &str, key: &str) -> Option<Value> {
+        self.repos.get(sb, repo)?.meta.get(key).cloned()
+    }
+
+    pub fn set_meta(
+        &self,
+        sb: &SandboxId,
+        repo: &str,
+        key: &str,
+        v: Value,
+    ) -> Result<(), RegistryError> {
+        let _g = WRITE.lock();
+        let mut r = self.repo(sb, repo)?;
+        r.meta.insert(key.to_string(), v);
+        self.repos.put(sb, repo, &r)?;
+        Ok(())
     }
 
     pub fn created(&self, sb: &SandboxId, repo: &str) -> Option<OffsetDateTime> {

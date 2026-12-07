@@ -47,10 +47,23 @@ repositories.
     remain.
   - `PutImage` and the layer upload API write through the engine, with ECR's error codes.
 
+- **Other clouds.**
+  - Azure: `/acr/v1/` on the registry port serves ACR's data-plane API. Changeable attributes
+    are kept with the repository. There is no ACR management service yet, so `loginServer` is
+    not set anywhere.
+  - GCP: Artifact Registry images live under `<project>/<repository>/<image>`. Package ids are
+    the image name with `/` written `%2F`, as the real API does. Versions are digests.
+  - OCI: images live under `<namespace>/<display name>`, with the namespace `mcle` that
+    `GetNamespace` returns. An image OCID encodes its repository and digest, so no extra record
+    is kept. `ListContainerRepositories` returns a collection with counts, as the SDKs expect.
+  - IBM: images live under `<namespace>/<repo>` and are listed only for the account's
+    namespaces in the registry the request's host names. Deleting a namespace deletes its
+    images.
+  - The token challenge carries `scope`, which the ACR client requires.
+
 ## Consequences
 
 - Repository names are shared by every cloud and region in a sandbox: an ECR repository `web`
   and an image pushed to `localhost:5000/web` are the same repository.
 - Image scanning, replication, pull-through caches and lifecycle policies are not run.
-- The other clouds' registry APIs move onto the engine in a follow-up.
 - The minimum tested `oras` client is 0.2.38.

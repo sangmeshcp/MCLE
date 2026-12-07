@@ -17,6 +17,8 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Duration;
 
+mod acr;
+
 /// Maps a user name or password (e.g. a sandbox access key) to a sandbox.
 pub type Resolver = Arc<dyn Fn(&str) -> Option<SandboxId> + Send + Sync>;
 
@@ -175,6 +177,11 @@ fn target<'a>(path: &'a str) -> Option<Target<'a>> {
 }
 
 fn decode(s: &str) -> String {
+    decode_with(s, true)
+}
+
+/// Percent-decodes `s`; `plus` also turns `+` into a space, as in query strings.
+fn decode_with(s: &str, plus: bool) -> String {
     let b = s.as_bytes();
     let mut out = Vec::with_capacity(b.len());
     let mut i = 0;
@@ -189,7 +196,7 @@ fn decode(s: &str) -> String {
                 i += 3;
                 continue;
             }
-            (b'+', _) => out.push(b' '),
+            (b'+', _) if plus => out.push(b' '),
             (c, _) => out.push(c),
         }
         i += 1;
@@ -359,7 +366,7 @@ impl Registry {
             .unwrap_or("localhost")
             .to_string();
         let method = req.method().clone();
-        let path = req.uri().path().to_string();
+        let path = decode_with(req.uri().path(), false);
         let q = query(req.uri().query());
         let header = |k: &str| {
             req.headers()
@@ -401,10 +408,16 @@ impl Registry {
                 &json!({"errors": [{"code": "UNAUTHORIZED", "message": "authentication required", "detail": {}}]}),
                 &[(
                     "www-authenticate",
-                    format!("Bearer realm=\"{scheme}://{authority}/token\",service=\"mcle\""),
+                    format!(
+                        "Bearer realm=\"{scheme}://{authority}/token\",service=\"{authority}\",scope=\"{}\"",
+                        scope(&path, &method)
+                    ),
                 )],
             );
         };
+        if let Some(rest) = path.strip_prefix("/acr/v1/") {
+            return acr::handle(&self.engine, &sb, &method, rest, &q, &body, &authority);
+        }
         let Some(t) = target(&path) else {
             return error(&RegistryError::NameUnknown);
         };
@@ -590,6 +603,36 @@ impl Registry {
                 ("docker-upload-uuid", id),
             ],
         ))
+    }
+}
+
+/// The access a request needs, as a token scope: `repository:<name>:<actions>`.
+fn scope(path: &str, method: &Method) -> String {
+    let actions = match *method {
+        Method::GET | Method::HEAD => "pull",
+        Method::DELETE => "delete",
+        _ => "pull,push",
+    };
+    let name = path
+        .strip_prefix("/acr/v1/")
+        .map(|r| {
+            ["/_tags", "/_manifests"]
+                .iter()
+                .find_map(|m| r.find(m).map(|i| &r[..i]))
+                .unwrap_or(r)
+        })
+        .or_else(|| match target(path)? {
+            Target::Tags(n)
+            | Target::Manifest(n, _)
+            | Target::Blob(n, _)
+            | Target::Uploads(n)
+            | Target::Upload(n, _)
+            | Target::Referrers(n, _) => Some(n),
+            Target::Base | Target::Catalog => None,
+        });
+    match name {
+        Some(n) if n != "_catalog" => format!("repository:{n}:{actions}"),
+        _ => "registry:catalog:*".to_string(),
     }
 }
 

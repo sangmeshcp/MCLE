@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "containerregistry",
     display: "Container Registry",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "registry"],
     protocol: "ibmRest",
     signing_name: "icr",
 };
@@ -19,12 +19,19 @@ pub mod op {
     use mcle_sdk::OpId;
     pub const ASSIGN_NAMESPACE: OpId = OpId(0);
     pub const CREATE_NAMESPACE: OpId = OpId(1);
-    pub const DELETE_NAMESPACE: OpId = OpId(2);
-    pub const LIST_NAMESPACE_DETAILS: OpId = OpId(3);
-    pub const LIST_NAMESPACES: OpId = OpId(4);
+    pub const DELETE_IMAGE: OpId = OpId(2);
+    pub const DELETE_IMAGE_TAG: OpId = OpId(3);
+    pub const DELETE_NAMESPACE: OpId = OpId(4);
+    pub const GET_IMAGE_MANIFEST: OpId = OpId(5);
+    pub const INSPECT_IMAGE: OpId = OpId(6);
+    pub const LIST_IMAGE_DIGESTS: OpId = OpId(7);
+    pub const LIST_IMAGES: OpId = OpId(8);
+    pub const LIST_NAMESPACE_DETAILS: OpId = OpId(9);
+    pub const LIST_NAMESPACES: OpId = OpId(10);
+    pub const TAG_IMAGE: OpId = OpId(11);
 }
 
-pub static OPS: [OpMeta; 5] = [
+pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "assign_namespace",
         iam_action: IamAction("container-registry.namespace.update"),
@@ -48,10 +55,76 @@ pub static OPS: [OpMeta; 5] = [
         crud: None,
     },
     OpMeta {
+        name: "delete_image",
+        iam_action: IamAction("container-registry.image.delete"),
+        resource: ResourceExtractor::PathParam("image"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "delete_image_tag",
+        iam_action: IamAction("container-registry.image.untag"),
+        resource: ResourceExtractor::PathParam("image"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "delete_namespace",
         iam_action: IamAction("container-registry.namespace.delete"),
         resource: ResourceExtractor::PathParam("name"),
         level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "get_image_manifest",
+        iam_action: IamAction("container-registry.image.inspect"),
+        resource: ResourceExtractor::PathParam("image"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "inspect_image",
+        iam_action: IamAction("container-registry.image.inspect"),
+        resource: ResourceExtractor::PathParam("image"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "list_image_digests",
+        iam_action: IamAction("container-registry.image.list"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "list_images",
+        iam_action: IamAction("container-registry.image.list"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -80,6 +153,17 @@ pub static OPS: [OpMeta; 5] = [
         plane: Plane::Control,
         crud: None,
     },
+    OpMeta {
+        name: "tag_image",
+        iam_action: IamAction("container-registry.image.tag"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable {
@@ -105,12 +189,60 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(2),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/api/v1/namespaces/{name}",
+                path: "/api/v1/images/{image}",
                 query: &[],
             },
         },
         Route {
             op: OpId(3),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/api/v1/tags/{image}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(4),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/api/v1/namespaces/{name}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(5),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/v1/images/{image}/manifest",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/v1/images/{image}/json",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/api/v1/images/digests",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/api/v1/images",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/api/v1/namespaces/details",
@@ -118,10 +250,18 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(4),
+            op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/api/v1/namespaces",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(11),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/api/v1/images/tags",
                 query: &[],
             },
         },

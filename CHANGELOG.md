@@ -115,7 +115,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   monolithic uploads, cross-repository mounts, manifests by tag or digest, image indexes, tag
   and catalog listings, deletes, and the referrers API, with the Docker token flow. ECR runs on
   it at L2: `GetAuthorizationToken`, image listing, `BatchGetImage`, `PutImage`,
-  `BatchDeleteImage` and the layer upload API.
+  `BatchDeleteImage` and the layer upload API. The other clouds' registry APIs read the same
+  repositories at L2:
+  - Azure: ACR's `/acr/v1` repository, tag and manifest API.
+  - GCP: Artifact Registry Docker images, packages, versions and tags.
+  - OCI: container images, with image counts on repositories.
+  - IBM: image listing, digests, tagging, inspection and deletion.
 - **Objects:** one shared object engine provides versions and delete markers, conditional
   requests, byte ranges, prefix and delimiter listings, and multipart uploads. S3 objects run on
   it at L2, including `ListObjectVersions`, `DeleteObjects` and the multipart operations.
@@ -190,6 +195,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- OCI `ListContainerRepositories` returns a `ContainerRepositoryCollection`, not a bare array.
+- Artifact Registry long-running operations carry `OperationMetadata`, so `.result()` works.
 - SQS errors raise boto3's modelled exceptions, such as `QueueDoesNotExist`. Error responses
   now name the error shape and carry the query error code in `x-amzn-query-error`.
 - IBM COS errors are written without an XML namespace. `ibm_boto3` read the previous errors as
