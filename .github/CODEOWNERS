@@ -143,6 +143,8 @@
 /services/oci/kms/ @mcle/oci
 /services/oci/loadbalancer/ @mcle/oci
 /services/oci/logging/ @mcle/oci
+/services/oci/loggingingestion/ @mcle/oci
+/services/oci/loggingsearch/ @mcle/oci
 /services/oci/monitoring/ @mcle/oci
 /services/oci/mysql/ @mcle/oci
 /services/oci/nosql/ @mcle/oci

@@ -29,6 +29,36 @@
     "operationId": "DeleteAlarm",
     "x-mcle-iam-action": "ALARM_DELETE"
    }
+  },
+  "/20180401/metrics": {
+   "post": {
+    "operationId": "PostMetricData",
+    "x-mcle-iam-action": "METRIC_WRITE"
+   }
+  },
+  "/20180401/metrics/actions/summarizeMetricsData": {
+   "post": {
+    "operationId": "SummarizeMetricsData",
+    "x-mcle-iam-action": "METRIC_READ"
+   }
+  },
+  "/20180401/metrics/actions/listMetrics": {
+   "post": {
+    "operationId": "ListMetrics",
+    "x-mcle-iam-action": "METRIC_INSPECT"
+   }
+  },
+  "/20180401/alarms/status": {
+   "get": {
+    "operationId": "ListAlarmsStatus",
+    "x-mcle-iam-action": "ALARM_READ"
+   }
+  },
+  "/20180401/alarms/{alarmId}/history": {
+   "get": {
+    "operationId": "GetAlarmHistory",
+    "x-mcle-iam-action": "ALARM_READ"
+   }
   }
  }
 }

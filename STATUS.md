@@ -149,7 +149,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Key Management](#oci-kms) | T1 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
 | oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 43 | 0 | 43 | 0 | 0 | 43/43 |
 | oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
-| oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
+| oci | [Logging Ingestion](#oci-loggingingestion) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| oci | [Logging Search](#oci-loggingsearch) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| oci | [Monitoring](#oci-monitoring) | T1 | custom | 10 | 0 | 5 | 5 | 0 | 10/10 |
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
 | oci | [NoSQL Database](#oci-nosql) | T1 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 7 | 16 | 0 | 24/24 |
@@ -9452,6 +9454,22 @@ Logging — `mcle-svc-oci-logging` — spec `specs/oci/api/logging.json` (openap
 | `UpdateLog` | L1 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
 | `UpdateLogGroup` | L1 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
 
+### oci-loggingingestion
+
+Logging Ingestion — `mcle-svc-oci-loggingingestion` — spec `specs/oci/api/loggingingestion.json` (openapi, MCLE-authored excerpt (OCI Logging Ingestion API 20200831) @ 20200831), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `PutLogs` | L2 | ✔ | `LOG_CONTENT_PUSH` | custom | none | data |
+
+### oci-loggingsearch
+
+Logging Search — `mcle-svc-oci-loggingsearch` — spec `specs/oci/api/loggingsearch.json` (openapi, MCLE-authored excerpt (OCI Logging Search API 20190909) @ 20190909), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `SearchLogs` | L2 | ✔ | `LOG_CONTENT_READ` | custom | none | data |
+
 ### oci-monitoring
 
 Monitoring — `mcle-svc-oci-monitoring` — spec `specs/oci/api/monitoring.json` (openapi, MCLE-authored excerpt (OCI Monitoring API 20180401) @ 20180401), protocol `ociRest`
@@ -9461,7 +9479,12 @@ Monitoring — `mcle-svc-oci-monitoring` — spec `specs/oci/api/monitoring.json
 | `CreateAlarm` | L1 | ✔ | `ALARM_CREATE` | custom | none | control |
 | `DeleteAlarm` | L1 | ✔ | `ALARM_DELETE` | custom | none | control |
 | `GetAlarm` | L1 | ✔ | `ALARM_READ` | custom | none | control |
+| `GetAlarmHistory` | L2 | ✔ | `ALARM_READ` | custom | none | control |
 | `ListAlarms` | L1 | ✔ | `ALARM_INSPECT` | custom | none | control |
+| `ListAlarmsStatus` | L2 | ✔ | `ALARM_READ` | custom | none | control |
+| `ListMetrics` | L2 | ✔ | `METRIC_INSPECT` | custom | none | data |
+| `PostMetricData` | L2 | ✔ | `METRIC_WRITE` | custom | none | data |
+| `SummarizeMetricsData` | L2 | ✔ | `METRIC_READ` | custom | none | data |
 | `UpdateAlarm` | L1 | ✔ | `ALARM_UPDATE` | custom | none | control |
 
 ### oci-mysql

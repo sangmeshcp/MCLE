@@ -1,0 +1,16 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Logging Search API (excerpt)",
+  "version": "20190909"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI Logging Search API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/logging-search/20190909/) and the OCI SDK.",
+ "paths": {
+  "/20190909/search": {
+   "post": {
+    "operationId": "SearchLogs",
+    "x-mcle-iam-action": "LOG_CONTENT_READ"
+   }
+  }
+ }
+}

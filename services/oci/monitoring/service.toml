@@ -3,7 +3,7 @@ cloud = "oci"
 name = "monitoring"
 display = "Monitoring"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "telemetry"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
@@ -32,3 +32,26 @@ custom = true
 
 [ops.UpdateAlarm]
 custom = true
+
+[ops.PostMetricData]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.SummarizeMetricsData]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ListMetrics]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.ListAlarmsStatus]
+custom = true
+level = "L2"
+
+[ops.GetAlarmHistory]
+custom = true
+level = "L2"

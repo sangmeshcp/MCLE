@@ -33,7 +33,42 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_alarm_history(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_alarms(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_alarms_status(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_metrics(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn post_metric_data(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn summarize_metrics_data(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -83,9 +118,41 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_alarm(ctx, Request { body, raw: input }).await?)
         }
+        super::op::GET_ALARM_HISTORY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_alarm_history(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_ALARMS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_alarms(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_ALARMS_STATUS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_alarms_status(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_METRICS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_metrics(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::POST_METRIC_DATA => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.post_metric_data(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SUMMARIZE_METRICS_DATA => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.summarize_metrics_data(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_ALARM => {
             let body: serde_json::Value = decode(&input.body)?;

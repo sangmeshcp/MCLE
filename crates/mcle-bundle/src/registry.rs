@@ -147,6 +147,8 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("oci", "kms", "oci-kms"),
     ("oci", "loadbalancer", "oci-loadbalancer"),
     ("oci", "logging", "oci-logging"),
+    ("oci", "loggingingestion", "oci-loggingingestion"),
+    ("oci", "loggingsearch", "oci-loggingsearch"),
     ("oci", "monitoring", "oci-monitoring"),
     ("oci", "mysql", "oci-mysql"),
     ("oci", "nosql", "oci-nosql"),
@@ -568,6 +570,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "oci-logging")]
         p.services
             .push(mcle_svc_oci_logging::facade(host, &*adapter));
+        #[cfg(feature = "oci-loggingingestion")]
+        p.services
+            .push(mcle_svc_oci_loggingingestion::facade(host, &*adapter));
+        #[cfg(feature = "oci-loggingsearch")]
+        p.services
+            .push(mcle_svc_oci_loggingsearch::facade(host, &*adapter));
         #[cfg(feature = "oci-monitoring")]
         p.services
             .push(mcle_svc_oci_monitoring::facade(host, &*adapter));

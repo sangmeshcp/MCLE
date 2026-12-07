@@ -1329,6 +1329,8 @@ dependencies = [
  "mcle-svc-oci-kms",
  "mcle-svc-oci-loadbalancer",
  "mcle-svc-oci-logging",
+ "mcle-svc-oci-loggingingestion",
+ "mcle-svc-oci-loggingsearch",
  "mcle-svc-oci-monitoring",
  "mcle-svc-oci-mysql",
  "mcle-svc-oci-nosql",
@@ -3791,15 +3793,48 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-oci-loggingingestion"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-engine-telemetry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-oci-loggingsearch"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-oci",
+ "mcle-engine-telemetry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-oci-monitoring"
 version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
+ "mcle-engine-pubsub",
+ "mcle-engine-telemetry",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
