@@ -1,0 +1,44 @@
+# Object storage
+
+S3, Azure Blob storage, Cloud Storage, OCI Object Storage and IBM Cloud Object Storage keep
+their objects in one object engine. Each cloud's SDK sees its own API; underneath, the same
+rules apply. See [0023](../decisions/0023-object-engine.md).
+
+## What works
+
+- Uploads, downloads, copies, deletes and listings by prefix and delimiter, with paging.
+- Versioning, where the cloud has it: S3 and COS bucket versioning, Blob versions, Cloud
+  Storage generations and OCI object versions. Delete markers and noncurrent versions behave
+  as in each cloud.
+- Conditional requests (`If-Match`, `If-None-Match`, `If-Modified-Since`,
+  `If-Unmodified-Since`, and Cloud Storage's generation preconditions). Conditional writes are
+  atomic.
+- Byte ranges, including unsatisfiable ranges (`416`).
+- Multipart uploads: S3 and COS multipart uploads, Blob blocks and block lists, Cloud
+  Storage multipart and resumable uploads, and OCI multipart uploads. Part-size rules and
+  multipart ETags follow each cloud.
+- Copies, including S3 `UploadPartCopy`, Blob copy operations, and Cloud Storage `compose`
+  and `rewrite`; OCI `RenameObject`.
+- Object metadata, tags and content headers.
+
+## Addressing
+
+S3 and COS accept path-style (`http://localhost:4700/bucket/key`) and virtual-hosted
+requests (`bucket.s3.amazonaws.com` routed to MCLE, or `bucket.localhost` signed for S3).
+Blob storage is reached at `<account>.blob.core.windows.net`, which
+[`mcle tf`](../terraform.md) and an HTTPS proxy route to MCLE. `mcle env` exports the
+endpoint variables each SDK reads; see [Getting started](../getting-started.md).
+
+## Notifications and lifecycle
+
+| Cloud | Notifications | Lifecycle |
+|---|---|---|
+| AWS | SQS, SNS, Lambda and EventBridge, filtered by event and prefix or suffix | `Expiration`, `NoncurrentVersionExpiration` and `AbortIncompleteMultipartUpload`, with prefix, tag and size filters |
+| Azure | Event Grid system topics (`Microsoft.Storage.BlobCreated`, `BlobDeleted`) | Management policies: `baseBlob.delete` and `version.delete` rules |
+| Google Cloud | Pub/Sub notification configs (`OBJECT_FINALIZE`, `OBJECT_METADATA_UPDATE`, `OBJECT_DELETE`, `OBJECT_ARCHIVE`) | `Delete` rules on age, dates, versions, live state, prefix, suffix and storage class |
+| OCI | Object events to Events rules, which publish to Notifications topics | `DELETE` rules for objects and previous versions, `ABORT` rules for multipart uploads |
+| IBM Cloud | Not yet | The S3 lifecycle rules |
+
+Lifecycle rules run against the emulator clock each time the bucket is used. To test them,
+start with `--clock fixed:<time>` and move time forward with `POST /_mcle/clock/advance`.
+See [0027](../decisions/0027-object-events-lifecycle.md).

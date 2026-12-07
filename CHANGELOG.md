@@ -7,6 +7,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Added
+
+- **Documentation site** at <https://sangmeshcp.github.io/MCLE/>, built from `docs/` and
+  deployed to GitHub Pages. Service guides moved into a new Services section, with an
+  overview of the data planes on each cloud.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

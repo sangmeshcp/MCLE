@@ -1,0 +1,34 @@
+# Services
+
+MCLE serves the control plane of every service listed in [STATUS.md][status], so SDKs,
+CLIs and Terraform can create and manage resources. For the services below it also serves
+the data plane: objects can be stored, messages sent, functions invoked and databases
+queried, with the cloud's own behaviour.
+
+Behaviour that several clouds share lives in one engine. The S3, Blob, Cloud Storage, OCI
+Object Storage and IBM COS facades, for example, all store objects in the object engine, so
+versioning, conditional requests and multipart uploads work the same way underneath and
+differ only in each cloud's shapes and errors.
+
+| Capability | AWS | Azure | Google Cloud | OCI | IBM Cloud |
+|---|---|---|---|---|---|
+| [Object storage](storage.md) | S3 | Blob storage | Cloud Storage | Object Storage | Cloud Object Storage |
+| [Queues and topics](messaging.md) | SQS, SNS, EventBridge | Queue storage, Service Bus, Event Grid | Pub/Sub, Cloud Tasks | Queue, Notifications, Events | Event Notifications |
+| [Streams](messaging.md#streams) | Kinesis Data Streams | Event Hubs | — | Streaming | — |
+| [Functions](functions.md) | Lambda, function URLs | Azure Functions | Cloud Functions | Functions | Code Engine functions |
+| [Secrets, keys and configuration](secrets.md) | Secrets Manager, KMS, Parameter Store, AppConfig | Key Vault, App Configuration | Secret Manager, Cloud KMS, Parameter Manager | Vault secrets, Key Management | Secrets Manager, Key Protect, App Configuration |
+| [Databases](databases.md) | DynamoDB, RDS, ElastiCache | Cosmos DB, Table storage, Azure SQL, PostgreSQL, Cache for Redis | Firestore, Datastore, Cloud SQL, Memorystore | NoSQL Database, MySQL HeatWave | Cloudant, Cloud Databases |
+| [Container registries](registry.md) | ECR | — | Artifact Registry | Container Registry | Container Registry |
+| [Logs, metrics and traces](telemetry.md) | CloudWatch, CloudWatch Logs | Azure Monitor, Log Analytics, Application Insights | Cloud Logging, Monitoring, Trace | Logging, Monitoring | Cloud Logs, Cloud Monitoring |
+| [DNS and load balancers](networking.md) | Route 53, Application Load Balancer | DNS, Private DNS | Cloud DNS | DNS | DNS Services |
+
+Events flow between services as they do in the cloud. An S3 upload can notify an SQS queue,
+an SNS topic, EventBridge or a Lambda function; a Pub/Sub message can trigger a Cloud
+Function; Blob events reach Event Grid subscriptions. Any Kafka client can use the
+[Kafka wire server](messaging.md#kafka). See
+[0027](../decisions/0027-object-events-lifecycle.md).
+
+The fidelity of each operation, from CRUD to functional, is listed in [STATUS.md][status].
+A call that MCLE does not fully emulate is flagged in the [coverage report](../testing.md#coverage-report).
+
+[status]: https://github.com/sangmeshcp/MCLE/blob/main/STATUS.md
