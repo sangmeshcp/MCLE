@@ -1494,3 +1494,12 @@ license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/cloudant-python-sdk"
 tracks_ref = "0.11.15"
+
+[[spec]]
+path = "specs/oci/api/nosql.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"

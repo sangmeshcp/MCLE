@@ -144,6 +144,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
+| oci | [NoSQL Database](#oci-nosql) | T1 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 7 | 16 | 0 | 24/24 |
 | oci | [Notifications](#oci-ons) | T1 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
 | oci | [Queue](#oci-queue) | T1 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
@@ -9180,6 +9181,35 @@ MySQL HeatWave — `mcle-svc-oci-mysql` — spec `specs/oci/api/mysql.json` (ope
 | `StartDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
 | `StopDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
 | `UpdateDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
+
+### oci-nosql
+
+NoSQL Database — `mcle-svc-oci-nosql` — spec `specs/oci/api/nosql.json` (openapi, MCLE-authored excerpt (OCI NoSQL Database API 20190828) @ 20190828), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ChangeTableCompartment` | L2 | ✔ | `NOSQL_TABLE_MOVE` | custom | none | control |
+| `CreateIndex` | L2 | ✔ | `NOSQL_INDEX_CREATE` | custom | none | control |
+| `CreateTable` | L2 | ✔ | `NOSQL_TABLE_CREATE` | custom | none | control |
+| `DeleteIndex` | L2 | ✔ | `NOSQL_INDEX_DROP` | custom | none | control |
+| `DeleteRow` | L2 | ✔ | `NOSQL_ROWS_DELETE` | custom | none | data |
+| `DeleteTable` | L2 | ✔ | `NOSQL_TABLE_DROP` | custom | none | control |
+| `DeleteWorkRequest` | L2 | ✔ | `NOSQL_TABLE_ALTER` | custom | none | control |
+| `GetIndex` | L2 | ✔ | `NOSQL_TABLE_READ` | custom | none | control |
+| `GetRow` | L2 | ✔ | `NOSQL_ROWS_READ` | custom | none | data |
+| `GetTable` | L2 | ✔ | `NOSQL_TABLE_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `NOSQL_TABLE_INSPECT` | custom | none | control |
+| `ListIndexes` | L2 | ✔ | `NOSQL_TABLE_READ` | custom | none | control |
+| `ListTableUsage` | L2 | ✔ | `NOSQL_TABLE_READ` | custom | none | control |
+| `ListTables` | L2 | ✔ | `NOSQL_TABLE_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `NOSQL_TABLE_INSPECT` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `NOSQL_TABLE_INSPECT` | custom | none | control |
+| `ListWorkRequests` | L2 | ✔ | `NOSQL_TABLE_INSPECT` | custom | none | control |
+| `PrepareStatement` | L2 | ✔ | `NOSQL_ROWS_READ` | custom | none | data |
+| `Query` | L2 | ✔ | `NOSQL_ROWS_READ` | custom | none | data |
+| `SummarizeStatement` | L2 | ✔ | `NOSQL_ROWS_READ` | custom | none | data |
+| `UpdateRow` | L2 | ✔ | `NOSQL_ROWS_INSERT` | custom | none | data |
+| `UpdateTable` | L2 | ✔ | `NOSQL_TABLE_ALTER` | custom | none | control |
 
 ### oci-objectstorage
 

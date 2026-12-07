@@ -9,6 +9,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **OCI NoSQL Database:** tables from DDL, indexes, rows with versions and TTL, and SQL
+  queries and DML, on the kvdoc engine.
 - **IBM Cloudant:** databases, documents with revisions, bulk operations, changes, and Mango
   queries with JSON indexes, on the kvdoc engine. IBM services accept gzip request bodies.
 - **GCP Firestore and Datastore:** documents, entities, commits, transforms, structured

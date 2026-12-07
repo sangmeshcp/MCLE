@@ -1,0 +1,91 @@
+[service]
+cloud = "oci"
+name = "nosql"
+display = "NoSQL Database"
+tier = "T1"
+engines = ["crud", "kvdoc"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI NoSQL Database API 20190828)"
+format = "openapi"
+spec = "specs/oci/api/nosql.json"
+version = "20190828"
+
+[defaults]
+level = "L2"
+plane = "control"
+
+[ops.CreateTable]
+custom = true
+
+[ops.ListTables]
+custom = true
+
+[ops.GetTable]
+custom = true
+
+[ops.UpdateTable]
+custom = true
+
+[ops.DeleteTable]
+custom = true
+
+[ops.ChangeTableCompartment]
+custom = true
+
+[ops.ListTableUsage]
+custom = true
+
+[ops.CreateIndex]
+custom = true
+
+[ops.ListIndexes]
+custom = true
+
+[ops.GetIndex]
+custom = true
+
+[ops.DeleteIndex]
+custom = true
+
+[ops.UpdateRow]
+custom = true
+plane = "data"
+
+[ops.GetRow]
+custom = true
+plane = "data"
+
+[ops.DeleteRow]
+custom = true
+plane = "data"
+
+[ops.Query]
+custom = true
+plane = "data"
+
+[ops.PrepareStatement]
+custom = true
+plane = "data"
+
+[ops.SummarizeStatement]
+custom = true
+plane = "data"
+
+[ops.ListWorkRequests]
+custom = true
+
+[ops.GetWorkRequest]
+custom = true
+
+[ops.DeleteWorkRequest]
+custom = true
+
+[ops.ListWorkRequestErrors]
+custom = true
+
+[ops.ListWorkRequestLogs]
+custom = true

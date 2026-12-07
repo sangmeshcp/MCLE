@@ -319,6 +319,31 @@ Gzip-compressed request bodies, which the Cloudant SDKs send, are accepted for e
 service. Design documents with views, search indexes, attachments, partitioned queries and
 replication are not emulated.
 
+## OCI NoSQL Database
+
+Tables are created from DDL and their work requests finish at once:
+
+```python
+nosql = oci.nosql.NosqlClient(config, service_endpoint="http://localhost:4700")
+nosql.create_table(oci.nosql.models.CreateTableDetails(
+    name="users", compartment_id=comp,
+    ddl_statement="CREATE TABLE users (id INTEGER, region STRING, PRIMARY KEY(SHARD(region), id))",
+    table_limits=oci.nosql.models.TableLimits(max_read_units=10, max_write_units=10,
+                                              max_storage_in_g_bs=1)))
+```
+
+- Tables: `CREATE TABLE` (types, `NOT NULL`, `DEFAULT`, shard and primary keys, `USING TTL`),
+  `ALTER TABLE` add and drop columns, limits, compartments. Tables are addressed by OCID or
+  by name with a compartment.
+- Indexes: create, get, list and delete. They are recorded but do not change query plans.
+- Rows: put with `IF_ABSENT`, `IF_PRESENT` and `If-Match` versions, get and delete, with TTL.
+- Queries: `SELECT` with `WHERE`, paths into JSON columns, `GROUP BY`, aggregates,
+  `ORDER BY`, `DISTINCT`, `LIMIT` and `OFFSET`; `INSERT`, `UPSERT`, `UPDATE ... SET` and
+  `DELETE`; `DECLARE`d variables; prepared statements and paging.
+
+Joins, `NESTED TABLES`, child tables, identity columns and on-demand capacity are not
+emulated.
+
 ## Determinism
 
 Use `--seed` and `--clock fixed:...` together for reproducible tests. Generated IDs, ARNs,

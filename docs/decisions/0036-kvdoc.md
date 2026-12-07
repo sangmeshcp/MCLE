@@ -3,7 +3,7 @@
 Date: 2026-12-07 · Status: accepted
 
 Key-value and document databases share one engine, `engines/kvdoc`. DynamoDB is its first
-facade; Cosmos DB, Azure Tables, Firestore, Datastore, OCI NoSQL and Cloudant are to follow.
+facade; Cosmos DB, Azure Tables, Firestore, Datastore, OCI NoSQL and Cloudant follow.
 
 ## Decision
 
@@ -63,6 +63,11 @@ facade; Cosmos DB, Azure Tables, Firestore, Datastore, OCI NoSQL and Cloudant ar
   with its deletion as a tombstone, so `_changes` reports each document's latest change.
   Sequence numbers are commit times in microseconds. Mango selectors and CouchDB collation
   are in the facade.
+- **OCI NoSQL** keeps tables as OCID records holding the parsed schema and index
+  definitions; each table's rows are one container with the shard key as partition key
+  and the full primary key as sort key, both as JSON. DDL and the SQL subset are parsed
+  in the facade. Expired rows are filtered on read. Index work requests report as
+  `UPDATE_TABLE`, the only operation types the API defines besides create and delete.
 - **Gzip bodies.** The Cloudant SDKs compress request bodies. `flate2` is not on the list of
   approved crates, so the IBM adapter has its own small inflate decoder.
 - **Enums.** Google's REST clients send enums as numbers (`$alt=json;enum-encoding=int`), so
@@ -80,7 +85,8 @@ plane, so `specs/azure/api/cosmos-nosql.json` is an MCLE-authored excerpt of ope
 and paths, tracking the `azure-cosmos` SDK. The Firestore and Datastore discovery documents
 come from `googleapis/google-api-go-client` (BSD-3-Clause), the source the other GCP specs use.
 IBM publishes no redistributable Cloudant spec, so `specs/ibm/api/cloudant.json` is an
-MCLE-authored excerpt tracking the `ibmcloudant` SDK.
+MCLE-authored excerpt tracking the `ibmcloudant` SDK. `specs/oci/api/nosql.json` is likewise
+an MCLE-authored excerpt tracking `oci-go-sdk`.
 
 ## Consequences
 

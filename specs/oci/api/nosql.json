@@ -1,0 +1,126 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI NoSQL Database API (excerpt)",
+  "version": "20190828"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published OCI NoSQL Database API spec has no open-source licence (docs/decisions/0003). Operation ids, paths and permission names follow the OCI API reference (docs.oracle.com/iaas/api/#/en/nosql-database/20190828/) and the OCI SDK.",
+ "paths": {
+  "/20190828/tables": {
+   "post": {
+    "operationId": "CreateTable",
+    "x-mcle-iam-action": "NOSQL_TABLE_CREATE"
+   },
+   "get": {
+    "operationId": "ListTables",
+    "x-mcle-iam-action": "NOSQL_TABLE_INSPECT"
+   }
+  },
+  "/20190828/tables/{tableNameOrId}": {
+   "get": {
+    "operationId": "GetTable",
+    "x-mcle-iam-action": "NOSQL_TABLE_READ"
+   },
+   "put": {
+    "operationId": "UpdateTable",
+    "x-mcle-iam-action": "NOSQL_TABLE_ALTER"
+   },
+   "delete": {
+    "operationId": "DeleteTable",
+    "x-mcle-iam-action": "NOSQL_TABLE_DROP"
+   }
+  },
+  "/20190828/tables/{tableNameOrId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeTableCompartment",
+    "x-mcle-iam-action": "NOSQL_TABLE_MOVE"
+   }
+  },
+  "/20190828/tables/{tableNameOrId}/usage": {
+   "get": {
+    "operationId": "ListTableUsage",
+    "x-mcle-iam-action": "NOSQL_TABLE_READ"
+   }
+  },
+  "/20190828/tables/{tableNameOrId}/indexes": {
+   "post": {
+    "operationId": "CreateIndex",
+    "x-mcle-iam-action": "NOSQL_INDEX_CREATE"
+   },
+   "get": {
+    "operationId": "ListIndexes",
+    "x-mcle-iam-action": "NOSQL_TABLE_READ"
+   }
+  },
+  "/20190828/tables/{tableNameOrId}/indexes/{indexName}": {
+   "get": {
+    "operationId": "GetIndex",
+    "x-mcle-iam-action": "NOSQL_TABLE_READ"
+   },
+   "delete": {
+    "operationId": "DeleteIndex",
+    "x-mcle-iam-action": "NOSQL_INDEX_DROP"
+   }
+  },
+  "/20190828/tables/{tableNameOrId}/rows": {
+   "put": {
+    "operationId": "UpdateRow",
+    "x-mcle-iam-action": "NOSQL_ROWS_INSERT"
+   },
+   "get": {
+    "operationId": "GetRow",
+    "x-mcle-iam-action": "NOSQL_ROWS_READ"
+   },
+   "delete": {
+    "operationId": "DeleteRow",
+    "x-mcle-iam-action": "NOSQL_ROWS_DELETE"
+   }
+  },
+  "/20190828/query": {
+   "post": {
+    "operationId": "Query",
+    "x-mcle-iam-action": "NOSQL_ROWS_READ"
+   }
+  },
+  "/20190828/query/prepare": {
+   "get": {
+    "operationId": "PrepareStatement",
+    "x-mcle-iam-action": "NOSQL_ROWS_READ"
+   }
+  },
+  "/20190828/query/summarize": {
+   "get": {
+    "operationId": "SummarizeStatement",
+    "x-mcle-iam-action": "NOSQL_ROWS_READ"
+   }
+  },
+  "/20190828/workRequests": {
+   "get": {
+    "operationId": "ListWorkRequests",
+    "x-mcle-iam-action": "NOSQL_TABLE_INSPECT"
+   }
+  },
+  "/20190828/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "NOSQL_TABLE_INSPECT"
+   },
+   "delete": {
+    "operationId": "DeleteWorkRequest",
+    "x-mcle-iam-action": "NOSQL_TABLE_ALTER"
+   }
+  },
+  "/20190828/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "NOSQL_TABLE_INSPECT"
+   }
+  },
+  "/20190828/workRequests/{workRequestId}/logs": {
+   "get": {
+    "operationId": "ListWorkRequestLogs",
+    "x-mcle-iam-action": "NOSQL_TABLE_INSPECT"
+   }
+  }
+ }
+}
