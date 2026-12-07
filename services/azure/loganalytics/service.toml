@@ -23,6 +23,12 @@ plane = "control"
 type = "Microsoft.OperationalInsights/workspaces"
 defaults = '{"properties":{"sku":{"name":"PerGB2018"},"retentionInDays":30,"workspaceCapping":{"dailyQuotaGb":-1.0,"quotaNextResetTime":"","dataIngestionStatus":"RespectQuota"},"publicNetworkAccessForIngestion":"Enabled","publicNetworkAccessForQuery":"Enabled","features":{"legacy":0,"searchVersion":1,"enableLogAccessUsingOnlyResourcePermissions":true}}}'
 
+[crud.resources.saved_search]
+type = "Microsoft.OperationalInsights/workspaces/savedSearches"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+
 [ops.Workspaces_CreateOrUpdate]
 crud = "workspace:upsert"
 level = "L1"
@@ -52,4 +58,17 @@ custom = true
 level = "L1"
 [ops.DeletedWorkspaces_ListByResourceGroup]
 custom = true
+level = "L1"
+
+[ops.SavedSearches_CreateOrUpdate]
+crud = "saved_search:upsert"
+level = "L1"
+[ops.SavedSearches_Get]
+crud = "saved_search:read"
+level = "L1"
+[ops.SavedSearches_Delete]
+crud = "saved_search:delete"
+level = "L1"
+[ops.SavedSearches_ListByWorkspace]
+crud = "saved_search:list"
 level = "L1"

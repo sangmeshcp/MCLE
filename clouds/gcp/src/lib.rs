@@ -456,7 +456,11 @@ impl CrudShaper for AipShaper {
         _t: &CrudTarget,
         input: &OpInput,
     ) -> Result<Value, CloudError> {
-        let mut body = match &input.body {
+        let src = match res.hint("create_wrapper") {
+            Some(w) => &input.body[w],
+            None => &input.body,
+        };
+        let mut body = match src {
             Value::Object(o) => {
                 let mut o = o.clone();
                 o.remove("name");

@@ -12,6 +12,15 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Documentation site** at <https://sangmeshcp.github.io/MCLE/>, built from `docs/` and
   deployed to GitHub Pages. Service guides moved into a new Services section, with an
   overview of the data planes on each cloud.
+- **Azure and Google Terraform coverage:** these resource types now pass plan, apply,
+  refresh and destroy:
+  - Azure: Cognitive Services accounts and deployments, Application Insights workbooks, Log
+    Analytics saved searches, consumption budgets, and API Management services and named
+    values.
+  - Google: `google_project_iam_audit_config`, `google_project_iam_custom_role`, Monitoring
+    notification channels and dashboards, and logging metrics.
+  - Deleted Cognitive Services accounts and API Management services stay soft-deleted until
+    they are purged, as in Azure. Terraform purges them on destroy.
 
 ### Fixed
 

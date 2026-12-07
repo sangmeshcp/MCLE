@@ -183,22 +183,22 @@ pub trait Api: Send + Sync {
     async fn projects_notification_channels_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<NotificationChannel>,
+    ) -> Result<NotificationChannel, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_notification_channels_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_notification_channels_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<NotificationChannel, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_notification_channels_get_verification_code(
@@ -212,14 +212,14 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListNotificationChannelsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_notification_channels_patch(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<NotificationChannel>,
+    ) -> Result<NotificationChannel, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_notification_channels_send_verification_code(
@@ -603,7 +603,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_NOTIFICATION_CHANNELS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: NotificationChannel = decode(&input.body)?;
             encode(
                 api.projects_notification_channels_create(ctx, Request { body, raw: input })
                     .await?,
@@ -641,7 +641,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_NOTIFICATION_CHANNELS_PATCH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: NotificationChannel = decode(&input.body)?;
             encode(
                 api.projects_notification_channels_patch(ctx, Request { body, raw: input })
                     .await?,

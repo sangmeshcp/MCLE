@@ -10,10 +10,10 @@ protocol = "arm"
 case_insensitive_paths = true
 
 [service.api]
-source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Insights components 2020-02-02, billing 2015-05-01)"
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Insights components 2020-02-02, billing 2015-05-01, workbooks 2022-04-01)"
 format = "openapi"
 spec = "specs/azure/api/appinsights-components.json"
-extra_specs = ["specs/azure/api/appinsights-billing.json"]
+extra_specs = ["specs/azure/api/appinsights-billing.json", "specs/azure/api/appinsights-workbooks.json"]
 version = "2020-02-02"
 
 [defaults]
@@ -24,6 +24,10 @@ plane = "control"
 type = "Microsoft.Insights/components"
 create_status = "200"
 defaults = '{"properties":{"Ver":"v2","IngestionMode":"LogAnalytics","publicNetworkAccessForIngestion":"Enabled","publicNetworkAccessForQuery":"Enabled","RetentionInDays":90,"SamplingPercentage":100,"DisableIpMasking":false,"DisableLocalAuth":false,"ForceCustomerStorageForProfiler":false}}'
+
+[crud.resources.workbook]
+type = "Microsoft.Insights/workbooks"
+defaults = '{"kind":"shared","properties":{"version":"Notebook/1.0","category":"workbook","sourceId":"azure monitor"}}'
 
 [ops.Components_CreateOrUpdate]
 crud = "component:upsert"
@@ -51,3 +55,23 @@ custom = true
 level = "L0"
 [ops.ComponentAvailableFeatures_Get]
 level = "L0"
+
+[ops.Workbooks_CreateOrUpdate]
+crud = "workbook:upsert"
+level = "L1"
+
+[ops.Workbooks_Get]
+crud = "workbook:read"
+level = "L1"
+
+[ops.Workbooks_Update]
+crud = "workbook:update"
+level = "L1"
+
+[ops.Workbooks_Delete]
+crud = "workbook:delete"
+level = "L1"
+
+[ops.Workbooks_ListByResourceGroup]
+crud = "workbook:list"
+level = "L1"

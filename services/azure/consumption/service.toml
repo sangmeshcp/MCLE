@@ -1,0 +1,47 @@
+[service]
+cloud = "azure"
+name = "consumption"
+display = "Consumption budgets"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "generic"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Consumption 2019-10-01)"
+format = "openapi"
+spec = "specs/azure/api/consumption.json"
+version = "2019-10-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.budget]
+type = "Microsoft.Consumption/budgets"
+create_status = "200"
+no_location = "true"
+no_tags = "true"
+defaults = '{"properties":{"currentSpend":{"amount":0,"unit":"USD"}}}'
+
+[ops.Budgets_CreateOrUpdate]
+path = "/subscriptions/{scope+}/providers/Microsoft.Consumption/budgets/{budgetName}"
+crud = "budget:upsert"
+level = "L1"
+
+[ops.Budgets_Get]
+path = "/subscriptions/{scope+}/providers/Microsoft.Consumption/budgets/{budgetName}"
+crud = "budget:read"
+level = "L1"
+
+[ops.Budgets_Delete]
+path = "/subscriptions/{scope+}/providers/Microsoft.Consumption/budgets/{budgetName}"
+crud = "budget:delete"
+level = "L1"
+
+[ops.Budgets_List]
+path = "/subscriptions/{scope+}/providers/Microsoft.Consumption/budgets"
+crud = "budget:list"
+level = "L1"
