@@ -247,7 +247,7 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(1), matcher: RouteMatch::Rest { method: "GET", path: "/v1/locations/global/metricsScopes:listMetricsScopesByMonitoredProject", query: &[] } },
     Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/v1/locations/global/metricsScopes/{metricsScopesId}/projects", query: &[] } },
     Route { op: OpId(3), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/locations/global/metricsScopes/{metricsScopesId}/projects/{projectsId}", query: &[] } },
-    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "GET", path: "/v1/operations/{operationsId}", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "GET", path: "/v1/operations/{operationsId+}", query: &[] } },
     Route { op: OpId(5), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/dashboards", query: &[] } },
     Route { op: OpId(6), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/projects/{projectsId}/dashboards/{dashboardsId}", query: &[] } },
     Route { op: OpId(7), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/dashboards/{dashboardsId}", query: &[] } },

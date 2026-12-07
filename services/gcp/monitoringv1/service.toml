@@ -44,3 +44,8 @@ level = "L1"
 [ops."projects.dashboards.delete"]
 crud = "dashboard:delete"
 level = "L1"
+
+# Monitoring v1 operations are never created here; a greedy id keeps this route below the
+# services that do create /v1/operations/* when no host names the service.
+[ops."operations.get"]
+path = "/v1/operations/{operationsId+}"
