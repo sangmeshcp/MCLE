@@ -1,0 +1,26 @@
+[service]
+cloud = "gcp"
+name = "cloudtrace"
+display = "Cloud Trace"
+tier = "T1"
+engines = ["telemetry"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudtrace/v2)"
+format = "discovery"
+spec = "specs/gcp/api/cloudtrace.v2.json"
+version = "v2"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops."projects.traces.batchWrite"]
+custom = true
+level = "L2"
+
+[ops."projects.traces.spans.createSpan"]
+custom = true
+level = "L2"

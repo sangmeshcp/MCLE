@@ -76,6 +76,8 @@
 /services/gcp/cloudresourcemanager/ @mcle/gcp
 /services/gcp/cloudscheduler/ @mcle/gcp
 /services/gcp/cloudtasks/ @mcle/gcp
+/services/gcp/cloudtrace/ @mcle/gcp
+/services/gcp/cloudtracev1/ @mcle/gcp
 /services/gcp/compute/ @mcle/gcp
 /services/gcp/container/ @mcle/gcp
 /services/gcp/datastore/ @mcle/gcp

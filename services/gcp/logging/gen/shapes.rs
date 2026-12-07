@@ -4,6 +4,50 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AppHub {
+    #[serde(rename = "application", skip_serializing_if = "Option::is_none")]
+    pub application: Option<Box<AppHubApplication>>,
+    #[serde(rename = "service", skip_serializing_if = "Option::is_none")]
+    pub service: Option<Box<AppHubService>>,
+    #[serde(rename = "workload", skip_serializing_if = "Option::is_none")]
+    pub workload: Option<Box<AppHubWorkload>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AppHubApplication {
+    #[serde(rename = "container", skip_serializing_if = "Option::is_none")]
+    pub container: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AppHubService {
+    #[serde(rename = "criticalityType", skip_serializing_if = "Option::is_none")]
+    pub criticality_type: Option<String>,
+    #[serde(rename = "environmentType", skip_serializing_if = "Option::is_none")]
+    pub environment_type: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AppHubWorkload {
+    #[serde(rename = "criticalityType", skip_serializing_if = "Option::is_none")]
+    pub criticality_type: Option<String>,
+    #[serde(rename = "environmentType", skip_serializing_if = "Option::is_none")]
+    pub environment_type: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BigQueryOptions {
     #[serde(
         rename = "usePartitionedTables",
@@ -19,7 +63,140 @@ pub struct BigQueryOptions {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BucketOptions {
+    #[serde(rename = "explicitBuckets", skip_serializing_if = "Option::is_none")]
+    pub explicit_buckets: Option<Box<Explicit>>,
+    #[serde(rename = "exponentialBuckets", skip_serializing_if = "Option::is_none")]
+    pub exponential_buckets: Option<Box<Exponential>>,
+    #[serde(rename = "linearBuckets", skip_serializing_if = "Option::is_none")]
+    pub linear_buckets: Option<Box<Linear>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Empty {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Explicit {
+    #[serde(rename = "bounds", skip_serializing_if = "Option::is_none")]
+    pub bounds: Option<Vec<f64>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Exponential {
+    #[serde(rename = "growthFactor", skip_serializing_if = "Option::is_none")]
+    pub growth_factor: Option<f64>,
+    #[serde(rename = "numFiniteBuckets", skip_serializing_if = "Option::is_none")]
+    pub num_finite_buckets: Option<i64>,
+    #[serde(rename = "scale", skip_serializing_if = "Option::is_none")]
+    pub scale: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HttpRequest {
+    #[serde(rename = "cacheFillBytes", skip_serializing_if = "Option::is_none")]
+    pub cache_fill_bytes: Option<String>,
+    #[serde(rename = "cacheHit", skip_serializing_if = "Option::is_none")]
+    pub cache_hit: Option<bool>,
+    #[serde(rename = "cacheLookup", skip_serializing_if = "Option::is_none")]
+    pub cache_lookup: Option<bool>,
+    #[serde(
+        rename = "cacheValidatedWithOriginServer",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cache_validated_with_origin_server: Option<bool>,
+    #[serde(rename = "latency", skip_serializing_if = "Option::is_none")]
+    pub latency: Option<String>,
+    #[serde(rename = "protocol", skip_serializing_if = "Option::is_none")]
+    pub protocol: Option<String>,
+    #[serde(rename = "referer", skip_serializing_if = "Option::is_none")]
+    pub referer: Option<String>,
+    #[serde(rename = "remoteIp", skip_serializing_if = "Option::is_none")]
+    pub remote_ip: Option<String>,
+    #[serde(rename = "requestMethod", skip_serializing_if = "Option::is_none")]
+    pub request_method: Option<String>,
+    #[serde(rename = "requestSize", skip_serializing_if = "Option::is_none")]
+    pub request_size: Option<String>,
+    #[serde(rename = "requestUrl", skip_serializing_if = "Option::is_none")]
+    pub request_url: Option<String>,
+    #[serde(rename = "responseSize", skip_serializing_if = "Option::is_none")]
+    pub response_size: Option<String>,
+    #[serde(rename = "serverIp", skip_serializing_if = "Option::is_none")]
+    pub server_ip: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<i64>,
+    #[serde(rename = "userAgent", skip_serializing_if = "Option::is_none")]
+    pub user_agent: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LabelDescriptor {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "valueType", skip_serializing_if = "Option::is_none")]
+    pub value_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Linear {
+    #[serde(rename = "numFiniteBuckets", skip_serializing_if = "Option::is_none")]
+    pub num_finite_buckets: Option<i64>,
+    #[serde(rename = "offset", skip_serializing_if = "Option::is_none")]
+    pub offset: Option<f64>,
+    #[serde(rename = "width", skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListLogEntriesRequest {
+    #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<String>,
+    #[serde(rename = "orderBy", skip_serializing_if = "Option::is_none")]
+    pub order_by: Option<String>,
+    #[serde(rename = "pageSize", skip_serializing_if = "Option::is_none")]
+    pub page_size: Option<i64>,
+    #[serde(rename = "pageToken", skip_serializing_if = "Option::is_none")]
+    pub page_token: Option<String>,
+    #[serde(rename = "projectIds", skip_serializing_if = "Option::is_none")]
+    pub project_ids: Option<Vec<String>>,
+    #[serde(rename = "resourceNames", skip_serializing_if = "Option::is_none")]
+    pub resource_names: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListLogEntriesResponse {
+    #[serde(rename = "entries", skip_serializing_if = "Option::is_none")]
+    pub entries: Option<Vec<LogEntry>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListLogMetricsResponse {
+    #[serde(rename = "metrics", skip_serializing_if = "Option::is_none")]
+    pub metrics: Option<Vec<LogMetric>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListLogsResponse {
+    #[serde(rename = "logNames", skip_serializing_if = "Option::is_none")]
+    pub log_names: Option<Vec<String>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -28,6 +205,88 @@ pub struct ListSinksResponse {
     pub next_page_token: Option<String>,
     #[serde(rename = "sinks", skip_serializing_if = "Option::is_none")]
     pub sinks: Option<Vec<LogSink>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LogEntry {
+    #[serde(rename = "apphub", skip_serializing_if = "Option::is_none")]
+    pub apphub: Option<Box<AppHub>>,
+    #[serde(rename = "apphubDestination", skip_serializing_if = "Option::is_none")]
+    pub apphub_destination: Option<Box<AppHub>>,
+    #[serde(rename = "apphubSource", skip_serializing_if = "Option::is_none")]
+    pub apphub_source: Option<Box<AppHub>>,
+    #[serde(rename = "errorGroups", skip_serializing_if = "Option::is_none")]
+    pub error_groups: Option<Vec<LogErrorGroup>>,
+    #[serde(rename = "httpRequest", skip_serializing_if = "Option::is_none")]
+    pub http_request: Option<Box<HttpRequest>>,
+    #[serde(rename = "insertId", skip_serializing_if = "Option::is_none")]
+    pub insert_id: Option<String>,
+    #[serde(rename = "jsonPayload", skip_serializing_if = "Option::is_none")]
+    pub json_payload: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "logName", skip_serializing_if = "Option::is_none")]
+    pub log_name: Option<String>,
+    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Box<MonitoredResourceMetadata>>,
+    #[serde(rename = "operation", skip_serializing_if = "Option::is_none")]
+    pub operation: Option<Box<LogEntryOperation>>,
+    #[serde(rename = "otel", skip_serializing_if = "Option::is_none")]
+    pub otel: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "protoPayload", skip_serializing_if = "Option::is_none")]
+    pub proto_payload: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "receiveTimestamp", skip_serializing_if = "Option::is_none")]
+    pub receive_timestamp: Option<String>,
+    #[serde(rename = "resource", skip_serializing_if = "Option::is_none")]
+    pub resource: Option<Box<MonitoredResource>>,
+    #[serde(rename = "severity", skip_serializing_if = "Option::is_none")]
+    pub severity: Option<String>,
+    #[serde(rename = "sourceLocation", skip_serializing_if = "Option::is_none")]
+    pub source_location: Option<Box<LogEntrySourceLocation>>,
+    #[serde(rename = "spanId", skip_serializing_if = "Option::is_none")]
+    pub span_id: Option<String>,
+    #[serde(rename = "split", skip_serializing_if = "Option::is_none")]
+    pub split: Option<Box<LogSplit>>,
+    #[serde(rename = "textPayload", skip_serializing_if = "Option::is_none")]
+    pub text_payload: Option<String>,
+    #[serde(rename = "timestamp", skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<String>,
+    #[serde(rename = "trace", skip_serializing_if = "Option::is_none")]
+    pub trace: Option<String>,
+    #[serde(rename = "traceSampled", skip_serializing_if = "Option::is_none")]
+    pub trace_sampled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LogEntryOperation {
+    #[serde(rename = "first", skip_serializing_if = "Option::is_none")]
+    pub first: Option<bool>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "last", skip_serializing_if = "Option::is_none")]
+    pub last: Option<bool>,
+    #[serde(rename = "producer", skip_serializing_if = "Option::is_none")]
+    pub producer: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LogEntrySourceLocation {
+    #[serde(rename = "file", skip_serializing_if = "Option::is_none")]
+    pub file: Option<String>,
+    #[serde(rename = "function", skip_serializing_if = "Option::is_none")]
+    pub function: Option<String>,
+    #[serde(rename = "line", skip_serializing_if = "Option::is_none")]
+    pub line: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LogErrorGroup {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -45,6 +304,37 @@ pub struct LogExclusion {
     pub name: Option<String>,
     #[serde(rename = "updateTime", skip_serializing_if = "Option::is_none")]
     pub update_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LogMetric {
+    #[serde(rename = "bucketName", skip_serializing_if = "Option::is_none")]
+    pub bucket_name: Option<String>,
+    #[serde(rename = "bucketOptions", skip_serializing_if = "Option::is_none")]
+    pub bucket_options: Option<Box<BucketOptions>>,
+    #[serde(rename = "createTime", skip_serializing_if = "Option::is_none")]
+    pub create_time: Option<String>,
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "disabled", skip_serializing_if = "Option::is_none")]
+    pub disabled: Option<bool>,
+    #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<String>,
+    #[serde(rename = "labelExtractors", skip_serializing_if = "Option::is_none")]
+    pub label_extractors: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "metricDescriptor", skip_serializing_if = "Option::is_none")]
+    pub metric_descriptor: Option<Box<MetricDescriptor>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "resourceName", skip_serializing_if = "Option::is_none")]
+    pub resource_name: Option<String>,
+    #[serde(rename = "updateTime", skip_serializing_if = "Option::is_none")]
+    pub update_time: Option<String>,
+    #[serde(rename = "valueExtractor", skip_serializing_if = "Option::is_none")]
+    pub value_extractor: Option<String>,
+    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -82,3 +372,99 @@ pub struct LogSink {
     #[serde(rename = "writerIdentity", skip_serializing_if = "Option::is_none")]
     pub writer_identity: Option<String>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LogSplit {
+    #[serde(rename = "index", skip_serializing_if = "Option::is_none")]
+    pub index: Option<i64>,
+    #[serde(rename = "totalSplits", skip_serializing_if = "Option::is_none")]
+    pub total_splits: Option<i64>,
+    #[serde(rename = "uid", skip_serializing_if = "Option::is_none")]
+    pub uid: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MetricDescriptor {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<Vec<LabelDescriptor>>,
+    #[serde(rename = "launchStage", skip_serializing_if = "Option::is_none")]
+    pub launch_stage: Option<String>,
+    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Box<MetricDescriptorMetadata>>,
+    #[serde(rename = "metricKind", skip_serializing_if = "Option::is_none")]
+    pub metric_kind: Option<String>,
+    #[serde(
+        rename = "monitoredResourceTypes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub monitored_resource_types: Option<Vec<String>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "unit", skip_serializing_if = "Option::is_none")]
+    pub unit: Option<String>,
+    #[serde(rename = "valueType", skip_serializing_if = "Option::is_none")]
+    pub value_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MetricDescriptorMetadata {
+    #[serde(rename = "ingestDelay", skip_serializing_if = "Option::is_none")]
+    pub ingest_delay: Option<String>,
+    #[serde(rename = "launchStage", skip_serializing_if = "Option::is_none")]
+    pub launch_stage: Option<String>,
+    #[serde(rename = "samplePeriod", skip_serializing_if = "Option::is_none")]
+    pub sample_period: Option<String>,
+    #[serde(
+        rename = "timeSeriesResourceHierarchyLevel",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_series_resource_hierarchy_level: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MonitoredResource {
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MonitoredResourceMetadata {
+    #[serde(rename = "systemLabels", skip_serializing_if = "Option::is_none")]
+    pub system_labels: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "userLabels", skip_serializing_if = "Option::is_none")]
+    pub user_labels: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WriteLogEntriesRequest {
+    #[serde(rename = "dryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    #[serde(rename = "entries", skip_serializing_if = "Option::is_none")]
+    pub entries: Option<Vec<LogEntry>>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "logName", skip_serializing_if = "Option::is_none")]
+    pub log_name: Option<String>,
+    #[serde(rename = "partialSuccess", skip_serializing_if = "Option::is_none")]
+    pub partial_success: Option<bool>,
+    #[serde(rename = "resource", skip_serializing_if = "Option::is_none")]
+    pub resource: Option<Box<MonitoredResource>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WriteLogEntriesResponse {}

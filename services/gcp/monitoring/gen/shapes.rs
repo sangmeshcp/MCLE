@@ -80,6 +80,17 @@ pub struct BooleanTest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BucketOptions {
+    #[serde(rename = "explicitBuckets", skip_serializing_if = "Option::is_none")]
+    pub explicit_buckets: Option<Box<Explicit>>,
+    #[serde(rename = "exponentialBuckets", skip_serializing_if = "Option::is_none")]
+    pub exponential_buckets: Option<Box<Exponential>>,
+    #[serde(rename = "linearBuckets", skip_serializing_if = "Option::is_none")]
+    pub linear_buckets: Option<Box<Linear>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Condition {
     #[serde(rename = "conditionAbsent", skip_serializing_if = "Option::is_none")]
     pub condition_absent: Option<Box<MetricAbsence>>,
@@ -110,11 +121,40 @@ pub struct Condition {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateTimeSeriesRequest {
+    #[serde(rename = "timeSeries", skip_serializing_if = "Option::is_none")]
+    pub time_series: Option<Vec<TimeSeries>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Daily {
     #[serde(rename = "executionTime", skip_serializing_if = "Option::is_none")]
     pub execution_time: Option<Box<TimeOfDay>>,
     #[serde(rename = "periodicity", skip_serializing_if = "Option::is_none")]
     pub periodicity: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Distribution {
+    #[serde(rename = "bucketCounts", skip_serializing_if = "Option::is_none")]
+    pub bucket_counts: Option<Vec<String>>,
+    #[serde(rename = "bucketOptions", skip_serializing_if = "Option::is_none")]
+    pub bucket_options: Option<Box<BucketOptions>>,
+    #[serde(rename = "count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<String>,
+    #[serde(rename = "exemplars", skip_serializing_if = "Option::is_none")]
+    pub exemplars: Option<Vec<Exemplar>>,
+    #[serde(rename = "mean", skip_serializing_if = "Option::is_none")]
+    pub mean: Option<f64>,
+    #[serde(rename = "range", skip_serializing_if = "Option::is_none")]
+    pub range: Option<Box<Range>>,
+    #[serde(
+        rename = "sumOfSquaredDeviation",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sum_of_squared_deviation: Option<f64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -136,6 +176,35 @@ pub struct Empty {}
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Exemplar {
+    #[serde(rename = "attachments", skip_serializing_if = "Option::is_none")]
+    pub attachments: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
+    #[serde(rename = "timestamp", skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Explicit {
+    #[serde(rename = "bounds", skip_serializing_if = "Option::is_none")]
+    pub bounds: Option<Vec<f64>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Exponential {
+    #[serde(rename = "growthFactor", skip_serializing_if = "Option::is_none")]
+    pub growth_factor: Option<f64>,
+    #[serde(rename = "numFiniteBuckets", skip_serializing_if = "Option::is_none")]
+    pub num_finite_buckets: Option<i64>,
+    #[serde(rename = "scale", skip_serializing_if = "Option::is_none")]
+    pub scale: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ForecastOptions {
     #[serde(rename = "forecastHorizon", skip_serializing_if = "Option::is_none")]
     pub forecast_horizon: Option<String>,
@@ -148,6 +217,28 @@ pub struct Hourly {
     pub minute_offset: Option<i64>,
     #[serde(rename = "periodicity", skip_serializing_if = "Option::is_none")]
     pub periodicity: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LabelDescriptor {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "valueType", skip_serializing_if = "Option::is_none")]
+    pub value_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Linear {
+    #[serde(rename = "numFiniteBuckets", skip_serializing_if = "Option::is_none")]
+    pub num_finite_buckets: Option<i64>,
+    #[serde(rename = "offset", skip_serializing_if = "Option::is_none")]
+    pub offset: Option<f64>,
+    #[serde(rename = "width", skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -172,11 +263,56 @@ pub struct ListAlertPoliciesResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListMetricDescriptorsResponse {
+    #[serde(rename = "metricDescriptors", skip_serializing_if = "Option::is_none")]
+    pub metric_descriptors: Option<Vec<MetricDescriptor>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListMonitoredResourceDescriptorsResponse {
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(
+        rename = "resourceDescriptors",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resource_descriptors: Option<Vec<MonitoredResourceDescriptor>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListTimeSeriesResponse {
+    #[serde(rename = "executionErrors", skip_serializing_if = "Option::is_none")]
+    pub execution_errors: Option<Vec<Status>>,
+    #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
+    pub next_page_token: Option<String>,
+    #[serde(rename = "timeSeries", skip_serializing_if = "Option::is_none")]
+    pub time_series: Option<Vec<TimeSeries>>,
+    #[serde(rename = "unit", skip_serializing_if = "Option::is_none")]
+    pub unit: Option<String>,
+    #[serde(rename = "unreachable", skip_serializing_if = "Option::is_none")]
+    pub unreachable: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct LogMatch {
     #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
     pub filter: Option<String>,
     #[serde(rename = "labelExtractors", skip_serializing_if = "Option::is_none")]
     pub label_extractors: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Metric {
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -190,6 +326,52 @@ pub struct MetricAbsence {
     pub filter: Option<String>,
     #[serde(rename = "trigger", skip_serializing_if = "Option::is_none")]
     pub trigger: Option<Box<Trigger>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MetricDescriptor {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<Vec<LabelDescriptor>>,
+    #[serde(rename = "launchStage", skip_serializing_if = "Option::is_none")]
+    pub launch_stage: Option<String>,
+    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Box<MetricDescriptorMetadata>>,
+    #[serde(rename = "metricKind", skip_serializing_if = "Option::is_none")]
+    pub metric_kind: Option<String>,
+    #[serde(
+        rename = "monitoredResourceTypes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub monitored_resource_types: Option<Vec<String>>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(rename = "unit", skip_serializing_if = "Option::is_none")]
+    pub unit: Option<String>,
+    #[serde(rename = "valueType", skip_serializing_if = "Option::is_none")]
+    pub value_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MetricDescriptorMetadata {
+    #[serde(rename = "ingestDelay", skip_serializing_if = "Option::is_none")]
+    pub ingest_delay: Option<String>,
+    #[serde(rename = "launchStage", skip_serializing_if = "Option::is_none")]
+    pub launch_stage: Option<String>,
+    #[serde(rename = "samplePeriod", skip_serializing_if = "Option::is_none")]
+    pub sample_period: Option<String>,
+    #[serde(
+        rename = "timeSeriesResourceHierarchyLevel",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_series_resource_hierarchy_level: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -228,6 +410,41 @@ pub struct MetricThreshold {
 pub struct Minutes {
     #[serde(rename = "periodicity", skip_serializing_if = "Option::is_none")]
     pub periodicity: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MonitoredResource {
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MonitoredResourceDescriptor {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<Vec<LabelDescriptor>>,
+    #[serde(rename = "launchStage", skip_serializing_if = "Option::is_none")]
+    pub launch_stage: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MonitoredResourceMetadata {
+    #[serde(rename = "systemLabels", skip_serializing_if = "Option::is_none")]
+    pub system_labels: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "userLabels", skip_serializing_if = "Option::is_none")]
+    pub user_labels: Option<std::collections::BTreeMap<String, String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -276,6 +493,15 @@ pub struct NotificationRateLimit {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Point {
+    #[serde(rename = "interval", skip_serializing_if = "Option::is_none")]
+    pub interval: Option<Box<TimeInterval>>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Box<TypedValue>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PrometheusQueryLanguageCondition {
     #[serde(rename = "alertRule", skip_serializing_if = "Option::is_none")]
     pub alert_rule: Option<String>,
@@ -294,6 +520,15 @@ pub struct PrometheusQueryLanguageCondition {
     pub query: Option<String>,
     #[serde(rename = "ruleGroup", skip_serializing_if = "Option::is_none")]
     pub rule_group: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Range {
+    #[serde(rename = "max", skip_serializing_if = "Option::is_none")]
+    pub max: Option<f64>,
+    #[serde(rename = "min", skip_serializing_if = "Option::is_none")]
+    pub min: Option<f64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -335,6 +570,15 @@ pub struct Status {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TimeInterval {
+    #[serde(rename = "endTime", skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<String>,
+    #[serde(rename = "startTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TimeOfDay {
     #[serde(rename = "hours", skip_serializing_if = "Option::is_none")]
     pub hours: Option<i64>,
@@ -348,9 +592,45 @@ pub struct TimeOfDay {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct TimeSeries {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<Box<MonitoredResourceMetadata>>,
+    #[serde(rename = "metric", skip_serializing_if = "Option::is_none")]
+    pub metric: Option<Box<Metric>>,
+    #[serde(rename = "metricKind", skip_serializing_if = "Option::is_none")]
+    pub metric_kind: Option<String>,
+    #[serde(rename = "points", skip_serializing_if = "Option::is_none")]
+    pub points: Option<Vec<Point>>,
+    #[serde(rename = "resource", skip_serializing_if = "Option::is_none")]
+    pub resource: Option<Box<MonitoredResource>>,
+    #[serde(rename = "unit", skip_serializing_if = "Option::is_none")]
+    pub unit: Option<String>,
+    #[serde(rename = "valueType", skip_serializing_if = "Option::is_none")]
+    pub value_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Trigger {
     #[serde(rename = "count", skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
     #[serde(rename = "percent", skip_serializing_if = "Option::is_none")]
     pub percent: Option<f64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TypedValue {
+    #[serde(rename = "boolValue", skip_serializing_if = "Option::is_none")]
+    pub bool_value: Option<bool>,
+    #[serde(rename = "distributionValue", skip_serializing_if = "Option::is_none")]
+    pub distribution_value: Option<Box<Distribution>>,
+    #[serde(rename = "doubleValue", skip_serializing_if = "Option::is_none")]
+    pub double_value: Option<f64>,
+    #[serde(rename = "int64Value", skip_serializing_if = "Option::is_none")]
+    pub int64_value: Option<String>,
+    #[serde(rename = "stringValue", skip_serializing_if = "Option::is_none")]
+    pub string_value: Option<String>,
 }

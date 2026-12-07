@@ -413,6 +413,22 @@ observability services.
   history and publishes the alarm's SNS actions in the AWS message format. `SetAlarmState` holds
   for one period before evaluation resumes.
 
+- Cloud Logging: `entries.write`, `entries.list`, listing and deleting logs, and log-based
+  metrics (counters, `EXTRACT(...)` value extractors and label extractors) written to Cloud
+  Monitoring as `logging.googleapis.com/user/<name>`. Filters use the Logging query language:
+  comparisons on any field (`severity>=ERROR`, `resource.labels.zone="us-a"`,
+  `jsonPayload.user:bob`, `labels.k:*`), `AND`, `OR`, `NOT`/`-`, parentheses and bare search
+  terms. Regular expressions (`=~`, `!~`) are rejected.
+- Cloud Monitoring: metric descriptors (created on first write for `custom.`, `external.` and
+  `workload.googleapis.com` types), `timeSeries.create` and `timeSeries.list` with filters
+  (`=`, `!=`, `starts_with`, `ends_with`, `has_substring`, `one_of`), per-series aligners (mean,
+  sum, min, max, count, delta, rate, percentiles), cross-series reducers with `groupByFields`, and
+  the `HEADERS` view. Alert policies are stored but not evaluated.
+- Cloud Trace: v2 `batchWrite` and `createSpan`, read back through v1 `traces.get` and
+  `traces.list` (views, `root:`, `span:`, `latency:` and label filters, ordering), and v1
+  `patchTraces`. The Logging and Monitoring GAPIC clients for Python, Go and Java use gRPC,
+  which MCLE does not serve; use their HTTP/JSON clients or the discovery-based clients.
+
 With `--otlp-endpoint http://collector:4318`, everything ingested is also posted to `/v1/logs`,
 `/v1/metrics` and `/v1/traces` in OTLP JSON. The log group or metric namespace is the
 `service.name` and the account and region are `cloud.scope`. Export is best effort: a full

@@ -3,7 +3,7 @@ cloud = "gcp"
 name = "logging"
 display = "Cloud Logging"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "telemetry"]
 owners = ["@mcle/gcp"]
 facade = "custom"
 
@@ -50,3 +50,51 @@ level = "L1"
 [ops."projects.sinks.delete"]
 crud = "sink:delete"
 level = "L1"
+
+[crud.resources.metric]
+parent_template = "projects/{projectsId}"
+collection = "metrics"
+id_body = "name"
+id_param = "metricsId"
+list_field = "metrics"
+short_name = "true"
+create_time = "createTime"
+defaults = '{"metricDescriptor": {"metricKind": "DELTA", "valueType": "INT64", "unit": "1"}, "version": "V2"}'
+
+[ops."projects.metrics.create"]
+crud = "metric:create"
+level = "L2"
+
+[ops."projects.metrics.get"]
+crud = "metric:read"
+level = "L2"
+
+[ops."projects.metrics.list"]
+crud = "metric:list"
+level = "L2"
+
+[ops."projects.metrics.update"]
+crud = "metric:update"
+level = "L2"
+
+[ops."projects.metrics.delete"]
+crud = "metric:delete"
+level = "L2"
+
+[ops."entries.write"]
+custom = true
+plane = "data"
+level = "L2"
+
+[ops."entries.list"]
+custom = true
+plane = "data"
+level = "L2"
+
+[ops."projects.logs.list"]
+custom = true
+level = "L2"
+
+[ops."projects.logs.delete"]
+custom = true
+level = "L2"

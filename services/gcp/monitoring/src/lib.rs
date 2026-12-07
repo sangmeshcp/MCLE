@@ -3,17 +3,25 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod series;
+
 use mcle_cloud_gcp::iam;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_telemetry::Telemetry;
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    ServiceFacade, ServiceManifest, Store,
 };
+use serde_json::Value;
 use std::sync::Arc;
 
+/// Alert policies are generic CRUD; time series live in the telemetry engine and metric
+/// descriptors in a store of their own, inferred for series written without one.
 pub struct Monitoring {
     generic: GenericCrudFacade,
+    telemetry: Telemetry,
+    descriptors: Store<Value>,
     host: Host,
 }
 
@@ -30,6 +38,8 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        telemetry: Telemetry::new(host),
+        descriptors: Store::new(host.state.clone(), "gcp-metric-descriptors"),
         host: host.clone(),
     })
 }
@@ -55,6 +65,14 @@ impl ServiceFacade for Monitoring {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if meta.name.starts_with("projects.timeSeries.")
+            || meta.name.starts_with("projects.metricDescriptors.")
+            || meta
+                .name
+                .starts_with("projects.monitoredResourceDescriptors.")
+        {
+            return self.serve(ctx, meta.name, &input).map(OpOutput::json);
+        }
         if meta.name.ends_with("IamPolicy") || meta.name.ends_with(".testIamPermissions") {
             let name = iam::resource_name(&input);
             let exists = self

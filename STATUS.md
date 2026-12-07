@@ -82,6 +82,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T1 | custom | 16 | 8 | 8 | 0 | 0 | 16/16 |
 | gcp | [Cloud Tasks](#gcp-cloudtasks) | T1 | custom | 24 | 8 | 11 | 5 | 0 | 24/24 |
+| gcp | [Cloud Trace](#gcp-cloudtrace) | T1 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
+| gcp | [Cloud Trace API v1](#gcp-cloudtracev1) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 75 | 0 | 0 | 1025/1025 |
 | gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 16 | 0 | 0 | 71/71 |
 | gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T1 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
@@ -90,9 +92,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 114 | 11 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
-| gcp | [Cloud Logging](#gcp-logging) | T1 | custom | 254 | 248 | 6 | 0 | 0 | 254/254 |
+| gcp | [Cloud Logging](#gcp-logging) | T1 | custom | 254 | 239 | 6 | 9 | 0 | 254/254 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| gcp | [Cloud Monitoring](#gcp-monitoring) | T1 | custom | 56 | 51 | 5 | 0 | 0 | 56/56 |
+| gcp | [Cloud Monitoring](#gcp-monitoring) | T1 | custom | 56 | 43 | 7 | 6 | 0 | 56/56 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T1 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 25 | 16 | 5 | 0 | 46/46 |
@@ -5987,6 +5989,25 @@ Cloud Tasks — `mcle-svc-gcp-cloudtasks` — spec `specs/gcp/api/cloudtasks.v2.
 | `projects.locations.queues.testIamPermissions` | L1 | ✔ | `cloudtasks.queues.testIamPermissions` | custom | none | control |
 | `projects.locations.updateCmekConfig` | L0 | — | `cloudtasks.updateCmekConfig` | — | none | control |
 
+### gcp-cloudtrace
+
+Cloud Trace — `mcle-svc-gcp-cloudtrace` — spec `specs/gcp/api/cloudtrace.v2.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudtrace/v2) @ v2), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.traces.batchWrite` | L2 | ✔ | `cloudtrace.traces.batchWrite` | custom | none | data |
+| `projects.traces.spans.createSpan` | L2 | ✔ | `cloudtrace.spans.createSpan` | custom | none | data |
+
+### gcp-cloudtracev1
+
+Cloud Trace API v1 — `mcle-svc-gcp-cloudtracev1` — spec `specs/gcp/api/cloudtrace.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudtrace/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.patchTraces` | L2 | ✔ | `cloudtrace.patchTraces` | custom | none | data |
+| `projects.traces.get` | L2 | ✔ | `cloudtrace.traces.get` | custom | none | data |
+| `projects.traces.list` | L2 | ✔ | `cloudtrace.traces.list` | custom | none | data |
+
 ### gcp-compute
 
 Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (compute/v1) @ v1), protocol `gcpRest`
@@ -7469,9 +7490,9 @@ Cloud Logging — `mcle-svc-gcp-logging` — spec `specs/gcp/api/logging.v2.json
 | `billingAccounts.sinks.patch` | L0 | — | `logging.sinks.update` | — | none | control |
 | `billingAccounts.sinks.update` | L0 | — | `logging.sinks.update` | — | none | control |
 | `entries.copy` | L0 | — | `logging.entries.copy` | — | action | control |
-| `entries.list` | L0 | — | `logging.entries.list` | — | none | control |
+| `entries.list` | L2 | ✔ | `logging.entries.list` | custom | none | data |
 | `entries.tail` | L0 | — | `logging.entries.tail` | — | none | control |
-| `entries.write` | L0 | — | `logging.entries.write` | — | none | control |
+| `entries.write` | L2 | ✔ | `logging.entries.write` | custom | none | data |
 | `exclusions.create` | L0 | — | `logging.exclusions.create` | — | none | control |
 | `exclusions.delete` | L0 | — | `logging.exclusions.delete` | — | none | control |
 | `exclusions.get` | L0 | — | `logging.exclusions.get` | — | none | control |
@@ -7658,13 +7679,13 @@ Cloud Logging — `mcle-svc-gcp-logging` — spec `specs/gcp/api/logging.v2.json
 | `projects.locations.savedQueries.get` | L0 | — | `logging.savedQueries.get` | — | none | control |
 | `projects.locations.savedQueries.list` | L0 | — | `logging.savedQueries.list` | — | none | control |
 | `projects.locations.savedQueries.patch` | L0 | — | `logging.savedQueries.update` | — | none | control |
-| `projects.logs.delete` | L0 | — | `logging.logs.delete` | — | none | control |
-| `projects.logs.list` | L0 | — | `logging.logs.list` | — | none | control |
-| `projects.metrics.create` | L0 | — | `logging.metrics.create` | — | none | control |
-| `projects.metrics.delete` | L0 | — | `logging.metrics.delete` | — | none | control |
-| `projects.metrics.get` | L0 | — | `logging.metrics.get` | — | none | control |
-| `projects.metrics.list` | L0 | — | `logging.metrics.list` | — | none | control |
-| `projects.metrics.update` | L0 | — | `logging.metrics.update` | — | none | control |
+| `projects.logs.delete` | L2 | ✔ | `logging.logs.delete` | custom | none | control |
+| `projects.logs.list` | L2 | ✔ | `logging.logs.list` | custom | none | control |
+| `projects.metrics.create` | L2 | ✔ | `logging.metrics.create` | metric:Create | none | control |
+| `projects.metrics.delete` | L2 | ✔ | `logging.metrics.delete` | metric:Delete | none | control |
+| `projects.metrics.get` | L2 | ✔ | `logging.metrics.get` | metric:Read | none | control |
+| `projects.metrics.list` | L2 | ✔ | `logging.metrics.list` | metric:List | none | control |
+| `projects.metrics.update` | L2 | ✔ | `logging.metrics.update` | metric:Update | none | control |
 | `projects.sinks.create` | L1 | ✔ | `logging.sinks.create` | sink:Create | none | control |
 | `projects.sinks.delete` | L1 | ✔ | `logging.sinks.delete` | sink:Delete | none | control |
 | `projects.sinks.get` | L1 | ✔ | `logging.sinks.get` | sink:Read | none | control |
@@ -7719,12 +7740,12 @@ Cloud Monitoring — `mcle-svc-gcp-monitoring` — spec `specs/gcp/api/monitorin
 | `projects.groups.list` | L0 | — | `monitoring.groups.list` | — | none | control |
 | `projects.groups.members.list` | L0 | — | `monitoring.members.list` | — | none | control |
 | `projects.groups.update` | L0 | — | `monitoring.groups.update` | — | none | control |
-| `projects.metricDescriptors.create` | L0 | — | `monitoring.metricDescriptors.create` | — | none | control |
-| `projects.metricDescriptors.delete` | L0 | — | `monitoring.metricDescriptors.delete` | — | none | control |
-| `projects.metricDescriptors.get` | L0 | — | `monitoring.metricDescriptors.get` | — | none | control |
-| `projects.metricDescriptors.list` | L0 | — | `monitoring.metricDescriptors.list` | — | none | control |
-| `projects.monitoredResourceDescriptors.get` | L0 | — | `monitoring.monitoredResourceDescriptors.get` | — | none | control |
-| `projects.monitoredResourceDescriptors.list` | L0 | — | `monitoring.monitoredResourceDescriptors.list` | — | none | control |
+| `projects.metricDescriptors.create` | L2 | ✔ | `monitoring.metricDescriptors.create` | custom | none | control |
+| `projects.metricDescriptors.delete` | L1 | ✔ | `monitoring.metricDescriptors.delete` | custom | none | control |
+| `projects.metricDescriptors.get` | L2 | ✔ | `monitoring.metricDescriptors.get` | custom | none | control |
+| `projects.metricDescriptors.list` | L2 | ✔ | `monitoring.metricDescriptors.list` | custom | none | control |
+| `projects.monitoredResourceDescriptors.get` | L1 | ✔ | `monitoring.monitoredResourceDescriptors.get` | custom | none | control |
+| `projects.monitoredResourceDescriptors.list` | L2 | ✔ | `monitoring.monitoredResourceDescriptors.list` | custom | none | control |
 | `projects.notificationChannelDescriptors.get` | L0 | — | `monitoring.notificationChannelDescriptors.get` | — | none | control |
 | `projects.notificationChannelDescriptors.list` | L0 | — | `monitoring.notificationChannelDescriptors.list` | — | none | control |
 | `projects.notificationChannels.create` | L0 | — | `monitoring.notificationChannels.create` | — | none | control |
@@ -7739,9 +7760,9 @@ Cloud Monitoring — `mcle-svc-gcp-monitoring` — spec `specs/gcp/api/monitorin
 | `projects.snoozes.get` | L0 | — | `monitoring.snoozes.get` | — | none | control |
 | `projects.snoozes.list` | L0 | — | `monitoring.snoozes.list` | — | none | control |
 | `projects.snoozes.patch` | L0 | — | `monitoring.snoozes.update` | — | none | control |
-| `projects.timeSeries.create` | L0 | — | `monitoring.timeSeries.create` | — | none | control |
+| `projects.timeSeries.create` | L2 | ✔ | `monitoring.timeSeries.create` | custom | none | data |
 | `projects.timeSeries.createService` | L0 | — | `monitoring.timeSeries.createService` | — | none | control |
-| `projects.timeSeries.list` | L0 | — | `monitoring.timeSeries.list` | — | none | control |
+| `projects.timeSeries.list` | L2 | ✔ | `monitoring.timeSeries.list` | custom | none | data |
 | `projects.timeSeries.query` | L0 | — | `monitoring.timeSeries.query` | — | none | control |
 | `projects.uptimeCheckConfigs.create` | L0 | — | `monitoring.uptimeCheckConfigs.create` | — | none | control |
 | `projects.uptimeCheckConfigs.delete` | L0 | — | `monitoring.uptimeCheckConfigs.delete` | — | none | control |
