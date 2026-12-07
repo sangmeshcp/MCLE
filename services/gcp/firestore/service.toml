@@ -2,7 +2,7 @@
 cloud = "gcp"
 name = "firestore"
 display = "Firestore (Native mode)"
-tier = "T1"
+tier = "T0"
 engines = ["kvdoc"]
 owners = ["@mcle/gcp"]
 facade = "custom"

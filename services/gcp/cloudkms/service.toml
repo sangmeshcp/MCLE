@@ -2,7 +2,7 @@
 cloud = "gcp"
 name = "cloudkms"
 display = "Cloud KMS"
-tier = "T1"
+tier = "T0"
 engines = ["crud", "kms"]
 owners = ["@mcle/gcp"]
 facade = "custom"

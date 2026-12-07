@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::IBM,
     name: "cloudant",
     display: "Cloudant",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["kvdoc"],
     protocol: "ibmRest",
     signing_name: "cloudantnosqldb",

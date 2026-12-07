@@ -2,7 +2,7 @@
 cloud = "gcp"
 name = "pubsub"
 display = "Pub/Sub"
-tier = "T1"
+tier = "T0"
 engines = ["crud", "pubsub", "queue"]
 owners = ["@mcle/gcp"]
 facade = "custom"

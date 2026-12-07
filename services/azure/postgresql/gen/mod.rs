@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::AZURE,
     name: "postgresql",
     display: "Azure Database for PostgreSQL flexible servers (control plane)",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud"],
     protocol: "arm",
     signing_name: "",

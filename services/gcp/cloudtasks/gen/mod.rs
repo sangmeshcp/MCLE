@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::GCP,
     name: "cloudtasks",
     display: "Cloud Tasks",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "pubsub"],
     protocol: "gcpRest",
     signing_name: "cloudtasks",

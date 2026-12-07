@@ -2,7 +2,7 @@
 cloud = "gcp"
 name = "cloudtracev1"
 display = "Cloud Trace API v1"
-tier = "T1"
+tier = "T0"
 engines = ["telemetry"]
 owners = ["@mcle/gcp"]
 facade = "custom"

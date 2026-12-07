@@ -2,7 +2,7 @@
 cloud = "ibm"
 name = "logs"
 display = "Cloud Logs (ingestion and query)"
-tier = "T1"
+tier = "T0"
 engines = ["telemetry"]
 owners = ["@mcle/ibm"]
 facade = "custom"

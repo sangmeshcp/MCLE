@@ -2,7 +2,7 @@
 cloud = "azure"
 name = "msi"
 display = "Managed identities (user-assigned identities, federated credentials)"
-tier = "T1"
+tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/azure"]
 facade = "custom"

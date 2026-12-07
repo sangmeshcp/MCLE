@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::OCI,
     name: "nosql",
     display: "NoSQL Database",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "kvdoc"],
     protocol: "ociRest",
     signing_name: "",

@@ -2,7 +2,7 @@
 cloud = "ibm"
 name = "cosconfig"
 display = "Cloud Object Storage Resource Configuration"
-tier = "T1"
+tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/ibm"]
 facade = "custom"

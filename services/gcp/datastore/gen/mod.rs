@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::GCP,
     name: "datastore",
     display: "Datastore (Firestore in Datastore mode)",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["kvdoc"],
     protocol: "gcpRest",
     signing_name: "datastore",

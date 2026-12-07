@@ -2,7 +2,7 @@
 cloud = "ibm"
 name = "kms"
 display = "Key Protect"
-tier = "T1"
+tier = "T0"
 engines = ["crud", "kms"]
 owners = ["@mcle/ibm"]
 facade = "custom"

@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::IBM,
     name: "logs",
     display: "Cloud Logs (ingestion and query)",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["telemetry"],
     protocol: "ibmRest",
     signing_name: "",

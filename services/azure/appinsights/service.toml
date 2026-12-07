@@ -2,7 +2,7 @@
 cloud = "azure"
 name = "appinsights"
 display = "Application Insights components (control plane)"
-tier = "T1"
+tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/azure"]
 facade = "custom"

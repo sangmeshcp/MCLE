@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::GCP,
     name: "firestore",
     display: "Firestore (Native mode)",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["kvdoc"],
     protocol: "gcpRest",
     signing_name: "firestore",

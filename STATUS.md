@@ -24,7 +24,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 8 | 14 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 9 | 0 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
-| aws | [ElastiCache](#aws-elasticache) | T1 | custom | 77 | 41 | 36 | 0 | 0 | 77/77 |
+| aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 36 | 0 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 23 | 0 | 0 | 51/51 |
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
@@ -34,8 +34,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
 | aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 47 | 8 | 36 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 80 | 24 | 14 | 0 | 118/118 |
-| aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
-| aws | [RDS](#aws-rds) | T1 | custom | 193 | 152 | 35 | 6 | 0 | 193/193 |
+| aws | [Organizations](#aws-organizations) | T0 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
+| aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 35 | 6 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 45 | 24 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
@@ -47,9 +47,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 30 | 0 | 0 | 64/64 |
 | azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 22 | 37 | 0 | 0 | 59/59 |
 | azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
-| azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T1 | custom | 29 | 12 | 4 | 13 | 0 | 29/29 |
-| azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 21 | 7 | 14 | 0 | 0 | 21/21 |
-| azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T1 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
+| azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 12 | 4 | 13 | 0 | 29/29 |
+| azure | [Application Insights components (control plane)](#azure-appinsights) | T0 | custom | 21 | 7 | 14 | 0 | 0 | 21/21 |
+| azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 2 | 15 | 0 | 73/73 |
@@ -58,116 +58,116 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Consumption budgets](#azure-consumption) | T2 | generic | 29 | 25 | 4 | 0 | 0 | 29/29 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
-| azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T1 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
-| azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T1 | custom | 124 | 104 | 20 | 0 | 0 | 124/124 |
-| azure | [DNS zones and record sets](#azure-dns) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
+| azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
+| azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 104 | 20 | 0 | 0 | 124/124 |
+| azure | [DNS zones and record sets](#azure-dns) | T0 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
-| azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T1 | custom | 170 | 142 | 0 | 28 | 0 | 170/170 |
-| azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
-| azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T1 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
-| azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
+| azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T0 | custom | 170 | 142 | 0 | 28 | 0 | 170/170 |
+| azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T0 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
+| azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T0 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 6 | 30 | 0 | 65/65 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
-| azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T1 | custom | 84 | 70 | 14 | 0 | 0 | 84/84 |
-| azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T1 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
+| azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T0 | custom | 84 | 70 | 14 | 0 | 0 | 84/84 |
+| azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T0 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
-| azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
-| azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T1 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
-| azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T1 | custom | 74 | 49 | 25 | 0 | 0 | 74/74 |
-| azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
-| azure | [Queue storage (data plane)](#azure-queue) | T1 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
-| azure | [Azure Cache for Redis (control plane)](#azure-redis) | T1 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
-| azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
-| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T1 | custom | 49 | 18 | 25 | 6 | 0 | 49/49 |
+| azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T0 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
+| azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T0 | custom | 74 | 49 | 25 | 0 | 0 | 74/74 |
+| azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
+| azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
+| azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
+| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 18 | 25 | 6 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
-| azure | [Table storage (data plane)](#azure-tables) | T1 | custom | 14 | 0 | 5 | 9 | 0 | 14/14 |
+| azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 5 | 9 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 36 | 5 | 0 | 459/459 |
-| gcp | [Artifact Registry](#gcp-artifactregistry) | T1 | custom | 76 | 55 | 8 | 13 | 0 | 76/76 |
+| gcp | [Artifact Registry](#gcp-artifactregistry) | T0 | custom | 76 | 55 | 8 | 13 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
-| gcp | [Cloud Functions](#gcp-cloudfunctions) | T1 | custom | 32 | 11 | 4 | 17 | 0 | 32/32 |
-| gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 55 | 6 | 26 | 0 | 87/87 |
+| gcp | [Cloud Functions](#gcp-cloudfunctions) | T0 | custom | 32 | 11 | 4 | 17 | 0 | 32/32 |
+| gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 55 | 6 | 26 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
-| gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T1 | custom | 16 | 8 | 8 | 0 | 0 | 16/16 |
-| gcp | [Cloud Tasks](#gcp-cloudtasks) | T1 | custom | 24 | 8 | 11 | 5 | 0 | 24/24 |
-| gcp | [Cloud Trace](#gcp-cloudtrace) | T1 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
-| gcp | [Cloud Trace API v1](#gcp-cloudtracev1) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
+| gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T0 | custom | 16 | 8 | 8 | 0 | 0 | 16/16 |
+| gcp | [Cloud Tasks](#gcp-cloudtasks) | T0 | custom | 24 | 8 | 11 | 5 | 0 | 24/24 |
+| gcp | [Cloud Trace](#gcp-cloudtrace) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
+| gcp | [Cloud Trace API v1](#gcp-cloudtracev1) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 75 | 0 | 0 | 1025/1025 |
 | gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 16 | 0 | 0 | 71/71 |
-| gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T1 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
-| gcp | [Cloud DNS](#gcp-dns) | T1 | custom | 51 | 37 | 14 | 0 | 0 | 51/51 |
-| gcp | [Firestore (Native mode)](#gcp-firestore) | T1 | custom | 60 | 46 | 0 | 14 | 0 | 60/60 |
+| gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T0 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
+| gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 14 | 0 | 0 | 51/51 |
+| gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 46 | 0 | 14 | 0 | 60/60 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 109 | 16 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
-| gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
-| gcp | [Cloud Logging](#gcp-logging) | T1 | custom | 254 | 239 | 6 | 9 | 0 | 254/254 |
+| gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
+| gcp | [Cloud Logging](#gcp-logging) | T0 | custom | 254 | 239 | 6 | 9 | 0 | 254/254 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| gcp | [Cloud Monitoring](#gcp-monitoring) | T1 | custom | 56 | 38 | 12 | 6 | 0 | 56/56 |
+| gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 38 | 12 | 6 | 0 | 56/56 |
 | gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | generic | 17 | 12 | 5 | 0 | 0 | 17/17 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| gcp | [Parameter Manager](#gcp-parametermanager) | T1 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
-| gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 25 | 16 | 5 | 0 | 46/46 |
-| gcp | [Memorystore for Redis](#gcp-redis) | T1 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
-| gcp | [Cloud Run](#gcp-run) | T1 | custom | 60 | 52 | 8 | 0 | 0 | 60/60 |
-| gcp | [Cloud Run Admin API v1](#gcp-runv1) | T1 | custom | 76 | 73 | 3 | 0 | 0 | 76/76 |
+| gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
+| gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 46 | 25 | 16 | 5 | 0 | 46/46 |
+| gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
+| gcp | [Cloud Run](#gcp-run) | T0 | custom | 60 | 52 | 8 | 0 | 0 | 60/60 |
+| gcp | [Cloud Run Admin API v1](#gcp-runv1) | T0 | custom | 76 | 73 | 3 | 0 | 0 | 76/76 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 36 | 6 | 17 | 13 | 0 | 36/36 |
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 5 | 0 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
-| gcp | [Cloud SQL](#gcp-sql) | T1 | custom | 85 | 64 | 21 | 0 | 0 | 85/85 |
-| gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 89 | 64 | 9 | 16 | 0 | 89/89 |
+| gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 85 | 64 | 21 | 0 | 0 | 85/85 |
+| gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 89 | 64 | 9 | 16 | 0 | 89/89 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
-| ibm | [App Configuration](#ibm-appconfiguration) | T1 | custom | 29 | 0 | 28 | 1 | 0 | 29/29 |
+| ibm | [App Configuration](#ibm-appconfiguration) | T0 | custom | 29 | 0 | 28 | 1 | 0 | 29/29 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| ibm | [Cloudant](#ibm-cloudant) | T1 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
-| ibm | [Cloud Databases](#ibm-clouddatabases) | T1 | custom | 25 | 0 | 25 | 0 | 0 | 25/25 |
-| ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
-| ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
-| ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
-| ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
-| ibm | [DNS Services](#ibm-dnssvcs) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
-| ibm | [Event Notifications](#ibm-eventnotifications) | T1 | custom | 22 | 0 | 6 | 16 | 0 | 22/22 |
+| ibm | [Cloudant](#ibm-cloudant) | T0 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
+| ibm | [Cloud Databases](#ibm-clouddatabases) | T0 | custom | 25 | 0 | 25 | 0 | 0 | 25/25 |
+| ibm | [Code Engine](#ibm-codeengine) | T0 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
+| ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
+| ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
+| ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
+| ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
+| ibm | [Event Notifications](#ibm-eventnotifications) | T0 | custom | 22 | 0 | 6 | 16 | 0 | 22/22 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
-| ibm | [Key Protect](#ibm-kms) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
-| ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T1 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
+| ibm | [Key Protect](#ibm-kms) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
+| ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
+| ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
-| ibm | [Secrets Manager](#ibm-secretsmanager) | T1 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
+| ibm | [Secrets Manager](#ibm-secretsmanager) | T0 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
 | ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 110 | 0 | 0 | 110/110 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
-| oci | [Artifacts and Container Registry](#oci-artifacts) | T1 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
+| oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 16 | 0 | 0 | 16/16 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 120 | 0 | 0 | 120/120 |
-| oci | [Database](#oci-database) | T1 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
-| oci | [DNS](#oci-dns) | T1 | custom | 12 | 0 | 12 | 0 | 0 | 12/12 |
-| oci | [Events](#oci-events) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
-| oci | [Functions](#oci-functions) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
+| oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
+| oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 12 | 0 | 0 | 12/12 |
+| oci | [Events](#oci-events) | T0 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
+| oci | [Functions](#oci-functions) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
-| oci | [Key Management](#oci-kms) | T1 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
+| oci | [Key Management](#oci-kms) | T0 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
 | oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 43 | 0 | 43 | 0 | 0 | 43/43 |
-| oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
-| oci | [Logging Ingestion](#oci-loggingingestion) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
-| oci | [Logging Search](#oci-loggingsearch) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
-| oci | [Monitoring](#oci-monitoring) | T1 | custom | 10 | 0 | 5 | 5 | 0 | 10/10 |
-| oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
-| oci | [NoSQL Database](#oci-nosql) | T1 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
+| oci | [Logging](#oci-logging) | T0 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
+| oci | [Logging Ingestion](#oci-loggingingestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| oci | [Logging Search](#oci-loggingsearch) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
+| oci | [Monitoring](#oci-monitoring) | T0 | custom | 10 | 0 | 5 | 5 | 0 | 10/10 |
+| oci | [MySQL HeatWave](#oci-mysql) | T0 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
+| oci | [NoSQL Database](#oci-nosql) | T0 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 7 | 16 | 0 | 24/24 |
-| oci | [Notifications](#oci-ons) | T1 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
-| oci | [Queue](#oci-queue) | T1 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
-| oci | [Vault Secret Retrieval](#oci-secrets) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| oci | [Streaming](#oci-streaming) | T1 | custom | 19 | 0 | 11 | 8 | 0 | 19/19 |
-| oci | [Vault Secrets](#oci-vault) | T1 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
+| oci | [Notifications](#oci-ons) | T0 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
+| oci | [Queue](#oci-queue) | T0 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
+| oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
+| oci | [Streaming](#oci-streaming) | T0 | custom | 19 | 0 | 11 | 8 | 0 | 19/19 |
+| oci | [Vault Secrets](#oci-vault) | T0 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
 | oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 
 ## Not yet implemented (by phase)

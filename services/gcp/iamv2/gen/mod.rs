@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::GCP,
     name: "iamv2",
     display: "IAM v2 (deny policies)",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &[],
     protocol: "gcpRest",
     signing_name: "iam",

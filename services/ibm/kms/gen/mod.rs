@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::IBM,
     name: "kms",
     display: "Key Protect",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "kms"],
     protocol: "ibmRest",
     signing_name: "kms",

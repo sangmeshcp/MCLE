@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::OCI,
     name: "vault",
     display: "Vault Secrets",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "secrets"],
     protocol: "ociRest",
     signing_name: "",

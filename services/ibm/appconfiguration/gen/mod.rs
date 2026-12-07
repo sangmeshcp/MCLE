@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::IBM,
     name: "appconfiguration",
     display: "App Configuration",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["config"],
     protocol: "ibmRest",
     signing_name: "apprapp",

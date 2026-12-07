@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::GCP,
     name: "logging",
     display: "Cloud Logging",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "telemetry"],
     protocol: "gcpRest",
     signing_name: "logging",

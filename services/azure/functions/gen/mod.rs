@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::AZURE,
     name: "functions",
     display: "Azure Functions host: zip deploy and HTTP triggers (data plane)",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud"],
     protocol: "rest",
     signing_name: "functions",

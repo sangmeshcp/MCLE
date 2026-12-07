@@ -2,7 +2,7 @@
 cloud = "azure"
 name = "dns"
 display = "DNS zones and record sets"
-tier = "T1"
+tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/azure"]
 facade = "custom"
