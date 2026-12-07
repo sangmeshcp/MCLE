@@ -1624,3 +1624,93 @@ ref = "81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/monitoring.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/monitoring/v1/monitoring-api.json"
+format = "discovery"
+ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/appinsights-workbooks.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/stable/2022-04-01/workbooks_API.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/cognitiveservices.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/cognitiveservices/resource-manager/Microsoft.CognitiveServices/CognitiveServices/stable/2025-06-01/cognitiveservices.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/consumption.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/consumption/resource-manager/Microsoft.Consumption/Consumption/stable/2019-10-01/consumption.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/apimanagement-service.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/stable/2022-08-01/apimdeployment.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/apimanagement-namedvalues.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/stable/2022-08-01/apimnamedvalues.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/apimanagement-deletedservices.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/stable/2022-08-01/apimdeletedservices.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/apimanagement-portalsettings.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/stable/2022-08-01/apimportalsettings.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/apimanagement-tenant.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/stable/2022-08-01/apimtenant.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/apimanagement-policies.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/apimanagement/resource-manager/Microsoft.ApiManagement/ApiManagement/stable/2022-08-01/apimpolicies.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"

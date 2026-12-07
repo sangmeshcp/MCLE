@@ -1225,6 +1225,7 @@ dependencies = [
  "mcle-svc-aws-ssm",
  "mcle-svc-aws-sts",
  "mcle-svc-aws-wafv2",
+ "mcle-svc-azure-apimanagement",
  "mcle-svc-azure-appconfigdata",
  "mcle-svc-azure-appconfiguration",
  "mcle-svc-azure-appinsights",
@@ -1232,7 +1233,9 @@ dependencies = [
  "mcle-svc-azure-arm",
  "mcle-svc-azure-authorization",
  "mcle-svc-azure-blob",
+ "mcle-svc-azure-cognitiveservices",
  "mcle-svc-azure-compute",
+ "mcle-svc-azure-consumption",
  "mcle-svc-azure-containerapps",
  "mcle-svc-azure-containerservice",
  "mcle-svc-azure-cosmosdata",
@@ -1280,6 +1283,7 @@ dependencies = [
  "mcle-svc-gcp-logging",
  "mcle-svc-gcp-metadata",
  "mcle-svc-gcp-monitoring",
+ "mcle-svc-gcp-monitoringv1",
  "mcle-svc-gcp-oauth2",
  "mcle-svc-gcp-parametermanager",
  "mcle-svc-gcp-pubsub",
@@ -2289,6 +2293,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-apimanagement"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-appconfigdata"
 version = "0.1.0"
 dependencies = [
@@ -2397,6 +2416,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-cognitiveservices"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-compute"
 version = "0.1.0"
 dependencies = [
@@ -2408,6 +2442,20 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-consumption"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -3125,6 +3173,20 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-monitoringv1"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

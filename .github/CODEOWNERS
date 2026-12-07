@@ -39,6 +39,7 @@
 /services/aws/ssm/ @mcle/aws
 /services/aws/sts/ @mcle/aws
 /services/aws/wafv2/ @mcle/aws
+/services/azure/apimanagement/ @mcle/azure
 /services/azure/appconfigdata/ @mcle/azure
 /services/azure/appconfiguration/ @mcle/azure
 /services/azure/appinsights/ @mcle/azure
@@ -46,7 +47,9 @@
 /services/azure/arm/ @mcle/azure
 /services/azure/authorization/ @mcle/azure
 /services/azure/blob/ @mcle/azure
+/services/azure/cognitiveservices/ @mcle/azure
 /services/azure/compute/ @mcle/azure
+/services/azure/consumption/ @mcle/azure
 /services/azure/containerapps/ @mcle/azure
 /services/azure/containerservice/ @mcle/azure
 /services/azure/cosmosdata/ @mcle/azure
@@ -94,6 +97,7 @@
 /services/gcp/logging/ @mcle/gcp
 /services/gcp/metadata/ @mcle/gcp
 /services/gcp/monitoring/ @mcle/gcp
+/services/gcp/monitoringv1/ @mcle/gcp
 /services/gcp/oauth2/ @mcle/gcp
 /services/gcp/parametermanager/ @mcle/gcp
 /services/gcp/pubsub/ @mcle/gcp

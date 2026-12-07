@@ -1,0 +1,91 @@
+[service]
+cloud = "azure"
+name = "cognitiveservices"
+display = "Cognitive Services accounts (control plane)"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.CognitiveServices 2025-06-01)"
+format = "openapi"
+spec = "specs/azure/api/cognitiveservices.json"
+version = "2025-06-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.account]
+type = "Microsoft.CognitiveServices/accounts"
+defaults = '{"properties":{"provisioningState":"Succeeded","publicNetworkAccess":"Enabled","disableLocalAuth":false,"dynamicThrottlingEnabled":false,"restrictOutboundNetworkAccess":false}}'
+
+[crud.resources.deployment]
+type = "Microsoft.CognitiveServices/accounts/deployments"
+create_status = "200"
+no_tags = "true"
+no_location = "true"
+defaults = '{"properties":{"provisioningState":"Succeeded","versionUpgradeOption":"OnceNewDefaultVersionAvailable"}}'
+
+[ops.Accounts_Create]
+crud = "account:upsert"
+level = "L1"
+
+[ops.Accounts_Get]
+crud = "account:read"
+level = "L1"
+
+[ops.Accounts_Update]
+crud = "account:update"
+level = "L1"
+
+[ops.Accounts_Delete]
+crud = "account:delete"
+level = "L1"
+
+[ops.Accounts_ListByResourceGroup]
+crud = "account:list"
+level = "L1"
+
+[ops.Deployments_CreateOrUpdate]
+crud = "deployment:upsert"
+level = "L1"
+
+[ops.Deployments_Get]
+crud = "deployment:read"
+level = "L1"
+
+[ops.Deployments_Update]
+crud = "deployment:update"
+level = "L1"
+
+[ops.Deployments_Delete]
+crud = "deployment:delete"
+level = "L1"
+
+[ops.Deployments_List]
+crud = "deployment:list"
+level = "L1"
+
+[ops.Accounts_ListKeys]
+custom = true
+level = "L1"
+
+[ops.Accounts_RegenerateKey]
+custom = true
+level = "L1"
+
+[ops.DeletedAccounts_Get]
+custom = true
+level = "L1"
+
+[ops.DeletedAccounts_Purge]
+custom = true
+level = "L1"
+
+[ops.DeletedAccounts_List]
+custom = true
+level = "L1"

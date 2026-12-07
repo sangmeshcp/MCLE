@@ -25,6 +25,15 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
     deliveries, and CloudFront key value stores.
 - **DynamoDB Accelerator (DAX):** subnet groups, parameter groups, clusters with replica
   nodes, and tags at L1.
+- **Azure and Google Terraform coverage:** these resource types now pass plan, apply,
+  refresh and destroy:
+  - Azure: Cognitive Services accounts and deployments, Application Insights workbooks, Log
+    Analytics saved searches, consumption budgets, and API Management services and named
+    values.
+  - Google: `google_project_iam_audit_config`, `google_project_iam_custom_role`, Monitoring
+    notification channels and dashboards, and logging metrics.
+  - Deleted Cognitive Services accounts and API Management services stay soft-deleted until
+    they are purged, as in Azure. Terraform purges them on destroy.
 
 ### Fixed
 
