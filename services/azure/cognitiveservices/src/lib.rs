@@ -39,6 +39,7 @@ fn not_found(name: &str) -> CloudError {
 pub struct CognitiveServices {
     generic: GenericCrudFacade,
     host: Host,
+    rotations: std::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -55,6 +56,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         host: host.clone(),
+        rotations: std::sync::Mutex::new(()),
     })
 }
 
@@ -115,6 +117,10 @@ impl ServiceFacade for CognitiveServices {
             engine
                 .get(sb, ACCOUNT, &akey)
                 .ok_or_else(|| not_found(account.rsplit('/').next().unwrap_or_default()))?;
+            let _guard = self
+                .rotations
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
             let stored = engine.get(sb, KEYS, &akey);
             let mut gens = stored.as_ref().map(|r| r.body.clone()).unwrap_or(json!({}));
             if meta.name == "Accounts_RegenerateKey" {
@@ -137,7 +143,9 @@ impl ServiceFacade for CognitiveServices {
                             name: account.rsplit('/').next().unwrap_or_default().to_string(),
                             parent: akey.clone(),
                         };
-                        engine.create(sb, KEYS, &t, gens.clone())?;
+                        engine.create(sb, KEYS, &t, gens.clone())?.ok_or_else(|| {
+                            CloudError::internal("account keys were written concurrently")
+                        })?;
                     }
                 }
             }

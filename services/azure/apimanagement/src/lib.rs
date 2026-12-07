@@ -48,6 +48,7 @@ fn setting_default(op: &str, name: &str) -> Option<(&'static str, serde_json::Va
 pub struct ApiManagement {
     generic: GenericCrudFacade,
     host: Host,
+    settings: std::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -64,6 +65,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         host: host.clone(),
+        settings: std::sync::Mutex::new(()),
     })
 }
 
@@ -112,6 +114,10 @@ impl ApiManagement {
             .with_code("ResourceNotFound"));
         }
         let key = id.to_ascii_lowercase();
+        let _guard = self
+            .settings
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let stored = engine.get(sb, SETTING, &key);
         let mut props = stored
             .as_ref()

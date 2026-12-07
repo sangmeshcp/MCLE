@@ -12,6 +12,8 @@
 # verifies(L1): gcp/iam: projects.roles.list, projects.roles.patch
 # verifies(L1): gcp/monitoring: projects.notificationChannels.list, projects.notificationChannels.patch
 # verifies(L1): gcp/monitoringv1: projects.dashboards.list, projects.dashboards.patch
+from concurrent.futures import ThreadPoolExecutor
+
 import requests
 
 SUB = "/subscriptions/00000000-0000-0000-0000-000000000000"
@@ -82,6 +84,13 @@ def test_api_management(sandbox):
     assert after["primaryKey"] != before["primaryKey"] and after["secondaryKey"] == before["secondaryKey"]
     call("POST", f"{t}/regenerateSecondaryKey", api)
     assert call("POST", f"{t}/listSecrets", api)["secondaryKey"] != before["secondaryKey"]
+    start = call("POST", f"{t}/listSecrets", api)
+    with ThreadPoolExecutor(4) as pool:
+        jobs = [pool.submit(call, "PATCH", t, api, {"properties": {"enabled": False}}) for _ in range(3)]
+        jobs.append(pool.submit(call, "POST", f"{t}/regeneratePrimaryKey", api))
+        for j in jobs:
+            j.result()
+    assert call("POST", f"{t}/listSecrets", api)["primaryKey"] != start["primaryKey"]
     call("HEAD", t, api)
     assert call("GET", t, api)["properties"]["enabled"] is False
 
@@ -113,6 +122,13 @@ def test_cognitive_workbook_budget_saved_search(sandbox):
     assert keys["key1"] != before["key1"] and keys["key2"] == before["key2"]
     assert call("POST", f"{acct}/listKeys", api) == keys
     assert "_keys" not in call("GET", acct, api)
+    for _ in range(5):
+        start = call("POST", f"{acct}/listKeys", api)
+        with ThreadPoolExecutor(2) as pool:
+            for j in [pool.submit(call, "POST", f"{acct}/regenerateKey", api, {"keyName": k}) for k in ("Key1", "Key2")]:
+                j.result()
+        end = call("POST", f"{acct}/listKeys", api)
+        assert end["key1"] != start["key1"] and end["key2"] != start["key2"]
     dep = f"{acct}/deployments/d1"
     call("PUT", dep, api, {"sku": {"name": "Standard", "capacity": 1},
                           "properties": {"model": {"format": "OpenAI", "name": "m", "version": "1"}}})
