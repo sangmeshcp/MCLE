@@ -5,6 +5,8 @@ use mcle_sdk::Host;
 
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "acm", "aws-acm"),
+    ("aws", "appconfig", "aws-appconfig"),
+    ("aws", "appconfigdata", "aws-appconfigdata"),
     (
         "aws",
         "applicationautoscaling",
@@ -36,6 +38,8 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "ssm", "aws-ssm"),
     ("aws", "sts", "aws-sts"),
     ("aws", "wafv2", "aws-wafv2"),
+    ("azure", "appconfigdata", "azure-appconfigdata"),
+    ("azure", "appconfiguration", "azure-appconfiguration"),
     ("azure", "appinsights", "azure-appinsights"),
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
@@ -80,6 +84,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "metadata", "gcp-metadata"),
     ("gcp", "monitoring", "gcp-monitoring"),
     ("gcp", "oauth2", "gcp-oauth2"),
+    ("gcp", "parametermanager", "gcp-parametermanager"),
     ("gcp", "pubsub", "gcp-pubsub"),
     ("gcp", "redis", "gcp-redis"),
     ("gcp", "run", "gcp-run"),
@@ -91,6 +96,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "storage", "gcp-storage"),
     ("gcp", "sts", "gcp-sts"),
     ("gcp", "vpcaccess", "gcp-vpcaccess"),
+    ("ibm", "appconfiguration", "ibm-appconfiguration"),
     ("ibm", "atracker", "ibm-atracker"),
     ("ibm", "cbr", "ibm-cbr"),
     ("ibm", "codeengine", "ibm-codeengine"),
@@ -146,6 +152,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         let adapter = mcle_cloud_aws::adapter(host);
         #[cfg(feature = "aws-acm")]
         p.services.push(mcle_svc_aws_acm::facade(host, &*adapter));
+        #[cfg(feature = "aws-appconfig")]
+        p.services
+            .push(mcle_svc_aws_appconfig::facade(host, &*adapter));
+        #[cfg(feature = "aws-appconfigdata")]
+        p.services
+            .push(mcle_svc_aws_appconfigdata::facade(host, &*adapter));
         #[cfg(feature = "aws-applicationautoscaling")]
         p.services
             .push(mcle_svc_aws_applicationautoscaling::facade(host, &*adapter));
@@ -218,6 +230,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-azure")]
     if on("azure") {
         let adapter = mcle_cloud_azure::adapter(host);
+        #[cfg(feature = "azure-appconfigdata")]
+        p.services
+            .push(mcle_svc_azure_appconfigdata::facade(host, &*adapter));
+        #[cfg(feature = "azure-appconfiguration")]
+        p.services
+            .push(mcle_svc_azure_appconfiguration::facade(host, &*adapter));
         #[cfg(feature = "azure-appinsights")]
         p.services
             .push(mcle_svc_azure_appinsights::facade(host, &*adapter));
@@ -348,6 +366,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-oauth2")]
         p.services
             .push(mcle_svc_gcp_oauth2::facade(host, &*adapter));
+        #[cfg(feature = "gcp-parametermanager")]
+        p.services
+            .push(mcle_svc_gcp_parametermanager::facade(host, &*adapter));
         #[cfg(feature = "gcp-pubsub")]
         p.services
             .push(mcle_svc_gcp_pubsub::facade(host, &*adapter));
@@ -382,6 +403,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
     #[cfg(feature = "cloud-ibm")]
     if on("ibm") {
         let adapter = mcle_cloud_ibm::adapter(host);
+        #[cfg(feature = "ibm-appconfiguration")]
+        p.services
+            .push(mcle_svc_ibm_appconfiguration::facade(host, &*adapter));
         #[cfg(feature = "ibm-atracker")]
         p.services
             .push(mcle_svc_ibm_atracker::facade(host, &*adapter));

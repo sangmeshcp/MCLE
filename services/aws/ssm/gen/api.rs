@@ -176,8 +176,8 @@ pub trait Api: Send + Sync {
     async fn delete_parameters(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteParametersRequest>,
+    ) -> Result<DeleteParametersResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_patch_baseline(
@@ -624,22 +624,22 @@ pub trait Api: Send + Sync {
     async fn get_parameter_history(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetParameterHistoryRequest>,
+    ) -> Result<GetParameterHistoryResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_parameters(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetParametersRequest>,
+    ) -> Result<GetParametersResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_parameters_by_path(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetParametersByPathRequest>,
+    ) -> Result<GetParametersByPathResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_patch_baseline(
@@ -673,8 +673,8 @@ pub trait Api: Send + Sync {
     async fn label_parameter_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LabelParameterVersionRequest>,
+    ) -> Result<LabelParameterVersionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_association_versions(
@@ -883,8 +883,8 @@ pub trait Api: Send + Sync {
     async fn remove_tags_from_resource(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RemoveTagsFromResourceRequest>,
+    ) -> Result<RemoveTagsFromResourceResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reset_service_setting(
@@ -974,8 +974,8 @@ pub trait Api: Send + Sync {
     async fn unlabel_parameter_version(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UnlabelParameterVersionRequest>,
+    ) -> Result<UnlabelParameterVersionResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_association(
@@ -1276,7 +1276,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_PARAMETERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteParametersRequest = decode(&input.body)?;
             encode(
                 api.delete_parameters(ctx, Request { body, raw: input })
                     .await?,
@@ -1727,21 +1727,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.get_parameter(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_PARAMETER_HISTORY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetParameterHistoryRequest = decode(&input.body)?;
             encode(
                 api.get_parameter_history(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_PARAMETERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetParametersRequest = decode(&input.body)?;
             encode(
                 api.get_parameters(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_PARAMETERS_BY_PATH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetParametersByPathRequest = decode(&input.body)?;
             encode(
                 api.get_parameters_by_path(ctx, Request { body, raw: input })
                     .await?,
@@ -1776,7 +1776,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LABEL_PARAMETER_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LabelParameterVersionRequest = decode(&input.body)?;
             encode(
                 api.label_parameter_version(ctx, Request { body, raw: input })
                     .await?,
@@ -1977,7 +1977,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REMOVE_TAGS_FROM_RESOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RemoveTagsFromResourceRequest = decode(&input.body)?;
             encode(
                 api.remove_tags_from_resource(ctx, Request { body, raw: input })
                     .await?,
@@ -2062,7 +2062,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UNLABEL_PARAMETER_VERSION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UnlabelParameterVersionRequest = decode(&input.body)?;
             encode(
                 api.unlabel_parameter_version(ctx, Request { body, raw: input })
                     .await?,

@@ -1,0 +1,150 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud App Configuration (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/app-configuration, the appconfiguration-go-admin-sdk (appconfigurationv1) and, for get_config, the ibm-appconfiguration-python-sdk client.",
+ "paths": {
+  "/apprapp/feature/v1/instances/{guid}/environments": {
+   "get": {
+    "operationId": "list_environments",
+    "x-mcle-iam-action": "apprapp.environments.list"
+   },
+   "post": {
+    "operationId": "create_environment",
+    "x-mcle-iam-action": "apprapp.environments.create"
+   }
+  },
+  "/apprapp/feature/v1/instances/{guid}/environments/{environment_id}": {
+   "get": {
+    "operationId": "get_environment",
+    "x-mcle-iam-action": "apprapp.environments.read"
+   },
+   "put": {
+    "operationId": "update_environment",
+    "x-mcle-iam-action": "apprapp.environments.update"
+   },
+   "delete": {
+    "operationId": "delete_environment",
+    "x-mcle-iam-action": "apprapp.environments.delete"
+   }
+  },
+  "/apprapp/feature/v1/instances/{guid}/collections": {
+   "get": {
+    "operationId": "list_collections",
+    "x-mcle-iam-action": "apprapp.collections.list"
+   },
+   "post": {
+    "operationId": "create_collection",
+    "x-mcle-iam-action": "apprapp.collections.create"
+   }
+  },
+  "/apprapp/feature/v1/instances/{guid}/collections/{collection_id}": {
+   "get": {
+    "operationId": "get_collection",
+    "x-mcle-iam-action": "apprapp.collections.read"
+   },
+   "put": {
+    "operationId": "update_collection",
+    "x-mcle-iam-action": "apprapp.collections.update"
+   },
+   "delete": {
+    "operationId": "delete_collection",
+    "x-mcle-iam-action": "apprapp.collections.delete"
+   }
+  },
+  "/apprapp/feature/v1/instances/{guid}/segments": {
+   "get": {
+    "operationId": "list_segments",
+    "x-mcle-iam-action": "apprapp.segments.list"
+   },
+   "post": {
+    "operationId": "create_segment",
+    "x-mcle-iam-action": "apprapp.segments.create"
+   }
+  },
+  "/apprapp/feature/v1/instances/{guid}/segments/{segment_id}": {
+   "get": {
+    "operationId": "get_segment",
+    "x-mcle-iam-action": "apprapp.segments.read"
+   },
+   "put": {
+    "operationId": "update_segment",
+    "x-mcle-iam-action": "apprapp.segments.update"
+   },
+   "delete": {
+    "operationId": "delete_segment",
+    "x-mcle-iam-action": "apprapp.segments.delete"
+   }
+  },
+  "/apprapp/feature/v1/instances/{guid}/environments/{environment_id}/features": {
+   "get": {
+    "operationId": "list_features",
+    "x-mcle-iam-action": "apprapp.features.list"
+   },
+   "post": {
+    "operationId": "create_feature",
+    "x-mcle-iam-action": "apprapp.features.create"
+   }
+  },
+  "/apprapp/feature/v1/instances/{guid}/environments/{environment_id}/features/{feature_id}": {
+   "get": {
+    "operationId": "get_feature",
+    "x-mcle-iam-action": "apprapp.features.read"
+   },
+   "put": {
+    "operationId": "update_feature",
+    "x-mcle-iam-action": "apprapp.features.update"
+   },
+   "patch": {
+    "operationId": "update_feature_values",
+    "x-mcle-iam-action": "apprapp.features.update"
+   },
+   "delete": {
+    "operationId": "delete_feature",
+    "x-mcle-iam-action": "apprapp.features.delete"
+   }
+  },
+  "/apprapp/feature/v1/instances/{guid}/environments/{environment_id}/properties": {
+   "get": {
+    "operationId": "list_properties",
+    "x-mcle-iam-action": "apprapp.properties.list"
+   },
+   "post": {
+    "operationId": "create_property",
+    "x-mcle-iam-action": "apprapp.properties.create"
+   }
+  },
+  "/apprapp/feature/v1/instances/{guid}/environments/{environment_id}/properties/{property_id}": {
+   "get": {
+    "operationId": "get_property",
+    "x-mcle-iam-action": "apprapp.properties.read"
+   },
+   "put": {
+    "operationId": "update_property",
+    "x-mcle-iam-action": "apprapp.properties.update"
+   },
+   "patch": {
+    "operationId": "update_property_values",
+    "x-mcle-iam-action": "apprapp.properties.update"
+   },
+   "delete": {
+    "operationId": "delete_property",
+    "x-mcle-iam-action": "apprapp.properties.delete"
+   }
+  },
+  "/apprapp/feature/v1/instances/{guid}/environments/{environment_id}/features/{feature_id}/toggle": {
+   "put": {
+    "operationId": "toggle_feature",
+    "x-mcle-iam-action": "apprapp.features.toggle"
+   }
+  },
+  "/apprapp/feature/v1/instances/{guid}/config": {
+   "get": {
+    "operationId": "get_config",
+    "x-mcle-iam-action": "apprapp.config.read"
+   }
+  }
+ }
+}

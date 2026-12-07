@@ -34,6 +34,7 @@ mcle-engine-queue = { path = "engines/queue" }
 mcle-s3 = { path = "crates/mcle-s3" }
 mcle-engine-secrets = { path = "engines/secrets" }
 mcle-engine-kms = { path = "engines/kms" }
+mcle-engine-config = { path = "engines/config" }
 mcle-cloud-aws = { path = "clouds/aws" }
 mcle-cloud-azure = { path = "clouds/azure" }
 mcle-cloud-gcp = { path = "clouds/gcp" }

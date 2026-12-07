@@ -1,0 +1,26 @@
+[service]
+cloud = "aws"
+name = "appconfigdata"
+display = "AppConfig Data"
+tier = "T0"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/appconfigdata.json"
+version = "2021-11-11"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.StartConfigurationSession]
+custom = true
+resource = "body:ApplicationIdentifier"
+
+[ops.GetLatestConfiguration]
+custom = true
+resource = "query:configuration_token"

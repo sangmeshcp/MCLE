@@ -3,20 +3,71 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod params;
+
+use mcle_engine_config::ConfigEngine;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
-use mcle_sdk::{CloudAdapter, Host, ServiceFacade};
+use mcle_engine_kms::KmsEngine;
+use mcle_engine_secrets::SecretsEngine;
+use mcle_sdk::{
+    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
+    ServiceFacade, ServiceManifest,
+};
 use std::sync::Arc;
+
+/// Parameters live in the config engine; other Systems Manager resources stay generic CRUD.
+pub struct Ssm {
+    generic: GenericCrudFacade,
+    params: ConfigEngine,
+    keys: KmsEngine,
+    secrets: SecretsEngine,
+    host: Host,
+}
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let shaper = adapter
         .crud_shaper(gen::MANIFEST.protocol)
         .unwrap_or_else(|| Arc::new(NoShaper));
-    Arc::new(GenericCrudFacade::new(
-        host,
-        &gen::MANIFEST,
-        &gen::ROUTES,
-        &gen::OPS,
-        &gen::CRUD_RESOURCES,
-        shaper,
-    ))
+    Arc::new(Ssm {
+        generic: GenericCrudFacade::new(
+            host,
+            &gen::MANIFEST,
+            &gen::ROUTES,
+            &gen::OPS,
+            &gen::CRUD_RESOURCES,
+            shaper,
+        ),
+        params: ConfigEngine::new(host),
+        keys: KmsEngine::new(host),
+        secrets: SecretsEngine::new(host),
+        host: host.clone(),
+    })
+}
+
+#[async_trait::async_trait]
+impl ServiceFacade for Ssm {
+    fn manifest(&self) -> &'static ServiceManifest {
+        &gen::MANIFEST
+    }
+    fn routes(&self) -> &'static RouteTable {
+        &gen::ROUTES
+    }
+    fn ops(&self) -> &'static [OpMeta] {
+        &gen::OPS
+    }
+
+    async fn dispatch(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let meta = gen::OPS
+            .get(op.0 as usize)
+            .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if let Some(out) = self.parameter_op(ctx, meta.name, &input)? {
+            return Ok(OpOutput::json(out));
+        }
+        self.generic.serve(ctx, meta, input).await
+    }
 }

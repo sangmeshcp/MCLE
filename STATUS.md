@@ -11,6 +11,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
 | aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 45 | 10 | 0 | 0 | 55/55 |
+| aws | [AppConfig](#aws-appconfig) | T0 | custom | 56 | 25 | 0 | 31 | 0 | 56/56 |
+| aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 38 | 0 | 0 | 68/68 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 117 | 50 | 0 | 0 | 167/167 |
@@ -35,9 +37,11 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 13 | 3 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 8 | 12 | 0 | 23/23 |
-| aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | generic | 154 | 148 | 6 | 0 | 0 | 154/154 |
+| aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 30 | 0 | 0 | 64/64 |
+| azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
+| azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T1 | custom | 29 | 12 | 4 | 13 | 0 | 29/29 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 13 | 4 | 9 | 0 | 0 | 13/13 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
@@ -82,6 +86,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T1 | custom | 56 | 51 | 5 | 0 | 0 | 56/56 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
+| gcp | [Parameter Manager](#gcp-parametermanager) | T1 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 25 | 16 | 5 | 0 | 46/46 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T1 | custom | 47 | 42 | 5 | 0 | 0 | 47/47 |
 | gcp | [Cloud Run](#gcp-run) | T1 | custom | 60 | 52 | 8 | 0 | 0 | 60/60 |
@@ -93,6 +98,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Storage](#gcp-storage) | T1 | custom | 89 | 64 | 9 | 16 | 0 | 89/89 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
+| ibm | [App Configuration](#ibm-appconfiguration) | T1 | custom | 29 | 0 | 28 | 1 | 0 | 29/29 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
@@ -207,6 +213,78 @@ Certificate Manager — `mcle-svc-aws-acm` — spec `specs/aws/api/acm.json` (sm
 | `UpdateCertificateOptions` | L1 | ✔ | `acm:UpdateCertificateOptions` | certificate:Update | none | control |
 | `UpdateMemberCertificateAuthority` | L0 | — | `acm:UpdateMemberCertificateAuthority` | — | none | control |
 | `UpdateMemberCertificateOptions` | L0 | — | `acm:UpdateMemberCertificateOptions` | — | none | control |
+
+### aws-appconfig
+
+AppConfig — `mcle-svc-aws-appconfig` — spec `specs/aws/api/appconfig.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2019-10-09), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateApplication` | L2 | ✔ | `appconfig:CreateApplication` | custom | none | control |
+| `CreateConfigurationProfile` | L2 | ✔ | `appconfig:CreateConfigurationProfile` | custom | none | control |
+| `CreateDeploymentStrategy` | L2 | ✔ | `appconfig:CreateDeploymentStrategy` | custom | none | control |
+| `CreateEnvironment` | L2 | ✔ | `appconfig:CreateEnvironment` | custom | none | control |
+| `CreateExperimentDefinition` | L0 | — | `appconfig:CreateExperimentDefinition` | — | none | control |
+| `CreateExtension` | L0 | — | `appconfig:CreateExtension` | — | none | control |
+| `CreateExtensionAssociation` | L0 | — | `appconfig:CreateExtensionAssociation` | — | none | control |
+| `CreateHostedConfigurationVersion` | L2 | ✔ | `appconfig:CreateHostedConfigurationVersion` | custom | none | control |
+| `DeleteApplication` | L2 | ✔ | `appconfig:DeleteApplication` | custom | none | control |
+| `DeleteConfigurationProfile` | L2 | ✔ | `appconfig:DeleteConfigurationProfile` | custom | none | control |
+| `DeleteDeploymentStrategy` | L2 | ✔ | `appconfig:DeleteDeploymentStrategy` | custom | none | control |
+| `DeleteEnvironment` | L2 | ✔ | `appconfig:DeleteEnvironment` | custom | none | control |
+| `DeleteExperimentDefinition` | L0 | — | `appconfig:DeleteExperimentDefinition` | — | none | control |
+| `DeleteExtension` | L0 | — | `appconfig:DeleteExtension` | — | none | control |
+| `DeleteExtensionAssociation` | L0 | — | `appconfig:DeleteExtensionAssociation` | — | none | control |
+| `DeleteHostedConfigurationVersion` | L2 | ✔ | `appconfig:DeleteHostedConfigurationVersion` | custom | none | control |
+| `GetAccountSettings` | L0 | — | `appconfig:GetAccountSettings` | — | none | control |
+| `GetApplication` | L2 | ✔ | `appconfig:GetApplication` | custom | none | control |
+| `GetConfiguration` | L0 | — | `appconfig:GetConfiguration` | — | none | control |
+| `GetConfigurationProfile` | L2 | ✔ | `appconfig:GetConfigurationProfile` | custom | none | control |
+| `GetDeployment` | L2 | ✔ | `appconfig:GetDeployment` | custom | none | control |
+| `GetDeploymentStrategy` | L2 | ✔ | `appconfig:GetDeploymentStrategy` | custom | none | control |
+| `GetEnvironment` | L2 | ✔ | `appconfig:GetEnvironment` | custom | none | control |
+| `GetExperimentDefinition` | L0 | — | `appconfig:GetExperimentDefinition` | — | none | control |
+| `GetExperimentRun` | L0 | — | `appconfig:GetExperimentRun` | — | none | control |
+| `GetExtension` | L0 | — | `appconfig:GetExtension` | — | none | control |
+| `GetExtensionAssociation` | L0 | — | `appconfig:GetExtensionAssociation` | — | none | control |
+| `GetHostedConfigurationVersion` | L2 | ✔ | `appconfig:GetHostedConfigurationVersion` | custom | none | control |
+| `ListApplications` | L2 | ✔ | `appconfig:ListApplications` | custom | none | control |
+| `ListConfigurationProfiles` | L2 | ✔ | `appconfig:ListConfigurationProfiles` | custom | none | control |
+| `ListDeploymentStrategies` | L2 | ✔ | `appconfig:ListDeploymentStrategies` | custom | none | control |
+| `ListDeployments` | L2 | ✔ | `appconfig:ListDeployments` | custom | none | control |
+| `ListEnvironments` | L2 | ✔ | `appconfig:ListEnvironments` | custom | none | control |
+| `ListExperimentDefinitions` | L0 | — | `appconfig:ListExperimentDefinitions` | — | none | control |
+| `ListExperimentRunEvents` | L0 | — | `appconfig:ListExperimentRunEvents` | — | none | control |
+| `ListExperimentRuns` | L0 | — | `appconfig:ListExperimentRuns` | — | none | control |
+| `ListExtensionAssociations` | L0 | — | `appconfig:ListExtensionAssociations` | — | none | control |
+| `ListExtensions` | L0 | — | `appconfig:ListExtensions` | — | none | control |
+| `ListHostedConfigurationVersions` | L2 | ✔ | `appconfig:ListHostedConfigurationVersions` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `appconfig:ListTagsForResource` | custom | none | control |
+| `StartDeployment` | L2 | ✔ | `appconfig:StartDeployment` | custom | none | control |
+| `StartExperimentRun` | L0 | — | `appconfig:StartExperimentRun` | — | none | control |
+| `StopDeployment` | L2 | ✔ | `appconfig:StopDeployment` | custom | none | control |
+| `StopExperimentRun` | L0 | — | `appconfig:StopExperimentRun` | — | none | control |
+| `TagResource` | L2 | ✔ | `appconfig:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `appconfig:UntagResource` | custom | none | control |
+| `UpdateAccountSettings` | L0 | — | `appconfig:UpdateAccountSettings` | — | none | control |
+| `UpdateApplication` | L2 | ✔ | `appconfig:UpdateApplication` | custom | none | control |
+| `UpdateConfigurationProfile` | L2 | ✔ | `appconfig:UpdateConfigurationProfile` | custom | none | control |
+| `UpdateDeploymentStrategy` | L2 | ✔ | `appconfig:UpdateDeploymentStrategy` | custom | none | control |
+| `UpdateEnvironment` | L2 | ✔ | `appconfig:UpdateEnvironment` | custom | none | control |
+| `UpdateExperimentDefinition` | L0 | — | `appconfig:UpdateExperimentDefinition` | — | none | control |
+| `UpdateExperimentRun` | L0 | — | `appconfig:UpdateExperimentRun` | — | none | control |
+| `UpdateExtension` | L0 | — | `appconfig:UpdateExtension` | — | none | control |
+| `UpdateExtensionAssociation` | L0 | — | `appconfig:UpdateExtensionAssociation` | — | none | control |
+| `ValidateConfiguration` | L0 | — | `appconfig:ValidateConfiguration` | — | none | control |
+
+### aws-appconfigdata
+
+AppConfig Data — `mcle-svc-aws-appconfigdata` — spec `specs/aws/api/appconfigdata.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2021-11-11), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `GetLatestConfiguration` | L2 | ✔ | `appconfigdata:GetLatestConfiguration` | custom | none | data |
+| `StartConfigurationSession` | L2 | ✔ | `appconfigdata:StartConfigurationSession` | custom | none | data |
 
 ### aws-applicationautoscaling
 
@@ -2951,7 +3029,7 @@ Systems Manager (Parameter Store) — `mcle-svc-aws-ssm` — spec `specs/aws/api
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `AddTagsToResource` | L1 | ✔ | `ssm:AddTagsToResource` | parameter:Update | none | control |
+| `AddTagsToResource` | L2 | ✔ | `ssm:AddTagsToResource` | parameter:Update | none | control |
 | `AssociateOpsItemRelatedItem` | L0 | — | `ssm:AssociateOpsItemRelatedItem` | — | none | control |
 | `CancelCommand` | L0 | — | `ssm:CancelCommand` | — | none | control |
 | `CancelMaintenanceWindowExecution` | L0 | — | `ssm:CancelMaintenanceWindowExecution` | — | none | control |
@@ -2973,8 +3051,8 @@ Systems Manager (Parameter Store) — `mcle-svc-aws-ssm` — spec `specs/aws/api
 | `DeleteMaintenanceWindow` | L0 | — | `ssm:DeleteMaintenanceWindow` | — | none | control |
 | `DeleteOpsItem` | L0 | — | `ssm:DeleteOpsItem` | — | none | control |
 | `DeleteOpsMetadata` | L0 | — | `ssm:DeleteOpsMetadata` | — | none | control |
-| `DeleteParameter` | L1 | ✔ | `ssm:DeleteParameter` | parameter:Delete | none | control |
-| `DeleteParameters` | L0 | — | `ssm:DeleteParameters` | — | none | control |
+| `DeleteParameter` | L2 | ✔ | `ssm:DeleteParameter` | custom | none | control |
+| `DeleteParameters` | L2 | ✔ | `ssm:DeleteParameters` | custom | none | control |
 | `DeletePatchBaseline` | L0 | — | `ssm:DeletePatchBaseline` | — | none | control |
 | `DeleteResourceDataSync` | L0 | — | `ssm:DeleteResourceDataSync` | — | none | control |
 | `DeleteResourcePolicy` | L0 | — | `ssm:DeleteResourcePolicy` | — | none | control |
@@ -3010,7 +3088,7 @@ Systems Manager (Parameter Store) — `mcle-svc-aws-ssm` — spec `specs/aws/api
 | `DescribeMaintenanceWindows` | L0 | — | `ssm:DescribeMaintenanceWindows` | — | none | control |
 | `DescribeMaintenanceWindowsForTarget` | L0 | — | `ssm:DescribeMaintenanceWindowsForTarget` | — | none | control |
 | `DescribeOpsItems` | L0 | — | `ssm:DescribeOpsItems` | — | none | control |
-| `DescribeParameters` | L1 | ✔ | `ssm:DescribeParameters` | parameter:List | none | control |
+| `DescribeParameters` | L2 | ✔ | `ssm:DescribeParameters` | custom | none | control |
 | `DescribePatchBaselines` | L0 | — | `ssm:DescribePatchBaselines` | — | none | control |
 | `DescribePatchGroupState` | L0 | — | `ssm:DescribePatchGroupState` | — | none | control |
 | `DescribePatchGroups` | L0 | — | `ssm:DescribePatchGroups` | — | none | control |
@@ -3037,15 +3115,15 @@ Systems Manager (Parameter Store) — `mcle-svc-aws-ssm` — spec `specs/aws/api
 | `GetOpsItem` | L0 | — | `ssm:GetOpsItem` | — | none | control |
 | `GetOpsMetadata` | L0 | — | `ssm:GetOpsMetadata` | — | none | control |
 | `GetOpsSummary` | L0 | — | `ssm:GetOpsSummary` | — | none | control |
-| `GetParameter` | L1 | ✔ | `ssm:GetParameter` | parameter:Read | none | control |
-| `GetParameterHistory` | L0 | — | `ssm:GetParameterHistory` | — | none | control |
-| `GetParameters` | L0 | — | `ssm:GetParameters` | — | none | control |
-| `GetParametersByPath` | L0 | — | `ssm:GetParametersByPath` | — | none | control |
+| `GetParameter` | L2 | ✔ | `ssm:GetParameter` | custom | none | control |
+| `GetParameterHistory` | L2 | ✔ | `ssm:GetParameterHistory` | custom | none | control |
+| `GetParameters` | L2 | ✔ | `ssm:GetParameters` | custom | none | control |
+| `GetParametersByPath` | L2 | ✔ | `ssm:GetParametersByPath` | custom | none | control |
 | `GetPatchBaseline` | L0 | — | `ssm:GetPatchBaseline` | — | none | control |
 | `GetPatchBaselineForPatchGroup` | L0 | — | `ssm:GetPatchBaselineForPatchGroup` | — | none | control |
 | `GetResourcePolicies` | L0 | — | `ssm:GetResourcePolicies` | — | none | control |
 | `GetServiceSetting` | L0 | — | `ssm:GetServiceSetting` | — | none | control |
-| `LabelParameterVersion` | L0 | — | `ssm:LabelParameterVersion` | — | none | control |
+| `LabelParameterVersion` | L2 | ✔ | `ssm:LabelParameterVersion` | custom | none | control |
 | `ListAssociationVersions` | L0 | — | `ssm:ListAssociationVersions` | — | none | control |
 | `ListAssociations` | L0 | — | `ssm:ListAssociations` | — | none | control |
 | `ListCloudConnectors` | L0 | — | `ssm:ListCloudConnectors` | — | none | control |
@@ -3064,18 +3142,18 @@ Systems Manager (Parameter Store) — `mcle-svc-aws-ssm` — spec `specs/aws/api
 | `ListOpsMetadata` | L0 | — | `ssm:ListOpsMetadata` | — | none | control |
 | `ListResourceComplianceSummaries` | L0 | — | `ssm:ListResourceComplianceSummaries` | — | none | control |
 | `ListResourceDataSync` | L0 | — | `ssm:ListResourceDataSync` | — | none | control |
-| `ListTagsForResource` | L1 | ✔ | `ssm:ListTagsForResource` | parameter:Read | none | control |
+| `ListTagsForResource` | L2 | ✔ | `ssm:ListTagsForResource` | parameter:Read | none | control |
 | `ModifyDocumentPermission` | L0 | — | `ssm:ModifyDocumentPermission` | — | none | control |
 | `PutComplianceItems` | L0 | — | `ssm:PutComplianceItems` | — | none | control |
 | `PutInventory` | L0 | — | `ssm:PutInventory` | — | none | control |
-| `PutParameter` | L1 | ✔ | `ssm:PutParameter` | parameter:Upsert | none | control |
+| `PutParameter` | L2 | ✔ | `ssm:PutParameter` | custom | none | control |
 | `PutResourcePolicy` | L0 | — | `ssm:PutResourcePolicy` | — | none | control |
 | `RegisterDefaultHostManagementConfiguration` | L0 | — | `ssm:RegisterDefaultHostManagementConfiguration` | — | none | control |
 | `RegisterDefaultPatchBaseline` | L0 | — | `ssm:RegisterDefaultPatchBaseline` | — | none | control |
 | `RegisterPatchBaselineForPatchGroup` | L0 | — | `ssm:RegisterPatchBaselineForPatchGroup` | — | none | control |
 | `RegisterTargetWithMaintenanceWindow` | L0 | — | `ssm:RegisterTargetWithMaintenanceWindow` | — | none | control |
 | `RegisterTaskWithMaintenanceWindow` | L0 | — | `ssm:RegisterTaskWithMaintenanceWindow` | — | none | control |
-| `RemoveTagsFromResource` | L0 | — | `ssm:RemoveTagsFromResource` | — | none | control |
+| `RemoveTagsFromResource` | L2 | ✔ | `ssm:RemoveTagsFromResource` | custom | none | control |
 | `ResetServiceSetting` | L0 | — | `ssm:ResetServiceSetting` | — | none | control |
 | `ResumeSession` | L0 | — | `ssm:ResumeSession` | — | none | control |
 | `SendAutomationSignal` | L0 | — | `ssm:SendAutomationSignal` | — | none | control |
@@ -3088,7 +3166,7 @@ Systems Manager (Parameter Store) — `mcle-svc-aws-ssm` — spec `specs/aws/api
 | `StartSession` | L0 | — | `ssm:StartSession` | — | none | control |
 | `StopAutomationExecution` | L0 | — | `ssm:StopAutomationExecution` | — | none | control |
 | `TerminateSession` | L0 | — | `ssm:TerminateSession` | — | none | control |
-| `UnlabelParameterVersion` | L0 | — | `ssm:UnlabelParameterVersion` | — | none | control |
+| `UnlabelParameterVersion` | L2 | ✔ | `ssm:UnlabelParameterVersion` | custom | none | control |
 | `UpdateAssociation` | L0 | — | `ssm:UpdateAssociation` | — | none | control |
 | `UpdateAssociationStatus` | L0 | — | `ssm:UpdateAssociationStatus` | — | none | control |
 | `UpdateCloudConnector` | L0 | — | `ssm:UpdateCloudConnector` | — | none | control |
@@ -3198,6 +3276,70 @@ WAF — `mcle-svc-aws-wafv2` — spec `specs/aws/api/wafv2.json` (smithy, aws/ap
 | `UpdateRegexPatternSet` | L1 | ✔ | `wafv2:UpdateRegexPatternSet` | custom | none | control |
 | `UpdateRuleGroup` | L1 | ✔ | `wafv2:UpdateRuleGroup` | custom | none | control |
 | `UpdateWebACL` | L1 | ✔ | `wafv2:UpdateWebACL` | custom | none | control |
+
+### azure-appconfigdata
+
+App Configuration key-values, labels and snapshots (data plane) — `mcle-svc-azure-appconfigdata` — spec `specs/azure/api/appconfigdata.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (App Configuration data plane 2024-09-01) @ 2024-09-01), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CheckKeyValue` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/read` | custom | none | data |
+| `CheckKeyValues` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/read` | custom | none | data |
+| `CheckKeys` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/read` | custom | none | data |
+| `CheckLabels` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/read` | custom | none | data |
+| `CheckRevisions` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/read` | custom | none | data |
+| `CheckSnapshot` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/snapshots/read` | custom | none | data |
+| `CheckSnapshots` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/snapshots/read` | custom | none | data |
+| `CreateSnapshot` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/snapshots/write` | custom | create | data |
+| `DeleteKeyValue` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/delete` | custom | none | data |
+| `DeleteLock` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/write` | custom | none | data |
+| `GetKeyValue` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/read` | custom | none | data |
+| `GetKeyValues` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/read` | custom | none | data |
+| `GetKeys` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/read` | custom | none | data |
+| `GetLabels` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/read` | custom | none | data |
+| `GetOperationDetails` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/snapshots/read` | custom | none | data |
+| `GetRevisions` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/read` | custom | none | data |
+| `GetSnapshot` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/snapshots/read` | custom | none | data |
+| `GetSnapshots` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/snapshots/read` | custom | none | data |
+| `PutKeyValue` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/write` | custom | none | data |
+| `PutLock` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/write` | custom | none | data |
+| `UpdateSnapshot` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/snapshots/write` | custom | none | data |
+
+### azure-appconfiguration
+
+App Configuration stores (control plane) — `mcle-svc-azure-appconfiguration` — spec `specs/azure/api/appconfiguration.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.AppConfiguration 2024-05-01) @ 2024-05-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ConfigurationStores_Create` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/write` | store:Upsert | create | control |
+| `ConfigurationStores_Delete` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/delete` | store:Delete | delete | control |
+| `ConfigurationStores_Get` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/read` | store:Read | none | control |
+| `ConfigurationStores_GetDeleted` | L0 | — | `Microsoft.AppConfiguration/locations/deletedConfigurationStores/read` | — | none | control |
+| `ConfigurationStores_List` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/read` | store:List | none | control |
+| `ConfigurationStores_ListByResourceGroup` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/read` | store:List | none | control |
+| `ConfigurationStores_ListDeleted` | L0 | — | `Microsoft.AppConfiguration/deletedConfigurationStores/read` | — | none | control |
+| `ConfigurationStores_ListKeys` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/listKeys/action` | custom | none | control |
+| `ConfigurationStores_PurgeDeleted` | L0 | — | `Microsoft.AppConfiguration/locations/deletedConfigurationStores/purge/action` | — | action | control |
+| `ConfigurationStores_RegenerateKey` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/regenerateKey/action` | custom | none | control |
+| `ConfigurationStores_Update` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/write` | store:Update | update | control |
+| `KeyValues_CreateOrUpdate` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/write` | custom | none | control |
+| `KeyValues_Delete` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/delete` | custom | delete | control |
+| `KeyValues_Get` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/keyValues/read` | custom | none | control |
+| `Operations_CheckNameAvailability` | L2 | ✔ | `Microsoft.AppConfiguration/checkNameAvailability/action` | custom | none | control |
+| `Operations_List` | L0 | — | `Microsoft.AppConfiguration/operations/read` | — | none | control |
+| `Operations_RegionalCheckNameAvailability` | L2 | ✔ | `Microsoft.AppConfiguration/locations/checkNameAvailability/action` | custom | none | control |
+| `PrivateEndpointConnections_CreateOrUpdate` | L0 | — | `Microsoft.AppConfiguration/configurationStores/privateEndpointConnections/write` | — | create | control |
+| `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.AppConfiguration/configurationStores/privateEndpointConnections/delete` | — | delete | control |
+| `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.AppConfiguration/configurationStores/privateEndpointConnections/read` | — | none | control |
+| `PrivateEndpointConnections_ListByConfigurationStore` | L0 | — | `Microsoft.AppConfiguration/configurationStores/privateEndpointConnections/read` | — | none | control |
+| `PrivateLinkResources_Get` | L0 | — | `Microsoft.AppConfiguration/configurationStores/privateLinkResources/read` | — | none | control |
+| `PrivateLinkResources_ListByConfigurationStore` | L0 | — | `Microsoft.AppConfiguration/configurationStores/privateLinkResources/read` | — | none | control |
+| `Replicas_Create` | L1 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/write` | replica:Upsert | create | control |
+| `Replicas_Delete` | L1 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/delete` | replica:Delete | delete | control |
+| `Replicas_Get` | L1 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/read` | replica:Read | none | control |
+| `Replicas_ListByConfigurationStore` | L1 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/read` | replica:List | none | control |
+| `Snapshots_Create` | L0 | — | `Microsoft.AppConfiguration/configurationStores/snapshots/write` | — | create | control |
+| `Snapshots_Get` | L0 | — | `Microsoft.AppConfiguration/configurationStores/snapshots/read` | — | none | control |
 
 ### azure-appinsights
 
@@ -7168,6 +7310,37 @@ OAuth 2.0 token endpoint — `mcle-svc-gcp-oauth2` — spec `specs/gcp/api/oauth
 | `tokeninfo` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `tokeninfoPost` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### gcp-parametermanager
+
+Parameter Manager — `mcle-svc-gcp-parametermanager` — spec `specs/gcp/api/parametermanager.v1.json` (discovery, googleapis/google-api-go-client@f1f1623ae591f34adc95b3f6879f26b44baf761f (parametermanager/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.get` | L0 | — | `parametermanager.get` | — | none | control |
+| `projects.locations.list` | L0 | — | `parametermanager.list` | — | none | control |
+| `projects.locations.parameters.create` | L2 | ✔ | `parametermanager.parameters.create` | custom | none | control |
+| `projects.locations.parameters.delete` | L2 | ✔ | `parametermanager.parameters.delete` | custom | none | control |
+| `projects.locations.parameters.get` | L2 | ✔ | `parametermanager.parameters.get` | custom | none | control |
+| `projects.locations.parameters.list` | L2 | ✔ | `parametermanager.parameters.list` | custom | none | control |
+| `projects.locations.parameters.patch` | L2 | ✔ | `parametermanager.parameters.update` | custom | none | control |
+| `projects.locations.parameters.versions.create` | L2 | ✔ | `parametermanager.parameterVersions.create` | custom | none | control |
+| `projects.locations.parameters.versions.delete` | L2 | ✔ | `parametermanager.parameterVersions.delete` | custom | none | control |
+| `projects.locations.parameters.versions.get` | L2 | ✔ | `parametermanager.parameterVersions.get` | custom | none | control |
+| `projects.locations.parameters.versions.list` | L2 | ✔ | `parametermanager.parameterVersions.list` | custom | none | control |
+| `projects.locations.parameters.versions.patch` | L2 | ✔ | `parametermanager.parameterVersions.update` | custom | none | control |
+| `projects.locations.parameters.versions.render` | L2 | ✔ | `parametermanager.parameterVersions.render` | custom | none | data |
+| `projects.locations.templates.create` | L0 | — | `parametermanager.templates.create` | — | none | control |
+| `projects.locations.templates.delete` | L0 | — | `parametermanager.templates.delete` | — | none | control |
+| `projects.locations.templates.get` | L0 | — | `parametermanager.templates.get` | — | none | control |
+| `projects.locations.templates.list` | L0 | — | `parametermanager.templates.list` | — | none | control |
+| `projects.locations.templates.patch` | L0 | — | `parametermanager.templates.update` | — | none | control |
+| `projects.locations.templates.versions.create` | L0 | — | `parametermanager.versions.create` | — | none | control |
+| `projects.locations.templates.versions.delete` | L0 | — | `parametermanager.versions.delete` | — | none | control |
+| `projects.locations.templates.versions.get` | L0 | — | `parametermanager.versions.get` | — | none | control |
+| `projects.locations.templates.versions.list` | L0 | — | `parametermanager.versions.list` | — | none | control |
+| `projects.locations.templates.versions.patch` | L0 | — | `parametermanager.versions.update` | — | none | control |
+| `projects.locations.templates.versions.render` | L0 | — | `parametermanager.versions.render` | — | none | control |
+
 ### gcp-pubsub
 
 Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (pubsub/v1) @ v1), protocol `gcpRest`
@@ -7735,6 +7908,42 @@ Serverless VPC Access — `mcle-svc-gcp-vpcaccess` — spec `specs/gcp/api/vpcac
 | `projects.locations.list` | L0 | — | `vpcaccess.list` | — | none | control |
 | `projects.locations.operations.get` | L0 | — | `vpcaccess.operations.get` | — | action | control |
 | `projects.locations.operations.list` | L0 | — | `vpcaccess.operations.list` | — | none | control |
+
+### ibm-appconfiguration
+
+App Configuration — `mcle-svc-ibm-appconfiguration` — spec `specs/ibm/api/appconfiguration.json` (openapi, MCLE-authored excerpt (IBM Cloud App Configuration API v1) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `create_collection` | L1 | ✔ | `apprapp.collections.create` | custom | none | control |
+| `create_environment` | L1 | ✔ | `apprapp.environments.create` | custom | none | control |
+| `create_feature` | L1 | ✔ | `apprapp.features.create` | custom | none | control |
+| `create_property` | L1 | ✔ | `apprapp.properties.create` | custom | none | control |
+| `create_segment` | L1 | ✔ | `apprapp.segments.create` | custom | none | control |
+| `delete_collection` | L1 | ✔ | `apprapp.collections.delete` | custom | none | control |
+| `delete_environment` | L1 | ✔ | `apprapp.environments.delete` | custom | none | control |
+| `delete_feature` | L1 | ✔ | `apprapp.features.delete` | custom | none | control |
+| `delete_property` | L1 | ✔ | `apprapp.properties.delete` | custom | none | control |
+| `delete_segment` | L1 | ✔ | `apprapp.segments.delete` | custom | none | control |
+| `get_collection` | L1 | ✔ | `apprapp.collections.read` | custom | none | control |
+| `get_config` | L2 | ✔ | `apprapp.config.read` | custom | none | data |
+| `get_environment` | L1 | ✔ | `apprapp.environments.read` | custom | none | control |
+| `get_feature` | L1 | ✔ | `apprapp.features.read` | custom | none | control |
+| `get_property` | L1 | ✔ | `apprapp.properties.read` | custom | none | control |
+| `get_segment` | L1 | ✔ | `apprapp.segments.read` | custom | none | control |
+| `list_collections` | L1 | ✔ | `apprapp.collections.list` | custom | none | control |
+| `list_environments` | L1 | ✔ | `apprapp.environments.list` | custom | none | control |
+| `list_features` | L1 | ✔ | `apprapp.features.list` | custom | none | control |
+| `list_properties` | L1 | ✔ | `apprapp.properties.list` | custom | none | control |
+| `list_segments` | L1 | ✔ | `apprapp.segments.list` | custom | none | control |
+| `toggle_feature` | L1 | ✔ | `apprapp.features.toggle` | custom | none | control |
+| `update_collection` | L1 | ✔ | `apprapp.collections.update` | custom | none | control |
+| `update_environment` | L1 | ✔ | `apprapp.environments.update` | custom | none | control |
+| `update_feature` | L1 | ✔ | `apprapp.features.update` | custom | none | control |
+| `update_feature_values` | L1 | ✔ | `apprapp.features.update` | custom | none | control |
+| `update_property` | L1 | ✔ | `apprapp.properties.update` | custom | none | control |
+| `update_property_values` | L1 | ✔ | `apprapp.properties.update` | custom | none | control |
+| `update_segment` | L1 | ✔ | `apprapp.segments.update` | custom | none | control |
 
 ### ibm-atracker
 

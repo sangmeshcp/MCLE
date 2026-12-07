@@ -1,0 +1,82 @@
+[service]
+cloud = "azure"
+name = "appconfiguration"
+display = "App Configuration stores (control plane)"
+tier = "T1"
+engines = ["crud", "config"]
+owners = ["@mcle/azure"]
+facade = "custom"
+protocol = "arm"
+case_insensitive_paths = true
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.AppConfiguration 2024-05-01)"
+format = "openapi"
+spec = "specs/azure/api/appconfiguration.json"
+version = "2024-05-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.store]
+type = "Microsoft.AppConfiguration/configurationStores"
+defaults = '{"sku":{"name":"standard"},"properties":{"provisioningState":"Succeeded","publicNetworkAccess":"Enabled","disableLocalAuth":false,"softDeleteRetentionInDays":7,"enablePurgeProtection":false,"dataPlaneProxy":{"authenticationMode":"Local","privateLinkDelegation":"Disabled"},"encryption":{"keyVaultProperties":null}}}'
+
+[crud.resources.replica]
+type = "Microsoft.AppConfiguration/configurationStores/replicas"
+create_status = "200"
+no_tags = "true"
+defaults = '{"properties":{"provisioningState":"Succeeded"}}'
+
+[ops.ConfigurationStores_Create]
+crud = "store:upsert"
+level = "L2"
+[ops.ConfigurationStores_Get]
+crud = "store:read"
+level = "L2"
+[ops.ConfigurationStores_Update]
+crud = "store:update"
+level = "L2"
+[ops.ConfigurationStores_Delete]
+crud = "store:delete"
+level = "L2"
+[ops.ConfigurationStores_List]
+crud = "store:list"
+level = "L2"
+[ops.ConfigurationStores_ListByResourceGroup]
+crud = "store:list"
+level = "L2"
+[ops.ConfigurationStores_ListKeys]
+custom = true
+level = "L2"
+[ops.ConfigurationStores_RegenerateKey]
+custom = true
+level = "L2"
+[ops.Operations_CheckNameAvailability]
+custom = true
+level = "L2"
+[ops.Operations_RegionalCheckNameAvailability]
+custom = true
+level = "L2"
+[ops.KeyValues_Get]
+custom = true
+level = "L2"
+[ops.KeyValues_CreateOrUpdate]
+custom = true
+level = "L2"
+[ops.KeyValues_Delete]
+custom = true
+level = "L2"
+[ops.Replicas_Create]
+crud = "replica:upsert"
+level = "L1"
+[ops.Replicas_Get]
+crud = "replica:read"
+level = "L1"
+[ops.Replicas_Delete]
+crud = "replica:delete"
+level = "L1"
+[ops.Replicas_ListByConfigurationStore]
+crud = "replica:list"
+level = "L1"
