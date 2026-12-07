@@ -24,15 +24,16 @@ pub mod op {
     pub const GET_APPLICATION: OpId = OpId(4);
     pub const GET_FUNCTION: OpId = OpId(5);
     pub const GET_WORK_REQUEST: OpId = OpId(6);
-    pub const LIST_APPLICATIONS: OpId = OpId(7);
-    pub const LIST_FUNCTIONS: OpId = OpId(8);
-    pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(9);
-    pub const LIST_WORK_REQUEST_LOGS: OpId = OpId(10);
-    pub const UPDATE_APPLICATION: OpId = OpId(11);
-    pub const UPDATE_FUNCTION: OpId = OpId(12);
+    pub const INVOKE_FUNCTION: OpId = OpId(7);
+    pub const LIST_APPLICATIONS: OpId = OpId(8);
+    pub const LIST_FUNCTIONS: OpId = OpId(9);
+    pub const LIST_WORK_REQUEST_ERRORS: OpId = OpId(10);
+    pub const LIST_WORK_REQUEST_LOGS: OpId = OpId(11);
+    pub const UPDATE_APPLICATION: OpId = OpId(12);
+    pub const UPDATE_FUNCTION: OpId = OpId(13);
 }
 
-pub static OPS: [OpMeta; 13] = [
+pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "CreateApplication",
         iam_action: IamAction("FN_APP_CREATE"),
@@ -108,6 +109,17 @@ pub static OPS: [OpMeta; 13] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "InvokeFunction",
+        iam_action: IamAction("FN_INVOCATION"),
+        resource: ResourceExtractor::PathParam("functionId"),
+        level: FidelityLevel::L1,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -296,13 +308,21 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(7),
             matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20181201/functions/{functionId}/actions/invoke",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20260325/applications",
                 query: &[],
             },
         },
         Route {
-            op: OpId(7),
+            op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20181201/applications",
@@ -310,7 +330,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(8),
+            op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20260325/functions",
@@ -318,7 +338,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(8),
+            op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20181201/functions",
@@ -326,7 +346,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20260325/workRequests/{workRequestId}/errors",
@@ -334,7 +354,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(9),
+            op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20181201/workRequests/{workRequestId}/errors",
@@ -342,7 +362,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(10),
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20260325/workRequests/{workRequestId}/logs",
@@ -350,7 +370,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(10),
+            op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/20181201/workRequests/{workRequestId}/logs",
@@ -358,7 +378,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(11),
+            op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20260325/applications/{applicationId}",
@@ -366,7 +386,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(11),
+            op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20181201/applications/{applicationId}",
@@ -374,7 +394,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(12),
+            op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20260325/functions/{functionId}",
@@ -382,7 +402,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(12),
+            op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20181201/functions/{functionId}",

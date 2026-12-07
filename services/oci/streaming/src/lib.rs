@@ -3,7 +3,10 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod messages;
+
 use mcle_cloud_oci::ocid::{defaults, Kind, Ocids};
+use mcle_engine_log::LogEngine;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -11,7 +14,7 @@ use mcle_sdk::{
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
-static KINDS: [Kind; 2] = [
+pub(crate) static KINDS: [Kind; 2] = [
     Kind::new("Stream", "Streams", "streamId", "stream", "ACTIVE"),
     Kind::new(
         "StreamPool",
@@ -26,11 +29,13 @@ static KINDS: [Kind; 2] = [
 /// Streaming: stream pools and the streams in them.
 pub struct Streaming {
     ocids: Ocids,
+    logs: LogEngine,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Streaming {
         ocids: Ocids::new(host),
+        logs: LogEngine::new(host),
     })
 }
 
@@ -77,6 +82,22 @@ impl Streaming {
     ) -> Result<OpOutput, CloudError> {
         if let Some(out) = self.ocids.serve_work_requests(ctx, op, input) {
             return out;
+        }
+        if matches!(
+            op,
+            "PutMessages"
+                | "GetMessages"
+                | "CreateCursor"
+                | "CreateGroupCursor"
+                | "GetGroup"
+                | "UpdateGroup"
+                | "ConsumerCommit"
+                | "ConsumerHeartbeat"
+        ) {
+            return self.messages(ctx, op, input);
+        }
+        if op == "DeleteStream" {
+            self.remove_log(ctx, input.param("streamId").unwrap_or_default());
         }
         let mut input = input.clone();
         match op {

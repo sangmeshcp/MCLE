@@ -1,0 +1,83 @@
+[service]
+cloud = "gcp"
+name = "firestore"
+display = "Firestore (Native mode)"
+tier = "T1"
+engines = ["kvdoc"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (firestore/v1)"
+format = "discovery"
+spec = "specs/gcp/api/firestore.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops."projects.databases.documents.get"]
+custom = true
+level = "L2"
+path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
+
+[ops."projects.databases.documents.list"]
+custom = true
+level = "L2"
+path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
+
+[ops."projects.databases.documents.listDocuments"]
+custom = true
+level = "L2"
+path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
+
+[ops."projects.databases.documents.createDocument"]
+custom = true
+level = "L2"
+path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
+
+[ops."projects.databases.documents.patch"]
+custom = true
+level = "L2"
+path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
+
+[ops."projects.databases.documents.delete"]
+custom = true
+level = "L2"
+path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
+
+[ops."projects.databases.documents.batchGet"]
+custom = true
+level = "L2"
+
+[ops."projects.databases.documents.batchWrite"]
+custom = true
+level = "L2"
+
+[ops."projects.databases.documents.beginTransaction"]
+custom = true
+level = "L2"
+
+[ops."projects.databases.documents.commit"]
+custom = true
+level = "L2"
+
+[ops."projects.databases.documents.rollback"]
+custom = true
+level = "L2"
+
+[ops."projects.databases.documents.runQuery"]
+custom = true
+level = "L2"
+path = "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:runQuery"
+
+[ops."projects.databases.documents.runAggregationQuery"]
+custom = true
+level = "L2"
+path = "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:runAggregationQuery"
+
+[ops."projects.databases.documents.listCollectionIds"]
+custom = true
+level = "L2"
+path = "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:listCollectionIds"

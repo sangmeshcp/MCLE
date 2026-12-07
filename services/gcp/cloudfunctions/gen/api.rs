@@ -12,6 +12,76 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn invoke_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_delete_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_get_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_patch(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_patch_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_post(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_post_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_put(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_put_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn projects_locations_functions_abort_function_upgrade(
         &self,
         ctx: &RequestContext,
@@ -57,15 +127,15 @@ pub trait Api: Send + Sync {
     async fn projects_locations_functions_generate_download_url(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GenerateDownloadUrlRequest>,
+    ) -> Result<GenerateDownloadUrlResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_functions_generate_upload_url(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GenerateUploadUrlRequest>,
+    ) -> Result<GenerateUploadUrlResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_functions_get(
@@ -131,6 +201,13 @@ pub trait Api: Send + Sync {
     ) -> Result<TestIamPermissionsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn projects_locations_functions_upload_source(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn projects_locations_list(
         &self,
         ctx: &RequestContext,
@@ -183,6 +260,61 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::INVOKE_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invoke_delete(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::INVOKE_DELETE_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_delete_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invoke_get(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::INVOKE_GET_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_get_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_PATCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invoke_patch(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::INVOKE_PATCH_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_patch_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_POST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invoke_post(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::INVOKE_POST_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_post_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_PUT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.invoke_put(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::INVOKE_PUT_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_put_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::PROJECTS_LOCATIONS_FUNCTIONS_ABORT_FUNCTION_UPGRADE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -235,7 +367,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_FUNCTIONS_GENERATE_DOWNLOAD_URL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GenerateDownloadUrlRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_functions_generate_download_url(
                     ctx,
@@ -245,7 +377,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_LOCATIONS_FUNCTIONS_GENERATE_UPLOAD_URL => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GenerateUploadUrlRequest = decode(&input.body)?;
             encode(
                 api.projects_locations_functions_generate_upload_url(
                     ctx,
@@ -327,6 +459,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     Request { body, raw: input },
                 )
                 .await?,
+            )
+        }
+        super::op::PROJECTS_LOCATIONS_FUNCTIONS_UPLOAD_SOURCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.projects_locations_functions_upload_source(ctx, Request { body, raw: input })
+                    .await?,
             )
         }
         super::op::PROJECTS_LOCATIONS_LIST => {

@@ -32,19 +32,21 @@ mcle --version
 docker run --rm -p 4700:4700 ghcr.io/sangmeshcp/mcle:0.1.0-rc.6
 ```
 
-The image listens on `0.0.0.0:4700` and has a `HEALTHCHECK` that runs `mcle healthcheck`.
+The image listens on `0.0.0.0:4700`, serves Kafka on `0.0.0.0:9092` and AMQP (Event Hubs) on
+`0.0.0.0:5672`, and has a `HEALTHCHECK` that runs `mcle healthcheck`. Add `-p 9092:9092` or
+`-p 5672:5672` to reach them from the host.
 Any `mcle start` flag can follow the image name, e.g. `... ghcr.io/sangmeshcp/mcle start --iam enforce`.
 
 When your clients reach the emulator under another hostname, such as a Compose or CI service
 alias, set `--public-host` so the URLs MCLE generates use that name. Examples are S3 object
-URLs, long-running operation links and OIDC issuers.
+URLs, long-running operation links, OIDC issuers and the Kafka broker address.
 
 ```yaml
 services:
   mcle:
     image: ghcr.io/sangmeshcp/mcle:0.1.0-rc.6
     command: ["start", "--public-host", "mcle"]
-    ports: ["4700:4700"]
+    ports: ["4700:4700", "9092:9092"]
 ```
 
 ## From source

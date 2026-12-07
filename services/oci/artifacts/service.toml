@@ -3,7 +3,7 @@ cloud = "oci"
 name = "artifacts"
 display = "Artifacts and Container Registry"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "registry"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
@@ -20,15 +20,35 @@ plane = "control"
 
 [ops.CreateContainerRepository]
 custom = true
+level = "L2"
 
 [ops.DeleteContainerRepository]
 custom = true
+level = "L2"
 
 [ops.GetContainerRepository]
 custom = true
+level = "L2"
 
 [ops.ListContainerRepositories]
 custom = true
+level = "L2"
 
 [ops.UpdateContainerRepository]
 custom = true
+
+[ops.ListContainerImages]
+custom = true
+level = "L2"
+
+[ops.GetContainerImage]
+custom = true
+level = "L2"
+
+[ops.DeleteContainerImage]
+custom = true
+level = "L2"
+
+[ops.RemoveContainerVersion]
+custom = true
+level = "L2"

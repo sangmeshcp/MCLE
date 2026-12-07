@@ -1,0 +1,1032 @@
+#![forbid(unsafe_code)]
+//! Data planes for managed database and cache servers. Control-plane facades describe the
+//! instance; this engine gives it a real server to connect to: a local container started with
+//! a Docker-compatible CLI (`MCLE_SIDECARS`), or an instance the user already runs
+//! (`MCLE_EXTERNAL_<ENGINE>_URL`). With neither, facades keep their placeholder endpoints.
+
+use std::collections::HashMap;
+use std::path::PathBuf;
+use std::sync::{Arc, Mutex, OnceLock};
+use std::time::Duration;
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::TcpStream;
+use tokio::process::Command;
+use tokio::sync::OnceCell;
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Engine {
+    Postgres,
+    Mysql,
+    SqlServer,
+    Redis,
+    Memcached,
+}
+
+impl Engine {
+    pub const ALL: [Engine; 5] = [
+        Engine::Postgres,
+        Engine::Mysql,
+        Engine::SqlServer,
+        Engine::Redis,
+        Engine::Memcached,
+    ];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Engine::Postgres => "postgres",
+            Engine::Mysql => "mysql",
+            Engine::SqlServer => "sqlserver",
+            Engine::Redis => "redis",
+            Engine::Memcached => "memcached",
+        }
+    }
+
+    pub fn port(self) -> u16 {
+        match self {
+            Engine::Postgres => 5432,
+            Engine::Mysql => 3306,
+            Engine::SqlServer => 1433,
+            Engine::Redis => 6379,
+            Engine::Memcached => 11211,
+        }
+    }
+
+    fn env_name(self) -> String {
+        self.name().to_ascii_uppercase()
+    }
+}
+
+/// What the control plane asked for. `version` is the engine's own version string
+/// (`16`, `8.0.36`, `2022`, `7.1`); empty fields take the engine's defaults.
+#[derive(Clone, Debug)]
+pub struct Spec {
+    pub engine: Engine,
+    pub version: String,
+    pub user: String,
+    pub password: String,
+    pub database: String,
+    /// Serve on the engine's standard port, for APIs that report only a host name.
+    pub standard_port: bool,
+}
+
+impl Spec {
+    pub fn new(engine: Engine) -> Self {
+        Spec {
+            engine,
+            version: String::new(),
+            user: String::new(),
+            password: String::new(),
+            database: String::new(),
+            standard_port: false,
+        }
+    }
+    pub fn standard_port(mut self) -> Self {
+        self.standard_port = true;
+        self
+    }
+    pub fn version(mut self, v: impl Into<String>) -> Self {
+        self.version = v.into();
+        self
+    }
+    pub fn user(mut self, v: impl Into<String>) -> Self {
+        self.user = v.into();
+        self
+    }
+    pub fn password(mut self, v: impl Into<String>) -> Self {
+        self.password = v.into();
+        self
+    }
+    pub fn database(mut self, v: impl Into<String>) -> Self {
+        self.database = v.into();
+        self
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Endpoint {
+    pub host: String,
+    pub port: u16,
+    pub user: String,
+    pub password: String,
+    pub database: String,
+    /// True for a user-supplied instance, whose credentials are the user's own.
+    pub external: bool,
+}
+
+struct Running {
+    container: Option<String>,
+    /// The loopback address reserved for a standard-port server.
+    address: Option<u8>,
+    endpoint: Endpoint,
+    engine: Engine,
+    /// SQL Server's sa password, used to run setup statements.
+    admin: String,
+}
+
+type Slot = Arc<OnceCell<Running>>;
+
+static GLOBAL: OnceLock<DbServers> = OnceLock::new();
+
+pub struct DbServers {
+    cli: Option<PathBuf>,
+    external: HashMap<Engine, Endpoint>,
+    images: HashMap<Engine, String>,
+    timeout: Duration,
+    owner: String,
+    live: Mutex<HashMap<String, Slot>>,
+    addresses: Mutex<std::collections::BTreeSet<u8>>,
+}
+
+impl DbServers {
+    /// The process-wide instance, configured from the environment on first use.
+    pub fn global() -> &'static DbServers {
+        GLOBAL.get_or_init(|| DbServers::from_env(|k| std::env::var(k).ok()))
+    }
+
+    /// Sets the process-wide instance; false if it was already in use.
+    pub fn install(servers: DbServers) -> bool {
+        GLOBAL.set(servers).is_ok()
+    }
+
+    /// The container CLI, when sidecars are enabled.
+    pub fn cli(&self) -> Option<&std::path::Path> {
+        self.cli.as_deref()
+    }
+
+    pub fn from_env(get: impl Fn(&str) -> Option<String>) -> DbServers {
+        let cli = get("MCLE_SIDECARS")
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty() && s != "off" && s != "none")
+            .map(PathBuf::from);
+        let mut external = HashMap::new();
+        let mut images = HashMap::new();
+        for e in Engine::ALL {
+            let n = e.env_name();
+            if let Some(ep) = get(&format!("MCLE_EXTERNAL_{n}_URL")).and_then(|u| parse_url(&u, e))
+            {
+                external.insert(e, ep);
+            }
+            if let Some(img) = get(&format!("MCLE_SIDECAR_IMAGE_{n}")).filter(|s| !s.is_empty()) {
+                images.insert(e, img);
+            }
+        }
+        let timeout = get("MCLE_SIDECAR_TIMEOUT")
+            .and_then(|s| s.parse::<u64>().ok())
+            .unwrap_or(300);
+        DbServers {
+            cli,
+            external,
+            images,
+            timeout: Duration::from_secs(timeout),
+            owner: std::process::id().to_string(),
+            live: Mutex::new(HashMap::new()),
+            addresses: Mutex::new(std::collections::BTreeSet::new()),
+        }
+    }
+
+    /// Whether instances of `engine` get a real server.
+    pub fn active(&self, engine: Engine) -> bool {
+        self.cli.is_some() || self.external.contains_key(&engine)
+    }
+
+    /// Starts (or returns) the server for `key`. `Ok(None)` means no backend serves this
+    /// engine; callers then keep their placeholder endpoint.
+    pub async fn ensure(&self, key: &str, spec: &Spec) -> Result<Option<Endpoint>, String> {
+        if let Some(ep) = self.external.get(&spec.engine) {
+            let mut ep = ep.clone();
+            for (field, want) in [
+                (&mut ep.user, &spec.user),
+                (&mut ep.password, &spec.password),
+                (&mut ep.database, &spec.database),
+            ] {
+                if field.is_empty() {
+                    field.clone_from(want);
+                }
+            }
+            return Ok(Some(ep));
+        }
+        let Some(cli) = &self.cli else {
+            return Ok(None);
+        };
+        let slot = self.slot(key);
+        let run = slot.get_or_try_init(|| self.start(cli, key, spec)).await?;
+        Ok(Some(run.endpoint.clone()))
+    }
+
+    /// Creates a database on the server started for `key`. Does nothing for user-supplied
+    /// servers, engines without databases, or when no server was started.
+    pub async fn create_database(&self, key: &str, name: &str) -> Result<(), String> {
+        let (Some(cli), Some(slot)) = (&self.cli, self.lock().get(key).cloned()) else {
+            return Ok(());
+        };
+        let Some(srv) = slot.get() else { return Ok(()) };
+        let Some(id) = &srv.container else {
+            return Ok(());
+        };
+        let ep = &srv.endpoint;
+        let mut args = vec!["exec".to_string()];
+        match srv.engine {
+            Engine::Postgres => {
+                let ident = name.replace('"', "\"\"");
+                args.extend([id.clone(), "sh".into(), "-c".into(),
+                    "psql -v ON_ERROR_STOP=1 -U \"$1\" -d postgres -tAc \"SELECT 1 FROM pg_database WHERE datname = '$2'\" | grep -q 1 || psql -v ON_ERROR_STOP=1 -U \"$1\" -d postgres -c \"CREATE DATABASE \\\"$3\\\"\"".into(),
+                    "sh".into(), ep.user.clone(), name.replace('\'', "''"), ident]);
+            }
+            Engine::Mysql => {
+                let ident = name.replace('`', "``");
+                let mut sql = format!("CREATE DATABASE IF NOT EXISTS `{ident}`;");
+                if ep.user != "root" {
+                    sql.push_str(&format!(
+                        " GRANT ALL ON `{ident}`.* TO '{}'@'%';",
+                        ep.user.replace('\'', "''")
+                    ));
+                }
+                args.extend([
+                    "-e".into(),
+                    format!("MYSQL_PWD={}", ep.password),
+                    id.clone(),
+                    "mysql".into(),
+                    "-uroot".into(),
+                    "-e".into(),
+                    sql,
+                ]);
+            }
+            Engine::SqlServer => {
+                let ident = name.replace(']', "]]");
+                let sql = format!(
+                    "IF DB_ID(N'{}') IS NULL CREATE DATABASE [{ident}];",
+                    name.replace('\'', "''")
+                );
+                args.extend([id.clone()]);
+                args.extend(sqlcmd(&srv.admin, &sql));
+            }
+            Engine::Redis | Engine::Memcached => return Ok(()),
+        }
+        run(cli, &args).await.map(|_| ())
+    }
+
+    /// Creates a login on the server started for `key`, or sets its password if it exists.
+    /// Logins get full privileges. Does nothing for user-supplied servers, caches, or when no
+    /// server was started.
+    pub async fn create_user(&self, key: &str, user: &str, password: &str) -> Result<(), String> {
+        let (Some(cli), Some(slot)) = (&self.cli, self.lock().get(key).cloned()) else {
+            return Ok(());
+        };
+        let Some(srv) = slot.get() else { return Ok(()) };
+        let Some(id) = &srv.container else {
+            return Ok(());
+        };
+        let ep = &srv.endpoint;
+        let lit = password.replace('\'', "''");
+        let mut args = vec!["exec".to_string()];
+        match srv.engine {
+            Engine::Postgres => {
+                let ident = user.replace('"', "\"\"");
+                let sql = format!(
+                    "DO $mcle$ BEGIN CREATE ROLE \"{ident}\" LOGIN SUPERUSER PASSWORD '{lit}'; \
+                     EXCEPTION WHEN duplicate_object THEN ALTER ROLE \"{ident}\" WITH LOGIN PASSWORD '{lit}'; \
+                     END $mcle$;"
+                );
+                args.extend([
+                    id.clone(),
+                    "psql".into(),
+                    "-v".into(),
+                    "ON_ERROR_STOP=1".into(),
+                    "-U".into(),
+                    ep.user.clone(),
+                    "-d".into(),
+                    "postgres".into(),
+                    "-c".into(),
+                    sql,
+                ]);
+            }
+            Engine::Mysql => {
+                let u = format!("'{}'@'%'", user.replace('\'', "''"));
+                let sql = format!(
+                    "CREATE USER IF NOT EXISTS {u} IDENTIFIED BY '{lit}'; \
+                     ALTER USER {u} IDENTIFIED BY '{lit}'; GRANT ALL ON *.* TO {u} WITH GRANT OPTION;"
+                );
+                args.extend([
+                    "-e".into(),
+                    format!("MYSQL_PWD={}", ep.password),
+                    id.clone(),
+                    "mysql".into(),
+                    "-uroot".into(),
+                    "-e".into(),
+                    sql,
+                ]);
+            }
+            Engine::SqlServer => {
+                let login = user.replace(']', "]]");
+                let name = user.replace('\'', "''");
+                let sql = format!(
+                    "IF NOT EXISTS (SELECT 1 FROM sys.sql_logins WHERE name = N'{name}') \
+                     CREATE LOGIN [{login}] WITH PASSWORD = N'{lit}', CHECK_POLICY = OFF \
+                     ELSE ALTER LOGIN [{login}] WITH PASSWORD = N'{lit}'; \
+                     ALTER SERVER ROLE sysadmin ADD MEMBER [{login}];"
+                );
+                args.push(id.clone());
+                args.extend(sqlcmd(&srv.admin, &sql));
+            }
+            Engine::Redis | Engine::Memcached => return Ok(()),
+        }
+        run(cli, &args).await.map(|_| ())
+    }
+
+    /// Stops the server for `key`, if one was started.
+    pub async fn release(&self, key: &str) {
+        let slot = self.lock().remove(key);
+        if let (Some(cli), Some(slot)) = (&self.cli, slot) {
+            if let Some(r) = slot.get() {
+                if let Some(id) = r.container.clone() {
+                    remove(cli, &[id]).await;
+                }
+                self.free(r.address);
+            }
+        }
+    }
+
+    /// Stops every server started by this process.
+    pub async fn shutdown(&self) {
+        let slots: Vec<Slot> = self.lock().drain().map(|(_, s)| s).collect();
+        let ids: Vec<String> = slots
+            .iter()
+            .filter_map(|s| s.get().and_then(|r| r.container.clone()))
+            .collect();
+        if let (Some(cli), false) = (&self.cli, ids.is_empty()) {
+            remove(cli, &ids).await;
+        }
+        for s in &slots {
+            self.free(s.get().and_then(|r| r.address));
+        }
+    }
+
+    /// Removes containers left behind by an emulator process that no longer runs. Fails when
+    /// the container CLI cannot list containers.
+    pub async fn reap_orphans(&self) -> Result<(), String> {
+        let Some(cli) = &self.cli else { return Ok(()) };
+        let out = run(
+            cli,
+            &[
+                "ps",
+                "-a",
+                "--filter",
+                "label=mcle.sidecar=1",
+                "--format",
+                "{{.ID}} {{.Label \"mcle.owner\"}}",
+            ]
+            .map(String::from),
+        )
+        .await?;
+        let stale: Vec<String> = out
+            .lines()
+            .filter_map(|l| {
+                let (id, owner) = l.split_once(' ').unwrap_or((l, ""));
+                (owner != self.owner && !alive(owner)).then(|| id.to_string())
+            })
+            .filter(|id| !id.is_empty())
+            .collect();
+        if !stale.is_empty() {
+            remove(cli, &stale).await;
+        }
+        Ok(())
+    }
+
+    fn lock(&self) -> std::sync::MutexGuard<'_, HashMap<String, Slot>> {
+        self.live.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// Reserves a loopback address other than 127.0.0.1. Only Linux routes all of 127/8.
+    fn reserve(&self) -> Result<Option<u8>, String> {
+        if !cfg!(target_os = "linux") {
+            return Ok(None);
+        }
+        let mut used = self.addresses.lock().unwrap_or_else(|e| e.into_inner());
+        let n = (2..=254u8)
+            .find(|n| !used.contains(n))
+            .ok_or("no free loopback address")?;
+        used.insert(n);
+        Ok(Some(n))
+    }
+
+    fn free(&self, address: Option<u8>) {
+        if let Some(n) = address {
+            self.addresses
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .remove(&n);
+        }
+    }
+
+    fn slot(&self, key: &str) -> Slot {
+        self.lock().entry(key.to_string()).or_default().clone()
+    }
+
+    async fn start(&self, cli: &PathBuf, key: &str, spec: &Spec) -> Result<Running, String> {
+        let plan = plan(spec, self.images.get(&spec.engine).map(String::as_str));
+        let port = spec.engine.port();
+        let address = if spec.standard_port {
+            self.reserve()?
+        } else {
+            None
+        };
+        let host = format!("127.0.0.{}", address.unwrap_or(1));
+        let publish = if spec.standard_port {
+            format!("{host}:{port}:{port}")
+        } else {
+            format!("{host}::{port}")
+        };
+        let started = self.launch(cli, key, spec, &plan, &host, &publish).await;
+        if started.is_err() {
+            self.free(address);
+        }
+        let (id, host_port) = started?;
+        Ok(Running {
+            container: Some(id),
+            address,
+            engine: spec.engine,
+            admin: plan.admin.clone(),
+            endpoint: Endpoint {
+                host,
+                port: host_port,
+                user: plan.user,
+                password: plan.password,
+                database: spec.database.clone(),
+                external: false,
+            },
+        })
+    }
+
+    async fn launch(
+        &self,
+        cli: &PathBuf,
+        key: &str,
+        spec: &Spec,
+        plan: &Plan,
+        host: &str,
+        publish: &str,
+    ) -> Result<(String, u16), String> {
+        let mut args: Vec<String> = vec![
+            "run".into(),
+            "-d".into(),
+            "--label".into(),
+            "mcle.sidecar=1".into(),
+            "--label".into(),
+            format!("mcle.owner={}", self.owner),
+            "--label".into(),
+            format!("mcle.key={key}"),
+            "-p".into(),
+            publish.to_string(),
+        ];
+        for (k, v) in &plan.env {
+            args.push("-e".into());
+            args.push(format!("{k}={v}"));
+        }
+        args.push(plan.image.clone());
+        args.extend(plan.args.iter().cloned());
+        let out = run(cli, &args).await?;
+        let id = out.lines().last().unwrap_or_default().trim().to_string();
+        if id.is_empty() {
+            return Err(format!("{} run printed no container id", cli.display()));
+        }
+        match self.wait(cli, &id, spec, plan, host).await {
+            Ok(host_port) => Ok((id, host_port)),
+            Err(e) => {
+                remove(cli, std::slice::from_ref(&id)).await;
+                Err(e)
+            }
+        }
+    }
+
+    async fn wait(
+        &self,
+        cli: &PathBuf,
+        id: &str,
+        spec: &Spec,
+        plan: &Plan,
+        host: &str,
+    ) -> Result<u16, String> {
+        let port = spec.engine.port();
+        let mapped = run(cli, &["port".into(), id.into(), format!("{port}/tcp")]).await?;
+        let host_port = mapped
+            .lines()
+            .filter_map(|l| l.trim().rsplit(':').next()?.parse::<u16>().ok())
+            .next()
+            .ok_or_else(|| format!("no published port for {port} in `{}`", mapped.trim()))?;
+        let deadline = tokio::time::Instant::now() + self.timeout;
+        let mut checks = 0u32;
+        loop {
+            if probe(spec.engine, host, host_port).await {
+                if plan.setup.is_empty() {
+                    return Ok(host_port);
+                }
+                let mut exec = vec!["exec".to_string(), id.to_string()];
+                exec.extend(plan.setup.iter().cloned());
+                if run(cli, &exec).await.is_ok() {
+                    return Ok(host_port);
+                }
+            }
+            checks += 1;
+            if checks.is_multiple_of(8) {
+                let state = run(
+                    cli,
+                    &[
+                        "inspect".into(),
+                        "-f".into(),
+                        "{{.State.Running}}".into(),
+                        id.into(),
+                    ],
+                )
+                .await
+                .unwrap_or_default();
+                if state.trim() == "false" {
+                    let logs = Command::new(cli)
+                        .args(["logs", "--tail", "20", id])
+                        .output()
+                        .await
+                        .map(|o| {
+                            let mut s = String::from_utf8_lossy(&o.stdout).into_owned();
+                            s.push_str(&String::from_utf8_lossy(&o.stderr));
+                            s
+                        })
+                        .unwrap_or_default();
+                    return Err(format!(
+                        "{} container {} exited: {}",
+                        spec.engine.name(),
+                        plan.image,
+                        logs.trim()
+                    ));
+                }
+            }
+            if tokio::time::Instant::now() >= deadline {
+                return Err(format!(
+                    "{} container {} was not ready after {}s",
+                    spec.engine.name(),
+                    plan.image,
+                    self.timeout.as_secs()
+                ));
+            }
+            tokio::time::sleep(Duration::from_millis(250)).await;
+        }
+    }
+}
+
+struct Plan {
+    image: String,
+    env: Vec<(String, String)>,
+    args: Vec<String>,
+    /// Command run in the container once it answers, until it succeeds.
+    setup: Vec<String>,
+    user: String,
+    password: String,
+    admin: String,
+}
+
+fn sqlcmd(sa: &str, sql: &str) -> Vec<String> {
+    [
+        "/opt/mssql-tools18/bin/sqlcmd",
+        "-C",
+        "-b",
+        "-S",
+        "localhost",
+        "-U",
+        "sa",
+        "-P",
+        sa,
+        "-Q",
+        sql,
+    ]
+    .map(String::from)
+    .to_vec()
+}
+
+fn numbers(v: &str) -> Vec<u32> {
+    v.split(|c: char| !c.is_ascii_digit())
+        .filter(|s| !s.is_empty())
+        .filter_map(|s| s.parse().ok())
+        .collect()
+}
+
+/// The image, environment and arguments for a spec.
+fn plan(spec: &Spec, image: Option<&str>) -> Plan {
+    let n = numbers(&spec.version);
+    let (major, minor) = (n.first().copied(), n.get(1).copied());
+    let mut env: Vec<(String, String)> = Vec::new();
+    let mut args = Vec::new();
+    let mut setup = Vec::new();
+    let mut admin = String::new();
+    let mut user = spec.user.clone();
+    let mut password = spec.password.clone();
+    let default_image = match spec.engine {
+        Engine::Postgres => {
+            if user.is_empty() {
+                user = "postgres".into();
+            }
+            env.push(("POSTGRES_USER".into(), user.clone()));
+            if password.is_empty() {
+                env.push(("POSTGRES_HOST_AUTH_METHOD".into(), "trust".into()));
+            } else {
+                env.push(("POSTGRES_PASSWORD".into(), password.clone()));
+            }
+            if !spec.database.is_empty() {
+                env.push(("POSTGRES_DB".into(), spec.database.clone()));
+            }
+            format!(
+                "postgres:{}-alpine",
+                major.filter(|m| *m >= 9).unwrap_or(16)
+            )
+        }
+        Engine::Mysql => {
+            if user.is_empty() {
+                user = "root".into();
+            }
+            if password.is_empty() {
+                env.push(("MYSQL_ALLOW_EMPTY_PASSWORD".into(), "yes".into()));
+            } else {
+                env.push(("MYSQL_ROOT_PASSWORD".into(), password.clone()));
+                if user != "root" {
+                    env.push(("MYSQL_USER".into(), user.clone()));
+                    env.push(("MYSQL_PASSWORD".into(), password.clone()));
+                }
+            }
+            if !spec.database.is_empty() {
+                env.push(("MYSQL_DATABASE".into(), spec.database.clone()));
+            }
+            let tag = match (major, minor) {
+                (Some(5), _) => "5.7".to_string(),
+                (Some(8), Some(m)) if m >= 4 => "8.4".to_string(),
+                (Some(m), _) if m >= 9 => "9".to_string(),
+                _ => "8.0".to_string(),
+            };
+            format!("mysql:{tag}")
+        }
+        Engine::SqlServer => {
+            if user.is_empty() {
+                user = "sa".into();
+            }
+            // The sa password must meet SQL Server's complexity rules; the requested login is
+            // created without a policy check so any password the control plane accepted works.
+            let sa = format!(
+                "Mcle!{:x}Aa1",
+                std::process::id() as u64 * 7919 + now_nanos()
+            );
+            env.push(("ACCEPT_EULA".into(), "Y".into()));
+            env.push(("MSSQL_SA_PASSWORD".into(), sa.clone()));
+            if password.is_empty() {
+                user = "sa".into();
+                password.clone_from(&sa);
+            }
+            let login = user.replace(']', "]]");
+            let pw = password.replace('\'', "''");
+            let mut sql = if user.eq_ignore_ascii_case("sa") {
+                format!("ALTER LOGIN [sa] WITH CHECK_POLICY = OFF; ALTER LOGIN [sa] WITH PASSWORD = N'{pw}';")
+            } else {
+                format!(
+                    "CREATE LOGIN [{login}] WITH PASSWORD = N'{pw}', CHECK_POLICY = OFF; \
+                     ALTER SERVER ROLE sysadmin ADD MEMBER [{login}];"
+                )
+            };
+            if !spec.database.is_empty() {
+                sql.push_str(&format!(
+                    " CREATE DATABASE [{}];",
+                    spec.database.replace(']', "]]")
+                ));
+            }
+            if password != sa {
+                setup = sqlcmd(&sa, &sql);
+            }
+            admin = sa;
+            let year = match major {
+                Some(y @ (2017 | 2019)) => y,
+                Some(14) => 2017,
+                Some(15) => 2019,
+                _ => 2022,
+            };
+            format!("mcr.microsoft.com/mssql/server:{year}-latest")
+        }
+        Engine::Redis => {
+            if !password.is_empty() {
+                args = vec!["--requirepass".into(), password.clone()];
+            }
+            match major {
+                Some(m) if m < 7 => "redis:6.2-alpine".to_string(),
+                Some(7) => "valkey/valkey:7.2-alpine".to_string(),
+                _ => "valkey/valkey:8.0-alpine".to_string(),
+            }
+        }
+        Engine::Memcached => {
+            user.clear();
+            password.clear();
+            "memcached:1.6-alpine".to_string()
+        }
+    };
+    Plan {
+        image: image.map(str::to_string).unwrap_or(default_image),
+        env,
+        args,
+        setup,
+        user,
+        password,
+        admin,
+    }
+}
+
+fn now_nanos() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos() as u64)
+        .unwrap_or_default()
+}
+
+async fn run(cli: &PathBuf, args: &[String]) -> Result<String, String> {
+    let out = Command::new(cli)
+        .args(args)
+        .stdin(std::process::Stdio::null())
+        .output()
+        .await
+        .map_err(|e| format!("cannot run {}: {e}", cli.display()))?;
+    if !out.status.success() {
+        return Err(format!(
+            "{} {} failed: {}",
+            cli.display(),
+            args.first().map(String::as_str).unwrap_or_default(),
+            String::from_utf8_lossy(&out.stderr).trim()
+        ));
+    }
+    Ok(String::from_utf8_lossy(&out.stdout).into_owned())
+}
+
+async fn remove(cli: &PathBuf, ids: &[String]) {
+    let mut args = vec!["rm".to_string(), "-f".to_string(), "-v".to_string()];
+    args.extend(ids.iter().cloned());
+    if let Err(e) = run(cli, &args).await {
+        tracing::warn!("removing sidecars: {e}");
+    }
+}
+
+fn alive(pid: &str) -> bool {
+    let Ok(pid) = pid.parse::<u32>() else {
+        return false;
+    };
+    if cfg!(target_os = "linux") {
+        std::path::Path::new(&format!("/proc/{pid}")).exists()
+    } else {
+        // Without a portable liveness check, only containers this process owns are reaped.
+        true
+    }
+}
+
+/// Whether the server answers its own protocol; a published port accepts connections before
+/// the server inside listens.
+async fn probe(engine: Engine, host: &str, port: u16) -> bool {
+    let attempt = async {
+        let mut s = TcpStream::connect((host, port)).await.ok()?;
+        let mut buf = [0u8; 64];
+        match engine {
+            Engine::Postgres => {
+                s.write_all(&[0, 0, 0, 8, 0x04, 0xd2, 0x16, 0x2f])
+                    .await
+                    .ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                (n >= 1 && (buf[0] == b'N' || buf[0] == b'S')).then_some(())
+            }
+            Engine::Mysql => {
+                let n = s.read(&mut buf).await.ok()?;
+                (n >= 5).then_some(())
+            }
+            Engine::SqlServer => {
+                // PRELOGIN with a VERSION option and terminator.
+                let pkt = [
+                    0x12, 0x01, 0x00, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x06,
+                    0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                ];
+                s.write_all(&pkt).await.ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                (n >= 1 && buf[0] == 0x04).then_some(())
+            }
+            Engine::Redis => {
+                s.write_all(b"PING\r\n").await.ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                (n >= 1 && (buf[0] == b'+' || buf[0] == b'-')).then_some(())
+            }
+            Engine::Memcached => {
+                s.write_all(b"version\r\n").await.ok()?;
+                let n = s.read(&mut buf).await.ok()?;
+                buf[..n].starts_with(b"VERSION").then_some(())
+            }
+        }
+    };
+    matches!(
+        tokio::time::timeout(Duration::from_secs(2), attempt).await,
+        Ok(Some(()))
+    )
+}
+
+fn decode(s: &str) -> String {
+    let b = s.as_bytes();
+    let mut out = Vec::with_capacity(b.len());
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == b'%' && i + 2 < b.len() {
+            if let Ok(v) = u8::from_str_radix(&s[i + 1..i + 3], 16) {
+                out.push(v);
+                i += 3;
+                continue;
+            }
+        }
+        out.push(b[i]);
+        i += 1;
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
+
+/// Parses `scheme://[user[:password]@]host[:port][/database][?…]`.
+pub fn parse_url(url: &str, engine: Engine) -> Option<Endpoint> {
+    let rest = url.split_once("://").map(|(_, r)| r).unwrap_or(url);
+    let rest = rest.split(['?', '#']).next().unwrap_or_default();
+    let (auth_host, path) = rest.split_once('/').unwrap_or((rest, ""));
+    let (auth, hostport) = match auth_host.rsplit_once('@') {
+        Some((a, h)) => (Some(a), h),
+        None => (None, auth_host),
+    };
+    let (user, password) = match auth {
+        Some(a) => match a.split_once(':') {
+            Some((u, p)) => (decode(u), decode(p)),
+            None => (decode(a), String::new()),
+        },
+        None => (String::new(), String::new()),
+    };
+    let (host, port) = if let Some(h) = hostport.strip_prefix('[') {
+        let (h, p) = h.split_once(']')?;
+        (h.to_string(), p.strip_prefix(':').unwrap_or_default())
+    } else {
+        match hostport.rsplit_once(':') {
+            Some((h, p)) => (h.to_string(), p),
+            None => (hostport.to_string(), ""),
+        }
+    };
+    if host.is_empty() {
+        return None;
+    }
+    let port = if port.is_empty() {
+        engine.port()
+    } else {
+        port.parse().ok()?
+    };
+    Some(Endpoint {
+        host,
+        port,
+        user,
+        password,
+        database: decode(path),
+        external: true,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn urls() {
+        let ep = parse_url(
+            "postgres://app:p%40ss@db.local:6543/main?sslmode=off",
+            Engine::Postgres,
+        )
+        .unwrap();
+        assert_eq!(
+            (
+                ep.host.as_str(),
+                ep.port,
+                ep.user.as_str(),
+                ep.password.as_str(),
+                ep.database.as_str()
+            ),
+            ("db.local", 6543, "app", "p@ss", "main")
+        );
+        let ep = parse_url("redis://localhost", Engine::Redis).unwrap();
+        assert_eq!((ep.port, ep.user.as_str()), (6379, ""));
+        assert_eq!(
+            parse_url("mysql://[::1]:3307", Engine::Mysql).unwrap().host,
+            "::1"
+        );
+        assert!(parse_url("redis://:x@", Engine::Redis).is_none());
+    }
+
+    #[test]
+    fn images() {
+        let img = |e, v: &str| plan(&Spec::new(e).version(v), None).image;
+        assert_eq!(img(Engine::Postgres, "15.4"), "postgres:15-alpine");
+        assert_eq!(img(Engine::Postgres, ""), "postgres:16-alpine");
+        assert_eq!(img(Engine::Mysql, "8.0.36"), "mysql:8.0");
+        assert_eq!(img(Engine::Mysql, "8.4"), "mysql:8.4");
+        assert_eq!(img(Engine::Mysql, "5.7.44"), "mysql:5.7");
+        assert_eq!(
+            img(Engine::SqlServer, "15.0"),
+            "mcr.microsoft.com/mssql/server:2019-latest"
+        );
+        assert_eq!(img(Engine::Redis, "6.2.6"), "redis:6.2-alpine");
+        assert_eq!(img(Engine::Redis, "7.1"), "valkey/valkey:7.2-alpine");
+        assert_eq!(img(Engine::Redis, "8"), "valkey/valkey:8.0-alpine");
+        let p = plan(
+            &Spec::new(Engine::Redis).password("tok"),
+            Some("my/redis:1"),
+        );
+        assert_eq!(
+            (p.image.as_str(), p.args.join(" ")),
+            ("my/redis:1", "--requirepass tok".into())
+        );
+        let p = plan(
+            &Spec::new(Engine::Mysql)
+                .user("app")
+                .password("pw")
+                .database("d"),
+            None,
+        );
+        assert!(p.env.contains(&("MYSQL_USER".into(), "app".into())));
+        assert!(p.env.contains(&("MYSQL_DATABASE".into(), "d".into())));
+    }
+
+    #[tokio::test]
+    async fn external_and_off() {
+        let s = DbServers::from_env(|k| {
+            (k == "MCLE_EXTERNAL_POSTGRES_URL").then(|| "postgres://u:p@h:1/d".to_string())
+        });
+        assert!(s.active(Engine::Postgres) && !s.active(Engine::Redis));
+        let ep = s
+            .ensure("k", &Spec::new(Engine::Postgres).user("other"))
+            .await
+            .unwrap()
+            .unwrap();
+        assert_eq!(
+            (ep.host.as_str(), ep.user.as_str(), ep.external),
+            ("h", "u", true)
+        );
+        let ep = DbServers::from_env(|k| {
+            (k == "MCLE_EXTERNAL_REDIS_URL").then(|| "redis://h".to_string())
+        })
+        .ensure("k", &Spec::new(Engine::Redis).password("tok"))
+        .await
+        .unwrap()
+        .unwrap();
+        assert_eq!(ep.password, "tok");
+        assert_eq!(s.ensure("k", &Spec::new(Engine::Redis)).await, Ok(None));
+    }
+
+    /// A stand-in container CLI that reports a port where the test serves the Redis protocol.
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn container_lifecycle() {
+        use std::os::unix::fs::PermissionsExt;
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        tokio::spawn(async move {
+            loop {
+                let Ok((mut s, _)) = listener.accept().await else {
+                    return;
+                };
+                tokio::spawn(async move {
+                    let mut b = [0u8; 64];
+                    if s.read(&mut b).await.is_ok() {
+                        let _ = s.write_all(b"+PONG\r\n").await;
+                    }
+                });
+            }
+        });
+        let dir = std::env::temp_dir().join(format!("mcle-dbserver-{}", now_nanos()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let log = dir.join("log");
+        let cli = dir.join("docker");
+        std::fs::write(
+            &cli,
+            format!(
+                "#!/bin/sh\necho \"$@\" >> {log}\ncase \"$1\" in\n  run) echo c0ffee ;;\n  port) echo 127.0.0.1:{port} ;;\n  ps) echo 'dead1 999999999'; echo 'mine {pid}' ;;\nesac\n",
+                log = log.display(),
+                pid = std::process::id()
+            ),
+        )
+        .unwrap();
+        std::fs::set_permissions(&cli, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let cli_path = cli.display().to_string();
+        let s = DbServers::from_env(|k| (k == "MCLE_SIDECARS").then(|| cli_path.clone()));
+        let spec = Spec::new(Engine::Redis).version("7.1").password("tok");
+        let ep = s.ensure("sb/cache/a", &spec).await.unwrap().unwrap();
+        assert_eq!(
+            (ep.host.as_str(), ep.port, ep.external),
+            ("127.0.0.1", port, false)
+        );
+        assert_eq!(s.ensure("sb/cache/a", &spec).await.unwrap().unwrap(), ep);
+        s.release("sb/cache/a").await;
+        s.reap_orphans().await.unwrap();
+        let calls = std::fs::read_to_string(&log).unwrap();
+        let lines: Vec<&str> = calls.lines().collect();
+        assert_eq!(lines.iter().filter(|l| l.starts_with("run ")).count(), 1);
+        assert!(
+            lines[0].contains("mcle.key=sb/cache/a") && lines[0].contains("-p 127.0.0.1::6379")
+        );
+        assert!(lines[0].ends_with("valkey/valkey:7.2-alpine --requirepass tok"));
+        assert!(lines.contains(&"rm -f -v c0ffee"));
+        assert!(lines.contains(&"rm -f -v dead1"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

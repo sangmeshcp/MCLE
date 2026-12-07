@@ -26,7 +26,49 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn delete_image(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_image_tag(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_namespace(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_image_manifest(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn inspect_image(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_image_digests(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_images(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -41,6 +83,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_namespaces(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn tag_image(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -85,12 +134,45 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::DELETE_IMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_image(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_IMAGE_TAG => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_image_tag(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DELETE_NAMESPACE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.delete_namespace(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::GET_IMAGE_MANIFEST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_image_manifest(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INSPECT_IMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.inspect_image(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_IMAGE_DIGESTS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_image_digests(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_IMAGES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.list_images(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_NAMESPACE_DETAILS => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -105,6 +187,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.list_namespaces(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::TAG_IMAGE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.tag_image(ctx, Request { body, raw: input }).await?)
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

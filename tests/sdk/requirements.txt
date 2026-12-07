@@ -21,6 +21,8 @@ google-cloud-pubsub
 google-cloud-tasks
 ibm-eventnotifications
 azure-storage-queue
+azure-data-tables
+azure-cosmos
 azure-eventgrid
 azure-mgmt-eventgrid
 azure-keyvault-keys
@@ -30,3 +32,26 @@ azure-appconfiguration
 azure-mgmt-appconfiguration
 google-cloud-parametermanager
 ibm-appconfiguration-python-sdk
+azure-mgmt-web
+google-cloud-functions
+ibm-code-engine-sdk
+kafka-python
+confluent-kafka
+azure-eventhub
+azure-servicebus
+oras
+azure-containerregistry
+google-cloud-artifact-registry
+ibm-container-registry
+google-cloud-firestore
+google-cloud-datastore
+# 0.11.13+ pins ibm-cloud-sdk-core releases that need python-dateutil 3, which ibm-cos-sdk excludes.
+ibmcloudant<0.11.13
+azure-mgmt-redis
+azure-mgmt-rdbms
+azure-mgmt-sql
+google-cloud-redis
+redis
+pg8000
+pymysql
+python-tds

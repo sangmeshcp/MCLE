@@ -9,10 +9,12 @@ publish.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 mcle-cloud-aws.workspace = true
+base64.workspace = true
 mcle-engine-crud.workspace = true
+mcle-engine-registry.workspace = true
 mcle-sdk.workspace = true
 async-trait.workspace = true
-
+time.workspace = true
 
 [dev-dependencies]
 serde.workspace = true

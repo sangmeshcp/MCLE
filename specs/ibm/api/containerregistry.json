@@ -31,6 +31,48 @@
     "operationId": "delete_namespace",
     "x-mcle-iam-action": "container-registry.namespace.delete"
    }
+  },
+  "/api/v1/images": {
+   "get": {
+    "operationId": "list_images",
+    "x-mcle-iam-action": "container-registry.image.list"
+   }
+  },
+  "/api/v1/images/digests": {
+   "post": {
+    "operationId": "list_image_digests",
+    "x-mcle-iam-action": "container-registry.image.list"
+   }
+  },
+  "/api/v1/images/tags": {
+   "post": {
+    "operationId": "tag_image",
+    "x-mcle-iam-action": "container-registry.image.tag"
+   }
+  },
+  "/api/v1/images/{image}": {
+   "delete": {
+    "operationId": "delete_image",
+    "x-mcle-iam-action": "container-registry.image.delete"
+   }
+  },
+  "/api/v1/images/{image}/json": {
+   "get": {
+    "operationId": "inspect_image",
+    "x-mcle-iam-action": "container-registry.image.inspect"
+   }
+  },
+  "/api/v1/images/{image}/manifest": {
+   "get": {
+    "operationId": "get_image_manifest",
+    "x-mcle-iam-action": "container-registry.image.inspect"
+   }
+  },
+  "/api/v1/tags/{image}": {
+   "delete": {
+    "operationId": "delete_image_tag",
+    "x-mcle-iam-action": "container-registry.image.untag"
+   }
   }
  }
 }

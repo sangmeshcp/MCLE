@@ -1,7 +1,7 @@
 [service]
 cloud = "azure"
 name = "sql"
-display = "Azure SQL databases and their policies (control plane)"
+display = "Azure SQL servers, databases and their policies"
 tier = "T1"
 engines = ["crud"]
 owners = ["@mcle/azure"]
@@ -13,12 +13,17 @@ case_insensitive_paths = true
 source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Sql 2025-01-01)"
 format = "openapi"
 spec = "specs/azure/api/sql-databases.json"
-extra_specs = ["specs/azure/api/sql-replication-links.json", "specs/azure/api/sql-long-term-retention-policies.json", "specs/azure/api/sql-backup-short-term-retention-policies.json", "specs/azure/api/sql-geo-backup-policies.json", "specs/azure/api/sql-database-security-alert-policies.json", "specs/azure/api/sql-transparent-data-encryptions.json"]
+extra_specs = ["specs/azure/api/sql-servers.json", "specs/azure/api/sql-replication-links.json", "specs/azure/api/sql-long-term-retention-policies.json", "specs/azure/api/sql-backup-short-term-retention-policies.json", "specs/azure/api/sql-geo-backup-policies.json", "specs/azure/api/sql-database-security-alert-policies.json", "specs/azure/api/sql-transparent-data-encryptions.json"]
 version = "2025-01-01"
 
 [defaults]
 level = "L1"
 plane = "control"
+
+[crud.resources.server]
+type = "Microsoft.Sql/servers"
+async = "true"
+defaults = '{"kind":"v12.0","properties":{"version":"12.0","state":"Ready","publicNetworkAccess":"Enabled","restrictOutboundNetworkAccess":"Disabled","minimalTlsVersion":"1.2"}}'
 
 [crud.resources.database]
 type = "Microsoft.Sql/servers/databases"
@@ -55,6 +60,30 @@ type = "Microsoft.Sql/servers/databases/transparentDataEncryption"
 no_tags = "true"
 no_location = "true"
 
+[ops.Servers_CreateOrUpdate]
+crud = "server:upsert"
+level = "L2"
+[ops.Servers_Get]
+crud = "server:read"
+level = "L2"
+[ops.Servers_Update]
+crud = "server:update"
+level = "L2"
+[ops.Servers_Delete]
+crud = "server:delete"
+level = "L2"
+[ops.Servers_List]
+crud = "server:list"
+level = "L2"
+[ops.Servers_ListByResourceGroup]
+crud = "server:list"
+level = "L2"
+[ops.Servers_CheckNameAvailability]
+level = "L0"
+[ops.Servers_ImportDatabase]
+level = "L0"
+[ops.Servers_RefreshStatus]
+level = "L0"
 [ops.Databases_CreateOrUpdate]
 crud = "database:upsert"
 [ops.Databases_Get]

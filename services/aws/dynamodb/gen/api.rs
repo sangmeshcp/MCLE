@@ -22,15 +22,15 @@ pub trait Api: Send + Sync {
     async fn batch_get_item(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchGetItemInput>,
+    ) -> Result<BatchGetItemOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn batch_write_item(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchWriteItemInput>,
+    ) -> Result<BatchWriteItemOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn cancel_bulk_operation(
@@ -71,8 +71,8 @@ pub trait Api: Send + Sync {
     async fn delete_item(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteItemInput>,
+    ) -> Result<DeleteItemOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_resource_policy(
@@ -225,8 +225,8 @@ pub trait Api: Send + Sync {
     async fn get_item(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetItemInput>,
+    ) -> Result<GetItemOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_resource_policy(
@@ -302,8 +302,8 @@ pub trait Api: Send + Sync {
     async fn put_item(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutItemInput>,
+    ) -> Result<PutItemOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_resource_policy(
@@ -316,8 +316,8 @@ pub trait Api: Send + Sync {
     async fn query(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<QueryInput>,
+    ) -> Result<QueryOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn restore_table_from_backup(
@@ -337,8 +337,8 @@ pub trait Api: Send + Sync {
     async fn scan(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ScanInput>,
+    ) -> Result<ScanOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn search_vectors(
@@ -365,15 +365,15 @@ pub trait Api: Send + Sync {
     async fn transact_get_items(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TransactGetItemsInput>,
+    ) -> Result<TransactGetItemsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn transact_write_items(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<TransactWriteItemsInput>,
+    ) -> Result<TransactWriteItemsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn untag_resource(
@@ -414,8 +414,8 @@ pub trait Api: Send + Sync {
     async fn update_item(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateItemInput>,
+    ) -> Result<UpdateItemOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_kinesis_streaming_destination(
@@ -442,8 +442,8 @@ pub trait Api: Send + Sync {
     async fn update_time_to_live(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateTimeToLiveInput>,
+    ) -> Result<UpdateTimeToLiveOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -478,14 +478,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::BATCH_GET_ITEM => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchGetItemInput = decode(&input.body)?;
             encode(
                 api.batch_get_item(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::BATCH_WRITE_ITEM => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchWriteItemInput = decode(&input.body)?;
             encode(
                 api.batch_write_item(ctx, Request { body, raw: input })
                     .await?,
@@ -518,7 +518,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.delete_backup(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_ITEM => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteItemInput = decode(&input.body)?;
             encode(api.delete_item(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_RESOURCE_POLICY => {
@@ -666,7 +666,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_ITEM => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetItemInput = decode(&input.body)?;
             encode(api.get_item(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_RESOURCE_POLICY => {
@@ -725,7 +725,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_ITEM => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutItemInput = decode(&input.body)?;
             encode(api.put_item(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_RESOURCE_POLICY => {
@@ -736,7 +736,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::QUERY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: QueryInput = decode(&input.body)?;
             encode(api.query(ctx, Request { body, raw: input }).await?)
         }
         super::op::RESTORE_TABLE_FROM_BACKUP => {
@@ -754,7 +754,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SCAN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ScanInput = decode(&input.body)?;
             encode(api.scan(ctx, Request { body, raw: input }).await?)
         }
         super::op::SEARCH_VECTORS => {
@@ -776,14 +776,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.tag_resource(ctx, Request { body, raw: input }).await?)
         }
         super::op::TRANSACT_GET_ITEMS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TransactGetItemsInput = decode(&input.body)?;
             encode(
                 api.transact_get_items(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::TRANSACT_WRITE_ITEMS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: TransactWriteItemsInput = decode(&input.body)?;
             encode(
                 api.transact_write_items(ctx, Request { body, raw: input })
                     .await?,
@@ -825,7 +825,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_ITEM => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateItemInput = decode(&input.body)?;
             encode(api.update_item(ctx, Request { body, raw: input }).await?)
         }
         super::op::UPDATE_KINESIS_STREAMING_DESTINATION => {
@@ -847,7 +847,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_TIME_TO_LIVE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateTimeToLiveInput = decode(&input.body)?;
             encode(
                 api.update_time_to_live(ctx, Request { body, raw: input })
                     .await?,

@@ -3,9 +3,9 @@ cloud = "aws"
 name = "ecr"
 display = "Elastic Container Registry"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "registry"]
 owners = ["@mcle/aws"]
-facade = "generic"
+facade = "custom"
 
 [service.api]
 source = "aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e"
@@ -48,13 +48,13 @@ exists_code = "RepositoryAlreadyExistsException"
 
 [ops.CreateRepository]
 crud = "repository:create"
-level = "L1"
+level = "L2"
 [ops.DescribeRepositories]
 crud = "repository:list"
-level = "L1"
+level = "L2"
 [ops.DeleteRepository]
 crud = "repository:delete"
-level = "L1"
+level = "L2"
 [ops.ListTagsForResource]
 crud = "repository:read"
 level = "L1"
@@ -67,3 +67,58 @@ level = "L1"
 [ops.GetRepositoryPolicy]
 crud = "repository:read"
 level = "L1"
+
+[ops.GetAuthorizationToken]
+plane = "control"
+custom = true
+level = "L2"
+
+[ops.DescribeImages]
+plane = "control"
+custom = true
+level = "L2"
+
+[ops.ListImages]
+plane = "control"
+custom = true
+level = "L2"
+
+[ops.BatchGetImage]
+plane = "data"
+custom = true
+level = "L2"
+
+[ops.BatchDeleteImage]
+plane = "control"
+custom = true
+level = "L2"
+
+[ops.PutImage]
+plane = "data"
+custom = true
+level = "L2"
+
+[ops.BatchCheckLayerAvailability]
+plane = "data"
+custom = true
+level = "L2"
+
+[ops.InitiateLayerUpload]
+plane = "data"
+custom = true
+level = "L2"
+
+[ops.UploadLayerPart]
+plane = "data"
+custom = true
+level = "L2"
+
+[ops.CompleteLayerUpload]
+plane = "data"
+custom = true
+level = "L2"
+
+[ops.GetDownloadUrlForLayer]
+plane = "data"
+custom = true
+level = "L2"

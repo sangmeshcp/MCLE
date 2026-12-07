@@ -5,6 +5,7 @@ pub mod gen;
 
 use mcle_cloud_gcp::{digits, ts};
 use mcle_engine_crud::CrudEngine;
+use mcle_engine_dbserver::{DbServers, Engine, Spec};
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
@@ -550,6 +551,68 @@ impl ServiceFacade for Sql {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        self.handle(ctx, meta.name, &input).map(OpOutput::json)
+        let op = meta.name.strip_prefix("sql.").unwrap_or(meta.name);
+        let instance = input
+            .param("instance")
+            .map(str::to_string)
+            .unwrap_or_else(|| input.body["name"].as_str().unwrap_or_default().to_string());
+        let key = format!(
+            "{}/gcp-sql/projects/{}/instances/{instance}",
+            ctx.sandbox.0,
+            Self::project(&input)
+        );
+        let servers = DbServers::global();
+        let out = self.handle(ctx, meta.name, &input)?;
+        match op {
+            "instances.insert" => {
+                let version = input.body["databaseVersion"]
+                    .as_str()
+                    .unwrap_or("MYSQL_8_0");
+                let (engine, user) = if version.starts_with("POSTGRES") {
+                    (Engine::Postgres, "postgres")
+                } else if version.starts_with("SQLSERVER") {
+                    (Engine::SqlServer, "sqlserver")
+                } else {
+                    (Engine::Mysql, "root")
+                };
+                let spec = Spec::new(engine)
+                    .version(version)
+                    .user(user)
+                    .password(input.body["rootPassword"].as_str().unwrap_or_default())
+                    .standard_port();
+                let started = servers.ensure(&key, &spec).await;
+                let id = format!("projects/{}/instances/{instance}", Self::project(&input));
+                match started {
+                    Ok(Some(ep)) => {
+                        if let Some(rec) = self.engine.get(&ctx.sandbox, INSTANCE, &id) {
+                            let mut body = rec.body.clone();
+                            body["ipAddresses"][0]["ipAddress"] = json!(ep.host);
+                            self.engine.replace(&ctx.sandbox, rec, body)?;
+                        }
+                    }
+                    Ok(None) => {}
+                    Err(e) => {
+                        self.engine.delete(&ctx.sandbox, INSTANCE, &id);
+                        return Err(CloudError::internal(e));
+                    }
+                }
+            }
+            "instances.delete" => servers.release(&key).await,
+            "databases.insert" => servers
+                .create_database(&key, input.body["name"].as_str().unwrap_or_default())
+                .await
+                .map_err(CloudError::internal)?,
+            "users.insert" | "users.update" => {
+                if let Some(pw) = input.body["password"].as_str() {
+                    let (name, _) = Self::user_target(&input);
+                    servers
+                        .create_user(&key, &name, pw)
+                        .await
+                        .map_err(CloudError::internal)?;
+                }
+            }
+            _ => {}
+        }
+        Ok(OpOutput::json(out))
     }
 }

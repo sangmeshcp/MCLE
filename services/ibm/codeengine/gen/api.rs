@@ -19,6 +19,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_function(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn create_job(
         &self,
         ctx: &RequestContext,
@@ -34,6 +41,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_app(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_function(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -61,6 +75,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_function(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_job(
         &self,
         ctx: &RequestContext,
@@ -75,7 +96,91 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn invoke_function_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_function_delete_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_function_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_function_get_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_function_patch(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_function_patch_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_function_post(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_function_post_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_function_put(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn invoke_function_put_root(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_apps(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_function_runtimes(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_functions(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -97,6 +202,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_app(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn update_function(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -138,6 +250,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_app(ctx, Request { body, raw: input }).await?)
         }
+        super::op::CREATE_FUNCTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.create_function(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::CREATE_JOB => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.create_job(ctx, Request { body, raw: input }).await?)
@@ -152,6 +271,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::DELETE_APP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.delete_app(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::DELETE_FUNCTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.delete_function(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::DELETE_JOB => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -168,6 +294,10 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_app(ctx, Request { body, raw: input }).await?)
         }
+        super::op::GET_FUNCTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_function(ctx, Request { body, raw: input }).await?)
+        }
         super::op::GET_JOB => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_job(ctx, Request { body, raw: input }).await?)
@@ -176,9 +306,93 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.get_project(ctx, Request { body, raw: input }).await?)
         }
+        super::op::INVOKE_FUNCTION_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_function_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_FUNCTION_DELETE_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_function_delete_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_FUNCTION_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_function_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_FUNCTION_GET_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_function_get_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_FUNCTION_PATCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_function_patch(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_FUNCTION_PATCH_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_function_patch_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_FUNCTION_POST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_function_post(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_FUNCTION_POST_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_function_post_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_FUNCTION_PUT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_function_put(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_FUNCTION_PUT_ROOT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_function_put_root(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_APPS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.list_apps(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LIST_FUNCTION_RUNTIMES => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_function_runtimes(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_FUNCTIONS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_functions(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::LIST_JOBS => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -191,6 +405,13 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::UPDATE_APP => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.update_app(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::UPDATE_FUNCTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.update_function(ctx, Request { body, raw: input })
+                    .await?,
+            )
         }
         super::op::UPDATE_JOB => {
             let body: serde_json::Value = decode(&input.body)?;

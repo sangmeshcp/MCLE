@@ -9,7 +9,7 @@ its variable. `mcle start`, `mcle run` and `mcle tf` share the server settings b
 |---|---|---|---|
 | `--bind` | `MCLE_BIND` | `127.0.0.1` | Address to listen on. The container image sets `0.0.0.0`. |
 | `--port` | `MCLE_PORT` | `4700` (`start`); a free port (`run`, `tf`) | Port for HTTP and HTTPS. `0` picks a free port. |
-| `--port-file` | `MCLE_PORT_FILE` | — | Once listening, write `{"http": <port>, "url": ...}` to this file. |
+| `--port-file` | `MCLE_PORT_FILE` | — | Once listening, write `{"http": <port>, "url": ..., "kafka": <port>, "amqp": <port>, "registry": <port>}` to this file. |
 | `--public-host` | `MCLE_PUBLIC_HOST` | `localhost` | Hostname used in URLs MCLE generates, such as a Compose or CI service alias. |
 | `--clouds` | `MCLE_CLOUDS` | all compiled in | Comma-separated clouds to enable: `aws,azure,gcp,oci,ibm`. |
 | `--iam` | `MCLE_IAM` | `audit` | Access control mode: `off`, `audit` or `enforce` (see [IAM](#iam)). |
@@ -21,6 +21,12 @@ its variable. `mcle start`, `mcle run` and `mcle tf` share the server settings b
 | `--log-format` | `MCLE_LOG_FORMAT` | `text` | `text` or `json`. |
 | `--no-tls` | `MCLE_NO_TLS` | off | Serve plain HTTP only. |
 | `--ca-dir` | `MCLE_CA_DIR` | `$XDG_DATA_HOME/mcle/ca` or `~/.local/share/mcle/ca` | Where the local certificate authority is kept. |
+| `--kafka-port` | `MCLE_KAFKA_PORT` | `9092` (`start`); a free port (`run`, `tf`, `--port 0`) | Port for the Kafka protocol. `0` picks a free port. |
+| `--no-kafka` | `MCLE_NO_KAFKA` | off | Do not serve the Kafka protocol. |
+| `--amqp-port` | `MCLE_AMQP_PORT` | `5672` (`start`); a free port (`run`, `tf`, `--port 0`) | Port for AMQP 1.0 (Event Hubs and Service Bus). `0` picks a free port. |
+| `--no-amqp` | `MCLE_NO_AMQP` | off | Do not serve AMQP. |
+| `--registry-port` | `MCLE_REGISTRY_PORT` | `5000` (`start`); a free port (`run`, `tf`, `--port 0`) | Port for the container registry (OCI distribution API). `0` picks a free port. |
+| `--no-registry` | `MCLE_NO_REGISTRY` | off | Do not serve the container registry. |
 
 `mcle run` and `mcle tf` add coverage settings ([Testing and CI](testing.md)). `mcle tf` also
 adds Terraform settings ([Terraform](terraform.md)).
@@ -102,6 +108,276 @@ The decision records describe how each cloud is evaluated:
 - IBM Cloud: [0014](decisions/0014-ibm-iam.md)
 - Enforcement and resource policies: [0025](decisions/0025-iam-enforce.md)
 - Guardrails and conditions: [0026](decisions/0026-iam-guardrails.md)
+
+## Functions
+
+Lambda, Cloud Functions, Azure Functions and Code Engine functions run their code as local
+processes. See [0030](decisions/0030-functions-runtime.md).
+
+| Environment variable | Default | Description |
+|---|---|---|
+| `MCLE_FUNCTIONS` | `auto` | `auto` or `process` runs function code; `mock` returns each payload unchanged. |
+| `MCLE_PYTHON` | `python3` | Interpreter for Python runtimes. |
+| `MCLE_NODE` | `node` | Interpreter for Node.js runtimes. |
+
+Functions inherit only a minimal environment plus their own configuration. A function's own
+SDK calls are sent back to the emulator, into the caller's sandbox.
+
+## Kafka
+
+`mcle start` serves the Kafka protocol on port 9092. With `--port 0`, and under `mcle run` and
+`mcle tf`, it uses a free port, given as `ports.kafka` in `/_mcle/info` and as
+`MCLE_KAFKA_BOOTSTRAP` in the command's environment. See
+[0032](decisions/0032-kafka-wire.md).
+
+Clients are given the address they connected to as the broker address. Set
+`MCLE_PUBLIC_HOST` to give another host name instead. When MCLE listens on all interfaces, as
+the container image does, the default is `localhost`.
+
+TLS clients (`SSL`, `SASL_SSL`) use the same port and trust the local CA. SASL `PLAIN` and
+`OAUTHBEARER` accept any credentials. A `PLAIN` user name that is a sandbox access key selects
+that sandbox.
+
+## Event Hubs and Service Bus over AMQP
+
+`mcle start` serves AMQP 1.0 on port 5672, for the Event Hubs and Service Bus SDKs. Like Kafka, it uses a free
+port with `--port 0` and under `mcle run` and `mcle tf`. The port is `ports.amqp` in
+`/_mcle/info`. `mcle run` exports `MCLE_AMQP_ENDPOINT` and ready-made
+`MCLE_EVENTHUB_CONNECTION_STRING` and `MCLE_SERVICEBUS_CONNECTION_STRING`, which are the same:
+
+```
+Endpoint=sb://localhost:5672;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=mcle;UseDevelopmentEmulator=true
+```
+
+`UseDevelopmentEmulator=true` makes the SDKs use plain AMQP on the given port. Clients that
+need TLS can use `amqps` on the same port, trusting the local CA. Any key is accepted; a key
+name that is a sandbox access key selects that sandbox.
+
+Event hubs and Kafka topics are the same logs, so events sent over AMQP can be read with a
+Kafka client and the other way round. A hub created through Azure Resource Manager takes its
+`partitionCount`; other hubs are created on first use with four partitions. See
+[0033](decisions/0033-amqp-wire.md).
+
+Service Bus queues, topics and subscriptions run on the queue engine. Peek-lock and
+receive-and-delete, complete, abandon, dead-letter, lock renewal, peek, and scheduled messages
+work. A queue or subscription created through Azure Resource Manager takes its `lockDuration`
+and `maxDeliveryCount`; others are created on first use with a 60-second lock and ten
+deliveries. A topic's messages go to its subscriptions, which are read at
+`{topic}/Subscriptions/{name}`. Sessions, deferral and filter rules are not supported yet. See
+[0034](decisions/0034-service-bus-amqp.md).
+
+## Container registry
+
+`mcle start` serves the OCI distribution API on port 5000, so `docker`, `podman`, `crane`,
+`oras` and `helm` can push and pull images. Like Kafka, it uses a free port with `--port 0` and
+under `mcle run` and `mcle tf`. The port is `ports.registry` in `/_mcle/info`, and `mcle run`
+exports `MCLE_REGISTRY` as `host:port`. Docker treats `localhost` registries as insecure, so
+no TLS setup is needed:
+
+```
+docker tag app localhost:5000/team/app:v1
+docker push localhost:5000/team/app:v1
+```
+
+Clients follow the usual token flow: an unauthenticated request gets a `Bearer` challenge
+naming `/token` on the registry port, and every request for a token succeeds. A user name or
+password that is a sandbox access key selects that sandbox. That includes the token from ECR
+`GetAuthorizationToken`, whose password is the caller's access key, so
+`aws ecr get-login-password | docker login --username AWS --password-stdin localhost:5000`
+logs in to the caller's sandbox. Repositories are created on first push.
+
+ECR's image APIs read the same repositories. `repositoryUri` and `proxyEndpoint` point at the
+local registry, and `GetDownloadUrlForLayer` returns a registry URL that needs no credentials.
+The other clouds' registry APIs also read the same repositories:
+
+| Cloud | Image path | API |
+|---|---|---|
+| Azure | `<repo>` | ACR's `/acr/v1` repository, tag and manifest API on the registry port, over HTTPS with the local CA (`azure-containerregistry`) |
+| GCP | `<project>/<repository>/<image>` | Artifact Registry `dockerImages`, `packages`, `versions` and `tags`; `registryUri` points at the registry |
+| OCI | `mcle/<repository display name>` | `ListContainerImages`, `GetContainerImage`, `DeleteContainerImage`, `RemoveContainerVersion` |
+| IBM | `<namespace>/<repo>` | `list_images`, `list_image_digests`, `tag_image`, `inspect_image`, `get_image_manifest`, `delete_image`, `delete_image_tag` |
+
+See [0035](decisions/0035-registry.md).
+
+## DynamoDB
+
+DynamoDB tables keep their items in the `kvdoc` engine. Item writes and reads work through the
+SDKs, the CLI and Terraform:
+
+- `PutItem`, `GetItem`, `UpdateItem` and `DeleteItem`, with condition, update and projection
+  expressions, `ReturnValues` and `ReturnValuesOnConditionCheckFailure`.
+- `Query` and `Scan` over the table and its global and local secondary indexes, with key
+  conditions, filters, `Limit`, pagination, `Select` and parallel scan segments.
+- `BatchGetItem`, `BatchWriteItem`, `TransactWriteItems` and `TransactGetItems`. A cancelled
+  transaction reports `CancellationReasons` per item.
+- `UpdateTable` adds and removes global secondary indexes, which are filled from the existing
+  items, and turns streams on and off.
+- Time to live: items whose TTL attribute is in the past are removed the next time the table
+  is read.
+
+Numbers are stored as decimals and compared numerically, and an item is limited to 400 KB.
+
+With `StreamSpecification` set, every change is recorded. DynamoDB Streams (`ListStreams`,
+`DescribeStream`, `GetShardIterator`, `GetRecords`) reads the records, with one shard per
+stream. Records are kept for 24 hours. Removals by TTL carry the `dynamodb.amazonaws.com`
+user identity.
+
+See [0036](decisions/0036-kvdoc.md).
+
+## Azure Table storage
+
+Table storage is served on `<account>.table.core.windows.net` for storage accounts, and on
+`<account>.table.cosmos.azure.com` for Cosmos DB accounts, so `azure-data-tables` works with
+an account created through ARM or Terraform:
+
+- Tables: create, delete, list and query by `TableName`.
+- Entities: insert, get, replace, merge, upsert and delete, with ETags and `If-Match`. Typed
+  properties (`Edm.Int64`, `Edm.DateTime`, `Edm.Guid`, `Edm.Binary`, `Edm.Double`) keep
+  their types.
+- Queries: OData `$filter` with `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `and`, `or`, `not` and
+  typed literals, `$select`, `$top`, and continuation tokens.
+- Entity group transactions (`$batch`), applied atomically. All operations must share one
+  partition key, and a failure reports the index of the operation that failed.
+
+Entities are limited to 1 MB, 252 properties and 64 KB per property value.
+
+## Azure Cosmos DB for NoSQL
+
+The NoSQL API is served on `<account>.documents.azure.com` for Cosmos DB accounts created
+through ARM or Terraform. Databases and containers are shared with the control plane, so a
+container that `azurerm_cosmosdb_sql_container` creates is ready for `azure-cosmos`, and one
+the SDK creates shows up in ARM. The account endpoint the SDK discovers is the one it called,
+so point the client at that host through the emulator, over HTTP or HTTPS:
+
+```python
+CosmosClient("http://myacct.documents.azure.com:80/", credential=key,
+             proxies={"http": "http://localhost:4700"})
+```
+
+- Databases and containers: create, read, list, query, replace (indexing policy and default
+  TTL) and delete. Every container has one partition key range.
+- Items: create, read, replace, upsert, delete and patch (`add`, `set`, `replace`, `remove`,
+  `incr`, `move`, with a filter predicate), with ETags and `If-Match`.
+- Queries: `SELECT` with `TOP`, `DISTINCT`, `VALUE`, `JOIN`, `WHERE`, `GROUP BY`,
+  `ORDER BY` and `OFFSET … LIMIT`; parameters; aggregates (`COUNT`, `SUM`, `AVG`, `MIN`,
+  `MAX`); and the common string, array, math and type-checking functions. Queries run over
+  one partition or across partitions, and page with continuation tokens.
+- Transactional batches of up to 100 operations in one partition, applied atomically.
+- Time to live: the container's `defaultTtl` and each item's `ttl`.
+
+Items are limited to 2 MB. Throughput, request units, change feed, stored procedures,
+triggers and user-defined functions are not emulated.
+
+## Firestore and Datastore
+
+Firestore (native mode) is served on the emulator's root under `/v1/projects/…/databases/…/documents`,
+and Datastore (Firestore in Datastore mode) under `/v1/projects/{project}:lookup` and the other
+`projects` methods. Any database id, including `(default)`, works without creating it first.
+Use the REST transport of the generated clients:
+
+```python
+from google.cloud.firestore_v1.services.firestore import FirestoreClient
+FirestoreClient(transport="rest", credentials=AnonymousCredentials(),
+                client_options=ClientOptions(api_endpoint="http://localhost:4700"))
+```
+
+- Firestore documents: get, list, create, patch with update masks and preconditions, delete,
+  batch get, commit and batch write with field transforms (server time, increment, maximum,
+  minimum, array union and removal), and collection id listing.
+- Firestore queries: field, unary and composite (`AND`/`OR`) filters including `in`,
+  `not-in` and `array-contains-any`; ordering with the implicit `__name__` order; cursors,
+  offset, limit, projection and collection group queries; `count`, `sum` and `avg`
+  aggregations.
+- Datastore: lookup, commit (insert, update, upsert, delete, with `baseVersion` conflict
+  detection), allocate and reserve ids, namespaces, structured queries with property,
+  composite and ancestor filters, projections, `distinctOn`, cursors and aggregations.
+
+Transactions are accepted and commits are atomic, but reads in a transaction do not lock.
+The gRPC transport, listeners and real-time updates, GQL queries and Datastore property
+transforms are not emulated.
+
+## IBM Cloudant
+
+Cloudant is served on `<account>.cloudantnosqldb.appdomain.cloud` (and `<account>.cloudant.com`).
+Each account name is its own set of databases. Point the SDK at the emulator and send the
+account host:
+
+```python
+client = CloudantV1(authenticator=IAMAuthenticator("any-api-key", url="http://localhost:4700"))
+client.set_service_url("http://localhost:4700")
+client.set_default_headers({"Host": "myacct.cloudantnosqldb.appdomain.cloud"})
+```
+
+- Databases: create, read, list, `_dbs_info` and delete.
+- Documents: create, read, update and delete with revisions and `If-Match`, `_all_docs`,
+  `_bulk_docs`, `_bulk_get` and `_changes` (with `doc_ids` and selector filters).
+- Queries: `_find` with Mango selectors (all combination and condition operators; `$regex`
+  takes common regular expressions), `fields`, `sort`, `limit`, `skip` and bookmarks, and
+  JSON indexes through `_index`. As in Cloudant, a sort needs an index on its fields.
+
+Gzip-compressed request bodies, which the Cloudant SDKs send, are accepted for every IBM
+service. Design documents with views, search indexes, attachments, partitioned queries and
+replication are not emulated.
+
+## OCI NoSQL Database
+
+Tables are created from DDL and their work requests finish at once:
+
+```python
+nosql = oci.nosql.NosqlClient(config, service_endpoint="http://localhost:4700")
+nosql.create_table(oci.nosql.models.CreateTableDetails(
+    name="users", compartment_id=comp,
+    ddl_statement="CREATE TABLE users (id INTEGER, region STRING, PRIMARY KEY(SHARD(region), id))",
+    table_limits=oci.nosql.models.TableLimits(max_read_units=10, max_write_units=10,
+                                              max_storage_in_g_bs=1)))
+```
+
+- Tables: `CREATE TABLE` (types, `NOT NULL`, `DEFAULT`, shard and primary keys, `USING TTL`),
+  `ALTER TABLE` add and drop columns, limits, compartments. Tables are addressed by OCID or
+  by name with a compartment.
+- Indexes: create, get, list and delete. They are recorded but do not change query plans.
+- Rows: put with `IF_ABSENT`, `IF_PRESENT` and `If-Match` versions, get and delete, with TTL.
+- Queries: `SELECT` with `WHERE`, paths into JSON columns, `GROUP BY`, aggregates,
+  `ORDER BY`, `DISTINCT`, `LIMIT` and `OFFSET`; `INSERT`, `UPSERT`, `UPDATE ... SET` and
+  `DELETE`; `DECLARE`d variables; prepared statements and paging.
+
+Joins, `NESTED TABLES`, child tables, identity columns and on-demand capacity are not
+emulated.
+
+## Databases and caches
+
+ElastiCache, Azure Cache for Redis, Azure Database for PostgreSQL, Azure SQL, Memorystore for
+Redis, Cloud SQL and OCI MySQL HeatWave keep their control plane in MCLE. When a server is
+created, MCLE can also give it a real endpoint that clients connect to. There are two ways
+to provide one. Without either, the control plane works as before and endpoints point
+nowhere.
+
+- **External servers.** Set `MCLE_EXTERNAL_POSTGRES_URL`, `MCLE_EXTERNAL_MYSQL_URL`,
+  `MCLE_EXTERNAL_SQLSERVER_URL`, `MCLE_EXTERNAL_REDIS_URL` or `MCLE_EXTERNAL_MEMCACHED_URL`
+  to `scheme://user:password@host:port/database`. Every created server of that engine
+  returns this endpoint. Databases and users are not created on external servers.
+- **Sidecars.** `mcle start --sidecars docker` (or `MCLE_SIDECARS=docker`; `podman` works
+  too) starts one container per created server and removes it when the server is deleted
+  or MCLE stops. Containers left by a MCLE process that died are removed at the next start.
+  The engine version follows the requested one where an image exists. Override an image
+  with `MCLE_SIDECAR_IMAGE_<ENGINE>` and the start timeout with `MCLE_SIDECAR_TIMEOUT`
+  (seconds, default 300). `--sidecars off` disables them.
+
+```sh
+mcle start --sidecars docker
+```
+
+- Servers whose API has a port field are published on `127.0.0.1` at a free port. Azure
+  PostgreSQL, Azure SQL and Cloud SQL have no port field, so on Linux each server gets its
+  own loopback address (`127.0.0.2`, `127.0.0.3`, ...) on the standard port, returned as its
+  host name. On other systems they share `127.0.0.1`, which supports one server per engine.
+- The administrator login and password given at creation are the server's superuser. For
+  SQL Server, MCLE creates that login with `sysadmin`; the `sa` password is generated.
+- Databases created through the API (Azure PostgreSQL and SQL databases, Cloud SQL databases)
+  are created on the server. Cloud SQL users are created as superusers.
+- Connect without TLS. Redis `sslPort` values are returned but serve plain TCP.
+
+Sidecars need a container runtime and are never started in CI paths unless enabled.
 
 ## Determinism
 

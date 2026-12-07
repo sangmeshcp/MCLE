@@ -5,6 +5,7 @@ pub mod gen;
 
 use mcle_cloud_aws::{query, xml};
 use mcle_engine_crud::CrudEngine;
+use mcle_engine_dbserver::{DbServers, Engine, Spec};
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::{
     error::ErrorKind, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput,
@@ -1068,6 +1069,163 @@ impl ElastiCache {
 }
 
 /// The stored body without internal (`_`-prefixed) members.
+/// Points every `{Address, Port}` endpoint in `v` at `local`.
+fn localize(v: &mut Value, local: &Value) {
+    match v {
+        Value::Object(o) => {
+            if o.get("Address").is_some_and(Value::is_string) && o.contains_key("Port") {
+                o.insert("Address".into(), local["Address"].clone());
+                o.insert("Port".into(), local["Port"].clone());
+            }
+            for (k, x) in o.iter_mut() {
+                if k != "_local" {
+                    localize(x, local);
+                }
+            }
+        }
+        Value::Array(a) => a.iter_mut().for_each(|x| localize(x, local)),
+        _ => {}
+    }
+}
+
+impl ElastiCache {
+    /// The resource whose data plane an op creates or removes.
+    fn server_target(op: &str, b: &Value) -> Option<(Kind, String)> {
+        match op {
+            "CreateCacheCluster" | "DeleteCacheCluster"
+                if b.get("ReplicationGroupId").is_none() =>
+            {
+                Some((CLUSTER, str_of(b, "CacheClusterId").to_string()))
+            }
+            "CreateReplicationGroup" | "DeleteReplicationGroup" => Some((
+                REPLICATION_GROUP,
+                str_of(b, "ReplicationGroupId").to_string(),
+            )),
+            "CreateServerlessCache" | "DeleteServerlessCache" => {
+                Some((SERVERLESS, str_of(b, "ServerlessCacheName").to_string()))
+            }
+            _ => None,
+        }
+    }
+
+    fn server_key(ctx: &RequestContext, kind: Kind, id: &str) -> String {
+        format!(
+            "{}/elasticache/{}/{}",
+            ctx.sandbox.0,
+            kind.ty,
+            Self::key(ctx, id)
+        )
+    }
+
+    async fn serve(&self, ctx: &RequestContext, op: &str, b: &Value) -> Result<Value, CloudError> {
+        let servers = DbServers::global();
+        let target = Self::server_target(op, b);
+        let mut local = None;
+        if let (Some((kind, id)), true) = (&target, op.starts_with("Create")) {
+            let engine = b.get("Engine").and_then(Value::as_str).unwrap_or("redis");
+            let mut spec = Spec::new(if engine == "memcached" {
+                Engine::Memcached
+            } else {
+                Engine::Redis
+            })
+            .version(
+                b.get("EngineVersion")
+                    .or_else(|| b.get("MajorEngineVersion"))
+                    .and_then(Value::as_str)
+                    .unwrap_or(if engine == "valkey" { "8" } else { "7" }),
+            );
+            if let Some(t) = b.get("AuthToken").and_then(Value::as_str) {
+                spec = spec.password(t);
+            }
+            if servers.active(spec.engine)
+                && self
+                    .engine
+                    .get(&ctx.sandbox, kind.ty, &Self::key(ctx, id))
+                    .is_none()
+            {
+                let key = Self::server_key(ctx, *kind, id);
+                if let Some(ep) = servers
+                    .ensure(&key, &spec)
+                    .await
+                    .map_err(CloudError::internal)?
+                {
+                    local = Some(json!({"Address": ep.host, "Port": ep.port}));
+                }
+            }
+        }
+        let value = match self.handle(ctx, op, b) {
+            Ok(v) => v,
+            Err(e) => {
+                if let (Some((kind, id)), Some(_)) = (&target, &local) {
+                    servers.release(&Self::server_key(ctx, *kind, id)).await;
+                }
+                return Err(e);
+            }
+        };
+        if let Some((kind, id)) = &target {
+            if op.starts_with("Delete") {
+                servers.release(&Self::server_key(ctx, *kind, id)).await;
+            } else if let Some(l) = &local {
+                let rec = self.find(ctx, *kind, id)?;
+                let mut body = rec.body.clone();
+                body["_local"] = l.clone();
+                self.engine.replace(&ctx.sandbox, rec, body)?;
+            }
+        }
+        self.localize_all(ctx)?;
+        let mut value = value;
+        let local = local.or_else(|| {
+            [
+                (REPLICATION_GROUP, "ReplicationGroupId"),
+                (SERVERLESS, "ServerlessCacheName"),
+                (CLUSTER, "CacheClusterId"),
+            ]
+            .into_iter()
+            .find_map(|(k, f)| {
+                let id = b.get(f).and_then(Value::as_str)?;
+                self.find(ctx, k, id).ok()?.body.get("_local").cloned()
+            })
+        });
+        if let Some(l) = &local {
+            localize(&mut value, l);
+        }
+        Ok(value)
+    }
+
+    /// Rewrites stored endpoints of resources with a local server, member clusters included.
+    fn localize_all(&self, ctx: &RequestContext) -> Result<(), CloudError> {
+        let mut members: Vec<(String, Value)> = Vec::new();
+        for rg in self.all(ctx, REPLICATION_GROUP) {
+            if let Some(l) = rg.body.get("_local") {
+                for m in strings(rg.body.get("MemberClusters")) {
+                    members.push((m, l.clone()));
+                }
+            }
+        }
+        for (kind, rec) in [CLUSTER, REPLICATION_GROUP, SERVERLESS]
+            .into_iter()
+            .flat_map(|k| self.all(ctx, k).into_iter().map(move |r| (k, r)))
+        {
+            let id = str_of(&rec.body, kind.id_field).to_string();
+            let Some(l) = rec.body.get("_local").cloned().or_else(|| {
+                members
+                    .iter()
+                    .find(|(m, _)| *m == id)
+                    .map(|(_, l)| l.clone())
+            }) else {
+                continue;
+            };
+            let mut body = rec.body.clone();
+            body["_local"] = l.clone();
+            localize(&mut body, &l);
+            if body != rec.body {
+                self.engine.replace(&ctx.sandbox, rec, body)?;
+            }
+        }
+        Ok(())
+    }
+}
+
 fn public(mut body: Value) -> Value {
     if let Some(o) = body.as_object_mut() {
         o.retain(|k, _| !k.starts_with('_'));
@@ -1096,7 +1254,7 @@ impl ServiceFacade for ElastiCache {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        let value = self.handle(ctx, meta.name, &input.body)?;
+        let value = self.serve(ctx, meta.name, &input.body).await?;
         let res = gen::CRUD_RESOURCES.first();
         let hint = |k: &str| res.and_then(|r| r.hint(k));
         let style = xml::Style {

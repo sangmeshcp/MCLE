@@ -3,7 +3,7 @@ cloud = "gcp"
 name = "artifactregistry"
 display = "Artifact Registry"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "registry"]
 owners = ["@mcle/gcp"]
 facade = "custom"
 
@@ -26,6 +26,7 @@ list_field = "repositories"
 create_time = "createTime"
 lro = "create,delete"
 lro_type = "type.googleapis.com/google.devtools.artifactregistry.v1.Repository"
+lro_metadata_type = "type.googleapis.com/google.devtools.artifactregistry.v1.OperationMetadata"
 defaults = '{"mode": "STANDARD_REPOSITORY", "sizeBytes": "0", "satisfiesPzi": true}'
 
 [ops."projects.locations.repositories.create"]
@@ -59,3 +60,55 @@ level = "L1"
 [ops."projects.locations.repositories.testIamPermissions"]
 custom = true
 level = "L1"
+
+[ops."projects.locations.repositories.dockerImages.get"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.dockerImages.list"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.list"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.get"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.delete"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.versions.list"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.versions.get"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.versions.delete"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.tags.list"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.tags.get"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.tags.create"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.tags.patch"]
+custom = true
+level = "L2"
+
+[ops."projects.locations.repositories.packages.tags.delete"]
+custom = true
+level = "L2"

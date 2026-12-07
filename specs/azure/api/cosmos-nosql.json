@@ -1,0 +1,183 @@
+{
+ "swagger": "2.0",
+ "info": {
+  "title": "Azure Cosmos DB for NoSQL REST API (excerpt)",
+  "version": "2020-07-15"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Microsoft publishes no OpenAPI for the Cosmos DB for NoSQL data plane. Operation ids, paths and headers follow learn.microsoft.com/rest/api/cosmos-db and the azure-cosmos SDKs.",
+ "host": "localhost",
+ "schemes": [
+  "https"
+ ],
+ "paths": {
+  "/": {
+   "get": {
+    "operationId": "GetDatabaseAccount",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/readMetadata",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/dbs": {
+   "post": {
+    "operationId": "CreateDatabase",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/write",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "get": {
+    "operationId": "ListDatabases",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/readMetadata",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/dbs/{db}": {
+   "get": {
+    "operationId": "GetDatabase",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/readMetadata",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "DeleteDatabase",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/delete",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/dbs/{db}/colls": {
+   "post": {
+    "operationId": "CreateCollection",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "get": {
+    "operationId": "ListCollections",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/readMetadata",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/dbs/{db}/colls/{coll}": {
+   "get": {
+    "operationId": "GetCollection",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/readMetadata",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "ReplaceCollection",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "DeleteCollection",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/delete",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/dbs/{db}/colls/{coll}/pkranges": {
+   "get": {
+    "operationId": "ListPartitionKeyRanges",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/readMetadata",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/dbs/{db}/colls/{coll}/docs": {
+   "post": {
+    "operationId": "CreateDocument",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/create",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "get": {
+    "operationId": "ListDocuments",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/read",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/dbs/{db}/colls/{coll}/docs/{doc}": {
+   "get": {
+    "operationId": "GetDocument",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/read",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "ReplaceDocument",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "PatchDocument",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "DeleteDocument",
+    "x-mcle-iam-action": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/delete",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloudant API (excerpt)",
+  "version": "1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI for Cloudant. Operation ids, paths and fields follow cloud.ibm.com/apidocs/cloudant and the ibmcloudant SDKs.",
+ "paths": {
+  "/": {
+   "get": {
+    "operationId": "get_server_information",
+    "x-mcle-iam-action": "cloudantnosqldb.server-information.read"
+   }
+  },
+  "/_uuids": {
+   "get": {
+    "operationId": "get_uuids",
+    "x-mcle-iam-action": "cloudantnosqldb.server-information.read"
+   }
+  },
+  "/_all_dbs": {
+   "get": {
+    "operationId": "get_all_dbs",
+    "x-mcle-iam-action": "cloudantnosqldb.account-all-dbs.read"
+   }
+  },
+  "/_dbs_info": {
+   "post": {
+    "operationId": "post_dbs_info",
+    "x-mcle-iam-action": "cloudantnosqldb.database-info.read"
+   }
+  },
+  "/{db}": {
+   "put": {
+    "operationId": "put_database",
+    "x-mcle-iam-action": "cloudantnosqldb.database.create"
+   },
+   "get": {
+    "operationId": "get_database_information",
+    "x-mcle-iam-action": "cloudantnosqldb.database-info.read"
+   },
+   "head": {
+    "operationId": "head_database",
+    "x-mcle-iam-action": "cloudantnosqldb.database-info.read"
+   },
+   "delete": {
+    "operationId": "delete_database",
+    "x-mcle-iam-action": "cloudantnosqldb.database.delete"
+   },
+   "post": {
+    "operationId": "post_document",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.write"
+   }
+  },
+  "/{db}/{doc_id}": {
+   "put": {
+    "operationId": "put_document",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.write"
+   },
+   "get": {
+    "operationId": "get_document",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.read"
+   },
+   "head": {
+    "operationId": "head_document",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.read"
+   },
+   "delete": {
+    "operationId": "delete_document",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.delete"
+   }
+  },
+  "/{db}/_all_docs": {
+   "post": {
+    "operationId": "post_all_docs",
+    "x-mcle-iam-action": "cloudantnosqldb.database-all-docs.read"
+   },
+   "get": {
+    "operationId": "get_all_docs",
+    "x-mcle-iam-action": "cloudantnosqldb.database-all-docs.read"
+   }
+  },
+  "/{db}/_bulk_docs": {
+   "post": {
+    "operationId": "post_bulk_docs",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.write"
+   }
+  },
+  "/{db}/_bulk_get": {
+   "post": {
+    "operationId": "post_bulk_get",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.read"
+   }
+  },
+  "/{db}/_find": {
+   "post": {
+    "operationId": "post_find",
+    "x-mcle-iam-action": "cloudantnosqldb.database-query.read"
+   }
+  },
+  "/{db}/_explain": {
+   "post": {
+    "operationId": "post_explain",
+    "x-mcle-iam-action": "cloudantnosqldb.database-query.read"
+   }
+  },
+  "/{db}/_index": {
+   "post": {
+    "operationId": "post_index",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.write"
+   },
+   "get": {
+    "operationId": "get_indexes_information",
+    "x-mcle-iam-action": "cloudantnosqldb.database-query.read"
+   }
+  },
+  "/{db}/_index/_design/{ddoc}/json/{index}": {
+   "delete": {
+    "operationId": "delete_index",
+    "x-mcle-iam-action": "cloudantnosqldb.any-document.delete"
+   }
+  },
+  "/{db}/_changes": {
+   "post": {
+    "operationId": "post_changes",
+    "x-mcle-iam-action": "cloudantnosqldb.database-changes.read"
+   },
+   "get": {
+    "operationId": "get_changes",
+    "x-mcle-iam-action": "cloudantnosqldb.database-changes.read"
+   }
+  }
+ }
+}

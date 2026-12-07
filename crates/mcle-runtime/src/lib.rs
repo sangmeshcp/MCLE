@@ -1,10 +1,18 @@
 #![forbid(unsafe_code)]
 
+pub mod http;
+mod process;
+pub mod zip;
+
 use bytes::Bytes;
 use mcle_sdk::traits::FunctionSpec;
 use mcle_sdk::{CloudError, FunctionRuntime};
-use std::collections::HashMap;
-use std::sync::RwLock;
+use serde_json::json;
+use std::collections::{BTreeMap, HashMap};
+use std::sync::{OnceLock, RwLock};
+use std::time::{Duration, Instant};
+
+pub use process::ProcessRuntime;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum FunctionsMode {
@@ -62,6 +70,163 @@ impl FunctionRuntime for MockRuntime {
             .ok()
             .and_then(|g| g.get(&f.name).cloned())
             .unwrap_or(payload))
+    }
+}
+
+/// How a shim calls user code: the Lambda handler contract, an HTTP function in the
+/// Functions Framework or Azure Functions programming models, or an OpenWhisk-style action.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum Flavor {
+    #[default]
+    Lambda,
+    Gcf,
+    Azure,
+    OpenWhisk,
+}
+
+impl Flavor {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Lambda => "lambda",
+            Self::Gcf => "gcf",
+            Self::Azure => "azure",
+            Self::OpenWhisk => "ow",
+        }
+    }
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Invocation {
+    /// Pool key: workers are reused across invocations with the same key and configuration.
+    pub function: String,
+    pub arn: String,
+    pub request_id: String,
+    pub runtime: String,
+    pub handler: String,
+    pub flavor: Flavor,
+    /// A zip archive, or empty when the code is given as `files`.
+    pub code: Bytes,
+    pub files: Vec<(String, Bytes)>,
+    pub env: BTreeMap<String, String>,
+    pub timeout: Duration,
+    pub payload: Bytes,
+    pub client_context: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct FnError {
+    pub kind: String,
+    pub message: String,
+}
+
+impl FnError {
+    pub fn new(kind: impl Into<String>, message: impl Into<String>) -> Self {
+        FnError {
+            kind: kind.into(),
+            message: message.into(),
+        }
+    }
+    fn internal(message: impl Into<String>) -> Self {
+        Self::new("Runtime.Unknown", message)
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Outcome {
+    pub request_id: String,
+    pub payload: Bytes,
+    /// Error type when the function failed; `payload` then holds the error document.
+    pub error: Option<String>,
+    pub logs: String,
+    pub duration: Duration,
+}
+
+impl Outcome {
+    fn ok(request_id: String, payload: Bytes, logs: String, start: Instant) -> Self {
+        Outcome {
+            request_id,
+            payload,
+            error: None,
+            logs,
+            duration: start.elapsed(),
+        }
+    }
+
+    fn handled_error(request_id: String, body: Bytes, logs: String, start: Instant) -> Self {
+        let kind = serde_json::from_slice::<serde_json::Value>(&body)
+            .ok()
+            .and_then(|v| v["errorType"].as_str().map(str::to_string))
+            .unwrap_or_else(|| "Unhandled".into());
+        Outcome {
+            request_id,
+            payload: body,
+            error: Some(kind),
+            logs,
+            duration: start.elapsed(),
+        }
+    }
+
+    fn init_error(request_id: String, body: Bytes, logs: String, start: Instant) -> Self {
+        Self::handled_error(request_id, body, logs, start)
+    }
+
+    fn failed(request_id: String, e: FnError, logs: String, start: Instant) -> Self {
+        let body = json!({"errorMessage": e.message, "errorType": e.kind});
+        Outcome {
+            request_id,
+            payload: Bytes::from(body.to_string()),
+            error: Some(e.kind),
+            logs,
+            duration: start.elapsed(),
+        }
+    }
+}
+
+/// The process-wide function host every compute facade invokes through.
+pub struct Functions {
+    pub mode: FunctionsMode,
+    pub mock: MockRuntime,
+    process: ProcessRuntime,
+}
+
+impl Functions {
+    pub fn global() -> &'static Functions {
+        static F: OnceLock<Functions> = OnceLock::new();
+        F.get_or_init(|| {
+            let mode = std::env::var("MCLE_FUNCTIONS")
+                .ok()
+                .and_then(|m| FunctionsMode::parse(&m))
+                .unwrap_or(FunctionsMode::Auto)
+                // No container backend is wired yet; images run through the mock runtime.
+                .resolve(false);
+            Functions {
+                mode,
+                mock: MockRuntime::default(),
+                process: ProcessRuntime::default(),
+            }
+        })
+    }
+
+    pub async fn invoke(&self, inv: &Invocation) -> Outcome {
+        if self.mode == FunctionsMode::Mock {
+            let spec = FunctionSpec {
+                name: inv.function.clone(),
+                ..Default::default()
+            };
+            let start = Instant::now();
+            let body = self
+                .mock
+                .invoke(&spec, inv.payload.clone())
+                .await
+                .unwrap_or_default();
+            return Outcome::ok(inv.request_id.clone(), body, String::new(), start);
+        }
+        self.process.invoke(inv).await
+    }
+
+    /// Stops warm workers after a function's code or configuration changes or it is deleted.
+    pub fn evict(&self, prefix: &str) {
+        self.process.evict(prefix);
     }
 }
 

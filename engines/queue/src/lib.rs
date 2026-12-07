@@ -354,6 +354,24 @@ impl QueueEngine {
             .collect())
     }
 
+    /// Every message from sequence number `from`, in order, whatever its state.
+    pub fn browse(
+        &self,
+        sb: &SandboxId,
+        key: &str,
+        from: u64,
+        max: usize,
+    ) -> Result<Vec<Message>, QueueError> {
+        let mut q = self.load(sb, key)?;
+        Self::expire(&mut q, self.now());
+        q.messages.sort_by_key(|m| m.seq);
+        Ok(q.messages
+            .into_iter()
+            .filter(|m| m.seq >= from)
+            .take(max)
+            .collect())
+    }
+
     /// Deletes the message last received with `receipt`. Returns false when no message holds
     /// it (already deleted, or received again since).
     pub fn delete(&self, sb: &SandboxId, key: &str, receipt: &str) -> Result<bool, QueueError> {

@@ -165,6 +165,25 @@ impl Notifier {
         );
     }
 
+    fn to_function(&self, ctx: &RequestContext, arn: &str, event: Value) {
+        let p: Vec<&str> = arn.split(':').collect();
+        if p.len() < 7 || p[2] != "lambda" {
+            return;
+        }
+        let scope = Scope::Aws {
+            account: p[4].to_string(),
+            region: p[3].to_string(),
+        };
+        relay::send(
+            &self.host,
+            ctx,
+            &scope,
+            "aws:lambda:Invoke",
+            arn,
+            json!({"FunctionName": arn, "Payload": event}),
+        );
+    }
+
     /// Sends `s3:TestEvent` to every queue and topic, as S3 does when the configuration is set.
     pub fn test_event(&self, ctx: &RequestContext, b: &Bucket, config: &Value) {
         let root = config.get("NotificationConfiguration").unwrap_or(config);
@@ -209,6 +228,20 @@ impl Notifier {
                     if let Some(arn) = arn.and_then(Value::as_str) {
                         let msg = json!({"Records": [self.record(ctx, b, c, id)]});
                         self.to_topic(ctx, arn, msg.to_string());
+                    }
+                }
+            }
+            for f in configs(
+                root,
+                "CloudFunctionConfiguration",
+                "LambdaFunctionConfigurations",
+            ) {
+                if wanted(f, c) {
+                    let id = f["Id"].as_str().unwrap_or_default();
+                    let arn = f.get("CloudFunction").or(f.get("LambdaFunctionArn"));
+                    if let Some(arn) = arn.and_then(Value::as_str) {
+                        let msg = json!({"Records": [self.record(ctx, b, c, id)]});
+                        self.to_function(ctx, arn, msg);
                     }
                 }
             }

@@ -61,6 +61,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn invoke_function(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_applications(
         &self,
         ctx: &RequestContext,
@@ -170,6 +177,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_work_request(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::INVOKE_FUNCTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.invoke_function(ctx, Request { body, raw: input })
                     .await?,
             )
         }

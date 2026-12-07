@@ -1,0 +1,158 @@
+[service]
+cloud = "aws"
+name = "kinesis"
+display = "Kinesis Data Streams"
+tier = "T0"
+engines = ["log"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/kinesis.json"
+version = "2013-12-02"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateStream]
+custom = true
+level = "L2"
+
+[ops.DeleteStream]
+custom = true
+level = "L2"
+
+[ops.DescribeStream]
+custom = true
+level = "L2"
+
+[ops.DescribeStreamSummary]
+custom = true
+level = "L2"
+
+[ops.ListStreams]
+custom = true
+level = "L2"
+
+[ops.ListShards]
+custom = true
+level = "L2"
+
+[ops.PutRecord]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.PutRecords]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetShardIterator]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.GetRecords]
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.IncreaseStreamRetentionPeriod]
+custom = true
+level = "L2"
+
+[ops.DecreaseStreamRetentionPeriod]
+custom = true
+level = "L2"
+
+[ops.AddTagsToStream]
+custom = true
+level = "L2"
+
+[ops.RemoveTagsFromStream]
+custom = true
+level = "L2"
+
+[ops.ListTagsForStream]
+custom = true
+level = "L2"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+
+[ops.SplitShard]
+custom = true
+level = "L2"
+
+[ops.MergeShards]
+custom = true
+level = "L2"
+
+[ops.UpdateShardCount]
+custom = true
+level = "L2"
+
+[ops.UpdateStreamMode]
+custom = true
+level = "L2"
+
+[ops.StartStreamEncryption]
+custom = true
+level = "L2"
+
+[ops.StopStreamEncryption]
+custom = true
+level = "L2"
+
+[ops.EnableEnhancedMonitoring]
+custom = true
+level = "L2"
+
+[ops.DisableEnhancedMonitoring]
+custom = true
+level = "L2"
+
+[ops.DescribeLimits]
+custom = true
+level = "L2"
+
+[ops.PutResourcePolicy]
+custom = true
+level = "L2"
+
+[ops.GetResourcePolicy]
+custom = true
+level = "L2"
+
+[ops.DeleteResourcePolicy]
+custom = true
+level = "L2"
+
+[ops.RegisterStreamConsumer]
+custom = true
+level = "L2"
+
+[ops.DescribeStreamConsumer]
+custom = true
+level = "L2"
+
+[ops.DeregisterStreamConsumer]
+custom = true
+level = "L2"
+
+[ops.ListStreamConsumers]
+custom = true
+level = "L2"

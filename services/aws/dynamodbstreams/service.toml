@@ -1,0 +1,30 @@
+[service]
+cloud = "aws"
+name = "dynamodbstreams"
+display = "DynamoDB Streams"
+tier = "T0"
+engines = ["kvdoc"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/dynamodbstreams.json"
+version = "2012-08-10"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.ListStreams]
+custom = true
+
+[ops.DescribeStream]
+custom = true
+
+[ops.GetShardIterator]
+custom = true
+
+[ops.GetRecords]
+custom = true

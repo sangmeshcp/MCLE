@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "artifacts",
     display: "Artifacts and Container Registry",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "registry"],
     protocol: "ociRest",
     signing_name: "",
 };
@@ -18,18 +18,22 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 pub mod op {
     use mcle_sdk::OpId;
     pub const CREATE_CONTAINER_REPOSITORY: OpId = OpId(0);
-    pub const DELETE_CONTAINER_REPOSITORY: OpId = OpId(1);
-    pub const GET_CONTAINER_REPOSITORY: OpId = OpId(2);
-    pub const LIST_CONTAINER_REPOSITORIES: OpId = OpId(3);
-    pub const UPDATE_CONTAINER_REPOSITORY: OpId = OpId(4);
+    pub const DELETE_CONTAINER_IMAGE: OpId = OpId(1);
+    pub const DELETE_CONTAINER_REPOSITORY: OpId = OpId(2);
+    pub const GET_CONTAINER_IMAGE: OpId = OpId(3);
+    pub const GET_CONTAINER_REPOSITORY: OpId = OpId(4);
+    pub const LIST_CONTAINER_IMAGES: OpId = OpId(5);
+    pub const LIST_CONTAINER_REPOSITORIES: OpId = OpId(6);
+    pub const REMOVE_CONTAINER_VERSION: OpId = OpId(7);
+    pub const UPDATE_CONTAINER_REPOSITORY: OpId = OpId(8);
 }
 
-pub static OPS: [OpMeta; 5] = [
+pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "CreateContainerRepository",
         iam_action: IamAction("REPOSITORY_CREATE"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -37,10 +41,32 @@ pub static OPS: [OpMeta; 5] = [
         crud: None,
     },
     OpMeta {
+        name: "DeleteContainerImage",
+        iam_action: IamAction("REPOSITORY_MANAGE"),
+        resource: ResourceExtractor::PathParam("imageId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "DeleteContainerRepository",
         iam_action: IamAction("REPOSITORY_DELETE"),
         resource: ResourceExtractor::PathParam("repositoryId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "GetContainerImage",
+        iam_action: IamAction("REPOSITORY_READ"),
+        resource: ResourceExtractor::PathParam("imageId"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -51,7 +77,18 @@ pub static OPS: [OpMeta; 5] = [
         name: "GetContainerRepository",
         iam_action: IamAction("REPOSITORY_READ"),
         resource: ResourceExtractor::PathParam("repositoryId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListContainerImages",
+        iam_action: IamAction("REPOSITORY_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -62,10 +99,21 @@ pub static OPS: [OpMeta; 5] = [
         name: "ListContainerRepositories",
         iam_action: IamAction("REPOSITORY_INSPECT"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "RemoveContainerVersion",
+        iam_action: IamAction("REPOSITORY_MANAGE"),
+        resource: ResourceExtractor::PathParam("imageId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
     },
@@ -97,14 +145,14 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(1),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/20160918/container/repositories/{repositoryId}",
+                path: "/20160918/container/images/{imageId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(2),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/20160918/container/repositories/{repositoryId}",
                 query: &[],
             },
@@ -113,12 +161,44 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20160918/container/repositories",
+                path: "/20160918/container/images/{imageId}",
                 query: &[],
             },
         },
         Route {
             op: OpId(4),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/container/repositories/{repositoryId}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(5),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/container/images",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20160918/container/repositories",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20160918/container/images/{imageId}/actions/removeVersion",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20160918/container/repositories/{repositoryId}",

@@ -3,7 +3,7 @@ cloud = "ibm"
 name = "containerregistry"
 display = "Container Registry"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "registry"]
 owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
@@ -33,3 +33,31 @@ custom = true
 
 [ops.list_namespaces]
 custom = true
+
+[ops.list_images]
+custom = true
+level = "L2"
+
+[ops.list_image_digests]
+custom = true
+level = "L2"
+
+[ops.tag_image]
+custom = true
+level = "L2"
+
+[ops.delete_image]
+custom = true
+level = "L2"
+
+[ops.inspect_image]
+custom = true
+level = "L2"
+
+[ops.get_image_manifest]
+custom = true
+level = "L2"
+
+[ops.delete_image_tag]
+custom = true
+level = "L2"

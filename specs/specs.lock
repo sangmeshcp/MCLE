@@ -19,6 +19,15 @@ status = "vendored"
 
 
 [[spec]]
+path = "specs/aws/api/dynamodbstreams.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/dynamodb-streams/service/2012-08-10/dynamodb-streams-2012-08-10.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/aws/api/dynamodb.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json"
 format = "smithy"
@@ -1085,6 +1094,15 @@ license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
 
 [[spec]]
+path = "specs/azure/api/sql-servers.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/servers.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/azure/api/sql-databases.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/sql/resource-manager/Microsoft.Sql/SQL/stable/2025-01-01/databases.json"
 format = "openapi"
@@ -1415,3 +1433,82 @@ license = "IBM docs terms (not redistributable)"
 status = "excerpt"
 tracks = "https://github.com/IBM/appconfiguration-go-admin-sdk"
 tracks_ref = "v1.1.1"
+
+[[spec]]
+path = "specs/gcp/api/cloudfunctions-endpoints.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "discovery"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/azure/api/functions-endpoints.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
+path = "specs/aws/api/kinesis.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/kinesis/service/2013-12-02/kinesis-2013-12-02.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/tables.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/cosmos-db/data-plane/Tables/stable/2019-02-02/table.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/cosmos-nosql.json"
+source = "https://learn.microsoft.com/rest/api/cosmos-db/ (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "Microsoft docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/cosmos/azure-cosmos"
+tracks_ref = "azure-cosmos_4.9.0"
+
+[[spec]]
+path = "specs/gcp/api/firestore.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/firestore/v1/firestore-api.json"
+format = "discovery"
+ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/api/datastore.v1.json"
+source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/datastore/v1/datastore-api.json"
+format = "discovery"
+ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
+license = "BSD-3-Clause"
+license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/ibm/api/cloudant.json"
+source = "https://cloud.ibm.com/apidocs/cloudant (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/cloudant-python-sdk"
+tracks_ref = "0.11.15"
+
+[[spec]]
+path = "specs/oci/api/nosql.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+tracks = "https://github.com/oracle/oci-go-sdk"
+tracks_ref = "v65.132.0"

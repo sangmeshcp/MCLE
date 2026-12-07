@@ -5,6 +5,7 @@ pub mod gen;
 
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants, seed_child};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_dbserver::{DbServers, Engine, Spec};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
     RequestContext, RouteTable, ServiceFacade, ServiceManifest,
@@ -13,9 +14,19 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 
 const DB: &str = "database";
+const SERVER: &str = "server";
 
-/// Generic ARM CRUD for SQL databases. A new database comes online with its backup,
-/// security alert and encryption policies in place, and reports its service objective.
+fn server_key(ctx: &RequestContext, server: &str) -> String {
+    format!(
+        "{}/azure-sql/{}",
+        ctx.sandbox.0,
+        server.to_ascii_lowercase()
+    )
+}
+
+/// Generic ARM CRUD for SQL servers and databases. A new database comes online with its
+/// backup, security alert and encryption policies in place, and reports its service objective.
+/// With a data plane configured, a server is a SQL Server instance and its databases exist on it.
 pub struct Sql {
     generic: GenericCrudFacade,
     host: Host,
@@ -132,6 +143,38 @@ impl ServiceFacade for Sql {
         let previous = engine.get(sb, DB, &id.to_ascii_lowercase());
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
+            (SERVER, CrudVerb::Upsert | CrudVerb::Update) => {
+                let Some(rec) = engine.get(sb, SERVER, &id.to_ascii_lowercase()) else {
+                    return Ok(out);
+                };
+                let name = id.rsplit('/').next().unwrap_or_default();
+                let mut body = rec.body.clone();
+                let p = &mut body["properties"];
+                let spec = Spec::new(Engine::SqlServer)
+                    .version(p["version"].as_str().unwrap_or("12.0"))
+                    .user(p["administratorLogin"].as_str().unwrap_or_default())
+                    .password(p["administratorLoginPassword"].as_str().unwrap_or_default())
+                    .standard_port();
+                if let Some(o) = p.as_object_mut() {
+                    o.remove("administratorLoginPassword");
+                }
+                p["fullyQualifiedDomainName"] = json!(format!("{name}.database.windows.net"));
+                if let Some(ep) = DbServers::global()
+                    .ensure(&server_key(ctx, &id), &spec)
+                    .await
+                    .map_err(CloudError::internal)?
+                {
+                    p["fullyQualifiedDomainName"] = json!(ep.host);
+                }
+                let rec = engine.replace(sb, rec, body)?;
+                if matches!(out.body, Body::Json(_)) {
+                    out.body = Body::Json(rec.body);
+                }
+            }
+            (SERVER, CrudVerb::Delete) => {
+                delete_descendants(engine, sb, &id);
+                DbServers::global().release(&server_key(ctx, &id)).await;
+            }
             (DB, CrudVerb::Upsert | CrudVerb::Update) => {
                 let Some(rec) = engine.get(sb, DB, &id.to_ascii_lowercase()) else {
                     return Ok(out);
@@ -155,6 +198,14 @@ impl ServiceFacade for Sql {
                     p["currentSku"] = sku.clone();
                 }
                 let location = body["location"].clone();
+                let server = id.rsplitn(3, '/').nth(2).unwrap_or_default();
+                let name = id.rsplit('/').next().unwrap_or_default();
+                if previous.is_none() && !name.eq_ignore_ascii_case("master") {
+                    DbServers::global()
+                        .create_database(&server_key(ctx, server), name)
+                        .await
+                        .map_err(CloudError::internal)?;
+                }
                 let rec = engine.replace(sb, rec, body)?;
                 out.body = Body::Json(rec.body);
                 if previous.is_none() {

@@ -1,0 +1,92 @@
+[service]
+cloud = "ibm"
+name = "cloudant"
+display = "Cloudant"
+tier = "T1"
+engines = ["kvdoc"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "cloudantnosqldb"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloudant API)"
+format = "openapi"
+spec = "specs/ibm/api/cloudant.json"
+version = "1"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.get_server_information]
+custom = true
+
+[ops.get_uuids]
+custom = true
+
+[ops.get_all_dbs]
+custom = true
+
+[ops.post_dbs_info]
+custom = true
+
+[ops.put_database]
+custom = true
+
+[ops.get_database_information]
+custom = true
+
+[ops.head_database]
+custom = true
+
+[ops.delete_database]
+custom = true
+
+[ops.post_document]
+custom = true
+
+[ops.put_document]
+custom = true
+
+[ops.get_document]
+custom = true
+
+[ops.head_document]
+custom = true
+
+[ops.delete_document]
+custom = true
+
+[ops.post_all_docs]
+custom = true
+
+[ops.get_all_docs]
+custom = true
+
+[ops.post_bulk_docs]
+custom = true
+
+[ops.post_bulk_get]
+custom = true
+
+[ops.post_find]
+custom = true
+
+[ops.post_explain]
+custom = true
+
+[ops.post_index]
+custom = true
+
+[ops.get_indexes_information]
+custom = true
+
+[ops.delete_index]
+custom = true
+
+[ops.post_changes]
+custom = true
+
+[ops.get_changes]
+custom = true

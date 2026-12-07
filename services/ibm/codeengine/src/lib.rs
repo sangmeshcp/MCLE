@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod functions;
+
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
 use mcle_sdk::{
@@ -17,7 +19,7 @@ static APP: Kind = Kind::new("codeengine.app", "App");
 static JOB: Kind = Kind::new("codeengine.job", "Job");
 
 /// A field and the value it takes when a request leaves it out.
-type Fill = (&'static str, fn() -> Value);
+pub(crate) type Fill = (&'static str, fn() -> Value);
 
 const RUN_DEFAULTS: [Fill; 5] = [
     ("run_as_user", || json!(0)),
@@ -56,12 +58,12 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
     })
 }
 
-fn bad(msg: impl Into<String>) -> CloudError {
+pub(crate) fn bad(msg: impl Into<String>) -> CloudError {
     records::invalid(msg).with_code("bad_request")
 }
 
 /// Kubernetes-style names: lowercase letters, digits and `-`, starting with a letter.
-fn valid_name(n: &str, max: usize) -> bool {
+pub(crate) fn valid_name(n: &str, max: usize) -> bool {
     !n.is_empty()
         && n.len() <= max
         && n.starts_with(|c: char| c.is_ascii_lowercase())
@@ -78,7 +80,7 @@ fn strip(v: &Value) -> Value {
     v
 }
 
-fn with_etag(v: &Value) -> OpOutput {
+pub(crate) fn with_etag(v: &Value) -> OpOutput {
     let mut out = OpOutput::json(strip(v));
     if let Some(t) = v["entity_tag"].as_str() {
         out.headers.push(("etag".into(), t.into()));
@@ -86,14 +88,14 @@ fn with_etag(v: &Value) -> OpOutput {
     out
 }
 
-struct Req<'a> {
+pub(crate) struct Req<'a> {
     ctx: &'a RequestContext,
     input: &'a OpInput,
     region: String,
 }
 
 impl Req<'_> {
-    fn base(&self) -> String {
+    pub(crate) fn base(&self) -> String {
         format!("https://api.{}.codeengine.cloud.ibm.com/v2", self.region)
     }
 }
@@ -111,6 +113,12 @@ static APPS: Workload = Workload {
     path: "apps",
     rtype: "app_v2",
     defaults: &APP_DEFAULTS,
+};
+static FUNCS: Workload = Workload {
+    kind: &functions::FUNCTION,
+    path: "functions",
+    rtype: "function_v2",
+    defaults: &[],
 };
 static JOBS: Workload = Workload {
     kind: &JOB,
@@ -163,7 +171,7 @@ impl CodeEngine {
 
     fn delete_project(&self, r: &Req, id: &str) -> Result<OpOutput, CloudError> {
         self.project(r, id)?;
-        for w in [&APPS, &JOBS] {
+        for w in [&APPS, &JOBS, &FUNCS] {
             for x in self.records.children(r.ctx, w.kind, "project_id", id) {
                 self.records.delete(
                     r.ctx,
@@ -176,7 +184,7 @@ impl CodeEngine {
         Ok(OpOutput::empty(202))
     }
 
-    fn etag(&self) -> String {
+    pub(crate) fn etag(&self) -> String {
         self.records.uuid().replace('-', "")[..16].to_string()
     }
 
@@ -335,6 +343,7 @@ impl CodeEngine {
         let pid = project["id"].as_str().unwrap_or_default();
         let key = format!("{pid}/{}", r.input.param("name").unwrap_or_default());
         match verb {
+            "create" if std::ptr::eq(w, &FUNCS) => self.create_function(r, &project),
             "create" => self.create(r, w, &project),
             "list" => {
                 let items: Vec<Value> = self
@@ -346,8 +355,12 @@ impl CodeEngine {
                 Ok(OpOutput::json(json!({w.path: items, "limit": 50})))
             }
             "get" => Ok(with_etag(&self.records.get(r.ctx, w.kind, &key)?)),
-            "update" => self.update(r, w, &key),
+            "update" => {
+                self.evict(r.ctx, &key);
+                self.update(r, w, &key)
+            }
             _ => {
+                self.evict(r.ctx, &key);
                 self.records.delete(r.ctx, w.kind, &key)?;
                 Ok(OpOutput::empty(202))
             }
@@ -369,10 +382,13 @@ impl CodeEngine {
             }
             "get_project" => Ok(OpOutput::json(self.project(r, &id)?)),
             "delete_project" => self.delete_project(r, &id),
+            "list_function_runtimes" => Ok(functions::runtimes()),
             _ => {
                 let (verb, noun) = op.split_once('_').unwrap_or((op, ""));
                 let w = if noun.starts_with("app") {
                     &APPS
+                } else if noun.starts_with("function") {
+                    &FUNCS
                 } else {
                     &JOBS
                 };
@@ -403,6 +419,19 @@ impl ServiceFacade for CodeEngine {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let host = input
+            .header("host")
+            .unwrap_or_default()
+            .split(':')
+            .next()
+            .unwrap_or_default()
+            .to_ascii_lowercase();
+        if host.ends_with(".codeengine.appdomain.cloud") {
+            return self.invoke(ctx, &input, &host).await;
+        }
+        if meta.name.starts_with("invoke_function") {
+            return Err(CloudError::not_implemented("ibm", &input.path));
+        }
         let r = Req {
             ctx,
             region: records::region(ctx, &input),

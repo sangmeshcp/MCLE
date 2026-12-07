@@ -12,7 +12,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     tier: Tier::T0,
     engines: &[],
     protocol: "rest",
-    signing_name: "",
+    signing_name: "metadata",
 };
 
 pub mod op {

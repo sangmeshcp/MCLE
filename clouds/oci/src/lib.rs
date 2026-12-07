@@ -86,7 +86,15 @@ impl CloudAdapter for OciAdapter {
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() || is_object_data(&head.method, &head.path) {
+        if raw.is_empty()
+            || is_object_data(&head.method, &head.path)
+            || head
+                .path
+                .split('?')
+                .next()
+                .unwrap_or_default()
+                .ends_with("/actions/invoke")
+        {
             return Ok(Value::Null);
         }
         serde_json::from_slice(raw).map_err(|e| {

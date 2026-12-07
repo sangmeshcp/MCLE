@@ -5,6 +5,7 @@ members = [
     "engines/*",
     "clouds/*",
     "services/*/*",
+    "wire/*",
     "xtask",
 ]
 
@@ -30,11 +31,18 @@ mcle-bundle = { path = "crates/mcle-bundle", default-features = false }
 mcle-engine-crud = { path = "engines/crud" }
 mcle-engine-object = { path = "engines/object" }
 mcle-engine-pubsub = { path = "engines/pubsub" }
+mcle-engine-log = { path = "engines/log" }
+mcle-wire-amqp = { path = "wire/amqp" }
+mcle-wire-kafka = { path = "wire/kafka" }
+mcle-wire-oci-distribution = { path = "wire/oci-distribution" }
 mcle-engine-queue = { path = "engines/queue" }
 mcle-s3 = { path = "crates/mcle-s3" }
 mcle-engine-secrets = { path = "engines/secrets" }
 mcle-engine-kms = { path = "engines/kms" }
 mcle-engine-config = { path = "engines/config" }
+mcle-engine-kvdoc = { path = "engines/kvdoc" }
+mcle-engine-dbserver = { path = "engines/dbserver" }
+mcle-engine-registry = { path = "engines/registry" }
 mcle-cloud-aws = { path = "clouds/aws" }
 mcle-cloud-azure = { path = "clouds/azure" }
 mcle-cloud-gcp = { path = "clouds/gcp" }

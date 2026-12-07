@@ -12,6 +12,13 @@ mcle-cloud-gcp.workspace = true
 mcle-engine-crud.workspace = true
 mcle-sdk.workspace = true
 async-trait.workspace = true
+base64.workspace = true
+bytes.workspace = true
+mcle-engine-object.workspace = true
+mcle-engine-pubsub.workspace = true
+mcle-runtime.workspace = true
+sha2.workspace = true
+tokio.workspace = true
 
 
 [dev-dependencies]

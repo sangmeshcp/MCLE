@@ -4,6 +4,105 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AuthorizationData {
+    #[serde(rename = "authorizationToken", skip_serializing_if = "Option::is_none")]
+    pub authorization_token: Option<String>,
+    #[serde(rename = "expiresAt", skip_serializing_if = "Option::is_none")]
+    pub expires_at: Option<serde_json::Value>,
+    #[serde(rename = "proxyEndpoint", skip_serializing_if = "Option::is_none")]
+    pub proxy_endpoint: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchCheckLayerAvailabilityRequest {
+    #[serde(rename = "layerDigests", skip_serializing_if = "Option::is_none")]
+    pub layer_digests: Option<Vec<String>>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchCheckLayerAvailabilityResponse {
+    #[serde(rename = "failures", skip_serializing_if = "Option::is_none")]
+    pub failures: Option<Vec<LayerFailure>>,
+    #[serde(rename = "layers", skip_serializing_if = "Option::is_none")]
+    pub layers: Option<Vec<Layer>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchDeleteImageRequest {
+    #[serde(rename = "imageIds", skip_serializing_if = "Option::is_none")]
+    pub image_ids: Option<Vec<ImageIdentifier>>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchDeleteImageResponse {
+    #[serde(rename = "failures", skip_serializing_if = "Option::is_none")]
+    pub failures: Option<Vec<ImageFailure>>,
+    #[serde(rename = "imageIds", skip_serializing_if = "Option::is_none")]
+    pub image_ids: Option<Vec<ImageIdentifier>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchGetImageRequest {
+    #[serde(rename = "acceptedMediaTypes", skip_serializing_if = "Option::is_none")]
+    pub accepted_media_types: Option<Vec<String>>,
+    #[serde(rename = "imageIds", skip_serializing_if = "Option::is_none")]
+    pub image_ids: Option<Vec<ImageIdentifier>>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BatchGetImageResponse {
+    #[serde(rename = "failures", skip_serializing_if = "Option::is_none")]
+    pub failures: Option<Vec<ImageFailure>>,
+    #[serde(rename = "images", skip_serializing_if = "Option::is_none")]
+    pub images: Option<Vec<Image>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CompleteLayerUploadRequest {
+    #[serde(rename = "layerDigests", skip_serializing_if = "Option::is_none")]
+    pub layer_digests: Option<Vec<String>>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+    #[serde(rename = "uploadId", skip_serializing_if = "Option::is_none")]
+    pub upload_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CompleteLayerUploadResponse {
+    #[serde(rename = "layerDigest", skip_serializing_if = "Option::is_none")]
+    pub layer_digest: Option<String>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+    #[serde(rename = "uploadId", skip_serializing_if = "Option::is_none")]
+    pub upload_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateRepositoryRequest {
     #[serde(
         rename = "encryptionConfiguration",
@@ -57,6 +156,41 @@ pub struct DeleteRepositoryResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeImagesFilter {
+    #[serde(rename = "imageStatus", skip_serializing_if = "Option::is_none")]
+    pub image_status: Option<String>,
+    #[serde(rename = "tagStatus", skip_serializing_if = "Option::is_none")]
+    pub tag_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeImagesRequest {
+    #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<Box<DescribeImagesFilter>>,
+    #[serde(rename = "imageIds", skip_serializing_if = "Option::is_none")]
+    pub image_ids: Option<Vec<ImageIdentifier>>,
+    #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeImagesResponse {
+    #[serde(rename = "imageDetails", skip_serializing_if = "Option::is_none")]
+    pub image_details: Option<Vec<ImageDetail>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DescribeRepositoriesRequest {
     #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
     pub max_results: Option<i64>,
@@ -84,6 +218,40 @@ pub struct EncryptionConfiguration {
     pub encryption_type: Option<String>,
     #[serde(rename = "kmsKey", skip_serializing_if = "Option::is_none")]
     pub kms_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetAuthorizationTokenRequest {
+    #[serde(rename = "registryIds", skip_serializing_if = "Option::is_none")]
+    pub registry_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetAuthorizationTokenResponse {
+    #[serde(rename = "authorizationData", skip_serializing_if = "Option::is_none")]
+    pub authorization_data: Option<Vec<AuthorizationData>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDownloadUrlForLayerRequest {
+    #[serde(rename = "layerDigest", skip_serializing_if = "Option::is_none")]
+    pub layer_digest: Option<String>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDownloadUrlForLayerResponse {
+    #[serde(rename = "downloadUrl", skip_serializing_if = "Option::is_none")]
+    pub download_url: Option<String>,
+    #[serde(rename = "layerDigest", skip_serializing_if = "Option::is_none")]
+    pub layer_digest: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -133,6 +301,120 @@ pub struct GetRepositoryPolicyResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Image {
+    #[serde(rename = "imageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<Box<ImageIdentifier>>,
+    #[serde(rename = "imageManifest", skip_serializing_if = "Option::is_none")]
+    pub image_manifest: Option<String>,
+    #[serde(
+        rename = "imageManifestMediaType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub image_manifest_media_type: Option<String>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImageDetail {
+    #[serde(rename = "artifactMediaType", skip_serializing_if = "Option::is_none")]
+    pub artifact_media_type: Option<String>,
+    #[serde(rename = "imageDigest", skip_serializing_if = "Option::is_none")]
+    pub image_digest: Option<String>,
+    #[serde(
+        rename = "imageManifestMediaType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub image_manifest_media_type: Option<String>,
+    #[serde(rename = "imagePushedAt", skip_serializing_if = "Option::is_none")]
+    pub image_pushed_at: Option<serde_json::Value>,
+    #[serde(
+        rename = "imageScanFindingsSummary",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub image_scan_findings_summary: Option<Box<ImageScanFindingsSummary>>,
+    #[serde(rename = "imageScanStatus", skip_serializing_if = "Option::is_none")]
+    pub image_scan_status: Option<Box<ImageScanStatus>>,
+    #[serde(rename = "imageSizeInBytes", skip_serializing_if = "Option::is_none")]
+    pub image_size_in_bytes: Option<i64>,
+    #[serde(rename = "imageStatus", skip_serializing_if = "Option::is_none")]
+    pub image_status: Option<String>,
+    #[serde(rename = "imageTags", skip_serializing_if = "Option::is_none")]
+    pub image_tags: Option<Vec<String>>,
+    #[serde(rename = "lastActivatedAt", skip_serializing_if = "Option::is_none")]
+    pub last_activated_at: Option<serde_json::Value>,
+    #[serde(rename = "lastArchivedAt", skip_serializing_if = "Option::is_none")]
+    pub last_archived_at: Option<serde_json::Value>,
+    #[serde(
+        rename = "lastRecordedPullTime",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_recorded_pull_time: Option<serde_json::Value>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+    #[serde(
+        rename = "subjectManifestDigest",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subject_manifest_digest: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImageFailure {
+    #[serde(rename = "failureCode", skip_serializing_if = "Option::is_none")]
+    pub failure_code: Option<String>,
+    #[serde(rename = "failureReason", skip_serializing_if = "Option::is_none")]
+    pub failure_reason: Option<String>,
+    #[serde(rename = "imageId", skip_serializing_if = "Option::is_none")]
+    pub image_id: Option<Box<ImageIdentifier>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImageIdentifier {
+    #[serde(rename = "imageDigest", skip_serializing_if = "Option::is_none")]
+    pub image_digest: Option<String>,
+    #[serde(rename = "imageTag", skip_serializing_if = "Option::is_none")]
+    pub image_tag: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImageScanFindingsSummary {
+    #[serde(
+        rename = "findingSeverityCounts",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub finding_severity_counts: Option<std::collections::BTreeMap<String, i64>>,
+    #[serde(
+        rename = "imageScanCompletedAt",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub image_scan_completed_at: Option<serde_json::Value>,
+    #[serde(
+        rename = "vulnerabilitySourceUpdatedAt",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vulnerability_source_updated_at: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ImageScanStatus {
+    #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ImageScanningConfiguration {
     #[serde(rename = "scanOnPush", skip_serializing_if = "Option::is_none")]
     pub scan_on_push: Option<bool>,
@@ -149,6 +431,81 @@ pub struct ImageTagMutabilityExclusionFilter {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InitiateLayerUploadRequest {
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InitiateLayerUploadResponse {
+    #[serde(rename = "partSize", skip_serializing_if = "Option::is_none")]
+    pub part_size: Option<i64>,
+    #[serde(rename = "uploadId", skip_serializing_if = "Option::is_none")]
+    pub upload_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Layer {
+    #[serde(rename = "layerAvailability", skip_serializing_if = "Option::is_none")]
+    pub layer_availability: Option<String>,
+    #[serde(rename = "layerDigest", skip_serializing_if = "Option::is_none")]
+    pub layer_digest: Option<String>,
+    #[serde(rename = "layerSize", skip_serializing_if = "Option::is_none")]
+    pub layer_size: Option<i64>,
+    #[serde(rename = "mediaType", skip_serializing_if = "Option::is_none")]
+    pub media_type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LayerFailure {
+    #[serde(rename = "failureCode", skip_serializing_if = "Option::is_none")]
+    pub failure_code: Option<String>,
+    #[serde(rename = "failureReason", skip_serializing_if = "Option::is_none")]
+    pub failure_reason: Option<String>,
+    #[serde(rename = "layerDigest", skip_serializing_if = "Option::is_none")]
+    pub layer_digest: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListImagesFilter {
+    #[serde(rename = "imageStatus", skip_serializing_if = "Option::is_none")]
+    pub image_status: Option<String>,
+    #[serde(rename = "tagStatus", skip_serializing_if = "Option::is_none")]
+    pub tag_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListImagesRequest {
+    #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<Box<ListImagesFilter>>,
+    #[serde(rename = "maxResults", skip_serializing_if = "Option::is_none")]
+    pub max_results: Option<i64>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListImagesResponse {
+    #[serde(rename = "imageIds", skip_serializing_if = "Option::is_none")]
+    pub image_ids: Option<Vec<ImageIdentifier>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListTagsForResourceRequest {
     #[serde(rename = "resourceArn", skip_serializing_if = "Option::is_none")]
     pub resource_arn: Option<String>,
@@ -159,6 +516,33 @@ pub struct ListTagsForResourceRequest {
 pub struct ListTagsForResourceResponse {
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutImageRequest {
+    #[serde(rename = "imageDigest", skip_serializing_if = "Option::is_none")]
+    pub image_digest: Option<String>,
+    #[serde(rename = "imageManifest", skip_serializing_if = "Option::is_none")]
+    pub image_manifest: Option<String>,
+    #[serde(
+        rename = "imageManifestMediaType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub image_manifest_media_type: Option<String>,
+    #[serde(rename = "imageTag", skip_serializing_if = "Option::is_none")]
+    pub image_tag: Option<String>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutImageResponse {
+    #[serde(rename = "image", skip_serializing_if = "Option::is_none")]
+    pub image: Option<Box<Image>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -214,3 +598,33 @@ pub struct TagResourceRequest {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct TagResourceResponse {}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UploadLayerPartRequest {
+    #[serde(rename = "layerPartBlob", skip_serializing_if = "Option::is_none")]
+    pub layer_part_blob: Option<String>,
+    #[serde(rename = "partFirstByte", skip_serializing_if = "Option::is_none")]
+    pub part_first_byte: Option<i64>,
+    #[serde(rename = "partLastByte", skip_serializing_if = "Option::is_none")]
+    pub part_last_byte: Option<i64>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+    #[serde(rename = "uploadId", skip_serializing_if = "Option::is_none")]
+    pub upload_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UploadLayerPartResponse {
+    #[serde(rename = "lastByteReceived", skip_serializing_if = "Option::is_none")]
+    pub last_byte_received: Option<i64>,
+    #[serde(rename = "registryId", skip_serializing_if = "Option::is_none")]
+    pub registry_id: Option<String>,
+    #[serde(rename = "repositoryName", skip_serializing_if = "Option::is_none")]
+    pub repository_name: Option<String>,
+    #[serde(rename = "uploadId", skip_serializing_if = "Option::is_none")]
+    pub upload_id: Option<String>,
+}

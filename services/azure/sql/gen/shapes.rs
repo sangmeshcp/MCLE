@@ -546,6 +546,128 @@ pub struct ReplicationLinkProperties {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Server {
+    #[serde(rename = "identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<serde_json::Value>,
+    #[serde(rename = "kind", skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<ServerProperties>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ServerExternalAdministrator {
+    #[serde(rename = "administratorType", skip_serializing_if = "Option::is_none")]
+    pub administrator_type: Option<serde_json::Value>,
+    #[serde(
+        rename = "azureADOnlyAuthentication",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub azure_ad_only_authentication: Option<bool>,
+    #[serde(rename = "login", skip_serializing_if = "Option::is_none")]
+    pub login: Option<String>,
+    #[serde(rename = "principalType", skip_serializing_if = "Option::is_none")]
+    pub principal_type: Option<serde_json::Value>,
+    #[serde(rename = "sid", skip_serializing_if = "Option::is_none")]
+    pub sid: Option<serde_json::Value>,
+    #[serde(rename = "tenantId", skip_serializing_if = "Option::is_none")]
+    pub tenant_id: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ServerListResult {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<Vec<Server>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ServerPrivateEndpointConnection {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ServerProperties {
+    #[serde(rename = "administratorLogin", skip_serializing_if = "Option::is_none")]
+    pub administrator_login: Option<String>,
+    #[serde(
+        rename = "administratorLoginPassword",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub administrator_login_password: Option<String>,
+    #[serde(rename = "administrators", skip_serializing_if = "Option::is_none")]
+    pub administrators: Option<Box<ServerExternalAdministrator>>,
+    #[serde(rename = "createMode", skip_serializing_if = "Option::is_none")]
+    pub create_mode: Option<serde_json::Value>,
+    #[serde(
+        rename = "externalGovernanceStatus",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub external_governance_status: Option<serde_json::Value>,
+    #[serde(rename = "federatedClientId", skip_serializing_if = "Option::is_none")]
+    pub federated_client_id: Option<serde_json::Value>,
+    #[serde(
+        rename = "fullyQualifiedDomainName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fully_qualified_domain_name: Option<String>,
+    #[serde(rename = "isIPv6Enabled", skip_serializing_if = "Option::is_none")]
+    pub is_i_pv6_enabled: Option<serde_json::Value>,
+    #[serde(rename = "keyId", skip_serializing_if = "Option::is_none")]
+    pub key_id: Option<String>,
+    #[serde(rename = "minimalTlsVersion", skip_serializing_if = "Option::is_none")]
+    pub minimal_tls_version: Option<serde_json::Value>,
+    #[serde(
+        rename = "primaryUserAssignedIdentityId",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_user_assigned_identity_id: Option<String>,
+    #[serde(
+        rename = "privateEndpointConnections",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub private_endpoint_connections: Option<Vec<ServerPrivateEndpointConnection>>,
+    #[serde(
+        rename = "publicNetworkAccess",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_network_access: Option<serde_json::Value>,
+    #[serde(
+        rename = "restrictOutboundNetworkAccess",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub restrict_outbound_network_access: Option<serde_json::Value>,
+    #[serde(rename = "retentionDays", skip_serializing_if = "Option::is_none")]
+    pub retention_days: Option<i64>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "version", skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+    #[serde(rename = "workspaceFeature", skip_serializing_if = "Option::is_none")]
+    pub workspace_feature: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ServerUpdate {
+    #[serde(rename = "identity", skip_serializing_if = "Option::is_none")]
+    pub identity: Option<serde_json::Value>,
+    #[serde(rename = "properties", skip_serializing_if = "Option::is_none")]
+    pub properties: Option<Box<ServerProperties>>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TransparentDataEncryptionProperties {
     #[serde(rename = "scanState", skip_serializing_if = "Option::is_none")]
     pub scan_state: Option<serde_json::Value>,

@@ -60,3 +60,87 @@ custom = true
 
 [ops.update_job]
 custom = true
+
+[ops.create_function]
+custom = true
+level = "L2"
+
+[ops.list_functions]
+custom = true
+level = "L2"
+
+[ops.get_function]
+custom = true
+level = "L2"
+
+[ops.update_function]
+custom = true
+level = "L2"
+
+[ops.delete_function]
+custom = true
+level = "L2"
+
+[ops.list_function_runtimes]
+custom = true
+level = "L2"
+
+[ops.invoke_function_get]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.invoke_function_get_root]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.invoke_function_post]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.invoke_function_post_root]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.invoke_function_put]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.invoke_function_put_root]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.invoke_function_patch]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.invoke_function_patch_root]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.invoke_function_delete]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"
+
+[ops.invoke_function_delete_root]
+iam_action = "none:public-endpoint"
+custom = true
+level = "L2"
+plane = "data"

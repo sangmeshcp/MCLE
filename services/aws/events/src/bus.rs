@@ -196,12 +196,30 @@ impl Events {
         Ok(json!({"FailedEntryCount": failures, "Entries": results}))
     }
 
-    /// SQS queues are delivered to; other target types are accepted and not invoked.
+    /// SQS queues and Lambda functions are delivered to; other target types are accepted and
+    /// not invoked.
     fn deliver(&self, ctx: &RequestContext, t: &Value, event: &Value, rule: &str, id: &str) {
         let Some(arn) = t["Arn"].as_str() else {
             return;
         };
         let p: Vec<&str> = arn.split(':').collect();
+        if p.len() >= 7 && p[2] == "lambda" {
+            let body = payload(t, event, rule);
+            let input = serde_json::from_str(&body).unwrap_or(Value::String(body));
+            let scope = Scope::Aws {
+                account: p[4].to_string(),
+                region: p[3].to_string(),
+            };
+            mcle_engine_pubsub::relay::send(
+                &self.host,
+                ctx,
+                &scope,
+                "aws:lambda:Invoke",
+                arn,
+                json!({"FunctionName": arn, "Payload": input}),
+            );
+            return;
+        }
         if p.len() < 6 || p[2] != "sqs" {
             return;
         }

@@ -65,10 +65,10 @@ async fn container_repositories() {
             &format!("/container/repositories?compartmentId={T}"),
             Value::Null
         )
-        .await
-        .as_array()
-        .unwrap()
-        .len(),
+        .await["items"]
+            .as_array()
+            .unwrap()
+            .len(),
         1
     );
     assert_eq!(

@@ -37,6 +37,8 @@ pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
 
 static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains("googleapis"),
+    DetectionRule::HostSuffix(".a.run.app"),
+    DetectionRule::HostSuffix(".cloudfunctions.net"),
     DetectionRule::Header("x-goog-api-client"),
     DetectionRule::PathPrefix("/v1/projects/"),
     DetectionRule::PathPrefix("/v1beta1/projects/"),
@@ -93,6 +95,23 @@ fn project_from_path(path: &str) -> Option<String> {
 }
 
 /// The API a `<api>.googleapis.com` request is for, matched against services' signing names.
+/// Requests whose body is user data: function invocations and source archive uploads.
+fn opaque_body(head: &RequestHead) -> bool {
+    let host = if head.host.is_empty() {
+        head.header("host").unwrap_or_default()
+    } else {
+        &head.host
+    };
+    let host = host.split(':').next().unwrap_or(host);
+    host.ends_with(".a.run.app")
+        || host.ends_with(".cloudfunctions.net")
+        || head
+            .path
+            .split('?')
+            .next()
+            .is_some_and(|p| p.ends_with("functions:uploadSource"))
+}
+
 pub fn api_host(head: &RequestHead) -> Option<&str> {
     let host = if head.host.is_empty() {
         head.header("host")?
@@ -100,6 +119,13 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
         &head.host
     };
     let host = host.split(':').next().unwrap_or(host);
+    // Function endpoints are served by Cloud Functions.
+    if host.ends_with(".a.run.app") || host.ends_with(".cloudfunctions.net") {
+        return Some("cloudfunctions");
+    }
+    if head.header("metadata-flavor").is_some() || host == "metadata.google.internal" {
+        return Some("metadata");
+    }
     host.strip_suffix(".googleapis.com")
         .filter(|h| !h.contains('.') && *h != "www")
 }
@@ -126,7 +152,7 @@ impl CloudAdapter for GcpAdapter {
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() || head.path.starts_with("/upload/") {
+        if raw.is_empty() || head.path.starts_with("/upload/") || opaque_body(head) {
             return Ok(Value::Null);
         }
         if head
@@ -515,13 +541,23 @@ impl CrudShaper for AipShaper {
                 } else {
                     "update"
                 };
-                OpOutput::json(self.done_operation(&record.id, verb, response))
+                let mut op = self.done_operation(&record.id, verb, response);
+                if let Some(t) = res.hint("lro_metadata_type") {
+                    op["metadata"]["@type"] = json!(t);
+                }
+                OpOutput::json(op)
             }
-            CrudResult::Deleted(record) if lro => OpOutput::json(self.done_operation(
-                &record.id,
-                "delete",
-                json!({"@type": "type.googleapis.com/google.protobuf.Empty"}),
-            )),
+            CrudResult::Deleted(record) if lro => {
+                let mut op = self.done_operation(
+                    &record.id,
+                    "delete",
+                    json!({"@type": "type.googleapis.com/google.protobuf.Empty"}),
+                );
+                if let Some(t) = res.hint("lro_metadata_type") {
+                    op["metadata"]["@type"] = json!(t);
+                }
+                OpOutput::json(op)
+            }
             CrudResult::One { record, .. } => OpOutput::json(self.view(record, res)),
             CrudResult::Many(recs) => {
                 let items: Vec<Value> = recs.iter().map(|r| self.view(r, res)).collect();

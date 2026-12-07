@@ -18,6 +18,7 @@ use time::format_description::well_known::Rfc3339;
 pub mod access;
 pub mod catalog;
 pub mod cbr;
+mod gzip;
 pub mod hash;
 pub mod records;
 pub mod tokens;
@@ -45,6 +46,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains("bluemix"),
     DetectionRule::HostContains("appdomain.cloud"),
     DetectionRule::HostContains("icr.io"),
+    DetectionRule::HostContains(".cloudant.com"),
     DetectionRule::PathPrefix("/v2/resource_instances"),
     DetectionRule::PathPrefix("/v2/resource_keys"),
     DetectionRule::PathPrefix("/v1/serviceids"),
@@ -73,6 +75,12 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
     if host.ends_with(".icr.io") || host == "icr.io" {
         return Some("icr");
     }
+    if host.ends_with(".codeengine.appdomain.cloud") {
+        return Some("codeengine");
+    }
+    if host.ends_with(".cloudantnosqldb.appdomain.cloud") || host.ends_with(".cloudant.com") {
+        return Some("cloudantnosqldb");
+    }
     let host = host
         .strip_suffix(".cloud.ibm.com")
         .or_else(|| host.strip_suffix(".appdomain.cloud"))?;
@@ -88,6 +96,18 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
             && !is_region(l)
             && !(l.len() == 36 && l.matches('-').count() == 4)
     })
+}
+
+fn head_is_function(head: &RequestHead) -> bool {
+    let host = if head.host.is_empty() {
+        head.header("host").unwrap_or("")
+    } else {
+        &head.host
+    };
+    host.split(':')
+        .next()
+        .unwrap_or("")
+        .ends_with(".codeengine.appdomain.cloud")
 }
 
 pub(crate) fn is_region(label: &str) -> bool {
@@ -178,7 +198,19 @@ impl CloudAdapter for IbmAdapter {
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() {
+        if head
+            .header("content-encoding")
+            .is_some_and(|e| e.eq_ignore_ascii_case("gzip"))
+            && api_host(head) != Some("cos")
+        {
+            let plain = gzip::gunzip(raw, 64 << 20)
+                .map_err(|e| CloudError::invalid(format!("Invalid gzip body: {e}")))?;
+            let mut head = head.clone();
+            head.headers
+                .retain(|(k, _)| !k.eq_ignore_ascii_case("content-encoding"));
+            return self.parse_body(&head, &Bytes::from(plain));
+        }
+        if raw.is_empty() || api_host(head) == Some("codeengine") && head_is_function(head) {
             return Ok(Value::Null);
         }
         // S3 bodies are XML documents or object data, which services read from the raw bytes.
@@ -537,6 +569,10 @@ mod tests {
             Some("secrets-manager")
         );
         assert_eq!(hint("iam.cloud.ibm.com").as_deref(), Some("iam"));
+        assert_eq!(
+            hint("acct-bluemix.cloudantnosqldb.appdomain.cloud").as_deref(),
+            Some("cloudantnosqldb")
+        );
         assert_eq!(hint("us.icr.io").as_deref(), Some("icr"));
         assert_eq!(hint("127.0.0.1"), None);
     }

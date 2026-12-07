@@ -1,0 +1,87 @@
+[service]
+cloud = "azure"
+name = "cosmosdata"
+display = "Cosmos DB for NoSQL (data plane)"
+tier = "T1"
+engines = ["crud", "kvdoc"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "cosmosdata"
+
+[service.api]
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+spec = "specs/azure/api/cosmos-nosql.json"
+version = "2020-07-15"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.GetDatabaseAccount]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/readMetadata"
+custom = true
+
+[ops.CreateDatabase]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/write"
+custom = true
+
+[ops.ListDatabases]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/readMetadata"
+custom = true
+
+[ops.GetDatabase]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/readMetadata"
+custom = true
+
+[ops.DeleteDatabase]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/delete"
+custom = true
+
+[ops.CreateCollection]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write"
+custom = true
+
+[ops.ListCollections]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/readMetadata"
+custom = true
+
+[ops.GetCollection]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/readMetadata"
+custom = true
+
+[ops.ReplaceCollection]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write"
+custom = true
+
+[ops.DeleteCollection]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/delete"
+custom = true
+
+[ops.ListPartitionKeyRanges]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/readMetadata"
+custom = true
+
+[ops.CreateDocument]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/create"
+custom = true
+
+[ops.ListDocuments]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/read"
+custom = true
+
+[ops.GetDocument]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/read"
+custom = true
+
+[ops.ReplaceDocument]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace"
+custom = true
+
+[ops.PatchDocument]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace"
+custom = true
+
+[ops.DeleteDocument]
+iam_action = "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/delete"
+custom = true

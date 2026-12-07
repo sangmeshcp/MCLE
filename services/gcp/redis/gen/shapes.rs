@@ -100,6 +100,13 @@ pub struct Instance {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct InstanceAuthString {
+    #[serde(rename = "authString", skip_serializing_if = "Option::is_none")]
+    pub auth_string: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ListInstancesResponse {
     #[serde(rename = "instances", skip_serializing_if = "Option::is_none")]
     pub instances: Option<Vec<Instance>>,

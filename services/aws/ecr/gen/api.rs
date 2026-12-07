@@ -15,22 +15,22 @@ pub trait Api: Send + Sync {
     async fn batch_check_layer_availability(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchCheckLayerAvailabilityRequest>,
+    ) -> Result<BatchCheckLayerAvailabilityResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn batch_delete_image(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchDeleteImageRequest>,
+    ) -> Result<BatchDeleteImageResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn batch_get_image(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<BatchGetImageRequest>,
+    ) -> Result<BatchGetImageResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn batch_get_repository_scanning_configuration(
@@ -43,8 +43,8 @@ pub trait Api: Send + Sync {
     async fn complete_layer_upload(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CompleteLayerUploadRequest>,
+    ) -> Result<CompleteLayerUploadResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_pull_through_cache_rule(
@@ -148,8 +148,8 @@ pub trait Api: Send + Sync {
     async fn describe_images(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeImagesRequest>,
+    ) -> Result<DescribeImagesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_pull_through_cache_rules(
@@ -197,15 +197,15 @@ pub trait Api: Send + Sync {
     async fn get_authorization_token(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetAuthorizationTokenRequest>,
+    ) -> Result<GetAuthorizationTokenResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_download_url_for_layer(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDownloadUrlForLayerRequest>,
+    ) -> Result<GetDownloadUrlForLayerResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_lifecycle_policy(
@@ -253,8 +253,8 @@ pub trait Api: Send + Sync {
     async fn initiate_layer_upload(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<InitiateLayerUploadRequest>,
+    ) -> Result<InitiateLayerUploadResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_image_referrers(
@@ -267,8 +267,8 @@ pub trait Api: Send + Sync {
     async fn list_images(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListImagesRequest>,
+    ) -> Result<ListImagesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_pull_time_update_exclusions(
@@ -302,8 +302,8 @@ pub trait Api: Send + Sync {
     async fn put_image(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutImageRequest>,
+    ) -> Result<PutImageResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_image_scanning_configuration(
@@ -435,8 +435,8 @@ pub trait Api: Send + Sync {
     async fn upload_layer_part(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UploadLayerPartRequest>,
+    ) -> Result<UploadLayerPartResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn validate_pull_through_cache_rule(
@@ -471,21 +471,21 @@ pub async fn dispatch<A: Api + ?Sized>(
     }
     match op {
         super::op::BATCH_CHECK_LAYER_AVAILABILITY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchCheckLayerAvailabilityRequest = decode(&input.body)?;
             encode(
                 api.batch_check_layer_availability(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::BATCH_DELETE_IMAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchDeleteImageRequest = decode(&input.body)?;
             encode(
                 api.batch_delete_image(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::BATCH_GET_IMAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: BatchGetImageRequest = decode(&input.body)?;
             encode(
                 api.batch_get_image(ctx, Request { body, raw: input })
                     .await?,
@@ -499,7 +499,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::COMPLETE_LAYER_UPLOAD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CompleteLayerUploadRequest = decode(&input.body)?;
             encode(
                 api.complete_layer_upload(ctx, Request { body, raw: input })
                     .await?,
@@ -604,7 +604,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_IMAGES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeImagesRequest = decode(&input.body)?;
             encode(
                 api.describe_images(ctx, Request { body, raw: input })
                     .await?,
@@ -653,14 +653,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_AUTHORIZATION_TOKEN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetAuthorizationTokenRequest = decode(&input.body)?;
             encode(
                 api.get_authorization_token(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_DOWNLOAD_URL_FOR_LAYER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDownloadUrlForLayerRequest = decode(&input.body)?;
             encode(
                 api.get_download_url_for_layer(ctx, Request { body, raw: input })
                     .await?,
@@ -709,7 +709,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::INITIATE_LAYER_UPLOAD => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: InitiateLayerUploadRequest = decode(&input.body)?;
             encode(
                 api.initiate_layer_upload(ctx, Request { body, raw: input })
                     .await?,
@@ -723,7 +723,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_IMAGES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListImagesRequest = decode(&input.body)?;
             encode(api.list_images(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_PULL_TIME_UPDATE_EXCLUSIONS => {
@@ -755,7 +755,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_IMAGE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutImageRequest = decode(&input.body)?;
             encode(api.put_image(ctx, Request { body, raw: input }).await?)
         }
         super::op::PUT_IMAGE_SCANNING_CONFIGURATION => {
@@ -882,7 +882,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPLOAD_LAYER_PART => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UploadLayerPartRequest = decode(&input.body)?;
             encode(
                 api.upload_layer_part(ctx, Request { body, raw: input })
                     .await?,

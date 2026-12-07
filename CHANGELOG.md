@@ -9,6 +9,23 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Database and cache endpoints:** ElastiCache, Azure Cache for Redis, Azure PostgreSQL,
+  Azure SQL servers, Memorystore for Redis, Cloud SQL and OCI MySQL HeatWave return working
+  endpoints, backed by external servers (`MCLE_EXTERNAL_*_URL`) or by containers started with
+  `--sidecars docker`. Adds Azure SQL server and Memorystore for Redis control planes.
+- **OCI NoSQL Database:** tables from DDL, indexes, rows with versions and TTL, and SQL
+  queries and DML, on the kvdoc engine.
+- **IBM Cloudant:** databases, documents with revisions, bulk operations, changes, and Mango
+  queries with JSON indexes, on the kvdoc engine. IBM services accept gzip request bodies.
+- **GCP Firestore and Datastore:** documents, entities, commits, transforms, structured
+  queries and aggregations, on the kvdoc engine.
+- **Azure Cosmos DB for NoSQL:** databases, containers, items, patch, SQL queries and
+  transactional batches, on the kvdoc engine, sharing databases and containers with the ARM
+  control plane.
+- **Azure Table storage:** tables, entities, OData queries and entity group transactions, on
+  the kvdoc engine. Also served for Cosmos DB's Table API endpoint.
+- **DynamoDB:** items, queries, scans, secondary indexes, batches, transactions, time to live
+  and DynamoDB Streams, on a new key-value document engine.
 - **Terraform:** `mcle tf` runs Terraform or OpenTofu against the emulator with unmodified
   provider blocks. Emulator state is kept between runs in `.mcle/state.json`.
 - **Terraform coverage:** the 50 most-used resource types pass `apply`, `plan` and `destroy` for
@@ -81,6 +98,46 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
     Manager references.
   - IBM App Configuration: the admin API (L1) and the configuration the client SDKs evaluate
     (L2).
+- **Functions:** one shared function host runs Python and Node.js code, and `provided`
+  runtimes, as local processes with warm workers, timeouts and log capture. No container
+  engine is needed. It backs:
+  - AWS Lambda (L2): zip and S3 code, versions and aliases, synchronous, event and dry-run
+    invocations, concurrency, and triggers from SQS event source mappings, SNS, S3
+    notifications and EventBridge.
+  - Google Cloud Functions (L2): source uploads, deployment, HTTP calls on the function URL,
+    and Pub/Sub event triggers.
+  - Azure Functions (L2): Kudu zip deploy, HTTP triggers on `azurewebsites.net`, and function
+    listing and keys through ARM.
+  - IBM Code Engine functions (L2): inline and zipped code, and calls on the function
+    endpoint.
+  - OCI Functions: `InvokeFunction` (L1), which returns the request body.
+- **Streams:** one shared log engine provides partitioned logs with offsets, retention,
+  timestamps and consumer group offsets. It backs:
+  - AWS Kinesis Data Streams (L2): shards routed by hash key, every shard iterator type,
+    resharding, retention, encryption and monitoring settings, tags, resource policies and
+    stream consumers.
+  - OCI Streaming messages (L2): `PutMessages`, partition and group cursors, `GetMessages`,
+    commits and group resets.
+  - A Kafka protocol server (port 9092, or a free port under `mcle run`) with topics, produce
+    and fetch, offsets by time, consumer groups with rebalancing, SASL PLAIN and OAUTHBEARER,
+    and TLS on the same port.
+  - An AMQP 1.0 server for the Event Hubs SDKs (port 5672, or a free port under `mcle run`):
+    send, partition keys, batches, receive from an offset, sequence number or time, and hub
+    and partition properties. Event hubs share their logs with Kafka topics.
+  - Service Bus over the same AMQP port, on the queue engine: queues, topics and
+    subscriptions, peek-lock and receive-and-delete, complete, abandon, dead-letter, lock
+    renewal, peek and scheduled messages.
+- **Container registry:** an OCI distribution server (port 5000, or a free port under
+  `mcle run`) for `docker`, `crane`, `oras` and other registry clients. It supports chunked and
+  monolithic uploads, cross-repository mounts, manifests by tag or digest, image indexes, tag
+  and catalog listings, deletes, and the referrers API, with the Docker token flow. ECR runs on
+  it at L2: `GetAuthorizationToken`, image listing, `BatchGetImage`, `PutImage`,
+  `BatchDeleteImage` and the layer upload API. The other clouds' registry APIs read the same
+  repositories at L2:
+  - Azure: ACR's `/acr/v1` repository, tag and manifest API.
+  - GCP: Artifact Registry Docker images, packages, versions and tags.
+  - OCI: container images, with image counts on repositories.
+  - IBM: image listing, digests, tagging, inspection and deletion.
 - **Objects:** one shared object engine provides versions and delete markers, conditional
   requests, byte ranges, prefix and delimiter listings, and multipart uploads. S3 objects run on
   it at L2, including `ListObjectVersions`, `DeleteObjects` and the multipart operations.
@@ -155,6 +212,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- OCI `ListContainerRepositories` returns a `ContainerRepositoryCollection`, not a bare array.
+- Artifact Registry long-running operations carry `OperationMetadata`, so `.result()` works.
 - SQS errors raise boto3's modelled exceptions, such as `QueueDoesNotExist`. Error responses
   now name the error shape and carry the query error code in `x-amzn-query-error`.
 - IBM COS errors are written without an XML namespace. `ibm_boto3` read the previous errors as

@@ -4,7 +4,7 @@
   "title": "IBM Cloud Code Engine API v2 (excerpt)",
   "version": "1"
  },
- "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/codeengine/v2 and the IBM Go SDK used by the Terraform provider.",
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no redistributable OpenAPI. Operation ids, paths and fields follow cloud.ibm.com/apidocs/codeengine/v2 and the IBM Go SDK used by the Terraform provider. Function endpoints follow the Code Engine documentation for functions: https://<function>.<project>.<region>.codeengine.appdomain.cloud.",
  "paths": {
   "/v2/projects": {
    "post": {
@@ -72,6 +72,204 @@
    "delete": {
     "operationId": "delete_job",
     "x-mcle-iam-action": "codeengine.tenant.entities.delete"
+   }
+  },
+  "/v2/function_runtimes": {
+   "get": {
+    "operationId": "list_function_runtimes",
+    "x-mcle-iam-action": "codeengine.tenant.list"
+   }
+  },
+  "/v2/projects/{project_id}/functions": {
+   "post": {
+    "operationId": "create_function",
+    "x-mcle-iam-action": "codeengine.tenant.entities.create",
+    "parameters": [
+     {
+      "name": "project_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "get": {
+    "operationId": "list_functions",
+    "x-mcle-iam-action": "codeengine.tenant.entities.read",
+    "parameters": [
+     {
+      "name": "project_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/v2/projects/{project_id}/functions/{name}": {
+   "get": {
+    "operationId": "get_function",
+    "x-mcle-iam-action": "codeengine.tenant.entities.read",
+    "parameters": [
+     {
+      "name": "project_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "patch": {
+    "operationId": "update_function",
+    "x-mcle-iam-action": "codeengine.tenant.entities.update",
+    "parameters": [
+     {
+      "name": "project_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "delete_function",
+    "x-mcle-iam-action": "codeengine.tenant.entities.delete",
+    "parameters": [
+     {
+      "name": "project_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/{path+}": {
+   "get": {
+    "operationId": "invoke_function_get",
+    "description": "Calls the function a <name>.<project>.<region>.codeengine.appdomain.cloud host names.",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "post": {
+    "operationId": "invoke_function_post",
+    "description": "Calls the function a <name>.<project>.<region>.codeengine.appdomain.cloud host names.",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "operationId": "invoke_function_put",
+    "description": "Calls the function a <name>.<project>.<region>.codeengine.appdomain.cloud host names.",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "patch": {
+    "operationId": "invoke_function_patch",
+    "description": "Calls the function a <name>.<project>.<region>.codeengine.appdomain.cloud host names.",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "invoke_function_delete",
+    "description": "Calls the function a <name>.<project>.<region>.codeengine.appdomain.cloud host names.",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/": {
+   "get": {
+    "operationId": "invoke_function_get_root",
+    "description": "Calls the function a <name>.<project>.<region>.codeengine.appdomain.cloud host names."
+   },
+   "post": {
+    "operationId": "invoke_function_post_root",
+    "description": "Calls the function a <name>.<project>.<region>.codeengine.appdomain.cloud host names."
+   },
+   "put": {
+    "operationId": "invoke_function_put_root",
+    "description": "Calls the function a <name>.<project>.<region>.codeengine.appdomain.cloud host names."
+   },
+   "patch": {
+    "operationId": "invoke_function_patch_root",
+    "description": "Calls the function a <name>.<project>.<region>.codeengine.appdomain.cloud host names."
+   },
+   "delete": {
+    "operationId": "invoke_function_delete_root",
+    "description": "Calls the function a <name>.<project>.<region>.codeengine.appdomain.cloud host names."
    }
   }
  }

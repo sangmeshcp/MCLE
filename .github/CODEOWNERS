@@ -2,6 +2,7 @@
 *                       @mcle/core
 /crates/                @mcle/core
 /engines/               @mcle/core
+/wire/                  @mcle/core
 /xtask/                 @mcle/core
 /services/aws/acm/ @mcle/aws
 /services/aws/appconfig/ @mcle/aws
@@ -11,6 +12,7 @@
 /services/aws/cloudfront/ @mcle/aws
 /services/aws/cloudwatch/ @mcle/aws
 /services/aws/dynamodb/ @mcle/aws
+/services/aws/dynamodbstreams/ @mcle/aws
 /services/aws/ec2/ @mcle/aws
 /services/aws/ecr/ @mcle/aws
 /services/aws/ecs/ @mcle/aws
@@ -20,6 +22,7 @@
 /services/aws/events/ @mcle/aws
 /services/aws/iam/ @mcle/aws
 /services/aws/imds/ @mcle/aws
+/services/aws/kinesis/ @mcle/aws
 /services/aws/kms/ @mcle/aws
 /services/aws/lambda/ @mcle/aws
 /services/aws/logs/ @mcle/aws
@@ -42,12 +45,14 @@
 /services/azure/compute/ @mcle/azure
 /services/azure/containerapps/ @mcle/azure
 /services/azure/containerservice/ @mcle/azure
+/services/azure/cosmosdata/ @mcle/azure
 /services/azure/cosmosdb/ @mcle/azure
 /services/azure/dns/ @mcle/azure
 /services/azure/entra/ @mcle/azure
 /services/azure/eventgrid/ @mcle/azure
 /services/azure/eventgriddata/ @mcle/azure
 /services/azure/eventhub/ @mcle/azure
+/services/azure/functions/ @mcle/azure
 /services/azure/keyvault/ @mcle/azure
 /services/azure/keyvaultdata/ @mcle/azure
 /services/azure/loadbalancer/ @mcle/azure
@@ -61,6 +66,7 @@
 /services/azure/servicebus/ @mcle/azure
 /services/azure/sql/ @mcle/azure
 /services/azure/storage/ @mcle/azure
+/services/azure/tables/ @mcle/azure
 /services/azure/web/ @mcle/azure
 /services/gcp/artifactregistry/ @mcle/gcp
 /services/gcp/bigquery/ @mcle/gcp
@@ -71,7 +77,9 @@
 /services/gcp/cloudtasks/ @mcle/gcp
 /services/gcp/compute/ @mcle/gcp
 /services/gcp/container/ @mcle/gcp
+/services/gcp/datastore/ @mcle/gcp
 /services/gcp/dns/ @mcle/gcp
+/services/gcp/firestore/ @mcle/gcp
 /services/gcp/iam/ @mcle/gcp
 /services/gcp/iamcredentials/ @mcle/gcp
 /services/gcp/iamv2/ @mcle/gcp
@@ -94,6 +102,7 @@
 /services/ibm/appconfiguration/ @mcle/ibm
 /services/ibm/atracker/ @mcle/ibm
 /services/ibm/cbr/ @mcle/ibm
+/services/ibm/cloudant/ @mcle/ibm
 /services/ibm/codeengine/ @mcle/ibm
 /services/ibm/containerregistry/ @mcle/ibm
 /services/ibm/cos/ @mcle/ibm
@@ -129,6 +138,7 @@
 /services/oci/logging/ @mcle/oci
 /services/oci/monitoring/ @mcle/oci
 /services/oci/mysql/ @mcle/oci
+/services/oci/nosql/ @mcle/oci
 /services/oci/objectstorage/ @mcle/oci
 /services/oci/ons/ @mcle/oci
 /services/oci/queue/ @mcle/oci

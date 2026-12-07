@@ -29,6 +29,28 @@
     "operationId": "DeleteContainerRepository",
     "x-mcle-iam-action": "REPOSITORY_DELETE"
    }
+  },
+  "/20160918/container/images": {
+   "get": {
+    "operationId": "ListContainerImages",
+    "x-mcle-iam-action": "REPOSITORY_INSPECT"
+   }
+  },
+  "/20160918/container/images/{imageId}": {
+   "get": {
+    "operationId": "GetContainerImage",
+    "x-mcle-iam-action": "REPOSITORY_READ"
+   },
+   "delete": {
+    "operationId": "DeleteContainerImage",
+    "x-mcle-iam-action": "REPOSITORY_MANAGE"
+   }
+  },
+  "/20160918/container/images/{imageId}/actions/removeVersion": {
+   "post": {
+    "operationId": "RemoveContainerVersion",
+    "x-mcle-iam-action": "REPOSITORY_MANAGE"
+   }
   }
  }
 }

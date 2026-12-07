@@ -17,9 +17,10 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 38 | 0 | 0 | 68/68 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 117 | 50 | 0 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 53 | 6 | 0 | 0 | 59/59 |
-| aws | [DynamoDB](#aws-dynamodb) | T0 | generic | 62 | 53 | 9 | 0 | 0 | 62/62 |
+| aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 4 | 16 | 0 | 62/62 |
+| aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 862 | 797 | 65 | 0 | 0 | 862/862 |
-| aws | [Elastic Container Registry](#aws-ecr) | T0 | generic | 62 | 55 | 7 | 0 | 0 | 62/62 |
+| aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 44 | 4 | 14 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 9 | 0 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T1 | custom | 77 | 49 | 28 | 0 | 0 | 77/77 |
@@ -27,8 +28,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
 | aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
+| aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
-| aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 74 | 17 | 0 | 0 | 91/91 |
+| aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 56 | 4 | 31 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 103 | 15 | 0 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
@@ -49,12 +51,14 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
+| azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T1 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T1 | custom | 124 | 104 | 20 | 0 | 0 | 124/124 |
 | azure | [DNS zones and record sets](#azure-dns) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T1 | custom | 170 | 142 | 0 | 28 | 0 | 170/170 |
 | azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T1 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
+| azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T1 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 6 | 30 | 0 | 65/65 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
@@ -66,19 +70,22 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Queue storage (data plane)](#azure-queue) | T1 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T1 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
-| azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
+| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T1 | custom | 49 | 18 | 25 | 6 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
-| azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 423 | 36 | 0 | 0 | 459/459 |
-| gcp | [Artifact Registry](#gcp-artifactregistry) | T1 | custom | 76 | 68 | 8 | 0 | 0 | 76/76 |
+| azure | [Table storage (data plane)](#azure-tables) | T1 | custom | 14 | 0 | 5 | 9 | 0 | 14/14 |
+| azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 36 | 5 | 0 | 459/459 |
+| gcp | [Artifact Registry](#gcp-artifactregistry) | T1 | custom | 76 | 55 | 8 | 13 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
-| gcp | [Cloud Functions](#gcp-cloudfunctions) | T1 | custom | 21 | 13 | 8 | 0 | 0 | 21/21 |
+| gcp | [Cloud Functions](#gcp-cloudfunctions) | T1 | custom | 32 | 11 | 4 | 17 | 0 | 32/32 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T1 | custom | 87 | 55 | 6 | 26 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T1 | custom | 16 | 8 | 8 | 0 | 0 | 16/16 |
 | gcp | [Cloud Tasks](#gcp-cloudtasks) | T1 | custom | 24 | 8 | 11 | 5 | 0 | 24/24 |
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 75 | 0 | 0 | 1025/1025 |
 | gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 16 | 0 | 0 | 71/71 |
+| gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T1 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
 | gcp | [Cloud DNS](#gcp-dns) | T1 | custom | 51 | 37 | 14 | 0 | 0 | 51/51 |
+| gcp | [Firestore (Native mode)](#gcp-firestore) | T1 | custom | 60 | 46 | 0 | 14 | 0 | 60/60 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 114 | 11 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
@@ -88,7 +95,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T1 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 25 | 16 | 5 | 0 | 46/46 |
-| gcp | [Memorystore for Redis](#gcp-redis) | T1 | custom | 47 | 42 | 5 | 0 | 0 | 47/47 |
+| gcp | [Memorystore for Redis](#gcp-redis) | T1 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
 | gcp | [Cloud Run](#gcp-run) | T1 | custom | 60 | 52 | 8 | 0 | 0 | 60/60 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T1 | custom | 76 | 73 | 3 | 0 | 0 | 76/76 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 36 | 6 | 17 | 13 | 0 | 36/36 |
@@ -101,8 +108,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [App Configuration](#ibm-appconfiguration) | T1 | custom | 29 | 0 | 28 | 1 | 0 | 29/29 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
-| ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
+| ibm | [Cloudant](#ibm-cloudant) | T1 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
+| ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
+| ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
@@ -121,14 +129,14 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 110 | 0 | 0 | 110/110 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
-| oci | [Artifacts and Container Registry](#oci-artifacts) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
+| oci | [Artifacts and Container Registry](#oci-artifacts) | T1 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 16 | 0 | 0 | 16/16 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 120 | 0 | 0 | 120/120 |
 | oci | [Database](#oci-database) | T1 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
 | oci | [DNS](#oci-dns) | T1 | custom | 12 | 0 | 12 | 0 | 0 | 12/12 |
 | oci | [Events](#oci-events) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
-| oci | [Functions](#oci-functions) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
+| oci | [Functions](#oci-functions) | T1 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | oci | [Key Management](#oci-kms) | T1 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
@@ -136,11 +144,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Logging](#oci-logging) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
 | oci | [Monitoring](#oci-monitoring) | T1 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
 | oci | [MySQL HeatWave](#oci-mysql) | T1 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
+| oci | [NoSQL Database](#oci-nosql) | T1 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 7 | 16 | 0 | 24/24 |
 | oci | [Notifications](#oci-ons) | T1 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
 | oci | [Queue](#oci-queue) | T1 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| oci | [Streaming](#oci-streaming) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
+| oci | [Streaming](#oci-streaming) | T1 | custom | 19 | 0 | 11 | 8 | 0 | 19/19 |
 | oci | [Vault Secrets](#oci-vault) | T1 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
 | oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 
@@ -629,16 +638,16 @@ DynamoDB — `mcle-svc-aws-dynamodb` — spec `specs/aws/api/dynamodb.json` (smi
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `BatchExecuteStatement` | L0 | — | `dynamodb:BatchExecuteStatement` | — | none | control |
-| `BatchGetItem` | L0 | — | `dynamodb:BatchGetItem` | — | none | control |
-| `BatchWriteItem` | L0 | — | `dynamodb:BatchWriteItem` | — | none | control |
+| `BatchGetItem` | L2 | ✔ | `dynamodb:BatchGetItem` | custom | none | control |
+| `BatchWriteItem` | L2 | ✔ | `dynamodb:BatchWriteItem` | custom | none | control |
 | `CancelBulkOperation` | L0 | — | `dynamodb:CancelBulkOperation` | — | none | control |
 | `CreateBackup` | L0 | — | `dynamodb:CreateBackup` | — | none | control |
 | `CreateGlobalTable` | L0 | — | `dynamodb:CreateGlobalTable` | — | none | control |
-| `CreateTable` | L1 | ✔ | `dynamodb:CreateTable` | table:Create | none | control |
+| `CreateTable` | L2 | ✔ | `dynamodb:CreateTable` | table:Create | none | control |
 | `DeleteBackup` | L0 | — | `dynamodb:DeleteBackup` | — | none | control |
-| `DeleteItem` | L0 | — | `dynamodb:DeleteItem` | — | none | control |
+| `DeleteItem` | L2 | ✔ | `dynamodb:DeleteItem` | custom | none | control |
 | `DeleteResourcePolicy` | L0 | — | `dynamodb:DeleteResourcePolicy` | — | none | control |
-| `DeleteTable` | L1 | ✔ | `dynamodb:DeleteTable` | table:Delete | none | control |
+| `DeleteTable` | L2 | ✔ | `dynamodb:DeleteTable` | table:Delete | none | control |
 | `DescribeBackup` | L0 | — | `dynamodb:DescribeBackup` | — | none | control |
 | `DescribeBulkOperation` | L0 | — | `dynamodb:DescribeBulkOperation` | — | none | control |
 | `DescribeContinuousBackups` | L1 | ✔ | `dynamodb:DescribeContinuousBackups` | table:Read | none | control |
@@ -650,15 +659,15 @@ DynamoDB — `mcle-svc-aws-dynamodb` — spec `specs/aws/api/dynamodb.json` (smi
 | `DescribeImport` | L0 | — | `dynamodb:DescribeImport` | — | none | control |
 | `DescribeKinesisStreamingDestination` | L0 | — | `dynamodb:DescribeKinesisStreamingDestination` | — | none | control |
 | `DescribeLimits` | L0 | — | `dynamodb:DescribeLimits` | — | none | control |
-| `DescribeTable` | L1 | ✔ | `dynamodb:DescribeTable` | table:Read | none | control |
+| `DescribeTable` | L2 | ✔ | `dynamodb:DescribeTable` | table:Read | none | control |
 | `DescribeTableReplicaAutoScaling` | L0 | — | `dynamodb:DescribeTableReplicaAutoScaling` | — | none | control |
-| `DescribeTimeToLive` | L1 | ✔ | `dynamodb:DescribeTimeToLive` | table:Read | none | control |
+| `DescribeTimeToLive` | L2 | ✔ | `dynamodb:DescribeTimeToLive` | custom | none | control |
 | `DisableKinesisStreamingDestination` | L0 | — | `dynamodb:DisableKinesisStreamingDestination` | — | none | control |
 | `EnableKinesisStreamingDestination` | L0 | — | `dynamodb:EnableKinesisStreamingDestination` | — | none | control |
 | `ExecuteStatement` | L0 | — | `dynamodb:ExecuteStatement` | — | none | control |
 | `ExecuteTransaction` | L0 | — | `dynamodb:ExecuteTransaction` | — | none | control |
 | `ExportTableToPointInTime` | L0 | — | `dynamodb:ExportTableToPointInTime` | — | none | control |
-| `GetItem` | L0 | — | `dynamodb:GetItem` | — | none | control |
+| `GetItem` | L2 | ✔ | `dynamodb:GetItem` | custom | none | control |
 | `GetResourcePolicy` | L0 | — | `dynamodb:GetResourcePolicy` | — | none | control |
 | `ImportTable` | L0 | — | `dynamodb:ImportTable` | — | none | control |
 | `ListBackups` | L0 | — | `dynamodb:ListBackups` | — | none | control |
@@ -669,27 +678,38 @@ DynamoDB — `mcle-svc-aws-dynamodb` — spec `specs/aws/api/dynamodb.json` (smi
 | `ListImports` | L0 | — | `dynamodb:ListImports` | — | none | control |
 | `ListTables` | L1 | ✔ | `dynamodb:ListTables` | table:List | none | control |
 | `ListTagsOfResource` | L1 | ✔ | `dynamodb:ListTagsOfResource` | table:Read | none | control |
-| `PutItem` | L0 | — | `dynamodb:PutItem` | — | none | control |
+| `PutItem` | L2 | ✔ | `dynamodb:PutItem` | custom | none | control |
 | `PutResourcePolicy` | L0 | — | `dynamodb:PutResourcePolicy` | — | none | control |
-| `Query` | L0 | — | `dynamodb:Query` | — | none | control |
+| `Query` | L2 | ✔ | `dynamodb:Query` | custom | none | control |
 | `RestoreTableFromBackup` | L0 | — | `dynamodb:RestoreTableFromBackup` | — | none | control |
 | `RestoreTableToPointInTime` | L0 | — | `dynamodb:RestoreTableToPointInTime` | — | none | control |
-| `Scan` | L0 | — | `dynamodb:Scan` | — | none | control |
+| `Scan` | L2 | ✔ | `dynamodb:Scan` | custom | none | control |
 | `SearchVectors` | L0 | — | `dynamodb:SearchVectors` | — | none | control |
 | `StartBulkPutItems` | L0 | — | `dynamodb:StartBulkPutItems` | — | none | control |
 | `TagResource` | L1 | ✔ | `dynamodb:TagResource` | table:Update | none | control |
-| `TransactGetItems` | L0 | — | `dynamodb:TransactGetItems` | — | none | control |
-| `TransactWriteItems` | L0 | — | `dynamodb:TransactWriteItems` | — | none | control |
+| `TransactGetItems` | L2 | ✔ | `dynamodb:TransactGetItems` | custom | none | control |
+| `TransactWriteItems` | L2 | ✔ | `dynamodb:TransactWriteItems` | custom | none | control |
 | `UntagResource` | L0 | — | `dynamodb:UntagResource` | — | none | control |
 | `UpdateContinuousBackups` | L0 | — | `dynamodb:UpdateContinuousBackups` | — | none | control |
 | `UpdateContributorInsights` | L0 | — | `dynamodb:UpdateContributorInsights` | — | none | control |
 | `UpdateGlobalTable` | L0 | — | `dynamodb:UpdateGlobalTable` | — | none | control |
 | `UpdateGlobalTableSettings` | L0 | — | `dynamodb:UpdateGlobalTableSettings` | — | none | control |
-| `UpdateItem` | L0 | — | `dynamodb:UpdateItem` | — | none | control |
+| `UpdateItem` | L2 | ✔ | `dynamodb:UpdateItem` | custom | none | control |
 | `UpdateKinesisStreamingDestination` | L0 | — | `dynamodb:UpdateKinesisStreamingDestination` | — | none | control |
-| `UpdateTable` | L1 | ✔ | `dynamodb:UpdateTable` | table:Update | none | control |
+| `UpdateTable` | L2 | ✔ | `dynamodb:UpdateTable` | custom | none | control |
 | `UpdateTableReplicaAutoScaling` | L0 | — | `dynamodb:UpdateTableReplicaAutoScaling` | — | none | control |
-| `UpdateTimeToLive` | L0 | — | `dynamodb:UpdateTimeToLive` | — | none | control |
+| `UpdateTimeToLive` | L2 | ✔ | `dynamodb:UpdateTimeToLive` | custom | none | control |
+
+### aws-dynamodbstreams
+
+DynamoDB Streams — `mcle-svc-aws-dynamodbstreams` — spec `specs/aws/api/dynamodbstreams.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2012-08-10), protocol `awsJson1_0`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `DescribeStream` | L2 | ✔ | `dynamodb:DescribeStream` | custom | none | data |
+| `GetRecords` | L2 | ✔ | `dynamodb:GetRecords` | custom | none | data |
+| `GetShardIterator` | L2 | ✔ | `dynamodb:GetShardIterator` | custom | none | data |
+| `ListStreams` | L2 | ✔ | `dynamodb:ListStreams` | custom | none | data |
 
 ### aws-ec2
 
@@ -1566,18 +1586,18 @@ Elastic Container Registry — `mcle-svc-aws-ecr` — spec `specs/aws/api/ecr.js
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `BatchCheckLayerAvailability` | L0 | — | `ecr:BatchCheckLayerAvailability` | — | none | control |
-| `BatchDeleteImage` | L0 | — | `ecr:BatchDeleteImage` | — | none | control |
-| `BatchGetImage` | L0 | — | `ecr:BatchGetImage` | — | none | control |
+| `BatchCheckLayerAvailability` | L2 | ✔ | `ecr:BatchCheckLayerAvailability` | custom | none | data |
+| `BatchDeleteImage` | L2 | ✔ | `ecr:BatchDeleteImage` | custom | none | control |
+| `BatchGetImage` | L2 | ✔ | `ecr:BatchGetImage` | custom | none | data |
 | `BatchGetRepositoryScanningConfiguration` | L0 | — | `ecr:BatchGetRepositoryScanningConfiguration` | — | none | control |
-| `CompleteLayerUpload` | L0 | — | `ecr:CompleteLayerUpload` | — | none | control |
+| `CompleteLayerUpload` | L2 | ✔ | `ecr:CompleteLayerUpload` | custom | none | data |
 | `CreatePullThroughCacheRule` | L0 | — | `ecr:CreatePullThroughCacheRule` | — | none | control |
-| `CreateRepository` | L1 | ✔ | `ecr:CreateRepository` | repository:Create | none | control |
+| `CreateRepository` | L2 | ✔ | `ecr:CreateRepository` | repository:Create | none | control |
 | `CreateRepositoryCreationTemplate` | L0 | — | `ecr:CreateRepositoryCreationTemplate` | — | none | control |
 | `DeleteLifecyclePolicy` | L0 | — | `ecr:DeleteLifecyclePolicy` | — | none | control |
 | `DeletePullThroughCacheRule` | L0 | — | `ecr:DeletePullThroughCacheRule` | — | none | control |
 | `DeleteRegistryPolicy` | L0 | — | `ecr:DeleteRegistryPolicy` | — | none | control |
-| `DeleteRepository` | L1 | ✔ | `ecr:DeleteRepository` | repository:Delete | none | control |
+| `DeleteRepository` | L2 | ✔ | `ecr:DeleteRepository` | repository:Delete | none | control |
 | `DeleteRepositoryCreationTemplate` | L0 | — | `ecr:DeleteRepositoryCreationTemplate` | — | none | control |
 | `DeleteRepositoryPolicy` | L0 | — | `ecr:DeleteRepositoryPolicy` | — | none | control |
 | `DeleteSigningConfiguration` | L0 | — | `ecr:DeleteSigningConfiguration` | — | none | control |
@@ -1585,29 +1605,29 @@ Elastic Container Registry — `mcle-svc-aws-ecr` — spec `specs/aws/api/ecr.js
 | `DescribeImageReplicationStatus` | L0 | — | `ecr:DescribeImageReplicationStatus` | — | none | control |
 | `DescribeImageScanFindings` | L0 | — | `ecr:DescribeImageScanFindings` | — | none | control |
 | `DescribeImageSigningStatus` | L0 | — | `ecr:DescribeImageSigningStatus` | — | none | control |
-| `DescribeImages` | L0 | — | `ecr:DescribeImages` | — | none | control |
+| `DescribeImages` | L2 | ✔ | `ecr:DescribeImages` | custom | none | control |
 | `DescribePullThroughCacheRules` | L0 | — | `ecr:DescribePullThroughCacheRules` | — | none | control |
 | `DescribeRegistry` | L0 | — | `ecr:DescribeRegistry` | — | none | control |
 | `DescribeReplicationBackfillResults` | L0 | — | `ecr:DescribeReplicationBackfillResults` | — | none | control |
-| `DescribeRepositories` | L1 | ✔ | `ecr:DescribeRepositories` | repository:List | none | control |
+| `DescribeRepositories` | L2 | ✔ | `ecr:DescribeRepositories` | repository:List | none | control |
 | `DescribeRepositoryCreationTemplates` | L0 | — | `ecr:DescribeRepositoryCreationTemplates` | — | none | control |
 | `GetAccountSetting` | L0 | — | `ecr:GetAccountSetting` | — | none | control |
-| `GetAuthorizationToken` | L0 | — | `ecr:GetAuthorizationToken` | — | none | control |
-| `GetDownloadUrlForLayer` | L0 | — | `ecr:GetDownloadUrlForLayer` | — | none | control |
+| `GetAuthorizationToken` | L2 | ✔ | `ecr:GetAuthorizationToken` | custom | none | control |
+| `GetDownloadUrlForLayer` | L2 | ✔ | `ecr:GetDownloadUrlForLayer` | custom | none | data |
 | `GetLifecyclePolicy` | L1 | ✔ | `ecr:GetLifecyclePolicy` | repository:Read | none | control |
 | `GetLifecyclePolicyPreview` | L0 | — | `ecr:GetLifecyclePolicyPreview` | — | none | control |
 | `GetRegistryPolicy` | L0 | — | `ecr:GetRegistryPolicy` | — | none | control |
 | `GetRegistryScanningConfiguration` | L0 | — | `ecr:GetRegistryScanningConfiguration` | — | none | control |
 | `GetRepositoryPolicy` | L1 | ✔ | `ecr:GetRepositoryPolicy` | repository:Read | none | control |
 | `GetSigningConfiguration` | L0 | — | `ecr:GetSigningConfiguration` | — | none | control |
-| `InitiateLayerUpload` | L0 | — | `ecr:InitiateLayerUpload` | — | none | control |
+| `InitiateLayerUpload` | L2 | ✔ | `ecr:InitiateLayerUpload` | custom | none | data |
 | `ListImageReferrers` | L0 | — | `ecr:ListImageReferrers` | — | none | control |
-| `ListImages` | L0 | — | `ecr:ListImages` | — | none | control |
+| `ListImages` | L2 | ✔ | `ecr:ListImages` | custom | none | control |
 | `ListPullTimeUpdateExclusions` | L0 | — | `ecr:ListPullTimeUpdateExclusions` | — | none | control |
 | `ListReplicationBackfills` | L0 | — | `ecr:ListReplicationBackfills` | — | none | control |
 | `ListTagsForResource` | L1 | ✔ | `ecr:ListTagsForResource` | repository:Read | none | control |
 | `PutAccountSetting` | L0 | — | `ecr:PutAccountSetting` | — | none | control |
-| `PutImage` | L0 | — | `ecr:PutImage` | — | none | control |
+| `PutImage` | L2 | ✔ | `ecr:PutImage` | custom | none | data |
 | `PutImageScanningConfiguration` | L0 | — | `ecr:PutImageScanningConfiguration` | — | none | control |
 | `PutImageTagMutability` | L0 | — | `ecr:PutImageTagMutability` | — | none | control |
 | `PutLifecyclePolicy` | L0 | — | `ecr:PutLifecyclePolicy` | — | none | control |
@@ -1626,7 +1646,7 @@ Elastic Container Registry — `mcle-svc-aws-ecr` — spec `specs/aws/api/ecr.js
 | `UpdateImageStorageClass` | L0 | — | `ecr:UpdateImageStorageClass` | — | none | control |
 | `UpdatePullThroughCacheRule` | L0 | — | `ecr:UpdatePullThroughCacheRule` | — | none | control |
 | `UpdateRepositoryCreationTemplate` | L0 | — | `ecr:UpdateRepositoryCreationTemplate` | — | none | control |
-| `UploadLayerPart` | L0 | — | `ecr:UploadLayerPart` | — | none | control |
+| `UploadLayerPart` | L2 | ✔ | `ecr:UploadLayerPart` | custom | none | data |
 | `ValidatePullThroughCacheRule` | L0 | — | `ecr:ValidatePullThroughCacheRule` | — | none | control |
 
 ### aws-ecs
@@ -2239,6 +2259,70 @@ EC2 Instance Metadata Service (IMDSv2) — `mcle-svc-aws-imds` — spec `specs/a
 | `ListRoles` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `PutToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 
+### aws-kinesis
+
+Kinesis Data Streams — `mcle-svc-aws-kinesis` — spec `specs/aws/api/kinesis.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2013-12-02), protocol `awsJson1_1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AcknowledgeDeadLetterQueueRecords` | L0 | — | `kinesis:AcknowledgeDeadLetterQueueRecords` | — | none | control |
+| `AcknowledgeQueueRecords` | L0 | — | `kinesis:AcknowledgeQueueRecords` | — | none | control |
+| `AddTagsToStream` | L2 | ✔ | `kinesis:AddTagsToStream` | custom | none | control |
+| `CreateChannel` | L0 | — | `kinesis:CreateChannel` | — | none | control |
+| `CreateQueue` | L0 | — | `kinesis:CreateQueue` | — | none | control |
+| `CreateStream` | L2 | ✔ | `kinesis:CreateStream` | custom | none | control |
+| `DecreaseStreamRetentionPeriod` | L2 | ✔ | `kinesis:DecreaseStreamRetentionPeriod` | custom | none | control |
+| `DeleteChannel` | L0 | — | `kinesis:DeleteChannel` | — | none | control |
+| `DeleteQueue` | L0 | — | `kinesis:DeleteQueue` | — | none | control |
+| `DeleteResourcePolicy` | L2 | ✔ | `kinesis:DeleteResourcePolicy` | custom | none | control |
+| `DeleteStream` | L2 | ✔ | `kinesis:DeleteStream` | custom | none | control |
+| `DeregisterStreamConsumer` | L2 | ✔ | `kinesis:DeregisterStreamConsumer` | custom | none | control |
+| `DescribeAccountSettings` | L0 | — | `kinesis:DescribeAccountSettings` | — | none | control |
+| `DescribeChannel` | L0 | — | `kinesis:DescribeChannel` | — | none | control |
+| `DescribeLimits` | L2 | ✔ | `kinesis:DescribeLimits` | custom | none | control |
+| `DescribeQueue` | L0 | — | `kinesis:DescribeQueue` | — | none | control |
+| `DescribeStream` | L2 | ✔ | `kinesis:DescribeStream` | custom | none | control |
+| `DescribeStreamConsumer` | L2 | ✔ | `kinesis:DescribeStreamConsumer` | custom | none | control |
+| `DescribeStreamSummary` | L2 | ✔ | `kinesis:DescribeStreamSummary` | custom | none | control |
+| `DisableEnhancedMonitoring` | L2 | ✔ | `kinesis:DisableEnhancedMonitoring` | custom | none | control |
+| `EnableEnhancedMonitoring` | L2 | ✔ | `kinesis:EnableEnhancedMonitoring` | custom | none | control |
+| `GetRecords` | L2 | ✔ | `kinesis:GetRecords` | custom | none | data |
+| `GetResourcePolicy` | L2 | ✔ | `kinesis:GetResourcePolicy` | custom | none | control |
+| `GetShardIterator` | L2 | ✔ | `kinesis:GetShardIterator` | custom | none | data |
+| `IncreaseStreamRetentionPeriod` | L2 | ✔ | `kinesis:IncreaseStreamRetentionPeriod` | custom | none | control |
+| `ListChannels` | L0 | — | `kinesis:ListChannels` | — | none | control |
+| `ListQueues` | L0 | — | `kinesis:ListQueues` | — | none | control |
+| `ListShards` | L2 | ✔ | `kinesis:ListShards` | custom | none | control |
+| `ListStreamConsumers` | L2 | ✔ | `kinesis:ListStreamConsumers` | custom | none | control |
+| `ListStreams` | L2 | ✔ | `kinesis:ListStreams` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `kinesis:ListTagsForResource` | custom | none | control |
+| `ListTagsForStream` | L2 | ✔ | `kinesis:ListTagsForStream` | custom | none | control |
+| `MergeShards` | L2 | ✔ | `kinesis:MergeShards` | custom | none | control |
+| `PutRecord` | L2 | ✔ | `kinesis:PutRecord` | custom | none | data |
+| `PutRecords` | L2 | ✔ | `kinesis:PutRecords` | custom | none | data |
+| `PutResourcePolicy` | L2 | ✔ | `kinesis:PutResourcePolicy` | custom | none | control |
+| `ReceiveDeadLetterQueueRecords` | L0 | — | `kinesis:ReceiveDeadLetterQueueRecords` | — | none | control |
+| `ReceiveQueueRecords` | L0 | — | `kinesis:ReceiveQueueRecords` | — | none | control |
+| `RegisterStreamConsumer` | L2 | ✔ | `kinesis:RegisterStreamConsumer` | custom | none | control |
+| `RemoveTagsFromStream` | L2 | ✔ | `kinesis:RemoveTagsFromStream` | custom | none | control |
+| `RestoreDeadLetterQueueRecords` | L0 | — | `kinesis:RestoreDeadLetterQueueRecords` | — | none | control |
+| `SplitShard` | L2 | ✔ | `kinesis:SplitShard` | custom | none | control |
+| `StartStreamEncryption` | L2 | ✔ | `kinesis:StartStreamEncryption` | custom | none | control |
+| `StopStreamEncryption` | L2 | ✔ | `kinesis:StopStreamEncryption` | custom | none | control |
+| `SubscribeToShard` | L0 | — | `kinesis:SubscribeToShard` | — | none | control |
+| `TagResource` | L2 | ✔ | `kinesis:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `kinesis:UntagResource` | custom | none | control |
+| `UpdateAccountSettings` | L0 | — | `kinesis:UpdateAccountSettings` | — | none | control |
+| `UpdateChannel` | L0 | — | `kinesis:UpdateChannel` | — | none | control |
+| `UpdateDeadLetterQueueRecordsVisibility` | L0 | — | `kinesis:UpdateDeadLetterQueueRecordsVisibility` | — | none | control |
+| `UpdateMaxRecordSize` | L0 | — | `kinesis:UpdateMaxRecordSize` | — | none | control |
+| `UpdateQueue` | L0 | — | `kinesis:UpdateQueue` | — | none | control |
+| `UpdateQueueRecordsVisibility` | L0 | — | `kinesis:UpdateQueueRecordsVisibility` | — | none | control |
+| `UpdateShardCount` | L2 | ✔ | `kinesis:UpdateShardCount` | custom | none | control |
+| `UpdateStreamMode` | L2 | ✔ | `kinesis:UpdateStreamMode` | custom | none | control |
+| `UpdateStreamRecordDistributionStrategy` | L0 | — | `kinesis:UpdateStreamRecordDistributionStrategy` | — | none | control |
+| `UpdateStreamWarmThroughput` | L0 | — | `kinesis:UpdateStreamWarmThroughput` | — | none | control |
+
 ### aws-kms
 
 Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2014-11-01), protocol `awsJson1_1`
@@ -2309,39 +2393,39 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AddLayerVersionPermission` | L0 | — | `lambda:AddLayerVersionPermission` | — | none | control |
-| `AddPermission` | L1 | ✔ | `lambda:AddPermission` | custom | none | control |
+| `AddPermission` | L2 | ✔ | `lambda:AddPermission` | custom | none | control |
 | `CheckpointDurableExecution` | L0 | — | `lambda:CheckpointDurableExecution` | — | none | control |
-| `CreateAlias` | L0 | — | `lambda:CreateAlias` | — | none | control |
+| `CreateAlias` | L2 | ✔ | `lambda:CreateAlias` | custom | none | control |
 | `CreateCapacityProvider` | L0 | — | `lambda:CreateCapacityProvider` | — | none | control |
 | `CreateCodeSigningConfig` | L0 | — | `lambda:CreateCodeSigningConfig` | — | none | control |
-| `CreateEventSourceMapping` | L0 | — | `lambda:CreateEventSourceMapping` | — | none | control |
-| `CreateFunction` | L1 | ✔ | `lambda:CreateFunction` | function:Create | none | control |
+| `CreateEventSourceMapping` | L2 | ✔ | `lambda:CreateEventSourceMapping` | custom | none | control |
+| `CreateFunction` | L2 | ✔ | `lambda:CreateFunction` | function:Create | none | control |
 | `CreateFunctionUrlConfig` | L0 | — | `lambda:CreateFunctionUrlConfig` | — | none | control |
-| `DeleteAlias` | L0 | — | `lambda:DeleteAlias` | — | none | control |
+| `DeleteAlias` | L2 | ✔ | `lambda:DeleteAlias` | custom | none | control |
 | `DeleteCapacityProvider` | L0 | — | `lambda:DeleteCapacityProvider` | — | none | control |
 | `DeleteCodeSigningConfig` | L0 | — | `lambda:DeleteCodeSigningConfig` | — | none | control |
 | `DeleteDurableExecution` | L0 | — | `lambda:DeleteDurableExecution` | — | none | control |
-| `DeleteEventSourceMapping` | L0 | — | `lambda:DeleteEventSourceMapping` | — | none | control |
-| `DeleteFunction` | L1 | ✔ | `lambda:DeleteFunction` | function:Delete | none | control |
+| `DeleteEventSourceMapping` | L2 | ✔ | `lambda:DeleteEventSourceMapping` | custom | none | control |
+| `DeleteFunction` | L2 | ✔ | `lambda:DeleteFunction` | custom | none | control |
 | `DeleteFunctionCodeSigningConfig` | L0 | — | `lambda:DeleteFunctionCodeSigningConfig` | — | none | control |
-| `DeleteFunctionConcurrency` | L0 | — | `lambda:DeleteFunctionConcurrency` | — | none | control |
+| `DeleteFunctionConcurrency` | L2 | ✔ | `lambda:DeleteFunctionConcurrency` | custom | none | control |
 | `DeleteFunctionEventInvokeConfig` | L0 | — | `lambda:DeleteFunctionEventInvokeConfig` | — | none | control |
 | `DeleteFunctionUrlConfig` | L0 | — | `lambda:DeleteFunctionUrlConfig` | — | none | control |
 | `DeleteLayerVersion` | L0 | — | `lambda:DeleteLayerVersion` | — | none | control |
 | `DeleteProvisionedConcurrencyConfig` | L0 | — | `lambda:DeleteProvisionedConcurrencyConfig` | — | none | control |
 | `DeleteResourcePolicy` | L0 | — | `lambda:DeleteResourcePolicy` | — | none | control |
-| `GetAccountSettings` | L0 | — | `lambda:GetAccountSettings` | — | none | control |
-| `GetAlias` | L0 | — | `lambda:GetAlias` | — | none | control |
+| `GetAccountSettings` | L2 | ✔ | `lambda:GetAccountSettings` | custom | none | control |
+| `GetAlias` | L2 | ✔ | `lambda:GetAlias` | custom | none | control |
 | `GetCapacityProvider` | L0 | — | `lambda:GetCapacityProvider` | — | none | control |
 | `GetCodeSigningConfig` | L0 | — | `lambda:GetCodeSigningConfig` | — | none | control |
 | `GetDurableExecution` | L0 | — | `lambda:GetDurableExecution` | — | none | control |
 | `GetDurableExecutionHistory` | L0 | — | `lambda:GetDurableExecutionHistory` | — | none | control |
 | `GetDurableExecutionState` | L0 | — | `lambda:GetDurableExecutionState` | — | none | control |
-| `GetEventSourceMapping` | L0 | — | `lambda:GetEventSourceMapping` | — | none | control |
-| `GetFunction` | L1 | ✔ | `lambda:GetFunction` | function:Read | none | control |
+| `GetEventSourceMapping` | L2 | ✔ | `lambda:GetEventSourceMapping` | custom | none | control |
+| `GetFunction` | L2 | ✔ | `lambda:GetFunction` | custom | none | control |
 | `GetFunctionCodeSigningConfig` | L1 | ✔ | `lambda:GetFunctionCodeSigningConfig` | function:Read | none | control |
-| `GetFunctionConcurrency` | L1 | ✔ | `lambda:GetFunctionConcurrency` | function:Read | none | control |
-| `GetFunctionConfiguration` | L1 | ✔ | `lambda:GetFunctionConfiguration` | function:Read | none | control |
+| `GetFunctionConcurrency` | L2 | ✔ | `lambda:GetFunctionConcurrency` | custom | none | control |
+| `GetFunctionConfiguration` | L2 | ✔ | `lambda:GetFunctionConfiguration` | custom | none | control |
 | `GetFunctionEventInvokeConfig` | L1 | ✔ | `lambda:GetFunctionEventInvokeConfig` | function:Read | none | control |
 | `GetFunctionRecursionConfig` | L1 | ✔ | `lambda:GetFunctionRecursionConfig` | function:Read | none | control |
 | `GetFunctionScalingConfig` | L0 | — | `lambda:GetFunctionScalingConfig` | — | none | control |
@@ -2349,33 +2433,33 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `GetLayerVersion` | L0 | — | `lambda:GetLayerVersion` | — | none | control |
 | `GetLayerVersionByArn` | L0 | — | `lambda:GetLayerVersionByArn` | — | none | control |
 | `GetLayerVersionPolicy` | L0 | — | `lambda:GetLayerVersionPolicy` | — | none | control |
-| `GetPolicy` | L1 | ✔ | `lambda:GetPolicy` | custom | none | control |
+| `GetPolicy` | L2 | ✔ | `lambda:GetPolicy` | custom | none | control |
 | `GetProvisionedConcurrencyConfig` | L0 | — | `lambda:GetProvisionedConcurrencyConfig` | — | none | control |
 | `GetResourcePolicy` | L0 | — | `lambda:GetResourcePolicy` | — | none | control |
 | `GetRuntimeManagementConfig` | L1 | ✔ | `lambda:GetRuntimeManagementConfig` | function:Read | none | control |
-| `Invoke` | L0 | — | `lambda:Invoke` | — | none | control |
-| `InvokeAsync` | L0 | — | `lambda:InvokeAsync` | — | none | control |
+| `Invoke` | L2 | ✔ | `lambda:Invoke` | custom | none | control |
+| `InvokeAsync` | L2 | ✔ | `lambda:InvokeAsync` | custom | none | control |
 | `InvokeWithResponseStream` | L0 | — | `lambda:InvokeWithResponseStream` | — | none | control |
-| `ListAliases` | L0 | — | `lambda:ListAliases` | — | none | control |
+| `ListAliases` | L2 | ✔ | `lambda:ListAliases` | custom | none | control |
 | `ListCapacityProviders` | L0 | — | `lambda:ListCapacityProviders` | — | none | control |
 | `ListCodeSigningConfigs` | L0 | — | `lambda:ListCodeSigningConfigs` | — | none | control |
 | `ListDurableExecutionsByFunction` | L0 | — | `lambda:ListDurableExecutionsByFunction` | — | none | control |
-| `ListEventSourceMappings` | L0 | — | `lambda:ListEventSourceMappings` | — | none | control |
+| `ListEventSourceMappings` | L2 | ✔ | `lambda:ListEventSourceMappings` | custom | none | control |
 | `ListFunctionEventInvokeConfigs` | L0 | — | `lambda:ListFunctionEventInvokeConfigs` | — | none | control |
 | `ListFunctionUrlConfigs` | L0 | — | `lambda:ListFunctionUrlConfigs` | — | none | control |
 | `ListFunctionVersionsByCapacityProvider` | L0 | — | `lambda:ListFunctionVersionsByCapacityProvider` | — | none | control |
-| `ListFunctions` | L1 | ✔ | `lambda:ListFunctions` | function:List | none | control |
+| `ListFunctions` | L2 | ✔ | `lambda:ListFunctions` | function:List | none | control |
 | `ListFunctionsByCodeSigningConfig` | L0 | — | `lambda:ListFunctionsByCodeSigningConfig` | — | none | control |
 | `ListLayerVersions` | L0 | — | `lambda:ListLayerVersions` | — | none | control |
 | `ListLayers` | L0 | — | `lambda:ListLayers` | — | none | control |
 | `ListProvisionedConcurrencyConfigs` | L0 | — | `lambda:ListProvisionedConcurrencyConfigs` | — | none | control |
-| `ListTags` | L1 | ✔ | `lambda:ListTags` | function:Read | none | control |
-| `ListVersionsByFunction` | L1 | ✔ | `lambda:ListVersionsByFunction` | custom | none | control |
+| `ListTags` | L2 | ✔ | `lambda:ListTags` | function:Read | none | control |
+| `ListVersionsByFunction` | L2 | ✔ | `lambda:ListVersionsByFunction` | custom | none | control |
 | `PauseDurableExecution` | L0 | — | `lambda:PauseDurableExecution` | — | none | control |
 | `PublishLayerVersion` | L0 | — | `lambda:PublishLayerVersion` | — | none | control |
-| `PublishVersion` | L0 | — | `lambda:PublishVersion` | — | none | control |
+| `PublishVersion` | L2 | ✔ | `lambda:PublishVersion` | custom | none | control |
 | `PutFunctionCodeSigningConfig` | L0 | — | `lambda:PutFunctionCodeSigningConfig` | — | none | control |
-| `PutFunctionConcurrency` | L0 | — | `lambda:PutFunctionConcurrency` | — | none | control |
+| `PutFunctionConcurrency` | L2 | ✔ | `lambda:PutFunctionConcurrency` | custom | none | control |
 | `PutFunctionEventInvokeConfig` | L0 | — | `lambda:PutFunctionEventInvokeConfig` | — | none | control |
 | `PutFunctionRecursionConfig` | L0 | — | `lambda:PutFunctionRecursionConfig` | — | none | control |
 | `PutFunctionScalingConfig` | L0 | — | `lambda:PutFunctionScalingConfig` | — | none | control |
@@ -2383,20 +2467,20 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `PutResourcePolicy` | L0 | — | `lambda:PutResourcePolicy` | — | none | control |
 | `PutRuntimeManagementConfig` | L0 | — | `lambda:PutRuntimeManagementConfig` | — | none | control |
 | `RemoveLayerVersionPermission` | L0 | — | `lambda:RemoveLayerVersionPermission` | — | none | control |
-| `RemovePermission` | L1 | ✔ | `lambda:RemovePermission` | custom | none | control |
+| `RemovePermission` | L2 | ✔ | `lambda:RemovePermission` | custom | none | control |
 | `ResumeDurableExecution` | L0 | — | `lambda:ResumeDurableExecution` | — | none | control |
 | `SendDurableExecutionCallbackFailure` | L0 | — | `lambda:SendDurableExecutionCallbackFailure` | — | none | control |
 | `SendDurableExecutionCallbackHeartbeat` | L0 | — | `lambda:SendDurableExecutionCallbackHeartbeat` | — | none | control |
 | `SendDurableExecutionCallbackSuccess` | L0 | — | `lambda:SendDurableExecutionCallbackSuccess` | — | none | control |
 | `StopDurableExecution` | L0 | — | `lambda:StopDurableExecution` | — | none | control |
-| `TagResource` | L1 | ✔ | `lambda:TagResource` | function:Update | none | control |
-| `UntagResource` | L0 | — | `lambda:UntagResource` | — | none | control |
-| `UpdateAlias` | L0 | — | `lambda:UpdateAlias` | — | none | control |
+| `TagResource` | L2 | ✔ | `lambda:TagResource` | function:Update | none | control |
+| `UntagResource` | L2 | ✔ | `lambda:UntagResource` | custom | none | control |
+| `UpdateAlias` | L2 | ✔ | `lambda:UpdateAlias` | custom | none | control |
 | `UpdateCapacityProvider` | L0 | — | `lambda:UpdateCapacityProvider` | — | none | control |
 | `UpdateCodeSigningConfig` | L0 | — | `lambda:UpdateCodeSigningConfig` | — | none | control |
-| `UpdateEventSourceMapping` | L0 | — | `lambda:UpdateEventSourceMapping` | — | none | control |
-| `UpdateFunctionCode` | L0 | — | `lambda:UpdateFunctionCode` | — | none | control |
-| `UpdateFunctionConfiguration` | L1 | ✔ | `lambda:UpdateFunctionConfiguration` | function:Update | none | control |
+| `UpdateEventSourceMapping` | L2 | ✔ | `lambda:UpdateEventSourceMapping` | custom | none | control |
+| `UpdateFunctionCode` | L2 | ✔ | `lambda:UpdateFunctionCode` | custom | none | control |
+| `UpdateFunctionConfiguration` | L2 | ✔ | `lambda:UpdateFunctionConfiguration` | function:Update | none | control |
 | `UpdateFunctionEventInvokeConfig` | L0 | — | `lambda:UpdateFunctionEventInvokeConfig` | — | none | control |
 | `UpdateFunctionUrlConfig` | L0 | — | `lambda:UpdateFunctionUrlConfig` | — | none | control |
 
@@ -3691,6 +3775,30 @@ Azure Kubernetes Service clusters (control plane) — `mcle-svc-azure-containers
 | `TrustedAccessRoleBindings_List` | L0 | — | `Microsoft.ContainerService/managedClusters/trustedAccessRoleBindings/read` | — | none | control |
 | `TrustedAccessRoles_List` | L0 | — | `Microsoft.ContainerService/locations/trustedAccessRoles/read` | — | none | control |
 
+### azure-cosmosdata
+
+Cosmos DB for NoSQL (data plane) — `mcle-svc-azure-cosmosdata` — spec `specs/azure/api/cosmos-nosql.json` (openapi, MCLE-authored (see x-mcle-excerpt in the file) @ 2020-07-15), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateCollection` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write` | custom | none | data |
+| `CreateDatabase` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/write` | custom | none | data |
+| `CreateDocument` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/create` | custom | none | data |
+| `DeleteCollection` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/delete` | custom | none | data |
+| `DeleteDatabase` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/delete` | custom | none | data |
+| `DeleteDocument` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/delete` | custom | none | data |
+| `GetCollection` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `GetDatabase` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `GetDatabaseAccount` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `GetDocument` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/read` | custom | none | data |
+| `ListCollections` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `ListDatabases` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `ListDocuments` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/read` | custom | none | data |
+| `ListPartitionKeyRanges` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `PatchDocument` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace` | custom | none | data |
+| `ReplaceCollection` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write` | custom | none | data |
+| `ReplaceDocument` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace` | custom | none | data |
+
 ### azure-cosmosdb
 
 Azure Cosmos DB accounts, SQL databases and containers (control plane) — `mcle-svc-azure-cosmosdb` — spec `specs/azure/api/cosmosdb.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.DocumentDB 2024-08-15) @ 2024-08-15), protocol `arm`
@@ -4086,6 +4194,23 @@ Event Hubs (namespaces, event hubs, consumer groups) — `mcle-svc-azure-eventhu
 | `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.EventHub/namespaces/privateEndpointConnections/read` | — | none | control |
 | `PrivateEndpointConnections_List` | L0 | — | `Microsoft.EventHub/namespaces/privateEndpointConnections/read` | — | none | control |
 | `PrivateLinkResources_Get` | L0 | — | `Microsoft.EventHub/namespaces/privateLinkResources/read` | — | none | control |
+
+### azure-functions
+
+Azure Functions host: zip deploy and HTTP triggers (data plane) — `mcle-svc-azure-functions` — spec `specs/azure/api/functions-endpoints.json` (openapi, MCLE-authored excerpt (Kudu and Functions host endpoints) @ 2023-01-01), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Functions_InvokeDelete` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Functions_InvokeGet` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Functions_InvokePatch` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Functions_InvokePost` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Functions_InvokePut` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Host_GetStatus` | L2 | ✔ | `none:function-key` | custom | none | data |
+| `Kudu_GetDeployment` | L2 | ✔ | `Microsoft.Web/sites/deployments/Read` | custom | none | data |
+| `Kudu_GetLatestDeployment` | L2 | ✔ | `Microsoft.Web/sites/deployments/Read` | custom | none | data |
+| `Kudu_Publish` | L2 | ✔ | `Microsoft.Web/sites/publish/Action` | custom | none | data |
+| `Kudu_ZipDeploy` | L2 | ✔ | `Microsoft.Web/sites/publish/Action` | custom | none | data |
 
 ### azure-keyvault
 
@@ -4622,7 +4747,7 @@ Service Bus (namespaces, queues, topics, subscriptions) — `mcle-svc-azure-serv
 
 ### azure-sql
 
-Azure SQL databases and their policies (control plane) — `mcle-svc-azure-sql` — spec `specs/azure/api/sql-databases.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Sql 2025-01-01) @ 2025-01-01), protocol `arm`
+Azure SQL servers, databases and their policies — `mcle-svc-azure-sql` — spec `specs/azure/api/sql-databases.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Sql 2025-01-01) @ 2025-01-01), protocol `arm`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -4661,6 +4786,15 @@ Azure SQL databases and their policies (control plane) — `mcle-svc-azure-sql` 
 | `ReplicationLinks_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/replicationLinks/read` | replication_link:List | none | control |
 | `ReplicationLinks_ListByServer` | L0 | — | `Microsoft.Sql/servers/replicationLinks/read` | — | none | control |
 | `ReplicationLinks_Update` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/write` | — | update | control |
+| `Servers_CheckNameAvailability` | L0 | — | `Microsoft.Sql/checkNameAvailability/action` | — | none | control |
+| `Servers_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/write` | server:Upsert | create | control |
+| `Servers_Delete` | L2 | ✔ | `Microsoft.Sql/servers/delete` | server:Delete | delete | control |
+| `Servers_Get` | L2 | ✔ | `Microsoft.Sql/servers/read` | server:Read | none | control |
+| `Servers_ImportDatabase` | L0 | — | `Microsoft.Sql/servers/import/action` | — | action | control |
+| `Servers_List` | L2 | ✔ | `Microsoft.Sql/servers/read` | server:List | none | control |
+| `Servers_ListByResourceGroup` | L2 | ✔ | `Microsoft.Sql/servers/read` | server:List | none | control |
+| `Servers_RefreshStatus` | L0 | — | `Microsoft.Sql/servers/refreshExternalGovernanceStatus/action` | — | action | control |
+| `Servers_Update` | L2 | ✔ | `Microsoft.Sql/servers/write` | server:Update | update | control |
 | `TransparentDataEncryptions_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/write` | transparent_data_encryption:Upsert | create | control |
 | `TransparentDataEncryptions_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:Read | none | control |
 | `TransparentDataEncryptions_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:List | none | control |
@@ -4789,6 +4923,27 @@ Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage
 | `Table_List` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | — | none | control |
 | `Table_Update` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | — | none | control |
 | `Usages_ListByLocation` | L0 | — | `Microsoft.Storage/locations/usages/read` | — | none | control |
+
+### azure-tables
+
+Table storage (data plane) — `mcle-svc-azure-tables` — spec `specs/azure/api/tables.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Table service 2019-02-02) @ 2019-02-02), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Service_GetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | data |
+| `Service_GetStatistics` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | data |
+| `Service_SetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/write` | custom | none | data |
+| `Table_Create` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | custom | none | data |
+| `Table_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/delete` | custom | none | data |
+| `Table_DeleteEntity` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/delete` | custom | none | data |
+| `Table_GetAccessPolicy` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | custom | none | data |
+| `Table_InsertEntity` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/add/action` | custom | none | data |
+| `Table_MergeEntity` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/write` | custom | none | data |
+| `Table_Query` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | custom | none | data |
+| `Table_QueryEntities` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/read` | custom | none | data |
+| `Table_QueryEntityWithPartitionAndRowKey` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/read` | custom | none | data |
+| `Table_SetAccessPolicy` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | custom | none | data |
+| `Table_UpdateEntity` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/write` | custom | none | data |
 
 ### azure-web
 
@@ -4945,7 +5100,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_GetDomainOwnershipIdentifierSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/read` | — | none | control |
 | `WebApps_GetFtpAllowed` | L1 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/read` | custom | none | control |
 | `WebApps_GetFtpAllowedSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/read` | — | none | control |
-| `WebApps_GetFunction` | L0 | — | `Microsoft.Web/sites/functions/read` | — | none | control |
+| `WebApps_GetFunction` | L2 | ✔ | `Microsoft.Web/sites/functions/read` | custom | none | control |
 | `WebApps_GetFunctionsAdminToken` | L0 | — | `Microsoft.Web/sites/functions/token/read` | — | none | control |
 | `WebApps_GetFunctionsAdminTokenSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/token/read` | — | none | control |
 | `WebApps_GetHostNameBinding` | L0 | — | `Microsoft.Web/sites/hostNameBindings/read` | — | none | control |
@@ -5063,12 +5218,12 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_ListDeploymentsSlot` | L0 | — | `Microsoft.Web/sites/slots/deployments/read` | — | none | control |
 | `WebApps_ListDomainOwnershipIdentifiers` | L0 | — | `Microsoft.Web/sites/domainOwnershipIdentifiers/read` | — | none | control |
 | `WebApps_ListDomainOwnershipIdentifiersSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/read` | — | none | control |
-| `WebApps_ListFunctionKeys` | L0 | — | `Microsoft.Web/sites/functions/listkeys/action` | — | none | control |
+| `WebApps_ListFunctionKeys` | L2 | ✔ | `Microsoft.Web/sites/functions/listkeys/action` | custom | none | control |
 | `WebApps_ListFunctionKeysSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/listkeys/action` | — | none | control |
 | `WebApps_ListFunctionSecrets` | L0 | — | `Microsoft.Web/sites/functions/listsecrets/action` | — | none | control |
 | `WebApps_ListFunctionSecretsSlot` | L0 | — | `Microsoft.Web/sites/slots/functions/listsecrets/action` | — | none | control |
-| `WebApps_ListFunctions` | L0 | — | `Microsoft.Web/sites/functions/read` | — | none | control |
-| `WebApps_ListHostKeys` | L0 | — | `Microsoft.Web/sites/host/listkeys/action` | — | none | control |
+| `WebApps_ListFunctions` | L2 | ✔ | `Microsoft.Web/sites/functions/read` | custom | none | control |
+| `WebApps_ListHostKeys` | L2 | ✔ | `Microsoft.Web/sites/host/listkeys/action` | custom | none | control |
 | `WebApps_ListHostKeysSlot` | L0 | — | `Microsoft.Web/sites/slots/host/listkeys/action` | — | none | control |
 | `WebApps_ListHostNameBindings` | L0 | — | `Microsoft.Web/sites/hostNameBindings/read` | — | none | control |
 | `WebApps_ListHostNameBindingsSlot` | L0 | — | `Microsoft.Web/sites/slots/hostNameBindings/read` | — | none | control |
@@ -5181,7 +5336,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_StopWebSiteNetworkTraceSlot` | L0 | — | `Microsoft.Web/sites/slots/networkTrace/action` | — | none | control |
 | `WebApps_SwapSlotSlot` | L0 | — | `Microsoft.Web/sites/slots/slotsswap/action` | — | action | control |
 | `WebApps_SwapSlotWithProduction` | L0 | — | `Microsoft.Web/sites/slotsswap/action` | — | action | control |
-| `WebApps_SyncFunctionTriggers` | L0 | — | `Microsoft.Web/sites/syncfunctiontriggers/action` | — | none | control |
+| `WebApps_SyncFunctionTriggers` | L2 | ✔ | `Microsoft.Web/sites/syncfunctiontriggers/action` | custom | none | control |
 | `WebApps_SyncFunctionTriggersSlot` | L0 | — | `Microsoft.Web/sites/slots/syncfunctiontriggers/action` | — | none | control |
 | `WebApps_SyncFunctions` | L0 | — | `Microsoft.Web/sites/host/sync/action` | — | none | control |
 | `WebApps_SyncFunctionsSlot` | L0 | — | `Microsoft.Web/sites/slots/host/sync/action` | — | none | control |
@@ -5279,8 +5434,8 @@ Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/ar
 | `projects.locations.repositories.checkPrewarmedArtifact` | L0 | — | `artifactregistry.repositories.checkPrewarmedArtifact` | — | none | control |
 | `projects.locations.repositories.create` | L1 | ✔ | `artifactregistry.repositories.create` | repository:Create | create | control |
 | `projects.locations.repositories.delete` | L1 | ✔ | `artifactregistry.repositories.delete` | repository:Delete | delete | control |
-| `projects.locations.repositories.dockerImages.get` | L0 | — | `artifactregistry.dockerImages.get` | — | none | control |
-| `projects.locations.repositories.dockerImages.list` | L0 | — | `artifactregistry.dockerImages.list` | — | none | control |
+| `projects.locations.repositories.dockerImages.get` | L2 | ✔ | `artifactregistry.dockerImages.get` | custom | none | control |
+| `projects.locations.repositories.dockerImages.list` | L2 | ✔ | `artifactregistry.dockerImages.list` | custom | none | control |
 | `projects.locations.repositories.exportArtifact` | L0 | — | `artifactregistry.repositories.exportArtifact` | — | action | control |
 | `projects.locations.repositories.files.delete` | L0 | — | `artifactregistry.files.delete` | — | delete | control |
 | `projects.locations.repositories.files.download` | L0 | — | `artifactregistry.files.download` | — | none | control |
@@ -5305,19 +5460,19 @@ Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/ar
 | `projects.locations.repositories.mavenArtifacts.list` | L0 | — | `artifactregistry.mavenArtifacts.list` | — | none | control |
 | `projects.locations.repositories.npmPackages.get` | L0 | — | `artifactregistry.npmPackages.get` | — | none | control |
 | `projects.locations.repositories.npmPackages.list` | L0 | — | `artifactregistry.npmPackages.list` | — | none | control |
-| `projects.locations.repositories.packages.delete` | L0 | — | `artifactregistry.packages.delete` | — | delete | control |
-| `projects.locations.repositories.packages.get` | L0 | — | `artifactregistry.packages.get` | — | none | control |
-| `projects.locations.repositories.packages.list` | L0 | — | `artifactregistry.packages.list` | — | none | control |
+| `projects.locations.repositories.packages.delete` | L2 | ✔ | `artifactregistry.packages.delete` | custom | delete | control |
+| `projects.locations.repositories.packages.get` | L2 | ✔ | `artifactregistry.packages.get` | custom | none | control |
+| `projects.locations.repositories.packages.list` | L2 | ✔ | `artifactregistry.packages.list` | custom | none | control |
 | `projects.locations.repositories.packages.patch` | L0 | — | `artifactregistry.packages.update` | — | none | control |
-| `projects.locations.repositories.packages.tags.create` | L0 | — | `artifactregistry.tags.create` | — | none | control |
-| `projects.locations.repositories.packages.tags.delete` | L0 | — | `artifactregistry.tags.delete` | — | none | control |
-| `projects.locations.repositories.packages.tags.get` | L0 | — | `artifactregistry.tags.get` | — | none | control |
-| `projects.locations.repositories.packages.tags.list` | L0 | — | `artifactregistry.tags.list` | — | none | control |
-| `projects.locations.repositories.packages.tags.patch` | L0 | — | `artifactregistry.tags.update` | — | none | control |
+| `projects.locations.repositories.packages.tags.create` | L2 | ✔ | `artifactregistry.tags.create` | custom | none | control |
+| `projects.locations.repositories.packages.tags.delete` | L2 | ✔ | `artifactregistry.tags.delete` | custom | none | control |
+| `projects.locations.repositories.packages.tags.get` | L2 | ✔ | `artifactregistry.tags.get` | custom | none | control |
+| `projects.locations.repositories.packages.tags.list` | L2 | ✔ | `artifactregistry.tags.list` | custom | none | control |
+| `projects.locations.repositories.packages.tags.patch` | L2 | ✔ | `artifactregistry.tags.update` | custom | none | control |
 | `projects.locations.repositories.packages.versions.batchDelete` | L0 | — | `artifactregistry.versions.batchDelete` | — | action | control |
-| `projects.locations.repositories.packages.versions.delete` | L0 | — | `artifactregistry.versions.delete` | — | delete | control |
-| `projects.locations.repositories.packages.versions.get` | L0 | — | `artifactregistry.versions.get` | — | none | control |
-| `projects.locations.repositories.packages.versions.list` | L0 | — | `artifactregistry.versions.list` | — | none | control |
+| `projects.locations.repositories.packages.versions.delete` | L2 | ✔ | `artifactregistry.versions.delete` | custom | delete | control |
+| `projects.locations.repositories.packages.versions.get` | L2 | ✔ | `artifactregistry.versions.get` | custom | none | control |
+| `projects.locations.repositories.packages.versions.list` | L2 | ✔ | `artifactregistry.versions.list` | custom | none | control |
 | `projects.locations.repositories.packages.versions.patch` | L0 | — | `artifactregistry.versions.update` | — | none | control |
 | `projects.locations.repositories.patch` | L1 | ✔ | `artifactregistry.repositories.update` | repository:Update | none | control |
 | `projects.locations.repositories.prewarmArtifact` | L0 | — | `artifactregistry.repositories.prewarmArtifact` | — | action | control |
@@ -5400,23 +5555,34 @@ Cloud Functions — `mcle-svc-gcp-cloudfunctions` — spec `specs/gcp/api/cloudf
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `invoke.delete` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.deleteRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.get` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.getRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.patch` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.patchRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.post` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.postRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.put` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
+| `invoke.putRoot` | L2 | ✔ | `run.routes.invoke` | custom | none | data |
 | `projects.locations.functions.abortFunctionUpgrade` | L0 | — | `cloudfunctions.functions.abortFunctionUpgrade` | — | action | control |
 | `projects.locations.functions.commitFunctionUpgrade` | L0 | — | `cloudfunctions.functions.commitFunctionUpgrade` | — | action | control |
 | `projects.locations.functions.commitFunctionUpgradeAsGen2` | L0 | — | `cloudfunctions.functions.commitFunctionUpgradeAsGen2` | — | action | control |
-| `projects.locations.functions.create` | L1 | ✔ | `cloudfunctions.functions.create` | function:Create | create | control |
-| `projects.locations.functions.delete` | L1 | ✔ | `cloudfunctions.functions.delete` | function:Delete | delete | control |
+| `projects.locations.functions.create` | L2 | ✔ | `cloudfunctions.functions.create` | function:Create | create | control |
+| `projects.locations.functions.delete` | L2 | ✔ | `cloudfunctions.functions.delete` | function:Delete | delete | control |
 | `projects.locations.functions.detachFunction` | L0 | — | `cloudfunctions.functions.detachFunction` | — | action | control |
-| `projects.locations.functions.generateDownloadUrl` | L0 | — | `cloudfunctions.functions.generateDownloadUrl` | — | none | control |
-| `projects.locations.functions.generateUploadUrl` | L0 | — | `cloudfunctions.functions.generateUploadUrl` | — | none | control |
-| `projects.locations.functions.get` | L1 | ✔ | `cloudfunctions.functions.get` | function:Read | none | control |
+| `projects.locations.functions.generateDownloadUrl` | L1 | ✔ | `cloudfunctions.functions.generateDownloadUrl` | custom | none | control |
+| `projects.locations.functions.generateUploadUrl` | L2 | ✔ | `cloudfunctions.functions.generateUploadUrl` | custom | none | control |
+| `projects.locations.functions.get` | L2 | ✔ | `cloudfunctions.functions.get` | function:Read | none | control |
 | `projects.locations.functions.getIamPolicy` | L1 | ✔ | `cloudfunctions.functions.getIamPolicy` | custom | none | control |
-| `projects.locations.functions.list` | L1 | ✔ | `cloudfunctions.functions.list` | function:List | none | control |
-| `projects.locations.functions.patch` | L1 | ✔ | `cloudfunctions.functions.update` | function:Update | update | control |
+| `projects.locations.functions.list` | L2 | ✔ | `cloudfunctions.functions.list` | function:List | none | control |
+| `projects.locations.functions.patch` | L2 | ✔ | `cloudfunctions.functions.update` | function:Update | update | control |
 | `projects.locations.functions.redirectFunctionUpgradeTraffic` | L0 | — | `cloudfunctions.functions.redirectFunctionUpgradeTraffic` | — | action | control |
 | `projects.locations.functions.rollbackFunctionUpgradeTraffic` | L0 | — | `cloudfunctions.functions.rollbackFunctionUpgradeTraffic` | — | action | control |
 | `projects.locations.functions.setIamPolicy` | L1 | ✔ | `cloudfunctions.functions.setIamPolicy` | custom | none | control |
 | `projects.locations.functions.setupFunctionUpgradeConfig` | L0 | — | `cloudfunctions.functions.setupFunctionUpgradeConfig` | — | action | control |
 | `projects.locations.functions.testIamPermissions` | L1 | ✔ | `cloudfunctions.functions.testIamPermissions` | custom | none | control |
+| `projects.locations.functions.uploadSource` | L2 | ✔ | `cloudfunctions.functions.uploadSource` | custom | none | data |
 | `projects.locations.list` | L0 | — | `cloudfunctions.list` | — | none | control |
 | `projects.locations.operations.get` | L0 | — | `cloudfunctions.operations.get` | — | action | control |
 | `projects.locations.operations.list` | L0 | — | `cloudfunctions.operations.list` | — | none | control |
@@ -6729,6 +6895,31 @@ Google Kubernetes Engine — `mcle-svc-gcp-container` — spec `specs/gcp/api/co
 | `projects.zones.operations.get` | L0 | — | `container.operations.get` | — | action | control |
 | `projects.zones.operations.list` | L0 | — | `container.operations.list` | — | none | control |
 
+### gcp-datastore
+
+Datastore (Firestore in Datastore mode) — `mcle-svc-gcp-datastore` — spec `specs/gcp/api/datastore.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (datastore/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.allocateIds` | L2 | ✔ | `datastore.allocateIds` | custom | none | data |
+| `projects.beginTransaction` | L2 | ✔ | `datastore.beginTransaction` | custom | none | data |
+| `projects.commit` | L2 | ✔ | `datastore.commit` | custom | none | data |
+| `projects.export` | L0 | — | `datastore.export` | — | none | data |
+| `projects.import` | L0 | — | `datastore.import` | — | none | data |
+| `projects.indexes.create` | L0 | — | `datastore.indexes.create` | — | none | data |
+| `projects.indexes.delete` | L0 | — | `datastore.indexes.delete` | — | none | data |
+| `projects.indexes.get` | L0 | — | `datastore.indexes.get` | — | none | data |
+| `projects.indexes.list` | L0 | — | `datastore.indexes.list` | — | none | data |
+| `projects.lookup` | L2 | ✔ | `datastore.lookup` | custom | none | data |
+| `projects.operations.cancel` | L0 | — | `datastore.operations.cancel` | — | none | data |
+| `projects.operations.delete` | L0 | — | `datastore.operations.delete` | — | none | data |
+| `projects.operations.get` | L0 | — | `datastore.operations.get` | — | none | data |
+| `projects.operations.list` | L0 | — | `datastore.operations.list` | — | none | data |
+| `projects.reserveIds` | L2 | ✔ | `datastore.reserveIds` | custom | none | data |
+| `projects.rollback` | L2 | ✔ | `datastore.rollback` | custom | none | data |
+| `projects.runAggregationQuery` | L2 | ✔ | `datastore.runAggregationQuery` | custom | none | data |
+| `projects.runQuery` | L2 | ✔ | `datastore.runQuery` | custom | none | data |
+
 ### gcp-dns
 
 Cloud DNS — `mcle-svc-gcp-dns` — spec `specs/gcp/api/dns.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (dns/v1) @ v1), protocol `gcpRest`
@@ -6786,6 +6977,73 @@ Cloud DNS — `mcle-svc-gcp-dns` — spec `specs/gcp/api/dns.v1.json` (discovery
 | `responsePolicyRules.list` | L0 | — | `dns.responsePolicyRules.list` | — | none | control |
 | `responsePolicyRules.patch` | L0 | — | `dns.responsePolicyRules.update` | — | none | control |
 | `responsePolicyRules.update` | L0 | — | `dns.responsePolicyRules.update` | — | none | control |
+
+### gcp-firestore
+
+Firestore (Native mode) — `mcle-svc-gcp-firestore` — spec `specs/gcp/api/firestore.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (firestore/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.databases.backupSchedules.create` | L0 | — | `firestore.backupSchedules.create` | — | none | data |
+| `projects.databases.backupSchedules.delete` | L0 | — | `firestore.backupSchedules.delete` | — | none | data |
+| `projects.databases.backupSchedules.get` | L0 | — | `firestore.backupSchedules.get` | — | none | data |
+| `projects.databases.backupSchedules.list` | L0 | — | `firestore.backupSchedules.list` | — | none | data |
+| `projects.databases.backupSchedules.patch` | L0 | — | `firestore.backupSchedules.update` | — | none | data |
+| `projects.databases.bulkDeleteDocuments` | L0 | — | `firestore.databases.bulkDeleteDocuments` | — | none | data |
+| `projects.databases.changeStreams.create` | L0 | — | `firestore.changeStreams.create` | — | none | data |
+| `projects.databases.changeStreams.delete` | L0 | — | `firestore.changeStreams.delete` | — | none | data |
+| `projects.databases.changeStreams.get` | L0 | — | `firestore.changeStreams.get` | — | none | data |
+| `projects.databases.changeStreams.list` | L0 | — | `firestore.changeStreams.list` | — | none | data |
+| `projects.databases.clone` | L0 | — | `firestore.databases.clone` | — | none | data |
+| `projects.databases.collectionGroups.fields.get` | L0 | — | `firestore.fields.get` | — | none | data |
+| `projects.databases.collectionGroups.fields.list` | L0 | — | `firestore.fields.list` | — | none | data |
+| `projects.databases.collectionGroups.fields.patch` | L0 | — | `firestore.fields.update` | — | none | data |
+| `projects.databases.collectionGroups.indexes.create` | L0 | — | `firestore.indexes.create` | — | none | data |
+| `projects.databases.collectionGroups.indexes.delete` | L0 | — | `firestore.indexes.delete` | — | none | data |
+| `projects.databases.collectionGroups.indexes.get` | L0 | — | `firestore.indexes.get` | — | none | data |
+| `projects.databases.collectionGroups.indexes.list` | L0 | — | `firestore.indexes.list` | — | none | data |
+| `projects.databases.create` | L0 | — | `firestore.databases.create` | — | none | data |
+| `projects.databases.delete` | L0 | — | `firestore.databases.delete` | — | none | data |
+| `projects.databases.documents.batchGet` | L2 | ✔ | `firestore.documents.batchGet` | custom | none | data |
+| `projects.databases.documents.batchWrite` | L2 | ✔ | `firestore.documents.batchWrite` | custom | none | data |
+| `projects.databases.documents.beginTransaction` | L2 | ✔ | `firestore.documents.beginTransaction` | custom | none | data |
+| `projects.databases.documents.commit` | L2 | ✔ | `firestore.documents.commit` | custom | none | data |
+| `projects.databases.documents.createDocument` | L2 | ✔ | `firestore.documents.createDocument` | custom | none | data |
+| `projects.databases.documents.delete` | L2 | ✔ | `firestore.documents.delete` | custom | none | data |
+| `projects.databases.documents.executePipeline` | L0 | — | `firestore.documents.executePipeline` | — | none | data |
+| `projects.databases.documents.get` | L2 | ✔ | `firestore.documents.get` | custom | none | data |
+| `projects.databases.documents.list` | L2 | ✔ | `firestore.documents.list` | custom | none | data |
+| `projects.databases.documents.listCollectionIds` | L2 | ✔ | `firestore.documents.listCollectionIds` | custom | none | data |
+| `projects.databases.documents.listDocuments` | L2 | ✔ | `firestore.documents.listDocuments` | custom | none | data |
+| `projects.databases.documents.listen` | L0 | — | `firestore.documents.listen` | — | none | data |
+| `projects.databases.documents.partitionQuery` | L0 | — | `firestore.documents.partitionQuery` | — | none | data |
+| `projects.databases.documents.patch` | L2 | ✔ | `firestore.documents.update` | custom | none | data |
+| `projects.databases.documents.rollback` | L2 | ✔ | `firestore.documents.rollback` | custom | none | data |
+| `projects.databases.documents.runAggregationQuery` | L2 | ✔ | `firestore.documents.runAggregationQuery` | custom | none | data |
+| `projects.databases.documents.runQuery` | L2 | ✔ | `firestore.documents.runQuery` | custom | none | data |
+| `projects.databases.documents.write` | L0 | — | `firestore.documents.write` | — | none | data |
+| `projects.databases.exportDocuments` | L0 | — | `firestore.databases.exportDocuments` | — | none | data |
+| `projects.databases.get` | L0 | — | `firestore.databases.get` | — | none | data |
+| `projects.databases.importDocuments` | L0 | — | `firestore.databases.importDocuments` | — | none | data |
+| `projects.databases.list` | L0 | — | `firestore.databases.list` | — | none | data |
+| `projects.databases.operations.cancel` | L0 | — | `firestore.operations.cancel` | — | none | data |
+| `projects.databases.operations.delete` | L0 | — | `firestore.operations.delete` | — | none | data |
+| `projects.databases.operations.get` | L0 | — | `firestore.operations.get` | — | none | data |
+| `projects.databases.operations.list` | L0 | — | `firestore.operations.list` | — | none | data |
+| `projects.databases.patch` | L0 | — | `firestore.databases.update` | — | none | data |
+| `projects.databases.restore` | L0 | — | `firestore.databases.restore` | — | none | data |
+| `projects.databases.userCreds.create` | L0 | — | `firestore.userCreds.create` | — | none | data |
+| `projects.databases.userCreds.delete` | L0 | — | `firestore.userCreds.delete` | — | none | data |
+| `projects.databases.userCreds.disable` | L0 | — | `firestore.userCreds.disable` | — | none | data |
+| `projects.databases.userCreds.enable` | L0 | — | `firestore.userCreds.enable` | — | none | data |
+| `projects.databases.userCreds.get` | L0 | — | `firestore.userCreds.get` | — | none | data |
+| `projects.databases.userCreds.list` | L0 | — | `firestore.userCreds.list` | — | none | data |
+| `projects.databases.userCreds.resetPassword` | L0 | — | `firestore.userCreds.resetPassword` | — | none | data |
+| `projects.locations.backups.delete` | L0 | — | `firestore.backups.delete` | — | none | data |
+| `projects.locations.backups.get` | L0 | — | `firestore.backups.get` | — | none | data |
+| `projects.locations.backups.list` | L0 | — | `firestore.backups.list` | — | none | data |
+| `projects.locations.get` | L0 | — | `firestore.get` | — | none | data |
+| `projects.locations.list` | L0 | — | `firestore.list` | — | none | data |
 
 ### gcp-iam
 
@@ -7431,15 +7689,15 @@ Memorystore for Redis — `mcle-svc-gcp-redis` — spec `specs/gcp/api/redis.v1.
 | `projects.locations.clusters.tokenAuthUsers.list` | L0 | — | `redis.tokenAuthUsers.list` | — | none | control |
 | `projects.locations.get` | L0 | — | `redis.get` | — | none | control |
 | `projects.locations.getSharedRegionalCertificateAuthority` | L0 | — | `redis.getSharedRegionalCertificateAuthority` | — | none | control |
-| `projects.locations.instances.create` | L1 | ✔ | `redis.instances.create` | instance:Create | create | control |
-| `projects.locations.instances.delete` | L1 | ✔ | `redis.instances.delete` | instance:Delete | delete | control |
+| `projects.locations.instances.create` | L2 | ✔ | `redis.instances.create` | instance:Create | create | control |
+| `projects.locations.instances.delete` | L2 | ✔ | `redis.instances.delete` | instance:Delete | delete | control |
 | `projects.locations.instances.export` | L0 | — | `redis.instances.export` | — | action | control |
 | `projects.locations.instances.failover` | L0 | — | `redis.instances.failover` | — | action | control |
-| `projects.locations.instances.get` | L1 | ✔ | `redis.instances.get` | instance:Read | none | control |
-| `projects.locations.instances.getAuthString` | L0 | — | `redis.instances.getAuthString` | — | none | control |
+| `projects.locations.instances.get` | L2 | ✔ | `redis.instances.get` | instance:Read | none | control |
+| `projects.locations.instances.getAuthString` | L2 | ✔ | `redis.instances.getAuthString` | custom | none | control |
 | `projects.locations.instances.import` | L0 | — | `redis.instances.import` | — | action | control |
-| `projects.locations.instances.list` | L1 | ✔ | `redis.instances.list` | instance:List | none | control |
-| `projects.locations.instances.patch` | L1 | ✔ | `redis.instances.update` | instance:Update | update | control |
+| `projects.locations.instances.list` | L2 | ✔ | `redis.instances.list` | instance:List | none | control |
+| `projects.locations.instances.patch` | L2 | ✔ | `redis.instances.update` | instance:Update | update | control |
 | `projects.locations.instances.rescheduleMaintenance` | L0 | — | `redis.instances.rescheduleMaintenance` | — | action | control |
 | `projects.locations.instances.upgrade` | L0 | — | `redis.instances.upgrade` | — | action | control |
 | `projects.locations.list` | L0 | — | `redis.list` | — | none | control |
@@ -7980,6 +8238,37 @@ Context Based Restrictions — `mcle-svc-ibm-cbr` — spec `specs/ibm/api/cbr.js
 | `replace_rule` | L2 | ✔ | `context-based-restrictions.policy.update` | custom | none | control |
 | `replace_zone` | L2 | ✔ | `context-based-restrictions.zone.update` | custom | none | control |
 
+### ibm-cloudant
+
+Cloudant — `mcle-svc-ibm-cloudant` — spec `specs/ibm/api/cloudant.json` (openapi, MCLE-authored excerpt (IBM Cloudant API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `delete_database` | L2 | ✔ | `cloudantnosqldb.database.delete` | custom | none | data |
+| `delete_document` | L2 | ✔ | `cloudantnosqldb.any-document.delete` | custom | none | data |
+| `delete_index` | L2 | ✔ | `cloudantnosqldb.any-document.delete` | custom | none | data |
+| `get_all_dbs` | L2 | ✔ | `cloudantnosqldb.account-all-dbs.read` | custom | none | data |
+| `get_all_docs` | L2 | ✔ | `cloudantnosqldb.database-all-docs.read` | custom | none | data |
+| `get_changes` | L2 | ✔ | `cloudantnosqldb.database-changes.read` | custom | none | data |
+| `get_database_information` | L2 | ✔ | `cloudantnosqldb.database-info.read` | custom | none | data |
+| `get_document` | L2 | ✔ | `cloudantnosqldb.any-document.read` | custom | none | data |
+| `get_indexes_information` | L2 | ✔ | `cloudantnosqldb.database-query.read` | custom | none | data |
+| `get_server_information` | L2 | ✔ | `cloudantnosqldb.server-information.read` | custom | none | data |
+| `get_uuids` | L2 | ✔ | `cloudantnosqldb.server-information.read` | custom | none | data |
+| `head_database` | L2 | ✔ | `cloudantnosqldb.database-info.read` | custom | none | data |
+| `head_document` | L2 | ✔ | `cloudantnosqldb.any-document.read` | custom | none | data |
+| `post_all_docs` | L2 | ✔ | `cloudantnosqldb.database-all-docs.read` | custom | none | data |
+| `post_bulk_docs` | L2 | ✔ | `cloudantnosqldb.any-document.write` | custom | none | data |
+| `post_bulk_get` | L2 | ✔ | `cloudantnosqldb.any-document.read` | custom | none | data |
+| `post_changes` | L2 | ✔ | `cloudantnosqldb.database-changes.read` | custom | none | data |
+| `post_dbs_info` | L2 | ✔ | `cloudantnosqldb.database-info.read` | custom | none | data |
+| `post_document` | L2 | ✔ | `cloudantnosqldb.any-document.write` | custom | none | data |
+| `post_explain` | L2 | ✔ | `cloudantnosqldb.database-query.read` | custom | none | data |
+| `post_find` | L2 | ✔ | `cloudantnosqldb.database-query.read` | custom | none | data |
+| `post_index` | L2 | ✔ | `cloudantnosqldb.any-document.write` | custom | none | data |
+| `put_database` | L2 | ✔ | `cloudantnosqldb.database.create` | custom | none | data |
+| `put_document` | L2 | ✔ | `cloudantnosqldb.any-document.write` | custom | none | data |
+
 ### ibm-codeengine
 
 Code Engine — `mcle-svc-ibm-codeengine` — spec `specs/ibm/api/codeengine.json` (openapi, MCLE-authored excerpt (IBM Cloud Code Engine API v2) @ 1), protocol `ibmRest`
@@ -7987,18 +8276,34 @@ Code Engine — `mcle-svc-ibm-codeengine` — spec `specs/ibm/api/codeengine.jso
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `create_app` | L1 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
+| `create_function` | L2 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
 | `create_job` | L1 | ✔ | `codeengine.tenant.entities.create` | custom | none | control |
 | `create_project` | L1 | ✔ | `codeengine.tenant.create` | custom | none | control |
 | `delete_app` | L1 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
+| `delete_function` | L2 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
 | `delete_job` | L1 | ✔ | `codeengine.tenant.entities.delete` | custom | none | control |
 | `delete_project` | L1 | ✔ | `codeengine.tenant.delete` | custom | none | control |
 | `get_app` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `get_function` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `get_job` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `get_project` | L1 | ✔ | `codeengine.tenant.read` | custom | none | control |
+| `invoke_function_delete` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_delete_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_get` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_get_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_patch` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_patch_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_post` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_post_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_put` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `invoke_function_put_root` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
 | `list_apps` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
+| `list_function_runtimes` | L2 | ✔ | `codeengine.tenant.list` | custom | none | control |
+| `list_functions` | L2 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `list_jobs` | L1 | ✔ | `codeengine.tenant.entities.read` | custom | none | control |
 | `list_projects` | L1 | ✔ | `codeengine.tenant.list` | custom | none | control |
 | `update_app` | L1 | ✔ | `codeengine.tenant.entities.update` | custom | none | control |
+| `update_function` | L2 | ✔ | `codeengine.tenant.entities.update` | custom | none | control |
 | `update_job` | L1 | ✔ | `codeengine.tenant.entities.update` | custom | none | control |
 
 ### ibm-containerregistry
@@ -8009,9 +8314,16 @@ Container Registry — `mcle-svc-ibm-containerregistry` — spec `specs/ibm/api/
 |---|---|---|---|---|---|---|
 | `assign_namespace` | L1 | ✔ | `container-registry.namespace.update` | custom | none | control |
 | `create_namespace` | L1 | ✔ | `container-registry.namespace.create` | custom | none | control |
+| `delete_image` | L2 | ✔ | `container-registry.image.delete` | custom | none | control |
+| `delete_image_tag` | L2 | ✔ | `container-registry.image.untag` | custom | none | control |
 | `delete_namespace` | L1 | ✔ | `container-registry.namespace.delete` | custom | none | control |
+| `get_image_manifest` | L2 | ✔ | `container-registry.image.inspect` | custom | none | control |
+| `inspect_image` | L2 | ✔ | `container-registry.image.inspect` | custom | none | control |
+| `list_image_digests` | L2 | ✔ | `container-registry.image.list` | custom | none | control |
+| `list_images` | L2 | ✔ | `container-registry.image.list` | custom | none | control |
 | `list_namespace_details` | L1 | ✔ | `container-registry.namespace.list` | custom | none | control |
 | `list_namespaces` | L1 | ✔ | `container-registry.namespace.list` | custom | none | control |
+| `tag_image` | L2 | ✔ | `container-registry.image.tag` | custom | none | control |
 
 ### ibm-cos
 
@@ -8446,10 +8758,14 @@ Artifacts and Container Registry — `mcle-svc-oci-artifacts` — spec `specs/oc
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateContainerRepository` | L1 | ✔ | `REPOSITORY_CREATE` | custom | none | control |
-| `DeleteContainerRepository` | L1 | ✔ | `REPOSITORY_DELETE` | custom | none | control |
-| `GetContainerRepository` | L1 | ✔ | `REPOSITORY_READ` | custom | none | control |
-| `ListContainerRepositories` | L1 | ✔ | `REPOSITORY_INSPECT` | custom | none | control |
+| `CreateContainerRepository` | L2 | ✔ | `REPOSITORY_CREATE` | custom | none | control |
+| `DeleteContainerImage` | L2 | ✔ | `REPOSITORY_MANAGE` | custom | none | control |
+| `DeleteContainerRepository` | L2 | ✔ | `REPOSITORY_DELETE` | custom | none | control |
+| `GetContainerImage` | L2 | ✔ | `REPOSITORY_READ` | custom | none | control |
+| `GetContainerRepository` | L2 | ✔ | `REPOSITORY_READ` | custom | none | control |
+| `ListContainerImages` | L2 | ✔ | `REPOSITORY_INSPECT` | custom | none | control |
+| `ListContainerRepositories` | L2 | ✔ | `REPOSITORY_INSPECT` | custom | none | control |
+| `RemoveContainerVersion` | L2 | ✔ | `REPOSITORY_MANAGE` | custom | none | control |
 | `UpdateContainerRepository` | L1 | ✔ | `REPOSITORY_UPDATE` | custom | none | control |
 
 ### oci-auth
@@ -8669,6 +8985,7 @@ Functions — `mcle-svc-oci-functions` — spec `specs/oci/api/functions.json` (
 | `GetApplication` | L1 | ✔ | `FN_APP_READ` | custom | none | control |
 | `GetFunction` | L1 | ✔ | `FN_FUNCTION_READ` | custom | none | control |
 | `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `InvokeFunction` | L1 | ✔ | `FN_INVOCATION` | custom | none | data |
 | `ListApplications` | L1 | ✔ | `FN_APP_INSPECT` | custom | none | control |
 | `ListFunctions` | L1 | ✔ | `FN_FUNCTION_INSPECT` | custom | none | control |
 | `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
@@ -8874,6 +9191,35 @@ MySQL HeatWave — `mcle-svc-oci-mysql` — spec `specs/oci/api/mysql.json` (ope
 | `StopDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
 | `UpdateDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
 
+### oci-nosql
+
+NoSQL Database — `mcle-svc-oci-nosql` — spec `specs/oci/api/nosql.json` (openapi, MCLE-authored excerpt (OCI NoSQL Database API 20190828) @ 20190828), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ChangeTableCompartment` | L2 | ✔ | `NOSQL_TABLE_MOVE` | custom | none | control |
+| `CreateIndex` | L2 | ✔ | `NOSQL_INDEX_CREATE` | custom | none | control |
+| `CreateTable` | L2 | ✔ | `NOSQL_TABLE_CREATE` | custom | none | control |
+| `DeleteIndex` | L2 | ✔ | `NOSQL_INDEX_DROP` | custom | none | control |
+| `DeleteRow` | L2 | ✔ | `NOSQL_ROWS_DELETE` | custom | none | data |
+| `DeleteTable` | L2 | ✔ | `NOSQL_TABLE_DROP` | custom | none | control |
+| `DeleteWorkRequest` | L2 | ✔ | `NOSQL_TABLE_ALTER` | custom | none | control |
+| `GetIndex` | L2 | ✔ | `NOSQL_TABLE_READ` | custom | none | control |
+| `GetRow` | L2 | ✔ | `NOSQL_ROWS_READ` | custom | none | data |
+| `GetTable` | L2 | ✔ | `NOSQL_TABLE_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `NOSQL_TABLE_INSPECT` | custom | none | control |
+| `ListIndexes` | L2 | ✔ | `NOSQL_TABLE_READ` | custom | none | control |
+| `ListTableUsage` | L2 | ✔ | `NOSQL_TABLE_READ` | custom | none | control |
+| `ListTables` | L2 | ✔ | `NOSQL_TABLE_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `NOSQL_TABLE_INSPECT` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `NOSQL_TABLE_INSPECT` | custom | none | control |
+| `ListWorkRequests` | L2 | ✔ | `NOSQL_TABLE_INSPECT` | custom | none | control |
+| `PrepareStatement` | L2 | ✔ | `NOSQL_ROWS_READ` | custom | none | data |
+| `Query` | L2 | ✔ | `NOSQL_ROWS_READ` | custom | none | data |
+| `SummarizeStatement` | L2 | ✔ | `NOSQL_ROWS_READ` | custom | none | data |
+| `UpdateRow` | L2 | ✔ | `NOSQL_ROWS_INSERT` | custom | none | data |
+| `UpdateTable` | L2 | ✔ | `NOSQL_TABLE_ALTER` | custom | none | control |
+
 ### oci-objectstorage
 
 Object Storage — `mcle-svc-oci-objectstorage` — spec `specs/oci/api/objectstorage.json` (openapi, OCI Object Storage API (20160918) @ 20160918), protocol `ociRest`
@@ -8964,15 +9310,23 @@ Streaming — `mcle-svc-oci-streaming` — spec `specs/oci/api/streaming.json` (
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `ConsumerCommit` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
+| `ConsumerHeartbeat` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
+| `CreateCursor` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
+| `CreateGroupCursor` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `CreateStream` | L1 | ✔ | `STREAM_CREATE` | custom | none | control |
 | `CreateStreamPool` | L1 | ✔ | `STREAM_POOL_CREATE` | custom | none | control |
 | `DeleteStream` | L1 | ✔ | `STREAM_DELETE` | custom | none | control |
 | `DeleteStreamPool` | L1 | ✔ | `STREAM_POOL_DELETE` | custom | none | control |
+| `GetGroup` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
+| `GetMessages` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `GetStream` | L1 | ✔ | `STREAM_READ` | custom | none | control |
 | `GetStreamPool` | L1 | ✔ | `STREAM_POOL_READ` | custom | none | control |
 | `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
 | `ListStreamPools` | L1 | ✔ | `STREAM_POOL_INSPECT` | custom | none | control |
 | `ListStreams` | L1 | ✔ | `STREAM_INSPECT` | custom | none | control |
+| `PutMessages` | L2 | ✔ | `STREAM_PRODUCE` | custom | none | data |
+| `UpdateGroup` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `UpdateStream` | L1 | ✔ | `STREAM_UPDATE` | custom | none | control |
 | `UpdateStreamPool` | L1 | ✔ | `STREAM_POOL_UPDATE` | custom | none | control |
 

@@ -518,7 +518,42 @@ impl Sns {
                         Retry::default(),
                     );
                 }
-                // Lambda, email, SMS, mobile and Firehose endpoints are not delivered to.
+                "lambda" => {
+                    let endpoint = s["Endpoint"].as_str().unwrap_or_default();
+                    let mut sns = envelope.clone();
+                    if let Some(o) = sns.as_object_mut() {
+                        for (from, to) in [
+                            ("SigningCertURL", "SigningCertUrl"),
+                            ("UnsubscribeURL", "UnsubscribeUrl"),
+                        ] {
+                            if let Some(v) = o.remove(from) {
+                                o.insert(to.into(), v);
+                            }
+                        }
+                        o.entry("Subject").or_insert(Value::Null);
+                        o.entry("MessageAttributes").or_insert(json!({}));
+                    }
+                    let event = json!({"Records": [{
+                        "EventSource": "aws:sns",
+                        "EventVersion": "1.0",
+                        "EventSubscriptionArn": sub_arn,
+                        "Sns": sns,
+                    }]});
+                    let p: Vec<&str> = endpoint.split(':').collect();
+                    let to = Scope::Aws {
+                        account: p.get(4).copied().unwrap_or(account.as_str()).to_string(),
+                        region: p.get(3).copied().unwrap_or("us-east-1").to_string(),
+                    };
+                    mcle_engine_pubsub::relay::send(
+                        &self.host,
+                        ctx,
+                        &to,
+                        "aws:lambda:Invoke",
+                        endpoint,
+                        json!({"FunctionName": endpoint, "Payload": event}),
+                    );
+                }
+                // Email, SMS, mobile and Firehose endpoints are not delivered to.
                 _ => {}
             }
         }
