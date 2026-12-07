@@ -24,13 +24,14 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 9 | 0 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T1 | custom | 77 | 49 | 28 | 0 | 0 | 77/77 |
-| aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 34 | 17 | 0 | 0 | 51/51 |
+| aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 23 | 0 | 0 | 51/51 |
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
+| aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
-| aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 56 | 4 | 31 | 0 | 91/91 |
+| aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 51 | 4 | 36 | 0 | 91/91 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 96 | 8 | 14 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T1 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
 | aws | [RDS](#aws-rds) | T1 | custom | 193 | 152 | 35 | 6 | 0 | 193/193 |
@@ -128,8 +129,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
 | ibm | [Key Protect](#ibm-kms) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| ibm | [logs](#ibm-logs) | T2 | generic | 2 | 2 | 0 | 0 | 0 | 2/2 |
-| ibm | [monitoring](#ibm-monitoring) | T2 | generic | 8 | 8 | 0 | 0 | 0 | 8/8 |
+| ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
+| ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T1 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T1 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
@@ -1927,16 +1928,16 @@ Elastic Load Balancing v2 — `mcle-svc-aws-elbv2` — spec `specs/aws/api/elbv2
 | `AddTrustStoreRevocations` | L0 | — | `elasticloadbalancing:AddTrustStoreRevocations` | — | none | control |
 | `CreateListener` | L1 | ✔ | `elasticloadbalancing:CreateListener` | listener:Create | none | control |
 | `CreateLoadBalancer` | L1 | ✔ | `elasticloadbalancing:CreateLoadBalancer` | load_balancer:Create | none | control |
-| `CreateRule` | L0 | — | `elasticloadbalancing:CreateRule` | — | none | control |
+| `CreateRule` | L1 | ✔ | `elasticloadbalancing:CreateRule` | rule:Create | none | control |
 | `CreateTargetGroup` | L1 | ✔ | `elasticloadbalancing:CreateTargetGroup` | target_group:Create | none | control |
 | `CreateTrustStore` | L0 | — | `elasticloadbalancing:CreateTrustStore` | — | none | control |
 | `DeleteListener` | L1 | ✔ | `elasticloadbalancing:DeleteListener` | listener:Delete | none | control |
 | `DeleteLoadBalancer` | L1 | ✔ | `elasticloadbalancing:DeleteLoadBalancer` | load_balancer:Delete | none | control |
-| `DeleteRule` | L0 | — | `elasticloadbalancing:DeleteRule` | — | none | control |
+| `DeleteRule` | L1 | ✔ | `elasticloadbalancing:DeleteRule` | rule:Delete | none | control |
 | `DeleteSharedTrustStoreAssociation` | L0 | — | `elasticloadbalancing:DeleteSharedTrustStoreAssociation` | — | none | control |
 | `DeleteTargetGroup` | L1 | ✔ | `elasticloadbalancing:DeleteTargetGroup` | target_group:Delete | none | control |
 | `DeleteTrustStore` | L0 | — | `elasticloadbalancing:DeleteTrustStore` | — | none | control |
-| `DeregisterTargets` | L0 | — | `elasticloadbalancing:DeregisterTargets` | — | none | control |
+| `DeregisterTargets` | L1 | ✔ | `elasticloadbalancing:DeregisterTargets` | custom | none | control |
 | `DescribeAccountLimits` | L0 | — | `elasticloadbalancing:DescribeAccountLimits` | — | none | control |
 | `DescribeCapacityReservation` | L0 | — | `elasticloadbalancing:DescribeCapacityReservation` | — | none | control |
 | `DescribeListenerAttributes` | L1 | ✔ | `elasticloadbalancing:DescribeListenerAttributes` | listener:Read | none | control |
@@ -1944,12 +1945,12 @@ Elastic Load Balancing v2 — `mcle-svc-aws-elbv2` — spec `specs/aws/api/elbv2
 | `DescribeListeners` | L1 | ✔ | `elasticloadbalancing:DescribeListeners` | listener:List | none | control |
 | `DescribeLoadBalancerAttributes` | L1 | ✔ | `elasticloadbalancing:DescribeLoadBalancerAttributes` | load_balancer:Read | none | control |
 | `DescribeLoadBalancers` | L1 | ✔ | `elasticloadbalancing:DescribeLoadBalancers` | load_balancer:List | none | control |
-| `DescribeRules` | L0 | — | `elasticloadbalancing:DescribeRules` | — | none | control |
+| `DescribeRules` | L1 | ✔ | `elasticloadbalancing:DescribeRules` | rule:List | none | control |
 | `DescribeSSLPolicies` | L0 | — | `elasticloadbalancing:DescribeSSLPolicies` | — | none | control |
 | `DescribeTags` | L1 | ✔ | `elasticloadbalancing:DescribeTags` | custom | none | control |
 | `DescribeTargetGroupAttributes` | L1 | ✔ | `elasticloadbalancing:DescribeTargetGroupAttributes` | target_group:Read | none | control |
 | `DescribeTargetGroups` | L1 | ✔ | `elasticloadbalancing:DescribeTargetGroups` | target_group:List | none | control |
-| `DescribeTargetHealth` | L0 | — | `elasticloadbalancing:DescribeTargetHealth` | — | none | control |
+| `DescribeTargetHealth` | L1 | ✔ | `elasticloadbalancing:DescribeTargetHealth` | custom | none | control |
 | `DescribeTrustStoreAssociations` | L0 | — | `elasticloadbalancing:DescribeTrustStoreAssociations` | — | none | control |
 | `DescribeTrustStoreRevocations` | L0 | — | `elasticloadbalancing:DescribeTrustStoreRevocations` | — | none | control |
 | `DescribeTrustStores` | L0 | — | `elasticloadbalancing:DescribeTrustStores` | — | none | control |
@@ -1965,7 +1966,7 @@ Elastic Load Balancing v2 — `mcle-svc-aws-elbv2` — spec `specs/aws/api/elbv2
 | `ModifyTargetGroup` | L0 | — | `elasticloadbalancing:ModifyTargetGroup` | — | none | control |
 | `ModifyTargetGroupAttributes` | L1 | ✔ | `elasticloadbalancing:ModifyTargetGroupAttributes` | target_group:Update | none | control |
 | `ModifyTrustStore` | L0 | — | `elasticloadbalancing:ModifyTrustStore` | — | none | control |
-| `RegisterTargets` | L0 | — | `elasticloadbalancing:RegisterTargets` | — | none | control |
+| `RegisterTargets` | L1 | ✔ | `elasticloadbalancing:RegisterTargets` | custom | none | control |
 | `RemoveListenerCertificates` | L0 | — | `elasticloadbalancing:RemoveListenerCertificates` | — | none | control |
 | `RemoveTags` | L1 | ✔ | `elasticloadbalancing:RemoveTags` | custom | none | control |
 | `RemoveTrustStoreRevocations` | L0 | — | `elasticloadbalancing:RemoveTrustStoreRevocations` | — | none | control |
@@ -2037,6 +2038,25 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `UpdateConnection` | L0 | — | `events:UpdateConnection` | — | none | control |
 | `UpdateEndpoint` | L0 | — | `events:UpdateEndpoint` | — | none | control |
 | `UpdateEventBus` | L0 | — | `events:UpdateEventBus` | — | none | control |
+
+### aws-httpendpoints
+
+Application Load Balancer and Lambda function URL endpoints — `mcle-svc-aws-httpendpoints` — spec `specs/aws/api/httpendpoints.json` (openapi, MCLE-authored (ELB user guide: Lambda targets; Lambda developer guide: function URLs) @ latest), protocol `http`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `HttpDeletePath` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `HttpDeleteRoot` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `HttpGetPath` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `HttpGetRoot` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `HttpHeadPath` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `HttpHeadRoot` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `HttpPatchPath` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `HttpPatchRoot` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `HttpPostPath` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `HttpPostRoot` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `HttpPutPath` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
+| `HttpPutRoot` | L2 | ✔ | `none:public-endpoint` | custom | none | data |
 
 ### aws-iam
 
@@ -2411,7 +2431,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `CreateCodeSigningConfig` | L0 | — | `lambda:CreateCodeSigningConfig` | — | none | control |
 | `CreateEventSourceMapping` | L2 | ✔ | `lambda:CreateEventSourceMapping` | custom | none | control |
 | `CreateFunction` | L2 | ✔ | `lambda:CreateFunction` | function:Create | none | control |
-| `CreateFunctionUrlConfig` | L0 | — | `lambda:CreateFunctionUrlConfig` | — | none | control |
+| `CreateFunctionUrlConfig` | L2 | ✔ | `lambda:CreateFunctionUrlConfig` | custom | none | control |
 | `DeleteAlias` | L2 | ✔ | `lambda:DeleteAlias` | custom | none | control |
 | `DeleteCapacityProvider` | L0 | — | `lambda:DeleteCapacityProvider` | — | none | control |
 | `DeleteCodeSigningConfig` | L0 | — | `lambda:DeleteCodeSigningConfig` | — | none | control |
@@ -2421,7 +2441,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `DeleteFunctionCodeSigningConfig` | L0 | — | `lambda:DeleteFunctionCodeSigningConfig` | — | none | control |
 | `DeleteFunctionConcurrency` | L2 | ✔ | `lambda:DeleteFunctionConcurrency` | custom | none | control |
 | `DeleteFunctionEventInvokeConfig` | L0 | — | `lambda:DeleteFunctionEventInvokeConfig` | — | none | control |
-| `DeleteFunctionUrlConfig` | L0 | — | `lambda:DeleteFunctionUrlConfig` | — | none | control |
+| `DeleteFunctionUrlConfig` | L2 | ✔ | `lambda:DeleteFunctionUrlConfig` | custom | none | control |
 | `DeleteLayerVersion` | L0 | — | `lambda:DeleteLayerVersion` | — | none | control |
 | `DeleteProvisionedConcurrencyConfig` | L0 | — | `lambda:DeleteProvisionedConcurrencyConfig` | — | none | control |
 | `DeleteResourcePolicy` | L0 | — | `lambda:DeleteResourcePolicy` | — | none | control |
@@ -2440,7 +2460,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `GetFunctionEventInvokeConfig` | L1 | ✔ | `lambda:GetFunctionEventInvokeConfig` | function:Read | none | control |
 | `GetFunctionRecursionConfig` | L1 | ✔ | `lambda:GetFunctionRecursionConfig` | function:Read | none | control |
 | `GetFunctionScalingConfig` | L0 | — | `lambda:GetFunctionScalingConfig` | — | none | control |
-| `GetFunctionUrlConfig` | L0 | — | `lambda:GetFunctionUrlConfig` | — | none | control |
+| `GetFunctionUrlConfig` | L2 | ✔ | `lambda:GetFunctionUrlConfig` | custom | none | control |
 | `GetLayerVersion` | L0 | — | `lambda:GetLayerVersion` | — | none | control |
 | `GetLayerVersionByArn` | L0 | — | `lambda:GetLayerVersionByArn` | — | none | control |
 | `GetLayerVersionPolicy` | L0 | — | `lambda:GetLayerVersionPolicy` | — | none | control |
@@ -2457,7 +2477,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `ListDurableExecutionsByFunction` | L0 | — | `lambda:ListDurableExecutionsByFunction` | — | none | control |
 | `ListEventSourceMappings` | L2 | ✔ | `lambda:ListEventSourceMappings` | custom | none | control |
 | `ListFunctionEventInvokeConfigs` | L0 | — | `lambda:ListFunctionEventInvokeConfigs` | — | none | control |
-| `ListFunctionUrlConfigs` | L0 | — | `lambda:ListFunctionUrlConfigs` | — | none | control |
+| `ListFunctionUrlConfigs` | L2 | ✔ | `lambda:ListFunctionUrlConfigs` | custom | none | control |
 | `ListFunctionVersionsByCapacityProvider` | L0 | — | `lambda:ListFunctionVersionsByCapacityProvider` | — | none | control |
 | `ListFunctions` | L2 | ✔ | `lambda:ListFunctions` | function:List | none | control |
 | `ListFunctionsByCodeSigningConfig` | L0 | — | `lambda:ListFunctionsByCodeSigningConfig` | — | none | control |
@@ -2493,7 +2513,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `UpdateFunctionCode` | L2 | ✔ | `lambda:UpdateFunctionCode` | custom | none | control |
 | `UpdateFunctionConfiguration` | L2 | ✔ | `lambda:UpdateFunctionConfiguration` | function:Update | none | control |
 | `UpdateFunctionEventInvokeConfig` | L0 | — | `lambda:UpdateFunctionEventInvokeConfig` | — | none | control |
-| `UpdateFunctionUrlConfig` | L0 | — | `lambda:UpdateFunctionUrlConfig` | — | none | control |
+| `UpdateFunctionUrlConfig` | L2 | ✔ | `lambda:UpdateFunctionUrlConfig` | custom | none | control |
 
 ### aws-logs
 
@@ -8813,27 +8833,27 @@ Key Protect — `mcle-svc-ibm-kms` — spec `specs/ibm/api/kms.json` (openapi, M
 
 ### ibm-logs
 
-logs — `mcle-svc-ibm-logs` — spec `specs/ibm/api/logs.json` (openapi, TODO: upstream repo @ TODO), protocol `ibmRest`
+Cloud Logs (ingestion and query) — `mcle-svc-ibm-logs` — spec `specs/ibm/api/logs.json` (openapi, MCLE-authored excerpt (IBM Cloud Logs ingestion and query) @ v1), protocol `ibmRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `IngestSingles` | L0 | — | `logs.logs-data.write` | — | none | control |
-| `Query` | L0 | — | `logs.logs-data.read` | — | none | control |
+| `IngestSingles` | L1 | ✔ | `logs.logs-data.write` | custom | none | data |
+| `Query` | L1 | ✔ | `logs.logs-data.read` | custom | none | data |
 
 ### ibm-monitoring
 
-monitoring — `mcle-svc-ibm-monitoring` — spec `specs/ibm/api/monitoring.json` (openapi, TODO: upstream repo @ TODO), protocol `ibmRest`
+Cloud Monitoring (Prometheus remote write and query API) — `mcle-svc-ibm-monitoring` — spec `specs/ibm/api/monitoring.json` (openapi, MCLE-authored excerpt (IBM Cloud Monitoring Prometheus endpoints) @ v1), protocol `ibmRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `LabelValues` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `Labels` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `QueryGet` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `QueryPost` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `QueryRangeGet` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `QueryRangePost` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `RemoteWrite` | L0 | — | `sysdig-monitor.metrics.write` | — | none | control |
-| `Series` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
+| `LabelValues` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `Labels` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryGet` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryPost` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryRangeGet` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryRangePost` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `RemoteWrite` | L1 | ✔ | `sysdig-monitor.metrics.write` | custom | none | data |
+| `Series` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
 
 ### ibm-resourcecontroller
 

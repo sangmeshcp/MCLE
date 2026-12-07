@@ -115,6 +115,13 @@ license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"
 
 [[spec]]
+path = "specs/aws/api/httpendpoints.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"
+
+[[spec]]
 path = "specs/aws/api/imds.json"
 source = "MCLE-authored (see x-mcle-excerpt in the file)"
 format = "openapi"

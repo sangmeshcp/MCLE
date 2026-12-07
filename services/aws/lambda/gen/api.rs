@@ -71,8 +71,8 @@ pub trait Api: Send + Sync {
     async fn create_function_url_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateFunctionUrlConfigRequest>,
+    ) -> Result<CreateFunctionUrlConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_alias(
@@ -141,7 +141,7 @@ pub trait Api: Send + Sync {
     async fn delete_function_url_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteFunctionUrlConfigRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -274,8 +274,8 @@ pub trait Api: Send + Sync {
     async fn get_function_url_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetFunctionUrlConfigRequest>,
+    ) -> Result<GetFunctionUrlConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_layer_version(
@@ -393,8 +393,8 @@ pub trait Api: Send + Sync {
     async fn list_function_url_configs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListFunctionUrlConfigsRequest>,
+    ) -> Result<ListFunctionUrlConfigsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_function_versions_by_capacity_provider(
@@ -645,8 +645,8 @@ pub trait Api: Send + Sync {
     async fn update_function_url_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateFunctionUrlConfigRequest>,
+    ) -> Result<UpdateFunctionUrlConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
 }
@@ -727,7 +727,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_FUNCTION_URL_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateFunctionUrlConfigRequest = decode(&input.body)?;
             encode(
                 api.create_function_url_config(ctx, Request { body, raw: input })
                     .await?,
@@ -794,7 +794,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_FUNCTION_URL_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteFunctionUrlConfigRequest = decode(&input.body)?;
             encode(
                 api.delete_function_url_config(ctx, Request { body, raw: input })
                     .await?,
@@ -921,7 +921,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_FUNCTION_URL_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetFunctionUrlConfigRequest = decode(&input.body)?;
             encode(
                 api.get_function_url_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1028,7 +1028,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_FUNCTION_URL_CONFIGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListFunctionUrlConfigsRequest = decode(&input.body)?;
             encode(
                 api.list_function_url_configs(ctx, Request { body, raw: input })
                     .await?,
@@ -1268,7 +1268,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_FUNCTION_URL_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateFunctionUrlConfigRequest = decode(&input.body)?;
             encode(
                 api.update_function_url_config(ctx, Request { body, raw: input })
                     .await?,

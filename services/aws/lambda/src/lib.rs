@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod triggers;
+mod urls;
 
 use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use bytes::Bytes;
@@ -50,6 +51,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         pollers: triggers::Pollers::default(),
     });
     triggers::register(&lam);
+    urls::register(&lam);
     Arc::new(Facade(lam))
 }
 
@@ -504,6 +506,9 @@ impl Lambda {
             return Ok(OpOutput::json_status(202, json!({"Status": 202})));
         }
         let (rec, q) = self.target(ctx, input)?;
+        if op.contains("FunctionUrlConfig") {
+            return self.url_op(ctx, op, input, &rec, q.as_deref());
+        }
         let arn = rec.body["FunctionArn"]
             .as_str()
             .unwrap_or_default()

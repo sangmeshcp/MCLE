@@ -9,6 +9,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Load balancers and function URLs:** ELBv2 listener rules and target registration, and
+  Lambda function URLs. HTTP sent to a load balancer's DNS name is routed through its rules
+  to fixed responses, redirects or Lambda targets; function URLs invoke their function with
+  payload format 2.0.
 - **DNS server:** an authoritative DNS server over UDP and TCP (port 5353, `--dns-port`) that
   answers for zones created through Route 53, Azure DNS and Private DNS, Cloud DNS, OCI DNS and
   IBM DNS Services, so applications can resolve the names they create.

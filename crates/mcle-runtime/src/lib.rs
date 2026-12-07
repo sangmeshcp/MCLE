@@ -6,10 +6,10 @@ pub mod zip;
 
 use bytes::Bytes;
 use mcle_sdk::traits::FunctionSpec;
-use mcle_sdk::{CloudError, FunctionRuntime};
+use mcle_sdk::{CloudError, FunctionRuntime, RequestContext};
 use serde_json::json;
 use std::collections::{BTreeMap, HashMap};
-use std::sync::{OnceLock, RwLock};
+use std::sync::{Arc, OnceLock, RwLock};
 use std::time::{Duration, Instant};
 
 pub use process::ProcessRuntime;
@@ -182,11 +182,16 @@ impl Outcome {
     }
 }
 
+/// Builds the invocation for a function a facade owns: `(context, reference, payload)`, where
+/// the reference is whatever the kind names functions by (an ARN, a URL ID).
+pub type TargetResolver = dyn Fn(&RequestContext, &str, Bytes) -> Option<Invocation> + Send + Sync;
+
 /// The process-wide function host every compute facade invokes through.
 pub struct Functions {
     pub mode: FunctionsMode,
     pub mock: MockRuntime,
     process: ProcessRuntime,
+    targets: RwLock<HashMap<String, Arc<TargetResolver>>>,
 }
 
 impl Functions {
@@ -203,6 +208,7 @@ impl Functions {
                 mode,
                 mock: MockRuntime::default(),
                 process: ProcessRuntime::default(),
+                targets: RwLock::default(),
             }
         })
     }
@@ -222,6 +228,27 @@ impl Functions {
             return Outcome::ok(inv.request_id.clone(), body, String::new(), start);
         }
         self.process.invoke(inv).await
+    }
+
+    /// Lets other facades invoke functions of `kind` (`aws:lambda`) without depending on the
+    /// facade that owns them. A later registration for the same kind replaces the earlier one.
+    pub fn register_target(&self, kind: &str, resolver: Arc<TargetResolver>) {
+        if let Ok(mut t) = self.targets.write() {
+            t.insert(kind.to_string(), resolver);
+        }
+    }
+
+    /// Invokes the function `reference` names under `kind`, or `None` when there is none.
+    pub async fn invoke_target(
+        &self,
+        kind: &str,
+        ctx: &RequestContext,
+        reference: &str,
+        payload: Bytes,
+    ) -> Option<Outcome> {
+        let resolver = self.targets.read().ok()?.get(kind)?.clone();
+        let inv = resolver(ctx, reference, payload)?;
+        Some(self.invoke(&inv).await)
     }
 
     /// Stops warm workers after a function's code or configuration changes or it is deleted.

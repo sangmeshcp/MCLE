@@ -276,18 +276,27 @@ fn esm_context(esm: &Value, sb: &SandboxId, host: &mcle_sdk::Host) -> RequestCon
 }
 
 impl Lambda {
-    /// An asynchronous invocation built for `target` (a name or ARN, optionally qualified).
+    /// An invocation built for `target` (a name or ARN, optionally qualified).
     pub(crate) fn prepare(
         &self,
         ctx: &RequestContext,
         target: &str,
         payload: Value,
     ) -> Option<mcle_runtime::Invocation> {
+        self.prepare_raw(ctx, target, bytes::Bytes::from(payload.to_string()))
+    }
+
+    pub(crate) fn prepare_raw(
+        &self,
+        ctx: &RequestContext,
+        target: &str,
+        payload: bytes::Bytes,
+    ) -> Option<mcle_runtime::Invocation> {
         let (name, q) = parse_name(target);
         let rec = self.record(ctx, &name).ok()?;
         let (cfg, version) = self.resolve(&rec, q.as_deref()).ok()?;
         let input = OpInput {
-            raw: bytes::Bytes::from(payload.to_string()),
+            raw: payload,
             ..Default::default()
         };
         Some(self.invocation(ctx, &rec, &cfg, &version, &input))

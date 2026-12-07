@@ -189,3 +189,23 @@ level = "L2"
 [ops.DeleteEventSourceMapping]
 custom = true
 level = "L2"
+
+[ops.CreateFunctionUrlConfig]
+custom = true
+level = "L2"
+
+[ops.GetFunctionUrlConfig]
+custom = true
+level = "L2"
+
+[ops.UpdateFunctionUrlConfig]
+custom = true
+level = "L2"
+
+[ops.DeleteFunctionUrlConfig]
+custom = true
+level = "L2"
+
+[ops.ListFunctionUrlConfigs]
+custom = true
+level = "L2"

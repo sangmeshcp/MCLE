@@ -187,7 +187,14 @@ impl CloudAdapter for AwsAdapter {
     }
 
     fn normalize_head(&self, head: RequestHead) -> RequestHead {
-        path_style(head)
+        match http_endpoint(&head.host) {
+            Some(host) => {
+                let mut head = head;
+                head.path = format!("{HTTP_ENDPOINTS}{host}{}", head.path);
+                head
+            }
+            None => path_style(head),
+        }
     }
 
     fn route_request<'a>(&self, head: &'a RequestHead, body: &'a Value) -> RouteRequest<'a> {
@@ -197,7 +204,11 @@ impl CloudAdapter for AwsAdapter {
             query_keys: Vec::new(),
             target: head.header("x-amz-target"),
             action: body.get("Action").and_then(Value::as_str),
-            service_hint: signing_service(head),
+            service_hint: if head.path.starts_with(HTTP_ENDPOINTS) {
+                Some("httpendpoints")
+            } else {
+                signing_service(head)
+            },
         }
     }
 
@@ -443,6 +454,23 @@ fn signing_service(head: &RequestHead) -> Option<&str> {
             cred.split("%2F").nth(3)
         })
         .filter(|s| !s.is_empty() && !s.contains('%'))
+}
+
+const HTTP_ENDPOINTS: &str = "/_aws-http/";
+
+/// The host (lower case, without port) when it names a load balancer or a Lambda function URL:
+/// `*.elb.amazonaws.com`, `*.lambda-url.<region>.on.aws`, or the same under `.localhost`.
+fn http_endpoint(host: &str) -> Option<String> {
+    let name = host
+        .rsplit_once(':')
+        .filter(|(_, p)| p.bytes().all(|b| b.is_ascii_digit()))
+        .map_or(host, |(n, _)| n)
+        .to_ascii_lowercase();
+    let hit = name.ends_with(".elb.amazonaws.com")
+        || name.ends_with(".elb.localhost")
+        || (name.contains(".lambda-url.")
+            && (name.ends_with(".on.aws") || name.ends_with(".localhost")));
+    hit.then_some(name)
 }
 
 fn path_style(mut head: RequestHead) -> RequestHead {

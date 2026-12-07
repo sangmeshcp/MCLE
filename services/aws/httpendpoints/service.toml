@@ -1,0 +1,56 @@
+[service]
+cloud = "aws"
+name = "httpendpoints"
+display = "Application Load Balancer and Lambda function URL endpoints"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+protocol = "http"
+signing_name = "httpendpoints"
+
+[service.api]
+source = "MCLE-authored (ELB user guide: Lambda targets; Lambda developer guide: function URLs)"
+format = "openapi"
+spec = "specs/aws/api/httpendpoints.json"
+version = "latest"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.HttpGetRoot]
+custom = true
+
+[ops.HttpPostRoot]
+custom = true
+
+[ops.HttpPutRoot]
+custom = true
+
+[ops.HttpPatchRoot]
+custom = true
+
+[ops.HttpDeleteRoot]
+custom = true
+
+[ops.HttpHeadRoot]
+custom = true
+
+[ops.HttpGetPath]
+custom = true
+
+[ops.HttpPostPath]
+custom = true
+
+[ops.HttpPutPath]
+custom = true
+
+[ops.HttpPatchPath]
+custom = true
+
+[ops.HttpDeletePath]
+custom = true
+
+[ops.HttpHeadPath]
+custom = true

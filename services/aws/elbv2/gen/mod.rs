@@ -136,12 +136,15 @@ pub static OPS: [OpMeta; 51] = [
         name: "CreateRule",
         iam_action: IamAction("elasticloadbalancing:CreateRule"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "rule",
+            verb: CrudVerb::Create,
+        }),
     },
     OpMeta {
         name: "CreateTargetGroup",
@@ -199,13 +202,16 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DeleteRule",
         iam_action: IamAction("elasticloadbalancing:DeleteRule"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("RuleArn"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "rule",
+            verb: CrudVerb::Delete,
+        }),
     },
     OpMeta {
         name: "DeleteSharedTrustStoreAssociation",
@@ -247,7 +253,7 @@ pub static OPS: [OpMeta; 51] = [
         name: "DeregisterTargets",
         iam_action: IamAction("elasticloadbalancing:DeregisterTargets"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -347,12 +353,15 @@ pub static OPS: [OpMeta; 51] = [
         name: "DescribeRules",
         iam_action: IamAction("elasticloadbalancing:DescribeRules"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "rule",
+            verb: CrudVerb::List,
+        }),
     },
     OpMeta {
         name: "DescribeSSLPolicies",
@@ -408,7 +417,7 @@ pub static OPS: [OpMeta; 51] = [
         name: "DescribeTargetHealth",
         iam_action: IamAction("elasticloadbalancing:DescribeTargetHealth"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -590,7 +599,7 @@ pub static OPS: [OpMeta; 51] = [
         name: "RegisterTargets",
         iam_action: IamAction("elasticloadbalancing:RegisterTargets"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -886,8 +895,9 @@ pub static ROUTES: RouteTable = RouteTable {
     ],
 };
 
-pub static CRUD_RESOURCES: [CrudResource; 3] = [
+pub static CRUD_RESOURCES: [CrudResource; 4] = [
     CrudResource { type_name: "listener", hints: &[("arn_output", "ListenerArn"), ("arn_template", "arn:{partition}:elasticloadbalancing:{region}:{account}:listener/app/mcle/{name}"), ("defaults", "{\"Certificates\":[],\"Tags\":[],\"Attributes\":[{\"Key\":\"tcp.idle_timeout.seconds\",\"Value\":\"350\"}]}"), ("display", "ELB"), ("id_field", "ListenerArn"), ("id_template", "{rand16}"), ("list_field", "Listeners"), ("list_match.DescribeListeners", "ListenerArns=ListenerArn;LoadBalancerArn=LoadBalancerArn"), ("list_missing.DescribeListeners", "ListenerNotFound"), ("name_output", ""), ("not_found_code", "ListenerNotFound"), ("returns", "record"), ("returns.DeleteListener", "empty"), ("returns.DescribeListenerAttributes", "fields:Attributes"), ("wrap", "Listeners[]"), ("wrap.DescribeListenerAttributes", ""), ("xml.map.AuthenticationRequestExtraParams", "1"), ("xml.ns", "http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/")] },
     CrudResource { type_name: "load_balancer", hints: &[("arn_output", "LoadBalancerArn"), ("arn_template", "arn:{partition}:elasticloadbalancing:{region}:{account}:loadbalancer/app/{name}/{rand16}"), ("created_field", "CreatedTime"), ("defaults", "{\"Scheme\":\"internet-facing\",\"Type\":\"application\",\"IpAddressType\":\"ipv4\",\"State\":{\"Code\":\"active\"},\"CanonicalHostedZoneId\":\"Z35SXDOTRQ7X7K\",\"SecurityGroups\":[],\"AvailabilityZones\":[],\"Tags\":[],\"Attributes\":[{\"Key\":\"deletion_protection.enabled\",\"Value\":\"false\"},{\"Key\":\"idle_timeout.timeout_seconds\",\"Value\":\"60\"},{\"Key\":\"routing.http2.enabled\",\"Value\":\"true\"},{\"Key\":\"access_logs.s3.enabled\",\"Value\":\"false\"},{\"Key\":\"routing.http.drop_invalid_header_fields.enabled\",\"Value\":\"false\"},{\"Key\":\"load_balancing.cross_zone.enabled\",\"Value\":\"true\"}]}"), ("display", "ELB"), ("exists_code", "DuplicateLoadBalancerName"), ("generate", "DNSName={name}-{rand10}.{region}.elb.amazonaws.com"), ("id_field", "LoadBalancerArn"), ("list_field", "LoadBalancers"), ("list_match.DescribeLoadBalancers", "LoadBalancerArns=LoadBalancerArn;Names=LoadBalancerName"), ("list_missing.DescribeLoadBalancers", "LoadBalancerNotFound"), ("list_upsert.ModifyLoadBalancerAttributes", "Attributes:Key"), ("name_field", "Name"), ("name_output", "LoadBalancerName"), ("not_found_code", "LoadBalancerNotFound"), ("redact", "Subnets,SubnetMappings,Name"), ("returns", "record"), ("returns.DeleteLoadBalancer", "empty"), ("returns.DescribeLoadBalancerAttributes", "fields:Attributes"), ("returns.ModifyLoadBalancerAttributes", "fields:Attributes"), ("wrap", "LoadBalancers[]"), ("wrap.DescribeLoadBalancerAttributes", ""), ("wrap.ModifyLoadBalancerAttributes", ""), ("xml.ns", "http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/")] },
+    CrudResource { type_name: "rule", hints: &[("arn_output", "RuleArn"), ("arn_template", "arn:{partition}:elasticloadbalancing:{region}:{account}:listener-rule/app/mcle/{name}"), ("defaults", "{\"IsDefault\":false,\"Tags\":[]}"), ("display", "ELB"), ("id_field", "RuleArn"), ("id_template", "{rand16}"), ("internal", "ListenerArn"), ("list_field", "Rules"), ("list_match.DescribeRules", "RuleArns=RuleArn;ListenerArn=_ListenerArn"), ("list_missing.DescribeRules", "RuleNotFound"), ("name_output", ""), ("not_found_code", "RuleNotFound"), ("returns", "record"), ("returns.DeleteRule", "empty"), ("wrap", "Rules[]"), ("xml.map.AuthenticationRequestExtraParams", "1"), ("xml.ns", "http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/")] },
     CrudResource { type_name: "target_group", hints: &[("arn_output", "TargetGroupArn"), ("arn_template", "arn:{partition}:elasticloadbalancing:{region}:{account}:targetgroup/{name}/{rand16}"), ("defaults", "{\"Protocol\":\"HTTP\",\"HealthCheckProtocol\":\"HTTP\",\"HealthCheckPort\":\"traffic-port\",\"HealthCheckEnabled\":true,\"HealthCheckIntervalSeconds\":30,\"HealthCheckTimeoutSeconds\":5,\"HealthyThresholdCount\":5,\"UnhealthyThresholdCount\":2,\"HealthCheckPath\":\"/\",\"Matcher\":{\"HttpCode\":\"200\"},\"TargetType\":\"instance\",\"ProtocolVersion\":\"HTTP1\",\"IpAddressType\":\"ipv4\",\"LoadBalancerArns\":[],\"Tags\":[],\"Attributes\":[{\"Key\":\"deregistration_delay.timeout_seconds\",\"Value\":\"300\"},{\"Key\":\"stickiness.enabled\",\"Value\":\"false\"},{\"Key\":\"stickiness.type\",\"Value\":\"lb_cookie\"},{\"Key\":\"load_balancing.algorithm.type\",\"Value\":\"round_robin\"},{\"Key\":\"slow_start.duration_seconds\",\"Value\":\"0\"}]}"), ("display", "ELB"), ("exists_code", "DuplicateTargetGroupName"), ("id_field", "TargetGroupArn"), ("list_field", "TargetGroups"), ("list_match.DescribeTargetGroups", "TargetGroupArns=TargetGroupArn;Names=TargetGroupName;LoadBalancerArn=LoadBalancerArns"), ("list_missing.DescribeTargetGroups", "TargetGroupNotFound"), ("list_upsert.ModifyTargetGroupAttributes", "Attributes:Key"), ("name_field", "Name"), ("name_output", "TargetGroupName"), ("not_found_code", "TargetGroupNotFound"), ("redact", "Name"), ("returns", "record"), ("returns.DeleteTargetGroup", "empty"), ("returns.DescribeTargetGroupAttributes", "fields:Attributes"), ("returns.ModifyTargetGroupAttributes", "fields:Attributes"), ("wrap", "TargetGroups[]"), ("wrap.DescribeTargetGroupAttributes", ""), ("wrap.ModifyTargetGroupAttributes", ""), ("xml.ns", "http://elasticloadbalancing.amazonaws.com/doc/2015-12-01/")] },
 ];
