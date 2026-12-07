@@ -5,6 +5,7 @@ pub mod gen;
 
 use mcle_cloud_aws::query::xml_output;
 use mcle_cloud_aws::xml;
+use mcle_engine_dns::{DnsEngine, RecordSet};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -19,6 +20,7 @@ const NS: &str = "https://route53.amazonaws.com/doc/2013-04-01/";
 /// Hosted zones and record sets, stored in wire form (element names as keys).
 pub struct Route53 {
     host: Host,
+    dns: DnsEngine,
     zones: Store<Value>,
     records: Store<Value>,
 }
@@ -26,6 +28,7 @@ pub struct Route53 {
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Route53 {
         host: host.clone(),
+        dns: DnsEngine::new(host),
         zones: Store::new(host.state.clone(), "aws-route53-zones"),
         records: Store::new(host.state.clone(), "aws-route53-records"),
     })
@@ -165,6 +168,55 @@ impl Route53 {
             )
         });
         all
+    }
+
+    /// Publishes the account's zones to the DNS server. Alias records are served as CNAMEs to
+    /// their target.
+    fn publish(&self, ctx: &RequestContext) -> Result<(), CloudError> {
+        let account = Self::account(ctx);
+        let prefix = format!("aws/{account}/");
+        let live: Vec<(String, Value)> = self.zones.list(&ctx.sandbox, &format!("{account}/"));
+        for (key, _) in self.dns.zones(&ctx.sandbox) {
+            let id = key.strip_prefix(&prefix).unwrap_or_default();
+            if key.starts_with(&prefix) && !live.iter().any(|(k, _)| k.ends_with(&format!("/{id}")))
+            {
+                self.dns.delete_zone(&ctx.sandbox, &key);
+            }
+        }
+        for (key, z) in live {
+            let id = key.rsplit('/').next().unwrap_or_default();
+            let hz = &z["HostedZone"];
+            let private = hz["Config"]["PrivateZone"].as_str() == Some("true")
+                || hz["Config"]["PrivateZone"] == json!(true);
+            let records = self
+                .record_sets(ctx, id)
+                .iter()
+                .filter_map(|r| {
+                    let name = fqdn(r["Name"].as_str()?);
+                    let ttl = r["TTL"]
+                        .as_str()
+                        .and_then(|t| t.parse().ok())
+                        .or(r["TTL"].as_u64().and_then(|t| u32::try_from(t).ok()))
+                        .unwrap_or(300);
+                    if let Some(target) = r["AliasTarget"]["DNSName"].as_str() {
+                        return Some(RecordSet::new(&name, "CNAME", 60, vec![fqdn(target)]));
+                    }
+                    let values = items(r.get("ResourceRecords"), "ResourceRecord")
+                        .iter()
+                        .filter_map(|v| v["Value"].as_str().map(str::to_string))
+                        .collect();
+                    Some(RecordSet::new(&name, r["Type"].as_str()?, ttl, values))
+                })
+                .collect();
+            self.dns.put_zone(
+                &ctx.sandbox,
+                &format!("{prefix}{id}"),
+                hz["Name"].as_str().unwrap_or_default(),
+                private,
+                records,
+            )?;
+        }
+        Ok(())
     }
 
     fn create_zone(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
@@ -476,10 +528,29 @@ impl ServiceFacade for Route53 {
             .or(input.param("HostedZoneId"))
             .unwrap_or_default()
             .to_string();
-        match meta.name {
-            "CreateHostedZone" => self.create_zone(ctx, &input),
+        let out = self.serve(ctx, meta.name, &id, &input)?;
+        if matches!(
+            meta.name,
+            "CreateHostedZone" | "DeleteHostedZone" | "ChangeResourceRecordSets"
+        ) {
+            self.publish(ctx)?;
+        }
+        Ok(out)
+    }
+}
+
+impl Route53 {
+    fn serve(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+        id: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        match name {
+            "CreateHostedZone" => self.create_zone(ctx, input),
             "GetHostedZone" => {
-                let zone = self.zone(ctx, &id)?;
+                let zone = self.zone(ctx, id)?;
                 Ok(respond(
                     200,
                     "GetHostedZoneResponse",
@@ -506,7 +577,7 @@ impl ServiceFacade for Route53 {
                 ))
             }
             "UpdateHostedZoneComment" => {
-                let mut zone = self.zone(ctx, &id)?;
+                let mut zone = self.zone(ctx, id)?;
                 let req = input
                     .body
                     .get("UpdateHostedZoneCommentRequest")
@@ -514,7 +585,7 @@ impl ServiceFacade for Route53 {
                 zone["HostedZone"]["Config"]["Comment"] =
                     req.get("Comment").cloned().unwrap_or(json!(""));
                 self.zones
-                    .put(&ctx.sandbox, &Self::zone_key(ctx, &id), &zone)?;
+                    .put(&ctx.sandbox, &Self::zone_key(ctx, id), &zone)?;
                 Ok(respond(
                     200,
                     "UpdateHostedZoneCommentResponse",
@@ -522,9 +593,9 @@ impl ServiceFacade for Route53 {
                 ))
             }
             "DeleteHostedZone" => {
-                let zone = self.zone(ctx, &id)?;
+                let zone = self.zone(ctx, id)?;
                 let name = zone["HostedZone"]["Name"].as_str().unwrap_or_default();
-                let records = self.record_sets(ctx, &id);
+                let records = self.record_sets(ctx, id);
                 let custom = records.iter().any(|r| {
                     r["Name"] != name || !matches!(r["Type"].as_str(), Some("SOA" | "NS"))
                 });
@@ -537,9 +608,9 @@ impl ServiceFacade for Route53 {
                 }
                 for r in &records {
                     self.records
-                        .delete(&ctx.sandbox, &Self::record_key(ctx, &id, r));
+                        .delete(&ctx.sandbox, &Self::record_key(ctx, id, r));
                 }
-                self.zones.delete(&ctx.sandbox, &Self::zone_key(ctx, &id));
+                self.zones.delete(&ctx.sandbox, &Self::zone_key(ctx, id));
                 Ok(respond(
                     200,
                     "DeleteHostedZoneResponse",
@@ -550,15 +621,15 @@ impl ServiceFacade for Route53 {
                 200,
                 "GetChangeResponse",
                 &json!({ "ChangeInfo": {
-                    "Id": format!("/change/{}", strip_id(&id)),
+                    "Id": format!("/change/{}", strip_id(id)),
                     "Status": "INSYNC",
                     "SubmittedAt": self.now(),
                 }}),
             )),
-            "ChangeResourceRecordSets" => self.change_records(ctx, &id, &input),
-            "ListResourceRecordSets" => self.list_records(ctx, &id, &input),
-            "ChangeTagsForResource" => self.tags(ctx, &input, true),
-            "ListTagsForResource" => self.tags(ctx, &input, false),
+            "ChangeResourceRecordSets" => self.change_records(ctx, id, input),
+            "ListResourceRecordSets" => self.list_records(ctx, id, input),
+            "ChangeTagsForResource" => self.tags(ctx, input, true),
+            "ListTagsForResource" => self.tags(ctx, input, false),
             _ => Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         }
     }

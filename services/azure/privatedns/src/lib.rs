@@ -5,6 +5,7 @@ pub mod gen;
 
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants, seed_child};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_dns::DnsEngine;
 use mcle_sdk::{
     CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, ServiceFacade, ServiceManifest,
@@ -16,6 +17,7 @@ use std::sync::Arc;
 /// set, record sets report their FQDN, and deleting a zone deletes its children.
 pub struct Dns {
     generic: GenericCrudFacade,
+    dns: DnsEngine,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -31,6 +33,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             &gen::CRUD_RESOURCES,
             shaper,
         ),
+        dns: DnsEngine::new(host),
     })
 }
 
@@ -113,6 +116,16 @@ impl ServiceFacade for Dns {
                 }
             }
             _ => {}
+        }
+        if binding.verb != CrudVerb::Read && binding.verb != CrudVerb::List {
+            mcle_cloud_azure::dns::publish(
+                engine,
+                &self.dns,
+                sb,
+                "private_zone",
+                "azure/privatedns/",
+                true,
+            )?;
         }
         Ok(out)
     }

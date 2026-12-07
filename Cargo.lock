@@ -1366,6 +1366,7 @@ dependencies = [
  "mcle-sdk",
  "mcle-testkit",
  "mcle-wire-amqp",
+ "mcle-wire-dns",
  "mcle-wire-kafka",
  "mcle-wire-oci-distribution",
  "rsa",
@@ -1401,6 +1402,7 @@ dependencies = [
  "bytes",
  "mcle-core",
  "mcle-engine-crud",
+ "mcle-engine-dns",
  "mcle-engine-telemetry",
  "mcle-identity",
  "mcle-sdk",
@@ -1502,6 +1504,16 @@ version = "0.1.0"
 dependencies = [
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "mcle-engine-dns"
+version = "0.1.0"
+dependencies = [
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -2101,6 +2113,7 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
+ "mcle-engine-dns",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2432,6 +2445,7 @@ dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-engine-dns",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2660,6 +2674,7 @@ dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-engine-dns",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2965,6 +2980,7 @@ dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-dns",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -3415,6 +3431,7 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
+ "mcle-engine-dns",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -3724,6 +3741,7 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
+ "mcle-engine-dns",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -4037,6 +4055,18 @@ dependencies = [
  "time",
  "tokio",
  "tokio-rustls",
+ "tracing",
+]
+
+[[package]]
+name = "mcle-wire-dns"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-core",
+ "mcle-engine-dns",
+ "mcle-sdk",
+ "tokio",
  "tracing",
 ]
 

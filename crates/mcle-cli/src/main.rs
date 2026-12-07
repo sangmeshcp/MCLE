@@ -179,7 +179,8 @@ struct ServerArgs {
     /// 0 picks a free port; see --port-file.
     #[arg(long, env = "MCLE_PORT")]
     port: Option<u16>,
-    /// Write `{"http": <port>, "url": ..., "kafka": <port>, "amqp": <port>}` here once listening.
+    /// Write `{"http": <port>, "url": ..., "kafka": <port>, "amqp": <port>, ...}` here once
+    /// listening.
     #[arg(long, env = "MCLE_PORT_FILE")]
     port_file: Option<PathBuf>,
     /// Host used in generated URLs (e.g. a CI service alias).
@@ -232,6 +233,13 @@ struct ServerArgs {
     /// Do not serve the container registry.
     #[arg(long, env = "MCLE_NO_REGISTRY")]
     no_registry: bool,
+    /// DNS port (UDP and TCP) for zones created through the cloud DNS APIs: 5353 for `start`,
+    /// otherwise (or with `--port 0`) a free port.
+    #[arg(long, env = "MCLE_DNS_PORT")]
+    dns_port: Option<u16>,
+    /// Do not serve DNS.
+    #[arg(long, env = "MCLE_NO_DNS")]
+    no_dns: bool,
     /// Container CLI (`docker`, `podman` or a path) that runs database and cache servers for
     /// managed database instances. Off by default.
     #[arg(long, env = "MCLE_SIDECARS")]
@@ -320,6 +328,11 @@ fn start_registry(a: &ServerArgs, gw: &Arc<Gateway>, default_port: u16) -> Resul
         default_port,
         "the registry",
     )
+}
+
+fn start_dns(a: &ServerArgs, gw: &Arc<Gateway>, default_port: u16) -> Result<(), Failure> {
+    let server = mcle_wire_dns::DnsServer::new(gw.host());
+    serve_wire(a, gw, Arc::new(server), a.dns_port, default_port, "DNS")
 }
 
 fn init_logging(format: &str) {
@@ -419,6 +432,9 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
     if !a.no_registry {
         start_registry(a, &gw, default_port)?;
     }
+    if !a.no_dns {
+        start_dns(a, &gw, default_port)?;
+    }
     if let Some(pf) = &a.port_file {
         let doc = json!({
             "http": running.addr.port(),
@@ -426,6 +442,7 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
             "kafka": gw.port("kafka"),
             "amqp": gw.port("amqp"),
             "registry": gw.port("registry"),
+            "dns": gw.port("dns"),
         });
         std::fs::write(pf, doc.to_string())
             .map_err(|e| Failure::Config(format!("port file: {e}")))?;
@@ -503,6 +520,9 @@ fn env_pairs(gw: &Gateway) -> Vec<(String, String)> {
     }
     if let Some(p) = gw.port("registry") {
         out.push(("MCLE_REGISTRY".to_string(), format!("{host}:{p}")));
+    }
+    if let Some(p) = gw.port("dns") {
+        out.push(("MCLE_DNS".to_string(), format!("{host}:{p}")));
     }
     if let Some(ca) = gw.ca() {
         out.extend(trust_env(&ca));

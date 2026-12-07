@@ -10,6 +10,7 @@ base64.workspace = true
 bytes.workspace = true
 serde_json.workspace = true
 mcle-engine-crud.workspace = true
+mcle-engine-dns.workspace = true
 mcle-engine-telemetry.workspace = true
 mcle-identity.workspace = true
 mcle-sdk.workspace = true
