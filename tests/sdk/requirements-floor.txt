@@ -45,3 +45,5 @@ oras==0.2.38
 azure-containerregistry==1.1.0
 google-cloud-artifact-registry==1.16.0
 ibm-container-registry==1.1.5
+google-cloud-firestore==2.16.0
+google-cloud-datastore==2.20.0

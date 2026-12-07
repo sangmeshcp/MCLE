@@ -1,0 +1,50 @@
+[service]
+cloud = "gcp"
+name = "datastore"
+display = "Datastore (Firestore in Datastore mode)"
+tier = "T1"
+engines = ["kvdoc"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+
+[service.api]
+source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (datastore/v1)"
+format = "discovery"
+spec = "specs/gcp/api/datastore.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops."projects.lookup"]
+custom = true
+level = "L2"
+
+[ops."projects.commit"]
+custom = true
+level = "L2"
+
+[ops."projects.allocateIds"]
+custom = true
+level = "L2"
+
+[ops."projects.reserveIds"]
+custom = true
+level = "L2"
+
+[ops."projects.beginTransaction"]
+custom = true
+level = "L2"
+
+[ops."projects.rollback"]
+custom = true
+level = "L2"
+
+[ops."projects.runQuery"]
+custom = true
+level = "L2"
+
+[ops."projects.runAggregationQuery"]
+custom = true
+level = "L2"

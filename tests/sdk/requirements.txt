@@ -43,3 +43,5 @@ oras
 azure-containerregistry
 google-cloud-artifact-registry
 ibm-container-registry
+google-cloud-firestore
+google-cloud-datastore

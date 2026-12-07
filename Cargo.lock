@@ -1263,7 +1263,9 @@ dependencies = [
  "mcle-svc-gcp-cloudtasks",
  "mcle-svc-gcp-compute",
  "mcle-svc-gcp-container",
+ "mcle-svc-gcp-datastore",
  "mcle-svc-gcp-dns",
+ "mcle-svc-gcp-firestore",
  "mcle-svc-gcp-iam",
  "mcle-svc-gcp-iamcredentials",
  "mcle-svc-gcp-iamv2",
@@ -2801,6 +2803,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-gcp-datastore"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-engine-kvdoc",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+]
+
+[[package]]
 name = "mcle-svc-gcp-dns"
 version = "0.1.0"
 dependencies = [
@@ -2812,6 +2827,19 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-firestore"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-engine-kvdoc",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
 ]
 
 [[package]]

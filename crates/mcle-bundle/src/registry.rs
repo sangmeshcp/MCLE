@@ -81,7 +81,9 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "cloudtasks", "gcp-cloudtasks"),
     ("gcp", "compute", "gcp-compute"),
     ("gcp", "container", "gcp-container"),
+    ("gcp", "datastore", "gcp-datastore"),
     ("gcp", "dns", "gcp-dns"),
+    ("gcp", "firestore", "gcp-firestore"),
     ("gcp", "iam", "gcp-iam"),
     ("gcp", "iamcredentials", "gcp-iamcredentials"),
     ("gcp", "iamv2", "gcp-iamv2"),
@@ -365,8 +367,14 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-container")]
         p.services
             .push(mcle_svc_gcp_container::facade(host, &*adapter));
+        #[cfg(feature = "gcp-datastore")]
+        p.services
+            .push(mcle_svc_gcp_datastore::facade(host, &*adapter));
         #[cfg(feature = "gcp-dns")]
         p.services.push(mcle_svc_gcp_dns::facade(host, &*adapter));
+        #[cfg(feature = "gcp-firestore")]
+        p.services
+            .push(mcle_svc_gcp_firestore::facade(host, &*adapter));
         #[cfg(feature = "gcp-iam")]
         p.services.push(mcle_svc_gcp_iam::facade(host, &*adapter));
         #[cfg(feature = "gcp-iamcredentials")]

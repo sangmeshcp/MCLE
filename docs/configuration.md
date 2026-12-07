@@ -268,6 +268,34 @@ CosmosClient("http://myacct.documents.azure.com:80/", credential=key,
 Items are limited to 2 MB. Throughput, request units, change feed, stored procedures,
 triggers and user-defined functions are not emulated.
 
+## Firestore and Datastore
+
+Firestore (native mode) is served on the emulator's root under `/v1/projects/…/databases/…/documents`,
+and Datastore (Firestore in Datastore mode) under `/v1/projects/{project}:lookup` and the other
+`projects` methods. Any database id, including `(default)`, works without creating it first.
+Use the REST transport of the generated clients:
+
+```python
+from google.cloud.firestore_v1.services.firestore import FirestoreClient
+FirestoreClient(transport="rest", credentials=AnonymousCredentials(),
+                client_options=ClientOptions(api_endpoint="http://localhost:4700"))
+```
+
+- Firestore documents: get, list, create, patch with update masks and preconditions, delete,
+  batch get, commit and batch write with field transforms (server time, increment, maximum,
+  minimum, array union and removal), and collection id listing.
+- Firestore queries: field, unary and composite (`AND`/`OR`) filters including `in`,
+  `not-in` and `array-contains-any`; ordering with the implicit `__name__` order; cursors,
+  offset, limit, projection and collection group queries; `count`, `sum` and `avg`
+  aggregations.
+- Datastore: lookup, commit (insert, update, upsert, delete, with `baseVersion` conflict
+  detection), allocate and reserve ids, namespaces, structured queries with property,
+  composite and ancestor filters, projections, `distinctOn`, cursors and aggregations.
+
+Transactions are accepted and commits are atomic, but reads in a transaction do not lock.
+The gRPC transport, listeners and real-time updates, GQL queries and Datastore property
+transforms are not emulated.
+
 ## Determinism
 
 Use `--seed` and `--clock fixed:...` together for reproducible tests. Generated IDs, ARNs,

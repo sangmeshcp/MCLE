@@ -49,6 +49,17 @@ facade; Cosmos DB, Azure Tables, Firestore, Datastore, OCI NoSQL and Cloudant ar
   aggregates, `GROUP BY` and `DISTINCT` itself and returns final results. Transactional
   batches use the engine's `write_sequential`, because one batch may touch an item more than
   once.
+- **Firestore** keeps each database in one container. A document's partition key is its
+  collection path and its sort key its id, so listing a collection is one partition read
+  and collection group queries scan the database. Commit times only grow, so every write
+  changes the update time. Server-streaming methods (`runQuery`, `batchGet`) answer with a
+  JSON array, as the REST transport expects.
+- **Datastore** keeps each namespace in one container. An entity's partition key is its kind
+  and its sort key an encoding of its key path that sorts as Datastore orders keys (ids
+  before names, ids numerically), so ancestor filters are prefix matches. Entity versions
+  are commit times in microseconds.
+- **Enums.** Google's REST clients send enums as numbers (`$alt=json;enum-encoding=int`), so
+  the facades accept both numbers and names.
 - **Specs with `_overload`.** TypeSpec-generated Azure specs add `_overload=…` to query
   strings to keep paths unique. Clients never send it, so codegen drops it from routes.
 
@@ -59,7 +70,8 @@ used for `dynamodb.json`, at the same ref. The Table service spec comes from
 `Azure/azure-rest-api-specs` (MIT), at the ref the other Azure specs use. Both are recorded
 in `specs/specs.lock`. Microsoft publishes no OpenAPI for the Cosmos DB for NoSQL data
 plane, so `specs/azure/api/cosmos-nosql.json` is an MCLE-authored excerpt of operation names
-and paths, tracking the `azure-cosmos` SDK.
+and paths, tracking the `azure-cosmos` SDK. The Firestore and Datastore discovery documents
+come from `googleapis/google-api-go-client` (BSD-3-Clause), the source the other GCP specs use.
 
 ## Consequences
 

@@ -83,7 +83,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Tasks](#gcp-cloudtasks) | T1 | custom | 24 | 8 | 11 | 5 | 0 | 24/24 |
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 75 | 0 | 0 | 1025/1025 |
 | gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 16 | 0 | 0 | 71/71 |
+| gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T1 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
 | gcp | [Cloud DNS](#gcp-dns) | T1 | custom | 51 | 37 | 14 | 0 | 0 | 51/51 |
+| gcp | [Firestore (Native mode)](#gcp-firestore) | T1 | custom | 60 | 46 | 0 | 14 | 0 | 60/60 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 114 | 11 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
@@ -6882,6 +6884,31 @@ Google Kubernetes Engine — `mcle-svc-gcp-container` — spec `specs/gcp/api/co
 | `projects.zones.operations.get` | L0 | — | `container.operations.get` | — | action | control |
 | `projects.zones.operations.list` | L0 | — | `container.operations.list` | — | none | control |
 
+### gcp-datastore
+
+Datastore (Firestore in Datastore mode) — `mcle-svc-gcp-datastore` — spec `specs/gcp/api/datastore.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (datastore/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.allocateIds` | L2 | ✔ | `datastore.allocateIds` | custom | none | data |
+| `projects.beginTransaction` | L2 | ✔ | `datastore.beginTransaction` | custom | none | data |
+| `projects.commit` | L2 | ✔ | `datastore.commit` | custom | none | data |
+| `projects.export` | L0 | — | `datastore.export` | — | none | data |
+| `projects.import` | L0 | — | `datastore.import` | — | none | data |
+| `projects.indexes.create` | L0 | — | `datastore.indexes.create` | — | none | data |
+| `projects.indexes.delete` | L0 | — | `datastore.indexes.delete` | — | none | data |
+| `projects.indexes.get` | L0 | — | `datastore.indexes.get` | — | none | data |
+| `projects.indexes.list` | L0 | — | `datastore.indexes.list` | — | none | data |
+| `projects.lookup` | L2 | ✔ | `datastore.lookup` | custom | none | data |
+| `projects.operations.cancel` | L0 | — | `datastore.operations.cancel` | — | none | data |
+| `projects.operations.delete` | L0 | — | `datastore.operations.delete` | — | none | data |
+| `projects.operations.get` | L0 | — | `datastore.operations.get` | — | none | data |
+| `projects.operations.list` | L0 | — | `datastore.operations.list` | — | none | data |
+| `projects.reserveIds` | L2 | ✔ | `datastore.reserveIds` | custom | none | data |
+| `projects.rollback` | L2 | ✔ | `datastore.rollback` | custom | none | data |
+| `projects.runAggregationQuery` | L2 | ✔ | `datastore.runAggregationQuery` | custom | none | data |
+| `projects.runQuery` | L2 | ✔ | `datastore.runQuery` | custom | none | data |
+
 ### gcp-dns
 
 Cloud DNS — `mcle-svc-gcp-dns` — spec `specs/gcp/api/dns.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (dns/v1) @ v1), protocol `gcpRest`
@@ -6939,6 +6966,73 @@ Cloud DNS — `mcle-svc-gcp-dns` — spec `specs/gcp/api/dns.v1.json` (discovery
 | `responsePolicyRules.list` | L0 | — | `dns.responsePolicyRules.list` | — | none | control |
 | `responsePolicyRules.patch` | L0 | — | `dns.responsePolicyRules.update` | — | none | control |
 | `responsePolicyRules.update` | L0 | — | `dns.responsePolicyRules.update` | — | none | control |
+
+### gcp-firestore
+
+Firestore (Native mode) — `mcle-svc-gcp-firestore` — spec `specs/gcp/api/firestore.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (firestore/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.databases.backupSchedules.create` | L0 | — | `firestore.backupSchedules.create` | — | none | data |
+| `projects.databases.backupSchedules.delete` | L0 | — | `firestore.backupSchedules.delete` | — | none | data |
+| `projects.databases.backupSchedules.get` | L0 | — | `firestore.backupSchedules.get` | — | none | data |
+| `projects.databases.backupSchedules.list` | L0 | — | `firestore.backupSchedules.list` | — | none | data |
+| `projects.databases.backupSchedules.patch` | L0 | — | `firestore.backupSchedules.update` | — | none | data |
+| `projects.databases.bulkDeleteDocuments` | L0 | — | `firestore.databases.bulkDeleteDocuments` | — | none | data |
+| `projects.databases.changeStreams.create` | L0 | — | `firestore.changeStreams.create` | — | none | data |
+| `projects.databases.changeStreams.delete` | L0 | — | `firestore.changeStreams.delete` | — | none | data |
+| `projects.databases.changeStreams.get` | L0 | — | `firestore.changeStreams.get` | — | none | data |
+| `projects.databases.changeStreams.list` | L0 | — | `firestore.changeStreams.list` | — | none | data |
+| `projects.databases.clone` | L0 | — | `firestore.databases.clone` | — | none | data |
+| `projects.databases.collectionGroups.fields.get` | L0 | — | `firestore.fields.get` | — | none | data |
+| `projects.databases.collectionGroups.fields.list` | L0 | — | `firestore.fields.list` | — | none | data |
+| `projects.databases.collectionGroups.fields.patch` | L0 | — | `firestore.fields.update` | — | none | data |
+| `projects.databases.collectionGroups.indexes.create` | L0 | — | `firestore.indexes.create` | — | none | data |
+| `projects.databases.collectionGroups.indexes.delete` | L0 | — | `firestore.indexes.delete` | — | none | data |
+| `projects.databases.collectionGroups.indexes.get` | L0 | — | `firestore.indexes.get` | — | none | data |
+| `projects.databases.collectionGroups.indexes.list` | L0 | — | `firestore.indexes.list` | — | none | data |
+| `projects.databases.create` | L0 | — | `firestore.databases.create` | — | none | data |
+| `projects.databases.delete` | L0 | — | `firestore.databases.delete` | — | none | data |
+| `projects.databases.documents.batchGet` | L2 | ✔ | `firestore.documents.batchGet` | custom | none | data |
+| `projects.databases.documents.batchWrite` | L2 | ✔ | `firestore.documents.batchWrite` | custom | none | data |
+| `projects.databases.documents.beginTransaction` | L2 | ✔ | `firestore.documents.beginTransaction` | custom | none | data |
+| `projects.databases.documents.commit` | L2 | ✔ | `firestore.documents.commit` | custom | none | data |
+| `projects.databases.documents.createDocument` | L2 | ✔ | `firestore.documents.createDocument` | custom | none | data |
+| `projects.databases.documents.delete` | L2 | ✔ | `firestore.documents.delete` | custom | none | data |
+| `projects.databases.documents.executePipeline` | L0 | — | `firestore.documents.executePipeline` | — | none | data |
+| `projects.databases.documents.get` | L2 | ✔ | `firestore.documents.get` | custom | none | data |
+| `projects.databases.documents.list` | L2 | ✔ | `firestore.documents.list` | custom | none | data |
+| `projects.databases.documents.listCollectionIds` | L2 | ✔ | `firestore.documents.listCollectionIds` | custom | none | data |
+| `projects.databases.documents.listDocuments` | L2 | ✔ | `firestore.documents.listDocuments` | custom | none | data |
+| `projects.databases.documents.listen` | L0 | — | `firestore.documents.listen` | — | none | data |
+| `projects.databases.documents.partitionQuery` | L0 | — | `firestore.documents.partitionQuery` | — | none | data |
+| `projects.databases.documents.patch` | L2 | ✔ | `firestore.documents.update` | custom | none | data |
+| `projects.databases.documents.rollback` | L2 | ✔ | `firestore.documents.rollback` | custom | none | data |
+| `projects.databases.documents.runAggregationQuery` | L2 | ✔ | `firestore.documents.runAggregationQuery` | custom | none | data |
+| `projects.databases.documents.runQuery` | L2 | ✔ | `firestore.documents.runQuery` | custom | none | data |
+| `projects.databases.documents.write` | L0 | — | `firestore.documents.write` | — | none | data |
+| `projects.databases.exportDocuments` | L0 | — | `firestore.databases.exportDocuments` | — | none | data |
+| `projects.databases.get` | L0 | — | `firestore.databases.get` | — | none | data |
+| `projects.databases.importDocuments` | L0 | — | `firestore.databases.importDocuments` | — | none | data |
+| `projects.databases.list` | L0 | — | `firestore.databases.list` | — | none | data |
+| `projects.databases.operations.cancel` | L0 | — | `firestore.operations.cancel` | — | none | data |
+| `projects.databases.operations.delete` | L0 | — | `firestore.operations.delete` | — | none | data |
+| `projects.databases.operations.get` | L0 | — | `firestore.operations.get` | — | none | data |
+| `projects.databases.operations.list` | L0 | — | `firestore.operations.list` | — | none | data |
+| `projects.databases.patch` | L0 | — | `firestore.databases.update` | — | none | data |
+| `projects.databases.restore` | L0 | — | `firestore.databases.restore` | — | none | data |
+| `projects.databases.userCreds.create` | L0 | — | `firestore.userCreds.create` | — | none | data |
+| `projects.databases.userCreds.delete` | L0 | — | `firestore.userCreds.delete` | — | none | data |
+| `projects.databases.userCreds.disable` | L0 | — | `firestore.userCreds.disable` | — | none | data |
+| `projects.databases.userCreds.enable` | L0 | — | `firestore.userCreds.enable` | — | none | data |
+| `projects.databases.userCreds.get` | L0 | — | `firestore.userCreds.get` | — | none | data |
+| `projects.databases.userCreds.list` | L0 | — | `firestore.userCreds.list` | — | none | data |
+| `projects.databases.userCreds.resetPassword` | L0 | — | `firestore.userCreds.resetPassword` | — | none | data |
+| `projects.locations.backups.delete` | L0 | — | `firestore.backups.delete` | — | none | data |
+| `projects.locations.backups.get` | L0 | — | `firestore.backups.get` | — | none | data |
+| `projects.locations.backups.list` | L0 | — | `firestore.backups.list` | — | none | data |
+| `projects.locations.get` | L0 | — | `firestore.get` | — | none | data |
+| `projects.locations.list` | L0 | — | `firestore.list` | — | none | data |
 
 ### gcp-iam
 

@@ -9,6 +9,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **GCP Firestore and Datastore:** documents, entities, commits, transforms, structured
+  queries and aggregations, on the kvdoc engine.
 - **Azure Cosmos DB for NoSQL:** databases, containers, items, patch, SQL queries and
   transactional batches, on the kvdoc engine, sharing databases and containers with the ARM
   control plane.
