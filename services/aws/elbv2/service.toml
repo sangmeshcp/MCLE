@@ -83,6 +83,23 @@ list_field = "Listeners"
 "list_missing.DescribeListeners" = "ListenerNotFound"
 not_found_code = "ListenerNotFound"
 
+[crud.resources.rule]
+display = "ELB"
+id_template = "{rand16}"
+id_field = "RuleArn"
+arn_template = "arn:{partition}:elasticloadbalancing:{region}:{account}:listener-rule/app/mcle/{name}"
+arn_output = "RuleArn"
+name_output = ""
+defaults = '{"IsDefault":false,"Tags":[]}'
+internal = "ListenerArn"
+wrap = "Rules[]"
+returns = "record"
+"returns.DeleteRule" = "empty"
+list_field = "Rules"
+"list_match.DescribeRules" = "RuleArns=RuleArn;ListenerArn=_ListenerArn"
+"list_missing.DescribeRules" = "RuleNotFound"
+not_found_code = "RuleNotFound"
+
 [ops.CreateLoadBalancer]
 crud = "load_balancer:create"
 level = "L1"
@@ -148,5 +165,29 @@ custom = true
 level = "L1"
 
 [ops.RemoveTags]
+custom = true
+level = "L1"
+
+[ops.CreateRule]
+crud = "rule:create"
+level = "L1"
+
+[ops.DescribeRules]
+crud = "rule:list"
+level = "L1"
+
+[ops.DeleteRule]
+crud = "rule:delete"
+level = "L1"
+
+[ops.RegisterTargets]
+custom = true
+level = "L1"
+
+[ops.DeregisterTargets]
+custom = true
+level = "L1"
+
+[ops.DescribeTargetHealth]
 custom = true
 level = "L1"

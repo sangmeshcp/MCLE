@@ -50,8 +50,8 @@ pub trait Api: Send + Sync {
     async fn create_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateRuleInput>,
+    ) -> Result<CreateRuleOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_target_group(
@@ -85,8 +85,8 @@ pub trait Api: Send + Sync {
     async fn delete_rule(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteRuleInput>,
+    ) -> Result<DeleteRuleOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_shared_trust_store_association(
@@ -113,8 +113,8 @@ pub trait Api: Send + Sync {
     async fn deregister_targets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeregisterTargetsInput>,
+    ) -> Result<DeregisterTargetsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_account_limits(
@@ -169,8 +169,8 @@ pub trait Api: Send + Sync {
     async fn describe_rules(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeRulesInput>,
+    ) -> Result<DescribeRulesOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_ssl_policies(
@@ -204,8 +204,8 @@ pub trait Api: Send + Sync {
     async fn describe_target_health(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTargetHealthInput>,
+    ) -> Result<DescribeTargetHealthOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_trust_store_associations(
@@ -316,8 +316,8 @@ pub trait Api: Send + Sync {
     async fn register_targets(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<RegisterTargetsInput>,
+    ) -> Result<RegisterTargetsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_listener_certificates(
@@ -426,7 +426,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateRuleInput = decode(&input.body)?;
             encode(api.create_rule(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_TARGET_GROUP => {
@@ -458,7 +458,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_RULE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRuleInput = decode(&input.body)?;
             encode(api.delete_rule(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_SHARED_TRUST_STORE_ASSOCIATION => {
@@ -483,7 +483,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DEREGISTER_TARGETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeregisterTargetsInput = decode(&input.body)?;
             encode(
                 api.deregister_targets(ctx, Request { body, raw: input })
                     .await?,
@@ -539,7 +539,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_RULES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeRulesInput = decode(&input.body)?;
             encode(
                 api.describe_rules(ctx, Request { body, raw: input })
                     .await?,
@@ -571,7 +571,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_TARGET_HEALTH => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTargetHealthInput = decode(&input.body)?;
             encode(
                 api.describe_target_health(ctx, Request { body, raw: input })
                     .await?,
@@ -680,7 +680,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::REGISTER_TARGETS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: RegisterTargetsInput = decode(&input.body)?;
             encode(
                 api.register_targets(ctx, Request { body, raw: input })
                     .await?,

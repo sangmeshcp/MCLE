@@ -24,6 +24,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "elasticache", "aws-elasticache"),
     ("aws", "elbv2", "aws-elbv2"),
     ("aws", "events", "aws-events"),
+    ("aws", "httpendpoints", "aws-httpendpoints"),
     ("aws", "iam", "aws-iam"),
     ("aws", "imds", "aws-imds"),
     ("aws", "kinesis", "aws-kinesis"),
@@ -212,6 +213,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-events")]
         p.services
             .push(mcle_svc_aws_events::facade(host, &*adapter));
+        #[cfg(feature = "aws-httpendpoints")]
+        p.services
+            .push(mcle_svc_aws_httpendpoints::facade(host, &*adapter));
         #[cfg(feature = "aws-iam")]
         p.services.push(mcle_svc_aws_iam::facade(host, &*adapter));
         #[cfg(feature = "aws-imds")]

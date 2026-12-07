@@ -1,0 +1,230 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "AWS HTTP endpoints (ALB and Lambda function URLs)",
+    "version": "latest"
+  },
+  "x-mcle-excerpt": "MCLE-authored: requests to an Application Load Balancer's DNS name (*.elb.amazonaws.com) or a Lambda function URL (*.lambda-url.<region>.on.aws) carry the caller's own paths. The AWS adapter moves the host into a /_aws-http/{Host} prefix so they cannot collide with service routes.",
+  "paths": {
+    "/_aws-http/{Host}": {
+      "get": {
+        "operationId": "HttpGetRoot",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "HttpPostRoot",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "HttpPutRoot",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "HttpPatchRoot",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "HttpDeleteRoot",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "head": {
+        "operationId": "HttpHeadRoot",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/_aws-http/{Host}/{Path+}": {
+      "get": {
+        "operationId": "HttpGetPath",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "HttpPostPath",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "HttpPutPath",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "HttpPatchPath",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "HttpDeletePath",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "head": {
+        "operationId": "HttpHeadPath",
+        "x-mcle-iam-action": "none:public-endpoint",
+        "parameters": [
+          {
+            "name": "Host",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -14,10 +14,11 @@ use mcle_sdk::{
 use serde_json::{json, Value};
 use std::sync::Arc;
 
-const ARN_FIELDS: [(&str, &str); 3] = [
+const ARN_FIELDS: [(&str, &str); 4] = [
     ("load_balancer", "LoadBalancerArn"),
     ("target_group", "TargetGroupArn"),
     ("listener", "ListenerArn"),
+    ("rule", "RuleArn"),
 ];
 
 pub struct Elbv2 {
@@ -58,6 +59,98 @@ impl Elbv2 {
                 .into_iter()
                 .find(|r| r.body[*field] == arn)
         })
+    }
+
+    fn render(&self, ctx: &RequestContext, value: &Value) -> OpOutput {
+        let res = gen::CRUD_RESOURCES.first();
+        let hint = |k: &str| res.and_then(|r| r.hint(k));
+        let style = xml::Style {
+            default_item: "member",
+            hint: &hint,
+            rename: xml::same,
+            wire: false,
+        };
+        query::render_with(
+            &ctx.op,
+            hint("xml.ns").unwrap_or(""),
+            &ctx.request_id,
+            value,
+            &style,
+        )
+    }
+
+    /// `RegisterTargets`, `DeregisterTargets` and `DescribeTargetHealth`. Targets are kept on
+    /// the target group and always report healthy.
+    fn targets(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let tg = input.body["TargetGroupArn"].as_str().unwrap_or_default();
+        let rec = self
+            .by_arn(ctx, tg)
+            .filter(|r| r.resource_type == "target_group")
+            .ok_or_else(|| {
+                CloudError::not_found("One or more target groups not found")
+                    .with_code("TargetGroupNotFound")
+            })?;
+        let given: Vec<Value> = input.body["Targets"]
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
+        let lambda = rec.body["TargetType"] == "lambda";
+        if lambda && op == "RegisterTargets" && given.len() != 1 {
+            return Err(CloudError::invalid(
+                "You can register only one Lambda function as a target of a target group",
+            )
+            .with_code("ValidationError"));
+        }
+        let mut targets: Vec<Value> = rec.body["_Targets"].as_array().cloned().unwrap_or_default();
+        let same = |a: &Value, b: &Value| {
+            a["Id"] == b["Id"] && (a["Port"] == b["Port"] || b["Port"].is_null())
+        };
+        match op {
+            "RegisterTargets" => {
+                for t in given {
+                    let mut t = t.clone();
+                    if t["Port"].is_null() && !lambda {
+                        t["Port"] = rec.body["Port"].clone();
+                    }
+                    if lambda {
+                        targets.clear();
+                    }
+                    targets.retain(|x| !same(x, &t));
+                    targets.push(t);
+                }
+            }
+            "DeregisterTargets" => targets.retain(|x| !given.iter().any(|t| same(x, t))),
+            _ => {
+                let shown: Vec<&Value> = if given.is_empty() {
+                    targets.iter().collect()
+                } else {
+                    targets
+                        .iter()
+                        .filter(|x| given.iter().any(|t| same(x, t)))
+                        .collect()
+                };
+                let health: Vec<Value> = shown
+                    .into_iter()
+                    .map(|t| {
+                        json!({
+                            "Target": t,
+                            "HealthCheckPort": if lambda { Value::Null } else { json!(t["Port"].to_string()) },
+                            "TargetHealth": {"State": "healthy"},
+                        })
+                    })
+                    .collect();
+                return Ok(self.render(ctx, &json!({ "TargetHealthDescriptions": health })));
+            }
+        }
+        let mut body = rec.body.clone();
+        body["_Targets"] = json!(targets);
+        self.generic.engine().replace(&ctx.sandbox, rec, body)?;
+        Ok(self.render(ctx, &json!({})))
     }
 
     fn tags(
@@ -147,6 +240,9 @@ impl ServiceFacade for Elbv2 {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let Some(binding) = meta.crud else {
+            if meta.name.contains("Target") {
+                return self.targets(ctx, meta.name, &input);
+            }
             return self.tags(ctx, meta.name, &input);
         };
         let res = gen::CRUD_RESOURCES
@@ -187,6 +283,16 @@ impl ServiceFacade for Elbv2 {
             if let Some(o) = input.body.as_object_mut() {
                 o.insert("VpcId".into(), vpc);
                 o.insert("AvailabilityZones".into(), json!(zones));
+            }
+        }
+        if meta.name == "CreateRule" {
+            let listener = input.body["ListenerArn"].as_str().unwrap_or_default();
+            let known = self
+                .by_arn(ctx, listener)
+                .is_some_and(|r| r.resource_type == "listener");
+            if !known {
+                return Err(CloudError::not_found("One or more listeners not found")
+                    .with_code("ListenerNotFound"));
             }
         }
         if meta.name == "CreateListener" || meta.name == "CreateTargetGroup" {

@@ -45,3 +45,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0038](0038-telemetry.md) | The telemetry engine and OTLP export |
 | [0039](0039-telemetry-query-languages.md) | Telemetry data planes on Azure, OCI and IBM |
 | [0040](0040-dns-server.md) | The DNS engine and server |
+| [0041](0041-http-endpoints.md) | Load balancer and function URL endpoints |
