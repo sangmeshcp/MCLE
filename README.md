@@ -20,7 +20,7 @@ CLIs and Terraform providers work unchanged, so there's no cloud account, cost o
 </div>
 
 > [!NOTE]
-> MCLE is in pre-release (`0.1.0-rc`). The cloud APIs it serves follow each cloud's own
+> MCLE is pre-1.0 (`0.1.0`). The cloud APIs it serves follow each cloud's own
 > contract. MCLE's command-line flags and its `/_mcle` management API may change before 1.0,
 > and each change is recorded in the [changelog](CHANGELOG.md).
 
