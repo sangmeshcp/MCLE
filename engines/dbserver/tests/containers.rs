@@ -1,6 +1,15 @@
 //! Starts real servers. Runs only when `MCLE_TEST_SIDECARS` names a container CLI.
 use mcle_engine_dbserver::{DbServers, Engine, Spec};
 
+/// A password unique to this run; it meets SQL Server's complexity rules.
+fn secret(tag: &str) -> String {
+    let n = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.subsec_nanos())
+        .unwrap_or_default();
+    format!("{tag}-Pw{n:x}1")
+}
+
 #[tokio::test]
 async fn real_servers() {
     let Ok(cli) = std::env::var("MCLE_TEST_SIDECARS") else {
@@ -22,7 +31,7 @@ async fn real_servers() {
     for e in engines {
         let spec = Spec::new(e)
             .user("app")
-            .password("Secret-pw1")
+            .password(secret("Secret"))
             .database("appdb");
         let ep = s
             .ensure(&format!("test/{}", e.name()), &spec)
@@ -42,13 +51,15 @@ async fn databases() {
     let s = DbServers::from_env(|k| (k == "MCLE_SIDECARS").then(|| cli.clone()));
     for e in [Engine::Postgres, Engine::Mysql] {
         let key = format!("test-db/{}", e.name());
-        s.ensure(&key, &Spec::new(e).user("app").password("pw"))
+        s.ensure(&key, &Spec::new(e).user("app").password(secret("app")))
             .await
             .unwrap();
         s.create_database(&key, "orders").await.unwrap();
         s.create_database(&key, "orders").await.unwrap();
-        s.create_user(&key, "reader", "it's-pw").await.unwrap();
-        s.create_user(&key, "reader", "new-pw").await.unwrap();
+        s.create_user(&key, "reader", &secret("it's"))
+            .await
+            .unwrap();
+        s.create_user(&key, "reader", &secret("new")).await.unwrap();
     }
     s.shutdown().await;
 }
