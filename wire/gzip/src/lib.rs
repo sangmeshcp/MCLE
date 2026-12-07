@@ -1,5 +1,6 @@
-//! Decodes gzip request bodies (RFC 1952 around RFC 1951 deflate), which the Cloudant SDKs
-//! send by default.
+#![forbid(unsafe_code)]
+//! Decodes gzip request bodies (RFC 1952 around RFC 1951 deflate), which the Cloudant SDKs and
+//! the Azure Logs Ingestion client send.
 
 struct Bits<'a> {
     data: &'a [u8],
@@ -257,5 +258,26 @@ mod tests {
         assert_eq!(gunzip(&gz, 1 << 20).unwrap(), b"hello hello hello\n");
         let stored = [0x01, 0x03, 0x00, 0xfc, 0xff, b'a', b'b', b'c'];
         assert_eq!(inflate(&stored, 10).unwrap(), b"abc");
+    }
+
+    #[test]
+    fn dynamic_blocks() {
+        // Python: gzip.compress(40 JSON records, mtime=0), which uses dynamic Huffman codes.
+        let hex = "1f8b08000000000002ffa5d5bb4e03311085e157895ca7f0dcc7b4b4f01618844408ec26db44bc3b5b4261593a294ff157df48732b8fe7d3d7f5d297f250b6532dc7f2d4b7feb1aff7cfd7f33e9fd7b77d2cfdfbdad7cba11ed6be6cfda5fc1c6fff539aa542c39667adf3b09559db64d8eaac25d6616cd3d86c18fb344e1fc65325a6c09d581387e268b89450c5a94409a792609c4aabe0542a8a53a91b4ea5cd712ae3c0a9cc12a7b26c389573c5a9dc08a7f2649c2a4870aa50c5a9220ca7caea38554ae054e98953656b3855937ac7ab72c2a95a639c8a059732bd03ca702722c79d480377a248dc89eb9ff3fa05dfbd5a4680090000";
+        let bytes: Vec<u8> = (0..hex.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap_or(0))
+            .collect();
+        let want: String = (0..40)
+            .map(|i| {
+                format!(
+                    r#"{{"Computer":"vm{}","Level":"info","Msg":"request {} served"}},"#,
+                    i % 7,
+                    i * 31 % 1000
+                )
+            })
+            .collect();
+        assert_eq!(gunzip(&bytes, 1 << 20).as_deref(), Ok(want.as_bytes()));
+        assert!(gunzip(&bytes, 100).is_err());
     }
 }

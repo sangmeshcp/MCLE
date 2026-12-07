@@ -428,6 +428,27 @@ observability services.
   `traces.list` (views, `root:`, `span:`, `latency:` and label filters, ordering), and v1
   `patchTraces`. The Logging and Monitoring GAPIC clients for Python, Go and Java use gRPC,
   which MCLE does not serve; use their HTTP/JSON clients or the discovery-based clients.
+- Azure Monitor: the Logs Ingestion API (`Custom-X` and `Microsoft-X` streams fill table `X`)
+  and Application Insights `/v2/track` and `/v2.1/track` (envelopes become rows of
+  `AppRequests`, `AppDependencies`, `AppTraces`, `AppExceptions`, `AppEvents`, `AppMetrics`,
+  `AppPageViews` and `AppAvailabilityResults`) write tables that every workspace shares. Log
+  Analytics queries, batches and metadata read them in KQL: `where`, `project`,
+  `project-away`, `project-rename`, `extend`, `take`, `top`, `sort`, `summarize` (with `bin()`
+  and `count`, `sum`, `avg`, `min`, `max`, `dcount`, `percentile`, `make_list`, `make_set` and
+  the `*if` forms), `count`, `distinct` and `union`. Gzip request bodies are accepted.
+- OCI Monitoring: `PostMetricData`, `SummarizeMetricsData` and alarm conditions in MQL
+  (`metric[1m]{dim = "a*"}.grouping().mean() > 80`, `absent()`), `ListMetrics`, alarm status
+  and history. Alarms are evaluated when data is posted and notify their Notifications topics
+  on each change between `OK` and `FIRING`.
+- OCI Logging: `PutLogs` to a log created through the Logging API, and `SearchLogs` with
+  `search "<compartment>[/<group>[/<log>]]" | where … | sort by … | limit n`.
+- IBM Cloud Logs: `/logs/v1/singles` ingestion and `/v1/query` in Lucene or DataPrime
+  (`source logs | filter … | orderby … | limit n`), returned as server-sent events.
+- IBM Cloud Monitoring: Prometheus remote write (snappy and protobuf) and `/prometheus/api/v1`
+  `query`, `query_range`, `labels`, `label/<name>/values` and `series`. PromQL supports
+  selectors with `=`, `!=`, `=~` and `!~`, range vectors, `rate`, `irate`, `increase`, `delta`,
+  the `*_over_time` functions, `sum`, `avg`, `min`, `max` and `count` with `by` or `without`,
+  and arithmetic and comparisons. Range functions do not extrapolate to the window edges.
 
 With `--otlp-endpoint http://collector:4318`, everything ingested is also posted to `/v1/logs`,
 `/v1/metrics` and `/v1/traces` in OTLP JSON. The log group or metric namespace is the

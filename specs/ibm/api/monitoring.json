@@ -1,0 +1,54 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Monitoring (Prometheus remote write and HTTP API) (excerpt)",
+  "version": "v1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no OpenAPI document for IBM Cloud Monitoring (Prometheus remote write and HTTP API). Paths and payloads follow the IBM Cloud docs (https://cloud.ibm.com/docs/monitoring).",
+ "paths": {
+  "/prometheus/remote/write": {
+   "post": {
+    "operationId": "RemoteWrite",
+    "x-mcle-iam-action": "sysdig-monitor.metrics.write"
+   }
+  },
+  "/prometheus/api/v1/query": {
+   "get": {
+    "operationId": "QueryGet",
+    "x-mcle-iam-action": "sysdig-monitor.metrics.read"
+   },
+   "post": {
+    "operationId": "QueryPost",
+    "x-mcle-iam-action": "sysdig-monitor.metrics.read"
+   }
+  },
+  "/prometheus/api/v1/query_range": {
+   "get": {
+    "operationId": "QueryRangeGet",
+    "x-mcle-iam-action": "sysdig-monitor.metrics.read"
+   },
+   "post": {
+    "operationId": "QueryRangePost",
+    "x-mcle-iam-action": "sysdig-monitor.metrics.read"
+   }
+  },
+  "/prometheus/api/v1/labels": {
+   "get": {
+    "operationId": "Labels",
+    "x-mcle-iam-action": "sysdig-monitor.metrics.read"
+   }
+  },
+  "/prometheus/api/v1/label/{name}/values": {
+   "get": {
+    "operationId": "LabelValues",
+    "x-mcle-iam-action": "sysdig-monitor.metrics.read"
+   }
+  },
+  "/prometheus/api/v1/series": {
+   "get": {
+    "operationId": "Series",
+    "x-mcle-iam-action": "sysdig-monitor.metrics.read"
+   }
+  }
+ }
+}

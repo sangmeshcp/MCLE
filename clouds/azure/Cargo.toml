@@ -13,6 +13,7 @@ mcle-engine-crud.workspace = true
 mcle-engine-telemetry.workspace = true
 mcle-identity.workspace = true
 mcle-sdk.workspace = true
+mcle-wire-gzip.workspace = true
 time.workspace = true
 uuid.workspace = true
 

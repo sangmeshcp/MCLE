@@ -1,7 +1,6 @@
 #![forbid(unsafe_code)]
 
 pub mod abac;
-pub mod gzip;
 pub mod monitor;
 pub mod rbac;
 pub mod sas;
@@ -255,7 +254,7 @@ impl CloudAdapter for AzureAdapter {
             .header("content-encoding")
             .is_some_and(|e| e.eq_ignore_ascii_case("gzip"))
         {
-            inflated = gzip::gunzip(raw).map_err(|e| {
+            inflated = mcle_wire_gzip::gunzip(raw, 64 << 20).map_err(|e| {
                 CloudError::invalid(format!("The request body could not be decompressed: {e}"))
                     .with_code("InvalidRequestContent")
             })?;

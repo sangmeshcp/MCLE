@@ -19,7 +19,6 @@ pub mod access;
 pub mod catalog;
 pub mod cbr;
 pub mod databases;
-mod gzip;
 pub mod hash;
 pub mod records;
 pub mod tokens;
@@ -62,6 +61,9 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/v1/account_settings/"),
     DetectionRule::PathPrefix("/identity/"),
     DetectionRule::PathPrefix("/instance_identity/"),
+    DetectionRule::PathPrefix("/logs/v1/"),
+    DetectionRule::PathPrefix("/v1/query"),
+    DetectionRule::PathPrefix("/prometheus/"),
 ];
 
 /// The service a request's host names, e.g. `kms` for `us-south.kms.cloud.ibm.com` and
@@ -205,7 +207,7 @@ impl CloudAdapter for IbmAdapter {
             .is_some_and(|e| e.eq_ignore_ascii_case("gzip"))
             && api_host(head) != Some("cos")
         {
-            let plain = gzip::gunzip(raw, 64 << 20)
+            let plain = mcle_wire_gzip::gunzip(raw, 64 << 20)
                 .map_err(|e| CloudError::invalid(format!("Invalid gzip body: {e}")))?;
             let mut head = head.clone();
             head.headers
@@ -233,6 +235,10 @@ impl CloudAdapter for IbmAdapter {
             ));
         }
         let ct = head.header("content-type").unwrap_or("");
+        // Prometheus remote write: services decode the raw snappy-compressed protobuf.
+        if ct.starts_with("application/x-protobuf") {
+            return Ok(Value::Null);
+        }
         if ct.starts_with("multipart/form-data") {
             return multipart(ct, raw);
         }

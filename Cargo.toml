@@ -33,6 +33,7 @@ mcle-engine-object = { path = "engines/object" }
 mcle-engine-pubsub = { path = "engines/pubsub" }
 mcle-engine-log = { path = "engines/log" }
 mcle-wire-amqp = { path = "wire/amqp" }
+mcle-wire-gzip = { path = "wire/gzip" }
 mcle-wire-kafka = { path = "wire/kafka" }
 mcle-wire-oci-distribution = { path = "wire/oci-distribution" }
 mcle-engine-queue = { path = "engines/queue" }

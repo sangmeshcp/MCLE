@@ -1308,6 +1308,8 @@ dependencies = [
  "mcle-svc-ibm-iamidentity",
  "mcle-svc-ibm-iampolicymanagement",
  "mcle-svc-ibm-kms",
+ "mcle-svc-ibm-logs",
+ "mcle-svc-ibm-monitoring",
  "mcle-svc-ibm-resourcecontroller",
  "mcle-svc-ibm-resourcemanager",
  "mcle-svc-ibm-secretsmanager",
@@ -1402,6 +1404,7 @@ dependencies = [
  "mcle-engine-telemetry",
  "mcle-identity",
  "mcle-sdk",
+ "mcle-wire-gzip",
  "serde_json",
  "time",
  "uuid",
@@ -1432,6 +1435,7 @@ dependencies = [
  "mcle-engine-dbserver",
  "mcle-identity",
  "mcle-sdk",
+ "mcle-wire-gzip",
  "quick-xml",
  "serde_json",
  "time",
@@ -3513,6 +3517,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-ibm-logs"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-ibm",
+ "mcle-engine-telemetry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-ibm-monitoring"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-ibm",
+ "mcle-engine-telemetry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-ibm-resourcecontroller"
 version = "0.1.0"
 dependencies = [
@@ -4005,6 +4039,10 @@ dependencies = [
  "tokio-rustls",
  "tracing",
 ]
+
+[[package]]
+name = "mcle-wire-gzip"
+version = "0.1.0"
 
 [[package]]
 name = "mcle-wire-kafka"

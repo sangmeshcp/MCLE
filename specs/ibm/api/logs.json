@@ -1,0 +1,22 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "IBM Cloud Logs (excerpt)",
+  "version": "v1"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: IBM publishes no OpenAPI document for IBM Cloud Logs. Paths and payloads follow the IBM Cloud docs (https://cloud.ibm.com/docs/cloud-logs).",
+ "paths": {
+  "/logs/v1/singles": {
+   "post": {
+    "operationId": "IngestSingles",
+    "x-mcle-iam-action": "logs.logs-data.write"
+   }
+  },
+  "/v1/query": {
+   "post": {
+    "operationId": "Query",
+    "x-mcle-iam-action": "logs.logs-data.read"
+   }
+  }
+ }
+}
