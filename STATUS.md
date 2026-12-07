@@ -128,8 +128,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
 | ibm | [Key Protect](#ibm-kms) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| ibm | [logs](#ibm-logs) | T2 | generic | 2 | 2 | 0 | 0 | 0 | 2/2 |
-| ibm | [monitoring](#ibm-monitoring) | T2 | generic | 8 | 8 | 0 | 0 | 0 | 8/8 |
+| ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
+| ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T1 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T1 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
@@ -8813,27 +8813,27 @@ Key Protect — `mcle-svc-ibm-kms` — spec `specs/ibm/api/kms.json` (openapi, M
 
 ### ibm-logs
 
-logs — `mcle-svc-ibm-logs` — spec `specs/ibm/api/logs.json` (openapi, TODO: upstream repo @ TODO), protocol `ibmRest`
+Cloud Logs (ingestion and query) — `mcle-svc-ibm-logs` — spec `specs/ibm/api/logs.json` (openapi, MCLE-authored excerpt (IBM Cloud Logs ingestion and query) @ v1), protocol `ibmRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `IngestSingles` | L0 | — | `logs.logs-data.write` | — | none | control |
-| `Query` | L0 | — | `logs.logs-data.read` | — | none | control |
+| `IngestSingles` | L1 | ✔ | `logs.logs-data.write` | custom | none | data |
+| `Query` | L1 | ✔ | `logs.logs-data.read` | custom | none | data |
 
 ### ibm-monitoring
 
-monitoring — `mcle-svc-ibm-monitoring` — spec `specs/ibm/api/monitoring.json` (openapi, TODO: upstream repo @ TODO), protocol `ibmRest`
+Cloud Monitoring (Prometheus remote write and query API) — `mcle-svc-ibm-monitoring` — spec `specs/ibm/api/monitoring.json` (openapi, MCLE-authored excerpt (IBM Cloud Monitoring Prometheus endpoints) @ v1), protocol `ibmRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `LabelValues` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `Labels` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `QueryGet` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `QueryPost` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `QueryRangeGet` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `QueryRangePost` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
-| `RemoteWrite` | L0 | — | `sysdig-monitor.metrics.write` | — | none | control |
-| `Series` | L0 | — | `sysdig-monitor.metrics.read` | — | none | control |
+| `LabelValues` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `Labels` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryGet` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryPost` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryRangeGet` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryRangePost` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `RemoteWrite` | L1 | ✔ | `sysdig-monitor.metrics.write` | custom | none | data |
+| `Series` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
 
 ### ibm-resourcecontroller
 
