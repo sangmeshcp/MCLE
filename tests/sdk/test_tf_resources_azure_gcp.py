@@ -111,6 +111,9 @@ def test_api_management(sandbox):
     assert [x["name"] for x in deleted] == ["apim1"]
     call("PUT", svc, api, {"location": "eastus", "sku": {"name": "Developer", "capacity": 1},
                           "properties": {"publisherName": "p", "publisherEmail": "p@example.com"}}, ok=(409,))
+    call("PUT", f"{SUB}/resourceGroups/rg2", "2021-04-01", {"location": "eastus"})
+    call("PUT", f"{SUB}/resourceGroups/rg2/providers/Microsoft.ApiManagement/service/apim1", api,
+         {"location": "eastus", "properties": {"restore": True}}, ok=(400,))
     restored = call("PUT", svc, api, {"location": "eastus", "properties": {"restore": True}})
     assert restored["properties"]["publisherName"] == "q"
     assert call("GET", f"{SUB}/providers/Microsoft.ApiManagement/deletedservices", api)["value"] == []
@@ -123,8 +126,10 @@ def test_cognitive_workbook_budget_saved_search(sandbox):
     acct = f"{RG}/providers/Microsoft.CognitiveServices/accounts/ai1"
     call("PUT", acct, api, {"location": "eastus", "kind": "OpenAI", "sku": {"name": "S0"}})
     a = call("PATCH", acct, api, {"tags": {"a": "b"}})
+    call("PATCH", acct, api, {"properties": {"customSubDomainName": "ai1"}})
+    unchanged = call("GET", acct, api)
     call("PATCH", acct, api, {"properties": None}, ok=(400,))
-    assert call("GET", acct, api)["properties"]["endpoint"] == "https://ai1.cognitiveservices.azure.com/"
+    assert call("GET", acct, api) == unchanged and unchanged["properties"]["customSubDomainName"] == "ai1"
     assert a["tags"] == {"a": "b"} and a["properties"]["endpoint"] == "https://ai1.cognitiveservices.azure.com/"
     listed = call("GET", f"{RG}/providers/Microsoft.CognitiveServices/accounts", api)["value"]
     assert [x["name"] for x in listed] == ["ai1"]

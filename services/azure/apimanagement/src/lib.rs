@@ -314,6 +314,15 @@ impl ServiceFacade for ApiManagement {
                 .find(|r| r.id.starts_with(&prefix) && r.name.eq_ignore_ascii_case(name));
             if let Some(tomb) = &tombstone {
                 if input.body["properties"]["restore"] == true {
+                    let original = tomb.body["properties"]["serviceId"]
+                        .as_str()
+                        .unwrap_or_default();
+                    if !original.eq_ignore_ascii_case(&id) {
+                        return Err(CloudError::invalid(format!(
+                            "Api Management service {name} can only be restored to {original}."
+                        ))
+                        .with_code("InvalidParameters"));
+                    }
                     let state = engine.get(sb, DELETED_STATE, &tomb.id).ok_or_else(|| {
                         CloudError::not_found(format!(
                             "Api Management service {name} has no state to restore."
