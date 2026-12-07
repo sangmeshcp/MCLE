@@ -58,11 +58,12 @@ changes upstream stays served from the retained previous spec. Remaining:
   7.46.2, oci 8.29.0 and ibm 1.89.0:
   - azurerm 4.x `azurerm_private_dns_zone_virtual_network_link`: the fixture uses the 5.x
     argument names.
-  - google 7.x `google_secret_manager_secret_version`: apply and destroy succeed, but 7.x never
-    reads the version back (`versions.access`), so the fixture's marker is not exercised.
-  - oci 8.x `oci_functions_application`, `oci_functions_function`: apply and destroy succeed
-    over API version `20181201`, but 8.x does not poll work requests, so the `GetWorkRequest`
-    marker is not exercised.
+- google 7.x `google_secret_manager_secret_version` and oci 8.x `oci_functions_application`,
+  `oci_functions_function` were expected failures until 2026-12-07, when the canary reported
+  them as unexpected passes. Their apply and destroy succeed on the floor, so they are no
+  longer listed.
+- Key Vault clients that reach the emulator through a plain host (`localhost`) are told apart
+  from App Configuration by the dotted `api-version` (`7.5`); both serve `GET /keys`.
 - Responses are not projected onto the requested API version; clients see the stored superset.
 - `oci` before 2.174 ignores `OCI_METADATA_BASE_URL` for instance principals; the floor is
   2.174.0.
