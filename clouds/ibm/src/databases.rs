@@ -123,8 +123,19 @@ pub async fn login(
     Ok((user.to_string(), password.to_string()))
 }
 
-/// The `connection` object of resource key credentials and the Cloud Databases API.
-pub fn connection(instance: &Value, host: &str, port: u16, user: &str, password: &str) -> Value {
+/// Shown in composed strings when the password is not known, as Cloud Databases does.
+const PLACEHOLDER: &str = "$PASSWORD";
+
+/// The `connection` object of resource key credentials and the Cloud Databases API. Without a
+/// password, composed strings carry a placeholder and `authentication.password` is empty.
+pub fn connection(
+    instance: &Value,
+    host: &str,
+    port: u16,
+    user: &str,
+    secret: Option<&str>,
+) -> Value {
+    let password = secret.unwrap_or(PLACEHOLDER);
     let service = instance["resource_id"].as_str().unwrap_or_default();
     let enc = |s: &str| {
         s.bytes()
@@ -159,7 +170,7 @@ pub fn connection(instance: &Value, host: &str, port: u16, user: &str, password:
         "hosts": [{"hostname": host, "port": port}],
         "path": path,
         "query_options": if query.is_empty() { json!({}) } else { json!({"sslmode": "disable"}) },
-        "authentication": {"method": "direct", "username": user, "password": password},
+        "authentication": {"method": "direct", "username": user, "password": secret.unwrap_or_default()},
         "certificate": {"name": "", "certificate_base64": ""},
     });
     if name != "rediss" {
@@ -169,13 +180,13 @@ pub fn connection(instance: &Value, host: &str, port: u16, user: &str, password:
         "postgres" => json!({
             "type": "cli", "bin": "psql",
             "composed": [format!("PGPASSWORD={password} psql 'host={host} port={port} dbname={DATABASE} user={user} sslmode=disable'")],
-            "environment": {"PGPASSWORD": password},
+            "environment": {"PGPASSWORD": secret.unwrap_or_default()},
             "arguments": [[format!("host={host} port={port} dbname={DATABASE} user={user} sslmode=disable")]],
         }),
         "mysql" => json!({
             "type": "cli", "bin": "mysql",
             "composed": [format!("MYSQL_PWD={password} mysql -u {user} -h {host} -P {port} {DATABASE}")],
-            "environment": {"MYSQL_PWD": password},
+            "environment": {"MYSQL_PWD": secret.unwrap_or_default()},
             "arguments": [["-u", user, "-h", host, "-P", port.to_string(), DATABASE]],
         }),
         _ => json!({
