@@ -67,3 +67,15 @@ changes upstream stays served from the retained previous spec. Remaining:
 - Responses are not projected onto the requested API version; clients see the stored superset.
 - `oci` before 2.174 ignores `OCI_METADATA_BASE_URL` for instance principals; the floor is
   2.174.0.
+
+## Excerpt re-verification log
+
+- 2026-12-07: all IBM excerpts re-checked against their SDK's REST paths and methods; no
+  excerpt operation changed, so only `tracks_ref` moved.
+  - keyprotect-go-client v0.17.4 replaced the hand-written client with a generated one
+    (`ibmkeyprotectapiv2`); all 11 excerpt operations keep their method and path.
+  - event-notifications-go-admin-sdk v0.26.0 reworked the metrics and SMTP operations, which the
+    excerpt does not include.
+  - platform-services-go-sdk v0.103.6, networking-go-sdk v0.56.3 and ibm-cos-sdk-go v1.15.2 only
+    add operations; secrets-manager, code-engine, container-registry and cos-config changed
+    only their version or doc comments.
