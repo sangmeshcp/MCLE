@@ -176,6 +176,42 @@ defaults = '{"State":"available","ConnectivityType":"public","NatGatewayAddresse
 not_found_code = "NatGatewayNotFound"
 generate = "OwnerId={account}"
 
+[crud.resources.transit_gateway]
+display = "EC2"
+xml_ops = "CreateTransitGateway,DeleteTransitGateway,ModifyTransitGateway,GetTransitGatewayRouteTableAssociations,GetTransitGatewayRouteTablePropagations"
+id_template = "tgw-{rand17}"
+id_output = "TransitGatewayId"
+id_field = "TransitGatewayId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:transit-gateway/{name}"
+arn_output = "TransitGatewayArn"
+name_output = ""
+created_field = "CreationTime"
+returns = "record"
+list_field = "TransitGateways"
+redact = "TagSpecification,DryRun,ClientToken"
+defaults = '{"State":"available","Description":"","Options":{"AmazonSideAsn":"64512","AutoAcceptSharedAttachments":"disable","DefaultRouteTableAssociation":"enable","DefaultRouteTablePropagation":"enable","VpnEcmpSupport":"enable","DnsSupport":"enable","SecurityGroupReferencingSupport":"disable","MulticastSupport":"disable"},"Tags":[]}'
+"list_ids.DescribeTransitGateways" = "TransitGatewayIds=TransitGatewayId"
+not_found_code = "InvalidTransitGatewayID.NotFound"
+generate = "OwnerId={account}"
+
+[crud.resources.transit_gateway_vpc_attachment]
+display = "EC2"
+xml_ops = "CreateTransitGatewayVpcAttachment,DeleteTransitGatewayVpcAttachment,ModifyTransitGatewayVpcAttachment"
+id_template = "tgw-attach-{rand17}"
+id_output = "TransitGatewayAttachmentId"
+id_field = "TransitGatewayAttachmentId"
+arn_template = "arn:{partition}:ec2:{region}:{account}:transit-gateway-attachment/{name}"
+arn_output = "_arn"
+name_output = ""
+created_field = "CreationTime"
+returns = "record"
+list_field = "TransitGatewayVpcAttachments"
+redact = "TagSpecifications,DryRun,ClientToken"
+defaults = '{"State":"available","Options":{"DnsSupport":"enable","SecurityGroupReferencingSupport":"enable","Ipv6Support":"disable","ApplianceModeSupport":"disable"},"Tags":[]}'
+"list_ids.DescribeTransitGatewayVpcAttachments" = "TransitGatewayAttachmentIds=TransitGatewayAttachmentId"
+not_found_code = "InvalidTransitGatewayAttachmentID.NotFound"
+generate = "VpcOwnerId={account}"
+
 [crud.resources.network_interface]
 display = "EC2"
 id_template = "eni-{rand17}"
@@ -217,7 +253,7 @@ generate = "OwnerId={account}"
 
 [crud.resources.instance]
 display = "EC2"
-xml_ops = "RunInstances,DescribeInstances,TerminateInstances,DescribeInstanceAttribute,DescribeInstanceCreditSpecifications,DescribeInstanceTypes"
+xml_ops = "RunInstances,DescribeInstances,TerminateInstances,DescribeInstanceAttribute,DescribeInstanceCreditSpecifications,DescribeInstanceTypes,DescribeAvailabilityZones"
 id_template = "i-{rand17}"
 id_output = "InstanceId"
 id_field = "InstanceId"
@@ -531,5 +567,49 @@ custom = true
 level = "L1"
 
 [ops.DescribePrefixLists]
+custom = true
+level = "L1"
+
+[ops.DescribeAvailabilityZones]
+custom = true
+level = "L1"
+
+[ops.CreateTransitGateway]
+custom = true
+level = "L1"
+
+[ops.DescribeTransitGateways]
+crud = "transit_gateway:list"
+level = "L1"
+
+[ops.ModifyTransitGateway]
+custom = true
+level = "L1"
+
+[ops.DeleteTransitGateway]
+custom = true
+level = "L1"
+
+[ops.CreateTransitGatewayVpcAttachment]
+custom = true
+level = "L1"
+
+[ops.DescribeTransitGatewayVpcAttachments]
+crud = "transit_gateway_vpc_attachment:list"
+level = "L1"
+
+[ops.ModifyTransitGatewayVpcAttachment]
+custom = true
+level = "L1"
+
+[ops.DeleteTransitGatewayVpcAttachment]
+custom = true
+level = "L1"
+
+[ops.GetTransitGatewayRouteTableAssociations]
+custom = true
+level = "L1"
+
+[ops.GetTransitGatewayRouteTablePropagations]
 custom = true
 level = "L1"

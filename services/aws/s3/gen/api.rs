@@ -134,7 +134,7 @@ pub trait Api: Send + Sync {
     async fn delete_bucket_metrics_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteBucketMetricsConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -309,8 +309,8 @@ pub trait Api: Send + Sync {
     async fn get_bucket_metrics_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetBucketMetricsConfigurationRequest>,
+    ) -> Result<GetBucketMetricsConfigurationOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_bucket_notification_configuration(
@@ -491,8 +491,8 @@ pub trait Api: Send + Sync {
     async fn list_bucket_metrics_configurations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListBucketMetricsConfigurationsRequest>,
+    ) -> Result<ListBucketMetricsConfigurationsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_buckets(
@@ -631,7 +631,7 @@ pub trait Api: Send + Sync {
     async fn put_bucket_metrics_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutBucketMetricsConfigurationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -955,7 +955,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_BUCKET_METRICS_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteBucketMetricsConfigurationRequest = decode(&input.body)?;
             encode(
                 api.delete_bucket_metrics_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -1127,7 +1127,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_BUCKET_METRICS_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetBucketMetricsConfigurationRequest = decode(&input.body)?;
             encode(
                 api.get_bucket_metrics_configuration(ctx, Request { body, raw: input })
                     .await?,
@@ -1300,7 +1300,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_BUCKET_METRICS_CONFIGURATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListBucketMetricsConfigurationsRequest = decode(&input.body)?;
             encode(
                 api.list_bucket_metrics_configurations(ctx, Request { body, raw: input })
                     .await?,
@@ -1431,7 +1431,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_BUCKET_METRICS_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutBucketMetricsConfigurationRequest = decode(&input.body)?;
             encode(
                 api.put_bucket_metrics_configuration(ctx, Request { body, raw: input })
                     .await?,

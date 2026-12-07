@@ -4,6 +4,36 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateDeliveryRequest {
+    #[serde(
+        rename = "deliveryDestinationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_arn: Option<String>,
+    #[serde(rename = "deliverySourceName", skip_serializing_if = "Option::is_none")]
+    pub delivery_source_name: Option<String>,
+    #[serde(rename = "fieldDelimiter", skip_serializing_if = "Option::is_none")]
+    pub field_delimiter: Option<String>,
+    #[serde(rename = "recordFields", skip_serializing_if = "Option::is_none")]
+    pub record_fields: Option<Vec<String>>,
+    #[serde(
+        rename = "s3DeliveryConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub s3_delivery_configuration: Option<Box<S3DeliveryConfiguration>>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateDeliveryResponse {
+    #[serde(rename = "delivery", skip_serializing_if = "Option::is_none")]
+    pub delivery: Option<Box<Delivery>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CreateLogGroupRequest {
     #[serde(
         rename = "deletionProtectionEnabled",
@@ -27,6 +57,37 @@ pub struct CreateLogStreamRequest {
     pub log_group_name: Option<String>,
     #[serde(rename = "logStreamName", skip_serializing_if = "Option::is_none")]
     pub log_stream_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteDeliveryDestinationPolicyRequest {
+    #[serde(
+        rename = "deliveryDestinationName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteDeliveryDestinationRequest {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteDeliveryRequest {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteDeliverySourceRequest {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -68,6 +129,165 @@ pub struct DeleteSubscriptionFilterRequest {
     pub filter_name: Option<String>,
     #[serde(rename = "logGroupName", skip_serializing_if = "Option::is_none")]
     pub log_group_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Delivery {
+    #[serde(rename = "arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(
+        rename = "deliveryDestinationArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_arn: Option<String>,
+    #[serde(
+        rename = "deliveryDestinationType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_type: Option<String>,
+    #[serde(rename = "deliverySourceName", skip_serializing_if = "Option::is_none")]
+    pub delivery_source_name: Option<String>,
+    #[serde(rename = "fieldDelimiter", skip_serializing_if = "Option::is_none")]
+    pub field_delimiter: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "recordFields", skip_serializing_if = "Option::is_none")]
+    pub record_fields: Option<Vec<String>>,
+    #[serde(
+        rename = "s3DeliveryConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub s3_delivery_configuration: Option<Box<S3DeliveryConfiguration>>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeliveryDestination {
+    #[serde(rename = "arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(
+        rename = "deliveryDestinationConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_configuration: Option<Box<DeliveryDestinationConfiguration>>,
+    #[serde(
+        rename = "deliveryDestinationType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_type: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "outputFormat", skip_serializing_if = "Option::is_none")]
+    pub output_format: Option<String>,
+    #[serde(rename = "roleArn", skip_serializing_if = "Option::is_none")]
+    pub role_arn: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeliveryDestinationConfiguration {
+    #[serde(
+        rename = "destinationResourceArn",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub destination_resource_arn: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeliverySource {
+    #[serde(rename = "arn", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(
+        rename = "deliverySourceConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_source_configuration: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "logType", skip_serializing_if = "Option::is_none")]
+    pub log_type: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "resourceArns", skip_serializing_if = "Option::is_none")]
+    pub resource_arns: Option<Vec<String>>,
+    #[serde(rename = "service", skip_serializing_if = "Option::is_none")]
+    pub service: Option<String>,
+    #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "statusReason", skip_serializing_if = "Option::is_none")]
+    pub status_reason: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeDeliveriesRequest {
+    #[serde(
+        rename = "deliverySourceNames",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_source_names: Option<Vec<String>>,
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeDeliveriesResponse {
+    #[serde(rename = "deliveries", skip_serializing_if = "Option::is_none")]
+    pub deliveries: Option<Vec<Delivery>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeDeliveryDestinationsRequest {
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "names", skip_serializing_if = "Option::is_none")]
+    pub names: Option<Vec<String>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeDeliveryDestinationsResponse {
+    #[serde(
+        rename = "deliveryDestinations",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destinations: Option<Vec<DeliveryDestination>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeDeliverySourcesRequest {
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<i64>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
+    #[serde(rename = "resourceArns", skip_serializing_if = "Option::is_none")]
+    pub resource_arns: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeDeliverySourcesResponse {
+    #[serde(rename = "deliverySources", skip_serializing_if = "Option::is_none")]
+    pub delivery_sources: Option<Vec<DeliverySource>>,
+    #[serde(rename = "nextToken", skip_serializing_if = "Option::is_none")]
+    pub next_token: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -256,6 +476,68 @@ pub struct FilteredLogEvent {
     pub message: Option<String>,
     #[serde(rename = "timestamp", skip_serializing_if = "Option::is_none")]
     pub timestamp: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDeliveryDestinationPolicyRequest {
+    #[serde(
+        rename = "deliveryDestinationName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDeliveryDestinationPolicyResponse {
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<Box<Policy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDeliveryDestinationRequest {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDeliveryDestinationResponse {
+    #[serde(
+        rename = "deliveryDestination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination: Option<Box<DeliveryDestination>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDeliveryRequest {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDeliveryResponse {
+    #[serde(rename = "delivery", skip_serializing_if = "Option::is_none")]
+    pub delivery: Option<Box<Delivery>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDeliverySourceRequest {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GetDeliverySourceResponse {
+    #[serde(rename = "deliverySource", skip_serializing_if = "Option::is_none")]
+    pub delivery_source: Option<Box<DeliverySource>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -478,6 +760,96 @@ pub struct OutputLogEvent {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Policy {
+    #[serde(
+        rename = "deliveryDestinationPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutDeliveryDestinationPolicyRequest {
+    #[serde(
+        rename = "deliveryDestinationName",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_name: Option<String>,
+    #[serde(
+        rename = "deliveryDestinationPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_policy: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutDeliveryDestinationPolicyResponse {
+    #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
+    pub policy: Option<Box<Policy>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutDeliveryDestinationRequest {
+    #[serde(
+        rename = "deliveryDestinationConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_configuration: Option<Box<DeliveryDestinationConfiguration>>,
+    #[serde(
+        rename = "deliveryDestinationType",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination_type: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "outputFormat", skip_serializing_if = "Option::is_none")]
+    pub output_format: Option<String>,
+    #[serde(rename = "roleArn", skip_serializing_if = "Option::is_none")]
+    pub role_arn: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutDeliveryDestinationResponse {
+    #[serde(
+        rename = "deliveryDestination",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_destination: Option<Box<DeliveryDestination>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutDeliverySourceRequest {
+    #[serde(
+        rename = "deliverySourceConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub delivery_source_configuration: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "logType", skip_serializing_if = "Option::is_none")]
+    pub log_type: Option<String>,
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "resourceArn", skip_serializing_if = "Option::is_none")]
+    pub resource_arn: Option<String>,
+    #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PutDeliverySourceResponse {
+    #[serde(rename = "deliverySource", skip_serializing_if = "Option::is_none")]
+    pub delivery_source: Option<Box<DeliverySource>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct PutLogEventsRequest {
     #[serde(rename = "entity", skip_serializing_if = "Option::is_none")]
     pub entity: Option<Box<Entity>>,
@@ -603,6 +975,18 @@ pub struct RejectedLogEventsInfo {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct S3DeliveryConfiguration {
+    #[serde(
+        rename = "enableHiveCompatiblePath",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_hive_compatible_path: Option<bool>,
+    #[serde(rename = "suffixPath", skip_serializing_if = "Option::is_none")]
+    pub suffix_path: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SearchedLogStream {
     #[serde(rename = "logStreamName", skip_serializing_if = "Option::is_none")]
     pub log_stream_name: Option<String>,
@@ -674,3 +1058,23 @@ pub struct TestMetricFilterResponse {
     #[serde(rename = "matches", skip_serializing_if = "Option::is_none")]
     pub matches: Option<Vec<MetricFilterMatchRecord>>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateDeliveryConfigurationRequest {
+    #[serde(rename = "fieldDelimiter", skip_serializing_if = "Option::is_none")]
+    pub field_delimiter: Option<String>,
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "recordFields", skip_serializing_if = "Option::is_none")]
+    pub record_fields: Option<Vec<String>>,
+    #[serde(
+        rename = "s3DeliveryConfiguration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub s3_delivery_configuration: Option<Box<S3DeliveryConfiguration>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateDeliveryConfigurationResponse {}

@@ -142,3 +142,53 @@ async fn modify_and_resize() {
     assert_eq!(status, 404);
     assert!(body.contains("ReplicationGroupNotFoundFault"));
 }
+
+// verifies(L1): aws/elasticache: DescribeUsers
+#[tokio::test]
+async fn describe_builtin_default_user() {
+    let s = server().await;
+    for params in [
+        "Action=DescribeUsers&UserId=default",
+        "Action=DescribeUsers",
+    ] {
+        let users = ok(&s, params).await;
+        for field in [
+            "<UserId>default</UserId>",
+            "<UserName>default</UserName>",
+            "<Status>active</Status>",
+            "<Engine>redis</Engine>",
+            "<AccessString>on ~* +@all</AccessString>",
+            "<Type>no-password</Type>",
+            ":user:default</ARN>",
+        ] {
+            assert!(users.contains(field), "{users}");
+        }
+    }
+    let (status, _) = call(&s, "Action=DescribeUsers&UserId=missing").await;
+    assert_eq!(status, 404);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn concurrent_replication_group_updates_keep_memberships() {
+    let s = server().await;
+    for group in ["g1", "g2"] {
+        ok(
+            &s,
+            &format!(
+                "Action=CreateUserGroup&UserGroupId={group}&Engine=redis&UserIds.member.1=default"
+            ),
+        )
+        .await;
+    }
+    ok(&s, "Action=CreateReplicationGroup&ReplicationGroupId=rg&ReplicationGroupDescription=initial&CacheNodeType=cache.t3.micro").await;
+    tokio::join!(
+        ok(&s, "Action=ModifyReplicationGroup&ReplicationGroupId=rg&UserGroupIdsToAdd.member.1=g1"),
+        ok(&s, "Action=ModifyReplicationGroup&ReplicationGroupId=rg&UserGroupIdsToAdd.member.1=g2"),
+        ok(&s, "Action=ModifyReplicationGroup&ReplicationGroupId=rg&ReplicationGroupDescription=updated"),
+        ok(&s, "Action=IncreaseReplicaCount&ReplicationGroupId=rg&NewReplicaCount=1&ApplyImmediately=true"),
+    );
+    let rg = ok(&s, "Action=DescribeReplicationGroups&ReplicationGroupId=rg").await;
+    assert!(rg.contains("<Description>updated</Description>"), "{rg}");
+    assert!(rg.contains("<ClusterId>rg-002</ClusterId>"), "{rg}");
+    assert!(rg.contains(">g1<") && rg.contains(">g2<"), "{rg}");
+}

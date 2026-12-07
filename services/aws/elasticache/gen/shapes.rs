@@ -13,6 +13,24 @@ pub struct AddTagsToResourceMessage {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Authentication {
+    #[serde(rename = "PasswordCount", skip_serializing_if = "Option::is_none")]
+    pub password_count: Option<i64>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AuthenticationMode {
+    #[serde(rename = "Passwords", skip_serializing_if = "Option::is_none")]
+    pub passwords: Option<Vec<String>>,
+    #[serde(rename = "Type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AvailabilityZone {
     #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -785,6 +803,40 @@ pub struct CreateServerlessCacheResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct CreateUserGroupMessage {
+    #[serde(rename = "Engine", skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "UserGroupId", skip_serializing_if = "Option::is_none")]
+    pub user_group_id: Option<String>,
+    #[serde(rename = "UserIds", skip_serializing_if = "Option::is_none")]
+    pub user_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CreateUserMessage {
+    #[serde(rename = "AccessString", skip_serializing_if = "Option::is_none")]
+    pub access_string: Option<String>,
+    #[serde(rename = "AuthenticationMode", skip_serializing_if = "Option::is_none")]
+    pub authentication_mode: Option<Box<AuthenticationMode>>,
+    #[serde(rename = "Engine", skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(rename = "NoPasswordRequired", skip_serializing_if = "Option::is_none")]
+    pub no_password_required: Option<bool>,
+    #[serde(rename = "Passwords", skip_serializing_if = "Option::is_none")]
+    pub passwords: Option<Vec<String>>,
+    #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<Tag>>,
+    #[serde(rename = "UserId", skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
+    #[serde(rename = "UserName", skip_serializing_if = "Option::is_none")]
+    pub user_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DataStorage {
     #[serde(rename = "Maximum", skip_serializing_if = "Option::is_none")]
     pub maximum: Option<i64>,
@@ -899,6 +951,20 @@ pub struct DeleteServerlessCacheRequest {
 pub struct DeleteServerlessCacheResponse {
     #[serde(rename = "ServerlessCache", skip_serializing_if = "Option::is_none")]
     pub serverless_cache: Option<Box<ServerlessCache>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteUserGroupMessage {
+    #[serde(rename = "UserGroupId", skip_serializing_if = "Option::is_none")]
+    pub user_group_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DeleteUserMessage {
+    #[serde(rename = "UserId", skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1019,6 +1085,50 @@ pub struct DescribeServerlessCachesResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DescribeUserGroupsMessage {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxRecords", skip_serializing_if = "Option::is_none")]
+    pub max_records: Option<i64>,
+    #[serde(rename = "UserGroupId", skip_serializing_if = "Option::is_none")]
+    pub user_group_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeUserGroupsResult {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "UserGroups", skip_serializing_if = "Option::is_none")]
+    pub user_groups: Option<Vec<UserGroup>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeUsersMessage {
+    #[serde(rename = "Engine", skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(rename = "Filters", skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<Filter>>,
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "MaxRecords", skip_serializing_if = "Option::is_none")]
+    pub max_records: Option<i64>,
+    #[serde(rename = "UserId", skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DescribeUsersResult {
+    #[serde(rename = "Marker", skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
+    #[serde(rename = "Users", skip_serializing_if = "Option::is_none")]
+    pub users: Option<Vec<User>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DestinationDetails {
     #[serde(
         rename = "CloudWatchLogsDetails",
@@ -1048,6 +1158,15 @@ pub struct Endpoint {
     pub address: Option<String>,
     #[serde(rename = "Port", skip_serializing_if = "Option::is_none")]
     pub port: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Filter {
+    #[serde(rename = "Name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "Values", skip_serializing_if = "Option::is_none")]
+    pub values: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1446,6 +1565,38 @@ pub struct ModifyServerlessCacheRequest {
 pub struct ModifyServerlessCacheResponse {
     #[serde(rename = "ServerlessCache", skip_serializing_if = "Option::is_none")]
     pub serverless_cache: Option<Box<ServerlessCache>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyUserGroupMessage {
+    #[serde(rename = "Engine", skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(rename = "UserGroupId", skip_serializing_if = "Option::is_none")]
+    pub user_group_id: Option<String>,
+    #[serde(rename = "UserIdsToAdd", skip_serializing_if = "Option::is_none")]
+    pub user_ids_to_add: Option<Vec<String>>,
+    #[serde(rename = "UserIdsToRemove", skip_serializing_if = "Option::is_none")]
+    pub user_ids_to_remove: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ModifyUserMessage {
+    #[serde(rename = "AccessString", skip_serializing_if = "Option::is_none")]
+    pub access_string: Option<String>,
+    #[serde(rename = "AppendAccessString", skip_serializing_if = "Option::is_none")]
+    pub append_access_string: Option<String>,
+    #[serde(rename = "AuthenticationMode", skip_serializing_if = "Option::is_none")]
+    pub authentication_mode: Option<Box<AuthenticationMode>>,
+    #[serde(rename = "Engine", skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(rename = "NoPasswordRequired", skip_serializing_if = "Option::is_none")]
+    pub no_password_required: Option<bool>,
+    #[serde(rename = "Passwords", skip_serializing_if = "Option::is_none")]
+    pub passwords: Option<Vec<String>>,
+    #[serde(rename = "UserId", skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1928,6 +2079,67 @@ pub struct Tag {
 pub struct TagListMessage {
     #[serde(rename = "TagList", skip_serializing_if = "Option::is_none")]
     pub tag_list: Option<Vec<Tag>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct User {
+    #[serde(rename = "ARN", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "AccessString", skip_serializing_if = "Option::is_none")]
+    pub access_string: Option<String>,
+    #[serde(rename = "Authentication", skip_serializing_if = "Option::is_none")]
+    pub authentication: Option<Box<Authentication>>,
+    #[serde(rename = "Engine", skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(
+        rename = "MinimumEngineVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub minimum_engine_version: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "UserGroupIds", skip_serializing_if = "Option::is_none")]
+    pub user_group_ids: Option<Vec<String>>,
+    #[serde(rename = "UserId", skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<String>,
+    #[serde(rename = "UserName", skip_serializing_if = "Option::is_none")]
+    pub user_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UserGroup {
+    #[serde(rename = "ARN", skip_serializing_if = "Option::is_none")]
+    pub arn: Option<String>,
+    #[serde(rename = "Engine", skip_serializing_if = "Option::is_none")]
+    pub engine: Option<String>,
+    #[serde(
+        rename = "MinimumEngineVersion",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub minimum_engine_version: Option<String>,
+    #[serde(rename = "PendingChanges", skip_serializing_if = "Option::is_none")]
+    pub pending_changes: Option<Box<UserGroupPendingChanges>>,
+    #[serde(rename = "ReplicationGroups", skip_serializing_if = "Option::is_none")]
+    pub replication_groups: Option<Vec<String>>,
+    #[serde(rename = "ServerlessCaches", skip_serializing_if = "Option::is_none")]
+    pub serverless_caches: Option<Vec<String>>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "UserGroupId", skip_serializing_if = "Option::is_none")]
+    pub user_group_id: Option<String>,
+    #[serde(rename = "UserIds", skip_serializing_if = "Option::is_none")]
+    pub user_ids: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UserGroupPendingChanges {
+    #[serde(rename = "UserIdsToAdd", skip_serializing_if = "Option::is_none")]
+    pub user_ids_to_add: Option<Vec<String>>,
+    #[serde(rename = "UserIdsToRemove", skip_serializing_if = "Option::is_none")]
+    pub user_ids_to_remove: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

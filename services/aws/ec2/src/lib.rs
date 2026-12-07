@@ -4,6 +4,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod launch_template;
+mod transit_gateway;
 mod vpc_endpoint;
 
 use mcle_cloud_aws::{query, xml};
@@ -314,7 +315,8 @@ impl Ec2 {
                 let is_default = defaults
                     .get(r.type_name)
                     .is_some_and(|d| *d == rec.name.as_str());
-                let terminated = rec.body.pointer("/State/Name") == Some(&json!("terminated"));
+                let terminated = rec.body.pointer("/State/Name") == Some(&json!("terminated"))
+                    || rec.body["State"] == "deleted";
                 if rec.body["VpcId"] == vpc_id && !is_default && !terminated {
                     return Err(CloudError::new(
                         ErrorKind::Conflict,
@@ -597,6 +599,9 @@ impl Ec2 {
         if op.contains("LaunchTemplate") {
             return self.launch_template(ctx, op, input);
         }
+        if op.contains("TransitGateway") {
+            return self.transit_gateway(ctx, op, input);
+        }
         if matches!(
             op,
             "CreateVpcEndpoint"
@@ -862,6 +867,32 @@ impl Ec2 {
                     "instance",
                     &json!({ "InstanceCreditSpecifications": items }),
                 )
+            }
+            "DescribeAvailabilityZones" => {
+                let region = match &ctx.scope {
+                    Scope::Aws { region, .. } => region.clone(),
+                    _ => "us-east-1".into(),
+                };
+                let short: String = region
+                    .split('-')
+                    .map(|p| p.chars().next().unwrap_or_default())
+                    .collect();
+                let names = strings(b.get("ZoneName"));
+                let ids = strings(b.get("ZoneId"));
+                let f = filters(input);
+                let zones: Vec<Value> = ["a", "b", "c", "d", "e", "f"]
+                    .iter()
+                    .enumerate()
+                    .map(|(i, l)| json!({
+                        "ZoneName": format!("{region}{l}"), "ZoneId": format!("{short}{}-az{}", region.rsplit('-').next().unwrap_or("1"), i + 1),
+                        "State": "available", "OptInStatus": "opt-in-not-required", "Messages": [], "RegionName": region,
+                        "GroupName": region, "NetworkBorderGroup": region, "ZoneType": "availability-zone", "GroupLongName": region,
+                    }))
+                    .filter(|z| names.is_empty() || names.iter().any(|n| z["ZoneName"] == n.as_str()))
+                    .filter(|z| ids.is_empty() || ids.iter().any(|n| z["ZoneId"] == n.as_str()))
+                    .filter(|z| matches(z, &f))
+                    .collect();
+                self.render(ctx, "instance", &json!({ "AvailabilityZones": zones }))
             }
             "DescribeInstanceTypes" => {
                 let items: Vec<Value> = strings(b.get("InstanceType")).into_iter().map(|t| json!({

@@ -291,7 +291,11 @@ pub fn evaluate_resource_policy(
     };
     let mut allows = Vec::new();
     for (i, s) in stmts.iter().enumerate() {
-        let deny = s.get("Effect").and_then(Value::as_str) == Some("Deny");
+        let deny = match s.get("Effect").and_then(Value::as_str) {
+            Some("Deny") => true,
+            Some("Allow") => false,
+            _ => continue,
+        };
         if !names_caller(s, caller, deny) || !applies(s, action, resource, ctx) {
             continue;
         }

@@ -127,15 +127,15 @@ pub trait Api: Send + Sync {
     async fn create_user(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateUserMessage>,
+    ) -> Result<User, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_user_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateUserGroupMessage>,
+    ) -> Result<UserGroup, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn decrease_node_groups_in_global_replication_group(
@@ -218,15 +218,15 @@ pub trait Api: Send + Sync {
     async fn delete_user(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteUserMessage>,
+    ) -> Result<User, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_user_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteUserGroupMessage>,
+    ) -> Result<UserGroup, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_cache_clusters(
@@ -351,15 +351,15 @@ pub trait Api: Send + Sync {
     async fn describe_user_groups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeUserGroupsMessage>,
+    ) -> Result<DescribeUserGroupsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_users(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeUsersMessage>,
+    ) -> Result<DescribeUsersResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disassociate_global_replication_group(
@@ -463,15 +463,15 @@ pub trait Api: Send + Sync {
     async fn modify_user(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyUserMessage>,
+    ) -> Result<User, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_user_group(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyUserGroupMessage>,
+    ) -> Result<UserGroup, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn prepare_migration(
@@ -685,11 +685,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_USER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateUserMessage = decode(&input.body)?;
             encode(api.create_user(ctx, Request { body, raw: input }).await?)
         }
         super::op::CREATE_USER_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateUserGroupMessage = decode(&input.body)?;
             encode(
                 api.create_user_group(ctx, Request { body, raw: input })
                     .await?,
@@ -776,11 +776,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_USER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteUserMessage = decode(&input.body)?;
             encode(api.delete_user(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_USER_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteUserGroupMessage = decode(&input.body)?;
             encode(
                 api.delete_user_group(ctx, Request { body, raw: input })
                     .await?,
@@ -906,14 +906,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_USER_GROUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeUserGroupsMessage = decode(&input.body)?;
             encode(
                 api.describe_user_groups(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_USERS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeUsersMessage = decode(&input.body)?;
             encode(
                 api.describe_users(ctx, Request { body, raw: input })
                     .await?,
@@ -1021,11 +1021,11 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_USER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyUserMessage = decode(&input.body)?;
             encode(api.modify_user(ctx, Request { body, raw: input }).await?)
         }
         super::op::MODIFY_USER_GROUP => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyUserGroupMessage = decode(&input.body)?;
             encode(
                 api.modify_user_group(ctx, Request { body, raw: input })
                     .await?,

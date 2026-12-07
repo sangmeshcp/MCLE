@@ -43,8 +43,8 @@ pub trait Api: Send + Sync {
     async fn create_delivery(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateDeliveryRequest>,
+    ) -> Result<CreateDeliveryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_export_task(
@@ -113,28 +113,28 @@ pub trait Api: Send + Sync {
     async fn delete_delivery(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteDeliveryRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_delivery_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteDeliveryDestinationRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_delivery_destination_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteDeliveryDestinationPolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_delivery_source(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteDeliverySourceRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -260,22 +260,22 @@ pub trait Api: Send + Sync {
     async fn describe_deliveries(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDeliveriesRequest>,
+    ) -> Result<DescribeDeliveriesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_delivery_destinations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDeliveryDestinationsRequest>,
+    ) -> Result<DescribeDeliveryDestinationsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_delivery_sources(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeDeliverySourcesRequest>,
+    ) -> Result<DescribeDeliverySourcesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_destinations(
@@ -407,29 +407,29 @@ pub trait Api: Send + Sync {
     async fn get_delivery(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDeliveryRequest>,
+    ) -> Result<GetDeliveryResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_delivery_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDeliveryDestinationRequest>,
+    ) -> Result<GetDeliveryDestinationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_delivery_destination_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDeliveryDestinationPolicyRequest>,
+    ) -> Result<GetDeliveryDestinationPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_delivery_source(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetDeliverySourceRequest>,
+    ) -> Result<GetDeliverySourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_integration(
@@ -624,22 +624,22 @@ pub trait Api: Send + Sync {
     async fn put_delivery_destination(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutDeliveryDestinationRequest>,
+    ) -> Result<PutDeliveryDestinationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_delivery_destination_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutDeliveryDestinationPolicyRequest>,
+    ) -> Result<PutDeliveryDestinationPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_delivery_source(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutDeliverySourceRequest>,
+    ) -> Result<PutDeliverySourceResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_destination(
@@ -813,8 +813,8 @@ pub trait Api: Send + Sync {
     async fn update_delivery_configuration(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateDeliveryConfigurationRequest>,
+    ) -> Result<UpdateDeliveryConfigurationResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_log_anomaly_detector(
@@ -891,7 +891,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_DELIVERY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateDeliveryRequest = decode(&input.body)?;
             encode(
                 api.create_delivery(ctx, Request { body, raw: input })
                     .await?,
@@ -961,28 +961,28 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_DELIVERY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDeliveryRequest = decode(&input.body)?;
             encode(
                 api.delete_delivery(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_DELIVERY_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDeliveryDestinationRequest = decode(&input.body)?;
             encode(
                 api.delete_delivery_destination(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_DELIVERY_DESTINATION_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDeliveryDestinationPolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_delivery_destination_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DELETE_DELIVERY_SOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteDeliverySourceRequest = decode(&input.body)?;
             encode(
                 api.delete_delivery_source(ctx, Request { body, raw: input })
                     .await?,
@@ -1108,21 +1108,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_DELIVERIES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDeliveriesRequest = decode(&input.body)?;
             encode(
                 api.describe_deliveries(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_DELIVERY_DESTINATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDeliveryDestinationsRequest = decode(&input.body)?;
             encode(
                 api.describe_delivery_destinations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_DELIVERY_SOURCES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeDeliverySourcesRequest = decode(&input.body)?;
             encode(
                 api.describe_delivery_sources(ctx, Request { body, raw: input })
                     .await?,
@@ -1258,25 +1258,25 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_DELIVERY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDeliveryRequest = decode(&input.body)?;
             encode(api.get_delivery(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_DELIVERY_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDeliveryDestinationRequest = decode(&input.body)?;
             encode(
                 api.get_delivery_destination(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_DELIVERY_DESTINATION_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDeliveryDestinationPolicyRequest = decode(&input.body)?;
             encode(
                 api.get_delivery_destination_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_DELIVERY_SOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetDeliverySourceRequest = decode(&input.body)?;
             encode(
                 api.get_delivery_source(ctx, Request { body, raw: input })
                     .await?,
@@ -1472,21 +1472,21 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_DELIVERY_DESTINATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutDeliveryDestinationRequest = decode(&input.body)?;
             encode(
                 api.put_delivery_destination(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_DELIVERY_DESTINATION_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutDeliveryDestinationPolicyRequest = decode(&input.body)?;
             encode(
                 api.put_delivery_destination_policy(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::PUT_DELIVERY_SOURCE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutDeliverySourceRequest = decode(&input.body)?;
             encode(
                 api.put_delivery_source(ctx, Request { body, raw: input })
                     .await?,
@@ -1649,7 +1649,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_DELIVERY_CONFIGURATION => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateDeliveryConfigurationRequest = decode(&input.body)?;
             encode(
                 api.update_delivery_configuration(ctx, Request { body, raw: input })
                     .await?,

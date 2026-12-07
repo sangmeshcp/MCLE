@@ -40,6 +40,16 @@ list_field = "repositories"
 "field.GetLifecyclePolicy" = "lifecyclePolicyText"
 "out.GetLifecyclePolicy" = "lifecyclePolicyText"
 "missing.GetLifecyclePolicy" = "LifecyclePolicyNotFoundException"
+"field.PutLifecyclePolicy" = "lifecyclePolicyText"
+"returns.PutLifecyclePolicy" = "fields:registryId,repositoryName,lifecyclePolicyText"
+"field.DeleteLifecyclePolicy" = "lifecyclePolicyText"
+"unset.DeleteLifecyclePolicy" = "1"
+"returns.DeleteLifecyclePolicy" = "fields:registryId,repositoryName"
+"field.SetRepositoryPolicy" = "policyText"
+"returns.SetRepositoryPolicy" = "fields:registryId,repositoryName,policyText"
+"field.DeleteRepositoryPolicy" = "policyText"
+"unset.DeleteRepositoryPolicy" = "1"
+"returns.DeleteRepositoryPolicy" = "fields:registryId,repositoryName"
 "field.GetRepositoryPolicy" = "policyText"
 "out.GetRepositoryPolicy" = "policyText"
 "missing.GetRepositoryPolicy" = "RepositoryPolicyNotFoundException"
@@ -66,6 +76,18 @@ crud = "repository:read"
 level = "L1"
 [ops.GetRepositoryPolicy]
 crud = "repository:read"
+level = "L1"
+[ops.PutLifecyclePolicy]
+crud = "repository:update"
+level = "L1"
+[ops.DeleteLifecyclePolicy]
+crud = "repository:update"
+level = "L1"
+[ops.SetRepositoryPolicy]
+crud = "repository:update"
+level = "L1"
+[ops.DeleteRepositoryPolicy]
+crud = "repository:update"
 level = "L1"
 
 [ops.GetAuthorizationToken]

@@ -19,7 +19,7 @@ plane = "control"
 
 [crud.resources.cache]
 display = "ElastiCache"
-xml_ops = "AddTagsToResource,CreateCacheCluster,CreateCacheParameterGroup,CreateCacheSubnetGroup,CreateReplicationGroup,CreateServerlessCache,DecreaseReplicaCount,DeleteCacheCluster,DeleteCacheParameterGroup,DeleteCacheSubnetGroup,DeleteReplicationGroup,DeleteServerlessCache,DescribeCacheClusters,DescribeCacheEngineVersions,DescribeCacheParameterGroups,DescribeCacheParameters,DescribeCacheSubnetGroups,DescribeReplicationGroups,DescribeServerlessCaches,IncreaseReplicaCount,ListTagsForResource,ModifyCacheCluster,ModifyCacheParameterGroup,ModifyCacheSubnetGroup,ModifyReplicationGroup,ModifyServerlessCache,RemoveTagsFromResource,ResetCacheParameterGroup"
+xml_ops = "AddTagsToResource,CreateCacheCluster,CreateCacheParameterGroup,CreateCacheSubnetGroup,CreateReplicationGroup,CreateServerlessCache,DecreaseReplicaCount,DeleteCacheCluster,DeleteCacheParameterGroup,DeleteCacheSubnetGroup,DeleteReplicationGroup,DeleteServerlessCache,DescribeCacheClusters,DescribeCacheEngineVersions,DescribeCacheParameterGroups,DescribeCacheParameters,DescribeCacheSubnetGroups,DescribeReplicationGroups,DescribeServerlessCaches,IncreaseReplicaCount,ListTagsForResource,ModifyCacheCluster,ModifyCacheParameterGroup,ModifyCacheSubnetGroup,ModifyReplicationGroup,ModifyServerlessCache,RemoveTagsFromResource,ResetCacheParameterGroup,CreateUser,DescribeUsers,ModifyUser,DeleteUser,CreateUserGroup,DescribeUserGroups,ModifyUserGroup,DeleteUserGroup"
 id_field = "ARN"
 arn_template = "arn:{partition}:elasticache:{region}:{account}:cluster:{name}"
 arn_output = "ARN"
@@ -134,5 +134,37 @@ custom = true
 level = "L1"
 
 [ops.ResetCacheParameterGroup]
+custom = true
+level = "L1"
+
+[ops.CreateUser]
+custom = true
+level = "L1"
+
+[ops.DescribeUsers]
+custom = true
+level = "L1"
+
+[ops.ModifyUser]
+custom = true
+level = "L1"
+
+[ops.DeleteUser]
+custom = true
+level = "L1"
+
+[ops.CreateUserGroup]
+custom = true
+level = "L1"
+
+[ops.DescribeUserGroups]
+custom = true
+level = "L1"
+
+[ops.ModifyUserGroup]
+custom = true
+level = "L1"
+
+[ops.DeleteUserGroup]
 custom = true
 level = "L1"

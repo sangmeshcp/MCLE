@@ -3,6 +3,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod acl;
+mod metrics;
 mod notify;
 
 use base64::engine::general_purpose::STANDARD as B64;
@@ -27,6 +29,8 @@ pub struct S3 {
     generic: GenericCrudFacade,
     objects: S3Objects,
     buckets: Arc<S3Buckets>,
+    /// Serializes read-modify-write of sub-resources stored on the bucket record.
+    bucket_writes: tokio::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -54,6 +58,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         objects: S3Objects::new(host, buckets.clone()),
         buckets,
+        bucket_writes: tokio::sync::Mutex::new(()),
     })
 }
 
@@ -277,6 +282,12 @@ impl ServiceFacade for S3 {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let bucket_write = input.param("Key").is_none()
+            && (meta.name.starts_with("Put") || meta.name.starts_with("Delete"));
+        let _guard = match bucket_write {
+            true => Some(self.bucket_writes.lock().await),
+            false => None,
+        };
         if meta.name == "DeleteBucket" {
             let bucket = input.param("Bucket").unwrap_or_default().to_string();
             let engine = self.objects.engine();
@@ -301,6 +312,36 @@ impl ServiceFacade for S3 {
             "PutBucketLifecycleConfiguration" | "GetBucketLifecycleConfiguration"
         ) {
             return self.lifecycle(ctx, meta, input).await;
+        }
+        if meta.name.contains("BucketMetricsConfiguration") {
+            let id = record_id(ctx, input.param("Bucket").unwrap_or_default());
+            let engine = self.generic.engine();
+            let rec = engine
+                .get(&ctx.sandbox, "bucket", &id)
+                .ok_or_else(no_such_bucket)?;
+            let (body, out) = metrics::handle(
+                meta.name,
+                input.query("id").unwrap_or_default(),
+                &input.raw,
+                &rec.body,
+            )?;
+            if let Some(body) = body {
+                engine.replace(&ctx.sandbox, rec, body)?;
+            }
+            return Ok(out);
+        }
+        if meta.name == "PutBucketAcl" {
+            let id = record_id(ctx, input.param("Bucket").unwrap_or_default());
+            let body = input.body.get("AccessControlPolicy").cloned();
+            let policy = acl::policy(&input, body.as_ref().or(Some(&input.body)));
+            let out = self.generic.serve(ctx, meta, input).await?;
+            let engine = self.generic.engine();
+            if let Some(rec) = engine.get(&ctx.sandbox, "bucket", &id) {
+                let mut b = rec.body.clone();
+                b["AccessControlPolicy"] = policy;
+                engine.replace(&ctx.sandbox, rec, b)?;
+            }
+            return Ok(out);
         }
         if meta.name == "PutBucketNotificationConfiguration" {
             let bucket = input.param("Bucket").unwrap_or_default().to_string();

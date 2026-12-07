@@ -147,6 +147,14 @@ nosql.create_table(oci.nosql.models.CreateTableDetails(
 Joins, `NESTED TABLES`, child tables, identity columns and on-demand capacity are not
 emulated.
 
+## DynamoDB Accelerator
+
+DAX subnet groups, parameter groups and clusters are control plane only (L1). A cluster is
+`available` once created and reports one node per replica, with discovery and node
+endpoints on port 8111. Nothing listens on those endpoints: point the DAX client at the
+DynamoDB endpoint instead. Only `query-ttl-millis` and `record-ttl-millis` can be set in a
+parameter group.
+
 ## Databases and caches
 
 RDS, ElastiCache, Azure Cache for Redis, Azure Database for PostgreSQL, Azure SQL, Memorystore

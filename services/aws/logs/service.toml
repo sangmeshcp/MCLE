@@ -113,3 +113,67 @@ level = "L2"
 [ops.TestMetricFilter]
 custom = true
 level = "L2"
+
+[ops.PutDeliverySource]
+custom = true
+level = "L1"
+
+[ops.GetDeliverySource]
+custom = true
+level = "L1"
+
+[ops.DescribeDeliverySources]
+custom = true
+level = "L1"
+
+[ops.DeleteDeliverySource]
+custom = true
+level = "L1"
+
+[ops.PutDeliveryDestination]
+custom = true
+level = "L1"
+
+[ops.GetDeliveryDestination]
+custom = true
+level = "L1"
+
+[ops.DescribeDeliveryDestinations]
+custom = true
+level = "L1"
+
+[ops.DeleteDeliveryDestination]
+custom = true
+level = "L1"
+
+[ops.PutDeliveryDestinationPolicy]
+custom = true
+level = "L1"
+
+[ops.GetDeliveryDestinationPolicy]
+custom = true
+level = "L1"
+
+[ops.DeleteDeliveryDestinationPolicy]
+custom = true
+level = "L1"
+
+[ops.CreateDelivery]
+custom = true
+level = "L1"
+
+[ops.GetDelivery]
+custom = true
+level = "L1"
+
+[ops.DescribeDeliveries]
+custom = true
+level = "L1"
+
+[ops.UpdateDeliveryConfiguration]
+custom = true
+level = "L1"
+
+[ops.DeleteDelivery]
+custom = true
+level = "L1"

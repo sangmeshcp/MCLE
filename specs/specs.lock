@@ -1617,6 +1617,15 @@ ref = "UNPINNED"
 status = "excerpt"
 
 [[spec]]
+path = "specs/aws/api/dax.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/dax/service/2017-04-19/dax-2017-04-19.json"
+format = "smithy"
+ref = "81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/gcp/api/monitoring.v1.json"
 source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/monitoring/v1/monitoring-api.json"
 format = "discovery"

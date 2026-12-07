@@ -11,6 +11,7 @@
 /services/aws/autoscaling/ @mcle/aws
 /services/aws/cloudfront/ @mcle/aws
 /services/aws/cloudwatch/ @mcle/aws
+/services/aws/dax/ @mcle/aws
 /services/aws/dynamodb/ @mcle/aws
 /services/aws/dynamodbstreams/ @mcle/aws
 /services/aws/ec2/ @mcle/aws

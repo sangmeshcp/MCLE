@@ -101,7 +101,7 @@ impl Ec2 {
             .find(|r| r.body["LaunchTemplateName"] == name)
     }
 
-    fn now_iso(&self) -> String {
+    pub(crate) fn now_iso(&self) -> String {
         self.host
             .clock
             .now()

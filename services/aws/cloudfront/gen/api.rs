@@ -148,8 +148,8 @@ pub trait Api: Send + Sync {
     async fn create_key_value_store(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateKeyValueStoreRequest>,
+    ) -> Result<CreateKeyValueStoreResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_monitoring_subscription(
@@ -309,7 +309,7 @@ pub trait Api: Send + Sync {
     async fn delete_key_value_store(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteKeyValueStoreRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -400,8 +400,8 @@ pub trait Api: Send + Sync {
     async fn describe_key_value_store(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeKeyValueStoreRequest>,
+    ) -> Result<DescribeKeyValueStoreResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn disassociate_distribution_tenant_web_acl(
@@ -897,8 +897,8 @@ pub trait Api: Send + Sync {
     async fn list_key_value_stores(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListKeyValueStoresRequest>,
+    ) -> Result<ListKeyValueStoresResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_origin_access_controls(
@@ -1114,8 +1114,8 @@ pub trait Api: Send + Sync {
     async fn update_key_value_store(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateKeyValueStoreRequest>,
+    ) -> Result<UpdateKeyValueStoreResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_origin_access_control(
@@ -1339,7 +1339,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_KEY_VALUE_STORE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateKeyValueStoreRequest = decode(&input.body)?;
             encode(
                 api.create_key_value_store(ctx, Request { body, raw: input })
                     .await?,
@@ -1500,7 +1500,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_KEY_VALUE_STORE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteKeyValueStoreRequest = decode(&input.body)?;
             encode(
                 api.delete_key_value_store(ctx, Request { body, raw: input })
                     .await?,
@@ -1591,7 +1591,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_KEY_VALUE_STORE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeKeyValueStoreRequest = decode(&input.body)?;
             encode(
                 api.describe_key_value_store(ctx, Request { body, raw: input })
                     .await?,
@@ -2091,7 +2091,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_KEY_VALUE_STORES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListKeyValueStoresRequest = decode(&input.body)?;
             encode(
                 api.list_key_value_stores(ctx, Request { body, raw: input })
                     .await?,
@@ -2302,7 +2302,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_KEY_VALUE_STORE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateKeyValueStoreRequest = decode(&input.body)?;
             encode(
                 api.update_key_value_store(ctx, Request { body, raw: input })
                     .await?,

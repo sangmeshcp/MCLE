@@ -1,0 +1,102 @@
+[service]
+cloud = "aws"
+name = "dax"
+display = "DynamoDB Accelerator"
+tier = "T2"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+format = "smithy"
+spec = "specs/aws/api/dax.json"
+version = "2017-04-19"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateCluster]
+custom = true
+level = "L1"
+
+[ops.CreateParameterGroup]
+custom = true
+level = "L1"
+
+[ops.CreateSubnetGroup]
+custom = true
+level = "L1"
+
+[ops.DecreaseReplicationFactor]
+custom = true
+level = "L1"
+
+[ops.DeleteCluster]
+custom = true
+level = "L1"
+
+[ops.DeleteParameterGroup]
+custom = true
+level = "L1"
+
+[ops.DeleteSubnetGroup]
+custom = true
+level = "L1"
+
+[ops.DescribeClusters]
+custom = true
+level = "L1"
+
+[ops.DescribeDefaultParameters]
+custom = true
+level = "L1"
+
+[ops.DescribeEvents]
+custom = true
+level = "L1"
+
+[ops.DescribeParameterGroups]
+custom = true
+level = "L1"
+
+[ops.DescribeParameters]
+custom = true
+level = "L1"
+
+[ops.DescribeSubnetGroups]
+custom = true
+level = "L1"
+
+[ops.IncreaseReplicationFactor]
+custom = true
+level = "L1"
+
+[ops.ListTags]
+custom = true
+level = "L1"
+
+[ops.RebootNode]
+custom = true
+level = "L1"
+
+[ops.TagResource]
+custom = true
+level = "L1"
+
+[ops.UntagResource]
+custom = true
+level = "L1"
+
+[ops.UpdateCluster]
+custom = true
+level = "L1"
+
+[ops.UpdateParameterGroup]
+custom = true
+level = "L1"
+
+[ops.UpdateSubnetGroup]
+custom = true
+level = "L1"

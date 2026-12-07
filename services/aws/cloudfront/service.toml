@@ -167,3 +167,23 @@ level = "L1"
 [ops.ListFunctions]
 custom = true
 level = "L1"
+
+[ops.CreateKeyValueStore]
+custom = true
+level = "L1"
+
+[ops.DescribeKeyValueStore]
+custom = true
+level = "L1"
+
+[ops.UpdateKeyValueStore]
+custom = true
+level = "L1"
+
+[ops.DeleteKeyValueStore]
+custom = true
+level = "L1"
+
+[ops.ListKeyValueStores]
+custom = true
+level = "L1"

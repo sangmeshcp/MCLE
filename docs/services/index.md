@@ -17,7 +17,7 @@ differ only in each cloud's shapes and errors.
 | [Streams](messaging.md#streams) | Kinesis Data Streams | Event Hubs | — | Streaming | — |
 | [Functions](functions.md) | Lambda, function URLs | Azure Functions | Cloud Functions | Functions | Code Engine functions |
 | [Secrets, keys and configuration](secrets.md) | Secrets Manager, KMS, Parameter Store, AppConfig | Key Vault, App Configuration | Secret Manager, Cloud KMS, Parameter Manager | Vault secrets, Key Management | Secrets Manager, Key Protect, App Configuration |
-| [Databases](databases.md) | DynamoDB, RDS, ElastiCache | Cosmos DB, Table storage, Azure SQL, PostgreSQL, Cache for Redis | Firestore, Datastore, Cloud SQL, Memorystore | NoSQL Database, MySQL HeatWave | Cloudant, Cloud Databases |
+| [Databases](databases.md) | DynamoDB, RDS, ElastiCache, DAX | Cosmos DB, Table storage, Azure SQL, PostgreSQL, Cache for Redis | Firestore, Datastore, Cloud SQL, Memorystore | NoSQL Database, MySQL HeatWave | Cloudant, Cloud Databases |
 | [Container registries](registry.md) | ECR | — | Artifact Registry | Container Registry | Container Registry |
 | [Logs, metrics and traces](telemetry.md) | CloudWatch, CloudWatch Logs | Azure Monitor, Log Analytics, Application Insights | Cloud Logging, Monitoring, Trace | Logging, Monitoring | Cloud Logs, Cloud Monitoring |
 | [DNS and load balancers](networking.md) | Route 53, Application Load Balancer | DNS, Private DNS | Cloud DNS | DNS | DNS Services |

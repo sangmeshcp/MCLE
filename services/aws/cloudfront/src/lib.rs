@@ -122,6 +122,7 @@ const KINDS: [Kind; 6] = [
     RESPONSE_HEADERS_POLICY,
 ];
 const FUNCTION: &str = "function";
+const KVS: &str = "key-value-store";
 const INVALIDATION: &str = "invalidation";
 const TAGS: &str = "tags";
 
@@ -707,6 +708,11 @@ impl CloudFront {
                         .engine
                         .get(&ctx.sandbox, FUNCTION, &Self::key(ctx, FUNCTION, id))
                         .is_some()
+                    || self
+                        .engine
+                        .list(&ctx.sandbox, KVS, &account(ctx))
+                        .iter()
+                        .any(|r| r.body["Id"] == id)
             })
             .unwrap_or(false);
         if !exists {
@@ -789,6 +795,112 @@ impl CloudFront {
                 "LastModifiedTime": s["LastModifiedTime"],
             },
         }))
+    }
+
+    fn kvs_view(rec: &CrudRecord) -> Value {
+        let b = &rec.body;
+        json!({
+            "Name": b["Name"], "Id": b["Id"], "Comment": b["Comment"], "ARN": b["ARN"],
+            "Status": "READY", "LastModifiedTime": b["LastModifiedTime"],
+        })
+    }
+
+    /// Key value stores (the container only; keys live in the separate data-plane API).
+    fn key_value_stores(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let missing = || {
+            err(
+                404,
+                "EntityNotFound",
+                "The key value store entity was not found.",
+            )
+        };
+        match op {
+            "CreateKeyValueStore" => {
+                let req = &input.body["CreateKeyValueStoreRequest"];
+                let req = if req.is_object() { req } else { &input.body };
+                let name = str_of(req, "Name").to_string();
+                let key = Self::key(ctx, KVS, &name);
+                if self.engine.get(&ctx.sandbox, KVS, &key).is_some() {
+                    return Err(err(
+                        409,
+                        "EntityAlreadyExists",
+                        "The key value store entity already exists.",
+                    ));
+                }
+                let id = self.host.ids.uuid().to_string();
+                let etag = self.etag();
+                let body = json!({
+                    "Name": name, "Id": id, "Comment": str_of(req, "Comment"),
+                    "ARN": Self::arn(ctx, KVS, &id), "LastModifiedTime": self.now(), "ETag": etag,
+                });
+                let t = CrudTarget {
+                    id: key,
+                    name: name.clone(),
+                    parent: account(ctx),
+                };
+                let rec = self
+                    .engine
+                    .create(&ctx.sandbox, KVS, &t, body)?
+                    .ok_or_else(|| err(409, "EntityAlreadyExists", "exists"))?;
+                Ok(
+                    Self::with_etag(document(201, "KeyValueStore", &Self::kvs_view(&rec)), &etag)
+                        .with_header(
+                            "Location",
+                            format!("{API}/{KVS}/{}", Self::arn(ctx, KVS, &id)),
+                        ),
+                )
+            }
+            "ListKeyValueStores" => {
+                let all: Vec<Value> = self
+                    .engine
+                    .list(&ctx.sandbox, KVS, &account(ctx))
+                    .iter()
+                    .map(Self::kvs_view)
+                    .collect();
+                let mut list = quantity_list("KeyValueStore", all);
+                list["MaxItems"] = json!(100);
+                Ok(document(200, "KeyValueStoreList", &list))
+            }
+            _ => {
+                let name = input.param("Name").unwrap_or_default();
+                let rec = self
+                    .engine
+                    .get(&ctx.sandbox, KVS, &Self::key(ctx, KVS, name))
+                    .ok_or_else(missing)?;
+                let etag = str_of(&rec.body, "ETag").to_string();
+                match op {
+                    "DescribeKeyValueStore" => Ok(Self::with_etag(
+                        document(200, "KeyValueStore", &Self::kvs_view(&rec)),
+                        &etag,
+                    )),
+                    "UpdateKeyValueStore" => {
+                        Self::check_etag(&etag, input)?;
+                        let req = &input.body["UpdateKeyValueStoreRequest"];
+                        let req = if req.is_object() { req } else { &input.body };
+                        let mut body = rec.body.clone();
+                        body["Comment"] = json!(str_of(req, "Comment"));
+                        body["LastModifiedTime"] = json!(self.now());
+                        let etag = self.etag();
+                        body["ETag"] = json!(etag);
+                        let rec = self.engine.replace(&ctx.sandbox, rec, body)?;
+                        Ok(Self::with_etag(
+                            document(200, "KeyValueStore", &Self::kvs_view(&rec)),
+                            &etag,
+                        ))
+                    }
+                    _ => {
+                        Self::check_etag(&etag, input)?;
+                        self.engine.delete(&ctx.sandbox, KVS, &rec.id);
+                        Ok(OpOutput::empty(204))
+                    }
+                }
+            }
+        }
     }
 
     fn functions(
@@ -1036,6 +1148,11 @@ impl ServiceFacade for CloudFront {
             | "PublishFunction" | "DeleteFunction" | "ListFunctions" => {
                 return self.functions(ctx, name, &input)
             }
+            "CreateKeyValueStore"
+            | "DescribeKeyValueStore"
+            | "UpdateKeyValueStore"
+            | "DeleteKeyValueStore"
+            | "ListKeyValueStores" => return self.key_value_stores(ctx, name, &input),
             "CreateDistributionWithTags" => return self.create(ctx, DISTRIBUTION, &input),
             _ => {}
         }
