@@ -1,4 +1,5 @@
-# verifies(L1): azure/arm: Resources_CreateOrUpdate, Resources_Delete, Resources_Get, Resources_ListByResourceGroup
+# verifies(L1): azure/arm: Resources_CreateOrUpdate, Resources_Get, Resources_ListByResourceGroup
+# verifies(L1): azure/sql: Servers_CreateOrUpdate, Servers_Get, Servers_Delete
 
 resource "azurerm_resource_group" "rg" {
   name     = "mcle-tf"
