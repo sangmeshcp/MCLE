@@ -40,6 +40,7 @@
 /services/azure/appconfigdata/ @mcle/azure
 /services/azure/appconfiguration/ @mcle/azure
 /services/azure/appinsights/ @mcle/azure
+/services/azure/appinsightsdata/ @mcle/azure
 /services/azure/arm/ @mcle/azure
 /services/azure/authorization/ @mcle/azure
 /services/azure/blob/ @mcle/azure
@@ -58,7 +59,9 @@
 /services/azure/keyvaultdata/ @mcle/azure
 /services/azure/loadbalancer/ @mcle/azure
 /services/azure/loganalytics/ @mcle/azure
+/services/azure/loganalyticsdata/ @mcle/azure
 /services/azure/managedidentity/ @mcle/azure
+/services/azure/monitoringestion/ @mcle/azure
 /services/azure/msi/ @mcle/azure
 /services/azure/postgresql/ @mcle/azure
 /services/azure/privatedns/ @mcle/azure

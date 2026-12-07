@@ -1,0 +1,24 @@
+[service]
+cloud = "azure"
+name = "monitoringestion"
+display = "Azure Monitor Logs Ingestion (data plane)"
+tier = "T1"
+engines = ["telemetry"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "monitoringestion"
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Logs Ingestion 2023-01-01)"
+format = "openapi"
+spec = "specs/azure/api/monitoringestion.json"
+version = "2023-01-01"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.Upload]
+custom = true
+level = "L2"
+iam_action = "Microsoft.Insights/Telemetry/Write"

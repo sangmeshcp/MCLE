@@ -1,0 +1,61 @@
+[service]
+cloud = "azure"
+name = "loganalyticsdata"
+display = "Log Analytics query (data plane)"
+tier = "T1"
+engines = ["telemetry"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "loganalyticsdata"
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Log Analytics query v1)"
+format = "openapi"
+spec = "specs/azure/api/loganalyticsdata.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.Query_Execute]
+custom = true
+level = "L2"
+path = "/v1/workspaces/{workspaceId}/query"
+iam_action = "Microsoft.OperationalInsights/workspaces/query/read"
+
+[ops.Query_Get]
+custom = true
+level = "L1"
+path = "/v1/workspaces/{workspaceId}/query"
+iam_action = "Microsoft.OperationalInsights/workspaces/query/read"
+
+[ops.Query_ExecuteWithResourceId]
+custom = true
+level = "L2"
+path = "/v1/{resourceId+}/query"
+iam_action = "Microsoft.OperationalInsights/workspaces/query/read"
+
+[ops.Query_GetWithResourceId]
+custom = true
+level = "L1"
+path = "/v1/{resourceId+}/query"
+iam_action = "Microsoft.OperationalInsights/workspaces/query/read"
+
+[ops.Query_Batch]
+custom = true
+level = "L2"
+path = "/v1/$batch"
+iam_action = "Microsoft.OperationalInsights/workspaces/query/read"
+
+[ops.Metadata_Get]
+custom = true
+level = "L1"
+path = "/v1/workspaces/{workspaceId}/metadata"
+iam_action = "Microsoft.OperationalInsights/workspaces/metadata/read"
+
+[ops.Metadata_Post]
+custom = true
+level = "L1"
+path = "/v1/workspaces/{workspaceId}/metadata"
+iam_action = "Microsoft.OperationalInsights/workspaces/metadata/read"

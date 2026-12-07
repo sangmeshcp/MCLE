@@ -46,6 +46,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T1 | custom | 29 | 12 | 4 | 13 | 0 | 29/29 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T1 | custom | 13 | 4 | 9 | 0 | 0 | 13/13 |
+| azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T1 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 2 | 15 | 0 | 73/73 |
@@ -64,7 +65,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 6 | 30 | 0 | 65/65 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T1 | custom | 84 | 74 | 10 | 0 | 0 | 84/84 |
+| azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T1 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
+| azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T1 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T1 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
 | azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T1 | custom | 74 | 49 | 25 | 0 | 0 | 74/74 |
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T1 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
@@ -3649,6 +3652,15 @@ Application Insights components (control plane) — `mcle-svc-azure-appinsights`
 | `Components_Purge` | L0 | — | `Microsoft.Insights/components/purge/action` | — | none | control |
 | `Components_UpdateTags` | L1 | ✔ | `Microsoft.Insights/components/write` | component:Update | none | control |
 
+### azure-appinsightsdata
+
+Application Insights telemetry ingestion (data plane) — `mcle-svc-azure-appinsightsdata` — spec `specs/azure/api/appinsightsdata.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Application Insights exporters v2.1) @ v2.1), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Track` | L2 | ✔ | `Microsoft.Insights/Telemetry/Write` | custom | none | data |
+| `Track_V2` | L1 | ✔ | `Microsoft.Insights/Telemetry/Write` | custom | none | data |
+
 ### azure-arm
 
 Resource Manager (generic ARM) — `mcle-svc-azure-arm` — spec `specs/azure/api/resources.json` (openapi, Azure/azure-rest-api-specs@a4cb6169f575877aabf70fd232d610d118b938e9 (Microsoft.Resources) @ 2021-04-01), protocol `arm`
@@ -4668,6 +4680,20 @@ Log Analytics workspaces (control plane) — `mcle-svc-azure-loganalytics` — s
 | `Workspaces_ReconcileNSP` | L0 | — | `Microsoft.OperationalInsights/workspaces/networkSecurityPerimeterConfigurations/reconcile/action` | — | action | control |
 | `Workspaces_Update` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/write` | workspace:Update | none | control |
 
+### azure-loganalyticsdata
+
+Log Analytics query (data plane) — `mcle-svc-azure-loganalyticsdata` — spec `specs/azure/api/loganalyticsdata.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Log Analytics query v1) @ v1), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Metadata_Get` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/metadata/read` | custom | none | data |
+| `Metadata_Post` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/metadata/read` | custom | none | data |
+| `Query_Batch` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/query/read` | custom | none | data |
+| `Query_Execute` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/query/read` | custom | none | data |
+| `Query_ExecuteWithResourceId` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/query/read` | custom | none | data |
+| `Query_Get` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/query/read` | custom | none | data |
+| `Query_GetWithResourceId` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/query/read` | custom | none | data |
+
 ### azure-managedidentity
 
 Managed identity (IMDS and App Service) — `mcle-svc-azure-managedidentity` — spec `specs/azure/api/managedidentity.json` (openapi, MCLE-authored @ 2.0), protocol `rest`
@@ -4676,6 +4702,14 @@ Managed identity (IMDS and App Service) — `mcle-svc-azure-managedidentity` —
 |---|---|---|---|---|---|---|
 | `appServiceToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
 | `imdsToken` | L2 | ✔ | `none:unauthenticated` | custom | none | control |
+
+### azure-monitoringestion
+
+Azure Monitor Logs Ingestion (data plane) — `mcle-svc-azure-monitoringestion` — spec `specs/azure/api/monitoringestion.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Logs Ingestion 2023-01-01) @ 2023-01-01), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Upload` | L2 | ✔ | `Microsoft.Insights/Telemetry/Write` | custom | none | data |
 
 ### azure-msi
 

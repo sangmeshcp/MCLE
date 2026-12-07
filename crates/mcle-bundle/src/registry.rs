@@ -44,6 +44,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "appconfigdata", "azure-appconfigdata"),
     ("azure", "appconfiguration", "azure-appconfiguration"),
     ("azure", "appinsights", "azure-appinsights"),
+    ("azure", "appinsightsdata", "azure-appinsightsdata"),
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
     ("azure", "blob", "azure-blob"),
@@ -62,7 +63,9 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "keyvaultdata", "azure-keyvaultdata"),
     ("azure", "loadbalancer", "azure-loadbalancer"),
     ("azure", "loganalytics", "azure-loganalytics"),
+    ("azure", "loganalyticsdata", "azure-loganalyticsdata"),
     ("azure", "managedidentity", "azure-managedidentity"),
+    ("azure", "monitoringestion", "azure-monitoringestion"),
     ("azure", "msi", "azure-msi"),
     ("azure", "postgresql", "azure-postgresql"),
     ("azure", "privatedns", "azure-privatedns"),
@@ -260,6 +263,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-appinsights")]
         p.services
             .push(mcle_svc_azure_appinsights::facade(host, &*adapter));
+        #[cfg(feature = "azure-appinsightsdata")]
+        p.services
+            .push(mcle_svc_azure_appinsightsdata::facade(host, &*adapter));
         #[cfg(feature = "azure-arm")]
         p.services.push(mcle_svc_azure_arm::facade(host, &*adapter));
         #[cfg(feature = "azure-authorization")]
@@ -312,9 +318,15 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-loganalytics")]
         p.services
             .push(mcle_svc_azure_loganalytics::facade(host, &*adapter));
+        #[cfg(feature = "azure-loganalyticsdata")]
+        p.services
+            .push(mcle_svc_azure_loganalyticsdata::facade(host, &*adapter));
         #[cfg(feature = "azure-managedidentity")]
         p.services
             .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
+        #[cfg(feature = "azure-monitoringestion")]
+        p.services
+            .push(mcle_svc_azure_monitoringestion::facade(host, &*adapter));
         #[cfg(feature = "azure-msi")]
         p.services.push(mcle_svc_azure_msi::facade(host, &*adapter));
         #[cfg(feature = "azure-postgresql")]

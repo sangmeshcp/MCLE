@@ -1226,6 +1226,7 @@ dependencies = [
  "mcle-svc-azure-appconfigdata",
  "mcle-svc-azure-appconfiguration",
  "mcle-svc-azure-appinsights",
+ "mcle-svc-azure-appinsightsdata",
  "mcle-svc-azure-arm",
  "mcle-svc-azure-authorization",
  "mcle-svc-azure-blob",
@@ -1244,7 +1245,9 @@ dependencies = [
  "mcle-svc-azure-keyvaultdata",
  "mcle-svc-azure-loadbalancer",
  "mcle-svc-azure-loganalytics",
+ "mcle-svc-azure-loganalyticsdata",
  "mcle-svc-azure-managedidentity",
+ "mcle-svc-azure-monitoringestion",
  "mcle-svc-azure-msi",
  "mcle-svc-azure-postgresql",
  "mcle-svc-azure-privatedns",
@@ -1394,6 +1397,7 @@ dependencies = [
  "bytes",
  "mcle-core",
  "mcle-engine-crud",
+ "mcle-engine-telemetry",
  "mcle-identity",
  "mcle-sdk",
  "serde_json",
@@ -2279,6 +2283,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-appinsightsdata"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-telemetry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
 name = "mcle-svc-azure-arm"
 version = "0.1.0"
 dependencies = [
@@ -2557,12 +2576,40 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-azure-loganalyticsdata"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-telemetry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-azure-managedidentity"
 version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-identity",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-monitoringestion"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-azure",
+ "mcle-engine-telemetry",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

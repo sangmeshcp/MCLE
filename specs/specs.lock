@@ -1549,3 +1549,30 @@ ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
 license = "BSD-3-Clause"
 license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/loganalyticsdata.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/monitor/data-plane/OperationalInsights/stable/v1/OperationalInsights.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/monitoringestion.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/monitor/data-plane/Ingestion/stable/2023-01-01/DataCollectionRules.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/appinsightsdata.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/applicationinsights/data-plane/Exporters/preview/v2.1/swagger.json"
+format = "openapi"
+ref = "f86561b919c8bae20918c6f362cea772a674dc56"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
