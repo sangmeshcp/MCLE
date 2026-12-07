@@ -1,0 +1,27 @@
+[service]
+cloud = "ibm"
+name = "logs"
+display = "Cloud Logs (ingestion and query)"
+tier = "T1"
+engines = ["telemetry"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Logs ingestion and query)"
+format = "openapi"
+spec = "specs/ibm/api/logs.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.IngestSingles]
+custom = true
+level = "L1"
+
+[ops.Query]
+custom = true
+level = "L1"

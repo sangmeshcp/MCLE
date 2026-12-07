@@ -1,0 +1,34 @@
+[service]
+cloud = "azure"
+name = "appinsightsdata"
+display = "Application Insights telemetry ingestion (data plane)"
+tier = "T1"
+engines = ["telemetry"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "appinsightsdata"
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Application Insights exporters v2.1)"
+format = "openapi"
+spec = "specs/azure/api/appinsightsdata.json"
+version = "v2.1"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.Track]
+custom = true
+level = "L2"
+path = "/v2.1/track"
+iam_action = "Microsoft.Insights/Telemetry/Write"
+
+[extra_ops.Track_V2]
+method = "POST"
+path = "/v2/track"
+iam_action = "Microsoft.Insights/Telemetry/Write"
+
+[ops.Track_V2]
+custom = true
+level = "L1"

@@ -44,6 +44,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "appconfigdata", "azure-appconfigdata"),
     ("azure", "appconfiguration", "azure-appconfiguration"),
     ("azure", "appinsights", "azure-appinsights"),
+    ("azure", "appinsightsdata", "azure-appinsightsdata"),
     ("azure", "arm", "azure-arm"),
     ("azure", "authorization", "azure-authorization"),
     ("azure", "blob", "azure-blob"),
@@ -62,7 +63,9 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "keyvaultdata", "azure-keyvaultdata"),
     ("azure", "loadbalancer", "azure-loadbalancer"),
     ("azure", "loganalytics", "azure-loganalytics"),
+    ("azure", "loganalyticsdata", "azure-loganalyticsdata"),
     ("azure", "managedidentity", "azure-managedidentity"),
+    ("azure", "monitoringestion", "azure-monitoringestion"),
     ("azure", "msi", "azure-msi"),
     ("azure", "postgresql", "azure-postgresql"),
     ("azure", "privatedns", "azure-privatedns"),
@@ -123,6 +126,8 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("ibm", "iamidentity", "ibm-iamidentity"),
     ("ibm", "iampolicymanagement", "ibm-iampolicymanagement"),
     ("ibm", "kms", "ibm-kms"),
+    ("ibm", "logs", "ibm-logs"),
+    ("ibm", "monitoring", "ibm-monitoring"),
     ("ibm", "resourcecontroller", "ibm-resourcecontroller"),
     ("ibm", "resourcemanager", "ibm-resourcemanager"),
     ("ibm", "secretsmanager", "ibm-secretsmanager"),
@@ -144,6 +149,8 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("oci", "kms", "oci-kms"),
     ("oci", "loadbalancer", "oci-loadbalancer"),
     ("oci", "logging", "oci-logging"),
+    ("oci", "loggingingestion", "oci-loggingingestion"),
+    ("oci", "loggingsearch", "oci-loggingsearch"),
     ("oci", "monitoring", "oci-monitoring"),
     ("oci", "mysql", "oci-mysql"),
     ("oci", "nosql", "oci-nosql"),
@@ -260,6 +267,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-appinsights")]
         p.services
             .push(mcle_svc_azure_appinsights::facade(host, &*adapter));
+        #[cfg(feature = "azure-appinsightsdata")]
+        p.services
+            .push(mcle_svc_azure_appinsightsdata::facade(host, &*adapter));
         #[cfg(feature = "azure-arm")]
         p.services.push(mcle_svc_azure_arm::facade(host, &*adapter));
         #[cfg(feature = "azure-authorization")]
@@ -312,9 +322,15 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-loganalytics")]
         p.services
             .push(mcle_svc_azure_loganalytics::facade(host, &*adapter));
+        #[cfg(feature = "azure-loganalyticsdata")]
+        p.services
+            .push(mcle_svc_azure_loganalyticsdata::facade(host, &*adapter));
         #[cfg(feature = "azure-managedidentity")]
         p.services
             .push(mcle_svc_azure_managedidentity::facade(host, &*adapter));
+        #[cfg(feature = "azure-monitoringestion")]
+        p.services
+            .push(mcle_svc_azure_monitoringestion::facade(host, &*adapter));
         #[cfg(feature = "azure-msi")]
         p.services.push(mcle_svc_azure_msi::facade(host, &*adapter));
         #[cfg(feature = "azure-postgresql")]
@@ -493,6 +509,11 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_ibm_iampolicymanagement::facade(host, &*adapter));
         #[cfg(feature = "ibm-kms")]
         p.services.push(mcle_svc_ibm_kms::facade(host, &*adapter));
+        #[cfg(feature = "ibm-logs")]
+        p.services.push(mcle_svc_ibm_logs::facade(host, &*adapter));
+        #[cfg(feature = "ibm-monitoring")]
+        p.services
+            .push(mcle_svc_ibm_monitoring::facade(host, &*adapter));
         #[cfg(feature = "ibm-resourcecontroller")]
         p.services
             .push(mcle_svc_ibm_resourcecontroller::facade(host, &*adapter));
@@ -556,6 +577,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "oci-logging")]
         p.services
             .push(mcle_svc_oci_logging::facade(host, &*adapter));
+        #[cfg(feature = "oci-loggingingestion")]
+        p.services
+            .push(mcle_svc_oci_loggingingestion::facade(host, &*adapter));
+        #[cfg(feature = "oci-loggingsearch")]
+        p.services
+            .push(mcle_svc_oci_loggingsearch::facade(host, &*adapter));
         #[cfg(feature = "oci-monitoring")]
         p.services
             .push(mcle_svc_oci_monitoring::facade(host, &*adapter));

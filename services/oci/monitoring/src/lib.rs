@@ -2,25 +2,33 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod metrics;
 
 use mcle_cloud_oci::ocid::{defaults, Kind, Ocids};
+use mcle_engine_telemetry::Telemetry;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    ServiceFacade, ServiceManifest, Store,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
-static KINDS: [Kind; 1] = [Kind::new("Alarm", "Alarms", "alarmId", "alarm", "ACTIVE")];
+pub(crate) static KINDS: [Kind; 1] = [Kind::new("Alarm", "Alarms", "alarmId", "alarm", "ACTIVE")];
 
-/// Monitoring: alarms on metric queries.
+/// Monitoring: custom metrics, MQL queries and alarms on them.
 pub struct Monitoring {
     ocids: Ocids,
+    telemetry: Telemetry,
+    history: Store<Value>,
+    host: Host,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Monitoring {
         ocids: Ocids::new(host),
+        telemetry: Telemetry::new(host),
+        history: Store::new(host.state.clone(), "oci-alarm-history"),
+        host: host.clone(),
     })
 }
 
@@ -39,6 +47,14 @@ impl Monitoring {
         op: &str,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
+        match op {
+            "PostMetricData" => return self.post_metric_data(ctx, &input.body),
+            "SummarizeMetricsData" => return self.summarize(ctx, input),
+            "ListMetrics" => return self.list_metrics(ctx, input),
+            "ListAlarmsStatus" => return self.alarms_status(ctx, input),
+            "GetAlarmHistory" => return self.alarm_history(ctx, input),
+            _ => {}
+        }
         if let Some(out) = self.ocids.serve_work_requests(ctx, op, input) {
             return out;
         }

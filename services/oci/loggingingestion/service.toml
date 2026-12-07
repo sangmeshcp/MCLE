@@ -1,0 +1,23 @@
+[service]
+cloud = "oci"
+name = "loggingingestion"
+display = "Logging Ingestion"
+tier = "T1"
+engines = ["crud", "telemetry"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Logging Ingestion API 20200831)"
+format = "openapi"
+spec = "specs/oci/api/loggingingestion.json"
+version = "20200831"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.PutLogs]
+custom = true
+level = "L2"

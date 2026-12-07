@@ -9,6 +9,14 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Azure Monitor:** Log Analytics queries in KQL (execute, batch and metadata), the Logs
+  Ingestion API, and Application Insights `track` for every telemetry type, so
+  `azure-monitor-query`, `azure-monitor-ingestion` and the OpenTelemetry exporter work.
+- **OCI Monitoring and Logging:** `PostMetricData`, `SummarizeMetricsData` with MQL,
+  `ListMetrics`, alarm status and history with Notifications delivery, Logging ingestion
+  `PutLogs` and Logging search.
+- **IBM Cloud Logs and Monitoring:** the REST ingress and Lucene and DataPrime queries, and the
+  Prometheus remote write and query API with a PromQL subset.
 - **GCP Cloud Logging, Monitoring and Trace:** log entries with the Logging query language,
   log-based metrics, custom metric descriptors, time series with aligners and reducers, and
   Cloud Trace v2 span ingestion with the v1 read API, on the telemetry engine.

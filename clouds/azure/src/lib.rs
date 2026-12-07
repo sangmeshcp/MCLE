@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod abac;
+pub mod monitor;
 pub mod rbac;
 pub mod sas;
 pub mod shaper;
@@ -35,6 +36,10 @@ const DATA_PLANES: &[(&str, &str)] = &[
     (".eventgrid.azure.net", "eventgrid"),
     (".azconfig.io", "appconfig"),
     (".azurewebsites.net", "functions"),
+    ("api.loganalytics.io", "loganalyticsdata"),
+    (".ingest.monitor.azure.com", "monitoringestion"),
+    (".applicationinsights.azure.com", "appinsightsdata"),
+    ("dc.services.visualstudio.com", "appinsightsdata"),
 ];
 
 /// Route keys for a data-plane request: its raw `key=value` query pairs (`comp=metadata`) and
@@ -126,6 +131,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/subscriptions"),
     DetectionRule::PathPrefix("/providers/Microsoft."),
     DetectionRule::PathPrefix("/tenants"),
+    DetectionRule::PathPrefix("/v2.1/track"),
+    DetectionRule::PathPrefix("/v2/track"),
     // Tenant-scoped Entra paths that azure-identity < 1.26 calls without any Azure header.
     DetectionRule::PathPattern("/*/v2.0/.well-known/openid-configuration"),
     DetectionRule::PathPattern("/*/oauth2/v2.0/token"),
@@ -242,11 +249,35 @@ impl CloudAdapter for AzureAdapter {
         {
             return Ok(Value::Null);
         }
-        if head
-            .header("content-type")
-            .unwrap_or("")
-            .starts_with("application/x-www-form-urlencoded")
+        let inflated;
+        let raw: &[u8] = if head
+            .header("content-encoding")
+            .is_some_and(|e| e.eq_ignore_ascii_case("gzip"))
         {
+            inflated = mcle_wire_gzip::gunzip(raw, 64 << 20).map_err(|e| {
+                CloudError::invalid(format!("The request body could not be decompressed: {e}"))
+                    .with_code("InvalidRequestContent")
+            })?;
+            &inflated
+        } else {
+            raw
+        };
+        let content_type = head.header("content-type").unwrap_or("");
+        // Older Application Insights SDKs send one JSON envelope per line.
+        if content_type.starts_with("application/x-json-stream") {
+            let s = String::from_utf8_lossy(raw);
+            return s
+                .lines()
+                .filter(|l| !l.trim().is_empty())
+                .map(serde_json::from_str)
+                .collect::<Result<Vec<Value>, _>>()
+                .map(Value::Array)
+                .map_err(|e| {
+                    CloudError::invalid(format!("Invalid JSON line: {e}"))
+                        .with_code("InvalidRequestContent")
+                });
+        }
+        if content_type.starts_with("application/x-www-form-urlencoded") {
             let s = String::from_utf8_lossy(raw);
             return Ok(Value::Object(
                 mcle_sdk::util::parse_query(&s)

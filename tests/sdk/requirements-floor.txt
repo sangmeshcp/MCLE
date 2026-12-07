@@ -59,3 +59,7 @@ python-tds
 google-cloud-logging==3.11.0
 google-cloud-trace==1.13.0
 google-api-python-client==2.150.0
+azure-monitor-query==1.4.0
+azure-monitor-ingestion==1.0.4
+azure-monitor-opentelemetry-exporter==1.0.0b45
+opentelemetry-sdk==1.36.0

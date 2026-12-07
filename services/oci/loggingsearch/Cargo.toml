@@ -1,0 +1,24 @@
+[package]
+name = "mcle-svc-oci-loggingsearch"
+description = "MCLE facade: oci loggingsearch."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+mcle-cloud-oci.workspace = true
+mcle-engine-telemetry.workspace = true
+time.workspace = true
+mcle-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+mcle-testkit.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

@@ -58,3 +58,6 @@ python-tds
 google-cloud-logging
 google-cloud-trace
 google-api-python-client
+azure-monitor-query
+azure-monitor-ingestion
+azure-monitor-opentelemetry-exporter

@@ -51,6 +51,7 @@ mcle-svc-aws-wafv2 = { path = "../../services/aws/wafv2", optional = true }
 mcle-svc-azure-appconfigdata = { path = "../../services/azure/appconfigdata", optional = true }
 mcle-svc-azure-appconfiguration = { path = "../../services/azure/appconfiguration", optional = true }
 mcle-svc-azure-appinsights = { path = "../../services/azure/appinsights", optional = true }
+mcle-svc-azure-appinsightsdata = { path = "../../services/azure/appinsightsdata", optional = true }
 mcle-svc-azure-arm = { path = "../../services/azure/arm", optional = true }
 mcle-svc-azure-authorization = { path = "../../services/azure/authorization", optional = true }
 mcle-svc-azure-blob = { path = "../../services/azure/blob", optional = true }
@@ -69,7 +70,9 @@ mcle-svc-azure-keyvault = { path = "../../services/azure/keyvault", optional = t
 mcle-svc-azure-keyvaultdata = { path = "../../services/azure/keyvaultdata", optional = true }
 mcle-svc-azure-loadbalancer = { path = "../../services/azure/loadbalancer", optional = true }
 mcle-svc-azure-loganalytics = { path = "../../services/azure/loganalytics", optional = true }
+mcle-svc-azure-loganalyticsdata = { path = "../../services/azure/loganalyticsdata", optional = true }
 mcle-svc-azure-managedidentity = { path = "../../services/azure/managedidentity", optional = true }
+mcle-svc-azure-monitoringestion = { path = "../../services/azure/monitoringestion", optional = true }
 mcle-svc-azure-msi = { path = "../../services/azure/msi", optional = true }
 mcle-svc-azure-postgresql = { path = "../../services/azure/postgresql", optional = true }
 mcle-svc-azure-privatedns = { path = "../../services/azure/privatedns", optional = true }
@@ -130,6 +133,8 @@ mcle-svc-ibm-iamaccessgroups = { path = "../../services/ibm/iamaccessgroups", op
 mcle-svc-ibm-iamidentity = { path = "../../services/ibm/iamidentity", optional = true }
 mcle-svc-ibm-iampolicymanagement = { path = "../../services/ibm/iampolicymanagement", optional = true }
 mcle-svc-ibm-kms = { path = "../../services/ibm/kms", optional = true }
+mcle-svc-ibm-logs = { path = "../../services/ibm/logs", optional = true }
+mcle-svc-ibm-monitoring = { path = "../../services/ibm/monitoring", optional = true }
 mcle-svc-ibm-resourcecontroller = { path = "../../services/ibm/resourcecontroller", optional = true }
 mcle-svc-ibm-resourcemanager = { path = "../../services/ibm/resourcemanager", optional = true }
 mcle-svc-ibm-secretsmanager = { path = "../../services/ibm/secretsmanager", optional = true }
@@ -151,6 +156,8 @@ mcle-svc-oci-imds = { path = "../../services/oci/imds", optional = true }
 mcle-svc-oci-kms = { path = "../../services/oci/kms", optional = true }
 mcle-svc-oci-loadbalancer = { path = "../../services/oci/loadbalancer", optional = true }
 mcle-svc-oci-logging = { path = "../../services/oci/logging", optional = true }
+mcle-svc-oci-loggingingestion = { path = "../../services/oci/loggingingestion", optional = true }
+mcle-svc-oci-loggingsearch = { path = "../../services/oci/loggingsearch", optional = true }
 mcle-svc-oci-monitoring = { path = "../../services/oci/monitoring", optional = true }
 mcle-svc-oci-mysql = { path = "../../services/oci/mysql", optional = true }
 mcle-svc-oci-nosql = { path = "../../services/oci/nosql", optional = true }
@@ -204,6 +211,7 @@ aws-wafv2 = ["cloud-aws", "dep:mcle-svc-aws-wafv2"]
 azure-appconfigdata = ["cloud-azure", "dep:mcle-svc-azure-appconfigdata"]
 azure-appconfiguration = ["cloud-azure", "dep:mcle-svc-azure-appconfiguration"]
 azure-appinsights = ["cloud-azure", "dep:mcle-svc-azure-appinsights"]
+azure-appinsightsdata = ["cloud-azure", "dep:mcle-svc-azure-appinsightsdata"]
 azure-arm = ["cloud-azure", "dep:mcle-svc-azure-arm"]
 azure-authorization = ["cloud-azure", "dep:mcle-svc-azure-authorization"]
 azure-blob = ["cloud-azure", "dep:mcle-svc-azure-blob"]
@@ -222,7 +230,9 @@ azure-keyvault = ["cloud-azure", "dep:mcle-svc-azure-keyvault"]
 azure-keyvaultdata = ["cloud-azure", "dep:mcle-svc-azure-keyvaultdata"]
 azure-loadbalancer = ["cloud-azure", "dep:mcle-svc-azure-loadbalancer"]
 azure-loganalytics = ["cloud-azure", "dep:mcle-svc-azure-loganalytics"]
+azure-loganalyticsdata = ["cloud-azure", "dep:mcle-svc-azure-loganalyticsdata"]
 azure-managedidentity = ["cloud-azure", "dep:mcle-svc-azure-managedidentity"]
+azure-monitoringestion = ["cloud-azure", "dep:mcle-svc-azure-monitoringestion"]
 azure-msi = ["cloud-azure", "dep:mcle-svc-azure-msi"]
 azure-postgresql = ["cloud-azure", "dep:mcle-svc-azure-postgresql"]
 azure-privatedns = ["cloud-azure", "dep:mcle-svc-azure-privatedns"]
@@ -283,6 +293,8 @@ ibm-iamaccessgroups = ["cloud-ibm", "dep:mcle-svc-ibm-iamaccessgroups"]
 ibm-iamidentity = ["cloud-ibm", "dep:mcle-svc-ibm-iamidentity"]
 ibm-iampolicymanagement = ["cloud-ibm", "dep:mcle-svc-ibm-iampolicymanagement"]
 ibm-kms = ["cloud-ibm", "dep:mcle-svc-ibm-kms"]
+ibm-logs = ["cloud-ibm", "dep:mcle-svc-ibm-logs"]
+ibm-monitoring = ["cloud-ibm", "dep:mcle-svc-ibm-monitoring"]
 ibm-resourcecontroller = ["cloud-ibm", "dep:mcle-svc-ibm-resourcecontroller"]
 ibm-resourcemanager = ["cloud-ibm", "dep:mcle-svc-ibm-resourcemanager"]
 ibm-secretsmanager = ["cloud-ibm", "dep:mcle-svc-ibm-secretsmanager"]
@@ -304,6 +316,8 @@ oci-imds = ["cloud-oci", "dep:mcle-svc-oci-imds"]
 oci-kms = ["cloud-oci", "dep:mcle-svc-oci-kms"]
 oci-loadbalancer = ["cloud-oci", "dep:mcle-svc-oci-loadbalancer"]
 oci-logging = ["cloud-oci", "dep:mcle-svc-oci-logging"]
+oci-loggingingestion = ["cloud-oci", "dep:mcle-svc-oci-loggingingestion"]
+oci-loggingsearch = ["cloud-oci", "dep:mcle-svc-oci-loggingsearch"]
 oci-monitoring = ["cloud-oci", "dep:mcle-svc-oci-monitoring"]
 oci-mysql = ["cloud-oci", "dep:mcle-svc-oci-mysql"]
 oci-nosql = ["cloud-oci", "dep:mcle-svc-oci-nosql"]
@@ -315,10 +329,10 @@ oci-streaming = ["cloud-oci", "dep:mcle-svc-oci-streaming"]
 oci-vault = ["cloud-oci", "dep:mcle-svc-oci-vault"]
 oci-workrequests = ["cloud-oci", "dep:mcle-svc-oci-workrequests"]
 all-aws = ["cloud-aws", "aws-acm", "aws-appconfig", "aws-appconfigdata", "aws-applicationautoscaling", "aws-autoscaling", "aws-cloudfront", "aws-cloudwatch", "aws-dynamodb", "aws-dynamodbstreams", "aws-ec2", "aws-ecr", "aws-ecs", "aws-eks", "aws-elasticache", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kinesis", "aws-kms", "aws-lambda", "aws-logs", "aws-organizations", "aws-rds", "aws-route53", "aws-s3", "aws-s3control", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts", "aws-wafv2"]
-all-azure = ["cloud-azure", "azure-appconfigdata", "azure-appconfiguration", "azure-appinsights", "azure-arm", "azure-authorization", "azure-blob", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdata", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventgrid", "azure-eventgriddata", "azure-eventhub", "azure-functions", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-managedidentity", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-queue", "azure-redis", "azure-servicebus", "azure-sql", "azure-storage", "azure-tables", "azure-web"]
+all-azure = ["cloud-azure", "azure-appconfigdata", "azure-appconfiguration", "azure-appinsights", "azure-appinsightsdata", "azure-arm", "azure-authorization", "azure-blob", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdata", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventgrid", "azure-eventgriddata", "azure-eventhub", "azure-functions", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-loganalyticsdata", "azure-managedidentity", "azure-monitoringestion", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-queue", "azure-redis", "azure-servicebus", "azure-sql", "azure-storage", "azure-tables", "azure-web"]
 all-gcp = ["cloud-gcp", "gcp-artifactregistry", "gcp-bigquery", "gcp-cloudfunctions", "gcp-cloudkms", "gcp-cloudresourcemanager", "gcp-cloudscheduler", "gcp-cloudtasks", "gcp-cloudtrace", "gcp-cloudtracev1", "gcp-compute", "gcp-container", "gcp-datastore", "gcp-dns", "gcp-firestore", "gcp-iam", "gcp-iamcredentials", "gcp-iamv2", "gcp-logging", "gcp-metadata", "gcp-monitoring", "gcp-oauth2", "gcp-parametermanager", "gcp-pubsub", "gcp-redis", "gcp-run", "gcp-runv1", "gcp-secretmanager", "gcp-servicenetworking", "gcp-serviceusage", "gcp-sql", "gcp-storage", "gcp-sts", "gcp-vpcaccess"]
-all-ibm = ["cloud-ibm", "ibm-appconfiguration", "ibm-atracker", "ibm-cbr", "ibm-cloudant", "ibm-clouddatabases", "ibm-codeengine", "ibm-containerregistry", "ibm-cos", "ibm-cosconfig", "ibm-dnssvcs", "ibm-eventnotifications", "ibm-globalcatalog", "ibm-globaltagging", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-kms", "ibm-resourcecontroller", "ibm-resourcemanager", "ibm-secretsmanager", "ibm-transitgateway", "ibm-usermanagement", "ibm-vpc", "ibm-vpcmetadata"]
-all-oci = ["cloud-oci", "oci-apigateway", "oci-artifacts", "oci-auth", "oci-containerengine", "oci-core", "oci-database", "oci-dns", "oci-events", "oci-functions", "oci-identity", "oci-imds", "oci-kms", "oci-loadbalancer", "oci-logging", "oci-monitoring", "oci-mysql", "oci-nosql", "oci-objectstorage", "oci-ons", "oci-queue", "oci-secrets", "oci-streaming", "oci-vault", "oci-workrequests"]
+all-ibm = ["cloud-ibm", "ibm-appconfiguration", "ibm-atracker", "ibm-cbr", "ibm-cloudant", "ibm-clouddatabases", "ibm-codeengine", "ibm-containerregistry", "ibm-cos", "ibm-cosconfig", "ibm-dnssvcs", "ibm-eventnotifications", "ibm-globalcatalog", "ibm-globaltagging", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-kms", "ibm-logs", "ibm-monitoring", "ibm-resourcecontroller", "ibm-resourcemanager", "ibm-secretsmanager", "ibm-transitgateway", "ibm-usermanagement", "ibm-vpc", "ibm-vpcmetadata"]
+all-oci = ["cloud-oci", "oci-apigateway", "oci-artifacts", "oci-auth", "oci-containerengine", "oci-core", "oci-database", "oci-dns", "oci-events", "oci-functions", "oci-identity", "oci-imds", "oci-kms", "oci-loadbalancer", "oci-logging", "oci-loggingingestion", "oci-loggingsearch", "oci-monitoring", "oci-mysql", "oci-nosql", "oci-objectstorage", "oci-ons", "oci-queue", "oci-secrets", "oci-streaming", "oci-vault", "oci-workrequests"]
 all = ["all-aws", "all-azure", "all-gcp", "all-ibm", "all-oci"]
 default = ["all"]
 

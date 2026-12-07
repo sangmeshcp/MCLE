@@ -10,7 +10,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     name: "monitoring",
     display: "Monitoring",
     tier: Tier::T1,
-    engines: &["crud"],
+    engines: &["crud", "telemetry"],
     protocol: "ociRest",
     signing_name: "",
 };
@@ -20,11 +20,16 @@ pub mod op {
     pub const CREATE_ALARM: OpId = OpId(0);
     pub const DELETE_ALARM: OpId = OpId(1);
     pub const GET_ALARM: OpId = OpId(2);
-    pub const LIST_ALARMS: OpId = OpId(3);
-    pub const UPDATE_ALARM: OpId = OpId(4);
+    pub const GET_ALARM_HISTORY: OpId = OpId(3);
+    pub const LIST_ALARMS: OpId = OpId(4);
+    pub const LIST_ALARMS_STATUS: OpId = OpId(5);
+    pub const LIST_METRICS: OpId = OpId(6);
+    pub const POST_METRIC_DATA: OpId = OpId(7);
+    pub const SUMMARIZE_METRICS_DATA: OpId = OpId(8);
+    pub const UPDATE_ALARM: OpId = OpId(9);
 }
 
-pub static OPS: [OpMeta; 5] = [
+pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "CreateAlarm",
         iam_action: IamAction("ALARM_CREATE"),
@@ -59,6 +64,17 @@ pub static OPS: [OpMeta; 5] = [
         crud: None,
     },
     OpMeta {
+        name: "GetAlarmHistory",
+        iam_action: IamAction("ALARM_READ"),
+        resource: ResourceExtractor::PathParam("alarmId"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "ListAlarms",
         iam_action: IamAction("ALARM_INSPECT"),
         resource: ResourceExtractor::Scope,
@@ -67,6 +83,50 @@ pub static OPS: [OpMeta; 5] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListAlarmsStatus",
+        iam_action: IamAction("ALARM_READ"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListMetrics",
+        iam_action: IamAction("METRIC_INSPECT"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "PostMetricData",
+        iam_action: IamAction("METRIC_WRITE"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
+        name: "SummarizeMetricsData",
+        iam_action: IamAction("METRIC_READ"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -113,12 +173,52 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(3),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/20180401/alarms",
+                path: "/20180401/alarms/{alarmId}/history",
                 query: &[],
             },
         },
         Route {
             op: OpId(4),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180401/alarms",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(5),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/20180401/alarms/status",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(6),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180401/metrics/actions/listMetrics",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180401/metrics",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(8),
+            matcher: RouteMatch::Rest {
+                method: "POST",
+                path: "/20180401/metrics/actions/summarizeMetricsData",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(9),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/20180401/alarms/{alarmId}",

@@ -1,0 +1,23 @@
+[service]
+cloud = "oci"
+name = "loggingsearch"
+display = "Logging Search"
+tier = "T1"
+engines = ["telemetry"]
+owners = ["@mcle/oci"]
+facade = "custom"
+protocol = "ociRest"
+
+[service.api]
+source = "MCLE-authored excerpt (OCI Logging Search API 20190909)"
+format = "openapi"
+spec = "specs/oci/api/loggingsearch.json"
+version = "20190909"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops.SearchLogs]
+custom = true
+level = "L2"

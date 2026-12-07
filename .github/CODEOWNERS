@@ -40,6 +40,7 @@
 /services/azure/appconfigdata/ @mcle/azure
 /services/azure/appconfiguration/ @mcle/azure
 /services/azure/appinsights/ @mcle/azure
+/services/azure/appinsightsdata/ @mcle/azure
 /services/azure/arm/ @mcle/azure
 /services/azure/authorization/ @mcle/azure
 /services/azure/blob/ @mcle/azure
@@ -58,7 +59,9 @@
 /services/azure/keyvaultdata/ @mcle/azure
 /services/azure/loadbalancer/ @mcle/azure
 /services/azure/loganalytics/ @mcle/azure
+/services/azure/loganalyticsdata/ @mcle/azure
 /services/azure/managedidentity/ @mcle/azure
+/services/azure/monitoringestion/ @mcle/azure
 /services/azure/msi/ @mcle/azure
 /services/azure/postgresql/ @mcle/azure
 /services/azure/privatedns/ @mcle/azure
@@ -119,6 +122,8 @@
 /services/ibm/iamidentity/ @mcle/ibm
 /services/ibm/iampolicymanagement/ @mcle/ibm
 /services/ibm/kms/ @mcle/ibm
+/services/ibm/logs/ @mcle/ibm
+/services/ibm/monitoring/ @mcle/ibm
 /services/ibm/resourcecontroller/ @mcle/ibm
 /services/ibm/resourcemanager/ @mcle/ibm
 /services/ibm/secretsmanager/ @mcle/ibm
@@ -140,6 +145,8 @@
 /services/oci/kms/ @mcle/oci
 /services/oci/loadbalancer/ @mcle/oci
 /services/oci/logging/ @mcle/oci
+/services/oci/loggingingestion/ @mcle/oci
+/services/oci/loggingsearch/ @mcle/oci
 /services/oci/monitoring/ @mcle/oci
 /services/oci/mysql/ @mcle/oci
 /services/oci/nosql/ @mcle/oci

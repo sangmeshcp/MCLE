@@ -1,0 +1,43 @@
+[service]
+cloud = "ibm"
+name = "monitoring"
+display = "Cloud Monitoring (Prometheus remote write and query API)"
+tier = "T1"
+engines = ["telemetry"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Monitoring Prometheus endpoints)"
+format = "openapi"
+spec = "specs/ibm/api/monitoring.json"
+version = "v1"
+
+[defaults]
+level = "L1"
+plane = "data"
+
+[ops.RemoteWrite]
+custom = true
+
+[ops.QueryGet]
+custom = true
+
+[ops.QueryPost]
+custom = true
+
+[ops.QueryRangeGet]
+custom = true
+
+[ops.QueryRangePost]
+custom = true
+
+[ops.Labels]
+custom = true
+
+[ops.LabelValues]
+custom = true
+
+[ops.Series]
+custom = true
