@@ -168,6 +168,16 @@ fn condition_holds(op: &str, key: &str, expected: &Value, ctx: &BTreeMap<String,
     }
 }
 
+/// Whether a policy condition block matches the AWS request context.
+pub fn conditions_match(condition: &Value, ctx: &BTreeMap<String, String>) -> bool {
+    condition.as_object().is_some_and(|ops| {
+        ops.iter().all(|(op, keys)| {
+            keys.as_object()
+                .is_some_and(|k| k.iter().all(|(key, v)| condition_holds(op, key, v, ctx)))
+        })
+    })
+}
+
 /// Whether `stmt` applies to the request (ignoring its effect).
 fn applies(
     stmt: &Value,

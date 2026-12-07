@@ -1,8 +1,10 @@
 use crate::{error, parent, str_of, Logs};
+use mcle_cloud_aws::authz::conditions_match;
 use mcle_sdk::crud::{CrudRecord, CrudTarget};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{CloudError, RequestContext};
 use serde_json::{json, Value};
+use std::collections::BTreeMap;
 
 const SOURCE: &str = "delivery_source";
 const DESTINATION: &str = "delivery_destination";
@@ -41,7 +43,7 @@ fn one_or_many(v: &Value) -> Vec<&Value> {
 }
 
 /// Whether a destination policy lets `account` call CreateDelivery: a matching Allow and no matching Deny.
-fn policy_allows(policy: &str, account: &str) -> bool {
+fn policy_allows(policy: &str, account: &str, region: &str) -> bool {
     let Ok(doc) = serde_json::from_str::<Value>(policy) else {
         return false;
     };
@@ -62,9 +64,18 @@ fn policy_allows(policy: &str, account: &str) -> bool {
                 || a.eq_ignore_ascii_case("logs:CreateDelivery")
         })
     };
+    let context = BTreeMap::from([
+        ("aws:PrincipalAccount".into(), account.into()),
+        ("aws:RequestedRegion".into(), region.into()),
+    ]);
     let mut allowed = false;
     for st in one_or_many(&doc["Statement"]) {
-        if !principal_matches(&st["Principal"]) || !action_matches(&st["Action"]) {
+        if st
+            .get("Condition")
+            .is_some_and(|c| !conditions_match(c, &context))
+            || !principal_matches(&st["Principal"])
+            || !action_matches(&st["Action"])
+        {
             continue;
         }
         match st["Effect"].as_str() {
@@ -290,9 +301,9 @@ impl Logs {
                     .ok_or_else(|| not_found("Delivery destination"))?;
                 if owner != parent(ctx) {
                     let caller = parent(ctx);
-                    let caller = caller.split('/').next().unwrap_or_default();
+                    let (account, region) = caller.split_once('/').unwrap_or_default();
                     let policy = dest.body["_policy"].as_str().unwrap_or_default();
-                    if !policy_allows(policy, caller) {
+                    if !policy_allows(policy, account, region) {
                         return Err(error(
                             ErrorKind::AccessDenied,
                             "AccessDeniedException",
@@ -409,19 +420,55 @@ mod tests {
     }
 
     #[test]
+    fn destination_policy_conditions_control_allow_and_deny() {
+        let allow = json!({
+            "Effect": "Allow", "Principal": "*", "Action": "logs:CreateDelivery",
+            "Condition": {"StringEquals": {
+                "aws:PrincipalAccount": ["111111111111", "222222222222"],
+                "aws:RequestedRegion": "us-east-1"
+            }}
+        });
+        let deny = json!({
+            "Effect": "Deny", "Principal": "*", "Action": "logs:CreateDelivery",
+            "Condition": {"StringEquals": {"aws:PrincipalAccount": "222222222222"}}
+        });
+        let policy = doc(json!([allow, deny]));
+        assert!(policy_allows(&policy, "111111111111", "us-east-1"));
+        assert!(!policy_allows(&policy, "111111111111", "us-west-2"));
+        assert!(!policy_allows(&policy, "222222222222", "us-east-1"));
+        assert!(!policy_allows(&policy, "333333333333", "us-east-1"));
+    }
+
+    #[test]
     fn destination_policy_needs_a_matching_allow_without_deny() {
         let allow = json!({"Effect": "Allow", "Principal": {"AWS": "111111111111"},
                            "Action": "logs:CreateDelivery", "Resource": "*"});
-        assert!(policy_allows(&doc(allow.clone()), "111111111111"));
-        assert!(!policy_allows(&doc(allow.clone()), "222222222222"));
+        assert!(policy_allows(
+            &doc(allow.clone()),
+            "111111111111",
+            "us-east-1"
+        ));
+        assert!(!policy_allows(
+            &doc(allow.clone()),
+            "222222222222",
+            "us-east-1"
+        ));
         let root = json!({"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::222222222222:root"]},
                           "Action": ["logs:*"]});
-        assert!(policy_allows(&doc(root), "222222222222"));
+        assert!(policy_allows(&doc(root), "222222222222", "us-east-1"));
         let other_action =
             json!({"Effect": "Allow", "Principal": "*", "Action": "logs:PutLogEvents"});
-        assert!(!policy_allows(&doc(other_action), "111111111111"));
+        assert!(!policy_allows(
+            &doc(other_action),
+            "111111111111",
+            "us-east-1"
+        ));
         let deny = json!({"Effect": "Deny", "Principal": "*", "Action": "*"});
-        assert!(!policy_allows(&doc(json!([allow, deny])), "111111111111"));
-        assert!(!policy_allows("111111111111", "111111111111"));
+        assert!(!policy_allows(
+            &doc(json!([allow, deny])),
+            "111111111111",
+            "us-east-1"
+        ));
+        assert!(!policy_allows("111111111111", "111111111111", "us-east-1"));
     }
 }

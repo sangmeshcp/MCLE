@@ -540,6 +540,7 @@ impl ElastiCache {
         let id = str_of(b, "CacheClusterId");
         match op {
             "CreateCacheCluster" => {
+                let _guard = self.lock_membership();
                 let body = match b.get("ReplicationGroupId").and_then(Value::as_str) {
                     Some(g) => {
                         let rg = self.find(ctx, REPLICATION_GROUP, g)?;
@@ -560,6 +561,7 @@ impl ElastiCache {
                 Ok(json!({ "CacheCluster": c }))
             }
             "ModifyCacheCluster" => {
+                let _guard = self.lock_membership();
                 let rec = self.find(ctx, CLUSTER, id)?;
                 let mut body = rec.body.clone();
                 self.modify_common(&mut body, b);
@@ -579,6 +581,7 @@ impl ElastiCache {
                 Ok(json!({ "CacheCluster": public(rec.body) }))
             }
             "DeleteCacheCluster" => {
+                let _guard = self.lock_membership();
                 let mut c = self.remove(ctx, CLUSTER, id)?;
                 if let Some(g) = c.get("ReplicationGroupId").and_then(Value::as_str) {
                     if let Ok(rg) = self.find(ctx, REPLICATION_GROUP, g) {
@@ -715,6 +718,7 @@ impl ElastiCache {
         let id = str_of(b, "ReplicationGroupId");
         match op {
             "CreateReplicationGroup" => {
+                let _guard = self.lock_membership();
                 if self
                     .engine
                     .get(&ctx.sandbox, REPLICATION_GROUP.ty, &Self::key(ctx, id))
@@ -799,6 +803,7 @@ impl ElastiCache {
                 Ok(json!({ "ReplicationGroup": g }))
             }
             "ModifyReplicationGroup" => {
+                let _guard = self.lock_membership();
                 let rec = self.find(ctx, REPLICATION_GROUP, id)?;
                 let mut body = rec.body.clone();
                 if let Some(d) = b.get("ReplicationGroupDescription") {
@@ -853,9 +858,7 @@ impl ElastiCache {
                 }
                 let add = strings(b.get("UserGroupIdsToAdd"));
                 let remove = strings(b.get("UserGroupIdsToRemove"));
-                let _guard =
-                    (!add.is_empty() || !remove.is_empty()).then(|| self.lock_membership());
-                if _guard.is_some() {
+                if !add.is_empty() || !remove.is_empty() {
                     let mut groups = strings(body.get("UserGroupIds"));
                     groups.retain(|g| !remove.iter().any(|r| r.eq_ignore_ascii_case(g)));
                     for g in add {
@@ -883,6 +886,7 @@ impl ElastiCache {
                 Ok(json!({ "ReplicationGroup": public(rec.body) }))
             }
             "IncreaseReplicaCount" | "DecreaseReplicaCount" => {
+                let _guard = self.lock_membership();
                 let rec = self.find(ctx, REPLICATION_GROUP, id)?;
                 let target = int_of(b, "NewReplicaCount").unwrap_or(0) + 1;
                 let mut members = strings(rec.body.get("MemberClusters"));
@@ -916,6 +920,7 @@ impl ElastiCache {
                 Ok(json!({ "ReplicationGroup": public(rec.body) }))
             }
             "DeleteReplicationGroup" => {
+                let _guard = self.lock_membership();
                 let mut g = self.remove(ctx, REPLICATION_GROUP, id)?;
                 for m in strings(g.get("MemberClusters")) {
                     if let Ok(c) = self.find(ctx, CLUSTER, &m) {
@@ -1080,13 +1085,41 @@ impl ElastiCache {
                 Ok(body)
             }
             _ => {
-                let mut out = self.describe(ctx, USER, Some(id), "Users")?;
-                if let Some(engine) = b.get("Engine").and_then(Value::as_str) {
-                    if let Some(list) = out["Users"].as_array_mut() {
-                        list.retain(|u| u["Engine"] == engine);
+                let default_user = || {
+                    json!({
+                        "UserId": DEFAULT_USER,
+                        "UserName": DEFAULT_USER,
+                        "Status": "active",
+                        "Engine": "redis",
+                        "AccessString": "on ~* +@all",
+                        "Authentication": {"Type": "no-password"},
+                        "ARN": Self::arn(ctx, USER, DEFAULT_USER),
+                    })
+                };
+                let mut users = if id.is_empty() {
+                    let mut users: Vec<_> = self
+                        .all(ctx, USER)
+                        .into_iter()
+                        .map(|r| public(r.body))
+                        .collect();
+                    if !users
+                        .iter()
+                        .any(|u| str_of(u, "UserId").eq_ignore_ascii_case(DEFAULT_USER))
+                    {
+                        users.push(default_user());
                     }
+                    users
+                } else {
+                    vec![match self.find(ctx, USER, id) {
+                        Ok(rec) => public(rec.body),
+                        Err(_) if id.eq_ignore_ascii_case(DEFAULT_USER) => default_user(),
+                        Err(e) => return Err(e),
+                    }]
+                };
+                if let Some(engine) = b.get("Engine").and_then(Value::as_str) {
+                    users.retain(|u| u["Engine"] == engine);
                 }
-                Ok(out)
+                Ok(json!({"Users": users}))
             }
         }
     }
@@ -1397,6 +1430,7 @@ impl ElastiCache {
             if op.starts_with("Delete") {
                 servers.release(&Self::server_key(ctx, *kind, id)).await;
             } else if let Some(l) = &local {
+                let _guard = self.lock_membership();
                 let rec = self.find(ctx, *kind, id)?;
                 let mut body = rec.body.clone();
                 body["_local"] = l.clone();
@@ -1425,6 +1459,7 @@ impl ElastiCache {
 
     /// Rewrites stored endpoints of resources with a local server, member clusters included.
     fn localize_all(&self, ctx: &RequestContext) -> Result<(), CloudError> {
+        let _guard = self.lock_membership();
         let mut members: Vec<(String, Value)> = Vec::new();
         for rg in self.all(ctx, REPLICATION_GROUP) {
             if let Some(l) = rg.body.get("_local") {
