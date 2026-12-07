@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::AZURE,
     name: "cosmosdata",
     display: "Cosmos DB for NoSQL (data plane)",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "kvdoc"],
     protocol: "rest",
     signing_name: "cosmosdata",

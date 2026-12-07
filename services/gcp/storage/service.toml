@@ -2,7 +2,7 @@
 cloud = "gcp"
 name = "storage"
 display = "Cloud Storage"
-tier = "T1"
+tier = "T0"
 engines = ["crud", "object"]
 owners = ["@mcle/gcp"]
 facade = "custom"

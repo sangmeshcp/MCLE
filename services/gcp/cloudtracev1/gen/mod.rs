@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::GCP,
     name: "cloudtracev1",
     display: "Cloud Trace API v1",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["telemetry"],
     protocol: "gcpRest",
     signing_name: "cloudtrace",

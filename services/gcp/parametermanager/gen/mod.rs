@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::GCP,
     name: "parametermanager",
     display: "Parameter Manager",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "config", "secrets"],
     protocol: "gcpRest",
     signing_name: "parametermanager",

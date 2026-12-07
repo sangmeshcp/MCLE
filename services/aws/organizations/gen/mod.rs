@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::AWS,
     name: "organizations",
     display: "Organizations",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud"],
     protocol: "awsJson1_1",
     signing_name: "organizations",

@@ -2,7 +2,7 @@
 cloud = "ibm"
 name = "cloudant"
 display = "Cloudant"
-tier = "T1"
+tier = "T0"
 engines = ["kvdoc"]
 owners = ["@mcle/ibm"]
 facade = "custom"

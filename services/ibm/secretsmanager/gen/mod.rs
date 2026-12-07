@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::IBM,
     name: "secretsmanager",
     display: "Secrets Manager",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "secrets"],
     protocol: "ibmRest",
     signing_name: "secrets-manager",

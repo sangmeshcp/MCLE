@@ -2,7 +2,7 @@
 cloud = "oci"
 name = "nosql"
 display = "NoSQL Database"
-tier = "T1"
+tier = "T0"
 engines = ["crud", "kvdoc"]
 owners = ["@mcle/oci"]
 facade = "custom"

@@ -2,7 +2,7 @@
 cloud = "ibm"
 name = "secretsmanager"
 display = "Secrets Manager"
-tier = "T1"
+tier = "T0"
 engines = ["crud", "secrets"]
 owners = ["@mcle/ibm"]
 facade = "custom"

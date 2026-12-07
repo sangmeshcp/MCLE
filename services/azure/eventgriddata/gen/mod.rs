@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::AZURE,
     name: "eventgriddata",
     display: "Event Grid publishing (data plane)",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "pubsub", "queue"],
     protocol: "rest",
     signing_name: "eventgrid",

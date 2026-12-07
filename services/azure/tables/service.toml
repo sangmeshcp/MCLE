@@ -2,7 +2,7 @@
 cloud = "azure"
 name = "tables"
 display = "Table storage (data plane)"
-tier = "T1"
+tier = "T0"
 engines = ["crud", "kvdoc"]
 owners = ["@mcle/azure"]
 facade = "custom"

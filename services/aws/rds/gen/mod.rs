@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::AWS,
     name: "rds",
     display: "RDS",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud"],
     protocol: "awsQuery",
     signing_name: "rds",

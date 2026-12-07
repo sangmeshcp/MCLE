@@ -2,7 +2,7 @@
 cloud = "gcp"
 name = "sql"
 display = "Cloud SQL"
-tier = "T1"
+tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/gcp"]
 facade = "custom"

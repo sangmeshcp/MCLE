@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::GCP,
     name: "runv1",
     display: "Cloud Run Admin API v1",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud"],
     protocol: "gcpRest",
     signing_name: "run",

@@ -2,7 +2,7 @@
 cloud = "gcp"
 name = "iamv2"
 display = "IAM v2 (deny policies)"
-tier = "T1"
+tier = "T0"
 engines = []
 owners = ["@mcle/gcp"]
 facade = "custom"

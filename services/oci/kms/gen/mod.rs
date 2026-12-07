@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::OCI,
     name: "kms",
     display: "Key Management",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "kms"],
     protocol: "ociRest",
     signing_name: "",

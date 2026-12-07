@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::AZURE,
     name: "appconfiguration",
     display: "App Configuration stores (control plane)",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "config"],
     protocol: "arm",
     signing_name: "",

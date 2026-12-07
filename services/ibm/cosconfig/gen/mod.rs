@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::IBM,
     name: "cosconfig",
     display: "Cloud Object Storage Resource Configuration",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud"],
     protocol: "ibmRest",
     signing_name: "cos-config",

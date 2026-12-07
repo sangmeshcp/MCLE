@@ -2,7 +2,7 @@
 cloud = "azure"
 name = "queue"
 display = "Queue storage (data plane)"
-tier = "T1"
+tier = "T0"
 engines = ["crud", "queue"]
 owners = ["@mcle/azure"]
 facade = "custom"

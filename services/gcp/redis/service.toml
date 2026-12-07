@@ -2,7 +2,7 @@
 cloud = "gcp"
 name = "redis"
 display = "Memorystore for Redis"
-tier = "T1"
+tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/gcp"]
 facade = "custom"

@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::OCI,
     name: "streaming",
     display: "Streaming",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "log"],
     protocol: "ociRest",
     signing_name: "",

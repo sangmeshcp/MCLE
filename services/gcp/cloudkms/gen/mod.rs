@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::GCP,
     name: "cloudkms",
     display: "Cloud KMS",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "kms"],
     protocol: "gcpRest",
     signing_name: "cloudkms",

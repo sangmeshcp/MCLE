@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::IBM,
     name: "monitoring",
     display: "Cloud Monitoring (Prometheus remote write and query API)",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["telemetry"],
     protocol: "ibmRest",
     signing_name: "",

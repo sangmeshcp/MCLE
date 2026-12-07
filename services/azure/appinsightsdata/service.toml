@@ -2,7 +2,7 @@
 cloud = "azure"
 name = "appinsightsdata"
 display = "Application Insights telemetry ingestion (data plane)"
-tier = "T1"
+tier = "T0"
 engines = ["telemetry"]
 owners = ["@mcle/azure"]
 facade = "custom"

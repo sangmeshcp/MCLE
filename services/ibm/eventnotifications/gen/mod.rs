@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::IBM,
     name: "eventnotifications",
     display: "Event Notifications",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "pubsub"],
     protocol: "ibmRest",
     signing_name: "event-notifications",

@@ -2,7 +2,7 @@
 cloud = "gcp"
 name = "artifactregistry"
 display = "Artifact Registry"
-tier = "T1"
+tier = "T0"
 engines = ["crud", "registry"]
 owners = ["@mcle/gcp"]
 facade = "custom"

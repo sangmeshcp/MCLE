@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::AZURE,
     name: "loganalyticsdata",
     display: "Log Analytics query (data plane)",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["telemetry"],
     protocol: "rest",
     signing_name: "loganalyticsdata",

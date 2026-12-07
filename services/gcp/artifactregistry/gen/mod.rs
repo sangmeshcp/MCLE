@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::GCP,
     name: "artifactregistry",
     display: "Artifact Registry",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "registry"],
     protocol: "gcpRest",
     signing_name: "artifactregistry",

@@ -2,7 +2,7 @@
 cloud = "gcp"
 name = "parametermanager"
 display = "Parameter Manager"
-tier = "T1"
+tier = "T0"
 engines = ["crud", "config", "secrets"]
 owners = ["@mcle/gcp"]
 facade = "custom"

@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::IBM,
     name: "containerregistry",
     display: "Container Registry",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud", "registry"],
     protocol: "ibmRest",
     signing_name: "icr",

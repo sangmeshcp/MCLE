@@ -9,7 +9,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     cloud: CloudId::AWS,
     name: "elasticache",
     display: "ElastiCache",
-    tier: Tier::T1,
+    tier: Tier::T0,
     engines: &["crud"],
     protocol: "awsQuery",
     signing_name: "elasticache",

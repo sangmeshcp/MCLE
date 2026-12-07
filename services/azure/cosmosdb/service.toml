@@ -2,7 +2,7 @@
 cloud = "azure"
 name = "cosmosdb"
 display = "Azure Cosmos DB accounts, SQL databases and containers (control plane)"
-tier = "T1"
+tier = "T0"
 engines = ["crud"]
 owners = ["@mcle/azure"]
 facade = "custom"

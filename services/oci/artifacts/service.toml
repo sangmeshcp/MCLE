@@ -2,7 +2,7 @@
 cloud = "oci"
 name = "artifacts"
 display = "Artifacts and Container Registry"
-tier = "T1"
+tier = "T0"
 engines = ["crud", "registry"]
 owners = ["@mcle/oci"]
 facade = "custom"
