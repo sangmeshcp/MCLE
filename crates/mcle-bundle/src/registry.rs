@@ -49,6 +49,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "compute", "azure-compute"),
     ("azure", "containerapps", "azure-containerapps"),
     ("azure", "containerservice", "azure-containerservice"),
+    ("azure", "cosmosdata", "azure-cosmosdata"),
     ("azure", "cosmosdb", "azure-cosmosdb"),
     ("azure", "dns", "azure-dns"),
     ("azure", "entra", "azure-entra"),
@@ -266,6 +267,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-containerservice")]
         p.services
             .push(mcle_svc_azure_containerservice::facade(host, &*adapter));
+        #[cfg(feature = "azure-cosmosdata")]
+        p.services
+            .push(mcle_svc_azure_cosmosdata::facade(host, &*adapter));
         #[cfg(feature = "azure-cosmosdb")]
         p.services
             .push(mcle_svc_azure_cosmosdb::facade(host, &*adapter));

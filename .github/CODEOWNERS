@@ -45,6 +45,7 @@
 /services/azure/compute/ @mcle/azure
 /services/azure/containerapps/ @mcle/azure
 /services/azure/containerservice/ @mcle/azure
+/services/azure/cosmosdata/ @mcle/azure
 /services/azure/cosmosdb/ @mcle/azure
 /services/azure/dns/ @mcle/azure
 /services/azure/entra/ @mcle/azure

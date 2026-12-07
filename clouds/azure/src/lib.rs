@@ -31,6 +31,7 @@ const DATA_PLANES: &[(&str, &str)] = &[
     (".queue.core.windows.net", "queue"),
     (".table.core.windows.net", "tables"),
     (".table.cosmos.azure.com", "tables"),
+    (".documents.azure.com", "cosmosdata"),
     (".eventgrid.azure.net", "eventgrid"),
     (".azconfig.io", "appconfig"),
     (".azurewebsites.net", "functions"),
@@ -236,7 +237,7 @@ impl CloudAdapter for AzureAdapter {
         if raw.is_empty()
             || matches!(
                 data_plane(head),
-                Some("blob" | "queue" | "tables" | "functions")
+                Some("blob" | "queue" | "tables" | "cosmosdata" | "functions")
             )
         {
             return Ok(Value::Null);

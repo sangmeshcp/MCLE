@@ -1456,3 +1456,13 @@ ref = "f86561b919c8bae20918c6f362cea772a674dc56"
 license = "MIT"
 license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/azure/api/cosmos-nosql.json"
+source = "https://learn.microsoft.com/rest/api/cosmos-db/ (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "Microsoft docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/cosmos/azure-cosmos"
+tracks_ref = "azure-cosmos_4.9.0"

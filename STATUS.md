@@ -51,6 +51,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
+| azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T1 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T1 | custom | 124 | 104 | 20 | 0 | 0 | 124/124 |
 | azure | [DNS zones and record sets](#azure-dns) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
@@ -3769,6 +3770,30 @@ Azure Kubernetes Service clusters (control plane) — `mcle-svc-azure-containers
 | `TrustedAccessRoleBindings_Get` | L0 | — | `Microsoft.ContainerService/managedClusters/trustedAccessRoleBindings/read` | — | none | control |
 | `TrustedAccessRoleBindings_List` | L0 | — | `Microsoft.ContainerService/managedClusters/trustedAccessRoleBindings/read` | — | none | control |
 | `TrustedAccessRoles_List` | L0 | — | `Microsoft.ContainerService/locations/trustedAccessRoles/read` | — | none | control |
+
+### azure-cosmosdata
+
+Cosmos DB for NoSQL (data plane) — `mcle-svc-azure-cosmosdata` — spec `specs/azure/api/cosmos-nosql.json` (openapi, MCLE-authored (see x-mcle-excerpt in the file) @ 2020-07-15), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateCollection` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write` | custom | none | data |
+| `CreateDatabase` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/write` | custom | none | data |
+| `CreateDocument` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/create` | custom | none | data |
+| `DeleteCollection` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/delete` | custom | none | data |
+| `DeleteDatabase` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/delete` | custom | none | data |
+| `DeleteDocument` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/delete` | custom | none | data |
+| `GetCollection` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `GetDatabase` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `GetDatabaseAccount` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `GetDocument` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/read` | custom | none | data |
+| `ListCollections` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `ListDatabases` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `ListDocuments` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/read` | custom | none | data |
+| `ListPartitionKeyRanges` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readMetadata` | custom | none | data |
+| `PatchDocument` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace` | custom | none | data |
+| `ReplaceCollection` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write` | custom | none | data |
+| `ReplaceDocument` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace` | custom | none | data |
 
 ### azure-cosmosdb
 

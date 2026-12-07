@@ -40,6 +40,15 @@ facade; Cosmos DB, Azure Tables, Firestore, Datastore, OCI NoSQL and Cloudant ar
   `PartitionKey` and `RowKey`; the table names are records of their own container per
   account. Each write sets `Timestamp` later than the previous one, so ETags always change.
   An entity group transaction is one engine batch.
+- **Cosmos DB for NoSQL** keeps databases and containers as the ARM control plane's
+  `sql_database` and `sql_container` records, so ARM, Terraform and the SDK see one set. A
+  container's items are keyed by the JSON of their partition key values and their id, in a
+  kvdoc container named after the ARM record and its creation time, so a container that is
+  deleted and created again starts empty. Every container has a single partition key range
+  and the query plan asks for no client-side work: the emulator runs `ORDER BY`,
+  aggregates, `GROUP BY` and `DISTINCT` itself and returns final results. Transactional
+  batches use the engine's `write_sequential`, because one batch may touch an item more than
+  once.
 - **Specs with `_overload`.** TypeSpec-generated Azure specs add `_overload=…` to query
   strings to keep paths unique. Clients never send it, so codegen drops it from routes.
 
@@ -48,7 +57,9 @@ facade; Cosmos DB, Azure Tables, Firestore, Datastore, OCI NoSQL and Cloudant ar
 The DynamoDB Streams model comes from `aws/api-models-aws`, the Apache-2.0 source already
 used for `dynamodb.json`, at the same ref. The Table service spec comes from
 `Azure/azure-rest-api-specs` (MIT), at the ref the other Azure specs use. Both are recorded
-in `specs/specs.lock`.
+in `specs/specs.lock`. Microsoft publishes no OpenAPI for the Cosmos DB for NoSQL data
+plane, so `specs/azure/api/cosmos-nosql.json` is an MCLE-authored excerpt of operation names
+and paths, tracking the `azure-cosmos` SDK.
 
 ## Consequences
 

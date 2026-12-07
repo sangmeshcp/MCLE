@@ -241,6 +241,33 @@ an account created through ARM or Terraform:
 
 Entities are limited to 1 MB, 252 properties and 64 KB per property value.
 
+## Azure Cosmos DB for NoSQL
+
+The NoSQL API is served on `<account>.documents.azure.com` for Cosmos DB accounts created
+through ARM or Terraform. Databases and containers are shared with the control plane, so a
+container that `azurerm_cosmosdb_sql_container` creates is ready for `azure-cosmos`, and one
+the SDK creates shows up in ARM. The account endpoint the SDK discovers is the one it called,
+so point the client at that host through the emulator, over HTTP or HTTPS:
+
+```python
+CosmosClient("http://myacct.documents.azure.com:80/", credential=key,
+             proxies={"http": "http://localhost:4700"})
+```
+
+- Databases and containers: create, read, list, query, replace (indexing policy and default
+  TTL) and delete. Every container has one partition key range.
+- Items: create, read, replace, upsert, delete and patch (`add`, `set`, `replace`, `remove`,
+  `incr`, `move`, with a filter predicate), with ETags and `If-Match`.
+- Queries: `SELECT` with `TOP`, `DISTINCT`, `VALUE`, `JOIN`, `WHERE`, `GROUP BY`,
+  `ORDER BY` and `OFFSET … LIMIT`; parameters; aggregates (`COUNT`, `SUM`, `AVG`, `MIN`,
+  `MAX`); and the common string, array, math and type-checking functions. Queries run over
+  one partition or across partitions, and page with continuation tokens.
+- Transactional batches of up to 100 operations in one partition, applied atomically.
+- Time to live: the container's `defaultTtl` and each item's `ttl`.
+
+Items are limited to 2 MB. Throughput, request units, change feed, stored procedures,
+triggers and user-defined functions are not emulated.
+
 ## Determinism
 
 Use `--seed` and `--clock fixed:...` together for reproducible tests. Generated IDs, ARNs,

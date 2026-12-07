@@ -1231,6 +1231,7 @@ dependencies = [
  "mcle-svc-azure-compute",
  "mcle-svc-azure-containerapps",
  "mcle-svc-azure-containerservice",
+ "mcle-svc-azure-cosmosdata",
  "mcle-svc-azure-cosmosdb",
  "mcle-svc-azure-dns",
  "mcle-svc-azure-entra",
@@ -2306,6 +2307,23 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-cosmosdata"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-engine-kvdoc",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 

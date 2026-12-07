@@ -9,6 +9,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Azure Cosmos DB for NoSQL:** databases, containers, items, patch, SQL queries and
+  transactional batches, on the kvdoc engine, sharing databases and containers with the ARM
+  control plane.
 - **Azure Table storage:** tables, entities, OData queries and entity group transactions, on
   the kvdoc engine. Also served for Cosmos DB's Table API endpoint.
 - **DynamoDB:** items, queries, scans, secondary indexes, batches, transactions, time to live

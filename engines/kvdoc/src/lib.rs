@@ -397,10 +397,38 @@ impl KvdocEngine {
                 return Err(WriteError::Duplicate(i));
             }
         }
+        self.apply(sb, writes, keys)
+    }
+
+    /// Like [`write`](Self::write), but a record may be written more than once: each write
+    /// sees the record as the batch's earlier writes left it.
+    pub fn write_sequential<E>(
+        &self,
+        sb: &SandboxId,
+        writes: Vec<Write<'_, E>>,
+    ) -> Result<Vec<Written>, WriteError<E>> {
+        let _g = WRITE.lock();
+        let keys: Vec<String> = writes
+            .iter()
+            .map(|w| item_key(&w.container, &w.pk, w.sk.as_ref()))
+            .collect();
+        self.apply(sb, writes, keys)
+    }
+
+    fn apply<E>(
+        &self,
+        sb: &SandboxId,
+        writes: Vec<Write<'_, E>>,
+        keys: Vec<String>,
+    ) -> Result<Vec<Written>, WriteError<E>> {
         let now = self.now();
+        let mut pending: BTreeMap<String, Option<Record>> = BTreeMap::new();
         let mut planned = Vec::with_capacity(writes.len());
         for (i, (w, key)) in writes.into_iter().zip(&keys).enumerate() {
-            let old = self.items.get(sb, key);
+            let old = match pending.get(key) {
+                Some(r) => r.clone(),
+                None => self.items.get(sb, key),
+            };
             let change = (w.decide)(old.as_ref()).map_err(|e| WriteError::Refused(i, e))?;
             let new = match change {
                 Change::Put {
@@ -422,6 +450,7 @@ impl KvdocEngine {
                     continue;
                 }
             };
+            pending.insert(key.clone(), new.clone());
             planned.push((w.container, key.clone(), old, new, true));
         }
         let mut out = Vec::with_capacity(planned.len());
@@ -631,6 +660,36 @@ mod tests {
             ]
         );
         assert_eq!(cmp_decimal("10", "1e1"), Ordering::Equal);
+    }
+
+    // verifies(L2)
+    #[test]
+    fn sequential_batches_see_earlier_writes() {
+        let e = engine();
+        let sb = SandboxId::default();
+        let bump = |v: i64| Write::<String> {
+            container: "t".into(),
+            pk: Key::S("k".into()),
+            sk: None,
+            decide: Box::new(move |old| {
+                let n = old.map_or(0, |r| r.doc["n"].as_i64().unwrap_or(0));
+                Ok(Change::Put {
+                    doc: json!({"n": n + v}),
+                    index: BTreeMap::new(),
+                    expires: None,
+                })
+            }),
+        };
+        assert!(matches!(
+            e.write(&sb, vec![bump(1), bump(2)]),
+            Err(WriteError::Duplicate(1))
+        ));
+        let out = e.write_sequential(&sb, vec![bump(1), bump(2)]).unwrap();
+        assert_eq!(out[1].old.as_ref().unwrap().doc["n"], 1);
+        assert_eq!(
+            e.get(&sb, "t", &Key::S("k".into()), None).unwrap().doc["n"],
+            3
+        );
     }
 
     // verifies(L2)

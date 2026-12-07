@@ -22,6 +22,7 @@ google-cloud-tasks
 ibm-eventnotifications
 azure-storage-queue
 azure-data-tables
+azure-cosmos
 azure-eventgrid
 azure-mgmt-eventgrid
 azure-keyvault-keys
