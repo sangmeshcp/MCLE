@@ -32,48 +32,32 @@ fn destination_type(resource: &str) -> &'static str {
     }
 }
 
-fn one_or_many(v: &Value) -> Vec<&Value> {
-    match v {
-        Value::Array(a) => a.iter().collect(),
-        Value::Null => Vec::new(),
-        v => vec![v],
-    }
-}
-
-/// Whether a destination policy lets `account` call CreateDelivery: a matching Allow and no matching Deny.
-fn policy_allows(policy: &str, account: &str) -> bool {
+/// Whether a destination policy lets `account` call CreateDelivery on `destination`: a matching
+/// Allow, conditions included, and no matching Deny. An account principal is taken as granting
+/// the whole account; the caller's own identity policies are checked separately.
+fn policy_allows(policy: &str, account: &str, principal: &str, destination: &str) -> bool {
     let Ok(doc) = serde_json::from_str::<Value>(policy) else {
         return false;
     };
-    let principal_matches = |p: &Value| {
-        let names = match p {
-            Value::Object(o) => o.get("AWS").map(one_or_many).unwrap_or_default(),
-            p => vec![p],
-        };
-        names
-            .iter()
-            .filter_map(|n| n.as_str())
-            .any(|n| n == "*" || n == account || n.split(':').nth(4) == Some(account))
+    let root = format!("arn:aws:iam::{account}:root");
+    let caller = mcle_cloud_aws::authz::Caller {
+        arn: &root,
+        account,
     };
-    let action_matches = |a: &Value| {
-        one_or_many(a).iter().filter_map(|a| a.as_str()).any(|a| {
-            a == "*"
-                || a.eq_ignore_ascii_case("logs:*")
-                || a.eq_ignore_ascii_case("logs:CreateDelivery")
-        })
-    };
-    let mut allowed = false;
-    for st in one_or_many(&doc["Statement"]) {
-        if !principal_matches(&st["Principal"]) || !action_matches(&st["Action"]) {
-            continue;
-        }
-        match st["Effect"].as_str() {
-            Some("Deny") => return false,
-            Some("Allow") => allowed = true,
-            _ => {}
-        }
+    let mut ctx = std::collections::BTreeMap::new();
+    ctx.insert("aws:PrincipalAccount".to_string(), account.to_string());
+    if principal.starts_with("arn:") {
+        ctx.insert("aws:PrincipalArn".to_string(), principal.to_string());
     }
-    allowed
+    let (deny, allows) = mcle_cloud_aws::authz::evaluate_resource_policy(
+        "destination",
+        &doc,
+        &caller,
+        "logs:CreateDelivery",
+        Some(destination),
+        &ctx,
+    );
+    deny.is_none() && !allows.is_empty()
 }
 
 fn tags(b: &Value) -> Value {
@@ -292,7 +276,7 @@ impl Logs {
                     let caller = parent(ctx);
                     let caller = caller.split('/').next().unwrap_or_default();
                     let policy = dest.body["_policy"].as_str().unwrap_or_default();
-                    if !policy_allows(policy, caller) {
+                    if !policy_allows(policy, caller, &ctx.principal.id, dest_arn) {
                         return Err(error(
                             ErrorKind::AccessDenied,
                             "AccessDeniedException",
@@ -404,24 +388,45 @@ mod tests {
     use super::policy_allows;
     use serde_json::json;
 
+    const DEST: &str = "arn:aws:logs:us-east-1:333333333333:delivery-destination:d";
+
     fn doc(statements: serde_json::Value) -> String {
         json!({"Version": "2012-10-17", "Statement": statements}).to_string()
+    }
+
+    fn allows(statements: serde_json::Value, account: &str) -> bool {
+        policy_allows(&doc(statements), account, "", DEST)
     }
 
     #[test]
     fn destination_policy_needs_a_matching_allow_without_deny() {
         let allow = json!({"Effect": "Allow", "Principal": {"AWS": "111111111111"},
                            "Action": "logs:CreateDelivery", "Resource": "*"});
-        assert!(policy_allows(&doc(allow.clone()), "111111111111"));
-        assert!(!policy_allows(&doc(allow.clone()), "222222222222"));
+        assert!(allows(allow.clone(), "111111111111"));
+        assert!(!allows(allow.clone(), "222222222222"));
         let root = json!({"Effect": "Allow", "Principal": {"AWS": ["arn:aws:iam::222222222222:root"]},
-                          "Action": ["logs:*"]});
-        assert!(policy_allows(&doc(root), "222222222222"));
-        let other_action =
-            json!({"Effect": "Allow", "Principal": "*", "Action": "logs:PutLogEvents"});
-        assert!(!policy_allows(&doc(other_action), "111111111111"));
-        let deny = json!({"Effect": "Deny", "Principal": "*", "Action": "*"});
-        assert!(!policy_allows(&doc(json!([allow, deny])), "111111111111"));
-        assert!(!policy_allows("111111111111", "111111111111"));
+                          "Action": ["logs:*"], "Resource": DEST});
+        assert!(allows(root, "222222222222"));
+        let other_action = json!({"Effect": "Allow", "Principal": "*", "Action": "logs:PutLogEvents", "Resource": "*"});
+        assert!(!allows(other_action, "111111111111"));
+        let deny = json!({"Effect": "Deny", "Principal": "*", "Action": "*", "Resource": "*"});
+        assert!(!allows(json!([allow, deny]), "111111111111"));
+        assert!(!policy_allows("111111111111", "111111111111", "", DEST));
+    }
+
+    #[test]
+    fn destination_policy_conditions_apply() {
+        let scoped = json!({"Effect": "Allow", "Principal": "*", "Action": "logs:CreateDelivery", "Resource": "*",
+                            "Condition": {"StringEquals": {"aws:PrincipalAccount": "111111111111"}}});
+        assert!(allows(scoped.clone(), "111111111111"));
+        assert!(!allows(scoped.clone(), "222222222222"));
+        let deny = json!({"Effect": "Deny", "Principal": "*", "Action": "*", "Resource": "*",
+                          "Condition": {"StringEquals": {"aws:PrincipalAccount": "111111111111"}}});
+        assert!(!allows(
+            json!([scoped.clone(), deny.clone()]),
+            "111111111111"
+        ));
+        let open = json!({"Effect": "Allow", "Principal": "*", "Action": "logs:CreateDelivery", "Resource": "*"});
+        assert!(allows(json!([open, deny]), "222222222222"));
     }
 }

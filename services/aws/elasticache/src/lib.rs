@@ -799,6 +799,7 @@ impl ElastiCache {
                 Ok(json!({ "ReplicationGroup": g }))
             }
             "ModifyReplicationGroup" => {
+                let _guard = self.lock_membership();
                 let rec = self.find(ctx, REPLICATION_GROUP, id)?;
                 let mut body = rec.body.clone();
                 if let Some(d) = b.get("ReplicationGroupDescription") {
@@ -853,9 +854,7 @@ impl ElastiCache {
                 }
                 let add = strings(b.get("UserGroupIdsToAdd"));
                 let remove = strings(b.get("UserGroupIdsToRemove"));
-                let _guard =
-                    (!add.is_empty() || !remove.is_empty()).then(|| self.lock_membership());
-                if _guard.is_some() {
+                if !add.is_empty() || !remove.is_empty() {
                     let mut groups = strings(body.get("UserGroupIds"));
                     groups.retain(|g| !remove.iter().any(|r| r.eq_ignore_ascii_case(g)));
                     for g in add {
@@ -883,6 +882,7 @@ impl ElastiCache {
                 Ok(json!({ "ReplicationGroup": public(rec.body) }))
             }
             "IncreaseReplicaCount" | "DecreaseReplicaCount" => {
+                let _guard = self.lock_membership();
                 let rec = self.find(ctx, REPLICATION_GROUP, id)?;
                 let target = int_of(b, "NewReplicaCount").unwrap_or(0) + 1;
                 let mut members = strings(rec.body.get("MemberClusters"));
@@ -1080,7 +1080,16 @@ impl ElastiCache {
                 Ok(body)
             }
             _ => {
+                let stored_default = self.find(ctx, USER, DEFAULT_USER).is_ok();
+                if id.eq_ignore_ascii_case(DEFAULT_USER) && !stored_default {
+                    return Ok(json!({ "Users": [self.default_user(ctx)] }));
+                }
                 let mut out = self.describe(ctx, USER, Some(id), "Users")?;
+                if id.is_empty() && !stored_default {
+                    if let Some(list) = out["Users"].as_array_mut() {
+                        list.insert(0, self.default_user(ctx));
+                    }
+                }
                 if let Some(engine) = b.get("Engine").and_then(Value::as_str) {
                     if let Some(list) = out["Users"].as_array_mut() {
                         list.retain(|u| u["Engine"] == engine);
@@ -1089,6 +1098,20 @@ impl ElastiCache {
                 Ok(out)
             }
         }
+    }
+
+    fn default_user(&self, ctx: &RequestContext) -> Value {
+        json!({
+            "UserId": DEFAULT_USER,
+            "UserName": DEFAULT_USER,
+            "Status": "active",
+            "Engine": "redis",
+            "MinimumEngineVersion": "6.0",
+            "AccessString": "on ~* +@all",
+            "UserGroupIds": [],
+            "Authentication": {"Type": "no-password"},
+            "ARN": Self::arn(ctx, USER, DEFAULT_USER),
+        })
     }
 
     fn lock_membership(&self) -> std::sync::MutexGuard<'_, ()> {
