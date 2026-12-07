@@ -32,5 +32,9 @@ server is created or deleted.
 
 ## Consequences
 
-- AWS RDS and IBM Cloud Databases can use the same engine.
+- AWS RDS starts a server per standalone instance and per Aurora cluster. Cluster members and
+  read replicas share their cluster's or source's server.
+- IBM Cloud Databases servers are started by the resource controller, which provisions the
+  instance, and are shared with the Cloud Databases API. The helpers live in `mcle-cloud-ibm`
+  (`databases`), so neither service depends on the other.
 - The sidecar tests run in their own CI job with Docker; the default jobs do not need it.

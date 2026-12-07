@@ -4,7 +4,7 @@
 pub mod gen;
 
 use mcle_cloud_ibm::records::{self, crn_instance, Kind, Records};
-use mcle_cloud_ibm::{catalog, DEFAULT_RESOURCE_GROUP};
+use mcle_cloud_ibm::{catalog, databases, DEFAULT_RESOURCE_GROUP};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -184,6 +184,38 @@ impl ResourceController {
         self.records.create(ctx, &KEY, &guid, body)
     }
 
+    /// Adds the connection and a login of its own to a key of a database instance.
+    async fn database_key(
+        &self,
+        ctx: &RequestContext,
+        inst: &Value,
+        key: Value,
+    ) -> Result<Value, CloudError> {
+        let Some(ep) = databases::ensure(ctx, inst).await? else {
+            return Ok(key);
+        };
+        let guid = key["guid"].as_str().unwrap_or_default().to_string();
+        let user = format!("ibm_cloud_{}", guid.replace('-', "_"));
+        let password = self.records.uuid().replace('-', "");
+        let (user, password) = databases::login(ctx, inst, &ep, &user, &password).await?;
+        let mut conn = databases::connection(inst, &ep.host, ep.port, &user, Some(&password));
+        let crn = inst["crn"].as_str().unwrap_or_default();
+        let region = inst["region_id"].as_str().unwrap_or("us-south");
+        let creds = conn.as_object_mut().map(std::mem::take).unwrap_or_default();
+        self.records
+            .modify(ctx, &KEY, &guid, move |b| {
+                for (k, v) in creds {
+                    b["credentials"]["connection"][k] = v;
+                }
+                b["credentials"]["instance_administration_api"] = json!({
+                    "deployment_id": crn, "instance_id": crn,
+                    "root": format!("https://api.{region}.databases.cloud.ibm.com/v5/ibm"),
+                });
+                Ok(())
+            })
+            .map(|(b, ())| b)
+    }
+
     fn list(&self, ctx: &RequestContext, kind: &Kind, input: &OpInput) -> Value {
         let filters: Vec<(&str, &str)> = [
             "name",
@@ -349,6 +381,42 @@ impl ServiceFacade for ResourceController {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        self.handle(ctx, meta.name, &input)
+        match meta.name {
+            "create_resource_instance" => {
+                self.migrate(ctx)?;
+                let inst = self.create_instance(ctx, &input)?;
+                if let Err(e) = databases::ensure(ctx, &inst).await {
+                    let _ = self.records.delete(
+                        ctx,
+                        &INSTANCE,
+                        inst["guid"].as_str().unwrap_or_default(),
+                    );
+                    return Err(e);
+                }
+                Ok(OpOutput::json_status(201, inst))
+            }
+            "delete_resource_instance" => {
+                let out = self.handle(ctx, meta.name, &input)?;
+                let id = crn_instance(input.param("id").unwrap_or_default());
+                if let Some(inst) = self.records.find(ctx, &INSTANCE, id) {
+                    databases::release(ctx, &inst).await;
+                }
+                Ok(out)
+            }
+            "create_resource_key" => {
+                self.migrate(ctx)?;
+                let key = self.create_key(ctx, &input)?;
+                let inst = self.records.get(
+                    ctx,
+                    &INSTANCE,
+                    crn_instance(key["source_crn"].as_str().unwrap_or_default()),
+                )?;
+                Ok(OpOutput::json_status(
+                    201,
+                    self.database_key(ctx, &inst, key).await?,
+                ))
+            }
+            name => self.handle(ctx, name, &input),
+        }
     }
 }

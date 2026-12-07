@@ -1,3 +1,4 @@
+# verifies(L2): aws/rds: CreateDBInstance, DescribeDBInstances, DeleteDBInstance, CreateDBCluster, DescribeDBClusters, DeleteDBCluster
 # verifies(L2): azure/sql: Servers_CreateOrUpdate, Servers_Get, Servers_Update, Servers_Delete, Servers_List, Servers_ListByResourceGroup
 # verifies(L2): gcp/redis: projects.locations.instances.create, projects.locations.instances.get, projects.locations.instances.list
 # verifies(L2): gcp/redis: projects.locations.instances.patch, projects.locations.instances.delete, projects.locations.instances.getAuthString
@@ -16,6 +17,8 @@ import pymysql
 import requests
 import pg8000.native
 import pytds
+from ibm_cloud_sdk_core.authenticators import IAMAuthenticator
+from ibm_platform_services import ResourceControllerV2
 import pytest
 import redis
 from azure.core.pipeline.policies import SansIOHTTPPolicy
@@ -112,6 +115,126 @@ def test_elasticache_sidecar(sidecars):
     assert containers() == before + 2
     ec.delete_cache_cluster(CacheClusterId="real")
     ec.delete_serverless_cache(ServerlessCacheName="srv")
+    assert containers() == before
+
+
+def test_rds_external(external):
+    rds = aws(external, "rds")
+    db = rds.create_db_instance(DBInstanceIdentifier="ext-pg", Engine="postgres", DBInstanceClass="db.t3.micro",
+                                MasterUsername="app", MasterUserPassword="password1",
+                                AllocatedStorage=20)["DBInstance"]
+    assert db["Endpoint"]["Address"] == "127.0.0.1" and db["Endpoint"]["Port"] == 6543
+    rds.get_waiter("db_instance_available").wait(DBInstanceIdentifier="ext-pg",
+                                                 WaiterConfig={"Delay": 1, "MaxAttempts": 3})
+    c = rds.create_db_cluster(DBClusterIdentifier="ext-aurora", Engine="aurora-mysql",
+                              MasterUsername="admin", MasterUserPassword="password1")["DBCluster"]
+    assert (c["Endpoint"], c["Port"]) == ("127.0.0.1", 3307)
+    member = rds.create_db_instance(DBInstanceIdentifier="ext-aurora-1", DBClusterIdentifier="ext-aurora",
+                                    Engine="aurora-mysql", DBInstanceClass="db.r6g.large")["DBInstance"]
+    assert member["Endpoint"]["Port"] == 3307
+    got = rds.describe_db_clusters(DBClusterIdentifier="ext-aurora")["DBClusters"][0]
+    assert got["DBClusterMembers"][0]["IsClusterWriter"] is True
+    rds.delete_db_instance(DBInstanceIdentifier="ext-aurora-1")
+    rds.delete_db_cluster(DBClusterIdentifier="ext-aurora", SkipFinalSnapshot=True)
+    rds.delete_db_instance(DBInstanceIdentifier="ext-pg", SkipFinalSnapshot=True)
+    assert not rds.describe_db_instances()["DBInstances"]
+
+
+def test_rds_sidecar(sidecars):
+    rds = aws(sidecars, "rds")
+    before = containers()
+    db = rds.create_db_instance(DBInstanceIdentifier="pg", Engine="postgres", EngineVersion="16.4",
+                                DBInstanceClass="db.t3.micro", MasterUsername="app",
+                                MasterUserPassword="password1", DBName="orders",
+                                AllocatedStorage=20)["DBInstance"]
+    ep = db["Endpoint"]
+    conn = pg8000.native.Connection("app", host=ep["Address"], port=ep["Port"], password="password1",
+                                    database="orders")
+    assert conn.run("select current_database()") == [["orders"]]
+    conn.close()
+
+    c = rds.create_db_cluster(DBClusterIdentifier="aurora", Engine="aurora-mysql", MasterUsername="admin",
+                              MasterUserPassword="password1", DatabaseName="app")["DBCluster"]
+    rds.create_db_instance(DBInstanceIdentifier="aurora-1", DBClusterIdentifier="aurora",
+                           Engine="aurora-mysql", DBInstanceClass="db.r6g.large")
+    conn = until(lambda: pymysql.connect(host=c["Endpoint"], port=c["Port"], user="admin",
+                                         password="password1", database="app"))
+    with conn.cursor() as cur:
+        cur.execute("select database()")
+        assert cur.fetchone() == ("app",)
+    conn.close()
+    assert containers() == before + 2
+    rds.delete_db_instance(DBInstanceIdentifier="aurora-1")
+    assert containers() == before + 2
+    rds.delete_db_cluster(DBClusterIdentifier="aurora", SkipFinalSnapshot=True)
+    rds.delete_db_instance(DBInstanceIdentifier="pg", SkipFinalSnapshot=True)
+    assert containers() == before
+
+
+def ibm(url):
+    rc = ResourceControllerV2(authenticator=IAMAuthenticator("any-api-key", url=url))
+    rc.set_service_url(url)
+    return rc
+
+
+def icd(url, crn, path, method="GET", body=None):
+    from urllib.parse import quote
+    r = requests.request(method, f"{url}/v5/ibm/deployments/{quote(crn, safe='')}{path}", json=body,
+                         headers={"Authorization": "Bearer x", "Host": "api.us-south.databases.cloud.ibm.com"})
+    r.raise_for_status()
+    return r.json()
+
+
+def test_ibm_databases_external(external):
+    rc = ibm(external)
+    inst = rc.create_resource_instance(name="ext-pg", target="us-south", resource_group="rg1",
+                                       resource_plan_id="databases-for-postgresql-standard").get_result()
+    creds = rc.create_resource_key(name="k", source=inst["id"]).get_result()["credentials"]
+    pg = creds["connection"]["postgres"]
+    assert pg["hosts"] == [{"hostname": "127.0.0.1", "port": 6543}]
+    assert pg["authentication"]["username"] == "ext" and pg["authentication"]["password"] == "extpw"
+    assert creds["instance_administration_api"]["deployment_id"] == inst["crn"]
+    info = icd(external, inst["crn"], "")
+    assert info["deployment"]["type"] == "postgresql"
+    rc.delete_resource_instance(id=inst["guid"])
+
+
+def test_ibm_databases_sidecar(sidecars):
+    rc = ibm(sidecars)
+    before = containers()
+    inst = rc.create_resource_instance(name="pg", target="us-south", resource_group="rg1",
+                                       resource_plan_id="databases-for-postgresql-standard",
+                                       parameters={"version": "16", "admin_password": "AdminPass1234"}).get_result()
+    creds = rc.create_resource_key(name="app", source=inst["id"]).get_result()["credentials"]
+    pg = creds["connection"]["postgres"]
+    host = pg["hosts"][0]
+    conn = pg8000.native.Connection(pg["authentication"]["username"], host=host["hostname"], port=host["port"],
+                                    password=pg["authentication"]["password"], database=pg["database"])
+    assert conn.run("select current_database()") == [["ibmclouddb"]]
+    conn.close()
+
+    admin = icd(sidecars, inst["crn"], "/users/database/admin/connections/public", "POST",
+                {"password": "AdminPass1234"})["connection"]["postgres"]
+    conn = pg8000.native.Connection("admin", host=host["hostname"], port=host["port"], password="AdminPass1234",
+                                    database="ibmclouddb")
+    assert conn.run("select 1") == [[1]]
+    conn.close()
+    assert admin["composed"][0].startswith("postgres://admin:AdminPass1234@")
+
+    icd(sidecars, inst["crn"], "/users/database", "POST", {"user": {"username": "reporter", "password": "ReportPass12"}})
+    conn = pg8000.native.Connection("reporter", host=host["hostname"], port=host["port"], password="ReportPass12",
+                                    database="ibmclouddb")
+    conn.close()
+
+    cache = rc.create_resource_instance(name="cache", target="us-south", resource_group="rg1",
+                                        resource_plan_id="databases-for-redis-standard").get_result()
+    rd = rc.create_resource_key(name="app", source=cache["id"]).get_result()["credentials"]["connection"]["rediss"]
+    r = redis.Redis(host=rd["hosts"][0]["hostname"], port=rd["hosts"][0]["port"],
+                    password=rd["authentication"]["password"])
+    assert r.ping()
+    assert containers() == before + 2
+    rc.delete_resource_instance(id=inst["guid"])
+    rc.delete_resource_instance(id=cache["guid"])
     assert containers() == before
 
 

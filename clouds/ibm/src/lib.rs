@@ -18,6 +18,7 @@ use time::format_description::well_known::Rfc3339;
 pub mod access;
 pub mod catalog;
 pub mod cbr;
+pub mod databases;
 mod gzip;
 pub mod hash;
 pub mod records;
@@ -48,6 +49,7 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::HostContains("icr.io"),
     DetectionRule::HostContains(".cloudant.com"),
     DetectionRule::PathPrefix("/v2/resource_instances"),
+    DetectionRule::PathPrefix("/v5/ibm/"),
     DetectionRule::PathPrefix("/v2/resource_keys"),
     DetectionRule::PathPrefix("/v1/serviceids"),
     DetectionRule::PathPrefix("/v1/apikeys"),

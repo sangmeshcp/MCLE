@@ -9,6 +9,11 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **AWS RDS:** DB instances, read replicas, Aurora clusters, subnet and parameter groups,
+  snapshots and tags, with working endpoints on the dbserver engine.
+- **IBM Cloud Databases:** the v5 API (deployments, users, connections, scaling, autoscaling,
+  allowlists, configuration, backups, tasks). PostgreSQL, MySQL and Redis instances get working
+  endpoints, and their resource keys carry connection credentials.
 - **Database and cache endpoints:** ElastiCache, Azure Cache for Redis, Azure PostgreSQL,
   Azure SQL servers, Memorystore for Redis, Cloud SQL and OCI MySQL HeatWave return working
   endpoints, backed by external servers (`MCLE_EXTERNAL_*_URL`) or by containers started with

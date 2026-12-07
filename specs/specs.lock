@@ -1512,3 +1512,22 @@ ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
 tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/aws/api/rds.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/rds/service/2014-10-31/rds-2014-10-31.json"
+format = "smithy"
+ref = "81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/ibm/api/clouddatabases.json"
+source = "https://cloud.ibm.com/apidocs/cloud-databases-api/cloud-databases-api-v5 (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/cloud-databases-go-sdk"
+tracks_ref = "v0.8.3"

@@ -31,6 +31,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "lambda", "aws-lambda"),
     ("aws", "logs", "aws-logs"),
     ("aws", "organizations", "aws-organizations"),
+    ("aws", "rds", "aws-rds"),
     ("aws", "route53", "aws-route53"),
     ("aws", "s3", "aws-s3"),
     ("aws", "s3control", "aws-s3control"),
@@ -107,6 +108,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("ibm", "atracker", "ibm-atracker"),
     ("ibm", "cbr", "ibm-cbr"),
     ("ibm", "cloudant", "ibm-cloudant"),
+    ("ibm", "clouddatabases", "ibm-clouddatabases"),
     ("ibm", "codeengine", "ibm-codeengine"),
     ("ibm", "containerregistry", "ibm-containerregistry"),
     ("ibm", "cos", "ibm-cos"),
@@ -218,6 +220,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-organizations")]
         p.services
             .push(mcle_svc_aws_organizations::facade(host, &*adapter));
+        #[cfg(feature = "aws-rds")]
+        p.services.push(mcle_svc_aws_rds::facade(host, &*adapter));
         #[cfg(feature = "aws-route53")]
         p.services
             .push(mcle_svc_aws_route53::facade(host, &*adapter));
@@ -444,6 +448,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "ibm-cloudant")]
         p.services
             .push(mcle_svc_ibm_cloudant::facade(host, &*adapter));
+        #[cfg(feature = "ibm-clouddatabases")]
+        p.services
+            .push(mcle_svc_ibm_clouddatabases::facade(host, &*adapter));
         #[cfg(feature = "ibm-codeengine")]
         p.services
             .push(mcle_svc_ibm_codeengine::facade(host, &*adapter));

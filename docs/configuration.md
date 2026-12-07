@@ -346,8 +346,9 @@ emulated.
 
 ## Databases and caches
 
-ElastiCache, Azure Cache for Redis, Azure Database for PostgreSQL, Azure SQL, Memorystore for
-Redis, Cloud SQL and OCI MySQL HeatWave keep their control plane in MCLE. When a server is
+RDS, ElastiCache, Azure Cache for Redis, Azure Database for PostgreSQL, Azure SQL, Memorystore
+for Redis, Cloud SQL, OCI MySQL HeatWave and IBM Cloud Databases keep their control plane in
+MCLE. When a server is
 created, MCLE can also give it a real endpoint that clients connect to. There are two ways
 to provide one. Without either, the control plane works as before and endpoints point
 nowhere.
@@ -376,6 +377,15 @@ mcle start --sidecars docker
 - Databases created through the API (Azure PostgreSQL and SQL databases, Cloud SQL databases)
   are created on the server. Cloud SQL users are created as superusers.
 - Connect without TLS. Redis `sslPort` values are returned but serve plain TCP.
+- RDS: standalone instances and Aurora clusters each get a server; instances in a cluster and
+  read replicas share it, and there is no replication. Oracle and Db2 are control plane only.
+  `DBName` (`DatabaseName` for clusters) is created on the server.
+- IBM Cloud Databases: PostgreSQL, MySQL and Redis instances get a server when the resource
+  instance is created. The `admin` password is `parameters.admin_password`, else derived from the
+  instance; reset it with the Cloud Databases API. Each resource key creates a login of its own
+  and carries `connection` credentials. MongoDB, Elasticsearch, etcd and RabbitMQ are control plane
+  only. The Cloud Databases v5 API (`/v5/ibm/...`) serves deployment info, users, connections,
+  scaling groups, autoscaling, allowlists, configuration, backups and tasks; changes finish at once.
 
 Sidecars need a container runtime and are never started in CI paths unless enabled.
 

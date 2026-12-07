@@ -1,0 +1,95 @@
+[service]
+cloud = "ibm"
+name = "clouddatabases"
+display = "Cloud Databases"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/ibm"]
+facade = "custom"
+protocol = "ibmRest"
+signing_name = "databases"
+
+[service.api]
+source = "MCLE-authored excerpt (IBM Cloud Databases API v5)"
+format = "openapi"
+spec = "specs/ibm/api/clouddatabases.json"
+version = "5"
+
+[defaults]
+level = "L1"
+plane = "control"
+
+[ops.list_deployables]
+custom = true
+
+[ops.list_regions]
+custom = true
+
+[ops.get_deployment_info]
+custom = true
+
+[ops.create_database_user]
+custom = true
+
+[ops.update_user]
+custom = true
+
+[ops.delete_database_user]
+custom = true
+
+[ops.get_connection]
+custom = true
+
+[ops.complete_connection]
+custom = true
+
+[ops.update_database_configuration]
+custom = true
+
+[ops.list_remotes]
+custom = true
+
+[ops.list_deployment_tasks]
+custom = true
+
+[ops.get_task]
+custom = true
+
+[ops.list_deployment_backups]
+custom = true
+
+[ops.start_ondemand_backup]
+custom = true
+
+[ops.get_backup_info]
+custom = true
+
+[ops.get_pitr_data]
+custom = true
+
+[ops.list_deployment_scaling_groups]
+custom = true
+
+[ops.get_default_scaling_groups]
+custom = true
+
+[ops.set_deployment_scaling_group]
+custom = true
+
+[ops.get_autoscaling_conditions]
+custom = true
+
+[ops.set_autoscaling_conditions]
+custom = true
+
+[ops.get_allowlist]
+custom = true
+
+[ops.set_allowlist]
+custom = true
+
+[ops.add_allowlist_entry]
+custom = true
+
+[ops.delete_allowlist_entry]
+custom = true
