@@ -192,3 +192,37 @@ async fn api_versions_metadata_produce_fetch() {
         i32::from(c.s.peer_addr().unwrap().port())
     );
 }
+
+#[tokio::test]
+async fn metadata_authorized_operations() {
+    let mut c = start().await;
+    let mut t = metadata_request::MetadataRequestTopic::default();
+    t.name = Some(TopicName(StrBytes::from_static_str("ops")));
+    let mut r = MetadataRequest::default();
+    r.topics = Some(vec![t]);
+    r.allow_auto_topic_creation = true;
+    let ResponseKind::Metadata(m) = c
+        .call(RequestKind::Metadata(r.clone()), ApiKey::Metadata, 8)
+        .await
+    else {
+        panic!()
+    };
+    assert_eq!(m.cluster_authorized_operations, i32::MIN);
+    assert_eq!(m.topics[0].topic_authorized_operations, i32::MIN);
+
+    r.include_cluster_authorized_operations = true;
+    r.include_topic_authorized_operations = true;
+    let ResponseKind::Metadata(m) = c.call(RequestKind::Metadata(r), ApiKey::Metadata, 8).await
+    else {
+        panic!()
+    };
+    let bits = |v: i32| (0..32).filter(|b| v >> b & 1 == 1).collect::<Vec<_>>();
+    assert_eq!(
+        bits(m.cluster_authorized_operations),
+        [5, 7, 8, 9, 10, 11, 12]
+    );
+    assert_eq!(
+        bits(m.topics[0].topic_authorized_operations),
+        [3, 4, 5, 6, 7, 8, 10, 11]
+    );
+}

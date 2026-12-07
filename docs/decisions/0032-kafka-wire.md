@@ -98,3 +98,11 @@ the log engine ([0031](0031-log-engine.md)). This settles open decisions 2 and 3
 - **Cloud services.** The topics of MSK clusters, Event Hubs namespaces, Event Streams
   instances, Managed Kafka clusters and OCI streams are not shared with Kafka topics yet.
   Kafka topics are their own namespace.
+
+## Authorized operations
+
+Metadata v8+ returns `cluster_authorized_operations` and `topic_authorized_operations` only
+when the request sets the matching `include_*` flag; otherwise the field stays `INT32_MIN`.
+With no Kafka ACLs, every topic operation (read, write, create, delete, alter, describe,
+describe and alter configs) and every cluster operation except the token ones is reported.
+Delegation tokens are not served, and kafka-python 2.3 cannot decode bit 14.

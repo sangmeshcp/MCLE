@@ -13,6 +13,16 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   deployed to GitHub Pages. Service guides moved into a new Services section, with an
   overview of the data planes on each cloud.
 
+### Fixed
+
+- **Kafka**: Metadata returns the authorized operations bitfield when a client asks for it.
+  kafka-python 2.3 failed to list topics before.
+
+### Changed
+
+- The kafka-python floor moves from 2.0.3 to 2.3.2, the first release without two
+  denial-of-service advisories (unbounded SCRAM iteration count, unvalidated frame length).
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

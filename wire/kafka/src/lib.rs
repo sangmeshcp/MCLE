@@ -24,6 +24,8 @@ use tokio::time::Instant;
 const PREFIX: &str = "kafka/";
 const MAX_FRAME: i32 = 100 * 1024 * 1024;
 const DEFAULT_RETENTION_SECS: u64 = 7 * 86400;
+const TOPIC_OPERATIONS: i32 = 0b1101_1111_1000;
+const CLUSTER_OPERATIONS: i32 = 0b1_1111_1010_0000;
 const MECHANISMS: [&str; 2] = ["PLAIN", "OAUTHBEARER"];
 
 const NONE: i16 = 0;
@@ -520,6 +522,10 @@ impl Broker {
         }
     }
 
+    // There are no Kafka ACLs, so every operation is authorized. Bits are Kafka's AclOperation codes:
+    // read 3, write 4, create 5, delete 6, alter 7, describe 8, cluster action 9, describe configs
+    // 10, alter configs 11, idempotent write 12. Token operations (13, 14) are left out because
+    // delegation tokens are not served.
     fn metadata(&self, sess: &Session, r: MetadataRequest, version: i16) -> MetadataResponse {
         let sb = &sess.sb;
         let names = match r.topics {
@@ -541,6 +547,10 @@ impl Broker {
         if version >= 1 {
             out.controller_id = BrokerId(0);
         }
+        if r.include_cluster_authorized_operations {
+            out.cluster_authorized_operations = CLUSTER_OPERATIONS;
+        }
+        let include_topic_ops = r.include_topic_authorized_operations;
         out.topics = names
             .into_iter()
             .map(|name| {
@@ -573,6 +583,9 @@ impl Broker {
                         p
                     })
                     .collect();
+                if include_topic_ops {
+                    t.topic_authorized_operations = TOPIC_OPERATIONS;
+                }
                 t
             })
             .collect();
