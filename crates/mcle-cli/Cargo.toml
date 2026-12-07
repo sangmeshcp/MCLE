@@ -22,6 +22,7 @@ hyper-util.workspace = true
 serde_json.workspace = true
 mcle-bundle = { workspace = true, default-features = true }
 mcle-core.workspace = true
+mcle-engine-dbserver.workspace = true
 mcle-gateway.workspace = true
 mcle-persist.workspace = true
 mcle-sdk.workspace = true

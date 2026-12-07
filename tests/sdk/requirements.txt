@@ -47,3 +47,11 @@ google-cloud-firestore
 google-cloud-datastore
 # 0.11.13+ pins ibm-cloud-sdk-core releases that need python-dateutil 3, which ibm-cos-sdk excludes.
 ibmcloudant<0.11.13
+azure-mgmt-redis
+azure-mgmt-rdbms
+azure-mgmt-sql
+google-cloud-redis
+redis
+pg8000
+pymysql
+python-tds

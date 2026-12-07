@@ -70,7 +70,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Queue storage (data plane)](#azure-queue) | T1 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T1 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
-| azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
+| azure | [Azure SQL servers, databases and their policies](#azure-sql) | T1 | custom | 49 | 18 | 25 | 6 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
 | azure | [Table storage (data plane)](#azure-tables) | T1 | custom | 14 | 0 | 5 | 9 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 36 | 5 | 0 | 459/459 |
@@ -95,7 +95,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T1 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T1 | custom | 46 | 25 | 16 | 5 | 0 | 46/46 |
-| gcp | [Memorystore for Redis](#gcp-redis) | T1 | custom | 47 | 42 | 5 | 0 | 0 | 47/47 |
+| gcp | [Memorystore for Redis](#gcp-redis) | T1 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
 | gcp | [Cloud Run](#gcp-run) | T1 | custom | 60 | 52 | 8 | 0 | 0 | 60/60 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T1 | custom | 76 | 73 | 3 | 0 | 0 | 76/76 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 36 | 6 | 17 | 13 | 0 | 36/36 |
@@ -4747,7 +4747,7 @@ Service Bus (namespaces, queues, topics, subscriptions) — `mcle-svc-azure-serv
 
 ### azure-sql
 
-Azure SQL databases and their policies (control plane) — `mcle-svc-azure-sql` — spec `specs/azure/api/sql-databases.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Sql 2025-01-01) @ 2025-01-01), protocol `arm`
+Azure SQL servers, databases and their policies — `mcle-svc-azure-sql` — spec `specs/azure/api/sql-databases.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Sql 2025-01-01) @ 2025-01-01), protocol `arm`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -4786,6 +4786,15 @@ Azure SQL databases and their policies (control plane) — `mcle-svc-azure-sql` 
 | `ReplicationLinks_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/replicationLinks/read` | replication_link:List | none | control |
 | `ReplicationLinks_ListByServer` | L0 | — | `Microsoft.Sql/servers/replicationLinks/read` | — | none | control |
 | `ReplicationLinks_Update` | L0 | — | `Microsoft.Sql/servers/databases/replicationLinks/write` | — | update | control |
+| `Servers_CheckNameAvailability` | L0 | — | `Microsoft.Sql/checkNameAvailability/action` | — | none | control |
+| `Servers_CreateOrUpdate` | L2 | ✔ | `Microsoft.Sql/servers/write` | server:Upsert | create | control |
+| `Servers_Delete` | L2 | ✔ | `Microsoft.Sql/servers/delete` | server:Delete | delete | control |
+| `Servers_Get` | L2 | ✔ | `Microsoft.Sql/servers/read` | server:Read | none | control |
+| `Servers_ImportDatabase` | L0 | — | `Microsoft.Sql/servers/import/action` | — | action | control |
+| `Servers_List` | L2 | ✔ | `Microsoft.Sql/servers/read` | server:List | none | control |
+| `Servers_ListByResourceGroup` | L2 | ✔ | `Microsoft.Sql/servers/read` | server:List | none | control |
+| `Servers_RefreshStatus` | L0 | — | `Microsoft.Sql/servers/refreshExternalGovernanceStatus/action` | — | action | control |
+| `Servers_Update` | L2 | ✔ | `Microsoft.Sql/servers/write` | server:Update | update | control |
 | `TransparentDataEncryptions_CreateOrUpdate` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/write` | transparent_data_encryption:Upsert | create | control |
 | `TransparentDataEncryptions_Get` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:Read | none | control |
 | `TransparentDataEncryptions_ListByDatabase` | L1 | ✔ | `Microsoft.Sql/servers/databases/transparentDataEncryption/read` | transparent_data_encryption:List | none | control |
@@ -7680,15 +7689,15 @@ Memorystore for Redis — `mcle-svc-gcp-redis` — spec `specs/gcp/api/redis.v1.
 | `projects.locations.clusters.tokenAuthUsers.list` | L0 | — | `redis.tokenAuthUsers.list` | — | none | control |
 | `projects.locations.get` | L0 | — | `redis.get` | — | none | control |
 | `projects.locations.getSharedRegionalCertificateAuthority` | L0 | — | `redis.getSharedRegionalCertificateAuthority` | — | none | control |
-| `projects.locations.instances.create` | L1 | ✔ | `redis.instances.create` | instance:Create | create | control |
-| `projects.locations.instances.delete` | L1 | ✔ | `redis.instances.delete` | instance:Delete | delete | control |
+| `projects.locations.instances.create` | L2 | ✔ | `redis.instances.create` | instance:Create | create | control |
+| `projects.locations.instances.delete` | L2 | ✔ | `redis.instances.delete` | instance:Delete | delete | control |
 | `projects.locations.instances.export` | L0 | — | `redis.instances.export` | — | action | control |
 | `projects.locations.instances.failover` | L0 | — | `redis.instances.failover` | — | action | control |
-| `projects.locations.instances.get` | L1 | ✔ | `redis.instances.get` | instance:Read | none | control |
-| `projects.locations.instances.getAuthString` | L0 | — | `redis.instances.getAuthString` | — | none | control |
+| `projects.locations.instances.get` | L2 | ✔ | `redis.instances.get` | instance:Read | none | control |
+| `projects.locations.instances.getAuthString` | L2 | ✔ | `redis.instances.getAuthString` | custom | none | control |
 | `projects.locations.instances.import` | L0 | — | `redis.instances.import` | — | action | control |
-| `projects.locations.instances.list` | L1 | ✔ | `redis.instances.list` | instance:List | none | control |
-| `projects.locations.instances.patch` | L1 | ✔ | `redis.instances.update` | instance:Update | update | control |
+| `projects.locations.instances.list` | L2 | ✔ | `redis.instances.list` | instance:List | none | control |
+| `projects.locations.instances.patch` | L2 | ✔ | `redis.instances.update` | instance:Update | update | control |
 | `projects.locations.instances.rescheduleMaintenance` | L0 | — | `redis.instances.rescheduleMaintenance` | — | action | control |
 | `projects.locations.instances.upgrade` | L0 | — | `redis.instances.upgrade` | — | action | control |
 | `projects.locations.list` | L0 | — | `redis.list` | — | none | control |

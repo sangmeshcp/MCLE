@@ -4,9 +4,10 @@
 pub mod gen;
 
 use mcle_cloud_oci::ocid::{self, defaults, Kind, Ocids};
+use mcle_engine_dbserver::{DbServers, Engine, Spec};
 use mcle_sdk::{
-    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
+    RouteTable, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -181,6 +182,45 @@ impl ServiceFacade for Mysql {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        self.handle(ctx, meta.name, &input)
+        let servers = DbServers::global();
+        let key = |id: &str| format!("{}/oci-mysql/{id}", ctx.sandbox.0);
+        let mut out = self.handle(ctx, meta.name, &input)?;
+        match meta.name {
+            "CreateDbSystem" => {
+                let Body::Json(body) = &mut out.body else {
+                    return Ok(out);
+                };
+                let id = body["id"].as_str().unwrap_or_default().to_string();
+                let spec = Spec::new(Engine::Mysql)
+                    .version(body["mysqlVersion"].as_str().unwrap_or("8.0"))
+                    .user(input.body["adminUsername"].as_str().unwrap_or("admin"))
+                    .password(input.body["adminPassword"].as_str().unwrap_or_default());
+                let ep = match servers.ensure(&key(&id), &spec).await {
+                    Ok(Some(ep)) => ep,
+                    Ok(None) => return Ok(out),
+                    Err(e) => {
+                        let _ = self.ocids.delete(ctx, &KINDS[0], &id);
+                        return Err(CloudError::internal(e));
+                    }
+                };
+                let mut endpoints = body["endpoints"].clone();
+                for e in endpoints.as_array_mut().into_iter().flatten() {
+                    e["ipAddress"] = json!(ep.host);
+                    e["port"] = json!(ep.port);
+                }
+                let patch = json!({"ipAddress": ep.host, "port": ep.port, "endpoints": endpoints});
+                self.ocids.update(ctx, &KINDS[0], &id, &patch)?;
+                for (k, v) in patch.as_object().into_iter().flatten() {
+                    body[k] = v.clone();
+                }
+            }
+            "DeleteDbSystem" => {
+                servers
+                    .release(&key(input.param("dbSystemId").unwrap_or_default()))
+                    .await;
+            }
+            _ => {}
+        }
+        Ok(out)
     }
 }

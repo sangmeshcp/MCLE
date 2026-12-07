@@ -257,6 +257,69 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn servers_check_name_availability(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn servers_create_or_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<Server>,
+    ) -> Result<Server, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn servers_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn servers_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<Server, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn servers_import_database(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn servers_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<ServerListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn servers_list_by_resource_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<ServerListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn servers_refresh_status(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn servers_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<ServerUpdate>,
+    ) -> Result<Server, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn transparent_data_encryptions_create_or_update(
         &self,
         ctx: &RequestContext,
@@ -573,6 +636,63 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.replication_links_update(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SERVERS_CHECK_NAME_AVAILABILITY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.servers_check_name_availability(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SERVERS_CREATE_OR_UPDATE => {
+            let body: Server = decode(&input.body)?;
+            encode(
+                api.servers_create_or_update(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SERVERS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.servers_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SERVERS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.servers_get(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::SERVERS_IMPORT_DATABASE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.servers_import_database(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SERVERS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.servers_list(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::SERVERS_LIST_BY_RESOURCE_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.servers_list_by_resource_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SERVERS_REFRESH_STATUS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.servers_refresh_status(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SERVERS_UPDATE => {
+            let body: ServerUpdate = decode(&input.body)?;
+            encode(
+                api.servers_update(ctx, Request { body, raw: input })
                     .await?,
             )
         }

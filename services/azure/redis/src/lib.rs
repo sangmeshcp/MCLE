@@ -6,6 +6,7 @@ pub mod gen;
 use mcle_cloud_azure::sas::key;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_dbserver::{DbServers, Engine, Spec};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
     RequestContext, RouteTable, ServiceFacade, ServiceManifest,
@@ -32,6 +33,10 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
     })
+}
+
+fn server_key(ctx: &RequestContext, id: &str) -> String {
+    format!("{}/azure-redis/{}", ctx.sandbox.0, id.to_ascii_lowercase())
 }
 
 #[async_trait::async_trait]
@@ -85,13 +90,28 @@ impl ServiceFacade for Redis {
                 if let Some(rec) = engine.get(sb, "redis", &id.to_ascii_lowercase()) {
                     let name = id.rsplit('/').next().unwrap_or_default();
                     let mut body = rec.body.clone();
-                    body["properties"]["hostName"] =
-                        json!(format!("{name}.redis.cache.windows.net"));
+                    let p = &mut body["properties"];
+                    p["hostName"] = json!(format!("{name}.redis.cache.windows.net"));
+                    let spec = Spec::new(Engine::Redis)
+                        .version(p["redisVersion"].as_str().unwrap_or("6"))
+                        .password(key(&id, 1));
+                    if let Some(ep) = DbServers::global()
+                        .ensure(&server_key(ctx, &id), &spec)
+                        .await
+                        .map_err(CloudError::internal)?
+                    {
+                        p["hostName"] = json!(ep.host);
+                        p["port"] = json!(ep.port);
+                        p["sslPort"] = json!(ep.port);
+                    }
                     let rec = engine.replace(sb, rec, body)?;
                     out.body = Body::Json(rec.body);
                 }
             }
-            ("redis", CrudVerb::Delete) => delete_descendants(engine, sb, &id),
+            ("redis", CrudVerb::Delete) => {
+                delete_descendants(engine, sb, &id);
+                DbServers::global().release(&server_key(ctx, &id)).await;
+            }
             _ => {}
         }
         Ok(out)

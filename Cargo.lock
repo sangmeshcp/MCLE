@@ -1348,6 +1348,7 @@ dependencies = [
  "hyper-util",
  "mcle-bundle",
  "mcle-core",
+ "mcle-engine-dbserver",
  "mcle-gateway",
  "mcle-persist",
  "mcle-sdk",
@@ -1476,6 +1477,14 @@ dependencies = [
  "mcle-sdk",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-engine-dbserver"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -1880,6 +1889,7 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2536,6 +2546,7 @@ dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2581,6 +2592,7 @@ dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2610,6 +2622,7 @@ dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -2992,6 +3005,7 @@ dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -3079,6 +3093,7 @@ dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
@@ -3655,6 +3670,7 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
+ "mcle-engine-dbserver",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

@@ -344,6 +344,41 @@ nosql.create_table(oci.nosql.models.CreateTableDetails(
 Joins, `NESTED TABLES`, child tables, identity columns and on-demand capacity are not
 emulated.
 
+## Databases and caches
+
+ElastiCache, Azure Cache for Redis, Azure Database for PostgreSQL, Azure SQL, Memorystore for
+Redis, Cloud SQL and OCI MySQL HeatWave keep their control plane in MCLE. When a server is
+created, MCLE can also give it a real endpoint that clients connect to. There are two ways
+to provide one. Without either, the control plane works as before and endpoints point
+nowhere.
+
+- **External servers.** Set `MCLE_EXTERNAL_POSTGRES_URL`, `MCLE_EXTERNAL_MYSQL_URL`,
+  `MCLE_EXTERNAL_SQLSERVER_URL`, `MCLE_EXTERNAL_REDIS_URL` or `MCLE_EXTERNAL_MEMCACHED_URL`
+  to `scheme://user:password@host:port/database`. Every created server of that engine
+  returns this endpoint. Databases and users are not created on external servers.
+- **Sidecars.** `mcle start --sidecars docker` (or `MCLE_SIDECARS=docker`; `podman` works
+  too) starts one container per created server and removes it when the server is deleted
+  or MCLE stops. Containers left by a MCLE process that died are removed at the next start.
+  The engine version follows the requested one where an image exists. Override an image
+  with `MCLE_SIDECAR_IMAGE_<ENGINE>` and the start timeout with `MCLE_SIDECAR_TIMEOUT`
+  (seconds, default 300). `--sidecars off` disables them.
+
+```sh
+mcle start --sidecars docker
+```
+
+- Servers whose API has a port field are published on `127.0.0.1` at a free port. Azure
+  PostgreSQL, Azure SQL and Cloud SQL have no port field, so on Linux each server gets its
+  own loopback address (`127.0.0.2`, `127.0.0.3`, ...) on the standard port, returned as its
+  host name. On other systems they share `127.0.0.1`, which supports one server per engine.
+- The administrator login and password given at creation are the server's superuser. For
+  SQL Server, MCLE creates that login with `sysadmin`; the `sa` password is generated.
+- Databases created through the API (Azure PostgreSQL and SQL databases, Cloud SQL databases)
+  are created on the server. Cloud SQL users are created as superusers.
+- Connect without TLS. Redis `sslPort` values are returned but serve plain TCP.
+
+Sidecars need a container runtime and are never started in CI paths unless enabled.
+
 ## Determinism
 
 Use `--seed` and `--clock fixed:...` together for reproducible tests. Generated IDs, ARNs,

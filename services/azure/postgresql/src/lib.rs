@@ -5,6 +5,7 @@ pub mod gen;
 
 use mcle_cloud_azure::shaper::{arm_id, arm_type, delete_descendants};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_dbserver::{DbServers, Engine, Spec};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
     RequestContext, RouteTable, ServiceFacade, ServiceManifest,
@@ -14,9 +15,18 @@ use std::sync::Arc;
 
 const SERVER: &str = "server";
 
+fn server_key(ctx: &RequestContext, server: &str) -> String {
+    format!(
+        "{}/azure-postgresql/{}",
+        ctx.sandbox.0,
+        server.to_ascii_lowercase()
+    )
+}
+
 /// Generic ARM CRUD for flexible servers and their databases, firewall rules,
 /// configurations and administrators. Writes are asynchronous (202 + operation status),
-/// the admin password is write-only, and start/stop move the server's state.
+/// the admin password is write-only, and start/stop move the server's state. With a data
+/// plane configured, a server is a PostgreSQL instance and its databases exist on it.
 pub struct PostgreSql {
     generic: GenericCrudFacade,
 }
@@ -125,18 +135,41 @@ impl ServiceFacade for PostgreSql {
                     let name = id.rsplit('/').next().unwrap_or_default();
                     let mut body = rec.body.clone();
                     let p = &mut body["properties"];
+                    let spec = Spec::new(Engine::Postgres)
+                        .version(p["version"].as_str().unwrap_or("16"))
+                        .user(p["administratorLogin"].as_str().unwrap_or_default())
+                        .password(p["administratorLoginPassword"].as_str().unwrap_or_default())
+                        .standard_port();
                     if let Some(o) = p.as_object_mut() {
                         o.remove("administratorLoginPassword");
                     }
                     p["fullyQualifiedDomainName"] =
                         json!(format!("{name}.postgres.database.azure.com"));
+                    if let Some(ep) = DbServers::global()
+                        .ensure(&server_key(ctx, &id), &spec)
+                        .await
+                        .map_err(CloudError::internal)?
+                    {
+                        p["fullyQualifiedDomainName"] = json!(ep.host);
+                    }
                     let rec = engine.replace(sb, rec, body)?;
                     if matches!(out.body, Body::Json(_)) {
                         out.body = Body::Json(rec.body);
                     }
                 }
             }
-            (SERVER, CrudVerb::Delete) => delete_descendants(engine, sb, &id),
+            (SERVER, CrudVerb::Delete) => {
+                delete_descendants(engine, sb, &id);
+                DbServers::global().release(&server_key(ctx, &id)).await;
+            }
+            ("database", CrudVerb::Upsert) => {
+                let server = id.rsplitn(3, '/').nth(2).unwrap_or_default();
+                let name = id.rsplit('/').next().unwrap_or_default();
+                DbServers::global()
+                    .create_database(&server_key(ctx, server), name)
+                    .await
+                    .map_err(CloudError::internal)?;
+            }
             _ => {}
         }
         Ok(out)

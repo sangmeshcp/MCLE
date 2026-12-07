@@ -48,3 +48,11 @@ ibm-container-registry==1.1.5
 google-cloud-firestore==2.16.0
 google-cloud-datastore==2.20.0
 ibmcloudant==0.9.0
+azure-mgmt-redis==14.3.0
+azure-mgmt-rdbms==10.1.0
+azure-mgmt-sql==3.0.1
+google-cloud-redis==2.18.0
+redis
+pg8000
+pymysql
+python-tds

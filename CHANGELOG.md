@@ -9,6 +9,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Database and cache endpoints:** ElastiCache, Azure Cache for Redis, Azure PostgreSQL,
+  Azure SQL servers, Memorystore for Redis, Cloud SQL and OCI MySQL HeatWave return working
+  endpoints, backed by external servers (`MCLE_EXTERNAL_*_URL`) or by containers started with
+  `--sidecars docker`. Adds Azure SQL server and Memorystore for Redis control planes.
 - **OCI NoSQL Database:** tables from DDL, indexes, rows with versions and TTL, and SQL
   queries and DML, on the kvdoc engine.
 - **IBM Cloudant:** databases, documents with revisions, bulk operations, changes, and Mango

@@ -7,6 +7,7 @@ use anyhow::{anyhow, Context, Result};
 use clap::{Args, Parser, Subcommand};
 use mcle_core::coverage::{render, violations, Strict};
 use mcle_core::CoreOptions;
+use mcle_engine_dbserver::DbServers;
 use mcle_gateway::{Gateway, GatewayConfig, RunningGateway, TlsSettings};
 use mcle_sdk::host::HostConfig;
 use mcle_sdk::{IamMode, SandboxId, WireServer};
@@ -231,6 +232,10 @@ struct ServerArgs {
     /// Do not serve the container registry.
     #[arg(long, env = "MCLE_NO_REGISTRY")]
     no_registry: bool,
+    /// Container CLI (`docker`, `podman` or a path) that runs database and cache servers for
+    /// managed database instances. Off by default.
+    #[arg(long, env = "MCLE_SIDECARS")]
+    sidecars: Option<String>,
 }
 
 enum Failure {
@@ -345,6 +350,18 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
         },
     };
     let host = mcle_core::build_host(&opts).map_err(Failure::Config)?;
+    let sidecars = a.sidecars.clone();
+    DbServers::install(DbServers::from_env(|k| {
+        if k == "MCLE_SIDECARS" {
+            sidecars.clone()
+        } else {
+            std::env::var(k).ok()
+        }
+    }));
+    DbServers::global()
+        .reap_orphans()
+        .await
+        .map_err(|e| Failure::Config(format!("--sidecars: {e}")))?;
     let plugins = mcle_bundle::plugins(&host, &a.clouds);
     if plugins.adapters.is_empty() {
         return Err(Failure::Config(format!(
@@ -411,6 +428,11 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
 fn read_json(p: &PathBuf) -> Result<Value> {
     let text = std::fs::read_to_string(p).with_context(|| format!("reading {}", p.display()))?;
     serde_json::from_str(&text).with_context(|| format!("parsing {}", p.display()))
+}
+
+async fn stop(running: RunningGateway) {
+    running.shutdown().await;
+    DbServers::global().shutdown().await;
 }
 
 async fn shutdown_signal() {
@@ -551,7 +573,7 @@ async fn run_child(
                 env.extend(extra);
             }
             Err(e) => {
-                running.shutdown().await;
+                stop(running).await;
                 return failure_code(Failure::Bind(format!("terraform proxy: {e}")));
             }
         }
@@ -561,7 +583,7 @@ async fn run_child(
     let mut child = match cmd.spawn() {
         Ok(c) => c,
         Err(e) => {
-            running.shutdown().await;
+            stop(running).await;
             return failure_code(Failure::Config(format!("cannot run `{prog}`: {e}")));
         }
     };
@@ -589,7 +611,7 @@ async fn run_child(
             eprintln!("mcle: saving state to {}: {e}", p.display());
         }
     }
-    running.shutdown().await;
+    stop(running).await;
     if !viol.is_empty() {
         eprintln!("mcle: strict mode violations:");
         for v in &viol {
@@ -687,7 +709,7 @@ async fn main() -> ExitCode {
                 running.gateway.adapters().len()
             );
             shutdown_signal().await;
-            running.shutdown().await;
+            stop(running).await;
             ExitCode::SUCCESS
         }
         Cmd::Run {
