@@ -193,18 +193,18 @@ impl CloudDatabases {
         password: Option<&str>,
     ) -> Result<Value, CloudError> {
         let ep = databases::ensure(ctx, inst).await?;
-        let (host, port, user, password) = match &ep {
+        let (host, port, user, secret) = match &ep {
             Some(ep) if ep.external => (
                 ep.host.clone(),
                 ep.port,
                 ep.user.clone(),
-                ep.password.clone(),
+                Some(ep.password.clone()),
             ),
             Some(ep) => (
                 ep.host.clone(),
                 ep.port,
                 user.to_string(),
-                password.unwrap_or("$PASSWORD").to_string(),
+                password.map(str::to_string),
             ),
             None => (
                 format!(
@@ -217,7 +217,7 @@ impl CloudDatabases {
                     _ => 31_045,
                 },
                 user.to_string(),
-                password.unwrap_or("$PASSWORD").to_string(),
+                password.map(str::to_string),
             ),
         };
         let user = if kind == "redis" && ep.as_ref().is_some_and(|e| !e.external) {
@@ -225,18 +225,7 @@ impl CloudDatabases {
         } else {
             user
         };
-        let mut conn = databases::connection(inst, &host, port, &user, &password);
-        if password == "$PASSWORD" {
-            for v in conn
-                .as_object_mut()
-                .into_iter()
-                .flat_map(|o| o.values_mut())
-            {
-                if v.get("authentication").is_some() {
-                    v["authentication"]["password"] = json!("");
-                }
-            }
-        }
+        let conn = databases::connection(inst, &host, port, &user, secret.as_deref());
         Ok(json!({ "connection": conn }))
     }
 
