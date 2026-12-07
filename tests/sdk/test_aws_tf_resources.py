@@ -11,6 +11,7 @@
 # verifies(L1): aws/s3: ListBucketMetricsConfigurations
 import io
 import json
+from concurrent.futures import ThreadPoolExecutor
 import zipfile
 
 import boto3
@@ -208,3 +209,34 @@ def test_log_deliveries(sandbox):
     with pytest.raises(ClientError) as e:
         logs.delete_delivery_destination(name="dst")
     assert e.value.response["Error"]["Code"] == "ConflictException"
+
+
+def test_concurrent_membership_and_bucket_writes(sandbox):
+    ec = client(sandbox, "elasticache")
+    user = ec.create_user(UserId="cu", UserName="cu", Engine="redis", AccessString="on ~* +@all",
+                          NoPasswordRequired=True)
+    groups = [f"cg{i}" for i in range(8)]
+    with ThreadPoolExecutor(8) as pool:
+        jobs = [pool.submit(ec.create_user_group, UserGroupId=g, Engine="redis", UserIds=["cu"]) for g in groups]
+        jobs += [pool.submit(ec.modify_user, UserId="cu", AccessString="on ~* +@all") for _ in range(8)]
+        jobs += [pool.submit(ec.add_tags_to_resource, ResourceName=user["ARN"],
+                             Tags=[{"Key": f"k{i}", "Value": "v"}]) for i in range(8)]
+        for j in jobs:
+            j.result()
+    assert sorted(ec.describe_users(UserId="cu")["Users"][0]["UserGroupIds"]) == groups
+
+    s3 = client(sandbox, "s3")
+    for n in range(5):
+        bucket = f"race{n}"
+        s3.create_bucket(Bucket=bucket)
+
+        def put_metrics():
+            try:
+                s3.put_bucket_metrics_configuration(Bucket=bucket, Id="m", MetricsConfiguration={"Id": "m"})
+            except ClientError:
+                pass
+        with ThreadPoolExecutor(4) as pool:
+            jobs = [pool.submit(put_metrics) for _ in range(3)] + [pool.submit(s3.delete_bucket, Bucket=bucket)]
+            for j in jobs:
+                j.result()
+        assert bucket not in [b["Name"] for b in s3.list_buckets()["Buckets"]]

@@ -1049,6 +1049,7 @@ impl ElastiCache {
                 self.insert(ctx, USER, id, body, items(b.get("Tags")))
             }
             "ModifyUser" => {
+                let _guard = self.lock_membership();
                 let rec = self.find(ctx, USER, id)?;
                 let mut body = rec.body.clone();
                 copy(&mut body, b, &["AccessString", "Engine"]);
@@ -1220,6 +1221,7 @@ impl ElastiCache {
     }
 
     fn tags(&self, ctx: &RequestContext, op: &str, b: &Value) -> Result<Value, CloudError> {
+        let _guard = self.lock_membership();
         let (_, rec) = self.by_arn(ctx, str_of(b, "ResourceName"))?;
         let mut tags = items(rec.body.get("_tags"));
         if op != "ListTagsForResource" {

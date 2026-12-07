@@ -282,6 +282,12 @@ impl ServiceFacade for S3 {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let bucket_write = input.param("Key").is_none()
+            && (meta.name.starts_with("Put") || meta.name.starts_with("Delete"));
+        let _guard = match bucket_write {
+            true => Some(self.bucket_writes.lock().await),
+            false => None,
+        };
         if meta.name == "DeleteBucket" {
             let bucket = input.param("Bucket").unwrap_or_default().to_string();
             let engine = self.objects.engine();
@@ -301,12 +307,6 @@ impl ServiceFacade for S3 {
             engine.purge(&ctx.sandbox, &key);
             return Ok(out);
         }
-        let bucket_write = input.param("Key").is_none()
-            && (meta.name.starts_with("Put") || meta.name.starts_with("Delete"));
-        let _guard = match bucket_write {
-            true => Some(self.bucket_writes.lock().await),
-            false => None,
-        };
         if matches!(
             meta.name,
             "PutBucketLifecycleConfiguration" | "GetBucketLifecycleConfiguration"
