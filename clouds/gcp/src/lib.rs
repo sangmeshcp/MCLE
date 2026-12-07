@@ -3,6 +3,7 @@
 pub mod cel;
 pub mod hash;
 pub mod iam;
+pub mod telemetry;
 pub mod tokens;
 
 use bytes::Bytes;

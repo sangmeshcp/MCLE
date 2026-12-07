@@ -9,6 +9,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **GCP Cloud Logging, Monitoring and Trace:** log entries with the Logging query language,
+  log-based metrics, custom metric descriptors, time series with aligners and reducers, and
+  Cloud Trace v2 span ingestion with the v1 read API, on the telemetry engine.
 - **Telemetry engine:** log streams and events, metric series with per-period statistics and
   percentiles, alarm evaluation and trace spans, shared by every cloud. `--otlp-endpoint`
   exports what it ingests to an OpenTelemetry collector.

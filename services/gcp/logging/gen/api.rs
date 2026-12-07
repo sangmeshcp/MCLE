@@ -330,8 +330,8 @@ pub trait Api: Send + Sync {
     async fn entries_list(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListLogEntriesRequest>,
+    ) -> Result<ListLogEntriesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn entries_tail(
@@ -344,8 +344,8 @@ pub trait Api: Send + Sync {
     async fn entries_write(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<WriteLogEntriesRequest>,
+    ) -> Result<WriteLogEntriesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn exclusions_create(
@@ -1654,49 +1654,49 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_logs_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLogsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_metrics_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogMetric>,
+    ) -> Result<LogMetric, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_metrics_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_metrics_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<LogMetric, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_metrics_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListLogMetricsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_metrics_update(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<LogMetric>,
+    ) -> Result<LogMetric, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_sinks_create(
@@ -2172,7 +2172,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.entries_copy(ctx, Request { body, raw: input }).await?)
         }
         super::op::ENTRIES_LIST => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListLogEntriesRequest = decode(&input.body)?;
             encode(api.entries_list(ctx, Request { body, raw: input }).await?)
         }
         super::op::ENTRIES_TAIL => {
@@ -2180,7 +2180,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.entries_tail(ctx, Request { body, raw: input }).await?)
         }
         super::op::ENTRIES_WRITE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: WriteLogEntriesRequest = decode(&input.body)?;
             encode(api.entries_write(ctx, Request { body, raw: input }).await?)
         }
         super::op::EXCLUSIONS_CREATE => {
@@ -3518,7 +3518,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_METRICS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogMetric = decode(&input.body)?;
             encode(
                 api.projects_metrics_create(ctx, Request { body, raw: input })
                     .await?,
@@ -3546,7 +3546,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_METRICS_UPDATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: LogMetric = decode(&input.body)?;
             encode(
                 api.projects_metrics_update(ctx, Request { body, raw: input })
                     .await?,

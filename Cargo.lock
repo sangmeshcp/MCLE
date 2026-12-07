@@ -1262,6 +1262,8 @@ dependencies = [
  "mcle-svc-gcp-cloudresourcemanager",
  "mcle-svc-gcp-cloudscheduler",
  "mcle-svc-gcp-cloudtasks",
+ "mcle-svc-gcp-cloudtrace",
+ "mcle-svc-gcp-cloudtracev1",
  "mcle-svc-gcp-compute",
  "mcle-svc-gcp-container",
  "mcle-svc-gcp-datastore",
@@ -1406,6 +1408,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-core",
+ "mcle-engine-telemetry",
  "mcle-identity",
  "mcle-sdk",
  "serde",
@@ -2832,6 +2835,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-gcp-cloudtrace"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-telemetry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-cloudtracev1"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-telemetry",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-gcp-compute"
 version = "0.1.0"
 dependencies = [
@@ -2953,10 +2986,12 @@ dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-telemetry",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2982,10 +3017,12 @@ dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
  "mcle-engine-crud",
+ "mcle-engine-telemetry",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 

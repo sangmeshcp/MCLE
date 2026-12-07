@@ -3,7 +3,7 @@ cloud = "gcp"
 name = "monitoring"
 display = "Cloud Monitoring"
 tier = "T1"
-engines = ["crud"]
+engines = ["crud", "telemetry"]
 owners = ["@mcle/gcp"]
 facade = "custom"
 
@@ -44,4 +44,41 @@ level = "L1"
 
 [ops."projects.alertPolicies.delete"]
 crud = "alert_policy:delete"
+level = "L1"
+
+[ops."projects.timeSeries.create"]
+custom = true
+plane = "data"
+level = "L2"
+
+
+[ops."projects.timeSeries.list"]
+custom = true
+plane = "data"
+level = "L2"
+
+[ops."projects.metricDescriptors.create"]
+custom = true
+level = "L2"
+
+[ops."projects.metricDescriptors.get"]
+custom = true
+path = "/v3/projects/{projectsId}/metricDescriptors/{metricDescriptorsId+}"
+level = "L2"
+
+[ops."projects.metricDescriptors.list"]
+custom = true
+level = "L2"
+
+[ops."projects.metricDescriptors.delete"]
+custom = true
+path = "/v3/projects/{projectsId}/metricDescriptors/{metricDescriptorsId+}"
+level = "L1"
+
+[ops."projects.monitoredResourceDescriptors.list"]
+custom = true
+level = "L2"
+
+[ops."projects.monitoredResourceDescriptors.get"]
+custom = true
 level = "L1"

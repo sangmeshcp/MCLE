@@ -127,43 +127,43 @@ pub trait Api: Send + Sync {
     async fn projects_metric_descriptors_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<MetricDescriptor>,
+    ) -> Result<MetricDescriptor, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_metric_descriptors_delete(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_metric_descriptors_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<MetricDescriptor, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_metric_descriptors_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListMetricDescriptorsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_monitored_resource_descriptors_get(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<MonitoredResourceDescriptor, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_monitored_resource_descriptors_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListMonitoredResourceDescriptorsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_notification_channel_descriptors_get(
@@ -267,8 +267,8 @@ pub trait Api: Send + Sync {
     async fn projects_time_series_create(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateTimeSeriesRequest>,
+    ) -> Result<Empty, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_time_series_create_service(
@@ -282,7 +282,7 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+    ) -> Result<ListTimeSeriesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_time_series_query(
@@ -541,7 +541,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_METRIC_DESCRIPTORS_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: MetricDescriptor = decode(&input.body)?;
             encode(
                 api.projects_metric_descriptors_create(ctx, Request { body, raw: input })
                     .await?,
@@ -693,7 +693,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_TIME_SERIES_CREATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateTimeSeriesRequest = decode(&input.body)?;
             encode(
                 api.projects_time_series_create(ctx, Request { body, raw: input })
                     .await?,

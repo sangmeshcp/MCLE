@@ -55,3 +55,6 @@ redis
 pg8000
 pymysql
 python-tds
+google-cloud-logging
+google-cloud-trace
+google-api-python-client
