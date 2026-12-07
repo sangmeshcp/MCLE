@@ -108,6 +108,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [App Configuration](#ibm-appconfiguration) | T1 | custom | 29 | 0 | 28 | 1 | 0 | 29/29 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
+| ibm | [Cloudant](#ibm-cloudant) | T1 | custom | 24 | 0 | 0 | 24 | 0 | 24/24 |
 | ibm | [Code Engine](#ibm-codeengine) | T1 | custom | 30 | 0 | 14 | 16 | 0 | 30/30 |
 | ibm | [Container Registry](#ibm-containerregistry) | T1 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T1 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
@@ -8226,6 +8227,37 @@ Context Based Restrictions — `mcle-svc-ibm-cbr` — spec `specs/ibm/api/cbr.js
 | `list_zones` | L2 | ✔ | `context-based-restrictions.zone.read` | custom | none | control |
 | `replace_rule` | L2 | ✔ | `context-based-restrictions.policy.update` | custom | none | control |
 | `replace_zone` | L2 | ✔ | `context-based-restrictions.zone.update` | custom | none | control |
+
+### ibm-cloudant
+
+Cloudant — `mcle-svc-ibm-cloudant` — spec `specs/ibm/api/cloudant.json` (openapi, MCLE-authored excerpt (IBM Cloudant API) @ 1), protocol `ibmRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `delete_database` | L2 | ✔ | `cloudantnosqldb.database.delete` | custom | none | data |
+| `delete_document` | L2 | ✔ | `cloudantnosqldb.any-document.delete` | custom | none | data |
+| `delete_index` | L2 | ✔ | `cloudantnosqldb.any-document.delete` | custom | none | data |
+| `get_all_dbs` | L2 | ✔ | `cloudantnosqldb.account-all-dbs.read` | custom | none | data |
+| `get_all_docs` | L2 | ✔ | `cloudantnosqldb.database-all-docs.read` | custom | none | data |
+| `get_changes` | L2 | ✔ | `cloudantnosqldb.database-changes.read` | custom | none | data |
+| `get_database_information` | L2 | ✔ | `cloudantnosqldb.database-info.read` | custom | none | data |
+| `get_document` | L2 | ✔ | `cloudantnosqldb.any-document.read` | custom | none | data |
+| `get_indexes_information` | L2 | ✔ | `cloudantnosqldb.database-query.read` | custom | none | data |
+| `get_server_information` | L2 | ✔ | `cloudantnosqldb.server-information.read` | custom | none | data |
+| `get_uuids` | L2 | ✔ | `cloudantnosqldb.server-information.read` | custom | none | data |
+| `head_database` | L2 | ✔ | `cloudantnosqldb.database-info.read` | custom | none | data |
+| `head_document` | L2 | ✔ | `cloudantnosqldb.any-document.read` | custom | none | data |
+| `post_all_docs` | L2 | ✔ | `cloudantnosqldb.database-all-docs.read` | custom | none | data |
+| `post_bulk_docs` | L2 | ✔ | `cloudantnosqldb.any-document.write` | custom | none | data |
+| `post_bulk_get` | L2 | ✔ | `cloudantnosqldb.any-document.read` | custom | none | data |
+| `post_changes` | L2 | ✔ | `cloudantnosqldb.database-changes.read` | custom | none | data |
+| `post_dbs_info` | L2 | ✔ | `cloudantnosqldb.database-info.read` | custom | none | data |
+| `post_document` | L2 | ✔ | `cloudantnosqldb.any-document.write` | custom | none | data |
+| `post_explain` | L2 | ✔ | `cloudantnosqldb.database-query.read` | custom | none | data |
+| `post_find` | L2 | ✔ | `cloudantnosqldb.database-query.read` | custom | none | data |
+| `post_index` | L2 | ✔ | `cloudantnosqldb.any-document.write` | custom | none | data |
+| `put_database` | L2 | ✔ | `cloudantnosqldb.database.create` | custom | none | data |
+| `put_document` | L2 | ✔ | `cloudantnosqldb.any-document.write` | custom | none | data |
 
 ### ibm-codeengine
 

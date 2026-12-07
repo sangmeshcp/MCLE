@@ -9,6 +9,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **IBM Cloudant:** databases, documents with revisions, bulk operations, changes, and Mango
+  queries with JSON indexes, on the kvdoc engine. IBM services accept gzip request bodies.
 - **GCP Firestore and Datastore:** documents, entities, commits, transforms, structured
   queries and aggregations, on the kvdoc engine.
 - **Azure Cosmos DB for NoSQL:** databases, containers, items, patch, SQL queries and

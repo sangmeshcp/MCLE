@@ -296,6 +296,29 @@ Transactions are accepted and commits are atomic, but reads in a transaction do 
 The gRPC transport, listeners and real-time updates, GQL queries and Datastore property
 transforms are not emulated.
 
+## IBM Cloudant
+
+Cloudant is served on `<account>.cloudantnosqldb.appdomain.cloud` (and `<account>.cloudant.com`).
+Each account name is its own set of databases. Point the SDK at the emulator and send the
+account host:
+
+```python
+client = CloudantV1(authenticator=IAMAuthenticator("any-api-key", url="http://localhost:4700"))
+client.set_service_url("http://localhost:4700")
+client.set_default_headers({"Host": "myacct.cloudantnosqldb.appdomain.cloud"})
+```
+
+- Databases: create, read, list, `_dbs_info` and delete.
+- Documents: create, read, update and delete with revisions and `If-Match`, `_all_docs`,
+  `_bulk_docs`, `_bulk_get` and `_changes` (with `doc_ids` and selector filters).
+- Queries: `_find` with Mango selectors (all combination and condition operators; `$regex`
+  takes common regular expressions), `fields`, `sort`, `limit`, `skip` and bookmarks, and
+  JSON indexes through `_index`. As in Cloudant, a sort needs an index on its fields.
+
+Gzip-compressed request bodies, which the Cloudant SDKs send, are accepted for every IBM
+service. Design documents with views, search indexes, attachments, partitioned queries and
+replication are not emulated.
+
 ## Determinism
 
 Use `--seed` and `--clock fixed:...` together for reproducible tests. Generated IDs, ARNs,

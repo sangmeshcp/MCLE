@@ -1288,6 +1288,7 @@ dependencies = [
  "mcle-svc-ibm-appconfiguration",
  "mcle-svc-ibm-atracker",
  "mcle-svc-ibm-cbr",
+ "mcle-svc-ibm-cloudant",
  "mcle-svc-ibm-codeengine",
  "mcle-svc-ibm-containerregistry",
  "mcle-svc-ibm-cos",
@@ -3170,6 +3171,20 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-ibm-cloudant"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-engine-kvdoc",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "time",
 ]
 
 [[package]]

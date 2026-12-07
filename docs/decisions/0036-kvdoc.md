@@ -58,6 +58,13 @@ facade; Cosmos DB, Azure Tables, Firestore, Datastore, OCI NoSQL and Cloudant ar
   and its sort key an encoding of its key path that sorts as Datastore orders keys (ids
   before names, ids numerically), so ancestor filters are prefix matches. Entity versions
   are commit times in microseconds.
+- **Cloudant** keeps an account's database names in one container and each database's
+  documents in their own, keyed by `_id`. Only the current revision of a document is kept,
+  with its deletion as a tombstone, so `_changes` reports each document's latest change.
+  Sequence numbers are commit times in microseconds. Mango selectors and CouchDB collation
+  are in the facade.
+- **Gzip bodies.** The Cloudant SDKs compress request bodies. `flate2` is not on the list of
+  approved crates, so the IBM adapter has its own small inflate decoder.
 - **Enums.** Google's REST clients send enums as numbers (`$alt=json;enum-encoding=int`), so
   the facades accept both numbers and names.
 - **Specs with `_overload`.** TypeSpec-generated Azure specs add `_overload=…` to query
@@ -72,6 +79,8 @@ in `specs/specs.lock`. Microsoft publishes no OpenAPI for the Cosmos DB for NoSQ
 plane, so `specs/azure/api/cosmos-nosql.json` is an MCLE-authored excerpt of operation names
 and paths, tracking the `azure-cosmos` SDK. The Firestore and Datastore discovery documents
 come from `googleapis/google-api-go-client` (BSD-3-Clause), the source the other GCP specs use.
+IBM publishes no redistributable Cloudant spec, so `specs/ibm/api/cloudant.json` is an
+MCLE-authored excerpt tracking the `ibmcloudant` SDK.
 
 ## Consequences
 

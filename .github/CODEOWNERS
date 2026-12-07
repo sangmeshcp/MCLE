@@ -102,6 +102,7 @@
 /services/ibm/appconfiguration/ @mcle/ibm
 /services/ibm/atracker/ @mcle/ibm
 /services/ibm/cbr/ @mcle/ibm
+/services/ibm/cloudant/ @mcle/ibm
 /services/ibm/codeengine/ @mcle/ibm
 /services/ibm/containerregistry/ @mcle/ibm
 /services/ibm/cos/ @mcle/ibm

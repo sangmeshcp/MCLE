@@ -1484,3 +1484,13 @@ ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
 license = "BSD-3-Clause"
 license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/ibm/api/cloudant.json"
+source = "https://cloud.ibm.com/apidocs/cloudant (verified against, no OpenAPI published)"
+format = "openapi"
+ref = "UNPINNED"
+license = "IBM docs terms (not redistributable)"
+status = "excerpt"
+tracks = "https://github.com/IBM/cloudant-python-sdk"
+tracks_ref = "0.11.15"
