@@ -84,7 +84,10 @@ def test_rebalance_two_members(bootstrap):
     consumers = []
 
     def run():
-        c = KafkaConsumer("split", bootstrap_servers=bootstrap, group_id="g2", heartbeat_interval_ms=200)
+        c = KafkaConsumer(bootstrap_servers=bootstrap, group_id="g2", heartbeat_interval_ms=200)
+        # Load the topic's metadata before joining, or a leader can assign before it has any.
+        assert c.partitions_for_topic("split") == {0, 1, 2, 3}
+        c.subscribe(["split"])
         consumers.append(c)
         while not stop.is_set():
             c.poll(timeout_ms=100)
