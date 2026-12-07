@@ -94,11 +94,27 @@ pub fn data_plane(head: &RequestHead) -> Option<&'static str> {
     let hmac = head
         .header("authorization")
         .is_some_and(|a| a.starts_with("HMAC-SHA256"));
+    // Key Vault is the only data plane with dotted API versions (`7.5`), so a vault reached
+    // through a plain host is told apart from App Configuration, which also serves `/keys`.
+    let dotted_version = head
+        .query
+        .split('&')
+        .filter_map(|p| p.strip_prefix("api-version="))
+        .any(|v| {
+            let mut parts = v.split('.');
+            parts
+                .next()
+                .is_some_and(|m| !m.is_empty() && m.bytes().all(|b| b.is_ascii_digit()))
+                && parts
+                    .next()
+                    .is_some_and(|n| n.bytes().next().is_some_and(|b| b.is_ascii_digit()))
+        });
     DATA_PLANES
         .iter()
         .find(|(suffix, _)| host.ends_with(suffix))
         .map(|(_, name)| *name)
         .or(hmac.then_some("appconfig"))
+        .or(dotted_version.then_some("vault"))
 }
 
 pub struct AzureAdapter {
@@ -494,5 +510,16 @@ mod tests {
         assert_eq!(data_plane(&head("KV1.vault.azure.net:443")), Some("vault"));
         assert_eq!(data_plane(&head("management.azure.com")), None);
         assert_eq!(data_plane(&head("cfg.azconfig.io")), Some("appconfig"));
+        let with_query = |q: &str| RequestHead {
+            headers: vec![("host".into(), "localhost:4700".into())],
+            query: q.into(),
+            ..Default::default()
+        };
+        assert_eq!(data_plane(&with_query("api-version=7.5")), Some("vault"));
+        assert_eq!(
+            data_plane(&with_query("maxresults=1&api-version=7.6-preview.1")),
+            Some("vault")
+        );
+        assert_eq!(data_plane(&with_query("api-version=2024-09-01")), None);
     }
 }

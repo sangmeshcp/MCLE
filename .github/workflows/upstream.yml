@@ -136,8 +136,8 @@ jobs:
           }
           provider aws "~> 5.0" ""
           provider azure "~> 4.0" azurerm_private_dns_zone_virtual_network_link
-          provider gcp "~> 7.0" google_secret_manager_secret_version
-          provider oci "~> 8.0" oci_functions_application,oci_functions_function
+          provider gcp "~> 7.0" ""
+          provider oci "~> 8.0" ""
           provider ibm "~> 1.0" ""
           exit $status
       - name: Report
