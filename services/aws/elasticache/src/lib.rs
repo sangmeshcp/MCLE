@@ -23,6 +23,7 @@ const EC2_SUBNET: &str = "subnet";
 pub struct ElastiCache {
     engine: CrudEngine,
     host: Host,
+    membership: std::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -30,6 +31,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     Arc::new(ElastiCache {
         engine: CrudEngine::new(host),
         host: host.clone(),
+        membership: std::sync::Mutex::new(()),
     })
 }
 
@@ -1000,7 +1002,7 @@ impl ElastiCache {
             Some("iam") => "iam",
             Some("no-password-required") => "no-password",
             Some(_) => "password",
-            None if b["NoPasswordRequired"].as_bool() == Some(true) => "no-password",
+            None if bool_of(b, "NoPasswordRequired") == Some(true) => "no-password",
             None => "password",
         };
         let count = if ty == "password" {
@@ -1041,13 +1043,17 @@ impl ElastiCache {
                 Ok(public(rec.body))
             }
             "DeleteUser" => {
+                let _guard = self.lock_membership();
                 let rec = self.find(ctx, USER, id)?;
-                if !strings(rec.body.get("UserGroupIds")).is_empty() {
-                    return Err(fault(
-                        "InvalidUserState",
-                        400,
-                        format!("User {id} is part of a user group."),
-                    ));
+                let user = str_of(&rec.body, "UserId").to_string();
+                for g in strings(rec.body.get("UserGroupIds")) {
+                    if let Ok(group) = self.find(ctx, USER_GROUP, &g) {
+                        let mut body = group.body.clone();
+                        let mut users = strings(body.get("UserIds"));
+                        users.retain(|u| !u.eq_ignore_ascii_case(&user));
+                        body["UserIds"] = json!(users);
+                        self.engine.replace(&ctx.sandbox, group, body)?;
+                    }
                 }
                 let mut body = self.remove(ctx, USER, id)?;
                 body["Status"] = json!("deleting");
@@ -1065,12 +1071,30 @@ impl ElastiCache {
         }
     }
 
+    fn lock_membership(&self) -> std::sync::MutexGuard<'_, ()> {
+        self.membership
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
+    /// Canonical user IDs as stored, failing on an unknown user.
+    fn user_ids(&self, ctx: &RequestContext, ids: &[String]) -> Result<Vec<String>, CloudError> {
+        let mut out: Vec<String> = Vec::new();
+        for u in ids {
+            let id = str_of(&self.find(ctx, USER, u)?.body, "UserId").to_string();
+            if !out.iter().any(|o| o.eq_ignore_ascii_case(&id)) {
+                out.push(id);
+            }
+        }
+        Ok(out)
+    }
+
     fn set_user_groups(&self, ctx: &RequestContext, users: &[String], group: &str, member: bool) {
         for u in users {
             if let Ok(rec) = self.find(ctx, USER, u) {
                 let mut body = rec.body.clone();
                 let mut groups = strings(body.get("UserGroupIds"));
-                groups.retain(|g| g != group);
+                groups.retain(|g| !g.eq_ignore_ascii_case(group));
                 if member {
                     groups.push(group.to_string());
                 }
@@ -1084,10 +1108,8 @@ impl ElastiCache {
         let id = str_of(b, "UserGroupId");
         match op {
             "CreateUserGroup" => {
-                let users = strings(b.get("UserIds"));
-                for u in &users {
-                    self.find(ctx, USER, u)?;
-                }
+                let _guard = self.lock_membership();
+                let users = self.user_ids(ctx, &strings(b.get("UserIds")))?;
                 let body = json!({
                     "UserGroupId": id,
                     "Status": "active",
@@ -1102,27 +1124,52 @@ impl ElastiCache {
                 Ok(out)
             }
             "ModifyUserGroup" => {
+                let _guard = self.lock_membership();
                 let rec = self.find(ctx, USER_GROUP, id)?;
+                let group = str_of(&rec.body, "UserGroupId").to_string();
                 let mut body = rec.body.clone();
                 let mut users = strings(body.get("UserIds"));
-                let add = strings(b.get("UserIdsToAdd"));
+                let add = self.user_ids(ctx, &strings(b.get("UserIdsToAdd")))?;
                 let remove = strings(b.get("UserIdsToRemove"));
                 for u in &add {
-                    self.find(ctx, USER, u)?;
-                    if !users.contains(u) {
+                    if !users.iter().any(|x| x.eq_ignore_ascii_case(u)) {
                         users.push(u.clone());
                     }
                 }
-                users.retain(|u| !remove.contains(u));
+                users.retain(|u| !remove.iter().any(|x| x.eq_ignore_ascii_case(u)));
                 body["UserIds"] = json!(users);
                 let rec = self.engine.replace(&ctx.sandbox, rec, body)?;
-                self.set_user_groups(ctx, &add, id, true);
-                self.set_user_groups(ctx, &remove, id, false);
+                self.set_user_groups(ctx, &add, &group, true);
+                self.set_user_groups(ctx, &remove, &group, false);
                 Ok(public(rec.body))
             }
             "DeleteUserGroup" => {
+                let _guard = self.lock_membership();
+                let group =
+                    str_of(&self.find(ctx, USER_GROUP, id)?.body, "UserGroupId").to_string();
+                let in_use = self
+                    .engine
+                    .list(&ctx.sandbox, REPLICATION_GROUP.ty, &parent(ctx))
+                    .iter()
+                    .any(|r| {
+                        strings(r.body.get("UserGroupIds"))
+                            .iter()
+                            .any(|g| g.eq_ignore_ascii_case(&group))
+                    })
+                    || self
+                        .engine
+                        .list(&ctx.sandbox, SERVERLESS.ty, &parent(ctx))
+                        .iter()
+                        .any(|r| str_of(&r.body, "UserGroupId").eq_ignore_ascii_case(&group));
+                if in_use {
+                    return Err(fault(
+                        "InvalidUserGroupState",
+                        400,
+                        format!("User group {group} is associated with a cache."),
+                    ));
+                }
                 let mut body = self.remove(ctx, USER_GROUP, id)?;
-                self.set_user_groups(ctx, &strings(body.get("UserIds")), id, false);
+                self.set_user_groups(ctx, &strings(body.get("UserIds")), &group, false);
                 body["Status"] = json!("deleting");
                 Ok(body)
             }

@@ -521,8 +521,16 @@ impl Lambda {
                     "MaximumEventAgeInSeconds",
                     "DestinationConfig",
                 ] {
-                    if let Some(v) = b.get(k).filter(|v| !v.is_null()) {
-                        c[k] = v.clone();
+                    let Some(v) = b.get(k).filter(|v| !v.is_null()) else {
+                        continue;
+                    };
+                    match (k, v.as_object(), c[k].as_object_mut()) {
+                        ("DestinationConfig", Some(given), Some(stored)) => {
+                            for (dk, dv) in given {
+                                stored.insert(dk.clone(), dv.clone());
+                            }
+                        }
+                        _ => c[k] = v.clone(),
                     }
                 }
                 if c.get("DestinationConfig").is_none() {

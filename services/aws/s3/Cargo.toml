@@ -18,13 +18,13 @@ mcle-engine-queue.workspace = true
 mcle-s3.workspace = true
 mcle-sdk.workspace = true
 async-trait.workspace = true
+tokio.workspace = true
 
 
 [dev-dependencies]
 serde.workspace = true
 serde_json.workspace = true
 mcle-testkit.workspace = true
-tokio.workspace = true
 
 [lints]
 workspace = true

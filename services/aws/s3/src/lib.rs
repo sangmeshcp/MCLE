@@ -30,7 +30,7 @@ pub struct S3 {
     objects: S3Objects,
     buckets: Arc<S3Buckets>,
     /// Serializes read-modify-write of sub-resources stored on the bucket record.
-    bucket_writes: std::sync::Mutex<()>,
+    bucket_writes: tokio::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -58,7 +58,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         objects: S3Objects::new(host, buckets.clone()),
         buckets,
-        bucket_writes: std::sync::Mutex::new(()),
+        bucket_writes: tokio::sync::Mutex::new(()),
     })
 }
 
@@ -301,6 +301,12 @@ impl ServiceFacade for S3 {
             engine.purge(&ctx.sandbox, &key);
             return Ok(out);
         }
+        let bucket_write = input.param("Key").is_none()
+            && (meta.name.starts_with("Put") || meta.name.starts_with("Delete"));
+        let _guard = match bucket_write {
+            true => Some(self.bucket_writes.lock().await),
+            false => None,
+        };
         if matches!(
             meta.name,
             "PutBucketLifecycleConfiguration" | "GetBucketLifecycleConfiguration"
@@ -310,10 +316,6 @@ impl ServiceFacade for S3 {
         if meta.name.contains("BucketMetricsConfiguration") {
             let id = record_id(ctx, input.param("Bucket").unwrap_or_default());
             let engine = self.generic.engine();
-            let _guard = self
-                .bucket_writes
-                .lock()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
             let rec = engine
                 .get(&ctx.sandbox, "bucket", &id)
                 .ok_or_else(no_such_bucket)?;

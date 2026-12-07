@@ -233,12 +233,29 @@ impl Logs {
                 let dest_arn = str_of(b, "deliveryDestinationArn");
                 self.delivery_find(ctx, SOURCE, source)
                     .ok_or_else(|| not_found("Delivery source"))?;
+                let mut parts = dest_arn.splitn(6, ':').skip(3);
+                let owner = match (parts.next(), parts.next()) {
+                    (Some(region), Some(account)) => format!("{account}/{region}"),
+                    _ => parent(ctx),
+                };
                 let dest = self
                     .engine
-                    .list(&ctx.sandbox, DESTINATION, &parent(ctx))
+                    .list(&ctx.sandbox, DESTINATION, &owner)
                     .into_iter()
                     .find(|r| r.body["arn"] == dest_arn)
                     .ok_or_else(|| not_found("Delivery destination"))?;
+                if owner != parent(ctx) {
+                    let caller = parent(ctx);
+                    let caller = caller.split('/').next().unwrap_or_default();
+                    let policy = dest.body["_policy"].as_str().unwrap_or_default();
+                    if !policy.contains(caller) && !policy.contains("\"*\"") {
+                        return Err(error(
+                            ErrorKind::AccessDenied,
+                            "AccessDeniedException",
+                            "The delivery destination policy does not allow this account.",
+                        ));
+                    }
+                }
                 let duplicate = self
                     .engine
                     .list(&ctx.sandbox, DELIVERY, &parent(ctx))

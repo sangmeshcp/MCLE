@@ -1,6 +1,6 @@
 use super::{filters, matches, strings, Ec2};
 use mcle_sdk::crud::CrudRecord;
-use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext};
+use mcle_sdk::{error::ErrorKind, CloudError, OpInput, OpOutput, RequestContext};
 use serde_json::{json, Value};
 
 const TGW: &str = "transit_gateway";
@@ -15,6 +15,43 @@ fn options(defaults: Value, given: &Value) -> Value {
         }
     }
     out
+}
+
+/// Fills in the default route-table IDs for whichever defaults are enabled.
+fn default_tables(opts: &mut Value, fresh: impl FnOnce() -> String) {
+    let fields = [
+        (
+            "DefaultRouteTableAssociation",
+            "AssociationDefaultRouteTableId",
+        ),
+        (
+            "DefaultRouteTablePropagation",
+            "PropagationDefaultRouteTableId",
+        ),
+    ];
+    let existing = fields
+        .iter()
+        .find_map(|(_, id)| opts[*id].as_str().map(str::to_string));
+    let rtb = existing.unwrap_or_else(fresh);
+    for (flag, id) in fields {
+        if opts[flag] == "enable" && opts[id].as_str().is_none() {
+            opts[id] = json!(rtb);
+        }
+    }
+}
+
+fn shown(mut body: Value) -> Value {
+    if let Some(o) = body.as_object_mut() {
+        o.retain(|k, _| !k.starts_with('_'));
+    }
+    body
+}
+
+fn dry_run(b: &Value) -> bool {
+    b["DryRun"] == true
+        || b["DryRun"]
+            .as_str()
+            .is_some_and(|s| s.eq_ignore_ascii_case("true"))
 }
 
 impl Ec2 {
@@ -40,10 +77,17 @@ impl Ec2 {
         let b = &input.body;
         let (account, parent) = Self::parent(ctx);
         let region = parent.rsplit('/').next().unwrap_or("us-east-1").to_string();
+        if dry_run(b) {
+            return Err(CloudError::new(
+                ErrorKind::InvalidArgument,
+                "Request would have succeeded, but DryRun flag is set.",
+            )
+            .with_code("DryRunOperation")
+            .with_status(412));
+        }
         match op {
             "CreateTransitGateway" => {
                 let id = self.id("tgw");
-                let rtb = self.id("tgw-rtb");
                 let mut opts = options(
                     json!({
                         "AmazonSideAsn": "64512", "AutoAcceptSharedAttachments": "disable",
@@ -53,12 +97,7 @@ impl Ec2 {
                     }),
                     &b["Options"],
                 );
-                if opts["DefaultRouteTableAssociation"] == "enable" {
-                    opts["AssociationDefaultRouteTableId"] = json!(rtb);
-                }
-                if opts["DefaultRouteTablePropagation"] == "enable" {
-                    opts["PropagationDefaultRouteTableId"] = json!(rtb);
-                }
+                default_tables(&mut opts, || self.id("tgw-rtb"));
                 let body = json!({
                     "TransitGatewayId": id,
                     "TransitGatewayArn": format!("arn:aws:ec2:{region}:{account}:transit-gateway/{id}"),
@@ -77,6 +116,7 @@ impl Ec2 {
                     body["Description"] = d.clone();
                 }
                 body["Options"] = options(body["Options"].clone(), &b["Options"]);
+                default_tables(&mut body["Options"], || self.id("tgw-rtb"));
                 let rec = self.save(ctx, rec, body)?;
                 Ok(self.render(ctx, TGW, &json!({ "TransitGateway": rec.body })))
             }
@@ -91,7 +131,14 @@ impl Ec2 {
             }
             "CreateTransitGatewayVpcAttachment" => {
                 let tgw = b["TransitGatewayId"].as_str().unwrap_or_default();
-                self.live(ctx, TGW, tgw)?;
+                let gw = self.live(ctx, TGW, tgw)?.body["Options"].clone();
+                let default = |flag: &str, id: &str| {
+                    if gw[flag] == "enable" {
+                        gw[id].clone()
+                    } else {
+                        Value::Null
+                    }
+                };
                 let vpc = b["VpcId"].as_str().unwrap_or_default();
                 self.need(ctx, "vpc", vpc)?;
                 let id = self.id("tgw-attach");
@@ -109,12 +156,14 @@ impl Ec2 {
                         "Ipv6Support": "disable", "ApplianceModeSupport": "disable",
                     }), &b["Options"]),
                     "Tags": tags,
+                    "_association": default("DefaultRouteTableAssociation", "AssociationDefaultRouteTableId"),
+                    "_propagation": default("DefaultRouteTablePropagation", "PropagationDefaultRouteTableId"),
                 });
                 self.create(ctx, ATTACHMENT, &id, body.clone())?;
                 Ok(self.render(
                     ctx,
                     ATTACHMENT,
-                    &json!({ "TransitGatewayVpcAttachment": body }),
+                    &json!({ "TransitGatewayVpcAttachment": shown(body) }),
                 ))
             }
             "ModifyTransitGatewayVpcAttachment" => {
@@ -135,7 +184,7 @@ impl Ec2 {
                 Ok(self.render(
                     ctx,
                     ATTACHMENT,
-                    &json!({ "TransitGatewayVpcAttachment": rec.body }),
+                    &json!({ "TransitGatewayVpcAttachment": shown(rec.body) }),
                 ))
             }
             "GetTransitGatewayRouteTableAssociations"
@@ -143,20 +192,20 @@ impl Ec2 {
                 let rtb = b["TransitGatewayRouteTableId"].as_str().unwrap_or_default();
                 let engine = self.generic.engine();
                 let (field, member) = if op.ends_with("Associations") {
-                    ("AssociationDefaultRouteTableId", "Associations")
+                    ("_association", "Associations")
                 } else {
-                    (
-                        "PropagationDefaultRouteTableId",
-                        "TransitGatewayRouteTablePropagations",
-                    )
+                    ("_propagation", "TransitGatewayRouteTablePropagations")
                 };
-                let gateways: Vec<String> = engine
+                let known = engine
                     .list(&ctx.sandbox, TGW, &parent)
                     .into_iter()
-                    .filter(|r| r.body["Options"][field] == rtb && r.body["State"] != "deleted")
-                    .map(|r| r.name)
-                    .collect();
-                if gateways.is_empty() {
+                    .filter(|r| r.body["State"] != "deleted")
+                    .any(|r| {
+                        let o = &r.body["Options"];
+                        o["AssociationDefaultRouteTableId"] == rtb
+                            || o["PropagationDefaultRouteTableId"] == rtb
+                    });
+                if !known {
                     return Err(super::invalid(
                         "InvalidRouteTableID.NotFound",
                         &format!(
@@ -173,12 +222,7 @@ impl Ec2 {
                 let items: Vec<Value> = engine
                     .list(&ctx.sandbox, ATTACHMENT, &parent)
                     .into_iter()
-                    .filter(|r| r.body["State"] != "deleted")
-                    .filter(|r| {
-                        gateways
-                            .iter()
-                            .any(|g| r.body["TransitGatewayId"] == g.as_str())
-                    })
+                    .filter(|r| r.body["State"] != "deleted" && r.body[field] == rtb)
                     .map(|r| {
                         json!({
                             "TransitGatewayAttachmentId": r.body["TransitGatewayAttachmentId"],
@@ -199,7 +243,7 @@ impl Ec2 {
                 Ok(self.render(
                     ctx,
                     ATTACHMENT,
-                    &json!({ "TransitGatewayVpcAttachment": body }),
+                    &json!({ "TransitGatewayVpcAttachment": shown(body) }),
                 ))
             }
         }

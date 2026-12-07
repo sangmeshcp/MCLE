@@ -45,14 +45,24 @@ def test_dax(sandbox):
                            SubnetGroupName="sn", Tags=[{"Key": "a", "Value": "1"}])["Cluster"]
     assert c["Status"] == "available" and c["TotalNodes"] == 1
     with pytest.raises(ClientError) as e:
-        dax.delete_subnet_group(SubnetGroupName="sn")
+        dax.delete_subnet_group(SubnetGroupName="SN")
     assert e.value.response["Error"]["Code"] == "SubnetGroupInUseFault"
+    with pytest.raises(ClientError) as e:
+        dax.create_cluster(ClusterName="big", NodeType="dax.t3.small", ReplicationFactor=11, IamRoleArn=ROLE)
+    assert e.value.response["Error"]["Code"] == "InvalidParameterValueException"
+    d = dax.create_cluster(ClusterName="d", NodeType="dax.t3.small", ReplicationFactor=1, IamRoleArn=ROLE,
+                           ParameterGroupName="default.dax1.0")["Cluster"]
+    assert d["ParameterGroup"]["ParameterGroupName"] == "default.dax1.0"
+    assert len(dax.describe_parameters(ParameterGroupName="default.dax1.0")["Parameters"]) == 2
+    dax.delete_cluster(ClusterName="d")
     c = dax.update_cluster(ClusterName="c", Description="x", ParameterGroupName="pg")["Cluster"]
     assert c["Description"] == "x" and c["ParameterGroup"]["ParameterGroupName"] == "pg"
     assert dax.increase_replication_factor(ClusterName="c", NewReplicationFactor=3)["Cluster"]["TotalNodes"] == 3
     c = dax.decrease_replication_factor(ClusterName="c", NewReplicationFactor=2)["Cluster"]
     assert len(c["Nodes"]) == 2
     dax.reboot_node(ClusterName="c", NodeId=c["Nodes"][0]["NodeId"])
+    c = dax.update_cluster(ClusterName="c", ParameterGroupName="default.dax1.0")["Cluster"]
+    assert c["ParameterGroup"]["ParameterGroupName"] == "default.dax1.0"
 
     arn = c["ClusterArn"]
     dax.tag_resource(ResourceName=arn, Tags=[{"Key": "b", "Value": "2"}])
@@ -68,6 +78,10 @@ def test_transit_gateway(sandbox):
     ec2 = client(sandbox, "ec2")
     vpc = ec2.create_vpc(CidrBlock="10.0.0.0/16")["Vpc"]["VpcId"]
     subnet = ec2.create_subnet(VpcId=vpc, CidrBlock="10.0.1.0/24")["Subnet"]["SubnetId"]
+    with pytest.raises(ClientError) as e:
+        ec2.create_transit_gateway(Description="t", DryRun=True)
+    assert e.value.response["Error"]["Code"] == "DryRunOperation"
+    assert ec2.describe_transit_gateways()["TransitGateways"] == []
     tgw = ec2.create_transit_gateway(Description="t")["TransitGateway"]
     tid = tgw["TransitGatewayId"]
     rtb = tgw["Options"]["AssociationDefaultRouteTableId"]
@@ -84,6 +98,13 @@ def test_transit_gateway(sandbox):
     assert [x["TransitGatewayAttachmentId"] for x in assoc] == [aid]
     props = ec2.get_transit_gateway_route_table_propagations(TransitGatewayRouteTableId=rtb)
     assert props["TransitGatewayRouteTablePropagations"][0]["State"] == "enabled"
+
+    only = ec2.create_transit_gateway(Options={"DefaultRouteTableAssociation": "disable"})["TransitGateway"]
+    prop = only["Options"]["PropagationDefaultRouteTableId"]
+    assert ec2.get_transit_gateway_route_table_associations(TransitGatewayRouteTableId=prop)["Associations"] == []
+    on = ec2.modify_transit_gateway(TransitGatewayId=only["TransitGatewayId"],
+                                    Options={"DefaultRouteTableAssociation": "enable"})["TransitGateway"]
+    assert on["Options"]["AssociationDefaultRouteTableId"] == prop
 
     ec2.delete_transit_gateway_vpc_attachment(TransitGatewayAttachmentId=aid)
     gone = ec2.describe_transit_gateway_vpc_attachments(TransitGatewayAttachmentIds=[aid])
@@ -109,6 +130,9 @@ def test_ecr_elasticache_s3_cloudfront(sandbox):
     ec.create_user_group(UserGroupId="g", Engine="redis", UserIds=["u1"])
     g = ec.modify_user_group(UserGroupId="g", UserIdsToAdd=["u2"])
     assert sorted(g["UserIds"]) == ["u1", "u2"]
+    assert ec.describe_users(UserId="u2")["Users"][0]["Authentication"]["Type"] == "no-password"
+    ec.delete_user(UserId="u2")
+    assert ec.describe_user_groups(UserGroupId="g")["UserGroups"][0]["UserIds"] == ["u1"]
 
     s3 = client(sandbox, "s3")
     s3.create_bucket(Bucket="m")
@@ -134,6 +158,11 @@ def test_lambda_event_invoke_config(sandbox):
     lam.put_function_event_invoke_config(FunctionName="f", MaximumRetryAttempts=1)
     c = lam.update_function_event_invoke_config(FunctionName="f", MaximumEventAgeInSeconds=120)
     assert c["MaximumRetryAttempts"] == 1 and c["MaximumEventAgeInSeconds"] == 120
+    fail = {"Destination": "arn:aws:sqs:us-east-1:000000000000:f"}
+    ok = {"Destination": "arn:aws:sqs:us-east-1:000000000000:s"}
+    lam.update_function_event_invoke_config(FunctionName="f", DestinationConfig={"OnFailure": fail})
+    c = lam.update_function_event_invoke_config(FunctionName="f", DestinationConfig={"OnSuccess": ok})
+    assert c["DestinationConfig"] == {"OnSuccess": ok, "OnFailure": fail}
     configs = lam.list_function_event_invoke_configs(FunctionName="f")["FunctionEventInvokeConfigs"]
     assert [x["FunctionArn"].rsplit(":", 1)[1] for x in configs] == ["$LATEST"]
 

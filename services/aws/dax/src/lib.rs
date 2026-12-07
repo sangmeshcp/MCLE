@@ -15,6 +15,8 @@ use std::sync::Arc;
 /// EC2's subnet records, read to report a subnet group's VPC and zones.
 const EC2_SUBNET: &str = "subnet";
 const PORT: u16 = 8111;
+const DEFAULT_PARAMETER_GROUP: &str = "default.dax1.0";
+const MAX_NODES: i64 = 10;
 
 /// Subnet groups, parameter groups and clusters. Clusters are `available` as soon as they
 /// are created and report one node per replica.
@@ -52,7 +54,7 @@ const PARAMETER_GROUP: Kind = Kind {
     exists: "ParameterGroupAlreadyExistsFault",
 };
 const CLUSTER: Kind = Kind {
-    ty: "cluster",
+    ty: "dax-cluster",
     label: "Cluster",
     not_found: "ClusterNotFoundFault",
     exists: "ClusterAlreadyExistsFault",
@@ -120,6 +122,10 @@ fn merge_tags(existing: &mut Vec<Value>, add: &[Value]) {
     }
 }
 
+fn same(v: &Value, name: &str) -> bool {
+    v.as_str().is_some_and(|s| s.eq_ignore_ascii_case(name))
+}
+
 fn endpoint(host: String) -> Value {
     json!({ "Address": host, "Port": PORT, "URL": format!("dax://{host}") })
 }
@@ -133,6 +139,18 @@ impl Dax {
         self.engine
             .get(&ctx.sandbox, kind.ty, &Self::key(ctx, name))
             .ok_or_else(|| fault(kind.not_found, format!("{} {name} not found.", kind.label)))
+    }
+
+    /// Looks up a parameter group's body, including the built-in default group.
+    fn parameter_body(&self, ctx: &RequestContext, name: &str) -> Result<Value, CloudError> {
+        if name.eq_ignore_ascii_case(DEFAULT_PARAMETER_GROUP) {
+            return Ok(json!({
+                "ParameterGroupName": DEFAULT_PARAMETER_GROUP,
+                "Description": "Default parameter group for dax1.0",
+                "_values": {},
+            }));
+        }
+        self.find(ctx, PARAMETER_GROUP, name).map(|r| r.body)
     }
 
     fn insert(
@@ -181,13 +199,24 @@ impl Dax {
         }
         names
             .iter()
-            .map(|n| self.find(ctx, kind, n).map(|r| public(r.body)))
+            .map(|n| {
+                if kind.ty == PARAMETER_GROUP.ty {
+                    self.parameter_body(ctx, n).map(public)
+                } else {
+                    self.find(ctx, kind, n).map(|r| public(r.body))
+                }
+            })
             .collect()
     }
 
-    fn subnets(&self, ctx: &RequestContext, ids: &[String]) -> (Value, Vec<Value>) {
+    fn subnets(
+        &self,
+        ctx: &RequestContext,
+        ids: &[String],
+    ) -> Result<(Value, Vec<Value>), CloudError> {
         let (_, region) = account_region(ctx);
         let mut vpc = Value::Null;
+        let mut mixed = false;
         let subnets = ids
             .iter()
             .map(|id| {
@@ -199,12 +228,19 @@ impl Dax {
                     .map(|r| r.body["AvailabilityZone"].clone())
                     .unwrap_or(json!(format!("{region}a")));
                 if let Some(r) = &rec {
+                    mixed |= !vpc.is_null() && vpc != r.body["VpcId"];
                     vpc = r.body["VpcId"].clone();
                 }
                 json!({"SubnetIdentifier": id, "SubnetAvailabilityZone": az, "SupportedNetworkTypes": ["ipv4"]})
             })
             .collect();
-        (vpc, subnets)
+        if mixed {
+            return Err(fault(
+                "SubnetNotAllowedFault",
+                "All subnets in a subnet group must belong to the same VPC.",
+            ));
+        }
+        Ok((vpc, subnets))
     }
 
     fn subnet_group(&self, ctx: &RequestContext, op: &str, b: &Value) -> Result<Value, CloudError> {
@@ -219,7 +255,7 @@ impl Dax {
                     ));
                 }
                 if op == "CreateSubnetGroup" {
-                    let (vpc, subnets) = self.subnets(ctx, &ids);
+                    let (vpc, subnets) = self.subnets(ctx, &ids)?;
                     let body = json!({
                         "SubnetGroupName": name,
                         "Description": b.get("Description").cloned().unwrap_or(json!("")),
@@ -236,7 +272,7 @@ impl Dax {
                     body["Description"] = d.clone();
                 }
                 if !ids.is_empty() {
-                    let (vpc, subnets) = self.subnets(ctx, &ids);
+                    let (vpc, subnets) = self.subnets(ctx, &ids)?;
                     body["VpcId"] = vpc;
                     body["Subnets"] = json!(subnets);
                 }
@@ -249,7 +285,7 @@ impl Dax {
                     .engine
                     .list(&ctx.sandbox, CLUSTER.ty, &parent(ctx))
                     .iter()
-                    .any(|c| c.body["SubnetGroup"] == name);
+                    .any(|c| same(&c.body["SubnetGroup"], name));
                 if used {
                     return Err(fault(
                         "SubnetGroupInUseFault",
@@ -321,7 +357,7 @@ impl Dax {
                     .engine
                     .list(&ctx.sandbox, CLUSTER.ty, &parent(ctx))
                     .iter()
-                    .any(|c| c.body["ParameterGroup"]["ParameterGroupName"] == name);
+                    .any(|c| same(&c.body["ParameterGroup"]["ParameterGroupName"], name));
                 if used {
                     return Err(fault(
                         "InvalidParameterGroupStateFault",
@@ -335,9 +371,9 @@ impl Dax {
                 )
             }
             "DescribeParameters" => {
-                let rec = self.find(ctx, PARAMETER_GROUP, name)?;
+                let body = self.parameter_body(ctx, name)?;
                 let source = str_of(b, "Source");
-                let params: Vec<Value> = Self::parameters(&rec.body["_values"])
+                let params: Vec<Value> = Self::parameters(&body["_values"])
                     .into_iter()
                     .filter(|p| source.is_empty() || p["Source"] == source)
                     .collect();
@@ -392,25 +428,19 @@ impl Dax {
                     }
                 }
                 let factor = b["ReplicationFactor"].as_i64().unwrap_or(1);
-                if factor < 1 {
+                if !(1..=MAX_NODES).contains(&factor) {
                     return Err(fault(
                         "InvalidParameterValueException",
-                        "ReplicationFactor must be at least 1.",
+                        format!("ReplicationFactor must be between 1 and {MAX_NODES}."),
                     ));
                 }
                 let subnet_group = match str_of(b, "SubnetGroupName") {
-                    "" => "default".to_string(),
-                    g => {
-                        self.find(ctx, SUBNET_GROUP, g)?;
-                        g.to_string()
-                    }
+                    "" => json!("default"),
+                    g => self.find(ctx, SUBNET_GROUP, g)?.body["SubnetGroupName"].clone(),
                 };
                 let params = match str_of(b, "ParameterGroupName") {
-                    "" => "default.dax1.0".to_string(),
-                    g => {
-                        self.find(ctx, PARAMETER_GROUP, g)?;
-                        g.to_string()
-                    }
+                    "" => json!(DEFAULT_PARAMETER_GROUP),
+                    g => self.parameter_body(ctx, g)?["ParameterGroupName"].clone(),
                 };
                 let suffix: String = self.host.ids.uuid().simple().to_string()[..6].to_string();
                 let lower = name.to_ascii_lowercase();
@@ -465,8 +495,8 @@ impl Dax {
                             }
                         }
                         if let Some(g) = b.get("ParameterGroupName").and_then(Value::as_str) {
-                            self.find(ctx, PARAMETER_GROUP, g)?;
-                            body["ParameterGroup"]["ParameterGroupName"] = json!(g);
+                            body["ParameterGroup"]["ParameterGroupName"] =
+                                self.parameter_body(ctx, g)?["ParameterGroupName"].clone();
                         }
                         if b.get("SecurityGroupIds").is_some() {
                             body["SecurityGroups"] = json!(strings(b.get("SecurityGroupIds"))
@@ -487,7 +517,7 @@ impl Dax {
                         let factor = b["NewReplicationFactor"].as_i64().unwrap_or(1);
                         let current = body["TotalNodes"].as_i64().unwrap_or(0);
                         let ok = if op.starts_with("Increase") {
-                            factor > current
+                            factor > current && factor <= MAX_NODES
                         } else {
                             (1..current).contains(&factor)
                         };
