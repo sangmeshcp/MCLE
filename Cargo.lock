@@ -1251,6 +1251,7 @@ dependencies = [
  "mcle-svc-azure-servicebus",
  "mcle-svc-azure-sql",
  "mcle-svc-azure-storage",
+ "mcle-svc-azure-tables",
  "mcle-svc-azure-web",
  "mcle-svc-gcp-artifactregistry",
  "mcle-svc-gcp-bigquery",
@@ -2602,6 +2603,23 @@ dependencies = [
  "async-trait",
  "mcle-cloud-azure",
  "mcle-engine-crud",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-azure-tables"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-azure",
+ "mcle-engine-crud",
+ "mcle-engine-kvdoc",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

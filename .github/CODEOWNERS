@@ -65,6 +65,7 @@
 /services/azure/servicebus/ @mcle/azure
 /services/azure/sql/ @mcle/azure
 /services/azure/storage/ @mcle/azure
+/services/azure/tables/ @mcle/azure
 /services/azure/web/ @mcle/azure
 /services/gcp/artifactregistry/ @mcle/gcp
 /services/gcp/bigquery/ @mcle/gcp

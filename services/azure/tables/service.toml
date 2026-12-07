@@ -1,0 +1,88 @@
+[service]
+cloud = "azure"
+name = "tables"
+display = "Table storage (data plane)"
+tier = "T1"
+engines = ["crud", "kvdoc"]
+owners = ["@mcle/azure"]
+facade = "custom"
+signing_name = "tables"
+
+[service.api]
+source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Table service 2019-02-02)"
+format = "openapi"
+spec = "specs/azure/api/tables.json"
+version = "2019-02-02"
+
+[defaults]
+level = "L1"
+plane = "data"
+
+[ops.Table_Query]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/read"
+custom = true
+level = "L2"
+
+[ops.Table_Create]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/write"
+custom = true
+level = "L2"
+
+[ops.Table_Delete]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/delete"
+custom = true
+level = "L2"
+
+[ops.Table_QueryEntities]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/entities/read"
+custom = true
+level = "L2"
+
+[ops.Table_QueryEntityWithPartitionAndRowKey]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/entities/read"
+custom = true
+path = "/{entity}"
+level = "L2"
+
+[ops.Table_UpdateEntity]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/entities/write"
+custom = true
+path = "/{entity}"
+level = "L2"
+
+[ops.Table_MergeEntity]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/entities/write"
+custom = true
+path = "/{entity}"
+level = "L2"
+
+[ops.Table_DeleteEntity]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/entities/delete"
+custom = true
+path = "/{entity}"
+level = "L2"
+
+[ops.Table_InsertEntity]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/entities/add/action"
+custom = true
+level = "L2"
+
+[ops.Service_SetProperties]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/write"
+custom = true
+
+[ops.Service_GetProperties]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/read"
+custom = true
+
+[ops.Service_GetStatistics]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/read"
+custom = true
+
+[ops.Table_GetAccessPolicy]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/read"
+custom = true
+
+[ops.Table_SetAccessPolicy]
+iam_action = "Microsoft.Storage/storageAccounts/tableServices/tables/write"
+custom = true

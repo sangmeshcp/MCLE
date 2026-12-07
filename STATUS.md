@@ -71,6 +71,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T1 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
 | azure | [Azure SQL databases and their policies (control plane)](#azure-sql) | T1 | custom | 40 | 15 | 25 | 0 | 0 | 40/40 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
+| azure | [Table storage (data plane)](#azure-tables) | T1 | custom | 14 | 0 | 5 | 9 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 36 | 5 | 0 | 459/459 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T1 | custom | 76 | 55 | 8 | 13 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
@@ -4884,6 +4885,27 @@ Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage
 | `Table_List` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | — | none | control |
 | `Table_Update` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | — | none | control |
 | `Usages_ListByLocation` | L0 | — | `Microsoft.Storage/locations/usages/read` | — | none | control |
+
+### azure-tables
+
+Table storage (data plane) — `mcle-svc-azure-tables` — spec `specs/azure/api/tables.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Table service 2019-02-02) @ 2019-02-02), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Service_GetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | data |
+| `Service_GetStatistics` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | data |
+| `Service_SetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/write` | custom | none | data |
+| `Table_Create` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | custom | none | data |
+| `Table_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/delete` | custom | none | data |
+| `Table_DeleteEntity` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/delete` | custom | none | data |
+| `Table_GetAccessPolicy` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | custom | none | data |
+| `Table_InsertEntity` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/add/action` | custom | none | data |
+| `Table_MergeEntity` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/write` | custom | none | data |
+| `Table_Query` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | custom | none | data |
+| `Table_QueryEntities` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/read` | custom | none | data |
+| `Table_QueryEntityWithPartitionAndRowKey` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/read` | custom | none | data |
+| `Table_SetAccessPolicy` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | custom | none | data |
+| `Table_UpdateEntity` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/tables/entities/write` | custom | none | data |
 
 ### azure-web
 

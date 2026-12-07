@@ -23,6 +23,7 @@ google-cloud-pubsub==2.31.0
 google-cloud-tasks==2.19.0
 ibm-eventnotifications==0.20.0
 azure-storage-queue==12.13.0
+azure-data-tables==12.5.0
 azure-eventgrid==4.20.0
 azure-mgmt-eventgrid==10.2.0
 azure-keyvault-keys==4.10.0

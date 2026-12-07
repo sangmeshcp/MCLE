@@ -36,10 +36,19 @@ facade; Cosmos DB, Azure Tables, Firestore, Datastore, OCI NoSQL and Cloudant ar
   `TransactionCanceledException` and `Item` on `ConditionalCheckFailedException`. The AWS
   adapter now copies `details.fields` from a `CloudError` into the JSON error body.
 
+- **Azure Table storage** keeps each table's entities in a container keyed by
+  `PartitionKey` and `RowKey`; the table names are records of their own container per
+  account. Each write sets `Timestamp` later than the previous one, so ETags always change.
+  An entity group transaction is one engine batch.
+- **Specs with `_overload`.** TypeSpec-generated Azure specs add `_overload=…` to query
+  strings to keep paths unique. Clients never send it, so codegen drops it from routes.
+
 ## Spec
 
 The DynamoDB Streams model comes from `aws/api-models-aws`, the Apache-2.0 source already
-used for `dynamodb.json`, at the same ref. It is recorded in `specs/specs.lock`.
+used for `dynamodb.json`, at the same ref. The Table service spec comes from
+`Azure/azure-rest-api-specs` (MIT), at the ref the other Azure specs use. Both are recorded
+in `specs/specs.lock`.
 
 ## Consequences
 

@@ -224,6 +224,23 @@ user identity.
 
 See [0036](decisions/0036-kvdoc.md).
 
+## Azure Table storage
+
+Table storage is served on `<account>.table.core.windows.net` for storage accounts, and on
+`<account>.table.cosmos.azure.com` for Cosmos DB accounts, so `azure-data-tables` works with
+an account created through ARM or Terraform:
+
+- Tables: create, delete, list and query by `TableName`.
+- Entities: insert, get, replace, merge, upsert and delete, with ETags and `If-Match`. Typed
+  properties (`Edm.Int64`, `Edm.DateTime`, `Edm.Guid`, `Edm.Binary`, `Edm.Double`) keep
+  their types.
+- Queries: OData `$filter` with `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `and`, `or`, `not` and
+  typed literals, `$select`, `$top`, and continuation tokens.
+- Entity group transactions (`$batch`), applied atomically. All operations must share one
+  partition key, and a failure reports the index of the operation that failed.
+
+Entities are limited to 1 MB, 252 properties and 64 KB per property value.
+
 ## Determinism
 
 Use `--seed` and `--clock fixed:...` together for reproducible tests. Generated IDs, ARNs,

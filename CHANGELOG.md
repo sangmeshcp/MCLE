@@ -9,6 +9,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Azure Table storage:** tables, entities, OData queries and entity group transactions, on
+  the kvdoc engine. Also served for Cosmos DB's Table API endpoint.
 - **DynamoDB:** items, queries, scans, secondary indexes, batches, transactions, time to live
   and DynamoDB Streams, on a new key-value document engine.
 - **Terraform:** `mcle tf` runs Terraform or OpenTofu against the emulator with unmodified

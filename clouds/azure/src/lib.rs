@@ -29,6 +29,8 @@ const DATA_PLANES: &[(&str, &str)] = &[
     (".vault.azure.net", "vault"),
     (".blob.core.windows.net", "blob"),
     (".queue.core.windows.net", "queue"),
+    (".table.core.windows.net", "tables"),
+    (".table.cosmos.azure.com", "tables"),
     (".eventgrid.azure.net", "eventgrid"),
     (".azconfig.io", "appconfig"),
     (".azurewebsites.net", "functions"),
@@ -231,7 +233,12 @@ impl CloudAdapter for AzureAdapter {
     }
 
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
-        if raw.is_empty() || matches!(data_plane(head), Some("blob" | "queue" | "functions")) {
+        if raw.is_empty()
+            || matches!(
+                data_plane(head),
+                Some("blob" | "queue" | "tables" | "functions")
+            )
+        {
             return Ok(Value::Null);
         }
         if head

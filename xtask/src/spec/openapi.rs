@@ -89,8 +89,10 @@ pub fn parse(doc: &Value) -> Result<IrService> {
         let (path, query) = match raw.split_once('?') {
             Some((p, q)) => (
                 p,
+                // TypeSpec-generated specs disambiguate keys with `_overload=…`, which
+                // clients never send.
                 q.split('&')
-                    .filter(|t| !t.is_empty())
+                    .filter(|t| !t.is_empty() && !t.starts_with("_overload="))
                     .map(str::to_string)
                     .collect(),
             ),
