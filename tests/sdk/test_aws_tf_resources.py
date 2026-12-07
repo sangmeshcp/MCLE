@@ -141,6 +141,8 @@ def test_ecr_elasticache_s3_cloudfront(sandbox):
     ec.delete_user(UserId="u2")
     assert ec.describe_user_groups(UserGroupId="g")["UserGroups"][0]["UserIds"] == ["u1"]
     ec.create_user_group(UserGroupId="d", Engine="redis", UserIds=["default"])
+    assert ec.describe_users(UserId="default")["Users"][0]["Authentication"]["Type"] == "no-password"
+    assert [u["UserId"] for u in ec.describe_users()["Users"]][0] == "default"
     ec.create_replication_group(ReplicationGroupId="rg", ReplicationGroupDescription="r",
                                 CacheNodeType="cache.t3.micro", Engine="redis")
     rg = ec.modify_replication_group(ReplicationGroupId="rg", UserGroupIdsToAdd=["G"])["ReplicationGroup"]

@@ -168,16 +168,6 @@ fn condition_holds(op: &str, key: &str, expected: &Value, ctx: &BTreeMap<String,
     }
 }
 
-/// Whether a policy condition block matches the AWS request context.
-pub fn conditions_match(condition: &Value, ctx: &BTreeMap<String, String>) -> bool {
-    condition.as_object().is_some_and(|ops| {
-        ops.iter().all(|(op, keys)| {
-            keys.as_object()
-                .is_some_and(|k| k.iter().all(|(key, v)| condition_holds(op, key, v, ctx)))
-        })
-    })
-}
-
 /// Whether `stmt` applies to the request (ignoring its effect).
 fn applies(
     stmt: &Value,
@@ -301,7 +291,11 @@ pub fn evaluate_resource_policy(
     };
     let mut allows = Vec::new();
     for (i, s) in stmts.iter().enumerate() {
-        let deny = s.get("Effect").and_then(Value::as_str) == Some("Deny");
+        let deny = match s.get("Effect").and_then(Value::as_str) {
+            Some("Deny") => true,
+            Some("Allow") => false,
+            _ => continue,
+        };
         if !names_caller(s, caller, deny) || !applies(s, action, resource, ctx) {
             continue;
         }

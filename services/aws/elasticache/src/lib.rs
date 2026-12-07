@@ -1085,17 +1085,6 @@ impl ElastiCache {
                 Ok(body)
             }
             _ => {
-                let default_user = || {
-                    json!({
-                        "UserId": DEFAULT_USER,
-                        "UserName": DEFAULT_USER,
-                        "Status": "active",
-                        "Engine": "redis",
-                        "AccessString": "on ~* +@all",
-                        "Authentication": {"Type": "no-password"},
-                        "ARN": Self::arn(ctx, USER, DEFAULT_USER),
-                    })
-                };
                 let mut users = if id.is_empty() {
                     let mut users: Vec<_> = self
                         .all(ctx, USER)
@@ -1106,13 +1095,13 @@ impl ElastiCache {
                         .iter()
                         .any(|u| str_of(u, "UserId").eq_ignore_ascii_case(DEFAULT_USER))
                     {
-                        users.push(default_user());
+                        users.insert(0, self.default_user(ctx));
                     }
                     users
                 } else {
                     vec![match self.find(ctx, USER, id) {
                         Ok(rec) => public(rec.body),
-                        Err(_) if id.eq_ignore_ascii_case(DEFAULT_USER) => default_user(),
+                        Err(_) if id.eq_ignore_ascii_case(DEFAULT_USER) => self.default_user(ctx),
                         Err(e) => return Err(e),
                     }]
                 };
@@ -1122,6 +1111,20 @@ impl ElastiCache {
                 Ok(json!({"Users": users}))
             }
         }
+    }
+
+    fn default_user(&self, ctx: &RequestContext) -> Value {
+        json!({
+            "UserId": DEFAULT_USER,
+            "UserName": DEFAULT_USER,
+            "Status": "active",
+            "Engine": "redis",
+            "MinimumEngineVersion": "6.0",
+            "AccessString": "on ~* +@all",
+            "UserGroupIds": [],
+            "Authentication": {"Type": "no-password"},
+            "ARN": Self::arn(ctx, USER, DEFAULT_USER),
+        })
     }
 
     fn lock_membership(&self) -> std::sync::MutexGuard<'_, ()> {
