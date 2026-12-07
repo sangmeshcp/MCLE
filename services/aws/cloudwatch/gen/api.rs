@@ -92,8 +92,8 @@ pub trait Api: Send + Sync {
     async fn describe_alarm_history(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAlarmHistoryInput>,
+    ) -> Result<DescribeAlarmHistoryOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_alarms(
@@ -106,8 +106,8 @@ pub trait Api: Send + Sync {
     async fn describe_alarms_for_metric(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAlarmsForMetricInput>,
+    ) -> Result<DescribeAlarmsForMetricOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_anomaly_detectors(
@@ -127,7 +127,7 @@ pub trait Api: Send + Sync {
     async fn disable_alarm_actions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DisableAlarmActionsInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -148,7 +148,7 @@ pub trait Api: Send + Sync {
     async fn enable_alarm_actions(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<EnableAlarmActionsInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -190,8 +190,8 @@ pub trait Api: Send + Sync {
     async fn get_metric_data(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetMetricDataInput>,
+    ) -> Result<GetMetricDataOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_metric_data_query_definition(
@@ -204,8 +204,8 @@ pub trait Api: Send + Sync {
     async fn get_metric_statistics(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetMetricStatisticsInput>,
+    ) -> Result<GetMetricStatisticsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_metric_stream(
@@ -274,8 +274,8 @@ pub trait Api: Send + Sync {
     async fn list_metrics(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListMetricsInput>,
+    ) -> Result<ListMetricsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_tags_for_resource(
@@ -344,7 +344,7 @@ pub trait Api: Send + Sync {
     async fn put_metric_data(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<PutMetricDataInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -365,7 +365,7 @@ pub trait Api: Send + Sync {
     async fn set_alarm_state(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<SetAlarmStateInput>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -524,7 +524,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ALARM_HISTORY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAlarmHistoryInput = decode(&input.body)?;
             encode(
                 api.describe_alarm_history(ctx, Request { body, raw: input })
                     .await?,
@@ -538,7 +538,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_ALARMS_FOR_METRIC => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAlarmsForMetricInput = decode(&input.body)?;
             encode(
                 api.describe_alarms_for_metric(ctx, Request { body, raw: input })
                     .await?,
@@ -559,7 +559,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DISABLE_ALARM_ACTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DisableAlarmActionsInput = decode(&input.body)?;
             encode(
                 api.disable_alarm_actions(ctx, Request { body, raw: input })
                     .await?,
@@ -580,7 +580,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::ENABLE_ALARM_ACTIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: EnableAlarmActionsInput = decode(&input.body)?;
             encode(
                 api.enable_alarm_actions(ctx, Request { body, raw: input })
                     .await?,
@@ -616,7 +616,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_METRIC_DATA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetMetricDataInput = decode(&input.body)?;
             encode(
                 api.get_metric_data(ctx, Request { body, raw: input })
                     .await?,
@@ -630,7 +630,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_METRIC_STATISTICS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetMetricStatisticsInput = decode(&input.body)?;
             encode(
                 api.get_metric_statistics(ctx, Request { body, raw: input })
                     .await?,
@@ -700,7 +700,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_METRICS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListMetricsInput = decode(&input.body)?;
             encode(api.list_metrics(ctx, Request { body, raw: input }).await?)
         }
         super::op::LIST_TAGS_FOR_RESOURCE => {
@@ -761,7 +761,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_METRIC_DATA => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutMetricDataInput = decode(&input.body)?;
             encode(
                 api.put_metric_data(ctx, Request { body, raw: input })
                     .await?,
@@ -782,7 +782,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_ALARM_STATE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetAlarmStateInput = decode(&input.body)?;
             encode(
                 api.set_alarm_state(ctx, Request { body, raw: input })
                     .await?,

@@ -1351,6 +1351,7 @@ dependencies = [
  "mcle-bundle",
  "mcle-core",
  "mcle-engine-dbserver",
+ "mcle-engine-telemetry",
  "mcle-gateway",
  "mcle-persist",
  "mcle-sdk",
@@ -1594,6 +1595,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-telemetry"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "http",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "mcle-gateway"
 version = "0.1.0"
 dependencies = [
@@ -1784,10 +1803,13 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-pubsub",
+ "mcle-engine-telemetry",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2022,6 +2044,7 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-telemetry",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

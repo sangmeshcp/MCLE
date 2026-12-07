@@ -3,20 +3,30 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod alarms;
+mod metrics;
+
 use mcle_cloud_aws::shaper::filter_list;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_telemetry::Telemetry;
 use mcle_sdk::crud::CrudResult;
 use mcle_sdk::{
-    CloudAdapter, CloudError, CrudShaper, CrudVerb, Host, OpId, OpInput, OpMeta, OpOutput,
-    RequestContext, RouteTable, Scope, ServiceFacade, ServiceManifest,
+    error::ErrorKind, CloudAdapter, CloudError, CrudShaper, CrudVerb, Host, OpId, OpInput, OpMeta,
+    OpOutput, RequestContext, RouteTable, Scope, ServiceFacade, ServiceManifest, Store,
 };
-use serde_json::json;
+use serde_json::{json, Value};
 use std::sync::Arc;
 
-/// Metric alarms are generic CRUD; `DescribeAlarms` filters and `DeleteAlarms` is a batch.
+const ALARM: &str = "alarm";
+
+/// Metric alarms are generic CRUD records evaluated against the telemetry engine's series
+/// whenever data arrives or alarms are read; metric data lives in the engine.
 pub struct CloudWatch {
     generic: GenericCrudFacade,
     shaper: Arc<dyn CrudShaper>,
+    telemetry: Telemetry,
+    history: Store<Vec<Value>>,
+    host: Host,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -33,6 +43,70 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper.clone(),
         ),
         shaper,
+        telemetry: Telemetry::new(host),
+        history: Store::new(host.state.clone(), "cloudwatch-alarm-history"),
+        host: host.clone(),
+    })
+}
+
+pub(crate) fn err(kind: ErrorKind, code: &str, msg: impl Into<String>) -> CloudError {
+    CloudError::new(kind, msg).with_code(code).with_status(400)
+}
+
+/// A number, or a numeric string as query clients send.
+pub(crate) fn num(v: &Value) -> Option<f64> {
+    v.as_f64()
+        .or_else(|| v.as_str().and_then(|s| s.parse().ok()))
+}
+
+const FLOATS: &[&str] = &[
+    "Value",
+    "Values",
+    "Sum",
+    "Average",
+    "Minimum",
+    "Maximum",
+    "SampleCount",
+    "Threshold",
+];
+const TIMES: &[&str] = &[
+    "Timestamp",
+    "Timestamps",
+    "StateUpdatedTimestamp",
+    "StateTransitionedTimestamp",
+    "AlarmConfigurationUpdatedTimestamp",
+];
+
+/// JSON for query and JSON clients; CBOR clients need timestamps and doubles typed.
+fn respond(ctx: &RequestContext, v: Value) -> OpOutput {
+    if ctx.protocol == "awsQuery" {
+        let style = mcle_cloud_aws::xml::Style {
+            default_item: "member",
+            hint: &|h: &str| (h == "xml.map.ExtendedStatistics").then_some("1"),
+            rename: mcle_cloud_aws::xml::same,
+            wire: false,
+        };
+        return mcle_cloud_aws::query::render_with(
+            &ctx.op,
+            "http://monitoring.amazonaws.com/doc/2010-08-01/",
+            &ctx.request_id,
+            &v,
+            &style,
+        );
+    }
+    if ctx.protocol != "rpcv2Cbor" {
+        return OpOutput::json(v);
+    }
+    mcle_cloud_aws::cbor::output(200, &v, &|h: &str| {
+        let (kind, member) = h.rsplit_once('.').unwrap_or_default();
+        let percentile =
+            member.len() > 1 && member.starts_with('p') && member[1..].parse::<f64>().is_ok();
+        let hit = match kind {
+            "cbor.time" => TIMES.contains(&member),
+            "cbor.float" => FLOATS.contains(&member) || percentile,
+            _ => false,
+        };
+        hit.then_some("1")
     })
 }
 
@@ -73,8 +147,42 @@ impl ServiceFacade for CloudWatch {
             .flatten()
             .filter_map(|v| v.as_str().map(str::to_string))
             .collect();
+        let b = &input.body;
         match meta.name {
+            "PutMetricData" | "GetMetricStatistics" | "GetMetricData" | "ListMetrics" => {
+                self.metrics(ctx, meta.name, b).map(|v| respond(ctx, v))
+            }
+            "DescribeAlarmHistory" => self.alarm_history(ctx, b).map(|v| respond(ctx, v)),
+            "SetAlarmState"
+            | "EnableAlarmActions"
+            | "DisableAlarmActions"
+            | "DescribeAlarmsForMetric" => match self.alarm_op(ctx, meta.name, b)? {
+                Some(recs) => self
+                    .shaper
+                    .render(ctx, res, CrudVerb::List, CrudResult::Many(&recs)),
+                None => Ok(respond(ctx, json!({}))),
+            },
+            "PutMetricAlarm" => {
+                let name = b["AlarmName"].as_str().unwrap_or_default().to_string();
+                let out = self.generic.dispatch(ctx, op, input).await?;
+                if let Some(id) = self
+                    .generic
+                    .engine()
+                    .get(&ctx.sandbox, ALARM, &format!("{}/{name}", parent(ctx)))
+                    .and_then(|r| alarms::metric_of(ctx, &r.body))
+                {
+                    self.evaluate_alarms(ctx, &|m| *m == id)?;
+                }
+                Ok(out)
+            }
             "DescribeAlarms" => {
+                self.evaluate_alarms(ctx, &|_| true)?;
+                let state = b.get("StateValue").and_then(Value::as_str);
+                let prefix = b
+                    .get("AlarmNamePrefix")
+                    .and_then(Value::as_str)
+                    .unwrap_or_default();
+                let action = b.get("ActionPrefix").and_then(Value::as_str);
                 let types = &input.body["AlarmTypes"];
                 let metric = types
                     .as_array()
@@ -87,7 +195,22 @@ impl ServiceFacade for CloudWatch {
                     vec![]
                 };
                 let fields = input.body.as_object().cloned().unwrap_or_default();
-                let recs = filter_list(res, meta.name, &fields, recs)?;
+                let mut recs = filter_list(res, meta.name, &fields, recs)?;
+                recs.retain(|r| {
+                    let actions = ["AlarmActions", "OKActions", "InsufficientDataActions"];
+                    r.name.starts_with(prefix)
+                        && state.is_none_or(|s| r.body["StateValue"] == s)
+                        && action.is_none_or(|p| {
+                            actions.iter().any(|f| {
+                                r.body[*f]
+                                    .as_array()
+                                    .into_iter()
+                                    .flatten()
+                                    .any(|a| a.as_str().is_some_and(|a| a.starts_with(p)))
+                            })
+                        })
+                });
+                recs.sort_by(|a, b| a.name.cmp(&b.name));
                 self.shaper
                     .render(ctx, res, CrudVerb::List, CrudResult::Many(&recs))
             }

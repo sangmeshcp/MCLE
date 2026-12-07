@@ -3,7 +3,11 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod events;
+pub mod pattern;
+
 use mcle_engine_crud::{CrudEngine, GenericCrudFacade, NoShaper};
+use mcle_engine_telemetry::Telemetry;
 use mcle_sdk::crud::CrudTarget;
 use mcle_sdk::{
     error::ErrorKind, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput,
@@ -21,6 +25,7 @@ const SUBSCRIPTION_FILTER: &str = "subscription_filter";
 pub struct Logs {
     generic: GenericCrudFacade,
     engine: CrudEngine,
+    telemetry: Telemetry,
     host: Host,
 }
 
@@ -38,19 +43,20 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         engine: CrudEngine::new(host),
+        telemetry: Telemetry::new(host),
         host: host.clone(),
     })
 }
 
-fn error(kind: ErrorKind, code: &str, msg: impl Into<String>) -> CloudError {
+pub(crate) fn error(kind: ErrorKind, code: &str, msg: impl Into<String>) -> CloudError {
     CloudError::new(kind, msg).with_code(code).with_status(400)
 }
 
-fn str_of<'a>(v: &'a Value, k: &str) -> &'a str {
+pub(crate) fn str_of<'a>(v: &'a Value, k: &str) -> &'a str {
     v.get(k).and_then(Value::as_str).unwrap_or_default()
 }
 
-fn parent(ctx: &RequestContext) -> String {
+pub(crate) fn parent(ctx: &RequestContext) -> String {
     match &ctx.scope {
         Scope::Aws { account, region } => format!("{account}/{region}"),
         _ => "000000000000/us-east-1".into(),
@@ -58,7 +64,11 @@ fn parent(ctx: &RequestContext) -> String {
 }
 
 impl Logs {
-    fn require_group(&self, ctx: &RequestContext, group: &str) -> Result<(), CloudError> {
+    pub(crate) fn require_group(
+        &self,
+        ctx: &RequestContext,
+        group: &str,
+    ) -> Result<(), CloudError> {
         self.engine
             .get(&ctx.sandbox, LOG_GROUP, &format!("{}/{group}", parent(ctx)))
             .map(|_| ())
@@ -227,9 +237,28 @@ impl ServiceFacade for Logs {
                 self.describe(ctx, SUBSCRIPTION_FILTER, b, "subscriptionFilters")
             }
             "DeleteSubscriptionFilter" => self.delete(ctx, SUBSCRIPTION_FILTER, b),
+            "CreateLogStream" | "DeleteLogStream" | "DescribeLogStreams" | "PutLogEvents"
+            | "GetLogEvents" | "FilterLogEvents" | "TestMetricFilter" => {
+                self.events(ctx, meta.name, b).map(OpOutput::json)
+            }
+            "PutRetentionPolicy" | "DeleteRetentionPolicy" => {
+                let group = str_of(b, "logGroupName").to_string();
+                let days = b.get("retentionInDays").and_then(Value::as_i64);
+                let out = self.generic.serve(ctx, meta, input).await?;
+                let keep = if meta.name == "PutRetentionPolicy" {
+                    days.map(|d| d * 86_400_000)
+                } else {
+                    None
+                };
+                self.telemetry
+                    .set_retention(&ctx.sandbox, &Self::scoped(ctx, &group), keep)?;
+                Ok(out)
+            }
             "DeleteLogGroup" => {
                 let group = str_of(b, "logGroupName").to_string();
                 let out = self.generic.serve(ctx, meta, input).await?;
+                self.telemetry
+                    .delete_group(&ctx.sandbox, &Self::scoped(ctx, &group));
                 for ty in [METRIC_FILTER, SUBSCRIPTION_FILTER] {
                     for r in self.engine.list(&ctx.sandbox, ty, &parent(ctx)) {
                         if r.body["logGroupName"] == group.as_str() {

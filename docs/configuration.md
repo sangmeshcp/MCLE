@@ -27,6 +27,7 @@ its variable. `mcle start`, `mcle run` and `mcle tf` share the server settings b
 | `--no-amqp` | `MCLE_NO_AMQP` | off | Do not serve AMQP. |
 | `--registry-port` | `MCLE_REGISTRY_PORT` | `5000` (`start`); a free port (`run`, `tf`, `--port 0`) | Port for the container registry (OCI distribution API). `0` picks a free port. |
 | `--no-registry` | `MCLE_NO_REGISTRY` | off | Do not serve the container registry. |
+| `--otlp-endpoint` | `MCLE_OTLP_ENDPOINT` | — | Export ingested logs, metrics and traces over OTLP/HTTP (JSON) to this `http://` collector (see [Logs, metrics and alarms](#logs-metrics-and-alarms)). |
 
 `mcle run` and `mcle tf` add coverage settings ([Testing and CI](testing.md)). `mcle tf` also
 adds Terraform settings ([Terraform](terraform.md)).
@@ -388,6 +389,34 @@ mcle start --sidecars docker
   scaling groups, autoscaling, allowlists, configuration, backups and tasks; changes finish at once.
 
 Sidecars need a container runtime and are never started in CI paths unless enabled.
+
+## Logs, metrics and alarms
+
+Log events, metric data and alarm state live in the telemetry engine, shared by every cloud's
+observability services.
+
+- CloudWatch Logs: log streams, `PutLogEvents`, `GetLogEvents` (forward and backward tokens)
+  and `FilterLogEvents`. Filter patterns support terms, quoted phrases, `?` alternatives, `-`
+  exclusions, JSON expressions (`{ $.level = "ERROR" && $.ms > 100 }`) and space-delimited
+  fields (`[ip, user, status=5*, bytes]`). Regular-expression patterns are rejected. Retention
+  policies drop older events. Events more than 14 days old or 2 hours ahead are rejected, as in
+  AWS.
+- Metric filters turn matching events into CloudWatch metrics when the events are put,
+  with `$field` values and dimensions and `defaultValue`.
+- CloudWatch: `PutMetricData` (single values, value/count arrays and statistic sets),
+  `GetMetricStatistics` (including percentiles), `GetMetricData` with metric math (`+ - * /`,
+  parentheses, `SUM`, `AVG`, `MIN`, `MAX`, `METRICS()`), and `ListMetrics`. Metric data is kept
+  for 15 days. Datapoints are aligned to the period.
+- Metric alarms are evaluated when data is put for their metric, when they are created and when
+  they are described. Static thresholds, `DatapointsToAlarm` and `TreatMissingData` are honoured.
+  Anomaly-detection and metric-math alarms keep the state they are given. A transition records
+  history and publishes the alarm's SNS actions in the AWS message format. `SetAlarmState` holds
+  for one period before evaluation resumes.
+
+With `--otlp-endpoint http://collector:4318`, everything ingested is also posted to `/v1/logs`,
+`/v1/metrics` and `/v1/traces` in OTLP JSON. The log group or metric namespace is the
+`service.name` and the account and region are `cloud.scope`. Export is best effort: a full
+queue drops data and the first failure is logged.
 
 ## Determinism
 

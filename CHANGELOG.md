@@ -9,6 +9,14 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Telemetry engine:** log streams and events, metric series with per-period statistics and
+  percentiles, alarm evaluation and trace spans, shared by every cloud. `--otlp-endpoint`
+  exports what it ingests to an OpenTelemetry collector.
+- **CloudWatch Logs:** log streams, putting, getting and filtering events with filter patterns,
+  retention, `TestMetricFilter`, and metric filters that feed CloudWatch metrics.
+- **CloudWatch metrics and alarms:** `PutMetricData`, `GetMetricStatistics`, `GetMetricData`
+  with metric math, `ListMetrics`, alarm evaluation with history, `SetAlarmState` and SNS
+  alarm actions, over the CBOR, JSON and query protocols.
 - **AWS RDS:** DB instances, read replicas, Aurora clusters, subnet and parameter groups,
   snapshots and tags, with working endpoints on the dbserver engine.
 - **IBM Cloud Databases:** the v5 API (deployments, users, connections, scaling, autoscaling,
