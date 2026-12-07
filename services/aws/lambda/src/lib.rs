@@ -476,6 +476,82 @@ impl Lambda {
         }
     }
 
+    /// Async invocation settings per qualifier, kept on the function as `_EventInvokeConfig`.
+    fn event_invoke_config(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+        rec: CrudRecord,
+        q: Option<&str>,
+    ) -> Result<OpOutput, CloudError> {
+        let arn = rec.body["FunctionArn"]
+            .as_str()
+            .unwrap_or_default()
+            .to_string();
+        let qualifier = q.unwrap_or("$LATEST").to_string();
+        let mut configs = rec.body["_EventInvokeConfig"]
+            .as_object()
+            .cloned()
+            .unwrap_or_default();
+        let missing = || {
+            not_found(format!(
+                "The function {arn} doesn't have an EventInvokeConfig"
+            ))
+        };
+        let view = |qualifier: &str, c: &Value| {
+            let mut v = c.clone();
+            v["FunctionArn"] = json!(if qualifier == "$LATEST" {
+                format!("{arn}:$LATEST")
+            } else {
+                format!("{arn}:{qualifier}")
+            });
+            v
+        };
+        let b = &input.body;
+        Ok(match op {
+            "PutFunctionEventInvokeConfig" | "UpdateFunctionEventInvokeConfig" => {
+                let mut c = match (op, configs.get(&qualifier)) {
+                    ("UpdateFunctionEventInvokeConfig", Some(c)) => c.clone(),
+                    ("UpdateFunctionEventInvokeConfig", None) => return Err(missing()),
+                    _ => json!({}),
+                };
+                for k in [
+                    "MaximumRetryAttempts",
+                    "MaximumEventAgeInSeconds",
+                    "DestinationConfig",
+                ] {
+                    if let Some(v) = b.get(k).filter(|v| !v.is_null()) {
+                        c[k] = v.clone();
+                    }
+                }
+                if c.get("DestinationConfig").is_none() {
+                    c["DestinationConfig"] = json!({"OnSuccess": {}, "OnFailure": {}});
+                }
+                c["LastModified"] = json!(self.host.clock.now().unix_timestamp() as f64);
+                configs.insert(qualifier.clone(), c.clone());
+                let mut body = rec.body.clone();
+                body["_EventInvokeConfig"] = Value::Object(configs);
+                self.save(ctx, rec, body)?;
+                OpOutput::json(view(&qualifier, &c))
+            }
+            "GetFunctionEventInvokeConfig" => OpOutput::json(view(
+                &qualifier,
+                configs.get(&qualifier).ok_or_else(missing)?,
+            )),
+            "DeleteFunctionEventInvokeConfig" => {
+                configs.remove(&qualifier).ok_or_else(missing)?;
+                let mut body = rec.body.clone();
+                body["_EventInvokeConfig"] = Value::Object(configs);
+                self.save(ctx, rec, body)?;
+                OpOutput::empty(204)
+            }
+            _ => OpOutput::json(json!({
+                "FunctionEventInvokeConfigs": configs.iter().map(|(k, c)| view(k, c)).collect::<Vec<_>>(),
+            })),
+        })
+    }
+
     async fn custom(
         &self,
         ctx: &RequestContext,
@@ -508,6 +584,9 @@ impl Lambda {
         let (rec, q) = self.target(ctx, input)?;
         if op.contains("FunctionUrlConfig") {
             return self.url_op(ctx, op, input, &rec, q.as_deref());
+        }
+        if op.contains("EventInvokeConfig") {
+            return self.event_invoke_config(ctx, op, input, rec, q.as_deref());
         }
         let arn = rec.body["FunctionArn"]
             .as_str()

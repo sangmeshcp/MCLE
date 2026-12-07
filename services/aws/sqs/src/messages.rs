@@ -227,6 +227,11 @@ impl Sqs {
                 let (k, _) = self.queue(ctx, input)?;
                 let s = self.queues.stats(&ctx.sandbox, &k).map_err(engine_err)?;
                 if let Some(attrs) = out["Attributes"].as_object_mut() {
+                    for name in ["Policy", "RedrivePolicy", "RedriveAllowPolicy"] {
+                        if attrs.get(name).and_then(Value::as_str) == Some("") {
+                            attrs.remove(name);
+                        }
+                    }
                     for (name, n) in [
                         ("ApproximateNumberOfMessages", s.visible),
                         ("ApproximateNumberOfMessagesNotVisible", s.in_flight),

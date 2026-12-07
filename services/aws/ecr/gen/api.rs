@@ -71,8 +71,8 @@ pub trait Api: Send + Sync {
     async fn delete_lifecycle_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteLifecyclePolicyRequest>,
+    ) -> Result<DeleteLifecyclePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_pull_through_cache_rule(
@@ -106,8 +106,8 @@ pub trait Api: Send + Sync {
     async fn delete_repository_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteRepositoryPolicyRequest>,
+    ) -> Result<DeleteRepositoryPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_signing_configuration(
@@ -323,8 +323,8 @@ pub trait Api: Send + Sync {
     async fn put_lifecycle_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutLifecyclePolicyRequest>,
+    ) -> Result<PutLifecyclePolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_registry_policy(
@@ -365,8 +365,8 @@ pub trait Api: Send + Sync {
     async fn set_repository_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetRepositoryPolicyRequest>,
+    ) -> Result<SetRepositoryPolicyResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn start_image_scan(
@@ -527,7 +527,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_LIFECYCLE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteLifecyclePolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_lifecycle_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -562,7 +562,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_REPOSITORY_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteRepositoryPolicyRequest = decode(&input.body)?;
             encode(
                 api.delete_repository_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -773,7 +773,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_LIFECYCLE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutLifecyclePolicyRequest = decode(&input.body)?;
             encode(
                 api.put_lifecycle_policy(ctx, Request { body, raw: input })
                     .await?,
@@ -815,7 +815,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_REPOSITORY_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetRepositoryPolicyRequest = decode(&input.body)?;
             encode(
                 api.set_repository_policy(ctx, Request { body, raw: input })
                     .await?,

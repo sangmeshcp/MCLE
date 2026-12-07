@@ -12,6 +12,19 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Documentation site** at <https://sangmeshcp.github.io/MCLE/>, built from `docs/` and
   deployed to GitHub Pages. Service guides moved into a new Services section, with an
   overview of the data planes on each cloud.
+- **AWS Terraform coverage:** more resource and data source types pass plan, apply,
+  refresh and destroy against the emulator. They are:
+  - S3 bucket ACLs (canned, header and body grants) and metrics configurations.
+  - The `aws_subnets` and `aws_availability_zones` data sources.
+  - ElastiCache subnet groups, parameter groups, users and user groups.
+  - RDS instances, subnet groups and parameter groups.
+  - IAM user policies, exclusive role policy attachments and Secrets Manager secret policies.
+  - EKS access entries, access policy associations and add-ons.
+  - SQS redrive policies, Lambda event invoke configs and ECR lifecycle policies.
+  - Transit gateway VPC attachments, CloudWatch Logs delivery sources, destinations and
+    deliveries, and CloudFront key value stores.
+- **DynamoDB Accelerator (DAX):** subnet groups, parameter groups, clusters with replica
+  nodes, and tags at L1.
 
 ### Fixed
 

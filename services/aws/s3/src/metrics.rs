@@ -1,0 +1,107 @@
+use mcle_sdk::error::ErrorKind;
+use mcle_sdk::io::Body;
+use mcle_sdk::{CloudError, OpOutput};
+use serde_json::{json, Value};
+
+const NS: &str = "http://s3.amazonaws.com/doc/2006-03-01/";
+pub const FIELD: &str = "_MetricsConfigurations";
+
+fn xml(status: u16, data: String) -> OpOutput {
+    OpOutput {
+        status,
+        headers: vec![],
+        body: Body::Text {
+            content_type: "application/xml".into(),
+            data,
+        },
+    }
+}
+
+/// The request document without its XML declaration, so it can be re-emitted verbatim.
+fn document(raw: &[u8]) -> String {
+    let s = String::from_utf8_lossy(raw);
+    let s = s.trim();
+    match s.strip_prefix("<?xml") {
+        Some(rest) => rest.split_once("?>").map(|(_, r)| r).unwrap_or(rest),
+        None => s,
+    }
+    .trim()
+    .to_string()
+}
+
+fn missing(id: &str) -> CloudError {
+    CloudError::new(
+        ErrorKind::NotFound,
+        format!("The specified configuration does not exist: {id}"),
+    )
+    .with_code("NoSuchConfiguration")
+    .with_status(404)
+}
+
+/// Applies a metrics operation to the bucket body; returns the new body (when changed) and the reply.
+pub fn handle(
+    op: &str,
+    id: &str,
+    raw: &[u8],
+    body: &Value,
+) -> Result<(Option<Value>, OpOutput), CloudError> {
+    let mut configs = body[FIELD].as_object().cloned().unwrap_or_default();
+    match op {
+        "PutBucketMetricsConfiguration" => {
+            configs.insert(id.to_string(), json!(document(raw)));
+            let mut b = body.clone();
+            b[FIELD] = Value::Object(configs);
+            Ok((Some(b), xml(200, String::new())))
+        }
+        "DeleteBucketMetricsConfiguration" => {
+            configs.remove(id).ok_or_else(|| missing(id))?;
+            let mut b = body.clone();
+            b[FIELD] = Value::Object(configs);
+            Ok((Some(b), xml(204, String::new())))
+        }
+        "GetBucketMetricsConfiguration" => {
+            let doc = configs
+                .get(id)
+                .and_then(Value::as_str)
+                .ok_or_else(|| missing(id))?;
+            Ok((None, xml(200, doc.to_string())))
+        }
+        _ => {
+            let items: String = configs.values().filter_map(Value::as_str).collect();
+            Ok((
+                None,
+                xml(
+                    200,
+                    format!("<ListMetricsConfigurationsResult xmlns=\"{NS}\"><IsTruncated>false</IsTruncated>{items}</ListMetricsConfigurationsResult>"),
+                ),
+            ))
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // verifies(L1): aws/s3: PutBucketMetricsConfiguration, GetBucketMetricsConfiguration, ListBucketMetricsConfigurations, DeleteBucketMetricsConfiguration
+    #[test]
+    fn put_get_list_delete() {
+        let doc = b"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MetricsConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Id>a</Id></MetricsConfiguration>";
+        let (b, _) = handle("PutBucketMetricsConfiguration", "a", doc, &json!({})).unwrap();
+        let b = b.unwrap();
+        let (_, out) = handle("GetBucketMetricsConfiguration", "a", b"", &b).unwrap();
+        let Body::Text { data, .. } = out.body else {
+            panic!()
+        };
+        assert!(data.starts_with("<MetricsConfiguration"));
+        let (_, out) = handle("ListBucketMetricsConfigurations", "", b"", &b).unwrap();
+        let Body::Text { data, .. } = out.body else {
+            panic!()
+        };
+        assert!(data.contains("<Id>a</Id>"));
+        let (b, out) = handle("DeleteBucketMetricsConfiguration", "a", b"", &b).unwrap();
+        assert_eq!(out.status, 204);
+        let err = handle("GetBucketMetricsConfiguration", "a", b"", &b.unwrap()).unwrap_err();
+        assert_eq!(err.code, "NoSuchConfiguration");
+    }
+}

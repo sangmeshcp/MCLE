@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod delivery;
 mod events;
 pub mod pattern;
 
@@ -213,6 +214,16 @@ impl ServiceFacade for Logs {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         let b = &input.body;
+        if meta.name.contains("Deliver") {
+            return self.delivery(ctx, meta.name, b).map(OpOutput::json);
+        }
+        if matches!(
+            meta.name,
+            "ListTagsForResource" | "TagResource" | "UntagResource"
+        ) && Self::is_delivery_arn(str_of(b, "resourceArn"))
+        {
+            return self.delivery_tags(ctx, meta.name, b).map(OpOutput::json);
+        }
         match meta.name {
             "PutMetricFilter" => self.put(
                 ctx,

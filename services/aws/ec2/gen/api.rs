@@ -1086,8 +1086,8 @@ pub trait Api: Send + Sync {
     async fn create_transit_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateTransitGatewayRequest>,
+    ) -> Result<CreateTransitGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_transit_gateway_connect(
@@ -1184,8 +1184,8 @@ pub trait Api: Send + Sync {
     async fn create_transit_gateway_vpc_attachment(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CreateTransitGatewayVpcAttachmentRequest>,
+    ) -> Result<CreateTransitGatewayVpcAttachmentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn create_verified_access_endpoint(
@@ -1849,8 +1849,8 @@ pub trait Api: Send + Sync {
     async fn delete_transit_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteTransitGatewayRequest>,
+    ) -> Result<DeleteTransitGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_transit_gateway_client_vpn_attachment(
@@ -1954,8 +1954,8 @@ pub trait Api: Send + Sync {
     async fn delete_transit_gateway_vpc_attachment(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DeleteTransitGatewayVpcAttachmentRequest>,
+    ) -> Result<DeleteTransitGatewayVpcAttachmentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn delete_verified_access_endpoint(
@@ -2234,8 +2234,8 @@ pub trait Api: Send + Sync {
     async fn describe_availability_zones(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeAvailabilityZonesRequest>,
+    ) -> Result<DescribeAvailabilityZonesResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_aws_network_performance_metric_subscriptions(
@@ -3361,15 +3361,15 @@ pub trait Api: Send + Sync {
     async fn describe_transit_gateway_vpc_attachments(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTransitGatewayVpcAttachmentsRequest>,
+    ) -> Result<DescribeTransitGatewayVpcAttachmentsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_transit_gateways(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<DescribeTransitGatewaysRequest>,
+    ) -> Result<DescribeTransitGatewaysResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn describe_trunk_interface_associations(
@@ -4705,15 +4705,15 @@ pub trait Api: Send + Sync {
     async fn get_transit_gateway_route_table_associations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetTransitGatewayRouteTableAssociationsRequest>,
+    ) -> Result<GetTransitGatewayRouteTableAssociationsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_transit_gateway_route_table_propagations(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetTransitGatewayRouteTablePropagationsRequest>,
+    ) -> Result<GetTransitGatewayRouteTablePropagationsResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_verified_access_endpoint_policy(
@@ -5237,8 +5237,8 @@ pub trait Api: Send + Sync {
     async fn modify_transit_gateway(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyTransitGatewayRequest>,
+    ) -> Result<ModifyTransitGatewayResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_transit_gateway_attachment_nat_configuration(
@@ -5286,8 +5286,8 @@ pub trait Api: Send + Sync {
     async fn modify_transit_gateway_vpc_attachment(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ModifyTransitGatewayVpcAttachmentRequest>,
+    ) -> Result<ModifyTransitGatewayVpcAttachmentResult, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn modify_verified_access_endpoint(
@@ -7154,7 +7154,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_TRANSIT_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateTransitGatewayRequest = decode(&input.body)?;
             encode(
                 api.create_transit_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -7258,7 +7258,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CREATE_TRANSIT_GATEWAY_VPC_ATTACHMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CreateTransitGatewayVpcAttachmentRequest = decode(&input.body)?;
             encode(
                 api.create_transit_gateway_vpc_attachment(ctx, Request { body, raw: input })
                     .await?,
@@ -7932,7 +7932,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_TRANSIT_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteTransitGatewayRequest = decode(&input.body)?;
             encode(
                 api.delete_transit_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -8043,7 +8043,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_TRANSIT_GATEWAY_VPC_ATTACHMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteTransitGatewayVpcAttachmentRequest = decode(&input.body)?;
             encode(
                 api.delete_transit_gateway_vpc_attachment(ctx, Request { body, raw: input })
                     .await?,
@@ -8341,7 +8341,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_AVAILABILITY_ZONES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeAvailabilityZonesRequest = decode(&input.body)?;
             encode(
                 api.describe_availability_zones(ctx, Request { body, raw: input })
                     .await?,
@@ -9510,14 +9510,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DESCRIBE_TRANSIT_GATEWAY_VPC_ATTACHMENTS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTransitGatewayVpcAttachmentsRequest = decode(&input.body)?;
             encode(
                 api.describe_transit_gateway_vpc_attachments(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::DESCRIBE_TRANSIT_GATEWAYS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DescribeTransitGatewaysRequest = decode(&input.body)?;
             encode(
                 api.describe_transit_gateways(ctx, Request { body, raw: input })
                     .await?,
@@ -10914,14 +10914,14 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_TRANSIT_GATEWAY_ROUTE_TABLE_ASSOCIATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetTransitGatewayRouteTableAssociationsRequest = decode(&input.body)?;
             encode(
                 api.get_transit_gateway_route_table_associations(ctx, Request { body, raw: input })
                     .await?,
             )
         }
         super::op::GET_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATIONS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetTransitGatewayRouteTablePropagationsRequest = decode(&input.body)?;
             encode(
                 api.get_transit_gateway_route_table_propagations(ctx, Request { body, raw: input })
                     .await?,
@@ -11449,7 +11449,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_TRANSIT_GATEWAY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyTransitGatewayRequest = decode(&input.body)?;
             encode(
                 api.modify_transit_gateway(ctx, Request { body, raw: input })
                     .await?,
@@ -11504,7 +11504,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::MODIFY_TRANSIT_GATEWAY_VPC_ATTACHMENT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ModifyTransitGatewayVpcAttachmentRequest = decode(&input.body)?;
             encode(
                 api.modify_transit_gateway_vpc_attachment(ctx, Request { body, raw: input })
                     .await?,

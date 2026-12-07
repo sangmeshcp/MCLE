@@ -305,7 +305,7 @@ pub static OPS: [OpMeta; 91] = [
         name: "DeleteFunctionEventInvokeConfig",
         iam_action: IamAction("lambda:DeleteFunctionEventInvokeConfig"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -500,10 +500,7 @@ pub static OPS: [OpMeta; 91] = [
         emits: &[],
         idempotency: Idempotency::Natural,
         plane: Plane::Control,
-        crud: Some(CrudBinding {
-            resource: "function",
-            verb: CrudVerb::Read,
-        }),
+        crud: None,
     },
     OpMeta {
         name: "GetFunctionRecursionConfig",
@@ -713,7 +710,7 @@ pub static OPS: [OpMeta; 91] = [
         name: "ListFunctionEventInvokeConfigs",
         iam_action: IamAction("lambda:ListFunctionEventInvokeConfigs"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -884,7 +881,7 @@ pub static OPS: [OpMeta; 91] = [
         name: "PutFunctionEventInvokeConfig",
         iam_action: IamAction("lambda:PutFunctionEventInvokeConfig"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1121,7 +1118,7 @@ pub static OPS: [OpMeta; 91] = [
         name: "UpdateFunctionEventInvokeConfig",
         iam_action: IamAction("lambda:UpdateFunctionEventInvokeConfig"),
         resource: ResourceExtractor::PathParam("FunctionName"),
-        level: FidelityLevel::L0,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1877,5 +1874,5 @@ pub static ROUTES: RouteTable = RouteTable {
 };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [
-    CrudResource { type_name: "function", hints: &[("arn_output", "FunctionArn"), ("arn_template", "arn:{partition}:lambda:{region}:{account}:function:{name}"), ("default.GetFunctionCodeSigningConfig", "{\"CodeSigningConfigArn\":\"\"}"), ("default.GetFunctionRecursionConfig", "{\"RecursiveLoop\":\"Terminate\"}"), ("default.GetRuntimeManagementConfig", "{\"UpdateRuntimeOn\":\"Auto\"}"), ("defaults", "{\"State\":\"Active\",\"LastUpdateStatus\":\"Successful\",\"PackageType\":\"Zip\",\"Version\":\"$LATEST\",\"Timeout\":3,\"MemorySize\":128,\"CodeSize\":0,\"CodeSha256\":\"47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\",\"Description\":\"\",\"TracingConfig\":{\"Mode\":\"PassThrough\"},\"Architectures\":[\"x86_64\"],\"EphemeralStorage\":{\"Size\":512},\"SnapStart\":{\"ApplyOn\":\"None\",\"OptimizationStatus\":\"Off\"},\"_Tags\":{}}"), ("display", "Lambda"), ("exists_code", "ResourceConflictException"), ("field.GetFunctionCodeSigningConfig", "_CodeSigningConfig"), ("field.GetFunctionEventInvokeConfig", "_EventInvokeConfig"), ("field.GetFunctionRecursionConfig", "_Recursion"), ("field.GetRuntimeManagementConfig", "_RuntimeManagement"), ("field.ListTags", "_Tags"), ("field.TagResource", "_Tags"), ("from.TagResource", "Tags"), ("generate", "RevisionId={uuid}"), ("id_field", "FunctionName"), ("id_field.ListTags", "Resource"), ("id_field.TagResource", "Resource"), ("internal", "Tags"), ("list_field", "Functions"), ("merge.TagResource", "1"), ("missing.GetFunctionEventInvokeConfig", "ResourceNotFoundException"), ("name_field", "FunctionName"), ("name_output", "FunctionName"), ("not_found_code", "ResourceNotFoundException"), ("out.ListTags", "Tags"), ("redact", "Code,Publish"), ("returns", "record"), ("returns.TagResource", "empty"), ("status.CreateFunction", "201"), ("status.TagResource", "204"), ("updated_field", "LastModified")] },
+    CrudResource { type_name: "function", hints: &[("arn_output", "FunctionArn"), ("arn_template", "arn:{partition}:lambda:{region}:{account}:function:{name}"), ("default.GetFunctionCodeSigningConfig", "{\"CodeSigningConfigArn\":\"\"}"), ("default.GetFunctionRecursionConfig", "{\"RecursiveLoop\":\"Terminate\"}"), ("default.GetRuntimeManagementConfig", "{\"UpdateRuntimeOn\":\"Auto\"}"), ("defaults", "{\"State\":\"Active\",\"LastUpdateStatus\":\"Successful\",\"PackageType\":\"Zip\",\"Version\":\"$LATEST\",\"Timeout\":3,\"MemorySize\":128,\"CodeSize\":0,\"CodeSha256\":\"47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\",\"Description\":\"\",\"TracingConfig\":{\"Mode\":\"PassThrough\"},\"Architectures\":[\"x86_64\"],\"EphemeralStorage\":{\"Size\":512},\"SnapStart\":{\"ApplyOn\":\"None\",\"OptimizationStatus\":\"Off\"},\"_Tags\":{}}"), ("display", "Lambda"), ("exists_code", "ResourceConflictException"), ("field.GetFunctionCodeSigningConfig", "_CodeSigningConfig"), ("field.GetFunctionRecursionConfig", "_Recursion"), ("field.GetRuntimeManagementConfig", "_RuntimeManagement"), ("field.ListTags", "_Tags"), ("field.TagResource", "_Tags"), ("from.TagResource", "Tags"), ("generate", "RevisionId={uuid}"), ("id_field", "FunctionName"), ("id_field.ListTags", "Resource"), ("id_field.TagResource", "Resource"), ("internal", "Tags"), ("list_field", "Functions"), ("merge.TagResource", "1"), ("name_field", "FunctionName"), ("name_output", "FunctionName"), ("not_found_code", "ResourceNotFoundException"), ("out.ListTags", "Tags"), ("redact", "Code,Publish"), ("returns", "record"), ("returns.TagResource", "empty"), ("status.CreateFunction", "201"), ("status.TagResource", "204"), ("updated_field", "LastModified")] },
 ];

@@ -559,6 +559,39 @@ impl ServiceFacade for Ecr {
             return Ok(OpOutput::json(self.images_op(ctx, meta.name, &body)?));
         }
         self.precheck(ctx, meta.name, &body)?;
+        let policy_field = match meta.name {
+            "PutLifecyclePolicy" | "GetLifecyclePolicy" | "DeleteLifecyclePolicy" => {
+                Some("lifecyclePolicyText")
+            }
+            "SetRepositoryPolicy" | "GetRepositoryPolicy" | "DeleteRepositoryPolicy" => {
+                Some("policyText")
+            }
+            _ => None,
+        };
+        if let Some(field) = policy_field {
+            let out = self.generic.serve(ctx, meta, input).await?;
+            let read = |o: &OpOutput| match &o.body {
+                mcle_sdk::io::Body::Json(v) => v.get(field).cloned(),
+                _ => None,
+            };
+            let text = match meta.name {
+                "PutLifecyclePolicy" | "SetRepositoryPolicy" => body.get(field).cloned(),
+                n if n.starts_with("Delete") => None,
+                _ => read(&out),
+            };
+            let (account, _) = scope(ctx);
+            let mut v = json!({
+                "registryId": body.get("registryId").cloned().unwrap_or(json!(account)),
+                "repositoryName": body["repositoryName"],
+            });
+            if let Some(t) = text {
+                v[field] = t;
+            }
+            if meta.name == "GetLifecyclePolicy" {
+                v["lastEvaluatedAt"] = json!(0);
+            }
+            return Ok(OpOutput::json(v));
+        }
         let out = self.generic.serve(ctx, meta, input).await?;
         self.decorate(ctx, meta.name, &body, out)
     }

@@ -415,3 +415,19 @@ plane = "data"
 custom = true
 level = "L2"
 plane = "data"
+
+[ops.PutBucketMetricsConfiguration]
+custom = true
+level = "L1"
+
+[ops.GetBucketMetricsConfiguration]
+custom = true
+level = "L1"
+
+[ops.ListBucketMetricsConfigurations]
+custom = true
+level = "L1"
+
+[ops.DeleteBucketMetricsConfiguration]
+custom = true
+level = "L1"

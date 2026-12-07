@@ -44,8 +44,6 @@ generate = "RevisionId={uuid}"
 "default.GetRuntimeManagementConfig" = '{"UpdateRuntimeOn":"Auto"}'
 "field.GetFunctionRecursionConfig" = "_Recursion"
 "default.GetFunctionRecursionConfig" = '{"RecursiveLoop":"Terminate"}'
-"field.GetFunctionEventInvokeConfig" = "_EventInvokeConfig"
-"missing.GetFunctionEventInvokeConfig" = "ResourceNotFoundException"
 returns = "record"
 not_found_code = "ResourceNotFoundException"
 exists_code = "ResourceConflictException"
@@ -95,10 +93,6 @@ crud = "function:read"
 level = "L1"
 
 [ops.GetFunctionRecursionConfig]
-crud = "function:read"
-level = "L1"
-
-[ops.GetFunctionEventInvokeConfig]
 crud = "function:read"
 level = "L1"
 
@@ -209,3 +203,23 @@ level = "L2"
 [ops.ListFunctionUrlConfigs]
 custom = true
 level = "L2"
+
+[ops.PutFunctionEventInvokeConfig]
+custom = true
+level = "L1"
+
+[ops.UpdateFunctionEventInvokeConfig]
+custom = true
+level = "L1"
+
+[ops.GetFunctionEventInvokeConfig]
+custom = true
+level = "L1"
+
+[ops.DeleteFunctionEventInvokeConfig]
+custom = true
+level = "L1"
+
+[ops.ListFunctionEventInvokeConfigs]
+custom = true
+level = "L1"

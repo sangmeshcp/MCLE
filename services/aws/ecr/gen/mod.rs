@@ -176,13 +176,16 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DeleteLifecyclePolicy",
         iam_action: IamAction("ecr:DeleteLifecyclePolicy"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("repositoryName"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "repository",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "DeletePullThroughCacheRule",
@@ -234,13 +237,16 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DeleteRepositoryPolicy",
         iam_action: IamAction("ecr:DeleteRepositoryPolicy"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("repositoryName"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "repository",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "DeleteSigningConfiguration",
@@ -587,13 +593,16 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "PutLifecyclePolicy",
         iam_action: IamAction("ecr:PutLifecyclePolicy"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("repositoryName"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "repository",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "PutRegistryPolicy",
@@ -653,13 +662,16 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "SetRepositoryPolicy",
         iam_action: IamAction("ecr:SetRepositoryPolicy"),
-        resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("repositoryName"),
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
-        crud: None,
+        crud: Some(CrudBinding {
+            resource: "repository",
+            verb: CrudVerb::Update,
+        }),
     },
     OpMeta {
         name: "StartImageScan",
@@ -1118,5 +1130,5 @@ pub static ROUTES: RouteTable = RouteTable {
 };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [
-    CrudResource { type_name: "repository", hints: &[("arn_output", "repositoryArn"), ("arn_template", "arn:{partition}:ecr:{region}:{account}:repository/{name}"), ("created_field", "createdAt"), ("defaults", "{\"imageTagMutability\":\"MUTABLE\",\"imageScanningConfiguration\":{\"scanOnPush\":false},\"encryptionConfiguration\":{\"encryptionType\":\"AES256\"},\"tags\":[]}"), ("display", "ECR"), ("exists_code", "RepositoryAlreadyExistsException"), ("field.GetLifecyclePolicy", "lifecyclePolicyText"), ("field.GetRepositoryPolicy", "policyText"), ("field.ListTagsForResource", "tags"), ("field.TagResource", "tags"), ("generate", "registryId={account},repositoryUri={account}.dkr.ecr.{region}.amazonaws.com/{name}"), ("id_field", "repositoryName"), ("id_field.ListTagsForResource", "resourceArn"), ("id_field.TagResource", "resourceArn"), ("list_field", "repositories"), ("missing.GetLifecyclePolicy", "LifecyclePolicyNotFoundException"), ("missing.GetRepositoryPolicy", "RepositoryPolicyNotFoundException"), ("name_field", "repositoryName"), ("name_output", "repositoryName"), ("not_found_code", "RepositoryNotFoundException"), ("out.GetLifecyclePolicy", "lifecyclePolicyText"), ("out.GetRepositoryPolicy", "policyText"), ("out.ListTagsForResource", "tags"), ("redact", "force"), ("returns", "record"), ("returns.TagResource", "empty"), ("wrap", "repository")] },
+    CrudResource { type_name: "repository", hints: &[("arn_output", "repositoryArn"), ("arn_template", "arn:{partition}:ecr:{region}:{account}:repository/{name}"), ("created_field", "createdAt"), ("defaults", "{\"imageTagMutability\":\"MUTABLE\",\"imageScanningConfiguration\":{\"scanOnPush\":false},\"encryptionConfiguration\":{\"encryptionType\":\"AES256\"},\"tags\":[]}"), ("display", "ECR"), ("exists_code", "RepositoryAlreadyExistsException"), ("field.DeleteLifecyclePolicy", "lifecyclePolicyText"), ("field.DeleteRepositoryPolicy", "policyText"), ("field.GetLifecyclePolicy", "lifecyclePolicyText"), ("field.GetRepositoryPolicy", "policyText"), ("field.ListTagsForResource", "tags"), ("field.PutLifecyclePolicy", "lifecyclePolicyText"), ("field.SetRepositoryPolicy", "policyText"), ("field.TagResource", "tags"), ("generate", "registryId={account},repositoryUri={account}.dkr.ecr.{region}.amazonaws.com/{name}"), ("id_field", "repositoryName"), ("id_field.ListTagsForResource", "resourceArn"), ("id_field.TagResource", "resourceArn"), ("list_field", "repositories"), ("missing.GetLifecyclePolicy", "LifecyclePolicyNotFoundException"), ("missing.GetRepositoryPolicy", "RepositoryPolicyNotFoundException"), ("name_field", "repositoryName"), ("name_output", "repositoryName"), ("not_found_code", "RepositoryNotFoundException"), ("out.GetLifecyclePolicy", "lifecyclePolicyText"), ("out.GetRepositoryPolicy", "policyText"), ("out.ListTagsForResource", "tags"), ("redact", "force"), ("returns", "record"), ("returns.DeleteLifecyclePolicy", "fields:registryId,repositoryName"), ("returns.DeleteRepositoryPolicy", "fields:registryId,repositoryName"), ("returns.PutLifecyclePolicy", "fields:registryId,repositoryName,lifecyclePolicyText"), ("returns.SetRepositoryPolicy", "fields:registryId,repositoryName,policyText"), ("returns.TagResource", "empty"), ("unset.DeleteLifecyclePolicy", "1"), ("unset.DeleteRepositoryPolicy", "1"), ("wrap", "repository")] },
 ];

@@ -77,12 +77,28 @@ const SERVERLESS: Kind = Kind {
     not_found: ("ServerlessCacheNotFoundFault", 404),
     exists: "ServerlessCacheAlreadyExistsFault",
 };
-const KINDS: [Kind; 5] = [
+const USER: Kind = Kind {
+    ty: "user",
+    id_field: "UserId",
+    arn_segment: "user",
+    not_found: ("UserNotFound", 404),
+    exists: "UserAlreadyExists",
+};
+const USER_GROUP: Kind = Kind {
+    ty: "user-group",
+    id_field: "UserGroupId",
+    arn_segment: "usergroup",
+    not_found: ("UserGroupNotFound", 404),
+    exists: "UserGroupAlreadyExists",
+};
+const KINDS: [Kind; 7] = [
     SUBNET_GROUP,
     PARAMETER_GROUP,
     CLUSTER,
     REPLICATION_GROUP,
     SERVERLESS,
+    USER,
+    USER_GROUP,
 ];
 
 fn fault(code: &str, status: u16, msg: impl Into<String>) -> CloudError {
@@ -977,6 +993,143 @@ impl ElastiCache {
         }
     }
 
+    fn authentication(b: &Value) -> Value {
+        let mode = &b["AuthenticationMode"];
+        let passwords = strings(b.get("Passwords")).len();
+        let ty = match mode["Type"].as_str() {
+            Some("iam") => "iam",
+            Some("no-password-required") => "no-password",
+            Some(_) => "password",
+            None if b["NoPasswordRequired"].as_bool() == Some(true) => "no-password",
+            None => "password",
+        };
+        let count = if ty == "password" {
+            passwords.max(strings(mode.get("Passwords")).len())
+        } else {
+            0
+        };
+        json!({"Type": ty, "PasswordCount": count})
+    }
+
+    fn user(&self, ctx: &RequestContext, op: &str, b: &Value) -> Result<Value, CloudError> {
+        let id = str_of(b, "UserId");
+        match op {
+            "CreateUser" => {
+                let body = json!({
+                    "UserId": id,
+                    "UserName": b["UserName"],
+                    "Status": "active",
+                    "Engine": b["Engine"],
+                    "MinimumEngineVersion": "6.0",
+                    "AccessString": b["AccessString"],
+                    "UserGroupIds": [],
+                    "Authentication": Self::authentication(b),
+                });
+                self.insert(ctx, USER, id, body, items(b.get("Tags")))
+            }
+            "ModifyUser" => {
+                let rec = self.find(ctx, USER, id)?;
+                let mut body = rec.body.clone();
+                copy(&mut body, b, &["AccessString", "Engine"]);
+                if b.get("Passwords").is_some()
+                    || b.get("AuthenticationMode").is_some()
+                    || b.get("NoPasswordRequired").is_some()
+                {
+                    body["Authentication"] = Self::authentication(b);
+                }
+                let rec = self.engine.replace(&ctx.sandbox, rec, body)?;
+                Ok(public(rec.body))
+            }
+            "DeleteUser" => {
+                let rec = self.find(ctx, USER, id)?;
+                if !strings(rec.body.get("UserGroupIds")).is_empty() {
+                    return Err(fault(
+                        "InvalidUserState",
+                        400,
+                        format!("User {id} is part of a user group."),
+                    ));
+                }
+                let mut body = self.remove(ctx, USER, id)?;
+                body["Status"] = json!("deleting");
+                Ok(body)
+            }
+            _ => {
+                let mut out = self.describe(ctx, USER, Some(id), "Users")?;
+                if let Some(engine) = b.get("Engine").and_then(Value::as_str) {
+                    if let Some(list) = out["Users"].as_array_mut() {
+                        list.retain(|u| u["Engine"] == engine);
+                    }
+                }
+                Ok(out)
+            }
+        }
+    }
+
+    fn set_user_groups(&self, ctx: &RequestContext, users: &[String], group: &str, member: bool) {
+        for u in users {
+            if let Ok(rec) = self.find(ctx, USER, u) {
+                let mut body = rec.body.clone();
+                let mut groups = strings(body.get("UserGroupIds"));
+                groups.retain(|g| g != group);
+                if member {
+                    groups.push(group.to_string());
+                }
+                body["UserGroupIds"] = json!(groups);
+                let _ = self.engine.replace(&ctx.sandbox, rec, body);
+            }
+        }
+    }
+
+    fn user_group(&self, ctx: &RequestContext, op: &str, b: &Value) -> Result<Value, CloudError> {
+        let id = str_of(b, "UserGroupId");
+        match op {
+            "CreateUserGroup" => {
+                let users = strings(b.get("UserIds"));
+                for u in &users {
+                    self.find(ctx, USER, u)?;
+                }
+                let body = json!({
+                    "UserGroupId": id,
+                    "Status": "active",
+                    "Engine": b["Engine"],
+                    "UserIds": users,
+                    "MinimumEngineVersion": "6.0",
+                    "ReplicationGroups": [],
+                    "ServerlessCaches": [],
+                });
+                let out = self.insert(ctx, USER_GROUP, id, body, items(b.get("Tags")))?;
+                self.set_user_groups(ctx, &users, id, true);
+                Ok(out)
+            }
+            "ModifyUserGroup" => {
+                let rec = self.find(ctx, USER_GROUP, id)?;
+                let mut body = rec.body.clone();
+                let mut users = strings(body.get("UserIds"));
+                let add = strings(b.get("UserIdsToAdd"));
+                let remove = strings(b.get("UserIdsToRemove"));
+                for u in &add {
+                    self.find(ctx, USER, u)?;
+                    if !users.contains(u) {
+                        users.push(u.clone());
+                    }
+                }
+                users.retain(|u| !remove.contains(u));
+                body["UserIds"] = json!(users);
+                let rec = self.engine.replace(&ctx.sandbox, rec, body)?;
+                self.set_user_groups(ctx, &add, id, true);
+                self.set_user_groups(ctx, &remove, id, false);
+                Ok(public(rec.body))
+            }
+            "DeleteUserGroup" => {
+                let mut body = self.remove(ctx, USER_GROUP, id)?;
+                self.set_user_groups(ctx, &strings(body.get("UserIds")), id, false);
+                body["Status"] = json!("deleting");
+                Ok(body)
+            }
+            _ => self.describe(ctx, USER_GROUP, Some(id), "UserGroups"),
+        }
+    }
+
     fn by_arn(&self, ctx: &RequestContext, arn: &str) -> Result<(Kind, CrudRecord), CloudError> {
         KINDS
             .iter()
@@ -1057,6 +1210,12 @@ impl ElastiCache {
         }
         if op.contains("ServerlessCache") {
             return self.serverless(ctx, op, b);
+        }
+        if op.ends_with("UserGroup") || op == "DescribeUserGroups" {
+            return self.user_group(ctx, op, b);
+        }
+        if op.ends_with("User") || op == "DescribeUsers" {
+            return self.user(ctx, op, b);
         }
         match op {
             "AddTagsToResource" | "RemoveTagsFromResource" | "ListTagsForResource" => {

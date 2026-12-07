@@ -134,7 +134,7 @@ pub trait Api: Send + Sync {
     async fn delete_function_event_invoke_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<DeleteFunctionEventInvokeConfigRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -386,8 +386,8 @@ pub trait Api: Send + Sync {
     async fn list_function_event_invoke_configs(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListFunctionEventInvokeConfigsRequest>,
+    ) -> Result<ListFunctionEventInvokeConfigsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_function_url_configs(
@@ -491,8 +491,8 @@ pub trait Api: Send + Sync {
     async fn put_function_event_invoke_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutFunctionEventInvokeConfigRequest>,
+    ) -> Result<FunctionEventInvokeConfig, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_function_recursion_config(
@@ -638,8 +638,8 @@ pub trait Api: Send + Sync {
     async fn update_function_event_invoke_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateFunctionEventInvokeConfigRequest>,
+    ) -> Result<FunctionEventInvokeConfig, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_function_url_config(
@@ -787,7 +787,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::DELETE_FUNCTION_EVENT_INVOKE_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: DeleteFunctionEventInvokeConfigRequest = decode(&input.body)?;
             encode(
                 api.delete_function_event_invoke_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1021,7 +1021,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::LIST_FUNCTION_EVENT_INVOKE_CONFIGS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListFunctionEventInvokeConfigsRequest = decode(&input.body)?;
             encode(
                 api.list_function_event_invoke_configs(ctx, Request { body, raw: input })
                     .await?,
@@ -1120,7 +1120,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_FUNCTION_EVENT_INVOKE_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutFunctionEventInvokeConfigRequest = decode(&input.body)?;
             encode(
                 api.put_function_event_invoke_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1261,7 +1261,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_FUNCTION_EVENT_INVOKE_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateFunctionEventInvokeConfigRequest = decode(&input.body)?;
             encode(
                 api.update_function_event_invoke_config(ctx, Request { body, raw: input })
                     .await?,
