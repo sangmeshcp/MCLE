@@ -161,8 +161,8 @@ impl ServiceFacade for CognitiveServices {
             .crud
             .ok_or_else(|| CloudError::not_implemented("cognitiveservices", meta.name))?;
         if binding.resource == ACCOUNT {
-            let p = &input.body["properties"];
-            if !p.is_null() && !p.is_object() {
+            let p = input.body.get("properties");
+            if p.is_some_and(|p| !p.is_object()) {
                 return Err(CloudError::invalid("properties must be an object.")
                     .with_code("InvalidRequestContent"));
             }

@@ -15,6 +15,8 @@ use std::sync::Arc;
 
 const SERVICE: &str = "service";
 const DELETED: &str = "deleted-service";
+/// The service record a soft-delete keeps so `restore: true` can bring it back.
+const DELETED_STATE: &str = "deleted-service-state";
 const SETTING: &str = "setting";
 
 const DEFAULT_POLICY: &str = "<policies>\r\n  <inbound></inbound>\r\n  <backend>\r\n    <forward-request />\r\n  </backend>\r\n  <outbound></outbound>\r\n</policies>";
@@ -139,6 +141,8 @@ impl ApiManagement {
             mcle_cloud_azure::sas::key(&format!("{id}#{n}"), slot)
         };
         let verb = op.rsplit('_').next().unwrap_or_default();
+        let etag = |generation: u64| format!("\"{generation}\"");
+        let current = etag(stored.as_ref().map(|r| r.generation).unwrap_or(0));
         match verb {
             "CreateOrUpdate" | "Update" | "Create" => {
                 if let Some(o) = input.body["properties"].as_object() {
@@ -147,19 +151,20 @@ impl ApiManagement {
                     }
                 }
                 let mut body = json!({"id": id, "name": name, "type": format!("Microsoft.ApiManagement/service/{kind}"), "properties": props, "_keys": generation});
-                match stored {
-                    Some(r) => {
-                        engine.replace(sb, r, body.clone())?;
-                    }
+                let written = match stored {
+                    Some(r) => engine.replace(sb, r, body.clone())?.generation,
                     None => {
                         let t = CrudTarget {
                             id: key,
                             name: name.to_string(),
                             parent: service.to_ascii_lowercase(),
                         };
-                        engine.create(sb, SETTING, &t, body.clone())?;
+                        engine
+                            .create(sb, SETTING, &t, body.clone())?
+                            .map(|r| r.generation)
+                            .unwrap_or(1)
                     }
-                }
+                };
                 body["properties"] = view(&props)["properties"].clone();
                 if let Some(o) = body.as_object_mut() {
                     o.remove("_keys");
@@ -167,7 +172,7 @@ impl ApiManagement {
                 Ok(Some(if verb == "Update" && kind == "portalsettings" {
                     OpOutput::empty(204)
                 } else {
-                    OpOutput::json(body)
+                    OpOutput::json(body).with_header("ETag", etag(written))
                 }))
             }
             "Delete" => {
@@ -176,7 +181,7 @@ impl ApiManagement {
                 }
                 Ok(Some(OpOutput::json(json!({}))))
             }
-            "GetEntityTag" => Ok(Some(OpOutput::json(json!({})))),
+            "GetEntityTag" => Ok(Some(OpOutput::json(json!({})).with_header("ETag", current))),
             "RegeneratePrimaryKey" | "RegenerateSecondaryKey" => {
                 let label = if verb == "RegeneratePrimaryKey" {
                     "primary"
@@ -219,7 +224,9 @@ impl ApiManagement {
                 }
                 Ok(Some(OpOutput::json(out)))
             }
-            _ => Ok(Some(OpOutput::json(view(&props)))),
+            _ => Ok(Some(
+                OpOutput::json(view(&props)).with_header("ETag", current),
+            )),
         }
     }
 
@@ -282,6 +289,7 @@ impl ServiceFacade for ApiManagement {
                 })?;
             if meta.name == "DeletedServices_Purge" {
                 engine.delete(sb, DELETED, &rec.id);
+                engine.delete(sb, DELETED_STATE, &rec.id);
                 return Ok(OpOutput::json(json!({})));
             }
             return Ok(OpOutput::json(rec.body));
@@ -300,11 +308,37 @@ impl ServiceFacade for ApiManagement {
                 .unwrap_or_default()
                 .to_ascii_lowercase();
             let prefix = format!("/subscriptions/{sub}/providers/");
-            if engine
+            let tombstone = engine
                 .list(sb, DELETED, "")
-                .iter()
-                .any(|r| r.id.starts_with(&prefix) && r.name.eq_ignore_ascii_case(name))
-            {
+                .into_iter()
+                .find(|r| r.id.starts_with(&prefix) && r.name.eq_ignore_ascii_case(name));
+            if let Some(tomb) = &tombstone {
+                if input.body["properties"]["restore"] == true {
+                    let state = engine.get(sb, DELETED_STATE, &tomb.id).ok_or_else(|| {
+                        CloudError::not_found(format!(
+                            "Api Management service {name} has no state to restore."
+                        ))
+                        .with_code("ResourceNotFound")
+                    })?;
+                    let t = CrudTarget {
+                        id: id.to_ascii_lowercase(),
+                        name: state.name.clone(),
+                        parent: state.body["parent"]
+                            .as_str()
+                            .unwrap_or_default()
+                            .to_string(),
+                    };
+                    let rec = engine
+                        .create(sb, SERVICE, &t, state.body["service"].clone())?
+                        .ok_or_else(|| {
+                            CloudError::internal("service was recreated concurrently")
+                        })?;
+                    engine.delete(sb, DELETED, &tomb.id);
+                    engine.delete(sb, DELETED_STATE, &tomb.id);
+                    return Ok(OpOutput::json(rec.body));
+                }
+            }
+            if tombstone.is_some() {
                 return Err(CloudError::new(
                     mcle_sdk::error::ErrorKind::Conflict,
                     format!("Api Management service {name} is soft-deleted. Purge or restore it before creating it again."),
@@ -386,6 +420,9 @@ impl ServiceFacade for ApiManagement {
                         };
                         engine.delete(sb, DELETED, &t.id);
                         engine.create(sb, DELETED, &t, body)?;
+                        engine.delete(sb, DELETED_STATE, &t.id);
+                        let state = json!({"service": prev.body, "parent": prev.parent});
+                        engine.create(sb, DELETED_STATE, &t, state)?;
                     }
                 }
             }

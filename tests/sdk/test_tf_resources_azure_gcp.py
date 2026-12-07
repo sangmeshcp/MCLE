@@ -77,6 +77,11 @@ def test_api_management(sandbox):
     t = f"{svc}/tenant/access"
     assert call("GET", t, api)["properties"]["enabled"] is False
     call("PUT", t, api, {"properties": {"enabled": True}})
+    url, sb = sandbox
+    headers = {"Authorization": "Bearer e30.eyJvaWQiOiJ0ZXN0In0.", "x-mcle-sandbox": sb["id"]}
+    patched = requests.patch(f"{url}{t}?api-version={api}", json={"properties": {"enabled": True}}, headers=headers)
+    assert patched.status_code == 200 and patched.headers["ETag"]
+    assert requests.head(f"{url}{t}?api-version={api}", headers=headers).headers["ETag"] == patched.headers["ETag"]
     assert call("PATCH", t, api, {"properties": {"enabled": False}})["properties"]["enabled"] is False
     before = call("POST", f"{t}/listSecrets", api)
     call("POST", f"{t}/regeneratePrimaryKey", api)
@@ -106,6 +111,10 @@ def test_api_management(sandbox):
     assert [x["name"] for x in deleted] == ["apim1"]
     call("PUT", svc, api, {"location": "eastus", "sku": {"name": "Developer", "capacity": 1},
                           "properties": {"publisherName": "p", "publisherEmail": "p@example.com"}}, ok=(409,))
+    restored = call("PUT", svc, api, {"location": "eastus", "properties": {"restore": True}})
+    assert restored["properties"]["publisherName"] == "q"
+    assert call("GET", f"{SUB}/providers/Microsoft.ApiManagement/deletedservices", api)["value"] == []
+    assert call("GET", svc, api)["name"] == "apim1"
 
 
 def test_cognitive_workbook_budget_saved_search(sandbox):
@@ -114,6 +123,8 @@ def test_cognitive_workbook_budget_saved_search(sandbox):
     acct = f"{RG}/providers/Microsoft.CognitiveServices/accounts/ai1"
     call("PUT", acct, api, {"location": "eastus", "kind": "OpenAI", "sku": {"name": "S0"}})
     a = call("PATCH", acct, api, {"tags": {"a": "b"}})
+    call("PATCH", acct, api, {"properties": None}, ok=(400,))
+    assert call("GET", acct, api)["properties"]["endpoint"] == "https://ai1.cognitiveservices.azure.com/"
     assert a["tags"] == {"a": "b"} and a["properties"]["endpoint"] == "https://ai1.cognitiveservices.azure.com/"
     listed = call("GET", f"{RG}/providers/Microsoft.CognitiveServices/accounts", api)["value"]
     assert [x["name"] for x in listed] == ["ai1"]
