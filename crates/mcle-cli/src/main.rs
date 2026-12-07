@@ -833,8 +833,11 @@ async fn main() -> ExitCode {
                         Err(e) => failure_code(Failure::Config(format!("{}: {e}", p.display()))),
                     },
                     None => {
-                        print!("{}", ca.cert_pem);
-                        ExitCode::SUCCESS
+                        use std::io::Write;
+                        match std::io::stdout().write_all(ca.cert_pem.as_bytes()) {
+                            Ok(()) => ExitCode::SUCCESS,
+                            Err(e) => failure_code(Failure::Config(format!("stdout: {e}"))),
+                        }
                     }
                 },
                 Err(e) => failure_code(Failure::Config(e)),
