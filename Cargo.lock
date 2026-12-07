@@ -1347,6 +1347,7 @@ dependencies = [
  "mcle-testkit",
  "mcle-wire-amqp",
  "mcle-wire-kafka",
+ "mcle-wire-oci-distribution",
  "rsa",
  "serde_json",
  "tokio",
@@ -1535,6 +1536,19 @@ dependencies = [
  "mcle-sdk",
  "serde",
  "serde_json",
+ "time",
+]
+
+[[package]]
+name = "mcle-engine-registry"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
  "time",
 ]
 
@@ -1781,12 +1795,15 @@ name = "mcle-svc-aws-ecr"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-registry",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -3680,6 +3697,26 @@ dependencies = [
  "mcle-sdk",
  "serde_json",
  "time",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+]
+
+[[package]]
+name = "mcle-wire-oci-distribution"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "http",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "mcle-core",
+ "mcle-engine-registry",
+ "mcle-sdk",
+ "serde_json",
  "tokio",
  "tokio-rustls",
  "tracing",

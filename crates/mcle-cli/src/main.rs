@@ -224,6 +224,13 @@ struct ServerArgs {
     /// Do not serve AMQP.
     #[arg(long, env = "MCLE_NO_AMQP")]
     no_amqp: bool,
+    /// Container registry (OCI distribution) port: 5000 for `start`, otherwise (or with
+    /// `--port 0`) a free port.
+    #[arg(long, env = "MCLE_REGISTRY_PORT")]
+    registry_port: Option<u16>,
+    /// Do not serve the container registry.
+    #[arg(long, env = "MCLE_NO_REGISTRY")]
+    no_registry: bool,
 }
 
 enum Failure {
@@ -288,6 +295,22 @@ fn start_amqp(a: &ServerArgs, gw: &Arc<Gateway>, default_port: u16) -> Result<()
         server = server.with_tls(t);
     }
     serve_wire(a, gw, Arc::new(server), a.amqp_port, default_port, "AMQP")
+}
+
+fn start_registry(a: &ServerArgs, gw: &Arc<Gateway>, default_port: u16) -> Result<(), Failure> {
+    let mut server =
+        mcle_wire_oci_distribution::OciServer::new(gw.host()).with_resolver(resolver(gw));
+    if let Some(t) = gw.tls_acceptor() {
+        server = server.with_tls(t);
+    }
+    serve_wire(
+        a,
+        gw,
+        Arc::new(server),
+        a.registry_port,
+        default_port,
+        "the registry",
+    )
 }
 
 fn init_logging(format: &str) {
@@ -368,12 +391,16 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
     if !a.no_amqp {
         start_amqp(a, &gw, default_port)?;
     }
+    if !a.no_registry {
+        start_registry(a, &gw, default_port)?;
+    }
     if let Some(pf) = &a.port_file {
         let doc = json!({
             "http": running.addr.port(),
             "url": gw.host().config().public_base_url,
             "kafka": gw.port("kafka"),
             "amqp": gw.port("amqp"),
+            "registry": gw.port("registry"),
         });
         std::fs::write(pf, doc.to_string())
             .map_err(|e| Failure::Config(format!("port file: {e}")))?;
@@ -443,6 +470,9 @@ fn env_pairs(gw: &Gateway) -> Vec<(String, String)> {
         );
         out.push(("MCLE_EVENTHUB_CONNECTION_STRING".to_string(), cs.clone()));
         out.push(("MCLE_SERVICEBUS_CONNECTION_STRING".to_string(), cs));
+    }
+    if let Some(p) = gw.port("registry") {
+        out.push(("MCLE_REGISTRY".to_string(), format!("{host}:{p}")));
     }
     if let Some(ca) = gw.ca() {
         out.extend(trust_env(&ca));

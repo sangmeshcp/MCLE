@@ -37,3 +37,4 @@ kafka-python
 confluent-kafka
 azure-eventhub
 azure-servicebus
+oras

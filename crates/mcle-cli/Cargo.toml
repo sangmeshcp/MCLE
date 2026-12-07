@@ -27,6 +27,7 @@ mcle-persist.workspace = true
 mcle-sdk.workspace = true
 mcle-wire-amqp.workspace = true
 mcle-wire-kafka.workspace = true
+mcle-wire-oci-distribution.workspace = true
 rsa.workspace = true
 tokio.workspace = true
 tracing.workspace = true

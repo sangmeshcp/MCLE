@@ -110,6 +110,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   - Service Bus over the same AMQP port, on the queue engine: queues, topics and
     subscriptions, peek-lock and receive-and-delete, complete, abandon, dead-letter, lock
     renewal, peek and scheduled messages.
+- **Container registry:** an OCI distribution server (port 5000, or a free port under
+  `mcle run`) for `docker`, `crane`, `oras` and other registry clients. It supports chunked and
+  monolithic uploads, cross-repository mounts, manifests by tag or digest, image indexes, tag
+  and catalog listings, deletes, and the referrers API, with the Docker token flow. ECR runs on
+  it at L2: `GetAuthorizationToken`, image listing, `BatchGetImage`, `PutImage`,
+  `BatchDeleteImage` and the layer upload API.
 - **Objects:** one shared object engine provides versions and delete markers, conditional
   requests, byte ranges, prefix and delimiter listings, and multipart uploads. S3 objects run on
   it at L2, including `ListObjectVersions`, `DeleteObjects` and the multipart operations.

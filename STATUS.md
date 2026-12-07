@@ -19,7 +19,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 53 | 6 | 0 | 0 | 59/59 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | generic | 62 | 53 | 9 | 0 | 0 | 62/62 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 862 | 797 | 65 | 0 | 0 | 862/862 |
-| aws | [Elastic Container Registry](#aws-ecr) | T0 | generic | 62 | 55 | 7 | 0 | 0 | 62/62 |
+| aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 44 | 4 | 14 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 9 | 0 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T1 | custom | 77 | 49 | 28 | 0 | 0 | 77/77 |
@@ -1568,18 +1568,18 @@ Elastic Container Registry — `mcle-svc-aws-ecr` — spec `specs/aws/api/ecr.js
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `BatchCheckLayerAvailability` | L0 | — | `ecr:BatchCheckLayerAvailability` | — | none | control |
-| `BatchDeleteImage` | L0 | — | `ecr:BatchDeleteImage` | — | none | control |
-| `BatchGetImage` | L0 | — | `ecr:BatchGetImage` | — | none | control |
+| `BatchCheckLayerAvailability` | L2 | ✔ | `ecr:BatchCheckLayerAvailability` | custom | none | data |
+| `BatchDeleteImage` | L2 | ✔ | `ecr:BatchDeleteImage` | custom | none | control |
+| `BatchGetImage` | L2 | ✔ | `ecr:BatchGetImage` | custom | none | data |
 | `BatchGetRepositoryScanningConfiguration` | L0 | — | `ecr:BatchGetRepositoryScanningConfiguration` | — | none | control |
-| `CompleteLayerUpload` | L0 | — | `ecr:CompleteLayerUpload` | — | none | control |
+| `CompleteLayerUpload` | L2 | ✔ | `ecr:CompleteLayerUpload` | custom | none | data |
 | `CreatePullThroughCacheRule` | L0 | — | `ecr:CreatePullThroughCacheRule` | — | none | control |
-| `CreateRepository` | L1 | ✔ | `ecr:CreateRepository` | repository:Create | none | control |
+| `CreateRepository` | L2 | ✔ | `ecr:CreateRepository` | repository:Create | none | control |
 | `CreateRepositoryCreationTemplate` | L0 | — | `ecr:CreateRepositoryCreationTemplate` | — | none | control |
 | `DeleteLifecyclePolicy` | L0 | — | `ecr:DeleteLifecyclePolicy` | — | none | control |
 | `DeletePullThroughCacheRule` | L0 | — | `ecr:DeletePullThroughCacheRule` | — | none | control |
 | `DeleteRegistryPolicy` | L0 | — | `ecr:DeleteRegistryPolicy` | — | none | control |
-| `DeleteRepository` | L1 | ✔ | `ecr:DeleteRepository` | repository:Delete | none | control |
+| `DeleteRepository` | L2 | ✔ | `ecr:DeleteRepository` | repository:Delete | none | control |
 | `DeleteRepositoryCreationTemplate` | L0 | — | `ecr:DeleteRepositoryCreationTemplate` | — | none | control |
 | `DeleteRepositoryPolicy` | L0 | — | `ecr:DeleteRepositoryPolicy` | — | none | control |
 | `DeleteSigningConfiguration` | L0 | — | `ecr:DeleteSigningConfiguration` | — | none | control |
@@ -1587,29 +1587,29 @@ Elastic Container Registry — `mcle-svc-aws-ecr` — spec `specs/aws/api/ecr.js
 | `DescribeImageReplicationStatus` | L0 | — | `ecr:DescribeImageReplicationStatus` | — | none | control |
 | `DescribeImageScanFindings` | L0 | — | `ecr:DescribeImageScanFindings` | — | none | control |
 | `DescribeImageSigningStatus` | L0 | — | `ecr:DescribeImageSigningStatus` | — | none | control |
-| `DescribeImages` | L0 | — | `ecr:DescribeImages` | — | none | control |
+| `DescribeImages` | L2 | ✔ | `ecr:DescribeImages` | custom | none | control |
 | `DescribePullThroughCacheRules` | L0 | — | `ecr:DescribePullThroughCacheRules` | — | none | control |
 | `DescribeRegistry` | L0 | — | `ecr:DescribeRegistry` | — | none | control |
 | `DescribeReplicationBackfillResults` | L0 | — | `ecr:DescribeReplicationBackfillResults` | — | none | control |
-| `DescribeRepositories` | L1 | ✔ | `ecr:DescribeRepositories` | repository:List | none | control |
+| `DescribeRepositories` | L2 | ✔ | `ecr:DescribeRepositories` | repository:List | none | control |
 | `DescribeRepositoryCreationTemplates` | L0 | — | `ecr:DescribeRepositoryCreationTemplates` | — | none | control |
 | `GetAccountSetting` | L0 | — | `ecr:GetAccountSetting` | — | none | control |
-| `GetAuthorizationToken` | L0 | — | `ecr:GetAuthorizationToken` | — | none | control |
-| `GetDownloadUrlForLayer` | L0 | — | `ecr:GetDownloadUrlForLayer` | — | none | control |
+| `GetAuthorizationToken` | L2 | ✔ | `ecr:GetAuthorizationToken` | custom | none | control |
+| `GetDownloadUrlForLayer` | L2 | ✔ | `ecr:GetDownloadUrlForLayer` | custom | none | data |
 | `GetLifecyclePolicy` | L1 | ✔ | `ecr:GetLifecyclePolicy` | repository:Read | none | control |
 | `GetLifecyclePolicyPreview` | L0 | — | `ecr:GetLifecyclePolicyPreview` | — | none | control |
 | `GetRegistryPolicy` | L0 | — | `ecr:GetRegistryPolicy` | — | none | control |
 | `GetRegistryScanningConfiguration` | L0 | — | `ecr:GetRegistryScanningConfiguration` | — | none | control |
 | `GetRepositoryPolicy` | L1 | ✔ | `ecr:GetRepositoryPolicy` | repository:Read | none | control |
 | `GetSigningConfiguration` | L0 | — | `ecr:GetSigningConfiguration` | — | none | control |
-| `InitiateLayerUpload` | L0 | — | `ecr:InitiateLayerUpload` | — | none | control |
+| `InitiateLayerUpload` | L2 | ✔ | `ecr:InitiateLayerUpload` | custom | none | data |
 | `ListImageReferrers` | L0 | — | `ecr:ListImageReferrers` | — | none | control |
-| `ListImages` | L0 | — | `ecr:ListImages` | — | none | control |
+| `ListImages` | L2 | ✔ | `ecr:ListImages` | custom | none | control |
 | `ListPullTimeUpdateExclusions` | L0 | — | `ecr:ListPullTimeUpdateExclusions` | — | none | control |
 | `ListReplicationBackfills` | L0 | — | `ecr:ListReplicationBackfills` | — | none | control |
 | `ListTagsForResource` | L1 | ✔ | `ecr:ListTagsForResource` | repository:Read | none | control |
 | `PutAccountSetting` | L0 | — | `ecr:PutAccountSetting` | — | none | control |
-| `PutImage` | L0 | — | `ecr:PutImage` | — | none | control |
+| `PutImage` | L2 | ✔ | `ecr:PutImage` | custom | none | data |
 | `PutImageScanningConfiguration` | L0 | — | `ecr:PutImageScanningConfiguration` | — | none | control |
 | `PutImageTagMutability` | L0 | — | `ecr:PutImageTagMutability` | — | none | control |
 | `PutLifecyclePolicy` | L0 | — | `ecr:PutLifecyclePolicy` | — | none | control |
@@ -1628,7 +1628,7 @@ Elastic Container Registry — `mcle-svc-aws-ecr` — spec `specs/aws/api/ecr.js
 | `UpdateImageStorageClass` | L0 | — | `ecr:UpdateImageStorageClass` | — | none | control |
 | `UpdatePullThroughCacheRule` | L0 | — | `ecr:UpdatePullThroughCacheRule` | — | none | control |
 | `UpdateRepositoryCreationTemplate` | L0 | — | `ecr:UpdateRepositoryCreationTemplate` | — | none | control |
-| `UploadLayerPart` | L0 | — | `ecr:UploadLayerPart` | — | none | control |
+| `UploadLayerPart` | L2 | ✔ | `ecr:UploadLayerPart` | custom | none | data |
 | `ValidatePullThroughCacheRule` | L0 | — | `ecr:ValidatePullThroughCacheRule` | — | none | control |
 
 ### aws-ecs

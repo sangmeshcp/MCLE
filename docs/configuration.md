@@ -9,7 +9,7 @@ its variable. `mcle start`, `mcle run` and `mcle tf` share the server settings b
 |---|---|---|---|
 | `--bind` | `MCLE_BIND` | `127.0.0.1` | Address to listen on. The container image sets `0.0.0.0`. |
 | `--port` | `MCLE_PORT` | `4700` (`start`); a free port (`run`, `tf`) | Port for HTTP and HTTPS. `0` picks a free port. |
-| `--port-file` | `MCLE_PORT_FILE` | — | Once listening, write `{"http": <port>, "url": ..., "kafka": <port>, "amqp": <port>}` to this file. |
+| `--port-file` | `MCLE_PORT_FILE` | — | Once listening, write `{"http": <port>, "url": ..., "kafka": <port>, "amqp": <port>, "registry": <port>}` to this file. |
 | `--public-host` | `MCLE_PUBLIC_HOST` | `localhost` | Hostname used in URLs MCLE generates, such as a Compose or CI service alias. |
 | `--clouds` | `MCLE_CLOUDS` | all compiled in | Comma-separated clouds to enable: `aws,azure,gcp,oci,ibm`. |
 | `--iam` | `MCLE_IAM` | `audit` | Access control mode: `off`, `audit` or `enforce` (see [IAM](#iam)). |
@@ -25,6 +25,8 @@ its variable. `mcle start`, `mcle run` and `mcle tf` share the server settings b
 | `--no-kafka` | `MCLE_NO_KAFKA` | off | Do not serve the Kafka protocol. |
 | `--amqp-port` | `MCLE_AMQP_PORT` | `5672` (`start`); a free port (`run`, `tf`, `--port 0`) | Port for AMQP 1.0 (Event Hubs and Service Bus). `0` picks a free port. |
 | `--no-amqp` | `MCLE_NO_AMQP` | off | Do not serve AMQP. |
+| `--registry-port` | `MCLE_REGISTRY_PORT` | `5000` (`start`); a free port (`run`, `tf`, `--port 0`) | Port for the container registry (OCI distribution API). `0` picks a free port. |
+| `--no-registry` | `MCLE_NO_REGISTRY` | off | Do not serve the container registry. |
 
 `mcle run` and `mcle tf` add coverage settings ([Testing and CI](testing.md)). `mcle tf` also
 adds Terraform settings ([Terraform](terraform.md)).
@@ -163,6 +165,30 @@ and `maxDeliveryCount`; others are created on first use with a 60-second lock an
 deliveries. A topic's messages go to its subscriptions, which are read at
 `{topic}/Subscriptions/{name}`. Sessions, deferral and filter rules are not supported yet. See
 [0034](decisions/0034-service-bus-amqp.md).
+
+## Container registry
+
+`mcle start` serves the OCI distribution API on port 5000, so `docker`, `podman`, `crane`,
+`oras` and `helm` can push and pull images. Like Kafka, it uses a free port with `--port 0` and
+under `mcle run` and `mcle tf`. The port is `ports.registry` in `/_mcle/info`, and `mcle run`
+exports `MCLE_REGISTRY` as `host:port`. Docker treats `localhost` registries as insecure, so
+no TLS setup is needed:
+
+```
+docker tag app localhost:5000/team/app:v1
+docker push localhost:5000/team/app:v1
+```
+
+Clients follow the usual token flow: an unauthenticated request gets a `Bearer` challenge
+naming `/token` on the registry port, and every request for a token succeeds. A user name or
+password that is a sandbox access key selects that sandbox. That includes the token from ECR
+`GetAuthorizationToken`, whose password is the caller's access key, so
+`aws ecr get-login-password | docker login --username AWS --password-stdin localhost:5000`
+logs in to the caller's sandbox. Repositories are created on first push.
+
+ECR's image APIs read the same repositories. `repositoryUri` and `proxyEndpoint` point at the
+local registry, and `GetDownloadUrlForLayer` returns a registry URL that needs no credentials.
+See [0035](decisions/0035-registry.md).
 
 ## Determinism
 
