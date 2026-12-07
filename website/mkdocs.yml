@@ -1,0 +1,98 @@
+site_name: MCLE
+site_description: A local emulator for AWS, Azure, Google Cloud, Oracle Cloud and IBM Cloud.
+site_url: https://sangmeshcp.github.io/MCLE/
+repo_url: https://github.com/sangmeshcp/MCLE
+repo_name: sangmeshcp/MCLE
+edit_uri: edit/main/docs/
+copyright: Apache License 2.0. Not affiliated with or endorsed by any cloud provider.
+
+docs_dir: ../docs
+site_dir: ../target/docs-site
+hooks:
+  - hooks.py
+
+exclude_docs: |
+  /README.md
+
+not_in_nav: |
+  decisions/0*.md
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Guides:
+      - Installation: installation.md
+      - Getting started: getting-started.md
+      - Configuration: configuration.md
+      - Identity: identity.md
+      - Testing and CI: testing.md
+      - Terraform: terraform.md
+  - Services:
+      - services/index.md
+      - Object storage: services/storage.md
+      - Messaging and streaming: services/messaging.md
+      - Functions: services/functions.md
+      - Secrets, keys and configuration: services/secrets.md
+      - Databases: services/databases.md
+      - Container registries: services/registry.md
+      - Logs, metrics and traces: services/telemetry.md
+      - DNS and load balancers: services/networking.md
+  - Reference:
+      - Compatibility: compatibility.md
+      - Service status: reference/status.md
+      - Changelog: reference/changelog.md
+  - Development:
+      - Contributing: reference/contributing.md
+      - Design: reference/design.md
+      - Decision records: decisions/README.md

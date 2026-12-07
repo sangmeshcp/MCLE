@@ -179,6 +179,19 @@ then `cargo xtask bundle`.
   alternate. If the versions' request shapes differ, the facade accepts both (see
   `services/oci/functions`); `ctx.api_version` says which version the client asked for.
 
+## Documentation
+
+Guides live in `docs/` and are published at <https://sangmeshcp.github.io/MCLE/> from `main`.
+To preview the site:
+
+```sh
+pip install -r website/requirements.txt
+mkdocs serve --config-file website/mkdocs.yml
+```
+
+The build runs with `--strict` in CI, so broken links fail it. New pages need an entry in the
+`nav` of `website/mkdocs.yml`. See [0042](docs/decisions/0042-docs-site.md).
+
 ## Rules
 
 - `cargo fmt`, `cargo clippy -- -D warnings`, `cargo xtask ci` must pass.

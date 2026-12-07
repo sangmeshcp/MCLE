@@ -11,7 +11,7 @@ CLIs and Terraform providers work unchanged, so there's no cloud account, cost o
 [![Release](https://img.shields.io/github/v/release/sangmeshcp/MCLE?include_prereleases&sort=semver)](https://github.com/sangmeshcp/MCLE/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-[Documentation](docs/README.md) ·
+[Documentation](https://sangmeshcp.github.io/MCLE/) ·
 [Getting started](docs/getting-started.md) ·
 [Service coverage](STATUS.md) ·
 [Contributing](CONTRIBUTING.md) ·
@@ -33,6 +33,11 @@ CLIs and Terraform providers work unchanged, so there's no cloud account, cost o
   published API specifications. Official SDKs and providers see the responses they expect.
 - **Terraform unchanged.** `mcle tf` runs `terraform` against the emulator with plain provider
   blocks. The 50 most-used resource types of each major provider are tested on every change.
+- **Working data planes.** Objects, queues, topics, streams, functions, secrets, keys,
+  document databases, container images, logs, metrics and DNS behave as in each cloud, backed
+  by shared engines. Kafka, AMQP 1.0 (Event Hubs and Service Bus), the OCI distribution API and
+  DNS are served on their own ports. Relational databases and caches run as optional Docker or
+  Podman sidecars, or against a server you provide.
 - **Real identity and access control.** STS, Entra ID, Google OAuth and STS, OCI instance and
   resource principals, and IBM IAM tokens all work. Policies from each cloud can be evaluated
   in `audit` or `enforce` mode.
@@ -100,6 +105,8 @@ has. That file is generated from the code and the tests that back each level.
 
 ## Documentation
 
+The full documentation is at **<https://sangmeshcp.github.io/MCLE/>**.
+
 | Guide | Contents |
 |---|---|
 | [Installation](docs/installation.md) | Binaries, container image, building from source, verifying releases |
@@ -109,6 +116,7 @@ has. That file is generated from the code and the tests that back each level.
 | [Terraform](docs/terraform.md) | `mcle tf`, supported providers and versions |
 | [Identity](docs/identity.md) | Token, metadata and federation endpoints for each cloud |
 | [Compatibility](docs/compatibility.md) | Fidelity levels, supported client versions, how upstream API changes are tracked |
+| [Services](docs/services/index.md) | Object storage, messaging, functions, secrets and keys, databases, registries, telemetry, DNS |
 | [Architecture](DESIGN.md) | Design and extension model |
 | [Decision records](docs/decisions/README.md) | Why things are the way they are |
 

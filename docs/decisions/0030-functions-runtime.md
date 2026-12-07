@@ -77,7 +77,7 @@ their deployment and invocation shapes onto it.
 
 - A container backend for image-based functions (Lambda container images, OCI Functions,
   Code Engine code bundles from a registry).
-- Lambda function URLs, layers, destinations and CloudWatch Logs delivery.
+- Lambda layers, destinations and CloudWatch Logs delivery. (Function URLs arrived later; see [0041](0041-http-endpoints.md).)
 - Cloud Functions triggers other than Pub/Sub, and first-generation functions.
 - Azure Functions triggers other than HTTP, and the function key checks on calls.
 - Code Engine function bindings to other services.
