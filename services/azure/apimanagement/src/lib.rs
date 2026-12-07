@@ -51,6 +51,8 @@ pub struct ApiManagement {
     generic: GenericCrudFacade,
     host: Host,
     settings: std::sync::Mutex<()>,
+    /// Serializes service create, restore, delete and purge so tombstones stay consistent.
+    lifecycle: tokio::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -68,6 +70,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         host: host.clone(),
         settings: std::sync::Mutex::new(()),
+        lifecycle: tokio::sync::Mutex::new(()),
     })
 }
 
@@ -260,6 +263,14 @@ impl ServiceFacade for ApiManagement {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let lifecycle = meta.name == "DeletedServices_Purge"
+            || meta.crud.is_some_and(|b| {
+                b.resource == SERVICE && matches!(b.verb, CrudVerb::Upsert | CrudVerb::Delete)
+            });
+        let _lifecycle = match lifecycle {
+            true => Some(self.lifecycle.lock().await),
+            false => None,
+        };
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
         let id = arm_id(&input.path);

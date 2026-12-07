@@ -119,6 +119,20 @@ def test_api_management(sandbox):
     assert call("GET", f"{SUB}/providers/Microsoft.ApiManagement/deletedservices", api)["value"] == []
     assert call("GET", svc, api)["name"] == "apim1"
 
+    deleted_list = f"{SUB}/providers/Microsoft.ApiManagement/deletedservices"
+    for _ in range(5):
+        with ThreadPoolExecutor(2) as pool:
+            jobs = [pool.submit(call, "DELETE", svc, api, None, (200, 202, 204, 404)),
+                    pool.submit(call, "PUT", svc, api, {"location": "eastus", "properties": {"restore": True}},
+                                (200, 201, 404, 409))]
+            for j in jobs:
+                j.result()
+        live = call("GET", svc, api, ok=(200, 404)).get("name") == "apim1"
+        tombstones = call("GET", deleted_list, api)["value"]
+        assert live != bool(tombstones), (live, tombstones)
+        if not live:
+            call("PUT", svc, api, {"location": "eastus", "properties": {"restore": True}})
+
 
 def test_cognitive_workbook_budget_saved_search(sandbox):
     call = arm(sandbox)
