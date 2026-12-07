@@ -40,3 +40,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0033](0033-amqp-wire.md) | The AMQP wire server for Event Hubs |
 | [0034](0034-service-bus-amqp.md) | Service Bus over AMQP |
 | [0035](0035-registry.md) | The registry engine and OCI distribution server |
+| [0036](0036-kvdoc.md) | The kvdoc engine and DynamoDB items |

@@ -1,0 +1,19 @@
+[package]
+name = "mcle-engine-kvdoc"
+description = "MCLE engine: key-value and document items with conditional and transactional writes, ordered partitions, secondary index keys, TTL and change streams."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mcle-sdk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+mcle-core.workspace = true
+
+[lints]
+workspace = true

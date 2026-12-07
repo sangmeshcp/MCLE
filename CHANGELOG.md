@@ -9,6 +9,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **DynamoDB:** items, queries, scans, secondary indexes, batches, transactions, time to live
+  and DynamoDB Streams, on a new key-value document engine.
 - **Terraform:** `mcle tf` runs Terraform or OpenTofu against the emulator with unmodified
   provider blocks. Emulator state is kept between runs in `.mcle/state.json`.
 - **Terraform coverage:** the 50 most-used resource types pass `apply`, `plan` and `destroy` for

@@ -19,6 +19,15 @@ status = "vendored"
 
 
 [[spec]]
+path = "specs/aws/api/dynamodbstreams.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/dynamodb-streams/service/2012-08-10/dynamodb-streams-2012-08-10.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/aws/api/dynamodb.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json"
 format = "smithy"

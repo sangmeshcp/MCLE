@@ -1,0 +1,48 @@
+# 0036 — The kvdoc engine and DynamoDB items
+
+Date: 2026-12-07 · Status: accepted
+
+Key-value and document databases share one engine, `engines/kvdoc`. DynamoDB is its first
+facade; Cosmos DB, Azure Tables, Firestore, Datastore, OCI NoSQL and Cloudant are to follow.
+
+## Decision
+
+- **Engine model.**
+  - A container holds records keyed by a partition key and an optional sort key. Keys are
+    strings, numbers or bytes. Numbers compare as decimals, not as strings or floats.
+  - The engine keeps the document as JSON without interpreting it. The facade computes
+    secondary index keys and the expiry time and hands them to the engine with each write.
+  - Reads are by key, by partition with a sort-key range (`=`, `<`, `<=`, `>`, `>=`,
+    between, prefix), or by full scan, on the base table or on an index.
+- **Writes.** `write` takes a batch. Each entry has a function that sees the current record
+  and decides to put, delete or keep it, or refuses the write. The batch is applied
+  atomically under one lock: if any entry refuses, nothing is written and the refusal names
+  the entry. Conditions, transactions and `ReturnValues` all use this path.
+- **Change records.** When a container's stream is on, every write appends a record with
+  its sequence number, kind, and old and new documents. Records older than 24 hours are
+  trimmed. Rebuilding an index does not create records.
+- **Time to live.** Expired records are removed when the container is next read, and the
+  removals are recorded as changes marked `expired`. There is no background sweeper.
+- **Table metadata.** Tables stay in the CRUD engine, so `CreateTable`, `DescribeTable` and
+  `DeleteTable` and the Terraform provider's reads keep working. The DynamoDB facade reads a
+  table's key schema, indexes, TTL and stream settings from the CRUD record. The container
+  id is the table's record id.
+- **Expressions.** Condition, key condition, filter, update and projection expressions are
+  parsed in the DynamoDB facade. They are DynamoDB's language, not engine semantics.
+- **DynamoDB Streams** is its own service, `services/aws/dynamodbstreams`, because it has
+  its own API model. It reads the same change records. Each stream has one shard. A shard
+  iterator encodes the stream ARN and the last sequence number read.
+- **Error fields.** Some AWS errors carry extra members, such as `CancellationReasons` on
+  `TransactionCanceledException` and `Item` on `ConditionalCheckFailedException`. The AWS
+  adapter now copies `details.fields` from a `CloudError` into the JSON error body.
+
+## Spec
+
+The DynamoDB Streams model comes from `aws/api-models-aws`, the Apache-2.0 source already
+used for `dynamodb.json`, at the same ref. It is recorded in `specs/specs.lock`.
+
+## Consequences
+
+- Throughput, capacity units and partition limits are not modelled. Consumed capacity is
+  not returned.
+- PartiQL, backups, global tables and import/export are not implemented.

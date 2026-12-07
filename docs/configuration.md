@@ -199,6 +199,31 @@ The other clouds' registry APIs also read the same repositories:
 
 See [0035](decisions/0035-registry.md).
 
+## DynamoDB
+
+DynamoDB tables keep their items in the `kvdoc` engine. Item writes and reads work through the
+SDKs, the CLI and Terraform:
+
+- `PutItem`, `GetItem`, `UpdateItem` and `DeleteItem`, with condition, update and projection
+  expressions, `ReturnValues` and `ReturnValuesOnConditionCheckFailure`.
+- `Query` and `Scan` over the table and its global and local secondary indexes, with key
+  conditions, filters, `Limit`, pagination, `Select` and parallel scan segments.
+- `BatchGetItem`, `BatchWriteItem`, `TransactWriteItems` and `TransactGetItems`. A cancelled
+  transaction reports `CancellationReasons` per item.
+- `UpdateTable` adds and removes global secondary indexes, which are filled from the existing
+  items, and turns streams on and off.
+- Time to live: items whose TTL attribute is in the past are removed the next time the table
+  is read.
+
+Numbers are stored as decimals and compared numerically, and an item is limited to 400 KB.
+
+With `StreamSpecification` set, every change is recorded. DynamoDB Streams (`ListStreams`,
+`DescribeStream`, `GetShardIterator`, `GetRecords`) reads the records, with one shard per
+stream. Records are kept for 24 hours. Removals by TTL carry the `dynamodb.amazonaws.com`
+user identity.
+
+See [0036](decisions/0036-kvdoc.md).
+
 ## Determinism
 
 Use `--seed` and `--clock fixed:...` together for reproducible tests. Generated IDs, ARNs,

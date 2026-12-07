@@ -16,6 +16,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "cloudfront", "aws-cloudfront"),
     ("aws", "cloudwatch", "aws-cloudwatch"),
     ("aws", "dynamodb", "aws-dynamodb"),
+    ("aws", "dynamodbstreams", "aws-dynamodbstreams"),
     ("aws", "ec2", "aws-ec2"),
     ("aws", "ecr", "aws-ecr"),
     ("aws", "ecs", "aws-ecs"),
@@ -175,6 +176,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-dynamodb")]
         p.services
             .push(mcle_svc_aws_dynamodb::facade(host, &*adapter));
+        #[cfg(feature = "aws-dynamodbstreams")]
+        p.services
+            .push(mcle_svc_aws_dynamodbstreams::facade(host, &*adapter));
         #[cfg(feature = "aws-ec2")]
         p.services.push(mcle_svc_aws_ec2::facade(host, &*adapter));
         #[cfg(feature = "aws-ecr")]

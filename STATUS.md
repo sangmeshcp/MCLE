@@ -17,7 +17,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 38 | 0 | 0 | 68/68 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 117 | 50 | 0 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 53 | 6 | 0 | 0 | 59/59 |
-| aws | [DynamoDB](#aws-dynamodb) | T0 | generic | 62 | 53 | 9 | 0 | 0 | 62/62 |
+| aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 4 | 16 | 0 | 62/62 |
+| aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 862 | 797 | 65 | 0 | 0 | 862/862 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 44 | 4 | 14 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 9 | 0 | 0 | 88/88 |
@@ -631,16 +632,16 @@ DynamoDB — `mcle-svc-aws-dynamodb` — spec `specs/aws/api/dynamodb.json` (smi
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `BatchExecuteStatement` | L0 | — | `dynamodb:BatchExecuteStatement` | — | none | control |
-| `BatchGetItem` | L0 | — | `dynamodb:BatchGetItem` | — | none | control |
-| `BatchWriteItem` | L0 | — | `dynamodb:BatchWriteItem` | — | none | control |
+| `BatchGetItem` | L2 | ✔ | `dynamodb:BatchGetItem` | custom | none | control |
+| `BatchWriteItem` | L2 | ✔ | `dynamodb:BatchWriteItem` | custom | none | control |
 | `CancelBulkOperation` | L0 | — | `dynamodb:CancelBulkOperation` | — | none | control |
 | `CreateBackup` | L0 | — | `dynamodb:CreateBackup` | — | none | control |
 | `CreateGlobalTable` | L0 | — | `dynamodb:CreateGlobalTable` | — | none | control |
-| `CreateTable` | L1 | ✔ | `dynamodb:CreateTable` | table:Create | none | control |
+| `CreateTable` | L2 | ✔ | `dynamodb:CreateTable` | table:Create | none | control |
 | `DeleteBackup` | L0 | — | `dynamodb:DeleteBackup` | — | none | control |
-| `DeleteItem` | L0 | — | `dynamodb:DeleteItem` | — | none | control |
+| `DeleteItem` | L2 | ✔ | `dynamodb:DeleteItem` | custom | none | control |
 | `DeleteResourcePolicy` | L0 | — | `dynamodb:DeleteResourcePolicy` | — | none | control |
-| `DeleteTable` | L1 | ✔ | `dynamodb:DeleteTable` | table:Delete | none | control |
+| `DeleteTable` | L2 | ✔ | `dynamodb:DeleteTable` | table:Delete | none | control |
 | `DescribeBackup` | L0 | — | `dynamodb:DescribeBackup` | — | none | control |
 | `DescribeBulkOperation` | L0 | — | `dynamodb:DescribeBulkOperation` | — | none | control |
 | `DescribeContinuousBackups` | L1 | ✔ | `dynamodb:DescribeContinuousBackups` | table:Read | none | control |
@@ -652,15 +653,15 @@ DynamoDB — `mcle-svc-aws-dynamodb` — spec `specs/aws/api/dynamodb.json` (smi
 | `DescribeImport` | L0 | — | `dynamodb:DescribeImport` | — | none | control |
 | `DescribeKinesisStreamingDestination` | L0 | — | `dynamodb:DescribeKinesisStreamingDestination` | — | none | control |
 | `DescribeLimits` | L0 | — | `dynamodb:DescribeLimits` | — | none | control |
-| `DescribeTable` | L1 | ✔ | `dynamodb:DescribeTable` | table:Read | none | control |
+| `DescribeTable` | L2 | ✔ | `dynamodb:DescribeTable` | table:Read | none | control |
 | `DescribeTableReplicaAutoScaling` | L0 | — | `dynamodb:DescribeTableReplicaAutoScaling` | — | none | control |
-| `DescribeTimeToLive` | L1 | ✔ | `dynamodb:DescribeTimeToLive` | table:Read | none | control |
+| `DescribeTimeToLive` | L2 | ✔ | `dynamodb:DescribeTimeToLive` | custom | none | control |
 | `DisableKinesisStreamingDestination` | L0 | — | `dynamodb:DisableKinesisStreamingDestination` | — | none | control |
 | `EnableKinesisStreamingDestination` | L0 | — | `dynamodb:EnableKinesisStreamingDestination` | — | none | control |
 | `ExecuteStatement` | L0 | — | `dynamodb:ExecuteStatement` | — | none | control |
 | `ExecuteTransaction` | L0 | — | `dynamodb:ExecuteTransaction` | — | none | control |
 | `ExportTableToPointInTime` | L0 | — | `dynamodb:ExportTableToPointInTime` | — | none | control |
-| `GetItem` | L0 | — | `dynamodb:GetItem` | — | none | control |
+| `GetItem` | L2 | ✔ | `dynamodb:GetItem` | custom | none | control |
 | `GetResourcePolicy` | L0 | — | `dynamodb:GetResourcePolicy` | — | none | control |
 | `ImportTable` | L0 | — | `dynamodb:ImportTable` | — | none | control |
 | `ListBackups` | L0 | — | `dynamodb:ListBackups` | — | none | control |
@@ -671,27 +672,38 @@ DynamoDB — `mcle-svc-aws-dynamodb` — spec `specs/aws/api/dynamodb.json` (smi
 | `ListImports` | L0 | — | `dynamodb:ListImports` | — | none | control |
 | `ListTables` | L1 | ✔ | `dynamodb:ListTables` | table:List | none | control |
 | `ListTagsOfResource` | L1 | ✔ | `dynamodb:ListTagsOfResource` | table:Read | none | control |
-| `PutItem` | L0 | — | `dynamodb:PutItem` | — | none | control |
+| `PutItem` | L2 | ✔ | `dynamodb:PutItem` | custom | none | control |
 | `PutResourcePolicy` | L0 | — | `dynamodb:PutResourcePolicy` | — | none | control |
-| `Query` | L0 | — | `dynamodb:Query` | — | none | control |
+| `Query` | L2 | ✔ | `dynamodb:Query` | custom | none | control |
 | `RestoreTableFromBackup` | L0 | — | `dynamodb:RestoreTableFromBackup` | — | none | control |
 | `RestoreTableToPointInTime` | L0 | — | `dynamodb:RestoreTableToPointInTime` | — | none | control |
-| `Scan` | L0 | — | `dynamodb:Scan` | — | none | control |
+| `Scan` | L2 | ✔ | `dynamodb:Scan` | custom | none | control |
 | `SearchVectors` | L0 | — | `dynamodb:SearchVectors` | — | none | control |
 | `StartBulkPutItems` | L0 | — | `dynamodb:StartBulkPutItems` | — | none | control |
 | `TagResource` | L1 | ✔ | `dynamodb:TagResource` | table:Update | none | control |
-| `TransactGetItems` | L0 | — | `dynamodb:TransactGetItems` | — | none | control |
-| `TransactWriteItems` | L0 | — | `dynamodb:TransactWriteItems` | — | none | control |
+| `TransactGetItems` | L2 | ✔ | `dynamodb:TransactGetItems` | custom | none | control |
+| `TransactWriteItems` | L2 | ✔ | `dynamodb:TransactWriteItems` | custom | none | control |
 | `UntagResource` | L0 | — | `dynamodb:UntagResource` | — | none | control |
 | `UpdateContinuousBackups` | L0 | — | `dynamodb:UpdateContinuousBackups` | — | none | control |
 | `UpdateContributorInsights` | L0 | — | `dynamodb:UpdateContributorInsights` | — | none | control |
 | `UpdateGlobalTable` | L0 | — | `dynamodb:UpdateGlobalTable` | — | none | control |
 | `UpdateGlobalTableSettings` | L0 | — | `dynamodb:UpdateGlobalTableSettings` | — | none | control |
-| `UpdateItem` | L0 | — | `dynamodb:UpdateItem` | — | none | control |
+| `UpdateItem` | L2 | ✔ | `dynamodb:UpdateItem` | custom | none | control |
 | `UpdateKinesisStreamingDestination` | L0 | — | `dynamodb:UpdateKinesisStreamingDestination` | — | none | control |
-| `UpdateTable` | L1 | ✔ | `dynamodb:UpdateTable` | table:Update | none | control |
+| `UpdateTable` | L2 | ✔ | `dynamodb:UpdateTable` | custom | none | control |
 | `UpdateTableReplicaAutoScaling` | L0 | — | `dynamodb:UpdateTableReplicaAutoScaling` | — | none | control |
-| `UpdateTimeToLive` | L0 | — | `dynamodb:UpdateTimeToLive` | — | none | control |
+| `UpdateTimeToLive` | L2 | ✔ | `dynamodb:UpdateTimeToLive` | custom | none | control |
+
+### aws-dynamodbstreams
+
+DynamoDB Streams — `mcle-svc-aws-dynamodbstreams` — spec `specs/aws/api/dynamodbstreams.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2012-08-10), protocol `awsJson1_0`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `DescribeStream` | L2 | ✔ | `dynamodb:DescribeStream` | custom | none | data |
+| `GetRecords` | L2 | ✔ | `dynamodb:GetRecords` | custom | none | data |
+| `GetShardIterator` | L2 | ✔ | `dynamodb:GetShardIterator` | custom | none | data |
+| `ListStreams` | L2 | ✔ | `dynamodb:ListStreams` | custom | none | data |
 
 ### aws-ec2
 

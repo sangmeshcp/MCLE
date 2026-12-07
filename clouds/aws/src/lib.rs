@@ -383,9 +383,18 @@ impl CloudAdapter for AwsAdapter {
                             .into(),
                     ),
                 ],
-                body: Body::Json(
-                    json!({"__type": code, "message": err.message, "Message": err.message}),
-                ),
+                body: Body::Json({
+                    let mut b =
+                        json!({"__type": code, "message": err.message, "Message": err.message});
+                    // Modelled error members beyond the message, e.g. DynamoDB's
+                    // `CancellationReasons`.
+                    if let (Some(o), Some(extra)) =
+                        (b.as_object_mut(), err.details["fields"].as_object())
+                    {
+                        o.extend(extra.clone());
+                    }
+                    b
+                }),
             },
         }
     }

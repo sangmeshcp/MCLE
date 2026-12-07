@@ -23,6 +23,7 @@ mcle-svc-aws-autoscaling = { path = "../../services/aws/autoscaling", optional =
 mcle-svc-aws-cloudfront = { path = "../../services/aws/cloudfront", optional = true }
 mcle-svc-aws-cloudwatch = { path = "../../services/aws/cloudwatch", optional = true }
 mcle-svc-aws-dynamodb = { path = "../../services/aws/dynamodb", optional = true }
+mcle-svc-aws-dynamodbstreams = { path = "../../services/aws/dynamodbstreams", optional = true }
 mcle-svc-aws-ec2 = { path = "../../services/aws/ec2", optional = true }
 mcle-svc-aws-ecr = { path = "../../services/aws/ecr", optional = true }
 mcle-svc-aws-ecs = { path = "../../services/aws/ecs", optional = true }
@@ -165,6 +166,7 @@ aws-autoscaling = ["cloud-aws", "dep:mcle-svc-aws-autoscaling"]
 aws-cloudfront = ["cloud-aws", "dep:mcle-svc-aws-cloudfront"]
 aws-cloudwatch = ["cloud-aws", "dep:mcle-svc-aws-cloudwatch"]
 aws-dynamodb = ["cloud-aws", "dep:mcle-svc-aws-dynamodb"]
+aws-dynamodbstreams = ["cloud-aws", "dep:mcle-svc-aws-dynamodbstreams"]
 aws-ec2 = ["cloud-aws", "dep:mcle-svc-aws-ec2"]
 aws-ecr = ["cloud-aws", "dep:mcle-svc-aws-ecr"]
 aws-ecs = ["cloud-aws", "dep:mcle-svc-aws-ecs"]
@@ -292,7 +294,7 @@ oci-secrets = ["cloud-oci", "dep:mcle-svc-oci-secrets"]
 oci-streaming = ["cloud-oci", "dep:mcle-svc-oci-streaming"]
 oci-vault = ["cloud-oci", "dep:mcle-svc-oci-vault"]
 oci-workrequests = ["cloud-oci", "dep:mcle-svc-oci-workrequests"]
-all-aws = ["cloud-aws", "aws-acm", "aws-appconfig", "aws-appconfigdata", "aws-applicationautoscaling", "aws-autoscaling", "aws-cloudfront", "aws-cloudwatch", "aws-dynamodb", "aws-ec2", "aws-ecr", "aws-ecs", "aws-eks", "aws-elasticache", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kinesis", "aws-kms", "aws-lambda", "aws-logs", "aws-organizations", "aws-route53", "aws-s3", "aws-s3control", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts", "aws-wafv2"]
+all-aws = ["cloud-aws", "aws-acm", "aws-appconfig", "aws-appconfigdata", "aws-applicationautoscaling", "aws-autoscaling", "aws-cloudfront", "aws-cloudwatch", "aws-dynamodb", "aws-dynamodbstreams", "aws-ec2", "aws-ecr", "aws-ecs", "aws-eks", "aws-elasticache", "aws-elbv2", "aws-events", "aws-iam", "aws-imds", "aws-kinesis", "aws-kms", "aws-lambda", "aws-logs", "aws-organizations", "aws-route53", "aws-s3", "aws-s3control", "aws-secretsmanager", "aws-sns", "aws-sqs", "aws-ssm", "aws-sts", "aws-wafv2"]
 all-azure = ["cloud-azure", "azure-appconfigdata", "azure-appconfiguration", "azure-appinsights", "azure-arm", "azure-authorization", "azure-blob", "azure-compute", "azure-containerapps", "azure-containerservice", "azure-cosmosdb", "azure-dns", "azure-entra", "azure-eventgrid", "azure-eventgriddata", "azure-eventhub", "azure-functions", "azure-keyvault", "azure-keyvaultdata", "azure-loadbalancer", "azure-loganalytics", "azure-managedidentity", "azure-msi", "azure-postgresql", "azure-privatedns", "azure-queue", "azure-redis", "azure-servicebus", "azure-sql", "azure-storage", "azure-web"]
 all-gcp = ["cloud-gcp", "gcp-artifactregistry", "gcp-bigquery", "gcp-cloudfunctions", "gcp-cloudkms", "gcp-cloudresourcemanager", "gcp-cloudscheduler", "gcp-cloudtasks", "gcp-compute", "gcp-container", "gcp-dns", "gcp-iam", "gcp-iamcredentials", "gcp-iamv2", "gcp-logging", "gcp-metadata", "gcp-monitoring", "gcp-oauth2", "gcp-parametermanager", "gcp-pubsub", "gcp-redis", "gcp-run", "gcp-runv1", "gcp-secretmanager", "gcp-servicenetworking", "gcp-serviceusage", "gcp-sql", "gcp-storage", "gcp-sts", "gcp-vpcaccess"]
 all-ibm = ["cloud-ibm", "ibm-appconfiguration", "ibm-atracker", "ibm-cbr", "ibm-codeengine", "ibm-containerregistry", "ibm-cos", "ibm-cosconfig", "ibm-dnssvcs", "ibm-eventnotifications", "ibm-globalcatalog", "ibm-globaltagging", "ibm-iamaccessgroups", "ibm-iamidentity", "ibm-iampolicymanagement", "ibm-kms", "ibm-resourcecontroller", "ibm-resourcemanager", "ibm-secretsmanager", "ibm-transitgateway", "ibm-usermanagement", "ibm-vpc", "ibm-vpcmetadata"]

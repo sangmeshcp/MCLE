@@ -12,6 +12,7 @@
 /services/aws/cloudfront/ @mcle/aws
 /services/aws/cloudwatch/ @mcle/aws
 /services/aws/dynamodb/ @mcle/aws
+/services/aws/dynamodbstreams/ @mcle/aws
 /services/aws/ec2/ @mcle/aws
 /services/aws/ecr/ @mcle/aws
 /services/aws/ecs/ @mcle/aws

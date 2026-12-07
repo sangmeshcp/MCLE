@@ -1198,6 +1198,7 @@ dependencies = [
  "mcle-svc-aws-cloudfront",
  "mcle-svc-aws-cloudwatch",
  "mcle-svc-aws-dynamodb",
+ "mcle-svc-aws-dynamodbstreams",
  "mcle-svc-aws-ec2",
  "mcle-svc-aws-ecr",
  "mcle-svc-aws-ecs",
@@ -1487,6 +1488,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-kvdoc"
+version = "0.1.0"
+dependencies = [
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+]
+
+[[package]]
 name = "mcle-engine-log"
 version = "0.1.0"
 dependencies = [
@@ -1766,12 +1778,32 @@ name = "mcle-svc-aws-dynamodb"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-kvdoc",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-dynamodbstreams"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-engine-kvdoc",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 
