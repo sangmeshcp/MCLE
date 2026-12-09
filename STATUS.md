@@ -36,7 +36,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 80 | 24 | 14 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
 | aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 35 | 6 | 0 | 193/193 |
-| aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 10 | 0 | 0 | 83/83 |
+| aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 3 | 7 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 45 | 24 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
@@ -60,7 +60,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
 | azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 104 | 20 | 0 | 0 | 124/124 |
-| azure | [DNS zones and record sets](#azure-dns) | T0 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
+| azure | [DNS zones and record sets](#azure-dns) | T0 | custom | 14 | 1 | 7 | 6 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T0 | custom | 170 | 142 | 0 | 28 | 0 | 170/170 |
 | azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
@@ -75,7 +75,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T0 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
 | azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T0 | custom | 74 | 49 | 25 | 0 | 0 | 74/74 |
-| azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 11 | 6 | 0 | 17/17 |
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
@@ -95,7 +95,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 75 | 0 | 0 | 1025/1025 |
 | gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 16 | 0 | 0 | 71/71 |
 | gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T0 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
-| gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 14 | 0 | 0 | 51/51 |
+| gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 6 | 8 | 0 | 51/51 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 46 | 0 | 14 | 0 | 60/60 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 109 | 16 | 12 | 0 | 137/137 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
@@ -126,7 +126,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
-| ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
+| ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 7 | 7 | 0 | 14/14 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T0 | custom | 22 | 0 | 6 | 16 | 0 | 22/22 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
@@ -134,8 +134,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
 | ibm | [Key Protect](#ibm-kms) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
-| ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
+| ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
+| ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T0 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
@@ -149,9 +149,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 16 | 0 | 0 | 16/16 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 120 | 0 | 0 | 120/120 |
 | oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
-| oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 12 | 0 | 0 | 12/12 |
-| oci | [Events](#oci-events) | T0 | custom | 5 | 0 | 5 | 0 | 0 | 5/5 |
-| oci | [Functions](#oci-functions) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
+| oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
+| oci | [Events](#oci-events) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
+| oci | [Functions](#oci-functions) | T0 | custom | 14 | 0 | 3 | 11 | 0 | 14/14 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | oci | [Key Management](#oci-kms) | T0 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
@@ -2952,12 +2952,12 @@ Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smith
 | `ActivateKeySigningKey` | L0 | — | `route53:ActivateKeySigningKey` | — | none | control |
 | `AssociateVPCWithHostedZone` | L0 | — | `route53:AssociateVPCWithHostedZone` | — | none | control |
 | `ChangeCidrCollection` | L0 | — | `route53:ChangeCidrCollection` | — | none | control |
-| `ChangeResourceRecordSets` | L1 | ✔ | `route53:ChangeResourceRecordSets` | custom | none | control |
+| `ChangeResourceRecordSets` | L2 | ✔ | `route53:ChangeResourceRecordSets` | custom | none | control |
 | `ChangeTagsForResource` | L1 | ✔ | `route53:ChangeTagsForResource` | custom | none | control |
 | `CreateCidrCollection` | L0 | — | `route53:CreateCidrCollection` | — | none | control |
 | `CreateHealthCheck` | L0 | — | `route53:CreateHealthCheck` | — | none | control |
 | `CreateHealthCheckSource` | L0 | — | `route53:CreateHealthCheckSource` | — | none | control |
-| `CreateHostedZone` | L1 | ✔ | `route53:CreateHostedZone` | custom | none | control |
+| `CreateHostedZone` | L2 | ✔ | `route53:CreateHostedZone` | custom | none | control |
 | `CreateKeySigningKey` | L0 | — | `route53:CreateKeySigningKey` | — | none | control |
 | `CreateQueryLoggingConfig` | L0 | — | `route53:CreateQueryLoggingConfig` | — | none | control |
 | `CreateResourceRecordSetProtections` | L0 | — | `route53:CreateResourceRecordSetProtections` | — | none | control |
@@ -2970,7 +2970,7 @@ Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smith
 | `DeleteCidrCollection` | L0 | — | `route53:DeleteCidrCollection` | — | none | control |
 | `DeleteHealthCheck` | L0 | — | `route53:DeleteHealthCheck` | — | none | control |
 | `DeleteHealthCheckSource` | L0 | — | `route53:DeleteHealthCheckSource` | — | none | control |
-| `DeleteHostedZone` | L1 | ✔ | `route53:DeleteHostedZone` | custom | none | control |
+| `DeleteHostedZone` | L2 | ✔ | `route53:DeleteHostedZone` | custom | none | control |
 | `DeleteKeySigningKey` | L0 | — | `route53:DeleteKeySigningKey` | — | none | control |
 | `DeleteQueryLoggingConfig` | L0 | — | `route53:DeleteQueryLoggingConfig` | — | none | control |
 | `DeleteResourceRecordSetProtections` | L0 | — | `route53:DeleteResourceRecordSetProtections` | — | none | control |
@@ -2982,7 +2982,7 @@ Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smith
 | `DisassociateVPCFromHostedZone` | L0 | — | `route53:DisassociateVPCFromHostedZone` | — | none | control |
 | `EnableHostedZoneDNSSEC` | L0 | — | `route53:EnableHostedZoneDNSSEC` | — | none | control |
 | `GetAccountLimit` | L0 | — | `route53:GetAccountLimit` | — | none | control |
-| `GetChange` | L1 | ✔ | `route53:GetChange` | custom | none | control |
+| `GetChange` | L2 | ✔ | `route53:GetChange` | custom | none | control |
 | `GetCheckerIpRanges` | L0 | — | `route53:GetCheckerIpRanges` | — | none | control |
 | `GetDNSSEC` | L0 | — | `route53:GetDNSSEC` | — | none | control |
 | `GetGeoLocation` | L0 | — | `route53:GetGeoLocation` | — | none | control |
@@ -2991,7 +2991,7 @@ Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smith
 | `GetHealthCheckLastFailureReason` | L0 | — | `route53:GetHealthCheckLastFailureReason` | — | none | control |
 | `GetHealthCheckSource` | L0 | — | `route53:GetHealthCheckSource` | — | none | control |
 | `GetHealthCheckStatus` | L0 | — | `route53:GetHealthCheckStatus` | — | none | control |
-| `GetHostedZone` | L1 | ✔ | `route53:GetHostedZone` | custom | none | control |
+| `GetHostedZone` | L2 | ✔ | `route53:GetHostedZone` | custom | none | control |
 | `GetHostedZoneChangeBatch` | L0 | — | `route53:GetHostedZoneChangeBatch` | — | none | control |
 | `GetHostedZoneCount` | L0 | — | `route53:GetHostedZoneCount` | — | none | control |
 | `GetHostedZoneLimit` | L0 | — | `route53:GetHostedZoneLimit` | — | none | control |
@@ -3009,13 +3009,13 @@ Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smith
 | `ListHealthChecks` | L0 | — | `route53:ListHealthChecks` | — | none | control |
 | `ListHealthChecksBySource` | L0 | — | `route53:ListHealthChecksBySource` | — | none | control |
 | `ListHostedZoneChangeBatches` | L0 | — | `route53:ListHostedZoneChangeBatches` | — | none | control |
-| `ListHostedZones` | L1 | ✔ | `route53:ListHostedZones` | custom | none | control |
+| `ListHostedZones` | L2 | ✔ | `route53:ListHostedZones` | custom | none | control |
 | `ListHostedZonesByName` | L0 | — | `route53:ListHostedZonesByName` | — | none | control |
 | `ListHostedZonesByVPC` | L0 | — | `route53:ListHostedZonesByVPC` | — | none | control |
 | `ListQueryLoggingConfigs` | L0 | — | `route53:ListQueryLoggingConfigs` | — | none | control |
 | `ListResourceRecordSetChanges` | L0 | — | `route53:ListResourceRecordSetChanges` | — | none | control |
 | `ListResourceRecordSetProtections` | L0 | — | `route53:ListResourceRecordSetProtections` | — | none | control |
-| `ListResourceRecordSets` | L1 | ✔ | `route53:ListResourceRecordSets` | custom | none | control |
+| `ListResourceRecordSets` | L2 | ✔ | `route53:ListResourceRecordSets` | custom | none | control |
 | `ListReusableDelegationSets` | L0 | — | `route53:ListReusableDelegationSets` | — | none | control |
 | `ListTagsForResource` | L1 | ✔ | `route53:ListTagsForResource` | custom | none | control |
 | `ListTagsForResources` | L0 | — | `route53:ListTagsForResources` | — | none | control |
@@ -4426,16 +4426,16 @@ DNS zones and record sets — `mcle-svc-azure-dns` — spec `specs/azure/api/dns
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `DnsResourceReference_GetByTargetResources` | L0 | — | `Microsoft.Network/getDnsResourceReference/action` | — | none | control |
-| `RecordSets_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | record_set:Upsert | none | control |
-| `RecordSets_Delete` | L1 | ✔ | `Microsoft.Network/dnsZones/delete` | record_set:Delete | none | control |
-| `RecordSets_Get` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | record_set:Read | none | control |
+| `RecordSets_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/dnsZones/write` | record_set:Upsert | none | control |
+| `RecordSets_Delete` | L2 | ✔ | `Microsoft.Network/dnsZones/delete` | record_set:Delete | none | control |
+| `RecordSets_Get` | L2 | ✔ | `Microsoft.Network/dnsZones/read` | record_set:Read | none | control |
 | `RecordSets_ListAllByDnsZone` | L1 | ✔ | `Microsoft.Network/dnsZones/all/read` | record_set:List | none | control |
 | `RecordSets_ListByDnsZone` | L1 | ✔ | `Microsoft.Network/dnsZones/recordsets/read` | record_set:List | none | control |
 | `RecordSets_ListByType` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | record_set:List | none | control |
 | `RecordSets_Update` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | record_set:Update | none | control |
-| `Zones_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | zone:Upsert | none | control |
-| `Zones_Delete` | L1 | ✔ | `Microsoft.Network/dnsZones/delete` | zone:Delete | delete | control |
-| `Zones_Get` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | zone:Read | none | control |
+| `Zones_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/dnsZones/write` | zone:Upsert | none | control |
+| `Zones_Delete` | L2 | ✔ | `Microsoft.Network/dnsZones/delete` | zone:Delete | delete | control |
+| `Zones_Get` | L2 | ✔ | `Microsoft.Network/dnsZones/read` | zone:Read | none | control |
 | `Zones_List` | L1 | ✔ | `Microsoft.Network/dnszones/read` | zone:List | none | control |
 | `Zones_ListByResourceGroup` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | zone:List | none | control |
 | `Zones_Update` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | zone:Update | none | control |
@@ -5090,15 +5090,15 @@ Private DNS zones, record sets and virtual network links — `mcle-svc-azure-pri
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `PrivateZones_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | private_zone:Upsert | create | control |
-| `PrivateZones_Delete` | L1 | ✔ | `Microsoft.Network/privateDnsZones/delete` | private_zone:Delete | delete | control |
-| `PrivateZones_Get` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:Read | none | control |
+| `PrivateZones_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/privateDnsZones/write` | private_zone:Upsert | create | control |
+| `PrivateZones_Delete` | L2 | ✔ | `Microsoft.Network/privateDnsZones/delete` | private_zone:Delete | delete | control |
+| `PrivateZones_Get` | L2 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:Read | none | control |
 | `PrivateZones_List` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:List | none | control |
 | `PrivateZones_ListByResourceGroup` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:List | none | control |
 | `PrivateZones_Update` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | private_zone:Update | update | control |
-| `RecordSets_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | record_set:Upsert | none | control |
-| `RecordSets_Delete` | L1 | ✔ | `Microsoft.Network/privateDnsZones/delete` | record_set:Delete | none | control |
-| `RecordSets_Get` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | record_set:Read | none | control |
+| `RecordSets_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/privateDnsZones/write` | record_set:Upsert | none | control |
+| `RecordSets_Delete` | L2 | ✔ | `Microsoft.Network/privateDnsZones/delete` | record_set:Delete | none | control |
+| `RecordSets_Get` | L2 | ✔ | `Microsoft.Network/privateDnsZones/read` | record_set:Read | none | control |
 | `RecordSets_List` | L1 | ✔ | `Microsoft.Network/privateDnsZones/aLL/read` | record_set:List | none | control |
 | `RecordSets_ListByType` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | record_set:List | none | control |
 | `RecordSets_Update` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | record_set:Update | none | control |
@@ -7456,8 +7456,8 @@ Cloud DNS — `mcle-svc-gcp-dns` — spec `specs/gcp/api/dns.v1.json` (discovery
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `changes.create` | L1 | ✔ | `dns.changes.create` | custom | none | control |
-| `changes.get` | L1 | ✔ | `dns.changes.get` | custom | none | control |
+| `changes.create` | L2 | ✔ | `dns.changes.create` | custom | none | control |
+| `changes.get` | L2 | ✔ | `dns.changes.get` | custom | none | control |
 | `changes.list` | L1 | ✔ | `dns.changes.list` | custom | none | control |
 | `dnsKeys.get` | L0 | — | `dns.dnsKeys.get` | — | none | control |
 | `dnsKeys.list` | L0 | — | `dns.dnsKeys.list` | — | none | control |
@@ -7465,9 +7465,9 @@ Cloud DNS — `mcle-svc-gcp-dns` — spec `specs/gcp/api/dns.v1.json` (discovery
 | `locations.list` | L0 | — | `dns.list` | — | none | control |
 | `managedZoneOperations.get` | L0 | — | `dns.managedZoneOperations.get` | — | action | control |
 | `managedZoneOperations.list` | L0 | — | `dns.managedZoneOperations.list` | — | none | control |
-| `managedZones.create` | L1 | ✔ | `dns.managedZones.create` | custom | none | control |
-| `managedZones.delete` | L1 | ✔ | `dns.managedZones.delete` | custom | none | control |
-| `managedZones.get` | L1 | ✔ | `dns.managedZones.get` | custom | none | control |
+| `managedZones.create` | L2 | ✔ | `dns.managedZones.create` | custom | none | control |
+| `managedZones.delete` | L2 | ✔ | `dns.managedZones.delete` | custom | none | control |
+| `managedZones.get` | L2 | ✔ | `dns.managedZones.get` | custom | none | control |
 | `managedZones.getIamPolicy` | L0 | — | `dns.managedZones.getIamPolicy` | — | none | control |
 | `managedZones.list` | L1 | ✔ | `dns.managedZones.list` | custom | none | control |
 | `managedZones.patch` | L1 | ✔ | `dns.managedZones.update` | custom | update | control |
@@ -7490,10 +7490,10 @@ Cloud DNS — `mcle-svc-gcp-dns` — spec `specs/gcp/api/dns.v1.json` (discovery
 | `policies.patch` | L0 | — | `dns.policies.update` | — | none | control |
 | `policies.update` | L0 | — | `dns.policies.update` | — | none | control |
 | `projects.get` | L0 | — | `dns.get` | — | none | control |
-| `resourceRecordSets.create` | L1 | ✔ | `dns.resourceRecordSets.create` | custom | none | control |
-| `resourceRecordSets.delete` | L1 | ✔ | `dns.resourceRecordSets.delete` | custom | none | control |
+| `resourceRecordSets.create` | L2 | ✔ | `dns.resourceRecordSets.create` | custom | none | control |
+| `resourceRecordSets.delete` | L2 | ✔ | `dns.resourceRecordSets.delete` | custom | none | control |
 | `resourceRecordSets.get` | L1 | ✔ | `dns.resourceRecordSets.get` | custom | none | control |
-| `resourceRecordSets.list` | L1 | ✔ | `dns.resourceRecordSets.list` | custom | none | control |
+| `resourceRecordSets.list` | L2 | ✔ | `dns.resourceRecordSets.list` | custom | none | control |
 | `resourceRecordSets.patch` | L1 | ✔ | `dns.resourceRecordSets.update` | custom | none | control |
 | `responsePolicies.create` | L0 | — | `dns.responsePolicies.create` | — | none | control |
 | `responsePolicies.delete` | L0 | — | `dns.responsePolicies.delete` | — | none | control |
@@ -8963,20 +8963,20 @@ DNS Services — `mcle-svc-ibm-dnssvcs` — spec `specs/ibm/api/dnssvcs.json` (o
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_dnszone` | L1 | ✔ | `dns-svcs.zones.create` | custom | none | control |
+| `create_dnszone` | L2 | ✔ | `dns-svcs.zones.create` | custom | none | control |
 | `create_permitted_network` | L1 | ✔ | `dns-svcs.permitted-networks.create` | custom | none | control |
-| `create_resource_record` | L1 | ✔ | `dns-svcs.resource-records.create` | custom | none | control |
-| `delete_dnszone` | L1 | ✔ | `dns-svcs.zones.delete` | custom | none | control |
+| `create_resource_record` | L2 | ✔ | `dns-svcs.resource-records.create` | custom | none | control |
+| `delete_dnszone` | L2 | ✔ | `dns-svcs.zones.delete` | custom | none | control |
 | `delete_permitted_network` | L1 | ✔ | `dns-svcs.permitted-networks.delete` | custom | none | control |
-| `delete_resource_record` | L1 | ✔ | `dns-svcs.resource-records.delete` | custom | none | control |
-| `get_dnszone` | L1 | ✔ | `dns-svcs.zones.read` | custom | none | control |
+| `delete_resource_record` | L2 | ✔ | `dns-svcs.resource-records.delete` | custom | none | control |
+| `get_dnszone` | L2 | ✔ | `dns-svcs.zones.read` | custom | none | control |
 | `get_permitted_network` | L1 | ✔ | `dns-svcs.permitted-networks.read` | custom | none | control |
 | `get_resource_record` | L1 | ✔ | `dns-svcs.resource-records.read` | custom | none | control |
 | `list_dnszones` | L1 | ✔ | `dns-svcs.zones.read` | custom | none | control |
 | `list_permitted_networks` | L1 | ✔ | `dns-svcs.permitted-networks.read` | custom | none | control |
-| `list_resource_records` | L1 | ✔ | `dns-svcs.resource-records.read` | custom | none | control |
+| `list_resource_records` | L2 | ✔ | `dns-svcs.resource-records.read` | custom | none | control |
 | `update_dnszone` | L1 | ✔ | `dns-svcs.zones.update` | custom | none | control |
-| `update_resource_record` | L1 | ✔ | `dns-svcs.resource-records.update` | custom | none | control |
+| `update_resource_record` | L2 | ✔ | `dns-svcs.resource-records.update` | custom | none | control |
 
 ### ibm-eventnotifications
 
@@ -9110,8 +9110,8 @@ Cloud Logs (ingestion and query) — `mcle-svc-ibm-logs` — spec `specs/ibm/api
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `IngestSingles` | L1 | ✔ | `logs.logs-data.write` | custom | none | data |
-| `Query` | L1 | ✔ | `logs.logs-data.read` | custom | none | data |
+| `IngestSingles` | L2 | ✔ | `logs.logs-data.write` | custom | none | data |
+| `Query` | L2 | ✔ | `logs.logs-data.read` | custom | none | data |
 
 ### ibm-monitoring
 
@@ -9119,14 +9119,14 @@ Cloud Monitoring (Prometheus remote write and query API) — `mcle-svc-ibm-monit
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `LabelValues` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
-| `Labels` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
-| `QueryGet` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
-| `QueryPost` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
-| `QueryRangeGet` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
-| `QueryRangePost` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
-| `RemoteWrite` | L1 | ✔ | `sysdig-monitor.metrics.write` | custom | none | data |
-| `Series` | L1 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `LabelValues` | L2 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `Labels` | L2 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryGet` | L2 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryPost` | L2 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryRangeGet` | L2 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `QueryRangePost` | L2 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
+| `RemoteWrite` | L2 | ✔ | `sysdig-monitor.metrics.write` | custom | none | data |
+| `Series` | L2 | ✔ | `sysdig-monitor.metrics.read` | custom | none | data |
 
 ### ibm-resourcecontroller
 
@@ -9557,16 +9557,16 @@ DNS — `mcle-svc-oci-dns` — spec `specs/oci/api/dns.json` (openapi, MCLE-auth
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateZone` | L1 | ✔ | `DNS_ZONE_CREATE` | custom | none | control |
-| `DeleteRRSet` | L1 | ✔ | `DNS_RECORD_DELETE` | custom | none | control |
-| `DeleteZone` | L1 | ✔ | `DNS_ZONE_DELETE` | custom | none | control |
+| `CreateZone` | L2 | ✔ | `DNS_ZONE_CREATE` | custom | none | control |
+| `DeleteRRSet` | L2 | ✔ | `DNS_RECORD_DELETE` | custom | none | control |
+| `DeleteZone` | L2 | ✔ | `DNS_ZONE_DELETE` | custom | none | control |
 | `GetRRSet` | L1 | ✔ | `DNS_RECORD_READ` | custom | none | control |
-| `GetZone` | L1 | ✔ | `DNS_ZONE_READ` | custom | none | control |
-| `GetZoneRecords` | L1 | ✔ | `DNS_RECORD_READ` | custom | none | control |
+| `GetZone` | L2 | ✔ | `DNS_ZONE_READ` | custom | none | control |
+| `GetZoneRecords` | L2 | ✔ | `DNS_RECORD_READ` | custom | none | control |
 | `ListZones` | L1 | ✔ | `DNS_ZONE_INSPECT` | custom | none | control |
 | `PatchRRSet` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
-| `PatchZoneRecords` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
-| `UpdateRRSet` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
+| `PatchZoneRecords` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
+| `UpdateRRSet` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
 | `UpdateZone` | L1 | ✔ | `DNS_ZONE_UPDATE` | custom | none | control |
 | `UpdateZoneRecords` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
 
@@ -9576,11 +9576,11 @@ Events — `mcle-svc-oci-events` — spec `specs/oci/api/events.json` (openapi, 
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateRule` | L1 | ✔ | `CLOUD_EVENTS_RULE_CREATE` | custom | none | control |
-| `DeleteRule` | L1 | ✔ | `CLOUD_EVENTS_RULE_DELETE` | custom | none | control |
-| `GetRule` | L1 | ✔ | `CLOUD_EVENTS_RULE_READ` | custom | none | control |
-| `ListRules` | L1 | ✔ | `CLOUD_EVENTS_RULE_INSPECT` | custom | none | control |
-| `UpdateRule` | L1 | ✔ | `CLOUD_EVENTS_RULE_UPDATE` | custom | none | control |
+| `CreateRule` | L2 | ✔ | `CLOUD_EVENTS_RULE_CREATE` | custom | none | control |
+| `DeleteRule` | L2 | ✔ | `CLOUD_EVENTS_RULE_DELETE` | custom | none | control |
+| `GetRule` | L2 | ✔ | `CLOUD_EVENTS_RULE_READ` | custom | none | control |
+| `ListRules` | L2 | ✔ | `CLOUD_EVENTS_RULE_INSPECT` | custom | none | control |
+| `UpdateRule` | L2 | ✔ | `CLOUD_EVENTS_RULE_UPDATE` | custom | none | control |
 
 ### oci-functions
 
@@ -9588,20 +9588,20 @@ Functions — `mcle-svc-oci-functions` — spec `specs/oci/api/functions.json` (
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateApplication` | L1 | ✔ | `FN_APP_CREATE` | custom | none | control |
-| `CreateFunction` | L1 | ✔ | `FN_FUNCTION_CREATE` | custom | none | control |
-| `DeleteApplication` | L1 | ✔ | `FN_APP_DELETE` | custom | none | control |
-| `DeleteFunction` | L1 | ✔ | `FN_FUNCTION_DELETE` | custom | none | control |
-| `GetApplication` | L1 | ✔ | `FN_APP_READ` | custom | none | control |
-| `GetFunction` | L1 | ✔ | `FN_FUNCTION_READ` | custom | none | control |
+| `CreateApplication` | L2 | ✔ | `FN_APP_CREATE` | custom | none | control |
+| `CreateFunction` | L2 | ✔ | `FN_FUNCTION_CREATE` | custom | none | control |
+| `DeleteApplication` | L2 | ✔ | `FN_APP_DELETE` | custom | none | control |
+| `DeleteFunction` | L2 | ✔ | `FN_FUNCTION_DELETE` | custom | none | control |
+| `GetApplication` | L2 | ✔ | `FN_APP_READ` | custom | none | control |
+| `GetFunction` | L2 | ✔ | `FN_FUNCTION_READ` | custom | none | control |
 | `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `InvokeFunction` | L1 | ✔ | `FN_INVOCATION` | custom | none | data |
-| `ListApplications` | L1 | ✔ | `FN_APP_INSPECT` | custom | none | control |
-| `ListFunctions` | L1 | ✔ | `FN_FUNCTION_INSPECT` | custom | none | control |
+| `InvokeFunction` | L2 | ✔ | `FN_INVOCATION` | custom | none | data |
+| `ListApplications` | L2 | ✔ | `FN_APP_INSPECT` | custom | none | control |
+| `ListFunctions` | L2 | ✔ | `FN_FUNCTION_INSPECT` | custom | none | control |
 | `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
 | `ListWorkRequestLogs` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `UpdateApplication` | L1 | ✔ | `FN_APP_UPDATE` | custom | none | control |
-| `UpdateFunction` | L1 | ✔ | `FN_FUNCTION_UPDATE` | custom | none | control |
+| `UpdateApplication` | L2 | ✔ | `FN_APP_UPDATE` | custom | none | control |
+| `UpdateFunction` | L2 | ✔ | `FN_FUNCTION_UPDATE` | custom | none | control |
 
 ### oci-identity
 

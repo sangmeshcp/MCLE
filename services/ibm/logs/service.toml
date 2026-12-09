@@ -20,8 +20,8 @@ plane = "data"
 
 [ops.IngestSingles]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.Query]
 custom = true
-level = "L1"
+level = "L2"

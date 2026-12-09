@@ -15,7 +15,7 @@ spec = "specs/oci/api/events.json"
 version = "20181201"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [ops.CreateRule]

@@ -3,7 +3,7 @@ cloud = "aws"
 name = "route53"
 display = "Route 53"
 tier = "T0"
-engines = []
+engines = ["dns"]
 owners = ["@mcle/aws"]
 facade = "custom"
 
@@ -19,15 +19,15 @@ plane = "control"
 
 [ops.CreateHostedZone]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetHostedZone]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListHostedZones]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateHostedZoneComment]
 custom = true
@@ -35,19 +35,19 @@ level = "L1"
 
 [ops.DeleteHostedZone]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetChange]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ChangeResourceRecordSets]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListResourceRecordSets]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ChangeTagsForResource]
 custom = true

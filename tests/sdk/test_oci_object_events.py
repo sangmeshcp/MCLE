@@ -1,4 +1,5 @@
 # verifies(L2): oci/objectstorage: PutObjectLifecyclePolicy, GetObjectLifecyclePolicy, DeleteObjectLifecyclePolicy
+# verifies(L2): oci/events: CreateRule, GetRule, ListRules, UpdateRule, DeleteRule
 import json
 import threading
 import time
@@ -59,11 +60,13 @@ def test_object_events_reach_rule_topics(mcle, tmp_path, hook):
     cond = {"eventType": ["com.oraclecloud.objectstorage.createobject",
                           "com.oraclecloud.objectstorage.deleteobject"],
             "data": {"additionalDetails": {"bucketName": "evt-*"}}}
-    events.create_rule(oci.events.models.CreateRuleDetails(
+    rule = events.create_rule(oci.events.models.CreateRuleDetails(
         display_name="objects", compartment_id=COMP, is_enabled=True, condition=json.dumps(cond),
         actions=oci.events.models.ActionDetailsList(actions=[
             oci.events.models.CreateNotificationServiceActionDetails(action_type="ONS", is_enabled=True,
-                                                                     topic_id=topic)])))
+                                                                     topic_id=topic)]))).data
+    assert events.get_rule(rule.id).data.display_name == "objects"
+    assert any(r.id == rule.id for r in events.list_rules(COMP).data)
 
     os_.create_bucket(ns, M.CreateBucketDetails(name="evt-on", compartment_id=COMP, object_events_enabled=True))
     os_.create_bucket(ns, M.CreateBucketDetails(name="evt-off", compartment_id=COMP))
@@ -87,6 +90,12 @@ def test_object_events_reach_rule_topics(mcle, tmp_path, hook):
     details = created["data"]["additionalDetails"]
     assert details["bucketName"] == "evt-on" and details["namespace"] == ns
     assert details["bucketId"].startswith("ocid1.bucket.")
+
+    events.update_rule(rule.id, oci.events.models.UpdateRuleDetails(is_enabled=False))
+    os_.put_object(ns, "evt-on", "after-disable.txt", b"muted")
+    time.sleep(0.3)
+    assert len(seen) == 2
+    events.delete_rule(rule.id)
 
 
 @pytest.fixture(scope="module")

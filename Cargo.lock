@@ -3863,7 +3863,10 @@ name = "mcle-svc-oci-functions"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
+ "bytes",
  "mcle-cloud-oci",
+ "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
  "serde",

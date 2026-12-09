@@ -3,7 +3,7 @@ cloud = "azure"
 name = "privatedns"
 display = "Private DNS zones, record sets and virtual network links"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "dns"]
 owners = ["@mcle/azure"]
 facade = "custom"
 protocol = "arm"
@@ -33,24 +33,30 @@ defaults = '{"location":"global","properties":{"registrationEnabled":false,"reso
 
 [ops.PrivateZones_CreateOrUpdate]
 crud = "private_zone:upsert"
+level = "L2"
 [ops.PrivateZones_Get]
 crud = "private_zone:read"
+level = "L2"
 [ops.PrivateZones_Update]
 crud = "private_zone:update"
 [ops.PrivateZones_Delete]
 crud = "private_zone:delete"
+level = "L2"
 [ops.PrivateZones_ListByResourceGroup]
 crud = "private_zone:list"
 [ops.PrivateZones_List]
 crud = "private_zone:list"
 [ops.RecordSets_CreateOrUpdate]
 crud = "record_set:upsert"
+level = "L2"
 [ops.RecordSets_Get]
 crud = "record_set:read"
+level = "L2"
 [ops.RecordSets_Update]
 crud = "record_set:update"
 [ops.RecordSets_Delete]
 crud = "record_set:delete"
+level = "L2"
 [ops.RecordSets_ListByType]
 crud = "record_set:list"
 [ops.RecordSets_List]

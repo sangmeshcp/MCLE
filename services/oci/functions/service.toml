@@ -3,7 +3,7 @@ cloud = "oci"
 name = "functions"
 display = "Functions"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "runtime"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
@@ -21,30 +21,38 @@ plane = "control"
 
 [ops.CreateApplication]
 custom = true
+level = "L2"
 
 [ops.CreateFunction]
 custom = true
+level = "L2"
 
 [ops.DeleteApplication]
 custom = true
+level = "L2"
 
 [ops.DeleteFunction]
 custom = true
+level = "L2"
 
 [ops.GetApplication]
 custom = true
+level = "L2"
 
 [ops.GetFunction]
 custom = true
+level = "L2"
 
 [ops.GetWorkRequest]
 custom = true
 
 [ops.ListApplications]
 custom = true
+level = "L2"
 
 [ops.ListFunctions]
 custom = true
+level = "L2"
 
 [ops.ListWorkRequestErrors]
 custom = true
@@ -54,10 +62,13 @@ custom = true
 
 [ops.UpdateApplication]
 custom = true
+level = "L2"
 
 [ops.UpdateFunction]
 custom = true
+level = "L2"
 
 [ops.InvokeFunction]
 custom = true
+level = "L2"
 plane = "data"

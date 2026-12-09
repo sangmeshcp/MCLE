@@ -3,7 +3,7 @@ cloud = "oci"
 name = "dns"
 display = "DNS"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "dns"]
 owners = ["@mcle/oci"]
 facade = "custom"
 protocol = "ociRest"
@@ -20,21 +20,26 @@ plane = "control"
 
 [ops.CreateZone]
 custom = true
+level = "L2"
 
 [ops.DeleteRRSet]
 custom = true
+level = "L2"
 
 [ops.DeleteZone]
 custom = true
+level = "L2"
 
 [ops.GetRRSet]
 custom = true
 
 [ops.GetZone]
 custom = true
+level = "L2"
 
 [ops.GetZoneRecords]
 custom = true
+level = "L2"
 
 [ops.ListZones]
 custom = true
@@ -44,9 +49,11 @@ custom = true
 
 [ops.PatchZoneRecords]
 custom = true
+level = "L2"
 
 [ops.UpdateRRSet]
 custom = true
+level = "L2"
 
 [ops.UpdateZone]
 custom = true
