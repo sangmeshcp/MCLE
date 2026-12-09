@@ -47,7 +47,8 @@ google-cloud-artifact-registry==1.16.0
 ibm-container-registry==1.1.5
 google-cloud-firestore==2.16.0
 google-cloud-datastore==2.20.0
-ibmcloudant==0.9.0
+# 0.10.5 is the oldest release whose exact ibm_cloud_sdk_core pin (3.24.2) satisfies ibm-platform-services==0.71.0.
+ibmcloudant==0.10.5
 azure-mgmt-redis==14.3.0
 azure-mgmt-rdbms==10.1.0
 azure-mgmt-sql==3.0.1

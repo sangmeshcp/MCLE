@@ -150,7 +150,7 @@ pub async fn apply_seed_value(base_url: &str, doc: &Value) -> Result<()> {
                             &format!("aws object `{name}/{key}`"),
                             client::request(
                                 "PUT",
-                                &format!("{base}/{name}/{}", key.trim_start_matches('/')),
+                                &format!("{base}/{name}/{}", encode_s3_key(key)),
                                 &[
                                     ("authorization".into(), AWS_AUTH_S3.into()),
                                     ("content-type".into(), "application/octet-stream".into()),
@@ -317,6 +317,19 @@ pub async fn apply_seed_value(base_url: &str, doc: &Value) -> Result<()> {
     Ok(())
 }
 
+fn encode_s3_key(key: &str) -> String {
+    let mut out = String::with_capacity(key.len());
+    for (i, b) in key.bytes().enumerate() {
+        let is_unreserved = b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~');
+        if is_unreserved || (b == b'/' && i > 0) {
+            out.push(b as char);
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
+}
+
 // ---------------------------------------------------------------------------
 // Minimal indentation-based YAML -> serde_json::Value parser (zero extra deps)
 // ---------------------------------------------------------------------------
@@ -325,6 +338,7 @@ pub async fn apply_seed_value(base_url: &str, doc: &Value) -> Result<()> {
 struct Line<'a> {
     indent: usize,
     text: &'a str,
+    raw: &'a str,
 }
 
 fn preprocess_yaml(src: &str) -> Vec<Line<'_>> {
@@ -338,6 +352,7 @@ fn preprocess_yaml(src: &str) -> Vec<Line<'_>> {
         out.push(Line {
             indent,
             text: &stripped[indent..],
+            raw,
         });
     }
     out
@@ -365,7 +380,51 @@ pub fn parse_yaml(src: &str) -> Result<Value> {
         return Ok(Value::Object(Map::new()));
     }
     let mut idx = 0;
-    parse_node(&lines, &mut idx, lines[0].indent)
+    let val = parse_node(&lines, &mut idx, lines[0].indent)?;
+    if idx < lines.len() {
+        bail!(
+            "unconsumed YAML at indent {}: `{}`",
+            lines[idx].indent,
+            lines[idx].text
+        );
+    }
+    Ok(val)
+}
+
+fn is_block_scalar_header(s: &str) -> bool {
+    matches!(s, "|" | "|-" | "|+" | ">" | ">-" | ">+")
+}
+
+fn parse_block_scalar(
+    header: &str,
+    lines: &[Line<'_>],
+    idx: &mut usize,
+    parent_indent: usize,
+) -> Value {
+    let folded = header.starts_with('>');
+    let strip = header.ends_with('-');
+    let mut block_indent: Option<usize> = None;
+    let mut collected: Vec<&str> = Vec::new();
+    while *idx < lines.len() && lines[*idx].indent > parent_indent {
+        let bi = *block_indent.get_or_insert(lines[*idx].indent);
+        let raw = lines[*idx].raw;
+        let slice = if raw.len() >= bi {
+            &raw[bi..]
+        } else {
+            lines[*idx].text
+        };
+        collected.push(slice.trim_end());
+        *idx += 1;
+    }
+    let mut joined = if folded {
+        collected.join(" ")
+    } else {
+        collected.join("\n")
+    };
+    if !strip && !joined.is_empty() {
+        joined.push('\n');
+    }
+    Value::String(joined)
 }
 
 fn parse_node(lines: &[Line<'_>], idx: &mut usize, min_indent: usize) -> Result<Value> {
@@ -377,6 +436,24 @@ fn parse_node(lines: &[Line<'_>], idx: &mut usize, min_indent: usize) -> Result<
     } else {
         parse_map(lines, idx, lines[*idx].indent)
     }
+}
+
+fn parse_value(
+    v: &str,
+    lines: &[Line<'_>],
+    idx: &mut usize,
+    parent_indent: usize,
+) -> Result<Value> {
+    if is_block_scalar_header(v) {
+        return Ok(parse_block_scalar(v, lines, idx, parent_indent));
+    }
+    if v.is_empty() {
+        if *idx < lines.len() && lines[*idx].indent > parent_indent {
+            return parse_node(lines, idx, lines[*idx].indent);
+        }
+        return Ok(Value::Null);
+    }
+    Ok(parse_scalar(v))
 }
 
 fn parse_seq(lines: &[Line<'_>], idx: &mut usize, indent: usize) -> Result<Value> {
@@ -399,18 +476,10 @@ fn parse_seq(lines: &[Line<'_>], idx: &mut usize, indent: usize) -> Result<Value
             }
         } else if let Some((k, v)) = split_kv(rest) {
             let mut map = Map::new();
-            let val = if v.is_empty() {
-                if *idx < lines.len() && lines[*idx].indent > indent + 2 {
-                    parse_node(lines, idx, lines[*idx].indent)?
-                } else {
-                    Value::Null
-                }
-            } else {
-                parse_scalar(v)
-            };
+            let item_indent = indent + 2;
+            let val = parse_value(v, lines, idx, item_indent)?;
             map.insert(unquote(k), val);
             // Continuation keys at indent + 2 (aligned with first key after "- ")
-            let item_indent = indent + 2;
             while *idx < lines.len() && lines[*idx].indent >= item_indent {
                 let sub_indent = lines[*idx].indent;
                 if sub_indent != item_indent {
@@ -421,15 +490,7 @@ fn parse_seq(lines: &[Line<'_>], idx: &mut usize, indent: usize) -> Result<Value
                     break;
                 };
                 *idx += 1;
-                let sval = if sv.is_empty() {
-                    if *idx < lines.len() && lines[*idx].indent > sub_indent {
-                        parse_node(lines, idx, lines[*idx].indent)?
-                    } else {
-                        Value::Null
-                    }
-                } else {
-                    parse_scalar(sv)
-                };
+                let sval = parse_value(sv, lines, idx, sub_indent)?;
                 map.insert(unquote(sk), sval);
             }
             arr.push(Value::Object(map));
@@ -448,15 +509,7 @@ fn parse_map(lines: &[Line<'_>], idx: &mut usize, indent: usize) -> Result<Value
             bail!("expected `key: value`, got `{t}`");
         };
         *idx += 1;
-        let val = if v.is_empty() {
-            if *idx < lines.len() && lines[*idx].indent > indent {
-                parse_node(lines, idx, lines[*idx].indent)?
-            } else {
-                Value::Null
-            }
-        } else {
-            parse_scalar(v)
-        };
+        let val = parse_value(v, lines, idx, indent)?;
         map.insert(unquote(k), val);
     }
     Ok(Value::Object(map))
@@ -482,15 +535,22 @@ fn split_kv(s: &str) -> Option<(&str, &str)> {
     None
 }
 
+fn decode_quoted(s: &str) -> Option<String> {
+    if s.starts_with('"') && s.ends_with('"') && s.len() >= 2 {
+        if let Ok(decoded) = serde_json::from_str::<String>(s) {
+            return Some(decoded);
+        }
+        return Some(s[1..s.len() - 1].to_string());
+    }
+    if s.starts_with('\'') && s.ends_with('\'') && s.len() >= 2 {
+        return Some(s[1..s.len() - 1].replace("''", "'"));
+    }
+    None
+}
+
 fn unquote(s: &str) -> String {
     let s = s.trim();
-    if (s.starts_with('"') && s.ends_with('"') && s.len() >= 2)
-        || (s.starts_with('\'') && s.ends_with('\'') && s.len() >= 2)
-    {
-        s[1..s.len() - 1].to_string()
-    } else {
-        s.to_string()
-    }
+    decode_quoted(s).unwrap_or_else(|| s.to_string())
 }
 
 fn parse_scalar(s: &str) -> Value {
@@ -500,10 +560,8 @@ fn parse_scalar(s: &str) -> Value {
             return v;
         }
     }
-    if (s.starts_with('"') && s.ends_with('"') && s.len() >= 2)
-        || (s.starts_with('\'') && s.ends_with('\'') && s.len() >= 2)
-    {
-        return Value::String(s[1..s.len() - 1].to_string());
+    if let Some(decoded) = decode_quoted(s) {
+        return Value::String(decoded);
     }
     match s {
         "null" | "~" => Value::Null,
@@ -541,7 +599,13 @@ aws:
           body: "world"
   secrets:
     - name: db/pass
-      value: "s3cr3t"
+      value: "line1\nline2"
+    - name: quoted
+      value: 'it''s ok'
+    - name: certificate
+      value: |
+        line-a
+        line-b
   queues:
     - jobs
 requests:
@@ -555,9 +619,24 @@ requests:
         assert_eq!(v["aws"]["buckets"][0], "my-bucket");
         assert_eq!(v["aws"]["buckets"][1]["name"], "assets");
         assert_eq!(v["aws"]["buckets"][1]["objects"][0]["key"], "hello.txt");
-        assert_eq!(v["aws"]["secrets"][0]["name"], "db/pass");
+        assert_eq!(v["aws"]["secrets"][0]["value"], "line1\nline2");
+        assert_eq!(v["aws"]["secrets"][1]["value"], "it's ok");
+        assert_eq!(v["aws"]["secrets"][2]["value"], "line-a\nline-b\n");
         assert_eq!(v["aws"]["queues"][0], "jobs");
         assert_eq!(v["requests"][0]["method"], "POST");
         assert_eq!(v["requests"][0]["body"]["Name"], "from-req");
+    }
+
+    #[test]
+    fn rejects_unconsumed_yaml() {
+        let bad = "aws:\n  queues:\n    - a\n   bad_indent: 1\n";
+        assert!(parse_yaml(bad).is_err());
+    }
+
+    #[test]
+    fn encodes_s3_keys_without_dropping_leading_slash_or_query_chars() {
+        assert_eq!(encode_s3_key("hello.txt"), "hello.txt");
+        assert_eq!(encode_s3_key("folder/a?b#c"), "folder/a%3Fb%23c");
+        assert_eq!(encode_s3_key("/leading"), "%2Fleading");
     }
 }

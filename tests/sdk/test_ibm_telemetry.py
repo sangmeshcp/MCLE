@@ -1,5 +1,5 @@
-# verifies(L2): ibm/logs: IngestSingles, Query
-# verifies(L2): ibm/monitoring: RemoteWrite, QueryGet, QueryPost, QueryRangeGet, QueryRangePost, Labels, LabelValues, Series
+# verifies(L1): ibm/logs: IngestSingles, Query
+# verifies(L1): ibm/monitoring: RemoteWrite, QueryGet, QueryPost, QueryRangeGet, QueryRangePost, Labels, LabelValues, Series
 import json
 import struct
 import time

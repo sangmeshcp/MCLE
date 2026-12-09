@@ -214,3 +214,74 @@ def handler(event, ctx):
         204
     );
 }
+
+#[tokio::test]
+async fn distinct_inline_functions_do_not_collide_in_code_cache() {
+    let s = server().await;
+    let app = ok(
+        &s,
+        "POST",
+        "/applications",
+        json!({"compartmentId": T, "displayName": "cache-app", "subnetIds": []}),
+    )
+    .await;
+    let aid = app["id"].as_str().unwrap().to_string();
+
+    let py_a = "def handler(event, ctx):\n    return {'which': 'A'}\n";
+    let py_b = "def handler(event, ctx):\n    return {'which': 'B'}\n";
+    let fa = ok(
+        &s,
+        "POST",
+        "/functions",
+        json!({
+            "applicationId": aid,
+            "displayName": "fn-a",
+            "image": format!("data:text/x-python;base64,{}", B64.encode(py_a)),
+        }),
+    )
+    .await;
+    let fb = ok(
+        &s,
+        "POST",
+        "/functions",
+        json!({
+            "applicationId": aid,
+            "displayName": "fn-b",
+            "image": format!("data:text/x-python;base64,{}", B64.encode(py_b)),
+        }),
+    )
+    .await;
+
+    let invoke = |f: &Value| {
+        let fid = f["id"].as_str().unwrap();
+        let host = f["invokeEndpoint"]
+            .as_str()
+            .unwrap()
+            .trim_start_matches("https://")
+            .to_string();
+        let path = format!("/20181201/functions/{fid}/actions/invoke");
+        (host, path)
+    };
+    let (ha, pa) = invoke(&fa);
+    let (hb, pb) = invoke(&fb);
+    let ra = s
+        .request(
+            "POST",
+            &pa,
+            &[("host", ha.as_str()), ("content-type", "application/json")],
+            "{}",
+        )
+        .await;
+    let rb = s
+        .request(
+            "POST",
+            &pb,
+            &[("host", hb.as_str()), ("content-type", "application/json")],
+            "{}",
+        )
+        .await;
+    assert_eq!(ra.status, 200);
+    assert_eq!(rb.status, 200);
+    assert_eq!(ra.json()["which"], "A");
+    assert_eq!(rb.json()["which"], "B");
+}

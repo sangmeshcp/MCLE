@@ -132,12 +132,70 @@ pub fn snapshot_keys(snap: &Snapshot) -> BTreeSet<(String, String, String)> {
     out
 }
 
+/// Extract `(bucket, object_key)` for a configured Terraform S3 backend from
+/// `.terraform/terraform.tfstate` (accounting for non-default workspaces in
+/// `.terraform/environment`).
+pub fn s3_backend_state_object(work_dir: &Path) -> Option<(String, String)> {
+    let tfstate = work_dir.join(".terraform/terraform.tfstate");
+    let raw = std::fs::read_to_string(tfstate).ok()?;
+    let doc: Value = serde_json::from_str(&raw).ok()?;
+    let backend = doc.get("backend")?;
+    if backend.get("type").and_then(Value::as_str) != Some("s3") {
+        return None;
+    }
+    let cfg = backend.get("config")?;
+    let bucket = cfg
+        .get("bucket")
+        .and_then(Value::as_str)
+        .filter(|s| !s.is_empty())?;
+    let key = cfg
+        .get("key")
+        .and_then(Value::as_str)
+        .filter(|s| !s.is_empty())?;
+    let ws = std::fs::read_to_string(work_dir.join(".terraform/environment"))
+        .ok()
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty() && s != "default");
+    let full_key = match ws {
+        Some(w) => {
+            let prefix = cfg
+                .get("workspace_key_prefix")
+                .and_then(Value::as_str)
+                .filter(|s| !s.is_empty())
+                .unwrap_or("env:");
+            format!(
+                "{}/{w}/{}",
+                prefix.trim_end_matches('/'),
+                key.trim_start_matches('/')
+            )
+        }
+        None => key.to_string(),
+    };
+    Some((bucket.to_string(), full_key))
+}
+
+fn is_ignored_s3_state_key(ns: &str, key: &str, ignored: Option<&(String, String)>) -> bool {
+    let Some((bucket, state_key)) = ignored else {
+        return false;
+    };
+    if ns != "objects" {
+        return false;
+    }
+    let Some((bucket_part, obj_key)) = key.split_once('\0') else {
+        return false;
+    };
+    let matches_bucket = bucket_part == bucket || bucket_part.ends_with(&format!("/{bucket}"));
+    matches_bucket && obj_key == state_key
+}
+
 pub fn leaked_state_keys(
     baseline: &BTreeSet<(String, String, String)>,
     after: &Snapshot,
+    ignored_s3_object: Option<&(String, String)>,
 ) -> Vec<String> {
     snapshot_keys(after)
         .difference(baseline)
+        .filter(|(ns, _, k)| !is_ignored_s3_state_key(ns, k, ignored_s3_object))
         .map(|(ns, sb, k)| {
             if sb.is_empty() || sb == "default" {
                 format!("{ns}/{k}")
@@ -337,16 +395,42 @@ pub async fn run_pipeline(
         match run_tf(terraform, &work_dir, env, &args).await {
             Ok(0) => {
                 run_step("plan", true, t, None);
+                let show_t = Instant::now();
                 let show_args = vec![
                     "show".into(),
                     "-json".into(),
                     plan_file.display().to_string(),
                 ];
-                if let Ok((0, bytes)) = capture_tf(terraform, &work_dir, env, &show_args).await {
-                    if let Ok(val) = serde_json::from_slice::<Value>(&bytes) {
-                        resource_types = resource_types_from_plan(&val);
+                match capture_tf(terraform, &work_dir, env, &show_args).await {
+                    Ok((0, bytes)) => match serde_json::from_slice::<Value>(&bytes) {
+                        Ok(val) => {
+                            resource_types = resource_types_from_plan(&val);
+                            plan_json_bytes = Some(bytes);
+                            run_step("plan-json", true, show_t, None);
+                        }
+                        Err(e) => {
+                            run_step(
+                                "plan-json",
+                                false,
+                                show_t,
+                                Some(format!("invalid plan JSON: {e}")),
+                            );
+                            exit_code = 1;
+                        }
+                    },
+                    Ok((c, _)) => {
+                        run_step(
+                            "plan-json",
+                            false,
+                            show_t,
+                            Some(format!("terraform show -json exited with code {c}")),
+                        );
+                        exit_code = c;
                     }
-                    plan_json_bytes = Some(bytes);
+                    Err(e) => {
+                        run_step("plan-json", false, show_t, Some(e));
+                        exit_code = 1;
+                    }
                 }
             }
             Ok(c) => {
@@ -425,7 +509,8 @@ pub async fn run_pipeline(
     if exit_code == 0 && should_test {
         eprintln!("mcle tf check: test");
         let t = Instant::now();
-        let args = vec!["test".into()];
+        let mut args = vec!["test".into()];
+        args.extend(var_args(opts));
         match run_tf(terraform, &work_dir, env, &args).await {
             Ok(0) => run_step("test", true, t, None),
             Ok(c) => {
@@ -440,17 +525,27 @@ pub async fn run_pipeline(
     }
 
     // Export state before destroy if requested.
-    if let Some(export_path) = &opts.export_state {
-        if let Some(parent) = export_path.parent().filter(|d| !d.as_os_str().is_empty()) {
-            let _ = std::fs::create_dir_all(parent);
-        }
-        let snap = mcle_persist::export(&*gw.host().state);
-        if let Ok(bytes) = serde_json::to_vec_pretty(&snap) {
-            if let Err(e) = std::fs::write(export_path, bytes) {
-                eprintln!(
-                    "mcle tf check: exporting state to {}: {e}",
-                    export_path.display()
-                );
+    if exit_code == 0 {
+        if let Some(export_path) = &opts.export_state {
+            eprintln!("mcle tf check: export-state");
+            let t = Instant::now();
+            let res: Result<(), String> = (|| {
+                if let Some(parent) = export_path.parent().filter(|d| !d.as_os_str().is_empty()) {
+                    std::fs::create_dir_all(parent)
+                        .map_err(|e| format!("creating {}: {e}", parent.display()))?;
+                }
+                let snap = mcle_persist::export(&*gw.host().state);
+                let bytes = serde_json::to_vec_pretty(&snap)
+                    .map_err(|e| format!("serializing state: {e}"))?;
+                std::fs::write(export_path, bytes)
+                    .map_err(|e| format!("writing {}: {e}", export_path.display()))
+            })();
+            match res {
+                Ok(()) => run_step("export-state", true, t, None),
+                Err(e) => {
+                    run_step("export-state", false, t, Some(e));
+                    exit_code = 1;
+                }
             }
         }
     }
@@ -481,7 +576,8 @@ pub async fn run_pipeline(
             eprintln!("mcle tf check: assert-empty");
             let t = Instant::now();
             let after = mcle_persist::export(&*gw.host().state);
-            leaked_keys = leaked_state_keys(&baseline, &after);
+            let ignored_s3 = s3_backend_state_object(&work_dir);
+            leaked_keys = leaked_state_keys(&baseline, &after, ignored_s3.as_ref());
             if leaked_keys.is_empty() || opts.allow_non_empty {
                 run_step("assert-empty", true, t, None);
             } else {
@@ -566,8 +662,35 @@ mod tests {
                 ]),
             }],
         };
-        let leaks = leaked_state_keys(&snapshot_keys(&base), &after);
+        let leaks = leaked_state_keys(&snapshot_keys(&base), &after, None);
         assert_eq!(leaks, vec!["s3/bucket/leaked"]);
+    }
+
+    #[test]
+    fn excludes_only_s3_backend_state_object_from_leaks() {
+        let base = Snapshot {
+            format: mcle_persist::FORMAT.into(),
+            mcle_version: "0.1.0".into(),
+            partitions: vec![],
+        };
+        let after = Snapshot {
+            format: mcle_persist::FORMAT.into(),
+            mcle_version: "0.1.0".into(),
+            partitions: vec![StatePartition {
+                ns: "objects".into(),
+                sandbox: SandboxId::default(),
+                entries: BTreeMap::from([
+                    (
+                        "000000000000/tfstate\0app/terraform.tfstate".into(),
+                        json!({}),
+                    ),
+                    ("000000000000/tfstate\0other/file.txt".into(), json!({})),
+                ]),
+            }],
+        };
+        let ignored = ("tfstate".to_string(), "app/terraform.tfstate".to_string());
+        let leaks = leaked_state_keys(&snapshot_keys(&base), &after, Some(&ignored));
+        assert_eq!(leaks, vec!["objects/000000000000/tfstate\0other/file.txt"]);
     }
 
     #[test]

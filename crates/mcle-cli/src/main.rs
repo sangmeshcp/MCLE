@@ -744,10 +744,19 @@ async fn run_tf_check(
             return failure_code(Failure::Bind(format!("terraform proxy: {e}")));
         }
     }
-    let outcome = tf_check::run_pipeline(&gw, &terraform, &env, &opts).await;
+    let mut outcome = tf_check::run_pipeline(&gw, &terraform, &env, &opts).await;
     let viol = strict
         .map(|s| violations(&gw.coverage().entries(None), s))
         .unwrap_or_default();
+    if !viol.is_empty() {
+        outcome.report.passed = false;
+        outcome.report.steps.push(tf_check::StepResult {
+            name: "strict".into(),
+            passed: false,
+            duration_ms: 0,
+            message: Some(viol.join("; ")),
+        });
+    }
     let failed = outcome.exit_code != 0 || !viol.is_empty();
     if let Some(dir) = &artifacts_dir {
         if artifacts == "always" || failed {
