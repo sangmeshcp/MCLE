@@ -378,3 +378,194 @@ fn tf_wrapper_proxies_cloud_hosts_and_keeps_state() {
     assert_eq!(tf(&list), Some(0));
     std::fs::remove_dir_all(dir).ok();
 }
+
+#[cfg(unix)]
+#[test]
+fn tf_check_pipeline_artifacts_drift_and_leak_detection() {
+    use std::os::unix::fs::PermissionsExt;
+
+    if Command::new("curl").arg("--version").output().is_err() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("mcle-tf-check-test-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let fake_tf = dir.join("fake-tf.sh");
+    let script = r#"#!/bin/sh
+set -eu
+cmd="$1"
+shift
+sm() {
+  curl -sf https://secretsmanager.us-east-1.amazonaws.com/ \
+    -H "x-amz-target: secretsmanager.$1" \
+    -H 'content-type: application/x-amz-json-1.1' \
+    -H 'authorization: AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/secretsmanager/aws4_request, SignedHeaders=host, Signature=x' \
+    -d "$2" >/dev/null
+}
+case "$cmd" in
+  init|validate)
+    exit 0
+    ;;
+  plan)
+    for a in "$@"; do
+      if [ "$a" = "-detailed-exitcode" ]; then
+        if [ "${FAKE_TF_DRIFT:-0}" = "1" ]; then
+          exit 2
+        fi
+        exit 0
+      fi
+    done
+    exit 0
+    ;;
+  show)
+    printf '{"resource_changes":[{"type":"aws_secretsmanager_secret","change":{"actions":["create"]}}]}'
+    exit 0
+    ;;
+  apply)
+    sm CreateSecret '{"Name":"tf-check-secret","SecretString":"v"}'
+    exit 0
+    ;;
+  destroy)
+    if [ "${FAKE_TF_LEAK:-0}" != "1" ]; then
+      sm DeleteSecret '{"SecretId":"tf-check-secret","ForceDeleteWithoutRecovery":true}'
+    fi
+    exit 0
+    ;;
+esac
+exit 1
+"#;
+    std::fs::write(&fake_tf, script).unwrap();
+    std::fs::set_permissions(&fake_tf, std::fs::Permissions::from_mode(0o755)).unwrap();
+
+    // 1. Happy path: all stages pass, artifacts + exported state written, assert-empty passes.
+    let artifacts = dir.join("artifacts");
+    let exported = dir.join("exported.json");
+    let status = mcle()
+        .args(["tf", "--ca-dir"])
+        .arg(dir.join("ca"))
+        .args(["check", "--dir"])
+        .arg(&dir)
+        .arg("--terraform")
+        .arg(&fake_tf)
+        .arg("--artifacts-dir")
+        .arg(&artifacts)
+        .args(["--artifacts", "always", "--export-state"])
+        .arg(&exported)
+        .status()
+        .unwrap();
+    assert_eq!(status.code(), Some(0));
+    assert!(artifacts.join("plan.json").exists());
+    assert!(artifacts.join("iam-audit.json").exists());
+    assert!(artifacts.join("tf-check.xml").exists());
+    assert!(artifacts.join("report.xml").exists());
+    let report: Value =
+        serde_json::from_slice(&std::fs::read(artifacts.join("tf-check.json")).unwrap()).unwrap();
+    assert_eq!(report["passed"], true);
+    assert_eq!(report["resource_types"]["aws_secretsmanager_secret"], 1);
+    assert!(std::fs::read_to_string(&exported)
+        .unwrap()
+        .contains("tf-check-secret"));
+
+    // 2. Drift detection: idempotency plan returning exit code 2 fails the check with exit code 2.
+    let drift_status = mcle()
+        .env("FAKE_TF_DRIFT", "1")
+        .args(["tf", "--ca-dir"])
+        .arg(dir.join("ca"))
+        .args(["check", "--dir"])
+        .arg(&dir)
+        .arg("--terraform")
+        .arg(&fake_tf)
+        .status()
+        .unwrap();
+    assert_eq!(drift_status.code(), Some(2));
+
+    // 3. Leak detection: destroy leaving resources behind fails assert-empty.
+    let leak_artifacts = dir.join("leak-artifacts");
+    let leak_status = mcle()
+        .env("FAKE_TF_LEAK", "1")
+        .args(["tf", "--ca-dir"])
+        .arg(dir.join("ca"))
+        .args(["check", "--dir"])
+        .arg(&dir)
+        .arg("--terraform")
+        .arg(&fake_tf)
+        .arg("--artifacts-dir")
+        .arg(&leak_artifacts)
+        .status()
+        .unwrap();
+    assert_eq!(leak_status.code(), Some(1));
+    let leak_report: Value =
+        serde_json::from_slice(&std::fs::read(leak_artifacts.join("tf-check.json")).unwrap())
+            .unwrap();
+    assert_eq!(leak_report["passed"], false);
+    assert!(!leak_report["leaked_keys"].as_array().unwrap().is_empty());
+
+    std::fs::remove_dir_all(dir).ok();
+}
+
+#[cfg(unix)]
+#[test]
+fn seed_file_and_init_dir_populate_emulator_at_startup() {
+    if Command::new("curl").arg("--version").output().is_err() {
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("mcle-seed-test-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let init_dir = dir.join("init");
+    std::fs::create_dir_all(&init_dir).unwrap();
+
+    let seed_yaml = r#"
+aws:
+  buckets:
+    - name: seeded-bucket
+      objects:
+        - key: hello.txt
+          body: "hello-from-seed"
+  secrets:
+    - name: seeded/secret
+      value: "top-secret"
+  parameters:
+    - name: /app/mode
+      value: "seeded"
+  queues:
+    - seeded-queue
+"#;
+    std::fs::write(init_dir.join("01-mcle.seed.yaml"), seed_yaml).unwrap();
+    std::fs::write(
+        init_dir.join("02-extra.sh"),
+        r#"#!/bin/sh
+set -eu
+curl -sf -X POST "$MCLE_ENDPOINT/" \
+  -H 'x-amz-target: secretsmanager.CreateSecret' \
+  -H 'content-type: application/x-amz-json-1.1' \
+  -d '{"Name":"from-init-script","SecretString":"ok"}' >/dev/null
+"#,
+    )
+    .unwrap();
+
+    let verify = r#"
+set -eu
+curl -sf "$MCLE_ENDPOINT/seeded-bucket/hello.txt" | grep -q "hello-from-seed"
+curl -sf -X POST "$MCLE_ENDPOINT/" \
+  -H 'x-amz-target: secretsmanager.ListSecrets' \
+  -H 'content-type: application/x-amz-json-1.1' \
+  -d '{}' | grep -q "seeded/secret"
+curl -sf -X POST "$MCLE_ENDPOINT/" \
+  -H 'x-amz-target: secretsmanager.ListSecrets' \
+  -H 'content-type: application/x-amz-json-1.1' \
+  -d '{}' | grep -q "from-init-script"
+curl -sf -X POST "$MCLE_ENDPOINT/" \
+  -H 'x-amz-target: AmazonSSM.GetParameter' \
+  -H 'content-type: application/x-amz-json-1.1' \
+  -d '{"Name":"/app/mode"}' | grep -q "seeded"
+"#;
+    let status = mcle()
+        .args(["run", "--init-dir"])
+        .arg(&init_dir)
+        .args(["--", "sh", "-c", verify])
+        .status()
+        .unwrap();
+    assert_eq!(status.code(), Some(0));
+
+    std::fs::remove_dir_all(dir).ok();
+}

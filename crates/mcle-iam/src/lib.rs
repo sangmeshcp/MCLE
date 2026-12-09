@@ -134,6 +134,17 @@ impl IamEngine {
     pub fn explain(&self, request_id: &str) -> Option<Explain> {
         self.explain.lock().ok()?.1.get(request_id).cloned()
     }
+
+    pub fn findings(&self) -> Vec<Explain> {
+        let Ok(g) = self.explain.lock() else {
+            return Vec::new();
+        };
+        g.0.iter()
+            .filter_map(|id| g.1.get(id))
+            .filter(|e| !e.outcome.decision.is_allow())
+            .cloned()
+            .collect()
+    }
 }
 
 #[cfg(test)]

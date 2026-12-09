@@ -1,5 +1,9 @@
-# verifies(L1): aws/route53: CreateHostedZone, ChangeResourceRecordSets
-# verifies(L1): oci/dns: CreateZone, PatchZoneRecords
+# verifies(L2): aws/route53: CreateHostedZone, GetHostedZone, ListHostedZones, DeleteHostedZone, ChangeResourceRecordSets, ListResourceRecordSets, GetChange
+# verifies(L2): azure/dns: Zones_CreateOrUpdate, Zones_Get, Zones_Delete, RecordSets_CreateOrUpdate, RecordSets_Get, RecordSets_Delete
+# verifies(L2): azure/privatedns: PrivateZones_CreateOrUpdate, PrivateZones_Get, PrivateZones_Delete, RecordSets_CreateOrUpdate, RecordSets_Get, RecordSets_Delete
+# verifies(L2): gcp/dns: managedZones.create, managedZones.get, managedZones.delete, resourceRecordSets.create, resourceRecordSets.list, resourceRecordSets.delete, changes.create, changes.get
+# verifies(L2): oci/dns: CreateZone, GetZone, DeleteZone, PatchZoneRecords, GetZoneRecords, UpdateRRSet, DeleteRRSet
+# verifies(L2): ibm/dnssvcs: create_dnszone, get_dnszone, delete_dnszone, create_resource_record, list_resource_records, update_resource_record, delete_resource_record
 import json
 import random
 import socket
@@ -98,13 +102,18 @@ def test_route53_records_resolve(mcle):
     r53 = boto3.client("route53", endpoint_url=mcle, region_name="us-east-1",
                        aws_access_key_id="test", aws_secret_access_key="test")
     zone = r53.create_hosted_zone(Name="shop.test", CallerReference="dns-1")["HostedZone"]["Id"]
+    assert r53.get_hosted_zone(Id=zone)["HostedZone"]["Name"] == "shop.test."
+    assert any(z["Id"] == zone for z in r53.list_hosted_zones()["HostedZones"])
 
     def change(action, rr):
-        r53.change_resource_record_sets(HostedZoneId=zone, ChangeBatch={"Changes": [
+        resp = r53.change_resource_record_sets(HostedZoneId=zone, ChangeBatch={"Changes": [
             {"Action": action, "ResourceRecordSet": rr}]})
+        return resp["ChangeInfo"]["Id"]
 
-    change("CREATE", {"Name": "www.shop.test", "Type": "A", "TTL": 60,
-                      "ResourceRecords": [{"Value": "10.0.0.1"}, {"Value": "10.0.0.2"}]})
+    chg_id = change("CREATE", {"Name": "www.shop.test", "Type": "A", "TTL": 60,
+                               "ResourceRecords": [{"Value": "10.0.0.1"}, {"Value": "10.0.0.2"}]})
+    assert r53.get_change(Id=chg_id)["ChangeInfo"]["Status"] == "INSYNC"
+    assert any(r["Name"] == "www.shop.test." for r in r53.list_resource_record_sets(HostedZoneId=zone)["ResourceRecordSets"])
     change("CREATE", {"Name": "api.shop.test", "Type": "CNAME", "TTL": 60, "ResourceRecords": [{"Value": "www.shop.test"}]})
     change("CREATE", {"Name": "shop.test", "Type": "MX", "TTL": 60, "ResourceRecords": [{"Value": "10 mail.shop.test"}]})
     change("CREATE", {"Name": "shop.test", "Type": "TXT", "TTL": 60, "ResourceRecords": [{"Value": '"v=spf1 -all"'}]})
@@ -125,6 +134,15 @@ def test_route53_records_resolve(mcle):
     assert values(port, "www.shop.test") == ["10.0.0.3"]
     change("DELETE", {"Name": "www.shop.test", "Type": "A", "TTL": 60, "ResourceRecords": [{"Value": "10.0.0.3"}]})
     assert query(port, "www.shop.test")[0] == 3
+    for name, rtype, val in [
+        ("api.shop.test", "CNAME", "www.shop.test"),
+        ("shop.test", "MX", "10 mail.shop.test"),
+        ("shop.test", "TXT", '"v=spf1 -all"'),
+        ("*.apps.shop.test", "AAAA", "2001:db8::1"),
+    ]:
+        change("DELETE", {"Name": name, "Type": rtype, "TTL": 60, "ResourceRecords": [{"Value": val}]})
+    r53.delete_hosted_zone(Id=zone)
+    assert query(port, "shop.test", "TXT")[0] == 5
 
 
 def test_other_clouds_resolve(mcle, tmp_path):
@@ -135,26 +153,52 @@ def test_other_clouds_resolve(mcle, tmp_path):
     h = {"Authorization": "Bearer e30.eyJvaWQiOiJ0ZXN0In0.", "x-ms-client-request-id": "1"}
     v = {"api-version": "2018-05-01"}
     assert requests.put(f"{arm}/dnsZones/azure.test", params=v, headers=h, json={"location": "global"}).ok
+    assert requests.get(f"{arm}/dnsZones/azure.test", params=v, headers=h).ok
     r = requests.put(f"{arm}/dnsZones/azure.test/A/web", params=v, headers=h,
                      json={"properties": {"TTL": 60, "ARecords": [{"ipv4Address": "10.1.0.1"}]}})
     assert r.ok, r.text
+    assert requests.get(f"{arm}/dnsZones/azure.test/A/web", params=v, headers=h).ok
     assert values(port, "web.azure.test") == ["10.1.0.1"]
+    assert requests.delete(f"{arm}/dnsZones/azure.test/A/web", params=v, headers=h).ok
+    assert query(port, "web.azure.test")[0] == 3
+    assert requests.delete(f"{arm}/dnsZones/azure.test", params=v, headers=h).ok
+    assert query(port, "web.azure.test")[0] == 5
+
     pv = {"api-version": "2020-06-01"}
     assert requests.put(f"{arm}/privateDnsZones/internal.azure.test", params=pv, headers=h, json={"location": "global"}).ok
+    assert requests.get(f"{arm}/privateDnsZones/internal.azure.test", params=pv, headers=h).ok
     r = requests.put(f"{arm}/privateDnsZones/internal.azure.test/A/db", params=pv, headers=h,
                      json={"properties": {"ttl": 60, "aRecords": [{"ipv4Address": "10.1.1.1"}]}})
     assert r.ok, r.text
+    assert requests.get(f"{arm}/privateDnsZones/internal.azure.test/A/db", params=pv, headers=h).ok
     assert values(port, "db.internal.azure.test") == ["10.1.1.1"]
+    assert requests.delete(f"{arm}/privateDnsZones/internal.azure.test/A/db", params=pv, headers=h).ok
+    assert query(port, "db.internal.azure.test")[0] == 3
+    assert requests.delete(f"{arm}/privateDnsZones/internal.azure.test", params=pv, headers=h).ok
+    assert query(port, "db.internal.azure.test")[0] == 5
 
     # Cloud DNS over its JSON API.
     g = f"{mcle}/dns/v1/projects/p1/managedZones"
     gh = {"Authorization": "Bearer ya29.test"}
     r = requests.post(g, headers=gh, json={"name": "gz", "dnsName": "gcp.test.", "description": ""})
     assert r.ok, r.text
+    assert requests.get(f"{g}/gz", headers=gh).ok
     r = requests.post(f"{g}/gz/changes", headers=gh, json={"additions": [
         {"name": "svc.gcp.test.", "type": "A", "ttl": 60, "rrdatas": ["10.2.0.1"]}]})
     assert r.ok, r.text
+    chg = r.json()["id"]
+    assert requests.get(f"{g}/gz/changes/{chg}", headers=gh).ok
     assert values(port, "svc.gcp.test") == ["10.2.0.1"]
+    r = requests.post(f"{g}/gz/rrsets", headers=gh,
+                      json={"name": "api.gcp.test.", "type": "A", "ttl": 60, "rrdatas": ["10.2.0.2"]})
+    assert r.ok, r.text
+    assert requests.get(f"{g}/gz/rrsets", headers=gh).ok
+    assert values(port, "api.gcp.test") == ["10.2.0.2"]
+    assert requests.delete(f"{g}/gz/rrsets/api.gcp.test./A", headers=gh).ok
+    assert query(port, "api.gcp.test")[0] == 3
+    assert requests.delete(f"{g}/gz/rrsets/svc.gcp.test./A", headers=gh).ok
+    assert requests.delete(f"{g}/gz", headers=gh).ok
+    assert query(port, "svc.gcp.test")[0] == 5
 
     # OCI DNS through the SDK.
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -168,9 +212,18 @@ def test_other_clouds_resolve(mcle, tmp_path):
     dns = oci.dns.DnsClient(cfg, signer=signer, service_endpoint=mcle)
     dns.create_zone(oci.dns.models.CreateZoneDetails(name="oci.test", zone_type="PRIMARY",
                                                      compartment_id=cfg["tenancy"]))
+    assert dns.get_zone("oci.test").data.name == "oci.test"
     dns.patch_zone_records("oci.test", oci.dns.models.PatchZoneRecordsDetails(items=[
         oci.dns.models.RecordOperation(operation="ADD", domain="app.oci.test", rtype="A", rdata="10.3.0.1", ttl=60)]))
     assert values(port, "app.oci.test") == ["10.3.0.1"]
+    assert dns.get_zone_records("oci.test").data.items
+    dns.update_rr_set("oci.test", "app.oci.test", "A", oci.dns.models.UpdateRRSetDetails(items=[
+        oci.dns.models.RecordDetails(domain="app.oci.test", rtype="A", rdata="10.3.0.2", ttl=60)]))
+    assert values(port, "app.oci.test") == ["10.3.0.2"]
+    dns.delete_rr_set("oci.test", "app.oci.test", "A")
+    assert query(port, "app.oci.test")[0] == 3
+    dns.delete_zone("oci.test")
+    assert query(port, "app.oci.test")[0] == 5
 
     # IBM DNS Services.
     auth = IAMAuthenticator("any-api-key", url=mcle)
@@ -183,7 +236,18 @@ def test_other_clouds_resolve(mcle, tmp_path):
     r = requests.post(base, headers=ih, json={"name": "ibm.test"})
     assert r.ok, r.text
     zid = r.json()["id"]
+    assert requests.get(f"{base}/{zid}", headers=ih).ok
     r = requests.post(f"{base}/{zid}/resource_records", headers=ih,
                       json={"name": "vm", "type": "A", "ttl": 60, "rdata": {"ip": "10.4.0.1"}})
     assert r.ok, r.text
+    rid = r.json()["id"]
+    assert requests.get(f"{base}/{zid}/resource_records", headers=ih).ok
     assert values(port, "vm.ibm.test") == ["10.4.0.1"]
+    r = requests.put(f"{base}/{zid}/resource_records/{rid}", headers=ih,
+                     json={"name": "vm", "type": "A", "ttl": 60, "rdata": {"ip": "10.4.0.2"}})
+    assert r.ok, r.text
+    assert values(port, "vm.ibm.test") == ["10.4.0.2"]
+    assert requests.delete(f"{base}/{zid}/resource_records/{rid}", headers=ih).ok
+    assert query(port, "vm.ibm.test")[0] == 3
+    assert requests.delete(f"{base}/{zid}", headers=ih).ok
+    assert query(port, "vm.ibm.test")[0] == 5

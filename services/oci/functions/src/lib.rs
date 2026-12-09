@@ -3,14 +3,19 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
+use bytes::Bytes;
 use mcle_cloud_oci::ocid::{defaults, Kind, Ocids};
+use mcle_runtime::{Flavor, Functions as RuntimeFunctions, Invocation};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Map, Value};
+use std::collections::BTreeMap;
 use std::sync::Arc;
+use std::time::Duration;
 
 const APP: usize = 0;
 const FUNCTION: usize = 1;
@@ -59,14 +64,35 @@ fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
     Ok(())
 }
 
+fn data_url(r: &str) -> Option<Vec<u8>> {
+    let rest = r.strip_prefix("data:")?;
+    let (meta, data) = rest.split_once(',')?;
+    if meta.ends_with(";base64") {
+        B64.decode(data.trim()).ok()
+    } else {
+        Some(data.as_bytes().to_vec())
+    }
+}
+
+fn pool_key(ctx: &RequestContext, function_id: &str) -> String {
+    format!("{}|oci-functions|{function_id}", ctx.sandbox.0)
+}
+
+fn inline_source(f: &Value) -> Option<Vec<u8>> {
+    if let Some(img) = f["image"].as_str().and_then(data_url) {
+        return Some(img);
+    }
+    let code = f["config"]["MCLE_CODE"].as_str()?;
+    if let Some(d) = data_url(code) {
+        return Some(d);
+    }
+    Some(code.as_bytes().to_vec())
+}
+
 impl Functions {
-    /// Function images are not run; a synchronous call returns its request body.
-    fn invoke(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
-        let f = self.ocids.get(
-            ctx,
-            &KINDS[FUNCTION],
-            input.param("functionId").unwrap_or_default(),
-        )?;
+    async fn invoke(&self, ctx: &RequestContext, input: &OpInput) -> Result<OpOutput, CloudError> {
+        let fid = input.param("functionId").unwrap_or_default();
+        let f = self.ocids.get(ctx, &KINDS[FUNCTION], fid)?;
         if f["lifecycleState"] != "ACTIVE" {
             return Err(CloudError::new(
                 ErrorKind::Conflict,
@@ -75,10 +101,110 @@ impl Functions {
             .with_code("IncorrectState"));
         }
         let call = self.ocids.new_ocid(ctx, "fncall");
-        if input
+        let detached = input
             .header("fn-invoke-type")
-            .is_some_and(|t| t.eq_ignore_ascii_case("detached"))
-        {
+            .is_some_and(|t| t.eq_ignore_ascii_case("detached"));
+
+        if let Some(source) = inline_source(&f) {
+            let app = f["applicationId"]
+                .as_str()
+                .and_then(|aid| self.ocids.get(ctx, &KINDS[APP], aid).ok());
+            let mut env: BTreeMap<String, String> = BTreeMap::new();
+            if let Some(cfg) = app.as_ref().and_then(|a| a["config"].as_object()) {
+                for (k, v) in cfg {
+                    if let Some(s) = v.as_str() {
+                        env.insert(k.clone(), s.to_string());
+                    }
+                }
+            }
+            if let Some(cfg) = f["config"].as_object() {
+                for (k, v) in cfg {
+                    if let Some(s) = v.as_str() {
+                        env.insert(k.clone(), s.to_string());
+                    }
+                }
+            }
+            if let Some(app_name) = app.as_ref().and_then(|a| a["displayName"].as_str()) {
+                env.insert("FN_APP_NAME".into(), app_name.into());
+            }
+            if let Some(fn_name) = f["displayName"].as_str() {
+                env.insert("FN_FN_NAME".into(), fn_name.into());
+            }
+            env.insert(
+                "FN_MEMORY".into(),
+                f["memoryInMBs"].as_u64().unwrap_or(128).to_string(),
+            );
+            env.insert("FN_CALL_ID".into(), call.clone());
+            env.insert("FN_TYPE".into(), "sync".into());
+            let timeout_secs = f["timeoutInSeconds"].as_u64().unwrap_or(30);
+            env.insert("FN_TIMEOUT".into(), timeout_secs.to_string());
+
+            let runtime = env
+                .get("MCLE_RUNTIME")
+                .cloned()
+                .unwrap_or_else(|| "python3.11".into());
+            let handler = env
+                .get("MCLE_HANDLER")
+                .cloned()
+                .unwrap_or_else(|| "func.handler".into());
+
+            let (code, files) = if mcle_runtime::zip::is_zip(&source) {
+                (Bytes::from(source), Vec::new())
+            } else {
+                let module = handler.split('.').next().unwrap_or("func");
+                let ext = if runtime.starts_with("node") {
+                    "js"
+                } else {
+                    "py"
+                };
+                (
+                    Bytes::new(),
+                    vec![(format!("{module}.{ext}"), Bytes::from(source))],
+                )
+            };
+
+            let inv = Invocation {
+                function: pool_key(ctx, fid),
+                arn: fid.to_string(),
+                request_id: call.clone(),
+                runtime,
+                handler,
+                flavor: Flavor::Lambda,
+                code,
+                files,
+                env,
+                timeout: Duration::from_secs(timeout_secs),
+                payload: input.raw.clone(),
+                client_context: None,
+            };
+
+            if detached {
+                tokio::spawn(async move {
+                    let _ = RuntimeFunctions::global().invoke(&inv).await;
+                });
+                return Ok(OpOutput::empty(202).with_header("fn-call-id", call));
+            }
+
+            let out = RuntimeFunctions::global().invoke(&inv).await;
+            if let Some(err) = out.error {
+                return Err(CloudError::new(
+                    ErrorKind::Internal,
+                    format!("Function invoke failed: {err}"),
+                )
+                .with_code("FunctionInvokeFailed")
+                .with_status(502));
+            }
+            return Ok(OpOutput {
+                status: 200,
+                headers: vec![("fn-call-id".into(), call)],
+                body: Body::Bytes {
+                    content_type: "application/json".into(),
+                    data: out.payload,
+                },
+            });
+        }
+
+        if detached {
             return Ok(OpOutput::empty(202).with_header("fn-call-id", call));
         }
         let content_type = input
@@ -95,7 +221,7 @@ impl Functions {
         })
     }
 
-    fn handle(
+    async fn handle(
         &self,
         ctx: &RequestContext,
         op: &str,
@@ -105,7 +231,7 @@ impl Functions {
             return out;
         }
         if op == "InvokeFunction" {
-            return self.invoke(ctx, input);
+            return self.invoke(ctx, input).await;
         }
         let mut input = input.clone();
         match op {
@@ -158,6 +284,11 @@ impl Functions {
                 input.body["imageDigest"] = source["imageDigest"].clone();
                 input.body["sourceDetails"] = source;
             }
+            "UpdateFunction" | "DeleteFunction" => {
+                if let Some(fid) = input.param("functionId") {
+                    RuntimeFunctions::global().evict(&pool_key(ctx, fid));
+                }
+            }
             "DeleteApplication" => {
                 let id = input.param("applicationId").unwrap_or_default();
                 self.ocids
@@ -192,6 +323,6 @@ impl ServiceFacade for Functions {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        self.handle(ctx, meta.name, &input)
+        self.handle(ctx, meta.name, &input).await
     }
 }

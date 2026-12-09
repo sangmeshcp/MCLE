@@ -1,7 +1,9 @@
 #![forbid(unsafe_code)]
 
 mod client;
+mod seed;
 mod tf;
+mod tf_check;
 
 use anyhow::{anyhow, Context, Result};
 use clap::{Args, Parser, Subcommand};
@@ -248,6 +250,13 @@ struct ServerArgs {
     /// traces to. Off by default.
     #[arg(long, env = "MCLE_OTLP_ENDPOINT")]
     otlp_endpoint: Option<String>,
+    /// Declarative seed file (`mcle.seed.yaml` or `.json`) to apply at startup.
+    #[arg(long, env = "MCLE_SEED_FILE")]
+    seed_file: Option<PathBuf>,
+    /// Directory of startup hooks (`*.state.json`, `*.seed.{yaml,yml,json}`, `*.sh`) run in
+    /// sorted order once the server is listening.
+    #[arg(long, env = "MCLE_INIT_DIR")]
+    init_dir: Option<PathBuf>,
 }
 
 enum Failure {
@@ -446,6 +455,22 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
         });
         std::fs::write(pf, doc.to_string())
             .map_err(|e| Failure::Config(format!("port file: {e}")))?;
+    }
+    if a.seed_file.is_some() || a.init_dir.is_some() {
+        let base_url = format!("http://{}", loopback(running.addr));
+        if let Some(p) = &a.seed_file {
+            if let Err(e) = seed::apply_seed_file(&base_url, p).await {
+                stop(running).await;
+                return Err(Failure::Config(format!("--seed-file: {e}")));
+            }
+        }
+        if let Some(dir) = &a.init_dir {
+            let env = env_pairs(&running.gateway);
+            if let Err(e) = seed::run_init_dir(&running.gateway, &base_url, &env, dir).await {
+                stop(running).await;
+                return Err(Failure::Config(format!("--init-dir: {e}")));
+            }
+        }
     }
     Ok(running)
 }
@@ -661,6 +686,116 @@ fn save_state(path: &std::path::Path, gw: &Gateway) -> Result<()> {
     Ok(())
 }
 
+async fn run_tf_check(
+    mut server: ServerArgs,
+    mut strict: Option<String>,
+    mut artifacts_dir: Option<PathBuf>,
+    mut artifacts: String,
+    state: PathBuf,
+    mut terraform: String,
+    args: Vec<String>,
+) -> ExitCode {
+    let opts = match tf_check::CheckArgs::try_parse_from(&args) {
+        Ok(o) => o,
+        Err(e) => {
+            let _ = e.print();
+            return if e.use_stderr() {
+                ExitCode::from(EXIT_CONFIG)
+            } else {
+                ExitCode::SUCCESS
+            };
+        }
+    };
+    if let Some(iam) = &opts.iam {
+        server.iam = iam.clone();
+    }
+    if let Some(s) = &opts.strict {
+        strict = Some(s.clone());
+    }
+    if let Some(dir) = &opts.artifacts_dir {
+        artifacts_dir = Some(dir.clone());
+    }
+    if let Some(a) = &opts.artifacts {
+        artifacts = a.clone();
+    }
+    if let Some(tf_bin) = &opts.terraform {
+        terraform = tf_bin.clone();
+    }
+    let strict = match strict.as_deref().map(Strict::parse) {
+        None => None,
+        Some(Some(s)) => Some(s),
+        Some(None) => {
+            return failure_code(Failure::Config("bad --strict (expected L1 or L2)".into()))
+        }
+    };
+    let running = match start_server(&server, 0).await {
+        Ok(r) => r,
+        Err(f) => return failure_code(f),
+    };
+    let gw = running.gateway.clone();
+    let mut env = env_pairs(&gw);
+    match terraform_env(&running).await {
+        Ok(extra) => {
+            env.retain(|(k, _)| k != "AWS_ENDPOINT_URL");
+            env.extend(extra);
+        }
+        Err(e) => {
+            stop(running).await;
+            return failure_code(Failure::Bind(format!("terraform proxy: {e}")));
+        }
+    }
+    let outcome = tf_check::run_pipeline(&gw, &terraform, &env, &opts).await;
+    let viol = strict
+        .map(|s| violations(&gw.coverage().entries(None), s))
+        .unwrap_or_default();
+    let failed = outcome.exit_code != 0 || !viol.is_empty();
+    if let Some(dir) = &artifacts_dir {
+        if artifacts == "always" || failed {
+            if let Err(e) = write_artifacts(dir, &gw, strict) {
+                eprintln!("mcle: writing artifacts: {e}");
+            }
+            if let Some(plan_bytes) = &outcome.plan_json {
+                if let Err(e) = std::fs::write(dir.join("plan.json"), plan_bytes) {
+                    eprintln!("mcle: writing plan.json: {e}");
+                }
+            }
+            let findings = gw.iam().findings();
+            if let Ok(bytes) = serde_json::to_vec_pretty(&findings) {
+                if let Err(e) = std::fs::write(dir.join("iam-audit.json"), bytes) {
+                    eprintln!("mcle: writing iam-audit.json: {e}");
+                }
+            }
+            if let Ok(bytes) = serde_json::to_vec_pretty(&outcome.report.to_json()) {
+                if let Err(e) = std::fs::write(dir.join("tf-check.json"), bytes) {
+                    eprintln!("mcle: writing tf-check.json: {e}");
+                }
+            }
+            if let Err(e) = std::fs::write(
+                dir.join("tf-check.xml"),
+                tf_check::render_junit(&outcome.report),
+            ) {
+                eprintln!("mcle: writing tf-check.xml: {e}");
+            }
+        }
+    }
+    if opts.keep {
+        if let Err(e) = save_state(&state, &gw) {
+            eprintln!("mcle: saving state to {}: {e}", state.display());
+        }
+    }
+    stop(running).await;
+    if !viol.is_empty() {
+        eprintln!("mcle: strict mode violations:");
+        for v in &viol {
+            eprintln!("  - {v}");
+        }
+        if outcome.exit_code == 0 {
+            return ExitCode::from(EXIT_STRICT);
+        }
+    }
+    ExitCode::from(u8::try_from(outcome.exit_code).unwrap_or(1))
+}
+
 fn loopback(mut addr: SocketAddr) -> SocketAddr {
     if addr.ip().is_unspecified() {
         addr.set_ip(IpAddr::from([127, 0, 0, 1]));
@@ -760,6 +895,18 @@ async fn main() -> ExitCode {
             args,
         } => {
             init_logging(&server.log_format);
+            if args.first().map(String::as_str) == Some("check") {
+                return run_tf_check(
+                    server,
+                    strict,
+                    artifacts_dir,
+                    artifacts,
+                    state,
+                    terraform,
+                    args,
+                )
+                .await;
+            }
             let mut server = server;
             if server.state_import.is_none() && state.exists() {
                 server.state_import = Some(state.clone());
