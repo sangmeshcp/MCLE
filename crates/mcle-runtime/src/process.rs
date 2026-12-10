@@ -86,7 +86,16 @@ impl ProcessRuntime {
     }
 
     fn code_dir(&self, inv: &Invocation) -> Result<PathBuf, String> {
-        let digest = hex(&Sha256::digest(&inv.code)[..16]);
+        let mut h = Sha256::new();
+        h.update((inv.code.len() as u64).to_le_bytes());
+        h.update(&inv.code);
+        for (path, bytes) in &inv.files {
+            h.update((path.len() as u64).to_le_bytes());
+            h.update(path.as_bytes());
+            h.update((bytes.len() as u64).to_le_bytes());
+            h.update(bytes);
+        }
+        let digest = hex(&h.finalize()[..16]);
         let dir = self.root()?.join("code").join(&digest);
         if dir.join(".ready").exists() {
             return Ok(dir);

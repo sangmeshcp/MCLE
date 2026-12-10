@@ -1,9 +1,9 @@
 # verifies(L2): aws/route53: CreateHostedZone, GetHostedZone, ListHostedZones, DeleteHostedZone, ChangeResourceRecordSets, ListResourceRecordSets, GetChange
-# verifies(L2): azure/dns: Zones_CreateOrUpdate, Zones_Get, Zones_Delete, RecordSets_CreateOrUpdate, RecordSets_Get, RecordSets_Delete
-# verifies(L2): azure/privatedns: PrivateZones_CreateOrUpdate, PrivateZones_Get, PrivateZones_Delete, RecordSets_CreateOrUpdate, RecordSets_Get, RecordSets_Delete
-# verifies(L2): gcp/dns: managedZones.create, managedZones.get, managedZones.delete, resourceRecordSets.create, resourceRecordSets.list, resourceRecordSets.delete, changes.create, changes.get
+# verifies(L1): azure/dns: Zones_CreateOrUpdate, Zones_Get, Zones_Delete, RecordSets_CreateOrUpdate, RecordSets_Get, RecordSets_Delete
+# verifies(L1): azure/privatedns: PrivateZones_CreateOrUpdate, PrivateZones_Get, PrivateZones_Delete, RecordSets_CreateOrUpdate, RecordSets_Get, RecordSets_Delete
+# verifies(L1): gcp/dns: managedZones.create, managedZones.get, managedZones.delete, resourceRecordSets.create, resourceRecordSets.list, resourceRecordSets.delete, changes.create, changes.get
 # verifies(L2): oci/dns: CreateZone, GetZone, DeleteZone, PatchZoneRecords, GetZoneRecords, UpdateRRSet, DeleteRRSet
-# verifies(L2): ibm/dnssvcs: create_dnszone, get_dnszone, delete_dnszone, create_resource_record, list_resource_records, update_resource_record, delete_resource_record
+# verifies(L1): ibm/dnssvcs: create_dnszone, get_dnszone, delete_dnszone, create_resource_record, list_resource_records, update_resource_record, delete_resource_record
 import json
 import random
 import socket

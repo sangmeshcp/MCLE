@@ -15,7 +15,7 @@ spec = "specs/ibm/api/monitoring.json"
 version = "v1"
 
 [defaults]
-level = "L2"
+level = "L1"
 plane = "data"
 
 [ops.RemoteWrite]

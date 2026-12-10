@@ -42,6 +42,7 @@ pub struct IamEngine {
     sources: RwLock<Vec<Arc<dyn PolicySource>>>,
     explain: Mutex<(VecDeque<String>, BTreeMap<String, Explain>)>,
     explain_cap: usize,
+    findings: Mutex<Vec<Explain>>,
 }
 
 impl IamEngine {
@@ -52,6 +53,7 @@ impl IamEngine {
             sources: RwLock::new(Vec::new()),
             explain: Mutex::new((VecDeque::new(), BTreeMap::new())),
             explain_cap: 10_000,
+            findings: Mutex::new(Vec::new()),
         }
     }
 
@@ -112,16 +114,19 @@ impl IamEngine {
                 },
             }
         };
+        let entry = Explain {
+            request: req,
+            outcome: outcome.clone(),
+        };
+        if !outcome.decision.is_allow() {
+            if let Ok(mut f) = self.findings.lock() {
+                f.push(entry.clone());
+            }
+        }
         if let Ok(mut g) = self.explain.lock() {
             let (order, map) = &mut *g;
             order.push_back(request_id.to_string());
-            map.insert(
-                request_id.to_string(),
-                Explain {
-                    request: req,
-                    outcome: outcome.clone(),
-                },
-            );
+            map.insert(request_id.to_string(), entry);
             while order.len() > self.explain_cap {
                 if let Some(old) = order.pop_front() {
                     map.remove(&old);
@@ -136,14 +141,7 @@ impl IamEngine {
     }
 
     pub fn findings(&self) -> Vec<Explain> {
-        let Ok(g) = self.explain.lock() else {
-            return Vec::new();
-        };
-        g.0.iter()
-            .filter_map(|id| g.1.get(id))
-            .filter(|e| !e.outcome.decision.is_allow())
-            .cloned()
-            .collect()
+        self.findings.lock().map(|f| f.clone()).unwrap_or_default()
     }
 }
 
@@ -192,5 +190,20 @@ mod tests {
         e.set_mode(IamMode::Off);
         assert_eq!(e.authorize("r3", req()).label, "off");
         assert_eq!(e.explain("r2").unwrap().outcome.label, "deny");
+    }
+
+    #[test]
+    fn findings_survive_explain_cache_eviction() {
+        let mut e = IamEngine::new(IamMode::Audit);
+        e.explain_cap = 2;
+        e.register(Arc::new(DenyAll));
+        e.authorize("denied-1", req());
+        e.set_mode(IamMode::Off);
+        for i in 0..5 {
+            e.authorize(&format!("allowed-{i}"), req());
+        }
+        assert!(e.explain("denied-1").is_none());
+        assert_eq!(e.findings().len(), 1);
+        assert_eq!(e.findings()[0].outcome.label, "would-deny");
     }
 }

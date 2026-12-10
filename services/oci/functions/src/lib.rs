@@ -134,7 +134,6 @@ impl Functions {
                 "FN_MEMORY".into(),
                 f["memoryInMBs"].as_u64().unwrap_or(128).to_string(),
             );
-            env.insert("FN_CALL_ID".into(), call.clone());
             env.insert("FN_TYPE".into(), "sync".into());
             let timeout_secs = f["timeoutInSeconds"].as_u64().unwrap_or(30);
             env.insert("FN_TIMEOUT".into(), timeout_secs.to_string());
