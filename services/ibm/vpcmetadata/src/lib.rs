@@ -113,7 +113,9 @@ impl ServiceFacade for VpcMetadata {
         input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         use gen::op::*;
-        if input.header("metadata-flavor") != Some("ibm") {
+        // ibm-cloud-sdk-core < 3.25 omits the header on the IAM-token exchange and relies on the bearer token.
+        let needs_flavor = matches!(op, CREATE_ACCESS_TOKEN | CREATE_ACCESS_TOKEN_V2);
+        if needs_flavor && input.header("metadata-flavor") != Some("ibm") {
             return Err(
                 CloudError::invalid("Metadata-Flavor: ibm header is required")
                     .with_code("missing_metadata_flavor"),
