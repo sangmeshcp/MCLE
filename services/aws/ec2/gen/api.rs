@@ -3701,6 +3701,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn disable_aws_organizations_feature(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn disable_aws_organizations_management(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn disable_capacity_manager(
         &self,
         ctx: &RequestContext,
@@ -4002,6 +4016,20 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn enable_aws_organizations_feature(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn enable_aws_organizations_management(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn enable_capacity_manager(
         &self,
         ctx: &RequestContext,
@@ -4220,6 +4248,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_aws_network_performance_data(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_aws_organizations_feature_state(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -9873,6 +9908,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                 .await?,
             )
         }
+        super::op::DISABLE_AWS_ORGANIZATIONS_FEATURE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.disable_aws_organizations_feature(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DISABLE_AWS_ORGANIZATIONS_MANAGEMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.disable_aws_organizations_management(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::DISABLE_CAPACITY_MANAGER => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -10186,6 +10235,20 @@ pub async fn dispatch<A: Api + ?Sized>(
                 .await?,
             )
         }
+        super::op::ENABLE_AWS_ORGANIZATIONS_FEATURE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.enable_aws_organizations_feature(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::ENABLE_AWS_ORGANIZATIONS_MANAGEMENT => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.enable_aws_organizations_management(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::ENABLE_CAPACITY_MANAGER => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -10413,6 +10476,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.get_aws_network_performance_data(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::GET_AWS_ORGANIZATIONS_FEATURE_STATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_aws_organizations_feature_state(ctx, Request { body, raw: input })
                     .await?,
             )
         }

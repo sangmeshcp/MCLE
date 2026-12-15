@@ -131,6 +131,27 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn sql_customer_managed_certificates_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn sql_customer_managed_certificates_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn sql_customer_managed_certificates_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn sql_databases_delete(
         &self,
         ctx: &RequestContext,
@@ -271,6 +292,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn sql_instances_execute_sql_read_only(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn sql_instances_export(
         &self,
         ctx: &RequestContext,
@@ -390,7 +418,21 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn sql_instances_start(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn sql_instances_start_replica(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn sql_instances_stop(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -461,6 +503,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn sql_projects_instances_perform_disk_shrink(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn sql_projects_instances_reconcile_networking(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -750,6 +799,27 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::SQL_CUSTOMER_MANAGED_CERTIFICATES_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.sql_customer_managed_certificates_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SQL_CUSTOMER_MANAGED_CERTIFICATES_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.sql_customer_managed_certificates_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SQL_CUSTOMER_MANAGED_CERTIFICATES_UPDATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.sql_customer_managed_certificates_update(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::SQL_DATABASES_DELETE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -890,6 +960,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::SQL_INSTANCES_EXECUTE_SQL_READ_ONLY => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.sql_instances_execute_sql_read_only(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::SQL_INSTANCES_EXPORT => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1012,10 +1089,24 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::SQL_INSTANCES_START => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.sql_instances_start(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::SQL_INSTANCES_START_REPLICA => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.sql_instances_start_replica(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SQL_INSTANCES_STOP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.sql_instances_stop(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1092,6 +1183,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.sql_projects_instances_perform_disk_shrink(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::SQL_PROJECTS_INSTANCES_RECONCILE_NETWORKING => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.sql_projects_instances_reconcile_networking(ctx, Request { body, raw: input })
                     .await?,
             )
         }

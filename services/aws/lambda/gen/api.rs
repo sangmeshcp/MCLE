@@ -75,6 +75,13 @@ pub trait Api: Send + Sync {
     ) -> Result<CreateFunctionUrlConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn create_layer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn delete_alias(
         &self,
         ctx: &RequestContext,
@@ -142,6 +149,13 @@ pub trait Api: Send + Sync {
         &self,
         ctx: &RequestContext,
         req: Request<DeleteFunctionUrlConfigRequest>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn delete_layer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -276,6 +290,13 @@ pub trait Api: Send + Sync {
         ctx: &RequestContext,
         req: Request<GetFunctionUrlConfigRequest>,
     ) -> Result<GetFunctionUrlConfigResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn get_layer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_layer_version(
@@ -649,6 +670,13 @@ pub trait Api: Send + Sync {
     ) -> Result<UpdateFunctionUrlConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn update_layer(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
 }
 
 /// Decodes the JSON body into the op's input type, calls `api`, and encodes the output.
@@ -733,6 +761,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::CREATE_LAYER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.create_layer(ctx, Request { body, raw: input }).await?)
+        }
         super::op::DELETE_ALIAS => {
             let body: DeleteAliasRequest = decode(&input.body)?;
             encode(api.delete_alias(ctx, Request { body, raw: input }).await?)
@@ -799,6 +831,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.delete_function_url_config(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::DELETE_LAYER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.delete_layer(ctx, Request { body, raw: input }).await?)
         }
         super::op::DELETE_LAYER_VERSION => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -926,6 +962,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.get_function_url_config(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::GET_LAYER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.get_layer(ctx, Request { body, raw: input }).await?)
         }
         super::op::GET_LAYER_VERSION => {
             let body: serde_json::Value = decode(&input.body)?;
@@ -1273,6 +1313,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                 api.update_function_url_config(ctx, Request { body, raw: input })
                     .await?,
             )
+        }
+        super::op::UPDATE_LAYER => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.update_layer(ctx, Request { body, raw: input }).await?)
         }
         _ => Err(CloudError::internal("unknown op id")),
     }

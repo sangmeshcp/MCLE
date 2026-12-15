@@ -8,7 +8,7 @@ owners = ["@mcle/gcp"]
 facade = "custom"
 
 [service.api]
-source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (secretmanager/v1)"
+source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (secretmanager/v1)"
 format = "discovery"
 spec = "specs/gcp/api/secretmanager.v1.json"
 version = "v1"

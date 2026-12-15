@@ -35,9 +35,10 @@ pub mod op {
     pub const PROJECTS_LOCATION_PROMETHEUS_API_V1_QUERY_EXEMPLARS: OpId = OpId(14);
     pub const PROJECTS_LOCATION_PROMETHEUS_API_V1_QUERY_RANGE: OpId = OpId(15);
     pub const PROJECTS_LOCATION_PROMETHEUS_API_V1_SERIES: OpId = OpId(16);
+    pub const PROMETHEUS_API_V2_WRITE: OpId = OpId(17);
 }
 
-pub static OPS: [OpMeta; 17] = [
+pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "locations.global.metricsScopes.get",
         iam_action: IamAction("monitoring.metricsScopes.get"),
@@ -240,6 +241,17 @@ pub static OPS: [OpMeta; 17] = [
         plane: Plane::Control,
         crud: None,
     },
+    OpMeta {
+        name: "prometheus.api.v2.write",
+        iam_action: IamAction("monitoring.v2.write"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
@@ -260,6 +272,7 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/location/{location}/prometheus/api/v1/query_exemplars", query: &[] } },
     Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/location/{location}/prometheus/api/v1/query_range", query: &[] } },
     Route { op: OpId(16), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/location/{location}/prometheus/api/v1/series", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "POST", path: "/v1/prometheus/api/v2/write", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {

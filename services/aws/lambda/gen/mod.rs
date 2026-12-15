@@ -26,91 +26,95 @@ pub mod op {
     pub const CREATE_EVENT_SOURCE_MAPPING: OpId = OpId(6);
     pub const CREATE_FUNCTION: OpId = OpId(7);
     pub const CREATE_FUNCTION_URL_CONFIG: OpId = OpId(8);
-    pub const DELETE_ALIAS: OpId = OpId(9);
-    pub const DELETE_CAPACITY_PROVIDER: OpId = OpId(10);
-    pub const DELETE_CODE_SIGNING_CONFIG: OpId = OpId(11);
-    pub const DELETE_DURABLE_EXECUTION: OpId = OpId(12);
-    pub const DELETE_EVENT_SOURCE_MAPPING: OpId = OpId(13);
-    pub const DELETE_FUNCTION: OpId = OpId(14);
-    pub const DELETE_FUNCTION_CODE_SIGNING_CONFIG: OpId = OpId(15);
-    pub const DELETE_FUNCTION_CONCURRENCY: OpId = OpId(16);
-    pub const DELETE_FUNCTION_EVENT_INVOKE_CONFIG: OpId = OpId(17);
-    pub const DELETE_FUNCTION_URL_CONFIG: OpId = OpId(18);
-    pub const DELETE_LAYER_VERSION: OpId = OpId(19);
-    pub const DELETE_PROVISIONED_CONCURRENCY_CONFIG: OpId = OpId(20);
-    pub const DELETE_RESOURCE_POLICY: OpId = OpId(21);
-    pub const GET_ACCOUNT_SETTINGS: OpId = OpId(22);
-    pub const GET_ALIAS: OpId = OpId(23);
-    pub const GET_CAPACITY_PROVIDER: OpId = OpId(24);
-    pub const GET_CODE_SIGNING_CONFIG: OpId = OpId(25);
-    pub const GET_DURABLE_EXECUTION: OpId = OpId(26);
-    pub const GET_DURABLE_EXECUTION_HISTORY: OpId = OpId(27);
-    pub const GET_DURABLE_EXECUTION_STATE: OpId = OpId(28);
-    pub const GET_EVENT_SOURCE_MAPPING: OpId = OpId(29);
-    pub const GET_FUNCTION: OpId = OpId(30);
-    pub const GET_FUNCTION_CODE_SIGNING_CONFIG: OpId = OpId(31);
-    pub const GET_FUNCTION_CONCURRENCY: OpId = OpId(32);
-    pub const GET_FUNCTION_CONFIGURATION: OpId = OpId(33);
-    pub const GET_FUNCTION_EVENT_INVOKE_CONFIG: OpId = OpId(34);
-    pub const GET_FUNCTION_RECURSION_CONFIG: OpId = OpId(35);
-    pub const GET_FUNCTION_SCALING_CONFIG: OpId = OpId(36);
-    pub const GET_FUNCTION_URL_CONFIG: OpId = OpId(37);
-    pub const GET_LAYER_VERSION: OpId = OpId(38);
-    pub const GET_LAYER_VERSION_BY_ARN: OpId = OpId(39);
-    pub const GET_LAYER_VERSION_POLICY: OpId = OpId(40);
-    pub const GET_POLICY: OpId = OpId(41);
-    pub const GET_PROVISIONED_CONCURRENCY_CONFIG: OpId = OpId(42);
-    pub const GET_RESOURCE_POLICY: OpId = OpId(43);
-    pub const GET_RUNTIME_MANAGEMENT_CONFIG: OpId = OpId(44);
-    pub const INVOKE: OpId = OpId(45);
-    pub const INVOKE_ASYNC: OpId = OpId(46);
-    pub const INVOKE_WITH_RESPONSE_STREAM: OpId = OpId(47);
-    pub const LIST_ALIASES: OpId = OpId(48);
-    pub const LIST_CAPACITY_PROVIDERS: OpId = OpId(49);
-    pub const LIST_CODE_SIGNING_CONFIGS: OpId = OpId(50);
-    pub const LIST_DURABLE_EXECUTIONS_BY_FUNCTION: OpId = OpId(51);
-    pub const LIST_EVENT_SOURCE_MAPPINGS: OpId = OpId(52);
-    pub const LIST_FUNCTION_EVENT_INVOKE_CONFIGS: OpId = OpId(53);
-    pub const LIST_FUNCTION_URL_CONFIGS: OpId = OpId(54);
-    pub const LIST_FUNCTION_VERSIONS_BY_CAPACITY_PROVIDER: OpId = OpId(55);
-    pub const LIST_FUNCTIONS: OpId = OpId(56);
-    pub const LIST_FUNCTIONS_BY_CODE_SIGNING_CONFIG: OpId = OpId(57);
-    pub const LIST_LAYER_VERSIONS: OpId = OpId(58);
-    pub const LIST_LAYERS: OpId = OpId(59);
-    pub const LIST_PROVISIONED_CONCURRENCY_CONFIGS: OpId = OpId(60);
-    pub const LIST_TAGS: OpId = OpId(61);
-    pub const LIST_VERSIONS_BY_FUNCTION: OpId = OpId(62);
-    pub const PAUSE_DURABLE_EXECUTION: OpId = OpId(63);
-    pub const PUBLISH_LAYER_VERSION: OpId = OpId(64);
-    pub const PUBLISH_VERSION: OpId = OpId(65);
-    pub const PUT_FUNCTION_CODE_SIGNING_CONFIG: OpId = OpId(66);
-    pub const PUT_FUNCTION_CONCURRENCY: OpId = OpId(67);
-    pub const PUT_FUNCTION_EVENT_INVOKE_CONFIG: OpId = OpId(68);
-    pub const PUT_FUNCTION_RECURSION_CONFIG: OpId = OpId(69);
-    pub const PUT_FUNCTION_SCALING_CONFIG: OpId = OpId(70);
-    pub const PUT_PROVISIONED_CONCURRENCY_CONFIG: OpId = OpId(71);
-    pub const PUT_RESOURCE_POLICY: OpId = OpId(72);
-    pub const PUT_RUNTIME_MANAGEMENT_CONFIG: OpId = OpId(73);
-    pub const REMOVE_LAYER_VERSION_PERMISSION: OpId = OpId(74);
-    pub const REMOVE_PERMISSION: OpId = OpId(75);
-    pub const RESUME_DURABLE_EXECUTION: OpId = OpId(76);
-    pub const SEND_DURABLE_EXECUTION_CALLBACK_FAILURE: OpId = OpId(77);
-    pub const SEND_DURABLE_EXECUTION_CALLBACK_HEARTBEAT: OpId = OpId(78);
-    pub const SEND_DURABLE_EXECUTION_CALLBACK_SUCCESS: OpId = OpId(79);
-    pub const STOP_DURABLE_EXECUTION: OpId = OpId(80);
-    pub const TAG_RESOURCE: OpId = OpId(81);
-    pub const UNTAG_RESOURCE: OpId = OpId(82);
-    pub const UPDATE_ALIAS: OpId = OpId(83);
-    pub const UPDATE_CAPACITY_PROVIDER: OpId = OpId(84);
-    pub const UPDATE_CODE_SIGNING_CONFIG: OpId = OpId(85);
-    pub const UPDATE_EVENT_SOURCE_MAPPING: OpId = OpId(86);
-    pub const UPDATE_FUNCTION_CODE: OpId = OpId(87);
-    pub const UPDATE_FUNCTION_CONFIGURATION: OpId = OpId(88);
-    pub const UPDATE_FUNCTION_EVENT_INVOKE_CONFIG: OpId = OpId(89);
-    pub const UPDATE_FUNCTION_URL_CONFIG: OpId = OpId(90);
+    pub const CREATE_LAYER: OpId = OpId(9);
+    pub const DELETE_ALIAS: OpId = OpId(10);
+    pub const DELETE_CAPACITY_PROVIDER: OpId = OpId(11);
+    pub const DELETE_CODE_SIGNING_CONFIG: OpId = OpId(12);
+    pub const DELETE_DURABLE_EXECUTION: OpId = OpId(13);
+    pub const DELETE_EVENT_SOURCE_MAPPING: OpId = OpId(14);
+    pub const DELETE_FUNCTION: OpId = OpId(15);
+    pub const DELETE_FUNCTION_CODE_SIGNING_CONFIG: OpId = OpId(16);
+    pub const DELETE_FUNCTION_CONCURRENCY: OpId = OpId(17);
+    pub const DELETE_FUNCTION_EVENT_INVOKE_CONFIG: OpId = OpId(18);
+    pub const DELETE_FUNCTION_URL_CONFIG: OpId = OpId(19);
+    pub const DELETE_LAYER: OpId = OpId(20);
+    pub const DELETE_LAYER_VERSION: OpId = OpId(21);
+    pub const DELETE_PROVISIONED_CONCURRENCY_CONFIG: OpId = OpId(22);
+    pub const DELETE_RESOURCE_POLICY: OpId = OpId(23);
+    pub const GET_ACCOUNT_SETTINGS: OpId = OpId(24);
+    pub const GET_ALIAS: OpId = OpId(25);
+    pub const GET_CAPACITY_PROVIDER: OpId = OpId(26);
+    pub const GET_CODE_SIGNING_CONFIG: OpId = OpId(27);
+    pub const GET_DURABLE_EXECUTION: OpId = OpId(28);
+    pub const GET_DURABLE_EXECUTION_HISTORY: OpId = OpId(29);
+    pub const GET_DURABLE_EXECUTION_STATE: OpId = OpId(30);
+    pub const GET_EVENT_SOURCE_MAPPING: OpId = OpId(31);
+    pub const GET_FUNCTION: OpId = OpId(32);
+    pub const GET_FUNCTION_CODE_SIGNING_CONFIG: OpId = OpId(33);
+    pub const GET_FUNCTION_CONCURRENCY: OpId = OpId(34);
+    pub const GET_FUNCTION_CONFIGURATION: OpId = OpId(35);
+    pub const GET_FUNCTION_EVENT_INVOKE_CONFIG: OpId = OpId(36);
+    pub const GET_FUNCTION_RECURSION_CONFIG: OpId = OpId(37);
+    pub const GET_FUNCTION_SCALING_CONFIG: OpId = OpId(38);
+    pub const GET_FUNCTION_URL_CONFIG: OpId = OpId(39);
+    pub const GET_LAYER: OpId = OpId(40);
+    pub const GET_LAYER_VERSION: OpId = OpId(41);
+    pub const GET_LAYER_VERSION_BY_ARN: OpId = OpId(42);
+    pub const GET_LAYER_VERSION_POLICY: OpId = OpId(43);
+    pub const GET_POLICY: OpId = OpId(44);
+    pub const GET_PROVISIONED_CONCURRENCY_CONFIG: OpId = OpId(45);
+    pub const GET_RESOURCE_POLICY: OpId = OpId(46);
+    pub const GET_RUNTIME_MANAGEMENT_CONFIG: OpId = OpId(47);
+    pub const INVOKE: OpId = OpId(48);
+    pub const INVOKE_ASYNC: OpId = OpId(49);
+    pub const INVOKE_WITH_RESPONSE_STREAM: OpId = OpId(50);
+    pub const LIST_ALIASES: OpId = OpId(51);
+    pub const LIST_CAPACITY_PROVIDERS: OpId = OpId(52);
+    pub const LIST_CODE_SIGNING_CONFIGS: OpId = OpId(53);
+    pub const LIST_DURABLE_EXECUTIONS_BY_FUNCTION: OpId = OpId(54);
+    pub const LIST_EVENT_SOURCE_MAPPINGS: OpId = OpId(55);
+    pub const LIST_FUNCTION_EVENT_INVOKE_CONFIGS: OpId = OpId(56);
+    pub const LIST_FUNCTION_URL_CONFIGS: OpId = OpId(57);
+    pub const LIST_FUNCTION_VERSIONS_BY_CAPACITY_PROVIDER: OpId = OpId(58);
+    pub const LIST_FUNCTIONS: OpId = OpId(59);
+    pub const LIST_FUNCTIONS_BY_CODE_SIGNING_CONFIG: OpId = OpId(60);
+    pub const LIST_LAYER_VERSIONS: OpId = OpId(61);
+    pub const LIST_LAYERS: OpId = OpId(62);
+    pub const LIST_PROVISIONED_CONCURRENCY_CONFIGS: OpId = OpId(63);
+    pub const LIST_TAGS: OpId = OpId(64);
+    pub const LIST_VERSIONS_BY_FUNCTION: OpId = OpId(65);
+    pub const PAUSE_DURABLE_EXECUTION: OpId = OpId(66);
+    pub const PUBLISH_LAYER_VERSION: OpId = OpId(67);
+    pub const PUBLISH_VERSION: OpId = OpId(68);
+    pub const PUT_FUNCTION_CODE_SIGNING_CONFIG: OpId = OpId(69);
+    pub const PUT_FUNCTION_CONCURRENCY: OpId = OpId(70);
+    pub const PUT_FUNCTION_EVENT_INVOKE_CONFIG: OpId = OpId(71);
+    pub const PUT_FUNCTION_RECURSION_CONFIG: OpId = OpId(72);
+    pub const PUT_FUNCTION_SCALING_CONFIG: OpId = OpId(73);
+    pub const PUT_PROVISIONED_CONCURRENCY_CONFIG: OpId = OpId(74);
+    pub const PUT_RESOURCE_POLICY: OpId = OpId(75);
+    pub const PUT_RUNTIME_MANAGEMENT_CONFIG: OpId = OpId(76);
+    pub const REMOVE_LAYER_VERSION_PERMISSION: OpId = OpId(77);
+    pub const REMOVE_PERMISSION: OpId = OpId(78);
+    pub const RESUME_DURABLE_EXECUTION: OpId = OpId(79);
+    pub const SEND_DURABLE_EXECUTION_CALLBACK_FAILURE: OpId = OpId(80);
+    pub const SEND_DURABLE_EXECUTION_CALLBACK_HEARTBEAT: OpId = OpId(81);
+    pub const SEND_DURABLE_EXECUTION_CALLBACK_SUCCESS: OpId = OpId(82);
+    pub const STOP_DURABLE_EXECUTION: OpId = OpId(83);
+    pub const TAG_RESOURCE: OpId = OpId(84);
+    pub const UNTAG_RESOURCE: OpId = OpId(85);
+    pub const UPDATE_ALIAS: OpId = OpId(86);
+    pub const UPDATE_CAPACITY_PROVIDER: OpId = OpId(87);
+    pub const UPDATE_CODE_SIGNING_CONFIG: OpId = OpId(88);
+    pub const UPDATE_EVENT_SOURCE_MAPPING: OpId = OpId(89);
+    pub const UPDATE_FUNCTION_CODE: OpId = OpId(90);
+    pub const UPDATE_FUNCTION_CONFIGURATION: OpId = OpId(91);
+    pub const UPDATE_FUNCTION_EVENT_INVOKE_CONFIG: OpId = OpId(92);
+    pub const UPDATE_FUNCTION_URL_CONFIG: OpId = OpId(93);
+    pub const UPDATE_LAYER: OpId = OpId(94);
 }
 
-pub static OPS: [OpMeta; 91] = [
+pub static OPS: [OpMeta; 95] = [
     OpMeta {
         name: "AddLayerVersionPermission",
         iam_action: IamAction("lambda:AddLayerVersionPermission"),
@@ -210,6 +214,17 @@ pub static OPS: [OpMeta; 91] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "CreateLayer",
+        iam_action: IamAction("lambda:CreateLayer"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
     },
@@ -320,6 +335,17 @@ pub static OPS: [OpMeta; 91] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "DeleteLayer",
+        iam_action: IamAction("lambda:DeleteLayer"),
+        resource: ResourceExtractor::PathParam("LayerName"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
         plane: Plane::Control,
         crud: None,
     },
@@ -532,6 +558,17 @@ pub static OPS: [OpMeta; 91] = [
         iam_action: IamAction("lambda:GetFunctionUrlConfig"),
         resource: ResourceExtractor::PathParam("FunctionName"),
         level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "GetLayer",
+        iam_action: IamAction("lambda:GetLayer"),
+        resource: ResourceExtractor::PathParam("LayerName"),
+        level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
@@ -1136,6 +1173,17 @@ pub static OPS: [OpMeta; 91] = [
         plane: Plane::Control,
         crud: None,
     },
+    OpMeta {
+        name: "UpdateLayer",
+        iam_action: IamAction("lambda:UpdateLayer"),
+        resource: ResourceExtractor::PathParam("LayerName"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
 ];
 
 pub static ROUTES: RouteTable = RouteTable {
@@ -1216,8 +1264,8 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(9),
             matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/2015-03-31/functions/{FunctionName}/aliases/{Name}",
+                method: "POST",
+                path: "/2018-10-31/layers",
                 query: &[],
             },
         },
@@ -1225,7 +1273,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(10),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2025-11-30/capacity-providers/{CapacityProviderName}",
+                path: "/2015-03-31/functions/{FunctionName}/aliases/{Name}",
                 query: &[],
             },
         },
@@ -1233,7 +1281,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(11),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}",
+                path: "/2025-11-30/capacity-providers/{CapacityProviderName}",
                 query: &[],
             },
         },
@@ -1241,7 +1289,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(12),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2025-12-01/durable-executions/{DurableExecutionArn}",
+                path: "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}",
                 query: &[],
             },
         },
@@ -1249,7 +1297,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(13),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2015-03-31/event-source-mappings/{UUID}",
+                path: "/2025-12-01/durable-executions/{DurableExecutionArn}",
                 query: &[],
             },
         },
@@ -1257,7 +1305,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(14),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2015-03-31/functions/{FunctionName}",
+                path: "/2015-03-31/event-source-mappings/{UUID}",
                 query: &[],
             },
         },
@@ -1265,7 +1313,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(15),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2020-06-30/functions/{FunctionName}/code-signing-config",
+                path: "/2015-03-31/functions/{FunctionName}",
                 query: &[],
             },
         },
@@ -1273,7 +1321,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(16),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2017-10-31/functions/{FunctionName}/concurrency",
+                path: "/2020-06-30/functions/{FunctionName}/code-signing-config",
                 query: &[],
             },
         },
@@ -1281,7 +1329,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(17),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2019-09-25/functions/{FunctionName}/event-invoke-config",
+                path: "/2017-10-31/functions/{FunctionName}/concurrency",
                 query: &[],
             },
         },
@@ -1289,7 +1337,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(18),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2021-10-31/functions/{FunctionName}/url",
+                path: "/2019-09-25/functions/{FunctionName}/event-invoke-config",
                 query: &[],
             },
         },
@@ -1297,7 +1345,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(19),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
-                path: "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}",
+                path: "/2021-10-31/functions/{FunctionName}/url",
                 query: &[],
             },
         },
@@ -1305,12 +1353,28 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(20),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
+                path: "/2018-10-31/layers/{LayerName}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(21),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
+                path: "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(22),
+            matcher: RouteMatch::Rest {
+                method: "DELETE",
                 path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
                 query: &["Qualifier"],
             },
         },
         Route {
-            op: OpId(21),
+            op: OpId(23),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/2026-07-09/resource-policy/{ResourceArn}",
@@ -1318,7 +1382,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(22),
+            op: OpId(24),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2016-08-19/account-settings",
@@ -1326,7 +1390,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(23),
+            op: OpId(25),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2015-03-31/functions/{FunctionName}/aliases/{Name}",
@@ -1334,7 +1398,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(24),
+            op: OpId(26),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2025-11-30/capacity-providers/{CapacityProviderName}",
@@ -1342,7 +1406,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(25),
+            op: OpId(27),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}",
@@ -1350,7 +1414,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(26),
+            op: OpId(28),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2025-12-01/durable-executions/{DurableExecutionArn}",
@@ -1358,7 +1422,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(27),
+            op: OpId(29),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2025-12-01/durable-executions/{DurableExecutionArn}/history",
@@ -1366,7 +1430,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(28),
+            op: OpId(30),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2025-12-01/durable-executions/{DurableExecutionArn}/state",
@@ -1374,7 +1438,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(29),
+            op: OpId(31),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2015-03-31/event-source-mappings/{UUID}",
@@ -1382,7 +1446,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(30),
+            op: OpId(32),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2015-03-31/functions/{FunctionName}",
@@ -1390,26 +1454,10 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(31),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/2020-06-30/functions/{FunctionName}/code-signing-config",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(32),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/2019-09-30/functions/{FunctionName}/concurrency",
-                query: &[],
-            },
-        },
-        Route {
             op: OpId(33),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-03-31/functions/{FunctionName}/configuration",
+                path: "/2020-06-30/functions/{FunctionName}/code-signing-config",
                 query: &[],
             },
         },
@@ -1417,7 +1465,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(34),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2019-09-25/functions/{FunctionName}/event-invoke-config",
+                path: "/2019-09-30/functions/{FunctionName}/concurrency",
                 query: &[],
             },
         },
@@ -1425,7 +1473,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(35),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2024-08-31/functions/{FunctionName}/recursion-config",
+                path: "/2015-03-31/functions/{FunctionName}/configuration",
                 query: &[],
             },
         },
@@ -1433,15 +1481,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(36),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2025-11-30/functions/{FunctionName}/function-scaling-config",
-                query: &["Qualifier"],
+                path: "/2019-09-25/functions/{FunctionName}/event-invoke-config",
+                query: &[],
             },
         },
         Route {
             op: OpId(37),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2021-10-31/functions/{FunctionName}/url",
+                path: "/2024-08-31/functions/{FunctionName}/recursion-config",
                 query: &[],
             },
         },
@@ -1449,23 +1497,23 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(38),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}",
-                query: &[],
+                path: "/2025-11-30/functions/{FunctionName}/function-scaling-config",
+                query: &["Qualifier"],
             },
         },
         Route {
             op: OpId(39),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2018-10-31/layers",
-                query: &["find", "Arn"],
+                path: "/2021-10-31/functions/{FunctionName}/url",
+                query: &[],
             },
         },
         Route {
             op: OpId(40),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy",
+                path: "/2018-10-31/layers/{LayerName}",
                 query: &[],
             },
         },
@@ -1473,7 +1521,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(41),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-03-31/functions/{FunctionName}/policy",
+                path: "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}",
                 query: &[],
             },
         },
@@ -1481,15 +1529,15 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(42),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
-                query: &["Qualifier"],
+                path: "/2018-10-31/layers",
+                query: &["find", "Arn"],
             },
         },
         Route {
             op: OpId(43),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2026-07-09/resource-policy/{ResourceArn}",
+                path: "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy",
                 query: &[],
             },
         },
@@ -1497,12 +1545,36 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(44),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2021-07-20/functions/{FunctionName}/runtime-management-config",
+                path: "/2015-03-31/functions/{FunctionName}/policy",
                 query: &[],
             },
         },
         Route {
             op: OpId(45),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
+                query: &["Qualifier"],
+            },
+        },
+        Route {
+            op: OpId(46),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/2026-07-09/resource-policy/{ResourceArn}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(47),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/2021-07-20/functions/{FunctionName}/runtime-management-config",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(48),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2015-03-31/functions/{FunctionName}/invocations",
@@ -1510,7 +1582,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(46),
+            op: OpId(49),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2014-11-13/functions/{FunctionName}/invoke-async",
@@ -1518,7 +1590,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(47),
+            op: OpId(50),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2021-11-15/functions/{FunctionName}/response-streaming-invocations",
@@ -1526,7 +1598,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(48),
+            op: OpId(51),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2015-03-31/functions/{FunctionName}/aliases",
@@ -1534,7 +1606,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(49),
+            op: OpId(52),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2025-11-30/capacity-providers",
@@ -1542,7 +1614,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(50),
+            op: OpId(53),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2020-04-22/code-signing-configs",
@@ -1550,7 +1622,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(51),
+            op: OpId(54),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2025-12-01/functions/{FunctionName}/durable-executions",
@@ -1558,7 +1630,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(52),
+            op: OpId(55),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2015-03-31/event-source-mappings",
@@ -1566,7 +1638,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(53),
+            op: OpId(56),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2019-09-25/functions/{FunctionName}/event-invoke-config/list",
@@ -1574,7 +1646,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(54),
+            op: OpId(57),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2021-10-31/functions/{FunctionName}/urls",
@@ -1582,7 +1654,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(55),
+            op: OpId(58),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2025-11-30/capacity-providers/{CapacityProviderName}/function-versions",
@@ -1590,7 +1662,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(56),
+            op: OpId(59),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2015-03-31/functions",
@@ -1598,7 +1670,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(57),
+            op: OpId(60),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}/functions",
@@ -1606,34 +1678,10 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(58),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/2018-10-31/layers/{LayerName}/versions",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(59),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/2018-10-31/layers",
-                query: &[],
-            },
-        },
-        Route {
-            op: OpId(60),
-            matcher: RouteMatch::Rest {
-                method: "GET",
-                path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
-                query: &["List"],
-            },
-        },
-        Route {
             op: OpId(61),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2017-03-31/tags/{Resource}",
+                path: "/2018-10-31/layers/{LayerName}/versions",
                 query: &[],
             },
         },
@@ -1641,30 +1689,30 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(62),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/2015-03-31/functions/{FunctionName}/versions",
+                path: "/2018-10-31/layers",
                 query: &[],
             },
         },
         Route {
             op: OpId(63),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/2025-12-01/durable-executions/{DurableExecutionArn}/pause",
-                query: &[],
+                method: "GET",
+                path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
+                query: &["List"],
             },
         },
         Route {
             op: OpId(64),
             matcher: RouteMatch::Rest {
-                method: "POST",
-                path: "/2018-10-31/layers/{LayerName}/versions",
+                method: "GET",
+                path: "/2017-03-31/tags/{Resource}",
                 query: &[],
             },
         },
         Route {
             op: OpId(65),
             matcher: RouteMatch::Rest {
-                method: "POST",
+                method: "GET",
                 path: "/2015-03-31/functions/{FunctionName}/versions",
                 query: &[],
             },
@@ -1672,24 +1720,24 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(66),
             matcher: RouteMatch::Rest {
-                method: "PUT",
-                path: "/2020-06-30/functions/{FunctionName}/code-signing-config",
+                method: "POST",
+                path: "/2025-12-01/durable-executions/{DurableExecutionArn}/pause",
                 query: &[],
             },
         },
         Route {
             op: OpId(67),
             matcher: RouteMatch::Rest {
-                method: "PUT",
-                path: "/2017-10-31/functions/{FunctionName}/concurrency",
+                method: "POST",
+                path: "/2018-10-31/layers/{LayerName}/versions",
                 query: &[],
             },
         },
         Route {
             op: OpId(68),
             matcher: RouteMatch::Rest {
-                method: "PUT",
-                path: "/2019-09-25/functions/{FunctionName}/event-invoke-config",
+                method: "POST",
+                path: "/2015-03-31/functions/{FunctionName}/versions",
                 query: &[],
             },
         },
@@ -1697,7 +1745,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(69),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/2024-08-31/functions/{FunctionName}/recursion-config",
+                path: "/2020-06-30/functions/{FunctionName}/code-signing-config",
                 query: &[],
             },
         },
@@ -1705,23 +1753,23 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(70),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/2025-11-30/functions/{FunctionName}/function-scaling-config",
-                query: &["Qualifier"],
+                path: "/2017-10-31/functions/{FunctionName}/concurrency",
+                query: &[],
             },
         },
         Route {
             op: OpId(71),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
-                query: &["Qualifier"],
+                path: "/2019-09-25/functions/{FunctionName}/event-invoke-config",
+                query: &[],
             },
         },
         Route {
             op: OpId(72),
             matcher: RouteMatch::Rest {
                 method: "PUT",
-                path: "/2026-07-09/resource-policy/{ResourceArn}",
+                path: "/2024-08-31/functions/{FunctionName}/recursion-config",
                 query: &[],
             },
         },
@@ -1729,12 +1777,36 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(73),
             matcher: RouteMatch::Rest {
                 method: "PUT",
+                path: "/2025-11-30/functions/{FunctionName}/function-scaling-config",
+                query: &["Qualifier"],
+            },
+        },
+        Route {
+            op: OpId(74),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency",
+                query: &["Qualifier"],
+            },
+        },
+        Route {
+            op: OpId(75),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/2026-07-09/resource-policy/{ResourceArn}",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(76),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
                 path: "/2021-07-20/functions/{FunctionName}/runtime-management-config",
                 query: &[],
             },
         },
         Route {
-            op: OpId(74),
+            op: OpId(77),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path:
@@ -1743,7 +1815,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(75),
+            op: OpId(78),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/2015-03-31/functions/{FunctionName}/policy/{StatementId}",
@@ -1751,7 +1823,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(76),
+            op: OpId(79),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2025-12-01/durable-executions/{DurableExecutionArn}/resume",
@@ -1759,7 +1831,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(77),
+            op: OpId(80),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2025-12-01/durable-execution-callbacks/{CallbackId}/fail",
@@ -1767,7 +1839,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(78),
+            op: OpId(81),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2025-12-01/durable-execution-callbacks/{CallbackId}/heartbeat",
@@ -1775,7 +1847,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(79),
+            op: OpId(82),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2025-12-01/durable-execution-callbacks/{CallbackId}/succeed",
@@ -1783,7 +1855,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(80),
+            op: OpId(83),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2025-12-01/durable-executions/{DurableExecutionArn}/stop",
@@ -1791,7 +1863,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(81),
+            op: OpId(84),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2017-03-31/tags/{Resource}",
@@ -1799,7 +1871,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(82),
+            op: OpId(85),
             matcher: RouteMatch::Rest {
                 method: "DELETE",
                 path: "/2017-03-31/tags/{Resource}",
@@ -1807,7 +1879,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(83),
+            op: OpId(86),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2015-03-31/functions/{FunctionName}/aliases/{Name}",
@@ -1815,7 +1887,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(84),
+            op: OpId(87),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2025-11-30/capacity-providers/{CapacityProviderName}",
@@ -1823,7 +1895,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(85),
+            op: OpId(88),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}",
@@ -1831,7 +1903,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(86),
+            op: OpId(89),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2015-03-31/event-source-mappings/{UUID}",
@@ -1839,7 +1911,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(87),
+            op: OpId(90),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2015-03-31/functions/{FunctionName}/code",
@@ -1847,7 +1919,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(88),
+            op: OpId(91),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2015-03-31/functions/{FunctionName}/configuration",
@@ -1855,7 +1927,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(89),
+            op: OpId(92),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/2019-09-25/functions/{FunctionName}/event-invoke-config",
@@ -1863,10 +1935,18 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(90),
+            op: OpId(93),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/2021-10-31/functions/{FunctionName}/url",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(94),
+            matcher: RouteMatch::Rest {
+                method: "PUT",
+                path: "/2018-10-31/layers/{LayerName}",
                 query: &[],
             },
         },

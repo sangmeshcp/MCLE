@@ -435,6 +435,8 @@ pub struct Repository {
     pub labels: Option<std::collections::BTreeMap<String, String>>,
     #[serde(rename = "mavenConfig", skip_serializing_if = "Option::is_none")]
     pub maven_config: Option<Box<MavenRepositoryConfig>>,
+    #[serde(rename = "maxSizeBytes", skip_serializing_if = "Option::is_none")]
+    pub max_size_bytes: Option<String>,
     #[serde(rename = "mode", skip_serializing_if = "Option::is_none")]
     pub mode: Option<String>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]

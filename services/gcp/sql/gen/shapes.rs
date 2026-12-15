@@ -48,6 +48,13 @@ pub struct ApiWarning {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct AutoReencryptConfig {
+    #[serde(rename = "resources", skip_serializing_if = "Option::is_none")]
+    pub resources: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AvailableDatabaseVersion {
     #[serde(rename = "displayName", skip_serializing_if = "Option::is_none")]
     pub display_name: Option<String>,
@@ -353,6 +360,16 @@ pub struct DatabaseInstance {
         skip_serializing_if = "Option::is_none"
     )]
     pub upgradable_database_versions: Option<Vec<AvailableDatabaseVersion>>,
+    #[serde(
+        rename = "workloadCaptureConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workload_capture_config: Option<Box<WorkloadCaptureConfig>>,
+    #[serde(
+        rename = "workloadReplayConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workload_replay_config: Option<Box<WorkloadReplayConfig>>,
     #[serde(rename = "writeEndpoint", skip_serializing_if = "Option::is_none")]
     pub write_endpoint: Option<String>,
 }
@@ -380,6 +397,11 @@ pub struct DenyMaintenancePeriod {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DiskEncryptionConfiguration {
+    #[serde(
+        rename = "autoReencryptConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_reencrypt_config: Option<Box<AutoReencryptConfig>>,
     #[serde(
         rename = "cmekSourceLogEncryptionEnforced",
         skip_serializing_if = "Option::is_none"
@@ -497,6 +519,24 @@ pub struct ImportContext {
     pub tde_import_options: Option<serde_json::Value>,
     #[serde(rename = "uri", skip_serializing_if = "Option::is_none")]
     pub uri: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InitialUser {
+    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "roles", skip_serializing_if = "Option::is_none")]
+    pub roles: Option<Vec<String>>,
+    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct InitialUsersConfig {
+    #[serde(rename = "initialUsers", skip_serializing_if = "Option::is_none")]
+    pub initial_users: Option<Vec<InitialUser>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1131,6 +1171,11 @@ pub struct Settings {
     #[serde(rename = "collation", skip_serializing_if = "Option::is_none")]
     pub collation: Option<String>,
     #[serde(
+        rename = "connectTunnelAccess",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub connect_tunnel_access: Option<String>,
+    #[serde(
         rename = "connectionPoolConfig",
         skip_serializing_if = "Option::is_none"
     )]
@@ -1196,6 +1241,8 @@ pub struct Settings {
     pub entraid_config: Option<Box<SqlServerEntraIdConfig>>,
     #[serde(rename = "finalBackupConfig", skip_serializing_if = "Option::is_none")]
     pub final_backup_config: Option<Box<FinalBackupConfig>>,
+    #[serde(rename = "initialUsersConfig", skip_serializing_if = "Option::is_none")]
+    pub initial_users_config: Option<Box<InitialUsersConfig>>,
     #[serde(rename = "insightsConfig", skip_serializing_if = "Option::is_none")]
     pub insights_config: Option<Box<InsightsConfig>>,
     #[serde(rename = "ipConfiguration", skip_serializing_if = "Option::is_none")]
@@ -1206,6 +1253,10 @@ pub struct Settings {
     pub location_preference: Option<Box<LocationPreference>>,
     #[serde(rename = "maintenanceWindow", skip_serializing_if = "Option::is_none")]
     pub maintenance_window: Option<Box<MaintenanceWindow>>,
+    #[serde(rename = "msdtcEnabled", skip_serializing_if = "Option::is_none")]
+    pub msdtc_enabled: Option<bool>,
+    #[serde(rename = "msdtcRpcAuthMode", skip_serializing_if = "Option::is_none")]
+    pub msdtc_rpc_auth_mode: Option<String>,
     #[serde(
         rename = "passwordValidationPolicy",
         skip_serializing_if = "Option::is_none"
@@ -1242,6 +1293,11 @@ pub struct Settings {
         skip_serializing_if = "Option::is_none"
     )]
     pub sql_server_audit_config: Option<Box<SqlServerAuditConfig>>,
+    #[serde(
+        rename = "sqlServerPasswordValidationPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sql_server_password_validation_policy: Option<Box<SqlServerPasswordValidationPolicy>>,
     #[serde(rename = "storageAutoResize", skip_serializing_if = "Option::is_none")]
     pub storage_auto_resize: Option<bool>,
     #[serde(
@@ -1347,11 +1403,46 @@ pub struct SqlServerEntraIdConfig {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct SqlServerPasswordValidationPolicy {
+    #[serde(
+        rename = "enablePasswordPolicy",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_password_policy: Option<bool>,
+    #[serde(
+        rename = "passwordHistoryLength",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub password_history_length: Option<i64>,
+    #[serde(rename = "passwordMaximumAge", skip_serializing_if = "Option::is_none")]
+    pub password_maximum_age: Option<String>,
+    #[serde(rename = "passwordMinimumAge", skip_serializing_if = "Option::is_none")]
+    pub password_minimum_age: Option<String>,
+    #[serde(
+        rename = "passwordMinimumLength",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub password_minimum_length: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SqlServerUserDetails {
     #[serde(rename = "disabled", skip_serializing_if = "Option::is_none")]
     pub disabled: Option<bool>,
+    #[serde(rename = "passwordPolicy", skip_serializing_if = "Option::is_none")]
+    pub password_policy: Option<Box<SqlServerUserPasswordPolicy>>,
     #[serde(rename = "serverRoles", skip_serializing_if = "Option::is_none")]
     pub server_roles: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SqlServerUserPasswordPolicy {
+    #[serde(rename = "checkExpiry", skip_serializing_if = "Option::is_none")]
+    pub check_expiry: Option<bool>,
+    #[serde(rename = "checkPolicy", skip_serializing_if = "Option::is_none")]
+    pub check_policy: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1398,6 +1489,8 @@ pub struct StartWorkloadCaptureContext {
 pub struct StartWorkloadReplayContext {
     #[serde(rename = "replayInstance", skip_serializing_if = "Option::is_none")]
     pub replay_instance: Option<String>,
+    #[serde(rename = "sourceInstance", skip_serializing_if = "Option::is_none")]
+    pub source_instance: Option<String>,
     #[serde(rename = "workloadId", skip_serializing_if = "Option::is_none")]
     pub workload_id: Option<String>,
 }
@@ -1527,4 +1620,44 @@ pub struct UsersListResponse {
     pub kind: Option<String>,
     #[serde(rename = "nextPageToken", skip_serializing_if = "Option::is_none")]
     pub next_page_token: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WorkloadCaptureConfig {
+    #[serde(rename = "backupId", skip_serializing_if = "Option::is_none")]
+    pub backup_id: Option<String>,
+    #[serde(rename = "captureMode", skip_serializing_if = "Option::is_none")]
+    pub capture_mode: Option<String>,
+    #[serde(rename = "endTime", skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<String>,
+    #[serde(rename = "maxCaptureDuration", skip_serializing_if = "Option::is_none")]
+    pub max_capture_duration: Option<String>,
+    #[serde(rename = "replayInstance", skip_serializing_if = "Option::is_none")]
+    pub replay_instance: Option<String>,
+    #[serde(rename = "retentionDays", skip_serializing_if = "Option::is_none")]
+    pub retention_days: Option<i64>,
+    #[serde(rename = "startTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "workloadId", skip_serializing_if = "Option::is_none")]
+    pub workload_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WorkloadReplayConfig {
+    #[serde(rename = "endTime", skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<String>,
+    #[serde(rename = "replayMode", skip_serializing_if = "Option::is_none")]
+    pub replay_mode: Option<String>,
+    #[serde(rename = "sourceInstance", skip_serializing_if = "Option::is_none")]
+    pub source_instance: Option<String>,
+    #[serde(rename = "startTime", skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
+    #[serde(rename = "workloadId", skip_serializing_if = "Option::is_none")]
+    pub workload_id: Option<String>,
 }

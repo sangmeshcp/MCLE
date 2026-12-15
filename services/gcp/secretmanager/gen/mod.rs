@@ -17,45 +17,120 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
 
 pub mod op {
     use mcle_sdk::OpId;
-    pub const PROJECTS_LOCATIONS_GET: OpId = OpId(0);
-    pub const PROJECTS_LOCATIONS_LIST: OpId = OpId(1);
-    pub const PROJECTS_LOCATIONS_SECRETS_ADD_VERSION: OpId = OpId(2);
-    pub const PROJECTS_LOCATIONS_SECRETS_CREATE: OpId = OpId(3);
-    pub const PROJECTS_LOCATIONS_SECRETS_DELETE: OpId = OpId(4);
-    pub const PROJECTS_LOCATIONS_SECRETS_ENABLE_MANAGED_ROTATION: OpId = OpId(5);
-    pub const PROJECTS_LOCATIONS_SECRETS_GET: OpId = OpId(6);
-    pub const PROJECTS_LOCATIONS_SECRETS_GET_IAM_POLICY: OpId = OpId(7);
-    pub const PROJECTS_LOCATIONS_SECRETS_LIST: OpId = OpId(8);
-    pub const PROJECTS_LOCATIONS_SECRETS_PATCH: OpId = OpId(9);
-    pub const PROJECTS_LOCATIONS_SECRETS_ROTATE_SECRET: OpId = OpId(10);
-    pub const PROJECTS_LOCATIONS_SECRETS_SET_IAM_POLICY: OpId = OpId(11);
-    pub const PROJECTS_LOCATIONS_SECRETS_TEST_IAM_PERMISSIONS: OpId = OpId(12);
-    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_ACCESS: OpId = OpId(13);
-    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_DESTROY: OpId = OpId(14);
-    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_DISABLE: OpId = OpId(15);
-    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_ENABLE: OpId = OpId(16);
-    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_GET: OpId = OpId(17);
-    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_LIST: OpId = OpId(18);
-    pub const PROJECTS_SECRETS_ADD_VERSION: OpId = OpId(19);
-    pub const PROJECTS_SECRETS_CREATE: OpId = OpId(20);
-    pub const PROJECTS_SECRETS_DELETE: OpId = OpId(21);
-    pub const PROJECTS_SECRETS_ENABLE_MANAGED_ROTATION: OpId = OpId(22);
-    pub const PROJECTS_SECRETS_GET: OpId = OpId(23);
-    pub const PROJECTS_SECRETS_GET_IAM_POLICY: OpId = OpId(24);
-    pub const PROJECTS_SECRETS_LIST: OpId = OpId(25);
-    pub const PROJECTS_SECRETS_PATCH: OpId = OpId(26);
-    pub const PROJECTS_SECRETS_ROTATE_SECRET: OpId = OpId(27);
-    pub const PROJECTS_SECRETS_SET_IAM_POLICY: OpId = OpId(28);
-    pub const PROJECTS_SECRETS_TEST_IAM_PERMISSIONS: OpId = OpId(29);
-    pub const PROJECTS_SECRETS_VERSIONS_ACCESS: OpId = OpId(30);
-    pub const PROJECTS_SECRETS_VERSIONS_DESTROY: OpId = OpId(31);
-    pub const PROJECTS_SECRETS_VERSIONS_DISABLE: OpId = OpId(32);
-    pub const PROJECTS_SECRETS_VERSIONS_ENABLE: OpId = OpId(33);
-    pub const PROJECTS_SECRETS_VERSIONS_GET: OpId = OpId(34);
-    pub const PROJECTS_SECRETS_VERSIONS_LIST: OpId = OpId(35);
+    pub const PROJECTS_LOCATIONS_BACKUPS_CREATE: OpId = OpId(0);
+    pub const PROJECTS_LOCATIONS_BACKUPS_DELETE: OpId = OpId(1);
+    pub const PROJECTS_LOCATIONS_BACKUPS_GET: OpId = OpId(2);
+    pub const PROJECTS_LOCATIONS_BACKUPS_LIST: OpId = OpId(3);
+    pub const PROJECTS_LOCATIONS_BACKUPS_PATCH: OpId = OpId(4);
+    pub const PROJECTS_LOCATIONS_BACKUPS_RESTORE: OpId = OpId(5);
+    pub const PROJECTS_LOCATIONS_GET: OpId = OpId(6);
+    pub const PROJECTS_LOCATIONS_LIST: OpId = OpId(7);
+    pub const PROJECTS_LOCATIONS_OPERATIONS_CANCEL: OpId = OpId(8);
+    pub const PROJECTS_LOCATIONS_OPERATIONS_GET: OpId = OpId(9);
+    pub const PROJECTS_LOCATIONS_OPERATIONS_LIST: OpId = OpId(10);
+    pub const PROJECTS_LOCATIONS_SECRETS_ADD_VERSION: OpId = OpId(11);
+    pub const PROJECTS_LOCATIONS_SECRETS_CREATE: OpId = OpId(12);
+    pub const PROJECTS_LOCATIONS_SECRETS_DELETE: OpId = OpId(13);
+    pub const PROJECTS_LOCATIONS_SECRETS_ENABLE_MANAGED_ROTATION: OpId = OpId(14);
+    pub const PROJECTS_LOCATIONS_SECRETS_GET: OpId = OpId(15);
+    pub const PROJECTS_LOCATIONS_SECRETS_GET_IAM_POLICY: OpId = OpId(16);
+    pub const PROJECTS_LOCATIONS_SECRETS_LIST: OpId = OpId(17);
+    pub const PROJECTS_LOCATIONS_SECRETS_PATCH: OpId = OpId(18);
+    pub const PROJECTS_LOCATIONS_SECRETS_ROTATE_SECRET: OpId = OpId(19);
+    pub const PROJECTS_LOCATIONS_SECRETS_SET_IAM_POLICY: OpId = OpId(20);
+    pub const PROJECTS_LOCATIONS_SECRETS_TEST_IAM_PERMISSIONS: OpId = OpId(21);
+    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_ACCESS: OpId = OpId(22);
+    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_DESTROY: OpId = OpId(23);
+    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_DISABLE: OpId = OpId(24);
+    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_ENABLE: OpId = OpId(25);
+    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_GET: OpId = OpId(26);
+    pub const PROJECTS_LOCATIONS_SECRETS_VERSIONS_LIST: OpId = OpId(27);
+    pub const PROJECTS_SECRETS_ADD_VERSION: OpId = OpId(28);
+    pub const PROJECTS_SECRETS_CREATE: OpId = OpId(29);
+    pub const PROJECTS_SECRETS_DELETE: OpId = OpId(30);
+    pub const PROJECTS_SECRETS_ENABLE_MANAGED_ROTATION: OpId = OpId(31);
+    pub const PROJECTS_SECRETS_GET: OpId = OpId(32);
+    pub const PROJECTS_SECRETS_GET_IAM_POLICY: OpId = OpId(33);
+    pub const PROJECTS_SECRETS_LIST: OpId = OpId(34);
+    pub const PROJECTS_SECRETS_PATCH: OpId = OpId(35);
+    pub const PROJECTS_SECRETS_ROTATE_SECRET: OpId = OpId(36);
+    pub const PROJECTS_SECRETS_SET_IAM_POLICY: OpId = OpId(37);
+    pub const PROJECTS_SECRETS_TEST_IAM_PERMISSIONS: OpId = OpId(38);
+    pub const PROJECTS_SECRETS_VERSIONS_ACCESS: OpId = OpId(39);
+    pub const PROJECTS_SECRETS_VERSIONS_DESTROY: OpId = OpId(40);
+    pub const PROJECTS_SECRETS_VERSIONS_DISABLE: OpId = OpId(41);
+    pub const PROJECTS_SECRETS_VERSIONS_ENABLE: OpId = OpId(42);
+    pub const PROJECTS_SECRETS_VERSIONS_GET: OpId = OpId(43);
+    pub const PROJECTS_SECRETS_VERSIONS_LIST: OpId = OpId(44);
 }
 
-pub static OPS: [OpMeta; 36] = [
+pub static OPS: [OpMeta; 45] = [
+    OpMeta {
+        name: "projects.locations.backups.create",
+        iam_action: IamAction("secretmanager.backups.create"),
+        resource: ResourceExtractor::PathParam("locationsId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::Create,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "projects.locations.backups.delete",
+        iam_action: IamAction("secretmanager.backups.delete"),
+        resource: ResourceExtractor::PathParam("backupsId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::Delete,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "projects.locations.backups.get",
+        iam_action: IamAction("secretmanager.backups.get"),
+        resource: ResourceExtractor::PathParam("backupsId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "projects.locations.backups.list",
+        iam_action: IamAction("secretmanager.backups.list"),
+        resource: ResourceExtractor::PathParam("locationsId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "projects.locations.backups.patch",
+        iam_action: IamAction("secretmanager.backups.update"),
+        resource: ResourceExtractor::PathParam("backupsId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::Update,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "projects.locations.backups.restore",
+        iam_action: IamAction("secretmanager.backups.restore"),
+        resource: ResourceExtractor::PathParam("backupsId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::Action,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
     OpMeta {
         name: "projects.locations.get",
         iam_action: IamAction("secretmanager.get"),
@@ -71,6 +146,39 @@ pub static OPS: [OpMeta; 36] = [
         name: "projects.locations.list",
         iam_action: IamAction("secretmanager.list"),
         resource: ResourceExtractor::PathParam("projectsId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "projects.locations.operations.cancel",
+        iam_action: IamAction("secretmanager.operations.cancel"),
+        resource: ResourceExtractor::PathParam("operationsId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "projects.locations.operations.get",
+        iam_action: IamAction("secretmanager.operations.get"),
+        resource: ResourceExtractor::PathParam("operationsId"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::Action,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "projects.locations.operations.list",
+        iam_action: IamAction("secretmanager.operations.list"),
+        resource: ResourceExtractor::PathParam("locationsId"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -511,42 +619,51 @@ pub static OPS: [OpMeta; 36] = [
 ];
 
 pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
-    Route { op: OpId(0), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}", query: &[] } },
-    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations", query: &[] } },
-    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:addVersion", query: &[] } },
-    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets", query: &[] } },
-    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}", query: &[] } },
-    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:enableManagedRotation", query: &[] } },
-    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}", query: &[] } },
-    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:getIamPolicy", query: &[] } },
-    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets", query: &[] } },
-    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}", query: &[] } },
-    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:rotateSecret", query: &[] } },
-    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:setIamPolicy", query: &[] } },
-    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:testIamPermissions", query: &[] } },
-    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions/{versionsId}:access", query: &[] } },
-    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions/{versionsId}:destroy", query: &[] } },
-    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions/{versionsId}:disable", query: &[] } },
-    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions/{versionsId}:enable", query: &[] } },
-    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions/{versionsId}", query: &[] } },
-    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions", query: &[] } },
-    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}:addVersion", query: &[] } },
-    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets", query: &[] } },
-    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/projects/{projectsId}/secrets/{secretsId}", query: &[] } },
-    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}:enableManagedRotation", query: &[] } },
-    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets/{secretsId}", query: &[] } },
-    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets/{secretsId}:getIamPolicy", query: &[] } },
-    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets", query: &[] } },
-    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/projects/{projectsId}/secrets/{secretsId}", query: &[] } },
-    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}:rotateSecret", query: &[] } },
-    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}:setIamPolicy", query: &[] } },
-    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}:testIamPermissions", query: &[] } },
-    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions/{versionsId}:access", query: &[] } },
-    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions/{versionsId}:destroy", query: &[] } },
-    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions/{versionsId}:disable", query: &[] } },
-    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions/{versionsId}:enable", query: &[] } },
-    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions/{versionsId}", query: &[] } },
-    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions", query: &[] } },
+    Route { op: OpId(0), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/backups", query: &[] } },
+    Route { op: OpId(1), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/projects/{projectsId}/locations/{locationsId}/backups/{backupsId}", query: &[] } },
+    Route { op: OpId(2), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/backups/{backupsId}", query: &[] } },
+    Route { op: OpId(3), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/backups", query: &[] } },
+    Route { op: OpId(4), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/projects/{projectsId}/locations/{locationsId}/backups/{backupsId}", query: &[] } },
+    Route { op: OpId(5), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/backups/{backupsId}:restore", query: &[] } },
+    Route { op: OpId(6), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}", query: &[] } },
+    Route { op: OpId(7), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations", query: &[] } },
+    Route { op: OpId(8), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}:cancel", query: &[] } },
+    Route { op: OpId(9), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}", query: &[] } },
+    Route { op: OpId(10), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/operations", query: &[] } },
+    Route { op: OpId(11), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:addVersion", query: &[] } },
+    Route { op: OpId(12), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets", query: &[] } },
+    Route { op: OpId(13), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}", query: &[] } },
+    Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:enableManagedRotation", query: &[] } },
+    Route { op: OpId(15), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}", query: &[] } },
+    Route { op: OpId(16), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:getIamPolicy", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:rotateSecret", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:setIamPolicy", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}:testIamPermissions", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions/{versionsId}:access", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions/{versionsId}:destroy", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions/{versionsId}:disable", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions/{versionsId}:enable", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions/{versionsId}", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/locations/{locationsId}/secrets/{secretsId}/versions", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}:addVersion", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "DELETE", path: "/v1/projects/{projectsId}/secrets/{secretsId}", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}:enableManagedRotation", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets/{secretsId}", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets/{secretsId}:getIamPolicy", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "PATCH", path: "/v1/projects/{projectsId}/secrets/{secretsId}", query: &[] } },
+    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}:rotateSecret", query: &[] } },
+    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}:setIamPolicy", query: &[] } },
+    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}:testIamPermissions", query: &[] } },
+    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions/{versionsId}:access", query: &[] } },
+    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions/{versionsId}:destroy", query: &[] } },
+    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions/{versionsId}:disable", query: &[] } },
+    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "POST", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions/{versionsId}:enable", query: &[] } },
+    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions/{versionsId}", query: &[] } },
+    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "GET", path: "/v1/projects/{projectsId}/secrets/{secretsId}/versions", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 2] = [

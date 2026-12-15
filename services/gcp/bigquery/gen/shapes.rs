@@ -34,6 +34,8 @@ pub struct BigLakeConfiguration {
     pub storage_uri: Option<String>,
     #[serde(rename = "tableFormat", skip_serializing_if = "Option::is_none")]
     pub table_format: Option<String>,
+    #[serde(rename = "tableFormatVersion", skip_serializing_if = "Option::is_none")]
+    pub table_format_version: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

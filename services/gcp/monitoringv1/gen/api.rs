@@ -131,6 +131,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn prometheus_api_v2_write(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
 }
 
 /// Decodes the JSON body into the op's input type, calls `api`, and encodes the output.
@@ -292,6 +299,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_location_prometheus_api_v1_series(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PROMETHEUS_API_V2_WRITE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.prometheus_api_v2_write(ctx, Request { body, raw: input })
                     .await?,
             )
         }

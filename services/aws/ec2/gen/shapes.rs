@@ -2131,6 +2131,8 @@ pub struct EbsBlockDevice {
         skip_serializing_if = "Option::is_none"
     )]
     pub volume_initialization_rate: Option<i64>,
+    #[serde(rename = "VolumePlacement", skip_serializing_if = "Option::is_none")]
+    pub volume_placement: Option<Box<VolumePlacement>>,
     #[serde(rename = "VolumeSize", skip_serializing_if = "Option::is_none")]
     pub volume_size: Option<i64>,
     #[serde(rename = "VolumeType", skip_serializing_if = "Option::is_none")]
@@ -7079,6 +7081,8 @@ pub struct Volume {
         skip_serializing_if = "Option::is_none"
     )]
     pub volume_initialization_rate: Option<i64>,
+    #[serde(rename = "VolumePlacement", skip_serializing_if = "Option::is_none")]
+    pub volume_placement: Option<Box<VolumePlacementResponse>>,
     #[serde(rename = "VolumeType", skip_serializing_if = "Option::is_none")]
     pub volume_type: Option<String>,
 }
@@ -7116,6 +7120,24 @@ pub struct VolumeAttachment {
     pub trim_state: Option<String>,
     #[serde(rename = "VolumeId", skip_serializing_if = "Option::is_none")]
     pub volume_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VolumePlacement {
+    #[serde(rename = "GroupId", skip_serializing_if = "Option::is_none")]
+    pub group_id: Option<String>,
+    #[serde(rename = "PartitionNumber", skip_serializing_if = "Option::is_none")]
+    pub partition_number: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VolumePlacementResponse {
+    #[serde(rename = "GroupId", skip_serializing_if = "Option::is_none")]
+    pub group_id: Option<String>,
+    #[serde(rename = "PartitionNumber", skip_serializing_if = "Option::is_none")]
+    pub partition_number: Option<i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

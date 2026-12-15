@@ -411,6 +411,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn resend_one_time_passcode(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
@@ -843,6 +850,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: RemoveAccountFromOrganizationRequest = decode(&input.body)?;
             encode(
                 api.remove_account_from_organization(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::RESEND_ONE_TIME_PASSCODE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.resend_one_time_passcode(ctx, Request { body, raw: input })
                     .await?,
             )
         }

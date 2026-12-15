@@ -20,7 +20,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 21 | 0 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 4 | 16 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| aws | [EC2](#aws-ec2) | T0 | custom | 862 | 786 | 76 | 0 | 0 | 862/862 |
+| aws | [EC2](#aws-ec2) | T0 | custom | 867 | 791 | 76 | 0 | 0 | 867/867 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 8 | 14 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 9 | 0 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
@@ -32,9 +32,9 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
-| aws | [Lambda](#aws-lambda) | T0 | custom | 91 | 47 | 8 | 36 | 0 | 91/91 |
+| aws | [Lambda](#aws-lambda) | T0 | custom | 95 | 51 | 8 | 36 | 0 | 95/95 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 80 | 24 | 14 | 0 | 118/118 |
-| aws | [Organizations](#aws-organizations) | T0 | custom | 63 | 26 | 0 | 37 | 0 | 63/63 |
+| aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
 | aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 35 | 6 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 3 | 7 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 45 | 24 | 0 | 115/115 |
@@ -97,23 +97,23 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T0 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
 | gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 45 | 6 | 0 | 0 | 51/51 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 46 | 0 | 14 | 0 | 60/60 |
-| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 137 | 109 | 16 | 12 | 0 | 137/137 |
+| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 146 | 118 | 16 | 12 | 0 | 146/146 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | gcp | [Cloud Logging](#gcp-logging) | T0 | custom | 254 | 239 | 6 | 9 | 0 | 254/254 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 38 | 12 | 6 | 0 | 56/56 |
-| gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | generic | 17 | 12 | 5 | 0 | 0 | 17/17 |
+| gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | generic | 18 | 13 | 5 | 0 | 0 | 18/18 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
 | gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 46 | 25 | 16 | 5 | 0 | 46/46 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
 | gcp | [Cloud Run](#gcp-run) | T0 | custom | 60 | 52 | 8 | 0 | 0 | 60/60 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T0 | custom | 76 | 73 | 3 | 0 | 0 | 76/76 |
-| gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 36 | 6 | 17 | 13 | 0 | 36/36 |
+| gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 17 | 13 | 0 | 45/45 |
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 5 | 0 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
-| gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 85 | 64 | 21 | 0 | 0 | 85/85 |
+| gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 92 | 71 | 21 | 0 | 0 | 92/92 |
 | gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 89 | 64 | 9 | 16 | 0 | 89/89 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
@@ -758,7 +758,7 @@ DynamoDB Streams — `mcle-svc-aws-dynamodbstreams` — spec `specs/aws/api/dyna
 
 ### aws-ec2
 
-EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e @ 2016-11-15), protocol `ec2Query`
+EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2016-11-15), protocol `ec2Query`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -1289,6 +1289,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DisableAllowedImagesSettings` | L0 | — | `ec2:DisableAllowedImagesSettings` | — | none | control |
 | `DisableApplicationStatusCheckSuppression` | L0 | — | `ec2:DisableApplicationStatusCheckSuppression` | — | none | control |
 | `DisableAwsNetworkPerformanceMetricSubscription` | L0 | — | `ec2:DisableAwsNetworkPerformanceMetricSubscription` | — | none | control |
+| `DisableAwsOrganizationsFeature` | L0 | — | `ec2:DisableAwsOrganizationsFeature` | — | none | control |
+| `DisableAwsOrganizationsManagement` | L0 | — | `ec2:DisableAwsOrganizationsManagement` | — | none | control |
 | `DisableCapacityManager` | L0 | — | `ec2:DisableCapacityManager` | — | none | control |
 | `DisableEbsEncryptionByDefault` | L0 | — | `ec2:DisableEbsEncryptionByDefault` | — | none | control |
 | `DisableFastLaunch` | L0 | — | `ec2:DisableFastLaunch` | — | none | control |
@@ -1332,6 +1334,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `EnableAllowedImagesSettings` | L0 | — | `ec2:EnableAllowedImagesSettings` | — | none | control |
 | `EnableApplicationStatusCheckSuppression` | L0 | — | `ec2:EnableApplicationStatusCheckSuppression` | — | none | control |
 | `EnableAwsNetworkPerformanceMetricSubscription` | L0 | — | `ec2:EnableAwsNetworkPerformanceMetricSubscription` | — | none | control |
+| `EnableAwsOrganizationsFeature` | L0 | — | `ec2:EnableAwsOrganizationsFeature` | — | none | control |
+| `EnableAwsOrganizationsManagement` | L0 | — | `ec2:EnableAwsOrganizationsManagement` | — | none | control |
 | `EnableCapacityManager` | L0 | — | `ec2:EnableCapacityManager` | — | none | control |
 | `EnableEbsEncryptionByDefault` | L0 | — | `ec2:EnableEbsEncryptionByDefault` | — | none | control |
 | `EnableFastLaunch` | L0 | — | `ec2:EnableFastLaunch` | — | none | control |
@@ -1364,6 +1368,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `GetAssociatedEnclaveCertificateIamRoles` | L0 | — | `ec2:GetAssociatedEnclaveCertificateIamRoles` | — | none | control |
 | `GetAssociatedIpv6PoolCidrs` | L0 | — | `ec2:GetAssociatedIpv6PoolCidrs` | — | none | control |
 | `GetAwsNetworkPerformanceData` | L0 | — | `ec2:GetAwsNetworkPerformanceData` | — | none | control |
+| `GetAwsOrganizationsFeatureState` | L0 | — | `ec2:GetAwsOrganizationsFeatureState` | — | none | control |
 | `GetCapacityManagerAttributes` | L0 | — | `ec2:GetCapacityManagerAttributes` | — | none | control |
 | `GetCapacityManagerMetricData` | L0 | — | `ec2:GetCapacityManagerMetricData` | — | none | control |
 | `GetCapacityManagerMetricDimensions` | L0 | — | `ec2:GetCapacityManagerMetricDimensions` | — | none | control |
@@ -1791,7 +1796,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 
 ### aws-eks
 
-Elastic Kubernetes Service — `mcle-svc-aws-eks` — spec `specs/aws/api/eks.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2017-11-01), protocol `restJson1`
+Elastic Kubernetes Service — `mcle-svc-aws-eks` — spec `specs/aws/api/eks.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2017-11-01), protocol `restJson1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -1952,7 +1957,7 @@ ElastiCache — `mcle-svc-aws-elasticache` — spec `specs/aws/api/elasticache.j
 
 ### aws-elbv2
 
-Elastic Load Balancing v2 — `mcle-svc-aws-elbv2` — spec `specs/aws/api/elbv2.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2015-12-01), protocol `awsQuery`
+Elastic Load Balancing v2 — `mcle-svc-aws-elbv2` — spec `specs/aws/api/elbv2.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2015-12-01), protocol `awsQuery`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -2093,7 +2098,7 @@ Application Load Balancer and Lambda function URL endpoints — `mcle-svc-aws-ht
 
 ### aws-iam
 
-IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e @ 2010-05-08), protocol `awsQuery`
+IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2010-05-08), protocol `awsQuery`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -2452,7 +2457,7 @@ Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` 
 
 ### aws-lambda
 
-Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2015-03-31), protocol `restJson1`
+Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2015-03-31), protocol `restJson1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -2465,6 +2470,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `CreateEventSourceMapping` | L2 | ✔ | `lambda:CreateEventSourceMapping` | custom | none | control |
 | `CreateFunction` | L2 | ✔ | `lambda:CreateFunction` | function:Create | none | control |
 | `CreateFunctionUrlConfig` | L2 | ✔ | `lambda:CreateFunctionUrlConfig` | custom | none | control |
+| `CreateLayer` | L0 | — | `lambda:CreateLayer` | — | none | control |
 | `DeleteAlias` | L2 | ✔ | `lambda:DeleteAlias` | custom | none | control |
 | `DeleteCapacityProvider` | L0 | — | `lambda:DeleteCapacityProvider` | — | none | control |
 | `DeleteCodeSigningConfig` | L0 | — | `lambda:DeleteCodeSigningConfig` | — | none | control |
@@ -2475,6 +2481,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `DeleteFunctionConcurrency` | L2 | ✔ | `lambda:DeleteFunctionConcurrency` | custom | none | control |
 | `DeleteFunctionEventInvokeConfig` | L1 | ✔ | `lambda:DeleteFunctionEventInvokeConfig` | custom | none | control |
 | `DeleteFunctionUrlConfig` | L2 | ✔ | `lambda:DeleteFunctionUrlConfig` | custom | none | control |
+| `DeleteLayer` | L0 | — | `lambda:DeleteLayer` | — | none | control |
 | `DeleteLayerVersion` | L0 | — | `lambda:DeleteLayerVersion` | — | none | control |
 | `DeleteProvisionedConcurrencyConfig` | L0 | — | `lambda:DeleteProvisionedConcurrencyConfig` | — | none | control |
 | `DeleteResourcePolicy` | L0 | — | `lambda:DeleteResourcePolicy` | — | none | control |
@@ -2494,6 +2501,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `GetFunctionRecursionConfig` | L1 | ✔ | `lambda:GetFunctionRecursionConfig` | function:Read | none | control |
 | `GetFunctionScalingConfig` | L0 | — | `lambda:GetFunctionScalingConfig` | — | none | control |
 | `GetFunctionUrlConfig` | L2 | ✔ | `lambda:GetFunctionUrlConfig` | custom | none | control |
+| `GetLayer` | L0 | — | `lambda:GetLayer` | — | none | control |
 | `GetLayerVersion` | L0 | — | `lambda:GetLayerVersion` | — | none | control |
 | `GetLayerVersionByArn` | L0 | — | `lambda:GetLayerVersionByArn` | — | none | control |
 | `GetLayerVersionPolicy` | L0 | — | `lambda:GetLayerVersionPolicy` | — | none | control |
@@ -2547,6 +2555,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `UpdateFunctionConfiguration` | L2 | ✔ | `lambda:UpdateFunctionConfiguration` | function:Update | none | control |
 | `UpdateFunctionEventInvokeConfig` | L1 | ✔ | `lambda:UpdateFunctionEventInvokeConfig` | custom | none | control |
 | `UpdateFunctionUrlConfig` | L2 | ✔ | `lambda:UpdateFunctionUrlConfig` | custom | none | control |
+| `UpdateLayer` | L0 | — | `lambda:UpdateLayer` | — | none | control |
 
 ### aws-logs
 
@@ -2675,7 +2684,7 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 
 ### aws-organizations
 
-Organizations — `mcle-svc-aws-organizations` — spec `specs/aws/api/organizations.json` (smithy, aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e @ 2016-11-28), protocol `awsJson1_1`
+Organizations — `mcle-svc-aws-organizations` — spec `specs/aws/api/organizations.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2016-11-28), protocol `awsJson1_1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -2736,6 +2745,7 @@ Organizations — `mcle-svc-aws-organizations` — spec `specs/aws/api/organizat
 | `PutResourcePolicy` | L0 | — | `organizations:PutResourcePolicy` | — | none | control |
 | `RegisterDelegatedAdministrator` | L0 | — | `organizations:RegisterDelegatedAdministrator` | — | none | control |
 | `RemoveAccountFromOrganization` | L2 | ✔ | `organizations:RemoveAccountFromOrganization` | custom | none | control |
+| `ResendOneTimePasscode` | L0 | — | `organizations:ResendOneTimePasscode` | — | none | control |
 | `TagResource` | L2 | ✔ | `organizations:TagResource` | custom | none | control |
 | `TerminateResponsibilityTransfer` | L0 | — | `organizations:TerminateResponsibilityTransfer` | — | none | control |
 | `UntagResource` | L2 | ✔ | `organizations:UntagResource` | custom | none | control |
@@ -2945,7 +2955,7 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 
 ### aws-route53
 
-Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2013-04-01), protocol `restXml`
+Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2013-04-01), protocol `restXml`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -3035,7 +3045,7 @@ Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smith
 
 ### aws-s3
 
-S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e @ 2006-03-01), protocol `restXml`
+S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2006-03-01), protocol `restXml`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -3534,7 +3544,7 @@ Systems Manager (Parameter Store) — `mcle-svc-aws-ssm` — spec `specs/aws/api
 
 ### aws-sts
 
-Security Token Service — `mcle-svc-aws-sts` — spec `specs/aws/api/sts.json` (smithy, aws/api-models-aws@55c751ae4746cb336ca88feed4c6bbeb5553527e @ 2011-06-15), protocol `awsQuery`
+Security Token Service — `mcle-svc-aws-sts` — spec `specs/aws/api/sts.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2011-06-15), protocol `awsQuery`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -4067,7 +4077,7 @@ Cognitive Services accounts (control plane) — `mcle-svc-azure-cognitiveservice
 
 ### azure-compute
 
-Azure virtual machines and managed disks (control plane) — `mcle-svc-azure-compute` — spec `specs/azure/api/compute-vm.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Compute virtual machines 2024-03-01, disks 2023-04-02) @ 2024-03-01), protocol `arm`
+Azure virtual machines and managed disks (control plane) — `mcle-svc-azure-compute` — spec `specs/azure/api/compute-vm.json` (openapi, Azure/azure-rest-api-specs@b91250a776d1e3e8c54ab1c2a482d13a4f9c4b96 (Microsoft.Compute virtual machines 2024-03-01, disks 2023-04-02) @ 2024-03-01), protocol `arm`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -5924,7 +5934,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 
 ### gcp-artifactregistry
 
-Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/artifactregistry.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (artifactregistry/v1) @ v1), protocol `gcpRest`
+Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/artifactregistry.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (artifactregistry/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -6007,7 +6017,7 @@ Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/ar
 
 ### gcp-bigquery
 
-BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (bigquery/v2) @ v2), protocol `gcpRest`
+BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (bigquery/v2) @ v2), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -6062,7 +6072,7 @@ BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (
 
 ### gcp-cloudfunctions
 
-Cloud Functions — `mcle-svc-gcp-cloudfunctions` — spec `specs/gcp/api/cloudfunctions.v2.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudfunctions/v2) @ v2), protocol `gcpRest`
+Cloud Functions — `mcle-svc-gcp-cloudfunctions` — spec `specs/gcp/api/cloudfunctions.v2.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (cloudfunctions/v2) @ v2), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -6101,7 +6111,7 @@ Cloud Functions — `mcle-svc-gcp-cloudfunctions` — spec `specs/gcp/api/cloudf
 
 ### gcp-cloudkms
 
-Cloud KMS — `mcle-svc-gcp-cloudkms` — spec `specs/gcp/api/cloudkms.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudkms/v1) @ v1), protocol `gcpRest`
+Cloud KMS — `mcle-svc-gcp-cloudkms` — spec `specs/gcp/api/cloudkms.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (cloudkms/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -6244,7 +6254,7 @@ Resource Manager (projects and project IAM policy) — `mcle-svc-gcp-cloudresour
 
 ### gcp-cloudscheduler
 
-Cloud Scheduler — `mcle-svc-gcp-cloudscheduler` — spec `specs/gcp/api/cloudscheduler.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudscheduler/v1) @ v1), protocol `gcpRest`
+Cloud Scheduler — `mcle-svc-gcp-cloudscheduler` — spec `specs/gcp/api/cloudscheduler.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (cloudscheduler/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -6267,7 +6277,7 @@ Cloud Scheduler — `mcle-svc-gcp-cloudscheduler` — spec `specs/gcp/api/clouds
 
 ### gcp-cloudtasks
 
-Cloud Tasks — `mcle-svc-gcp-cloudtasks` — spec `specs/gcp/api/cloudtasks.v2.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (cloudtasks/v2) @ v2), protocol `gcpRest`
+Cloud Tasks — `mcle-svc-gcp-cloudtasks` — spec `specs/gcp/api/cloudtasks.v2.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (cloudtasks/v2) @ v2), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -6317,7 +6327,7 @@ Cloud Trace API v1 — `mcle-svc-gcp-cloudtracev1` — spec `specs/gcp/api/cloud
 
 ### gcp-compute
 
-Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (compute/v1) @ v1), protocol `gcpRest`
+Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (compute/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -7349,7 +7359,7 @@ Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.jso
 
 ### gcp-container
 
-Google Kubernetes Engine — `mcle-svc-gcp-container` — spec `specs/gcp/api/container.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (container/v1) @ v1), protocol `gcpRest`
+Google Kubernetes Engine — `mcle-svc-gcp-container` — spec `specs/gcp/api/container.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (container/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -7577,7 +7587,7 @@ Firestore (Native mode) — `mcle-svc-gcp-firestore` — spec `specs/gcp/api/fir
 
 ### gcp-iam
 
-IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/iam.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (iam/v1) @ v1), protocol `gcpRest`
+IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/iam.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (iam/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -7587,6 +7597,12 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `locations.workforcePools.delete` | L0 | — | `iam.workforcePools.delete` | — | delete | control |
 | `locations.workforcePools.get` | L0 | — | `iam.workforcePools.get` | — | none | control |
 | `locations.workforcePools.getIamPolicy` | L0 | — | `iam.workforcePools.getIamPolicy` | — | none | control |
+| `locations.workforcePools.installedApps.create` | L0 | — | `iam.installedApps.create` | — | none | control |
+| `locations.workforcePools.installedApps.delete` | L0 | — | `iam.installedApps.delete` | — | none | control |
+| `locations.workforcePools.installedApps.get` | L0 | — | `iam.installedApps.get` | — | none | control |
+| `locations.workforcePools.installedApps.list` | L0 | — | `iam.installedApps.list` | — | none | control |
+| `locations.workforcePools.installedApps.patch` | L0 | — | `iam.installedApps.update` | — | none | control |
+| `locations.workforcePools.installedApps.undelete` | L0 | — | `iam.installedApps.undelete` | — | none | control |
 | `locations.workforcePools.list` | L0 | — | `iam.workforcePools.list` | — | none | control |
 | `locations.workforcePools.operations.get` | L0 | — | `iam.operations.get` | — | action | control |
 | `locations.workforcePools.patch` | L0 | — | `iam.workforcePools.update` | — | update | control |
@@ -7624,6 +7640,9 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `locations.workforcePools.subjects.undelete` | L0 | — | `iam.subjects.undelete` | — | action | control |
 | `locations.workforcePools.testIamPermissions` | L0 | — | `iam.workforcePools.testIamPermissions` | — | none | control |
 | `locations.workforcePools.undelete` | L0 | — | `iam.workforcePools.undelete` | — | action | control |
+| `organizations.locations.workloadIdentityPools.get` | L0 | — | `iam.workloadIdentityPools.get` | — | none | control |
+| `organizations.locations.workloadIdentityPools.list` | L0 | — | `iam.workloadIdentityPools.list` | — | none | control |
+| `organizations.locations.workloadIdentityPools.patch` | L0 | — | `iam.workloadIdentityPools.update` | — | update | control |
 | `organizations.roles.create` | L0 | — | `iam.roles.create` | — | none | control |
 | `organizations.roles.delete` | L0 | — | `iam.roles.delete` | — | none | control |
 | `organizations.roles.get` | L0 | — | `iam.roles.get` | — | none | control |
@@ -7748,7 +7767,7 @@ IAM v2 (deny policies) — `mcle-svc-gcp-iamv2` — spec `specs/gcp/api/iam.v2.j
 
 ### gcp-logging
 
-Cloud Logging — `mcle-svc-gcp-logging` — spec `specs/gcp/api/logging.v2.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (logging/v2) @ v2), protocol `gcpRest`
+Cloud Logging — `mcle-svc-gcp-logging` — spec `specs/gcp/api/logging.v2.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (logging/v2) @ v2), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -8090,7 +8109,7 @@ Cloud Monitoring — `mcle-svc-gcp-monitoring` — spec `specs/gcp/api/monitorin
 
 ### gcp-monitoringv1
 
-Cloud Monitoring dashboards (v1) — `mcle-svc-gcp-monitoringv1` — spec `specs/gcp/api/monitoring.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (monitoring/v1) @ v1), protocol `gcpRest`
+Cloud Monitoring dashboards (v1) — `mcle-svc-gcp-monitoringv1` — spec `specs/gcp/api/monitoring.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (monitoring/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -8111,6 +8130,7 @@ Cloud Monitoring dashboards (v1) — `mcle-svc-gcp-monitoringv1` — spec `specs
 | `projects.location.prometheus.api.v1.query_exemplars` | L0 | — | `monitoring.v1.query_exemplars` | — | none | control |
 | `projects.location.prometheus.api.v1.query_range` | L0 | — | `monitoring.v1.query_range` | — | none | control |
 | `projects.location.prometheus.api.v1.series` | L0 | — | `monitoring.v1.series` | — | none | control |
+| `prometheus.api.v2.write` | L0 | — | `monitoring.v2.write` | — | none | control |
 
 ### gcp-oauth2
 
@@ -8208,7 +8228,7 @@ Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (disco
 
 ### gcp-redis
 
-Memorystore for Redis — `mcle-svc-gcp-redis` — spec `specs/gcp/api/redis.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (redis/v1) @ v1), protocol `gcpRest`
+Memorystore for Redis — `mcle-svc-gcp-redis` — spec `specs/gcp/api/redis.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (redis/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -8262,7 +8282,7 @@ Memorystore for Redis — `mcle-svc-gcp-redis` — spec `specs/gcp/api/redis.v1.
 
 ### gcp-run
 
-Cloud Run — `mcle-svc-gcp-run` — spec `specs/gcp/api/run.v2.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (run/v2) @ v2), protocol `gcpRest`
+Cloud Run — `mcle-svc-gcp-run` — spec `specs/gcp/api/run.v2.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (run/v2) @ v2), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -8329,7 +8349,7 @@ Cloud Run — `mcle-svc-gcp-run` — spec `specs/gcp/api/run.v2.json` (discovery
 
 ### gcp-runv1
 
-Cloud Run Admin API v1 — `mcle-svc-gcp-runv1` — spec `specs/gcp/api/run.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (run/v1) @ v1), protocol `gcpRest`
+Cloud Run Admin API v1 — `mcle-svc-gcp-runv1` — spec `specs/gcp/api/run.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (run/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -8412,12 +8432,21 @@ Cloud Run Admin API v1 — `mcle-svc-gcp-runv1` — spec `specs/gcp/api/run.v1.j
 
 ### gcp-secretmanager
 
-Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretmanager.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (secretmanager/v1) @ v1), protocol `gcpRest`
+Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretmanager.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (secretmanager/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `projects.locations.backups.create` | L0 | — | `secretmanager.backups.create` | — | create | control |
+| `projects.locations.backups.delete` | L0 | — | `secretmanager.backups.delete` | — | delete | control |
+| `projects.locations.backups.get` | L0 | — | `secretmanager.backups.get` | — | none | control |
+| `projects.locations.backups.list` | L0 | — | `secretmanager.backups.list` | — | none | control |
+| `projects.locations.backups.patch` | L0 | — | `secretmanager.backups.update` | — | update | control |
+| `projects.locations.backups.restore` | L0 | — | `secretmanager.backups.restore` | — | action | control |
 | `projects.locations.get` | L0 | — | `secretmanager.get` | — | none | control |
 | `projects.locations.list` | L0 | — | `secretmanager.list` | — | none | control |
+| `projects.locations.operations.cancel` | L0 | — | `secretmanager.operations.cancel` | — | none | control |
+| `projects.locations.operations.get` | L0 | — | `secretmanager.operations.get` | — | action | control |
+| `projects.locations.operations.list` | L0 | — | `secretmanager.operations.list` | — | none | control |
 | `projects.locations.secrets.addVersion` | L1 | ✔ | `secretmanager.versions.add` | custom | none | data |
 | `projects.locations.secrets.create` | L1 | ✔ | `secretmanager.secrets.create` | location_secret:Create | none | control |
 | `projects.locations.secrets.delete` | L1 | ✔ | `secretmanager.secrets.delete` | location_secret:Delete | none | control |
@@ -8491,7 +8520,7 @@ Service Networking — `mcle-svc-gcp-servicenetworking` — spec `specs/gcp/api/
 
 ### gcp-serviceusage
 
-Service Usage — `mcle-svc-gcp-serviceusage` — spec `specs/gcp/api/serviceusage.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (serviceusage/v1) @ v1), protocol `gcpRest`
+Service Usage — `mcle-svc-gcp-serviceusage` — spec `specs/gcp/api/serviceusage.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (serviceusage/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -8508,7 +8537,7 @@ Service Usage — `mcle-svc-gcp-serviceusage` — spec `specs/gcp/api/serviceusa
 
 ### gcp-sql
 
-Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (sqladmin/v1beta4) @ v1beta4), protocol `gcpRest`
+Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (sqladmin/v1beta4) @ v1beta4), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -8529,6 +8558,9 @@ Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` 
 | `sql.connect.generateEphemeral` | L0 | — | `sqladmin.connect.generateEphemeralCert` | — | none | control |
 | `sql.connect.get` | L0 | — | `sqladmin.connect.get` | — | none | control |
 | `sql.connect.resolve` | L0 | — | `sqladmin.connect.resolve` | — | none | control |
+| `sql.customerManagedCertificates.delete` | L0 | — | `sqladmin.customerManagedCertificates.delete` | — | delete | control |
+| `sql.customerManagedCertificates.list` | L0 | — | `sqladmin.customerManagedCertificates.list` | — | none | control |
+| `sql.customerManagedCertificates.update` | L0 | — | `sqladmin.customerManagedCertificates.update` | — | update | control |
 | `sql.databases.delete` | L1 | ✔ | `sqladmin.databases.delete` | custom | delete | control |
 | `sql.databases.get` | L1 | ✔ | `sqladmin.databases.get` | custom | none | control |
 | `sql.databases.insert` | L1 | ✔ | `sqladmin.databases.insert` | custom | action | control |
@@ -8549,6 +8581,7 @@ Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` 
 | `sql.instances.demote` | L0 | — | `sqladmin.instances.demote` | — | action | control |
 | `sql.instances.demoteMaster` | L0 | — | `sqladmin.instances.demoteMaster` | — | action | control |
 | `sql.instances.executeSql` | L0 | — | `sqladmin.instances.executeSql` | — | none | control |
+| `sql.instances.executeSqlReadOnly` | L0 | — | `sqladmin.instances.executeSqlReadOnly` | — | none | control |
 | `sql.instances.export` | L0 | — | `sqladmin.instances.export` | — | action | control |
 | `sql.instances.failover` | L0 | — | `sqladmin.instances.failover` | — | action | control |
 | `sql.instances.get` | L1 | ✔ | `sqladmin.instances.get` | custom | none | control |
@@ -8566,7 +8599,9 @@ Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` 
 | `sql.instances.restart` | L1 | ✔ | `sqladmin.instances.restart` | custom | action | control |
 | `sql.instances.restoreBackup` | L0 | — | `sqladmin.instances.restoreBackup` | — | action | control |
 | `sql.instances.rotateServerCa` | L0 | — | `sqladmin.instances.rotateServerCa` | — | action | control |
+| `sql.instances.start` | L0 | — | `sqladmin.instances.start` | — | action | control |
 | `sql.instances.startReplica` | L0 | — | `sqladmin.instances.startReplica` | — | action | control |
+| `sql.instances.stop` | L0 | — | `sqladmin.instances.stop` | — | action | control |
 | `sql.instances.stopReplica` | L0 | — | `sqladmin.instances.stopReplica` | — | action | control |
 | `sql.instances.switchover` | L0 | — | `sqladmin.instances.switchover` | — | action | control |
 | `sql.instances.truncateLog` | L0 | — | `sqladmin.instances.truncateLog` | — | action | control |
@@ -8577,6 +8612,7 @@ Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` 
 | `sql.projects.instances.getDiskShrinkConfig` | L0 | — | `sqladmin.instances.getDiskShrinkConfig` | — | none | control |
 | `sql.projects.instances.getLatestRecoveryTime` | L0 | — | `sqladmin.instances.getLatestRecoveryTime` | — | none | control |
 | `sql.projects.instances.performDiskShrink` | L0 | — | `sqladmin.instances.performDiskShrink` | — | action | control |
+| `sql.projects.instances.reconcileNetworking` | L0 | — | `sqladmin.instances.reconcileNetworking` | — | action | control |
 | `sql.projects.instances.rescheduleMaintenance` | L0 | — | `sqladmin.instances.rescheduleMaintenance` | — | action | control |
 | `sql.projects.instances.resetReplicaSize` | L0 | — | `sqladmin.instances.resetReplicaSize` | — | action | control |
 | `sql.projects.instances.startExternalSync` | L0 | — | `sqladmin.instances.startExternalSync` | — | action | control |
@@ -8600,7 +8636,7 @@ Cloud SQL — `mcle-svc-gcp-sql` — spec `specs/gcp/api/sqladmin.v1beta4.json` 
 
 ### gcp-storage
 
-Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json` (discovery, googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (storage/v1) @ v1), protocol `gcpRest`
+Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (storage/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|

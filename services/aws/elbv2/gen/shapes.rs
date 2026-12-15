@@ -319,6 +319,11 @@ pub struct CreateTargetGroupInput {
     pub protocol: Option<String>,
     #[serde(rename = "ProtocolVersion", skip_serializing_if = "Option::is_none")]
     pub protocol_version: Option<String>,
+    #[serde(
+        rename = "QuicCidEncryptionEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub quic_cid_encryption_enabled: Option<bool>,
     #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<Tag>>,
     #[serde(rename = "TargetControlPort", skip_serializing_if = "Option::is_none")]
@@ -863,6 +868,17 @@ pub struct QueryStringKeyValuePair {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct QuicCidEncryption {
+    #[serde(rename = "Reason", skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+    #[serde(rename = "SecretArn", skip_serializing_if = "Option::is_none")]
+    pub secret_arn: Option<String>,
+    #[serde(rename = "SecretStatus", skip_serializing_if = "Option::is_none")]
+    pub secret_status: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct RedirectActionConfig {
     #[serde(rename = "Host", skip_serializing_if = "Option::is_none")]
     pub host: Option<String>,
@@ -1069,6 +1085,8 @@ pub struct TargetGroup {
     pub protocol: Option<String>,
     #[serde(rename = "ProtocolVersion", skip_serializing_if = "Option::is_none")]
     pub protocol_version: Option<String>,
+    #[serde(rename = "QuicCidEncryption", skip_serializing_if = "Option::is_none")]
+    pub quic_cid_encryption: Option<Box<QuicCidEncryption>>,
     #[serde(rename = "TargetControlPort", skip_serializing_if = "Option::is_none")]
     pub target_control_port: Option<i64>,
     #[serde(rename = "TargetGroupArn", skip_serializing_if = "Option::is_none")]

@@ -12,6 +12,48 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn projects_locations_backups_create(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn projects_locations_backups_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn projects_locations_backups_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn projects_locations_backups_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn projects_locations_backups_patch(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn projects_locations_backups_restore(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn projects_locations_get(
         &self,
         ctx: &RequestContext,
@@ -20,6 +62,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_locations_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn projects_locations_operations_cancel(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn projects_locations_operations_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn projects_locations_operations_list(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -288,6 +351,48 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::PROJECTS_LOCATIONS_BACKUPS_CREATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.projects_locations_backups_create(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PROJECTS_LOCATIONS_BACKUPS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.projects_locations_backups_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PROJECTS_LOCATIONS_BACKUPS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.projects_locations_backups_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PROJECTS_LOCATIONS_BACKUPS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.projects_locations_backups_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PROJECTS_LOCATIONS_BACKUPS_PATCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.projects_locations_backups_patch(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PROJECTS_LOCATIONS_BACKUPS_RESTORE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.projects_locations_backups_restore(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::PROJECTS_LOCATIONS_GET => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -299,6 +404,27 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.projects_locations_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PROJECTS_LOCATIONS_OPERATIONS_CANCEL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.projects_locations_operations_cancel(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PROJECTS_LOCATIONS_OPERATIONS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.projects_locations_operations_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PROJECTS_LOCATIONS_OPERATIONS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.projects_locations_operations_list(ctx, Request { body, raw: input })
                     .await?,
             )
         }

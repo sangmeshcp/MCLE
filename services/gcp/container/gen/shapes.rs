@@ -785,6 +785,8 @@ pub struct ClusterAutoscaling {
     pub enable_node_autoprovisioning: Option<bool>,
     #[serde(rename = "resourceLimits", skip_serializing_if = "Option::is_none")]
     pub resource_limits: Option<Vec<ResourceLimit>>,
+    #[serde(rename = "scaleToZeroConfig", skip_serializing_if = "Option::is_none")]
+    pub scale_to_zero_config: Option<Box<ScaleToZeroConfig>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -966,6 +968,11 @@ pub struct ClusterUpdate {
     #[serde(rename = "desiredGcfsConfig", skip_serializing_if = "Option::is_none")]
     pub desired_gcfs_config: Option<Box<GcfsConfig>>,
     #[serde(
+        rename = "desiredGranularNatConfig",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub desired_granular_nat_config: Option<Box<GranularNATConfig>>,
+    #[serde(
         rename = "desiredIdentityServiceConfig",
         skip_serializing_if = "Option::is_none"
     )]
@@ -1049,6 +1056,11 @@ pub struct ClusterUpdate {
         skip_serializing_if = "Option::is_none"
     )]
     pub desired_network_performance_config: Option<Box<ClusterNetworkPerformanceConfig>>,
+    #[serde(
+        rename = "desiredNetworkSuite",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub desired_network_suite: Option<String>,
     #[serde(
         rename = "desiredNetworkTierConfig",
         skip_serializing_if = "Option::is_none"
@@ -1440,6 +1452,8 @@ pub struct DedicatedLocalSsdProfile {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DefaultComputeClassConfig {
+    #[serde(rename = "computeClass", skip_serializing_if = "Option::is_none")]
+    pub compute_class: Option<String>,
     #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
 }
@@ -1729,6 +1743,13 @@ pub struct GkeAutoUpgradeConfig {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct GkeBackupAgentConfig {
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GranularNATConfig {
     #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
 }
@@ -2334,6 +2355,8 @@ pub struct NetworkConfig {
     pub enable_multi_networking: Option<bool>,
     #[serde(rename = "gatewayApiConfig", skip_serializing_if = "Option::is_none")]
     pub gateway_api_config: Option<Box<GatewayAPIConfig>>,
+    #[serde(rename = "granularNatConfig", skip_serializing_if = "Option::is_none")]
+    pub granular_nat_config: Option<Box<GranularNATConfig>>,
     #[serde(
         rename = "inTransitEncryptionConfig",
         skip_serializing_if = "Option::is_none"
@@ -2346,6 +2369,8 @@ pub struct NetworkConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub network_performance_config: Option<Box<ClusterNetworkPerformanceConfig>>,
+    #[serde(rename = "networkSuite", skip_serializing_if = "Option::is_none")]
+    pub network_suite: Option<String>,
     #[serde(
         rename = "privateIpv6GoogleAccess",
         skip_serializing_if = "Option::is_none"
@@ -3347,6 +3372,15 @@ pub struct SandboxConfig {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ScaleToZeroConfig {
+    #[serde(rename = "delay", skip_serializing_if = "Option::is_none")]
+    pub delay: Option<String>,
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ScheduleUpgradeConfig {
     #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
@@ -3828,12 +3862,21 @@ pub struct WindowsNodeConfig {
 pub struct WizSensorConfig {
     #[serde(rename = "apiKeySecretUri", skip_serializing_if = "Option::is_none")]
     pub api_key_secret_uri: Option<String>,
+    #[serde(rename = "effectiveImageTag", skip_serializing_if = "Option::is_none")]
+    pub effective_image_tag: Option<String>,
     #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
+    #[serde(rename = "imageTag", skip_serializing_if = "Option::is_none")]
+    pub image_tag: Option<String>,
     #[serde(rename = "proxySecretUri", skip_serializing_if = "Option::is_none")]
     pub proxy_secret_uri: Option<String>,
     #[serde(rename = "registrySecretUri", skip_serializing_if = "Option::is_none")]
     pub registry_secret_uri: Option<String>,
+    #[serde(
+        rename = "systemCriticalPriorityEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub system_critical_priority_enabled: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

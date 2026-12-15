@@ -262,6 +262,8 @@ pub struct Secret {
     pub rotation: Option<Box<Rotation>>,
     #[serde(rename = "secretType", skip_serializing_if = "Option::is_none")]
     pub secret_type: Option<String>,
+    #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<std::collections::BTreeMap<String, String>>,
     #[serde(rename = "topics", skip_serializing_if = "Option::is_none")]
