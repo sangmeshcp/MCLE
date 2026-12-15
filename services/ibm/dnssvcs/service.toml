@@ -21,42 +21,56 @@ plane = "control"
 
 [ops.create_dnszone]
 custom = true
+level = "L2"
 
 [ops.create_permitted_network]
 custom = true
+level = "L2"
 
 [ops.create_resource_record]
 custom = true
+level = "L2"
 
 [ops.delete_dnszone]
 custom = true
+level = "L2"
 
 [ops.delete_permitted_network]
 custom = true
+level = "L2"
 
 [ops.delete_resource_record]
 custom = true
+level = "L2"
 
 [ops.get_dnszone]
 custom = true
+level = "L2"
 
 [ops.get_permitted_network]
 custom = true
+level = "L2"
 
 [ops.get_resource_record]
 custom = true
+level = "L2"
 
 [ops.list_dnszones]
 custom = true
+level = "L2"
 
 [ops.list_permitted_networks]
 custom = true
+level = "L2"
 
 [ops.list_resource_records]
 custom = true
+level = "L2"
 
 [ops.update_dnszone]
 custom = true
+level = "L2"
 
 [ops.update_resource_record]
 custom = true
+level = "L2"
