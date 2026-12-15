@@ -10,9 +10,9 @@ resource "google_storage_bucket" "src" {
 }
 
 resource "google_storage_bucket_object" "src" {
-  name    = "function.zip"
-  bucket  = google_storage_bucket.src.name
-  content = "placeholder"
+  name   = "function.zip"
+  bucket = google_storage_bucket.src.name
+  source = "${path.module}/function.zip"
 }
 
 resource "google_cloudfunctions2_function" "test" {
