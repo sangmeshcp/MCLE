@@ -40,9 +40,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
 /// `<name>.<zone>.`, or `<zone>.` for the apex.
 fn fqdn(id: &str) -> Option<String> {
     let segs: Vec<&str> = id.split('/').collect();
-    let z = segs
-        .iter()
-        .position(|s| s.eq_ignore_ascii_case("privatednszones"))?;
+    let z = zone_pos(&segs)?;
     let zone = segs.get(z + 1)?;
     let name = segs.get(z + 3)?;
     Some(if *name == "@" {
@@ -50,6 +48,25 @@ fn fqdn(id: &str) -> Option<String> {
     } else {
         format!("{name}.{zone}.")
     })
+}
+
+/// Index of the `privateDnsZones` segment that follows `providers/Microsoft.Network`, so a
+/// resource group that happens to be named `privateDnsZones` is not mistaken for it.
+fn zone_pos(segs: &[&str]) -> Option<usize> {
+    segs.windows(3)
+        .position(|w| {
+            w[0].eq_ignore_ascii_case("providers")
+                && w[1].eq_ignore_ascii_case("Microsoft.Network")
+                && w[2].eq_ignore_ascii_case("privatednszones")
+        })
+        .map(|i| i + 2)
+}
+
+/// The record type segment of `.../privateDnsZones/<zone>/<type>[/<name>]`.
+fn record_type(id: &str) -> Option<String> {
+    let segs: Vec<&str> = id.split('/').collect();
+    let z = zone_pos(&segs)?;
+    segs.get(z + 2).map(|s| s.to_string())
 }
 
 fn with_fqdn(mut v: Value) -> Value {
@@ -86,6 +103,13 @@ impl ServiceFacade for Dns {
         let id = arm_id(&input.path);
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
+        if (binding.resource, binding.verb) == ("record_set", CrudVerb::Delete)
+            && record_type(&id).is_some_and(|t| t.eq_ignore_ascii_case("SOA"))
+        {
+            return Err(CloudError::invalid(
+                "The SOA record set cannot be deleted; it is removed with its zone.",
+            ));
+        }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
             ("private_zone", CrudVerb::Upsert) if out.status == 201 => {
@@ -107,6 +131,15 @@ impl ServiceFacade for Dns {
             ("record_set", _) => {
                 if let mcle_sdk::Body::Json(v) = &mut out.body {
                     if let Some(items) = v.get_mut("value").and_then(Value::as_array_mut) {
+                        if meta.name == "RecordSets_ListByType" {
+                            let rtype = record_type(&id).unwrap_or_default();
+                            items.retain(|i| {
+                                i["id"]
+                                    .as_str()
+                                    .and_then(record_type)
+                                    .is_some_and(|t| t.eq_ignore_ascii_case(&rtype))
+                            });
+                        }
                         for i in items.iter_mut() {
                             *i = with_fqdn(i.take());
                         }
@@ -142,5 +175,15 @@ mod tests {
         assert_eq!(fqdn(&format!("{z}/A/www")).as_deref(), Some("www.ex.com."));
         assert_eq!(fqdn(&format!("{z}/SOA/@")).as_deref(), Some("ex.com."));
         assert_eq!(fqdn(z), None);
+    }
+
+    #[test]
+    fn resource_group_named_like_a_segment() {
+        let id = "/subscriptions/s/resourceGroups/privateDnsZones/providers/Microsoft.Network/privateDnsZones/ex.com/A/www";
+        assert_eq!(record_type(id).as_deref(), Some("A"));
+        assert_eq!(fqdn(id).as_deref(), Some("www.ex.com."));
+        let id = "/subscriptions/s/resourceGroups/providers/providers/Microsoft.Network/privateDnsZones/ex.com/SOA/@";
+        assert_eq!(record_type(id).as_deref(), Some("SOA"));
+        assert_eq!(fqdn(id).as_deref(), Some("ex.com."));
     }
 }
