@@ -10,19 +10,23 @@ use mcle_sdk::{
     RouteTable, SandboxId, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Map, Value};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 /// One organization per sandbox, kept as a single document (see `mcle_cloud_aws::orgs`), whose
 /// service control policies the AWS evaluator applies to member accounts.
 pub struct Organizations {
     host: Host,
     crud: CrudEngine,
+    /// Every operation loads the whole document, edits it and saves it back, so concurrent
+    /// requests (Terraform creates policies and OUs in parallel) must not interleave.
+    doc: Mutex<()>,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Organizations {
         host: host.clone(),
         crud: CrudEngine::new(host),
+        doc: Mutex::new(()),
     })
 }
 
@@ -727,6 +731,7 @@ impl ServiceFacade for Organizations {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        let _doc = self.doc.lock().unwrap_or_else(|e| e.into_inner());
         self.custom(ctx, meta.name, &input).map(OpOutput::json)
     }
 }
