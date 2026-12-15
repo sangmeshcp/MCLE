@@ -66,4 +66,5 @@ azure-monitor-ingestion==1.0.4
 azure-monitor-opentelemetry-exporter==1.0.0b45
 opentelemetry-sdk==1.36.0
 azure-mgmt-dns==8.2.0
+azure-mgmt-eventhub==10.1.0
 azure-mgmt-privatedns==1.0.0

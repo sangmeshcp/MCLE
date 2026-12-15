@@ -64,9 +64,10 @@ impl ServiceFacade for EventHub {
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
         if meta.name.ends_with("_ListKeys") {
-            let rule_id = id
-                .trim_end_matches("/listKeys")
-                .trim_end_matches("/listkeys");
+            let rule_id = match id.rsplit_once('/') {
+                Some((head, tail)) if tail.eq_ignore_ascii_case("listkeys") => head,
+                _ => id.as_str(),
+            };
             if engine
                 .get(sb, "authorization_rule", &rule_id.to_ascii_lowercase())
                 .is_none()

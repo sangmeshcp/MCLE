@@ -49,58 +49,85 @@ no_location = "true"
 
 [ops.Namespaces_CreateOrUpdate]
 crud = "namespace:upsert"
+level = "L2"
 [ops.Namespaces_Get]
 crud = "namespace:read"
+level = "L2"
 [ops.Namespaces_Update]
 crud = "namespace:update"
+level = "L2"
 [ops.Namespaces_Delete]
 crud = "namespace:delete"
+level = "L2"
 [ops.Namespaces_List]
 crud = "namespace:list"
+level = "L2"
 [ops.Namespaces_ListByResourceGroup]
 crud = "namespace:list"
+level = "L2"
 [ops.Namespaces_GetNetworkRuleSet]
 crud = "network_rule_set:read"
+level = "L2"
 [ops.Namespaces_CreateOrUpdateNetworkRuleSet]
 crud = "network_rule_set:upsert"
+level = "L2"
 [ops.Namespaces_ListNetworkRuleSet]
 crud = "network_rule_set:list"
+level = "L2"
 [ops.Namespaces_GetAuthorizationRule]
 crud = "authorization_rule:read"
+level = "L2"
 [ops.Namespaces_CreateOrUpdateAuthorizationRule]
 crud = "authorization_rule:upsert"
+level = "L2"
 [ops.Namespaces_DeleteAuthorizationRule]
 crud = "authorization_rule:delete"
+level = "L2"
 [ops.Namespaces_ListAuthorizationRules]
 crud = "authorization_rule:list"
+level = "L2"
 [ops.Namespaces_ListKeys]
 custom = true
+level = "L2"
 [ops.EventHubs_CreateOrUpdate]
 crud = "eventhub:upsert"
+level = "L2"
 [ops.EventHubs_Get]
 crud = "eventhub:read"
+level = "L2"
 [ops.EventHubs_Delete]
 crud = "eventhub:delete"
+level = "L2"
 [ops.EventHubs_ListByNamespace]
 crud = "eventhub:list"
+level = "L2"
 [ops.EventHubs_GetAuthorizationRule]
 crud = "authorization_rule:read"
+level = "L2"
 [ops.EventHubs_CreateOrUpdateAuthorizationRule]
 crud = "authorization_rule:upsert"
+level = "L2"
 [ops.EventHubs_DeleteAuthorizationRule]
 crud = "authorization_rule:delete"
+level = "L2"
 [ops.EventHubs_ListAuthorizationRules]
 crud = "authorization_rule:list"
+level = "L2"
 [ops.EventHubs_ListKeys]
 custom = true
+level = "L2"
 [ops.ConsumerGroups_CreateOrUpdate]
 crud = "consumer_group:upsert"
+level = "L2"
 [ops.ConsumerGroups_Get]
 crud = "consumer_group:read"
+level = "L2"
 [ops.ConsumerGroups_Delete]
 crud = "consumer_group:delete"
+level = "L2"
 [ops.ConsumerGroups_ListByEventHub]
 crud = "consumer_group:list"
+level = "L2"
 [ops.DisasterRecoveryConfigs_GetAuthorizationRule]
 level = "L0"
 [ops.DisasterRecoveryConfigs_ListAuthorizationRules]
