@@ -54,6 +54,22 @@
     "x-mcle-iam-action": "FN_FUNCTION_DELETE"
    }
   },
+  "/20260325/functions/{functionId}/actions/invoke": {
+   "post": {
+    "operationId": "InvokeFunction",
+    "x-mcle-iam-action": "FN_INVOCATION",
+    "parameters": [
+     {
+      "name": "functionId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
   "/20260325/workRequests/{workRequestId}": {
    "get": {
     "operationId": "GetWorkRequest",
