@@ -345,6 +345,17 @@ def providers(cloud, resource):
         return tuple(sorted(re.findall(r'source\s*=\s*"([^"]+)"', f.read())))
 
 
+def failure_excerpt(log, limit=40):
+    """Terraform's error block, so a CI log shows why a fixture failed without the work dir."""
+    try:
+        with open(log) as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return ""
+    start = next((i for i, l in enumerate(lines) if l.startswith("Error:")), max(len(lines) - limit, 0))
+    return "\n".join("    " + l for l in lines[start:start + limit])
+
+
 def main():
     cloud = sys.argv[1] if len(sys.argv) > 1 else "aws"
     wanted = sys.argv[2:] or sorted(f[:-3] for f in os.listdir(os.path.join(HERE, cloud)) if f.endswith(".tf"))
@@ -368,6 +379,8 @@ def main():
         tag = ("XPASS " if r in xfail else "PASS ") if res["ok"] else ("XFAIL" if r in xfail else "FAIL") + f" ({res['failed']}) "
         with out_lock:
             print(tag + r + ("" if res["ok"] else f"  {res['log']}"), flush=True)
+            if not res["ok"]:
+                print(failure_excerpt(res["log"]), flush=True)
         return res
 
     seen, first, rest = set(), [], []
