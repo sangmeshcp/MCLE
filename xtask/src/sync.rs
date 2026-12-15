@@ -265,12 +265,21 @@ fn fetch(repo: &str, sha: &str, path: &str) -> Result<Vec<u8>> {
 
 /// Newest release tag (`vX.Y.Z`, no pre-release) of `repo` sharing `current`'s major version.
 fn latest_tag(repo: &str, current: &str) -> Result<Option<String>> {
+    check_repo_url(repo)?;
     let out = run(Command::new("git").args(["ls-remote", "--tags", "--refs", repo]))?;
     let tags: Vec<String> = String::from_utf8_lossy(&out)
         .lines()
         .filter_map(|l| l.split("refs/tags/").nth(1).map(str::to_string))
         .collect();
     Ok(newest_same_major(current, &tags))
+}
+
+/// `git ls-remote` needs a repository URL; a browser URL into a subtree fails with a confusing error.
+fn check_repo_url(repo: &str) -> Result<()> {
+    if repo.contains("/tree/") || repo.contains("/blob/") {
+        bail!("`tracks` must be a repository URL, not a path inside one: {repo}");
+    }
+    Ok(())
 }
 
 fn semver(tag: &str) -> Option<(u64, u64, u64)> {
@@ -585,6 +594,13 @@ pub fn sync(write: bool, report_path: Option<&str>) -> Result<bool> {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn tracks_rejects_subtree_urls() {
+        assert!(check_repo_url("https://github.com/Azure/azure-sdk-for-python").is_ok());
+        assert!(check_repo_url("https://github.com/a/b/tree/main/sdk/x").is_err());
+        assert!(check_repo_url("https://github.com/a/b/blob/main/x.py").is_err());
+    }
 
     fn smithy(ops: &[&str], members: Value, required: bool) -> Value {
         let mut shapes = serde_json::Map::new();
