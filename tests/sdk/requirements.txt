@@ -62,3 +62,4 @@ azure-monitor-query
 azure-monitor-ingestion
 azure-monitor-opentelemetry-exporter
 azure-mgmt-dns
+azure-mgmt-privatedns
