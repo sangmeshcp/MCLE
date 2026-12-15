@@ -75,7 +75,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T0 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
 | azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T0 | custom | 74 | 49 | 25 | 0 | 0 | 74/74 |
-| azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
+| azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
@@ -126,7 +126,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Container Registry](#ibm-containerregistry) | T0 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
 | ibm | [Cloud Object Storage](#ibm-cos) | T0 | custom | 30 | 0 | 11 | 19 | 0 | 30/30 |
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
-| ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
+| ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T0 | custom | 22 | 0 | 6 | 16 | 0 | 22/22 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
@@ -5100,23 +5100,23 @@ Private DNS zones, record sets and virtual network links — `mcle-svc-azure-pri
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `PrivateZones_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | private_zone:Upsert | create | control |
-| `PrivateZones_Delete` | L1 | ✔ | `Microsoft.Network/privateDnsZones/delete` | private_zone:Delete | delete | control |
-| `PrivateZones_Get` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:Read | none | control |
-| `PrivateZones_List` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:List | none | control |
-| `PrivateZones_ListByResourceGroup` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:List | none | control |
-| `PrivateZones_Update` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | private_zone:Update | update | control |
-| `RecordSets_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | record_set:Upsert | none | control |
-| `RecordSets_Delete` | L1 | ✔ | `Microsoft.Network/privateDnsZones/delete` | record_set:Delete | none | control |
-| `RecordSets_Get` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | record_set:Read | none | control |
-| `RecordSets_List` | L1 | ✔ | `Microsoft.Network/privateDnsZones/aLL/read` | record_set:List | none | control |
-| `RecordSets_ListByType` | L1 | ✔ | `Microsoft.Network/privateDnsZones/read` | record_set:List | none | control |
-| `RecordSets_Update` | L1 | ✔ | `Microsoft.Network/privateDnsZones/write` | record_set:Update | none | control |
-| `VirtualNetworkLinks_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/write` | virtual_network_link:Upsert | create | control |
-| `VirtualNetworkLinks_Delete` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/delete` | virtual_network_link:Delete | delete | control |
-| `VirtualNetworkLinks_Get` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:Read | none | control |
-| `VirtualNetworkLinks_List` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:List | none | control |
-| `VirtualNetworkLinks_Update` | L1 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/write` | virtual_network_link:Update | update | control |
+| `PrivateZones_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/privateDnsZones/write` | private_zone:Upsert | create | control |
+| `PrivateZones_Delete` | L2 | ✔ | `Microsoft.Network/privateDnsZones/delete` | private_zone:Delete | delete | control |
+| `PrivateZones_Get` | L2 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:Read | none | control |
+| `PrivateZones_List` | L2 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:List | none | control |
+| `PrivateZones_ListByResourceGroup` | L2 | ✔ | `Microsoft.Network/privateDnsZones/read` | private_zone:List | none | control |
+| `PrivateZones_Update` | L2 | ✔ | `Microsoft.Network/privateDnsZones/write` | private_zone:Update | update | control |
+| `RecordSets_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/privateDnsZones/write` | record_set:Upsert | none | control |
+| `RecordSets_Delete` | L2 | ✔ | `Microsoft.Network/privateDnsZones/delete` | record_set:Delete | none | control |
+| `RecordSets_Get` | L2 | ✔ | `Microsoft.Network/privateDnsZones/read` | record_set:Read | none | control |
+| `RecordSets_List` | L2 | ✔ | `Microsoft.Network/privateDnsZones/aLL/read` | record_set:List | none | control |
+| `RecordSets_ListByType` | L2 | ✔ | `Microsoft.Network/privateDnsZones/read` | record_set:List | none | control |
+| `RecordSets_Update` | L2 | ✔ | `Microsoft.Network/privateDnsZones/write` | record_set:Update | none | control |
+| `VirtualNetworkLinks_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/write` | virtual_network_link:Upsert | create | control |
+| `VirtualNetworkLinks_Delete` | L2 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/delete` | virtual_network_link:Delete | delete | control |
+| `VirtualNetworkLinks_Get` | L2 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:Read | none | control |
+| `VirtualNetworkLinks_List` | L2 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/read` | virtual_network_link:List | none | control |
+| `VirtualNetworkLinks_Update` | L2 | ✔ | `Microsoft.Network/privateDnsZones/virtualNetworkLinks/write` | virtual_network_link:Update | update | control |
 
 ### azure-queue
 
@@ -8999,20 +8999,20 @@ DNS Services — `mcle-svc-ibm-dnssvcs` — spec `specs/ibm/api/dnssvcs.json` (o
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_dnszone` | L1 | ✔ | `dns-svcs.zones.create` | custom | none | control |
-| `create_permitted_network` | L1 | ✔ | `dns-svcs.permitted-networks.create` | custom | none | control |
-| `create_resource_record` | L1 | ✔ | `dns-svcs.resource-records.create` | custom | none | control |
-| `delete_dnszone` | L1 | ✔ | `dns-svcs.zones.delete` | custom | none | control |
-| `delete_permitted_network` | L1 | ✔ | `dns-svcs.permitted-networks.delete` | custom | none | control |
-| `delete_resource_record` | L1 | ✔ | `dns-svcs.resource-records.delete` | custom | none | control |
-| `get_dnszone` | L1 | ✔ | `dns-svcs.zones.read` | custom | none | control |
-| `get_permitted_network` | L1 | ✔ | `dns-svcs.permitted-networks.read` | custom | none | control |
-| `get_resource_record` | L1 | ✔ | `dns-svcs.resource-records.read` | custom | none | control |
-| `list_dnszones` | L1 | ✔ | `dns-svcs.zones.read` | custom | none | control |
-| `list_permitted_networks` | L1 | ✔ | `dns-svcs.permitted-networks.read` | custom | none | control |
-| `list_resource_records` | L1 | ✔ | `dns-svcs.resource-records.read` | custom | none | control |
-| `update_dnszone` | L1 | ✔ | `dns-svcs.zones.update` | custom | none | control |
-| `update_resource_record` | L1 | ✔ | `dns-svcs.resource-records.update` | custom | none | control |
+| `create_dnszone` | L2 | ✔ | `dns-svcs.zones.create` | custom | none | control |
+| `create_permitted_network` | L2 | ✔ | `dns-svcs.permitted-networks.create` | custom | none | control |
+| `create_resource_record` | L2 | ✔ | `dns-svcs.resource-records.create` | custom | none | control |
+| `delete_dnszone` | L2 | ✔ | `dns-svcs.zones.delete` | custom | none | control |
+| `delete_permitted_network` | L2 | ✔ | `dns-svcs.permitted-networks.delete` | custom | none | control |
+| `delete_resource_record` | L2 | ✔ | `dns-svcs.resource-records.delete` | custom | none | control |
+| `get_dnszone` | L2 | ✔ | `dns-svcs.zones.read` | custom | none | control |
+| `get_permitted_network` | L2 | ✔ | `dns-svcs.permitted-networks.read` | custom | none | control |
+| `get_resource_record` | L2 | ✔ | `dns-svcs.resource-records.read` | custom | none | control |
+| `list_dnszones` | L2 | ✔ | `dns-svcs.zones.read` | custom | none | control |
+| `list_permitted_networks` | L2 | ✔ | `dns-svcs.permitted-networks.read` | custom | none | control |
+| `list_resource_records` | L2 | ✔ | `dns-svcs.resource-records.read` | custom | none | control |
+| `update_dnszone` | L2 | ✔ | `dns-svcs.zones.update` | custom | none | control |
+| `update_resource_record` | L2 | ✔ | `dns-svcs.resource-records.update` | custom | none | control |
 
 ### ibm-eventnotifications
 
