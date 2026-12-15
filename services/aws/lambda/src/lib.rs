@@ -589,6 +589,12 @@ impl Lambda {
             });
             return Ok(OpOutput::json_status(202, json!({"Status": 202})));
         }
+        if matches!(
+            op,
+            "CreateLayer" | "GetLayer" | "UpdateLayer" | "DeleteLayer"
+        ) {
+            return Err(CloudError::not_implemented(&ctx.service, &ctx.op));
+        }
         let (rec, q) = self.target(ctx, input)?;
         if op.contains("FunctionUrlConfig") {
             return self.url_op(ctx, op, input, &rec, q.as_deref());
