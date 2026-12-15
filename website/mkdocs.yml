@@ -16,6 +16,7 @@ exclude_docs: |
 
 not_in_nav: |
   decisions/0*.md
+  plans/*.md
 
 validation:
   omitted_files: warn

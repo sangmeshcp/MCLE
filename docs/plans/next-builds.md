@@ -56,7 +56,7 @@ P2 exit (DESIGN.md §19.1): every T0 row in §12.3 at L2 on all five clouds, and
 
 | cloud | service (crate under `services/<cloud>/`) | engine to reuse | first ops to promote |
 |---|---|---|---|
-| azure | keyvault (control plane) | secrets/kms | vault create/get/delete, soft-delete + purge, access policies feeding keyvaultdata authz |
+| azure | keyvault (control plane) | secrets/kms | vault create/get/delete, soft-delete + purge, access policies feeding keyvaultdata authorization |
 | azure | servicebus (control plane) | queue / pubsub | namespace, queue, topic, subscription CRUD wired so data plane (AMQP) sees them |
 | azure | eventhub (control plane) | log | namespace/hub/consumer group CRUD wired to the log engine partitions |
 | azure | cosmosdb (control plane) | kvdoc | account/database/container CRUD that creates the kvdoc containers used by cosmosdata |
