@@ -65,6 +65,9 @@ def test_saved_searches(la):
     la.saved_searches.delete(RG, "ws2", "errors")
     with pytest.raises(ResourceNotFoundError):
         la.saved_searches.get(RG, "ws2", "errors")
+    la.saved_searches.create_or_update(RG, "ws2", "cascade", SavedSearch(
+        category="Ops", display_name="Cascade", query="Event", version=2))
+    assert la.saved_searches.get(RG, "ws2", "cascade").display_name == "Cascade"
     la.workspaces.begin_delete(RG, "ws2").result()
     with pytest.raises(ResourceNotFoundError):
-        la.saved_searches.get(RG, "ws2", "errors")
+        la.saved_searches.get(RG, "ws2", "cascade")
