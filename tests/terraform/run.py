@@ -309,6 +309,9 @@ def run_fixture(url, cloud, resource, workdir):
     with open(os.path.join(HERE, cloud, f"{resource}.tf")) as f:
         fixture = f.read()
     cfg, fixture = merge_required_providers(cfg, fixture)
+    files = os.path.join(HERE, cloud, "files", resource)
+    if os.path.isdir(files):
+        shutil.copytree(files, d, dirs_exist_ok=True)
     with open(os.path.join(d, "provider.tf"), "w") as f:
         f.write(cfg)
     with open(os.path.join(d, "main.tf"), "w") as f:
