@@ -36,31 +36,46 @@ no_tags = "true"
 
 [ops.Redis_Create]
 crud = "redis:upsert"
+level = "L2"
 [ops.Redis_Get]
 crud = "redis:read"
+level = "L2"
 [ops.Redis_Update]
 crud = "redis:update"
+level = "L2"
 [ops.Redis_Delete]
 crud = "redis:delete"
+level = "L2"
 [ops.Redis_ListBySubscription]
 crud = "redis:list"
+level = "L2"
 [ops.Redis_ListByResourceGroup]
 crud = "redis:list"
+level = "L2"
 [ops.Redis_ListKeys]
 custom = true
+level = "L2"
 [ops.FirewallRules_CreateOrUpdate]
 crud = "firewall_rule:upsert"
+level = "L2"
 [ops.FirewallRules_Get]
 crud = "firewall_rule:read"
+level = "L2"
 [ops.FirewallRules_Delete]
 crud = "firewall_rule:delete"
+level = "L2"
 [ops.FirewallRules_List]
 crud = "firewall_rule:list"
+level = "L2"
 [ops.PatchSchedules_CreateOrUpdate]
 crud = "patch_schedule:upsert"
+level = "L2"
 [ops.PatchSchedules_Get]
 crud = "patch_schedule:read"
+level = "L2"
 [ops.PatchSchedules_Delete]
 crud = "patch_schedule:delete"
+level = "L2"
 [ops.PatchSchedules_ListByRedisResource]
 crud = "patch_schedule:list"
+level = "L2"
