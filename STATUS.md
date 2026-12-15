@@ -69,7 +69,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 6 | 30 | 0 | 65/65 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
-| azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T0 | custom | 84 | 70 | 14 | 0 | 0 | 84/84 |
+| azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T0 | custom | 84 | 70 | 0 | 14 | 0 | 84/84 |
 | azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T0 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
@@ -4893,8 +4893,8 @@ Log Analytics workspaces (control plane) — `mcle-svc-azure-loganalytics` — s
 | `DataSources_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/dataSources/delete` | — | none | control |
 | `DataSources_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/dataSources/read` | — | none | control |
 | `DataSources_ListByWorkspace` | L0 | — | `Microsoft.OperationalInsights/workspaces/dataSources/read` | — | none | control |
-| `DeletedWorkspaces_List` | L1 | ✔ | `Microsoft.OperationalInsights/deletedWorkspaces/read` | custom | none | control |
-| `DeletedWorkspaces_ListByResourceGroup` | L1 | ✔ | `Microsoft.OperationalInsights/deletedWorkspaces/read` | custom | none | control |
+| `DeletedWorkspaces_List` | L2 | ✔ | `Microsoft.OperationalInsights/deletedWorkspaces/read` | custom | none | control |
+| `DeletedWorkspaces_ListByResourceGroup` | L2 | ✔ | `Microsoft.OperationalInsights/deletedWorkspaces/read` | custom | none | control |
 | `Gateways_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/gateways/delete` | — | none | control |
 | `IntelligencePacks_Disable` | L0 | — | `Microsoft.OperationalInsights/workspaces/intelligencePacks/Disable/action` | — | none | control |
 | `IntelligencePacks_Enable` | L0 | — | `Microsoft.OperationalInsights/workspaces/intelligencePacks/Enable/action` | — | none | control |
@@ -4923,13 +4923,13 @@ Log Analytics workspaces (control plane) — `mcle-svc-azure-loganalytics` — s
 | `QueryPacks_List` | L0 | — | `Microsoft.OperationalInsights/queryPacks/read` | — | none | control |
 | `QueryPacks_ListByResourceGroup` | L0 | — | `Microsoft.OperationalInsights/queryPacks/read` | — | none | control |
 | `QueryPacks_UpdateTags` | L0 | — | `Microsoft.OperationalInsights/queryPacks/write` | — | none | control |
-| `SavedSearches_CreateOrUpdate` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/write` | saved_search:Upsert | none | control |
-| `SavedSearches_Delete` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/delete` | saved_search:Delete | none | control |
-| `SavedSearches_Get` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/read` | saved_search:Read | none | control |
-| `SavedSearches_ListByWorkspace` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/read` | saved_search:List | none | control |
+| `SavedSearches_CreateOrUpdate` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/write` | saved_search:Upsert | none | control |
+| `SavedSearches_Delete` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/delete` | saved_search:Delete | none | control |
+| `SavedSearches_Get` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/read` | saved_search:Read | none | control |
+| `SavedSearches_ListByWorkspace` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/savedSearches/read` | saved_search:List | none | control |
 | `Schema_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/schema/action` | — | none | control |
-| `SharedKeys_GetSharedKeys` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/sharedKeys/action` | custom | none | control |
-| `SharedKeys_Regenerate` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/regenerateSharedKey/action` | custom | none | control |
+| `SharedKeys_GetSharedKeys` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/sharedKeys/action` | custom | none | control |
+| `SharedKeys_Regenerate` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/regenerateSharedKey/action` | custom | none | control |
 | `StorageInsightConfigs_CreateOrUpdate` | L0 | — | `Microsoft.OperationalInsights/workspaces/storageInsightConfigs/write` | — | none | control |
 | `StorageInsightConfigs_Delete` | L0 | — | `Microsoft.OperationalInsights/workspaces/storageInsightConfigs/delete` | — | none | control |
 | `StorageInsightConfigs_Get` | L0 | — | `Microsoft.OperationalInsights/workspaces/storageInsightConfigs/read` | — | none | control |
@@ -4951,17 +4951,17 @@ Log Analytics workspaces (control plane) — `mcle-svc-azure-loganalytics` — s
 | `Usages_List` | L0 | — | `Microsoft.OperationalInsights/workspaces/usages/read` | — | none | control |
 | `WorkspacePurge_GetPurgeStatus` | L0 | — | `Microsoft.OperationalInsights/workspaces/operations/read` | — | none | control |
 | `WorkspacePurge_Purge` | L0 | — | `Microsoft.OperationalInsights/workspaces/purge/action` | — | none | control |
-| `Workspaces_CreateOrUpdate` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/write` | workspace:Upsert | create | control |
-| `Workspaces_Delete` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/delete` | workspace:Delete | delete | control |
+| `Workspaces_CreateOrUpdate` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/write` | workspace:Upsert | create | control |
+| `Workspaces_Delete` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/delete` | workspace:Delete | delete | control |
 | `Workspaces_Failback` | L0 | — | `Microsoft.OperationalInsights/workspaces/failback/action` | — | action | control |
 | `Workspaces_Failover` | L0 | — | `Microsoft.OperationalInsights/locations/workspaces/failover/action` | — | action | control |
-| `Workspaces_Get` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/read` | workspace:Read | none | control |
+| `Workspaces_Get` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/read` | workspace:Read | none | control |
 | `Workspaces_GetNSP` | L0 | — | `Microsoft.OperationalInsights/workspaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
-| `Workspaces_List` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/read` | workspace:List | none | control |
-| `Workspaces_ListByResourceGroup` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/read` | workspace:List | none | control |
+| `Workspaces_List` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/read` | workspace:List | none | control |
+| `Workspaces_ListByResourceGroup` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/read` | workspace:List | none | control |
 | `Workspaces_ListNSP` | L0 | — | `Microsoft.OperationalInsights/workspaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
 | `Workspaces_ReconcileNSP` | L0 | — | `Microsoft.OperationalInsights/workspaces/networkSecurityPerimeterConfigurations/reconcile/action` | — | action | control |
-| `Workspaces_Update` | L1 | ✔ | `Microsoft.OperationalInsights/workspaces/write` | workspace:Update | none | control |
+| `Workspaces_Update` | L2 | ✔ | `Microsoft.OperationalInsights/workspaces/write` | workspace:Update | none | control |
 
 ### azure-loganalyticsdata
 
