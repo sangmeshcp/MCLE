@@ -40,14 +40,19 @@ def test_metrics_and_alarms(cfg, comp):
     mon = oci.monitoring.MonitoringClient(c, **kw)
     now = datetime.now(timezone.utc)
 
-    def md(name, host, values, ns="app_metrics"):
+    # [10m] queries bucket on a 10-minute grid; keep the first batch clear of a bucket boundary.
+    into_bucket = (now.minute % 10) * 60 + now.second
+    anchor = now - timedelta(seconds=120) if into_bucket < 120 else now
+
+    def md(name, host, values, ns="app_metrics", at=None):
+        at = at or now
         return M.MetricDataDetails(namespace=ns, compartment_id=comp, name=name, dimensions={"host": host},
                                    metadata={"unit": "ms"}, datapoints=[
-                                       M.Datapoint(timestamp=now - timedelta(seconds=s), value=v) for s, v in values])
+                                       M.Datapoint(timestamp=at - timedelta(seconds=s), value=v) for s, v in values])
 
     r = mon.post_metric_data(M.PostMetricDataDetails(metric_data=[
-        md("Latency", "web1", [(50, 100.0), (40, 300.0)]), md("Latency", "web2", [(30, 50.0)]),
-        md("Latency", "web1", [(20, 1.0)], ns="oci_compute"),
+        md("Latency", "web1", [(50, 100.0), (40, 300.0)], at=anchor), md("Latency", "web2", [(30, 50.0)], at=anchor),
+        md("Latency", "web1", [(20, 1.0)], ns="oci_compute", at=anchor),
     ])).data
     assert r.failed_metrics_count == 1 and "oci_" in r.failed_metrics[0].message
 
