@@ -10,7 +10,7 @@ protocol = "arm"
 case_insensitive_paths = true
 
 [service.api]
-source = "Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Compute virtual machines 2024-03-01, disks 2023-04-02)"
+source = "Azure/azure-rest-api-specs@b91250a776d1e3e8c54ab1c2a482d13a4f9c4b96 (Microsoft.Compute virtual machines 2024-03-01, disks 2023-04-02)"
 format = "openapi"
 spec = "specs/azure/api/compute-vm.json"
 extra_specs = ["specs/azure/api/compute-disk.json"]

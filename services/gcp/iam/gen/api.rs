@@ -54,6 +54,48 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn locations_workforce_pools_installed_apps_create(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn locations_workforce_pools_installed_apps_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn locations_workforce_pools_installed_apps_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn locations_workforce_pools_installed_apps_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn locations_workforce_pools_installed_apps_patch(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn locations_workforce_pools_installed_apps_undelete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn locations_workforce_pools_list(
         &self,
         ctx: &RequestContext,
@@ -307,6 +349,27 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn locations_workforce_pools_undelete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn organizations_locations_workload_identity_pools_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn organizations_locations_workload_identity_pools_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn organizations_locations_workload_identity_pools_patch(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -1019,6 +1082,30 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.locations_workforce_pools_get_iam_policy(ctx, Request { body, raw: input }).await?)
         }
+        super::op::LOCATIONS_WORKFORCE_POOLS_INSTALLED_APPS_CREATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.locations_workforce_pools_installed_apps_create(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LOCATIONS_WORKFORCE_POOLS_INSTALLED_APPS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.locations_workforce_pools_installed_apps_delete(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LOCATIONS_WORKFORCE_POOLS_INSTALLED_APPS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.locations_workforce_pools_installed_apps_get(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LOCATIONS_WORKFORCE_POOLS_INSTALLED_APPS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.locations_workforce_pools_installed_apps_list(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LOCATIONS_WORKFORCE_POOLS_INSTALLED_APPS_PATCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.locations_workforce_pools_installed_apps_patch(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::LOCATIONS_WORKFORCE_POOLS_INSTALLED_APPS_UNDELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.locations_workforce_pools_installed_apps_undelete(ctx, Request { body, raw: input }).await?)
+        }
         super::op::LOCATIONS_WORKFORCE_POOLS_LIST => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.locations_workforce_pools_list(ctx, Request { body, raw: input }).await?)
@@ -1166,6 +1253,18 @@ pub async fn dispatch<A: Api + ?Sized>(
         super::op::LOCATIONS_WORKFORCE_POOLS_UNDELETE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(api.locations_workforce_pools_undelete(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::ORGANIZATIONS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.organizations_locations_workload_identity_pools_get(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::ORGANIZATIONS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.organizations_locations_workload_identity_pools_list(ctx, Request { body, raw: input }).await?)
+        }
+        super::op::ORGANIZATIONS_LOCATIONS_WORKLOAD_IDENTITY_POOLS_PATCH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.organizations_locations_workload_identity_pools_patch(ctx, Request { body, raw: input }).await?)
         }
         super::op::ORGANIZATIONS_ROLES_CREATE => {
             let body: serde_json::Value = decode(&input.body)?;

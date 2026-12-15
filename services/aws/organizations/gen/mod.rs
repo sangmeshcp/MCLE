@@ -74,15 +74,16 @@ pub mod op {
     pub const PUT_RESOURCE_POLICY: OpId = OpId(54);
     pub const REGISTER_DELEGATED_ADMINISTRATOR: OpId = OpId(55);
     pub const REMOVE_ACCOUNT_FROM_ORGANIZATION: OpId = OpId(56);
-    pub const TAG_RESOURCE: OpId = OpId(57);
-    pub const TERMINATE_RESPONSIBILITY_TRANSFER: OpId = OpId(58);
-    pub const UNTAG_RESOURCE: OpId = OpId(59);
-    pub const UPDATE_ORGANIZATIONAL_UNIT: OpId = OpId(60);
-    pub const UPDATE_POLICY: OpId = OpId(61);
-    pub const UPDATE_RESPONSIBILITY_TRANSFER: OpId = OpId(62);
+    pub const RESEND_ONE_TIME_PASSCODE: OpId = OpId(57);
+    pub const TAG_RESOURCE: OpId = OpId(58);
+    pub const TERMINATE_RESPONSIBILITY_TRANSFER: OpId = OpId(59);
+    pub const UNTAG_RESOURCE: OpId = OpId(60);
+    pub const UPDATE_ORGANIZATIONAL_UNIT: OpId = OpId(61);
+    pub const UPDATE_POLICY: OpId = OpId(62);
+    pub const UPDATE_RESPONSIBILITY_TRANSFER: OpId = OpId(63);
 }
 
-pub static OPS: [OpMeta; 63] = [
+pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "AcceptHandshake",
         iam_action: IamAction("organizations:AcceptHandshake"),
@@ -711,6 +712,17 @@ pub static OPS: [OpMeta; 63] = [
         crud: None,
     },
     OpMeta {
+        name: "ResendOneTimePasscode",
+        iam_action: IamAction("organizations:ResendOneTimePasscode"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "TagResource",
         iam_action: IamAction("organizations:TagResource"),
         resource: ResourceExtractor::Scope,
@@ -1029,28 +1041,32 @@ pub static ROUTES: RouteTable = RouteTable {
         },
         Route {
             op: OpId(57),
-            matcher: RouteMatch::Target("AWSOrganizationsV20161128.TagResource"),
+            matcher: RouteMatch::Target("AWSOrganizationsV20161128.ResendOneTimePasscode"),
         },
         Route {
             op: OpId(58),
+            matcher: RouteMatch::Target("AWSOrganizationsV20161128.TagResource"),
+        },
+        Route {
+            op: OpId(59),
             matcher: RouteMatch::Target(
                 "AWSOrganizationsV20161128.TerminateResponsibilityTransfer",
             ),
         },
         Route {
-            op: OpId(59),
+            op: OpId(60),
             matcher: RouteMatch::Target("AWSOrganizationsV20161128.UntagResource"),
         },
         Route {
-            op: OpId(60),
+            op: OpId(61),
             matcher: RouteMatch::Target("AWSOrganizationsV20161128.UpdateOrganizationalUnit"),
         },
         Route {
-            op: OpId(61),
+            op: OpId(62),
             matcher: RouteMatch::Target("AWSOrganizationsV20161128.UpdatePolicy"),
         },
         Route {
-            op: OpId(62),
+            op: OpId(63),
             matcher: RouteMatch::Target("AWSOrganizationsV20161128.UpdateResponsibilityTransfer"),
         },
     ],

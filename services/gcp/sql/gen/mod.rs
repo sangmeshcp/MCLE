@@ -34,77 +34,84 @@ pub mod op {
     pub const SQL_CONNECT_GENERATE_EPHEMERAL: OpId = OpId(14);
     pub const SQL_CONNECT_GET: OpId = OpId(15);
     pub const SQL_CONNECT_RESOLVE: OpId = OpId(16);
-    pub const SQL_DATABASES_DELETE: OpId = OpId(17);
-    pub const SQL_DATABASES_GET: OpId = OpId(18);
-    pub const SQL_DATABASES_INSERT: OpId = OpId(19);
-    pub const SQL_DATABASES_LIST: OpId = OpId(20);
-    pub const SQL_DATABASES_PATCH: OpId = OpId(21);
-    pub const SQL_DATABASES_UPDATE: OpId = OpId(22);
-    pub const SQL_FLAGS_LIST: OpId = OpId(23);
-    pub const SQL_INSTANCES_LIST_ENTRA_ID_CERTIFICATES: OpId = OpId(24);
-    pub const SQL_INSTANCES_LIST_SERVER_CERTIFICATES: OpId = OpId(25);
-    pub const SQL_INSTANCES_ROTATE_ENTRA_ID_CERTIFICATE: OpId = OpId(26);
-    pub const SQL_INSTANCES_ROTATE_SERVER_CERTIFICATE: OpId = OpId(27);
-    pub const SQL_INSTANCES_ACQUIRE_SSRS_LEASE: OpId = OpId(28);
-    pub const SQL_INSTANCES_ADD_ENTRA_ID_CERTIFICATE: OpId = OpId(29);
-    pub const SQL_INSTANCES_ADD_SERVER_CA: OpId = OpId(30);
-    pub const SQL_INSTANCES_ADD_SERVER_CERTIFICATE: OpId = OpId(31);
-    pub const SQL_INSTANCES_CLONE: OpId = OpId(32);
-    pub const SQL_INSTANCES_DELETE: OpId = OpId(33);
-    pub const SQL_INSTANCES_DEMOTE: OpId = OpId(34);
-    pub const SQL_INSTANCES_DEMOTE_MASTER: OpId = OpId(35);
-    pub const SQL_INSTANCES_EXECUTE_SQL: OpId = OpId(36);
-    pub const SQL_INSTANCES_EXPORT: OpId = OpId(37);
-    pub const SQL_INSTANCES_FAILOVER: OpId = OpId(38);
-    pub const SQL_INSTANCES_GET: OpId = OpId(39);
-    pub const SQL_INSTANCES_IMPORT: OpId = OpId(40);
-    pub const SQL_INSTANCES_INSERT: OpId = OpId(41);
-    pub const SQL_INSTANCES_LIST: OpId = OpId(42);
-    pub const SQL_INSTANCES_LIST_SERVER_CAS: OpId = OpId(43);
-    pub const SQL_INSTANCES_PATCH: OpId = OpId(44);
-    pub const SQL_INSTANCES_POINT_IN_TIME_RESTORE: OpId = OpId(45);
-    pub const SQL_INSTANCES_PRE_CHECK_MAJOR_VERSION_UPGRADE: OpId = OpId(46);
-    pub const SQL_INSTANCES_PROMOTE_REPLICA: OpId = OpId(47);
-    pub const SQL_INSTANCES_REENCRYPT: OpId = OpId(48);
-    pub const SQL_INSTANCES_RELEASE_SSRS_LEASE: OpId = OpId(49);
-    pub const SQL_INSTANCES_RESET_SSL_CONFIG: OpId = OpId(50);
-    pub const SQL_INSTANCES_RESTART: OpId = OpId(51);
-    pub const SQL_INSTANCES_RESTORE_BACKUP: OpId = OpId(52);
-    pub const SQL_INSTANCES_ROTATE_SERVER_CA: OpId = OpId(53);
-    pub const SQL_INSTANCES_START_REPLICA: OpId = OpId(54);
-    pub const SQL_INSTANCES_STOP_REPLICA: OpId = OpId(55);
-    pub const SQL_INSTANCES_SWITCHOVER: OpId = OpId(56);
-    pub const SQL_INSTANCES_TRUNCATE_LOG: OpId = OpId(57);
-    pub const SQL_INSTANCES_UPDATE: OpId = OpId(58);
-    pub const SQL_OPERATIONS_CANCEL: OpId = OpId(59);
-    pub const SQL_OPERATIONS_GET: OpId = OpId(60);
-    pub const SQL_OPERATIONS_LIST: OpId = OpId(61);
-    pub const SQL_PROJECTS_INSTANCES_GET_DISK_SHRINK_CONFIG: OpId = OpId(62);
-    pub const SQL_PROJECTS_INSTANCES_GET_LATEST_RECOVERY_TIME: OpId = OpId(63);
-    pub const SQL_PROJECTS_INSTANCES_PERFORM_DISK_SHRINK: OpId = OpId(64);
-    pub const SQL_PROJECTS_INSTANCES_RESCHEDULE_MAINTENANCE: OpId = OpId(65);
-    pub const SQL_PROJECTS_INSTANCES_RESET_REPLICA_SIZE: OpId = OpId(66);
-    pub const SQL_PROJECTS_INSTANCES_START_EXTERNAL_SYNC: OpId = OpId(67);
-    pub const SQL_PROJECTS_INSTANCES_VERIFY_EXTERNAL_SYNC_SETTINGS: OpId = OpId(68);
-    pub const SQL_SSL_CERTS_CREATE_EPHEMERAL: OpId = OpId(69);
-    pub const SQL_SSL_CERTS_DELETE: OpId = OpId(70);
-    pub const SQL_SSL_CERTS_GET: OpId = OpId(71);
-    pub const SQL_SSL_CERTS_INSERT: OpId = OpId(72);
-    pub const SQL_SSL_CERTS_LIST: OpId = OpId(73);
-    pub const SQL_TIERS_LIST: OpId = OpId(74);
-    pub const SQL_USERS_DELETE: OpId = OpId(75);
-    pub const SQL_USERS_GET: OpId = OpId(76);
-    pub const SQL_USERS_INSERT: OpId = OpId(77);
-    pub const SQL_USERS_LIST: OpId = OpId(78);
-    pub const SQL_USERS_UPDATE: OpId = OpId(79);
-    pub const SQL_WORKLOAD_CAPTURES_LIST: OpId = OpId(80);
-    pub const SQL_WORKLOAD_CAPTURES_START: OpId = OpId(81);
-    pub const SQL_WORKLOAD_CAPTURES_START_REPLAY: OpId = OpId(82);
-    pub const SQL_WORKLOAD_CAPTURES_STOP: OpId = OpId(83);
-    pub const SQL_WORKLOAD_CAPTURES_STOP_REPLAY: OpId = OpId(84);
+    pub const SQL_CUSTOMER_MANAGED_CERTIFICATES_DELETE: OpId = OpId(17);
+    pub const SQL_CUSTOMER_MANAGED_CERTIFICATES_LIST: OpId = OpId(18);
+    pub const SQL_CUSTOMER_MANAGED_CERTIFICATES_UPDATE: OpId = OpId(19);
+    pub const SQL_DATABASES_DELETE: OpId = OpId(20);
+    pub const SQL_DATABASES_GET: OpId = OpId(21);
+    pub const SQL_DATABASES_INSERT: OpId = OpId(22);
+    pub const SQL_DATABASES_LIST: OpId = OpId(23);
+    pub const SQL_DATABASES_PATCH: OpId = OpId(24);
+    pub const SQL_DATABASES_UPDATE: OpId = OpId(25);
+    pub const SQL_FLAGS_LIST: OpId = OpId(26);
+    pub const SQL_INSTANCES_LIST_ENTRA_ID_CERTIFICATES: OpId = OpId(27);
+    pub const SQL_INSTANCES_LIST_SERVER_CERTIFICATES: OpId = OpId(28);
+    pub const SQL_INSTANCES_ROTATE_ENTRA_ID_CERTIFICATE: OpId = OpId(29);
+    pub const SQL_INSTANCES_ROTATE_SERVER_CERTIFICATE: OpId = OpId(30);
+    pub const SQL_INSTANCES_ACQUIRE_SSRS_LEASE: OpId = OpId(31);
+    pub const SQL_INSTANCES_ADD_ENTRA_ID_CERTIFICATE: OpId = OpId(32);
+    pub const SQL_INSTANCES_ADD_SERVER_CA: OpId = OpId(33);
+    pub const SQL_INSTANCES_ADD_SERVER_CERTIFICATE: OpId = OpId(34);
+    pub const SQL_INSTANCES_CLONE: OpId = OpId(35);
+    pub const SQL_INSTANCES_DELETE: OpId = OpId(36);
+    pub const SQL_INSTANCES_DEMOTE: OpId = OpId(37);
+    pub const SQL_INSTANCES_DEMOTE_MASTER: OpId = OpId(38);
+    pub const SQL_INSTANCES_EXECUTE_SQL: OpId = OpId(39);
+    pub const SQL_INSTANCES_EXECUTE_SQL_READ_ONLY: OpId = OpId(40);
+    pub const SQL_INSTANCES_EXPORT: OpId = OpId(41);
+    pub const SQL_INSTANCES_FAILOVER: OpId = OpId(42);
+    pub const SQL_INSTANCES_GET: OpId = OpId(43);
+    pub const SQL_INSTANCES_IMPORT: OpId = OpId(44);
+    pub const SQL_INSTANCES_INSERT: OpId = OpId(45);
+    pub const SQL_INSTANCES_LIST: OpId = OpId(46);
+    pub const SQL_INSTANCES_LIST_SERVER_CAS: OpId = OpId(47);
+    pub const SQL_INSTANCES_PATCH: OpId = OpId(48);
+    pub const SQL_INSTANCES_POINT_IN_TIME_RESTORE: OpId = OpId(49);
+    pub const SQL_INSTANCES_PRE_CHECK_MAJOR_VERSION_UPGRADE: OpId = OpId(50);
+    pub const SQL_INSTANCES_PROMOTE_REPLICA: OpId = OpId(51);
+    pub const SQL_INSTANCES_REENCRYPT: OpId = OpId(52);
+    pub const SQL_INSTANCES_RELEASE_SSRS_LEASE: OpId = OpId(53);
+    pub const SQL_INSTANCES_RESET_SSL_CONFIG: OpId = OpId(54);
+    pub const SQL_INSTANCES_RESTART: OpId = OpId(55);
+    pub const SQL_INSTANCES_RESTORE_BACKUP: OpId = OpId(56);
+    pub const SQL_INSTANCES_ROTATE_SERVER_CA: OpId = OpId(57);
+    pub const SQL_INSTANCES_START: OpId = OpId(58);
+    pub const SQL_INSTANCES_START_REPLICA: OpId = OpId(59);
+    pub const SQL_INSTANCES_STOP: OpId = OpId(60);
+    pub const SQL_INSTANCES_STOP_REPLICA: OpId = OpId(61);
+    pub const SQL_INSTANCES_SWITCHOVER: OpId = OpId(62);
+    pub const SQL_INSTANCES_TRUNCATE_LOG: OpId = OpId(63);
+    pub const SQL_INSTANCES_UPDATE: OpId = OpId(64);
+    pub const SQL_OPERATIONS_CANCEL: OpId = OpId(65);
+    pub const SQL_OPERATIONS_GET: OpId = OpId(66);
+    pub const SQL_OPERATIONS_LIST: OpId = OpId(67);
+    pub const SQL_PROJECTS_INSTANCES_GET_DISK_SHRINK_CONFIG: OpId = OpId(68);
+    pub const SQL_PROJECTS_INSTANCES_GET_LATEST_RECOVERY_TIME: OpId = OpId(69);
+    pub const SQL_PROJECTS_INSTANCES_PERFORM_DISK_SHRINK: OpId = OpId(70);
+    pub const SQL_PROJECTS_INSTANCES_RECONCILE_NETWORKING: OpId = OpId(71);
+    pub const SQL_PROJECTS_INSTANCES_RESCHEDULE_MAINTENANCE: OpId = OpId(72);
+    pub const SQL_PROJECTS_INSTANCES_RESET_REPLICA_SIZE: OpId = OpId(73);
+    pub const SQL_PROJECTS_INSTANCES_START_EXTERNAL_SYNC: OpId = OpId(74);
+    pub const SQL_PROJECTS_INSTANCES_VERIFY_EXTERNAL_SYNC_SETTINGS: OpId = OpId(75);
+    pub const SQL_SSL_CERTS_CREATE_EPHEMERAL: OpId = OpId(76);
+    pub const SQL_SSL_CERTS_DELETE: OpId = OpId(77);
+    pub const SQL_SSL_CERTS_GET: OpId = OpId(78);
+    pub const SQL_SSL_CERTS_INSERT: OpId = OpId(79);
+    pub const SQL_SSL_CERTS_LIST: OpId = OpId(80);
+    pub const SQL_TIERS_LIST: OpId = OpId(81);
+    pub const SQL_USERS_DELETE: OpId = OpId(82);
+    pub const SQL_USERS_GET: OpId = OpId(83);
+    pub const SQL_USERS_INSERT: OpId = OpId(84);
+    pub const SQL_USERS_LIST: OpId = OpId(85);
+    pub const SQL_USERS_UPDATE: OpId = OpId(86);
+    pub const SQL_WORKLOAD_CAPTURES_LIST: OpId = OpId(87);
+    pub const SQL_WORKLOAD_CAPTURES_START: OpId = OpId(88);
+    pub const SQL_WORKLOAD_CAPTURES_START_REPLAY: OpId = OpId(89);
+    pub const SQL_WORKLOAD_CAPTURES_STOP: OpId = OpId(90);
+    pub const SQL_WORKLOAD_CAPTURES_STOP_REPLAY: OpId = OpId(91);
 }
 
-pub static OPS: [OpMeta; 85] = [
+pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.backupRuns.delete",
         iam_action: IamAction("sqladmin.backupRuns.delete"),
@@ -289,6 +296,39 @@ pub static OPS: [OpMeta; 85] = [
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "sql.customerManagedCertificates.delete",
+        iam_action: IamAction("sqladmin.customerManagedCertificates.delete"),
+        resource: ResourceExtractor::PathParam("certificateBundle"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::Delete,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "sql.customerManagedCertificates.list",
+        iam_action: IamAction("sqladmin.customerManagedCertificates.list"),
+        resource: ResourceExtractor::PathParam("instance"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::Natural,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "sql.customerManagedCertificates.update",
+        iam_action: IamAction("sqladmin.customerManagedCertificates.update"),
+        resource: ResourceExtractor::PathParam("certificateBundle"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::Update,
+        emits: &[],
+        idempotency: Idempotency::None,
         plane: Plane::Control,
         crud: None,
     },
@@ -513,6 +553,17 @@ pub static OPS: [OpMeta; 85] = [
         crud: None,
     },
     OpMeta {
+        name: "sql.instances.executeSqlReadOnly",
+        iam_action: IamAction("sqladmin.instances.executeSqlReadOnly"),
+        resource: ResourceExtractor::PathParam("instance"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "sql.instances.export",
         iam_action: IamAction("sqladmin.instances.export"),
         resource: ResourceExtractor::PathParam("instance"),
@@ -700,8 +751,30 @@ pub static OPS: [OpMeta; 85] = [
         crud: None,
     },
     OpMeta {
+        name: "sql.instances.start",
+        iam_action: IamAction("sqladmin.instances.start"),
+        resource: ResourceExtractor::PathParam("instance"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::Action,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "sql.instances.startReplica",
         iam_action: IamAction("sqladmin.instances.startReplica"),
+        resource: ResourceExtractor::PathParam("instance"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::Action,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "sql.instances.stop",
+        iam_action: IamAction("sqladmin.instances.stop"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
@@ -812,6 +885,17 @@ pub static OPS: [OpMeta; 85] = [
     OpMeta {
         name: "sql.projects.instances.performDiskShrink",
         iam_action: IamAction("sqladmin.instances.performDiskShrink"),
+        resource: ResourceExtractor::PathParam("instance"),
+        level: FidelityLevel::L0,
+        lro: LroBehavior::Action,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "sql.projects.instances.reconcileNetworking",
+        iam_action: IamAction("sqladmin.instances.reconcileNetworking"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
@@ -1060,74 +1144,81 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(14), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}:generateEphemeralCert", query: &[] } },
     Route { op: OpId(15), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/connectSettings", query: &[] } },
     Route { op: OpId(16), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/locations/{location}/dns/{dnsName}:resolveConnectSettings", query: &[] } },
-    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "DELETE", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases/{database}", query: &[] } },
-    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases/{database}", query: &[] } },
-    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases", query: &[] } },
-    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases", query: &[] } },
-    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "PATCH", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases/{database}", query: &[] } },
-    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "PUT", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases/{database}", query: &[] } },
-    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/flags", query: &[] } },
-    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/listEntraIdCertificates", query: &[] } },
-    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/listServerCertificates", query: &[] } },
-    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/rotateEntraIdCertificate", query: &[] } },
-    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/rotateServerCertificate", query: &[] } },
-    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/acquireSsrsLease", query: &[] } },
-    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/addEntraIdCertificate", query: &[] } },
-    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/addServerCa", query: &[] } },
-    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/addServerCertificate", query: &[] } },
-    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/clone", query: &[] } },
-    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "DELETE", path: "/sql/v1beta4/projects/{project}/instances/{instance}", query: &[] } },
-    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/demote", query: &[] } },
-    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/demoteMaster", query: &[] } },
-    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/executeSql", query: &[] } },
-    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/export", query: &[] } },
-    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/failover", query: &[] } },
-    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}", query: &[] } },
-    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/import", query: &[] } },
-    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances", query: &[] } },
-    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances", query: &[] } },
-    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/listServerCas", query: &[] } },
-    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "PATCH", path: "/sql/v1beta4/projects/{project}/instances/{instance}", query: &[] } },
-    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{projectsId}:pointInTimeRestore", query: &[] } },
-    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/preCheckMajorVersionUpgrade", query: &[] } },
-    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/promoteReplica", query: &[] } },
-    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/reencrypt", query: &[] } },
-    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/releaseSsrsLease", query: &[] } },
-    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/resetSslConfig", query: &[] } },
-    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/restart", query: &[] } },
-    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/restoreBackup", query: &[] } },
-    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/rotateServerCa", query: &[] } },
-    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/startReplica", query: &[] } },
-    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/stopReplica", query: &[] } },
-    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/switchover", query: &[] } },
-    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/truncateLog", query: &[] } },
-    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "PUT", path: "/sql/v1beta4/projects/{project}/instances/{instance}", query: &[] } },
-    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/operations/{operation}/cancel", query: &[] } },
-    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/operations/{operation}", query: &[] } },
-    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/operations", query: &[] } },
-    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/getDiskShrinkConfig", query: &[] } },
-    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/getLatestRecoveryTime", query: &[] } },
-    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/performDiskShrink", query: &[] } },
-    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/rescheduleMaintenance", query: &[] } },
-    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/resetReplicaSize", query: &[] } },
-    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/startExternalSync", query: &[] } },
-    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/verifyExternalSyncSettings", query: &[] } },
-    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/createEphemeral", query: &[] } },
-    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "DELETE", path: "/sql/v1beta4/projects/{project}/instances/{instance}/sslCerts/{sha1Fingerprint}", query: &[] } },
-    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/sslCerts/{sha1Fingerprint}", query: &[] } },
-    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/sslCerts", query: &[] } },
-    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/sslCerts", query: &[] } },
-    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/tiers", query: &[] } },
-    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "DELETE", path: "/sql/v1beta4/projects/{project}/instances/{instance}/users", query: &[] } },
-    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/users/{name}", query: &[] } },
-    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/users", query: &[] } },
-    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/users", query: &[] } },
-    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "PUT", path: "/sql/v1beta4/projects/{project}/instances/{instance}/users", query: &[] } },
-    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures", query: &[] } },
-    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures:start", query: &[] } },
-    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures/{workloadId}:startReplay", query: &[] } },
-    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures:stop", query: &[] } },
-    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures:stopReplay", query: &[] } },
+    Route { op: OpId(17), matcher: RouteMatch::Rest { method: "DELETE", path: "/sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}", query: &[] } },
+    Route { op: OpId(18), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates", query: &[] } },
+    Route { op: OpId(19), matcher: RouteMatch::Rest { method: "PATCH", path: "/sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}", query: &[] } },
+    Route { op: OpId(20), matcher: RouteMatch::Rest { method: "DELETE", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases/{database}", query: &[] } },
+    Route { op: OpId(21), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases/{database}", query: &[] } },
+    Route { op: OpId(22), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases", query: &[] } },
+    Route { op: OpId(23), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases", query: &[] } },
+    Route { op: OpId(24), matcher: RouteMatch::Rest { method: "PATCH", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases/{database}", query: &[] } },
+    Route { op: OpId(25), matcher: RouteMatch::Rest { method: "PUT", path: "/sql/v1beta4/projects/{project}/instances/{instance}/databases/{database}", query: &[] } },
+    Route { op: OpId(26), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/flags", query: &[] } },
+    Route { op: OpId(27), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/listEntraIdCertificates", query: &[] } },
+    Route { op: OpId(28), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/listServerCertificates", query: &[] } },
+    Route { op: OpId(29), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/rotateEntraIdCertificate", query: &[] } },
+    Route { op: OpId(30), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/rotateServerCertificate", query: &[] } },
+    Route { op: OpId(31), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/acquireSsrsLease", query: &[] } },
+    Route { op: OpId(32), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/addEntraIdCertificate", query: &[] } },
+    Route { op: OpId(33), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/addServerCa", query: &[] } },
+    Route { op: OpId(34), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/addServerCertificate", query: &[] } },
+    Route { op: OpId(35), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/clone", query: &[] } },
+    Route { op: OpId(36), matcher: RouteMatch::Rest { method: "DELETE", path: "/sql/v1beta4/projects/{project}/instances/{instance}", query: &[] } },
+    Route { op: OpId(37), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/demote", query: &[] } },
+    Route { op: OpId(38), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/demoteMaster", query: &[] } },
+    Route { op: OpId(39), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/executeSql", query: &[] } },
+    Route { op: OpId(40), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/executeSqlReadOnly", query: &[] } },
+    Route { op: OpId(41), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/export", query: &[] } },
+    Route { op: OpId(42), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/failover", query: &[] } },
+    Route { op: OpId(43), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}", query: &[] } },
+    Route { op: OpId(44), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/import", query: &[] } },
+    Route { op: OpId(45), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances", query: &[] } },
+    Route { op: OpId(46), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances", query: &[] } },
+    Route { op: OpId(47), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/listServerCas", query: &[] } },
+    Route { op: OpId(48), matcher: RouteMatch::Rest { method: "PATCH", path: "/sql/v1beta4/projects/{project}/instances/{instance}", query: &[] } },
+    Route { op: OpId(49), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{projectsId}:pointInTimeRestore", query: &[] } },
+    Route { op: OpId(50), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/preCheckMajorVersionUpgrade", query: &[] } },
+    Route { op: OpId(51), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/promoteReplica", query: &[] } },
+    Route { op: OpId(52), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/reencrypt", query: &[] } },
+    Route { op: OpId(53), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/releaseSsrsLease", query: &[] } },
+    Route { op: OpId(54), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/resetSslConfig", query: &[] } },
+    Route { op: OpId(55), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/restart", query: &[] } },
+    Route { op: OpId(56), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/restoreBackup", query: &[] } },
+    Route { op: OpId(57), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/rotateServerCa", query: &[] } },
+    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}:start", query: &[] } },
+    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/startReplica", query: &[] } },
+    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}:stop", query: &[] } },
+    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/stopReplica", query: &[] } },
+    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/switchover", query: &[] } },
+    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/truncateLog", query: &[] } },
+    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "PUT", path: "/sql/v1beta4/projects/{project}/instances/{instance}", query: &[] } },
+    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/operations/{operation}/cancel", query: &[] } },
+    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/operations/{operation}", query: &[] } },
+    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/operations", query: &[] } },
+    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/getDiskShrinkConfig", query: &[] } },
+    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/getLatestRecoveryTime", query: &[] } },
+    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/performDiskShrink", query: &[] } },
+    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}:reconcileNetworking", query: &[] } },
+    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/rescheduleMaintenance", query: &[] } },
+    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/resetReplicaSize", query: &[] } },
+    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/startExternalSync", query: &[] } },
+    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/verifyExternalSyncSettings", query: &[] } },
+    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/createEphemeral", query: &[] } },
+    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "DELETE", path: "/sql/v1beta4/projects/{project}/instances/{instance}/sslCerts/{sha1Fingerprint}", query: &[] } },
+    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/sslCerts/{sha1Fingerprint}", query: &[] } },
+    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/sslCerts", query: &[] } },
+    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/sslCerts", query: &[] } },
+    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/tiers", query: &[] } },
+    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "DELETE", path: "/sql/v1beta4/projects/{project}/instances/{instance}/users", query: &[] } },
+    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/users/{name}", query: &[] } },
+    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/users", query: &[] } },
+    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/users", query: &[] } },
+    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "PUT", path: "/sql/v1beta4/projects/{project}/instances/{instance}/users", query: &[] } },
+    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "GET", path: "/sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures", query: &[] } },
+    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures:start", query: &[] } },
+    Route { op: OpId(89), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures/{workloadId}:startReplay", query: &[] } },
+    Route { op: OpId(90), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures:stop", query: &[] } },
+    Route { op: OpId(91), matcher: RouteMatch::Rest { method: "POST", path: "/sql/v1beta4/projects/{project}/instances/{instance}/workloadCaptures:stopReplay", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];
