@@ -60,13 +60,13 @@ fn fqdn(id: &str) -> Option<String> {
 /// Index of the `dnsZones` segment that follows `providers/Microsoft.Network`, so a resource
 /// group that happens to be named `dnsZones` is not mistaken for it.
 fn zone_pos(segs: &[&str]) -> Option<usize> {
-    let p = segs
-        .iter()
-        .position(|s| s.eq_ignore_ascii_case("providers"))?;
-    let ns = segs.get(p + 1)?;
-    let ty = segs.get(p + 2)?;
-    (ns.eq_ignore_ascii_case("Microsoft.Network") && ty.eq_ignore_ascii_case("dnszones"))
-        .then_some(p + 2)
+    segs.windows(3)
+        .position(|w| {
+            w[0].eq_ignore_ascii_case("providers")
+                && w[1].eq_ignore_ascii_case("Microsoft.Network")
+                && w[2].eq_ignore_ascii_case("dnszones")
+        })
+        .map(|i| i + 2)
 }
 
 /// The record type segment of `.../dnsZones/<zone>/<type>[/<name>]`.
@@ -191,5 +191,12 @@ mod tests {
         assert_eq!(fqdn(id).as_deref(), Some("www.ex.com."));
         let list = "/subscriptions/s/resourceGroups/dnsZones/providers/Microsoft.Network/dnsZones/ex.com/MX";
         assert_eq!(record_type(list).as_deref(), Some("MX"));
+    }
+
+    #[test]
+    fn resource_group_named_providers() {
+        let id = "/subscriptions/s/resourceGroups/providers/providers/Microsoft.Network/dnsZones/ex.com/SOA/@";
+        assert_eq!(record_type(id).as_deref(), Some("SOA"));
+        assert_eq!(fqdn(id).as_deref(), Some("ex.com."));
     }
 }
