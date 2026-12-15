@@ -19,48 +19,56 @@ plane = "control"
 
 [ops."managedZones.create"]
 custom = true
+level = "L2"
 
 [ops."managedZones.get"]
 custom = true
+level = "L2"
 
 [ops."managedZones.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."managedZones.patch"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."managedZones.update"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."managedZones.delete"]
 custom = true
+level = "L2"
 
 [ops."resourceRecordSets.create"]
 custom = true
+level = "L2"
 
 [ops."resourceRecordSets.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."resourceRecordSets.list"]
 custom = true
+level = "L2"
 
 [ops."resourceRecordSets.patch"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."resourceRecordSets.delete"]
 custom = true
+level = "L2"
 
 [ops."changes.create"]
 custom = true
+level = "L2"
 
 [ops."changes.get"]
 custom = true
+level = "L2"
 
 [ops."changes.list"]
 custom = true
-level = "L1"
+level = "L2"
