@@ -42,6 +42,13 @@ async fn query_protocol_envelopes() {
     assert_eq!(l0.status, 501);
 }
 
+async fn assume_web(s: &TestServer, token: &str) -> mcle_testkit::TestResponse {
+    let body = format!(
+        "Action=AssumeRoleWithWebIdentity&Version=2011-06-15&RoleArn=arn:aws:iam::111122223333:role/gha&WebIdentityToken={token}"
+    );
+    s.request("POST", "/", &[FORM], body).await
+}
+
 #[tokio::test]
 async fn web_identity_session_name_falls_back_to_token_claim() {
     let s = TestServer::start(|host| {
@@ -49,11 +56,10 @@ async fn web_identity_session_name_falls_back_to_token_claim() {
         (vec![mcle_svc_aws_sts::facade(host, &*a)], vec![a])
     })
     .await;
-    let body = format!(
-        "Action=AssumeRoleWithWebIdentity&Version=2011-06-15&RoleArn=arn:aws:iam::111122223333:role/gha&WebIdentityToken={}",
-        "eyJhbGciOiJub25lIn0.eyJpc3MiOiJodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwic3ViIjoicmVwbzpvL3IiLCJhdWQiOiJzdHMuYW1hem9uYXdzLmNvbSIsInJvbGVfc2Vzc2lvbl9uYW1lIjoiZnJvbS1jbGFpbSJ9."
-    );
-    let r = s.request("POST", "/", &[FORM], body).await;
-    assert_eq!(r.status, 200);
-    assert!(r.text().contains("assumed-role/gha/from-claim"));
+    let ok = assume_web(&s, "eyJhbGciOiJub25lIn0.eyJpc3MiOiJodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwic3ViIjoicmVwbzpvL3IiLCJhdWQiOiJzdHMuYW1hem9uYXdzLmNvbSIsImh0dHBzOi8vYXdzLmFtYXpvbi5jb20vcm9sZV9zZXNzaW9uX25hbWUiOiJmcm9tLWNsYWltIn0.").await;
+    assert_eq!(ok.status, 200);
+    assert!(ok.text().contains("assumed-role/gha/from-claim"));
+    let bad = assume_web(&s, "eyJhbGciOiJub25lIn0.eyJpc3MiOiJodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwic3ViIjoicmVwbzpvL3IiLCJhdWQiOiJzdHMuYW1hem9uYXdzLmNvbSIsImh0dHBzOi8vYXdzLmFtYXpvbi5jb20vcm9sZV9zZXNzaW9uX25hbWUiOiJiYWQvbmFtZSJ9.").await;
+    assert_eq!(bad.status, 400);
+    assert!(bad.text().contains("InvalidIdentityToken"));
 }

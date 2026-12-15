@@ -64,6 +64,15 @@ fn credentials(s: &sessions::Session) -> Value {
     })
 }
 
+const SESSION_NAME_CLAIM: &str = "https://aws.amazon.com/role_session_name";
+
+fn valid_session_name(name: &str) -> bool {
+    (2..=64).contains(&name.len())
+        && name
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"_+=,.@-".contains(&b))
+}
+
 /// Query lists arrive as an array, or as a single object when they have one member.
 fn list(v: &Value) -> Vec<Value> {
     match v {
@@ -95,10 +104,22 @@ impl Sts {
         } else {
             None
         };
-        let session = input
-            .body_str("RoleSessionName")
-            .or_else(|| claims.as_ref()?["role_session_name"].as_str())
-            .ok_or_else(|| validation("RoleSessionName is required"))?;
+        let session = match input.body_str("RoleSessionName") {
+            Some(name) => name,
+            None => {
+                let name = claims
+                    .as_ref()
+                    .and_then(|c| c[SESSION_NAME_CLAIM].as_str())
+                    .ok_or_else(|| validation("RoleSessionName is required"))?;
+                if !valid_session_name(name) {
+                    return Err(CloudError::invalid(
+                        "The web identity token carries an invalid session name.",
+                    )
+                    .with_code("InvalidIdentityToken"));
+                }
+                name
+            }
+        };
         let (acct, role) = role_parts(role_arn)?;
         let role_id = format!(
             "AROA{}",
