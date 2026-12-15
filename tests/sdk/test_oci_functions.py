@@ -51,11 +51,12 @@ def test_oci_functions_lifecycle_and_invoke(mcle, tmp_path):
     assert fetched_app.id == app.id
     assert any(a.id == app.id for a in mgmt.list_applications(compartment_id=COMP).data)
 
-    updated_app = mgmt.update_application(
+    # Newer SDKs type the update response as empty (the API is asynchronous), so read it back.
+    mgmt.update_application(
         app.id,
         M.UpdateApplicationDetails(config={"GREETING": "hi"}),
-    ).data
-    assert updated_app.config["GREETING"] == "hi"
+    )
+    assert mgmt.get_application(app.id).data.config["GREETING"] == "hi"
 
     py_src = (
         "import os\n"
@@ -64,23 +65,28 @@ def test_oci_functions_lifecycle_and_invoke(mcle, tmp_path):
     )
     image = "data:text/x-python;base64," + base64.b64encode(py_src.encode()).decode()
 
+    # Newer SDKs replaced the `image` argument with typed source details.
+    if hasattr(M, "CreateContainerImageFunctionSourceDetails"):
+        source = {"source_details": M.CreateContainerImageFunctionSourceDetails(image=image)}
+    else:
+        source = {"image": image}
     fn = mgmt.create_function(
         M.CreateFunctionDetails(
             application_id=app.id,
             display_name="sdk-greeter",
-            image=image,
             memory_in_mbs=256,
+            **source,
         )
     ).data
     assert fn.display_name == "sdk-greeter"
     assert mgmt.get_function(fn.id).data.id == fn.id
     assert any(f.id == fn.id for f in mgmt.list_functions(application_id=app.id).data)
 
-    updated_fn = mgmt.update_function(
+    mgmt.update_function(
         fn.id,
         M.UpdateFunctionDetails(memory_in_mbs=512),
-    ).data
-    assert updated_fn.memory_in_mbs == 512
+    )
+    assert mgmt.get_function(fn.id).data.memory_in_mbs == 512
 
     resp = invoke.invoke_function(
         fn.id,

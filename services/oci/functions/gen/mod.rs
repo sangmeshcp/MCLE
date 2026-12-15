@@ -309,6 +309,14 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(7),
             matcher: RouteMatch::Rest {
                 method: "POST",
+                path: "/20260325/functions/{functionId}/actions/invoke",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(7),
+            matcher: RouteMatch::Rest {
+                method: "POST",
                 path: "/20181201/functions/{functionId}/actions/invoke",
                 query: &[],
             },

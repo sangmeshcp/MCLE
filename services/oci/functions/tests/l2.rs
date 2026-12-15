@@ -147,6 +147,21 @@ def handler(event, ctx):
     assert_eq!(body["app"], "my-app");
     assert_eq!(body["fn"], "greeter");
 
+    // The current API version serves the same invoke action.
+    let current = s
+        .request(
+            "POST",
+            &format!("/20260325/functions/{fid}/actions/invoke"),
+            &[
+                ("host", host.as_str()),
+                ("content-type", "application/json"),
+            ],
+            r#"{"who":"oci"}"#,
+        )
+        .await;
+    assert_eq!(current.status, 200, "body: {}", current.text());
+    assert_eq!(current.json()["msg"], "hi oci");
+
     // Error propagation -> 502 FunctionInvokeFailed
     let err = s
         .request(
