@@ -60,7 +60,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
 | azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 104 | 20 | 0 | 0 | 124/124 |
-| azure | [DNS zones and record sets](#azure-dns) | T0 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
+| azure | [DNS zones and record sets](#azure-dns) | T0 | custom | 14 | 1 | 0 | 13 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T0 | custom | 170 | 142 | 0 | 28 | 0 | 170/170 |
 | azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
@@ -4436,19 +4436,19 @@ DNS zones and record sets — `mcle-svc-azure-dns` — spec `specs/azure/api/dns
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `DnsResourceReference_GetByTargetResources` | L0 | — | `Microsoft.Network/getDnsResourceReference/action` | — | none | control |
-| `RecordSets_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | record_set:Upsert | none | control |
-| `RecordSets_Delete` | L1 | ✔ | `Microsoft.Network/dnsZones/delete` | record_set:Delete | none | control |
-| `RecordSets_Get` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | record_set:Read | none | control |
-| `RecordSets_ListAllByDnsZone` | L1 | ✔ | `Microsoft.Network/dnsZones/all/read` | record_set:List | none | control |
-| `RecordSets_ListByDnsZone` | L1 | ✔ | `Microsoft.Network/dnsZones/recordsets/read` | record_set:List | none | control |
-| `RecordSets_ListByType` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | record_set:List | none | control |
-| `RecordSets_Update` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | record_set:Update | none | control |
-| `Zones_CreateOrUpdate` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | zone:Upsert | none | control |
-| `Zones_Delete` | L1 | ✔ | `Microsoft.Network/dnsZones/delete` | zone:Delete | delete | control |
-| `Zones_Get` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | zone:Read | none | control |
-| `Zones_List` | L1 | ✔ | `Microsoft.Network/dnszones/read` | zone:List | none | control |
-| `Zones_ListByResourceGroup` | L1 | ✔ | `Microsoft.Network/dnsZones/read` | zone:List | none | control |
-| `Zones_Update` | L1 | ✔ | `Microsoft.Network/dnsZones/write` | zone:Update | none | control |
+| `RecordSets_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/dnsZones/write` | record_set:Upsert | none | control |
+| `RecordSets_Delete` | L2 | ✔ | `Microsoft.Network/dnsZones/delete` | record_set:Delete | none | control |
+| `RecordSets_Get` | L2 | ✔ | `Microsoft.Network/dnsZones/read` | record_set:Read | none | control |
+| `RecordSets_ListAllByDnsZone` | L2 | ✔ | `Microsoft.Network/dnsZones/all/read` | record_set:List | none | control |
+| `RecordSets_ListByDnsZone` | L2 | ✔ | `Microsoft.Network/dnsZones/recordsets/read` | record_set:List | none | control |
+| `RecordSets_ListByType` | L2 | ✔ | `Microsoft.Network/dnsZones/read` | record_set:List | none | control |
+| `RecordSets_Update` | L2 | ✔ | `Microsoft.Network/dnsZones/write` | record_set:Update | none | control |
+| `Zones_CreateOrUpdate` | L2 | ✔ | `Microsoft.Network/dnsZones/write` | zone:Upsert | none | control |
+| `Zones_Delete` | L2 | ✔ | `Microsoft.Network/dnsZones/delete` | zone:Delete | delete | control |
+| `Zones_Get` | L2 | ✔ | `Microsoft.Network/dnsZones/read` | zone:Read | none | control |
+| `Zones_List` | L2 | ✔ | `Microsoft.Network/dnszones/read` | zone:List | none | control |
+| `Zones_ListByResourceGroup` | L2 | ✔ | `Microsoft.Network/dnsZones/read` | zone:List | none | control |
+| `Zones_Update` | L2 | ✔ | `Microsoft.Network/dnsZones/write` | zone:Update | none | control |
 
 ### azure-entra
 
