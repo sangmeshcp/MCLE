@@ -24,9 +24,8 @@ State as of `main` @ 2088308 (after PRs #54–#59). Work top to bottom; each num
 
 ## Phase A: get CI green (do first, small PRs)
 
-### A1. `deny` job: yanked crate
-- Failure: `error[yanked]: detected yanked crate (try cargo update -p ecdsa)` on `main` (run 48436364793).
-- Fix: `cargo update -p ecdsa`, commit `Cargo.lock`, re-run `cargo deny check` if available.
+### A1. `deny` job: yanked crate (done in #61)
+- `ecdsa` 0.17.0 was yanked; `Cargo.lock` now pins 0.17.1.
 
 ### A2. `sdk` job: OCI Functions `UpdateApplication` returns no body
 - Failure: `tests/sdk/test_oci_functions.py::test_oci_functions_lifecycle_and_invoke`, `update_application(...).data` is `None` (line 58). Reproduces locally.
