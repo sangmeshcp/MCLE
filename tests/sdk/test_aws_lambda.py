@@ -108,7 +108,7 @@ def test_node_from_s3_versions_and_aliases(sandbox):
     s3.create_bucket(Bucket="code")
     s3.put_object(Bucket="code", Key="v1.zip", Body=zipped({"index.mjs": "export const handler = async () => 'v1';\n"}))
     lam.create_function(FunctionName="node", Runtime="nodejs22.x", Role=ROLE, Handler="index.handler",
-                        Code={"S3Bucket": "code", "S3Key": "v1.zip"}, Publish=True)
+                        Code={"S3Bucket": "code", "S3Key": "v1.zip"}, Publish=True, Timeout=30)
     assert invoke(lam, "node", {})[1] == "v1"
     v2 = lam.update_function_code(FunctionName="node", ZipFile=zipped({"index.js": "exports.handler = async () => 'v2';\n"}),
                                   Publish=True)
