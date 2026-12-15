@@ -78,7 +78,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 17 | 0 | 0 | 17/17 |
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
-| azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 30 | 40 | 0 | 0 | 70/70 |
+| azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 30 | 0 | 40 | 0 | 70/70 |
 | azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 18 | 25 | 6 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
 | azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 5 | 9 | 0 | 14/14 |
@@ -5212,22 +5212,22 @@ Service Bus (namespaces, queues, topics, subscriptions) — `mcle-svc-azure-serv
 | `MigrationConfigs_List` | L0 | — | `Microsoft.ServiceBus/namespaces/migrationConfigurations/read` | — | none | control |
 | `MigrationConfigs_Revert` | L0 | — | `Microsoft.ServiceBus/namespaces/migrationConfigurations/revert/action` | — | none | control |
 | `Namespaces_CheckNameAvailability` | L0 | — | `Microsoft.ServiceBus/checkNameAvailability/action` | — | none | control |
-| `Namespaces_CreateOrUpdate` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/write` | namespace:Upsert | create | control |
-| `Namespaces_CreateOrUpdateAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/write` | authorization_rule:Upsert | none | control |
-| `Namespaces_CreateOrUpdateNetworkRuleSet` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/networkRuleSets/write` | network_rule_set:Upsert | none | control |
-| `Namespaces_Delete` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/delete` | namespace:Delete | delete | control |
-| `Namespaces_DeleteAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/delete` | authorization_rule:Delete | none | control |
+| `Namespaces_CreateOrUpdate` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/write` | namespace:Upsert | create | control |
+| `Namespaces_CreateOrUpdateAuthorizationRule` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/write` | authorization_rule:Upsert | none | control |
+| `Namespaces_CreateOrUpdateNetworkRuleSet` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/networkRuleSets/write` | network_rule_set:Upsert | none | control |
+| `Namespaces_Delete` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/delete` | namespace:Delete | delete | control |
+| `Namespaces_DeleteAuthorizationRule` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/delete` | authorization_rule:Delete | none | control |
 | `Namespaces_Failover` | L0 | — | `Microsoft.ServiceBus/namespaces/failover/action` | — | action | control |
-| `Namespaces_Get` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/read` | namespace:Read | none | control |
-| `Namespaces_GetAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/read` | authorization_rule:Read | none | control |
-| `Namespaces_GetNetworkRuleSet` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/networkRuleSets/read` | network_rule_set:Read | none | control |
-| `Namespaces_List` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/read` | namespace:List | none | control |
-| `Namespaces_ListAuthorizationRules` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/read` | authorization_rule:List | none | control |
-| `Namespaces_ListByResourceGroup` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/read` | namespace:List | none | control |
-| `Namespaces_ListKeys` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/listKeys/action` | custom | none | control |
-| `Namespaces_ListNetworkRuleSets` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/networkRuleSets/read` | network_rule_set:List | none | control |
+| `Namespaces_Get` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/read` | namespace:Read | none | control |
+| `Namespaces_GetAuthorizationRule` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/read` | authorization_rule:Read | none | control |
+| `Namespaces_GetNetworkRuleSet` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/networkRuleSets/read` | network_rule_set:Read | none | control |
+| `Namespaces_List` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/read` | namespace:List | none | control |
+| `Namespaces_ListAuthorizationRules` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/read` | authorization_rule:List | none | control |
+| `Namespaces_ListByResourceGroup` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/read` | namespace:List | none | control |
+| `Namespaces_ListKeys` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/AuthorizationRules/listKeys/action` | custom | none | control |
+| `Namespaces_ListNetworkRuleSets` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/networkRuleSets/read` | network_rule_set:List | none | control |
 | `Namespaces_RegenerateKeys` | L0 | — | `Microsoft.ServiceBus/namespaces/AuthorizationRules/regenerateKeys/action` | — | none | control |
-| `Namespaces_Update` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/write` | namespace:Update | none | control |
+| `Namespaces_Update` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/write` | namespace:Update | none | control |
 | `NetworkSecurityPerimeterConfiguration_List` | L0 | — | `Microsoft.ServiceBus/namespaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
 | `NetworkSecurityPerimeterConfigurations_GetResourceAssociationName` | L0 | — | `Microsoft.ServiceBus/namespaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
 | `NetworkSecurityPerimeterConfigurations_Reconcile` | L0 | — | `Microsoft.ServiceBus/namespaces/networkSecurityPerimeterConfigurations/reconcile/action` | — | none | control |
@@ -5237,33 +5237,33 @@ Service Bus (namespaces, queues, topics, subscriptions) — `mcle-svc-azure-serv
 | `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.ServiceBus/namespaces/privateEndpointConnections/read` | — | none | control |
 | `PrivateEndpointConnections_List` | L0 | — | `Microsoft.ServiceBus/namespaces/privateEndpointConnections/read` | — | none | control |
 | `PrivateLinkResources_Get` | L0 | — | `Microsoft.ServiceBus/namespaces/privateLinkResources/read` | — | none | control |
-| `Queues_CreateOrUpdate` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/write` | queue:Upsert | none | control |
-| `Queues_CreateOrUpdateAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/write` | authorization_rule:Upsert | none | control |
-| `Queues_Delete` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/delete` | queue:Delete | none | control |
-| `Queues_DeleteAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/delete` | authorization_rule:Delete | none | control |
-| `Queues_Get` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/read` | queue:Read | none | control |
-| `Queues_GetAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/read` | authorization_rule:Read | none | control |
-| `Queues_ListAuthorizationRules` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/read` | authorization_rule:List | none | control |
-| `Queues_ListByNamespace` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/read` | queue:List | none | control |
-| `Queues_ListKeys` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/listKeys/action` | custom | none | control |
+| `Queues_CreateOrUpdate` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/queues/write` | queue:Upsert | none | control |
+| `Queues_CreateOrUpdateAuthorizationRule` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/write` | authorization_rule:Upsert | none | control |
+| `Queues_Delete` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/queues/delete` | queue:Delete | none | control |
+| `Queues_DeleteAuthorizationRule` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/delete` | authorization_rule:Delete | none | control |
+| `Queues_Get` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/queues/read` | queue:Read | none | control |
+| `Queues_GetAuthorizationRule` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/read` | authorization_rule:Read | none | control |
+| `Queues_ListAuthorizationRules` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/read` | authorization_rule:List | none | control |
+| `Queues_ListByNamespace` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/queues/read` | queue:List | none | control |
+| `Queues_ListKeys` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/listKeys/action` | custom | none | control |
 | `Queues_RegenerateKeys` | L0 | — | `Microsoft.ServiceBus/namespaces/queues/authorizationRules/regenerateKeys/action` | — | none | control |
-| `Rules_CreateOrUpdate` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/write` | rule:Upsert | none | control |
-| `Rules_Delete` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/delete` | rule:Delete | none | control |
-| `Rules_Get` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/read` | rule:Read | none | control |
-| `Rules_ListBySubscriptions` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/read` | rule:List | none | control |
-| `Subscriptions_CreateOrUpdate` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/write` | subscription:Upsert | none | control |
-| `Subscriptions_Delete` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/delete` | subscription:Delete | none | control |
-| `Subscriptions_Get` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/read` | subscription:Read | none | control |
-| `Subscriptions_ListByTopic` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/read` | subscription:List | none | control |
-| `Topics_CreateOrUpdate` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/write` | topic:Upsert | none | control |
-| `Topics_CreateOrUpdateAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/write` | authorization_rule:Upsert | none | control |
-| `Topics_Delete` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/delete` | topic:Delete | none | control |
-| `Topics_DeleteAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/delete` | authorization_rule:Delete | none | control |
-| `Topics_Get` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/read` | topic:Read | none | control |
-| `Topics_GetAuthorizationRule` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/read` | authorization_rule:Read | none | control |
-| `Topics_ListAuthorizationRules` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/read` | authorization_rule:List | none | control |
-| `Topics_ListByNamespace` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/read` | topic:List | none | control |
-| `Topics_ListKeys` | L1 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/listKeys/action` | custom | none | control |
+| `Rules_CreateOrUpdate` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/write` | rule:Upsert | none | control |
+| `Rules_Delete` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/delete` | rule:Delete | none | control |
+| `Rules_Get` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/read` | rule:Read | none | control |
+| `Rules_ListBySubscriptions` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/rules/read` | rule:List | none | control |
+| `Subscriptions_CreateOrUpdate` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/write` | subscription:Upsert | none | control |
+| `Subscriptions_Delete` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/delete` | subscription:Delete | none | control |
+| `Subscriptions_Get` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/read` | subscription:Read | none | control |
+| `Subscriptions_ListByTopic` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/subscriptions/read` | subscription:List | none | control |
+| `Topics_CreateOrUpdate` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/write` | topic:Upsert | none | control |
+| `Topics_CreateOrUpdateAuthorizationRule` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/write` | authorization_rule:Upsert | none | control |
+| `Topics_Delete` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/delete` | topic:Delete | none | control |
+| `Topics_DeleteAuthorizationRule` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/delete` | authorization_rule:Delete | none | control |
+| `Topics_Get` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/read` | topic:Read | none | control |
+| `Topics_GetAuthorizationRule` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/read` | authorization_rule:Read | none | control |
+| `Topics_ListAuthorizationRules` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/read` | authorization_rule:List | none | control |
+| `Topics_ListByNamespace` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/read` | topic:List | none | control |
+| `Topics_ListKeys` | L2 | ✔ | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/listKeys/action` | custom | none | control |
 | `Topics_RegenerateKeys` | L0 | — | `Microsoft.ServiceBus/namespaces/topics/authorizationRules/regenerateKeys/action` | — | none | control |
 
 ### azure-sql
