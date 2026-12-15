@@ -37,6 +37,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- Spec sync no longer fails on the Cosmos excerpt: `tracks` names the repository, and `xtask`
+  rejects URLs that point into a subtree.
 - **Kafka**: Metadata returns the authorized operations bitfield when a client asks for it.
   kafka-python 2.3 failed to list topics before.
 

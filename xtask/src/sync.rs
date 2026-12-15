@@ -263,8 +263,15 @@ fn fetch(repo: &str, sha: &str, path: &str) -> Result<Vec<u8>> {
     run(Command::new("curl").args(["-fsSL", "--retry", "3", &format!("{raw}/{sha}/{path}")]))
 }
 
-/// Newest release tag (`vX.Y.Z`, no pre-release) of `repo` sharing `current`'s major version.
+/// Newest release tag (`vX.Y.Z` or `package_X.Y.Z`, no pre-release) of `repo` sharing `current`'s major version.
 fn latest_tag(repo: &str, current: &str) -> Result<Option<String>> {
+    check_repo_url(repo)?;
+    if is_commit_sha(current) {
+        return Ok(None);
+    }
+    if semver(current).is_none() {
+        bail!("`tracks_ref` is not a release tag like `v1.2.3` or `package_1.2.3`: {current}");
+    }
     let out = run(Command::new("git").args(["ls-remote", "--tags", "--refs", repo]))?;
     let tags: Vec<String> = String::from_utf8_lossy(&out)
         .lines()
@@ -273,23 +280,36 @@ fn latest_tag(repo: &str, current: &str) -> Result<Option<String>> {
     Ok(newest_same_major(current, &tags))
 }
 
-fn semver(tag: &str) -> Option<(u64, u64, u64)> {
-    let mut it = tag
-        .strip_prefix('v')?
-        .split('.')
-        .map(|p| p.parse::<u64>().ok());
+/// A pinned commit has no release series to compare against.
+fn is_commit_sha(r: &str) -> bool {
+    r.len() == 40 && r.bytes().all(|b| b.is_ascii_hexdigit())
+}
+
+/// `git ls-remote` needs a repository URL; a browser URL into a subtree fails with a confusing error.
+fn check_repo_url(repo: &str) -> Result<()> {
+    if repo.contains("/tree/") || repo.contains("/blob/") {
+        bail!("`tracks` must be a repository URL, not a path inside one: {repo}");
+    }
+    Ok(())
+}
+
+/// Splits `v1.2.3` or `package_1.2.3` into its prefix and release triple.
+fn semver(tag: &str) -> Option<(&str, (u64, u64, u64))> {
+    let (prefix, version) = tag.split_at(tag.find(|c: char| c.is_ascii_digit())?);
+    let mut it = version.split('.').map(|p| p.parse::<u64>().ok());
     let v = (it.next()??, it.next()??, it.next()??);
-    it.next().is_none().then_some(v)
+    it.next().is_none().then_some((prefix, v))
 }
 
 /// Go modules change import path on a major bump, so only same-major releases are upgrades.
+/// Tags must share `current`'s prefix, so a monorepo's other packages are ignored.
 fn newest_same_major(current: &str, tags: &[String]) -> Option<String> {
-    let cur = semver(current)?;
+    let (prefix, cur) = semver(current)?;
     tags.iter()
-        .filter_map(|t| semver(t).map(|v| (v, t)))
-        .filter(|(v, _)| v.0 == cur.0 && *v > cur)
-        .max()
-        .map(|(_, t)| t.clone())
+        .filter_map(|t| semver(t).map(|(p, v)| (p, v, t)))
+        .filter(|(p, v, _)| *p == prefix && v.0 == cur.0 && *v > cur)
+        .max_by_key(|(_, v, _)| *v)
+        .map(|(_, _, t)| t.clone())
 }
 
 fn normalize(s: &[u8]) -> String {
@@ -586,6 +606,21 @@ mod tests {
     use super::*;
     use serde_json::json;
 
+    #[test]
+    fn commit_pins_are_not_release_tracked() {
+        assert!(is_commit_sha("f86561b919c8bae20918c6f362cea772a674dc56"));
+        assert!(!is_commit_sha("azure-cosmos_4.9.0"));
+        assert!(!is_commit_sha("0.11.15"));
+        assert!(semver("0.11.15").is_some());
+    }
+
+    #[test]
+    fn tracks_rejects_subtree_urls() {
+        assert!(check_repo_url("https://github.com/Azure/azure-sdk-for-python").is_ok());
+        assert!(check_repo_url("https://github.com/a/b/tree/main/sdk/x").is_err());
+        assert!(check_repo_url("https://github.com/a/b/blob/main/x.py").is_err());
+    }
+
     fn smithy(ops: &[&str], members: Value, required: bool) -> Value {
         let mut shapes = serde_json::Map::new();
         let op_refs: Vec<Value> = ops
@@ -652,6 +687,19 @@ mod tests {
         );
         assert_eq!(newest_same_major("v1.0.0", &tags), None);
         assert_eq!(newest_same_major("main", &tags), None);
+        let pkg: Vec<String> = [
+            "azure-cosmos_4.9.0",
+            "azure-cosmos_4.10.1",
+            "azure-cosmos_5.0.0",
+            "azure-core_4.99.0",
+            "v4.99.0",
+        ]
+        .map(String::from)
+        .to_vec();
+        assert_eq!(
+            newest_same_major("azure-cosmos_4.9.0", &pkg).as_deref(),
+            Some("azure-cosmos_4.10.1")
+        );
     }
 
     #[test]

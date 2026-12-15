@@ -1480,7 +1480,7 @@ format = "openapi"
 ref = "UNPINNED"
 license = "Microsoft docs terms (not redistributable)"
 status = "excerpt"
-tracks = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/cosmos/azure-cosmos"
+tracks = "https://github.com/Azure/azure-sdk-for-python"
 tracks_ref = "azure-cosmos_4.9.0"
 
 [[spec]]
