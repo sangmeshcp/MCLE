@@ -266,6 +266,9 @@ fn fetch(repo: &str, sha: &str, path: &str) -> Result<Vec<u8>> {
 /// Newest release tag (`vX.Y.Z` or `package_X.Y.Z`, no pre-release) of `repo` sharing `current`'s major version.
 fn latest_tag(repo: &str, current: &str) -> Result<Option<String>> {
     check_repo_url(repo)?;
+    if is_commit_sha(current) {
+        return Ok(None);
+    }
     if semver(current).is_none() {
         bail!("`tracks_ref` is not a release tag like `v1.2.3` or `package_1.2.3`: {current}");
     }
@@ -275,6 +278,11 @@ fn latest_tag(repo: &str, current: &str) -> Result<Option<String>> {
         .filter_map(|l| l.split("refs/tags/").nth(1).map(str::to_string))
         .collect();
     Ok(newest_same_major(current, &tags))
+}
+
+/// A pinned commit has no release series to compare against.
+fn is_commit_sha(r: &str) -> bool {
+    r.len() == 40 && r.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
 /// `git ls-remote` needs a repository URL; a browser URL into a subtree fails with a confusing error.
@@ -597,6 +605,14 @@ pub fn sync(write: bool, report_path: Option<&str>) -> Result<bool> {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn commit_pins_are_not_release_tracked() {
+        assert!(is_commit_sha("f86561b919c8bae20918c6f362cea772a674dc56"));
+        assert!(!is_commit_sha("azure-cosmos_4.9.0"));
+        assert!(!is_commit_sha("0.11.15"));
+        assert!(semver("0.11.15").is_some());
+    }
 
     #[test]
     fn tracks_rejects_subtree_urls() {
