@@ -64,7 +64,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T0 | custom | 170 | 142 | 0 | 28 | 0 | 170/170 |
 | azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
-| azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T0 | custom | 40 | 13 | 27 | 0 | 0 | 40/40 |
+| azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T0 | custom | 40 | 13 | 0 | 27 | 0 | 40/40 |
 | azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T0 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 6 | 30 | 0 | 65/65 |
@@ -4653,38 +4653,38 @@ Event Hubs (namespaces, event hubs, consumer groups) — `mcle-svc-azure-eventhu
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `ConsumerGroups_CreateOrUpdate` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/write` | consumer_group:Upsert | none | control |
-| `ConsumerGroups_Delete` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/delete` | consumer_group:Delete | none | control |
-| `ConsumerGroups_Get` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/read` | consumer_group:Read | none | control |
-| `ConsumerGroups_ListByEventHub` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/read` | consumer_group:List | none | control |
+| `ConsumerGroups_CreateOrUpdate` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/write` | consumer_group:Upsert | none | control |
+| `ConsumerGroups_Delete` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/delete` | consumer_group:Delete | none | control |
+| `ConsumerGroups_Get` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/read` | consumer_group:Read | none | control |
+| `ConsumerGroups_ListByEventHub` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/consumergroups/read` | consumer_group:List | none | control |
 | `DisasterRecoveryConfigs_GetAuthorizationRule` | L0 | — | `Microsoft.EventHub/namespaces/disasterRecoveryConfigs/authorizationRules/read` | — | none | control |
 | `DisasterRecoveryConfigs_ListAuthorizationRules` | L0 | — | `Microsoft.EventHub/namespaces/disasterRecoveryConfigs/authorizationRules/read` | — | none | control |
 | `DisasterRecoveryConfigs_ListKeys` | L0 | — | `Microsoft.EventHub/namespaces/disasterRecoveryConfigs/authorizationRules/listKeys/action` | — | none | control |
-| `EventHubs_CreateOrUpdate` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/write` | eventhub:Upsert | none | control |
-| `EventHubs_CreateOrUpdateAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/write` | authorization_rule:Upsert | none | control |
-| `EventHubs_Delete` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/delete` | eventhub:Delete | none | control |
-| `EventHubs_DeleteAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/delete` | authorization_rule:Delete | none | control |
-| `EventHubs_Get` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/read` | eventhub:Read | none | control |
-| `EventHubs_GetAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/read` | authorization_rule:Read | none | control |
-| `EventHubs_ListAuthorizationRules` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/read` | authorization_rule:List | none | control |
-| `EventHubs_ListByNamespace` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/read` | eventhub:List | none | control |
-| `EventHubs_ListKeys` | L1 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/listKeys/action` | custom | none | control |
+| `EventHubs_CreateOrUpdate` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/write` | eventhub:Upsert | none | control |
+| `EventHubs_CreateOrUpdateAuthorizationRule` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/write` | authorization_rule:Upsert | none | control |
+| `EventHubs_Delete` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/delete` | eventhub:Delete | none | control |
+| `EventHubs_DeleteAuthorizationRule` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/delete` | authorization_rule:Delete | none | control |
+| `EventHubs_Get` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/read` | eventhub:Read | none | control |
+| `EventHubs_GetAuthorizationRule` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/read` | authorization_rule:Read | none | control |
+| `EventHubs_ListAuthorizationRules` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/read` | authorization_rule:List | none | control |
+| `EventHubs_ListByNamespace` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/read` | eventhub:List | none | control |
+| `EventHubs_ListKeys` | L2 | ✔ | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/listKeys/action` | custom | none | control |
 | `EventHubs_RegenerateKeys` | L0 | — | `Microsoft.EventHub/namespaces/eventhubs/authorizationRules/regenerateKeys/action` | — | none | control |
-| `Namespaces_CreateOrUpdate` | L1 | ✔ | `Microsoft.EventHub/namespaces/write` | namespace:Upsert | create | control |
-| `Namespaces_CreateOrUpdateAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/write` | authorization_rule:Upsert | none | control |
-| `Namespaces_CreateOrUpdateNetworkRuleSet` | L1 | ✔ | `Microsoft.EventHub/namespaces/networkRuleSets/write` | network_rule_set:Upsert | none | control |
-| `Namespaces_Delete` | L1 | ✔ | `Microsoft.EventHub/namespaces/delete` | namespace:Delete | delete | control |
-| `Namespaces_DeleteAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/delete` | authorization_rule:Delete | none | control |
-| `Namespaces_Get` | L1 | ✔ | `Microsoft.EventHub/namespaces/read` | namespace:Read | none | control |
-| `Namespaces_GetAuthorizationRule` | L1 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/read` | authorization_rule:Read | none | control |
-| `Namespaces_GetNetworkRuleSet` | L1 | ✔ | `Microsoft.EventHub/namespaces/networkRuleSets/read` | network_rule_set:Read | none | control |
-| `Namespaces_List` | L1 | ✔ | `Microsoft.EventHub/namespaces/read` | namespace:List | none | control |
-| `Namespaces_ListAuthorizationRules` | L1 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/read` | authorization_rule:List | none | control |
-| `Namespaces_ListByResourceGroup` | L1 | ✔ | `Microsoft.EventHub/namespaces/read` | namespace:List | none | control |
-| `Namespaces_ListKeys` | L1 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/listKeys/action` | custom | none | control |
-| `Namespaces_ListNetworkRuleSet` | L1 | ✔ | `Microsoft.EventHub/namespaces/networkRuleSets/read` | network_rule_set:List | none | control |
+| `Namespaces_CreateOrUpdate` | L2 | ✔ | `Microsoft.EventHub/namespaces/write` | namespace:Upsert | create | control |
+| `Namespaces_CreateOrUpdateAuthorizationRule` | L2 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/write` | authorization_rule:Upsert | none | control |
+| `Namespaces_CreateOrUpdateNetworkRuleSet` | L2 | ✔ | `Microsoft.EventHub/namespaces/networkRuleSets/write` | network_rule_set:Upsert | none | control |
+| `Namespaces_Delete` | L2 | ✔ | `Microsoft.EventHub/namespaces/delete` | namespace:Delete | delete | control |
+| `Namespaces_DeleteAuthorizationRule` | L2 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/delete` | authorization_rule:Delete | none | control |
+| `Namespaces_Get` | L2 | ✔ | `Microsoft.EventHub/namespaces/read` | namespace:Read | none | control |
+| `Namespaces_GetAuthorizationRule` | L2 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/read` | authorization_rule:Read | none | control |
+| `Namespaces_GetNetworkRuleSet` | L2 | ✔ | `Microsoft.EventHub/namespaces/networkRuleSets/read` | network_rule_set:Read | none | control |
+| `Namespaces_List` | L2 | ✔ | `Microsoft.EventHub/namespaces/read` | namespace:List | none | control |
+| `Namespaces_ListAuthorizationRules` | L2 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/read` | authorization_rule:List | none | control |
+| `Namespaces_ListByResourceGroup` | L2 | ✔ | `Microsoft.EventHub/namespaces/read` | namespace:List | none | control |
+| `Namespaces_ListKeys` | L2 | ✔ | `Microsoft.EventHub/namespaces/authorizationRules/listKeys/action` | custom | none | control |
+| `Namespaces_ListNetworkRuleSet` | L2 | ✔ | `Microsoft.EventHub/namespaces/networkRuleSets/read` | network_rule_set:List | none | control |
 | `Namespaces_RegenerateKeys` | L0 | — | `Microsoft.EventHub/namespaces/authorizationRules/regenerateKeys/action` | — | none | control |
-| `Namespaces_Update` | L1 | ✔ | `Microsoft.EventHub/namespaces/write` | namespace:Update | none | control |
+| `Namespaces_Update` | L2 | ✔ | `Microsoft.EventHub/namespaces/write` | namespace:Update | none | control |
 | `NetworkSecurityPerimeterConfiguration_List` | L0 | — | `Microsoft.EventHub/namespaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
 | `NetworkSecurityPerimeterConfigurations_CreateOrUpdate` | L0 | — | `Microsoft.EventHub/namespaces/networkSecurityPerimeterConfigurations/reconcile/action` | — | action | control |
 | `NetworkSecurityPerimeterConfigurations_GetResourceAssociationName` | L0 | — | `Microsoft.EventHub/namespaces/networkSecurityPerimeterConfigurations/read` | — | none | control |
