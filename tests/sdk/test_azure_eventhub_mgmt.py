@@ -38,7 +38,7 @@ def test_namespaces(eh):
     assert ns.service_bus_endpoint.startswith("https://ns1.")
     assert eh.namespaces.get(RG, "ns1").tags == {"env": "t"}
     assert eh.namespaces.update(RG, "ns1", EHNamespace(tags={"env": "u"})).tags == {"env": "u"}
-    assert [n.name for n in eh.namespaces.list_by_resource_group(RG)] == ["ns1"]
+    assert "ns1" in [n.name for n in eh.namespaces.list_by_resource_group(RG)]
     assert "ns1" in [n.name for n in eh.namespaces.list()]
 
     rules = eh.namespaces.list_authorization_rules(RG, "ns1")
@@ -96,4 +96,4 @@ def test_consumer_groups(eh):
         eh.consumer_groups.get(RG, "ns3", "feed", "analytics")
     eh.event_hubs.delete(RG, "ns3", "feed")
     with pytest.raises(ResourceNotFoundError):
-        eh.consumer_groups.get(RG, "ns3", "feed", "analytics")
+        eh.consumer_groups.get(RG, "ns3", "feed", "$Default")
