@@ -64,4 +64,5 @@ azure-monitor-ingestion
 azure-monitor-opentelemetry-exporter
 azure-mgmt-dns
 azure-mgmt-msi
+azure-mgmt-eventhub
 azure-mgmt-privatedns
