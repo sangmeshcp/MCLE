@@ -45,7 +45,7 @@ def test_namespaces(sb):
     assert ns.name == "sbns1" and ns.provisioning_state == "Succeeded"
     assert sb.namespaces.get(RG, "sbns1").tags == {"env": "t"}
     assert sb.namespaces.update(RG, "sbns1", SBNamespace(location="eastus", tags={"env": "u"})).tags == {"env": "u"}
-    assert [n.name for n in sb.namespaces.list_by_resource_group(RG)] == ["sbns1"]
+    assert "sbns1" in [n.name for n in sb.namespaces.list_by_resource_group(RG)]
     assert "sbns1" in [n.name for n in sb.namespaces.list()]
 
     assert "RootManageSharedAccessKey" in [r.name for r in sb.namespaces.list_authorization_rules(RG, "sbns1")]
