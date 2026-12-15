@@ -24,7 +24,10 @@ def unsigned_jwt(claims):
 @pytest.mark.parametrize("version", ["2022-03-01", "2025-08-26"])
 def test_vpc_instance_identity(mcle, version):
     auth = VPCInstanceAuthenticator(iam_profile_id="Profile-app", url=mcle)
-    auth.token_manager.set_service_version(version)
+    if hasattr(auth.token_manager, "set_service_version"):
+        auth.token_manager.set_service_version(version)
+    elif version != "2022-03-01":
+        pytest.skip("this ibm-cloud-sdk-core always requests metadata version 2022-03-01")
     assert created_by(mcle, auth, f"vpc-{version}") == "iam-Profile-app"
     assert created_by(mcle, VPCInstanceAuthenticator(url=mcle), f"vpc-default-{version}").startswith("iam-Profile-")
 
