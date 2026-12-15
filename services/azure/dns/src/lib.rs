@@ -47,9 +47,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
 /// `<name>.<zone>.`, or `<zone>.` for the apex.
 fn fqdn(id: &str) -> Option<String> {
     let segs: Vec<&str> = id.split('/').collect();
-    let z = segs
-        .iter()
-        .position(|s| s.eq_ignore_ascii_case("dnszones"))?;
+    let z = zone_pos(&segs)?;
     let zone = segs.get(z + 1)?;
     let name = segs.get(z + 3)?;
     Some(if *name == "@" {
@@ -59,12 +57,22 @@ fn fqdn(id: &str) -> Option<String> {
     })
 }
 
+/// Index of the `dnsZones` segment that follows `providers/Microsoft.Network`, so a resource
+/// group that happens to be named `dnsZones` is not mistaken for it.
+fn zone_pos(segs: &[&str]) -> Option<usize> {
+    let p = segs
+        .iter()
+        .position(|s| s.eq_ignore_ascii_case("providers"))?;
+    let ns = segs.get(p + 1)?;
+    let ty = segs.get(p + 2)?;
+    (ns.eq_ignore_ascii_case("Microsoft.Network") && ty.eq_ignore_ascii_case("dnszones"))
+        .then_some(p + 2)
+}
+
 /// The record type segment of `.../dnsZones/<zone>/<type>[/<name>]`.
 fn record_type(id: &str) -> Option<String> {
     let segs: Vec<&str> = id.split('/').collect();
-    let z = segs
-        .iter()
-        .position(|s| s.eq_ignore_ascii_case("dnszones"))?;
+    let z = zone_pos(&segs)?;
     segs.get(z + 2).map(|s| s.to_string())
 }
 
@@ -102,6 +110,13 @@ impl ServiceFacade for Dns {
         let id = arm_id(&input.path);
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
+        if (binding.resource, binding.verb) == ("record_set", CrudVerb::Delete)
+            && record_type(&id).is_some_and(|t| t.eq_ignore_ascii_case("SOA"))
+        {
+            return Err(CloudError::invalid(
+                "The SOA record set cannot be deleted; it is removed with its zone.",
+            ));
+        }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
             ("zone", CrudVerb::Upsert) if out.status == 201 => {
@@ -167,5 +182,14 @@ mod tests {
         assert_eq!(fqdn(&format!("{z}/A/www")).as_deref(), Some("www.ex.com."));
         assert_eq!(fqdn(&format!("{z}/SOA/@")).as_deref(), Some("ex.com."));
         assert_eq!(fqdn(z), None);
+    }
+
+    #[test]
+    fn resource_group_named_dnszones() {
+        let id = "/subscriptions/s/resourceGroups/dnsZones/providers/Microsoft.Network/dnsZones/ex.com/A/www";
+        assert_eq!(record_type(id).as_deref(), Some("A"));
+        assert_eq!(fqdn(id).as_deref(), Some("www.ex.com."));
+        let list = "/subscriptions/s/resourceGroups/dnsZones/providers/Microsoft.Network/dnsZones/ex.com/MX";
+        assert_eq!(record_type(list).as_deref(), Some("MX"));
     }
 }

@@ -2,7 +2,7 @@
 # verifies(L2): azure/dns: RecordSets_CreateOrUpdate, RecordSets_Get, RecordSets_Update, RecordSets_Delete
 # verifies(L2): azure/dns: RecordSets_ListByType, RecordSets_ListByDnsZone, RecordSets_ListAllByDnsZone
 import pytest
-from azure.core.exceptions import ResourceNotFoundError
+from azure.core.exceptions import HttpResponseError, ResourceNotFoundError
 from azure.core.pipeline.policies import SansIOHTTPPolicy
 from azure.mgmt.dns import DnsManagementClient
 from azure.mgmt.resource.resources import ResourceManagementClient
@@ -52,6 +52,10 @@ def test_zones_and_record_sets(dns):
     names = {r.name for r in dns.record_sets.list_by_dns_zone("rg-dns", "sdk.test")}
     assert {"web", "mail"} <= names
     assert {"web", "mail"} <= {r.name for r in dns.record_sets.list_all_by_dns_zone("rg-dns", "sdk.test")}
+
+    with pytest.raises(HttpResponseError):
+        dns.record_sets.delete("rg-dns", "sdk.test", "@", "SOA")
+    assert dns.record_sets.get("rg-dns", "sdk.test", "@", "SOA").soa_record
 
     dns.record_sets.delete("rg-dns", "sdk.test", "web", "A")
     with pytest.raises(ResourceNotFoundError):

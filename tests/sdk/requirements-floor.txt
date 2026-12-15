@@ -64,3 +64,4 @@ azure-monitor-query==1.4.0
 azure-monitor-ingestion==1.0.4
 azure-monitor-opentelemetry-exporter==1.0.0b45
 opentelemetry-sdk==1.36.0
+azure-mgmt-dns==8.2.0
