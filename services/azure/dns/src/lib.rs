@@ -59,6 +59,15 @@ fn fqdn(id: &str) -> Option<String> {
     })
 }
 
+/// The record type segment of `.../dnsZones/<zone>/<type>[/<name>]`.
+fn record_type(id: &str) -> Option<String> {
+    let segs: Vec<&str> = id.split('/').collect();
+    let z = segs
+        .iter()
+        .position(|s| s.eq_ignore_ascii_case("dnszones"))?;
+    segs.get(z + 2).map(|s| s.to_string())
+}
+
 fn with_fqdn(mut v: Value) -> Value {
     if let Some(f) = v["id"].as_str().and_then(fqdn) {
         v["properties"]["fqdn"] = Value::String(f);
@@ -122,6 +131,15 @@ impl ServiceFacade for Dns {
             ("record_set", _) => {
                 if let mcle_sdk::Body::Json(v) = &mut out.body {
                     if let Some(items) = v.get_mut("value").and_then(Value::as_array_mut) {
+                        if meta.name == "RecordSets_ListByType" {
+                            let rtype = record_type(&id).unwrap_or_default();
+                            items.retain(|i| {
+                                i["id"]
+                                    .as_str()
+                                    .and_then(record_type)
+                                    .is_some_and(|t| t.eq_ignore_ascii_case(&rtype))
+                            });
+                        }
                         for i in items.iter_mut() {
                             *i = with_fqdn(i.take());
                         }

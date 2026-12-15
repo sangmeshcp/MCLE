@@ -29,27 +29,40 @@ no_tags = "true"
 
 [ops.Zones_CreateOrUpdate]
 crud = "zone:upsert"
+level = "L2"
 [ops.Zones_Get]
 crud = "zone:read"
+level = "L2"
 [ops.Zones_Update]
 crud = "zone:update"
+level = "L2"
 [ops.Zones_Delete]
 crud = "zone:delete"
+level = "L2"
 [ops.Zones_ListByResourceGroup]
 crud = "zone:list"
+level = "L2"
 [ops.Zones_List]
 crud = "zone:list"
+level = "L2"
 [ops.RecordSets_CreateOrUpdate]
 crud = "record_set:upsert"
+level = "L2"
 [ops.RecordSets_Get]
 crud = "record_set:read"
+level = "L2"
 [ops.RecordSets_Update]
 crud = "record_set:update"
+level = "L2"
 [ops.RecordSets_Delete]
 crud = "record_set:delete"
+level = "L2"
 [ops.RecordSets_ListByType]
 crud = "record_set:list"
+level = "L2"
 [ops.RecordSets_ListByDnsZone]
 crud = "record_set:list"
+level = "L2"
 [ops.RecordSets_ListAllByDnsZone]
 crud = "record_set:list"
+level = "L2"
