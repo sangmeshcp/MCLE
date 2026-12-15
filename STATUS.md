@@ -95,7 +95,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 75 | 0 | 0 | 1025/1025 |
 | gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 16 | 0 | 0 | 71/71 |
 | gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T0 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
-| gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 45 | 6 | 0 | 0 | 51/51 |
+| gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 0 | 14 | 0 | 51/51 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 46 | 0 | 14 | 0 | 60/60 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 146 | 118 | 16 | 12 | 0 | 146/146 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
@@ -7466,24 +7466,24 @@ Cloud DNS — `mcle-svc-gcp-dns` — spec `specs/gcp/api/dns.v1.json` (discovery
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `changes.create` | L0 | — | `dns.changes.create` | custom | none | control |
-| `changes.get` | L0 | — | `dns.changes.get` | custom | none | control |
-| `changes.list` | L1 | ✔ | `dns.changes.list` | custom | none | control |
+| `changes.create` | L2 | ✔ | `dns.changes.create` | custom | none | control |
+| `changes.get` | L2 | ✔ | `dns.changes.get` | custom | none | control |
+| `changes.list` | L2 | ✔ | `dns.changes.list` | custom | none | control |
 | `dnsKeys.get` | L0 | — | `dns.dnsKeys.get` | — | none | control |
 | `dnsKeys.list` | L0 | — | `dns.dnsKeys.list` | — | none | control |
 | `locations.get` | L0 | — | `dns.get` | — | none | control |
 | `locations.list` | L0 | — | `dns.list` | — | none | control |
 | `managedZoneOperations.get` | L0 | — | `dns.managedZoneOperations.get` | — | action | control |
 | `managedZoneOperations.list` | L0 | — | `dns.managedZoneOperations.list` | — | none | control |
-| `managedZones.create` | L0 | — | `dns.managedZones.create` | custom | none | control |
-| `managedZones.delete` | L0 | — | `dns.managedZones.delete` | custom | none | control |
-| `managedZones.get` | L0 | — | `dns.managedZones.get` | custom | none | control |
+| `managedZones.create` | L2 | ✔ | `dns.managedZones.create` | custom | none | control |
+| `managedZones.delete` | L2 | ✔ | `dns.managedZones.delete` | custom | none | control |
+| `managedZones.get` | L2 | ✔ | `dns.managedZones.get` | custom | none | control |
 | `managedZones.getIamPolicy` | L0 | — | `dns.managedZones.getIamPolicy` | — | none | control |
-| `managedZones.list` | L1 | ✔ | `dns.managedZones.list` | custom | none | control |
-| `managedZones.patch` | L1 | ✔ | `dns.managedZones.update` | custom | update | control |
+| `managedZones.list` | L2 | ✔ | `dns.managedZones.list` | custom | none | control |
+| `managedZones.patch` | L2 | ✔ | `dns.managedZones.update` | custom | update | control |
 | `managedZones.setIamPolicy` | L0 | — | `dns.managedZones.setIamPolicy` | — | none | control |
 | `managedZones.testIamPermissions` | L0 | — | `dns.managedZones.testIamPermissions` | — | none | control |
-| `managedZones.update` | L1 | ✔ | `dns.managedZones.update` | custom | update | control |
+| `managedZones.update` | L2 | ✔ | `dns.managedZones.update` | custom | update | control |
 | `operations.cancel` | L0 | — | `dns.operations.cancel` | — | none | control |
 | `operations.delete` | L0 | — | `dns.operations.delete` | — | none | control |
 | `operations.get` | L0 | — | `dns.operations.get` | — | none | control |
@@ -7500,11 +7500,11 @@ Cloud DNS — `mcle-svc-gcp-dns` — spec `specs/gcp/api/dns.v1.json` (discovery
 | `policies.patch` | L0 | — | `dns.policies.update` | — | none | control |
 | `policies.update` | L0 | — | `dns.policies.update` | — | none | control |
 | `projects.get` | L0 | — | `dns.get` | — | none | control |
-| `resourceRecordSets.create` | L0 | — | `dns.resourceRecordSets.create` | custom | none | control |
-| `resourceRecordSets.delete` | L0 | — | `dns.resourceRecordSets.delete` | custom | none | control |
-| `resourceRecordSets.get` | L1 | ✔ | `dns.resourceRecordSets.get` | custom | none | control |
-| `resourceRecordSets.list` | L0 | — | `dns.resourceRecordSets.list` | custom | none | control |
-| `resourceRecordSets.patch` | L1 | ✔ | `dns.resourceRecordSets.update` | custom | none | control |
+| `resourceRecordSets.create` | L2 | ✔ | `dns.resourceRecordSets.create` | custom | none | control |
+| `resourceRecordSets.delete` | L2 | ✔ | `dns.resourceRecordSets.delete` | custom | none | control |
+| `resourceRecordSets.get` | L2 | ✔ | `dns.resourceRecordSets.get` | custom | none | control |
+| `resourceRecordSets.list` | L2 | ✔ | `dns.resourceRecordSets.list` | custom | none | control |
+| `resourceRecordSets.patch` | L2 | ✔ | `dns.resourceRecordSets.update` | custom | none | control |
 | `responsePolicies.create` | L0 | — | `dns.responsePolicies.create` | — | none | control |
 | `responsePolicies.delete` | L0 | — | `dns.responsePolicies.delete` | — | none | control |
 | `responsePolicies.get` | L0 | — | `dns.responsePolicies.get` | — | none | control |
