@@ -275,7 +275,8 @@ def cycle(url, d, sb_env, workdir):
                     if name == "plan" and code == 2:
                         name = "plan (not empty)"
                     if name in ("apply", "plan", "plan (not empty)"):
-                        tf(["destroy", "-auto-approve", "-input=false"], d, proxied, log)
+                        with open(os.path.join(d, "cleanup.log"), "w") as cleanup_log:
+                            tf(["destroy", "-auto-approve", "-input=false"], d, proxied, cleanup_log)
                     return name
         return None
     finally:
@@ -352,8 +353,8 @@ def failure_excerpt(log, limit=40):
             lines = f.read().splitlines()
     except OSError:
         return ""
-    start = next((i for i, l in enumerate(lines) if l.startswith("Error:")), max(len(lines) - limit, 0))
-    return "\n".join("    " + l for l in lines[start:start + limit])
+    start = next((i for i, line in enumerate(lines) if line.startswith("Error:")), max(len(lines) - limit, 0))
+    return "\n".join("    " + line for line in lines[start:start + limit])
 
 
 def main():
