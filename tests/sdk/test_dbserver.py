@@ -148,8 +148,8 @@ def test_rds_sidecar(sidecars):
                                 MasterUserPassword="password1", DBName="orders",
                                 AllocatedStorage=20)["DBInstance"]
     ep = db["Endpoint"]
-    conn = pg8000.native.Connection("app", host=ep["Address"], port=ep["Port"], password="password1",
-                                    database="orders")
+    conn = until(lambda: pg8000.native.Connection("app", host=ep["Address"], port=ep["Port"],
+                                                  password="password1", database="orders"))
     assert conn.run("select current_database()") == [["orders"]]
     conn.close()
 
@@ -208,8 +208,9 @@ def test_ibm_databases_sidecar(sidecars):
     creds = rc.create_resource_key(name="app", source=inst["id"]).get_result()["credentials"]
     pg = creds["connection"]["postgres"]
     host = pg["hosts"][0]
-    conn = pg8000.native.Connection(pg["authentication"]["username"], host=host["hostname"], port=host["port"],
-                                    password=pg["authentication"]["password"], database=pg["database"])
+    conn = until(lambda: pg8000.native.Connection(
+        pg["authentication"]["username"], host=host["hostname"], port=host["port"],
+        password=pg["authentication"]["password"], database=pg["database"]))
     assert conn.run("select current_database()") == [["ibmclouddb"]]
     conn.close()
 
