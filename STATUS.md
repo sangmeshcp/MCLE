@@ -2755,7 +2755,7 @@ Organizations — `mcle-svc-aws-organizations` — spec `specs/aws/api/organizat
 
 ### aws-rds
 
-RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2014-10-31), protocol `awsQuery`
+RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-models-aws@b31319e3813d8737c5930cb477e9edc0857d2df2 @ 2014-10-31), protocol `awsQuery`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
