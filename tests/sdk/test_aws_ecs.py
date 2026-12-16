@@ -46,3 +46,12 @@ def test_task_definitions(ecs):
     assert r1["taskDefinitionArn"] not in ecs.list_task_definitions()["taskDefinitionArns"]
     with pytest.raises(ClientError):
         ecs.describe_task_definition(taskDefinition="nope:1")
+
+
+def test_task_definition_arn_scope(ecs):
+    r = ecs.register_task_definition(family="scoped", containerDefinitions=[{"name": "w", "image": "x", "memory": 64}])["taskDefinition"]
+    arn = r["taskDefinitionArn"]
+    assert ecs.describe_task_definition(taskDefinition=arn)["taskDefinition"]["revision"] == 1
+    for foreign in (arn.replace("us-east-1", "eu-west-1"), arn.replace(arn.split(":")[4], "111111111111")):
+        with pytest.raises(ClientError):
+            ecs.describe_task_definition(taskDefinition=foreign)

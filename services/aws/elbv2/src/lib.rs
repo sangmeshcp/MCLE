@@ -304,7 +304,26 @@ impl ServiceFacade for Elbv2 {
             };
             let lookup = named.is_empty() || fields.get(named).is_some_and(|v| !v.is_null());
             let recs = match filter_list(res, meta.name, &fields, recs) {
-                Err(_) if !lookup => Vec::new(),
+                Err(_) if !lookup => {
+                    let (field, kind, code) = match meta.name {
+                        "DescribeListeners" => {
+                            ("LoadBalancerArn", "load_balancer", "LoadBalancerNotFound")
+                        }
+                        _ => ("ListenerArn", "listener", "ListenerNotFound"),
+                    };
+                    let parent_arn = fields
+                        .get(field)
+                        .and_then(Value::as_str)
+                        .unwrap_or_default();
+                    if !self
+                        .by_arn(ctx, parent_arn)
+                        .is_some_and(|r| r.resource_type == kind)
+                    {
+                        return Err(CloudError::not_found(format!("{parent_arn} not found"))
+                            .with_code(code));
+                    }
+                    Vec::new()
+                }
                 other => other?,
             };
             return self
@@ -334,6 +353,16 @@ impl ServiceFacade for Elbv2 {
             if let Some(o) = input.body.as_object_mut() {
                 o.insert("VpcId".into(), vpc);
                 o.insert("AvailabilityZones".into(), json!(zones));
+            }
+        }
+        if meta.name == "DeleteRule" {
+            let is_default = input.body["RuleArn"]
+                .as_str()
+                .and_then(|a| self.by_arn(ctx, a))
+                .is_some_and(|r| r.body["IsDefault"] == true);
+            if is_default {
+                return Err(CloudError::invalid("Default rule cannot be deleted")
+                    .with_code("OperationNotPermitted"));
             }
         }
         if meta.name == "CreateRule" {

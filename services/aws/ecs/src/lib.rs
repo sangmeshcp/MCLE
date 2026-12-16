@@ -97,6 +97,16 @@ impl Ecs {
     }
 
     fn resolve(&self, ctx: &RequestContext, reference: &str) -> Result<CrudRecord, CloudError> {
+        if let Some(rest) = reference.strip_prefix("arn:") {
+            let mut parts = rest.splitn(5, ':');
+            let (region, account) = (
+                parts.nth(2).unwrap_or_default(),
+                parts.next().unwrap_or_default(),
+            );
+            if (account.to_string(), region.to_string()) != scope(ctx) {
+                return Err(client_error("Unable to describe task definition."));
+            }
+        }
         let (family, revision) = parse_reference(reference);
         let found = self.definitions(ctx).into_iter().rfind(|r| {
             family_of(r) == family

@@ -163,21 +163,42 @@ fn strings(v: Option<&Value>) -> Vec<String> {
 }
 
 /// A representative subset of the engine parameters a cache parameter group reports.
-fn default_parameters(family: &str) -> &'static [(&'static str, &'static str)] {
+/// (name, default, data type, change type, minimum engine version).
+type ParameterDefault = (
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+);
+
+fn default_parameters(family: &str) -> &'static [ParameterDefault] {
     if family.starts_with("memcached") {
         &[
-            ("max_item_size", "1048576"),
-            ("chunk_size", "48"),
-            ("chunk_size_growth_factor", "1.25"),
-            ("cas_disabled", "0"),
+            ("max_item_size", "1048576", "integer", "immediate", "1.4.5"),
+            ("chunk_size", "48", "integer", "immediate", "1.4.5"),
+            (
+                "chunk_size_growth_factor",
+                "1.25",
+                "float",
+                "immediate",
+                "1.4.5",
+            ),
+            ("cas_disabled", "0", "boolean", "immediate", "1.4.5"),
         ]
     } else {
         &[
-            ("maxmemory-policy", "volatile-lru"),
-            ("timeout", "0"),
-            ("tcp-keepalive", "300"),
-            ("databases", "16"),
-            ("notify-keyspace-events", ""),
+            (
+                "maxmemory-policy",
+                "volatile-lru",
+                "string",
+                "immediate",
+                "2.6.13",
+            ),
+            ("timeout", "0", "integer", "immediate", "2.6.13"),
+            ("tcp-keepalive", "300", "integer", "immediate", "2.8.6"),
+            ("databases", "16", "integer", "requires-reboot", "2.6.13"),
+            ("notify-keyspace-events", "", "string", "immediate", "2.8.6"),
         ]
     }
 }
@@ -453,13 +474,14 @@ impl ElastiCache {
                     .unwrap_or_default();
                 let family = str_of(&rec.body, "CacheParameterGroupFamily");
                 let mut params: Vec<Value> = Vec::new();
-                for (k, default) in default_parameters(family) {
+                for (k, default, data_type, change_type, min_version) in default_parameters(family)
+                {
                     let user = overrides.get(*k);
                     params.push(json!({
                         "ParameterName": k, "ParameterValue": user.cloned().unwrap_or(json!(default)),
                         "Source": if user.is_some() { "user" } else { "system" },
-                        "DataType": "string", "IsModifiable": true, "ChangeType": "immediate",
-                        "MinimumEngineVersion": "2.6.13",
+                        "DataType": data_type, "IsModifiable": true, "ChangeType": change_type,
+                        "MinimumEngineVersion": min_version,
                     }));
                 }
                 for (k, v) in &overrides {

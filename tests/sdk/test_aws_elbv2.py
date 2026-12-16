@@ -84,3 +84,24 @@ def test_target_groups_listeners_rules(elb):
     with pytest.raises(ClientError) as e:
         elb.describe_target_groups(Names=["tg1"])
     assert e.value.response["Error"]["Code"] == "TargetGroupNotFound"
+
+
+def test_missing_parents_and_default_rule(elb):
+    for call, kw, code in [
+        (elb.describe_listeners, {"LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/x/1"}, "LoadBalancerNotFound"),
+        (elb.describe_rules, {"ListenerArn": "arn:aws:elasticloadbalancing:us-east-1:000000000000:listener/app/x/1/2"}, "ListenerNotFound"),
+    ]:
+        with pytest.raises(ClientError) as e:
+            call(**kw)
+        assert e.value.response["Error"]["Code"] == code
+
+    lb = elb.create_load_balancer(Name="lbd", Subnets=["subnet-1", "subnet-2"])["LoadBalancers"][0]["LoadBalancerArn"]
+    tg = elb.create_target_group(Name="tgd", Protocol="HTTP", Port=80, VpcId="vpc-1")["TargetGroups"][0]["TargetGroupArn"]
+    ln = elb.create_listener(LoadBalancerArn=lb, Protocol="HTTP", Port=80,
+                             DefaultActions=[{"Type": "forward", "TargetGroupArn": tg}])["Listeners"][0]["ListenerArn"]
+    default = elb.describe_rules(ListenerArn=ln)["Rules"][0]
+    assert default["IsDefault"] is True
+    with pytest.raises(ClientError) as e:
+        elb.delete_rule(RuleArn=default["RuleArn"])
+    assert e.value.response["Error"]["Code"] == "OperationNotPermitted"
+    assert len(elb.describe_rules(ListenerArn=ln)["Rules"]) == 1

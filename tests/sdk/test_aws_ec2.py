@@ -139,3 +139,11 @@ def test_zone_state_filter(ec2):
     zones = ec2.describe_availability_zones(Filters=[{"Name": "state", "Values": ["available"]}])["AvailabilityZones"]
     assert zones
     assert ec2.describe_availability_zones(Filters=[{"Name": "state", "Values": ["impaired"]}])["AvailabilityZones"] == []
+
+
+def test_new_route_table_has_local_route(ec2):
+    vpc = make_vpc(ec2)
+    rt = ec2.create_route_table(VpcId=vpc)["RouteTable"]
+    assert [r["GatewayId"] for r in rt["Routes"]] == ["local"]
+    other = ec2.create_route_table(VpcId=vpc)["RouteTable"]
+    assert [r["GatewayId"] for r in ec2.describe_route_tables(RouteTableIds=[rt["RouteTableId"]])["RouteTables"][0]["Routes"]] == ["local"]

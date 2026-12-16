@@ -264,30 +264,6 @@ impl Ec2 {
             .render(ctx, res, CrudVerb::List, CrudResult::Many(&recs))
     }
 
-    /// Gives route tables created through `CreateRouteTable` the implicit local route of their VPC.
-    fn add_local_route(&self, ctx: &RequestContext, vpc_id: &str) -> Result<(), CloudError> {
-        let Some(cidr) = self
-            .get(ctx, "vpc", vpc_id)
-            .map(|v| v.body["CidrBlock"].clone())
-        else {
-            return Ok(());
-        };
-        let parent = Self::parent(ctx).1;
-        for rt in self
-            .generic
-            .engine()
-            .list(&ctx.sandbox, "route_table", &parent)
-        {
-            let routes = rt.body["Routes"].as_array().cloned().unwrap_or_default();
-            if rt.body["VpcId"] == vpc_id && routes.is_empty() {
-                let mut body = rt.body.clone();
-                body["Routes"] = json!([{"DestinationCidrBlock": cidr, "GatewayId": "local", "State": "active", "Origin": "CreateRouteTable"}]);
-                self.save(ctx, rt, body)?;
-            }
-        }
-        Ok(())
-    }
-
     /// Creates the default route table, network ACL and security group of a new VPC.
     fn vpc_defaults(&self, ctx: &RequestContext) -> Result<(), CloudError> {
         let (account, parent) = Self::parent(ctx);
@@ -1235,7 +1211,7 @@ impl ServiceFacade for Ec2 {
         &self,
         ctx: &RequestContext,
         op: OpId,
-        input: OpInput,
+        mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         let meta = gen::OPS
             .get(op.0 as usize)
@@ -1289,14 +1265,17 @@ impl ServiceFacade for Ec2 {
                 .with_code("InvalidGroup.Duplicate"));
             }
         }
-        let vpc_for_rt = (meta.name == "CreateRouteTable")
-            .then(|| input.body["VpcId"].as_str().unwrap_or_default().to_string());
+        if meta.name == "CreateRouteTable" {
+            let cidr = self
+                .get(ctx, "vpc", input.body["VpcId"].as_str().unwrap_or_default())
+                .map(|v| v.body["CidrBlock"].clone());
+            if let (Some(cidr), Some(o)) = (cidr, input.body.as_object_mut()) {
+                o.insert("Routes".into(), json!([{"DestinationCidrBlock": cidr, "GatewayId": "local", "State": "active", "Origin": "CreateRouteTable"}]));
+            }
+        }
         let out = self.generic.serve(ctx, meta, input).await?;
         if meta.name == "CreateVpc" {
             self.vpc_defaults(ctx)?;
-        }
-        if let Some(vpc_id) = vpc_for_rt {
-            self.add_local_route(ctx, &vpc_id)?;
         }
         Ok(out)
     }
