@@ -30,23 +30,33 @@ no_location = "true"
 
 [ops.UserAssignedIdentities_CreateOrUpdate]
 crud = "user_assigned_identity:upsert"
+level = "L2"
 [ops.UserAssignedIdentities_Get]
 crud = "user_assigned_identity:read"
+level = "L2"
 [ops.UserAssignedIdentities_Update]
 crud = "user_assigned_identity:update"
+level = "L2"
 [ops.UserAssignedIdentities_Delete]
 crud = "user_assigned_identity:delete"
+level = "L2"
 [ops.UserAssignedIdentities_ListBySubscription]
 crud = "user_assigned_identity:list"
+level = "L2"
 [ops.UserAssignedIdentities_ListByResourceGroup]
 crud = "user_assigned_identity:list"
+level = "L2"
 [ops.FederatedIdentityCredentials_CreateOrUpdate]
 crud = "federated_identity_credential:upsert"
+level = "L2"
 [ops.FederatedIdentityCredentials_Get]
 crud = "federated_identity_credential:read"
+level = "L2"
 [ops.FederatedIdentityCredentials_Delete]
 crud = "federated_identity_credential:delete"
+level = "L2"
 [ops.FederatedIdentityCredentials_List]
 crud = "federated_identity_credential:list"
+level = "L2"
 [ops.SystemAssignedIdentities_GetByScope]
 level = "L0"
