@@ -20,11 +20,11 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 21 | 0 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 4 | 16 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| aws | [EC2](#aws-ec2) | T0 | custom | 867 | 791 | 76 | 0 | 0 | 867/867 |
+| aws | [EC2](#aws-ec2) | T0 | custom | 867 | 791 | 39 | 37 | 0 | 867/867 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 8 | 14 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 0 | 9 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
-| aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 36 | 0 | 0 | 77/77 |
+| aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
@@ -794,7 +794,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `AssociateNatGatewayAddress` | L0 | — | `ec2:AssociateNatGatewayAddress` | — | none | control |
 | `AssociateNetworkingFlexCostAllocationPolicy` | L0 | — | `ec2:AssociateNetworkingFlexCostAllocationPolicy` | — | none | control |
 | `AssociateRouteServer` | L0 | — | `ec2:AssociateRouteServer` | — | none | control |
-| `AssociateRouteTable` | L1 | ✔ | `ec2:AssociateRouteTable` | custom | none | control |
+| `AssociateRouteTable` | L2 | ✔ | `ec2:AssociateRouteTable` | custom | none | control |
 | `AssociateSecurityGroupVpc` | L0 | — | `ec2:AssociateSecurityGroupVpc` | — | none | control |
 | `AssociateSubnetCidrBlock` | L0 | — | `ec2:AssociateSubnetCidrBlock` | — | none | control |
 | `AssociateTransitGatewayMulticastDomain` | L0 | — | `ec2:AssociateTransitGatewayMulticastDomain` | — | none | control |
@@ -804,14 +804,14 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `AssociateVpcCidrBlock` | L0 | — | `ec2:AssociateVpcCidrBlock` | — | none | control |
 | `AttachClassicLinkVpc` | L0 | — | `ec2:AttachClassicLinkVpc` | — | none | control |
 | `AttachImageWatermark` | L0 | — | `ec2:AttachImageWatermark` | — | none | control |
-| `AttachInternetGateway` | L1 | ✔ | `ec2:AttachInternetGateway` | custom | none | control |
+| `AttachInternetGateway` | L2 | ✔ | `ec2:AttachInternetGateway` | custom | none | control |
 | `AttachNetworkInterface` | L0 | — | `ec2:AttachNetworkInterface` | — | none | control |
 | `AttachVerifiedAccessTrustProvider` | L0 | — | `ec2:AttachVerifiedAccessTrustProvider` | — | none | control |
 | `AttachVolume` | L0 | — | `ec2:AttachVolume` | — | none | control |
 | `AttachVpnGateway` | L0 | — | `ec2:AttachVpnGateway` | — | none | control |
 | `AuthorizeClientVpnIngress` | L0 | — | `ec2:AuthorizeClientVpnIngress` | — | none | control |
-| `AuthorizeSecurityGroupEgress` | L1 | ✔ | `ec2:AuthorizeSecurityGroupEgress` | custom | none | control |
-| `AuthorizeSecurityGroupIngress` | L1 | ✔ | `ec2:AuthorizeSecurityGroupIngress` | custom | none | control |
+| `AuthorizeSecurityGroupEgress` | L2 | ✔ | `ec2:AuthorizeSecurityGroupEgress` | custom | none | control |
+| `AuthorizeSecurityGroupIngress` | L2 | ✔ | `ec2:AuthorizeSecurityGroupIngress` | custom | none | control |
 | `BatchModifyIpamRoutingPolicyRegistrations` | L0 | — | `ec2:BatchModifyIpamRoutingPolicyRegistrations` | — | none | control |
 | `BundleInstance` | L0 | — | `ec2:BundleInstance` | — | none | control |
 | `CancelBundleTask` | L0 | — | `ec2:CancelBundleTask` | — | none | control |
@@ -856,7 +856,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateInstanceConnectEndpoint` | L0 | — | `ec2:CreateInstanceConnectEndpoint` | — | none | control |
 | `CreateInstanceEventWindow` | L0 | — | `ec2:CreateInstanceEventWindow` | — | none | control |
 | `CreateInstanceExportTask` | L0 | — | `ec2:CreateInstanceExportTask` | — | none | control |
-| `CreateInternetGateway` | L1 | ✔ | `ec2:CreateInternetGateway` | internet_gateway:Create | none | control |
+| `CreateInternetGateway` | L2 | ✔ | `ec2:CreateInternetGateway` | internet_gateway:Create | none | control |
 | `CreateInterruptibleCapacityReservationAllocation` | L0 | — | `ec2:CreateInterruptibleCapacityReservationAllocation` | — | none | control |
 | `CreateIpam` | L0 | — | `ec2:CreateIpam` | — | none | control |
 | `CreateIpamExternalResourceVerificationToken` | L0 | — | `ec2:CreateIpamExternalResourceVerificationToken` | — | none | control |
@@ -881,7 +881,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateManagedPrefixList` | L0 | — | `ec2:CreateManagedPrefixList` | — | none | control |
 | `CreateMetricCategory` | L0 | — | `ec2:CreateMetricCategory` | — | none | control |
 | `CreateNatGateway` | L1 | ✔ | `ec2:CreateNatGateway` | custom | none | control |
-| `CreateNetworkAcl` | L1 | ✔ | `ec2:CreateNetworkAcl` | network_acl:Create | none | control |
+| `CreateNetworkAcl` | L2 | ✔ | `ec2:CreateNetworkAcl` | network_acl:Create | none | control |
 | `CreateNetworkAclEntry` | L0 | — | `ec2:CreateNetworkAclEntry` | — | none | control |
 | `CreateNetworkInsightsAccessScope` | L0 | — | `ec2:CreateNetworkInsightsAccessScope` | — | none | control |
 | `CreateNetworkInsightsPath` | L0 | — | `ec2:CreateNetworkInsightsPath` | — | none | control |
@@ -893,24 +893,24 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateReplaceRootVolumeTask` | L0 | — | `ec2:CreateReplaceRootVolumeTask` | — | none | control |
 | `CreateReservedInstancesListing` | L0 | — | `ec2:CreateReservedInstancesListing` | — | none | control |
 | `CreateRestoreImageTask` | L0 | — | `ec2:CreateRestoreImageTask` | — | none | control |
-| `CreateRoute` | L1 | ✔ | `ec2:CreateRoute` | custom | none | control |
+| `CreateRoute` | L2 | ✔ | `ec2:CreateRoute` | custom | none | control |
 | `CreateRouteServer` | L0 | — | `ec2:CreateRouteServer` | — | none | control |
 | `CreateRouteServerEndpoint` | L0 | — | `ec2:CreateRouteServerEndpoint` | — | none | control |
 | `CreateRouteServerPeer` | L0 | — | `ec2:CreateRouteServerPeer` | — | none | control |
-| `CreateRouteTable` | L1 | ✔ | `ec2:CreateRouteTable` | route_table:Create | none | control |
+| `CreateRouteTable` | L2 | ✔ | `ec2:CreateRouteTable` | route_table:Create | none | control |
 | `CreateSecondaryNetwork` | L0 | — | `ec2:CreateSecondaryNetwork` | — | none | control |
 | `CreateSecondaryNetworkAcl` | L0 | — | `ec2:CreateSecondaryNetworkAcl` | — | none | control |
 | `CreateSecondaryNetworkAclAssociation` | L0 | — | `ec2:CreateSecondaryNetworkAclAssociation` | — | none | control |
 | `CreateSecondaryNetworkAclEntries` | L0 | — | `ec2:CreateSecondaryNetworkAclEntries` | — | none | control |
 | `CreateSecondarySubnet` | L0 | — | `ec2:CreateSecondarySubnet` | — | none | control |
-| `CreateSecurityGroup` | L1 | ✔ | `ec2:CreateSecurityGroup` | security_group:Create | none | control |
+| `CreateSecurityGroup` | L2 | ✔ | `ec2:CreateSecurityGroup` | security_group:Create | none | control |
 | `CreateSnapshot` | L0 | — | `ec2:CreateSnapshot` | — | none | control |
 | `CreateSnapshots` | L0 | — | `ec2:CreateSnapshots` | — | none | control |
 | `CreateSpotDatafeedSubscription` | L0 | — | `ec2:CreateSpotDatafeedSubscription` | — | none | control |
 | `CreateStoreImageTask` | L0 | — | `ec2:CreateStoreImageTask` | — | none | control |
-| `CreateSubnet` | L1 | ✔ | `ec2:CreateSubnet` | subnet:Create | none | control |
+| `CreateSubnet` | L2 | ✔ | `ec2:CreateSubnet` | subnet:Create | none | control |
 | `CreateSubnetCidrReservation` | L0 | — | `ec2:CreateSubnetCidrReservation` | — | none | control |
-| `CreateTags` | L1 | ✔ | `ec2:CreateTags` | custom | none | control |
+| `CreateTags` | L2 | ✔ | `ec2:CreateTags` | custom | none | control |
 | `CreateTrafficMirrorFilter` | L0 | — | `ec2:CreateTrafficMirrorFilter` | — | none | control |
 | `CreateTrafficMirrorFilterRule` | L0 | — | `ec2:CreateTrafficMirrorFilterRule` | — | none | control |
 | `CreateTrafficMirrorSession` | L0 | — | `ec2:CreateTrafficMirrorSession` | — | none | control |
@@ -941,7 +941,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateVirtualEdgeNetworkGatewayRoutes` | L0 | — | `ec2:CreateVirtualEdgeNetworkGatewayRoutes` | — | none | control |
 | `CreateVirtualEdgeNetworkRouteServerPeer` | L0 | — | `ec2:CreateVirtualEdgeNetworkRouteServerPeer` | — | none | control |
 | `CreateVolume` | L0 | — | `ec2:CreateVolume` | — | none | control |
-| `CreateVpc` | L1 | ✔ | `ec2:CreateVpc` | vpc:Create | none | control |
+| `CreateVpc` | L2 | ✔ | `ec2:CreateVpc` | vpc:Create | none | control |
 | `CreateVpcBlockPublicAccessExclusion` | L0 | — | `ec2:CreateVpcBlockPublicAccessExclusion` | — | none | control |
 | `CreateVpcEncryptionControl` | L0 | — | `ec2:CreateVpcEncryptionControl` | — | none | control |
 | `CreateVpcEndpoint` | L1 | ✔ | `ec2:CreateVpcEndpoint` | custom | none | control |
@@ -969,7 +969,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteImageUsageReport` | L0 | — | `ec2:DeleteImageUsageReport` | — | none | control |
 | `DeleteInstanceConnectEndpoint` | L0 | — | `ec2:DeleteInstanceConnectEndpoint` | — | none | control |
 | `DeleteInstanceEventWindow` | L0 | — | `ec2:DeleteInstanceEventWindow` | — | none | control |
-| `DeleteInternetGateway` | L1 | ✔ | `ec2:DeleteInternetGateway` | internet_gateway:Delete | none | control |
+| `DeleteInternetGateway` | L2 | ✔ | `ec2:DeleteInternetGateway` | internet_gateway:Delete | none | control |
 | `DeleteIpam` | L0 | — | `ec2:DeleteIpam` | — | none | control |
 | `DeleteIpamExternalResourceVerificationToken` | L0 | — | `ec2:DeleteIpamExternalResourceVerificationToken` | — | none | control |
 | `DeleteIpamInternetRegistryAssociation` | L0 | — | `ec2:DeleteIpamInternetRegistryAssociation` | — | none | control |
@@ -992,7 +992,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteManagedPrefixList` | L0 | — | `ec2:DeleteManagedPrefixList` | — | none | control |
 | `DeleteMetricCategory` | L0 | — | `ec2:DeleteMetricCategory` | — | none | control |
 | `DeleteNatGateway` | L1 | ✔ | `ec2:DeleteNatGateway` | custom | none | control |
-| `DeleteNetworkAcl` | L1 | ✔ | `ec2:DeleteNetworkAcl` | network_acl:Delete | none | control |
+| `DeleteNetworkAcl` | L2 | ✔ | `ec2:DeleteNetworkAcl` | network_acl:Delete | none | control |
 | `DeleteNetworkAclEntry` | L0 | — | `ec2:DeleteNetworkAclEntry` | — | none | control |
 | `DeleteNetworkInsightsAccessScope` | L0 | — | `ec2:DeleteNetworkInsightsAccessScope` | — | none | control |
 | `DeleteNetworkInsightsAccessScopeAnalysis` | L0 | — | `ec2:DeleteNetworkInsightsAccessScopeAnalysis` | — | none | control |
@@ -1004,22 +1004,22 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeletePlacementGroup` | L0 | — | `ec2:DeletePlacementGroup` | — | none | control |
 | `DeletePublicIpv4Pool` | L0 | — | `ec2:DeletePublicIpv4Pool` | — | none | control |
 | `DeleteQueuedReservedInstances` | L0 | — | `ec2:DeleteQueuedReservedInstances` | — | none | control |
-| `DeleteRoute` | L1 | ✔ | `ec2:DeleteRoute` | custom | none | control |
+| `DeleteRoute` | L2 | ✔ | `ec2:DeleteRoute` | custom | none | control |
 | `DeleteRouteServer` | L0 | — | `ec2:DeleteRouteServer` | — | none | control |
 | `DeleteRouteServerEndpoint` | L0 | — | `ec2:DeleteRouteServerEndpoint` | — | none | control |
 | `DeleteRouteServerPeer` | L0 | — | `ec2:DeleteRouteServerPeer` | — | none | control |
-| `DeleteRouteTable` | L1 | ✔ | `ec2:DeleteRouteTable` | route_table:Delete | none | control |
+| `DeleteRouteTable` | L2 | ✔ | `ec2:DeleteRouteTable` | route_table:Delete | none | control |
 | `DeleteSecondaryNetwork` | L0 | — | `ec2:DeleteSecondaryNetwork` | — | none | control |
 | `DeleteSecondaryNetworkAcl` | L0 | — | `ec2:DeleteSecondaryNetworkAcl` | — | none | control |
 | `DeleteSecondaryNetworkAclAssociation` | L0 | — | `ec2:DeleteSecondaryNetworkAclAssociation` | — | none | control |
 | `DeleteSecondaryNetworkAclEntries` | L0 | — | `ec2:DeleteSecondaryNetworkAclEntries` | — | none | control |
 | `DeleteSecondarySubnet` | L0 | — | `ec2:DeleteSecondarySubnet` | — | none | control |
-| `DeleteSecurityGroup` | L1 | ✔ | `ec2:DeleteSecurityGroup` | security_group:Delete | none | control |
+| `DeleteSecurityGroup` | L2 | ✔ | `ec2:DeleteSecurityGroup` | security_group:Delete | none | control |
 | `DeleteSnapshot` | L0 | — | `ec2:DeleteSnapshot` | — | none | control |
 | `DeleteSpotDatafeedSubscription` | L0 | — | `ec2:DeleteSpotDatafeedSubscription` | — | none | control |
-| `DeleteSubnet` | L1 | ✔ | `ec2:DeleteSubnet` | subnet:Delete | none | control |
+| `DeleteSubnet` | L2 | ✔ | `ec2:DeleteSubnet` | subnet:Delete | none | control |
 | `DeleteSubnetCidrReservation` | L0 | — | `ec2:DeleteSubnetCidrReservation` | — | none | control |
-| `DeleteTags` | L1 | ✔ | `ec2:DeleteTags` | custom | none | control |
+| `DeleteTags` | L2 | ✔ | `ec2:DeleteTags` | custom | none | control |
 | `DeleteTrafficMirrorFilter` | L0 | — | `ec2:DeleteTrafficMirrorFilter` | — | none | control |
 | `DeleteTrafficMirrorFilterRule` | L0 | — | `ec2:DeleteTrafficMirrorFilterRule` | — | none | control |
 | `DeleteTrafficMirrorSession` | L0 | — | `ec2:DeleteTrafficMirrorSession` | — | none | control |
@@ -1051,7 +1051,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteVirtualEdgeNetworkGatewayRoutes` | L0 | — | `ec2:DeleteVirtualEdgeNetworkGatewayRoutes` | — | none | control |
 | `DeleteVirtualEdgeNetworkRouteServerPeer` | L0 | — | `ec2:DeleteVirtualEdgeNetworkRouteServerPeer` | — | none | control |
 | `DeleteVolume` | L0 | — | `ec2:DeleteVolume` | — | none | control |
-| `DeleteVpc` | L1 | ✔ | `ec2:DeleteVpc` | vpc:Delete | none | control |
+| `DeleteVpc` | L2 | ✔ | `ec2:DeleteVpc` | vpc:Delete | none | control |
 | `DeleteVpcBlockPublicAccessExclusion` | L0 | — | `ec2:DeleteVpcBlockPublicAccessExclusion` | — | none | control |
 | `DeleteVpcEncryptionControl` | L0 | — | `ec2:DeleteVpcEncryptionControl` | — | none | control |
 | `DeleteVpcEndpointConnectionNotifications` | L0 | — | `ec2:DeleteVpcEndpointConnectionNotifications` | — | none | control |
@@ -1079,7 +1079,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeApplicationStatus` | L0 | — | `ec2:DescribeApplicationStatus` | — | none | control |
 | `DescribeApplicationStatusCheckAssociations` | L0 | — | `ec2:DescribeApplicationStatusCheckAssociations` | — | none | control |
 | `DescribeApplicationStatusChecks` | L0 | — | `ec2:DescribeApplicationStatusChecks` | — | none | control |
-| `DescribeAvailabilityZones` | L1 | ✔ | `ec2:DescribeAvailabilityZones` | custom | none | control |
+| `DescribeAvailabilityZones` | L2 | ✔ | `ec2:DescribeAvailabilityZones` | custom | none | control |
 | `DescribeAwsNetworkPerformanceMetricSubscriptions` | L0 | — | `ec2:DescribeAwsNetworkPerformanceMetricSubscriptions` | — | none | control |
 | `DescribeBundleTasks` | L0 | — | `ec2:DescribeBundleTasks` | — | none | control |
 | `DescribeByoipCidrs` | L0 | — | `ec2:DescribeByoipCidrs` | — | none | control |
@@ -1145,7 +1145,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeInstanceTypeOfferings` | L0 | — | `ec2:DescribeInstanceTypeOfferings` | — | none | control |
 | `DescribeInstanceTypes` | L1 | ✔ | `ec2:DescribeInstanceTypes` | custom | none | control |
 | `DescribeInstances` | L1 | ✔ | `ec2:DescribeInstances` | custom | none | control |
-| `DescribeInternetGateways` | L1 | ✔ | `ec2:DescribeInternetGateways` | internet_gateway:List | none | control |
+| `DescribeInternetGateways` | L2 | ✔ | `ec2:DescribeInternetGateways` | internet_gateway:List | none | control |
 | `DescribeIpamByoasn` | L0 | — | `ec2:DescribeIpamByoasn` | — | none | control |
 | `DescribeIpamExternalResourceVerificationTokens` | L0 | — | `ec2:DescribeIpamExternalResourceVerificationTokens` | — | none | control |
 | `DescribeIpamInternetRegistryAssociations` | L0 | — | `ec2:DescribeIpamInternetRegistryAssociations` | — | none | control |
@@ -1175,7 +1175,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeMetricCategories` | L0 | — | `ec2:DescribeMetricCategories` | — | none | control |
 | `DescribeMovingAddresses` | L0 | — | `ec2:DescribeMovingAddresses` | — | none | control |
 | `DescribeNatGateways` | L1 | ✔ | `ec2:DescribeNatGateways` | nat_gateway:List | none | control |
-| `DescribeNetworkAcls` | L1 | ✔ | `ec2:DescribeNetworkAcls` | network_acl:List | none | control |
+| `DescribeNetworkAcls` | L2 | ✔ | `ec2:DescribeNetworkAcls` | network_acl:List | none | control |
 | `DescribeNetworkInsightsAccessScopeAnalyses` | L0 | — | `ec2:DescribeNetworkInsightsAccessScopeAnalyses` | — | none | control |
 | `DescribeNetworkInsightsAccessScopes` | L0 | — | `ec2:DescribeNetworkInsightsAccessScopes` | — | none | control |
 | `DescribeNetworkInsightsAnalyses` | L0 | — | `ec2:DescribeNetworkInsightsAnalyses` | — | none | control |
@@ -1199,7 +1199,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeRouteServerEndpoints` | L0 | — | `ec2:DescribeRouteServerEndpoints` | — | none | control |
 | `DescribeRouteServerPeers` | L0 | — | `ec2:DescribeRouteServerPeers` | — | none | control |
 | `DescribeRouteServers` | L0 | — | `ec2:DescribeRouteServers` | — | none | control |
-| `DescribeRouteTables` | L1 | ✔ | `ec2:DescribeRouteTables` | route_table:List | none | control |
+| `DescribeRouteTables` | L2 | ✔ | `ec2:DescribeRouteTables` | route_table:List | none | control |
 | `DescribeScheduledInstanceAvailability` | L0 | — | `ec2:DescribeScheduledInstanceAvailability` | — | none | control |
 | `DescribeScheduledInstances` | L0 | — | `ec2:DescribeScheduledInstances` | — | none | control |
 | `DescribeSecondaryInterfaces` | L0 | — | `ec2:DescribeSecondaryInterfaces` | — | none | control |
@@ -1209,9 +1209,9 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeSecondaryNetworks` | L0 | — | `ec2:DescribeSecondaryNetworks` | — | none | control |
 | `DescribeSecondarySubnets` | L0 | — | `ec2:DescribeSecondarySubnets` | — | none | control |
 | `DescribeSecurityGroupReferences` | L0 | — | `ec2:DescribeSecurityGroupReferences` | — | none | control |
-| `DescribeSecurityGroupRules` | L1 | ✔ | `ec2:DescribeSecurityGroupRules` | security_group_rule:List | none | control |
+| `DescribeSecurityGroupRules` | L2 | ✔ | `ec2:DescribeSecurityGroupRules` | security_group_rule:List | none | control |
 | `DescribeSecurityGroupVpcAssociations` | L0 | — | `ec2:DescribeSecurityGroupVpcAssociations` | — | none | control |
-| `DescribeSecurityGroups` | L1 | ✔ | `ec2:DescribeSecurityGroups` | security_group:List | none | control |
+| `DescribeSecurityGroups` | L2 | ✔ | `ec2:DescribeSecurityGroups` | security_group:List | none | control |
 | `DescribeServiceLinkVirtualInterfaces` | L0 | — | `ec2:DescribeServiceLinkVirtualInterfaces` | — | none | control |
 | `DescribeSnapshotAttribute` | L0 | — | `ec2:DescribeSnapshotAttribute` | — | none | control |
 | `DescribeSnapshotTierStatus` | L0 | — | `ec2:DescribeSnapshotTierStatus` | — | none | control |
@@ -1224,8 +1224,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeSpotPriceHistory` | L0 | — | `ec2:DescribeSpotPriceHistory` | — | none | control |
 | `DescribeStaleSecurityGroups` | L0 | — | `ec2:DescribeStaleSecurityGroups` | — | none | control |
 | `DescribeStoreImageTasks` | L0 | — | `ec2:DescribeStoreImageTasks` | — | none | control |
-| `DescribeSubnets` | L1 | ✔ | `ec2:DescribeSubnets` | subnet:List | none | control |
-| `DescribeTags` | L1 | ✔ | `ec2:DescribeTags` | custom | none | control |
+| `DescribeSubnets` | L2 | ✔ | `ec2:DescribeSubnets` | subnet:List | none | control |
+| `DescribeTags` | L2 | ✔ | `ec2:DescribeTags` | custom | none | control |
 | `DescribeTrafficMirrorFilterRules` | L0 | — | `ec2:DescribeTrafficMirrorFilterRules` | — | none | control |
 | `DescribeTrafficMirrorFilters` | L0 | — | `ec2:DescribeTrafficMirrorFilters` | — | none | control |
 | `DescribeTrafficMirrorSessions` | L0 | — | `ec2:DescribeTrafficMirrorSessions` | — | none | control |
@@ -1260,7 +1260,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeVolumeStatus` | L0 | — | `ec2:DescribeVolumeStatus` | — | none | control |
 | `DescribeVolumes` | L1 | ✔ | `ec2:DescribeVolumes` | volume:List | none | control |
 | `DescribeVolumesModifications` | L0 | — | `ec2:DescribeVolumesModifications` | — | none | control |
-| `DescribeVpcAttribute` | L1 | ✔ | `ec2:DescribeVpcAttribute` | custom | none | control |
+| `DescribeVpcAttribute` | L2 | ✔ | `ec2:DescribeVpcAttribute` | custom | none | control |
 | `DescribeVpcBlockPublicAccessExclusions` | L0 | — | `ec2:DescribeVpcBlockPublicAccessExclusions` | — | none | control |
 | `DescribeVpcBlockPublicAccessOptions` | L0 | — | `ec2:DescribeVpcBlockPublicAccessOptions` | — | none | control |
 | `DescribeVpcClassicLink` | L0 | — | `ec2:DescribeVpcClassicLink` | — | none | control |
@@ -1274,13 +1274,13 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeVpcEndpointServices` | L0 | — | `ec2:DescribeVpcEndpointServices` | — | none | control |
 | `DescribeVpcEndpoints` | L1 | ✔ | `ec2:DescribeVpcEndpoints` | vpc_endpoint:List | none | control |
 | `DescribeVpcPeeringConnections` | L0 | — | `ec2:DescribeVpcPeeringConnections` | — | none | control |
-| `DescribeVpcs` | L1 | ✔ | `ec2:DescribeVpcs` | vpc:List | none | control |
+| `DescribeVpcs` | L2 | ✔ | `ec2:DescribeVpcs` | vpc:List | none | control |
 | `DescribeVpnConcentrators` | L0 | — | `ec2:DescribeVpnConcentrators` | — | none | control |
 | `DescribeVpnConnections` | L0 | — | `ec2:DescribeVpnConnections` | — | none | control |
 | `DescribeVpnGateways` | L0 | — | `ec2:DescribeVpnGateways` | — | none | control |
 | `DetachClassicLinkVpc` | L0 | — | `ec2:DetachClassicLinkVpc` | — | none | control |
 | `DetachImageWatermark` | L0 | — | `ec2:DetachImageWatermark` | — | none | control |
-| `DetachInternetGateway` | L1 | ✔ | `ec2:DetachInternetGateway` | custom | none | control |
+| `DetachInternetGateway` | L2 | ✔ | `ec2:DetachInternetGateway` | custom | none | control |
 | `DetachNetworkInterface` | L0 | — | `ec2:DetachNetworkInterface` | — | none | control |
 | `DetachVerifiedAccessTrustProvider` | L0 | — | `ec2:DetachVerifiedAccessTrustProvider` | — | none | control |
 | `DetachVolume` | L0 | — | `ec2:DetachVolume` | — | none | control |
@@ -1322,7 +1322,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DisassociateNatGatewayAddress` | L0 | — | `ec2:DisassociateNatGatewayAddress` | — | none | control |
 | `DisassociateNetworkingFlexCostAllocationPolicy` | L0 | — | `ec2:DisassociateNetworkingFlexCostAllocationPolicy` | — | none | control |
 | `DisassociateRouteServer` | L0 | — | `ec2:DisassociateRouteServer` | — | none | control |
-| `DisassociateRouteTable` | L1 | ✔ | `ec2:DisassociateRouteTable` | custom | none | control |
+| `DisassociateRouteTable` | L2 | ✔ | `ec2:DisassociateRouteTable` | custom | none | control |
 | `DisassociateSecurityGroupVpc` | L0 | — | `ec2:DisassociateSecurityGroupVpc` | — | none | control |
 | `DisassociateSubnetCidrBlock` | L0 | — | `ec2:DisassociateSubnetCidrBlock` | — | none | control |
 | `DisassociateTransitGatewayMulticastDomain` | L0 | — | `ec2:DisassociateTransitGatewayMulticastDomain` | — | none | control |
@@ -1509,7 +1509,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifySnapshotAttribute` | L0 | — | `ec2:ModifySnapshotAttribute` | — | none | control |
 | `ModifySnapshotTier` | L0 | — | `ec2:ModifySnapshotTier` | — | none | control |
 | `ModifySpotFleetRequest` | L0 | — | `ec2:ModifySpotFleetRequest` | — | none | control |
-| `ModifySubnetAttribute` | L1 | ✔ | `ec2:ModifySubnetAttribute` | custom | none | control |
+| `ModifySubnetAttribute` | L2 | ✔ | `ec2:ModifySubnetAttribute` | custom | none | control |
 | `ModifyTrafficMirrorFilterNetworkServices` | L0 | — | `ec2:ModifyTrafficMirrorFilterNetworkServices` | — | none | control |
 | `ModifyTrafficMirrorFilterRule` | L0 | — | `ec2:ModifyTrafficMirrorFilterRule` | — | none | control |
 | `ModifyTrafficMirrorSession` | L0 | — | `ec2:ModifyTrafficMirrorSession` | — | none | control |
@@ -1530,7 +1530,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyVerifiedAccessTrustProvider` | L0 | — | `ec2:ModifyVerifiedAccessTrustProvider` | — | none | control |
 | `ModifyVolume` | L0 | — | `ec2:ModifyVolume` | — | none | control |
 | `ModifyVolumeAttribute` | L0 | — | `ec2:ModifyVolumeAttribute` | — | none | control |
-| `ModifyVpcAttribute` | L1 | ✔ | `ec2:ModifyVpcAttribute` | custom | none | control |
+| `ModifyVpcAttribute` | L2 | ✔ | `ec2:ModifyVpcAttribute` | custom | none | control |
 | `ModifyVpcBlockPublicAccessExclusion` | L0 | — | `ec2:ModifyVpcBlockPublicAccessExclusion` | — | none | control |
 | `ModifyVpcBlockPublicAccessOptions` | L0 | — | `ec2:ModifyVpcBlockPublicAccessOptions` | — | none | control |
 | `ModifyVpcEncryptionControl` | L0 | — | `ec2:ModifyVpcEncryptionControl` | — | none | control |
@@ -1580,7 +1580,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ReplaceImageInstanceTypeSpecification` | L0 | — | `ec2:ReplaceImageInstanceTypeSpecification` | — | none | control |
 | `ReplaceNetworkAclAssociation` | L0 | — | `ec2:ReplaceNetworkAclAssociation` | — | none | control |
 | `ReplaceNetworkAclEntry` | L0 | — | `ec2:ReplaceNetworkAclEntry` | — | none | control |
-| `ReplaceRoute` | L1 | ✔ | `ec2:ReplaceRoute` | custom | none | control |
+| `ReplaceRoute` | L2 | ✔ | `ec2:ReplaceRoute` | custom | none | control |
 | `ReplaceRouteTableAssociation` | L0 | — | `ec2:ReplaceRouteTableAssociation` | — | none | control |
 | `ReplaceTransitGatewayRoute` | L0 | — | `ec2:ReplaceTransitGatewayRoute` | — | none | control |
 | `ReplaceVpnTunnel` | L0 | — | `ec2:ReplaceVpnTunnel` | — | none | control |
@@ -1601,8 +1601,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `RestoreSnapshotTier` | L0 | — | `ec2:RestoreSnapshotTier` | — | none | control |
 | `RestoreVolumeFromRecycleBin` | L0 | — | `ec2:RestoreVolumeFromRecycleBin` | — | none | control |
 | `RevokeClientVpnIngress` | L0 | — | `ec2:RevokeClientVpnIngress` | — | none | control |
-| `RevokeSecurityGroupEgress` | L1 | ✔ | `ec2:RevokeSecurityGroupEgress` | custom | none | control |
-| `RevokeSecurityGroupIngress` | L1 | ✔ | `ec2:RevokeSecurityGroupIngress` | custom | none | control |
+| `RevokeSecurityGroupEgress` | L2 | ✔ | `ec2:RevokeSecurityGroupEgress` | custom | none | control |
+| `RevokeSecurityGroupIngress` | L2 | ✔ | `ec2:RevokeSecurityGroupIngress` | custom | none | control |
 | `RunInstances` | L1 | ✔ | `ec2:RunInstances` | custom | none | control |
 | `RunScheduledInstances` | L0 | — | `ec2:RunScheduledInstances` | — | none | control |
 | `SearchLocalGatewayRoutes` | L0 | — | `ec2:SearchLocalGatewayRoutes` | — | none | control |
@@ -1877,78 +1877,78 @@ ElastiCache — `mcle-svc-aws-elasticache` — spec `specs/aws/api/elasticache.j
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `AddTagsToResource` | L1 | ✔ | `elasticache:AddTagsToResource` | custom | none | control |
+| `AddTagsToResource` | L2 | ✔ | `elasticache:AddTagsToResource` | custom | none | control |
 | `AuthorizeCacheSecurityGroupIngress` | L0 | — | `elasticache:AuthorizeCacheSecurityGroupIngress` | — | none | control |
 | `BatchApplyUpdateAction` | L0 | — | `elasticache:BatchApplyUpdateAction` | — | none | control |
 | `BatchStopUpdateAction` | L0 | — | `elasticache:BatchStopUpdateAction` | — | none | control |
 | `CompleteMigration` | L0 | — | `elasticache:CompleteMigration` | — | none | control |
 | `CopyServerlessCacheSnapshot` | L0 | — | `elasticache:CopyServerlessCacheSnapshot` | — | none | control |
 | `CopySnapshot` | L0 | — | `elasticache:CopySnapshot` | — | none | control |
-| `CreateCacheCluster` | L1 | ✔ | `elasticache:CreateCacheCluster` | custom | none | control |
-| `CreateCacheParameterGroup` | L1 | ✔ | `elasticache:CreateCacheParameterGroup` | custom | none | control |
+| `CreateCacheCluster` | L2 | ✔ | `elasticache:CreateCacheCluster` | custom | none | control |
+| `CreateCacheParameterGroup` | L2 | ✔ | `elasticache:CreateCacheParameterGroup` | custom | none | control |
 | `CreateCacheSecurityGroup` | L0 | — | `elasticache:CreateCacheSecurityGroup` | — | none | control |
-| `CreateCacheSubnetGroup` | L1 | ✔ | `elasticache:CreateCacheSubnetGroup` | custom | none | control |
+| `CreateCacheSubnetGroup` | L2 | ✔ | `elasticache:CreateCacheSubnetGroup` | custom | none | control |
 | `CreateGlobalReplicationGroup` | L0 | — | `elasticache:CreateGlobalReplicationGroup` | — | none | control |
-| `CreateReplicationGroup` | L1 | ✔ | `elasticache:CreateReplicationGroup` | custom | none | control |
-| `CreateServerlessCache` | L1 | ✔ | `elasticache:CreateServerlessCache` | custom | none | control |
+| `CreateReplicationGroup` | L2 | ✔ | `elasticache:CreateReplicationGroup` | custom | none | control |
+| `CreateServerlessCache` | L2 | ✔ | `elasticache:CreateServerlessCache` | custom | none | control |
 | `CreateServerlessCacheSnapshot` | L0 | — | `elasticache:CreateServerlessCacheSnapshot` | — | none | control |
 | `CreateSnapshot` | L0 | — | `elasticache:CreateSnapshot` | — | none | control |
-| `CreateUser` | L1 | ✔ | `elasticache:CreateUser` | custom | none | control |
-| `CreateUserGroup` | L1 | ✔ | `elasticache:CreateUserGroup` | custom | none | control |
+| `CreateUser` | L2 | ✔ | `elasticache:CreateUser` | custom | none | control |
+| `CreateUserGroup` | L2 | ✔ | `elasticache:CreateUserGroup` | custom | none | control |
 | `DecreaseNodeGroupsInGlobalReplicationGroup` | L0 | — | `elasticache:DecreaseNodeGroupsInGlobalReplicationGroup` | — | none | control |
-| `DecreaseReplicaCount` | L1 | ✔ | `elasticache:DecreaseReplicaCount` | custom | none | control |
-| `DeleteCacheCluster` | L1 | ✔ | `elasticache:DeleteCacheCluster` | custom | none | control |
-| `DeleteCacheParameterGroup` | L1 | ✔ | `elasticache:DeleteCacheParameterGroup` | custom | none | control |
+| `DecreaseReplicaCount` | L2 | ✔ | `elasticache:DecreaseReplicaCount` | custom | none | control |
+| `DeleteCacheCluster` | L2 | ✔ | `elasticache:DeleteCacheCluster` | custom | none | control |
+| `DeleteCacheParameterGroup` | L2 | ✔ | `elasticache:DeleteCacheParameterGroup` | custom | none | control |
 | `DeleteCacheSecurityGroup` | L0 | — | `elasticache:DeleteCacheSecurityGroup` | — | none | control |
-| `DeleteCacheSubnetGroup` | L1 | ✔ | `elasticache:DeleteCacheSubnetGroup` | custom | none | control |
+| `DeleteCacheSubnetGroup` | L2 | ✔ | `elasticache:DeleteCacheSubnetGroup` | custom | none | control |
 | `DeleteGlobalReplicationGroup` | L0 | — | `elasticache:DeleteGlobalReplicationGroup` | — | none | control |
-| `DeleteReplicationGroup` | L1 | ✔ | `elasticache:DeleteReplicationGroup` | custom | none | control |
-| `DeleteServerlessCache` | L1 | ✔ | `elasticache:DeleteServerlessCache` | custom | none | control |
+| `DeleteReplicationGroup` | L2 | ✔ | `elasticache:DeleteReplicationGroup` | custom | none | control |
+| `DeleteServerlessCache` | L2 | ✔ | `elasticache:DeleteServerlessCache` | custom | none | control |
 | `DeleteServerlessCacheSnapshot` | L0 | — | `elasticache:DeleteServerlessCacheSnapshot` | — | none | control |
 | `DeleteSnapshot` | L0 | — | `elasticache:DeleteSnapshot` | — | none | control |
-| `DeleteUser` | L1 | ✔ | `elasticache:DeleteUser` | custom | none | control |
-| `DeleteUserGroup` | L1 | ✔ | `elasticache:DeleteUserGroup` | custom | none | control |
-| `DescribeCacheClusters` | L1 | ✔ | `elasticache:DescribeCacheClusters` | custom | none | control |
-| `DescribeCacheEngineVersions` | L1 | ✔ | `elasticache:DescribeCacheEngineVersions` | custom | none | control |
-| `DescribeCacheParameterGroups` | L1 | ✔ | `elasticache:DescribeCacheParameterGroups` | custom | none | control |
-| `DescribeCacheParameters` | L1 | ✔ | `elasticache:DescribeCacheParameters` | custom | none | control |
+| `DeleteUser` | L2 | ✔ | `elasticache:DeleteUser` | custom | none | control |
+| `DeleteUserGroup` | L2 | ✔ | `elasticache:DeleteUserGroup` | custom | none | control |
+| `DescribeCacheClusters` | L2 | ✔ | `elasticache:DescribeCacheClusters` | custom | none | control |
+| `DescribeCacheEngineVersions` | L2 | ✔ | `elasticache:DescribeCacheEngineVersions` | custom | none | control |
+| `DescribeCacheParameterGroups` | L2 | ✔ | `elasticache:DescribeCacheParameterGroups` | custom | none | control |
+| `DescribeCacheParameters` | L2 | ✔ | `elasticache:DescribeCacheParameters` | custom | none | control |
 | `DescribeCacheSecurityGroups` | L0 | — | `elasticache:DescribeCacheSecurityGroups` | — | none | control |
-| `DescribeCacheSubnetGroups` | L1 | ✔ | `elasticache:DescribeCacheSubnetGroups` | custom | none | control |
+| `DescribeCacheSubnetGroups` | L2 | ✔ | `elasticache:DescribeCacheSubnetGroups` | custom | none | control |
 | `DescribeEngineDefaultParameters` | L0 | — | `elasticache:DescribeEngineDefaultParameters` | — | none | control |
 | `DescribeEvents` | L0 | — | `elasticache:DescribeEvents` | — | none | control |
 | `DescribeGlobalReplicationGroups` | L0 | — | `elasticache:DescribeGlobalReplicationGroups` | — | none | control |
-| `DescribeReplicationGroups` | L1 | ✔ | `elasticache:DescribeReplicationGroups` | custom | none | control |
+| `DescribeReplicationGroups` | L2 | ✔ | `elasticache:DescribeReplicationGroups` | custom | none | control |
 | `DescribeReservedCacheNodes` | L0 | — | `elasticache:DescribeReservedCacheNodes` | — | none | control |
 | `DescribeReservedCacheNodesOfferings` | L0 | — | `elasticache:DescribeReservedCacheNodesOfferings` | — | none | control |
 | `DescribeServerlessCacheSnapshots` | L0 | — | `elasticache:DescribeServerlessCacheSnapshots` | — | none | control |
-| `DescribeServerlessCaches` | L1 | ✔ | `elasticache:DescribeServerlessCaches` | custom | none | control |
+| `DescribeServerlessCaches` | L2 | ✔ | `elasticache:DescribeServerlessCaches` | custom | none | control |
 | `DescribeServiceUpdates` | L0 | — | `elasticache:DescribeServiceUpdates` | — | none | control |
 | `DescribeSnapshots` | L0 | — | `elasticache:DescribeSnapshots` | — | none | control |
 | `DescribeUpdateActions` | L0 | — | `elasticache:DescribeUpdateActions` | — | none | control |
-| `DescribeUserGroups` | L1 | ✔ | `elasticache:DescribeUserGroups` | custom | none | control |
-| `DescribeUsers` | L1 | ✔ | `elasticache:DescribeUsers` | custom | none | control |
+| `DescribeUserGroups` | L2 | ✔ | `elasticache:DescribeUserGroups` | custom | none | control |
+| `DescribeUsers` | L2 | ✔ | `elasticache:DescribeUsers` | custom | none | control |
 | `DisassociateGlobalReplicationGroup` | L0 | — | `elasticache:DisassociateGlobalReplicationGroup` | — | none | control |
 | `ExportServerlessCacheSnapshot` | L0 | — | `elasticache:ExportServerlessCacheSnapshot` | — | none | control |
 | `FailoverGlobalReplicationGroup` | L0 | — | `elasticache:FailoverGlobalReplicationGroup` | — | none | control |
 | `IncreaseNodeGroupsInGlobalReplicationGroup` | L0 | — | `elasticache:IncreaseNodeGroupsInGlobalReplicationGroup` | — | none | control |
-| `IncreaseReplicaCount` | L1 | ✔ | `elasticache:IncreaseReplicaCount` | custom | none | control |
+| `IncreaseReplicaCount` | L2 | ✔ | `elasticache:IncreaseReplicaCount` | custom | none | control |
 | `ListAllowedNodeTypeModifications` | L0 | — | `elasticache:ListAllowedNodeTypeModifications` | — | none | control |
-| `ListTagsForResource` | L1 | ✔ | `elasticache:ListTagsForResource` | custom | none | control |
-| `ModifyCacheCluster` | L1 | ✔ | `elasticache:ModifyCacheCluster` | custom | none | control |
-| `ModifyCacheParameterGroup` | L1 | ✔ | `elasticache:ModifyCacheParameterGroup` | custom | none | control |
-| `ModifyCacheSubnetGroup` | L1 | ✔ | `elasticache:ModifyCacheSubnetGroup` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `elasticache:ListTagsForResource` | custom | none | control |
+| `ModifyCacheCluster` | L2 | ✔ | `elasticache:ModifyCacheCluster` | custom | none | control |
+| `ModifyCacheParameterGroup` | L2 | ✔ | `elasticache:ModifyCacheParameterGroup` | custom | none | control |
+| `ModifyCacheSubnetGroup` | L2 | ✔ | `elasticache:ModifyCacheSubnetGroup` | custom | none | control |
 | `ModifyGlobalReplicationGroup` | L0 | — | `elasticache:ModifyGlobalReplicationGroup` | — | none | control |
-| `ModifyReplicationGroup` | L1 | ✔ | `elasticache:ModifyReplicationGroup` | custom | none | control |
+| `ModifyReplicationGroup` | L2 | ✔ | `elasticache:ModifyReplicationGroup` | custom | none | control |
 | `ModifyReplicationGroupShardConfiguration` | L0 | — | `elasticache:ModifyReplicationGroupShardConfiguration` | — | none | control |
-| `ModifyServerlessCache` | L1 | ✔ | `elasticache:ModifyServerlessCache` | custom | none | control |
-| `ModifyUser` | L1 | ✔ | `elasticache:ModifyUser` | custom | none | control |
-| `ModifyUserGroup` | L1 | ✔ | `elasticache:ModifyUserGroup` | custom | none | control |
+| `ModifyServerlessCache` | L2 | ✔ | `elasticache:ModifyServerlessCache` | custom | none | control |
+| `ModifyUser` | L2 | ✔ | `elasticache:ModifyUser` | custom | none | control |
+| `ModifyUserGroup` | L2 | ✔ | `elasticache:ModifyUserGroup` | custom | none | control |
 | `PrepareMigration` | L0 | — | `elasticache:PrepareMigration` | — | none | control |
 | `PurchaseReservedCacheNodesOffering` | L0 | — | `elasticache:PurchaseReservedCacheNodesOffering` | — | none | control |
 | `RebalanceSlotsInGlobalReplicationGroup` | L0 | — | `elasticache:RebalanceSlotsInGlobalReplicationGroup` | — | none | control |
 | `RebootCacheCluster` | L0 | — | `elasticache:RebootCacheCluster` | — | none | control |
-| `RemoveTagsFromResource` | L1 | ✔ | `elasticache:RemoveTagsFromResource` | custom | none | control |
-| `ResetCacheParameterGroup` | L1 | ✔ | `elasticache:ResetCacheParameterGroup` | custom | none | control |
+| `RemoveTagsFromResource` | L2 | ✔ | `elasticache:RemoveTagsFromResource` | custom | none | control |
+| `ResetCacheParameterGroup` | L2 | ✔ | `elasticache:ResetCacheParameterGroup` | custom | none | control |
 | `RevokeCacheSecurityGroupIngress` | L0 | — | `elasticache:RevokeCacheSecurityGroupIngress` | — | none | control |
 | `StartMigration` | L0 | — | `elasticache:StartMigration` | — | none | control |
 | `StopMigration` | L0 | — | `elasticache:StopMigration` | — | none | control |

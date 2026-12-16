@@ -162,6 +162,26 @@ fn strings(v: Option<&Value>) -> Vec<String> {
         .collect()
 }
 
+/// A representative subset of the engine parameters a cache parameter group reports.
+fn default_parameters(family: &str) -> &'static [(&'static str, &'static str)] {
+    if family.starts_with("memcached") {
+        &[
+            ("max_item_size", "1048576"),
+            ("chunk_size", "48"),
+            ("chunk_size_growth_factor", "1.25"),
+            ("cas_disabled", "0"),
+        ]
+    } else {
+        &[
+            ("maxmemory-policy", "volatile-lru"),
+            ("timeout", "0"),
+            ("tcp-keepalive", "300"),
+            ("databases", "16"),
+            ("notify-keyspace-events", ""),
+        ]
+    }
+}
+
 fn account_region(ctx: &RequestContext) -> (String, String) {
     match &ctx.scope {
         Scope::Aws { account, region } => (account.clone(), region.clone()),
@@ -427,18 +447,30 @@ impl ElastiCache {
             "DescribeCacheParameters" => {
                 let rec = self.find(ctx, PARAMETER_GROUP, name)?;
                 let source = str_of(b, "Source");
-                let params: Vec<Value> = rec.body["_parameters"]
+                let overrides = rec.body["_parameters"]
                     .as_object()
-                    .into_iter()
-                    .flatten()
-                    .filter(|_| source.is_empty() || source == "user")
-                    .map(|(k, v)| {
-                        json!({
+                    .cloned()
+                    .unwrap_or_default();
+                let family = str_of(&rec.body, "CacheParameterGroupFamily");
+                let mut params: Vec<Value> = Vec::new();
+                for (k, default) in default_parameters(family) {
+                    let user = overrides.get(*k);
+                    params.push(json!({
+                        "ParameterName": k, "ParameterValue": user.cloned().unwrap_or(json!(default)),
+                        "Source": if user.is_some() { "user" } else { "system" },
+                        "DataType": "string", "IsModifiable": true, "ChangeType": "immediate",
+                        "MinimumEngineVersion": "2.6.13",
+                    }));
+                }
+                for (k, v) in &overrides {
+                    if !params.iter().any(|p| p["ParameterName"] == k.as_str()) {
+                        params.push(json!({
                             "ParameterName": k, "ParameterValue": v, "Source": "user", "DataType": "string",
                             "IsModifiable": true, "ChangeType": "immediate", "MinimumEngineVersion": "2.6.13",
-                        })
-                    })
-                    .collect();
+                        }));
+                    }
+                }
+                params.retain(|p| source.is_empty() || p["Source"] == source);
                 Ok(json!({ "Parameters": params, "CacheNodeTypeSpecificParameters": [] }))
             }
             "DeleteCacheParameterGroup" => {

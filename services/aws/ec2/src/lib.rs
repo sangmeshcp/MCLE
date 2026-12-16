@@ -264,6 +264,30 @@ impl Ec2 {
             .render(ctx, res, CrudVerb::List, CrudResult::Many(&recs))
     }
 
+    /// Gives route tables created through `CreateRouteTable` the implicit local route of their VPC.
+    fn add_local_route(&self, ctx: &RequestContext, vpc_id: &str) -> Result<(), CloudError> {
+        let Some(cidr) = self
+            .get(ctx, "vpc", vpc_id)
+            .map(|v| v.body["CidrBlock"].clone())
+        else {
+            return Ok(());
+        };
+        let parent = Self::parent(ctx).1;
+        for rt in self
+            .generic
+            .engine()
+            .list(&ctx.sandbox, "route_table", &parent)
+        {
+            let routes = rt.body["Routes"].as_array().cloned().unwrap_or_default();
+            if rt.body["VpcId"] == vpc_id && routes.is_empty() {
+                let mut body = rt.body.clone();
+                body["Routes"] = json!([{"DestinationCidrBlock": cidr, "GatewayId": "local", "State": "active", "Origin": "CreateRouteTable"}]);
+                self.save(ctx, rt, body)?;
+            }
+        }
+        Ok(())
+    }
+
     /// Creates the default route table, network ACL and security group of a new VPC.
     fn vpc_defaults(&self, ctx: &RequestContext) -> Result<(), CloudError> {
         let (account, parent) = Self::parent(ctx);
@@ -885,7 +909,7 @@ impl Ec2 {
                     .enumerate()
                     .map(|(i, l)| json!({
                         "ZoneName": format!("{region}{l}"), "ZoneId": format!("{short}{}-az{}", region.rsplit('-').next().unwrap_or("1"), i + 1),
-                        "State": "available", "OptInStatus": "opt-in-not-required", "Messages": [], "RegionName": region,
+                        "zoneState": "available", "OptInStatus": "opt-in-not-required", "Messages": [], "RegionName": region,
                         "GroupName": region, "NetworkBorderGroup": region, "ZoneType": "availability-zone", "GroupLongName": region,
                     }))
                     .filter(|z| names.is_empty() || names.iter().any(|n| z["ZoneName"] == n.as_str()))
@@ -1238,9 +1262,35 @@ impl ServiceFacade for Ec2 {
                 }
             }
         }
+        if meta.name == "CreateSecurityGroup" {
+            let (vpc, name) = (&input.body["VpcId"], &input.body["GroupName"]);
+            let parent = Self::parent(ctx).1;
+            let taken = self
+                .generic
+                .engine()
+                .list(&ctx.sandbox, "security_group", &parent)
+                .iter()
+                .any(|g| g.body["VpcId"] == *vpc && g.body["GroupName"] == *name);
+            if taken {
+                return Err(CloudError::new(
+                    ErrorKind::Conflict,
+                    format!(
+                        "The security group '{}' already exists for VPC '{}'",
+                        name.as_str().unwrap_or_default(),
+                        vpc.as_str().unwrap_or_default()
+                    ),
+                )
+                .with_code("InvalidGroup.Duplicate"));
+            }
+        }
+        let vpc_for_rt = (meta.name == "CreateRouteTable")
+            .then(|| input.body["VpcId"].as_str().unwrap_or_default().to_string());
         let out = self.generic.serve(ctx, meta, input).await?;
         if meta.name == "CreateVpc" {
             self.vpc_defaults(ctx)?;
+        }
+        if let Some(vpc_id) = vpc_for_rt {
+            self.add_local_route(ctx, &vpc_id)?;
         }
         Ok(out)
     }

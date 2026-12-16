@@ -312,95 +312,95 @@ not_found_code = "InvalidLaunchTemplateId.NotFound"
 
 [ops.CreateVpc]
 crud = "vpc:create"
-level = "L1"
+level = "L2"
 
 [ops.DescribeVpcs]
 crud = "vpc:list"
-level = "L1"
+level = "L2"
 
 [ops.DeleteVpc]
 crud = "vpc:delete"
-level = "L1"
+level = "L2"
 
 [ops.CreateRouteTable]
 crud = "route_table:create"
-level = "L1"
+level = "L2"
 
 [ops.DescribeRouteTables]
 crud = "route_table:list"
-level = "L1"
+level = "L2"
 
 [ops.DeleteRouteTable]
 crud = "route_table:delete"
-level = "L1"
+level = "L2"
 
 [ops.CreateNetworkAcl]
 crud = "network_acl:create"
-level = "L1"
+level = "L2"
 
 [ops.DescribeNetworkAcls]
 crud = "network_acl:list"
-level = "L1"
+level = "L2"
 
 [ops.DeleteNetworkAcl]
 crud = "network_acl:delete"
-level = "L1"
+level = "L2"
 
 [ops.CreateSecurityGroup]
 crud = "security_group:create"
-level = "L1"
+level = "L2"
 
 [ops.DescribeSecurityGroups]
 crud = "security_group:list"
-level = "L1"
+level = "L2"
 
 [ops.DeleteSecurityGroup]
 crud = "security_group:delete"
-level = "L1"
+level = "L2"
 
 [ops.ModifyVpcAttribute]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeVpcAttribute]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateTags]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteTags]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeTags]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateSubnet]
 crud = "subnet:create"
-level = "L1"
+level = "L2"
 
 [ops.DescribeSubnets]
 crud = "subnet:list"
-level = "L1"
+level = "L2"
 
 [ops.DeleteSubnet]
 crud = "subnet:delete"
-level = "L1"
+level = "L2"
 
 [ops.CreateInternetGateway]
 crud = "internet_gateway:create"
-level = "L1"
+level = "L2"
 
 [ops.DescribeInternetGateways]
 crud = "internet_gateway:list"
-level = "L1"
+level = "L2"
 
 [ops.DeleteInternetGateway]
 crud = "internet_gateway:delete"
-level = "L1"
+level = "L2"
 
 [ops.DescribeAddresses]
 crud = "address:list"
@@ -420,19 +420,19 @@ level = "L1"
 
 [ops.DescribeSecurityGroupRules]
 crud = "security_group_rule:list"
-level = "L1"
+level = "L2"
 
 [ops.ModifySubnetAttribute]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.AttachInternetGateway]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DetachInternetGateway]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.AllocateAddress]
 custom = true
@@ -456,39 +456,39 @@ level = "L1"
 
 [ops.AuthorizeSecurityGroupIngress]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.AuthorizeSecurityGroupEgress]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.RevokeSecurityGroupIngress]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.RevokeSecurityGroupEgress]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateRoute]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteRoute]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ReplaceRoute]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.AssociateRouteTable]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DisassociateRouteTable]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeAddressesAttribute]
 custom = true
@@ -572,7 +572,7 @@ level = "L1"
 
 [ops.DescribeAvailabilityZones]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateTransitGateway]
 custom = true
