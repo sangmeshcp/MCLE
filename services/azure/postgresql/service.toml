@@ -52,67 +52,67 @@ no_location = "true"
 
 [ops.Servers_CreateOrUpdate]
 crud = "server:upsert"
-level = "L1"
+level = "L2"
 [ops.Servers_Get]
 crud = "server:read"
-level = "L1"
+level = "L2"
 [ops.Servers_Update]
 crud = "server:update"
-level = "L1"
+level = "L2"
 [ops.Servers_Delete]
 crud = "server:delete"
-level = "L1"
+level = "L2"
 [ops.Servers_ListBySubscription]
 crud = "server:list"
-level = "L1"
+level = "L2"
 [ops.Servers_ListByResourceGroup]
 crud = "server:list"
-level = "L1"
+level = "L2"
 [ops.Servers_Start]
 custom = true
-level = "L1"
+level = "L2"
 [ops.Servers_Stop]
 custom = true
-level = "L1"
+level = "L2"
 [ops.Servers_Restart]
 custom = true
-level = "L1"
+level = "L2"
 [ops.Databases_Create]
 crud = "database:upsert"
-level = "L1"
+level = "L2"
 [ops.Databases_Get]
 crud = "database:read"
-level = "L1"
+level = "L2"
 [ops.Databases_Delete]
 crud = "database:delete"
-level = "L1"
+level = "L2"
 [ops.Databases_ListByServer]
 crud = "database:list"
-level = "L1"
+level = "L2"
 [ops.FirewallRules_CreateOrUpdate]
 crud = "firewall_rule:upsert"
-level = "L1"
+level = "L2"
 [ops.FirewallRules_Get]
 crud = "firewall_rule:read"
-level = "L1"
+level = "L2"
 [ops.FirewallRules_Delete]
 crud = "firewall_rule:delete"
-level = "L1"
+level = "L2"
 [ops.FirewallRules_ListByServer]
 crud = "firewall_rule:list"
-level = "L1"
+level = "L2"
 [ops.Configurations_Put]
 crud = "configuration:upsert"
-level = "L1"
+level = "L2"
 [ops.Configurations_Get]
 custom = true
-level = "L1"
+level = "L2"
 [ops.Configurations_Update]
 crud = "configuration:update"
-level = "L1"
+level = "L2"
 [ops.Configurations_ListByServer]
 crud = "configuration:list"
-level = "L1"
+level = "L2"
 [ops.AdministratorsMicrosoftEntra_CreateOrUpdate]
 crud = "administrator:upsert"
 level = "L1"

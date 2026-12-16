@@ -63,6 +63,8 @@ azure-monitor-query
 azure-monitor-ingestion
 azure-monitor-opentelemetry-exporter
 azure-mgmt-dns
+azure-mgmt-cosmosdb
+azure-mgmt-applicationinsights
 azure-mgmt-msi
 azure-mgmt-loganalytics
 azure-mgmt-servicebus

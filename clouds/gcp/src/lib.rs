@@ -497,15 +497,10 @@ impl CrudShaper for AipShaper {
             match mask {
                 Some(fields) => {
                     for f in fields {
-                        let camel = to_camel(&f);
-                        match src.get(&camel).or_else(|| src.get(&f)) {
-                            Some(v) => {
-                                dst.insert(camel, v.clone());
-                            }
-                            None => {
-                                dst.remove(&camel);
-                            }
-                        }
+                        let path: Vec<String> = f.split('.').map(to_camel).collect();
+                        let raw: Vec<&str> = f.split('.').collect();
+                        let found = lookup(src, &path).or_else(|| lookup(src, &raw));
+                        set_path(dst, &path, found.cloned());
                     }
                 }
                 None => {
@@ -613,6 +608,34 @@ fn capitalize(s: &str) -> String {
     c.next()
         .map(|f| f.to_uppercase().chain(c).collect())
         .unwrap_or_default()
+}
+
+fn lookup<'a, S: AsRef<str>>(obj: &'a Map<String, Value>, path: &[S]) -> Option<&'a Value> {
+    let (first, rest) = path.split_first()?;
+    let v = obj.get(first.as_ref())?;
+    if rest.is_empty() {
+        return Some(v);
+    }
+    lookup(v.as_object()?, rest)
+}
+
+fn set_path(dst: &mut Map<String, Value>, path: &[String], value: Option<Value>) {
+    let Some((first, rest)) = path.split_first() else {
+        return;
+    };
+    if rest.is_empty() {
+        match value {
+            Some(v) => dst.insert(first.clone(), v),
+            None => dst.remove(first),
+        };
+        return;
+    }
+    let child = dst
+        .entry(first.clone())
+        .or_insert_with(|| Value::Object(Map::new()));
+    if let Some(obj) = child.as_object_mut() {
+        set_path(obj, rest, value);
+    }
 }
 
 fn to_camel(s: &str) -> String {

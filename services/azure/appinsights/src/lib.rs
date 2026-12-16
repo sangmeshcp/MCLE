@@ -47,10 +47,10 @@ fn default_billing() -> Value {
 }
 
 impl AppInsights {
-    fn component_or_404(&self, ctx: &RequestContext, component: &str) -> Result<(), CloudError> {
+    fn component_or_404(&self, ctx: &RequestContext, component: &str) -> Result<Value, CloudError> {
         let key = component.to_ascii_lowercase();
         match self.generic.engine().get(&ctx.sandbox, "component", &key) {
-            Some(_) => Ok(()),
+            Some(rec) => Ok(rec.body),
             None => Err(CloudError::not_found(format!(
                 "The Resource 'Microsoft.Insights/components/{}' was not found.",
                 component.rsplit('/').next().unwrap_or_default()
@@ -130,8 +130,8 @@ impl ServiceFacade for AppInsights {
                 return Ok(OpOutput::json(self.billing(ctx, component, Some(body))?));
             }
             "ComponentQuotaStatus_Get" => {
-                self.component_or_404(ctx, component)?;
-                let app = component.rsplit('/').next().unwrap_or_default();
+                let body = self.component_or_404(ctx, component)?;
+                let app = body["properties"]["AppId"].as_str().unwrap_or_default();
                 return Ok(OpOutput::json(
                     json!({"AppId": app, "ShouldBeThrottled": false, "ExpirationTime": null}),
                 ));
@@ -141,6 +141,7 @@ impl ServiceFacade for AppInsights {
         let binding = meta
             .crud
             .ok_or_else(|| CloudError::not_implemented("appinsights", meta.name))?;
+        let category = input.query("category").map(str::to_string);
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
         let previous = engine.get(sb, "component", &id.to_ascii_lowercase());
@@ -183,6 +184,13 @@ impl ServiceFacade for AppInsights {
                 }
             }
             CrudVerb::Delete => delete_descendants(engine, sb, &id),
+            CrudVerb::List if meta.name == "Workbooks_ListByResourceGroup" => {
+                if let (Some(cat), Body::Json(v)) = (category, &mut out.body) {
+                    if let Some(items) = v["value"].as_array_mut() {
+                        items.retain(|w| w["properties"]["category"].as_str() == Some(&cat));
+                    }
+                }
+            }
             _ => {}
         }
         Ok(out)

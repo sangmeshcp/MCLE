@@ -66,6 +66,8 @@ azure-monitor-ingestion==1.0.4
 azure-monitor-opentelemetry-exporter==1.0.0b45
 opentelemetry-sdk==1.36.0
 azure-mgmt-dns==8.2.0
+azure-mgmt-cosmosdb==9.0.0
+azure-mgmt-applicationinsights==4.0.0
 azure-mgmt-msi==7.0.0
 azure-mgmt-loganalytics==12.0.0
 azure-mgmt-servicebus==8.2.0
