@@ -64,7 +64,11 @@ def test_workbooks(ai):
     )
     assert wb.display_name == "wb"
     assert ai.workbooks.get(RG, rid).category == "workbook"
+    other = "22222222-2222-2222-2222-222222222222"
+    ai.workbooks.create_or_update(RG, other, Workbook(location="eastus", display_name="t", kind="shared", serialized_data="{}", category="TSG"))
     assert rid in [w.name for w in ai.workbooks.list_by_resource_group(RG, category="workbook")]
+    assert other not in [w.name for w in ai.workbooks.list_by_resource_group(RG, category="workbook")]
+    assert other in [w.name for w in ai.workbooks.list_by_resource_group(RG, category="TSG")]
     renamed = ai.workbooks.update(RG, rid, workbook_update_parameters=WorkbookUpdateParameters(display_name="renamed"))
     assert renamed.display_name == "renamed"
     ai.workbooks.delete(RG, rid)

@@ -43,6 +43,9 @@ def test_job_lifecycle(jobs):
     assert patched["schedule"] == "0 4 * * *" and patched["description"] == "later"
     assert jobs.get(name=name).execute()["httpTarget"]["uri"] == "https://example.test/hook"
 
+    nested = jobs.patch(name=name, updateMask="httpTarget.uri", body={"httpTarget": {"uri": "https://example.test/new"}}).execute()
+    assert nested["httpTarget"]["uri"] == "https://example.test/new" and nested["httpTarget"]["httpMethod"] == "POST"
+
     jobs.delete(name=f"{parent}/jobs/other").execute()
     assert status(jobs.get(name=f"{parent}/jobs/other")) == 404
 

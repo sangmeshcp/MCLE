@@ -141,6 +141,7 @@ impl ServiceFacade for AppInsights {
         let binding = meta
             .crud
             .ok_or_else(|| CloudError::not_implemented("appinsights", meta.name))?;
+        let category = input.query("category").map(str::to_string);
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
         let previous = engine.get(sb, "component", &id.to_ascii_lowercase());
@@ -183,6 +184,13 @@ impl ServiceFacade for AppInsights {
                 }
             }
             CrudVerb::Delete => delete_descendants(engine, sb, &id),
+            CrudVerb::List if meta.name == "Workbooks_ListByResourceGroup" => {
+                if let (Some(cat), Body::Json(v)) = (category, &mut out.body) {
+                    if let Some(items) = v["value"].as_array_mut() {
+                        items.retain(|w| w["properties"]["category"].as_str() == Some(&cat));
+                    }
+                }
+            }
             _ => {}
         }
         Ok(out)
