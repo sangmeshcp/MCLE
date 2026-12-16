@@ -6,7 +6,7 @@ pub mod gen;
 use mcle_cloud_aws::shaper::filter_list;
 use mcle_cloud_aws::{query, xml};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
-use mcle_sdk::crud::CrudResult;
+use mcle_sdk::crud::{CrudResult, CrudTarget};
 use mcle_sdk::{
     CloudAdapter, CloudError, CrudRecord, CrudShaper, CrudVerb, Host, OpId, OpInput, OpMeta,
     OpOutput, RequestContext, RouteTable, Scope, ServiceFacade, ServiceManifest,
@@ -24,6 +24,7 @@ const ARN_FIELDS: [(&str, &str); 4] = [
 pub struct Elbv2 {
     generic: GenericCrudFacade,
     shaper: Arc<dyn CrudShaper>,
+    host: Host,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -40,6 +41,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper.clone(),
         ),
         shaper,
+        host: host.clone(),
     })
 }
 
@@ -51,6 +53,45 @@ fn parent(ctx: &RequestContext) -> String {
 }
 
 impl Elbv2 {
+    /// Every listener owns a default rule built from its default actions.
+    fn add_default_rule(&self, ctx: &RequestContext) -> Result<(), CloudError> {
+        let engine = self.generic.engine();
+        let rules = engine.list(&ctx.sandbox, "rule", &parent(ctx));
+        let (account, region) = match &ctx.scope {
+            Scope::Aws { account, region } => (account.clone(), region.clone()),
+            _ => ("000000000000".into(), "us-east-1".into()),
+        };
+        for l in engine.list(&ctx.sandbox, "listener", &parent(ctx)) {
+            let arn = l.body["ListenerArn"].clone();
+            if rules.iter().any(|r| r.body["_ListenerArn"] == arn) {
+                continue;
+            }
+            let name = self.host.ids.alnum(16).to_ascii_lowercase();
+            let rule_arn = format!(
+                "arn:aws:elasticloadbalancing:{region}:{account}:listener-rule/app/mcle/{name}"
+            );
+            let target = CrudTarget {
+                id: format!("{}/{name}", parent(ctx)),
+                name,
+                parent: parent(ctx),
+            };
+            let body = json!({"RuleArn": rule_arn, "Priority": "default", "Conditions": [],
+                "Actions": l.body["DefaultActions"], "IsDefault": true, "Tags": [],
+                "_ListenerArn": arn});
+            engine.create(&ctx.sandbox, "rule", &target, body)?;
+        }
+        Ok(())
+    }
+
+    fn drop_rules(&self, ctx: &RequestContext, listener: &Value) {
+        let engine = self.generic.engine();
+        for r in engine.list(&ctx.sandbox, "rule", &parent(ctx)) {
+            if &r.body["_ListenerArn"] == listener {
+                engine.delete(&ctx.sandbox, "rule", &r.id);
+            }
+        }
+    }
+
     fn by_arn(&self, ctx: &RequestContext, arn: &str) -> Option<CrudRecord> {
         ARN_FIELDS.iter().find_map(|(ty, field)| {
             self.generic
@@ -255,7 +296,17 @@ impl ServiceFacade for Elbv2 {
                 .engine()
                 .list(&ctx.sandbox, binding.resource, &parent(ctx));
             let fields = input.body.as_object().cloned().unwrap_or_default();
-            let recs = filter_list(res, meta.name, &fields, recs)?;
+            // Scoping by parent alone is not a lookup of named resources: no matches is empty.
+            let named = match meta.name {
+                "DescribeListeners" => "ListenerArns",
+                "DescribeRules" => "RuleArns",
+                _ => "",
+            };
+            let lookup = named.is_empty() || fields.get(named).is_some_and(|v| !v.is_null());
+            let recs = match filter_list(res, meta.name, &fields, recs) {
+                Err(_) if !lookup => Vec::new(),
+                other => other?,
+            };
             return self
                 .shaper
                 .render(ctx, res, CrudVerb::List, CrudResult::Many(&recs));
@@ -304,6 +355,12 @@ impl ServiceFacade for Elbv2 {
             }
         }
         let out = self.generic.serve(ctx, meta, input.clone()).await?;
+        if meta.name == "DeleteListener" {
+            self.drop_rules(ctx, &input.body["ListenerArn"]);
+        }
+        if meta.name == "CreateListener" {
+            self.add_default_rule(ctx)?;
+        }
         // A listener forwarding to target groups attaches them to its load balancer.
         if meta.name == "CreateListener" {
             let lb = input.body["LoadBalancerArn"].clone();

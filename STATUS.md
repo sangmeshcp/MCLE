@@ -22,10 +22,10 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 867 | 791 | 76 | 0 | 0 | 867/867 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 8 | 14 | 0 | 62/62 |
-| aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 9 | 0 | 0 | 88/88 |
+| aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 0 | 9 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 36 | 0 | 0 | 77/77 |
-| aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 23 | 0 | 0 | 51/51 |
+| aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
@@ -1708,7 +1708,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `AssociateGatewayWithCluster` | L0 | — | `ecs:AssociateGatewayWithCluster` | — | none | control |
 | `ContinueServiceDeployment` | L0 | — | `ecs:ContinueServiceDeployment` | — | none | control |
 | `CreateCapacityProvider` | L0 | — | `ecs:CreateCapacityProvider` | — | none | control |
-| `CreateCluster` | L1 | ✔ | `ecs:CreateCluster` | cluster:Create | none | control |
+| `CreateCluster` | L2 | ✔ | `ecs:CreateCluster` | cluster:Create | none | control |
 | `CreateDaemon` | L0 | — | `ecs:CreateDaemon` | — | none | control |
 | `CreateExpressGatewayService` | L0 | — | `ecs:CreateExpressGatewayService` | — | none | control |
 | `CreateGateway` | L0 | — | `ecs:CreateGateway` | — | none | control |
@@ -1717,7 +1717,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `DeleteAccountSetting` | L0 | — | `ecs:DeleteAccountSetting` | — | none | control |
 | `DeleteAttributes` | L0 | — | `ecs:DeleteAttributes` | — | none | control |
 | `DeleteCapacityProvider` | L0 | — | `ecs:DeleteCapacityProvider` | — | none | control |
-| `DeleteCluster` | L1 | ✔ | `ecs:DeleteCluster` | cluster:Delete | none | control |
+| `DeleteCluster` | L2 | ✔ | `ecs:DeleteCluster` | cluster:Delete | none | control |
 | `DeleteDaemon` | L0 | — | `ecs:DeleteDaemon` | — | none | control |
 | `DeleteDaemonTaskDefinition` | L0 | — | `ecs:DeleteDaemonTaskDefinition` | — | none | control |
 | `DeleteExpressGatewayService` | L0 | — | `ecs:DeleteExpressGatewayService` | — | none | control |
@@ -1726,9 +1726,9 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `DeleteTaskDefinitions` | L0 | — | `ecs:DeleteTaskDefinitions` | — | none | control |
 | `DeleteTaskSet` | L0 | — | `ecs:DeleteTaskSet` | — | none | control |
 | `DeregisterContainerInstance` | L0 | — | `ecs:DeregisterContainerInstance` | — | none | control |
-| `DeregisterTaskDefinition` | L1 | ✔ | `ecs:DeregisterTaskDefinition` | task_definition:Delete | none | control |
+| `DeregisterTaskDefinition` | L2 | ✔ | `ecs:DeregisterTaskDefinition` | task_definition:Delete | none | control |
 | `DescribeCapacityProviders` | L0 | — | `ecs:DescribeCapacityProviders` | — | none | control |
-| `DescribeClusters` | L1 | ✔ | `ecs:DescribeClusters` | cluster:List | none | control |
+| `DescribeClusters` | L2 | ✔ | `ecs:DescribeClusters` | cluster:List | none | control |
 | `DescribeContainerInstances` | L0 | — | `ecs:DescribeContainerInstances` | — | none | control |
 | `DescribeDaemon` | L0 | — | `ecs:DescribeDaemon` | — | none | control |
 | `DescribeDaemonDeployments` | L0 | — | `ecs:DescribeDaemonDeployments` | — | none | control |
@@ -1741,7 +1741,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `DescribeServiceDeployments` | L0 | — | `ecs:DescribeServiceDeployments` | — | none | control |
 | `DescribeServiceRevisions` | L0 | — | `ecs:DescribeServiceRevisions` | — | none | control |
 | `DescribeServices` | L0 | — | `ecs:DescribeServices` | — | none | control |
-| `DescribeTaskDefinition` | L1 | ✔ | `ecs:DescribeTaskDefinition` | task_definition:Read | none | control |
+| `DescribeTaskDefinition` | L2 | ✔ | `ecs:DescribeTaskDefinition` | task_definition:Read | none | control |
 | `DescribeTaskSets` | L0 | — | `ecs:DescribeTaskSets` | — | none | control |
 | `DescribeTasks` | L0 | — | `ecs:DescribeTasks` | — | none | control |
 | `DisassociateGatewayFromCluster` | L0 | — | `ecs:DisassociateGatewayFromCluster` | — | none | control |
@@ -1761,9 +1761,9 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `ListServiceDeployments` | L0 | — | `ecs:ListServiceDeployments` | — | none | control |
 | `ListServices` | L0 | — | `ecs:ListServices` | — | none | control |
 | `ListServicesByNamespace` | L0 | — | `ecs:ListServicesByNamespace` | — | none | control |
-| `ListTagsForResource` | L1 | ✔ | `ecs:ListTagsForResource` | cluster:Read | none | control |
+| `ListTagsForResource` | L2 | ✔ | `ecs:ListTagsForResource` | cluster:Read | none | control |
 | `ListTaskDefinitionFamilies` | L0 | — | `ecs:ListTaskDefinitionFamilies` | — | none | control |
-| `ListTaskDefinitions` | L1 | ✔ | `ecs:ListTaskDefinitions` | task_definition:List | none | control |
+| `ListTaskDefinitions` | L2 | ✔ | `ecs:ListTaskDefinitions` | task_definition:List | none | control |
 | `ListTasks` | L0 | — | `ecs:ListTasks` | — | none | control |
 | `PutAccountSetting` | L0 | — | `ecs:PutAccountSetting` | — | none | control |
 | `PutAccountSettingDefault` | L0 | — | `ecs:PutAccountSettingDefault` | — | none | control |
@@ -1771,7 +1771,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `PutClusterCapacityProviders` | L0 | — | `ecs:PutClusterCapacityProviders` | — | none | control |
 | `RegisterContainerInstance` | L0 | — | `ecs:RegisterContainerInstance` | — | none | control |
 | `RegisterDaemonTaskDefinition` | L0 | — | `ecs:RegisterDaemonTaskDefinition` | — | none | control |
-| `RegisterTaskDefinition` | L1 | ✔ | `ecs:RegisterTaskDefinition` | task_definition:Create | none | control |
+| `RegisterTaskDefinition` | L2 | ✔ | `ecs:RegisterTaskDefinition` | task_definition:Create | none | control |
 | `RunTask` | L0 | — | `ecs:RunTask` | — | none | control |
 | `StartTask` | L0 | — | `ecs:StartTask` | — | none | control |
 | `StopServiceDeployment` | L0 | — | `ecs:StopServiceDeployment` | — | none | control |
@@ -1779,7 +1779,7 @@ Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.jso
 | `SubmitAttachmentStateChanges` | L0 | — | `ecs:SubmitAttachmentStateChanges` | — | none | control |
 | `SubmitContainerStateChange` | L0 | — | `ecs:SubmitContainerStateChange` | — | none | control |
 | `SubmitTaskStateChange` | L0 | — | `ecs:SubmitTaskStateChange` | — | none | control |
-| `TagResource` | L1 | ✔ | `ecs:TagResource` | cluster:Update | none | control |
+| `TagResource` | L2 | ✔ | `ecs:TagResource` | cluster:Update | none | control |
 | `UntagResource` | L0 | — | `ecs:UntagResource` | — | none | control |
 | `UpdateCapacityProvider` | L0 | — | `ecs:UpdateCapacityProvider` | — | none | control |
 | `UpdateCluster` | L0 | — | `ecs:UpdateCluster` | — | none | control |
@@ -1962,33 +1962,33 @@ Elastic Load Balancing v2 — `mcle-svc-aws-elbv2` — spec `specs/aws/api/elbv2
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AddListenerCertificates` | L0 | — | `elasticloadbalancing:AddListenerCertificates` | — | none | control |
-| `AddTags` | L1 | ✔ | `elasticloadbalancing:AddTags` | custom | none | control |
+| `AddTags` | L2 | ✔ | `elasticloadbalancing:AddTags` | custom | none | control |
 | `AddTrustStoreRevocations` | L0 | — | `elasticloadbalancing:AddTrustStoreRevocations` | — | none | control |
-| `CreateListener` | L1 | ✔ | `elasticloadbalancing:CreateListener` | listener:Create | none | control |
-| `CreateLoadBalancer` | L1 | ✔ | `elasticloadbalancing:CreateLoadBalancer` | load_balancer:Create | none | control |
-| `CreateRule` | L1 | ✔ | `elasticloadbalancing:CreateRule` | rule:Create | none | control |
-| `CreateTargetGroup` | L1 | ✔ | `elasticloadbalancing:CreateTargetGroup` | target_group:Create | none | control |
+| `CreateListener` | L2 | ✔ | `elasticloadbalancing:CreateListener` | listener:Create | none | control |
+| `CreateLoadBalancer` | L2 | ✔ | `elasticloadbalancing:CreateLoadBalancer` | load_balancer:Create | none | control |
+| `CreateRule` | L2 | ✔ | `elasticloadbalancing:CreateRule` | rule:Create | none | control |
+| `CreateTargetGroup` | L2 | ✔ | `elasticloadbalancing:CreateTargetGroup` | target_group:Create | none | control |
 | `CreateTrustStore` | L0 | — | `elasticloadbalancing:CreateTrustStore` | — | none | control |
-| `DeleteListener` | L1 | ✔ | `elasticloadbalancing:DeleteListener` | listener:Delete | none | control |
-| `DeleteLoadBalancer` | L1 | ✔ | `elasticloadbalancing:DeleteLoadBalancer` | load_balancer:Delete | none | control |
-| `DeleteRule` | L1 | ✔ | `elasticloadbalancing:DeleteRule` | rule:Delete | none | control |
+| `DeleteListener` | L2 | ✔ | `elasticloadbalancing:DeleteListener` | listener:Delete | none | control |
+| `DeleteLoadBalancer` | L2 | ✔ | `elasticloadbalancing:DeleteLoadBalancer` | load_balancer:Delete | none | control |
+| `DeleteRule` | L2 | ✔ | `elasticloadbalancing:DeleteRule` | rule:Delete | none | control |
 | `DeleteSharedTrustStoreAssociation` | L0 | — | `elasticloadbalancing:DeleteSharedTrustStoreAssociation` | — | none | control |
-| `DeleteTargetGroup` | L1 | ✔ | `elasticloadbalancing:DeleteTargetGroup` | target_group:Delete | none | control |
+| `DeleteTargetGroup` | L2 | ✔ | `elasticloadbalancing:DeleteTargetGroup` | target_group:Delete | none | control |
 | `DeleteTrustStore` | L0 | — | `elasticloadbalancing:DeleteTrustStore` | — | none | control |
-| `DeregisterTargets` | L1 | ✔ | `elasticloadbalancing:DeregisterTargets` | custom | none | control |
+| `DeregisterTargets` | L2 | ✔ | `elasticloadbalancing:DeregisterTargets` | custom | none | control |
 | `DescribeAccountLimits` | L0 | — | `elasticloadbalancing:DescribeAccountLimits` | — | none | control |
 | `DescribeCapacityReservation` | L0 | — | `elasticloadbalancing:DescribeCapacityReservation` | — | none | control |
-| `DescribeListenerAttributes` | L1 | ✔ | `elasticloadbalancing:DescribeListenerAttributes` | listener:Read | none | control |
+| `DescribeListenerAttributes` | L2 | ✔ | `elasticloadbalancing:DescribeListenerAttributes` | listener:Read | none | control |
 | `DescribeListenerCertificates` | L0 | — | `elasticloadbalancing:DescribeListenerCertificates` | — | none | control |
-| `DescribeListeners` | L1 | ✔ | `elasticloadbalancing:DescribeListeners` | listener:List | none | control |
-| `DescribeLoadBalancerAttributes` | L1 | ✔ | `elasticloadbalancing:DescribeLoadBalancerAttributes` | load_balancer:Read | none | control |
-| `DescribeLoadBalancers` | L1 | ✔ | `elasticloadbalancing:DescribeLoadBalancers` | load_balancer:List | none | control |
-| `DescribeRules` | L1 | ✔ | `elasticloadbalancing:DescribeRules` | rule:List | none | control |
+| `DescribeListeners` | L2 | ✔ | `elasticloadbalancing:DescribeListeners` | listener:List | none | control |
+| `DescribeLoadBalancerAttributes` | L2 | ✔ | `elasticloadbalancing:DescribeLoadBalancerAttributes` | load_balancer:Read | none | control |
+| `DescribeLoadBalancers` | L2 | ✔ | `elasticloadbalancing:DescribeLoadBalancers` | load_balancer:List | none | control |
+| `DescribeRules` | L2 | ✔ | `elasticloadbalancing:DescribeRules` | rule:List | none | control |
 | `DescribeSSLPolicies` | L0 | — | `elasticloadbalancing:DescribeSSLPolicies` | — | none | control |
-| `DescribeTags` | L1 | ✔ | `elasticloadbalancing:DescribeTags` | custom | none | control |
-| `DescribeTargetGroupAttributes` | L1 | ✔ | `elasticloadbalancing:DescribeTargetGroupAttributes` | target_group:Read | none | control |
-| `DescribeTargetGroups` | L1 | ✔ | `elasticloadbalancing:DescribeTargetGroups` | target_group:List | none | control |
-| `DescribeTargetHealth` | L1 | ✔ | `elasticloadbalancing:DescribeTargetHealth` | custom | none | control |
+| `DescribeTags` | L2 | ✔ | `elasticloadbalancing:DescribeTags` | custom | none | control |
+| `DescribeTargetGroupAttributes` | L2 | ✔ | `elasticloadbalancing:DescribeTargetGroupAttributes` | target_group:Read | none | control |
+| `DescribeTargetGroups` | L2 | ✔ | `elasticloadbalancing:DescribeTargetGroups` | target_group:List | none | control |
+| `DescribeTargetHealth` | L2 | ✔ | `elasticloadbalancing:DescribeTargetHealth` | custom | none | control |
 | `DescribeTrustStoreAssociations` | L0 | — | `elasticloadbalancing:DescribeTrustStoreAssociations` | — | none | control |
 | `DescribeTrustStoreRevocations` | L0 | — | `elasticloadbalancing:DescribeTrustStoreRevocations` | — | none | control |
 | `DescribeTrustStores` | L0 | — | `elasticloadbalancing:DescribeTrustStores` | — | none | control |
@@ -1999,14 +1999,14 @@ Elastic Load Balancing v2 — `mcle-svc-aws-elbv2` — spec `specs/aws/api/elbv2
 | `ModifyIpPools` | L0 | — | `elasticloadbalancing:ModifyIpPools` | — | none | control |
 | `ModifyListener` | L0 | — | `elasticloadbalancing:ModifyListener` | — | none | control |
 | `ModifyListenerAttributes` | L0 | — | `elasticloadbalancing:ModifyListenerAttributes` | — | none | control |
-| `ModifyLoadBalancerAttributes` | L1 | ✔ | `elasticloadbalancing:ModifyLoadBalancerAttributes` | load_balancer:Update | none | control |
+| `ModifyLoadBalancerAttributes` | L2 | ✔ | `elasticloadbalancing:ModifyLoadBalancerAttributes` | load_balancer:Update | none | control |
 | `ModifyRule` | L0 | — | `elasticloadbalancing:ModifyRule` | — | none | control |
 | `ModifyTargetGroup` | L0 | — | `elasticloadbalancing:ModifyTargetGroup` | — | none | control |
-| `ModifyTargetGroupAttributes` | L1 | ✔ | `elasticloadbalancing:ModifyTargetGroupAttributes` | target_group:Update | none | control |
+| `ModifyTargetGroupAttributes` | L2 | ✔ | `elasticloadbalancing:ModifyTargetGroupAttributes` | target_group:Update | none | control |
 | `ModifyTrustStore` | L0 | — | `elasticloadbalancing:ModifyTrustStore` | — | none | control |
-| `RegisterTargets` | L1 | ✔ | `elasticloadbalancing:RegisterTargets` | custom | none | control |
+| `RegisterTargets` | L2 | ✔ | `elasticloadbalancing:RegisterTargets` | custom | none | control |
 | `RemoveListenerCertificates` | L0 | — | `elasticloadbalancing:RemoveListenerCertificates` | — | none | control |
-| `RemoveTags` | L1 | ✔ | `elasticloadbalancing:RemoveTags` | custom | none | control |
+| `RemoveTags` | L2 | ✔ | `elasticloadbalancing:RemoveTags` | custom | none | control |
 | `RemoveTrustStoreRevocations` | L0 | — | `elasticloadbalancing:RemoveTrustStoreRevocations` | — | none | control |
 | `SetIpAddressType` | L0 | — | `elasticloadbalancing:SetIpAddressType` | — | none | control |
 | `SetRulePriorities` | L0 | — | `elasticloadbalancing:SetRulePriorities` | — | none | control |
