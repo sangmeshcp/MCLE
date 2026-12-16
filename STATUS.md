@@ -139,7 +139,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T0 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
-| ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
+| ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 110 | 0 | 0 | 110/110 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
@@ -9229,17 +9229,17 @@ Transit Gateway — `mcle-svc-ibm-transitgateway` — spec `specs/ibm/api/transi
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_transit_gateway` | L1 | ✔ | `transit.gateway.create` | custom | none | control |
-| `create_transit_gateway_connection` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
-| `delete_transit_gateway` | L1 | ✔ | `transit.gateway.delete` | custom | none | control |
-| `delete_transit_gateway_connection` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
-| `get_transit_gateway` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
-| `get_transit_gateway_connection` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
-| `list_gateway_locations` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
-| `list_transit_gateway_connections` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
-| `list_transit_gateways` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
-| `update_transit_gateway` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
-| `update_transit_gateway_connection` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
+| `create_transit_gateway` | L2 | ✔ | `transit.gateway.create` | custom | none | control |
+| `create_transit_gateway_connection` | L2 | ✔ | `transit.gateway.update` | custom | none | control |
+| `delete_transit_gateway` | L2 | ✔ | `transit.gateway.delete` | custom | none | control |
+| `delete_transit_gateway_connection` | L2 | ✔ | `transit.gateway.update` | custom | none | control |
+| `get_transit_gateway` | L2 | ✔ | `transit.gateway.read` | custom | none | control |
+| `get_transit_gateway_connection` | L2 | ✔ | `transit.gateway.read` | custom | none | control |
+| `list_gateway_locations` | L2 | ✔ | `transit.gateway.read` | custom | none | control |
+| `list_transit_gateway_connections` | L2 | ✔ | `transit.gateway.read` | custom | none | control |
+| `list_transit_gateways` | L2 | ✔ | `transit.gateway.read` | custom | none | control |
+| `update_transit_gateway` | L2 | ✔ | `transit.gateway.update` | custom | none | control |
+| `update_transit_gateway_connection` | L2 | ✔ | `transit.gateway.update` | custom | none | control |
 
 ### ibm-usermanagement
 

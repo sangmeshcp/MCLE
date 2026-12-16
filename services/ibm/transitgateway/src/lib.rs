@@ -237,6 +237,7 @@ impl TransitGateway {
                     .records
                     .children(ctx, &CONNECTION, "/_gateway", &gw)
                     .iter()
+                    .filter(|c| input.query("name").is_none_or(|n| c["name"] == n))
                     .map(view)
                     .collect();
                 Ok(OpOutput::json(
