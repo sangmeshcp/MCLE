@@ -100,11 +100,11 @@ async fn gateways_and_deployments() {
             Value::Null
         )
         .await,
-        json!([])
+        json!({"items": []})
     );
     assert_eq!(
         ok(&s, "GET", &format!("/workRequests/{wr}/logs"), Value::Null).await,
-        json!([])
+        json!({"items": []})
     );
     assert_eq!(
         call(
@@ -124,10 +124,10 @@ async fn gateways_and_deployments() {
             &format!("/gateways?compartmentId={T}"),
             Value::Null
         )
-        .await
-        .as_array()
-        .unwrap()
-        .len(),
+        .await["items"]
+            .as_array()
+            .unwrap()
+            .len(),
         1
     );
     assert_eq!(
@@ -166,10 +166,10 @@ async fn gateways_and_deployments() {
             &format!("/deployments?compartmentId={T}&gatewayId={gid}"),
             Value::Null
         )
-        .await
-        .as_array()
-        .unwrap()
-        .len(),
+        .await["items"]
+            .as_array()
+            .unwrap()
+            .len(),
         1
     );
     assert_eq!(

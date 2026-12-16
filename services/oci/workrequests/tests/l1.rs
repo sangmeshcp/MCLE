@@ -62,7 +62,7 @@ async fn work_requests_recorded_by_any_service() {
     .await;
     let w = ok(&s, "GET", &format!("/workRequests/{wr}"), Value::Null).await;
     assert_eq!(w["status"], "SUCCEEDED");
-    assert_eq!(w["operationType"], "CREATE_AUTONOMOUSDATABASE");
+    assert_eq!(w["operationType"], "CREATE_AUTONOMOUS_DATABASE");
     assert_eq!(w["resources"][0]["entityType"], "autonomousdatabase");
     assert_eq!(w["resources"][0]["actionType"], "CREATED");
     assert_eq!(

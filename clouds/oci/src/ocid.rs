@@ -31,6 +31,8 @@ pub struct Kind {
     pub entity: &'static str,
     /// State a deleted resource keeps, readable but unlisted; empty when delete removes it.
     pub tombstone: &'static str,
+    /// Work-request operation types read noun first (`CLUSTER_CREATE`) instead of verb first.
+    pub noun_first: bool,
 }
 
 impl Kind {
@@ -49,6 +51,14 @@ impl Kind {
             ready,
             entity: "",
             tombstone: "",
+            noun_first: false,
+        }
+    }
+
+    pub const fn with_noun_first(self) -> Self {
+        Kind {
+            noun_first: true,
+            ..self
         }
     }
 
@@ -398,7 +408,11 @@ impl Ocids {
         };
         let wr = json!({
             "id": id,
-            "operationType": format!("{operation}_{}", kind.noun.to_ascii_uppercase()),
+            "operationType": if kind.noun_first {
+                format!("{}_{operation}", kind.noun.to_ascii_uppercase())
+            } else {
+                format!("{operation}_{}", screaming_snake(kind.noun))
+            },
             "status": "SUCCEEDED",
             "compartmentId": res["compartmentId"],
             "resources": [{
@@ -493,6 +507,21 @@ impl Ocids {
             _ => return None,
         })
     }
+}
+
+/// `LogGroup` as `LOG_GROUP`; `DbSystem` keeps its published `DBSYSTEM` spelling.
+fn screaming_snake(noun: &str) -> String {
+    if noun == "DbSystem" {
+        return "DBSYSTEM".to_string();
+    }
+    let mut out = String::new();
+    for (i, c) in noun.chars().enumerate() {
+        if i > 0 && c.is_ascii_uppercase() {
+            out.push('_');
+        }
+        out.push(c.to_ascii_uppercase());
+    }
+    out
 }
 
 /// Header naming the work request of an asynchronous operation.

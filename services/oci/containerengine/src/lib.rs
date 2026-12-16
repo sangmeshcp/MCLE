@@ -24,9 +24,11 @@ static SUBNET: Kind = Kind::new("Subnet", "Subnets", "subnetId", "subnet", "AVAI
 static KINDS: [Kind; 2] = [
     Kind::new("Cluster", "Clusters", "clusterId", "cluster", "ACTIVE")
         .with_entity("cluster")
+        .with_noun_first()
         .with_tombstone("DELETED"),
     Kind::new("NodePool", "NodePools", "nodePoolId", "nodepool", "ACTIVE")
         .with_entity("nodepool")
+        .with_noun_first()
         .with_tombstone("DELETED"),
 ];
 

@@ -20,7 +20,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 21 | 0 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 4 | 16 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| aws | [EC2](#aws-ec2) | T0 | custom | 867 | 791 | 24 | 52 | 0 | 867/867 |
+| aws | [EC2](#aws-ec2) | T0 | custom | 867 | 791 | 4 | 72 | 0 | 867/867 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 8 | 14 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 0 | 9 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
@@ -143,12 +143,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 110 | 0 | 0 | 110/110 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
+| oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
-| oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 16 | 0 | 0 | 16/16 |
+| oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 120 | 0 | 0 | 120/120 |
-| oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
+| oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
 | oci | [Events](#oci-events) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | oci | [Functions](#oci-functions) | T0 | custom | 14 | 0 | 3 | 11 | 0 | 14/14 |
@@ -156,11 +156,11 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | oci | [Key Management](#oci-kms) | T0 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
 | oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 43 | 0 | 43 | 0 | 0 | 43/43 |
-| oci | [Logging](#oci-logging) | T0 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
+| oci | [Logging](#oci-logging) | T0 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Logging Ingestion](#oci-loggingingestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Logging Search](#oci-loggingsearch) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Monitoring](#oci-monitoring) | T0 | custom | 10 | 0 | 5 | 5 | 0 | 10/10 |
-| oci | [MySQL HeatWave](#oci-mysql) | T0 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
+| oci | [MySQL HeatWave](#oci-mysql) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | oci | [NoSQL Database](#oci-nosql) | T0 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 7 | 16 | 0 | 24/24 |
 | oci | [Notifications](#oci-ons) | T0 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
@@ -869,8 +869,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateIpamRoutingPolicyRegistration` | L0 | — | `ec2:CreateIpamRoutingPolicyRegistration` | — | none | control |
 | `CreateIpamScope` | L0 | — | `ec2:CreateIpamScope` | — | none | control |
 | `CreateKeyPair` | L0 | — | `ec2:CreateKeyPair` | — | none | control |
-| `CreateLaunchTemplate` | L1 | ✔ | `ec2:CreateLaunchTemplate` | custom | none | control |
-| `CreateLaunchTemplateVersion` | L1 | ✔ | `ec2:CreateLaunchTemplateVersion` | custom | none | control |
+| `CreateLaunchTemplate` | L2 | ✔ | `ec2:CreateLaunchTemplate` | custom | none | control |
+| `CreateLaunchTemplateVersion` | L2 | ✔ | `ec2:CreateLaunchTemplateVersion` | custom | none | control |
 | `CreateLocalGatewayRoute` | L0 | — | `ec2:CreateLocalGatewayRoute` | — | none | control |
 | `CreateLocalGatewayRouteTable` | L0 | — | `ec2:CreateLocalGatewayRouteTable` | — | none | control |
 | `CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | L0 | — | `ec2:CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | — | none | control |
@@ -915,7 +915,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateTrafficMirrorFilterRule` | L0 | — | `ec2:CreateTrafficMirrorFilterRule` | — | none | control |
 | `CreateTrafficMirrorSession` | L0 | — | `ec2:CreateTrafficMirrorSession` | — | none | control |
 | `CreateTrafficMirrorTarget` | L0 | — | `ec2:CreateTrafficMirrorTarget` | — | none | control |
-| `CreateTransitGateway` | L1 | ✔ | `ec2:CreateTransitGateway` | custom | none | control |
+| `CreateTransitGateway` | L2 | ✔ | `ec2:CreateTransitGateway` | custom | none | control |
 | `CreateTransitGatewayConnect` | L0 | — | `ec2:CreateTransitGatewayConnect` | — | none | control |
 | `CreateTransitGatewayConnectPeer` | L0 | — | `ec2:CreateTransitGatewayConnectPeer` | — | none | control |
 | `CreateTransitGatewayMeteringPolicy` | L0 | — | `ec2:CreateTransitGatewayMeteringPolicy` | — | none | control |
@@ -929,7 +929,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateTransitGatewayRoute` | L0 | — | `ec2:CreateTransitGatewayRoute` | — | none | control |
 | `CreateTransitGatewayRouteTable` | L0 | — | `ec2:CreateTransitGatewayRouteTable` | — | none | control |
 | `CreateTransitGatewayRouteTableAnnouncement` | L0 | — | `ec2:CreateTransitGatewayRouteTableAnnouncement` | — | none | control |
-| `CreateTransitGatewayVpcAttachment` | L1 | ✔ | `ec2:CreateTransitGatewayVpcAttachment` | custom | none | control |
+| `CreateTransitGatewayVpcAttachment` | L2 | ✔ | `ec2:CreateTransitGatewayVpcAttachment` | custom | none | control |
 | `CreateVerifiedAccessEndpoint` | L0 | — | `ec2:CreateVerifiedAccessEndpoint` | — | none | control |
 | `CreateVerifiedAccessGroup` | L0 | — | `ec2:CreateVerifiedAccessGroup` | — | none | control |
 | `CreateVerifiedAccessInstance` | L0 | — | `ec2:CreateVerifiedAccessInstance` | — | none | control |
@@ -944,7 +944,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateVpc` | L2 | ✔ | `ec2:CreateVpc` | vpc:Create | none | control |
 | `CreateVpcBlockPublicAccessExclusion` | L0 | — | `ec2:CreateVpcBlockPublicAccessExclusion` | — | none | control |
 | `CreateVpcEncryptionControl` | L0 | — | `ec2:CreateVpcEncryptionControl` | — | none | control |
-| `CreateVpcEndpoint` | L1 | ✔ | `ec2:CreateVpcEndpoint` | custom | none | control |
+| `CreateVpcEndpoint` | L2 | ✔ | `ec2:CreateVpcEndpoint` | custom | none | control |
 | `CreateVpcEndpointConnectionNotification` | L0 | — | `ec2:CreateVpcEndpointConnectionNotification` | — | none | control |
 | `CreateVpcEndpointServiceConfiguration` | L0 | — | `ec2:CreateVpcEndpointServiceConfiguration` | — | none | control |
 | `CreateVpcPeeringConnection` | L0 | — | `ec2:CreateVpcPeeringConnection` | — | none | control |
@@ -981,8 +981,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteIpamRoutingPolicyRegistration` | L0 | — | `ec2:DeleteIpamRoutingPolicyRegistration` | — | none | control |
 | `DeleteIpamScope` | L0 | — | `ec2:DeleteIpamScope` | — | none | control |
 | `DeleteKeyPair` | L0 | — | `ec2:DeleteKeyPair` | — | none | control |
-| `DeleteLaunchTemplate` | L1 | ✔ | `ec2:DeleteLaunchTemplate` | custom | none | control |
-| `DeleteLaunchTemplateVersions` | L1 | ✔ | `ec2:DeleteLaunchTemplateVersions` | custom | none | control |
+| `DeleteLaunchTemplate` | L2 | ✔ | `ec2:DeleteLaunchTemplate` | custom | none | control |
+| `DeleteLaunchTemplateVersions` | L2 | ✔ | `ec2:DeleteLaunchTemplateVersions` | custom | none | control |
 | `DeleteLocalGatewayRoute` | L0 | — | `ec2:DeleteLocalGatewayRoute` | — | none | control |
 | `DeleteLocalGatewayRouteTable` | L0 | — | `ec2:DeleteLocalGatewayRouteTable` | — | none | control |
 | `DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | L0 | — | `ec2:DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | — | none | control |
@@ -1024,7 +1024,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteTrafficMirrorFilterRule` | L0 | — | `ec2:DeleteTrafficMirrorFilterRule` | — | none | control |
 | `DeleteTrafficMirrorSession` | L0 | — | `ec2:DeleteTrafficMirrorSession` | — | none | control |
 | `DeleteTrafficMirrorTarget` | L0 | — | `ec2:DeleteTrafficMirrorTarget` | — | none | control |
-| `DeleteTransitGateway` | L1 | ✔ | `ec2:DeleteTransitGateway` | custom | none | control |
+| `DeleteTransitGateway` | L2 | ✔ | `ec2:DeleteTransitGateway` | custom | none | control |
 | `DeleteTransitGatewayClientVpnAttachment` | L0 | — | `ec2:DeleteTransitGatewayClientVpnAttachment` | — | none | control |
 | `DeleteTransitGatewayConnect` | L0 | — | `ec2:DeleteTransitGatewayConnect` | — | none | control |
 | `DeleteTransitGatewayConnectPeer` | L0 | — | `ec2:DeleteTransitGatewayConnectPeer` | — | none | control |
@@ -1039,7 +1039,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteTransitGatewayRoute` | L0 | — | `ec2:DeleteTransitGatewayRoute` | — | none | control |
 | `DeleteTransitGatewayRouteTable` | L0 | — | `ec2:DeleteTransitGatewayRouteTable` | — | none | control |
 | `DeleteTransitGatewayRouteTableAnnouncement` | L0 | — | `ec2:DeleteTransitGatewayRouteTableAnnouncement` | — | none | control |
-| `DeleteTransitGatewayVpcAttachment` | L1 | ✔ | `ec2:DeleteTransitGatewayVpcAttachment` | custom | none | control |
+| `DeleteTransitGatewayVpcAttachment` | L2 | ✔ | `ec2:DeleteTransitGatewayVpcAttachment` | custom | none | control |
 | `DeleteVerifiedAccessEndpoint` | L0 | — | `ec2:DeleteVerifiedAccessEndpoint` | — | none | control |
 | `DeleteVerifiedAccessGroup` | L0 | — | `ec2:DeleteVerifiedAccessGroup` | — | none | control |
 | `DeleteVerifiedAccessInstance` | L0 | — | `ec2:DeleteVerifiedAccessInstance` | — | none | control |
@@ -1056,7 +1056,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteVpcEncryptionControl` | L0 | — | `ec2:DeleteVpcEncryptionControl` | — | none | control |
 | `DeleteVpcEndpointConnectionNotifications` | L0 | — | `ec2:DeleteVpcEndpointConnectionNotifications` | — | none | control |
 | `DeleteVpcEndpointServiceConfigurations` | L0 | — | `ec2:DeleteVpcEndpointServiceConfigurations` | — | none | control |
-| `DeleteVpcEndpoints` | L1 | ✔ | `ec2:DeleteVpcEndpoints` | custom | none | control |
+| `DeleteVpcEndpoints` | L2 | ✔ | `ec2:DeleteVpcEndpoints` | custom | none | control |
 | `DeleteVpcPeeringConnection` | L0 | — | `ec2:DeleteVpcPeeringConnection` | — | none | control |
 | `DeleteVpnConcentrator` | L0 | — | `ec2:DeleteVpnConcentrator` | — | none | control |
 | `DeleteVpnConnection` | L0 | — | `ec2:DeleteVpnConnection` | — | none | control |
@@ -1160,8 +1160,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeIpams` | L0 | — | `ec2:DescribeIpams` | — | none | control |
 | `DescribeIpv6Pools` | L0 | — | `ec2:DescribeIpv6Pools` | — | none | control |
 | `DescribeKeyPairs` | L0 | — | `ec2:DescribeKeyPairs` | — | none | control |
-| `DescribeLaunchTemplateVersions` | L1 | ✔ | `ec2:DescribeLaunchTemplateVersions` | custom | none | control |
-| `DescribeLaunchTemplates` | L1 | ✔ | `ec2:DescribeLaunchTemplates` | custom | none | control |
+| `DescribeLaunchTemplateVersions` | L2 | ✔ | `ec2:DescribeLaunchTemplateVersions` | custom | none | control |
+| `DescribeLaunchTemplates` | L2 | ✔ | `ec2:DescribeLaunchTemplates` | custom | none | control |
 | `DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations` | L0 | — | `ec2:DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations` | — | none | control |
 | `DescribeLocalGatewayRouteTableVpcAssociations` | L0 | — | `ec2:DescribeLocalGatewayRouteTableVpcAssociations` | — | none | control |
 | `DescribeLocalGatewayRouteTables` | L0 | — | `ec2:DescribeLocalGatewayRouteTables` | — | none | control |
@@ -1187,7 +1187,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeNetworkingFlexCostAllocationPolicyAssociations` | L0 | — | `ec2:DescribeNetworkingFlexCostAllocationPolicyAssociations` | — | none | control |
 | `DescribeOutpostLags` | L0 | — | `ec2:DescribeOutpostLags` | — | none | control |
 | `DescribePlacementGroups` | L0 | — | `ec2:DescribePlacementGroups` | — | none | control |
-| `DescribePrefixLists` | L1 | ✔ | `ec2:DescribePrefixLists` | custom | none | control |
+| `DescribePrefixLists` | L2 | ✔ | `ec2:DescribePrefixLists` | custom | none | control |
 | `DescribePrincipalIdFormat` | L0 | — | `ec2:DescribePrincipalIdFormat` | — | none | control |
 | `DescribePublicIpv4Pools` | L0 | — | `ec2:DescribePublicIpv4Pools` | — | none | control |
 | `DescribeRegions` | L0 | — | `ec2:DescribeRegions` | — | none | control |
@@ -1240,8 +1240,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeTransitGatewayPolicyTables` | L0 | — | `ec2:DescribeTransitGatewayPolicyTables` | — | none | control |
 | `DescribeTransitGatewayRouteTableAnnouncements` | L0 | — | `ec2:DescribeTransitGatewayRouteTableAnnouncements` | — | none | control |
 | `DescribeTransitGatewayRouteTables` | L0 | — | `ec2:DescribeTransitGatewayRouteTables` | — | none | control |
-| `DescribeTransitGatewayVpcAttachments` | L1 | ✔ | `ec2:DescribeTransitGatewayVpcAttachments` | transit_gateway_vpc_attachment:List | none | control |
-| `DescribeTransitGateways` | L1 | ✔ | `ec2:DescribeTransitGateways` | transit_gateway:List | none | control |
+| `DescribeTransitGatewayVpcAttachments` | L2 | ✔ | `ec2:DescribeTransitGatewayVpcAttachments` | transit_gateway_vpc_attachment:List | none | control |
+| `DescribeTransitGateways` | L2 | ✔ | `ec2:DescribeTransitGateways` | transit_gateway:List | none | control |
 | `DescribeTrunkInterfaceAssociations` | L0 | — | `ec2:DescribeTrunkInterfaceAssociations` | — | none | control |
 | `DescribeVerifiedAccessEndpoints` | L0 | — | `ec2:DescribeVerifiedAccessEndpoints` | — | none | control |
 | `DescribeVerifiedAccessGroups` | L0 | — | `ec2:DescribeVerifiedAccessGroups` | — | none | control |
@@ -1272,7 +1272,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeVpcEndpointServiceConfigurations` | L0 | — | `ec2:DescribeVpcEndpointServiceConfigurations` | — | none | control |
 | `DescribeVpcEndpointServicePermissions` | L0 | — | `ec2:DescribeVpcEndpointServicePermissions` | — | none | control |
 | `DescribeVpcEndpointServices` | L0 | — | `ec2:DescribeVpcEndpointServices` | — | none | control |
-| `DescribeVpcEndpoints` | L1 | ✔ | `ec2:DescribeVpcEndpoints` | vpc_endpoint:List | none | control |
+| `DescribeVpcEndpoints` | L2 | ✔ | `ec2:DescribeVpcEndpoints` | vpc_endpoint:List | none | control |
 | `DescribeVpcPeeringConnections` | L0 | — | `ec2:DescribeVpcPeeringConnections` | — | none | control |
 | `DescribeVpcs` | L2 | ✔ | `ec2:DescribeVpcs` | vpc:List | none | control |
 | `DescribeVpnConcentrators` | L0 | — | `ec2:DescribeVpnConcentrators` | — | none | control |
@@ -1494,7 +1494,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyIpamResourceDiscovery` | L0 | — | `ec2:ModifyIpamResourceDiscovery` | — | none | control |
 | `ModifyIpamRoutingPolicyRegistration` | L0 | — | `ec2:ModifyIpamRoutingPolicyRegistration` | — | none | control |
 | `ModifyIpamScope` | L0 | — | `ec2:ModifyIpamScope` | — | none | control |
-| `ModifyLaunchTemplate` | L1 | ✔ | `ec2:ModifyLaunchTemplate` | custom | none | control |
+| `ModifyLaunchTemplate` | L2 | ✔ | `ec2:ModifyLaunchTemplate` | custom | none | control |
 | `ModifyLocalGatewayRoute` | L0 | — | `ec2:ModifyLocalGatewayRoute` | — | none | control |
 | `ModifyManagedPrefixList` | L0 | — | `ec2:ModifyManagedPrefixList` | — | none | control |
 | `ModifyManagedResourceVisibility` | L0 | — | `ec2:ModifyManagedResourceVisibility` | — | none | control |
@@ -1513,14 +1513,14 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyTrafficMirrorFilterNetworkServices` | L0 | — | `ec2:ModifyTrafficMirrorFilterNetworkServices` | — | none | control |
 | `ModifyTrafficMirrorFilterRule` | L0 | — | `ec2:ModifyTrafficMirrorFilterRule` | — | none | control |
 | `ModifyTrafficMirrorSession` | L0 | — | `ec2:ModifyTrafficMirrorSession` | — | none | control |
-| `ModifyTransitGateway` | L1 | ✔ | `ec2:ModifyTransitGateway` | custom | none | control |
+| `ModifyTransitGateway` | L2 | ✔ | `ec2:ModifyTransitGateway` | custom | none | control |
 | `ModifyTransitGatewayAttachmentNatConfiguration` | L0 | — | `ec2:ModifyTransitGatewayAttachmentNatConfiguration` | — | none | control |
 | `ModifyTransitGatewayMeteringPolicy` | L0 | — | `ec2:ModifyTransitGatewayMeteringPolicy` | — | none | control |
 | `ModifyTransitGatewayNetworkFunctionAttachment` | L0 | — | `ec2:ModifyTransitGatewayNetworkFunctionAttachment` | — | none | control |
 | `ModifyTransitGatewayPeeringAttachment` | L0 | — | `ec2:ModifyTransitGatewayPeeringAttachment` | — | none | control |
 | `ModifyTransitGatewayPolicyTableEntry` | L0 | — | `ec2:ModifyTransitGatewayPolicyTableEntry` | — | none | control |
 | `ModifyTransitGatewayPrefixListReference` | L0 | — | `ec2:ModifyTransitGatewayPrefixListReference` | — | none | control |
-| `ModifyTransitGatewayVpcAttachment` | L1 | ✔ | `ec2:ModifyTransitGatewayVpcAttachment` | custom | none | control |
+| `ModifyTransitGatewayVpcAttachment` | L2 | ✔ | `ec2:ModifyTransitGatewayVpcAttachment` | custom | none | control |
 | `ModifyVerifiedAccessEndpoint` | L0 | — | `ec2:ModifyVerifiedAccessEndpoint` | — | none | control |
 | `ModifyVerifiedAccessEndpointPolicy` | L0 | — | `ec2:ModifyVerifiedAccessEndpointPolicy` | — | none | control |
 | `ModifyVerifiedAccessGroup` | L0 | — | `ec2:ModifyVerifiedAccessGroup` | — | none | control |
@@ -1534,7 +1534,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyVpcBlockPublicAccessExclusion` | L0 | — | `ec2:ModifyVpcBlockPublicAccessExclusion` | — | none | control |
 | `ModifyVpcBlockPublicAccessOptions` | L0 | — | `ec2:ModifyVpcBlockPublicAccessOptions` | — | none | control |
 | `ModifyVpcEncryptionControl` | L0 | — | `ec2:ModifyVpcEncryptionControl` | — | none | control |
-| `ModifyVpcEndpoint` | L1 | ✔ | `ec2:ModifyVpcEndpoint` | custom | none | control |
+| `ModifyVpcEndpoint` | L2 | ✔ | `ec2:ModifyVpcEndpoint` | custom | none | control |
 | `ModifyVpcEndpointConnectionNotification` | L0 | — | `ec2:ModifyVpcEndpointConnectionNotification` | — | none | control |
 | `ModifyVpcEndpointPayerResponsibility` | L0 | — | `ec2:ModifyVpcEndpointPayerResponsibility` | — | none | control |
 | `ModifyVpcEndpointServiceConfiguration` | L0 | — | `ec2:ModifyVpcEndpointServiceConfiguration` | — | none | control |
@@ -9384,19 +9384,19 @@ API Gateway — `mcle-svc-oci-apigateway` — spec `specs/oci/api/apigateway.jso
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateDeployment` | L1 | ✔ | `API_DEPLOYMENT_CREATE` | custom | none | control |
-| `CreateGateway` | L1 | ✔ | `API_GATEWAY_CREATE` | custom | none | control |
-| `DeleteDeployment` | L1 | ✔ | `API_DEPLOYMENT_DELETE` | custom | none | control |
-| `DeleteGateway` | L1 | ✔ | `API_GATEWAY_DELETE` | custom | none | control |
-| `GetDeployment` | L1 | ✔ | `API_DEPLOYMENT_READ` | custom | none | control |
-| `GetGateway` | L1 | ✔ | `API_GATEWAY_READ` | custom | none | control |
-| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListDeployments` | L1 | ✔ | `API_DEPLOYMENT_INSPECT` | custom | none | control |
-| `ListGateways` | L1 | ✔ | `API_GATEWAY_INSPECT` | custom | none | control |
-| `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListWorkRequestLogs` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `UpdateDeployment` | L1 | ✔ | `API_DEPLOYMENT_UPDATE` | custom | none | control |
-| `UpdateGateway` | L1 | ✔ | `API_GATEWAY_UPDATE` | custom | none | control |
+| `CreateDeployment` | L2 | ✔ | `API_DEPLOYMENT_CREATE` | custom | none | control |
+| `CreateGateway` | L2 | ✔ | `API_GATEWAY_CREATE` | custom | none | control |
+| `DeleteDeployment` | L2 | ✔ | `API_DEPLOYMENT_DELETE` | custom | none | control |
+| `DeleteGateway` | L2 | ✔ | `API_GATEWAY_DELETE` | custom | none | control |
+| `GetDeployment` | L2 | ✔ | `API_DEPLOYMENT_READ` | custom | none | control |
+| `GetGateway` | L2 | ✔ | `API_GATEWAY_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListDeployments` | L2 | ✔ | `API_DEPLOYMENT_INSPECT` | custom | none | control |
+| `ListGateways` | L2 | ✔ | `API_GATEWAY_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `UpdateDeployment` | L2 | ✔ | `API_DEPLOYMENT_UPDATE` | custom | none | control |
+| `UpdateGateway` | L2 | ✔ | `API_GATEWAY_UPDATE` | custom | none | control |
 
 ### oci-artifacts
 
@@ -9428,22 +9428,22 @@ Kubernetes Engine — `mcle-svc-oci-containerengine` — spec `specs/oci/api/con
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateCluster` | L1 | ✔ | `CLUSTER_CREATE` | custom | none | control |
-| `CreateKubeconfig` | L1 | ✔ | `CLUSTER_USE` | custom | none | control |
-| `CreateNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_CREATE` | custom | none | control |
-| `DeleteCluster` | L1 | ✔ | `CLUSTER_DELETE` | custom | none | control |
-| `DeleteNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_DELETE` | custom | none | control |
-| `GetCluster` | L1 | ✔ | `CLUSTER_READ` | custom | none | control |
-| `GetClusterOptions` | L1 | ✔ | `CLUSTER_INSPECT` | custom | none | control |
-| `GetNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_READ` | custom | none | control |
-| `GetNodePoolOptions` | L1 | ✔ | `CLUSTER_NODE_POOL_INSPECT` | custom | none | control |
-| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListClusters` | L1 | ✔ | `CLUSTER_INSPECT` | custom | none | control |
-| `ListNodePools` | L1 | ✔ | `CLUSTER_NODE_POOL_INSPECT` | custom | none | control |
-| `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListWorkRequestLogs` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `UpdateCluster` | L1 | ✔ | `CLUSTER_UPDATE` | custom | none | control |
-| `UpdateNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_UPDATE` | custom | none | control |
+| `CreateCluster` | L2 | ✔ | `CLUSTER_CREATE` | custom | none | control |
+| `CreateKubeconfig` | L2 | ✔ | `CLUSTER_USE` | custom | none | control |
+| `CreateNodePool` | L2 | ✔ | `CLUSTER_NODE_POOL_CREATE` | custom | none | control |
+| `DeleteCluster` | L2 | ✔ | `CLUSTER_DELETE` | custom | none | control |
+| `DeleteNodePool` | L2 | ✔ | `CLUSTER_NODE_POOL_DELETE` | custom | none | control |
+| `GetCluster` | L2 | ✔ | `CLUSTER_READ` | custom | none | control |
+| `GetClusterOptions` | L2 | ✔ | `CLUSTER_INSPECT` | custom | none | control |
+| `GetNodePool` | L2 | ✔ | `CLUSTER_NODE_POOL_READ` | custom | none | control |
+| `GetNodePoolOptions` | L2 | ✔ | `CLUSTER_NODE_POOL_INSPECT` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListClusters` | L2 | ✔ | `CLUSTER_INSPECT` | custom | none | control |
+| `ListNodePools` | L2 | ✔ | `CLUSTER_NODE_POOL_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `UpdateCluster` | L2 | ✔ | `CLUSTER_UPDATE` | custom | none | control |
+| `UpdateNodePool` | L2 | ✔ | `CLUSTER_NODE_POOL_UPDATE` | custom | none | control |
 
 ### oci-core
 
@@ -9578,14 +9578,14 @@ Database — `mcle-svc-oci-database` — spec `specs/oci/api/database.json` (ope
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_CREATE` | custom | none | control |
-| `DeleteAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_DELETE` | custom | none | control |
-| `GenerateAutonomousDatabaseWallet` | L1 | ✔ | `AUTONOMOUS_DATABASE_CONTENT_READ` | custom | none | control |
-| `GetAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_READ` | custom | none | control |
-| `ListAutonomousDatabases` | L1 | ✔ | `AUTONOMOUS_DATABASE_INSPECT` | custom | none | control |
-| `StartAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
-| `StopAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
-| `UpdateAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
+| `CreateAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_CREATE` | custom | none | control |
+| `DeleteAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_DELETE` | custom | none | control |
+| `GenerateAutonomousDatabaseWallet` | L2 | ✔ | `AUTONOMOUS_DATABASE_CONTENT_READ` | custom | none | control |
+| `GetAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_READ` | custom | none | control |
+| `ListAutonomousDatabases` | L2 | ✔ | `AUTONOMOUS_DATABASE_INSPECT` | custom | none | control |
+| `StartAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
+| `StopAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
+| `UpdateAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
 
 ### oci-dns
 
@@ -9795,19 +9795,19 @@ Logging — `mcle-svc-oci-logging` — spec `specs/oci/api/logging.json` (openap
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateLog` | L1 | ✔ | `LOG_GROUP_CREATE` | custom | none | control |
-| `CreateLogGroup` | L1 | ✔ | `LOG_GROUP_CREATE` | custom | none | control |
-| `DeleteLog` | L1 | ✔ | `LOG_GROUP_DELETE` | custom | none | control |
-| `DeleteLogGroup` | L1 | ✔ | `LOG_GROUP_DELETE` | custom | none | control |
-| `GetLog` | L1 | ✔ | `LOG_GROUP_READ` | custom | none | control |
-| `GetLogGroup` | L1 | ✔ | `LOG_GROUP_READ` | custom | none | control |
-| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListLogGroups` | L1 | ✔ | `LOG_GROUP_INSPECT` | custom | none | control |
-| `ListLogs` | L1 | ✔ | `LOG_GROUP_INSPECT` | custom | none | control |
-| `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListWorkRequestLogs` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `UpdateLog` | L1 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
-| `UpdateLogGroup` | L1 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
+| `CreateLog` | L2 | ✔ | `LOG_GROUP_CREATE` | custom | none | control |
+| `CreateLogGroup` | L2 | ✔ | `LOG_GROUP_CREATE` | custom | none | control |
+| `DeleteLog` | L2 | ✔ | `LOG_GROUP_DELETE` | custom | none | control |
+| `DeleteLogGroup` | L2 | ✔ | `LOG_GROUP_DELETE` | custom | none | control |
+| `GetLog` | L2 | ✔ | `LOG_GROUP_READ` | custom | none | control |
+| `GetLogGroup` | L2 | ✔ | `LOG_GROUP_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListLogGroups` | L2 | ✔ | `LOG_GROUP_INSPECT` | custom | none | control |
+| `ListLogs` | L2 | ✔ | `LOG_GROUP_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `UpdateLog` | L2 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
+| `UpdateLogGroup` | L2 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
 
 ### oci-loggingingestion
 
@@ -9848,15 +9848,15 @@ MySQL HeatWave — `mcle-svc-oci-mysql` — spec `specs/oci/api/mysql.json` (ope
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_CREATE` | custom | none | control |
-| `DeleteDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_DELETE` | custom | none | control |
-| `GetDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_READ` | custom | none | control |
-| `ListDbSystems` | L1 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
-| `ListShapes` | L1 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
-| `ListVersions` | L1 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
-| `StartDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
-| `StopDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
-| `UpdateDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
+| `CreateDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_CREATE` | custom | none | control |
+| `DeleteDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_DELETE` | custom | none | control |
+| `GetDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_READ` | custom | none | control |
+| `ListDbSystems` | L2 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
+| `ListShapes` | L2 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
+| `ListVersions` | L2 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
+| `StartDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
+| `StopDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
+| `UpdateDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
 
 ### oci-nosql
 

@@ -15,7 +15,7 @@ spec = "specs/oci/api/database.json"
 version = "20160918"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [ops.CreateAutonomousDatabase]

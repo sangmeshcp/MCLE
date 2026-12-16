@@ -30,10 +30,6 @@ async fn ok(s: &TestServer, method: &str, path: &str, body: Value) -> Value {
     r.json()
 }
 
-fn id(v: &Value) -> String {
-    v["id"].as_str().unwrap().to_string()
-}
-
 #[tokio::test]
 async fn log_groups_and_logs() {
     let s = server().await;
@@ -44,9 +40,14 @@ async fn log_groups_and_logs() {
         json!({"compartmentId": T, "displayName": "g"}),
     )
     .await;
+    assert_eq!(r.status, 202);
     let wr = r.header("opc-work-request-id").unwrap().to_string();
-    let g = id(&r.json());
     let w = ok(&s, "GET", &format!("/workRequests/{wr}"), Value::Null).await;
+    assert_eq!(w["operationType"], "CREATE_LOG_GROUP");
+    let g = w["resources"][0]["identifier"]
+        .as_str()
+        .unwrap()
+        .to_string();
     assert_eq!(w["status"], "SUCCEEDED");
     assert_eq!(w["resources"][0]["entityType"], "loggroup");
     assert_eq!(w["resources"][0]["identifier"], g.as_str());
@@ -89,13 +90,18 @@ async fn log_groups_and_logs() {
         1
     );
     assert_eq!(
-        ok(
+        call(
             &s,
             "PUT",
             &format!("/logGroups/{g}"),
             json!({"description": "d"})
         )
-        .await["description"],
+        .await
+        .status,
+        202
+    );
+    assert_eq!(
+        ok(&s, "GET", &format!("/logGroups/{g}"), Value::Null).await["description"],
         "d"
     );
     assert_eq!(
@@ -103,16 +109,34 @@ async fn log_groups_and_logs() {
         "ACTIVE"
     );
 
-    let l = ok(
+    let r = call(
         &s,
         "POST",
         &format!("/logGroups/{g}/logs"),
         json!({"displayName": "l", "logType": "CUSTOM"}),
     )
     .await;
+    assert_eq!(r.status, 202);
+    let w = ok(
+        &s,
+        "GET",
+        &format!("/workRequests/{}", r.header("opc-work-request-id").unwrap()),
+        Value::Null,
+    )
+    .await;
+    let lid = w["resources"][0]["identifier"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    let l = ok(
+        &s,
+        "GET",
+        &format!("/logGroups/{g}/logs/{lid}"),
+        Value::Null,
+    )
+    .await;
     assert_eq!(l["compartmentId"], T);
     assert_eq!(l["retentionDuration"], 30);
-    let lid = id(&l);
     assert_eq!(
         call(
             &s,
@@ -133,14 +157,15 @@ async fn log_groups_and_logs() {
         1
     );
     assert_eq!(
-        ok(
+        call(
             &s,
             "PUT",
             &format!("/logGroups/{g}/logs/{lid}"),
             json!({"isEnabled": false})
         )
-        .await["isEnabled"],
-        false
+        .await
+        .status,
+        202
     );
     assert_eq!(
         ok(
@@ -167,12 +192,12 @@ async fn log_groups_and_logs() {
         )
         .await
         .status,
-        204
+        202
     );
     assert_eq!(
         call(&s, "DELETE", &format!("/logGroups/{g}"), Value::Null)
             .await
             .status,
-        204
+        202
     );
 }
