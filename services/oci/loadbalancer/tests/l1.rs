@@ -87,7 +87,7 @@ async fn load_balancers_backend_sets_and_listeners() {
     assert_eq!(call(&s, "POST", "/loadBalancers", json!({"compartmentId": T, "displayName": "x", "shapeName": "flexible", "subnetIds": [SUBNET]})).await.status, 400);
     let r = call(&s, "POST", "/loadBalancers", json!({"compartmentId": T, "displayName": "lb", "shapeName": "flexible",
         "shapeDetails": {"minimumBandwidthInMbps": 10, "maximumBandwidthInMbps": 100}, "subnetIds": [SUBNET], "isPrivate": true})).await;
-    assert_eq!(r.status, 204);
+    assert_eq!(r.status, 202);
     let wr = r.header("opc-work-request-id").unwrap().to_string();
     let w = ok(
         &s,
@@ -122,7 +122,7 @@ async fn load_balancers_backend_sets_and_listeners() {
         )
         .await
         .status,
-        204
+        202
     );
     assert_eq!(
         ok(&s, "GET", &format!("/loadBalancers/{lb}"), Value::Null).await["displayName"],
@@ -131,7 +131,7 @@ async fn load_balancers_backend_sets_and_listeners() {
 
     let base = format!("/loadBalancers/{lb}/backendSets");
     let set = json!({"name": "web", "policy": "ROUND_ROBIN", "healthChecker": {"protocol": "HTTP", "port": 80}});
-    assert_eq!(call(&s, "POST", &base, set.clone()).await.status, 204);
+    assert_eq!(call(&s, "POST", &base, set.clone()).await.status, 202);
     assert_eq!(call(&s, "POST", &base, set).await.status, 409);
     assert_eq!(
         ok(&s, "GET", &base, Value::Null)
@@ -145,7 +145,7 @@ async fn load_balancers_backend_sets_and_listeners() {
         ok(&s, "GET", &format!("{base}/web"), Value::Null).await["healthChecker"]["retries"],
         3
     );
-    assert_eq!(call(&s, "PUT", &format!("{base}/web"), json!({"policy": "IP_HASH", "healthChecker": {"protocol": "TCP", "port": 80}, "backends": []})).await.status, 204);
+    assert_eq!(call(&s, "PUT", &format!("{base}/web"), json!({"policy": "IP_HASH", "healthChecker": {"protocol": "TCP", "port": 80}, "backends": []})).await.status, 202);
     assert_eq!(
         ok(&s, "GET", &format!("{base}/web"), Value::Null).await["policy"],
         "IP_HASH"
@@ -161,7 +161,7 @@ async fn load_balancers_backend_sets_and_listeners() {
         )
         .await
         .status,
-        204
+        202
     );
     assert_eq!(
         call(
@@ -187,7 +187,7 @@ async fn load_balancers_backend_sets_and_listeners() {
         )
         .await
         .status,
-        204
+        202
     );
     assert_eq!(
         ok(&s, "GET", &format!("{backends}/10.0.1.5:8080"), Value::Null).await["weight"],
@@ -216,7 +216,7 @@ async fn load_balancers_backend_sets_and_listeners() {
         )
         .await
         .status,
-        204
+        202
     );
 
     let listeners = format!("/loadBalancers/{lb}/listeners");
@@ -240,7 +240,7 @@ async fn load_balancers_backend_sets_and_listeners() {
         )
         .await
         .status,
-        204
+        202
     );
     assert_eq!(
         ok(&s, "GET", &format!("/loadBalancers/{lb}"), Value::Null).await["listeners"]["http"]
@@ -256,7 +256,7 @@ async fn load_balancers_backend_sets_and_listeners() {
         )
         .await
         .status,
-        204
+        202
     );
     assert_eq!(
         ok(&s, "GET", &format!("/loadBalancers/{lb}"), Value::Null).await["listeners"]["http"]
@@ -273,13 +273,13 @@ async fn load_balancers_backend_sets_and_listeners() {
         call(&s, "DELETE", &format!("{listeners}/http"), Value::Null)
             .await
             .status,
-        204
+        202
     );
     assert_eq!(
         call(&s, "DELETE", &format!("{base}/web"), Value::Null)
             .await
             .status,
-        204
+        202
     );
     assert!(
         ok(
@@ -298,7 +298,7 @@ async fn load_balancers_backend_sets_and_listeners() {
         call(&s, "DELETE", &format!("/loadBalancers/{lb}"), Value::Null)
             .await
             .status,
-        204
+        202
     );
     assert_eq!(
         call(&s, "GET", &format!("/loadBalancers/{lb}"), Value::Null)
@@ -354,7 +354,7 @@ async fn named_parts() {
             call(&s, "POST", &format!("{base}/{part}"), b.clone())
                 .await
                 .status,
-            204,
+            202,
             "{part}"
         );
         assert_eq!(
@@ -369,7 +369,7 @@ async fn named_parts() {
             call(&s, "PUT", &format!("{base}/{part}/{name}"), update.clone())
                 .await
                 .status,
-            204
+            202
         );
         let got = ok(&s, "GET", &format!("{base}/{part}/{name}"), Value::Null).await;
         let field = update.as_object().unwrap().keys().next().unwrap().clone();
@@ -378,7 +378,7 @@ async fn named_parts() {
             call(&s, "DELETE", &format!("{base}/{part}/{name}"), Value::Null)
                 .await
                 .status,
-            204
+            202
         );
         assert_eq!(
             call(&s, "GET", &format!("{base}/{part}/{name}"), Value::Null)
@@ -392,7 +392,7 @@ async fn named_parts() {
         call(&s, "POST", &format!("{base}/certificates"), cert)
             .await
             .status,
-        204
+        202
     );
     let certs = ok(&s, "GET", &format!("{base}/certificates"), Value::Null).await;
     assert_eq!(
@@ -406,6 +406,6 @@ async fn named_parts() {
         call(&s, "DELETE", &format!("{base}/certificates/c"), Value::Null)
             .await
             .status,
-        204
+        202
     );
 }

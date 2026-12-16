@@ -155,7 +155,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 0 | 46 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | oci | [Key Management](#oci-kms) | T0 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
-| oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 43 | 0 | 43 | 0 | 0 | 43/43 |
+| oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 43 | 0 | 0 | 43 | 0 | 43/43 |
 | oci | [Logging](#oci-logging) | T0 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Logging Ingestion](#oci-loggingingestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Logging Search](#oci-loggingsearch) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
@@ -9745,49 +9745,49 @@ Load Balancing — `mcle-svc-oci-loadbalancer` — spec `specs/oci/api/loadbalan
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateBackend` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `CreateBackendSet` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `CreateCertificate` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `CreateHostname` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `CreateListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `CreateLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `CreatePathRouteSet` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `CreateRuleSet` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `DeleteBackend` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `DeleteBackendSet` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `DeleteCertificate` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `DeleteHostname` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `DeleteListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `DeleteLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `DeletePathRouteSet` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `DeleteRuleSet` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `GetBackend` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetBackendSet` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetBackendSetHealth` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetHostname` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetLoadBalancerHealth` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetPathRouteSet` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetRuleSet` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetWorkRequest` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `ListBackendSets` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListBackends` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListCertificates` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `ListHostnames` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListLoadBalancers` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListPathRouteSets` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListPolicies` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListProtocols` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListRuleSets` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListShapes` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListWorkRequests` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `UpdateBackend` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdateBackendSet` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdateHostname` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdateListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdateLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdatePathRouteSet` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdateRuleSet` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `CreateBackend` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateBackendSet` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateCertificate` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `CreateHostname` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateListener` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `CreateLoadBalancer` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreatePathRouteSet` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateRuleSet` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `DeleteBackend` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteBackendSet` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteCertificate` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `DeleteHostname` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteListener` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `DeleteLoadBalancer` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeletePathRouteSet` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteRuleSet` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `GetBackend` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetBackendSet` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetBackendSetHealth` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetHostname` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetLoadBalancer` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetLoadBalancerHealth` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetPathRouteSet` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetRuleSet` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `ListBackendSets` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListBackends` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListCertificates` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `ListHostnames` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListLoadBalancers` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListPathRouteSets` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListPolicies` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListProtocols` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListRuleSets` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListShapes` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListWorkRequests` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `UpdateBackend` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateBackendSet` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateHostname` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateListener` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateLoadBalancer` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdatePathRouteSet` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateRuleSet` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
 
 ### oci-logging
 
