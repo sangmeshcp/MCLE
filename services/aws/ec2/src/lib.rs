@@ -909,12 +909,18 @@ impl Ec2 {
                     .enumerate()
                     .map(|(i, l)| json!({
                         "ZoneName": format!("{region}{l}"), "ZoneId": format!("{short}{}-az{}", region.rsplit('-').next().unwrap_or("1"), i + 1),
-                        "zoneState": "available", "OptInStatus": "opt-in-not-required", "Messages": [], "RegionName": region,
+                        "State": "available", "OptInStatus": "opt-in-not-required", "Messages": [], "RegionName": region,
                         "GroupName": region, "NetworkBorderGroup": region, "ZoneType": "availability-zone", "GroupLongName": region,
                     }))
                     .filter(|z| names.is_empty() || names.iter().any(|n| z["ZoneName"] == n.as_str()))
                     .filter(|z| ids.is_empty() || ids.iter().any(|n| z["ZoneId"] == n.as_str()))
                     .filter(|z| matches(z, &f))
+                    .map(|mut z| {
+                        if let Some(state) = z.as_object_mut().and_then(|o| o.remove("State")) {
+                            z["zoneState"] = state;
+                        }
+                        z
+                    })
                     .collect();
                 self.render(ctx, "instance", &json!({ "AvailabilityZones": zones }))
             }

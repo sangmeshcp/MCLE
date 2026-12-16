@@ -133,3 +133,9 @@ def test_security_groups(ec2):
 
     ec2.delete_security_group(GroupId=sg)
     assert code(ec2.describe_security_groups, GroupIds=[sg]) == "InvalidGroup.NotFound"
+
+
+def test_zone_state_filter(ec2):
+    zones = ec2.describe_availability_zones(Filters=[{"Name": "state", "Values": ["available"]}])["AvailabilityZones"]
+    assert zones
+    assert ec2.describe_availability_zones(Filters=[{"Name": "state", "Values": ["impaired"]}])["AvailabilityZones"] == []
