@@ -64,9 +64,10 @@ impl ServiceFacade for Redis {
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
         if meta.name == "Redis_ListKeys" {
-            let cache = id
-                .trim_end_matches("/listKeys")
-                .trim_end_matches("/listkeys");
+            let cache = match id.rsplit_once('/') {
+                Some((head, tail)) if tail.eq_ignore_ascii_case("listkeys") => head,
+                _ => id.as_str(),
+            };
             let name = cache.rsplit('/').next().unwrap_or_default();
             if engine
                 .get(sb, "redis", &cache.to_ascii_lowercase())

@@ -73,11 +73,11 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T0 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
-| azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T0 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
+| azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T0 | custom | 12 | 2 | 0 | 10 | 0 | 12/12 |
 | azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T0 | custom | 74 | 49 | 4 | 21 | 0 | 74/74 |
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
-| azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
+| azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 26 | 0 | 15 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 30 | 0 | 40 | 0 | 70/70 |
 | azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 18 | 25 | 6 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
@@ -2755,7 +2755,7 @@ Organizations — `mcle-svc-aws-organizations` — spec `specs/aws/api/organizat
 
 ### aws-rds
 
-RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2014-10-31), protocol `awsQuery`
+RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-models-aws@b31319e3813d8737c5930cb477e9edc0857d2df2 @ 2014-10-31), protocol `awsQuery`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -5000,18 +5000,18 @@ Managed identities (user-assigned identities, federated credentials) — `mcle-s
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `FederatedIdentityCredentials_CreateOrUpdate` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/write` | federated_identity_credential:Upsert | none | control |
-| `FederatedIdentityCredentials_Delete` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/delete` | federated_identity_credential:Delete | none | control |
-| `FederatedIdentityCredentials_Get` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/read` | federated_identity_credential:Read | none | control |
-| `FederatedIdentityCredentials_List` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/read` | federated_identity_credential:List | none | control |
+| `FederatedIdentityCredentials_CreateOrUpdate` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/write` | federated_identity_credential:Upsert | none | control |
+| `FederatedIdentityCredentials_Delete` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/delete` | federated_identity_credential:Delete | none | control |
+| `FederatedIdentityCredentials_Get` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/read` | federated_identity_credential:Read | none | control |
+| `FederatedIdentityCredentials_List` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/read` | federated_identity_credential:List | none | control |
 | `Operations_List` | L0 | — | `Microsoft.ManagedIdentity/operations/read` | — | none | control |
 | `SystemAssignedIdentities_GetByScope` | L0 | — | `Microsoft.ManagedIdentity/identities/read` | — | none | control |
-| `UserAssignedIdentities_CreateOrUpdate` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/write` | user_assigned_identity:Upsert | none | control |
-| `UserAssignedIdentities_Delete` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/delete` | user_assigned_identity:Delete | none | control |
-| `UserAssignedIdentities_Get` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:Read | none | control |
-| `UserAssignedIdentities_ListByResourceGroup` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:List | none | control |
-| `UserAssignedIdentities_ListBySubscription` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:List | none | control |
-| `UserAssignedIdentities_Update` | L1 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/write` | user_assigned_identity:Update | none | control |
+| `UserAssignedIdentities_CreateOrUpdate` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/write` | user_assigned_identity:Upsert | none | control |
+| `UserAssignedIdentities_Delete` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/delete` | user_assigned_identity:Delete | none | control |
+| `UserAssignedIdentities_Get` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:Read | none | control |
+| `UserAssignedIdentities_ListByResourceGroup` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:List | none | control |
+| `UserAssignedIdentities_ListBySubscription` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/read` | user_assigned_identity:List | none | control |
+| `UserAssignedIdentities_Update` | L2 | ✔ | `Microsoft.ManagedIdentity/userAssignedIdentities/write` | user_assigned_identity:Update | none | control |
 
 ### azure-postgresql
 
@@ -5156,38 +5156,38 @@ Azure Cache for Redis (control plane) — `mcle-svc-azure-redis` — spec `specs
 | `AccessPolicy_Get` | L0 | — | `Microsoft.Cache/redis/accessPolicies/read` | — | none | control |
 | `AccessPolicy_List` | L0 | — | `Microsoft.Cache/redis/accessPolicies/read` | — | none | control |
 | `AsyncOperationStatus_Get` | L0 | — | `Microsoft.Cache/locations/asyncOperations/read` | — | none | control |
-| `FirewallRules_CreateOrUpdate` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/write` | firewall_rule:Upsert | none | control |
-| `FirewallRules_Delete` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/delete` | firewall_rule:Delete | none | control |
-| `FirewallRules_Get` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/read` | firewall_rule:Read | none | control |
-| `FirewallRules_List` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/read` | firewall_rule:List | none | control |
+| `FirewallRules_CreateOrUpdate` | L2 | ✔ | `Microsoft.Cache/redis/firewallRules/write` | firewall_rule:Upsert | none | control |
+| `FirewallRules_Delete` | L2 | ✔ | `Microsoft.Cache/redis/firewallRules/delete` | firewall_rule:Delete | none | control |
+| `FirewallRules_Get` | L2 | ✔ | `Microsoft.Cache/redis/firewallRules/read` | firewall_rule:Read | none | control |
+| `FirewallRules_List` | L2 | ✔ | `Microsoft.Cache/redis/firewallRules/read` | firewall_rule:List | none | control |
 | `LinkedServer_Create` | L0 | — | `Microsoft.Cache/redis/linkedServers/write` | — | create | control |
 | `LinkedServer_Delete` | L0 | — | `Microsoft.Cache/redis/linkedServers/delete` | — | delete | control |
 | `LinkedServer_Get` | L0 | — | `Microsoft.Cache/redis/linkedServers/read` | — | none | control |
 | `LinkedServer_List` | L0 | — | `Microsoft.Cache/redis/linkedServers/read` | — | none | control |
 | `Operations_List` | L0 | — | `Microsoft.Cache/operations/read` | — | none | control |
-| `PatchSchedules_CreateOrUpdate` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/write` | patch_schedule:Upsert | none | control |
-| `PatchSchedules_Delete` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/delete` | patch_schedule:Delete | none | control |
-| `PatchSchedules_Get` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/read` | patch_schedule:Read | none | control |
-| `PatchSchedules_ListByRedisResource` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/read` | patch_schedule:List | none | control |
+| `PatchSchedules_CreateOrUpdate` | L2 | ✔ | `Microsoft.Cache/redis/patchSchedules/write` | patch_schedule:Upsert | none | control |
+| `PatchSchedules_Delete` | L2 | ✔ | `Microsoft.Cache/redis/patchSchedules/delete` | patch_schedule:Delete | none | control |
+| `PatchSchedules_Get` | L2 | ✔ | `Microsoft.Cache/redis/patchSchedules/read` | patch_schedule:Read | none | control |
+| `PatchSchedules_ListByRedisResource` | L2 | ✔ | `Microsoft.Cache/redis/patchSchedules/read` | patch_schedule:List | none | control |
 | `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/delete` | — | none | control |
 | `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/read` | — | none | control |
 | `PrivateEndpointConnections_List` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/read` | — | none | control |
 | `PrivateEndpointConnections_Put` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/write` | — | create | control |
 | `PrivateLinkResources_ListByRedisCache` | L0 | — | `Microsoft.Cache/redis/privateLinkResources/read` | — | none | control |
 | `Redis_CheckNameAvailability` | L0 | — | `Microsoft.Cache/checkNameAvailability/action` | — | none | control |
-| `Redis_Create` | L1 | ✔ | `Microsoft.Cache/redis/write` | redis:Upsert | create | control |
-| `Redis_Delete` | L1 | ✔ | `Microsoft.Cache/redis/delete` | redis:Delete | delete | control |
+| `Redis_Create` | L2 | ✔ | `Microsoft.Cache/redis/write` | redis:Upsert | create | control |
+| `Redis_Delete` | L2 | ✔ | `Microsoft.Cache/redis/delete` | redis:Delete | delete | control |
 | `Redis_ExportData` | L0 | — | `Microsoft.Cache/redis/export/action` | — | action | control |
 | `Redis_FlushCache` | L0 | — | `Microsoft.Cache/redis/flush/action` | — | action | control |
 | `Redis_ForceReboot` | L0 | — | `Microsoft.Cache/redis/forceReboot/action` | — | none | control |
-| `Redis_Get` | L1 | ✔ | `Microsoft.Cache/redis/read` | redis:Read | none | control |
+| `Redis_Get` | L2 | ✔ | `Microsoft.Cache/redis/read` | redis:Read | none | control |
 | `Redis_ImportData` | L0 | — | `Microsoft.Cache/redis/import/action` | — | action | control |
-| `Redis_ListByResourceGroup` | L1 | ✔ | `Microsoft.Cache/redis/read` | redis:List | none | control |
-| `Redis_ListBySubscription` | L1 | ✔ | `Microsoft.Cache/redis/read` | redis:List | none | control |
-| `Redis_ListKeys` | L1 | ✔ | `Microsoft.Cache/redis/listKeys/action` | custom | none | control |
+| `Redis_ListByResourceGroup` | L2 | ✔ | `Microsoft.Cache/redis/read` | redis:List | none | control |
+| `Redis_ListBySubscription` | L2 | ✔ | `Microsoft.Cache/redis/read` | redis:List | none | control |
+| `Redis_ListKeys` | L2 | ✔ | `Microsoft.Cache/redis/listKeys/action` | custom | none | control |
 | `Redis_ListUpgradeNotifications` | L0 | — | `Microsoft.Cache/redis/listUpgradeNotifications/read` | — | none | control |
 | `Redis_RegenerateKey` | L0 | — | `Microsoft.Cache/redis/regenerateKey/action` | — | none | control |
-| `Redis_Update` | L1 | ✔ | `Microsoft.Cache/redis/write` | redis:Update | update | control |
+| `Redis_Update` | L2 | ✔ | `Microsoft.Cache/redis/write` | redis:Update | update | control |
 
 ### azure-servicebus
 
