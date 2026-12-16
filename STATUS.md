@@ -147,7 +147,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
-| oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 78 | 42 | 0 | 120/120 |
+| oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 40 | 80 | 0 | 120/120 |
 | oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | oci | [Events](#oci-events) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
@@ -9451,19 +9451,19 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `AddNetworkSecurityGroupSecurityRules` | L1 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
+| `AddNetworkSecurityGroupSecurityRules` | L2 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
 | `AttachVnic` | L1 | ✔ | `VNIC_ATTACHMENT_CREATE` | custom | none | control |
 | `AttachVolume` | L1 | ✔ | `VOLUME_ATTACHMENT_CREATE` | custom | none | control |
-| `ConnectLocalPeeringGateways` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_CONNECT_FROM` | custom | none | control |
+| `ConnectLocalPeeringGateways` | L2 | ✔ | `LOCAL_PEERING_GATEWAY_CONNECT_FROM` | custom | none | control |
 | `CreateDhcpOptions` | L2 | ✔ | `DHCP_CREATE` | custom | none | control |
-| `CreateDrg` | L1 | ✔ | `DRG_CREATE` | custom | none | control |
-| `CreateDrgAttachment` | L1 | ✔ | `DRG_ATTACHMENT_CREATE` | custom | none | control |
+| `CreateDrg` | L2 | ✔ | `DRG_CREATE` | custom | none | control |
+| `CreateDrgAttachment` | L2 | ✔ | `DRG_ATTACHMENT_CREATE` | custom | none | control |
 | `CreateInternetGateway` | L2 | ✔ | `INTERNET_GATEWAY_CREATE` | custom | none | control |
-| `CreateLocalPeeringGateway` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_CREATE` | custom | none | control |
+| `CreateLocalPeeringGateway` | L2 | ✔ | `LOCAL_PEERING_GATEWAY_CREATE` | custom | none | control |
 | `CreateNatGateway` | L2 | ✔ | `NAT_GATEWAY_CREATE` | custom | none | control |
-| `CreateNetworkSecurityGroup` | L1 | ✔ | `NETWORK_SECURITY_GROUP_CREATE` | custom | none | control |
-| `CreatePublicIp` | L1 | ✔ | `PUBLIC_IP_CREATE` | custom | none | control |
-| `CreateRemotePeeringConnection` | L1 | ✔ | `REMOTE_PEERING_CONNECTION_CREATE` | custom | none | control |
+| `CreateNetworkSecurityGroup` | L2 | ✔ | `NETWORK_SECURITY_GROUP_CREATE` | custom | none | control |
+| `CreatePublicIp` | L2 | ✔ | `PUBLIC_IP_CREATE` | custom | none | control |
+| `CreateRemotePeeringConnection` | L2 | ✔ | `REMOTE_PEERING_CONNECTION_CREATE` | custom | none | control |
 | `CreateRouteTable` | L2 | ✔ | `ROUTE_TABLE_CREATE` | custom | none | control |
 | `CreateSecurityList` | L2 | ✔ | `SECURITY_LIST_CREATE` | custom | none | control |
 | `CreateServiceGateway` | L2 | ✔ | `SERVICE_GATEWAY_CREATE` | custom | none | control |
@@ -9473,14 +9473,14 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 | `CreateVolumeBackupPolicyAssignment` | L1 | ✔ | `VOLUME_BACKUP_POLICY_ASSIGNMENT_CREATE` | custom | none | control |
 | `DeleteBootVolume` | L1 | ✔ | `BOOT_VOLUME_DELETE` | custom | none | control |
 | `DeleteDhcpOptions` | L2 | ✔ | `DHCP_DELETE` | custom | none | control |
-| `DeleteDrg` | L1 | ✔ | `DRG_DELETE` | custom | none | control |
-| `DeleteDrgAttachment` | L1 | ✔ | `DRG_ATTACHMENT_DELETE` | custom | none | control |
+| `DeleteDrg` | L2 | ✔ | `DRG_DELETE` | custom | none | control |
+| `DeleteDrgAttachment` | L2 | ✔ | `DRG_ATTACHMENT_DELETE` | custom | none | control |
 | `DeleteInternetGateway` | L2 | ✔ | `INTERNET_GATEWAY_DELETE` | custom | none | control |
-| `DeleteLocalPeeringGateway` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_DELETE` | custom | none | control |
+| `DeleteLocalPeeringGateway` | L2 | ✔ | `LOCAL_PEERING_GATEWAY_DELETE` | custom | none | control |
 | `DeleteNatGateway` | L2 | ✔ | `NAT_GATEWAY_DELETE` | custom | none | control |
-| `DeleteNetworkSecurityGroup` | L1 | ✔ | `NETWORK_SECURITY_GROUP_DELETE` | custom | none | control |
-| `DeletePublicIp` | L1 | ✔ | `PUBLIC_IP_DELETE` | custom | none | control |
-| `DeleteRemotePeeringConnection` | L1 | ✔ | `REMOTE_PEERING_CONNECTION_DELETE` | custom | none | control |
+| `DeleteNetworkSecurityGroup` | L2 | ✔ | `NETWORK_SECURITY_GROUP_DELETE` | custom | none | control |
+| `DeletePublicIp` | L2 | ✔ | `PUBLIC_IP_DELETE` | custom | none | control |
+| `DeleteRemotePeeringConnection` | L2 | ✔ | `REMOTE_PEERING_CONNECTION_DELETE` | custom | none | control |
 | `DeleteRouteTable` | L2 | ✔ | `ROUTE_TABLE_DELETE` | custom | none | control |
 | `DeleteSecurityList` | L2 | ✔ | `SECURITY_LIST_DELETE` | custom | none | control |
 | `DeleteServiceGateway` | L2 | ✔ | `SERVICE_GATEWAY_DELETE` | custom | none | control |
@@ -9493,19 +9493,19 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 | `GetBootVolume` | L1 | ✔ | `BOOT_VOLUME_READ` | custom | none | control |
 | `GetBootVolumeAttachment` | L1 | ✔ | `BOOT_VOLUME_ATTACHMENT_READ` | custom | none | control |
 | `GetDhcpOptions` | L2 | ✔ | `DHCP_READ` | custom | none | control |
-| `GetDrg` | L1 | ✔ | `DRG_READ` | custom | none | control |
-| `GetDrgAttachment` | L1 | ✔ | `DRG_ATTACHMENT_READ` | custom | none | control |
-| `GetDrgRedundancyStatus` | L1 | ✔ | `DRG_READ` | custom | none | control |
+| `GetDrg` | L2 | ✔ | `DRG_READ` | custom | none | control |
+| `GetDrgAttachment` | L2 | ✔ | `DRG_ATTACHMENT_READ` | custom | none | control |
+| `GetDrgRedundancyStatus` | L2 | ✔ | `DRG_READ` | custom | none | control |
 | `GetImage` | L1 | ✔ | `INSTANCE_IMAGE_READ` | custom | none | control |
 | `GetInstance` | L1 | ✔ | `INSTANCE_READ` | custom | none | control |
 | `GetInternetGateway` | L2 | ✔ | `INTERNET_GATEWAY_READ` | custom | none | control |
-| `GetLocalPeeringGateway` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_READ` | custom | none | control |
+| `GetLocalPeeringGateway` | L2 | ✔ | `LOCAL_PEERING_GATEWAY_READ` | custom | none | control |
 | `GetNatGateway` | L2 | ✔ | `NAT_GATEWAY_READ` | custom | none | control |
-| `GetNetworkSecurityGroup` | L1 | ✔ | `NETWORK_SECURITY_GROUP_READ` | custom | none | control |
+| `GetNetworkSecurityGroup` | L2 | ✔ | `NETWORK_SECURITY_GROUP_READ` | custom | none | control |
 | `GetPrivateIp` | L1 | ✔ | `PRIVATE_IP_READ` | custom | none | control |
-| `GetPublicIp` | L1 | ✔ | `PUBLIC_IP_READ` | custom | none | control |
-| `GetPublicIpByIpAddress` | L1 | ✔ | `PUBLIC_IP_READ` | custom | none | control |
-| `GetRemotePeeringConnection` | L1 | ✔ | `REMOTE_PEERING_CONNECTION_READ` | custom | none | control |
+| `GetPublicIp` | L2 | ✔ | `PUBLIC_IP_READ` | custom | none | control |
+| `GetPublicIpByIpAddress` | L2 | ✔ | `PUBLIC_IP_READ` | custom | none | control |
+| `GetRemotePeeringConnection` | L2 | ✔ | `REMOTE_PEERING_CONNECTION_READ` | custom | none | control |
 | `GetRouteTable` | L2 | ✔ | `ROUTE_TABLE_READ` | custom | none | control |
 | `GetSecurityList` | L2 | ✔ | `SECURITY_LIST_READ` | custom | none | control |
 | `GetService` | L2 | ✔ | `SERVICE_READ` | custom | none | control |
@@ -9524,19 +9524,19 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 | `ListBootVolumeAttachments` | L1 | ✔ | `BOOT_VOLUME_ATTACHMENT_INSPECT` | custom | none | control |
 | `ListBootVolumes` | L1 | ✔ | `BOOT_VOLUME_INSPECT` | custom | none | control |
 | `ListDhcpOptions` | L2 | ✔ | `DHCP_INSPECT` | custom | none | control |
-| `ListDrgAttachments` | L1 | ✔ | `DRG_ATTACHMENT_INSPECT` | custom | none | control |
-| `ListDrgs` | L1 | ✔ | `DRG_INSPECT` | custom | none | control |
+| `ListDrgAttachments` | L2 | ✔ | `DRG_ATTACHMENT_INSPECT` | custom | none | control |
+| `ListDrgs` | L2 | ✔ | `DRG_INSPECT` | custom | none | control |
 | `ListImages` | L1 | ✔ | `INSTANCE_IMAGE_INSPECT` | custom | none | control |
 | `ListInstances` | L1 | ✔ | `INSTANCE_INSPECT` | custom | none | control |
 | `ListInternetGateways` | L2 | ✔ | `INTERNET_GATEWAY_INSPECT` | custom | none | control |
 | `ListIpv6s` | L1 | ✔ | `IPV6_INSPECT` | custom | none | control |
-| `ListLocalPeeringGateways` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_INSPECT` | custom | none | control |
+| `ListLocalPeeringGateways` | L2 | ✔ | `LOCAL_PEERING_GATEWAY_INSPECT` | custom | none | control |
 | `ListNatGateways` | L2 | ✔ | `NAT_GATEWAY_INSPECT` | custom | none | control |
-| `ListNetworkSecurityGroupSecurityRules` | L1 | ✔ | `NETWORK_SECURITY_GROUP_READ` | custom | none | control |
-| `ListNetworkSecurityGroups` | L1 | ✔ | `NETWORK_SECURITY_GROUP_INSPECT` | custom | none | control |
+| `ListNetworkSecurityGroupSecurityRules` | L2 | ✔ | `NETWORK_SECURITY_GROUP_READ` | custom | none | control |
+| `ListNetworkSecurityGroups` | L2 | ✔ | `NETWORK_SECURITY_GROUP_INSPECT` | custom | none | control |
 | `ListPrivateIps` | L1 | ✔ | `PRIVATE_IP_INSPECT` | custom | none | control |
-| `ListPublicIps` | L1 | ✔ | `PUBLIC_IP_INSPECT` | custom | none | control |
-| `ListRemotePeeringConnections` | L1 | ✔ | `REMOTE_PEERING_CONNECTION_INSPECT` | custom | none | control |
+| `ListPublicIps` | L2 | ✔ | `PUBLIC_IP_INSPECT` | custom | none | control |
+| `ListRemotePeeringConnections` | L2 | ✔ | `REMOTE_PEERING_CONNECTION_INSPECT` | custom | none | control |
 | `ListRouteTables` | L2 | ✔ | `ROUTE_TABLE_INSPECT` | custom | none | control |
 | `ListSecurityLists` | L2 | ✔ | `SECURITY_LIST_INSPECT` | custom | none | control |
 | `ListServiceGateways` | L2 | ✔ | `SERVICE_GATEWAY_INSPECT` | custom | none | control |
@@ -9548,22 +9548,22 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 | `ListVolumeAttachments` | L1 | ✔ | `VOLUME_ATTACHMENT_INSPECT` | custom | none | control |
 | `ListVolumeBackupPolicies` | L1 | ✔ | `VOLUME_BACKUP_POLICY_INSPECT` | custom | none | control |
 | `ListVolumes` | L1 | ✔ | `VOLUME_INSPECT` | custom | none | control |
-| `RemoveExportDrgRouteDistribution` | L1 | ✔ | `DRG_ATTACHMENT_UPDATE` | custom | none | control |
-| `RemoveNetworkSecurityGroupSecurityRules` | L1 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
+| `RemoveExportDrgRouteDistribution` | L2 | ✔ | `DRG_ATTACHMENT_UPDATE` | custom | none | control |
+| `RemoveNetworkSecurityGroupSecurityRules` | L2 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
 | `TerminateInstance` | L1 | ✔ | `INSTANCE_DELETE` | custom | none | control |
 | `UpdateBootVolume` | L1 | ✔ | `BOOT_VOLUME_UPDATE` | custom | none | control |
 | `UpdateDhcpOptions` | L2 | ✔ | `DHCP_UPDATE` | custom | none | control |
-| `UpdateDrg` | L1 | ✔ | `DRG_UPDATE` | custom | none | control |
-| `UpdateDrgAttachment` | L1 | ✔ | `DRG_ATTACHMENT_UPDATE` | custom | none | control |
+| `UpdateDrg` | L2 | ✔ | `DRG_UPDATE` | custom | none | control |
+| `UpdateDrgAttachment` | L2 | ✔ | `DRG_ATTACHMENT_UPDATE` | custom | none | control |
 | `UpdateInstance` | L1 | ✔ | `INSTANCE_UPDATE` | custom | none | control |
 | `UpdateInternetGateway` | L2 | ✔ | `INTERNET_GATEWAY_UPDATE` | custom | none | control |
-| `UpdateLocalPeeringGateway` | L1 | ✔ | `LOCAL_PEERING_GATEWAY_UPDATE` | custom | none | control |
+| `UpdateLocalPeeringGateway` | L2 | ✔ | `LOCAL_PEERING_GATEWAY_UPDATE` | custom | none | control |
 | `UpdateNatGateway` | L2 | ✔ | `NAT_GATEWAY_UPDATE` | custom | none | control |
-| `UpdateNetworkSecurityGroup` | L1 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE` | custom | none | control |
-| `UpdateNetworkSecurityGroupSecurityRules` | L1 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
+| `UpdateNetworkSecurityGroup` | L2 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE` | custom | none | control |
+| `UpdateNetworkSecurityGroupSecurityRules` | L2 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
 | `UpdatePrivateIp` | L1 | ✔ | `PRIVATE_IP_UPDATE` | custom | none | control |
-| `UpdatePublicIp` | L1 | ✔ | `PUBLIC_IP_UPDATE` | custom | none | control |
-| `UpdateRemotePeeringConnection` | L1 | ✔ | `REMOTE_PEERING_CONNECTION_UPDATE` | custom | none | control |
+| `UpdatePublicIp` | L2 | ✔ | `PUBLIC_IP_UPDATE` | custom | none | control |
+| `UpdateRemotePeeringConnection` | L2 | ✔ | `REMOTE_PEERING_CONNECTION_UPDATE` | custom | none | control |
 | `UpdateRouteTable` | L2 | ✔ | `ROUTE_TABLE_UPDATE` | custom | none | control |
 | `UpdateSecurityList` | L2 | ✔ | `SECURITY_LIST_UPDATE` | custom | none | control |
 | `UpdateServiceGateway` | L2 | ✔ | `SERVICE_GATEWAY_UPDATE` | custom | none | control |

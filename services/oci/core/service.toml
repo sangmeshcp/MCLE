@@ -20,6 +20,7 @@ plane = "control"
 
 [ops.AddNetworkSecurityGroupSecurityRules]
 custom = true
+level = "L2"
 
 [ops.AttachVnic]
 custom = true
@@ -29,6 +30,7 @@ custom = true
 
 [ops.ConnectLocalPeeringGateways]
 custom = true
+level = "L2"
 
 [ops.CreateDhcpOptions]
 custom = true
@@ -36,9 +38,11 @@ level = "L2"
 
 [ops.CreateDrg]
 custom = true
+level = "L2"
 
 [ops.CreateDrgAttachment]
 custom = true
+level = "L2"
 
 [ops.CreateInternetGateway]
 custom = true
@@ -46,6 +50,7 @@ level = "L2"
 
 [ops.CreateLocalPeeringGateway]
 custom = true
+level = "L2"
 
 [ops.CreateNatGateway]
 custom = true
@@ -53,12 +58,15 @@ level = "L2"
 
 [ops.CreateNetworkSecurityGroup]
 custom = true
+level = "L2"
 
 [ops.CreatePublicIp]
 custom = true
+level = "L2"
 
 [ops.CreateRemotePeeringConnection]
 custom = true
+level = "L2"
 
 [ops.CreateRouteTable]
 custom = true
@@ -95,9 +103,11 @@ level = "L2"
 
 [ops.DeleteDrg]
 custom = true
+level = "L2"
 
 [ops.DeleteDrgAttachment]
 custom = true
+level = "L2"
 
 [ops.DeleteInternetGateway]
 custom = true
@@ -105,6 +115,7 @@ level = "L2"
 
 [ops.DeleteLocalPeeringGateway]
 custom = true
+level = "L2"
 
 [ops.DeleteNatGateway]
 custom = true
@@ -112,12 +123,15 @@ level = "L2"
 
 [ops.DeleteNetworkSecurityGroup]
 custom = true
+level = "L2"
 
 [ops.DeletePublicIp]
 custom = true
+level = "L2"
 
 [ops.DeleteRemotePeeringConnection]
 custom = true
+level = "L2"
 
 [ops.DeleteRouteTable]
 custom = true
@@ -163,12 +177,15 @@ level = "L2"
 
 [ops.GetDrg]
 custom = true
+level = "L2"
 
 [ops.GetDrgAttachment]
 custom = true
+level = "L2"
 
 [ops.GetDrgRedundancyStatus]
 custom = true
+level = "L2"
 
 [ops.GetImage]
 custom = true
@@ -182,6 +199,7 @@ level = "L2"
 
 [ops.GetLocalPeeringGateway]
 custom = true
+level = "L2"
 
 [ops.GetNatGateway]
 custom = true
@@ -189,18 +207,22 @@ level = "L2"
 
 [ops.GetNetworkSecurityGroup]
 custom = true
+level = "L2"
 
 [ops.GetPrivateIp]
 custom = true
 
 [ops.GetPublicIp]
 custom = true
+level = "L2"
 
 [ops.GetPublicIpByIpAddress]
 custom = true
+level = "L2"
 
 [ops.GetRemotePeeringConnection]
 custom = true
+level = "L2"
 
 [ops.GetRouteTable]
 custom = true
@@ -265,9 +287,11 @@ level = "L2"
 
 [ops.ListDrgAttachments]
 custom = true
+level = "L2"
 
 [ops.ListDrgs]
 custom = true
+level = "L2"
 
 [ops.ListImages]
 custom = true
@@ -284,6 +308,7 @@ custom = true
 
 [ops.ListLocalPeeringGateways]
 custom = true
+level = "L2"
 
 [ops.ListNatGateways]
 custom = true
@@ -291,18 +316,22 @@ level = "L2"
 
 [ops.ListNetworkSecurityGroupSecurityRules]
 custom = true
+level = "L2"
 
 [ops.ListNetworkSecurityGroups]
 custom = true
+level = "L2"
 
 [ops.ListPrivateIps]
 custom = true
 
 [ops.ListPublicIps]
 custom = true
+level = "L2"
 
 [ops.ListRemotePeeringConnections]
 custom = true
+level = "L2"
 
 [ops.ListRouteTables]
 custom = true
@@ -345,9 +374,11 @@ custom = true
 
 [ops.RemoveExportDrgRouteDistribution]
 custom = true
+level = "L2"
 
 [ops.RemoveNetworkSecurityGroupSecurityRules]
 custom = true
+level = "L2"
 
 [ops.TerminateInstance]
 custom = true
@@ -361,9 +392,11 @@ level = "L2"
 
 [ops.UpdateDrg]
 custom = true
+level = "L2"
 
 [ops.UpdateDrgAttachment]
 custom = true
+level = "L2"
 
 [ops.UpdateInstance]
 custom = true
@@ -374,6 +407,7 @@ level = "L2"
 
 [ops.UpdateLocalPeeringGateway]
 custom = true
+level = "L2"
 
 [ops.UpdateNatGateway]
 custom = true
@@ -381,18 +415,22 @@ level = "L2"
 
 [ops.UpdateNetworkSecurityGroup]
 custom = true
+level = "L2"
 
 [ops.UpdateNetworkSecurityGroupSecurityRules]
 custom = true
+level = "L2"
 
 [ops.UpdatePrivateIp]
 custom = true
 
 [ops.UpdatePublicIp]
 custom = true
+level = "L2"
 
 [ops.UpdateRemotePeeringConnection]
 custom = true
+level = "L2"
 
 [ops.UpdateRouteTable]
 custom = true
