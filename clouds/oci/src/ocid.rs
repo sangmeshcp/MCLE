@@ -495,8 +495,11 @@ impl Ocids {
     }
 }
 
-/// `LogGroup` as `LOG_GROUP`.
+/// `LogGroup` as `LOG_GROUP`; `DbSystem` keeps its published `DBSYSTEM` spelling.
 fn screaming_snake(noun: &str) -> String {
+    if noun == "DbSystem" {
+        return "DBSYSTEM".to_string();
+    }
     let mut out = String::new();
     for (i, c) in noun.chars().enumerate() {
         if i > 0 && c.is_ascii_uppercase() {

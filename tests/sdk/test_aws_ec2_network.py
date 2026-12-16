@@ -45,16 +45,20 @@ def test_launch_templates(ec2):
     assert code(ec2.describe_launch_templates, LaunchTemplateIds=[lid]) == "InvalidLaunchTemplateId.NotFound"
 
 
+POLICY = '{"Statement":[{"Effect":"Deny","Principal":"*","Action":"s3:DeleteObject","Resource":"*"}]}'
+
+
 def test_vpc_endpoints(ec2):
     vpc = ec2.create_vpc(CidrBlock="10.0.0.0/16")["Vpc"]["VpcId"]
     rt = ec2.create_route_table(VpcId=vpc)["RouteTable"]["RouteTableId"]
-    ep = ec2.create_vpc_endpoint(VpcId=vpc, ServiceName="com.amazonaws.us-east-1.s3", VpcEndpointType="Gateway", RouteTableIds=[rt])["VpcEndpoint"]
+    ep = ec2.create_vpc_endpoint(VpcId=vpc, ServiceName="com.amazonaws.us-east-1.s3", VpcEndpointType="Gateway", RouteTableIds=[rt], PolicyDocument=POLICY)["VpcEndpoint"]
     eid = ep["VpcEndpointId"]
     assert ep["VpcId"] == vpc and ep["ServiceName"] == "com.amazonaws.us-east-1.s3" and ep["State"] in ("pending", "available")
     assert [e["VpcEndpointId"] for e in ec2.describe_vpc_endpoints(VpcEndpointIds=[eid])["VpcEndpoints"]] == [eid]
     assert eid in [e["VpcEndpointId"] for e in ec2.describe_vpc_endpoints(Filters=[{"Name": "vpc-id", "Values": [vpc]}])["VpcEndpoints"]]
-    ec2.modify_vpc_endpoint(VpcEndpointId=eid, PrivateDnsEnabled=False, ResetPolicy=True)
-    assert ec2.describe_vpc_endpoints(VpcEndpointIds=[eid])["VpcEndpoints"][0]["VpcEndpointId"] == eid
+    assert ec2.describe_vpc_endpoints(VpcEndpointIds=[eid])["VpcEndpoints"][0]["PolicyDocument"] == POLICY
+    ec2.modify_vpc_endpoint(VpcEndpointId=eid, ResetPolicy=True)
+    assert ec2.describe_vpc_endpoints(VpcEndpointIds=[eid])["VpcEndpoints"][0]["PolicyDocument"] != POLICY
     assert isinstance(ec2.describe_prefix_lists()["PrefixLists"], list)
     assert ec2.delete_vpc_endpoints(VpcEndpointIds=[eid])["Unsuccessful"] == []
     assert code(ec2.describe_vpc_endpoints, VpcEndpointIds=[eid]) == "InvalidVpcEndpointId.NotFound"
