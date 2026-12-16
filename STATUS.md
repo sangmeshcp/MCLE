@@ -163,7 +163,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [MySQL HeatWave](#oci-mysql) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | oci | [NoSQL Database](#oci-nosql) | T0 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 7 | 16 | 0 | 24/24 |
-| oci | [Notifications](#oci-ons) | T0 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
+| oci | [Notifications](#oci-ons) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | oci | [Queue](#oci-queue) | T0 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T0 | custom | 19 | 0 | 11 | 8 | 0 | 19/19 |
@@ -9924,17 +9924,17 @@ Notifications — `mcle-svc-oci-ons` — spec `specs/oci/api/ons.json` (openapi,
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_CREATE` | custom | none | control |
-| `CreateTopic` | L1 | ✔ | `ONS_TOPIC_CREATE` | custom | none | control |
-| `DeleteSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_DELETE` | custom | none | control |
-| `DeleteTopic` | L1 | ✔ | `ONS_TOPIC_DELETE` | custom | none | control |
-| `GetSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_READ` | custom | none | control |
-| `GetTopic` | L1 | ✔ | `ONS_TOPIC_READ` | custom | none | control |
-| `ListSubscriptions` | L1 | ✔ | `ONS_SUBSCRIPTION_INSPECT` | custom | none | control |
-| `ListTopics` | L1 | ✔ | `ONS_TOPIC_INSPECT` | custom | none | control |
+| `CreateSubscription` | L2 | ✔ | `ONS_SUBSCRIPTION_CREATE` | custom | none | control |
+| `CreateTopic` | L2 | ✔ | `ONS_TOPIC_CREATE` | custom | none | control |
+| `DeleteSubscription` | L2 | ✔ | `ONS_SUBSCRIPTION_DELETE` | custom | none | control |
+| `DeleteTopic` | L2 | ✔ | `ONS_TOPIC_DELETE` | custom | none | control |
+| `GetSubscription` | L2 | ✔ | `ONS_SUBSCRIPTION_READ` | custom | none | control |
+| `GetTopic` | L2 | ✔ | `ONS_TOPIC_READ` | custom | none | control |
+| `ListSubscriptions` | L2 | ✔ | `ONS_SUBSCRIPTION_INSPECT` | custom | none | control |
+| `ListTopics` | L2 | ✔ | `ONS_TOPIC_INSPECT` | custom | none | control |
 | `PublishMessage` | L2 | ✔ | `ONS_TOPIC_PUBLISH` | custom | none | data |
-| `UpdateSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_UPDATE` | custom | none | control |
-| `UpdateTopic` | L1 | ✔ | `ONS_TOPIC_UPDATE` | custom | none | control |
+| `UpdateSubscription` | L2 | ✔ | `ONS_SUBSCRIPTION_UPDATE` | custom | none | control |
+| `UpdateTopic` | L2 | ✔ | `ONS_TOPIC_UPDATE` | custom | none | control |
 
 ### oci-queue
 

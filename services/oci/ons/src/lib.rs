@@ -6,8 +6,8 @@ pub mod gen;
 use mcle_cloud_oci::ocid::{self, defaults, Kind, Ocids};
 use mcle_engine_pubsub::{relay, Push, Pusher, Retry};
 use mcle_sdk::{
-    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
+    RouteTable, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -59,6 +59,13 @@ fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
         _ => {}
     }
     Ok(())
+}
+
+/// Subscriptions are read back with the policy as a JSON string under `deliverPolicy`.
+fn deliver_policy(v: &mut Value) {
+    if let Some(p) = v.get("deliveryPolicy").filter(|p| p.is_object()).cloned() {
+        v["deliverPolicy"] = json!(p.to_string());
+    }
 }
 
 impl Notifications {
@@ -194,9 +201,17 @@ impl Notifications {
             }
             _ => {}
         }
-        self.ocids
+        let mut out = self
+            .ocids
             .serve(ctx, &KINDS, op, &input, &fill)
-            .unwrap_or_else(|| Err(CloudError::not_implemented("ons", op)))
+            .unwrap_or_else(|| Err(CloudError::not_implemented("ons", op)))?;
+        if let Body::Json(v) = &mut out.body {
+            match v {
+                Value::Array(items) => items.iter_mut().for_each(deliver_policy),
+                other => deliver_policy(other),
+            }
+        }
+        Ok(out)
     }
 }
 
