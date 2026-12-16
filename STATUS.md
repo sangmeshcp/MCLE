@@ -74,7 +74,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Managed identity (IMDS and App Service)](#azure-managedidentity) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | azure | [Azure Monitor Logs Ingestion (data plane)](#azure-monitoringestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Managed identities (user-assigned identities, federated credentials)](#azure-msi) | T0 | custom | 12 | 2 | 10 | 0 | 0 | 12/12 |
-| azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T0 | custom | 74 | 49 | 25 | 0 | 0 | 74/74 |
+| azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T0 | custom | 74 | 49 | 4 | 21 | 0 | 74/74 |
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
@@ -5036,18 +5036,18 @@ Azure Database for PostgreSQL flexible servers (control plane) — `mcle-svc-azu
 | `CapabilitiesByLocation_List` | L0 | — | `Microsoft.DBforPostgreSQL/locations/capabilities/read` | — | none | control |
 | `CapabilitiesByServer_List` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/capabilities/read` | — | none | control |
 | `CapturedLogs_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/logFiles/read` | — | none | control |
-| `Configurations_Get` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/read` | custom | none | control |
-| `Configurations_ListByServer` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/read` | configuration:List | none | control |
-| `Configurations_Put` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/write` | configuration:Upsert | create | control |
-| `Configurations_Update` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/write` | configuration:Update | update | control |
-| `Databases_Create` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/write` | database:Upsert | create | control |
-| `Databases_Delete` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/delete` | database:Delete | delete | control |
-| `Databases_Get` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/read` | database:Read | none | control |
-| `Databases_ListByServer` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/read` | database:List | none | control |
-| `FirewallRules_CreateOrUpdate` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/write` | firewall_rule:Upsert | create | control |
-| `FirewallRules_Delete` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/delete` | firewall_rule:Delete | delete | control |
-| `FirewallRules_Get` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/read` | firewall_rule:Read | none | control |
-| `FirewallRules_ListByServer` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/read` | firewall_rule:List | none | control |
+| `Configurations_Get` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/read` | custom | none | control |
+| `Configurations_ListByServer` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/read` | configuration:List | none | control |
+| `Configurations_Put` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/write` | configuration:Upsert | create | control |
+| `Configurations_Update` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/configurations/write` | configuration:Update | update | control |
+| `Databases_Create` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/write` | database:Upsert | create | control |
+| `Databases_Delete` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/delete` | database:Delete | delete | control |
+| `Databases_Get` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/read` | database:Read | none | control |
+| `Databases_ListByServer` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/databases/read` | database:List | none | control |
+| `FirewallRules_CreateOrUpdate` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/write` | firewall_rule:Upsert | create | control |
+| `FirewallRules_Delete` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/delete` | firewall_rule:Delete | delete | control |
+| `FirewallRules_Get` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/read` | firewall_rule:Read | none | control |
+| `FirewallRules_ListByServer` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/read` | firewall_rule:List | none | control |
 | `MaintenanceEvents_ApplyNow` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/maintenanceEvents/applyNow/action` | — | action | control |
 | `MaintenanceEvents_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/maintenanceEvents/read` | — | none | control |
 | `MaintenanceEvents_List` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/maintenanceEvents/read` | — | none | control |
@@ -5073,17 +5073,17 @@ Azure Database for PostgreSQL flexible servers (control plane) — `mcle-svc-azu
 | `QuotaUsages_List` | L0 | — | `Microsoft.DBforPostgreSQL/locations/resourceType/usages/read` | — | none | control |
 | `Replicas_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/replicas/read` | — | none | control |
 | `ServerThreatProtectionSettings_CreateOrUpdate` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/advancedThreatProtectionSettings/write` | — | create | control |
-| `Servers_CreateOrUpdate` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/write` | server:Upsert | create | control |
-| `Servers_Delete` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/delete` | server:Delete | delete | control |
-| `Servers_Get` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/read` | server:Read | none | control |
-| `Servers_ListByResourceGroup` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/read` | server:List | none | control |
-| `Servers_ListBySubscription` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/read` | server:List | none | control |
+| `Servers_CreateOrUpdate` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/write` | server:Upsert | create | control |
+| `Servers_Delete` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/delete` | server:Delete | delete | control |
+| `Servers_Get` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/read` | server:Read | none | control |
+| `Servers_ListByResourceGroup` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/read` | server:List | none | control |
+| `Servers_ListBySubscription` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/read` | server:List | none | control |
 | `Servers_MigrateNetworkMode` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/migrateNetwork/action` | — | action | control |
-| `Servers_Restart` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/restart/action` | custom | action | control |
-| `Servers_Start` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/start/action` | custom | action | control |
+| `Servers_Restart` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/restart/action` | custom | action | control |
+| `Servers_Start` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/start/action` | custom | action | control |
 | `Servers_StartMajorVersionUpgradePrecheck` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/startMajorVersionUpgradePrecheck/action` | — | action | control |
-| `Servers_Stop` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/stop/action` | custom | action | control |
-| `Servers_Update` | L1 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/write` | server:Update | update | control |
+| `Servers_Stop` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/stop/action` | custom | action | control |
+| `Servers_Update` | L2 | ✔ | `Microsoft.DBforPostgreSQL/flexibleServers/write` | server:Update | update | control |
 | `TuningOptions_Get` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/tuningOptions/read` | — | none | control |
 | `TuningOptions_ListByServer` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/tuningOptions/read` | — | none | control |
 | `TuningOptions_ListRecommendations` | L0 | — | `Microsoft.DBforPostgreSQL/flexibleServers/tuningOptions/recommendations/read` | — | none | control |
