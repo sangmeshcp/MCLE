@@ -15,7 +15,7 @@ spec = "specs/oci/api/streaming.json"
 version = "20180418"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [ops.CreateStream]

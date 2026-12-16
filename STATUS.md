@@ -166,7 +166,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Notifications](#oci-ons) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | oci | [Queue](#oci-queue) | T0 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| oci | [Streaming](#oci-streaming) | T0 | custom | 19 | 0 | 11 | 8 | 0 | 19/19 |
+| oci | [Streaming](#oci-streaming) | T0 | custom | 19 | 0 | 0 | 19 | 0 | 19/19 |
 | oci | [Vault Secrets](#oci-vault) | T0 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
 | oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 
@@ -9981,21 +9981,21 @@ Streaming — `mcle-svc-oci-streaming` — spec `specs/oci/api/streaming.json` (
 | `ConsumerHeartbeat` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `CreateCursor` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `CreateGroupCursor` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
-| `CreateStream` | L1 | ✔ | `STREAM_CREATE` | custom | none | control |
-| `CreateStreamPool` | L1 | ✔ | `STREAM_POOL_CREATE` | custom | none | control |
-| `DeleteStream` | L1 | ✔ | `STREAM_DELETE` | custom | none | control |
-| `DeleteStreamPool` | L1 | ✔ | `STREAM_POOL_DELETE` | custom | none | control |
+| `CreateStream` | L2 | ✔ | `STREAM_CREATE` | custom | none | control |
+| `CreateStreamPool` | L2 | ✔ | `STREAM_POOL_CREATE` | custom | none | control |
+| `DeleteStream` | L2 | ✔ | `STREAM_DELETE` | custom | none | control |
+| `DeleteStreamPool` | L2 | ✔ | `STREAM_POOL_DELETE` | custom | none | control |
 | `GetGroup` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `GetMessages` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
-| `GetStream` | L1 | ✔ | `STREAM_READ` | custom | none | control |
-| `GetStreamPool` | L1 | ✔ | `STREAM_POOL_READ` | custom | none | control |
-| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListStreamPools` | L1 | ✔ | `STREAM_POOL_INSPECT` | custom | none | control |
-| `ListStreams` | L1 | ✔ | `STREAM_INSPECT` | custom | none | control |
+| `GetStream` | L2 | ✔ | `STREAM_READ` | custom | none | control |
+| `GetStreamPool` | L2 | ✔ | `STREAM_POOL_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListStreamPools` | L2 | ✔ | `STREAM_POOL_INSPECT` | custom | none | control |
+| `ListStreams` | L2 | ✔ | `STREAM_INSPECT` | custom | none | control |
 | `PutMessages` | L2 | ✔ | `STREAM_PRODUCE` | custom | none | data |
 | `UpdateGroup` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
-| `UpdateStream` | L1 | ✔ | `STREAM_UPDATE` | custom | none | control |
-| `UpdateStreamPool` | L1 | ✔ | `STREAM_POOL_UPDATE` | custom | none | control |
+| `UpdateStream` | L2 | ✔ | `STREAM_UPDATE` | custom | none | control |
+| `UpdateStreamPool` | L2 | ✔ | `STREAM_POOL_UPDATE` | custom | none | control |
 
 ### oci-vault
 
