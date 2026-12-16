@@ -524,51 +524,51 @@ level = "L2"
 
 [ops.DescribeVpcEndpoints]
 crud = "vpc_endpoint:list"
-level = "L1"
+level = "L2"
 
 [ops.CreateLaunchTemplate]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateLaunchTemplateVersion]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyLaunchTemplate]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeLaunchTemplates]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeLaunchTemplateVersions]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteLaunchTemplateVersions]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteLaunchTemplate]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateVpcEndpoint]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyVpcEndpoint]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteVpcEndpoints]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribePrefixLists]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeAvailabilityZones]
 custom = true
@@ -576,35 +576,35 @@ level = "L2"
 
 [ops.CreateTransitGateway]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeTransitGateways]
 crud = "transit_gateway:list"
-level = "L1"
+level = "L2"
 
 [ops.ModifyTransitGateway]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteTransitGateway]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateTransitGatewayVpcAttachment]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeTransitGatewayVpcAttachments]
 crud = "transit_gateway_vpc_attachment:list"
-level = "L1"
+level = "L2"
 
 [ops.ModifyTransitGatewayVpcAttachment]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteTransitGatewayVpcAttachment]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetTransitGatewayRouteTableAssociations]
 custom = true

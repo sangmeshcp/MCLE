@@ -20,7 +20,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 21 | 0 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 4 | 16 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| aws | [EC2](#aws-ec2) | T0 | custom | 867 | 791 | 24 | 52 | 0 | 867/867 |
+| aws | [EC2](#aws-ec2) | T0 | custom | 867 | 791 | 4 | 72 | 0 | 867/867 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 8 | 14 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 0 | 9 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
@@ -869,8 +869,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateIpamRoutingPolicyRegistration` | L0 | — | `ec2:CreateIpamRoutingPolicyRegistration` | — | none | control |
 | `CreateIpamScope` | L0 | — | `ec2:CreateIpamScope` | — | none | control |
 | `CreateKeyPair` | L0 | — | `ec2:CreateKeyPair` | — | none | control |
-| `CreateLaunchTemplate` | L1 | ✔ | `ec2:CreateLaunchTemplate` | custom | none | control |
-| `CreateLaunchTemplateVersion` | L1 | ✔ | `ec2:CreateLaunchTemplateVersion` | custom | none | control |
+| `CreateLaunchTemplate` | L2 | ✔ | `ec2:CreateLaunchTemplate` | custom | none | control |
+| `CreateLaunchTemplateVersion` | L2 | ✔ | `ec2:CreateLaunchTemplateVersion` | custom | none | control |
 | `CreateLocalGatewayRoute` | L0 | — | `ec2:CreateLocalGatewayRoute` | — | none | control |
 | `CreateLocalGatewayRouteTable` | L0 | — | `ec2:CreateLocalGatewayRouteTable` | — | none | control |
 | `CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | L0 | — | `ec2:CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | — | none | control |
@@ -915,7 +915,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateTrafficMirrorFilterRule` | L0 | — | `ec2:CreateTrafficMirrorFilterRule` | — | none | control |
 | `CreateTrafficMirrorSession` | L0 | — | `ec2:CreateTrafficMirrorSession` | — | none | control |
 | `CreateTrafficMirrorTarget` | L0 | — | `ec2:CreateTrafficMirrorTarget` | — | none | control |
-| `CreateTransitGateway` | L1 | ✔ | `ec2:CreateTransitGateway` | custom | none | control |
+| `CreateTransitGateway` | L2 | ✔ | `ec2:CreateTransitGateway` | custom | none | control |
 | `CreateTransitGatewayConnect` | L0 | — | `ec2:CreateTransitGatewayConnect` | — | none | control |
 | `CreateTransitGatewayConnectPeer` | L0 | — | `ec2:CreateTransitGatewayConnectPeer` | — | none | control |
 | `CreateTransitGatewayMeteringPolicy` | L0 | — | `ec2:CreateTransitGatewayMeteringPolicy` | — | none | control |
@@ -929,7 +929,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateTransitGatewayRoute` | L0 | — | `ec2:CreateTransitGatewayRoute` | — | none | control |
 | `CreateTransitGatewayRouteTable` | L0 | — | `ec2:CreateTransitGatewayRouteTable` | — | none | control |
 | `CreateTransitGatewayRouteTableAnnouncement` | L0 | — | `ec2:CreateTransitGatewayRouteTableAnnouncement` | — | none | control |
-| `CreateTransitGatewayVpcAttachment` | L1 | ✔ | `ec2:CreateTransitGatewayVpcAttachment` | custom | none | control |
+| `CreateTransitGatewayVpcAttachment` | L2 | ✔ | `ec2:CreateTransitGatewayVpcAttachment` | custom | none | control |
 | `CreateVerifiedAccessEndpoint` | L0 | — | `ec2:CreateVerifiedAccessEndpoint` | — | none | control |
 | `CreateVerifiedAccessGroup` | L0 | — | `ec2:CreateVerifiedAccessGroup` | — | none | control |
 | `CreateVerifiedAccessInstance` | L0 | — | `ec2:CreateVerifiedAccessInstance` | — | none | control |
@@ -944,7 +944,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `CreateVpc` | L2 | ✔ | `ec2:CreateVpc` | vpc:Create | none | control |
 | `CreateVpcBlockPublicAccessExclusion` | L0 | — | `ec2:CreateVpcBlockPublicAccessExclusion` | — | none | control |
 | `CreateVpcEncryptionControl` | L0 | — | `ec2:CreateVpcEncryptionControl` | — | none | control |
-| `CreateVpcEndpoint` | L1 | ✔ | `ec2:CreateVpcEndpoint` | custom | none | control |
+| `CreateVpcEndpoint` | L2 | ✔ | `ec2:CreateVpcEndpoint` | custom | none | control |
 | `CreateVpcEndpointConnectionNotification` | L0 | — | `ec2:CreateVpcEndpointConnectionNotification` | — | none | control |
 | `CreateVpcEndpointServiceConfiguration` | L0 | — | `ec2:CreateVpcEndpointServiceConfiguration` | — | none | control |
 | `CreateVpcPeeringConnection` | L0 | — | `ec2:CreateVpcPeeringConnection` | — | none | control |
@@ -981,8 +981,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteIpamRoutingPolicyRegistration` | L0 | — | `ec2:DeleteIpamRoutingPolicyRegistration` | — | none | control |
 | `DeleteIpamScope` | L0 | — | `ec2:DeleteIpamScope` | — | none | control |
 | `DeleteKeyPair` | L0 | — | `ec2:DeleteKeyPair` | — | none | control |
-| `DeleteLaunchTemplate` | L1 | ✔ | `ec2:DeleteLaunchTemplate` | custom | none | control |
-| `DeleteLaunchTemplateVersions` | L1 | ✔ | `ec2:DeleteLaunchTemplateVersions` | custom | none | control |
+| `DeleteLaunchTemplate` | L2 | ✔ | `ec2:DeleteLaunchTemplate` | custom | none | control |
+| `DeleteLaunchTemplateVersions` | L2 | ✔ | `ec2:DeleteLaunchTemplateVersions` | custom | none | control |
 | `DeleteLocalGatewayRoute` | L0 | — | `ec2:DeleteLocalGatewayRoute` | — | none | control |
 | `DeleteLocalGatewayRouteTable` | L0 | — | `ec2:DeleteLocalGatewayRouteTable` | — | none | control |
 | `DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | L0 | — | `ec2:DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociation` | — | none | control |
@@ -1024,7 +1024,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteTrafficMirrorFilterRule` | L0 | — | `ec2:DeleteTrafficMirrorFilterRule` | — | none | control |
 | `DeleteTrafficMirrorSession` | L0 | — | `ec2:DeleteTrafficMirrorSession` | — | none | control |
 | `DeleteTrafficMirrorTarget` | L0 | — | `ec2:DeleteTrafficMirrorTarget` | — | none | control |
-| `DeleteTransitGateway` | L1 | ✔ | `ec2:DeleteTransitGateway` | custom | none | control |
+| `DeleteTransitGateway` | L2 | ✔ | `ec2:DeleteTransitGateway` | custom | none | control |
 | `DeleteTransitGatewayClientVpnAttachment` | L0 | — | `ec2:DeleteTransitGatewayClientVpnAttachment` | — | none | control |
 | `DeleteTransitGatewayConnect` | L0 | — | `ec2:DeleteTransitGatewayConnect` | — | none | control |
 | `DeleteTransitGatewayConnectPeer` | L0 | — | `ec2:DeleteTransitGatewayConnectPeer` | — | none | control |
@@ -1039,7 +1039,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteTransitGatewayRoute` | L0 | — | `ec2:DeleteTransitGatewayRoute` | — | none | control |
 | `DeleteTransitGatewayRouteTable` | L0 | — | `ec2:DeleteTransitGatewayRouteTable` | — | none | control |
 | `DeleteTransitGatewayRouteTableAnnouncement` | L0 | — | `ec2:DeleteTransitGatewayRouteTableAnnouncement` | — | none | control |
-| `DeleteTransitGatewayVpcAttachment` | L1 | ✔ | `ec2:DeleteTransitGatewayVpcAttachment` | custom | none | control |
+| `DeleteTransitGatewayVpcAttachment` | L2 | ✔ | `ec2:DeleteTransitGatewayVpcAttachment` | custom | none | control |
 | `DeleteVerifiedAccessEndpoint` | L0 | — | `ec2:DeleteVerifiedAccessEndpoint` | — | none | control |
 | `DeleteVerifiedAccessGroup` | L0 | — | `ec2:DeleteVerifiedAccessGroup` | — | none | control |
 | `DeleteVerifiedAccessInstance` | L0 | — | `ec2:DeleteVerifiedAccessInstance` | — | none | control |
@@ -1056,7 +1056,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DeleteVpcEncryptionControl` | L0 | — | `ec2:DeleteVpcEncryptionControl` | — | none | control |
 | `DeleteVpcEndpointConnectionNotifications` | L0 | — | `ec2:DeleteVpcEndpointConnectionNotifications` | — | none | control |
 | `DeleteVpcEndpointServiceConfigurations` | L0 | — | `ec2:DeleteVpcEndpointServiceConfigurations` | — | none | control |
-| `DeleteVpcEndpoints` | L1 | ✔ | `ec2:DeleteVpcEndpoints` | custom | none | control |
+| `DeleteVpcEndpoints` | L2 | ✔ | `ec2:DeleteVpcEndpoints` | custom | none | control |
 | `DeleteVpcPeeringConnection` | L0 | — | `ec2:DeleteVpcPeeringConnection` | — | none | control |
 | `DeleteVpnConcentrator` | L0 | — | `ec2:DeleteVpnConcentrator` | — | none | control |
 | `DeleteVpnConnection` | L0 | — | `ec2:DeleteVpnConnection` | — | none | control |
@@ -1160,8 +1160,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeIpams` | L0 | — | `ec2:DescribeIpams` | — | none | control |
 | `DescribeIpv6Pools` | L0 | — | `ec2:DescribeIpv6Pools` | — | none | control |
 | `DescribeKeyPairs` | L0 | — | `ec2:DescribeKeyPairs` | — | none | control |
-| `DescribeLaunchTemplateVersions` | L1 | ✔ | `ec2:DescribeLaunchTemplateVersions` | custom | none | control |
-| `DescribeLaunchTemplates` | L1 | ✔ | `ec2:DescribeLaunchTemplates` | custom | none | control |
+| `DescribeLaunchTemplateVersions` | L2 | ✔ | `ec2:DescribeLaunchTemplateVersions` | custom | none | control |
+| `DescribeLaunchTemplates` | L2 | ✔ | `ec2:DescribeLaunchTemplates` | custom | none | control |
 | `DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations` | L0 | — | `ec2:DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations` | — | none | control |
 | `DescribeLocalGatewayRouteTableVpcAssociations` | L0 | — | `ec2:DescribeLocalGatewayRouteTableVpcAssociations` | — | none | control |
 | `DescribeLocalGatewayRouteTables` | L0 | — | `ec2:DescribeLocalGatewayRouteTables` | — | none | control |
@@ -1187,7 +1187,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeNetworkingFlexCostAllocationPolicyAssociations` | L0 | — | `ec2:DescribeNetworkingFlexCostAllocationPolicyAssociations` | — | none | control |
 | `DescribeOutpostLags` | L0 | — | `ec2:DescribeOutpostLags` | — | none | control |
 | `DescribePlacementGroups` | L0 | — | `ec2:DescribePlacementGroups` | — | none | control |
-| `DescribePrefixLists` | L1 | ✔ | `ec2:DescribePrefixLists` | custom | none | control |
+| `DescribePrefixLists` | L2 | ✔ | `ec2:DescribePrefixLists` | custom | none | control |
 | `DescribePrincipalIdFormat` | L0 | — | `ec2:DescribePrincipalIdFormat` | — | none | control |
 | `DescribePublicIpv4Pools` | L0 | — | `ec2:DescribePublicIpv4Pools` | — | none | control |
 | `DescribeRegions` | L0 | — | `ec2:DescribeRegions` | — | none | control |
@@ -1240,8 +1240,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeTransitGatewayPolicyTables` | L0 | — | `ec2:DescribeTransitGatewayPolicyTables` | — | none | control |
 | `DescribeTransitGatewayRouteTableAnnouncements` | L0 | — | `ec2:DescribeTransitGatewayRouteTableAnnouncements` | — | none | control |
 | `DescribeTransitGatewayRouteTables` | L0 | — | `ec2:DescribeTransitGatewayRouteTables` | — | none | control |
-| `DescribeTransitGatewayVpcAttachments` | L1 | ✔ | `ec2:DescribeTransitGatewayVpcAttachments` | transit_gateway_vpc_attachment:List | none | control |
-| `DescribeTransitGateways` | L1 | ✔ | `ec2:DescribeTransitGateways` | transit_gateway:List | none | control |
+| `DescribeTransitGatewayVpcAttachments` | L2 | ✔ | `ec2:DescribeTransitGatewayVpcAttachments` | transit_gateway_vpc_attachment:List | none | control |
+| `DescribeTransitGateways` | L2 | ✔ | `ec2:DescribeTransitGateways` | transit_gateway:List | none | control |
 | `DescribeTrunkInterfaceAssociations` | L0 | — | `ec2:DescribeTrunkInterfaceAssociations` | — | none | control |
 | `DescribeVerifiedAccessEndpoints` | L0 | — | `ec2:DescribeVerifiedAccessEndpoints` | — | none | control |
 | `DescribeVerifiedAccessGroups` | L0 | — | `ec2:DescribeVerifiedAccessGroups` | — | none | control |
@@ -1272,7 +1272,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeVpcEndpointServiceConfigurations` | L0 | — | `ec2:DescribeVpcEndpointServiceConfigurations` | — | none | control |
 | `DescribeVpcEndpointServicePermissions` | L0 | — | `ec2:DescribeVpcEndpointServicePermissions` | — | none | control |
 | `DescribeVpcEndpointServices` | L0 | — | `ec2:DescribeVpcEndpointServices` | — | none | control |
-| `DescribeVpcEndpoints` | L1 | ✔ | `ec2:DescribeVpcEndpoints` | vpc_endpoint:List | none | control |
+| `DescribeVpcEndpoints` | L2 | ✔ | `ec2:DescribeVpcEndpoints` | vpc_endpoint:List | none | control |
 | `DescribeVpcPeeringConnections` | L0 | — | `ec2:DescribeVpcPeeringConnections` | — | none | control |
 | `DescribeVpcs` | L2 | ✔ | `ec2:DescribeVpcs` | vpc:List | none | control |
 | `DescribeVpnConcentrators` | L0 | — | `ec2:DescribeVpnConcentrators` | — | none | control |
@@ -1494,7 +1494,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyIpamResourceDiscovery` | L0 | — | `ec2:ModifyIpamResourceDiscovery` | — | none | control |
 | `ModifyIpamRoutingPolicyRegistration` | L0 | — | `ec2:ModifyIpamRoutingPolicyRegistration` | — | none | control |
 | `ModifyIpamScope` | L0 | — | `ec2:ModifyIpamScope` | — | none | control |
-| `ModifyLaunchTemplate` | L1 | ✔ | `ec2:ModifyLaunchTemplate` | custom | none | control |
+| `ModifyLaunchTemplate` | L2 | ✔ | `ec2:ModifyLaunchTemplate` | custom | none | control |
 | `ModifyLocalGatewayRoute` | L0 | — | `ec2:ModifyLocalGatewayRoute` | — | none | control |
 | `ModifyManagedPrefixList` | L0 | — | `ec2:ModifyManagedPrefixList` | — | none | control |
 | `ModifyManagedResourceVisibility` | L0 | — | `ec2:ModifyManagedResourceVisibility` | — | none | control |
@@ -1513,14 +1513,14 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyTrafficMirrorFilterNetworkServices` | L0 | — | `ec2:ModifyTrafficMirrorFilterNetworkServices` | — | none | control |
 | `ModifyTrafficMirrorFilterRule` | L0 | — | `ec2:ModifyTrafficMirrorFilterRule` | — | none | control |
 | `ModifyTrafficMirrorSession` | L0 | — | `ec2:ModifyTrafficMirrorSession` | — | none | control |
-| `ModifyTransitGateway` | L1 | ✔ | `ec2:ModifyTransitGateway` | custom | none | control |
+| `ModifyTransitGateway` | L2 | ✔ | `ec2:ModifyTransitGateway` | custom | none | control |
 | `ModifyTransitGatewayAttachmentNatConfiguration` | L0 | — | `ec2:ModifyTransitGatewayAttachmentNatConfiguration` | — | none | control |
 | `ModifyTransitGatewayMeteringPolicy` | L0 | — | `ec2:ModifyTransitGatewayMeteringPolicy` | — | none | control |
 | `ModifyTransitGatewayNetworkFunctionAttachment` | L0 | — | `ec2:ModifyTransitGatewayNetworkFunctionAttachment` | — | none | control |
 | `ModifyTransitGatewayPeeringAttachment` | L0 | — | `ec2:ModifyTransitGatewayPeeringAttachment` | — | none | control |
 | `ModifyTransitGatewayPolicyTableEntry` | L0 | — | `ec2:ModifyTransitGatewayPolicyTableEntry` | — | none | control |
 | `ModifyTransitGatewayPrefixListReference` | L0 | — | `ec2:ModifyTransitGatewayPrefixListReference` | — | none | control |
-| `ModifyTransitGatewayVpcAttachment` | L1 | ✔ | `ec2:ModifyTransitGatewayVpcAttachment` | custom | none | control |
+| `ModifyTransitGatewayVpcAttachment` | L2 | ✔ | `ec2:ModifyTransitGatewayVpcAttachment` | custom | none | control |
 | `ModifyVerifiedAccessEndpoint` | L0 | — | `ec2:ModifyVerifiedAccessEndpoint` | — | none | control |
 | `ModifyVerifiedAccessEndpointPolicy` | L0 | — | `ec2:ModifyVerifiedAccessEndpointPolicy` | — | none | control |
 | `ModifyVerifiedAccessGroup` | L0 | — | `ec2:ModifyVerifiedAccessGroup` | — | none | control |
@@ -1534,7 +1534,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyVpcBlockPublicAccessExclusion` | L0 | — | `ec2:ModifyVpcBlockPublicAccessExclusion` | — | none | control |
 | `ModifyVpcBlockPublicAccessOptions` | L0 | — | `ec2:ModifyVpcBlockPublicAccessOptions` | — | none | control |
 | `ModifyVpcEncryptionControl` | L0 | — | `ec2:ModifyVpcEncryptionControl` | — | none | control |
-| `ModifyVpcEndpoint` | L1 | ✔ | `ec2:ModifyVpcEndpoint` | custom | none | control |
+| `ModifyVpcEndpoint` | L2 | ✔ | `ec2:ModifyVpcEndpoint` | custom | none | control |
 | `ModifyVpcEndpointConnectionNotification` | L0 | — | `ec2:ModifyVpcEndpointConnectionNotification` | — | none | control |
 | `ModifyVpcEndpointPayerResponsibility` | L0 | — | `ec2:ModifyVpcEndpointPayerResponsibility` | — | none | control |
 | `ModifyVpcEndpointServiceConfiguration` | L0 | — | `ec2:ModifyVpcEndpointServiceConfiguration` | — | none | control |
