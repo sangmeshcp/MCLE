@@ -146,7 +146,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
-| oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 16 | 0 | 0 | 16/16 |
+| oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 120 | 0 | 0 | 120/120 |
 | oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
@@ -9428,22 +9428,22 @@ Kubernetes Engine — `mcle-svc-oci-containerengine` — spec `specs/oci/api/con
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateCluster` | L1 | ✔ | `CLUSTER_CREATE` | custom | none | control |
-| `CreateKubeconfig` | L1 | ✔ | `CLUSTER_USE` | custom | none | control |
-| `CreateNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_CREATE` | custom | none | control |
-| `DeleteCluster` | L1 | ✔ | `CLUSTER_DELETE` | custom | none | control |
-| `DeleteNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_DELETE` | custom | none | control |
-| `GetCluster` | L1 | ✔ | `CLUSTER_READ` | custom | none | control |
-| `GetClusterOptions` | L1 | ✔ | `CLUSTER_INSPECT` | custom | none | control |
-| `GetNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_READ` | custom | none | control |
-| `GetNodePoolOptions` | L1 | ✔ | `CLUSTER_NODE_POOL_INSPECT` | custom | none | control |
-| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListClusters` | L1 | ✔ | `CLUSTER_INSPECT` | custom | none | control |
-| `ListNodePools` | L1 | ✔ | `CLUSTER_NODE_POOL_INSPECT` | custom | none | control |
-| `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListWorkRequestLogs` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `UpdateCluster` | L1 | ✔ | `CLUSTER_UPDATE` | custom | none | control |
-| `UpdateNodePool` | L1 | ✔ | `CLUSTER_NODE_POOL_UPDATE` | custom | none | control |
+| `CreateCluster` | L2 | ✔ | `CLUSTER_CREATE` | custom | none | control |
+| `CreateKubeconfig` | L2 | ✔ | `CLUSTER_USE` | custom | none | control |
+| `CreateNodePool` | L2 | ✔ | `CLUSTER_NODE_POOL_CREATE` | custom | none | control |
+| `DeleteCluster` | L2 | ✔ | `CLUSTER_DELETE` | custom | none | control |
+| `DeleteNodePool` | L2 | ✔ | `CLUSTER_NODE_POOL_DELETE` | custom | none | control |
+| `GetCluster` | L2 | ✔ | `CLUSTER_READ` | custom | none | control |
+| `GetClusterOptions` | L2 | ✔ | `CLUSTER_INSPECT` | custom | none | control |
+| `GetNodePool` | L2 | ✔ | `CLUSTER_NODE_POOL_READ` | custom | none | control |
+| `GetNodePoolOptions` | L2 | ✔ | `CLUSTER_NODE_POOL_INSPECT` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListClusters` | L2 | ✔ | `CLUSTER_INSPECT` | custom | none | control |
+| `ListNodePools` | L2 | ✔ | `CLUSTER_NODE_POOL_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `UpdateCluster` | L2 | ✔ | `CLUSTER_UPDATE` | custom | none | control |
+| `UpdateNodePool` | L2 | ✔ | `CLUSTER_NODE_POOL_UPDATE` | custom | none | control |
 
 ### oci-core
 
