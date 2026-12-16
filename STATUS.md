@@ -159,12 +159,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Logging](#oci-logging) | T0 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Logging Ingestion](#oci-loggingingestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Logging Search](#oci-loggingsearch) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
-| oci | [Monitoring](#oci-monitoring) | T0 | custom | 10 | 0 | 5 | 5 | 0 | 10/10 |
+| oci | [Monitoring](#oci-monitoring) | T0 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | oci | [MySQL HeatWave](#oci-mysql) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | oci | [NoSQL Database](#oci-nosql) | T0 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 7 | 16 | 0 | 24/24 |
 | oci | [Notifications](#oci-ons) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| oci | [Queue](#oci-queue) | T0 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
+| oci | [Queue](#oci-queue) | T0 | custom | 18 | 0 | 0 | 18 | 0 | 18/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | oci | [Streaming](#oci-streaming) | T0 | custom | 19 | 0 | 0 | 19 | 0 | 19/19 |
 | oci | [Vault Secrets](#oci-vault) | T0 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
@@ -9831,16 +9831,16 @@ Monitoring — `mcle-svc-oci-monitoring` — spec `specs/oci/api/monitoring.json
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateAlarm` | L1 | ✔ | `ALARM_CREATE` | custom | none | control |
-| `DeleteAlarm` | L1 | ✔ | `ALARM_DELETE` | custom | none | control |
-| `GetAlarm` | L1 | ✔ | `ALARM_READ` | custom | none | control |
+| `CreateAlarm` | L2 | ✔ | `ALARM_CREATE` | custom | none | control |
+| `DeleteAlarm` | L2 | ✔ | `ALARM_DELETE` | custom | none | control |
+| `GetAlarm` | L2 | ✔ | `ALARM_READ` | custom | none | control |
 | `GetAlarmHistory` | L2 | ✔ | `ALARM_READ` | custom | none | control |
-| `ListAlarms` | L1 | ✔ | `ALARM_INSPECT` | custom | none | control |
+| `ListAlarms` | L2 | ✔ | `ALARM_INSPECT` | custom | none | control |
 | `ListAlarmsStatus` | L2 | ✔ | `ALARM_READ` | custom | none | control |
 | `ListMetrics` | L2 | ✔ | `METRIC_INSPECT` | custom | none | data |
 | `PostMetricData` | L2 | ✔ | `METRIC_WRITE` | custom | none | data |
 | `SummarizeMetricsData` | L2 | ✔ | `METRIC_READ` | custom | none | data |
-| `UpdateAlarm` | L1 | ✔ | `ALARM_UPDATE` | custom | none | control |
+| `UpdateAlarm` | L2 | ✔ | `ALARM_UPDATE` | custom | none | control |
 
 ### oci-mysql
 
@@ -9942,7 +9942,7 @@ Queue — `mcle-svc-oci-queue` — spec `specs/oci/api/queue.json` (openapi, MCL
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `ChangeQueueCompartment` | L1 | ✔ | `QUEUE_MOVE` | custom | none | control |
+| `ChangeQueueCompartment` | L2 | ✔ | `QUEUE_MOVE` | custom | none | control |
 | `CreateQueue` | L2 | ✔ | `QUEUE_CREATE` | custom | none | control |
 | `DeleteMessage` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
 | `DeleteMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
@@ -9950,11 +9950,11 @@ Queue — `mcle-svc-oci-queue` — spec `specs/oci/api/queue.json` (openapi, MCL
 | `GetMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
 | `GetQueue` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
 | `GetStats` | L2 | ✔ | `QUEUE_READ` | custom | none | data |
-| `GetWorkRequest` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
 | `ListQueues` | L2 | ✔ | `QUEUE_INSPECT` | custom | none | control |
-| `ListWorkRequestErrors` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
-| `ListWorkRequestLogs` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
-| `ListWorkRequests` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequests` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
 | `PurgeQueue` | L2 | ✔ | `QUEUE_PURGE` | custom | none | control |
 | `PutMessages` | L2 | ✔ | `QUEUE_PRODUCE` | custom | none | data |
 | `UpdateMessage` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |

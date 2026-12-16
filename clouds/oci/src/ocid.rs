@@ -439,6 +439,22 @@ impl Ocids {
 
     /// `GetWorkRequest`, `ListWorkRequestErrors` and `ListWorkRequestLogs` for work requests
     /// recorded by [`Ocids::work_request`]; `None` for other operations.
+    /// Work requests recorded for `compartment`, oldest first.
+    pub fn work_requests(&self, ctx: &RequestContext, compartment: Option<&str>) -> Vec<Value> {
+        let mut recs: Vec<CrudRecord> = self
+            .engine
+            .list(
+                &ctx.sandbox,
+                &store_type("workrequest"),
+                compartment.unwrap_or(""),
+            )
+            .into_iter()
+            .filter(|r| compartment.is_none_or(|c| r.parent == c))
+            .collect();
+        recs.sort_by_key(|r| r.created);
+        recs.into_iter().map(|r| r.body).collect()
+    }
+
     pub fn serve_work_requests(
         &self,
         ctx: &RequestContext,

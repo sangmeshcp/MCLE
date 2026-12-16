@@ -363,7 +363,9 @@ impl Queues {
                 let wr = self.ocids.work_request(ctx, &KINDS[0], "UPDATED", &q)?;
                 Ok(OpOutput::empty(202).with_header(WORK_REQUEST, wr))
             }
-            "ListWorkRequests" => Ok(OpOutput::json(json!({"items": []}))),
+            "ListWorkRequests" => Ok(OpOutput::json(
+                json!({"items": self.ocids.work_requests(ctx, input.query("compartmentId"))}),
+            )),
             "ListWorkRequestErrors" | "ListWorkRequestLogs" => self
                 .ocids
                 .serve_work_requests(ctx, "GetWorkRequest", input)
