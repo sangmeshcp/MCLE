@@ -129,7 +129,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T0 | custom | 22 | 0 | 6 | 16 | 0 | 22/22 |
 | ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
-| ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
+| ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
@@ -9059,12 +9059,12 @@ Global Search and Tagging — `mcle-svc-ibm-globaltagging` — spec `specs/ibm/a
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `attach_tag` | L1 | ✔ | `global-search-tagging.tag.attach` | custom | none | control |
-| `delete_tag` | L1 | ✔ | `global-search-tagging.tag.delete` | custom | none | control |
-| `delete_tag_all` | L1 | ✔ | `global-search-tagging.tag.delete` | custom | none | control |
-| `detach_tag` | L1 | ✔ | `global-search-tagging.tag.detach` | custom | none | control |
-| `list_tags` | L1 | ✔ | `global-search-tagging.tag.list` | custom | none | control |
-| `search` | L1 | ✔ | `global-search-tagging.resource.read` | custom | none | control |
+| `attach_tag` | L2 | ✔ | `global-search-tagging.tag.attach` | custom | none | control |
+| `delete_tag` | L2 | ✔ | `global-search-tagging.tag.delete` | custom | none | control |
+| `delete_tag_all` | L2 | ✔ | `global-search-tagging.tag.delete` | custom | none | control |
+| `detach_tag` | L2 | ✔ | `global-search-tagging.tag.detach` | custom | none | control |
+| `list_tags` | L2 | ✔ | `global-search-tagging.tag.list` | custom | none | control |
+| `search` | L2 | ✔ | `global-search-tagging.resource.read` | custom | none | control |
 
 ### ibm-iamaccessgroups
 
