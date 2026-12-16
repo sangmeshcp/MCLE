@@ -19,12 +19,12 @@ plane = "control"
 
 [ops."projects.locations.services.getIamPolicy"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.services.setIamPolicy"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.services.testIamPermissions"]
 custom = true
-level = "L1"
+level = "L2"
