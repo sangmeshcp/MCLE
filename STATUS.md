@@ -136,7 +136,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Key Protect](#ibm-kms) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
-| ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
+| ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T0 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
 | ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
@@ -9170,20 +9170,20 @@ Resource Controller — `mcle-svc-ibm-resourcecontroller` — spec `specs/ibm/ap
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `cancel_lastop_resource_instance` | L1 | ✔ | `resource-controller.instance.delete` | custom | none | control |
-| `create_resource_instance` | L1 | ✔ | `resource-controller.instance.create` | custom | none | control |
-| `create_resource_key` | L1 | ✔ | `resource-controller.key.create` | custom | none | control |
-| `delete_resource_instance` | L1 | ✔ | `resource-controller.instance.delete` | custom | none | control |
-| `delete_resource_key` | L1 | ✔ | `resource-controller.key.delete` | custom | none | control |
-| `get_resource_instance` | L1 | ✔ | `resource-controller.instance.retrieve` | custom | none | control |
-| `get_resource_key` | L1 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
-| `list_resource_instances` | L1 | ✔ | `resource-controller.instance.retrieve` | custom | none | control |
-| `list_resource_keys` | L1 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
-| `list_resource_keys_for_instance` | L1 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
-| `lock_resource_instance` | L1 | ✔ | `resource-controller.instance.update` | custom | none | control |
-| `unlock_resource_instance` | L1 | ✔ | `resource-controller.instance.update` | custom | none | control |
-| `update_resource_instance` | L1 | ✔ | `resource-controller.instance.update` | custom | none | control |
-| `update_resource_key` | L1 | ✔ | `resource-controller.key.update` | custom | none | control |
+| `cancel_lastop_resource_instance` | L2 | ✔ | `resource-controller.instance.delete` | custom | none | control |
+| `create_resource_instance` | L2 | ✔ | `resource-controller.instance.create` | custom | none | control |
+| `create_resource_key` | L2 | ✔ | `resource-controller.key.create` | custom | none | control |
+| `delete_resource_instance` | L2 | ✔ | `resource-controller.instance.delete` | custom | none | control |
+| `delete_resource_key` | L2 | ✔ | `resource-controller.key.delete` | custom | none | control |
+| `get_resource_instance` | L2 | ✔ | `resource-controller.instance.retrieve` | custom | none | control |
+| `get_resource_key` | L2 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
+| `list_resource_instances` | L2 | ✔ | `resource-controller.instance.retrieve` | custom | none | control |
+| `list_resource_keys` | L2 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
+| `list_resource_keys_for_instance` | L2 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
+| `lock_resource_instance` | L2 | ✔ | `resource-controller.instance.update` | custom | none | control |
+| `unlock_resource_instance` | L2 | ✔ | `resource-controller.instance.update` | custom | none | control |
+| `update_resource_instance` | L2 | ✔ | `resource-controller.instance.update` | custom | none | control |
+| `update_resource_key` | L2 | ✔ | `resource-controller.key.update` | custom | none | control |
 
 ### ibm-resourcemanager
 
