@@ -128,7 +128,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T0 | custom | 22 | 0 | 6 | 16 | 0 | 22/22 |
-| ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
+| ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
@@ -9049,9 +9049,9 @@ Global Catalog — `mcle-svc-ibm-globalcatalog` — spec `specs/ibm/api/globalca
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `get_catalog_entry` | L1 | ✔ | `globalcatalog.entry.read` | custom | none | control |
-| `get_child_objects` | L1 | ✔ | `globalcatalog.entry.read` | custom | none | control |
-| `list_catalog_entries` | L1 | ✔ | `globalcatalog.entry.list` | custom | none | control |
+| `get_catalog_entry` | L2 | ✔ | `globalcatalog.entry.read` | custom | none | control |
+| `get_child_objects` | L2 | ✔ | `globalcatalog.entry.read` | custom | none | control |
+| `list_catalog_entries` | L2 | ✔ | `globalcatalog.entry.list` | custom | none | control |
 
 ### ibm-globaltagging
 
