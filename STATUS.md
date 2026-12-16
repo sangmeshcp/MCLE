@@ -132,7 +132,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
-| ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
+| ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 1 | 10 | 0 | 11/11 |
 | ibm | [Key Protect](#ibm-kms) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
@@ -9111,16 +9111,16 @@ IAM Policy Management — `mcle-svc-ibm-iampolicymanagement` — spec `specs/ibm
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `create_policy` | L2 | ✔ | `iam.policy.create` | custom | none | control |
-| `create_v2_policy` | L1 | ✔ | `iam.policy.create` | custom | none | control |
+| `create_v2_policy` | L2 | ✔ | `iam.policy.create` | custom | none | control |
 | `delete_policy` | L2 | ✔ | `iam.policy.delete` | custom | none | control |
-| `delete_v2_policy` | L1 | ✔ | `iam.policy.delete` | custom | none | control |
+| `delete_v2_policy` | L2 | ✔ | `iam.policy.delete` | custom | none | control |
 | `get_policy` | L2 | ✔ | `iam.policy.read` | custom | none | control |
-| `get_v2_policy` | L1 | ✔ | `iam.policy.read` | custom | none | control |
+| `get_v2_policy` | L2 | ✔ | `iam.policy.read` | custom | none | control |
 | `list_policies` | L2 | ✔ | `iam.policy.read` | custom | none | control |
 | `list_roles` | L1 | ✔ | `iam.role.list` | custom | none | control |
-| `list_v2_policies` | L1 | ✔ | `iam.policy.list` | custom | none | control |
+| `list_v2_policies` | L2 | ✔ | `iam.policy.list` | custom | none | control |
 | `replace_policy` | L2 | ✔ | `iam.policy.update` | custom | none | control |
-| `replace_v2_policy` | L1 | ✔ | `iam.policy.update` | custom | none | control |
+| `replace_v2_policy` | L2 | ✔ | `iam.policy.update` | custom | none | control |
 
 ### ibm-kms
 
