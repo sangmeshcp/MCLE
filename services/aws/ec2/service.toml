@@ -404,15 +404,15 @@ level = "L2"
 
 [ops.DescribeAddresses]
 crud = "address:list"
-level = "L1"
+level = "L2"
 
 [ops.ReleaseAddress]
 crud = "address:delete"
-level = "L1"
+level = "L2"
 
 [ops.DescribeNatGateways]
 crud = "nat_gateway:list"
-level = "L1"
+level = "L2"
 
 [ops.DescribeNetworkInterfaces]
 crud = "network_interface:list"
@@ -436,23 +436,23 @@ level = "L2"
 
 [ops.AllocateAddress]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.AssociateAddress]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DisassociateAddress]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateNatGateway]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteNatGateway]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.AuthorizeSecurityGroupIngress]
 custom = true
@@ -492,7 +492,7 @@ level = "L2"
 
 [ops.DescribeAddressesAttribute]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeVolumes]
 crud = "volume:list"
@@ -500,27 +500,27 @@ level = "L1"
 
 [ops.RunInstances]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeInstances]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.TerminateInstances]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeInstanceAttribute]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeInstanceCreditSpecifications]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeInstanceTypes]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeVpcEndpoints]
 crud = "vpc_endpoint:list"

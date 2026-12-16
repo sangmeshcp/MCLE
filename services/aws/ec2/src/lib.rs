@@ -1003,9 +1003,9 @@ impl Ec2 {
             "DeleteNatGateway" => {
                 let id = s("NatGatewayId");
                 let rec = self.need(ctx, "nat_gateway", &id)?;
-                self.generic
-                    .engine()
-                    .delete(&ctx.sandbox, "nat_gateway", &rec.id);
+                let mut body = rec.body.clone();
+                body["State"] = json!("deleted");
+                self.save(ctx, rec, body)?;
                 self.render(ctx, "nat_gateway", &json!({ "NatGatewayId": id }))
             }
             "CreateRoute" | "ReplaceRoute" | "DeleteRoute" => {
