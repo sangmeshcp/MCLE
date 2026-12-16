@@ -27,144 +27,144 @@ name_output = ""
 
 [ops.AddTagsToResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateCacheCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateCacheParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateCacheSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateReplicationGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateServerlessCache]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DecreaseReplicaCount]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteCacheCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteCacheParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteCacheSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteReplicationGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteServerlessCache]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeCacheClusters]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeCacheEngineVersions]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeCacheParameterGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeCacheParameters]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeCacheSubnetGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeReplicationGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeServerlessCaches]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.IncreaseReplicaCount]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListTagsForResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyCacheCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyCacheParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyCacheSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyReplicationGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyServerlessCache]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.RemoveTagsFromResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ResetCacheParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateUser]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeUsers]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyUser]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteUser]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateUserGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeUserGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyUserGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteUserGroup]
 custom = true
-level = "L1"
+level = "L2"

@@ -891,6 +891,12 @@ impl Ec2 {
                     .filter(|z| names.is_empty() || names.iter().any(|n| z["ZoneName"] == n.as_str()))
                     .filter(|z| ids.is_empty() || ids.iter().any(|n| z["ZoneId"] == n.as_str()))
                     .filter(|z| matches(z, &f))
+                    .map(|mut z| {
+                        if let Some(state) = z.as_object_mut().and_then(|o| o.remove("State")) {
+                            z["zoneState"] = state;
+                        }
+                        z
+                    })
                     .collect();
                 self.render(ctx, "instance", &json!({ "AvailabilityZones": zones }))
             }
@@ -997,9 +1003,9 @@ impl Ec2 {
             "DeleteNatGateway" => {
                 let id = s("NatGatewayId");
                 let rec = self.need(ctx, "nat_gateway", &id)?;
-                self.generic
-                    .engine()
-                    .delete(&ctx.sandbox, "nat_gateway", &rec.id);
+                let mut body = rec.body.clone();
+                body["State"] = json!("deleted");
+                self.save(ctx, rec, body)?;
                 self.render(ctx, "nat_gateway", &json!({ "NatGatewayId": id }))
             }
             "CreateRoute" | "ReplaceRoute" | "DeleteRoute" => {
@@ -1205,7 +1211,7 @@ impl ServiceFacade for Ec2 {
         &self,
         ctx: &RequestContext,
         op: OpId,
-        input: OpInput,
+        mut input: OpInput,
     ) -> Result<OpOutput, CloudError> {
         let meta = gen::OPS
             .get(op.0 as usize)
@@ -1236,6 +1242,35 @@ impl ServiceFacade for Ec2 {
                         .engine()
                         .delete(&ctx.sandbox, "security_group_rule", &r.id);
                 }
+            }
+        }
+        if meta.name == "CreateSecurityGroup" {
+            let (vpc, name) = (&input.body["VpcId"], &input.body["GroupName"]);
+            let parent = Self::parent(ctx).1;
+            let taken = self
+                .generic
+                .engine()
+                .list(&ctx.sandbox, "security_group", &parent)
+                .iter()
+                .any(|g| g.body["VpcId"] == *vpc && g.body["GroupName"] == *name);
+            if taken {
+                return Err(CloudError::new(
+                    ErrorKind::Conflict,
+                    format!(
+                        "The security group '{}' already exists for VPC '{}'",
+                        name.as_str().unwrap_or_default(),
+                        vpc.as_str().unwrap_or_default()
+                    ),
+                )
+                .with_code("InvalidGroup.Duplicate"));
+            }
+        }
+        if meta.name == "CreateRouteTable" {
+            let cidr = self
+                .get(ctx, "vpc", input.body["VpcId"].as_str().unwrap_or_default())
+                .map(|v| v.body["CidrBlock"].clone());
+            if let (Some(cidr), Some(o)) = (cidr, input.body.as_object_mut()) {
+                o.insert("Routes".into(), json!([{"DestinationCidrBlock": cidr, "GatewayId": "local", "State": "active", "Origin": "CreateRouteTable"}]));
             }
         }
         let out = self.generic.serve(ctx, meta, input).await?;
