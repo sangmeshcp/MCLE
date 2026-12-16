@@ -60,7 +60,7 @@ def test_vpc_endpoints(ec2):
     assert code(ec2.describe_vpc_endpoints, VpcEndpointIds=[eid]) == "InvalidVpcEndpointId.NotFound"
 
 
-def test_transit_gateway(ec2):
+def test_ec2_transit_gateway_and_attachments(ec2):
     tgw = ec2.create_transit_gateway(Description="hub", TagSpecifications=[
         {"ResourceType": "transit-gateway", "Tags": [{"Key": "Name", "Value": "hub"}]}])["TransitGateway"]
     tid = tgw["TransitGatewayId"]
