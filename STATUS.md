@@ -149,7 +149,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 120 | 0 | 0 | 120/120 |
 | oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
-| oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
+| oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | oci | [Events](#oci-events) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | oci | [Functions](#oci-functions) | T0 | custom | 14 | 0 | 3 | 11 | 0 | 14/14 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
@@ -9596,15 +9596,15 @@ DNS — `mcle-svc-oci-dns` — spec `specs/oci/api/dns.json` (openapi, MCLE-auth
 | `CreateZone` | L2 | ✔ | `DNS_ZONE_CREATE` | custom | none | control |
 | `DeleteRRSet` | L2 | ✔ | `DNS_RECORD_DELETE` | custom | none | control |
 | `DeleteZone` | L2 | ✔ | `DNS_ZONE_DELETE` | custom | none | control |
-| `GetRRSet` | L1 | ✔ | `DNS_RECORD_READ` | custom | none | control |
+| `GetRRSet` | L2 | ✔ | `DNS_RECORD_READ` | custom | none | control |
 | `GetZone` | L2 | ✔ | `DNS_ZONE_READ` | custom | none | control |
 | `GetZoneRecords` | L2 | ✔ | `DNS_RECORD_READ` | custom | none | control |
-| `ListZones` | L1 | ✔ | `DNS_ZONE_INSPECT` | custom | none | control |
-| `PatchRRSet` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
+| `ListZones` | L2 | ✔ | `DNS_ZONE_INSPECT` | custom | none | control |
+| `PatchRRSet` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
 | `PatchZoneRecords` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
 | `UpdateRRSet` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
-| `UpdateZone` | L1 | ✔ | `DNS_ZONE_UPDATE` | custom | none | control |
-| `UpdateZoneRecords` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
+| `UpdateZone` | L2 | ✔ | `DNS_ZONE_UPDATE` | custom | none | control |
+| `UpdateZoneRecords` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
 
 ### oci-events
 
