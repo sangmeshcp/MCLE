@@ -143,7 +143,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 110 | 0 | 0 | 110/110 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
+| oci | [API Gateway](#oci-apigateway) | T1 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 16 | 0 | 0 | 16/16 |
@@ -9384,19 +9384,19 @@ API Gateway — `mcle-svc-oci-apigateway` — spec `specs/oci/api/apigateway.jso
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateDeployment` | L1 | ✔ | `API_DEPLOYMENT_CREATE` | custom | none | control |
-| `CreateGateway` | L1 | ✔ | `API_GATEWAY_CREATE` | custom | none | control |
-| `DeleteDeployment` | L1 | ✔ | `API_DEPLOYMENT_DELETE` | custom | none | control |
-| `DeleteGateway` | L1 | ✔ | `API_GATEWAY_DELETE` | custom | none | control |
-| `GetDeployment` | L1 | ✔ | `API_DEPLOYMENT_READ` | custom | none | control |
-| `GetGateway` | L1 | ✔ | `API_GATEWAY_READ` | custom | none | control |
-| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListDeployments` | L1 | ✔ | `API_DEPLOYMENT_INSPECT` | custom | none | control |
-| `ListGateways` | L1 | ✔ | `API_GATEWAY_INSPECT` | custom | none | control |
-| `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListWorkRequestLogs` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `UpdateDeployment` | L1 | ✔ | `API_DEPLOYMENT_UPDATE` | custom | none | control |
-| `UpdateGateway` | L1 | ✔ | `API_GATEWAY_UPDATE` | custom | none | control |
+| `CreateDeployment` | L2 | ✔ | `API_DEPLOYMENT_CREATE` | custom | none | control |
+| `CreateGateway` | L2 | ✔ | `API_GATEWAY_CREATE` | custom | none | control |
+| `DeleteDeployment` | L2 | ✔ | `API_DEPLOYMENT_DELETE` | custom | none | control |
+| `DeleteGateway` | L2 | ✔ | `API_GATEWAY_DELETE` | custom | none | control |
+| `GetDeployment` | L2 | ✔ | `API_DEPLOYMENT_READ` | custom | none | control |
+| `GetGateway` | L2 | ✔ | `API_GATEWAY_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListDeployments` | L2 | ✔ | `API_DEPLOYMENT_INSPECT` | custom | none | control |
+| `ListGateways` | L2 | ✔ | `API_GATEWAY_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `UpdateDeployment` | L2 | ✔ | `API_DEPLOYMENT_UPDATE` | custom | none | control |
+| `UpdateGateway` | L2 | ✔ | `API_GATEWAY_UPDATE` | custom | none | control |
 
 ### oci-artifacts
 

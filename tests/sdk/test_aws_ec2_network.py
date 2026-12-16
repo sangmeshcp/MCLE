@@ -45,6 +45,7 @@ def test_launch_templates(ec2):
     assert code(ec2.describe_launch_templates, LaunchTemplateIds=[lid]) == "InvalidLaunchTemplateId.NotFound"
 
 
+DEFAULT_POLICY = '{"Version":"2008-10-17","Statement":[{"Effect":"Allow","Principal":"*","Action":"*","Resource":"*"}]}'
 POLICY = '{"Statement":[{"Effect":"Deny","Principal":"*","Action":"s3:DeleteObject","Resource":"*"}]}'
 
 
@@ -58,7 +59,7 @@ def test_vpc_endpoints(ec2):
     assert eid in [e["VpcEndpointId"] for e in ec2.describe_vpc_endpoints(Filters=[{"Name": "vpc-id", "Values": [vpc]}])["VpcEndpoints"]]
     assert ec2.describe_vpc_endpoints(VpcEndpointIds=[eid])["VpcEndpoints"][0]["PolicyDocument"] == POLICY
     ec2.modify_vpc_endpoint(VpcEndpointId=eid, ResetPolicy=True)
-    assert ec2.describe_vpc_endpoints(VpcEndpointIds=[eid])["VpcEndpoints"][0]["PolicyDocument"] != POLICY
+    assert ec2.describe_vpc_endpoints(VpcEndpointIds=[eid])["VpcEndpoints"][0]["PolicyDocument"] == DEFAULT_POLICY
     assert isinstance(ec2.describe_prefix_lists()["PrefixLists"], list)
     assert ec2.delete_vpc_endpoints(VpcEndpointIds=[eid])["Unsuccessful"] == []
     assert code(ec2.describe_vpc_endpoints, VpcEndpointIds=[eid]) == "InvalidVpcEndpointId.NotFound"

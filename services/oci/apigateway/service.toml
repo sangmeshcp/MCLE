@@ -15,7 +15,7 @@ spec = "specs/oci/api/apigateway.json"
 version = "20190501"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [ops.CreateDeployment]

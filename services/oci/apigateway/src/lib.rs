@@ -4,6 +4,7 @@
 pub mod gen;
 
 use mcle_cloud_oci::ocid::{self, defaults, Kind, Ocids};
+use mcle_sdk::io::Body;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -63,7 +64,12 @@ impl ApiGateway {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         if let Some(out) = self.ocids.serve_work_requests(ctx, op, input) {
-            return out;
+            return match op {
+                "ListWorkRequestErrors" | "ListWorkRequestLogs" => {
+                    out.map(|_| OpOutput::json(json!({"items": []})))
+                }
+                _ => out,
+            };
         }
         let mut input = input.clone();
         match op {
@@ -114,9 +120,16 @@ impl ApiGateway {
             }
             _ => {}
         }
-        self.ocids
+        let mut out = self
+            .ocids
             .serve(ctx, &KINDS, op, &input, &fill)
-            .unwrap_or_else(|| Err(CloudError::not_implemented("apigateway", op)))
+            .unwrap_or_else(|| Err(CloudError::not_implemented("apigateway", op)))?;
+        if matches!(op, "ListGateways" | "ListDeployments") {
+            if let Body::Json(list @ Value::Array(_)) = &mut out.body {
+                *list = json!({"items": list.take()});
+            }
+        }
+        Ok(out)
     }
 }
 
