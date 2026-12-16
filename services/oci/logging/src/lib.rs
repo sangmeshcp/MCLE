@@ -4,6 +4,7 @@
 pub mod gen;
 
 use mcle_cloud_oci::ocid::{defaults, Kind, Ocids};
+use mcle_sdk::io::Body;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -84,9 +85,23 @@ impl Logging {
             }
             _ => {}
         }
-        self.ocids
+        let mut out = self
+            .ocids
             .serve(ctx, &KINDS, op, &input, &fill)
-            .unwrap_or_else(|| Err(CloudError::not_implemented("logging", op)))
+            .unwrap_or_else(|| Err(CloudError::not_implemented("logging", op)))?;
+        if matches!(
+            op,
+            "CreateLog"
+                | "UpdateLog"
+                | "DeleteLog"
+                | "CreateLogGroup"
+                | "UpdateLogGroup"
+                | "DeleteLogGroup"
+        ) {
+            out.status = 202;
+            out.body = Body::Empty;
+        }
+        Ok(out)
     }
 }
 

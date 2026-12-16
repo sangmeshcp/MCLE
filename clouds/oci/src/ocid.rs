@@ -398,7 +398,7 @@ impl Ocids {
         };
         let wr = json!({
             "id": id,
-            "operationType": format!("{operation}_{}", kind.noun.to_ascii_uppercase()),
+            "operationType": format!("{operation}_{}", screaming_snake(kind.noun)),
             "status": "SUCCEEDED",
             "compartmentId": res["compartmentId"],
             "resources": [{
@@ -493,6 +493,18 @@ impl Ocids {
             _ => return None,
         })
     }
+}
+
+/// `LogGroup` as `LOG_GROUP`.
+fn screaming_snake(noun: &str) -> String {
+    let mut out = String::new();
+    for (i, c) in noun.chars().enumerate() {
+        if i > 0 && c.is_ascii_uppercase() {
+            out.push('_');
+        }
+        out.push(c.to_ascii_uppercase());
+    }
+    out
 }
 
 /// Header naming the work request of an asynchronous operation.

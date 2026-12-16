@@ -15,7 +15,14 @@ use std::sync::Arc;
 /// Core subnets DB systems are placed in.
 static SUBNET: Kind = Kind::new("Subnet", "Subnets", "subnetId", "subnet", "AVAILABLE");
 
-const SHAPES: [(&str, i64, i64); 3] = [("MySQL.2", 2, 16), ("MySQL.4", 4, 32), ("MySQL.8", 8, 64)];
+const SHAPES: [(&str, i64, i64); 6] = [
+    ("MySQL.2", 2, 16),
+    ("MySQL.4", 4, 32),
+    ("MySQL.8", 8, 64),
+    ("MySQL.VM.Standard.E4.1.8GB", 1, 8),
+    ("MySQL.VM.Standard.E4.2.16GB", 2, 16),
+    ("MySQL.VM.Standard.E4.4.32GB", 4, 32),
+];
 const VERSIONS: [&str; 2] = ["8.0.43", "8.4.6"];
 
 static KINDS: [Kind; 1] = [Kind::new(
@@ -105,11 +112,16 @@ impl Mysql {
         let mut input = input.clone();
         match op {
             "CreateDbSystem" => {
-                let subnet = self
-                    .ocids
-                    .get(ctx, &SUBNET, input.body["subnetId"].as_str().unwrap_or_default())?;
+                let subnet = self.ocids.get(
+                    ctx,
+                    &SUBNET,
+                    input.body["subnetId"].as_str().unwrap_or_default(),
+                )?;
                 let base = subnet["cidrBlock"].as_str().unwrap_or("10.0.0.0/24");
-                let net = base.rsplit_once('.').map_or("10.0.0", |(n, _)| n).to_string();
+                let net = base
+                    .rsplit_once('.')
+                    .map_or("10.0.0", |(n, _)| n)
+                    .to_string();
                 let n = self.ocids.all(ctx, &KINDS[0], None).len();
                 let ip = format!("{net}.{}", 100 + n);
                 let label = input.body["hostnameLabel"].clone();
@@ -128,24 +140,32 @@ impl Mysql {
             }
             "DeleteDbSystem" => {
                 let id = input.param("dbSystemId").unwrap_or_default();
-                if self.ocids.get(ctx, &KINDS[0], id)?["deletionPolicy"]["isDeleteProtected"] == true {
+                if self.ocids.get(ctx, &KINDS[0], id)?["deletionPolicy"]["isDeleteProtected"]
+                    == true
+                {
                     return Err(ocid::conflict("The DB system is delete protected"));
                 }
             }
             "StartDbSystem" | "StopDbSystem" => {
                 let id = input.param("dbSystemId").unwrap_or_default();
-                let state = if op == "StartDbSystem" { "ACTIVE" } else { "INACTIVE" };
+                let state = if op == "StartDbSystem" {
+                    "ACTIVE"
+                } else {
+                    "INACTIVE"
+                };
                 self.ocids
                     .update(ctx, &KINDS[0], id, &json!({"lifecycleState": state}))?;
                 return Ok(OpOutput::empty(202));
             }
             "ListShapes" => {
+                let wanted = input.query("name");
                 return Ok(OpOutput::json(Value::Array(
                     SHAPES
                         .iter()
+                        .filter(|s| wanted.is_none_or(|n| n == s.0))
                         .map(|(name, cpu, mem)| json!({"name": name, "cpuCoreCount": cpu, "memorySizeInGBs": mem, "isSupportedFor": ["DBSYSTEM"]}))
                         .collect(),
-                )))
+                )));
             }
             "ListVersions" => {
                 return Ok(OpOutput::json(json!([{

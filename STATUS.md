@@ -148,7 +148,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 16 | 0 | 0 | 16/16 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 120 | 0 | 0 | 120/120 |
-| oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
+| oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
 | oci | [Events](#oci-events) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | oci | [Functions](#oci-functions) | T0 | custom | 14 | 0 | 3 | 11 | 0 | 14/14 |
@@ -156,11 +156,11 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | oci | [Key Management](#oci-kms) | T0 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
 | oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 43 | 0 | 43 | 0 | 0 | 43/43 |
-| oci | [Logging](#oci-logging) | T0 | custom | 13 | 0 | 13 | 0 | 0 | 13/13 |
+| oci | [Logging](#oci-logging) | T0 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Logging Ingestion](#oci-loggingingestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Logging Search](#oci-loggingsearch) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Monitoring](#oci-monitoring) | T0 | custom | 10 | 0 | 5 | 5 | 0 | 10/10 |
-| oci | [MySQL HeatWave](#oci-mysql) | T0 | custom | 9 | 0 | 9 | 0 | 0 | 9/9 |
+| oci | [MySQL HeatWave](#oci-mysql) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | oci | [NoSQL Database](#oci-nosql) | T0 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 7 | 16 | 0 | 24/24 |
 | oci | [Notifications](#oci-ons) | T0 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
@@ -9578,14 +9578,14 @@ Database — `mcle-svc-oci-database` — spec `specs/oci/api/database.json` (ope
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_CREATE` | custom | none | control |
-| `DeleteAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_DELETE` | custom | none | control |
-| `GenerateAutonomousDatabaseWallet` | L1 | ✔ | `AUTONOMOUS_DATABASE_CONTENT_READ` | custom | none | control |
-| `GetAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_READ` | custom | none | control |
-| `ListAutonomousDatabases` | L1 | ✔ | `AUTONOMOUS_DATABASE_INSPECT` | custom | none | control |
-| `StartAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
-| `StopAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
-| `UpdateAutonomousDatabase` | L1 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
+| `CreateAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_CREATE` | custom | none | control |
+| `DeleteAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_DELETE` | custom | none | control |
+| `GenerateAutonomousDatabaseWallet` | L2 | ✔ | `AUTONOMOUS_DATABASE_CONTENT_READ` | custom | none | control |
+| `GetAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_READ` | custom | none | control |
+| `ListAutonomousDatabases` | L2 | ✔ | `AUTONOMOUS_DATABASE_INSPECT` | custom | none | control |
+| `StartAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
+| `StopAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
+| `UpdateAutonomousDatabase` | L2 | ✔ | `AUTONOMOUS_DATABASE_UPDATE` | custom | none | control |
 
 ### oci-dns
 
@@ -9795,19 +9795,19 @@ Logging — `mcle-svc-oci-logging` — spec `specs/oci/api/logging.json` (openap
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateLog` | L1 | ✔ | `LOG_GROUP_CREATE` | custom | none | control |
-| `CreateLogGroup` | L1 | ✔ | `LOG_GROUP_CREATE` | custom | none | control |
-| `DeleteLog` | L1 | ✔ | `LOG_GROUP_DELETE` | custom | none | control |
-| `DeleteLogGroup` | L1 | ✔ | `LOG_GROUP_DELETE` | custom | none | control |
-| `GetLog` | L1 | ✔ | `LOG_GROUP_READ` | custom | none | control |
-| `GetLogGroup` | L1 | ✔ | `LOG_GROUP_READ` | custom | none | control |
-| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListLogGroups` | L1 | ✔ | `LOG_GROUP_INSPECT` | custom | none | control |
-| `ListLogs` | L1 | ✔ | `LOG_GROUP_INSPECT` | custom | none | control |
-| `ListWorkRequestErrors` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListWorkRequestLogs` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `UpdateLog` | L1 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
-| `UpdateLogGroup` | L1 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
+| `CreateLog` | L2 | ✔ | `LOG_GROUP_CREATE` | custom | none | control |
+| `CreateLogGroup` | L2 | ✔ | `LOG_GROUP_CREATE` | custom | none | control |
+| `DeleteLog` | L2 | ✔ | `LOG_GROUP_DELETE` | custom | none | control |
+| `DeleteLogGroup` | L2 | ✔ | `LOG_GROUP_DELETE` | custom | none | control |
+| `GetLog` | L2 | ✔ | `LOG_GROUP_READ` | custom | none | control |
+| `GetLogGroup` | L2 | ✔ | `LOG_GROUP_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListLogGroups` | L2 | ✔ | `LOG_GROUP_INSPECT` | custom | none | control |
+| `ListLogs` | L2 | ✔ | `LOG_GROUP_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `UpdateLog` | L2 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
+| `UpdateLogGroup` | L2 | ✔ | `LOG_GROUP_UPDATE` | custom | none | control |
 
 ### oci-loggingingestion
 
@@ -9848,15 +9848,15 @@ MySQL HeatWave — `mcle-svc-oci-mysql` — spec `specs/oci/api/mysql.json` (ope
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_CREATE` | custom | none | control |
-| `DeleteDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_DELETE` | custom | none | control |
-| `GetDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_READ` | custom | none | control |
-| `ListDbSystems` | L1 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
-| `ListShapes` | L1 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
-| `ListVersions` | L1 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
-| `StartDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
-| `StopDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
-| `UpdateDbSystem` | L1 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
+| `CreateDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_CREATE` | custom | none | control |
+| `DeleteDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_DELETE` | custom | none | control |
+| `GetDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_READ` | custom | none | control |
+| `ListDbSystems` | L2 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
+| `ListShapes` | L2 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
+| `ListVersions` | L2 | ✔ | `MYSQL_INSTANCE_INSPECT` | custom | none | control |
+| `StartDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
+| `StopDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
+| `UpdateDbSystem` | L2 | ✔ | `MYSQL_INSTANCE_UPDATE` | custom | none | control |
 
 ### oci-nosql
 
