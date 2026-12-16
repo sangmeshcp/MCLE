@@ -17,7 +17,7 @@ version = "2"
 iam_catalog = "specs/ibm/iam/resourcecontroller.json"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [ops.list_resource_instances]

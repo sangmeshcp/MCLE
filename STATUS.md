@@ -128,16 +128,16 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Cloud Object Storage Resource Configuration](#ibm-cosconfig) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [DNS Services](#ibm-dnssvcs) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | ibm | [Event Notifications](#ibm-eventnotifications) | T0 | custom | 22 | 0 | 6 | 16 | 0 | 22/22 |
-| ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
-| ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 6 | 0 | 0 | 6/6 |
+| ibm | [Global Catalog](#ibm-globalcatalog) | T1 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
+| ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
 | ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
 | ibm | [Key Protect](#ibm-kms) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
-| ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 14 | 0 | 0 | 14/14 |
-| ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
+| ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
+| ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T0 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
 | ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
@@ -9049,9 +9049,9 @@ Global Catalog — `mcle-svc-ibm-globalcatalog` — spec `specs/ibm/api/globalca
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `get_catalog_entry` | L1 | ✔ | `globalcatalog.entry.read` | custom | none | control |
-| `get_child_objects` | L1 | ✔ | `globalcatalog.entry.read` | custom | none | control |
-| `list_catalog_entries` | L1 | ✔ | `globalcatalog.entry.list` | custom | none | control |
+| `get_catalog_entry` | L2 | ✔ | `globalcatalog.entry.read` | custom | none | control |
+| `get_child_objects` | L2 | ✔ | `globalcatalog.entry.read` | custom | none | control |
+| `list_catalog_entries` | L2 | ✔ | `globalcatalog.entry.list` | custom | none | control |
 
 ### ibm-globaltagging
 
@@ -9059,12 +9059,12 @@ Global Search and Tagging — `mcle-svc-ibm-globaltagging` — spec `specs/ibm/a
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `attach_tag` | L1 | ✔ | `global-search-tagging.tag.attach` | custom | none | control |
-| `delete_tag` | L1 | ✔ | `global-search-tagging.tag.delete` | custom | none | control |
-| `delete_tag_all` | L1 | ✔ | `global-search-tagging.tag.delete` | custom | none | control |
-| `detach_tag` | L1 | ✔ | `global-search-tagging.tag.detach` | custom | none | control |
-| `list_tags` | L1 | ✔ | `global-search-tagging.tag.list` | custom | none | control |
-| `search` | L1 | ✔ | `global-search-tagging.resource.read` | custom | none | control |
+| `attach_tag` | L2 | ✔ | `global-search-tagging.tag.attach` | custom | none | control |
+| `delete_tag` | L2 | ✔ | `global-search-tagging.tag.delete` | custom | none | control |
+| `delete_tag_all` | L2 | ✔ | `global-search-tagging.tag.delete` | custom | none | control |
+| `detach_tag` | L2 | ✔ | `global-search-tagging.tag.detach` | custom | none | control |
+| `list_tags` | L2 | ✔ | `global-search-tagging.tag.list` | custom | none | control |
+| `search` | L2 | ✔ | `global-search-tagging.resource.read` | custom | none | control |
 
 ### ibm-iamaccessgroups
 
@@ -9170,20 +9170,20 @@ Resource Controller — `mcle-svc-ibm-resourcecontroller` — spec `specs/ibm/ap
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `cancel_lastop_resource_instance` | L1 | ✔ | `resource-controller.instance.delete` | custom | none | control |
-| `create_resource_instance` | L1 | ✔ | `resource-controller.instance.create` | custom | none | control |
-| `create_resource_key` | L1 | ✔ | `resource-controller.key.create` | custom | none | control |
-| `delete_resource_instance` | L1 | ✔ | `resource-controller.instance.delete` | custom | none | control |
-| `delete_resource_key` | L1 | ✔ | `resource-controller.key.delete` | custom | none | control |
-| `get_resource_instance` | L1 | ✔ | `resource-controller.instance.retrieve` | custom | none | control |
-| `get_resource_key` | L1 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
-| `list_resource_instances` | L1 | ✔ | `resource-controller.instance.retrieve` | custom | none | control |
-| `list_resource_keys` | L1 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
-| `list_resource_keys_for_instance` | L1 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
-| `lock_resource_instance` | L1 | ✔ | `resource-controller.instance.update` | custom | none | control |
-| `unlock_resource_instance` | L1 | ✔ | `resource-controller.instance.update` | custom | none | control |
-| `update_resource_instance` | L1 | ✔ | `resource-controller.instance.update` | custom | none | control |
-| `update_resource_key` | L1 | ✔ | `resource-controller.key.update` | custom | none | control |
+| `cancel_lastop_resource_instance` | L2 | ✔ | `resource-controller.instance.delete` | custom | none | control |
+| `create_resource_instance` | L2 | ✔ | `resource-controller.instance.create` | custom | none | control |
+| `create_resource_key` | L2 | ✔ | `resource-controller.key.create` | custom | none | control |
+| `delete_resource_instance` | L2 | ✔ | `resource-controller.instance.delete` | custom | none | control |
+| `delete_resource_key` | L2 | ✔ | `resource-controller.key.delete` | custom | none | control |
+| `get_resource_instance` | L2 | ✔ | `resource-controller.instance.retrieve` | custom | none | control |
+| `get_resource_key` | L2 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
+| `list_resource_instances` | L2 | ✔ | `resource-controller.instance.retrieve` | custom | none | control |
+| `list_resource_keys` | L2 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
+| `list_resource_keys_for_instance` | L2 | ✔ | `resource-controller.key.retrieve` | custom | none | control |
+| `lock_resource_instance` | L2 | ✔ | `resource-controller.instance.update` | custom | none | control |
+| `unlock_resource_instance` | L2 | ✔ | `resource-controller.instance.update` | custom | none | control |
+| `update_resource_instance` | L2 | ✔ | `resource-controller.instance.update` | custom | none | control |
+| `update_resource_key` | L2 | ✔ | `resource-controller.key.update` | custom | none | control |
 
 ### ibm-resourcemanager
 
@@ -9191,13 +9191,13 @@ Resource Manager — `mcle-svc-ibm-resourcemanager` — spec `specs/ibm/api/reso
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_resource_group` | L1 | ✔ | `resource-controller.group.create` | custom | none | control |
-| `delete_resource_group` | L1 | ✔ | `resource-controller.group.delete` | custom | none | control |
-| `get_quota_definition` | L1 | ✔ | `resource-controller.quota.read` | custom | none | control |
-| `get_resource_group` | L1 | ✔ | `resource-controller.group.read` | custom | none | control |
-| `list_quota_definitions` | L1 | ✔ | `resource-controller.quota.list` | custom | none | control |
-| `list_resource_groups` | L1 | ✔ | `resource-controller.group.list` | custom | none | control |
-| `update_resource_group` | L1 | ✔ | `resource-controller.group.update` | custom | none | control |
+| `create_resource_group` | L2 | ✔ | `resource-controller.group.create` | custom | none | control |
+| `delete_resource_group` | L2 | ✔ | `resource-controller.group.delete` | custom | none | control |
+| `get_quota_definition` | L2 | ✔ | `resource-controller.quota.read` | custom | none | control |
+| `get_resource_group` | L2 | ✔ | `resource-controller.group.read` | custom | none | control |
+| `list_quota_definitions` | L2 | ✔ | `resource-controller.quota.list` | custom | none | control |
+| `list_resource_groups` | L2 | ✔ | `resource-controller.group.list` | custom | none | control |
+| `update_resource_group` | L2 | ✔ | `resource-controller.group.update` | custom | none | control |
 
 ### ibm-secretsmanager
 
