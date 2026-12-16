@@ -62,84 +62,124 @@ no_location = "true"
 
 [ops.Namespaces_CreateOrUpdate]
 crud = "namespace:upsert"
+level = "L2"
 [ops.Namespaces_Get]
 crud = "namespace:read"
+level = "L2"
 [ops.Namespaces_Update]
 crud = "namespace:update"
+level = "L2"
 [ops.Namespaces_Delete]
 crud = "namespace:delete"
+level = "L2"
 [ops.Namespaces_List]
 crud = "namespace:list"
+level = "L2"
 [ops.Namespaces_ListByResourceGroup]
 crud = "namespace:list"
+level = "L2"
 [ops.Namespaces_GetNetworkRuleSet]
 crud = "network_rule_set:read"
+level = "L2"
 [ops.Namespaces_CreateOrUpdateNetworkRuleSet]
 crud = "network_rule_set:upsert"
+level = "L2"
 [ops.Namespaces_ListNetworkRuleSets]
 crud = "network_rule_set:list"
+level = "L2"
 [ops.Namespaces_GetAuthorizationRule]
 crud = "authorization_rule:read"
+level = "L2"
 [ops.Namespaces_CreateOrUpdateAuthorizationRule]
 crud = "authorization_rule:upsert"
+level = "L2"
 [ops.Namespaces_DeleteAuthorizationRule]
 crud = "authorization_rule:delete"
+level = "L2"
 [ops.Namespaces_ListAuthorizationRules]
 crud = "authorization_rule:list"
+level = "L2"
 [ops.Namespaces_ListKeys]
 custom = true
+level = "L2"
 [ops.Queues_CreateOrUpdate]
 crud = "queue:upsert"
+level = "L2"
 [ops.Queues_Get]
 crud = "queue:read"
+level = "L2"
 [ops.Queues_Delete]
 crud = "queue:delete"
+level = "L2"
 [ops.Queues_ListByNamespace]
 crud = "queue:list"
+level = "L2"
 [ops.Queues_GetAuthorizationRule]
 crud = "authorization_rule:read"
+level = "L2"
 [ops.Queues_CreateOrUpdateAuthorizationRule]
 crud = "authorization_rule:upsert"
+level = "L2"
 [ops.Queues_DeleteAuthorizationRule]
 crud = "authorization_rule:delete"
+level = "L2"
 [ops.Queues_ListAuthorizationRules]
 crud = "authorization_rule:list"
+level = "L2"
 [ops.Queues_ListKeys]
 custom = true
+level = "L2"
 [ops.Topics_CreateOrUpdate]
 crud = "topic:upsert"
+level = "L2"
 [ops.Topics_Get]
 crud = "topic:read"
+level = "L2"
 [ops.Topics_Delete]
 crud = "topic:delete"
+level = "L2"
 [ops.Topics_ListByNamespace]
 crud = "topic:list"
+level = "L2"
 [ops.Topics_GetAuthorizationRule]
 crud = "authorization_rule:read"
+level = "L2"
 [ops.Topics_CreateOrUpdateAuthorizationRule]
 crud = "authorization_rule:upsert"
+level = "L2"
 [ops.Topics_DeleteAuthorizationRule]
 crud = "authorization_rule:delete"
+level = "L2"
 [ops.Topics_ListAuthorizationRules]
 crud = "authorization_rule:list"
+level = "L2"
 [ops.Topics_ListKeys]
 custom = true
+level = "L2"
 [ops.Subscriptions_CreateOrUpdate]
 crud = "subscription:upsert"
+level = "L2"
 [ops.Subscriptions_Get]
 crud = "subscription:read"
+level = "L2"
 [ops.Subscriptions_Delete]
 crud = "subscription:delete"
+level = "L2"
 [ops.Subscriptions_ListByTopic]
 crud = "subscription:list"
+level = "L2"
 [ops.Rules_CreateOrUpdate]
 crud = "rule:upsert"
+level = "L2"
 [ops.Rules_Get]
 crud = "rule:read"
+level = "L2"
 [ops.Rules_Delete]
 crud = "rule:delete"
+level = "L2"
 [ops.Rules_ListBySubscriptions]
 crud = "rule:list"
+level = "L2"
 [ops.DisasterRecoveryConfigs_GetAuthorizationRule]
 level = "L0"
 [ops.DisasterRecoveryConfigs_ListAuthorizationRules]
