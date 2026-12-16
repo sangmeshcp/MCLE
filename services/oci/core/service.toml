@@ -32,6 +32,7 @@ custom = true
 
 [ops.CreateDhcpOptions]
 custom = true
+level = "L2"
 
 [ops.CreateDrg]
 custom = true
@@ -41,12 +42,14 @@ custom = true
 
 [ops.CreateInternetGateway]
 custom = true
+level = "L2"
 
 [ops.CreateLocalPeeringGateway]
 custom = true
 
 [ops.CreateNatGateway]
 custom = true
+level = "L2"
 
 [ops.CreateNetworkSecurityGroup]
 custom = true
@@ -59,18 +62,23 @@ custom = true
 
 [ops.CreateRouteTable]
 custom = true
+level = "L2"
 
 [ops.CreateSecurityList]
 custom = true
+level = "L2"
 
 [ops.CreateServiceGateway]
 custom = true
+level = "L2"
 
 [ops.CreateSubnet]
 custom = true
+level = "L2"
 
 [ops.CreateVcn]
 custom = true
+level = "L2"
 
 [ops.CreateVolume]
 custom = true
@@ -83,6 +91,7 @@ custom = true
 
 [ops.DeleteDhcpOptions]
 custom = true
+level = "L2"
 
 [ops.DeleteDrg]
 custom = true
@@ -92,12 +101,14 @@ custom = true
 
 [ops.DeleteInternetGateway]
 custom = true
+level = "L2"
 
 [ops.DeleteLocalPeeringGateway]
 custom = true
 
 [ops.DeleteNatGateway]
 custom = true
+level = "L2"
 
 [ops.DeleteNetworkSecurityGroup]
 custom = true
@@ -110,18 +121,23 @@ custom = true
 
 [ops.DeleteRouteTable]
 custom = true
+level = "L2"
 
 [ops.DeleteSecurityList]
 custom = true
+level = "L2"
 
 [ops.DeleteServiceGateway]
 custom = true
+level = "L2"
 
 [ops.DeleteSubnet]
 custom = true
+level = "L2"
 
 [ops.DeleteVcn]
 custom = true
+level = "L2"
 
 [ops.DeleteVolume]
 custom = true
@@ -143,6 +159,7 @@ custom = true
 
 [ops.GetDhcpOptions]
 custom = true
+level = "L2"
 
 [ops.GetDrg]
 custom = true
@@ -161,12 +178,14 @@ custom = true
 
 [ops.GetInternetGateway]
 custom = true
+level = "L2"
 
 [ops.GetLocalPeeringGateway]
 custom = true
 
 [ops.GetNatGateway]
 custom = true
+level = "L2"
 
 [ops.GetNetworkSecurityGroup]
 custom = true
@@ -185,21 +204,27 @@ custom = true
 
 [ops.GetRouteTable]
 custom = true
+level = "L2"
 
 [ops.GetSecurityList]
 custom = true
+level = "L2"
 
 [ops.GetService]
 custom = true
+level = "L2"
 
 [ops.GetServiceGateway]
 custom = true
+level = "L2"
 
 [ops.GetSubnet]
 custom = true
+level = "L2"
 
 [ops.GetVcn]
 custom = true
+level = "L2"
 
 [ops.GetVnic]
 custom = true
@@ -236,6 +261,7 @@ custom = true
 
 [ops.ListDhcpOptions]
 custom = true
+level = "L2"
 
 [ops.ListDrgAttachments]
 custom = true
@@ -251,6 +277,7 @@ custom = true
 
 [ops.ListInternetGateways]
 custom = true
+level = "L2"
 
 [ops.ListIpv6s]
 custom = true
@@ -260,6 +287,7 @@ custom = true
 
 [ops.ListNatGateways]
 custom = true
+level = "L2"
 
 [ops.ListNetworkSecurityGroupSecurityRules]
 custom = true
@@ -278,24 +306,30 @@ custom = true
 
 [ops.ListRouteTables]
 custom = true
+level = "L2"
 
 [ops.ListSecurityLists]
 custom = true
+level = "L2"
 
 [ops.ListServiceGateways]
 custom = true
+level = "L2"
 
 [ops.ListServices]
 custom = true
+level = "L2"
 
 [ops.ListShapes]
 custom = true
 
 [ops.ListSubnets]
 custom = true
+level = "L2"
 
 [ops.ListVcns]
 custom = true
+level = "L2"
 
 [ops.ListVnicAttachments]
 custom = true
@@ -323,6 +357,7 @@ custom = true
 
 [ops.UpdateDhcpOptions]
 custom = true
+level = "L2"
 
 [ops.UpdateDrg]
 custom = true
@@ -335,12 +370,14 @@ custom = true
 
 [ops.UpdateInternetGateway]
 custom = true
+level = "L2"
 
 [ops.UpdateLocalPeeringGateway]
 custom = true
 
 [ops.UpdateNatGateway]
 custom = true
+level = "L2"
 
 [ops.UpdateNetworkSecurityGroup]
 custom = true
@@ -359,18 +396,23 @@ custom = true
 
 [ops.UpdateRouteTable]
 custom = true
+level = "L2"
 
 [ops.UpdateSecurityList]
 custom = true
+level = "L2"
 
 [ops.UpdateServiceGateway]
 custom = true
+level = "L2"
 
 [ops.UpdateSubnet]
 custom = true
+level = "L2"
 
 [ops.UpdateVcn]
 custom = true
+level = "L2"
 
 [ops.UpdateVnic]
 custom = true
