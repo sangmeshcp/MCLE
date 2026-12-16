@@ -54,17 +54,19 @@ def test_tags_attach_list_detach(clients):
     assert names(tags.list_tags()) == ["env:prod", "team:core"]
 
 
-def test_tags_delete(clients):
+def test_tags_delete_only_unused(clients):
     tags, _ = clients
     tags.attach_tag(resources=res(CRN_C, CRN_D), tag_names=["x:1", "y:2"])
-    r = tags.delete_tag("x:1").get_result()
-    assert r["results"] == [{"tag_name": "x:1", "is_error": False}]
-    assert "x:1" not in names(tags.list_tags()) and "y:2" in names(tags.list_tags())
-    assert names(tags.list_tags(attached_to=CRN_D)) == ["y:2"]
 
-    tags.attach_tag(resources=res(CRN_C), tag_names=["acc:z"], tag_type="access")
+    r = tags.delete_tag("x:1").get_result()
+    assert r["results"] == [{"tag_name": "x:1", "is_error": True}]
+    assert names(tags.list_tags(attached_to=CRN_C)) == ["x:1", "y:2"]
+    assert names(tags.list_tags(attached_to=CRN_D)) == ["x:1", "y:2"]
+
     all_ = tags.delete_tag_all(tag_type="user").get_result()
-    assert all_["errors"] is False and "y:2" in [i["tag_name"] for i in all_["items"]]
-    assert all_["total_count"] == len(all_["items"])
-    assert names(tags.list_tags()) == []
-    assert "acc:z" in names(tags.list_tags(tag_type="access"))
+    assert all_["errors"] is False and all_["items"] == [] and all_["total_count"] == 0
+    assert names(tags.list_tags(attached_to=CRN_C)) == ["x:1", "y:2"]
+
+    tags.detach_tag(resources=res(CRN_C, CRN_D), tag_names=["x:1"])
+    assert tags.delete_tag("x:1").get_result()["results"] == [{"tag_name": "x:1", "is_error": False}]
+    assert names(tags.list_tags(attached_to=CRN_C)) == ["y:2"]

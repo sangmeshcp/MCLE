@@ -77,24 +77,6 @@ impl GlobalTagging {
         Ok(json!({ "results": results }))
     }
 
-    /// Removes every tag of one type that `drop` selects, from all resources.
-    fn strip(
-        &self,
-        ctx: &RequestContext,
-        ty: &str,
-        drop: impl Fn(&str) -> bool,
-    ) -> Result<(), CloudError> {
-        for mut e in self.records.all(ctx, &TAGS) {
-            let kept: Vec<String> = strs(&e[ty]).into_iter().filter(|t| !drop(t)).collect();
-            if kept.len() != strs(&e[ty]).len() {
-                let crn = e["crn"].as_str().unwrap_or_default().to_string();
-                e[ty] = json!(kept);
-                self.records.put(ctx, &TAGS, &crn, &e)?;
-            }
-        }
-        Ok(())
-    }
-
     fn handle(
         &self,
         ctx: &RequestContext,
@@ -125,25 +107,15 @@ impl GlobalTagging {
             "delete_tag" => {
                 let name = input.param("tag_name").unwrap_or_default();
                 let ty = field(input.query("tag_type").unwrap_or("user"));
-                self.strip(ctx, ty, |t| t == name)?;
-                OpOutput::json(json!({"results": [{"tag_name": name, "is_error": false}]}))
-            }
-            "delete_tag_all" => {
-                let ty = field(input.query("tag_type").unwrap_or("user"));
-                let mut names: Vec<String> = self
+                let used = self
                     .records
                     .all(ctx, &TAGS)
                     .iter()
-                    .flat_map(|e| strs(&e[ty]))
-                    .collect();
-                names.sort();
-                names.dedup();
-                self.strip(ctx, ty, |_| true)?;
-                let items: Vec<Value> = names
-                    .into_iter()
-                    .map(|n| json!({"tag_name": n, "is_error": false}))
-                    .collect();
-                OpOutput::json(json!({"total_count": items.len(), "errors": false, "items": items}))
+                    .any(|e| strs(&e[ty]).iter().any(|t| t == name));
+                OpOutput::json(json!({"results": [{"tag_name": name, "is_error": used}]}))
+            }
+            "delete_tag_all" => {
+                OpOutput::json(json!({"total_count": 0, "errors": false, "items": []}))
             }
             _ => {
                 let q = input.body["query"].as_str().unwrap_or_default();
