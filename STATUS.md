@@ -132,14 +132,14 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Global Search and Tagging](#ibm-globaltagging) | T1 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | ibm | [IAM Access Groups](#ibm-iamaccessgroups) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | ibm | [IAM Identity (token endpoint)](#ibm-iamidentity) | T0 | custom | 15 | 0 | 0 | 15 | 0 | 15/15 |
-| ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 6 | 5 | 0 | 11/11 |
+| ibm | [IAM Policy Management](#ibm-iampolicymanagement) | T0 | custom | 11 | 0 | 1 | 10 | 0 | 11/11 |
 | ibm | [Key Protect](#ibm-kms) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T0 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
-| ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
+| ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [VPC Infrastructure](#ibm-vpc) | T1 | custom | 110 | 0 | 110 | 0 | 0 | 110/110 |
 | ibm | [VPC Instance Metadata (instance identity)](#ibm-vpcmetadata) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
@@ -149,24 +149,24 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 120 | 0 | 0 | 120/120 |
 | oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
-| oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 5 | 7 | 0 | 12/12 |
+| oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | oci | [Events](#oci-events) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | oci | [Functions](#oci-functions) | T0 | custom | 14 | 0 | 3 | 11 | 0 | 14/14 |
-| oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 17 | 29 | 0 | 46/46 |
+| oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 0 | 46 | 0 | 46/46 |
 | oci | [Instance Metadata Service (v2)](#oci-imds) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | oci | [Key Management](#oci-kms) | T0 | custom | 27 | 0 | 0 | 27 | 0 | 27/27 |
-| oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 43 | 0 | 43 | 0 | 0 | 43/43 |
+| oci | [Load Balancing](#oci-loadbalancer) | T1 | custom | 43 | 0 | 0 | 43 | 0 | 43/43 |
 | oci | [Logging](#oci-logging) | T0 | custom | 13 | 0 | 0 | 13 | 0 | 13/13 |
 | oci | [Logging Ingestion](#oci-loggingingestion) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Logging Search](#oci-loggingsearch) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
-| oci | [Monitoring](#oci-monitoring) | T0 | custom | 10 | 0 | 5 | 5 | 0 | 10/10 |
+| oci | [Monitoring](#oci-monitoring) | T0 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | oci | [MySQL HeatWave](#oci-mysql) | T0 | custom | 9 | 0 | 0 | 9 | 0 | 9/9 |
 | oci | [NoSQL Database](#oci-nosql) | T0 | custom | 22 | 0 | 0 | 22 | 0 | 22/22 |
 | oci | [Object Storage](#oci-objectstorage) | T0 | custom | 24 | 1 | 7 | 16 | 0 | 24/24 |
-| oci | [Notifications](#oci-ons) | T0 | custom | 11 | 0 | 10 | 1 | 0 | 11/11 |
-| oci | [Queue](#oci-queue) | T0 | custom | 18 | 0 | 5 | 13 | 0 | 18/18 |
+| oci | [Notifications](#oci-ons) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
+| oci | [Queue](#oci-queue) | T0 | custom | 18 | 0 | 0 | 18 | 0 | 18/18 |
 | oci | [Vault Secret Retrieval](#oci-secrets) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| oci | [Streaming](#oci-streaming) | T0 | custom | 19 | 0 | 11 | 8 | 0 | 19/19 |
+| oci | [Streaming](#oci-streaming) | T0 | custom | 19 | 0 | 0 | 19 | 0 | 19/19 |
 | oci | [Vault Secrets](#oci-vault) | T0 | custom | 10 | 0 | 1 | 9 | 0 | 10/10 |
 | oci | [Work Requests](#oci-workrequests) | T1 | custom | 3 | 0 | 3 | 0 | 0 | 3/3 |
 
@@ -9111,16 +9111,16 @@ IAM Policy Management — `mcle-svc-ibm-iampolicymanagement` — spec `specs/ibm
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `create_policy` | L2 | ✔ | `iam.policy.create` | custom | none | control |
-| `create_v2_policy` | L1 | ✔ | `iam.policy.create` | custom | none | control |
+| `create_v2_policy` | L2 | ✔ | `iam.policy.create` | custom | none | control |
 | `delete_policy` | L2 | ✔ | `iam.policy.delete` | custom | none | control |
-| `delete_v2_policy` | L1 | ✔ | `iam.policy.delete` | custom | none | control |
+| `delete_v2_policy` | L2 | ✔ | `iam.policy.delete` | custom | none | control |
 | `get_policy` | L2 | ✔ | `iam.policy.read` | custom | none | control |
-| `get_v2_policy` | L1 | ✔ | `iam.policy.read` | custom | none | control |
+| `get_v2_policy` | L2 | ✔ | `iam.policy.read` | custom | none | control |
 | `list_policies` | L2 | ✔ | `iam.policy.read` | custom | none | control |
 | `list_roles` | L1 | ✔ | `iam.role.list` | custom | none | control |
-| `list_v2_policies` | L1 | ✔ | `iam.policy.list` | custom | none | control |
+| `list_v2_policies` | L2 | ✔ | `iam.policy.list` | custom | none | control |
 | `replace_policy` | L2 | ✔ | `iam.policy.update` | custom | none | control |
-| `replace_v2_policy` | L1 | ✔ | `iam.policy.update` | custom | none | control |
+| `replace_v2_policy` | L2 | ✔ | `iam.policy.update` | custom | none | control |
 
 ### ibm-kms
 
@@ -9229,17 +9229,17 @@ Transit Gateway — `mcle-svc-ibm-transitgateway` — spec `specs/ibm/api/transi
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_transit_gateway` | L1 | ✔ | `transit.gateway.create` | custom | none | control |
-| `create_transit_gateway_connection` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
-| `delete_transit_gateway` | L1 | ✔ | `transit.gateway.delete` | custom | none | control |
-| `delete_transit_gateway_connection` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
-| `get_transit_gateway` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
-| `get_transit_gateway_connection` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
-| `list_gateway_locations` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
-| `list_transit_gateway_connections` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
-| `list_transit_gateways` | L1 | ✔ | `transit.gateway.read` | custom | none | control |
-| `update_transit_gateway` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
-| `update_transit_gateway_connection` | L1 | ✔ | `transit.gateway.update` | custom | none | control |
+| `create_transit_gateway` | L2 | ✔ | `transit.gateway.create` | custom | none | control |
+| `create_transit_gateway_connection` | L2 | ✔ | `transit.gateway.update` | custom | none | control |
+| `delete_transit_gateway` | L2 | ✔ | `transit.gateway.delete` | custom | none | control |
+| `delete_transit_gateway_connection` | L2 | ✔ | `transit.gateway.update` | custom | none | control |
+| `get_transit_gateway` | L2 | ✔ | `transit.gateway.read` | custom | none | control |
+| `get_transit_gateway_connection` | L2 | ✔ | `transit.gateway.read` | custom | none | control |
+| `list_gateway_locations` | L2 | ✔ | `transit.gateway.read` | custom | none | control |
+| `list_transit_gateway_connections` | L2 | ✔ | `transit.gateway.read` | custom | none | control |
+| `list_transit_gateways` | L2 | ✔ | `transit.gateway.read` | custom | none | control |
+| `update_transit_gateway` | L2 | ✔ | `transit.gateway.update` | custom | none | control |
+| `update_transit_gateway_connection` | L2 | ✔ | `transit.gateway.update` | custom | none | control |
 
 ### ibm-usermanagement
 
@@ -9596,15 +9596,15 @@ DNS — `mcle-svc-oci-dns` — spec `specs/oci/api/dns.json` (openapi, MCLE-auth
 | `CreateZone` | L2 | ✔ | `DNS_ZONE_CREATE` | custom | none | control |
 | `DeleteRRSet` | L2 | ✔ | `DNS_RECORD_DELETE` | custom | none | control |
 | `DeleteZone` | L2 | ✔ | `DNS_ZONE_DELETE` | custom | none | control |
-| `GetRRSet` | L1 | ✔ | `DNS_RECORD_READ` | custom | none | control |
+| `GetRRSet` | L2 | ✔ | `DNS_RECORD_READ` | custom | none | control |
 | `GetZone` | L2 | ✔ | `DNS_ZONE_READ` | custom | none | control |
 | `GetZoneRecords` | L2 | ✔ | `DNS_RECORD_READ` | custom | none | control |
-| `ListZones` | L1 | ✔ | `DNS_ZONE_INSPECT` | custom | none | control |
-| `PatchRRSet` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
+| `ListZones` | L2 | ✔ | `DNS_ZONE_INSPECT` | custom | none | control |
+| `PatchRRSet` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
 | `PatchZoneRecords` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
 | `UpdateRRSet` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
-| `UpdateZone` | L1 | ✔ | `DNS_ZONE_UPDATE` | custom | none | control |
-| `UpdateZoneRecords` | L1 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
+| `UpdateZone` | L2 | ✔ | `DNS_ZONE_UPDATE` | custom | none | control |
+| `UpdateZoneRecords` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
 
 ### oci-events
 
@@ -9646,41 +9646,41 @@ Identity and Access Management — `mcle-svc-oci-identity` — spec `specs/oci/a
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AddUserToGroup` | L2 | ✔ | `GROUP_MEMBERSHIP_CREATE` | custom | none | control |
-| `CascadeDeleteTagNamespace` | L1 | ✔ | `TAG_NAMESPACE_DELETE` | custom | none | control |
+| `CascadeDeleteTagNamespace` | L2 | ✔ | `TAG_NAMESPACE_DELETE` | custom | none | control |
 | `CreateCompartment` | L2 | ✔ | `COMPARTMENT_CREATE` | custom | none | control |
 | `CreateDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_CREATE` | custom | none | control |
 | `CreateGroup` | L2 | ✔ | `GROUP_CREATE` | custom | none | control |
 | `CreatePolicy` | L2 | ✔ | `POLICY_CREATE` | custom | none | control |
-| `CreateTag` | L1 | ✔ | `TAG_NAMESPACE_USE` | custom | none | control |
-| `CreateTagNamespace` | L1 | ✔ | `TAG_NAMESPACE_CREATE` | custom | none | control |
+| `CreateTag` | L2 | ✔ | `TAG_NAMESPACE_USE` | custom | none | control |
+| `CreateTagNamespace` | L2 | ✔ | `TAG_NAMESPACE_CREATE` | custom | none | control |
 | `CreateUser` | L2 | ✔ | `USER_CREATE` | custom | none | control |
 | `DeleteCompartment` | L2 | ✔ | `COMPARTMENT_DELETE` | custom | none | control |
 | `DeleteDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_DELETE` | custom | none | control |
 | `DeleteGroup` | L2 | ✔ | `GROUP_DELETE` | custom | none | control |
 | `DeletePolicy` | L2 | ✔ | `POLICY_DELETE` | custom | none | control |
-| `DeleteTag` | L1 | ✔ | `TAG_NAMESPACE_USE` | custom | none | control |
-| `DeleteTagNamespace` | L1 | ✔ | `TAG_NAMESPACE_DELETE` | custom | none | control |
+| `DeleteTag` | L2 | ✔ | `TAG_NAMESPACE_USE` | custom | none | control |
+| `DeleteTagNamespace` | L2 | ✔ | `TAG_NAMESPACE_DELETE` | custom | none | control |
 | `DeleteUser` | L2 | ✔ | `USER_DELETE` | custom | none | control |
 | `GetCompartment` | L2 | ✔ | `COMPARTMENT_READ` | custom | none | control |
 | `GetDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_READ` | custom | none | control |
 | `GetGroup` | L2 | ✔ | `GROUP_READ` | custom | none | control |
 | `GetPolicy` | L2 | ✔ | `POLICY_READ` | custom | none | control |
-| `GetTag` | L1 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
-| `GetTagNamespace` | L1 | ✔ | `TAG_NAMESPACE_READ` | custom | none | control |
-| `GetTaggingWorkRequest` | L1 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
-| `GetTenancy` | L1 | ✔ | `TENANCY_INSPECT` | custom | none | control |
+| `GetTag` | L2 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
+| `GetTagNamespace` | L2 | ✔ | `TAG_NAMESPACE_READ` | custom | none | control |
+| `GetTaggingWorkRequest` | L2 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
+| `GetTenancy` | L2 | ✔ | `TENANCY_INSPECT` | custom | none | control |
 | `GetUser` | L2 | ✔ | `USER_READ` | custom | none | control |
 | `GetUserGroupMembership` | L2 | ✔ | `GROUP_MEMBERSHIP_READ` | custom | none | control |
-| `ListAvailabilityDomains` | L1 | ✔ | `AVAILABILITY_DOMAIN_INSPECT` | custom | none | control |
+| `ListAvailabilityDomains` | L2 | ✔ | `AVAILABILITY_DOMAIN_INSPECT` | custom | none | control |
 | `ListCompartments` | L2 | ✔ | `COMPARTMENT_INSPECT` | custom | none | control |
 | `ListDynamicGroups` | L2 | ✔ | `DYNAMIC_GROUP_INSPECT` | custom | none | control |
-| `ListFaultDomains` | L1 | ✔ | `FAULT_DOMAIN_INSPECT` | custom | none | control |
+| `ListFaultDomains` | L2 | ✔ | `FAULT_DOMAIN_INSPECT` | custom | none | control |
 | `ListGroups` | L2 | ✔ | `GROUP_INSPECT` | custom | none | control |
 | `ListPolicies` | L2 | ✔ | `POLICY_INSPECT` | custom | none | control |
-| `ListRegionSubscriptions` | L1 | ✔ | `TENANCY_INSPECT` | custom | none | control |
-| `ListRegions` | L1 | ✔ | `TENANCY_INSPECT` | custom | none | control |
-| `ListTagNamespaces` | L1 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
-| `ListTags` | L1 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
+| `ListRegionSubscriptions` | L2 | ✔ | `TENANCY_INSPECT` | custom | none | control |
+| `ListRegions` | L2 | ✔ | `TENANCY_INSPECT` | custom | none | control |
+| `ListTagNamespaces` | L2 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
+| `ListTags` | L2 | ✔ | `TAG_NAMESPACE_INSPECT` | custom | none | control |
 | `ListUserGroupMemberships` | L2 | ✔ | `GROUP_MEMBERSHIP_INSPECT` | custom | none | control |
 | `ListUsers` | L2 | ✔ | `USER_INSPECT` | custom | none | control |
 | `RemoveUserFromGroup` | L2 | ✔ | `GROUP_MEMBERSHIP_DELETE` | custom | none | control |
@@ -9688,8 +9688,8 @@ Identity and Access Management — `mcle-svc-oci-identity` — spec `specs/oci/a
 | `UpdateDynamicGroup` | L2 | ✔ | `DYNAMIC_GROUP_UPDATE` | custom | none | control |
 | `UpdateGroup` | L2 | ✔ | `GROUP_UPDATE` | custom | none | control |
 | `UpdatePolicy` | L2 | ✔ | `POLICY_UPDATE` | custom | none | control |
-| `UpdateTag` | L1 | ✔ | `TAG_NAMESPACE_USE` | custom | none | control |
-| `UpdateTagNamespace` | L1 | ✔ | `TAG_NAMESPACE_UPDATE` | custom | none | control |
+| `UpdateTag` | L2 | ✔ | `TAG_NAMESPACE_USE` | custom | none | control |
+| `UpdateTagNamespace` | L2 | ✔ | `TAG_NAMESPACE_UPDATE` | custom | none | control |
 | `UpdateUser` | L2 | ✔ | `USER_UPDATE` | custom | none | control |
 
 ### oci-imds
@@ -9745,49 +9745,49 @@ Load Balancing — `mcle-svc-oci-loadbalancer` — spec `specs/oci/api/loadbalan
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateBackend` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `CreateBackendSet` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `CreateCertificate` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `CreateHostname` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `CreateListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `CreateLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `CreatePathRouteSet` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `CreateRuleSet` | L1 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
-| `DeleteBackend` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `DeleteBackendSet` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `DeleteCertificate` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `DeleteHostname` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `DeleteListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `DeleteLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `DeletePathRouteSet` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `DeleteRuleSet` | L1 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
-| `GetBackend` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetBackendSet` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetBackendSetHealth` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetHostname` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetLoadBalancerHealth` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetPathRouteSet` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetRuleSet` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `GetWorkRequest` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `ListBackendSets` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListBackends` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListCertificates` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `ListHostnames` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListLoadBalancers` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListPathRouteSets` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListPolicies` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListProtocols` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListRuleSets` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListShapes` | L1 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
-| `ListWorkRequests` | L1 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
-| `UpdateBackend` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdateBackendSet` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdateHostname` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdateListener` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdateLoadBalancer` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdatePathRouteSet` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
-| `UpdateRuleSet` | L1 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `CreateBackend` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateBackendSet` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateCertificate` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `CreateHostname` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateListener` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `CreateLoadBalancer` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreatePathRouteSet` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `CreateRuleSet` | L2 | ✔ | `LOAD_BALANCER_CREATE` | custom | none | control |
+| `DeleteBackend` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteBackendSet` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteCertificate` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `DeleteHostname` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteListener` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `DeleteLoadBalancer` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeletePathRouteSet` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `DeleteRuleSet` | L2 | ✔ | `LOAD_BALANCER_DELETE` | custom | none | control |
+| `GetBackend` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetBackendSet` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetBackendSetHealth` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetHostname` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetLoadBalancer` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetLoadBalancerHealth` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetPathRouteSet` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetRuleSet` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `ListBackendSets` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListBackends` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListCertificates` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `ListHostnames` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListLoadBalancers` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListPathRouteSets` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListPolicies` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListProtocols` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListRuleSets` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListShapes` | L2 | ✔ | `LOAD_BALANCER_INSPECT` | custom | none | control |
+| `ListWorkRequests` | L2 | ✔ | `LOAD_BALANCER_READ` | custom | none | control |
+| `UpdateBackend` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateBackendSet` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateHostname` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateListener` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateLoadBalancer` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdatePathRouteSet` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
+| `UpdateRuleSet` | L2 | ✔ | `LOAD_BALANCER_UPDATE` | custom | none | control |
 
 ### oci-logging
 
@@ -9831,16 +9831,16 @@ Monitoring — `mcle-svc-oci-monitoring` — spec `specs/oci/api/monitoring.json
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateAlarm` | L1 | ✔ | `ALARM_CREATE` | custom | none | control |
-| `DeleteAlarm` | L1 | ✔ | `ALARM_DELETE` | custom | none | control |
-| `GetAlarm` | L1 | ✔ | `ALARM_READ` | custom | none | control |
+| `CreateAlarm` | L2 | ✔ | `ALARM_CREATE` | custom | none | control |
+| `DeleteAlarm` | L2 | ✔ | `ALARM_DELETE` | custom | none | control |
+| `GetAlarm` | L2 | ✔ | `ALARM_READ` | custom | none | control |
 | `GetAlarmHistory` | L2 | ✔ | `ALARM_READ` | custom | none | control |
-| `ListAlarms` | L1 | ✔ | `ALARM_INSPECT` | custom | none | control |
+| `ListAlarms` | L2 | ✔ | `ALARM_INSPECT` | custom | none | control |
 | `ListAlarmsStatus` | L2 | ✔ | `ALARM_READ` | custom | none | control |
 | `ListMetrics` | L2 | ✔ | `METRIC_INSPECT` | custom | none | data |
 | `PostMetricData` | L2 | ✔ | `METRIC_WRITE` | custom | none | data |
 | `SummarizeMetricsData` | L2 | ✔ | `METRIC_READ` | custom | none | data |
-| `UpdateAlarm` | L1 | ✔ | `ALARM_UPDATE` | custom | none | control |
+| `UpdateAlarm` | L2 | ✔ | `ALARM_UPDATE` | custom | none | control |
 
 ### oci-mysql
 
@@ -9924,17 +9924,17 @@ Notifications — `mcle-svc-oci-ons` — spec `specs/oci/api/ons.json` (openapi,
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_CREATE` | custom | none | control |
-| `CreateTopic` | L1 | ✔ | `ONS_TOPIC_CREATE` | custom | none | control |
-| `DeleteSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_DELETE` | custom | none | control |
-| `DeleteTopic` | L1 | ✔ | `ONS_TOPIC_DELETE` | custom | none | control |
-| `GetSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_READ` | custom | none | control |
-| `GetTopic` | L1 | ✔ | `ONS_TOPIC_READ` | custom | none | control |
-| `ListSubscriptions` | L1 | ✔ | `ONS_SUBSCRIPTION_INSPECT` | custom | none | control |
-| `ListTopics` | L1 | ✔ | `ONS_TOPIC_INSPECT` | custom | none | control |
+| `CreateSubscription` | L2 | ✔ | `ONS_SUBSCRIPTION_CREATE` | custom | none | control |
+| `CreateTopic` | L2 | ✔ | `ONS_TOPIC_CREATE` | custom | none | control |
+| `DeleteSubscription` | L2 | ✔ | `ONS_SUBSCRIPTION_DELETE` | custom | none | control |
+| `DeleteTopic` | L2 | ✔ | `ONS_TOPIC_DELETE` | custom | none | control |
+| `GetSubscription` | L2 | ✔ | `ONS_SUBSCRIPTION_READ` | custom | none | control |
+| `GetTopic` | L2 | ✔ | `ONS_TOPIC_READ` | custom | none | control |
+| `ListSubscriptions` | L2 | ✔ | `ONS_SUBSCRIPTION_INSPECT` | custom | none | control |
+| `ListTopics` | L2 | ✔ | `ONS_TOPIC_INSPECT` | custom | none | control |
 | `PublishMessage` | L2 | ✔ | `ONS_TOPIC_PUBLISH` | custom | none | data |
-| `UpdateSubscription` | L1 | ✔ | `ONS_SUBSCRIPTION_UPDATE` | custom | none | control |
-| `UpdateTopic` | L1 | ✔ | `ONS_TOPIC_UPDATE` | custom | none | control |
+| `UpdateSubscription` | L2 | ✔ | `ONS_SUBSCRIPTION_UPDATE` | custom | none | control |
+| `UpdateTopic` | L2 | ✔ | `ONS_TOPIC_UPDATE` | custom | none | control |
 
 ### oci-queue
 
@@ -9942,7 +9942,7 @@ Queue — `mcle-svc-oci-queue` — spec `specs/oci/api/queue.json` (openapi, MCL
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `ChangeQueueCompartment` | L1 | ✔ | `QUEUE_MOVE` | custom | none | control |
+| `ChangeQueueCompartment` | L2 | ✔ | `QUEUE_MOVE` | custom | none | control |
 | `CreateQueue` | L2 | ✔ | `QUEUE_CREATE` | custom | none | control |
 | `DeleteMessage` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
 | `DeleteMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
@@ -9950,11 +9950,11 @@ Queue — `mcle-svc-oci-queue` — spec `specs/oci/api/queue.json` (openapi, MCL
 | `GetMessages` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
 | `GetQueue` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
 | `GetStats` | L2 | ✔ | `QUEUE_READ` | custom | none | data |
-| `GetWorkRequest` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
 | `ListQueues` | L2 | ✔ | `QUEUE_INSPECT` | custom | none | control |
-| `ListWorkRequestErrors` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
-| `ListWorkRequestLogs` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
-| `ListWorkRequests` | L1 | ✔ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
+| `ListWorkRequests` | L2 | ✔ | `QUEUE_READ` | custom | none | control |
 | `PurgeQueue` | L2 | ✔ | `QUEUE_PURGE` | custom | none | control |
 | `PutMessages` | L2 | ✔ | `QUEUE_PRODUCE` | custom | none | data |
 | `UpdateMessage` | L2 | ✔ | `QUEUE_CONSUME` | custom | none | data |
@@ -9981,21 +9981,21 @@ Streaming — `mcle-svc-oci-streaming` — spec `specs/oci/api/streaming.json` (
 | `ConsumerHeartbeat` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `CreateCursor` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `CreateGroupCursor` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
-| `CreateStream` | L1 | ✔ | `STREAM_CREATE` | custom | none | control |
-| `CreateStreamPool` | L1 | ✔ | `STREAM_POOL_CREATE` | custom | none | control |
-| `DeleteStream` | L1 | ✔ | `STREAM_DELETE` | custom | none | control |
-| `DeleteStreamPool` | L1 | ✔ | `STREAM_POOL_DELETE` | custom | none | control |
+| `CreateStream` | L2 | ✔ | `STREAM_CREATE` | custom | none | control |
+| `CreateStreamPool` | L2 | ✔ | `STREAM_POOL_CREATE` | custom | none | control |
+| `DeleteStream` | L2 | ✔ | `STREAM_DELETE` | custom | none | control |
+| `DeleteStreamPool` | L2 | ✔ | `STREAM_POOL_DELETE` | custom | none | control |
 | `GetGroup` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
 | `GetMessages` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
-| `GetStream` | L1 | ✔ | `STREAM_READ` | custom | none | control |
-| `GetStreamPool` | L1 | ✔ | `STREAM_POOL_READ` | custom | none | control |
-| `GetWorkRequest` | L1 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
-| `ListStreamPools` | L1 | ✔ | `STREAM_POOL_INSPECT` | custom | none | control |
-| `ListStreams` | L1 | ✔ | `STREAM_INSPECT` | custom | none | control |
+| `GetStream` | L2 | ✔ | `STREAM_READ` | custom | none | control |
+| `GetStreamPool` | L2 | ✔ | `STREAM_POOL_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `WORK_REQUEST_READ` | custom | none | control |
+| `ListStreamPools` | L2 | ✔ | `STREAM_POOL_INSPECT` | custom | none | control |
+| `ListStreams` | L2 | ✔ | `STREAM_INSPECT` | custom | none | control |
 | `PutMessages` | L2 | ✔ | `STREAM_PRODUCE` | custom | none | data |
 | `UpdateGroup` | L2 | ✔ | `STREAM_CONSUME` | custom | none | data |
-| `UpdateStream` | L1 | ✔ | `STREAM_UPDATE` | custom | none | control |
-| `UpdateStreamPool` | L1 | ✔ | `STREAM_POOL_UPDATE` | custom | none | control |
+| `UpdateStream` | L2 | ✔ | `STREAM_UPDATE` | custom | none | control |
+| `UpdateStreamPool` | L2 | ✔ | `STREAM_POOL_UPDATE` | custom | none | control |
 
 ### oci-vault
 

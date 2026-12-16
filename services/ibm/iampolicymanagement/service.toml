@@ -40,20 +40,20 @@ level = "L1"
 
 [ops.create_v2_policy]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.list_v2_policies]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.get_v2_policy]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.replace_v2_policy]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.delete_v2_policy]
 custom = true
-level = "L1"
+level = "L2"

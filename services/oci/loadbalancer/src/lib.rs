@@ -134,7 +134,7 @@ fn named<'a>(map: &'a Value, name: &str, what: &str, lb: &str) -> Result<&'a Val
 }
 
 impl LoadBalancing {
-    /// Records a finished load-balancer work request and returns the `204` that names it.
+    /// Records a finished load-balancer work request and returns the `202` that names it.
     fn work_request(
         &self,
         ctx: &RequestContext,
@@ -164,7 +164,7 @@ impl LoadBalancing {
             &t,
             wr,
         )?;
-        Ok(OpOutput::empty(204).with_header(WORK_REQUEST, id))
+        Ok(OpOutput::empty(202).with_header(WORK_REQUEST, id))
     }
 
     fn work_requests(&self, ctx: &RequestContext, lb: &str) -> Vec<Value> {

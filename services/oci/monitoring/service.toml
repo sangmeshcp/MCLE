@@ -15,7 +15,7 @@ spec = "specs/oci/api/monitoring.json"
 version = "20180401"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [ops.CreateAlarm]

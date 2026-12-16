@@ -15,7 +15,7 @@ spec = "specs/oci/api/loadbalancer.json"
 version = "20170115"
 
 [defaults]
-level = "L1"
+level = "L2"
 plane = "control"
 
 [ops.CreateBackend]

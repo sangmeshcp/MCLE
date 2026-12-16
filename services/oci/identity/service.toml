@@ -107,68 +107,68 @@ custom = true
 
 [ops.ListAvailabilityDomains]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListFaultDomains]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListRegions]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetTenancy]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListRegionSubscriptions]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateTagNamespace]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListTagNamespaces]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetTagNamespace]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateTagNamespace]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteTagNamespace]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CascadeDeleteTagNamespace]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateTag]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListTags]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetTag]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateTag]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteTag]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetTaggingWorkRequest]
 custom = true
-level = "L1"
+level = "L2"
