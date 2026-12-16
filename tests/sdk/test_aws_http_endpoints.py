@@ -78,7 +78,7 @@ def test_alb_routes_to_lambda(mcle, lam):
     elb.create_rule(ListenerArn=larn, Priority=5, Conditions=[
         {"Field": "path-pattern", "Values": ["/old"]}],
         Actions=[{"Type": "redirect", "RedirectConfig": {"Path": "/api/new", "StatusCode": "HTTP_301"}}])
-    assert len(elb.describe_rules(ListenerArn=larn)["Rules"]) == 2
+    assert len(elb.describe_rules(ListenerArn=larn)["Rules"]) == 3
 
     host = {"Host": lb["DNSName"]}
     r = requests.get(f"{mcle}/api/items", params={"a": "1"}, headers=host)
@@ -98,7 +98,7 @@ def test_alb_routes_to_lambda(mcle, lam):
     elb.deregister_targets(TargetGroupArn=tg, Targets=[{"Id": fn}])
     assert requests.get(f"{mcle}/api/items", headers=host).status_code == 503
     elb.delete_rule(RuleArn=rule["RuleArn"])
-    assert len(elb.describe_rules(ListenerArn=larn)["Rules"]) == 1
+    assert len(elb.describe_rules(ListenerArn=larn)["Rules"]) == 2
     elb.delete_load_balancer(LoadBalancerArn=lb["LoadBalancerArn"])
     elb.delete_target_group(TargetGroupArn=tg)
 

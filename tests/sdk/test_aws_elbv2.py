@@ -21,7 +21,7 @@ def test_load_balancer(elb):
                                   Tags=[{"Key": "env", "Value": "t"}])["LoadBalancers"][0]
     arn = lb["LoadBalancerArn"]
     assert lb["LoadBalancerName"] == "lb1" and lb["Type"] == "application" and lb["State"]["Code"] == "active"
-    assert lb["DNSName"].endswith("elb.amazonaws.com")
+    assert lb["DNSName"].rsplit(".", 3)[-3:] == ["elb", "amazonaws", "com"]
     assert [x["LoadBalancerArn"] for x in elb.describe_load_balancers(Names=["lb1"])["LoadBalancers"]] == [arn]
     assert [x["LoadBalancerArn"] for x in elb.describe_load_balancers(LoadBalancerArns=[arn])["LoadBalancers"]] == [arn]
     with pytest.raises(ClientError) as e:
