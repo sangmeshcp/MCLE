@@ -137,7 +137,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | ibm | [Cloud Logs (ingestion and query)](#ibm-logs) | T0 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
 | ibm | [Cloud Monitoring (Prometheus remote write and query API)](#ibm-monitoring) | T0 | custom | 8 | 0 | 8 | 0 | 0 | 8/8 |
 | ibm | [Resource Controller](#ibm-resourcecontroller) | T0 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
-| ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 7 | 0 | 0 | 7/7 |
+| ibm | [Resource Manager](#ibm-resourcemanager) | T1 | custom | 7 | 0 | 0 | 7 | 0 | 7/7 |
 | ibm | [Secrets Manager](#ibm-secretsmanager) | T0 | custom | 17 | 0 | 7 | 10 | 0 | 17/17 |
 | ibm | [Transit Gateway](#ibm-transitgateway) | T1 | custom | 11 | 0 | 11 | 0 | 0 | 11/11 |
 | ibm | [User Management](#ibm-usermanagement) | T1 | custom | 2 | 0 | 2 | 0 | 0 | 2/2 |
@@ -9191,13 +9191,13 @@ Resource Manager — `mcle-svc-ibm-resourcemanager` — spec `specs/ibm/api/reso
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `create_resource_group` | L1 | ✔ | `resource-controller.group.create` | custom | none | control |
-| `delete_resource_group` | L1 | ✔ | `resource-controller.group.delete` | custom | none | control |
-| `get_quota_definition` | L1 | ✔ | `resource-controller.quota.read` | custom | none | control |
-| `get_resource_group` | L1 | ✔ | `resource-controller.group.read` | custom | none | control |
-| `list_quota_definitions` | L1 | ✔ | `resource-controller.quota.list` | custom | none | control |
-| `list_resource_groups` | L1 | ✔ | `resource-controller.group.list` | custom | none | control |
-| `update_resource_group` | L1 | ✔ | `resource-controller.group.update` | custom | none | control |
+| `create_resource_group` | L2 | ✔ | `resource-controller.group.create` | custom | none | control |
+| `delete_resource_group` | L2 | ✔ | `resource-controller.group.delete` | custom | none | control |
+| `get_quota_definition` | L2 | ✔ | `resource-controller.quota.read` | custom | none | control |
+| `get_resource_group` | L2 | ✔ | `resource-controller.group.read` | custom | none | control |
+| `list_quota_definitions` | L2 | ✔ | `resource-controller.quota.list` | custom | none | control |
+| `list_resource_groups` | L2 | ✔ | `resource-controller.group.list` | custom | none | control |
+| `update_resource_group` | L2 | ✔ | `resource-controller.group.update` | custom | none | control |
 
 ### ibm-secretsmanager
 
