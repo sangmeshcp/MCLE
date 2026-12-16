@@ -154,7 +154,7 @@ pub static OPS: [OpMeta; 16] = [
         name: "projects.locations.jobs.run",
         iam_action: IamAction("cloudscheduler.jobs.run"),
         resource: ResourceExtractor::PathParam("jobsId"),
-        level: FidelityLevel::L2,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

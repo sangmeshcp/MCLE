@@ -47,10 +47,10 @@ fn default_billing() -> Value {
 }
 
 impl AppInsights {
-    fn component_or_404(&self, ctx: &RequestContext, component: &str) -> Result<(), CloudError> {
+    fn component_or_404(&self, ctx: &RequestContext, component: &str) -> Result<Value, CloudError> {
         let key = component.to_ascii_lowercase();
         match self.generic.engine().get(&ctx.sandbox, "component", &key) {
-            Some(_) => Ok(()),
+            Some(rec) => Ok(rec.body),
             None => Err(CloudError::not_found(format!(
                 "The Resource 'Microsoft.Insights/components/{}' was not found.",
                 component.rsplit('/').next().unwrap_or_default()
@@ -130,8 +130,8 @@ impl ServiceFacade for AppInsights {
                 return Ok(OpOutput::json(self.billing(ctx, component, Some(body))?));
             }
             "ComponentQuotaStatus_Get" => {
-                self.component_or_404(ctx, component)?;
-                let app = component.rsplit('/').next().unwrap_or_default();
+                let body = self.component_or_404(ctx, component)?;
+                let app = body["properties"]["AppId"].as_str().unwrap_or_default();
                 return Ok(OpOutput::json(
                     json!({"AppId": app, "ShouldBeThrottled": false, "ExpirationTime": null}),
                 ));

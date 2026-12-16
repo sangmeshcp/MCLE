@@ -48,7 +48,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 22 | 37 | 0 | 0 | 59/59 |
 | azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 12 | 4 | 13 | 0 | 29/29 |
-| azure | [Application Insights components (control plane)](#azure-appinsights) | T0 | custom | 21 | 7 | 14 | 0 | 0 | 21/21 |
+| azure | [Application Insights components (control plane)](#azure-appinsights) | T0 | custom | 21 | 7 | 0 | 14 | 0 | 21/21 |
 | azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
@@ -59,7 +59,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
 | azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
-| azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 104 | 20 | 0 | 0 | 124/124 |
+| azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 104 | 0 | 20 | 0 | 124/124 |
 | azure | [DNS zones and record sets](#azure-dns) | T0 | custom | 14 | 1 | 0 | 13 | 0 | 14/14 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T0 | custom | 170 | 142 | 0 | 28 | 0 | 170/170 |
@@ -88,7 +88,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T0 | custom | 32 | 11 | 4 | 17 | 0 | 32/32 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 55 | 6 | 26 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
-| gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T0 | custom | 16 | 8 | 0 | 8 | 0 | 16/16 |
+| gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T0 | custom | 16 | 8 | 1 | 7 | 0 | 16/16 |
 | gcp | [Cloud Tasks](#gcp-cloudtasks) | T0 | custom | 24 | 8 | 11 | 5 | 0 | 24/24 |
 | gcp | [Cloud Trace](#gcp-cloudtrace) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | gcp | [Cloud Trace API v1](#gcp-cloudtracev1) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
@@ -3772,26 +3772,26 @@ Application Insights components (control plane) — `mcle-svc-azure-appinsights`
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `ComponentAvailableFeatures_Get` | L0 | — | `Microsoft.Insights/components/getavailablebillingfeatures/read` | — | none | control |
-| `ComponentCurrentBillingFeatures_Get` | L1 | ✔ | `Microsoft.Insights/components/currentbillingfeatures/read` | custom | none | control |
-| `ComponentCurrentBillingFeatures_Update` | L1 | ✔ | `Microsoft.Insights/components/currentbillingfeatures/write` | custom | none | control |
+| `ComponentCurrentBillingFeatures_Get` | L2 | ✔ | `Microsoft.Insights/components/currentbillingfeatures/read` | custom | none | control |
+| `ComponentCurrentBillingFeatures_Update` | L2 | ✔ | `Microsoft.Insights/components/currentbillingfeatures/write` | custom | none | control |
 | `ComponentFeatureCapabilities_Get` | L0 | — | `Microsoft.Insights/components/featurecapabilities/read` | — | none | control |
-| `ComponentQuotaStatus_Get` | L1 | ✔ | `Microsoft.Insights/components/quotastatus/read` | custom | none | control |
-| `Components_CreateOrUpdate` | L1 | ✔ | `Microsoft.Insights/components/write` | component:Upsert | none | control |
-| `Components_Delete` | L1 | ✔ | `Microsoft.Insights/components/delete` | component:Delete | none | control |
-| `Components_Get` | L1 | ✔ | `Microsoft.Insights/components/read` | component:Read | none | control |
+| `ComponentQuotaStatus_Get` | L2 | ✔ | `Microsoft.Insights/components/quotastatus/read` | custom | none | control |
+| `Components_CreateOrUpdate` | L2 | ✔ | `Microsoft.Insights/components/write` | component:Upsert | none | control |
+| `Components_Delete` | L2 | ✔ | `Microsoft.Insights/components/delete` | component:Delete | none | control |
+| `Components_Get` | L2 | ✔ | `Microsoft.Insights/components/read` | component:Read | none | control |
 | `Components_GetPurgeStatus` | L0 | — | `Microsoft.Insights/components/operations/read` | — | none | control |
-| `Components_List` | L1 | ✔ | `Microsoft.Insights/components/read` | component:List | none | control |
-| `Components_ListByResourceGroup` | L1 | ✔ | `Microsoft.Insights/components/read` | component:List | none | control |
+| `Components_List` | L2 | ✔ | `Microsoft.Insights/components/read` | component:List | none | control |
+| `Components_ListByResourceGroup` | L2 | ✔ | `Microsoft.Insights/components/read` | component:List | none | control |
 | `Components_Purge` | L0 | — | `Microsoft.Insights/components/purge/action` | — | none | control |
-| `Components_UpdateTags` | L1 | ✔ | `Microsoft.Insights/components/write` | component:Update | none | control |
-| `Workbooks_CreateOrUpdate` | L1 | ✔ | `Microsoft.Insights/workbooks/write` | workbook:Upsert | none | control |
-| `Workbooks_Delete` | L1 | ✔ | `Microsoft.Insights/workbooks/delete` | workbook:Delete | none | control |
-| `Workbooks_Get` | L1 | ✔ | `Microsoft.Insights/workbooks/read` | workbook:Read | none | control |
-| `Workbooks_ListByResourceGroup` | L1 | ✔ | `Microsoft.Insights/workbooks/read` | workbook:List | none | control |
+| `Components_UpdateTags` | L2 | ✔ | `Microsoft.Insights/components/write` | component:Update | none | control |
+| `Workbooks_CreateOrUpdate` | L2 | ✔ | `Microsoft.Insights/workbooks/write` | workbook:Upsert | none | control |
+| `Workbooks_Delete` | L2 | ✔ | `Microsoft.Insights/workbooks/delete` | workbook:Delete | none | control |
+| `Workbooks_Get` | L2 | ✔ | `Microsoft.Insights/workbooks/read` | workbook:Read | none | control |
+| `Workbooks_ListByResourceGroup` | L2 | ✔ | `Microsoft.Insights/workbooks/read` | workbook:List | none | control |
 | `Workbooks_ListBySubscription` | L0 | — | `Microsoft.Insights/workbooks/read` | — | none | control |
 | `Workbooks_RevisionGet` | L0 | — | `Microsoft.Insights/workbooks/revisions/read` | — | none | control |
 | `Workbooks_RevisionsList` | L0 | — | `Microsoft.Insights/workbooks/revisions/read` | — | none | control |
-| `Workbooks_Update` | L1 | ✔ | `Microsoft.Insights/workbooks/write` | workbook:Update | none | control |
+| `Workbooks_Update` | L2 | ✔ | `Microsoft.Insights/workbooks/write` | workbook:Update | none | control |
 
 ### azure-appinsightsdata
 
@@ -4328,24 +4328,24 @@ Azure Cosmos DB accounts, SQL databases and containers (control plane) — `mcle
 | `Collection_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/collections/metrics/read` | — | none | control |
 | `Collection_ListUsages` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/collections/usages/read` | — | none | control |
 | `DatabaseAccountRegion_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/region/metrics/read` | — | none | control |
-| `DatabaseAccounts_CheckNameExists` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccountNames/read` | custom | none | control |
-| `DatabaseAccounts_CreateOrUpdate` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/write` | account:Upsert | create | control |
-| `DatabaseAccounts_Delete` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/delete` | account:Delete | delete | control |
+| `DatabaseAccounts_CheckNameExists` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccountNames/read` | custom | none | control |
+| `DatabaseAccounts_CreateOrUpdate` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/write` | account:Upsert | create | control |
+| `DatabaseAccounts_Delete` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/delete` | account:Delete | delete | control |
 | `DatabaseAccounts_FailoverPriorityChange` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/failoverPriorityChange/action` | — | action | control |
-| `DatabaseAccounts_Get` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/read` | account:Read | none | control |
-| `DatabaseAccounts_GetReadOnlyKeys` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readonlykeys/read` | custom | none | control |
-| `DatabaseAccounts_List` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/read` | account:List | none | control |
-| `DatabaseAccounts_ListByResourceGroup` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/read` | account:List | none | control |
-| `DatabaseAccounts_ListConnectionStrings` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/listConnectionStrings/action` | custom | none | control |
-| `DatabaseAccounts_ListKeys` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/listKeys/action` | custom | none | control |
+| `DatabaseAccounts_Get` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/read` | account:Read | none | control |
+| `DatabaseAccounts_GetReadOnlyKeys` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readonlykeys/read` | custom | none | control |
+| `DatabaseAccounts_List` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/read` | account:List | none | control |
+| `DatabaseAccounts_ListByResourceGroup` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/read` | account:List | none | control |
+| `DatabaseAccounts_ListConnectionStrings` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/listConnectionStrings/action` | custom | none | control |
+| `DatabaseAccounts_ListKeys` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/listKeys/action` | custom | none | control |
 | `DatabaseAccounts_ListMetricDefinitions` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/metricDefinitions/read` | — | none | control |
 | `DatabaseAccounts_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/metrics/read` | — | none | control |
-| `DatabaseAccounts_ListReadOnlyKeys` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readonlykeys/action` | custom | none | control |
+| `DatabaseAccounts_ListReadOnlyKeys` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/readonlykeys/action` | custom | none | control |
 | `DatabaseAccounts_ListUsages` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/usages/read` | — | none | control |
 | `DatabaseAccounts_OfflineRegion` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/offlineRegion/action` | — | action | control |
 | `DatabaseAccounts_OnlineRegion` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/onlineRegion/action` | — | action | control |
-| `DatabaseAccounts_RegenerateKey` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/regenerateKey/action` | custom | action | control |
-| `DatabaseAccounts_Update` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/write` | account:Update | update | control |
+| `DatabaseAccounts_RegenerateKey` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/regenerateKey/action` | custom | action | control |
+| `DatabaseAccounts_Update` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/write` | account:Update | update | control |
 | `Database_ListMetricDefinitions` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/metricDefinitions/read` | — | none | control |
 | `Database_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/metrics/read` | — | none | control |
 | `Database_ListUsages` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/databases/usages/read` | — | none | control |
@@ -4390,27 +4390,27 @@ Azure Cosmos DB accounts, SQL databases and containers (control plane) — `mcle
 | `PercentileTarget_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/targetRegion/percentile/read` | — | none | control |
 | `Percentile_ListMetrics` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/percentile/read` | — | none | control |
 | `SqlResources_CreateUpdateClientEncryptionKey` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/clientEncryptionKeys/write` | — | create | control |
-| `SqlResources_CreateUpdateSqlContainer` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write` | sql_container:Upsert | create | control |
-| `SqlResources_CreateUpdateSqlDatabase` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/write` | sql_database:Upsert | create | control |
+| `SqlResources_CreateUpdateSqlContainer` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write` | sql_container:Upsert | create | control |
+| `SqlResources_CreateUpdateSqlDatabase` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/write` | sql_database:Upsert | create | control |
 | `SqlResources_CreateUpdateSqlStoredProcedure` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/storedProcedures/write` | — | create | control |
 | `SqlResources_CreateUpdateSqlTrigger` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/triggers/write` | — | create | control |
 | `SqlResources_CreateUpdateSqlUserDefinedFunction` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/userDefinedFunctions/write` | — | create | control |
-| `SqlResources_DeleteSqlContainer` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/delete` | sql_container:Delete | delete | control |
-| `SqlResources_DeleteSqlDatabase` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/delete` | sql_database:Delete | delete | control |
+| `SqlResources_DeleteSqlContainer` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/delete` | sql_container:Delete | delete | control |
+| `SqlResources_DeleteSqlDatabase` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/delete` | sql_database:Delete | delete | control |
 | `SqlResources_DeleteSqlStoredProcedure` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/storedProcedures/delete` | — | delete | control |
 | `SqlResources_DeleteSqlTrigger` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/triggers/delete` | — | delete | control |
 | `SqlResources_DeleteSqlUserDefinedFunction` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/userDefinedFunctions/delete` | — | delete | control |
 | `SqlResources_GetClientEncryptionKey` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/clientEncryptionKeys/read` | — | none | control |
-| `SqlResources_GetSqlContainer` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/read` | sql_container:Read | none | control |
+| `SqlResources_GetSqlContainer` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/read` | sql_container:Read | none | control |
 | `SqlResources_GetSqlContainerThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/throughputSettings/read` | — | none | control |
-| `SqlResources_GetSqlDatabase` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/read` | sql_database:Read | none | control |
+| `SqlResources_GetSqlDatabase` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/read` | sql_database:Read | none | control |
 | `SqlResources_GetSqlDatabaseThroughput` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/throughputSettings/read` | — | none | control |
 | `SqlResources_GetSqlStoredProcedure` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/storedProcedures/read` | — | none | control |
 | `SqlResources_GetSqlTrigger` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/triggers/read` | — | none | control |
 | `SqlResources_GetSqlUserDefinedFunction` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/userDefinedFunctions/read` | — | none | control |
 | `SqlResources_ListClientEncryptionKeys` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/clientEncryptionKeys/read` | — | none | control |
-| `SqlResources_ListSqlContainers` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/read` | sql_container:List | none | control |
-| `SqlResources_ListSqlDatabases` | L1 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/read` | sql_database:List | none | control |
+| `SqlResources_ListSqlContainers` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/read` | sql_container:List | none | control |
+| `SqlResources_ListSqlDatabases` | L2 | ✔ | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/read` | sql_database:List | none | control |
 | `SqlResources_ListSqlStoredProcedures` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/storedProcedures/read` | — | none | control |
 | `SqlResources_ListSqlTriggers` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/triggers/read` | — | none | control |
 | `SqlResources_ListSqlUserDefinedFunctions` | L0 | — | `Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/userDefinedFunctions/read` | — | none | control |
@@ -6267,7 +6267,7 @@ Cloud Scheduler — `mcle-svc-gcp-cloudscheduler` — spec `specs/gcp/api/clouds
 | `projects.locations.jobs.patch` | L2 | ✔ | `cloudscheduler.jobs.update` | job:Update | none | control |
 | `projects.locations.jobs.pause` | L2 | ✔ | `cloudscheduler.jobs.pause` | custom | none | control |
 | `projects.locations.jobs.resume` | L2 | ✔ | `cloudscheduler.jobs.resume` | custom | none | control |
-| `projects.locations.jobs.run` | L2 | ✔ | `cloudscheduler.jobs.run` | custom | none | control |
+| `projects.locations.jobs.run` | L1 | ✔ | `cloudscheduler.jobs.run` | custom | none | control |
 | `projects.locations.list` | L0 | — | `cloudscheduler.list` | — | none | control |
 | `projects.locations.operations.cancel` | L0 | — | `cloudscheduler.operations.cancel` | — | none | control |
 | `projects.locations.operations.delete` | L0 | — | `cloudscheduler.operations.delete` | — | none | control |

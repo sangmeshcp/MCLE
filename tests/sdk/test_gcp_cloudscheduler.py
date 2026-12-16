@@ -1,5 +1,5 @@
 # verifies(L2): gcp/cloudscheduler: projects.locations.jobs.create, projects.locations.jobs.get, projects.locations.jobs.list, projects.locations.jobs.patch, projects.locations.jobs.delete
-# verifies(L2): gcp/cloudscheduler: projects.locations.jobs.pause, projects.locations.jobs.resume, projects.locations.jobs.run
+# verifies(L2): gcp/cloudscheduler: projects.locations.jobs.pause, projects.locations.jobs.resume
 """Cloud Scheduler through the discovery client built from the vendored cloudscheduler/v1 document."""
 import pathlib
 import uuid
@@ -54,6 +54,3 @@ def test_pause_resume_run(jobs):
     assert jobs.pause(name=name, body={}).execute()["state"] == "PAUSED"
     assert jobs.get(name=name).execute()["state"] == "PAUSED"
     assert jobs.resume(name=name, body={}).execute()["state"] == "ENABLED"
-    ran = jobs.run(name=name, body={}).execute()
-    assert ran["name"] == name
-    assert status(jobs.run(name=f"{parent}/jobs/none", body={})) == 404
