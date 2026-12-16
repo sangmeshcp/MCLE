@@ -77,7 +77,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Database for PostgreSQL flexible servers (control plane)](#azure-postgresql) | T0 | custom | 74 | 49 | 25 | 0 | 0 | 74/74 |
 | azure | [Private DNS zones, record sets and virtual network links](#azure-privatedns) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Queue storage (data plane)](#azure-queue) | T0 | custom | 16 | 0 | 5 | 11 | 0 | 16/16 |
-| azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 26 | 15 | 0 | 0 | 41/41 |
+| azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 26 | 0 | 15 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 30 | 0 | 40 | 0 | 70/70 |
 | azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 18 | 25 | 6 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
@@ -5156,38 +5156,38 @@ Azure Cache for Redis (control plane) — `mcle-svc-azure-redis` — spec `specs
 | `AccessPolicy_Get` | L0 | — | `Microsoft.Cache/redis/accessPolicies/read` | — | none | control |
 | `AccessPolicy_List` | L0 | — | `Microsoft.Cache/redis/accessPolicies/read` | — | none | control |
 | `AsyncOperationStatus_Get` | L0 | — | `Microsoft.Cache/locations/asyncOperations/read` | — | none | control |
-| `FirewallRules_CreateOrUpdate` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/write` | firewall_rule:Upsert | none | control |
-| `FirewallRules_Delete` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/delete` | firewall_rule:Delete | none | control |
-| `FirewallRules_Get` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/read` | firewall_rule:Read | none | control |
-| `FirewallRules_List` | L1 | ✔ | `Microsoft.Cache/redis/firewallRules/read` | firewall_rule:List | none | control |
+| `FirewallRules_CreateOrUpdate` | L2 | ✔ | `Microsoft.Cache/redis/firewallRules/write` | firewall_rule:Upsert | none | control |
+| `FirewallRules_Delete` | L2 | ✔ | `Microsoft.Cache/redis/firewallRules/delete` | firewall_rule:Delete | none | control |
+| `FirewallRules_Get` | L2 | ✔ | `Microsoft.Cache/redis/firewallRules/read` | firewall_rule:Read | none | control |
+| `FirewallRules_List` | L2 | ✔ | `Microsoft.Cache/redis/firewallRules/read` | firewall_rule:List | none | control |
 | `LinkedServer_Create` | L0 | — | `Microsoft.Cache/redis/linkedServers/write` | — | create | control |
 | `LinkedServer_Delete` | L0 | — | `Microsoft.Cache/redis/linkedServers/delete` | — | delete | control |
 | `LinkedServer_Get` | L0 | — | `Microsoft.Cache/redis/linkedServers/read` | — | none | control |
 | `LinkedServer_List` | L0 | — | `Microsoft.Cache/redis/linkedServers/read` | — | none | control |
 | `Operations_List` | L0 | — | `Microsoft.Cache/operations/read` | — | none | control |
-| `PatchSchedules_CreateOrUpdate` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/write` | patch_schedule:Upsert | none | control |
-| `PatchSchedules_Delete` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/delete` | patch_schedule:Delete | none | control |
-| `PatchSchedules_Get` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/read` | patch_schedule:Read | none | control |
-| `PatchSchedules_ListByRedisResource` | L1 | ✔ | `Microsoft.Cache/redis/patchSchedules/read` | patch_schedule:List | none | control |
+| `PatchSchedules_CreateOrUpdate` | L2 | ✔ | `Microsoft.Cache/redis/patchSchedules/write` | patch_schedule:Upsert | none | control |
+| `PatchSchedules_Delete` | L2 | ✔ | `Microsoft.Cache/redis/patchSchedules/delete` | patch_schedule:Delete | none | control |
+| `PatchSchedules_Get` | L2 | ✔ | `Microsoft.Cache/redis/patchSchedules/read` | patch_schedule:Read | none | control |
+| `PatchSchedules_ListByRedisResource` | L2 | ✔ | `Microsoft.Cache/redis/patchSchedules/read` | patch_schedule:List | none | control |
 | `PrivateEndpointConnections_Delete` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/delete` | — | none | control |
 | `PrivateEndpointConnections_Get` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/read` | — | none | control |
 | `PrivateEndpointConnections_List` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/read` | — | none | control |
 | `PrivateEndpointConnections_Put` | L0 | — | `Microsoft.Cache/redis/privateEndpointConnections/write` | — | create | control |
 | `PrivateLinkResources_ListByRedisCache` | L0 | — | `Microsoft.Cache/redis/privateLinkResources/read` | — | none | control |
 | `Redis_CheckNameAvailability` | L0 | — | `Microsoft.Cache/checkNameAvailability/action` | — | none | control |
-| `Redis_Create` | L1 | ✔ | `Microsoft.Cache/redis/write` | redis:Upsert | create | control |
-| `Redis_Delete` | L1 | ✔ | `Microsoft.Cache/redis/delete` | redis:Delete | delete | control |
+| `Redis_Create` | L2 | ✔ | `Microsoft.Cache/redis/write` | redis:Upsert | create | control |
+| `Redis_Delete` | L2 | ✔ | `Microsoft.Cache/redis/delete` | redis:Delete | delete | control |
 | `Redis_ExportData` | L0 | — | `Microsoft.Cache/redis/export/action` | — | action | control |
 | `Redis_FlushCache` | L0 | — | `Microsoft.Cache/redis/flush/action` | — | action | control |
 | `Redis_ForceReboot` | L0 | — | `Microsoft.Cache/redis/forceReboot/action` | — | none | control |
-| `Redis_Get` | L1 | ✔ | `Microsoft.Cache/redis/read` | redis:Read | none | control |
+| `Redis_Get` | L2 | ✔ | `Microsoft.Cache/redis/read` | redis:Read | none | control |
 | `Redis_ImportData` | L0 | — | `Microsoft.Cache/redis/import/action` | — | action | control |
-| `Redis_ListByResourceGroup` | L1 | ✔ | `Microsoft.Cache/redis/read` | redis:List | none | control |
-| `Redis_ListBySubscription` | L1 | ✔ | `Microsoft.Cache/redis/read` | redis:List | none | control |
-| `Redis_ListKeys` | L1 | ✔ | `Microsoft.Cache/redis/listKeys/action` | custom | none | control |
+| `Redis_ListByResourceGroup` | L2 | ✔ | `Microsoft.Cache/redis/read` | redis:List | none | control |
+| `Redis_ListBySubscription` | L2 | ✔ | `Microsoft.Cache/redis/read` | redis:List | none | control |
+| `Redis_ListKeys` | L2 | ✔ | `Microsoft.Cache/redis/listKeys/action` | custom | none | control |
 | `Redis_ListUpgradeNotifications` | L0 | — | `Microsoft.Cache/redis/listUpgradeNotifications/read` | — | none | control |
 | `Redis_RegenerateKey` | L0 | — | `Microsoft.Cache/redis/regenerateKey/action` | — | none | control |
-| `Redis_Update` | L1 | ✔ | `Microsoft.Cache/redis/write` | redis:Update | update | control |
+| `Redis_Update` | L2 | ✔ | `Microsoft.Cache/redis/write` | redis:Update | update | control |
 
 ### azure-servicebus
 
