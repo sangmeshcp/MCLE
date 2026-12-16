@@ -24,9 +24,11 @@ level = "L2"
 
 [ops.AttachVnic]
 custom = true
+level = "L2"
 
 [ops.AttachVolume]
 custom = true
+level = "L2"
 
 [ops.ConnectLocalPeeringGateways]
 custom = true
@@ -90,12 +92,15 @@ level = "L2"
 
 [ops.CreateVolume]
 custom = true
+level = "L2"
 
 [ops.CreateVolumeBackupPolicyAssignment]
 custom = true
+level = "L2"
 
 [ops.DeleteBootVolume]
 custom = true
+level = "L2"
 
 [ops.DeleteDhcpOptions]
 custom = true
@@ -155,21 +160,27 @@ level = "L2"
 
 [ops.DeleteVolume]
 custom = true
+level = "L2"
 
 [ops.DeleteVolumeBackupPolicyAssignment]
 custom = true
+level = "L2"
 
 [ops.DetachVnic]
 custom = true
+level = "L2"
 
 [ops.DetachVolume]
 custom = true
+level = "L2"
 
 [ops.GetBootVolume]
 custom = true
+level = "L2"
 
 [ops.GetBootVolumeAttachment]
 custom = true
+level = "L2"
 
 [ops.GetDhcpOptions]
 custom = true
@@ -189,9 +200,11 @@ level = "L2"
 
 [ops.GetImage]
 custom = true
+level = "L2"
 
 [ops.GetInstance]
 custom = true
+level = "L2"
 
 [ops.GetInternetGateway]
 custom = true
@@ -211,6 +224,7 @@ level = "L2"
 
 [ops.GetPrivateIp]
 custom = true
+level = "L2"
 
 [ops.GetPublicIp]
 custom = true
@@ -250,36 +264,47 @@ level = "L2"
 
 [ops.GetVnic]
 custom = true
+level = "L2"
 
 [ops.GetVnicAttachment]
 custom = true
+level = "L2"
 
 [ops.GetVolume]
 custom = true
+level = "L2"
 
 [ops.GetVolumeAttachment]
 custom = true
+level = "L2"
 
 [ops.GetVolumeBackupPolicy]
 custom = true
+level = "L2"
 
 [ops.GetVolumeBackupPolicyAssetAssignment]
 custom = true
+level = "L2"
 
 [ops.GetVolumeBackupPolicyAssignment]
 custom = true
+level = "L2"
 
 [ops.InstanceAction]
 custom = true
+level = "L2"
 
 [ops.LaunchInstance]
 custom = true
+level = "L2"
 
 [ops.ListBootVolumeAttachments]
 custom = true
+level = "L2"
 
 [ops.ListBootVolumes]
 custom = true
+level = "L2"
 
 [ops.ListDhcpOptions]
 custom = true
@@ -295,9 +320,11 @@ level = "L2"
 
 [ops.ListImages]
 custom = true
+level = "L2"
 
 [ops.ListInstances]
 custom = true
+level = "L2"
 
 [ops.ListInternetGateways]
 custom = true
@@ -305,6 +332,7 @@ level = "L2"
 
 [ops.ListIpv6s]
 custom = true
+level = "L2"
 
 [ops.ListLocalPeeringGateways]
 custom = true
@@ -324,6 +352,7 @@ level = "L2"
 
 [ops.ListPrivateIps]
 custom = true
+level = "L2"
 
 [ops.ListPublicIps]
 custom = true
@@ -351,6 +380,7 @@ level = "L2"
 
 [ops.ListShapes]
 custom = true
+level = "L2"
 
 [ops.ListSubnets]
 custom = true
@@ -362,15 +392,19 @@ level = "L2"
 
 [ops.ListVnicAttachments]
 custom = true
+level = "L2"
 
 [ops.ListVolumeAttachments]
 custom = true
+level = "L2"
 
 [ops.ListVolumeBackupPolicies]
 custom = true
+level = "L2"
 
 [ops.ListVolumes]
 custom = true
+level = "L2"
 
 [ops.RemoveExportDrgRouteDistribution]
 custom = true
@@ -382,9 +416,11 @@ level = "L2"
 
 [ops.TerminateInstance]
 custom = true
+level = "L2"
 
 [ops.UpdateBootVolume]
 custom = true
+level = "L2"
 
 [ops.UpdateDhcpOptions]
 custom = true
@@ -400,6 +436,7 @@ level = "L2"
 
 [ops.UpdateInstance]
 custom = true
+level = "L2"
 
 [ops.UpdateInternetGateway]
 custom = true
@@ -423,6 +460,7 @@ level = "L2"
 
 [ops.UpdatePrivateIp]
 custom = true
+level = "L2"
 
 [ops.UpdatePublicIp]
 custom = true
@@ -454,6 +492,9 @@ level = "L2"
 
 [ops.UpdateVnic]
 custom = true
+level = "L2"
 
 [ops.UpdateVolume]
 custom = true
+level = "L2"
+

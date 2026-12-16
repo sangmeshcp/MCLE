@@ -147,7 +147,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Artifacts and Container Registry](#oci-artifacts) | T0 | custom | 9 | 0 | 1 | 8 | 0 | 9/9 |
 | oci | [Auth Service (X.509 federation)](#oci-auth) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | oci | [Kubernetes Engine](#oci-containerengine) | T1 | custom | 16 | 0 | 0 | 16 | 0 | 16/16 |
-| oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 40 | 80 | 0 | 120/120 |
+| oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 0 | 120 | 0 | 120/120 |
 | oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | oci | [Events](#oci-events) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
@@ -9452,8 +9452,8 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AddNetworkSecurityGroupSecurityRules` | L2 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
-| `AttachVnic` | L1 | ✔ | `VNIC_ATTACHMENT_CREATE` | custom | none | control |
-| `AttachVolume` | L1 | ✔ | `VOLUME_ATTACHMENT_CREATE` | custom | none | control |
+| `AttachVnic` | L2 | ✔ | `VNIC_ATTACHMENT_CREATE` | custom | none | control |
+| `AttachVolume` | L2 | ✔ | `VOLUME_ATTACHMENT_CREATE` | custom | none | control |
 | `ConnectLocalPeeringGateways` | L2 | ✔ | `LOCAL_PEERING_GATEWAY_CONNECT_FROM` | custom | none | control |
 | `CreateDhcpOptions` | L2 | ✔ | `DHCP_CREATE` | custom | none | control |
 | `CreateDrg` | L2 | ✔ | `DRG_CREATE` | custom | none | control |
@@ -9469,9 +9469,9 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 | `CreateServiceGateway` | L2 | ✔ | `SERVICE_GATEWAY_CREATE` | custom | none | control |
 | `CreateSubnet` | L2 | ✔ | `SUBNET_CREATE` | custom | none | control |
 | `CreateVcn` | L2 | ✔ | `VCN_CREATE` | custom | none | control |
-| `CreateVolume` | L1 | ✔ | `VOLUME_CREATE` | custom | none | control |
-| `CreateVolumeBackupPolicyAssignment` | L1 | ✔ | `VOLUME_BACKUP_POLICY_ASSIGNMENT_CREATE` | custom | none | control |
-| `DeleteBootVolume` | L1 | ✔ | `BOOT_VOLUME_DELETE` | custom | none | control |
+| `CreateVolume` | L2 | ✔ | `VOLUME_CREATE` | custom | none | control |
+| `CreateVolumeBackupPolicyAssignment` | L2 | ✔ | `VOLUME_BACKUP_POLICY_ASSIGNMENT_CREATE` | custom | none | control |
+| `DeleteBootVolume` | L2 | ✔ | `BOOT_VOLUME_DELETE` | custom | none | control |
 | `DeleteDhcpOptions` | L2 | ✔ | `DHCP_DELETE` | custom | none | control |
 | `DeleteDrg` | L2 | ✔ | `DRG_DELETE` | custom | none | control |
 | `DeleteDrgAttachment` | L2 | ✔ | `DRG_ATTACHMENT_DELETE` | custom | none | control |
@@ -9486,23 +9486,23 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 | `DeleteServiceGateway` | L2 | ✔ | `SERVICE_GATEWAY_DELETE` | custom | none | control |
 | `DeleteSubnet` | L2 | ✔ | `SUBNET_DELETE` | custom | none | control |
 | `DeleteVcn` | L2 | ✔ | `VCN_DELETE` | custom | none | control |
-| `DeleteVolume` | L1 | ✔ | `VOLUME_DELETE` | custom | none | control |
-| `DeleteVolumeBackupPolicyAssignment` | L1 | ✔ | `VOLUME_BACKUP_POLICY_ASSIGNMENT_DELETE` | custom | none | control |
-| `DetachVnic` | L1 | ✔ | `VNIC_ATTACHMENT_DELETE` | custom | none | control |
-| `DetachVolume` | L1 | ✔ | `VOLUME_ATTACHMENT_DELETE` | custom | none | control |
-| `GetBootVolume` | L1 | ✔ | `BOOT_VOLUME_READ` | custom | none | control |
-| `GetBootVolumeAttachment` | L1 | ✔ | `BOOT_VOLUME_ATTACHMENT_READ` | custom | none | control |
+| `DeleteVolume` | L2 | ✔ | `VOLUME_DELETE` | custom | none | control |
+| `DeleteVolumeBackupPolicyAssignment` | L2 | ✔ | `VOLUME_BACKUP_POLICY_ASSIGNMENT_DELETE` | custom | none | control |
+| `DetachVnic` | L2 | ✔ | `VNIC_ATTACHMENT_DELETE` | custom | none | control |
+| `DetachVolume` | L2 | ✔ | `VOLUME_ATTACHMENT_DELETE` | custom | none | control |
+| `GetBootVolume` | L2 | ✔ | `BOOT_VOLUME_READ` | custom | none | control |
+| `GetBootVolumeAttachment` | L2 | ✔ | `BOOT_VOLUME_ATTACHMENT_READ` | custom | none | control |
 | `GetDhcpOptions` | L2 | ✔ | `DHCP_READ` | custom | none | control |
 | `GetDrg` | L2 | ✔ | `DRG_READ` | custom | none | control |
 | `GetDrgAttachment` | L2 | ✔ | `DRG_ATTACHMENT_READ` | custom | none | control |
 | `GetDrgRedundancyStatus` | L2 | ✔ | `DRG_READ` | custom | none | control |
-| `GetImage` | L1 | ✔ | `INSTANCE_IMAGE_READ` | custom | none | control |
-| `GetInstance` | L1 | ✔ | `INSTANCE_READ` | custom | none | control |
+| `GetImage` | L2 | ✔ | `INSTANCE_IMAGE_READ` | custom | none | control |
+| `GetInstance` | L2 | ✔ | `INSTANCE_READ` | custom | none | control |
 | `GetInternetGateway` | L2 | ✔ | `INTERNET_GATEWAY_READ` | custom | none | control |
 | `GetLocalPeeringGateway` | L2 | ✔ | `LOCAL_PEERING_GATEWAY_READ` | custom | none | control |
 | `GetNatGateway` | L2 | ✔ | `NAT_GATEWAY_READ` | custom | none | control |
 | `GetNetworkSecurityGroup` | L2 | ✔ | `NETWORK_SECURITY_GROUP_READ` | custom | none | control |
-| `GetPrivateIp` | L1 | ✔ | `PRIVATE_IP_READ` | custom | none | control |
+| `GetPrivateIp` | L2 | ✔ | `PRIVATE_IP_READ` | custom | none | control |
 | `GetPublicIp` | L2 | ✔ | `PUBLIC_IP_READ` | custom | none | control |
 | `GetPublicIpByIpAddress` | L2 | ✔ | `PUBLIC_IP_READ` | custom | none | control |
 | `GetRemotePeeringConnection` | L2 | ✔ | `REMOTE_PEERING_CONNECTION_READ` | custom | none | control |
@@ -9512,56 +9512,56 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 | `GetServiceGateway` | L2 | ✔ | `SERVICE_GATEWAY_READ` | custom | none | control |
 | `GetSubnet` | L2 | ✔ | `SUBNET_READ` | custom | none | control |
 | `GetVcn` | L2 | ✔ | `VCN_READ` | custom | none | control |
-| `GetVnic` | L1 | ✔ | `VNIC_READ` | custom | none | control |
-| `GetVnicAttachment` | L1 | ✔ | `VNIC_ATTACHMENT_READ` | custom | none | control |
-| `GetVolume` | L1 | ✔ | `VOLUME_READ` | custom | none | control |
-| `GetVolumeAttachment` | L1 | ✔ | `VOLUME_ATTACHMENT_READ` | custom | none | control |
-| `GetVolumeBackupPolicy` | L1 | ✔ | `VOLUME_BACKUP_POLICY_READ` | custom | none | control |
-| `GetVolumeBackupPolicyAssetAssignment` | L1 | ✔ | `VOLUME_BACKUP_POLICY_ASSIGNMENT_INSPECT` | custom | none | control |
-| `GetVolumeBackupPolicyAssignment` | L1 | ✔ | `VOLUME_BACKUP_POLICY_ASSIGNMENT_READ` | custom | none | control |
-| `InstanceAction` | L1 | ✔ | `INSTANCE_POWER_ACTIONS` | custom | none | control |
-| `LaunchInstance` | L1 | ✔ | `INSTANCE_CREATE` | custom | none | control |
-| `ListBootVolumeAttachments` | L1 | ✔ | `BOOT_VOLUME_ATTACHMENT_INSPECT` | custom | none | control |
-| `ListBootVolumes` | L1 | ✔ | `BOOT_VOLUME_INSPECT` | custom | none | control |
+| `GetVnic` | L2 | ✔ | `VNIC_READ` | custom | none | control |
+| `GetVnicAttachment` | L2 | ✔ | `VNIC_ATTACHMENT_READ` | custom | none | control |
+| `GetVolume` | L2 | ✔ | `VOLUME_READ` | custom | none | control |
+| `GetVolumeAttachment` | L2 | ✔ | `VOLUME_ATTACHMENT_READ` | custom | none | control |
+| `GetVolumeBackupPolicy` | L2 | ✔ | `VOLUME_BACKUP_POLICY_READ` | custom | none | control |
+| `GetVolumeBackupPolicyAssetAssignment` | L2 | ✔ | `VOLUME_BACKUP_POLICY_ASSIGNMENT_INSPECT` | custom | none | control |
+| `GetVolumeBackupPolicyAssignment` | L2 | ✔ | `VOLUME_BACKUP_POLICY_ASSIGNMENT_READ` | custom | none | control |
+| `InstanceAction` | L2 | ✔ | `INSTANCE_POWER_ACTIONS` | custom | none | control |
+| `LaunchInstance` | L2 | ✔ | `INSTANCE_CREATE` | custom | none | control |
+| `ListBootVolumeAttachments` | L2 | ✔ | `BOOT_VOLUME_ATTACHMENT_INSPECT` | custom | none | control |
+| `ListBootVolumes` | L2 | ✔ | `BOOT_VOLUME_INSPECT` | custom | none | control |
 | `ListDhcpOptions` | L2 | ✔ | `DHCP_INSPECT` | custom | none | control |
 | `ListDrgAttachments` | L2 | ✔ | `DRG_ATTACHMENT_INSPECT` | custom | none | control |
 | `ListDrgs` | L2 | ✔ | `DRG_INSPECT` | custom | none | control |
-| `ListImages` | L1 | ✔ | `INSTANCE_IMAGE_INSPECT` | custom | none | control |
-| `ListInstances` | L1 | ✔ | `INSTANCE_INSPECT` | custom | none | control |
+| `ListImages` | L2 | ✔ | `INSTANCE_IMAGE_INSPECT` | custom | none | control |
+| `ListInstances` | L2 | ✔ | `INSTANCE_INSPECT` | custom | none | control |
 | `ListInternetGateways` | L2 | ✔ | `INTERNET_GATEWAY_INSPECT` | custom | none | control |
-| `ListIpv6s` | L1 | ✔ | `IPV6_INSPECT` | custom | none | control |
+| `ListIpv6s` | L2 | ✔ | `IPV6_INSPECT` | custom | none | control |
 | `ListLocalPeeringGateways` | L2 | ✔ | `LOCAL_PEERING_GATEWAY_INSPECT` | custom | none | control |
 | `ListNatGateways` | L2 | ✔ | `NAT_GATEWAY_INSPECT` | custom | none | control |
 | `ListNetworkSecurityGroupSecurityRules` | L2 | ✔ | `NETWORK_SECURITY_GROUP_READ` | custom | none | control |
 | `ListNetworkSecurityGroups` | L2 | ✔ | `NETWORK_SECURITY_GROUP_INSPECT` | custom | none | control |
-| `ListPrivateIps` | L1 | ✔ | `PRIVATE_IP_INSPECT` | custom | none | control |
+| `ListPrivateIps` | L2 | ✔ | `PRIVATE_IP_INSPECT` | custom | none | control |
 | `ListPublicIps` | L2 | ✔ | `PUBLIC_IP_INSPECT` | custom | none | control |
 | `ListRemotePeeringConnections` | L2 | ✔ | `REMOTE_PEERING_CONNECTION_INSPECT` | custom | none | control |
 | `ListRouteTables` | L2 | ✔ | `ROUTE_TABLE_INSPECT` | custom | none | control |
 | `ListSecurityLists` | L2 | ✔ | `SECURITY_LIST_INSPECT` | custom | none | control |
 | `ListServiceGateways` | L2 | ✔ | `SERVICE_GATEWAY_INSPECT` | custom | none | control |
 | `ListServices` | L2 | ✔ | `SERVICE_INSPECT` | custom | none | control |
-| `ListShapes` | L1 | ✔ | `INSTANCE_INSPECT` | custom | none | control |
+| `ListShapes` | L2 | ✔ | `INSTANCE_INSPECT` | custom | none | control |
 | `ListSubnets` | L2 | ✔ | `SUBNET_INSPECT` | custom | none | control |
 | `ListVcns` | L2 | ✔ | `VCN_INSPECT` | custom | none | control |
-| `ListVnicAttachments` | L1 | ✔ | `VNIC_ATTACHMENT_INSPECT` | custom | none | control |
-| `ListVolumeAttachments` | L1 | ✔ | `VOLUME_ATTACHMENT_INSPECT` | custom | none | control |
-| `ListVolumeBackupPolicies` | L1 | ✔ | `VOLUME_BACKUP_POLICY_INSPECT` | custom | none | control |
-| `ListVolumes` | L1 | ✔ | `VOLUME_INSPECT` | custom | none | control |
+| `ListVnicAttachments` | L2 | ✔ | `VNIC_ATTACHMENT_INSPECT` | custom | none | control |
+| `ListVolumeAttachments` | L2 | ✔ | `VOLUME_ATTACHMENT_INSPECT` | custom | none | control |
+| `ListVolumeBackupPolicies` | L2 | ✔ | `VOLUME_BACKUP_POLICY_INSPECT` | custom | none | control |
+| `ListVolumes` | L2 | ✔ | `VOLUME_INSPECT` | custom | none | control |
 | `RemoveExportDrgRouteDistribution` | L2 | ✔ | `DRG_ATTACHMENT_UPDATE` | custom | none | control |
 | `RemoveNetworkSecurityGroupSecurityRules` | L2 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
-| `TerminateInstance` | L1 | ✔ | `INSTANCE_DELETE` | custom | none | control |
-| `UpdateBootVolume` | L1 | ✔ | `BOOT_VOLUME_UPDATE` | custom | none | control |
+| `TerminateInstance` | L2 | ✔ | `INSTANCE_DELETE` | custom | none | control |
+| `UpdateBootVolume` | L2 | ✔ | `BOOT_VOLUME_UPDATE` | custom | none | control |
 | `UpdateDhcpOptions` | L2 | ✔ | `DHCP_UPDATE` | custom | none | control |
 | `UpdateDrg` | L2 | ✔ | `DRG_UPDATE` | custom | none | control |
 | `UpdateDrgAttachment` | L2 | ✔ | `DRG_ATTACHMENT_UPDATE` | custom | none | control |
-| `UpdateInstance` | L1 | ✔ | `INSTANCE_UPDATE` | custom | none | control |
+| `UpdateInstance` | L2 | ✔ | `INSTANCE_UPDATE` | custom | none | control |
 | `UpdateInternetGateway` | L2 | ✔ | `INTERNET_GATEWAY_UPDATE` | custom | none | control |
 | `UpdateLocalPeeringGateway` | L2 | ✔ | `LOCAL_PEERING_GATEWAY_UPDATE` | custom | none | control |
 | `UpdateNatGateway` | L2 | ✔ | `NAT_GATEWAY_UPDATE` | custom | none | control |
 | `UpdateNetworkSecurityGroup` | L2 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE` | custom | none | control |
 | `UpdateNetworkSecurityGroupSecurityRules` | L2 | ✔ | `NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES` | custom | none | control |
-| `UpdatePrivateIp` | L1 | ✔ | `PRIVATE_IP_UPDATE` | custom | none | control |
+| `UpdatePrivateIp` | L2 | ✔ | `PRIVATE_IP_UPDATE` | custom | none | control |
 | `UpdatePublicIp` | L2 | ✔ | `PUBLIC_IP_UPDATE` | custom | none | control |
 | `UpdateRemotePeeringConnection` | L2 | ✔ | `REMOTE_PEERING_CONNECTION_UPDATE` | custom | none | control |
 | `UpdateRouteTable` | L2 | ✔ | `ROUTE_TABLE_UPDATE` | custom | none | control |
@@ -9569,8 +9569,8 @@ Core Services (Networking, Compute, Block Volume) — `mcle-svc-oci-core` — sp
 | `UpdateServiceGateway` | L2 | ✔ | `SERVICE_GATEWAY_UPDATE` | custom | none | control |
 | `UpdateSubnet` | L2 | ✔ | `SUBNET_UPDATE` | custom | none | control |
 | `UpdateVcn` | L2 | ✔ | `VCN_UPDATE` | custom | none | control |
-| `UpdateVnic` | L1 | ✔ | `VNIC_UPDATE` | custom | none | control |
-| `UpdateVolume` | L1 | ✔ | `VOLUME_UPDATE` | custom | none | control |
+| `UpdateVnic` | L2 | ✔ | `VNIC_UPDATE` | custom | none | control |
+| `UpdateVolume` | L2 | ✔ | `VOLUME_UPDATE` | custom | none | control |
 
 ### oci-database
 
