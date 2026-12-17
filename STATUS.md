@@ -21,27 +21,27 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 4 | 16 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 4 | 72 | 0 | 869/869 |
-| aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 8 | 14 | 0 | 62/62 |
+| aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 0 | 9 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
-| aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
+| aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 0 | 11 | 0 | 57/57 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
-| aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 55 | 8 | 36 | 0 | 99/99 |
-| aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 80 | 24 | 14 | 0 | 118/118 |
+| aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 55 | 3 | 41 | 0 | 99/99 |
+| aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 80 | 0 | 38 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
 | aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 2 | 39 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 3 | 7 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 45 | 24 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
-| aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 13 | 3 | 0 | 42/42 |
-| aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 8 | 12 | 0 | 23/23 |
+| aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 4 | 12 | 0 | 42/42 |
+| aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 0 | 30 | 0 | 64/64 |
@@ -1646,12 +1646,12 @@ Elastic Container Registry — `mcle-svc-aws-ecr` — spec `specs/aws/api/ecr.js
 | `CreatePullThroughCacheRule` | L0 | — | `ecr:CreatePullThroughCacheRule` | — | none | control |
 | `CreateRepository` | L2 | ✔ | `ecr:CreateRepository` | repository:Create | none | control |
 | `CreateRepositoryCreationTemplate` | L0 | — | `ecr:CreateRepositoryCreationTemplate` | — | none | control |
-| `DeleteLifecyclePolicy` | L1 | ✔ | `ecr:DeleteLifecyclePolicy` | repository:Update | none | control |
+| `DeleteLifecyclePolicy` | L2 | ✔ | `ecr:DeleteLifecyclePolicy` | repository:Update | none | control |
 | `DeletePullThroughCacheRule` | L0 | — | `ecr:DeletePullThroughCacheRule` | — | none | control |
 | `DeleteRegistryPolicy` | L0 | — | `ecr:DeleteRegistryPolicy` | — | none | control |
 | `DeleteRepository` | L2 | ✔ | `ecr:DeleteRepository` | repository:Delete | none | control |
 | `DeleteRepositoryCreationTemplate` | L0 | — | `ecr:DeleteRepositoryCreationTemplate` | — | none | control |
-| `DeleteRepositoryPolicy` | L1 | ✔ | `ecr:DeleteRepositoryPolicy` | repository:Update | none | control |
+| `DeleteRepositoryPolicy` | L2 | ✔ | `ecr:DeleteRepositoryPolicy` | repository:Update | none | control |
 | `DeleteSigningConfiguration` | L0 | — | `ecr:DeleteSigningConfiguration` | — | none | control |
 | `DeregisterPullTimeUpdateExclusion` | L0 | — | `ecr:DeregisterPullTimeUpdateExclusion` | — | none | control |
 | `DescribeImageReplicationStatus` | L0 | — | `ecr:DescribeImageReplicationStatus` | — | none | control |
@@ -1666,34 +1666,34 @@ Elastic Container Registry — `mcle-svc-aws-ecr` — spec `specs/aws/api/ecr.js
 | `GetAccountSetting` | L0 | — | `ecr:GetAccountSetting` | — | none | control |
 | `GetAuthorizationToken` | L2 | ✔ | `ecr:GetAuthorizationToken` | custom | none | control |
 | `GetDownloadUrlForLayer` | L2 | ✔ | `ecr:GetDownloadUrlForLayer` | custom | none | data |
-| `GetLifecyclePolicy` | L1 | ✔ | `ecr:GetLifecyclePolicy` | repository:Read | none | control |
+| `GetLifecyclePolicy` | L2 | ✔ | `ecr:GetLifecyclePolicy` | repository:Read | none | control |
 | `GetLifecyclePolicyPreview` | L0 | — | `ecr:GetLifecyclePolicyPreview` | — | none | control |
 | `GetRegistryPolicy` | L0 | — | `ecr:GetRegistryPolicy` | — | none | control |
 | `GetRegistryScanningConfiguration` | L0 | — | `ecr:GetRegistryScanningConfiguration` | — | none | control |
-| `GetRepositoryPolicy` | L1 | ✔ | `ecr:GetRepositoryPolicy` | repository:Read | none | control |
+| `GetRepositoryPolicy` | L2 | ✔ | `ecr:GetRepositoryPolicy` | repository:Read | none | control |
 | `GetSigningConfiguration` | L0 | — | `ecr:GetSigningConfiguration` | — | none | control |
 | `InitiateLayerUpload` | L2 | ✔ | `ecr:InitiateLayerUpload` | custom | none | data |
 | `ListImageReferrers` | L0 | — | `ecr:ListImageReferrers` | — | none | control |
 | `ListImages` | L2 | ✔ | `ecr:ListImages` | custom | none | control |
 | `ListPullTimeUpdateExclusions` | L0 | — | `ecr:ListPullTimeUpdateExclusions` | — | none | control |
 | `ListReplicationBackfills` | L0 | — | `ecr:ListReplicationBackfills` | — | none | control |
-| `ListTagsForResource` | L1 | ✔ | `ecr:ListTagsForResource` | repository:Read | none | control |
+| `ListTagsForResource` | L2 | ✔ | `ecr:ListTagsForResource` | repository:Read | none | control |
 | `PutAccountSetting` | L0 | — | `ecr:PutAccountSetting` | — | none | control |
 | `PutImage` | L2 | ✔ | `ecr:PutImage` | custom | none | data |
 | `PutImageScanningConfiguration` | L0 | — | `ecr:PutImageScanningConfiguration` | — | none | control |
 | `PutImageTagMutability` | L0 | — | `ecr:PutImageTagMutability` | — | none | control |
-| `PutLifecyclePolicy` | L1 | ✔ | `ecr:PutLifecyclePolicy` | repository:Update | none | control |
+| `PutLifecyclePolicy` | L2 | ✔ | `ecr:PutLifecyclePolicy` | repository:Update | none | control |
 | `PutRegistryPolicy` | L0 | — | `ecr:PutRegistryPolicy` | — | none | control |
 | `PutRegistryScanningConfiguration` | L0 | — | `ecr:PutRegistryScanningConfiguration` | — | none | control |
 | `PutReplicationConfiguration` | L0 | — | `ecr:PutReplicationConfiguration` | — | none | control |
 | `PutSigningConfiguration` | L0 | — | `ecr:PutSigningConfiguration` | — | none | control |
 | `RegisterPullTimeUpdateExclusion` | L0 | — | `ecr:RegisterPullTimeUpdateExclusion` | — | none | control |
-| `SetRepositoryPolicy` | L1 | ✔ | `ecr:SetRepositoryPolicy` | repository:Update | none | control |
+| `SetRepositoryPolicy` | L2 | ✔ | `ecr:SetRepositoryPolicy` | repository:Update | none | control |
 | `StartImageScan` | L0 | — | `ecr:StartImageScan` | — | none | control |
 | `StartLifecyclePolicyPreview` | L0 | — | `ecr:StartLifecyclePolicyPreview` | — | none | control |
 | `StartReplicationBackfill` | L0 | — | `ecr:StartReplicationBackfill` | — | none | control |
 | `StopReplicationBackfill` | L0 | — | `ecr:StopReplicationBackfill` | — | none | control |
-| `TagResource` | L1 | ✔ | `ecr:TagResource` | repository:Update | none | control |
+| `TagResource` | L2 | ✔ | `ecr:TagResource` | repository:Update | none | control |
 | `UntagResource` | L0 | — | `ecr:UntagResource` | — | none | control |
 | `UpdateImageStorageClass` | L0 | — | `ecr:UpdateImageStorageClass` | — | none | control |
 | `UpdatePullThroughCacheRule` | L0 | — | `ecr:UpdatePullThroughCacheRule` | — | none | control |
@@ -2037,7 +2037,7 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `DeleteEndpoint` | L0 | — | `events:DeleteEndpoint` | — | none | control |
 | `DeleteEventBus` | L0 | — | `events:DeleteEventBus` | — | none | control |
 | `DeletePartnerEventSource` | L0 | — | `events:DeletePartnerEventSource` | — | none | control |
-| `DeleteRule` | L1 | ✔ | `events:DeleteRule` | rule:Delete | none | control |
+| `DeleteRule` | L2 | ✔ | `events:DeleteRule` | rule:Delete | none | control |
 | `DescribeApiDestination` | L0 | — | `events:DescribeApiDestination` | — | none | control |
 | `DescribeArchive` | L0 | — | `events:DescribeArchive` | — | none | control |
 | `DescribeConnection` | L0 | — | `events:DescribeConnection` | — | none | control |
@@ -2046,7 +2046,7 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `DescribeEventSource` | L0 | — | `events:DescribeEventSource` | — | none | control |
 | `DescribePartnerEventSource` | L0 | — | `events:DescribePartnerEventSource` | — | none | control |
 | `DescribeReplay` | L0 | — | `events:DescribeReplay` | — | none | control |
-| `DescribeRule` | L1 | ✔ | `events:DescribeRule` | rule:Read | none | control |
+| `DescribeRule` | L2 | ✔ | `events:DescribeRule` | rule:Read | none | control |
 | `DisableRule` | L0 | — | `events:DisableRule` | — | none | control |
 | `EnableRule` | L0 | — | `events:EnableRule` | — | none | control |
 | `ListApiDestinations` | L0 | — | `events:ListApiDestinations` | — | none | control |
@@ -2059,18 +2059,18 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `ListPartnerEventSources` | L0 | — | `events:ListPartnerEventSources` | — | none | control |
 | `ListReplays` | L0 | — | `events:ListReplays` | — | none | control |
 | `ListRuleNamesByTarget` | L0 | — | `events:ListRuleNamesByTarget` | — | none | control |
-| `ListRules` | L1 | ✔ | `events:ListRules` | rule:List | none | control |
-| `ListTagsForResource` | L1 | ✔ | `events:ListTagsForResource` | rule:Read | none | control |
-| `ListTargetsByRule` | L1 | ✔ | `events:ListTargetsByRule` | rule:Read | none | control |
+| `ListRules` | L2 | ✔ | `events:ListRules` | rule:List | none | control |
+| `ListTagsForResource` | L2 | ✔ | `events:ListTagsForResource` | rule:Read | none | control |
+| `ListTargetsByRule` | L2 | ✔ | `events:ListTargetsByRule` | rule:Read | none | control |
 | `PutEvents` | L2 | ✔ | `events:PutEvents` | custom | none | data |
 | `PutPartnerEvents` | L0 | — | `events:PutPartnerEvents` | — | none | control |
 | `PutPermission` | L0 | — | `events:PutPermission` | — | none | control |
-| `PutRule` | L1 | ✔ | `events:PutRule` | rule:Upsert | none | control |
-| `PutTargets` | L1 | ✔ | `events:PutTargets` | rule:Update | none | control |
+| `PutRule` | L2 | ✔ | `events:PutRule` | rule:Upsert | none | control |
+| `PutTargets` | L2 | ✔ | `events:PutTargets` | rule:Update | none | control |
 | `RemovePermission` | L0 | — | `events:RemovePermission` | — | none | control |
-| `RemoveTargets` | L1 | ✔ | `events:RemoveTargets` | rule:Update | none | control |
+| `RemoveTargets` | L2 | ✔ | `events:RemoveTargets` | rule:Update | none | control |
 | `StartReplay` | L0 | — | `events:StartReplay` | — | none | control |
-| `TagResource` | L1 | ✔ | `events:TagResource` | rule:Update | none | control |
+| `TagResource` | L2 | ✔ | `events:TagResource` | rule:Update | none | control |
 | `TestEventPattern` | L2 | ✔ | `events:TestEventPattern` | custom | none | control |
 | `UntagResource` | L0 | — | `events:UntagResource` | — | none | control |
 | `UpdateApiDestination` | L0 | — | `events:UpdateApiDestination` | — | none | control |
@@ -2482,7 +2482,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `DeleteFunction` | L2 | ✔ | `lambda:DeleteFunction` | custom | none | control |
 | `DeleteFunctionCodeSigningConfig` | L0 | — | `lambda:DeleteFunctionCodeSigningConfig` | — | none | control |
 | `DeleteFunctionConcurrency` | L2 | ✔ | `lambda:DeleteFunctionConcurrency` | custom | none | control |
-| `DeleteFunctionEventInvokeConfig` | L1 | ✔ | `lambda:DeleteFunctionEventInvokeConfig` | custom | none | control |
+| `DeleteFunctionEventInvokeConfig` | L2 | ✔ | `lambda:DeleteFunctionEventInvokeConfig` | custom | none | control |
 | `DeleteFunctionUrlConfig` | L2 | ✔ | `lambda:DeleteFunctionUrlConfig` | custom | none | control |
 | `DeleteLayer` | L0 | — | `lambda:DeleteLayer` | — | none | control |
 | `DeleteLayerVersion` | L0 | — | `lambda:DeleteLayerVersion` | — | none | control |
@@ -2501,7 +2501,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `GetFunctionCodeSigningConfig` | L1 | ✔ | `lambda:GetFunctionCodeSigningConfig` | function:Read | none | control |
 | `GetFunctionConcurrency` | L2 | ✔ | `lambda:GetFunctionConcurrency` | custom | none | control |
 | `GetFunctionConfiguration` | L2 | ✔ | `lambda:GetFunctionConfiguration` | custom | none | control |
-| `GetFunctionEventInvokeConfig` | L1 | ✔ | `lambda:GetFunctionEventInvokeConfig` | custom | none | control |
+| `GetFunctionEventInvokeConfig` | L2 | ✔ | `lambda:GetFunctionEventInvokeConfig` | custom | none | control |
 | `GetFunctionRecursionConfig` | L1 | ✔ | `lambda:GetFunctionRecursionConfig` | function:Read | none | control |
 | `GetFunctionScalingConfig` | L0 | — | `lambda:GetFunctionScalingConfig` | — | none | control |
 | `GetFunctionUrlConfig` | L2 | ✔ | `lambda:GetFunctionUrlConfig` | custom | none | control |
@@ -2522,7 +2522,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `ListDurableExecutionJobs` | L0 | — | `lambda:ListDurableExecutionJobs` | — | none | control |
 | `ListDurableExecutionsByFunction` | L0 | — | `lambda:ListDurableExecutionsByFunction` | — | none | control |
 | `ListEventSourceMappings` | L2 | ✔ | `lambda:ListEventSourceMappings` | custom | none | control |
-| `ListFunctionEventInvokeConfigs` | L1 | ✔ | `lambda:ListFunctionEventInvokeConfigs` | custom | none | control |
+| `ListFunctionEventInvokeConfigs` | L2 | ✔ | `lambda:ListFunctionEventInvokeConfigs` | custom | none | control |
 | `ListFunctionUrlConfigs` | L2 | ✔ | `lambda:ListFunctionUrlConfigs` | custom | none | control |
 | `ListFunctionVersionsByCapacityProvider` | L0 | — | `lambda:ListFunctionVersionsByCapacityProvider` | — | none | control |
 | `ListFunctions` | L2 | ✔ | `lambda:ListFunctions` | function:List | none | control |
@@ -2537,7 +2537,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `PublishVersion` | L2 | ✔ | `lambda:PublishVersion` | custom | none | control |
 | `PutFunctionCodeSigningConfig` | L0 | — | `lambda:PutFunctionCodeSigningConfig` | — | none | control |
 | `PutFunctionConcurrency` | L2 | ✔ | `lambda:PutFunctionConcurrency` | custom | none | control |
-| `PutFunctionEventInvokeConfig` | L1 | ✔ | `lambda:PutFunctionEventInvokeConfig` | custom | none | control |
+| `PutFunctionEventInvokeConfig` | L2 | ✔ | `lambda:PutFunctionEventInvokeConfig` | custom | none | control |
 | `PutFunctionRecursionConfig` | L0 | — | `lambda:PutFunctionRecursionConfig` | — | none | control |
 | `PutFunctionScalingConfig` | L0 | — | `lambda:PutFunctionScalingConfig` | — | none | control |
 | `PutProvisionedConcurrencyConfig` | L0 | — | `lambda:PutProvisionedConcurrencyConfig` | — | none | control |
@@ -2559,7 +2559,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `UpdateEventSourceMapping` | L2 | ✔ | `lambda:UpdateEventSourceMapping` | custom | none | control |
 | `UpdateFunctionCode` | L2 | ✔ | `lambda:UpdateFunctionCode` | custom | none | control |
 | `UpdateFunctionConfiguration` | L2 | ✔ | `lambda:UpdateFunctionConfiguration` | function:Update | none | control |
-| `UpdateFunctionEventInvokeConfig` | L1 | ✔ | `lambda:UpdateFunctionEventInvokeConfig` | custom | none | control |
+| `UpdateFunctionEventInvokeConfig` | L2 | ✔ | `lambda:UpdateFunctionEventInvokeConfig` | custom | none | control |
 | `UpdateFunctionUrlConfig` | L2 | ✔ | `lambda:UpdateFunctionUrlConfig` | custom | none | control |
 | `UpdateLayer` | L0 | — | `lambda:UpdateLayer` | — | none | control |
 
@@ -2573,7 +2573,7 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `AssociateSourceToS3TableIntegration` | L0 | — | `logs:AssociateSourceToS3TableIntegration` | — | none | control |
 | `CancelExportTask` | L0 | — | `logs:CancelExportTask` | — | none | control |
 | `CancelImportTask` | L0 | — | `logs:CancelImportTask` | — | none | control |
-| `CreateDelivery` | L1 | ✔ | `logs:CreateDelivery` | custom | none | control |
+| `CreateDelivery` | L2 | ✔ | `logs:CreateDelivery` | custom | none | control |
 | `CreateExportTask` | L0 | — | `logs:CreateExportTask` | — | none | control |
 | `CreateImportTask` | L0 | — | `logs:CreateImportTask` | — | none | control |
 | `CreateLogAnomalyDetector` | L0 | — | `logs:CreateLogAnomalyDetector` | — | none | control |
@@ -2583,10 +2583,10 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `CreateScheduledQuery` | L0 | — | `logs:CreateScheduledQuery` | — | none | control |
 | `DeleteAccountPolicy` | L0 | — | `logs:DeleteAccountPolicy` | — | none | control |
 | `DeleteDataProtectionPolicy` | L0 | — | `logs:DeleteDataProtectionPolicy` | — | none | control |
-| `DeleteDelivery` | L1 | ✔ | `logs:DeleteDelivery` | custom | none | control |
-| `DeleteDeliveryDestination` | L1 | ✔ | `logs:DeleteDeliveryDestination` | custom | none | control |
-| `DeleteDeliveryDestinationPolicy` | L1 | ✔ | `logs:DeleteDeliveryDestinationPolicy` | custom | none | control |
-| `DeleteDeliverySource` | L1 | ✔ | `logs:DeleteDeliverySource` | custom | none | control |
+| `DeleteDelivery` | L2 | ✔ | `logs:DeleteDelivery` | custom | none | control |
+| `DeleteDeliveryDestination` | L2 | ✔ | `logs:DeleteDeliveryDestination` | custom | none | control |
+| `DeleteDeliveryDestinationPolicy` | L2 | ✔ | `logs:DeleteDeliveryDestinationPolicy` | custom | none | control |
+| `DeleteDeliverySource` | L2 | ✔ | `logs:DeleteDeliverySource` | custom | none | control |
 | `DeleteDestination` | L0 | — | `logs:DeleteDestination` | — | none | control |
 | `DeleteIndexPolicy` | L0 | — | `logs:DeleteIndexPolicy` | — | none | control |
 | `DeleteIntegration` | L0 | — | `logs:DeleteIntegration` | — | none | control |
@@ -2597,16 +2597,16 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `DeleteMetricFilter` | L2 | ✔ | `logs:DeleteMetricFilter` | custom | none | control |
 | `DeleteQueryDefinition` | L0 | — | `logs:DeleteQueryDefinition` | — | none | control |
 | `DeleteResourcePolicy` | L0 | — | `logs:DeleteResourcePolicy` | — | none | control |
-| `DeleteRetentionPolicy` | L1 | ✔ | `logs:DeleteRetentionPolicy` | log_group:Update | none | control |
+| `DeleteRetentionPolicy` | L2 | ✔ | `logs:DeleteRetentionPolicy` | log_group:Update | none | control |
 | `DeleteScheduledQuery` | L0 | — | `logs:DeleteScheduledQuery` | — | none | control |
-| `DeleteSubscriptionFilter` | L1 | ✔ | `logs:DeleteSubscriptionFilter` | custom | none | control |
+| `DeleteSubscriptionFilter` | L2 | ✔ | `logs:DeleteSubscriptionFilter` | custom | none | control |
 | `DeleteSyslogConfiguration` | L0 | — | `logs:DeleteSyslogConfiguration` | — | none | control |
 | `DeleteTransformer` | L0 | — | `logs:DeleteTransformer` | — | none | control |
 | `DescribeAccountPolicies` | L0 | — | `logs:DescribeAccountPolicies` | — | none | control |
 | `DescribeConfigurationTemplates` | L0 | — | `logs:DescribeConfigurationTemplates` | — | none | control |
-| `DescribeDeliveries` | L1 | ✔ | `logs:DescribeDeliveries` | custom | none | control |
-| `DescribeDeliveryDestinations` | L1 | ✔ | `logs:DescribeDeliveryDestinations` | custom | none | control |
-| `DescribeDeliverySources` | L1 | ✔ | `logs:DescribeDeliverySources` | custom | none | control |
+| `DescribeDeliveries` | L2 | ✔ | `logs:DescribeDeliveries` | custom | none | control |
+| `DescribeDeliveryDestinations` | L2 | ✔ | `logs:DescribeDeliveryDestinations` | custom | none | control |
+| `DescribeDeliverySources` | L2 | ✔ | `logs:DescribeDeliverySources` | custom | none | control |
 | `DescribeDestinations` | L0 | — | `logs:DescribeDestinations` | — | none | control |
 | `DescribeExportTasks` | L0 | — | `logs:DescribeExportTasks` | — | none | control |
 | `DescribeFieldIndexes` | L0 | — | `logs:DescribeFieldIndexes` | — | none | control |
@@ -2620,15 +2620,15 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `DescribeQueries` | L0 | — | `logs:DescribeQueries` | — | none | control |
 | `DescribeQueryDefinitions` | L0 | — | `logs:DescribeQueryDefinitions` | — | none | control |
 | `DescribeResourcePolicies` | L0 | — | `logs:DescribeResourcePolicies` | — | none | control |
-| `DescribeSubscriptionFilters` | L1 | ✔ | `logs:DescribeSubscriptionFilters` | custom | none | control |
+| `DescribeSubscriptionFilters` | L2 | ✔ | `logs:DescribeSubscriptionFilters` | custom | none | control |
 | `DisassociateKmsKey` | L0 | — | `logs:DisassociateKmsKey` | — | none | control |
 | `DisassociateSourceFromS3TableIntegration` | L0 | — | `logs:DisassociateSourceFromS3TableIntegration` | — | none | control |
 | `FilterLogEvents` | L2 | ✔ | `logs:FilterLogEvents` | custom | none | control |
 | `GetDataProtectionPolicy` | L0 | — | `logs:GetDataProtectionPolicy` | — | none | control |
-| `GetDelivery` | L1 | ✔ | `logs:GetDelivery` | custom | none | control |
-| `GetDeliveryDestination` | L1 | ✔ | `logs:GetDeliveryDestination` | custom | none | control |
-| `GetDeliveryDestinationPolicy` | L1 | ✔ | `logs:GetDeliveryDestinationPolicy` | custom | none | control |
-| `GetDeliverySource` | L1 | ✔ | `logs:GetDeliverySource` | custom | none | control |
+| `GetDelivery` | L2 | ✔ | `logs:GetDelivery` | custom | none | control |
+| `GetDeliveryDestination` | L2 | ✔ | `logs:GetDeliveryDestination` | custom | none | control |
+| `GetDeliveryDestinationPolicy` | L2 | ✔ | `logs:GetDeliveryDestinationPolicy` | custom | none | control |
+| `GetDeliverySource` | L2 | ✔ | `logs:GetDeliverySource` | custom | none | control |
 | `GetIntegration` | L0 | — | `logs:GetIntegration` | — | none | control |
 | `GetLogAnomalyDetector` | L0 | — | `logs:GetLogAnomalyDetector` | — | none | control |
 | `GetLogEvents` | L2 | ✔ | `logs:GetLogEvents` | custom | none | control |
@@ -2651,14 +2651,14 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `ListScheduledQueries` | L0 | — | `logs:ListScheduledQueries` | — | none | control |
 | `ListSourcesForS3TableIntegration` | L0 | — | `logs:ListSourcesForS3TableIntegration` | — | none | control |
 | `ListSyslogConfigurations` | L0 | — | `logs:ListSyslogConfigurations` | — | none | control |
-| `ListTagsForResource` | L1 | ✔ | `logs:ListTagsForResource` | log_group:Read | none | control |
-| `ListTagsLogGroup` | L1 | ✔ | `logs:ListTagsLogGroup` | log_group:Read | none | control |
+| `ListTagsForResource` | L2 | ✔ | `logs:ListTagsForResource` | log_group:Read | none | control |
+| `ListTagsLogGroup` | L2 | ✔ | `logs:ListTagsLogGroup` | log_group:Read | none | control |
 | `PutAccountPolicy` | L0 | — | `logs:PutAccountPolicy` | — | none | control |
 | `PutBearerTokenAuthentication` | L0 | — | `logs:PutBearerTokenAuthentication` | — | none | control |
 | `PutDataProtectionPolicy` | L0 | — | `logs:PutDataProtectionPolicy` | — | none | control |
-| `PutDeliveryDestination` | L1 | ✔ | `logs:PutDeliveryDestination` | custom | none | control |
-| `PutDeliveryDestinationPolicy` | L1 | ✔ | `logs:PutDeliveryDestinationPolicy` | custom | none | control |
-| `PutDeliverySource` | L1 | ✔ | `logs:PutDeliverySource` | custom | none | control |
+| `PutDeliveryDestination` | L2 | ✔ | `logs:PutDeliveryDestination` | custom | none | control |
+| `PutDeliveryDestinationPolicy` | L2 | ✔ | `logs:PutDeliveryDestinationPolicy` | custom | none | control |
+| `PutDeliverySource` | L2 | ✔ | `logs:PutDeliverySource` | custom | none | control |
 | `PutDestination` | L0 | — | `logs:PutDestination` | — | none | control |
 | `PutDestinationPolicy` | L0 | — | `logs:PutDestinationPolicy` | — | none | control |
 | `PutIndexPolicy` | L0 | — | `logs:PutIndexPolicy` | — | none | control |
@@ -2670,20 +2670,20 @@ CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smit
 | `PutResourcePolicy` | L0 | — | `logs:PutResourcePolicy` | — | none | control |
 | `PutRetentionPolicy` | L2 | ✔ | `logs:PutRetentionPolicy` | log_group:Update | none | control |
 | `PutStorageTierPolicy` | L0 | — | `logs:PutStorageTierPolicy` | — | none | control |
-| `PutSubscriptionFilter` | L1 | ✔ | `logs:PutSubscriptionFilter` | custom | none | control |
+| `PutSubscriptionFilter` | L2 | ✔ | `logs:PutSubscriptionFilter` | custom | none | control |
 | `PutSyslogConfiguration` | L0 | — | `logs:PutSyslogConfiguration` | — | none | control |
 | `PutTransformer` | L0 | — | `logs:PutTransformer` | — | none | control |
 | `StartLiveTail` | L0 | — | `logs:StartLiveTail` | — | none | control |
 | `StartQuery` | L0 | — | `logs:StartQuery` | — | none | control |
 | `StopQuery` | L0 | — | `logs:StopQuery` | — | none | control |
-| `TagLogGroup` | L1 | ✔ | `logs:TagLogGroup` | log_group:Update | none | control |
-| `TagResource` | L1 | ✔ | `logs:TagResource` | log_group:Update | none | control |
+| `TagLogGroup` | L2 | ✔ | `logs:TagLogGroup` | log_group:Update | none | control |
+| `TagResource` | L2 | ✔ | `logs:TagResource` | log_group:Update | none | control |
 | `TestMetricFilter` | L2 | ✔ | `logs:TestMetricFilter` | custom | none | control |
 | `TestTransformer` | L0 | — | `logs:TestTransformer` | — | none | control |
 | `UntagLogGroup` | L0 | — | `logs:UntagLogGroup` | — | none | control |
 | `UntagResource` | L0 | — | `logs:UntagResource` | — | none | control |
 | `UpdateAnomaly` | L0 | — | `logs:UpdateAnomaly` | — | none | control |
-| `UpdateDeliveryConfiguration` | L1 | ✔ | `logs:UpdateDeliveryConfiguration` | custom | none | control |
+| `UpdateDeliveryConfiguration` | L2 | ✔ | `logs:UpdateDeliveryConfiguration` | custom | none | control |
 | `UpdateLogAnomalyDetector` | L0 | — | `logs:UpdateLogAnomalyDetector` | — | none | control |
 | `UpdateLookupTable` | L0 | — | `logs:UpdateLookupTable` | — | none | control |
 | `UpdateScheduledQuery` | L0 | — | `logs:UpdateScheduledQuery` | — | none | control |
@@ -3330,16 +3330,16 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `GetPlatformApplicationAttributes` | L0 | — | `sns:GetPlatformApplicationAttributes` | — | none | control |
 | `GetSMSAttributes` | L0 | — | `sns:GetSMSAttributes` | — | none | control |
 | `GetSMSSandboxAccountStatus` | L0 | — | `sns:GetSMSSandboxAccountStatus` | — | none | control |
-| `GetSubscriptionAttributes` | L1 | ✔ | `sns:GetSubscriptionAttributes` | subscription:Read | none | control |
+| `GetSubscriptionAttributes` | L2 | ✔ | `sns:GetSubscriptionAttributes` | subscription:Read | none | control |
 | `GetTopicAttributes` | L1 | ✔ | `sns:GetTopicAttributes` | topic:Read | none | control |
 | `ListEndpointsByPlatformApplication` | L0 | — | `sns:ListEndpointsByPlatformApplication` | — | none | control |
 | `ListOriginationNumbers` | L0 | — | `sns:ListOriginationNumbers` | — | none | control |
 | `ListPhoneNumbersOptedOut` | L0 | — | `sns:ListPhoneNumbersOptedOut` | — | none | control |
 | `ListPlatformApplications` | L0 | — | `sns:ListPlatformApplications` | — | none | control |
 | `ListSMSSandboxPhoneNumbers` | L0 | — | `sns:ListSMSSandboxPhoneNumbers` | — | none | control |
-| `ListSubscriptions` | L1 | ✔ | `sns:ListSubscriptions` | subscription:List | none | control |
-| `ListSubscriptionsByTopic` | L1 | ✔ | `sns:ListSubscriptionsByTopic` | subscription:List | none | control |
-| `ListTagsForResource` | L1 | ✔ | `sns:ListTagsForResource` | topic:Read | none | control |
+| `ListSubscriptions` | L2 | ✔ | `sns:ListSubscriptions` | subscription:List | none | control |
+| `ListSubscriptionsByTopic` | L2 | ✔ | `sns:ListSubscriptionsByTopic` | subscription:List | none | control |
+| `ListTagsForResource` | L2 | ✔ | `sns:ListTagsForResource` | topic:Read | none | control |
 | `ListTopics` | L1 | ✔ | `sns:ListTopics` | topic:List | none | control |
 | `OptInPhoneNumber` | L0 | — | `sns:OptInPhoneNumber` | — | none | control |
 | `Publish` | L2 | ✔ | `sns:Publish` | custom | none | data |
@@ -3349,11 +3349,11 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `SetEndpointAttributes` | L0 | — | `sns:SetEndpointAttributes` | — | none | control |
 | `SetPlatformApplicationAttributes` | L0 | — | `sns:SetPlatformApplicationAttributes` | — | none | control |
 | `SetSMSAttributes` | L0 | — | `sns:SetSMSAttributes` | — | none | control |
-| `SetSubscriptionAttributes` | L1 | ✔ | `sns:SetSubscriptionAttributes` | subscription:Update | none | control |
-| `SetTopicAttributes` | L1 | ✔ | `sns:SetTopicAttributes` | topic:Update | none | control |
-| `Subscribe` | L1 | ✔ | `sns:Subscribe` | subscription:Create | none | control |
-| `TagResource` | L1 | ✔ | `sns:TagResource` | topic:Update | none | control |
-| `Unsubscribe` | L1 | ✔ | `sns:Unsubscribe` | subscription:Delete | none | control |
+| `SetSubscriptionAttributes` | L2 | ✔ | `sns:SetSubscriptionAttributes` | subscription:Update | none | control |
+| `SetTopicAttributes` | L2 | ✔ | `sns:SetTopicAttributes` | topic:Update | none | control |
+| `Subscribe` | L2 | ✔ | `sns:Subscribe` | subscription:Create | none | control |
+| `TagResource` | L2 | ✔ | `sns:TagResource` | topic:Update | none | control |
+| `Unsubscribe` | L2 | ✔ | `sns:Unsubscribe` | subscription:Delete | none | control |
 | `UntagResource` | L0 | — | `sns:UntagResource` | — | none | control |
 | `VerifySMSSandboxPhoneNumber` | L0 | — | `sns:VerifySMSSandboxPhoneNumber` | — | none | control |
 
@@ -3367,24 +3367,24 @@ Simple Queue Service — `mcle-svc-aws-sqs` — spec `specs/aws/api/sqs.json` (s
 | `CancelMessageMoveTask` | L2 | ✔ | `sqs:CancelMessageMoveTask` | custom | none | control |
 | `ChangeMessageVisibility` | L2 | ✔ | `sqs:ChangeMessageVisibility` | custom | none | data |
 | `ChangeMessageVisibilityBatch` | L2 | ✔ | `sqs:ChangeMessageVisibilityBatch` | custom | none | data |
-| `CreateQueue` | L1 | ✔ | `sqs:CreateQueue` | queue:Create | none | control |
+| `CreateQueue` | L2 | ✔ | `sqs:CreateQueue` | queue:Create | none | control |
 | `DeleteMessage` | L2 | ✔ | `sqs:DeleteMessage` | custom | none | data |
 | `DeleteMessageBatch` | L2 | ✔ | `sqs:DeleteMessageBatch` | custom | none | data |
-| `DeleteQueue` | L1 | ✔ | `sqs:DeleteQueue` | queue:Delete | none | control |
-| `GetQueueAttributes` | L1 | ✔ | `sqs:GetQueueAttributes` | queue:Read | none | control |
-| `GetQueueUrl` | L1 | ✔ | `sqs:GetQueueUrl` | queue:Read | none | control |
+| `DeleteQueue` | L2 | ✔ | `sqs:DeleteQueue` | queue:Delete | none | control |
+| `GetQueueAttributes` | L2 | ✔ | `sqs:GetQueueAttributes` | queue:Read | none | control |
+| `GetQueueUrl` | L2 | ✔ | `sqs:GetQueueUrl` | queue:Read | none | control |
 | `ListDeadLetterSourceQueues` | L2 | ✔ | `sqs:ListDeadLetterSourceQueues` | custom | none | control |
 | `ListMessageMoveTasks` | L2 | ✔ | `sqs:ListMessageMoveTasks` | custom | none | control |
-| `ListQueueTags` | L1 | ✔ | `sqs:ListQueueTags` | queue:Read | none | control |
-| `ListQueues` | L1 | ✔ | `sqs:ListQueues` | queue:List | none | control |
+| `ListQueueTags` | L2 | ✔ | `sqs:ListQueueTags` | queue:Read | none | control |
+| `ListQueues` | L2 | ✔ | `sqs:ListQueues` | queue:List | none | control |
 | `PurgeQueue` | L2 | ✔ | `sqs:PurgeQueue` | custom | none | control |
 | `ReceiveMessage` | L2 | ✔ | `sqs:ReceiveMessage` | custom | none | data |
 | `RemovePermission` | L0 | — | `sqs:RemovePermission` | — | none | control |
 | `SendMessage` | L2 | ✔ | `sqs:SendMessage` | custom | none | data |
 | `SendMessageBatch` | L2 | ✔ | `sqs:SendMessageBatch` | custom | none | data |
-| `SetQueueAttributes` | L1 | ✔ | `sqs:SetQueueAttributes` | queue:Update | none | control |
+| `SetQueueAttributes` | L2 | ✔ | `sqs:SetQueueAttributes` | queue:Update | none | control |
 | `StartMessageMoveTask` | L2 | ✔ | `sqs:StartMessageMoveTask` | custom | none | control |
-| `TagQueue` | L1 | ✔ | `sqs:TagQueue` | queue:Update | none | control |
+| `TagQueue` | L2 | ✔ | `sqs:TagQueue` | queue:Update | none | control |
 | `UntagQueue` | L0 | — | `sqs:UntagQueue` | — | none | control |
 
 ### aws-ssm

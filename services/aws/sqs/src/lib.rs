@@ -63,6 +63,11 @@ impl ServiceFacade for Sqs {
         let out = if meta.crud.is_none() {
             self.message_op(ctx, meta.name, &input).await
         } else {
+            if meta.name == "CreateQueue" {
+                if let Some(existing) = self.same_queue(ctx, &input).await {
+                    return Ok(existing);
+                }
+            }
             let keep = input.clone();
             match self.generic.serve(ctx, meta, input).await {
                 Ok(mut out) => {
@@ -76,6 +81,50 @@ impl ServiceFacade for Sqs {
             }
         };
         out.map_err(shape_error)
+    }
+}
+
+impl Sqs {
+    /// CreateQueue on an existing queue succeeds when every given attribute matches.
+    async fn same_queue(&self, ctx: &RequestContext, input: &OpInput) -> Option<OpOutput> {
+        let name = input.body_str("QueueName")?;
+        let op = |n: &str| gen::OPS.iter().find(|m| m.name == n);
+        let sub = |body: serde_json::Value| OpInput {
+            raw: body.to_string().into(),
+            body,
+            ..input.clone()
+        };
+        let (account, region) = messages::scope(ctx);
+        let cfg = self
+            .queues
+            .configure(
+                &ctx.sandbox,
+                &messages::key(&account, &region, name),
+                |_| {},
+            )
+            .ok()?;
+        let url = cfg.meta["url"].as_str()?.to_string();
+        let attrs_out = self
+            .generic
+            .serve(
+                ctx,
+                op("GetQueueAttributes")?,
+                sub(serde_json::json!({ "QueueUrl": url, "AttributeNames": ["All"] })),
+            )
+            .await
+            .ok()?;
+        let Body::Json(a) = &attrs_out.body else {
+            return None;
+        };
+        let want = input.body.get("Attributes").and_then(|v| v.as_object());
+        let same = want.is_none_or(|w| {
+            w.iter()
+                .all(|(k, v)| a["Attributes"][k].as_str() == v.as_str())
+        });
+        same.then(|| OpOutput {
+            body: Body::Json(serde_json::json!({ "QueueUrl": url })),
+            ..attrs_out
+        })
     }
 }
 
@@ -129,7 +178,10 @@ const ERRORS: [(&str, &str); 14] = [
 
 /// SQS's JSON errors name the model's error shape; the query code goes in `queryError`.
 fn shape_error(e: CloudError) -> CloudError {
-    match ERRORS.iter().find(|(_, q)| *q == e.code) {
+    match ERRORS
+        .iter()
+        .find(|(shape, q)| *q == e.code || *shape == e.code)
+    {
         Some((shape, q)) => {
             let q = q.to_string();
             e.with_code(*shape)

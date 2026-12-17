@@ -8,9 +8,10 @@ mod bus;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_queue::QueueEngine;
 use mcle_sdk::{
-    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
+    RouteTable, ServiceFacade, ServiceManifest,
 };
+use serde_json::Value;
 use std::sync::Arc;
 
 /// Rules and their targets are CRUD records. PutEvents matches each event against the bus's
@@ -73,6 +74,56 @@ impl ServiceFacade for Events {
                 bus::check_pattern(p)?;
             }
         }
+        if meta.name == "PutRule" {
+            let name = input.body_str("Name").unwrap_or_default().to_string();
+            let mut out = self.generic.serve(ctx, meta, input).await?;
+            if let Body::Json(v) = &mut out.body {
+                v["RuleArn"] = bus::rule_arn(ctx, &name).into();
+            }
+            return Ok(out);
+        }
+        match meta.name {
+            "TagResource" => self.tag_resource(ctx, meta, input).await,
+            "ListRules" => {
+                let prefix = input.body_str("NamePrefix").unwrap_or_default().to_string();
+                let mut out = self.generic.serve(ctx, meta, input).await?;
+                if let Body::Json(v) = &mut out.body {
+                    if let Some(rules) = v.get_mut("Rules").and_then(|r| r.as_array_mut()) {
+                        rules
+                            .retain(|r| r["Name"].as_str().is_some_and(|n| n.starts_with(&prefix)));
+                    }
+                }
+                Ok(out)
+            }
+            _ => self.generic.serve(ctx, meta, input).await,
+        }
+    }
+}
+
+impl Events {
+    /// Merges the new tags into the rule's existing ones by key.
+    async fn tag_resource(
+        &self,
+        ctx: &RequestContext,
+        meta: &'static OpMeta,
+        mut input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let list = gen::OPS
+            .iter()
+            .find(|m| m.name == "ListTagsForResource")
+            .ok_or_else(|| CloudError::internal("ListTagsForResource missing"))?;
+        let current = self.generic.serve(ctx, list, input.clone()).await?;
+        let mut merged: Vec<Value> = match &current.body {
+            Body::Json(v) => v["Tags"].as_array().cloned().unwrap_or_default(),
+            _ => Vec::new(),
+        };
+        for t in input.body["Tags"].as_array().cloned().unwrap_or_default() {
+            match merged.iter_mut().find(|m| m["Key"] == t["Key"]) {
+                Some(m) => *m = t,
+                None => merged.push(t),
+            }
+        }
+        input.body["Tags"] = Value::Array(merged);
         self.generic.serve(ctx, meta, input).await
     }
 }

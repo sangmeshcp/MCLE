@@ -127,7 +127,8 @@ def test_sns_secrets_and_instance_profiles(sandbox):
     assert attrs["DisplayName"] == "Shown" and json.loads(attrs["Policy"])["Version"] == "2008-10-17"
     assert sns.list_tags_for_resource(ResourceArn=arn)["Tags"] == [{"Key": "a", "Value": "1"}]
     sns.tag_resource(ResourceArn=arn, Tags=[{"Key": "b", "Value": "2"}])
-    assert sns.list_tags_for_resource(ResourceArn=arn)["Tags"] == [{"Key": "b", "Value": "2"}]
+    tags = sns.list_tags_for_resource(ResourceArn=arn)["Tags"]
+    assert sorted((t["Key"], t["Value"]) for t in tags) == [("a", "1"), ("b", "2")]
 
     sm = client(url, "secretsmanager", sb["access_key"])
     sm.create_secret(Name="attr-secret", SecretString="x")

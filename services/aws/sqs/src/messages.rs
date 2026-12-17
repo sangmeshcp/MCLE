@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 
 const MAX_WAIT: u64 = 20;
 
-fn scope(ctx: &RequestContext) -> (String, String) {
+pub(crate) fn scope(ctx: &RequestContext) -> (String, String) {
     match &ctx.scope {
         Scope::Aws { account, region } => (account.clone(), region.clone()),
         _ => ("000000000000".into(), "us-east-1".into()),
@@ -223,6 +223,35 @@ impl Sqs {
                 self.queues
                     .remove(&ctx.sandbox, &key(&account, &region, name));
             }
+            "ListQueues" => {
+                let prefix = input.body_str("QueueNamePrefix").unwrap_or_default();
+                let mut urls: Vec<String> = strings(&out["QueueUrls"])
+                    .into_iter()
+                    .filter(|u| u.rsplit('/').next().is_some_and(|n| n.starts_with(prefix)))
+                    .collect();
+                urls.sort();
+                let start = input
+                    .body_str("NextToken")
+                    .and_then(|t| t.parse::<usize>().ok())
+                    .unwrap_or(0)
+                    .min(urls.len());
+                let max = num(&input.body["MaxResults"])
+                    .filter(|n| *n > 0)
+                    .unwrap_or(1000) as usize;
+                let end = (start + max).min(urls.len());
+                let more = end < urls.len();
+                let page = urls[start..end].to_vec();
+                if let Some(o) = out.as_object_mut() {
+                    o.remove("QueueUrls");
+                    o.remove("NextToken");
+                    if !page.is_empty() {
+                        o.insert("QueueUrls".into(), json!(page));
+                    }
+                    if more {
+                        o.insert("NextToken".into(), json!(end.to_string()));
+                    }
+                }
+            }
             "GetQueueAttributes" => {
                 let (k, _) = self.queue(ctx, input)?;
                 let s = self.queues.stats(&ctx.sandbox, &k).map_err(engine_err)?;
@@ -231,6 +260,10 @@ impl Sqs {
                         if attrs.get(name).and_then(Value::as_str) == Some("") {
                             attrs.remove(name);
                         }
+                    }
+                    let wanted = strings(&input.body["AttributeNames"]);
+                    if !wanted.iter().any(|n| n == "All") {
+                        attrs.retain(|k, _| wanted.iter().any(|n| n == k));
                     }
                     for (name, n) in [
                         ("ApproximateNumberOfMessages", s.visible),

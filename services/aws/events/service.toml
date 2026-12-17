@@ -48,31 +48,31 @@ not_found_code = "ResourceNotFoundException"
 
 [ops.PutRule]
 crud = "rule:upsert"
-level = "L1"
+level = "L2"
 [ops.DescribeRule]
 crud = "rule:read"
-level = "L1"
+level = "L2"
 [ops.ListRules]
 crud = "rule:list"
-level = "L1"
+level = "L2"
 [ops.DeleteRule]
 crud = "rule:delete"
-level = "L1"
+level = "L2"
 [ops.PutTargets]
 crud = "rule:update"
-level = "L1"
+level = "L2"
 [ops.RemoveTargets]
 crud = "rule:update"
-level = "L1"
+level = "L2"
 [ops.ListTargetsByRule]
 crud = "rule:read"
-level = "L1"
+level = "L2"
 [ops.ListTagsForResource]
 crud = "rule:read"
-level = "L1"
+level = "L2"
 [ops.TagResource]
 crud = "rule:update"
-level = "L1"
+level = "L2"
 [ops.PutEvents]
 custom = true
 level = "L2"

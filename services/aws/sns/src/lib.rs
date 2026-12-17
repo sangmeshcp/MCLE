@@ -68,7 +68,12 @@ impl ServiceFacade for Sns {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
-        if meta.crud.is_none() {
+        if meta.crud.is_none()
+            || matches!(
+                meta.name,
+                "ListSubscriptionsByTopic" | "ListTagsForResource" | "TagResource"
+            )
+        {
             return self.custom(ctx, meta.name, &input);
         }
         self.before_crud(ctx, meta.name, &input)?;
