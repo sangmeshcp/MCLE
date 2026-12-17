@@ -749,6 +749,26 @@ pub struct MetricTransformation {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct OtlpDestinationConfiguration {
+    #[serde(rename = "authentication", skip_serializing_if = "Option::is_none")]
+    pub authentication: Option<serde_json::Value>,
+    #[serde(rename = "endpoint", skip_serializing_if = "Option::is_none")]
+    pub endpoint: Option<String>,
+    #[serde(rename = "headers", skip_serializing_if = "Option::is_none")]
+    pub headers: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "logsEndpoint", skip_serializing_if = "Option::is_none")]
+    pub logs_endpoint: Option<String>,
+    #[serde(
+        rename = "maxPayloadSizeInBytes",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_payload_size_in_bytes: Option<i64>,
+    #[serde(rename = "tracesEndpoint", skip_serializing_if = "Option::is_none")]
+    pub traces_endpoint: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct OutputLogEvent {
     #[serde(rename = "ingestionTime", skip_serializing_if = "Option::is_none")]
     pub ingestion_time: Option<i64>,
@@ -942,6 +962,8 @@ pub struct PutSubscriptionFilterRequest {
     pub filter_pattern: Option<String>,
     #[serde(rename = "logGroupName", skip_serializing_if = "Option::is_none")]
     pub log_group_name: Option<String>,
+    #[serde(rename = "otlpDestination", skip_serializing_if = "Option::is_none")]
+    pub otlp_destination: Option<Box<OtlpDestinationConfiguration>>,
     #[serde(rename = "roleArn", skip_serializing_if = "Option::is_none")]
     pub role_arn: Option<String>,
 }
@@ -1021,6 +1043,8 @@ pub struct SubscriptionFilter {
     pub filter_pattern: Option<String>,
     #[serde(rename = "logGroupName", skip_serializing_if = "Option::is_none")]
     pub log_group_name: Option<String>,
+    #[serde(rename = "otlpDestination", skip_serializing_if = "Option::is_none")]
+    pub otlp_destination: Option<Box<OtlpDestinationConfiguration>>,
     #[serde(rename = "roleArn", skip_serializing_if = "Option::is_none")]
     pub role_arn: Option<String>,
 }

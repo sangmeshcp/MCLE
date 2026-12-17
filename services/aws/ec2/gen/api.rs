@@ -5213,6 +5213,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn modify_security_group_attribute(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn modify_security_group_rules(
         &self,
         ctx: &RequestContext,
@@ -5823,6 +5830,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn reset_network_interface_attribute(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn reset_security_group_attribute(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -11459,6 +11473,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::MODIFY_SECURITY_GROUP_ATTRIBUTE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.modify_security_group_attribute(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::MODIFY_SECURITY_GROUP_RULES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -12099,6 +12120,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.reset_network_interface_attribute(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::RESET_SECURITY_GROUP_ATTRIBUTE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.reset_security_group_attribute(ctx, Request { body, raw: input })
                     .await?,
             )
         }
