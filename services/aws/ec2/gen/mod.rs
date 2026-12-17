@@ -763,133 +763,135 @@ pub mod op {
     pub const MODIFY_PUBLIC_IP_DNS_NAME_OPTIONS: OpId = OpId(740);
     pub const MODIFY_RESERVED_INSTANCES: OpId = OpId(741);
     pub const MODIFY_ROUTE_SERVER: OpId = OpId(742);
-    pub const MODIFY_SECURITY_GROUP_RULES: OpId = OpId(743);
-    pub const MODIFY_SNAPSHOT_ATTRIBUTE: OpId = OpId(744);
-    pub const MODIFY_SNAPSHOT_TIER: OpId = OpId(745);
-    pub const MODIFY_SPOT_FLEET_REQUEST: OpId = OpId(746);
-    pub const MODIFY_SUBNET_ATTRIBUTE: OpId = OpId(747);
-    pub const MODIFY_TRAFFIC_MIRROR_FILTER_NETWORK_SERVICES: OpId = OpId(748);
-    pub const MODIFY_TRAFFIC_MIRROR_FILTER_RULE: OpId = OpId(749);
-    pub const MODIFY_TRAFFIC_MIRROR_SESSION: OpId = OpId(750);
-    pub const MODIFY_TRANSIT_GATEWAY: OpId = OpId(751);
-    pub const MODIFY_TRANSIT_GATEWAY_ATTACHMENT_NAT_CONFIGURATION: OpId = OpId(752);
-    pub const MODIFY_TRANSIT_GATEWAY_METERING_POLICY: OpId = OpId(753);
-    pub const MODIFY_TRANSIT_GATEWAY_NETWORK_FUNCTION_ATTACHMENT: OpId = OpId(754);
-    pub const MODIFY_TRANSIT_GATEWAY_PEERING_ATTACHMENT: OpId = OpId(755);
-    pub const MODIFY_TRANSIT_GATEWAY_POLICY_TABLE_ENTRY: OpId = OpId(756);
-    pub const MODIFY_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCE: OpId = OpId(757);
-    pub const MODIFY_TRANSIT_GATEWAY_VPC_ATTACHMENT: OpId = OpId(758);
-    pub const MODIFY_VERIFIED_ACCESS_ENDPOINT: OpId = OpId(759);
-    pub const MODIFY_VERIFIED_ACCESS_ENDPOINT_POLICY: OpId = OpId(760);
-    pub const MODIFY_VERIFIED_ACCESS_GROUP: OpId = OpId(761);
-    pub const MODIFY_VERIFIED_ACCESS_GROUP_POLICY: OpId = OpId(762);
-    pub const MODIFY_VERIFIED_ACCESS_INSTANCE: OpId = OpId(763);
-    pub const MODIFY_VERIFIED_ACCESS_INSTANCE_LOGGING_CONFIGURATION: OpId = OpId(764);
-    pub const MODIFY_VERIFIED_ACCESS_TRUST_PROVIDER: OpId = OpId(765);
-    pub const MODIFY_VOLUME: OpId = OpId(766);
-    pub const MODIFY_VOLUME_ATTRIBUTE: OpId = OpId(767);
-    pub const MODIFY_VPC_ATTRIBUTE: OpId = OpId(768);
-    pub const MODIFY_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION: OpId = OpId(769);
-    pub const MODIFY_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS: OpId = OpId(770);
-    pub const MODIFY_VPC_ENCRYPTION_CONTROL: OpId = OpId(771);
-    pub const MODIFY_VPC_ENDPOINT: OpId = OpId(772);
-    pub const MODIFY_VPC_ENDPOINT_CONNECTION_NOTIFICATION: OpId = OpId(773);
-    pub const MODIFY_VPC_ENDPOINT_PAYER_RESPONSIBILITY: OpId = OpId(774);
-    pub const MODIFY_VPC_ENDPOINT_SERVICE_CONFIGURATION: OpId = OpId(775);
-    pub const MODIFY_VPC_ENDPOINT_SERVICE_PAYER_RESPONSIBILITY: OpId = OpId(776);
-    pub const MODIFY_VPC_ENDPOINT_SERVICE_PERMISSIONS: OpId = OpId(777);
-    pub const MODIFY_VPC_PEERING_CONNECTION_OPTIONS: OpId = OpId(778);
-    pub const MODIFY_VPC_TENANCY: OpId = OpId(779);
-    pub const MODIFY_VPN_CONNECTION: OpId = OpId(780);
-    pub const MODIFY_VPN_CONNECTION_OPTIONS: OpId = OpId(781);
-    pub const MODIFY_VPN_TUNNEL_CERTIFICATE: OpId = OpId(782);
-    pub const MODIFY_VPN_TUNNEL_OPTIONS: OpId = OpId(783);
-    pub const MONITOR_INSTANCES: OpId = OpId(784);
-    pub const MOVE_ADDRESS_TO_VPC: OpId = OpId(785);
-    pub const MOVE_BYOIP_CIDR_TO_IPAM: OpId = OpId(786);
-    pub const MOVE_CAPACITY_RESERVATION_INSTANCES: OpId = OpId(787);
-    pub const PROVISION_BYOIP_CIDR: OpId = OpId(788);
-    pub const PROVISION_IPAM_BYOASN: OpId = OpId(789);
-    pub const PROVISION_IPAM_POOL_CIDR: OpId = OpId(790);
-    pub const PROVISION_PUBLIC_IPV4_POOL_CIDR: OpId = OpId(791);
-    pub const PURCHASE_CAPACITY_BLOCK: OpId = OpId(792);
-    pub const PURCHASE_CAPACITY_BLOCK_EXTENSION: OpId = OpId(793);
-    pub const PURCHASE_HOST_RESERVATION: OpId = OpId(794);
-    pub const PURCHASE_RESERVED_INSTANCES_OFFERING: OpId = OpId(795);
-    pub const PURCHASE_SCHEDULED_INSTANCES: OpId = OpId(796);
-    pub const REBOOT_INSTANCES: OpId = OpId(797);
-    pub const REGISTER_IMAGE: OpId = OpId(798);
-    pub const REGISTER_INSTANCE_EVENT_NOTIFICATION_ATTRIBUTES: OpId = OpId(799);
-    pub const REGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_MEMBERS: OpId = OpId(800);
-    pub const REGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES: OpId = OpId(801);
-    pub const REJECT_CAPACITY_RESERVATION_BILLING_OWNERSHIP: OpId = OpId(802);
-    pub const REJECT_TRANSIT_GATEWAY_CLIENT_VPN_ATTACHMENT: OpId = OpId(803);
-    pub const REJECT_TRANSIT_GATEWAY_MULTICAST_DOMAIN_ASSOCIATIONS: OpId = OpId(804);
-    pub const REJECT_TRANSIT_GATEWAY_PEERING_ATTACHMENT: OpId = OpId(805);
-    pub const REJECT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT: OpId = OpId(806);
-    pub const REJECT_TRANSIT_GATEWAY_VPC_ATTACHMENT: OpId = OpId(807);
-    pub const REJECT_VPC_ENDPOINT_CONNECTIONS: OpId = OpId(808);
-    pub const REJECT_VPC_PEERING_CONNECTION: OpId = OpId(809);
-    pub const RELEASE_ADDRESS: OpId = OpId(810);
-    pub const RELEASE_HOSTS: OpId = OpId(811);
-    pub const RELEASE_IPAM_POOL_ALLOCATION: OpId = OpId(812);
-    pub const REPLACE_IAM_INSTANCE_PROFILE_ASSOCIATION: OpId = OpId(813);
-    pub const REPLACE_IMAGE_CRITERIA_IN_ALLOWED_IMAGES_SETTINGS: OpId = OpId(814);
-    pub const REPLACE_IMAGE_INSTANCE_TYPE_SPECIFICATION: OpId = OpId(815);
-    pub const REPLACE_NETWORK_ACL_ASSOCIATION: OpId = OpId(816);
-    pub const REPLACE_NETWORK_ACL_ENTRY: OpId = OpId(817);
-    pub const REPLACE_ROUTE: OpId = OpId(818);
-    pub const REPLACE_ROUTE_TABLE_ASSOCIATION: OpId = OpId(819);
-    pub const REPLACE_TRANSIT_GATEWAY_ROUTE: OpId = OpId(820);
-    pub const REPLACE_VPN_TUNNEL: OpId = OpId(821);
-    pub const REPORT_INSTANCE_STATUS: OpId = OpId(822);
-    pub const REQUEST_SPOT_FLEET: OpId = OpId(823);
-    pub const REQUEST_SPOT_INSTANCES: OpId = OpId(824);
-    pub const RESET_ADDRESS_ATTRIBUTE: OpId = OpId(825);
-    pub const RESET_EBS_DEFAULT_KMS_KEY_ID: OpId = OpId(826);
-    pub const RESET_FPGA_IMAGE_ATTRIBUTE: OpId = OpId(827);
-    pub const RESET_IMAGE_ATTRIBUTE: OpId = OpId(828);
-    pub const RESET_INSTANCE_ATTRIBUTE: OpId = OpId(829);
-    pub const RESET_NETWORK_INTERFACE_ATTRIBUTE: OpId = OpId(830);
-    pub const RESET_SNAPSHOT_ATTRIBUTE: OpId = OpId(831);
-    pub const RESTORE_ADDRESS_TO_CLASSIC: OpId = OpId(832);
-    pub const RESTORE_IMAGE_FROM_RECYCLE_BIN: OpId = OpId(833);
-    pub const RESTORE_MANAGED_PREFIX_LIST_VERSION: OpId = OpId(834);
-    pub const RESTORE_SNAPSHOT_FROM_RECYCLE_BIN: OpId = OpId(835);
-    pub const RESTORE_SNAPSHOT_TIER: OpId = OpId(836);
-    pub const RESTORE_VOLUME_FROM_RECYCLE_BIN: OpId = OpId(837);
-    pub const REVOKE_CLIENT_VPN_INGRESS: OpId = OpId(838);
-    pub const REVOKE_SECURITY_GROUP_EGRESS: OpId = OpId(839);
-    pub const REVOKE_SECURITY_GROUP_INGRESS: OpId = OpId(840);
-    pub const RUN_INSTANCES: OpId = OpId(841);
-    pub const RUN_SCHEDULED_INSTANCES: OpId = OpId(842);
-    pub const SEARCH_LOCAL_GATEWAY_ROUTES: OpId = OpId(843);
-    pub const SEARCH_TRANSIT_GATEWAY_MULTICAST_GROUPS: OpId = OpId(844);
-    pub const SEARCH_TRANSIT_GATEWAY_ROUTES: OpId = OpId(845);
-    pub const SEND_DIAGNOSTIC_INTERRUPT: OpId = OpId(846);
-    pub const START_DECLARATIVE_POLICIES_REPORT: OpId = OpId(847);
-    pub const START_INSTANCES: OpId = OpId(848);
-    pub const START_NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSIS: OpId = OpId(849);
-    pub const START_NETWORK_INSIGHTS_ANALYSIS: OpId = OpId(850);
-    pub const START_VPC_ENDPOINT_SERVICE_PRIVATE_DNS_VERIFICATION: OpId = OpId(851);
-    pub const STOP_INSTANCES: OpId = OpId(852);
-    pub const TERMINATE_CLIENT_VPN_CONNECTIONS: OpId = OpId(853);
-    pub const TERMINATE_INSTANCES: OpId = OpId(854);
-    pub const UNASSIGN_IPV6_ADDRESSES: OpId = OpId(855);
-    pub const UNASSIGN_PRIVATE_IP_ADDRESSES: OpId = OpId(856);
-    pub const UNASSIGN_PRIVATE_NAT_GATEWAY_ADDRESS: OpId = OpId(857);
-    pub const UNLOCK_SNAPSHOT: OpId = OpId(858);
-    pub const UNMONITOR_INSTANCES: OpId = OpId(859);
-    pub const UPDATE_CAPACITY_MANAGER_MONITORED_TAG_KEYS: OpId = OpId(860);
-    pub const UPDATE_CAPACITY_MANAGER_ORGANIZATIONS_ACCESS: OpId = OpId(861);
-    pub const UPDATE_INTERRUPTIBLE_CAPACITY_RESERVATION_ALLOCATION: OpId = OpId(862);
-    pub const UPDATE_SECURITY_GROUP_RULE_DESCRIPTIONS_EGRESS: OpId = OpId(863);
-    pub const UPDATE_SECURITY_GROUP_RULE_DESCRIPTIONS_INGRESS: OpId = OpId(864);
-    pub const VALIDATE_SECURITY_GROUP_QUOTAS_FOR_INTERFACE: OpId = OpId(865);
-    pub const WITHDRAW_BYOIP_CIDR: OpId = OpId(866);
+    pub const MODIFY_SECURITY_GROUP_ATTRIBUTE: OpId = OpId(743);
+    pub const MODIFY_SECURITY_GROUP_RULES: OpId = OpId(744);
+    pub const MODIFY_SNAPSHOT_ATTRIBUTE: OpId = OpId(745);
+    pub const MODIFY_SNAPSHOT_TIER: OpId = OpId(746);
+    pub const MODIFY_SPOT_FLEET_REQUEST: OpId = OpId(747);
+    pub const MODIFY_SUBNET_ATTRIBUTE: OpId = OpId(748);
+    pub const MODIFY_TRAFFIC_MIRROR_FILTER_NETWORK_SERVICES: OpId = OpId(749);
+    pub const MODIFY_TRAFFIC_MIRROR_FILTER_RULE: OpId = OpId(750);
+    pub const MODIFY_TRAFFIC_MIRROR_SESSION: OpId = OpId(751);
+    pub const MODIFY_TRANSIT_GATEWAY: OpId = OpId(752);
+    pub const MODIFY_TRANSIT_GATEWAY_ATTACHMENT_NAT_CONFIGURATION: OpId = OpId(753);
+    pub const MODIFY_TRANSIT_GATEWAY_METERING_POLICY: OpId = OpId(754);
+    pub const MODIFY_TRANSIT_GATEWAY_NETWORK_FUNCTION_ATTACHMENT: OpId = OpId(755);
+    pub const MODIFY_TRANSIT_GATEWAY_PEERING_ATTACHMENT: OpId = OpId(756);
+    pub const MODIFY_TRANSIT_GATEWAY_POLICY_TABLE_ENTRY: OpId = OpId(757);
+    pub const MODIFY_TRANSIT_GATEWAY_PREFIX_LIST_REFERENCE: OpId = OpId(758);
+    pub const MODIFY_TRANSIT_GATEWAY_VPC_ATTACHMENT: OpId = OpId(759);
+    pub const MODIFY_VERIFIED_ACCESS_ENDPOINT: OpId = OpId(760);
+    pub const MODIFY_VERIFIED_ACCESS_ENDPOINT_POLICY: OpId = OpId(761);
+    pub const MODIFY_VERIFIED_ACCESS_GROUP: OpId = OpId(762);
+    pub const MODIFY_VERIFIED_ACCESS_GROUP_POLICY: OpId = OpId(763);
+    pub const MODIFY_VERIFIED_ACCESS_INSTANCE: OpId = OpId(764);
+    pub const MODIFY_VERIFIED_ACCESS_INSTANCE_LOGGING_CONFIGURATION: OpId = OpId(765);
+    pub const MODIFY_VERIFIED_ACCESS_TRUST_PROVIDER: OpId = OpId(766);
+    pub const MODIFY_VOLUME: OpId = OpId(767);
+    pub const MODIFY_VOLUME_ATTRIBUTE: OpId = OpId(768);
+    pub const MODIFY_VPC_ATTRIBUTE: OpId = OpId(769);
+    pub const MODIFY_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION: OpId = OpId(770);
+    pub const MODIFY_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS: OpId = OpId(771);
+    pub const MODIFY_VPC_ENCRYPTION_CONTROL: OpId = OpId(772);
+    pub const MODIFY_VPC_ENDPOINT: OpId = OpId(773);
+    pub const MODIFY_VPC_ENDPOINT_CONNECTION_NOTIFICATION: OpId = OpId(774);
+    pub const MODIFY_VPC_ENDPOINT_PAYER_RESPONSIBILITY: OpId = OpId(775);
+    pub const MODIFY_VPC_ENDPOINT_SERVICE_CONFIGURATION: OpId = OpId(776);
+    pub const MODIFY_VPC_ENDPOINT_SERVICE_PAYER_RESPONSIBILITY: OpId = OpId(777);
+    pub const MODIFY_VPC_ENDPOINT_SERVICE_PERMISSIONS: OpId = OpId(778);
+    pub const MODIFY_VPC_PEERING_CONNECTION_OPTIONS: OpId = OpId(779);
+    pub const MODIFY_VPC_TENANCY: OpId = OpId(780);
+    pub const MODIFY_VPN_CONNECTION: OpId = OpId(781);
+    pub const MODIFY_VPN_CONNECTION_OPTIONS: OpId = OpId(782);
+    pub const MODIFY_VPN_TUNNEL_CERTIFICATE: OpId = OpId(783);
+    pub const MODIFY_VPN_TUNNEL_OPTIONS: OpId = OpId(784);
+    pub const MONITOR_INSTANCES: OpId = OpId(785);
+    pub const MOVE_ADDRESS_TO_VPC: OpId = OpId(786);
+    pub const MOVE_BYOIP_CIDR_TO_IPAM: OpId = OpId(787);
+    pub const MOVE_CAPACITY_RESERVATION_INSTANCES: OpId = OpId(788);
+    pub const PROVISION_BYOIP_CIDR: OpId = OpId(789);
+    pub const PROVISION_IPAM_BYOASN: OpId = OpId(790);
+    pub const PROVISION_IPAM_POOL_CIDR: OpId = OpId(791);
+    pub const PROVISION_PUBLIC_IPV4_POOL_CIDR: OpId = OpId(792);
+    pub const PURCHASE_CAPACITY_BLOCK: OpId = OpId(793);
+    pub const PURCHASE_CAPACITY_BLOCK_EXTENSION: OpId = OpId(794);
+    pub const PURCHASE_HOST_RESERVATION: OpId = OpId(795);
+    pub const PURCHASE_RESERVED_INSTANCES_OFFERING: OpId = OpId(796);
+    pub const PURCHASE_SCHEDULED_INSTANCES: OpId = OpId(797);
+    pub const REBOOT_INSTANCES: OpId = OpId(798);
+    pub const REGISTER_IMAGE: OpId = OpId(799);
+    pub const REGISTER_INSTANCE_EVENT_NOTIFICATION_ATTRIBUTES: OpId = OpId(800);
+    pub const REGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_MEMBERS: OpId = OpId(801);
+    pub const REGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES: OpId = OpId(802);
+    pub const REJECT_CAPACITY_RESERVATION_BILLING_OWNERSHIP: OpId = OpId(803);
+    pub const REJECT_TRANSIT_GATEWAY_CLIENT_VPN_ATTACHMENT: OpId = OpId(804);
+    pub const REJECT_TRANSIT_GATEWAY_MULTICAST_DOMAIN_ASSOCIATIONS: OpId = OpId(805);
+    pub const REJECT_TRANSIT_GATEWAY_PEERING_ATTACHMENT: OpId = OpId(806);
+    pub const REJECT_TRANSIT_GATEWAY_SSE_CONNECT_ATTACHMENT: OpId = OpId(807);
+    pub const REJECT_TRANSIT_GATEWAY_VPC_ATTACHMENT: OpId = OpId(808);
+    pub const REJECT_VPC_ENDPOINT_CONNECTIONS: OpId = OpId(809);
+    pub const REJECT_VPC_PEERING_CONNECTION: OpId = OpId(810);
+    pub const RELEASE_ADDRESS: OpId = OpId(811);
+    pub const RELEASE_HOSTS: OpId = OpId(812);
+    pub const RELEASE_IPAM_POOL_ALLOCATION: OpId = OpId(813);
+    pub const REPLACE_IAM_INSTANCE_PROFILE_ASSOCIATION: OpId = OpId(814);
+    pub const REPLACE_IMAGE_CRITERIA_IN_ALLOWED_IMAGES_SETTINGS: OpId = OpId(815);
+    pub const REPLACE_IMAGE_INSTANCE_TYPE_SPECIFICATION: OpId = OpId(816);
+    pub const REPLACE_NETWORK_ACL_ASSOCIATION: OpId = OpId(817);
+    pub const REPLACE_NETWORK_ACL_ENTRY: OpId = OpId(818);
+    pub const REPLACE_ROUTE: OpId = OpId(819);
+    pub const REPLACE_ROUTE_TABLE_ASSOCIATION: OpId = OpId(820);
+    pub const REPLACE_TRANSIT_GATEWAY_ROUTE: OpId = OpId(821);
+    pub const REPLACE_VPN_TUNNEL: OpId = OpId(822);
+    pub const REPORT_INSTANCE_STATUS: OpId = OpId(823);
+    pub const REQUEST_SPOT_FLEET: OpId = OpId(824);
+    pub const REQUEST_SPOT_INSTANCES: OpId = OpId(825);
+    pub const RESET_ADDRESS_ATTRIBUTE: OpId = OpId(826);
+    pub const RESET_EBS_DEFAULT_KMS_KEY_ID: OpId = OpId(827);
+    pub const RESET_FPGA_IMAGE_ATTRIBUTE: OpId = OpId(828);
+    pub const RESET_IMAGE_ATTRIBUTE: OpId = OpId(829);
+    pub const RESET_INSTANCE_ATTRIBUTE: OpId = OpId(830);
+    pub const RESET_NETWORK_INTERFACE_ATTRIBUTE: OpId = OpId(831);
+    pub const RESET_SECURITY_GROUP_ATTRIBUTE: OpId = OpId(832);
+    pub const RESET_SNAPSHOT_ATTRIBUTE: OpId = OpId(833);
+    pub const RESTORE_ADDRESS_TO_CLASSIC: OpId = OpId(834);
+    pub const RESTORE_IMAGE_FROM_RECYCLE_BIN: OpId = OpId(835);
+    pub const RESTORE_MANAGED_PREFIX_LIST_VERSION: OpId = OpId(836);
+    pub const RESTORE_SNAPSHOT_FROM_RECYCLE_BIN: OpId = OpId(837);
+    pub const RESTORE_SNAPSHOT_TIER: OpId = OpId(838);
+    pub const RESTORE_VOLUME_FROM_RECYCLE_BIN: OpId = OpId(839);
+    pub const REVOKE_CLIENT_VPN_INGRESS: OpId = OpId(840);
+    pub const REVOKE_SECURITY_GROUP_EGRESS: OpId = OpId(841);
+    pub const REVOKE_SECURITY_GROUP_INGRESS: OpId = OpId(842);
+    pub const RUN_INSTANCES: OpId = OpId(843);
+    pub const RUN_SCHEDULED_INSTANCES: OpId = OpId(844);
+    pub const SEARCH_LOCAL_GATEWAY_ROUTES: OpId = OpId(845);
+    pub const SEARCH_TRANSIT_GATEWAY_MULTICAST_GROUPS: OpId = OpId(846);
+    pub const SEARCH_TRANSIT_GATEWAY_ROUTES: OpId = OpId(847);
+    pub const SEND_DIAGNOSTIC_INTERRUPT: OpId = OpId(848);
+    pub const START_DECLARATIVE_POLICIES_REPORT: OpId = OpId(849);
+    pub const START_INSTANCES: OpId = OpId(850);
+    pub const START_NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSIS: OpId = OpId(851);
+    pub const START_NETWORK_INSIGHTS_ANALYSIS: OpId = OpId(852);
+    pub const START_VPC_ENDPOINT_SERVICE_PRIVATE_DNS_VERIFICATION: OpId = OpId(853);
+    pub const STOP_INSTANCES: OpId = OpId(854);
+    pub const TERMINATE_CLIENT_VPN_CONNECTIONS: OpId = OpId(855);
+    pub const TERMINATE_INSTANCES: OpId = OpId(856);
+    pub const UNASSIGN_IPV6_ADDRESSES: OpId = OpId(857);
+    pub const UNASSIGN_PRIVATE_IP_ADDRESSES: OpId = OpId(858);
+    pub const UNASSIGN_PRIVATE_NAT_GATEWAY_ADDRESS: OpId = OpId(859);
+    pub const UNLOCK_SNAPSHOT: OpId = OpId(860);
+    pub const UNMONITOR_INSTANCES: OpId = OpId(861);
+    pub const UPDATE_CAPACITY_MANAGER_MONITORED_TAG_KEYS: OpId = OpId(862);
+    pub const UPDATE_CAPACITY_MANAGER_ORGANIZATIONS_ACCESS: OpId = OpId(863);
+    pub const UPDATE_INTERRUPTIBLE_CAPACITY_RESERVATION_ALLOCATION: OpId = OpId(864);
+    pub const UPDATE_SECURITY_GROUP_RULE_DESCRIPTIONS_EGRESS: OpId = OpId(865);
+    pub const UPDATE_SECURITY_GROUP_RULE_DESCRIPTIONS_INGRESS: OpId = OpId(866);
+    pub const VALIDATE_SECURITY_GROUP_QUOTAS_FOR_INTERFACE: OpId = OpId(867);
+    pub const WITHDRAW_BYOIP_CIDR: OpId = OpId(868);
 }
 
-pub static OPS: [OpMeta; 867] = [
+pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "AcceptAddressTransfer",
         iam_action: IamAction("ec2:AcceptAddressTransfer"),
@@ -9144,6 +9146,17 @@ pub static OPS: [OpMeta; 867] = [
         crud: None,
     },
     OpMeta {
+        name: "ModifySecurityGroupAttribute",
+        iam_action: IamAction("ec2:ModifySecurityGroupAttribute"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "ModifySecurityGroupRules",
         iam_action: IamAction("ec2:ModifySecurityGroupRules"),
         resource: ResourceExtractor::Scope,
@@ -10106,6 +10119,17 @@ pub static OPS: [OpMeta; 867] = [
     OpMeta {
         name: "ResetNetworkInterfaceAttribute",
         iam_action: IamAction("ec2:ResetNetworkInterfaceAttribute"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L0,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ResetSecurityGroupAttribute",
+        iam_action: IamAction("ec2:ResetSecurityGroupAttribute"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
@@ -13505,498 +13529,506 @@ pub static ROUTES: RouteTable = RouteTable {
         },
         Route {
             op: OpId(743),
-            matcher: RouteMatch::QueryAction("ModifySecurityGroupRules"),
+            matcher: RouteMatch::QueryAction("ModifySecurityGroupAttribute"),
         },
         Route {
             op: OpId(744),
-            matcher: RouteMatch::QueryAction("ModifySnapshotAttribute"),
+            matcher: RouteMatch::QueryAction("ModifySecurityGroupRules"),
         },
         Route {
             op: OpId(745),
-            matcher: RouteMatch::QueryAction("ModifySnapshotTier"),
+            matcher: RouteMatch::QueryAction("ModifySnapshotAttribute"),
         },
         Route {
             op: OpId(746),
-            matcher: RouteMatch::QueryAction("ModifySpotFleetRequest"),
+            matcher: RouteMatch::QueryAction("ModifySnapshotTier"),
         },
         Route {
             op: OpId(747),
-            matcher: RouteMatch::QueryAction("ModifySubnetAttribute"),
+            matcher: RouteMatch::QueryAction("ModifySpotFleetRequest"),
         },
         Route {
             op: OpId(748),
-            matcher: RouteMatch::QueryAction("ModifyTrafficMirrorFilterNetworkServices"),
+            matcher: RouteMatch::QueryAction("ModifySubnetAttribute"),
         },
         Route {
             op: OpId(749),
-            matcher: RouteMatch::QueryAction("ModifyTrafficMirrorFilterRule"),
+            matcher: RouteMatch::QueryAction("ModifyTrafficMirrorFilterNetworkServices"),
         },
         Route {
             op: OpId(750),
-            matcher: RouteMatch::QueryAction("ModifyTrafficMirrorSession"),
+            matcher: RouteMatch::QueryAction("ModifyTrafficMirrorFilterRule"),
         },
         Route {
             op: OpId(751),
-            matcher: RouteMatch::QueryAction("ModifyTransitGateway"),
+            matcher: RouteMatch::QueryAction("ModifyTrafficMirrorSession"),
         },
         Route {
             op: OpId(752),
-            matcher: RouteMatch::QueryAction("ModifyTransitGatewayAttachmentNatConfiguration"),
+            matcher: RouteMatch::QueryAction("ModifyTransitGateway"),
         },
         Route {
             op: OpId(753),
-            matcher: RouteMatch::QueryAction("ModifyTransitGatewayMeteringPolicy"),
+            matcher: RouteMatch::QueryAction("ModifyTransitGatewayAttachmentNatConfiguration"),
         },
         Route {
             op: OpId(754),
-            matcher: RouteMatch::QueryAction("ModifyTransitGatewayNetworkFunctionAttachment"),
+            matcher: RouteMatch::QueryAction("ModifyTransitGatewayMeteringPolicy"),
         },
         Route {
             op: OpId(755),
-            matcher: RouteMatch::QueryAction("ModifyTransitGatewayPeeringAttachment"),
+            matcher: RouteMatch::QueryAction("ModifyTransitGatewayNetworkFunctionAttachment"),
         },
         Route {
             op: OpId(756),
-            matcher: RouteMatch::QueryAction("ModifyTransitGatewayPolicyTableEntry"),
+            matcher: RouteMatch::QueryAction("ModifyTransitGatewayPeeringAttachment"),
         },
         Route {
             op: OpId(757),
-            matcher: RouteMatch::QueryAction("ModifyTransitGatewayPrefixListReference"),
+            matcher: RouteMatch::QueryAction("ModifyTransitGatewayPolicyTableEntry"),
         },
         Route {
             op: OpId(758),
-            matcher: RouteMatch::QueryAction("ModifyTransitGatewayVpcAttachment"),
+            matcher: RouteMatch::QueryAction("ModifyTransitGatewayPrefixListReference"),
         },
         Route {
             op: OpId(759),
-            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessEndpoint"),
+            matcher: RouteMatch::QueryAction("ModifyTransitGatewayVpcAttachment"),
         },
         Route {
             op: OpId(760),
-            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessEndpointPolicy"),
+            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessEndpoint"),
         },
         Route {
             op: OpId(761),
-            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessGroup"),
+            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessEndpointPolicy"),
         },
         Route {
             op: OpId(762),
-            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessGroupPolicy"),
+            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessGroup"),
         },
         Route {
             op: OpId(763),
-            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessInstance"),
+            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessGroupPolicy"),
         },
         Route {
             op: OpId(764),
-            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessInstanceLoggingConfiguration"),
+            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessInstance"),
         },
         Route {
             op: OpId(765),
-            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessTrustProvider"),
+            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessInstanceLoggingConfiguration"),
         },
         Route {
             op: OpId(766),
-            matcher: RouteMatch::QueryAction("ModifyVolume"),
+            matcher: RouteMatch::QueryAction("ModifyVerifiedAccessTrustProvider"),
         },
         Route {
             op: OpId(767),
-            matcher: RouteMatch::QueryAction("ModifyVolumeAttribute"),
+            matcher: RouteMatch::QueryAction("ModifyVolume"),
         },
         Route {
             op: OpId(768),
-            matcher: RouteMatch::QueryAction("ModifyVpcAttribute"),
+            matcher: RouteMatch::QueryAction("ModifyVolumeAttribute"),
         },
         Route {
             op: OpId(769),
-            matcher: RouteMatch::QueryAction("ModifyVpcBlockPublicAccessExclusion"),
+            matcher: RouteMatch::QueryAction("ModifyVpcAttribute"),
         },
         Route {
             op: OpId(770),
-            matcher: RouteMatch::QueryAction("ModifyVpcBlockPublicAccessOptions"),
+            matcher: RouteMatch::QueryAction("ModifyVpcBlockPublicAccessExclusion"),
         },
         Route {
             op: OpId(771),
-            matcher: RouteMatch::QueryAction("ModifyVpcEncryptionControl"),
+            matcher: RouteMatch::QueryAction("ModifyVpcBlockPublicAccessOptions"),
         },
         Route {
             op: OpId(772),
-            matcher: RouteMatch::QueryAction("ModifyVpcEndpoint"),
+            matcher: RouteMatch::QueryAction("ModifyVpcEncryptionControl"),
         },
         Route {
             op: OpId(773),
-            matcher: RouteMatch::QueryAction("ModifyVpcEndpointConnectionNotification"),
+            matcher: RouteMatch::QueryAction("ModifyVpcEndpoint"),
         },
         Route {
             op: OpId(774),
-            matcher: RouteMatch::QueryAction("ModifyVpcEndpointPayerResponsibility"),
+            matcher: RouteMatch::QueryAction("ModifyVpcEndpointConnectionNotification"),
         },
         Route {
             op: OpId(775),
-            matcher: RouteMatch::QueryAction("ModifyVpcEndpointServiceConfiguration"),
+            matcher: RouteMatch::QueryAction("ModifyVpcEndpointPayerResponsibility"),
         },
         Route {
             op: OpId(776),
-            matcher: RouteMatch::QueryAction("ModifyVpcEndpointServicePayerResponsibility"),
+            matcher: RouteMatch::QueryAction("ModifyVpcEndpointServiceConfiguration"),
         },
         Route {
             op: OpId(777),
-            matcher: RouteMatch::QueryAction("ModifyVpcEndpointServicePermissions"),
+            matcher: RouteMatch::QueryAction("ModifyVpcEndpointServicePayerResponsibility"),
         },
         Route {
             op: OpId(778),
-            matcher: RouteMatch::QueryAction("ModifyVpcPeeringConnectionOptions"),
+            matcher: RouteMatch::QueryAction("ModifyVpcEndpointServicePermissions"),
         },
         Route {
             op: OpId(779),
-            matcher: RouteMatch::QueryAction("ModifyVpcTenancy"),
+            matcher: RouteMatch::QueryAction("ModifyVpcPeeringConnectionOptions"),
         },
         Route {
             op: OpId(780),
-            matcher: RouteMatch::QueryAction("ModifyVpnConnection"),
+            matcher: RouteMatch::QueryAction("ModifyVpcTenancy"),
         },
         Route {
             op: OpId(781),
-            matcher: RouteMatch::QueryAction("ModifyVpnConnectionOptions"),
+            matcher: RouteMatch::QueryAction("ModifyVpnConnection"),
         },
         Route {
             op: OpId(782),
-            matcher: RouteMatch::QueryAction("ModifyVpnTunnelCertificate"),
+            matcher: RouteMatch::QueryAction("ModifyVpnConnectionOptions"),
         },
         Route {
             op: OpId(783),
-            matcher: RouteMatch::QueryAction("ModifyVpnTunnelOptions"),
+            matcher: RouteMatch::QueryAction("ModifyVpnTunnelCertificate"),
         },
         Route {
             op: OpId(784),
-            matcher: RouteMatch::QueryAction("MonitorInstances"),
+            matcher: RouteMatch::QueryAction("ModifyVpnTunnelOptions"),
         },
         Route {
             op: OpId(785),
-            matcher: RouteMatch::QueryAction("MoveAddressToVpc"),
+            matcher: RouteMatch::QueryAction("MonitorInstances"),
         },
         Route {
             op: OpId(786),
-            matcher: RouteMatch::QueryAction("MoveByoipCidrToIpam"),
+            matcher: RouteMatch::QueryAction("MoveAddressToVpc"),
         },
         Route {
             op: OpId(787),
-            matcher: RouteMatch::QueryAction("MoveCapacityReservationInstances"),
+            matcher: RouteMatch::QueryAction("MoveByoipCidrToIpam"),
         },
         Route {
             op: OpId(788),
-            matcher: RouteMatch::QueryAction("ProvisionByoipCidr"),
+            matcher: RouteMatch::QueryAction("MoveCapacityReservationInstances"),
         },
         Route {
             op: OpId(789),
-            matcher: RouteMatch::QueryAction("ProvisionIpamByoasn"),
+            matcher: RouteMatch::QueryAction("ProvisionByoipCidr"),
         },
         Route {
             op: OpId(790),
-            matcher: RouteMatch::QueryAction("ProvisionIpamPoolCidr"),
+            matcher: RouteMatch::QueryAction("ProvisionIpamByoasn"),
         },
         Route {
             op: OpId(791),
-            matcher: RouteMatch::QueryAction("ProvisionPublicIpv4PoolCidr"),
+            matcher: RouteMatch::QueryAction("ProvisionIpamPoolCidr"),
         },
         Route {
             op: OpId(792),
-            matcher: RouteMatch::QueryAction("PurchaseCapacityBlock"),
+            matcher: RouteMatch::QueryAction("ProvisionPublicIpv4PoolCidr"),
         },
         Route {
             op: OpId(793),
-            matcher: RouteMatch::QueryAction("PurchaseCapacityBlockExtension"),
+            matcher: RouteMatch::QueryAction("PurchaseCapacityBlock"),
         },
         Route {
             op: OpId(794),
-            matcher: RouteMatch::QueryAction("PurchaseHostReservation"),
+            matcher: RouteMatch::QueryAction("PurchaseCapacityBlockExtension"),
         },
         Route {
             op: OpId(795),
-            matcher: RouteMatch::QueryAction("PurchaseReservedInstancesOffering"),
+            matcher: RouteMatch::QueryAction("PurchaseHostReservation"),
         },
         Route {
             op: OpId(796),
-            matcher: RouteMatch::QueryAction("PurchaseScheduledInstances"),
+            matcher: RouteMatch::QueryAction("PurchaseReservedInstancesOffering"),
         },
         Route {
             op: OpId(797),
-            matcher: RouteMatch::QueryAction("RebootInstances"),
+            matcher: RouteMatch::QueryAction("PurchaseScheduledInstances"),
         },
         Route {
             op: OpId(798),
-            matcher: RouteMatch::QueryAction("RegisterImage"),
+            matcher: RouteMatch::QueryAction("RebootInstances"),
         },
         Route {
             op: OpId(799),
-            matcher: RouteMatch::QueryAction("RegisterInstanceEventNotificationAttributes"),
+            matcher: RouteMatch::QueryAction("RegisterImage"),
         },
         Route {
             op: OpId(800),
-            matcher: RouteMatch::QueryAction("RegisterTransitGatewayMulticastGroupMembers"),
+            matcher: RouteMatch::QueryAction("RegisterInstanceEventNotificationAttributes"),
         },
         Route {
             op: OpId(801),
-            matcher: RouteMatch::QueryAction("RegisterTransitGatewayMulticastGroupSources"),
+            matcher: RouteMatch::QueryAction("RegisterTransitGatewayMulticastGroupMembers"),
         },
         Route {
             op: OpId(802),
-            matcher: RouteMatch::QueryAction("RejectCapacityReservationBillingOwnership"),
+            matcher: RouteMatch::QueryAction("RegisterTransitGatewayMulticastGroupSources"),
         },
         Route {
             op: OpId(803),
-            matcher: RouteMatch::QueryAction("RejectTransitGatewayClientVpnAttachment"),
+            matcher: RouteMatch::QueryAction("RejectCapacityReservationBillingOwnership"),
         },
         Route {
             op: OpId(804),
-            matcher: RouteMatch::QueryAction("RejectTransitGatewayMulticastDomainAssociations"),
+            matcher: RouteMatch::QueryAction("RejectTransitGatewayClientVpnAttachment"),
         },
         Route {
             op: OpId(805),
-            matcher: RouteMatch::QueryAction("RejectTransitGatewayPeeringAttachment"),
+            matcher: RouteMatch::QueryAction("RejectTransitGatewayMulticastDomainAssociations"),
         },
         Route {
             op: OpId(806),
-            matcher: RouteMatch::QueryAction("RejectTransitGatewaySseConnectAttachment"),
+            matcher: RouteMatch::QueryAction("RejectTransitGatewayPeeringAttachment"),
         },
         Route {
             op: OpId(807),
-            matcher: RouteMatch::QueryAction("RejectTransitGatewayVpcAttachment"),
+            matcher: RouteMatch::QueryAction("RejectTransitGatewaySseConnectAttachment"),
         },
         Route {
             op: OpId(808),
-            matcher: RouteMatch::QueryAction("RejectVpcEndpointConnections"),
+            matcher: RouteMatch::QueryAction("RejectTransitGatewayVpcAttachment"),
         },
         Route {
             op: OpId(809),
-            matcher: RouteMatch::QueryAction("RejectVpcPeeringConnection"),
+            matcher: RouteMatch::QueryAction("RejectVpcEndpointConnections"),
         },
         Route {
             op: OpId(810),
-            matcher: RouteMatch::QueryAction("ReleaseAddress"),
+            matcher: RouteMatch::QueryAction("RejectVpcPeeringConnection"),
         },
         Route {
             op: OpId(811),
-            matcher: RouteMatch::QueryAction("ReleaseHosts"),
+            matcher: RouteMatch::QueryAction("ReleaseAddress"),
         },
         Route {
             op: OpId(812),
-            matcher: RouteMatch::QueryAction("ReleaseIpamPoolAllocation"),
+            matcher: RouteMatch::QueryAction("ReleaseHosts"),
         },
         Route {
             op: OpId(813),
-            matcher: RouteMatch::QueryAction("ReplaceIamInstanceProfileAssociation"),
+            matcher: RouteMatch::QueryAction("ReleaseIpamPoolAllocation"),
         },
         Route {
             op: OpId(814),
-            matcher: RouteMatch::QueryAction("ReplaceImageCriteriaInAllowedImagesSettings"),
+            matcher: RouteMatch::QueryAction("ReplaceIamInstanceProfileAssociation"),
         },
         Route {
             op: OpId(815),
-            matcher: RouteMatch::QueryAction("ReplaceImageInstanceTypeSpecification"),
+            matcher: RouteMatch::QueryAction("ReplaceImageCriteriaInAllowedImagesSettings"),
         },
         Route {
             op: OpId(816),
-            matcher: RouteMatch::QueryAction("ReplaceNetworkAclAssociation"),
+            matcher: RouteMatch::QueryAction("ReplaceImageInstanceTypeSpecification"),
         },
         Route {
             op: OpId(817),
-            matcher: RouteMatch::QueryAction("ReplaceNetworkAclEntry"),
+            matcher: RouteMatch::QueryAction("ReplaceNetworkAclAssociation"),
         },
         Route {
             op: OpId(818),
-            matcher: RouteMatch::QueryAction("ReplaceRoute"),
+            matcher: RouteMatch::QueryAction("ReplaceNetworkAclEntry"),
         },
         Route {
             op: OpId(819),
-            matcher: RouteMatch::QueryAction("ReplaceRouteTableAssociation"),
+            matcher: RouteMatch::QueryAction("ReplaceRoute"),
         },
         Route {
             op: OpId(820),
-            matcher: RouteMatch::QueryAction("ReplaceTransitGatewayRoute"),
+            matcher: RouteMatch::QueryAction("ReplaceRouteTableAssociation"),
         },
         Route {
             op: OpId(821),
-            matcher: RouteMatch::QueryAction("ReplaceVpnTunnel"),
+            matcher: RouteMatch::QueryAction("ReplaceTransitGatewayRoute"),
         },
         Route {
             op: OpId(822),
-            matcher: RouteMatch::QueryAction("ReportInstanceStatus"),
+            matcher: RouteMatch::QueryAction("ReplaceVpnTunnel"),
         },
         Route {
             op: OpId(823),
-            matcher: RouteMatch::QueryAction("RequestSpotFleet"),
+            matcher: RouteMatch::QueryAction("ReportInstanceStatus"),
         },
         Route {
             op: OpId(824),
-            matcher: RouteMatch::QueryAction("RequestSpotInstances"),
+            matcher: RouteMatch::QueryAction("RequestSpotFleet"),
         },
         Route {
             op: OpId(825),
-            matcher: RouteMatch::QueryAction("ResetAddressAttribute"),
+            matcher: RouteMatch::QueryAction("RequestSpotInstances"),
         },
         Route {
             op: OpId(826),
-            matcher: RouteMatch::QueryAction("ResetEbsDefaultKmsKeyId"),
+            matcher: RouteMatch::QueryAction("ResetAddressAttribute"),
         },
         Route {
             op: OpId(827),
-            matcher: RouteMatch::QueryAction("ResetFpgaImageAttribute"),
+            matcher: RouteMatch::QueryAction("ResetEbsDefaultKmsKeyId"),
         },
         Route {
             op: OpId(828),
-            matcher: RouteMatch::QueryAction("ResetImageAttribute"),
+            matcher: RouteMatch::QueryAction("ResetFpgaImageAttribute"),
         },
         Route {
             op: OpId(829),
-            matcher: RouteMatch::QueryAction("ResetInstanceAttribute"),
+            matcher: RouteMatch::QueryAction("ResetImageAttribute"),
         },
         Route {
             op: OpId(830),
-            matcher: RouteMatch::QueryAction("ResetNetworkInterfaceAttribute"),
+            matcher: RouteMatch::QueryAction("ResetInstanceAttribute"),
         },
         Route {
             op: OpId(831),
-            matcher: RouteMatch::QueryAction("ResetSnapshotAttribute"),
+            matcher: RouteMatch::QueryAction("ResetNetworkInterfaceAttribute"),
         },
         Route {
             op: OpId(832),
-            matcher: RouteMatch::QueryAction("RestoreAddressToClassic"),
+            matcher: RouteMatch::QueryAction("ResetSecurityGroupAttribute"),
         },
         Route {
             op: OpId(833),
-            matcher: RouteMatch::QueryAction("RestoreImageFromRecycleBin"),
+            matcher: RouteMatch::QueryAction("ResetSnapshotAttribute"),
         },
         Route {
             op: OpId(834),
-            matcher: RouteMatch::QueryAction("RestoreManagedPrefixListVersion"),
+            matcher: RouteMatch::QueryAction("RestoreAddressToClassic"),
         },
         Route {
             op: OpId(835),
-            matcher: RouteMatch::QueryAction("RestoreSnapshotFromRecycleBin"),
+            matcher: RouteMatch::QueryAction("RestoreImageFromRecycleBin"),
         },
         Route {
             op: OpId(836),
-            matcher: RouteMatch::QueryAction("RestoreSnapshotTier"),
+            matcher: RouteMatch::QueryAction("RestoreManagedPrefixListVersion"),
         },
         Route {
             op: OpId(837),
-            matcher: RouteMatch::QueryAction("RestoreVolumeFromRecycleBin"),
+            matcher: RouteMatch::QueryAction("RestoreSnapshotFromRecycleBin"),
         },
         Route {
             op: OpId(838),
-            matcher: RouteMatch::QueryAction("RevokeClientVpnIngress"),
+            matcher: RouteMatch::QueryAction("RestoreSnapshotTier"),
         },
         Route {
             op: OpId(839),
-            matcher: RouteMatch::QueryAction("RevokeSecurityGroupEgress"),
+            matcher: RouteMatch::QueryAction("RestoreVolumeFromRecycleBin"),
         },
         Route {
             op: OpId(840),
-            matcher: RouteMatch::QueryAction("RevokeSecurityGroupIngress"),
+            matcher: RouteMatch::QueryAction("RevokeClientVpnIngress"),
         },
         Route {
             op: OpId(841),
-            matcher: RouteMatch::QueryAction("RunInstances"),
+            matcher: RouteMatch::QueryAction("RevokeSecurityGroupEgress"),
         },
         Route {
             op: OpId(842),
-            matcher: RouteMatch::QueryAction("RunScheduledInstances"),
+            matcher: RouteMatch::QueryAction("RevokeSecurityGroupIngress"),
         },
         Route {
             op: OpId(843),
-            matcher: RouteMatch::QueryAction("SearchLocalGatewayRoutes"),
+            matcher: RouteMatch::QueryAction("RunInstances"),
         },
         Route {
             op: OpId(844),
-            matcher: RouteMatch::QueryAction("SearchTransitGatewayMulticastGroups"),
+            matcher: RouteMatch::QueryAction("RunScheduledInstances"),
         },
         Route {
             op: OpId(845),
-            matcher: RouteMatch::QueryAction("SearchTransitGatewayRoutes"),
+            matcher: RouteMatch::QueryAction("SearchLocalGatewayRoutes"),
         },
         Route {
             op: OpId(846),
-            matcher: RouteMatch::QueryAction("SendDiagnosticInterrupt"),
+            matcher: RouteMatch::QueryAction("SearchTransitGatewayMulticastGroups"),
         },
         Route {
             op: OpId(847),
-            matcher: RouteMatch::QueryAction("StartDeclarativePoliciesReport"),
+            matcher: RouteMatch::QueryAction("SearchTransitGatewayRoutes"),
         },
         Route {
             op: OpId(848),
-            matcher: RouteMatch::QueryAction("StartInstances"),
+            matcher: RouteMatch::QueryAction("SendDiagnosticInterrupt"),
         },
         Route {
             op: OpId(849),
-            matcher: RouteMatch::QueryAction("StartNetworkInsightsAccessScopeAnalysis"),
+            matcher: RouteMatch::QueryAction("StartDeclarativePoliciesReport"),
         },
         Route {
             op: OpId(850),
-            matcher: RouteMatch::QueryAction("StartNetworkInsightsAnalysis"),
+            matcher: RouteMatch::QueryAction("StartInstances"),
         },
         Route {
             op: OpId(851),
-            matcher: RouteMatch::QueryAction("StartVpcEndpointServicePrivateDnsVerification"),
+            matcher: RouteMatch::QueryAction("StartNetworkInsightsAccessScopeAnalysis"),
         },
         Route {
             op: OpId(852),
-            matcher: RouteMatch::QueryAction("StopInstances"),
+            matcher: RouteMatch::QueryAction("StartNetworkInsightsAnalysis"),
         },
         Route {
             op: OpId(853),
-            matcher: RouteMatch::QueryAction("TerminateClientVpnConnections"),
+            matcher: RouteMatch::QueryAction("StartVpcEndpointServicePrivateDnsVerification"),
         },
         Route {
             op: OpId(854),
-            matcher: RouteMatch::QueryAction("TerminateInstances"),
+            matcher: RouteMatch::QueryAction("StopInstances"),
         },
         Route {
             op: OpId(855),
-            matcher: RouteMatch::QueryAction("UnassignIpv6Addresses"),
+            matcher: RouteMatch::QueryAction("TerminateClientVpnConnections"),
         },
         Route {
             op: OpId(856),
-            matcher: RouteMatch::QueryAction("UnassignPrivateIpAddresses"),
+            matcher: RouteMatch::QueryAction("TerminateInstances"),
         },
         Route {
             op: OpId(857),
-            matcher: RouteMatch::QueryAction("UnassignPrivateNatGatewayAddress"),
+            matcher: RouteMatch::QueryAction("UnassignIpv6Addresses"),
         },
         Route {
             op: OpId(858),
-            matcher: RouteMatch::QueryAction("UnlockSnapshot"),
+            matcher: RouteMatch::QueryAction("UnassignPrivateIpAddresses"),
         },
         Route {
             op: OpId(859),
-            matcher: RouteMatch::QueryAction("UnmonitorInstances"),
+            matcher: RouteMatch::QueryAction("UnassignPrivateNatGatewayAddress"),
         },
         Route {
             op: OpId(860),
-            matcher: RouteMatch::QueryAction("UpdateCapacityManagerMonitoredTagKeys"),
+            matcher: RouteMatch::QueryAction("UnlockSnapshot"),
         },
         Route {
             op: OpId(861),
-            matcher: RouteMatch::QueryAction("UpdateCapacityManagerOrganizationsAccess"),
+            matcher: RouteMatch::QueryAction("UnmonitorInstances"),
         },
         Route {
             op: OpId(862),
-            matcher: RouteMatch::QueryAction("UpdateInterruptibleCapacityReservationAllocation"),
+            matcher: RouteMatch::QueryAction("UpdateCapacityManagerMonitoredTagKeys"),
         },
         Route {
             op: OpId(863),
-            matcher: RouteMatch::QueryAction("UpdateSecurityGroupRuleDescriptionsEgress"),
+            matcher: RouteMatch::QueryAction("UpdateCapacityManagerOrganizationsAccess"),
         },
         Route {
             op: OpId(864),
-            matcher: RouteMatch::QueryAction("UpdateSecurityGroupRuleDescriptionsIngress"),
+            matcher: RouteMatch::QueryAction("UpdateInterruptibleCapacityReservationAllocation"),
         },
         Route {
             op: OpId(865),
-            matcher: RouteMatch::QueryAction("ValidateSecurityGroupQuotasForInterface"),
+            matcher: RouteMatch::QueryAction("UpdateSecurityGroupRuleDescriptionsEgress"),
         },
         Route {
             op: OpId(866),
+            matcher: RouteMatch::QueryAction("UpdateSecurityGroupRuleDescriptionsIngress"),
+        },
+        Route {
+            op: OpId(867),
+            matcher: RouteMatch::QueryAction("ValidateSecurityGroupQuotasForInterface"),
+        },
+        Route {
+            op: OpId(868),
             matcher: RouteMatch::QueryAction("WithdrawByoipCidr"),
         },
     ],
@@ -14011,7 +14043,7 @@ pub static CRUD_RESOURCES: [CrudResource; 16] = [
     CrudResource { type_name: "network_acl", hints: &[("arn_output", "_arn"), ("arn_template", "arn:{partition}:ec2:{region}:{account}:network-acl/{name}"), ("copy.CreateNetworkAcl", "Tags=TagSpecification.0.Tag"), ("defaults", "{\"IsDefault\":false,\"Entries\":[],\"Associations\":[],\"Tags\":[]}"), ("display", "EC2"), ("generate", "OwnerId={account}"), ("id_field", "NetworkAclId"), ("id_output", "NetworkAclId"), ("id_template", "acl-{rand17}"), ("list_field", "NetworkAcls"), ("list_ids.DescribeNetworkAcls", "NetworkAclId=NetworkAclId"), ("name_output", ""), ("not_found_code", "InvalidNetworkAclID.NotFound"), ("redact", "TagSpecification,DryRun,ClientToken"), ("returns", "record"), ("returns.DeleteNetworkAcl", "empty"), ("wrap.CreateNetworkAcl", "NetworkAcl"), ("xml.item.Associations", "item"), ("xml.item.Entries", "item"), ("xml.item.NetworkAcls", "item"), ("xml.item.Tags", "item"), ("xml.name.Associations", "associationSet"), ("xml.name.CidrBlock", "cidrBlock"), ("xml.name.ClientToken", "clientToken"), ("xml.name.Code", "code"), ("xml.name.CreateNetworkAcl.ClientToken", "clientToken"), ("xml.name.CreateNetworkAcl.NetworkAcl", "networkAcl"), ("xml.name.DescribeNetworkAcls.NetworkAcls", "networkAclSet"), ("xml.name.DescribeNetworkAcls.NextToken", "nextToken"), ("xml.name.Egress", "egress"), ("xml.name.Entries", "entrySet"), ("xml.name.From", "from"), ("xml.name.IcmpTypeCode", "icmpTypeCode"), ("xml.name.Ipv6CidrBlock", "ipv6CidrBlock"), ("xml.name.IsDefault", "default"), ("xml.name.Key", "key"), ("xml.name.NetworkAcl", "networkAcl"), ("xml.name.NetworkAclAssociationId", "networkAclAssociationId"), ("xml.name.NetworkAclId", "networkAclId"), ("xml.name.NetworkAcls", "networkAclSet"), ("xml.name.NextToken", "nextToken"), ("xml.name.OwnerId", "ownerId"), ("xml.name.PortRange", "portRange"), ("xml.name.Protocol", "protocol"), ("xml.name.RuleAction", "ruleAction"), ("xml.name.RuleNumber", "ruleNumber"), ("xml.name.SubnetId", "subnetId"), ("xml.name.Tags", "tagSet"), ("xml.name.To", "to"), ("xml.name.Type", "type"), ("xml.name.Value", "value"), ("xml.name.VpcId", "vpcId"), ("xml.ns", "http://ec2.amazonaws.com/doc/2016-11-15")] },
     CrudResource { type_name: "network_interface", hints: &[("arn_output", "_arn"), ("arn_template", "arn:{partition}:ec2:{region}:{account}:network-interface/{name}"), ("copy.CreateNetworkInterface", "Tags=TagSpecification.0.Tag"), ("defaults", "{\"Status\":\"in-use\",\"Tags\":[]}"), ("display", "EC2"), ("generate", "OwnerId={account}"), ("id_field", "NetworkInterfaceId"), ("id_output", "NetworkInterfaceId"), ("id_template", "eni-{rand17}"), ("list_field", "NetworkInterfaces"), ("list_ids.DescribeNetworkInterfaces", "NetworkInterfaceId=NetworkInterfaceId"), ("name_output", ""), ("not_found_code", "InvalidNetworkInterfaceID.NotFound"), ("redact", "TagSpecification,DryRun,ClientToken"), ("returns", "record"), ("returns.DeleteNetworkInterface", "empty"), ("wrap.CreateNetworkInterface", "NetworkInterface"), ("xml.item.AssociatedSubnets", "item"), ("xml.item.Groups", "item"), ("xml.item.Ipv4Prefixes", "item"), ("xml.item.Ipv6Addresses", "item"), ("xml.item.Ipv6Prefixes", "item"), ("xml.item.NetworkInterfaces", "item"), ("xml.item.PrivateIpAddresses", "item"), ("xml.item.TagSet", "item"), ("xml.name.AllocationId", "allocationId"), ("xml.name.AssociatedSubnets", "associatedSubnetSet"), ("xml.name.Association", "association"), ("xml.name.AssociationId", "associationId"), ("xml.name.AttachTime", "attachTime"), ("xml.name.Attachment", "attachment"), ("xml.name.AttachmentId", "attachmentId"), ("xml.name.AvailabilityZone", "availabilityZone"), ("xml.name.AvailabilityZoneId", "availabilityZoneId"), ("xml.name.CarrierIp", "carrierIp"), ("xml.name.ConnectionTrackingConfiguration", "connectionTrackingConfiguration"), ("xml.name.CustomerOwnedIp", "customerOwnedIp"), ("xml.name.DeleteOnTermination", "deleteOnTermination"), ("xml.name.DenyAllIgwTraffic", "denyAllIgwTraffic"), ("xml.name.DescribeNetworkInterfaces.NetworkInterfaces", "networkInterfaceSet"), ("xml.name.DescribeNetworkInterfaces.NextToken", "nextToken"), ("xml.name.Description", "description"), ("xml.name.DeviceIndex", "deviceIndex"), ("xml.name.DnsHostnameType", "dnsHostnameType"), ("xml.name.EnaQueueCount", "enaQueueCount"), ("xml.name.EnaSrdEnabled", "enaSrdEnabled"), ("xml.name.EnaSrdSpecification", "enaSrdSpecification"), ("xml.name.EnaSrdUdpEnabled", "enaSrdUdpEnabled"), ("xml.name.EnaSrdUdpSpecification", "enaSrdUdpSpecification"), ("xml.name.GroupId", "groupId"), ("xml.name.GroupName", "groupName"), ("xml.name.Groups", "groupSet"), ("xml.name.HiddenByDefault", "hiddenByDefault"), ("xml.name.InstanceId", "instanceId"), ("xml.name.InstanceOwnerId", "instanceOwnerId"), ("xml.name.InterfaceType", "interfaceType"), ("xml.name.IpOwnerId", "ipOwnerId"), ("xml.name.Ipv4Prefix", "ipv4Prefix"), ("xml.name.Ipv4Prefixes", "ipv4PrefixSet"), ("xml.name.Ipv6Address", "ipv6Address"), ("xml.name.Ipv6Addresses", "ipv6AddressesSet"), ("xml.name.Ipv6Native", "ipv6Native"), ("xml.name.Ipv6Prefix", "ipv6Prefix"), ("xml.name.Ipv6Prefixes", "ipv6PrefixSet"), ("xml.name.IsPrimaryIpv6", "isPrimaryIpv6"), ("xml.name.Key", "key"), ("xml.name.MacAddress", "macAddress"), ("xml.name.Managed", "managed"), ("xml.name.NetworkCardIndex", "networkCardIndex"), ("xml.name.NetworkInterfaceId", "networkInterfaceId"), ("xml.name.NetworkInterfaces", "networkInterfaceSet"), ("xml.name.NextToken", "nextToken"), ("xml.name.Operator", "operator"), ("xml.name.OutpostArn", "outpostArn"), ("xml.name.OwnerId", "ownerId"), ("xml.name.Primary", "primary"), ("xml.name.Principal", "principal"), ("xml.name.PrivateDnsName", "privateDnsName"), ("xml.name.PrivateIpAddress", "privateIpAddress"), ("xml.name.PrivateIpAddresses", "privateIpAddressesSet"), ("xml.name.PublicDnsName", "publicDnsName"), ("xml.name.PublicDualStackDnsName", "publicDualStackDnsName"), ("xml.name.PublicIp", "publicIp"), ("xml.name.PublicIpDnsNameOptions", "publicIpDnsNameOptions"), ("xml.name.PublicIpv4DnsName", "publicIpv4DnsName"), ("xml.name.PublicIpv6DnsName", "publicIpv6DnsName"), ("xml.name.RequesterId", "requesterId"), ("xml.name.RequesterManaged", "requesterManaged"), ("xml.name.SourceDestCheck", "sourceDestCheck"), ("xml.name.Status", "status"), ("xml.name.SubnetId", "subnetId"), ("xml.name.TagSet", "tagSet"), ("xml.name.TcpEstablishedTimeout", "tcpEstablishedTimeout"), ("xml.name.UdpStreamTimeout", "udpStreamTimeout"), ("xml.name.UdpTimeout", "udpTimeout"), ("xml.name.Value", "value"), ("xml.name.VpcId", "vpcId"), ("xml.ns", "http://ec2.amazonaws.com/doc/2016-11-15")] },
     CrudResource { type_name: "route_table", hints: &[("arn_output", "_arn"), ("arn_template", "arn:{partition}:ec2:{region}:{account}:route-table/{name}"), ("copy.CreateRouteTable", "Tags=TagSpecification.0.Tag"), ("defaults", "{\"Associations\":[],\"Routes\":[],\"PropagatingVgws\":[],\"Tags\":[]}"), ("display", "EC2"), ("generate", "OwnerId={account}"), ("id_field", "RouteTableId"), ("id_output", "RouteTableId"), ("id_template", "rtb-{rand17}"), ("list_field", "RouteTables"), ("list_ids.DescribeRouteTables", "RouteTableId=RouteTableId"), ("name_output", ""), ("not_found_code", "InvalidRouteTableID.NotFound"), ("redact", "TagSpecification,DryRun,ClientToken"), ("returns", "record"), ("returns.DeleteRouteTable", "empty"), ("wrap.CreateRouteTable", "RouteTable"), ("xml.item.Associations", "item"), ("xml.item.PropagatingVgws", "item"), ("xml.item.RouteTables", "item"), ("xml.item.Routes", "item"), ("xml.item.Tags", "item"), ("xml.name.AssociateRouteTable.AssociationId", "associationId"), ("xml.name.AssociateRouteTable.AssociationState", "associationState"), ("xml.name.AssociationId", "associationId"), ("xml.name.AssociationState", "associationState"), ("xml.name.Associations", "associationSet"), ("xml.name.CarrierGatewayId", "carrierGatewayId"), ("xml.name.ClientToken", "clientToken"), ("xml.name.CoreNetworkArn", "coreNetworkArn"), ("xml.name.CreateRouteTable.ClientToken", "clientToken"), ("xml.name.CreateRouteTable.RouteTable", "routeTable"), ("xml.name.DescribeRouteTables.NextToken", "nextToken"), ("xml.name.DescribeRouteTables.RouteTables", "routeTableSet"), ("xml.name.DestinationCidrBlock", "destinationCidrBlock"), ("xml.name.DestinationIpv6CidrBlock", "destinationIpv6CidrBlock"), ("xml.name.DestinationPrefixListId", "destinationPrefixListId"), ("xml.name.EgressOnlyInternetGatewayId", "egressOnlyInternetGatewayId"), ("xml.name.FirewallArn", "firewallArn"), ("xml.name.GatewayId", "gatewayId"), ("xml.name.IgwFirewall", "igwFirewall"), ("xml.name.InstanceId", "instanceId"), ("xml.name.InstanceOwnerId", "instanceOwnerId"), ("xml.name.IpAddress", "ipAddress"), ("xml.name.Key", "key"), ("xml.name.LocalGatewayId", "localGatewayId"), ("xml.name.Main", "main"), ("xml.name.NatGatewayId", "natGatewayId"), ("xml.name.NetworkInterfaceId", "networkInterfaceId"), ("xml.name.NextToken", "nextToken"), ("xml.name.OdbNetworkArn", "odbNetworkArn"), ("xml.name.Origin", "origin"), ("xml.name.OwnerId", "ownerId"), ("xml.name.PropagatingVgws", "propagatingVgwSet"), ("xml.name.PublicIpv4Pool", "publicIpv4Pool"), ("xml.name.RouteTable", "routeTable"), ("xml.name.RouteTableAssociationId", "routeTableAssociationId"), ("xml.name.RouteTableId", "routeTableId"), ("xml.name.RouteTables", "routeTableSet"), ("xml.name.Routes", "routeSet"), ("xml.name.State", "state"), ("xml.name.Status", "status"), ("xml.name.StatusMessage", "statusMessage"), ("xml.name.SubnetId", "subnetId"), ("xml.name.Tags", "tagSet"), ("xml.name.TransitGatewayId", "transitGatewayId"), ("xml.name.Value", "value"), ("xml.name.VpcId", "vpcId"), ("xml.name.VpcPeeringConnectionId", "vpcPeeringConnectionId"), ("xml.ns", "http://ec2.amazonaws.com/doc/2016-11-15"), ("xml_ops", "AssociateRouteTable")] },
-    CrudResource { type_name: "security_group", hints: &[("arn_output", "_arn"), ("arn_template", "arn:{partition}:ec2:{region}:{account}:security-group/{name}"), ("copy.CreateSecurityGroup", "Tags=TagSpecification.0.Tag"), ("defaults", "{\"IpPermissions\":[],\"IpPermissionsEgress\":[{\"IpProtocol\":\"-1\",\"IpRanges\":[{\"CidrIp\":\"0.0.0.0/0\"}],\"Ipv6Ranges\":[],\"PrefixListIds\":[],\"UserIdGroupPairs\":[]}],\"Tags\":[]}"), ("display", "EC2"), ("generate", "OwnerId={account},SecurityGroupArn=arn:{partition}:ec2:{region}:{account}:security-group/{name}"), ("id_field", "GroupId"), ("id_output", "GroupId"), ("id_template", "sg-{rand17}"), ("list_field", "SecurityGroups"), ("list_ids.DescribeSecurityGroups", "GroupId=GroupId"), ("name_output", ""), ("not_found_code", "InvalidGroup.NotFound"), ("redact", "TagSpecification,DryRun,ClientToken"), ("returns", "record"), ("returns.CreateSecurityGroup", "fields:GroupId,SecurityGroupArn"), ("returns.DeleteSecurityGroup", "empty"), ("wrap.CreateSecurityGroup", ""), ("xml.item.IpPermissions", "item"), ("xml.item.IpPermissionsEgress", "item"), ("xml.item.IpRanges", "item"), ("xml.item.Ipv6Ranges", "item"), ("xml.item.PrefixListIds", "item"), ("xml.item.SecurityGroupRules", "item"), ("xml.item.SecurityGroups", "item"), ("xml.item.Tags", "item"), ("xml.item.UserIdGroupPairs", "item"), ("xml.name.AuthorizeSecurityGroupEgress.Return", "return"), ("xml.name.AuthorizeSecurityGroupEgress.SecurityGroupRules", "securityGroupRuleSet"), ("xml.name.AuthorizeSecurityGroupIngress.Return", "return"), ("xml.name.AuthorizeSecurityGroupIngress.SecurityGroupRules", "securityGroupRuleSet"), ("xml.name.CidrIp", "cidrIp"), ("xml.name.CidrIpv4", "cidrIpv4"), ("xml.name.CidrIpv6", "cidrIpv6"), ("xml.name.CreateSecurityGroup.GroupId", "groupId"), ("xml.name.CreateSecurityGroup.SecurityGroupArn", "securityGroupArn"), ("xml.name.CreateSecurityGroup.Tags", "tagSet"), ("xml.name.DeleteSecurityGroup.GroupId", "groupId"), ("xml.name.DeleteSecurityGroup.Return", "return"), ("xml.name.DescribeSecurityGroups.NextToken", "nextToken"), ("xml.name.DescribeSecurityGroups.SecurityGroups", "securityGroupInfo"), ("xml.name.Description", "groupDescription"), ("xml.name.FromPort", "fromPort"), ("xml.name.GroupId", "groupId"), ("xml.name.GroupName", "groupName"), ("xml.name.GroupOwnerId", "groupOwnerId"), ("xml.name.IpPermissions", "ipPermissions"), ("xml.name.IpPermissionsEgress", "ipPermissionsEgress"), ("xml.name.IpProtocol", "ipProtocol"), ("xml.name.IpRanges", "ipRanges"), ("xml.name.Ipv6Ranges", "ipv6Ranges"), ("xml.name.IsEgress", "isEgress"), ("xml.name.Key", "key"), ("xml.name.NextToken", "nextToken"), ("xml.name.OwnerId", "ownerId"), ("xml.name.PeeringStatus", "peeringStatus"), ("xml.name.PrefixListId", "prefixListId"), ("xml.name.PrefixListIds", "prefixListIds"), ("xml.name.ReferencedGroupInfo", "referencedGroupInfo"), ("xml.name.Return", "return"), ("xml.name.SecurityGroupArn", "securityGroupArn"), ("xml.name.SecurityGroupRuleArn", "securityGroupRuleArn"), ("xml.name.SecurityGroupRuleId", "securityGroupRuleId"), ("xml.name.SecurityGroupRules", "securityGroupRuleSet"), ("xml.name.SecurityGroups", "securityGroupInfo"), ("xml.name.Tags", "tagSet"), ("xml.name.ToPort", "toPort"), ("xml.name.UserId", "userId"), ("xml.name.UserIdGroupPairs", "groups"), ("xml.name.Value", "value"), ("xml.name.VpcId", "vpcId"), ("xml.name.VpcPeeringConnectionId", "vpcPeeringConnectionId"), ("xml.ns", "http://ec2.amazonaws.com/doc/2016-11-15"), ("xml_ops", "AuthorizeSecurityGroupIngress,AuthorizeSecurityGroupEgress")] },
+    CrudResource { type_name: "security_group", hints: &[("arn_output", "_arn"), ("arn_template", "arn:{partition}:ec2:{region}:{account}:security-group/{name}"), ("copy.CreateSecurityGroup", "Tags=TagSpecification.0.Tag"), ("defaults", "{\"IpPermissions\":[],\"IpPermissionsEgress\":[{\"IpProtocol\":\"-1\",\"IpRanges\":[{\"CidrIp\":\"0.0.0.0/0\"}],\"Ipv6Ranges\":[],\"PrefixListIds\":[],\"UserIdGroupPairs\":[]}],\"Tags\":[]}"), ("display", "EC2"), ("generate", "OwnerId={account},SecurityGroupArn=arn:{partition}:ec2:{region}:{account}:security-group/{name}"), ("id_field", "GroupId"), ("id_output", "GroupId"), ("id_template", "sg-{rand17}"), ("list_field", "SecurityGroups"), ("list_ids.DescribeSecurityGroups", "GroupId=GroupId"), ("name_output", ""), ("not_found_code", "InvalidGroup.NotFound"), ("redact", "TagSpecification,DryRun,ClientToken"), ("returns", "record"), ("returns.CreateSecurityGroup", "fields:GroupId,SecurityGroupArn"), ("returns.DeleteSecurityGroup", "empty"), ("wrap.CreateSecurityGroup", ""), ("xml.item.IpPermissions", "item"), ("xml.item.IpPermissionsEgress", "item"), ("xml.item.IpRanges", "item"), ("xml.item.Ipv6Ranges", "item"), ("xml.item.PrefixListIds", "item"), ("xml.item.SecurityGroupRules", "item"), ("xml.item.SecurityGroups", "item"), ("xml.item.Tags", "item"), ("xml.item.UserIdGroupPairs", "item"), ("xml.name.AuthorizeSecurityGroupEgress.Return", "return"), ("xml.name.AuthorizeSecurityGroupEgress.SecurityGroupRules", "securityGroupRuleSet"), ("xml.name.AuthorizeSecurityGroupIngress.Return", "return"), ("xml.name.AuthorizeSecurityGroupIngress.SecurityGroupRules", "securityGroupRuleSet"), ("xml.name.CidrIp", "cidrIp"), ("xml.name.CidrIpv4", "cidrIpv4"), ("xml.name.CidrIpv6", "cidrIpv6"), ("xml.name.CreateSecurityGroup.GroupId", "groupId"), ("xml.name.CreateSecurityGroup.MaxRules", "maxRules"), ("xml.name.CreateSecurityGroup.SecurityGroupArn", "securityGroupArn"), ("xml.name.CreateSecurityGroup.Tags", "tagSet"), ("xml.name.DeleteSecurityGroup.GroupId", "groupId"), ("xml.name.DeleteSecurityGroup.Return", "return"), ("xml.name.DescribeSecurityGroups.NextToken", "nextToken"), ("xml.name.DescribeSecurityGroups.SecurityGroups", "securityGroupInfo"), ("xml.name.Description", "groupDescription"), ("xml.name.FromPort", "fromPort"), ("xml.name.GroupId", "groupId"), ("xml.name.GroupName", "groupName"), ("xml.name.GroupOwnerId", "groupOwnerId"), ("xml.name.IpPermissions", "ipPermissions"), ("xml.name.IpPermissionsEgress", "ipPermissionsEgress"), ("xml.name.IpProtocol", "ipProtocol"), ("xml.name.IpRanges", "ipRanges"), ("xml.name.Ipv6Ranges", "ipv6Ranges"), ("xml.name.IsEgress", "isEgress"), ("xml.name.Key", "key"), ("xml.name.MaxRules", "maxRules"), ("xml.name.MaxRulesUpdate", "maxRulesUpdate"), ("xml.name.Message", "message"), ("xml.name.NextToken", "nextToken"), ("xml.name.OwnerId", "ownerId"), ("xml.name.PeeringStatus", "peeringStatus"), ("xml.name.PrefixListId", "prefixListId"), ("xml.name.PrefixListIds", "prefixListIds"), ("xml.name.ReferencedGroupInfo", "referencedGroupInfo"), ("xml.name.Return", "return"), ("xml.name.SecurityGroupArn", "securityGroupArn"), ("xml.name.SecurityGroupRuleArn", "securityGroupRuleArn"), ("xml.name.SecurityGroupRuleId", "securityGroupRuleId"), ("xml.name.SecurityGroupRules", "securityGroupRuleSet"), ("xml.name.SecurityGroups", "securityGroupInfo"), ("xml.name.Status", "status"), ("xml.name.Tags", "tagSet"), ("xml.name.ToPort", "toPort"), ("xml.name.UserId", "userId"), ("xml.name.UserIdGroupPairs", "groups"), ("xml.name.Value", "value"), ("xml.name.VpcId", "vpcId"), ("xml.name.VpcPeeringConnectionId", "vpcPeeringConnectionId"), ("xml.ns", "http://ec2.amazonaws.com/doc/2016-11-15"), ("xml_ops", "AuthorizeSecurityGroupIngress,AuthorizeSecurityGroupEgress")] },
     CrudResource { type_name: "security_group_rule", hints: &[("arn_output", "_arn"), ("arn_template", "arn:{partition}:ec2:{region}:{account}:security-group-rule/{name}"), ("copy.CreateSecurityGroupRuleUnused", "Tags=TagSpecification.0.Tag"), ("defaults", "{\"Tags\":[]}"), ("display", "EC2"), ("generate", "OwnerId={account}"), ("id_field", "SecurityGroupRuleId"), ("id_output", "SecurityGroupRuleId"), ("id_template", "sgr-{rand17}"), ("list_field", "SecurityGroupRules"), ("list_ids.DescribeSecurityGroupRules", "SecurityGroupRuleId=SecurityGroupRuleId"), ("name_output", ""), ("not_found_code", "InvalidSecurityGroupRuleId.NotFound"), ("redact", "TagSpecification,DryRun,ClientToken"), ("returns", "record"), ("returns.DeleteSecurityGroupRuleUnused", "empty"), ("wrap.CreateSecurityGroupRuleUnused", ""), ("xml.item.SecurityGroupRules", "item"), ("xml.item.Tags", "item"), ("xml.name.CidrIpv4", "cidrIpv4"), ("xml.name.CidrIpv6", "cidrIpv6"), ("xml.name.DescribeSecurityGroupRules.NextToken", "nextToken"), ("xml.name.DescribeSecurityGroupRules.SecurityGroupRules", "securityGroupRuleSet"), ("xml.name.Description", "description"), ("xml.name.FromPort", "fromPort"), ("xml.name.GroupId", "groupId"), ("xml.name.GroupOwnerId", "groupOwnerId"), ("xml.name.IpProtocol", "ipProtocol"), ("xml.name.IsEgress", "isEgress"), ("xml.name.Key", "key"), ("xml.name.NextToken", "nextToken"), ("xml.name.PeeringStatus", "peeringStatus"), ("xml.name.PrefixListId", "prefixListId"), ("xml.name.ReferencedGroupInfo", "referencedGroupInfo"), ("xml.name.SecurityGroupRuleArn", "securityGroupRuleArn"), ("xml.name.SecurityGroupRuleId", "securityGroupRuleId"), ("xml.name.SecurityGroupRules", "securityGroupRuleSet"), ("xml.name.Tags", "tagSet"), ("xml.name.ToPort", "toPort"), ("xml.name.UserId", "userId"), ("xml.name.Value", "value"), ("xml.name.VpcId", "vpcId"), ("xml.name.VpcPeeringConnectionId", "vpcPeeringConnectionId"), ("xml.ns", "http://ec2.amazonaws.com/doc/2016-11-15")] },
     CrudResource { type_name: "subnet", hints: &[("arn_output", "_arn"), ("arn_template", "arn:{partition}:ec2:{region}:{account}:subnet/{name}"), ("copy.CreateSubnet", "Tags=TagSpecification.0.Tag"), ("defaults", "{\"State\":\"available\",\"AvailabilityZone\":\"us-east-1a\",\"AvailabilityZoneId\":\"use1-az1\",\"AvailableIpAddressCount\":251,\"DefaultForAz\":false,\"MapPublicIpOnLaunch\":false,\"MapCustomerOwnedIpOnLaunch\":false,\"AssignIpv6AddressOnCreation\":false,\"EnableDns64\":false,\"Ipv6Native\":false,\"Ipv6CidrBlockAssociationSet\":[],\"PrivateDnsNameOptionsOnLaunch\":{\"HostnameType\":\"ip-name\",\"EnableResourceNameDnsARecord\":false,\"EnableResourceNameDnsAAAARecord\":false},\"Tags\":[]}"), ("display", "EC2"), ("generate", "OwnerId={account},SubnetArn=arn:{partition}:ec2:{region}:{account}:subnet/{name}"), ("id_field", "SubnetId"), ("id_output", "SubnetId"), ("id_template", "subnet-{rand17}"), ("list_field", "Subnets"), ("list_ids.DescribeSubnets", "SubnetId=SubnetId"), ("name_output", ""), ("not_found_code", "InvalidSubnetID.NotFound"), ("redact", "TagSpecification,DryRun,ClientToken"), ("returns", "record"), ("returns.DeleteSubnet", "empty"), ("wrap.CreateSubnet", "Subnet"), ("xml.item.Ipv6CidrBlockAssociationSet", "item"), ("xml.item.Subnets", "item"), ("xml.item.Tags", "item"), ("xml.name.AssignIpv6AddressOnCreation", "assignIpv6AddressOnCreation"), ("xml.name.AssociationId", "associationId"), ("xml.name.AvailabilityZone", "availabilityZone"), ("xml.name.AvailabilityZoneId", "availabilityZoneId"), ("xml.name.AvailableIpAddressCount", "availableIpAddressCount"), ("xml.name.BlockPublicAccessStates", "blockPublicAccessStates"), ("xml.name.CidrBlock", "cidrBlock"), ("xml.name.CreateSubnet.Subnet", "subnet"), ("xml.name.CustomerOwnedIpv4Pool", "customerOwnedIpv4Pool"), ("xml.name.DefaultForAz", "defaultForAz"), ("xml.name.DescribeSubnets.NextToken", "nextToken"), ("xml.name.DescribeSubnets.Subnets", "subnetSet"), ("xml.name.EnableDns64", "enableDns64"), ("xml.name.EnableLniAtDeviceIndex", "enableLniAtDeviceIndex"), ("xml.name.EnableResourceNameDnsAAAARecord", "enableResourceNameDnsAAAARecord"), ("xml.name.EnableResourceNameDnsARecord", "enableResourceNameDnsARecord"), ("xml.name.HostnameType", "hostnameType"), ("xml.name.InternetGatewayBlockMode", "internetGatewayBlockMode"), ("xml.name.IpSource", "ipSource"), ("xml.name.Ipv6AddressAttribute", "ipv6AddressAttribute"), ("xml.name.Ipv6CidrBlock", "ipv6CidrBlock"), ("xml.name.Ipv6CidrBlockAssociationSet", "ipv6CidrBlockAssociationSet"), ("xml.name.Ipv6CidrBlockState", "ipv6CidrBlockState"), ("xml.name.Ipv6Native", "ipv6Native"), ("xml.name.Key", "key"), ("xml.name.MapCustomerOwnedIpOnLaunch", "mapCustomerOwnedIpOnLaunch"), ("xml.name.MapPublicIpOnLaunch", "mapPublicIpOnLaunch"), ("xml.name.NetworkFirewallConnectivityType", "networkFirewallConnectivityType"), ("xml.name.NextToken", "nextToken"), ("xml.name.OutpostArn", "outpostArn"), ("xml.name.OwnerId", "ownerId"), ("xml.name.PrivateDnsNameOptionsOnLaunch", "privateDnsNameOptionsOnLaunch"), ("xml.name.State", "state"), ("xml.name.StatusMessage", "statusMessage"), ("xml.name.Subnet", "subnet"), ("xml.name.SubnetArn", "subnetArn"), ("xml.name.SubnetId", "subnetId"), ("xml.name.Subnets", "subnetSet"), ("xml.name.Tags", "tagSet"), ("xml.name.Type", "type"), ("xml.name.Value", "value"), ("xml.name.VpcId", "vpcId"), ("xml.ns", "http://ec2.amazonaws.com/doc/2016-11-15")] },
     CrudResource { type_name: "transit_gateway", hints: &[("arn_output", "TransitGatewayArn"), ("arn_template", "arn:{partition}:ec2:{region}:{account}:transit-gateway/{name}"), ("created_field", "CreationTime"), ("defaults", "{\"State\":\"available\",\"Description\":\"\",\"Options\":{\"AmazonSideAsn\":\"64512\",\"AutoAcceptSharedAttachments\":\"disable\",\"DefaultRouteTableAssociation\":\"enable\",\"DefaultRouteTablePropagation\":\"enable\",\"VpnEcmpSupport\":\"enable\",\"DnsSupport\":\"enable\",\"SecurityGroupReferencingSupport\":\"disable\",\"MulticastSupport\":\"disable\"},\"Tags\":[]}"), ("display", "EC2"), ("generate", "OwnerId={account}"), ("id_field", "TransitGatewayId"), ("id_output", "TransitGatewayId"), ("id_template", "tgw-{rand17}"), ("list_field", "TransitGateways"), ("list_ids.DescribeTransitGateways", "TransitGatewayIds=TransitGatewayId"), ("name_output", ""), ("not_found_code", "InvalidTransitGatewayID.NotFound"), ("redact", "TagSpecification,DryRun,ClientToken"), ("returns", "record"), ("xml.item.Associations", "item"), ("xml.item.Tags", "item"), ("xml.item.TransitGatewayCidrBlocks", "item"), ("xml.item.TransitGatewayRouteTablePropagations", "item"), ("xml.item.TransitGateways", "item"), ("xml.name.AmazonSideAsn", "amazonSideAsn"), ("xml.name.AssociationDefaultRouteTableId", "associationDefaultRouteTableId"), ("xml.name.Associations", "associations"), ("xml.name.AutoAcceptSharedAttachments", "autoAcceptSharedAttachments"), ("xml.name.CreateTransitGateway.TransitGateway", "transitGateway"), ("xml.name.CreationTime", "creationTime"), ("xml.name.DefaultRouteTableAssociation", "defaultRouteTableAssociation"), ("xml.name.DefaultRouteTablePropagation", "defaultRouteTablePropagation"), ("xml.name.DeleteTransitGateway.TransitGateway", "transitGateway"), ("xml.name.DescribeTransitGateways.NextToken", "nextToken"), ("xml.name.DescribeTransitGateways.TransitGateways", "transitGatewaySet"), ("xml.name.Description", "description"), ("xml.name.DnsSupport", "dnsSupport"), ("xml.name.EncryptionState", "encryptionState"), ("xml.name.EncryptionSupport", "encryptionSupport"), ("xml.name.GetTransitGatewayRouteTableAssociations.Associations", "associations"), ("xml.name.GetTransitGatewayRouteTableAssociations.NextToken", "nextToken"), ("xml.name.GetTransitGatewayRouteTablePropagations.NextToken", "nextToken"), ("xml.name.GetTransitGatewayRouteTablePropagations.TransitGatewayRouteTablePropagations", "transitGatewayRouteTablePropagations"), ("xml.name.Key", "key"), ("xml.name.ModifyTransitGateway.TransitGateway", "transitGateway"), ("xml.name.MulticastSupport", "multicastSupport"), ("xml.name.NextToken", "nextToken"), ("xml.name.Options", "options"), ("xml.name.OwnerId", "ownerId"), ("xml.name.PropagationDefaultRouteTableId", "propagationDefaultRouteTableId"), ("xml.name.ResourceId", "resourceId"), ("xml.name.ResourceType", "resourceType"), ("xml.name.SecurityGroupReferencingSupport", "securityGroupReferencingSupport"), ("xml.name.State", "state"), ("xml.name.StateMessage", "stateMessage"), ("xml.name.Tags", "tagSet"), ("xml.name.TransitGateway", "transitGateway"), ("xml.name.TransitGatewayArn", "transitGatewayArn"), ("xml.name.TransitGatewayAttachmentId", "transitGatewayAttachmentId"), ("xml.name.TransitGatewayCidrBlocks", "transitGatewayCidrBlocks"), ("xml.name.TransitGatewayId", "transitGatewayId"), ("xml.name.TransitGatewayRouteTableAnnouncementId", "transitGatewayRouteTableAnnouncementId"), ("xml.name.TransitGatewayRouteTablePropagations", "transitGatewayRouteTablePropagations"), ("xml.name.TransitGateways", "transitGatewaySet"), ("xml.name.Value", "value"), ("xml.name.VpnEcmpSupport", "vpnEcmpSupport"), ("xml.ns", "http://ec2.amazonaws.com/doc/2016-11-15"), ("xml_ops", "CreateTransitGateway,DeleteTransitGateway,ModifyTransitGateway,GetTransitGatewayRouteTableAssociations,GetTransitGatewayRouteTablePropagations")] },

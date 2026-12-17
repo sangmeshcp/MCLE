@@ -843,6 +843,8 @@ pub struct CreateSecurityGroupRequest {
     pub dry_run: Option<bool>,
     #[serde(rename = "GroupName", skip_serializing_if = "Option::is_none")]
     pub group_name: Option<String>,
+    #[serde(rename = "MaxRules", skip_serializing_if = "Option::is_none")]
+    pub max_rules: Option<i64>,
     #[serde(rename = "TagSpecifications", skip_serializing_if = "Option::is_none")]
     pub tag_specifications: Option<Vec<TagSpecification>>,
     #[serde(rename = "VpcId", skip_serializing_if = "Option::is_none")]
@@ -854,6 +856,8 @@ pub struct CreateSecurityGroupRequest {
 pub struct CreateSecurityGroupResult {
     #[serde(rename = "GroupId", skip_serializing_if = "Option::is_none")]
     pub group_id: Option<String>,
+    #[serde(rename = "MaxRules", skip_serializing_if = "Option::is_none")]
+    pub max_rules: Option<i64>,
     #[serde(rename = "SecurityGroupArn", skip_serializing_if = "Option::is_none")]
     pub security_group_arn: Option<String>,
     #[serde(rename = "Tags", skip_serializing_if = "Option::is_none")]
@@ -4544,6 +4548,17 @@ pub struct LicenseConfigurationRequest {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct MaxRulesUpdate {
+    #[serde(rename = "Message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    #[serde(rename = "Status", skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(rename = "Value", skip_serializing_if = "Option::is_none")]
+    pub value: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct MediaAcceleratorInfo {
     #[serde(rename = "Accelerators", skip_serializing_if = "Option::is_none")]
     pub accelerators: Option<Vec<MediaDeviceInfo>>,
@@ -6426,6 +6441,10 @@ pub struct SecurityGroup {
         skip_serializing_if = "Option::is_none"
     )]
     pub ip_permissions_egress: Option<Vec<IpPermission>>,
+    #[serde(rename = "MaxRules", skip_serializing_if = "Option::is_none")]
+    pub max_rules: Option<i64>,
+    #[serde(rename = "MaxRulesUpdate", skip_serializing_if = "Option::is_none")]
+    pub max_rules_update: Option<Box<MaxRulesUpdate>>,
     #[serde(rename = "OwnerId", skip_serializing_if = "Option::is_none")]
     pub owner_id: Option<String>,
     #[serde(rename = "SecurityGroupArn", skip_serializing_if = "Option::is_none")]

@@ -26,6 +26,13 @@ pub trait Api: Send + Sync {
     ) -> Result<AddPermissionResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn cancel_durable_execution_job(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn checkpoint_durable_execution(
         &self,
         ctx: &RequestContext,
@@ -222,6 +229,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn get_durable_execution_job(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn get_durable_execution_state(
         &self,
         ctx: &RequestContext,
@@ -384,6 +398,13 @@ pub trait Api: Send + Sync {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_code_signing_configs(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_durable_execution_jobs(
         &self,
         ctx: &RequestContext,
         req: Request<serde_json::Value>,
@@ -600,6 +621,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn stop_durable_executions_by_function(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn tag_resource(
         &self,
         ctx: &RequestContext,
@@ -712,6 +740,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: AddPermissionRequest = decode(&input.body)?;
             encode(
                 api.add_permission(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CANCEL_DURABLE_EXECUTION_JOB => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.cancel_durable_execution_job(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -896,6 +931,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::GET_DURABLE_EXECUTION_JOB => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.get_durable_execution_job(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::GET_DURABLE_EXECUTION_STATE => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1043,6 +1085,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.list_code_signing_configs(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_DURABLE_EXECUTION_JOBS => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_durable_execution_jobs(ctx, Request { body, raw: input })
                     .await?,
             )
         }
@@ -1247,6 +1296,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.stop_durable_execution(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::STOP_DURABLE_EXECUTIONS_BY_FUNCTION => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.stop_durable_executions_by_function(ctx, Request { body, raw: input })
                     .await?,
             )
         }

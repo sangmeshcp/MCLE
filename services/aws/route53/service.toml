@@ -8,7 +8,7 @@ owners = ["@mcle/aws"]
 facade = "custom"
 
 [service.api]
-source = "aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6"
+source = "aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085"
 format = "smithy"
 spec = "specs/aws/api/route53.json"
 version = "2013-04-01"

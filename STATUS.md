@@ -20,7 +20,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 21 | 0 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 4 | 16 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| aws | [EC2](#aws-ec2) | T0 | custom | 867 | 791 | 4 | 72 | 0 | 867/867 |
+| aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 4 | 72 | 0 | 869/869 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 8 | 14 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 0 | 9 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
@@ -32,7 +32,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
-| aws | [Lambda](#aws-lambda) | T0 | custom | 95 | 51 | 8 | 36 | 0 | 95/95 |
+| aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 55 | 8 | 36 | 0 | 99/99 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 80 | 24 | 14 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
 | aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 35 | 6 | 0 | 193/193 |
@@ -180,7 +180,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 
 ### aws-acm
 
-Certificate Manager — `mcle-svc-aws-acm` — spec `specs/aws/api/acm.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2015-12-08), protocol `awsJson1_1`
+Certificate Manager — `mcle-svc-aws-acm` — spec `specs/aws/api/acm.json` (smithy, aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085 @ 2015-12-08), protocol `awsJson1_1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -758,7 +758,7 @@ DynamoDB Streams — `mcle-svc-aws-dynamodbstreams` — spec `specs/aws/api/dyna
 
 ### aws-ec2
 
-EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2016-11-15), protocol `ec2Query`
+EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085 @ 2016-11-15), protocol `ec2Query`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -1505,6 +1505,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ModifyPublicIpDnsNameOptions` | L0 | — | `ec2:ModifyPublicIpDnsNameOptions` | — | none | control |
 | `ModifyReservedInstances` | L0 | — | `ec2:ModifyReservedInstances` | — | none | control |
 | `ModifyRouteServer` | L0 | — | `ec2:ModifyRouteServer` | — | none | control |
+| `ModifySecurityGroupAttribute` | L0 | — | `ec2:ModifySecurityGroupAttribute` | — | none | control |
 | `ModifySecurityGroupRules` | L0 | — | `ec2:ModifySecurityGroupRules` | — | none | control |
 | `ModifySnapshotAttribute` | L0 | — | `ec2:ModifySnapshotAttribute` | — | none | control |
 | `ModifySnapshotTier` | L0 | — | `ec2:ModifySnapshotTier` | — | none | control |
@@ -1593,6 +1594,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `ResetImageAttribute` | L0 | — | `ec2:ResetImageAttribute` | — | none | control |
 | `ResetInstanceAttribute` | L0 | — | `ec2:ResetInstanceAttribute` | — | none | control |
 | `ResetNetworkInterfaceAttribute` | L0 | — | `ec2:ResetNetworkInterfaceAttribute` | — | none | control |
+| `ResetSecurityGroupAttribute` | L0 | — | `ec2:ResetSecurityGroupAttribute` | — | none | control |
 | `ResetSnapshotAttribute` | L0 | — | `ec2:ResetSnapshotAttribute` | — | none | control |
 | `RestoreAddressToClassic` | L0 | — | `ec2:RestoreAddressToClassic` | — | none | control |
 | `RestoreImageFromRecycleBin` | L0 | — | `ec2:RestoreImageFromRecycleBin` | — | none | control |
@@ -1701,7 +1703,7 @@ Elastic Container Registry — `mcle-svc-aws-ecr` — spec `specs/aws/api/ecr.js
 
 ### aws-ecs
 
-Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2014-11-13), protocol `awsJson1_1`
+Elastic Container Service — `mcle-svc-aws-ecs` — spec `specs/aws/api/ecs.json` (smithy, aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085 @ 2014-11-13), protocol `awsJson1_1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -2457,12 +2459,13 @@ Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` 
 
 ### aws-lambda
 
-Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2015-03-31), protocol `restJson1`
+Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085 @ 2015-03-31), protocol `restJson1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AddLayerVersionPermission` | L0 | — | `lambda:AddLayerVersionPermission` | — | none | control |
 | `AddPermission` | L2 | ✔ | `lambda:AddPermission` | custom | none | control |
+| `CancelDurableExecutionJob` | L0 | — | `lambda:CancelDurableExecutionJob` | — | none | control |
 | `CheckpointDurableExecution` | L0 | — | `lambda:CheckpointDurableExecution` | — | none | control |
 | `CreateAlias` | L2 | ✔ | `lambda:CreateAlias` | custom | none | control |
 | `CreateCapacityProvider` | L0 | — | `lambda:CreateCapacityProvider` | — | none | control |
@@ -2491,6 +2494,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `GetCodeSigningConfig` | L0 | — | `lambda:GetCodeSigningConfig` | — | none | control |
 | `GetDurableExecution` | L0 | — | `lambda:GetDurableExecution` | — | none | control |
 | `GetDurableExecutionHistory` | L0 | — | `lambda:GetDurableExecutionHistory` | — | none | control |
+| `GetDurableExecutionJob` | L0 | — | `lambda:GetDurableExecutionJob` | — | none | control |
 | `GetDurableExecutionState` | L0 | — | `lambda:GetDurableExecutionState` | — | none | control |
 | `GetEventSourceMapping` | L2 | ✔ | `lambda:GetEventSourceMapping` | custom | none | control |
 | `GetFunction` | L2 | ✔ | `lambda:GetFunction` | custom | none | control |
@@ -2515,6 +2519,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `ListAliases` | L2 | ✔ | `lambda:ListAliases` | custom | none | control |
 | `ListCapacityProviders` | L0 | — | `lambda:ListCapacityProviders` | — | none | control |
 | `ListCodeSigningConfigs` | L0 | — | `lambda:ListCodeSigningConfigs` | — | none | control |
+| `ListDurableExecutionJobs` | L0 | — | `lambda:ListDurableExecutionJobs` | — | none | control |
 | `ListDurableExecutionsByFunction` | L0 | — | `lambda:ListDurableExecutionsByFunction` | — | none | control |
 | `ListEventSourceMappings` | L2 | ✔ | `lambda:ListEventSourceMappings` | custom | none | control |
 | `ListFunctionEventInvokeConfigs` | L1 | ✔ | `lambda:ListFunctionEventInvokeConfigs` | custom | none | control |
@@ -2545,6 +2550,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 | `SendDurableExecutionCallbackHeartbeat` | L0 | — | `lambda:SendDurableExecutionCallbackHeartbeat` | — | none | control |
 | `SendDurableExecutionCallbackSuccess` | L0 | — | `lambda:SendDurableExecutionCallbackSuccess` | — | none | control |
 | `StopDurableExecution` | L0 | — | `lambda:StopDurableExecution` | — | none | control |
+| `StopDurableExecutionsByFunction` | L0 | — | `lambda:StopDurableExecutionsByFunction` | — | none | control |
 | `TagResource` | L2 | ✔ | `lambda:TagResource` | function:Update | none | control |
 | `UntagResource` | L2 | ✔ | `lambda:UntagResource` | custom | none | control |
 | `UpdateAlias` | L2 | ✔ | `lambda:UpdateAlias` | custom | none | control |
@@ -2559,7 +2565,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 
 ### aws-logs
 
-CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2014-03-28), protocol `awsJson1_1`
+CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smithy, aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085 @ 2014-03-28), protocol `awsJson1_1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -2955,7 +2961,7 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 
 ### aws-route53
 
-Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2013-04-01), protocol `restXml`
+Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smithy, aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085 @ 2013-04-01), protocol `restXml`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -6111,7 +6117,7 @@ Cloud Functions — `mcle-svc-gcp-cloudfunctions` — spec `specs/gcp/api/cloudf
 
 ### gcp-cloudkms
 
-Cloud KMS — `mcle-svc-gcp-cloudkms` — spec `specs/gcp/api/cloudkms.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (cloudkms/v1) @ v1), protocol `gcpRest`
+Cloud KMS — `mcle-svc-gcp-cloudkms` — spec `specs/gcp/api/cloudkms.v1.json` (discovery, googleapis/google-api-go-client@d3f3dcb0b8fead0dd84a4eadcff7dd0491301314 (cloudkms/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -6327,7 +6333,7 @@ Cloud Trace API v1 — `mcle-svc-gcp-cloudtracev1` — spec `specs/gcp/api/cloud
 
 ### gcp-compute
 
-Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (compute/v1) @ v1), protocol `gcpRest`
+Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.json` (discovery, googleapis/google-api-go-client@d3f3dcb0b8fead0dd84a4eadcff7dd0491301314 (compute/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
