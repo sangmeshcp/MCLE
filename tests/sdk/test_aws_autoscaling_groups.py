@@ -76,8 +76,16 @@ def test_group_lifecycle(clients):
     one = asg.describe_scaling_activities(ActivityIds=[acts[-1]["ActivityId"]])["Activities"]
     assert [a["ActivityId"] for a in one] == [acts[-1]["ActivityId"]]
 
+    page = asg.describe_scaling_activities(AutoScalingGroupName=name, MaxRecords=1)
+    assert len(page["Activities"]) == 1 and page["NextToken"]
+    nxt = asg.describe_scaling_activities(AutoScalingGroupName=name, MaxRecords=1, NextToken=page["NextToken"])
+    assert nxt["Activities"][0]["ActivityId"] != page["Activities"][0]["ActivityId"]
+
     assert error(asg.delete_auto_scaling_group, AutoScalingGroupName=name) == "ResourceInUse"
     asg.delete_auto_scaling_group(AutoScalingGroupName=name, ForceDelete=True)
+    assert asg.describe_scaling_activities(AutoScalingGroupName=name)["Activities"] == []
+    kept = asg.describe_scaling_activities(AutoScalingGroupName=name, IncludeDeletedGroups=True)["Activities"]
+    assert len(kept) == len(acts)
     assert asg.describe_auto_scaling_groups(AutoScalingGroupNames=[name])["AutoScalingGroups"] == []
     assert error(asg.delete_auto_scaling_group, AutoScalingGroupName=name) == "ValidationError"
 

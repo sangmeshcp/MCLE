@@ -82,7 +82,7 @@ pub static OPS: [OpMeta; 14] = [
         name: "DescribeScalingActivities",
         iam_action: IamAction("application-autoscaling:DescribeScalingActivities"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L2,
+        level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

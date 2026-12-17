@@ -278,15 +278,41 @@ impl AutoScaling {
     fn describe_activities(&self, ctx: &RequestContext, b: &Value) -> Value {
         let group = str_of(b, "AutoScalingGroupName");
         let ids = names(b, "ActivityIds");
+        let include_deleted =
+            b["IncludeDeletedGroups"] == true || b["IncludeDeletedGroups"] == "true";
+        let live: std::collections::HashSet<String> = self
+            .engine
+            .list(&ctx.sandbox, GROUP, &parent(ctx))
+            .iter()
+            .filter_map(|g| g.body["AutoScalingGroupARN"].as_str().map(String::from))
+            .collect();
         let mut recs = self.engine.list(&ctx.sandbox, ACTIVITY, &parent(ctx));
         recs.sort_by_key(|r| std::cmp::Reverse(r.created));
         let acts: Vec<Value> = recs
             .into_iter()
             .filter(|r| group.is_empty() || r.body["AutoScalingGroupName"] == group)
             .filter(|r| ids.is_empty() || ids.iter().any(|i| r.body["ActivityId"] == i.as_str()))
+            .filter(|r| {
+                include_deleted
+                    || r.body["AutoScalingGroupARN"]
+                        .as_str()
+                        .is_some_and(|a| live.contains(a))
+            })
             .map(|r| r.body)
             .collect();
-        json!({ "Activities": acts })
+        let max = int_of(b, "MaxRecords").filter(|n| *n > 0).unwrap_or(100) as usize;
+        let start = b
+            .get("NextToken")
+            .and_then(Value::as_str)
+            .and_then(|t| t.parse::<usize>().ok())
+            .unwrap_or(0)
+            .min(acts.len());
+        let end = (start + max).min(acts.len());
+        let mut out = json!({ "Activities": acts[start..end] });
+        if end < acts.len() {
+            out["NextToken"] = json!(end.to_string());
+        }
+        out
     }
 
     fn apply_fields(&self, ctx: &RequestContext, body: &mut Value, input: &Value) {

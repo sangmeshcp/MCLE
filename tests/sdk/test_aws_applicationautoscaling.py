@@ -1,7 +1,6 @@
 # verifies(L2): aws/applicationautoscaling: RegisterScalableTarget, DescribeScalableTargets, DeregisterScalableTarget
 # verifies(L2): aws/applicationautoscaling: PutScalingPolicy, DescribeScalingPolicies, DeleteScalingPolicy
 # verifies(L2): aws/applicationautoscaling: PutScheduledAction, DescribeScheduledActions, DeleteScheduledAction
-# verifies(L2): aws/applicationautoscaling: DescribeScalingActivities
 # verifies(L2): aws/applicationautoscaling: TagResource, UntagResource, ListTagsForResource
 import datetime
 

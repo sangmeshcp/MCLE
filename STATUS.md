@@ -13,7 +13,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 45 | 0 | 10 | 0 | 55/55 |
 | aws | [AppConfig](#aws-appconfig) | T0 | custom | 56 | 25 | 0 | 31 | 0 | 56/56 |
 | aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
-| aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 0 | 13 | 0 | 14/14 |
+| aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 1 | 12 | 0 | 14/14 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 0 | 38 | 0 | 68/68 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 112 | 0 | 55 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 44 | 7 | 8 | 0 | 59/59 |
@@ -35,7 +35,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Lambda](#aws-lambda) | T0 | custom | 95 | 51 | 8 | 36 | 0 | 95/95 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 80 | 24 | 14 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
-| aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 0 | 41 | 0 | 193/193 |
+| aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 2 | 39 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 3 | 7 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 45 | 24 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
@@ -322,7 +322,7 @@ Application Auto Scaling — `mcle-svc-aws-applicationautoscaling` — spec `spe
 | `DeleteScheduledAction` | L2 | ✔ | `application-autoscaling:DeleteScheduledAction` | custom | none | control |
 | `DeregisterScalableTarget` | L2 | ✔ | `application-autoscaling:DeregisterScalableTarget` | custom | none | control |
 | `DescribeScalableTargets` | L2 | ✔ | `application-autoscaling:DescribeScalableTargets` | custom | none | control |
-| `DescribeScalingActivities` | L2 | ✔ | `application-autoscaling:DescribeScalingActivities` | custom | none | control |
+| `DescribeScalingActivities` | L1 | ✔ | `application-autoscaling:DescribeScalingActivities` | custom | none | control |
 | `DescribeScalingPolicies` | L2 | ✔ | `application-autoscaling:DescribeScalingPolicies` | custom | none | control |
 | `DescribeScheduledActions` | L2 | ✔ | `application-autoscaling:DescribeScheduledActions` | custom | none | control |
 | `GetPredictiveScalingForecast` | L0 | — | `application-autoscaling:GetPredictiveScalingForecast` | — | none | control |
@@ -2839,7 +2839,7 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `DescribeDBClusterGroupSnapshots` | L0 | — | `rds:DescribeDBClusterGroupSnapshots` | — | none | control |
 | `DescribeDBClusterGroups` | L0 | — | `rds:DescribeDBClusterGroups` | — | none | control |
 | `DescribeDBClusterParameterGroups` | L2 | ✔ | `rds:DescribeDBClusterParameterGroups` | custom | none | control |
-| `DescribeDBClusterParameters` | L2 | ✔ | `rds:DescribeDBClusterParameters` | custom | none | control |
+| `DescribeDBClusterParameters` | L1 | ✔ | `rds:DescribeDBClusterParameters` | custom | none | control |
 | `DescribeDBClusterSnapshotAttributes` | L0 | — | `rds:DescribeDBClusterSnapshotAttributes` | — | none | control |
 | `DescribeDBClusterSnapshotDataGroups` | L0 | — | `rds:DescribeDBClusterSnapshotDataGroups` | — | none | control |
 | `DescribeDBClusterSnapshots` | L2 | ✔ | `rds:DescribeDBClusterSnapshots` | custom | none | control |
@@ -2850,7 +2850,7 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `DescribeDBLogFiles` | L0 | — | `rds:DescribeDBLogFiles` | — | none | control |
 | `DescribeDBMajorEngineVersions` | L0 | — | `rds:DescribeDBMajorEngineVersions` | — | none | control |
 | `DescribeDBParameterGroups` | L2 | ✔ | `rds:DescribeDBParameterGroups` | custom | none | control |
-| `DescribeDBParameters` | L2 | ✔ | `rds:DescribeDBParameters` | custom | none | control |
+| `DescribeDBParameters` | L1 | ✔ | `rds:DescribeDBParameters` | custom | none | control |
 | `DescribeDBProxies` | L0 | — | `rds:DescribeDBProxies` | — | none | control |
 | `DescribeDBProxyEndpoints` | L0 | — | `rds:DescribeDBProxyEndpoints` | — | none | control |
 | `DescribeDBProxyTargetGroups` | L0 | — | `rds:DescribeDBProxyTargetGroups` | — | none | control |

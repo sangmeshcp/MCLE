@@ -55,7 +55,7 @@ level = "L2"
 
 [ops.DescribeScalingActivities]
 custom = true
-level = "L2"
+level = "L1"
 
 [ops.TagResource]
 custom = true

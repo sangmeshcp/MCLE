@@ -95,7 +95,7 @@ level = "L2"
 
 [ops.DescribeDBClusterParameters]
 custom = true
-level = "L2"
+level = "L1"
 
 [ops.DescribeDBClusterSnapshots]
 custom = true
@@ -119,7 +119,7 @@ level = "L2"
 
 [ops.DescribeDBParameters]
 custom = true
-level = "L2"
+level = "L1"
 
 [ops.DescribeDBSnapshots]
 custom = true

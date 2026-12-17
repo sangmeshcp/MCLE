@@ -1,6 +1,6 @@
 # verifies(L2): aws/rds: CreateDBSubnetGroup, DescribeDBSubnetGroups, ModifyDBSubnetGroup, DeleteDBSubnetGroup
-# verifies(L2): aws/rds: CreateDBParameterGroup, DescribeDBParameterGroups, ModifyDBParameterGroup, DescribeDBParameters, ResetDBParameterGroup, DeleteDBParameterGroup
-# verifies(L2): aws/rds: CreateDBClusterParameterGroup, DescribeDBClusterParameterGroups, ModifyDBClusterParameterGroup, DescribeDBClusterParameters, ResetDBClusterParameterGroup, DeleteDBClusterParameterGroup
+# verifies(L2): aws/rds: CreateDBParameterGroup, DescribeDBParameterGroups, ModifyDBParameterGroup, ResetDBParameterGroup, DeleteDBParameterGroup
+# verifies(L2): aws/rds: CreateDBClusterParameterGroup, DescribeDBClusterParameterGroups, ModifyDBClusterParameterGroup, ResetDBClusterParameterGroup, DeleteDBClusterParameterGroup
 # verifies(L2): aws/rds: DescribeDBEngineVersions
 import boto3
 import pytest
@@ -67,17 +67,17 @@ def test_parameter_groups(rds):
         {"ParameterName": "max_connections", "ParameterValue": "200", "ApplyMethod": "pending-reboot"},
         {"ParameterName": "work_mem", "ParameterValue": "8192", "ApplyMethod": "immediate"}])
     assert out["DBParameterGroupName"] == "pg16"
-    params = {p["ParameterName"]: p for p in rds.describe_db_parameters(DBParameterGroupName="pg16")["Parameters"]}
+    params = {p["ParameterName"]: p for p in rds.describe_db_parameters(DBParameterGroupName="pg16", Source="user")["Parameters"]}
     assert params["max_connections"]["ParameterValue"] == "200"
     assert params["max_connections"]["ApplyMethod"] == "pending-reboot"
     assert params["work_mem"]["ParameterValue"] == "8192"
 
     rds.reset_db_parameter_group(DBParameterGroupName="pg16", Parameters=[
         {"ParameterName": "work_mem", "ApplyMethod": "immediate"}])
-    names = [p["ParameterName"] for p in rds.describe_db_parameters(DBParameterGroupName="pg16")["Parameters"]]
+    names = [p["ParameterName"] for p in rds.describe_db_parameters(DBParameterGroupName="pg16", Source="user")["Parameters"]]
     assert names == ["max_connections"]
     rds.reset_db_parameter_group(DBParameterGroupName="pg16", ResetAllParameters=True)
-    assert rds.describe_db_parameters(DBParameterGroupName="pg16")["Parameters"] == []
+    assert rds.describe_db_parameters(DBParameterGroupName="pg16", Source="user")["Parameters"] == []
     assert code(rds.modify_db_parameter_group, DBParameterGroupName="default.postgres16", Parameters=[
         {"ParameterName": "x", "ParameterValue": "1", "ApplyMethod": "immediate"}]) == "InvalidDBParameterGroupState"
 
@@ -103,11 +103,11 @@ def test_cluster_parameter_groups(rds):
     out = rds.modify_db_cluster_parameter_group(DBClusterParameterGroupName="aur", Parameters=[
         {"ParameterName": "binlog_format", "ParameterValue": "ROW", "ApplyMethod": "pending-reboot"}])
     assert out["DBClusterParameterGroupName"] == "aur"
-    params = rds.describe_db_cluster_parameters(DBClusterParameterGroupName="aur")["Parameters"]
+    params = rds.describe_db_cluster_parameters(DBClusterParameterGroupName="aur", Source="user")["Parameters"]
     assert [(p["ParameterName"], p["ParameterValue"]) for p in params] == [("binlog_format", "ROW")]
 
     rds.reset_db_cluster_parameter_group(DBClusterParameterGroupName="aur", ResetAllParameters=True)
-    assert rds.describe_db_cluster_parameters(DBClusterParameterGroupName="aur")["Parameters"] == []
+    assert rds.describe_db_cluster_parameters(DBClusterParameterGroupName="aur", Source="user")["Parameters"] == []
 
     rds.delete_db_cluster_parameter_group(DBClusterParameterGroupName="aur")
     assert code(rds.describe_db_cluster_parameter_groups, DBClusterParameterGroupName="aur") == "DBParameterGroupNotFound"
