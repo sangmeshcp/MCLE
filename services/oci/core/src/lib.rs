@@ -759,6 +759,26 @@ impl Core {
                 }
             }
         }
+        if let Some((k, param, field)) = match op {
+            "DeleteRouteTable" => Some((ROUTE_TABLE, "rtId", "routeTableId")),
+            "DeleteSecurityList" => Some((SECURITY_LIST, "securityListId", "securityListIds")),
+            "DeleteDhcpOptions" => Some((DHCP, "dhcpId", "dhcpOptionsId")),
+            _ => None,
+        } {
+            let id = input.param(param).unwrap_or_default();
+            let used = self.ocids.all(ctx, &KINDS[SUBNET], None).iter().any(|sn| {
+                sn[field] == id
+                    || sn[field]
+                        .as_array()
+                        .is_some_and(|a| a.iter().any(|v| v == id))
+            });
+            if used {
+                return Err(ocid::conflict(format!(
+                    "The {} {id} is referenced by a Subnet and cannot be deleted.",
+                    KINDS[k].noun
+                )));
+            }
+        }
         if op == "DeleteLocalPeeringGateway" {
             let id = input.param("localPeeringGatewayId").unwrap_or_default();
             if let Some(peer) = self.require(ctx, LPG, id)?["peerId"].as_str() {
