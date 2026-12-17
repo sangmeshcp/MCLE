@@ -56,6 +56,7 @@ def test_network_interfaces_follow_instances(ec2):
     assert eni["SubnetId"] == subnet and eni["VpcId"] == vpc and eni["Status"] == "in-use"
     assert eni["PrivateIpAddress"] == inst["PrivateIpAddress"]
     assert eni["Attachment"]["InstanceId"] == inst["InstanceId"]
+    assert eni["Attachment"]["AttachmentId"] == inst["NetworkInterfaces"][0]["Attachment"]["AttachmentId"]
 
     assert ec2.describe_network_interfaces(NetworkInterfaceIds=[eni_id])["NetworkInterfaces"][0]["NetworkInterfaceId"] == eni_id
     assert len(ec2.describe_network_interfaces(Filters=[{"Name": "subnet-id", "Values": [subnet]}])["NetworkInterfaces"]) == 1

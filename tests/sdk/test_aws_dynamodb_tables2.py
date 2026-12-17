@@ -46,6 +46,9 @@ def test_table_tags(ddb):
     ddb.tag_resource(ResourceArn=arn, Tags=[{"Key": "team", "Value": "a"}, {"Key": "env", "Value": "prod"}])
     tags = {t["Key"]: t["Value"] for t in ddb.list_tags_of_resource(ResourceArn=arn)["Tags"]}
     assert tags == {"env": "prod", "team": "a"}
+    ddb.tag_resource(ResourceArn=arn, Tags=[{"Key": "owner", "Value": "x"}])
+    tags = {t["Key"]: t["Value"] for t in ddb.list_tags_of_resource(ResourceArn=arn)["Tags"]}
+    assert tags == {"env": "prod", "team": "a", "owner": "x"}
 
     missing = arn.replace("tagged", "missing")
     assert code(ddb.tag_resource, ResourceArn=missing, Tags=[{"Key": "a", "Value": "b"}]) == "ResourceNotFoundException"

@@ -47,8 +47,8 @@ list_pluck = "TableName"
 "default.DescribeTimeToLive" = '{"TimeToLiveDescription":{"TimeToLiveStatus":"DISABLED"}}'
 "field.ListTagsOfResource" = "Tags"
 "out.ListTagsOfResource" = "Tags"
-"field.TagResource" = "Tags"
 "returns.TagResource" = "empty"
+"list_upsert.TagResource" = "Tags:Key"
 not_found_code = "ResourceNotFoundException"
 exists_code = "ResourceInUseException"
 

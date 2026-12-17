@@ -116,6 +116,15 @@ def test_object_lock(s3, bucket):
     assert code(s3.put_object_lock_configuration, Bucket="nope-" + bucket, ObjectLockConfiguration=cfg) == "NoSuchBucket"
 
 
+def test_object_lock_bucket_created_with_lock(s3, bucket):
+    locked = bucket + "-lock"
+    s3.create_bucket(Bucket=locked, ObjectLockEnabledForBucket=True)
+    assert s3.get_bucket_versioning(Bucket=locked)["Status"] == "Enabled"
+    cfg = {"ObjectLockEnabled": "Enabled", "Rule": {"DefaultRetention": {"Mode": "COMPLIANCE", "Days": 1}}}
+    s3.put_object_lock_configuration(Bucket=locked, ObjectLockConfiguration=cfg)
+    assert s3.get_object_lock_configuration(Bucket=locked)["ObjectLockConfiguration"] == cfg
+
+
 def test_accelerate_payment_logging(s3, bucket):
     assert "Status" not in s3.get_bucket_accelerate_configuration(Bucket=bucket)
     s3.put_bucket_accelerate_configuration(Bucket=bucket, AccelerateConfiguration={"Status": "Enabled"})

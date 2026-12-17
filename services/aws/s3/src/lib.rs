@@ -260,14 +260,22 @@ impl S3 {
             .or_else(|| input.body.get("LocationConstraint"))
             .and_then(Value::as_str)
             .map(str::to_string);
+        let object_lock = input
+            .header("x-amz-bucket-object-lock-enabled")
+            .is_some_and(|v| v.eq_ignore_ascii_case("true"));
         let id = record_id(ctx, &bucket);
         let out = self.generic.serve(ctx, meta, input).await?;
         let location = requested.or_else(|| Some(scope(ctx).1).filter(|r| r != "us-east-1"));
-        if let Some(location) = location {
+        if location.is_some() || object_lock {
             let engine = self.generic.engine();
             if let Some(rec) = engine.get(&ctx.sandbox, "bucket", &id) {
                 let mut body = rec.body.clone();
-                body["LocationConstraint"] = json!(location);
+                if let Some(location) = location {
+                    body["LocationConstraint"] = json!(location);
+                }
+                if object_lock {
+                    body["VersioningConfiguration"] = json!({"Status": "Enabled"});
+                }
                 engine.replace(&ctx.sandbox, rec, body)?;
             }
         }
@@ -341,7 +349,8 @@ impl ServiceFacade for S3 {
                 .engine()
                 .get(&ctx.sandbox, "bucket", &record_id(ctx, bucket))
                 .ok_or_else(no_such_bucket)?;
-            let location = rec.body["LocationConstraint"].as_str().unwrap_or_default();
+            let location =
+                mcle_s3::escape(rec.body["LocationConstraint"].as_str().unwrap_or_default());
             return Ok(OpOutput {
                 status: 200,
                 headers: vec![],

@@ -52,7 +52,7 @@ def test_describe_alarms_for_metric(cw):
     alarm(cw, "mem", metric="Mem", ns="Custom")
 
     names = lambda out: sorted(a["AlarmName"] for a in out["MetricAlarms"])
-    assert names(cw.describe_alarms_for_metric(MetricName="CPUUtilization", Namespace="AWS/EC2")) == ["cpu-any", "cpu-i1", "cpu-i2"]
+    assert names(cw.describe_alarms_for_metric(MetricName="CPUUtilization", Namespace="AWS/EC2")) == ["cpu-any"]
     assert names(cw.describe_alarms_for_metric(MetricName="CPUUtilization", Namespace="AWS/EC2",
                                                Dimensions=[{"Name": "InstanceId", "Value": "i-2"}])) == ["cpu-i2"]
     assert names(cw.describe_alarms_for_metric(MetricName="CPUUtilization", Namespace="AWS/EC2", Period=300)) == ["cpu-any"]

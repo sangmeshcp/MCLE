@@ -310,7 +310,7 @@ impl CloudWatch {
                             && b.get("Period")
                                 .and_then(num)
                                 .is_none_or(|p| num(&a["Period"]) == Some(p))
-                            && (b.get("Dimensions").is_none() || dims(a) == want)
+                            && dims(a) == want
                     })
                     .collect();
                 Ok(Some(recs))
