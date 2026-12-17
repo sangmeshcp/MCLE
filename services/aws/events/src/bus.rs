@@ -13,6 +13,11 @@ fn scope(ctx: &RequestContext) -> (String, String) {
     }
 }
 
+pub(crate) fn rule_arn(ctx: &RequestContext, name: &str) -> String {
+    let (account, region) = scope(ctx);
+    format!("arn:aws:events:{region}:{account}:rule/{name}")
+}
+
 fn invalid_pattern(msg: impl Into<String>) -> CloudError {
     CloudError::invalid(msg).with_code("InvalidEventPatternException")
 }

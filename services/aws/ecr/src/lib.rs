@@ -569,14 +569,46 @@ impl ServiceFacade for Ecr {
             _ => None,
         };
         if let Some(field) = policy_field {
-            let out = self.generic.serve(ctx, meta, input).await?;
+            let prior = if meta.name.starts_with("Delete") {
+                let get = meta.name.replacen("Delete", "Get", 1);
+                match gen::OPS.iter().position(|m| m.name == get) {
+                    Some(i) => {
+                        let gm = &gen::OPS[i];
+                        let gin = OpInput {
+                            body: body.clone(),
+                            ..input.clone()
+                        };
+                        Some(self.generic.serve(ctx, gm, gin).await?)
+                    }
+                    None => None,
+                }
+            } else {
+                None
+            };
             let read = |o: &OpOutput| match &o.body {
                 mcle_sdk::io::Body::Json(v) => v.get(field).cloned(),
                 _ => None,
             };
+            if let Some(p) = &prior {
+                if read(p).is_none() {
+                    let (code, what) = if field == "policyText" {
+                        (
+                            "RepositoryPolicyNotFoundException",
+                            "Repository policy does not exist",
+                        )
+                    } else {
+                        (
+                            "LifecyclePolicyNotFoundException",
+                            "Lifecycle policy does not exist",
+                        )
+                    };
+                    return Err(err(ErrorKind::NotFound, code, what));
+                }
+            }
+            let out = self.generic.serve(ctx, meta, input).await?;
             let text = match meta.name {
                 "PutLifecyclePolicy" | "SetRepositoryPolicy" => body.get(field).cloned(),
-                n if n.starts_with("Delete") => None,
+                n if n.starts_with("Delete") => prior.as_ref().and_then(read),
                 _ => read(&out),
             };
             let (account, _) = scope(ctx);

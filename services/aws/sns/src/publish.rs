@@ -31,6 +31,18 @@ fn parse_arn(arn: &str, service: &str) -> Option<(String, String, String)> {
     (p.len() >= 6 && p[2] == service).then(|| (p[4].into(), p[3].into(), p[5].into()))
 }
 
+/// Tags as `{Key, Value}` items, from a list or a plain map.
+fn tag_list(v: &Value) -> Vec<Value> {
+    match v {
+        Value::Array(items) => items.clone(),
+        Value::Object(m) => m
+            .iter()
+            .map(|(k, v)| json!({"Key": k, "Value": v}))
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
 fn truthy(v: &Value) -> bool {
     matches!(v, Value::Bool(true)) || v.as_str() == Some("true")
 }
@@ -129,6 +141,13 @@ impl Sns {
             .engine()
             .get(&ctx.sandbox, "topic", &format!("{account}/{region}/{name}"))
             .ok_or_else(|| not_found("Topic does not exist"))
+    }
+
+    fn tagged_topic(&self, ctx: &RequestContext, body: &Value) -> Result<CrudRecord, CloudError> {
+        self.topic(ctx, body["ResourceArn"].as_str().unwrap_or_default())
+            .map_err(|_| {
+                CloudError::not_found("Resource does not exist").with_code("ResourceNotFound")
+            })
     }
 
     fn base(&self, ctx: &RequestContext) -> String {
@@ -322,6 +341,43 @@ impl Sns {
                     }
                 }
                 json!({"Successful": ok, "Failed": failed})
+            }
+            "ListSubscriptionsByTopic" => {
+                let topic = input.body_str("TopicArn").unwrap_or_default();
+                self.topic(ctx, topic)?;
+                let subs: Vec<Value> = self
+                    .subscriptions(ctx)
+                    .iter()
+                    .filter(|r| r.body["TopicArn"] == topic)
+                    .map(|r| {
+                        json!({
+                            "SubscriptionArn": sub_arn(r),
+                            "Owner": r.body["Owner"],
+                            "Protocol": r.body["Protocol"],
+                            "Endpoint": r.body["Endpoint"],
+                            "TopicArn": topic,
+                        })
+                    })
+                    .collect();
+                json!({ "Subscriptions": subs })
+            }
+            "ListTagsForResource" => {
+                let rec = self.tagged_topic(ctx, &input.body)?;
+                json!({ "Tags": tag_list(&rec.body["Tags"]) })
+            }
+            "TagResource" => {
+                let rec = self.tagged_topic(ctx, &input.body)?;
+                let mut tags = tag_list(&rec.body["Tags"]);
+                for t in tag_list(&input.body["Tags"]) {
+                    match tags.iter_mut().find(|e| e["Key"] == t["Key"]) {
+                        Some(e) => e["Value"] = t["Value"].clone(),
+                        None => tags.push(t),
+                    }
+                }
+                let mut body = rec.body.clone();
+                body["Tags"] = json!(tags);
+                self.generic.engine().replace(&ctx.sandbox, rec, body)?;
+                json!({})
             }
             "ConfirmSubscription" => {
                 let topic = input.body_str("TopicArn").unwrap_or_default();

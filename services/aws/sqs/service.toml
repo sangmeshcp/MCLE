@@ -51,28 +51,28 @@ exists_code = "QueueAlreadyExists"
 
 [ops.CreateQueue]
 crud = "queue:create"
-level = "L1"
+level = "L2"
 [ops.GetQueueUrl]
 crud = "queue:read"
-level = "L1"
+level = "L2"
 [ops.GetQueueAttributes]
 crud = "queue:read"
-level = "L1"
+level = "L2"
 [ops.SetQueueAttributes]
 crud = "queue:update"
-level = "L1"
+level = "L2"
 [ops.ListQueues]
 crud = "queue:list"
-level = "L1"
+level = "L2"
 [ops.ListQueueTags]
 crud = "queue:read"
-level = "L1"
+level = "L2"
 [ops.TagQueue]
 crud = "queue:update"
-level = "L1"
+level = "L2"
 [ops.DeleteQueue]
 crud = "queue:delete"
-level = "L1"
+level = "L2"
 [ops.SendMessage]
 resource = "body:QueueUrl"
 custom = true
