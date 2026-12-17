@@ -325,6 +325,28 @@ impl EventNotifications {
         }
     }
 
+    /// Queues `body` for delivery to a webhook destination; other destination types are not sent.
+    pub(crate) fn push_webhook(&self, ctx: &RequestContext, d: &Value, body: String) {
+        if d["type"] != "webhook" {
+            return;
+        }
+        let p = &d["config"]["params"];
+        let mut headers = vec![("content-type".to_string(), "application/json".to_string())];
+        for (k, v) in p["custom_headers"].as_object().into_iter().flatten() {
+            headers.push((k.to_lowercase(), v.as_str().unwrap_or_default().to_string()));
+        }
+        self.pusher.push(
+            &ctx.sandbox,
+            Push {
+                method: p["verb"].as_str().unwrap_or("post").to_uppercase(),
+                url: p["url"].as_str().unwrap_or_default().to_string(),
+                headers,
+                body,
+            },
+            Retry::default(),
+        );
+    }
+
     /// Routes a notification from its source through each topic whose rules match it to the
     /// topic's webhook destinations; other destination types are accepted and not sent.
     fn send(&self, ctx: &RequestContext, guid: &str, n: &Value) -> Result<OpOutput, CloudError> {
@@ -371,25 +393,7 @@ impl EventNotifications {
                 else {
                     continue;
                 };
-                if d["type"] != "webhook" {
-                    continue;
-                }
-                let p = &d["config"]["params"];
-                let mut headers =
-                    vec![("content-type".to_string(), "application/json".to_string())];
-                for (k, v) in p["custom_headers"].as_object().into_iter().flatten() {
-                    headers.push((k.to_lowercase(), v.as_str().unwrap_or_default().to_string()));
-                }
-                self.pusher.push(
-                    &ctx.sandbox,
-                    Push {
-                        method: p["verb"].as_str().unwrap_or("post").to_uppercase(),
-                        url: p["url"].as_str().unwrap_or_default().to_string(),
-                        headers,
-                        body: n.to_string(),
-                    },
-                    Retry::default(),
-                );
+                self.push_webhook(ctx, &d, n.to_string());
             }
         }
         Ok(OpOutput::json_status(

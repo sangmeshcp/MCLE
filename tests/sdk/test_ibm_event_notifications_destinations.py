@@ -1,4 +1,9 @@
 # verifies(L2): ibm/eventnotifications: create_destination, list_destinations, get_destination, update_destination, delete_destination, test_destination
+import json
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
 import pytest
 from ibm_cloud_sdk_core import ApiException
 from ibm_cloud_sdk_core.authenticators import IAMAuthenticator
@@ -19,12 +24,32 @@ def en(mcle):
     return client, guid
 
 
+@pytest.fixture
+def receiver():
+    seen = []
+
+    class Hook(BaseHTTPRequestHandler):
+        def do_POST(self):
+            seen.append((self.path, json.loads(self.rfile.read(int(self.headers["Content-Length"])))))
+            self.send_response(200)
+            self.end_headers()
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), Hook)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{srv.server_port}", seen
+    srv.shutdown()
+
+
 def hook(url):
     return {"params": {"url": url, "verb": "post"}}
 
 
-def test_destination_crud(en):
+def test_destination_crud(en, receiver):
     c, guid = en
+    url, seen = receiver
     d = c.create_destination(guid, name="hook-a", type="webhook", description="first",
                              config=hook("https://example.com/a")).get_result()
     assert d["name"] == "hook-a" and d["type"] == "webhook" and d["description"] == "first" and d["id"]
@@ -48,8 +73,16 @@ def test_destination_crud(en):
         c.create_destination(guid, name="hook-b", type="webhook", config=hook("https://example.com/x"))
     assert e.value.status_code == 409
 
-    r = c.test_destination(guid, d["id"])
+    live = c.create_destination(guid, name="live", type="webhook", config=hook(f"{url}/test")).get_result()
+    r = c.test_destination(guid, live["id"])
     assert r.get_status_code() == 202
+    nid = r.get_result()["notification_id"]
+    for _ in range(50):
+        if seen:
+            break
+        time.sleep(0.1)
+    assert [(p, b["id"], b["type"]) for p, b in seen] == [("/test", nid, "com.ibm.cloud.event-notifications.test")]
+    assert c.test_destination(guid, d["id"]).get_status_code() == 202
 
     c.delete_destination(guid, d["id"])
     with pytest.raises(ApiException) as e:
@@ -58,4 +91,4 @@ def test_destination_crud(en):
     with pytest.raises(ApiException) as e:
         c.test_destination(guid, d["id"])
     assert e.value.status_code == 404
-    assert [x["name"] for x in c.list_destinations(guid).get_result()["destinations"]] == ["hook-b"]
+    assert [x["name"] for x in c.list_destinations(guid).get_result()["destinations"]] == ["hook-b", "live"]

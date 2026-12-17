@@ -21,330 +21,441 @@ plane = "control"
 
 [ops.create_floating_ip]
 custom = true
+level = "L2"
 
 [ops.create_instance]
 custom = true
+level = "L2"
 
 [ops.create_instance_action]
 custom = true
+level = "L2"
 
 [ops.create_key]
 custom = true
+level = "L2"
 
 [ops.create_load_balancer]
 custom = true
+level = "L2"
 
 [ops.create_load_balancer_listener]
 custom = true
+level = "L2"
 
 [ops.create_load_balancer_pool]
 custom = true
+level = "L2"
 
 [ops.create_load_balancer_pool_member]
 custom = true
+level = "L2"
 
 [ops.create_network_acl]
 custom = true
+level = "L2"
 
 [ops.create_network_acl_rule]
 custom = true
+level = "L2"
 
 [ops.create_public_gateway]
 custom = true
+level = "L2"
 
 [ops.create_security_group]
 custom = true
+level = "L2"
 
 [ops.create_security_group_rule]
 custom = true
+level = "L2"
 
 [ops.create_subnet]
 custom = true
+level = "L2"
 
 [ops.create_subnet_reserved_ip]
 custom = true
+level = "L2"
 
 [ops.create_volume]
 custom = true
+level = "L2"
 
 [ops.create_vpc]
 custom = true
+level = "L2"
 
 [ops.create_vpc_address_prefix]
 custom = true
+level = "L2"
 
 [ops.create_vpc_routing_table]
 custom = true
+level = "L2"
 
 [ops.delete_floating_ip]
 custom = true
+level = "L2"
 
 [ops.delete_instance]
 custom = true
+level = "L2"
 
 [ops.delete_key]
 custom = true
+level = "L2"
 
 [ops.delete_load_balancer]
 custom = true
+level = "L2"
 
 [ops.delete_load_balancer_listener]
 custom = true
+level = "L2"
 
 [ops.delete_load_balancer_pool]
 custom = true
+level = "L2"
 
 [ops.delete_load_balancer_pool_member]
 custom = true
+level = "L2"
 
 [ops.delete_network_acl]
 custom = true
+level = "L2"
 
 [ops.delete_network_acl_rule]
 custom = true
+level = "L2"
 
 [ops.delete_public_gateway]
 custom = true
+level = "L2"
 
 [ops.delete_security_group]
 custom = true
+level = "L2"
 
 [ops.delete_security_group_rule]
 custom = true
+level = "L2"
 
 [ops.delete_subnet]
 custom = true
+level = "L2"
 
 [ops.delete_subnet_reserved_ip]
 custom = true
+level = "L2"
 
 [ops.delete_volume]
 custom = true
+level = "L2"
 
 [ops.delete_vpc]
 custom = true
+level = "L2"
 
 [ops.delete_vpc_address_prefix]
 custom = true
+level = "L2"
 
 [ops.delete_vpc_routing_table]
 custom = true
+level = "L2"
 
 [ops.get_floating_ip]
 custom = true
+level = "L2"
 
 [ops.get_image]
 custom = true
+level = "L2"
 
 [ops.get_instance]
 custom = true
+level = "L2"
 
 [ops.get_instance_initialization]
 custom = true
+level = "L2"
 
 [ops.get_instance_network_interface]
 custom = true
+level = "L2"
 
 [ops.get_instance_profile]
 custom = true
+level = "L2"
 
 [ops.get_instance_volume_attachment]
 custom = true
+level = "L2"
 
 [ops.get_key]
 custom = true
+level = "L2"
 
 [ops.get_load_balancer]
 custom = true
+level = "L2"
 
 [ops.get_load_balancer_listener]
 custom = true
+level = "L2"
 
 [ops.get_load_balancer_pool]
 custom = true
+level = "L2"
 
 [ops.get_load_balancer_pool_member]
 custom = true
+level = "L2"
 
 [ops.get_network_acl]
 custom = true
+level = "L2"
 
 [ops.get_network_acl_rule]
 custom = true
+level = "L2"
 
 [ops.get_public_gateway]
 custom = true
+level = "L2"
 
 [ops.get_security_group]
 custom = true
+level = "L2"
 
 [ops.get_security_group_rule]
 custom = true
+level = "L2"
 
 [ops.get_security_group_target]
 custom = true
+level = "L2"
 
 [ops.get_subnet]
 custom = true
+level = "L2"
 
 [ops.get_subnet_reserved_ip]
 custom = true
+level = "L2"
 
 [ops.get_volume]
 custom = true
+level = "L2"
 
 [ops.get_vpc]
 custom = true
+level = "L2"
 
 [ops.get_vpc_address_prefix]
 custom = true
+level = "L2"
 
 [ops.get_vpc_default_network_acl]
 custom = true
+level = "L2"
 
 [ops.get_vpc_default_routing_table]
 custom = true
+level = "L2"
 
 [ops.get_vpc_default_security_group]
 custom = true
+level = "L2"
 
 [ops.get_vpc_routing_table]
 custom = true
+level = "L2"
 
 [ops.list_floating_ips]
 custom = true
+level = "L2"
 
 [ops.list_images]
 custom = true
+level = "L2"
 
 [ops.list_instance_network_interfaces]
 custom = true
+level = "L2"
 
 [ops.list_instance_profiles]
 custom = true
+level = "L2"
 
 [ops.list_instance_volume_attachments]
 custom = true
+level = "L2"
 
 [ops.list_instances]
 custom = true
+level = "L2"
 
 [ops.list_keys]
 custom = true
+level = "L2"
 
 [ops.list_load_balancer_listeners]
 custom = true
+level = "L2"
 
 [ops.list_load_balancer_pool_members]
 custom = true
+level = "L2"
 
 [ops.list_load_balancer_pools]
 custom = true
+level = "L2"
 
 [ops.list_load_balancer_profiles]
 custom = true
+level = "L2"
 
 [ops.list_load_balancers]
 custom = true
+level = "L2"
 
 [ops.list_network_acl_rules]
 custom = true
+level = "L2"
 
 [ops.list_network_acls]
 custom = true
+level = "L2"
 
 [ops.list_public_gateways]
 custom = true
+level = "L2"
 
 [ops.list_region_zones]
 custom = true
+level = "L2"
 
 [ops.list_regions]
 custom = true
+level = "L2"
 
 [ops.list_security_group_rules]
 custom = true
+level = "L2"
 
 [ops.list_security_group_targets]
 custom = true
+level = "L2"
 
 [ops.list_security_groups]
 custom = true
+level = "L2"
 
 [ops.list_subnet_reserved_ips]
 custom = true
+level = "L2"
 
 [ops.list_subnets]
 custom = true
+level = "L2"
 
 [ops.list_volume_profiles]
 custom = true
+level = "L2"
 
 [ops.list_volumes]
 custom = true
+level = "L2"
 
 [ops.list_vpc_address_prefixes]
 custom = true
+level = "L2"
 
 [ops.list_vpc_routing_tables]
 custom = true
+level = "L2"
 
 [ops.list_vpcs]
 custom = true
+level = "L2"
 
 [ops.set_subnet_public_gateway]
 custom = true
+level = "L2"
 
 [ops.unset_subnet_public_gateway]
 custom = true
+level = "L2"
 
 [ops.update_floating_ip]
 custom = true
+level = "L2"
 
 [ops.update_instance]
 custom = true
+level = "L2"
 
 [ops.update_key]
 custom = true
+level = "L2"
 
 [ops.update_load_balancer]
 custom = true
+level = "L2"
 
 [ops.update_load_balancer_listener]
 custom = true
+level = "L2"
 
 [ops.update_load_balancer_pool]
 custom = true
+level = "L2"
 
 [ops.update_load_balancer_pool_member]
 custom = true
+level = "L2"
 
 [ops.update_network_acl]
 custom = true
+level = "L2"
 
 [ops.update_network_acl_rule]
 custom = true
+level = "L2"
 
 [ops.update_public_gateway]
 custom = true
+level = "L2"
 
 [ops.update_security_group]
 custom = true
+level = "L2"
 
 [ops.update_security_group_rule]
 custom = true
+level = "L2"
 
 [ops.update_subnet]
 custom = true
+level = "L2"
 
 [ops.update_subnet_reserved_ip]
 custom = true
+level = "L2"
 
 [ops.update_volume]
 custom = true
+level = "L2"
 
 [ops.update_vpc]
 custom = true
+level = "L2"
 
 [ops.update_vpc_routing_table]
 custom = true
+level = "L2"
+
