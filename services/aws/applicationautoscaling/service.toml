@@ -19,52 +19,52 @@ plane = "control"
 
 [ops.RegisterScalableTarget]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeregisterScalableTarget]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeScalableTargets]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.PutScalingPolicy]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteScalingPolicy]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeScalingPolicies]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.PutScheduledAction]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteScheduledAction]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeScheduledActions]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeScalingActivities]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.TagResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UntagResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListTagsForResource]
 custom = true
-level = "L1"
+level = "L2"

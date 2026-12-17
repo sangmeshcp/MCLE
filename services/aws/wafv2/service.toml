@@ -19,91 +19,91 @@ plane = "control"
 
 [ops.CreateWebACL]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetWebACL]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateWebACL]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteWebACL]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListWebACLs]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CreateIPSet]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetIPSet]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateIPSet]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteIPSet]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListIPSets]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CreateRegexPatternSet]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetRegexPatternSet]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateRegexPatternSet]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteRegexPatternSet]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListRegexPatternSets]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CreateRuleGroup]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetRuleGroup]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateRuleGroup]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteRuleGroup]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListRuleGroups]
 custom = true
-level = "L1"
+level = "L2"
 [ops.TagResource]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UntagResource]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListTagsForResource]
 custom = true
-level = "L1"
+level = "L2"
 [ops.AssociateWebACL]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DisassociateWebACL]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetWebACLForResource]
 custom = true
-level = "L1"
+level = "L2"
 [ops.PutLoggingConfiguration]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetLoggingConfiguration]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteLoggingConfiguration]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CheckCapacity]
 custom = true
-level = "L1"
+level = "L2"

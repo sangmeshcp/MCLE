@@ -27,7 +27,7 @@ name_output = ""
 
 [ops.AddTagsToResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateDBCluster]
 custom = true
@@ -35,11 +35,11 @@ level = "L2"
 
 [ops.CreateDBClusterParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateDBClusterSnapshot]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateDBInstance]
 custom = true
@@ -47,19 +47,19 @@ level = "L2"
 
 [ops.CreateDBInstanceReadReplica]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateDBParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateDBSnapshot]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateDBSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteDBCluster]
 custom = true
@@ -67,11 +67,11 @@ level = "L2"
 
 [ops.DeleteDBClusterParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteDBClusterSnapshot]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteDBInstance]
 custom = true
@@ -79,27 +79,27 @@ level = "L2"
 
 [ops.DeleteDBParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteDBSnapshot]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteDBSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeDBClusterParameterGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeDBClusterParameters]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeDBClusterSnapshots]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeDBClusters]
 custom = true
@@ -107,7 +107,7 @@ level = "L2"
 
 [ops.DescribeDBEngineVersions]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeDBInstances]
 custom = true
@@ -115,76 +115,76 @@ level = "L2"
 
 [ops.DescribeDBParameterGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeDBParameters]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeDBSnapshots]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeDBSubnetGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.FailoverDBCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListTagsForResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyDBCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyDBClusterParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyDBInstance]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyDBParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ModifyDBSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.RebootDBInstance]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.RemoveTagsFromResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ResetDBClusterParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ResetDBParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.StartDBCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.StartDBInstance]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.StopDBCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.StopDBInstance]
 custom = true
-level = "L1"
+level = "L2"
