@@ -125,79 +125,79 @@ exists_code = "BucketAlreadyOwnedByYou"
 
 [ops.CreateBucket]
 crud = "bucket:create"
-level = "L1"
+level = "L2"
 
 [ops.HeadBucket]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.ListBuckets]
 crud = "bucket:list"
-level = "L1"
+level = "L2"
 
 [ops.DeleteBucket]
 crud = "bucket:delete"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketPolicy]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutBucketPolicy]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.DeleteBucketPolicy]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketTagging]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutBucketTagging]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.DeleteBucketTagging]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketVersioning]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutBucketVersioning]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetPublicAccessBlock]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutPublicAccessBlock]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.DeletePublicAccessBlock]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketEncryption]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutBucketEncryption]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.DeleteBucketEncryption]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketCors]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketNotificationConfiguration]
 crud = "bucket:read"
@@ -209,23 +209,23 @@ level = "L2"
 
 [ops.PutBucketCors]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.DeleteBucketCors]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketWebsite]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutBucketWebsite]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.DeleteBucketWebsite]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketLifecycleConfiguration]
 crud = "bucket:read"
@@ -241,43 +241,43 @@ level = "L2"
 
 [ops.GetBucketReplication]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutBucketReplication]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.DeleteBucketReplication]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetObjectLockConfiguration]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutObjectLockConfiguration]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketAccelerateConfiguration]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutBucketAccelerateConfiguration]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketRequestPayment]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutBucketRequestPayment]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketLogging]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutBucketLogging]
 crud = "bucket:update"
@@ -285,27 +285,27 @@ level = "L1"
 
 [ops.GetBucketOwnershipControls]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutBucketOwnershipControls]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.DeleteBucketOwnershipControls]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketAcl]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutBucketAcl]
 crud = "bucket:update"
-level = "L1"
+level = "L2"
 
 [ops.GetBucketLocation]
 crud = "bucket:read"
-level = "L1"
+level = "L2"
 
 [ops.PutObject]
 resource = "template:{Bucket}/{Key}"
@@ -418,16 +418,16 @@ plane = "data"
 
 [ops.PutBucketMetricsConfiguration]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetBucketMetricsConfiguration]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListBucketMetricsConfigurations]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteBucketMetricsConfiguration]
 custom = true
-level = "L1"
+level = "L2"

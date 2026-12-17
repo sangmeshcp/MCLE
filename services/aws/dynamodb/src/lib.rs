@@ -525,6 +525,27 @@ impl ServiceFacade for DynamoDb {
                     v["Table"] = self.describe(ctx, &v["Table"]);
                 }
             }
+            "ListTables" => {
+                if let mcle_sdk::io::Body::Json(v) = &mut out.body {
+                    let mut names: Vec<String> = v["TableNames"]
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .filter_map(|n| n.as_str().map(str::to_string))
+                        .collect();
+                    names.sort();
+                    if let Some(after) = body["ExclusiveStartTableName"].as_str() {
+                        names.retain(|n| n.as_str() > after);
+                    }
+                    let limit = body["Limit"].as_u64().unwrap_or(100).clamp(1, 100) as usize;
+                    let more = names.len() > limit;
+                    names.truncate(limit);
+                    *v = json!({ "TableNames": names });
+                    if more {
+                        v["LastEvaluatedTableName"] = json!(names.last());
+                    }
+                }
+            }
             "DeleteTable" => {
                 self.items
                     .drop_container(&ctx.sandbox, &Self::table_id(ctx, &table));

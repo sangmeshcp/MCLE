@@ -1,0 +1,52 @@
+# verifies(L2): aws/dynamodb: ListTables, ListTagsOfResource, TagResource
+import boto3
+import pytest
+from botocore.exceptions import ClientError
+
+
+@pytest.fixture
+def ddb(sandbox):
+    url, sb = sandbox
+    return boto3.client("dynamodb", endpoint_url=url, region_name="us-east-1",
+                        aws_access_key_id=sb["access_key"], aws_secret_access_key="x")
+
+
+def code(call, **kw):
+    with pytest.raises(ClientError) as e:
+        call(**kw)
+    return e.value.response["Error"]["Code"]
+
+
+def make(c, name, **kw):
+    return c.create_table(TableName=name, BillingMode="PAY_PER_REQUEST",
+                          KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}],
+                          AttributeDefinitions=[{"AttributeName": "pk", "AttributeType": "S"}], **kw)["TableDescription"]
+
+
+def test_list_tables_paging(ddb):
+    assert ddb.list_tables()["TableNames"] == []
+    for n in ("delta", "alpha", "charlie", "bravo"):
+        make(ddb, n)
+    assert ddb.list_tables()["TableNames"] == ["alpha", "bravo", "charlie", "delta"]
+
+    page = ddb.list_tables(Limit=2)
+    assert page["TableNames"] == ["alpha", "bravo"] and page["LastEvaluatedTableName"] == "bravo"
+    rest = ddb.list_tables(ExclusiveStartTableName=page["LastEvaluatedTableName"], Limit=5)
+    assert rest["TableNames"] == ["charlie", "delta"] and "LastEvaluatedTableName" not in rest
+    assert "LastEvaluatedTableName" not in ddb.list_tables(Limit=4)
+
+    ddb.delete_table(TableName="bravo")
+    assert ddb.list_tables()["TableNames"] == ["alpha", "charlie", "delta"]
+
+
+def test_table_tags(ddb):
+    arn = make(ddb, "tagged", Tags=[{"Key": "env", "Value": "dev"}])["TableArn"]
+    assert ddb.list_tags_of_resource(ResourceArn=arn)["Tags"] == [{"Key": "env", "Value": "dev"}]
+
+    ddb.tag_resource(ResourceArn=arn, Tags=[{"Key": "team", "Value": "a"}, {"Key": "env", "Value": "prod"}])
+    tags = {t["Key"]: t["Value"] for t in ddb.list_tags_of_resource(ResourceArn=arn)["Tags"]}
+    assert tags == {"env": "prod", "team": "a"}
+
+    missing = arn.replace("tagged", "missing")
+    assert code(ddb.tag_resource, ResourceArn=missing, Tags=[{"Key": "a", "Value": "b"}]) == "ResourceNotFoundException"
+    assert code(ddb.list_tags_of_resource, ResourceArn=missing) == "ResourceNotFoundException"

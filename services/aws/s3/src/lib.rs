@@ -14,6 +14,7 @@ use mcle_engine_object::{Entry, ObjectEngine, Version, Versioning, NULL_VERSION}
 use mcle_engine_queue::QueueEngine;
 use mcle_s3::{err, Buckets, Change, S3Objects};
 use mcle_sdk::error::ErrorKind;
+use mcle_sdk::io::Body;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     Scope, ServiceFacade, ServiceManifest, Store,
@@ -227,7 +228,52 @@ fn object_op<'a>(name: &'a str, input: &OpInput) -> &'a str {
     }
 }
 
+fn valid_bucket_name(name: &str) -> bool {
+    let edge = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit();
+    (1..=63).contains(&name.len())
+        && name.starts_with(edge)
+        && name.ends_with(edge)
+        && name.chars().all(|c| edge(c) || c == '.' || c == '-')
+        && !name.contains("..")
+}
+
 impl S3 {
+    /// Validates the name and keeps the requested location so `GetBucketLocation` can echo it.
+    async fn create_bucket(
+        &self,
+        ctx: &RequestContext,
+        meta: &OpMeta,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let bucket = input.param("Bucket").unwrap_or_default().to_string();
+        if !valid_bucket_name(&bucket) {
+            return Err(err(
+                ErrorKind::InvalidArgument,
+                "InvalidBucketName",
+                "The specified bucket is not valid.",
+            )
+            .with_status(400));
+        }
+        let config = input.body.get("CreateBucketConfiguration");
+        let requested = config
+            .and_then(|c| c.get("LocationConstraint"))
+            .or_else(|| input.body.get("LocationConstraint"))
+            .and_then(Value::as_str)
+            .map(str::to_string);
+        let id = record_id(ctx, &bucket);
+        let out = self.generic.serve(ctx, meta, input).await?;
+        let location = requested.or_else(|| Some(scope(ctx).1).filter(|r| r != "us-east-1"));
+        if let Some(location) = location {
+            let engine = self.generic.engine();
+            if let Some(rec) = engine.get(&ctx.sandbox, "bucket", &id) {
+                let mut body = rec.body.clone();
+                body["LocationConstraint"] = json!(location);
+                engine.replace(&ctx.sandbox, rec, body)?;
+            }
+        }
+        Ok(out)
+    }
+
     /// Lifecycle rules go through the generic facade; the transition size default is a header,
     /// kept on the bucket and echoed on every lifecycle response.
     async fn lifecycle(
@@ -288,6 +334,28 @@ impl ServiceFacade for S3 {
             true => Some(self.bucket_writes.lock().await),
             false => None,
         };
+        if meta.name == "GetBucketLocation" {
+            let bucket = input.param("Bucket").unwrap_or_default();
+            let rec = self
+                .generic
+                .engine()
+                .get(&ctx.sandbox, "bucket", &record_id(ctx, bucket))
+                .ok_or_else(no_such_bucket)?;
+            let location = rec.body["LocationConstraint"].as_str().unwrap_or_default();
+            return Ok(OpOutput {
+                status: 200,
+                headers: vec![],
+                body: Body::Text {
+                    content_type: "application/xml".into(),
+                    data: format!(
+                        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<LocationConstraint xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\">{location}</LocationConstraint>"
+                    ),
+                },
+            });
+        }
+        if meta.name == "CreateBucket" {
+            return self.create_bucket(ctx, meta, input).await;
+        }
         if meta.name == "DeleteBucket" {
             let bucket = input.param("Bucket").unwrap_or_default().to_string();
             let engine = self.objects.engine();
@@ -348,6 +416,30 @@ impl ServiceFacade for S3 {
             let out = self.generic.serve(ctx, meta, input).await?;
             self.buckets.test_event(ctx, &bucket);
             return Ok(out);
+        }
+        if matches!(
+            meta.name,
+            "PutBucketReplication" | "PutObjectLockConfiguration"
+        ) {
+            let bucket = input.param("Bucket").unwrap_or_default();
+            if self.objects.buckets().key(ctx, bucket).is_ok()
+                && !matches!(self.buckets.versioning(ctx, bucket), Versioning::Enabled)
+            {
+                return Err(match meta.name {
+                    "PutBucketReplication" => err(
+                        ErrorKind::InvalidArgument,
+                        "InvalidRequest",
+                        "Versioning must be 'Enabled' on the bucket to apply a replication configuration",
+                    )
+                    .with_status(400),
+                    _ => err(
+                        ErrorKind::Conflict,
+                        "InvalidBucketState",
+                        "Versioning must be 'Enabled' on the bucket to apply a Object Lock configuration",
+                    )
+                    .with_status(409),
+                });
+            }
         }
         if meta.crud.is_some() {
             return self.generic.serve(ctx, meta, input).await;

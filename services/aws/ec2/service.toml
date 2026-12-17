@@ -416,7 +416,7 @@ level = "L2"
 
 [ops.DescribeNetworkInterfaces]
 crud = "network_interface:list"
-level = "L1"
+level = "L2"
 
 [ops.DescribeSecurityGroupRules]
 crud = "security_group_rule:list"
@@ -496,7 +496,7 @@ level = "L2"
 
 [ops.DescribeVolumes]
 crud = "volume:list"
-level = "L1"
+level = "L2"
 
 [ops.RunInstances]
 custom = true
@@ -608,8 +608,8 @@ level = "L2"
 
 [ops.GetTransitGatewayRouteTableAssociations]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetTransitGatewayRouteTablePropagations]
 custom = true
-level = "L1"
+level = "L2"

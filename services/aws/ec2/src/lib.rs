@@ -768,6 +768,14 @@ impl Ec2 {
                         "Encrypted": false, "MultiAttachEnabled": false, "CreateTime": now, "Tags": [],
                         "Attachments": [{"InstanceId": id, "Device": "/dev/xvda", "State": "attached", "DeleteOnTermination": true, "VolumeId": vol, "AttachTime": now}],
                     }))?;
+                    self.create(ctx, "network_interface", &eni, json!({
+                        "NetworkInterfaceId": eni, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id,
+                        "AvailabilityZone": az, "PrivateIpAddress": ip, "PrivateDnsName": dns,
+                        "PrivateIpAddresses": [{"PrivateIpAddress": ip, "PrivateDnsName": dns, "Primary": true}],
+                        "Description": "", "InterfaceType": "interface", "RequesterManaged": false, "Status": "in-use",
+                        "OwnerId": account, "Groups": groups, "SourceDestCheck": true, "Ipv6Addresses": [], "Tags": [],
+                        "Attachment": {"AttachmentId": self.id("eni-attach"), "InstanceId": id, "DeviceIndex": 0, "Status": "attached", "DeleteOnTermination": true, "AttachTime": now},
+                    }))?;
                     instances.push(inst);
                 }
                 self.render(ctx, "instance", &json!({"ReservationId": reservation, "OwnerId": account, "Groups": [], "Instances": instances}))
@@ -822,6 +830,20 @@ impl Ec2 {
                                     .engine()
                                     .delete(&ctx.sandbox, "volume", &vol.id);
                             }
+                        }
+                    }
+                    for n in body["NetworkInterfaces"]
+                        .as_array()
+                        .cloned()
+                        .unwrap_or_default()
+                    {
+                        if let Some(e) = n["NetworkInterfaceId"]
+                            .as_str()
+                            .and_then(|e| self.get(ctx, "network_interface", e))
+                        {
+                            self.generic
+                                .engine()
+                                .delete(&ctx.sandbox, "network_interface", &e.id);
                         }
                     }
                     self.save(ctx, rec, body)?;

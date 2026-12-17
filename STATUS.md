@@ -16,11 +16,11 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 1 | 12 | 0 | 14/14 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 0 | 38 | 0 | 68/68 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 112 | 0 | 55 | 0 | 167/167 |
-| aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 44 | 7 | 8 | 0 | 59/59 |
+| aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 44 | 0 | 15 | 0 | 59/59 |
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
-| aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 4 | 16 | 0 | 62/62 |
+| aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 1 | 19 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
-| aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 4 | 72 | 0 | 869/869 |
+| aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 0 | 76 | 0 | 869/869 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 0 | 22 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 0 | 9 | 0 | 88/88 |
 | aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
@@ -36,8 +36,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 80 | 0 | 38 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
 | aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 2 | 39 | 0 | 193/193 |
-| aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 3 | 7 | 0 | 83/83 |
-| aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 45 | 24 | 0 | 115/115 |
+| aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 0 | 10 | 0 | 83/83 |
+| aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 1 | 68 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 4 | 12 | 0 | 42/42 |
@@ -591,7 +591,7 @@ CloudWatch — `mcle-svc-aws-cloudwatch` — spec `specs/aws/api/cloudwatch.json
 | `AssociateDatasetKmsKey` | L0 | — | `monitoring:AssociateDatasetKmsKey` | — | none | control |
 | `CreateResourceMetricsConfiguration` | L0 | — | `monitoring:CreateResourceMetricsConfiguration` | — | none | control |
 | `DeleteAlarmMuteRule` | L0 | — | `monitoring:DeleteAlarmMuteRule` | — | none | control |
-| `DeleteAlarms` | L1 | ✔ | `monitoring:DeleteAlarms` | custom | none | control |
+| `DeleteAlarms` | L2 | ✔ | `monitoring:DeleteAlarms` | custom | none | control |
 | `DeleteAnomalyDetector` | L0 | — | `monitoring:DeleteAnomalyDetector` | — | none | control |
 | `DeleteDashboards` | L0 | — | `monitoring:DeleteDashboards` | — | none | control |
 | `DeleteInsightRules` | L0 | — | `monitoring:DeleteInsightRules` | — | none | control |
@@ -601,13 +601,13 @@ CloudWatch — `mcle-svc-aws-cloudwatch` — spec `specs/aws/api/cloudwatch.json
 | `DescribeAlarmContributors` | L0 | — | `monitoring:DescribeAlarmContributors` | — | none | control |
 | `DescribeAlarmHistory` | L2 | ✔ | `monitoring:DescribeAlarmHistory` | custom | none | control |
 | `DescribeAlarms` | L2 | ✔ | `monitoring:DescribeAlarms` | alarm:List | none | control |
-| `DescribeAlarmsForMetric` | L1 | ✔ | `monitoring:DescribeAlarmsForMetric` | custom | none | control |
+| `DescribeAlarmsForMetric` | L2 | ✔ | `monitoring:DescribeAlarmsForMetric` | custom | none | control |
 | `DescribeAnomalyDetectors` | L0 | — | `monitoring:DescribeAnomalyDetectors` | — | none | control |
 | `DescribeInsightRules` | L0 | — | `monitoring:DescribeInsightRules` | — | none | control |
-| `DisableAlarmActions` | L1 | ✔ | `monitoring:DisableAlarmActions` | custom | none | control |
+| `DisableAlarmActions` | L2 | ✔ | `monitoring:DisableAlarmActions` | custom | none | control |
 | `DisableInsightRules` | L0 | — | `monitoring:DisableInsightRules` | — | none | control |
 | `DisassociateDatasetKmsKey` | L0 | — | `monitoring:DisassociateDatasetKmsKey` | — | none | control |
-| `EnableAlarmActions` | L1 | ✔ | `monitoring:EnableAlarmActions` | custom | none | control |
+| `EnableAlarmActions` | L2 | ✔ | `monitoring:EnableAlarmActions` | custom | none | control |
 | `EnableInsightRules` | L0 | — | `monitoring:EnableInsightRules` | — | none | control |
 | `GetAlarmMuteRule` | L0 | — | `monitoring:GetAlarmMuteRule` | — | none | control |
 | `GetDashboard` | L0 | — | `monitoring:GetDashboard` | — | none | control |
@@ -626,7 +626,7 @@ CloudWatch — `mcle-svc-aws-cloudwatch` — spec `specs/aws/api/cloudwatch.json
 | `ListMetricDataQueryDefinitions` | L0 | — | `monitoring:ListMetricDataQueryDefinitions` | — | none | control |
 | `ListMetricStreams` | L0 | — | `monitoring:ListMetricStreams` | — | none | control |
 | `ListMetrics` | L2 | ✔ | `monitoring:ListMetrics` | custom | none | control |
-| `ListTagsForResource` | L1 | ✔ | `monitoring:ListTagsForResource` | alarm:Read | none | control |
+| `ListTagsForResource` | L2 | ✔ | `monitoring:ListTagsForResource` | alarm:Read | none | control |
 | `PutAlarmMuteRule` | L0 | — | `monitoring:PutAlarmMuteRule` | — | none | control |
 | `PutAnomalyDetector` | L0 | — | `monitoring:PutAnomalyDetector` | — | none | control |
 | `PutCompositeAlarm` | L0 | — | `monitoring:PutCompositeAlarm` | — | none | control |
@@ -643,8 +643,8 @@ CloudWatch — `mcle-svc-aws-cloudwatch` — spec `specs/aws/api/cloudwatch.json
 | `StartOTelEnrichment` | L0 | — | `monitoring:StartOTelEnrichment` | — | none | control |
 | `StopMetricStreams` | L0 | — | `monitoring:StopMetricStreams` | — | none | control |
 | `StopOTelEnrichment` | L0 | — | `monitoring:StopOTelEnrichment` | — | none | control |
-| `TagResource` | L1 | ✔ | `monitoring:TagResource` | alarm:Update | none | control |
-| `UntagResource` | L1 | ✔ | `monitoring:UntagResource` | alarm:Update | none | control |
+| `TagResource` | L2 | ✔ | `monitoring:TagResource` | alarm:Update | none | control |
+| `UntagResource` | L2 | ✔ | `monitoring:UntagResource` | alarm:Update | none | control |
 | `UpdateOTelEnrichment` | L0 | — | `monitoring:UpdateOTelEnrichment` | — | none | control |
 | `UpdateResourceMetricsConfiguration` | L0 | — | `monitoring:UpdateResourceMetricsConfiguration` | — | none | control |
 
@@ -721,8 +721,8 @@ DynamoDB — `mcle-svc-aws-dynamodb` — spec `specs/aws/api/dynamodb.json` (smi
 | `ListExports` | L0 | — | `dynamodb:ListExports` | — | none | control |
 | `ListGlobalTables` | L0 | — | `dynamodb:ListGlobalTables` | — | none | control |
 | `ListImports` | L0 | — | `dynamodb:ListImports` | — | none | control |
-| `ListTables` | L1 | ✔ | `dynamodb:ListTables` | table:List | none | control |
-| `ListTagsOfResource` | L1 | ✔ | `dynamodb:ListTagsOfResource` | table:Read | none | control |
+| `ListTables` | L2 | ✔ | `dynamodb:ListTables` | table:List | none | control |
+| `ListTagsOfResource` | L2 | ✔ | `dynamodb:ListTagsOfResource` | table:Read | none | control |
 | `PutItem` | L2 | ✔ | `dynamodb:PutItem` | custom | none | control |
 | `PutResourcePolicy` | L0 | — | `dynamodb:PutResourcePolicy` | — | none | control |
 | `Query` | L2 | ✔ | `dynamodb:Query` | custom | none | control |
@@ -731,7 +731,7 @@ DynamoDB — `mcle-svc-aws-dynamodb` — spec `specs/aws/api/dynamodb.json` (smi
 | `Scan` | L2 | ✔ | `dynamodb:Scan` | custom | none | control |
 | `SearchVectors` | L0 | — | `dynamodb:SearchVectors` | — | none | control |
 | `StartBulkPutItems` | L0 | — | `dynamodb:StartBulkPutItems` | — | none | control |
-| `TagResource` | L1 | ✔ | `dynamodb:TagResource` | table:Update | none | control |
+| `TagResource` | L2 | ✔ | `dynamodb:TagResource` | table:Update | none | control |
 | `TransactGetItems` | L2 | ✔ | `dynamodb:TransactGetItems` | custom | none | control |
 | `TransactWriteItems` | L2 | ✔ | `dynamodb:TransactWriteItems` | custom | none | control |
 | `UntagResource` | L0 | — | `dynamodb:UntagResource` | — | none | control |
@@ -1182,7 +1182,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeNetworkInsightsPaths` | L0 | — | `ec2:DescribeNetworkInsightsPaths` | — | none | control |
 | `DescribeNetworkInterfaceAttribute` | L0 | — | `ec2:DescribeNetworkInterfaceAttribute` | — | none | control |
 | `DescribeNetworkInterfacePermissions` | L0 | — | `ec2:DescribeNetworkInterfacePermissions` | — | none | control |
-| `DescribeNetworkInterfaces` | L1 | ✔ | `ec2:DescribeNetworkInterfaces` | network_interface:List | none | control |
+| `DescribeNetworkInterfaces` | L2 | ✔ | `ec2:DescribeNetworkInterfaces` | network_interface:List | none | control |
 | `DescribeNetworkingFlexCostAllocationPolicies` | L0 | — | `ec2:DescribeNetworkingFlexCostAllocationPolicies` | — | none | control |
 | `DescribeNetworkingFlexCostAllocationPolicyAssociations` | L0 | — | `ec2:DescribeNetworkingFlexCostAllocationPolicyAssociations` | — | none | control |
 | `DescribeOutpostLags` | L0 | — | `ec2:DescribeOutpostLags` | — | none | control |
@@ -1258,7 +1258,7 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `DescribeVirtualEdgeNetworkRouteServerPeers` | L0 | — | `ec2:DescribeVirtualEdgeNetworkRouteServerPeers` | — | none | control |
 | `DescribeVolumeAttribute` | L0 | — | `ec2:DescribeVolumeAttribute` | — | none | control |
 | `DescribeVolumeStatus` | L0 | — | `ec2:DescribeVolumeStatus` | — | none | control |
-| `DescribeVolumes` | L1 | ✔ | `ec2:DescribeVolumes` | volume:List | none | control |
+| `DescribeVolumes` | L2 | ✔ | `ec2:DescribeVolumes` | volume:List | none | control |
 | `DescribeVolumesModifications` | L0 | — | `ec2:DescribeVolumesModifications` | — | none | control |
 | `DescribeVpcAttribute` | L2 | ✔ | `ec2:DescribeVpcAttribute` | custom | none | control |
 | `DescribeVpcBlockPublicAccessExclusions` | L0 | — | `ec2:DescribeVpcBlockPublicAccessExclusions` | — | none | control |
@@ -1437,8 +1437,8 @@ EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-mo
 | `GetTransitGatewayPolicyTableAssociations` | L0 | — | `ec2:GetTransitGatewayPolicyTableAssociations` | — | none | control |
 | `GetTransitGatewayPolicyTableEntries` | L0 | — | `ec2:GetTransitGatewayPolicyTableEntries` | — | none | control |
 | `GetTransitGatewayPrefixListReferences` | L0 | — | `ec2:GetTransitGatewayPrefixListReferences` | — | none | control |
-| `GetTransitGatewayRouteTableAssociations` | L1 | ✔ | `ec2:GetTransitGatewayRouteTableAssociations` | custom | none | control |
-| `GetTransitGatewayRouteTablePropagations` | L1 | ✔ | `ec2:GetTransitGatewayRouteTablePropagations` | custom | none | control |
+| `GetTransitGatewayRouteTableAssociations` | L2 | ✔ | `ec2:GetTransitGatewayRouteTableAssociations` | custom | none | control |
+| `GetTransitGatewayRouteTablePropagations` | L2 | ✔ | `ec2:GetTransitGatewayRouteTablePropagations` | custom | none | control |
 | `GetVerifiedAccessEndpointPolicy` | L0 | — | `ec2:GetVerifiedAccessEndpointPolicy` | — | none | control |
 | `GetVerifiedAccessEndpointTargets` | L0 | — | `ec2:GetVerifiedAccessEndpointTargets` | — | none | control |
 | `GetVerifiedAccessGroupPolicy` | L0 | — | `ec2:GetVerifiedAccessGroupPolicy` | — | none | control |
@@ -2969,7 +2969,7 @@ Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smith
 | `AssociateVPCWithHostedZone` | L0 | — | `route53:AssociateVPCWithHostedZone` | — | none | control |
 | `ChangeCidrCollection` | L0 | — | `route53:ChangeCidrCollection` | — | none | control |
 | `ChangeResourceRecordSets` | L2 | ✔ | `route53:ChangeResourceRecordSets` | custom | none | control |
-| `ChangeTagsForResource` | L1 | ✔ | `route53:ChangeTagsForResource` | custom | none | control |
+| `ChangeTagsForResource` | L2 | ✔ | `route53:ChangeTagsForResource` | custom | none | control |
 | `CreateCidrCollection` | L0 | — | `route53:CreateCidrCollection` | — | none | control |
 | `CreateHealthCheck` | L0 | — | `route53:CreateHealthCheck` | — | none | control |
 | `CreateHealthCheckSource` | L0 | — | `route53:CreateHealthCheckSource` | — | none | control |
@@ -3033,7 +3033,7 @@ Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smith
 | `ListResourceRecordSetProtections` | L0 | — | `route53:ListResourceRecordSetProtections` | — | none | control |
 | `ListResourceRecordSets` | L2 | ✔ | `route53:ListResourceRecordSets` | custom | none | control |
 | `ListReusableDelegationSets` | L0 | — | `route53:ListReusableDelegationSets` | — | none | control |
-| `ListTagsForResource` | L1 | ✔ | `route53:ListTagsForResource` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `route53:ListTagsForResource` | custom | none | control |
 | `ListTagsForResources` | L0 | — | `route53:ListTagsForResources` | — | none | control |
 | `ListTrafficPolicies` | L0 | — | `route53:ListTrafficPolicies` | — | none | control |
 | `ListTrafficPolicyInstances` | L0 | — | `route53:ListTrafficPolicyInstances` | — | none | control |
@@ -3043,7 +3043,7 @@ Route 53 — `mcle-svc-aws-route53` — spec `specs/aws/api/route53.json` (smith
 | `ListVPCAssociationAuthorizations` | L0 | — | `route53:ListVPCAssociationAuthorizations` | — | none | control |
 | `TestDNSAnswer` | L0 | — | `route53:TestDNSAnswer` | — | none | control |
 | `UpdateHealthCheck` | L0 | — | `route53:UpdateHealthCheck` | — | none | control |
-| `UpdateHostedZoneComment` | L1 | ✔ | `route53:UpdateHostedZoneComment` | custom | none | control |
+| `UpdateHostedZoneComment` | L2 | ✔ | `route53:UpdateHostedZoneComment` | custom | none | control |
 | `UpdateHostedZoneFeatures` | L0 | — | `route53:UpdateHostedZoneFeatures` | — | none | control |
 | `UpdateHostedZoneTier` | L0 | — | `route53:UpdateHostedZoneTier` | — | none | control |
 | `UpdateTrafficPolicyComment` | L0 | — | `route53:UpdateTrafficPolicyComment` | — | none | control |
@@ -3058,73 +3058,73 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `AbortMultipartUpload` | L2 | ✔ | `s3:AbortMultipartUpload` | custom | none | data |
 | `CompleteMultipartUpload` | L2 | ✔ | `s3:CompleteMultipartUpload` | custom | none | data |
 | `CopyObject` | L2 | ✔ | `s3:CopyObject` | custom | none | data |
-| `CreateBucket` | L1 | ✔ | `s3:CreateBucket` | bucket:Create | none | control |
+| `CreateBucket` | L2 | ✔ | `s3:CreateBucket` | bucket:Create | none | control |
 | `CreateBucketMetadataConfiguration` | L0 | — | `s3:CreateBucketMetadataConfiguration` | — | none | control |
 | `CreateBucketMetadataTableConfiguration` | L0 | — | `s3:CreateBucketMetadataTableConfiguration` | — | none | control |
 | `CreateMultipartUpload` | L2 | ✔ | `s3:CreateMultipartUpload` | custom | none | data |
 | `CreateSession` | L0 | — | `s3:CreateSession` | — | none | control |
-| `DeleteBucket` | L1 | ✔ | `s3:DeleteBucket` | bucket:Delete | none | control |
+| `DeleteBucket` | L2 | ✔ | `s3:DeleteBucket` | bucket:Delete | none | control |
 | `DeleteBucketAnalyticsConfiguration` | L0 | — | `s3:DeleteBucketAnalyticsConfiguration` | — | none | control |
-| `DeleteBucketCors` | L1 | ✔ | `s3:DeleteBucketCors` | bucket:Update | none | control |
-| `DeleteBucketEncryption` | L1 | ✔ | `s3:DeleteBucketEncryption` | bucket:Update | none | control |
+| `DeleteBucketCors` | L2 | ✔ | `s3:DeleteBucketCors` | bucket:Update | none | control |
+| `DeleteBucketEncryption` | L2 | ✔ | `s3:DeleteBucketEncryption` | bucket:Update | none | control |
 | `DeleteBucketIntelligentTieringConfiguration` | L0 | — | `s3:DeleteBucketIntelligentTieringConfiguration` | — | none | control |
 | `DeleteBucketInventoryConfiguration` | L0 | — | `s3:DeleteBucketInventoryConfiguration` | — | none | control |
 | `DeleteBucketLifecycle` | L2 | ✔ | `s3:DeleteBucketLifecycle` | bucket:Update | none | control |
 | `DeleteBucketMetadataConfiguration` | L0 | — | `s3:DeleteBucketMetadataConfiguration` | — | none | control |
 | `DeleteBucketMetadataTableConfiguration` | L0 | — | `s3:DeleteBucketMetadataTableConfiguration` | — | none | control |
-| `DeleteBucketMetricsConfiguration` | L1 | ✔ | `s3:DeleteBucketMetricsConfiguration` | custom | none | control |
-| `DeleteBucketOwnershipControls` | L1 | ✔ | `s3:DeleteBucketOwnershipControls` | bucket:Update | none | control |
-| `DeleteBucketPolicy` | L1 | ✔ | `s3:DeleteBucketPolicy` | bucket:Update | none | control |
-| `DeleteBucketReplication` | L1 | ✔ | `s3:DeleteBucketReplication` | bucket:Update | none | control |
-| `DeleteBucketTagging` | L1 | ✔ | `s3:DeleteBucketTagging` | bucket:Update | none | control |
-| `DeleteBucketWebsite` | L1 | ✔ | `s3:DeleteBucketWebsite` | bucket:Update | none | control |
+| `DeleteBucketMetricsConfiguration` | L2 | ✔ | `s3:DeleteBucketMetricsConfiguration` | custom | none | control |
+| `DeleteBucketOwnershipControls` | L2 | ✔ | `s3:DeleteBucketOwnershipControls` | bucket:Update | none | control |
+| `DeleteBucketPolicy` | L2 | ✔ | `s3:DeleteBucketPolicy` | bucket:Update | none | control |
+| `DeleteBucketReplication` | L2 | ✔ | `s3:DeleteBucketReplication` | bucket:Update | none | control |
+| `DeleteBucketTagging` | L2 | ✔ | `s3:DeleteBucketTagging` | bucket:Update | none | control |
+| `DeleteBucketWebsite` | L2 | ✔ | `s3:DeleteBucketWebsite` | bucket:Update | none | control |
 | `DeleteObject` | L2 | ✔ | `s3:DeleteObject` | custom | none | data |
 | `DeleteObjectAnnotation` | L0 | — | `s3:DeleteObjectAnnotation` | — | none | control |
 | `DeleteObjectTagging` | L2 | ✔ | `s3:DeleteObjectTagging` | custom | none | data |
 | `DeleteObjects` | L2 | ✔ | `s3:DeleteObjects` | custom | none | data |
-| `DeletePublicAccessBlock` | L1 | ✔ | `s3:DeletePublicAccessBlock` | bucket:Update | none | control |
+| `DeletePublicAccessBlock` | L2 | ✔ | `s3:DeletePublicAccessBlock` | bucket:Update | none | control |
 | `GetBucketAbac` | L0 | — | `s3:GetBucketAbac` | — | none | control |
-| `GetBucketAccelerateConfiguration` | L1 | ✔ | `s3:GetBucketAccelerateConfiguration` | bucket:Read | none | control |
-| `GetBucketAcl` | L1 | ✔ | `s3:GetBucketAcl` | bucket:Read | none | control |
+| `GetBucketAccelerateConfiguration` | L2 | ✔ | `s3:GetBucketAccelerateConfiguration` | bucket:Read | none | control |
+| `GetBucketAcl` | L2 | ✔ | `s3:GetBucketAcl` | bucket:Read | none | control |
 | `GetBucketAnalyticsConfiguration` | L0 | — | `s3:GetBucketAnalyticsConfiguration` | — | none | control |
-| `GetBucketCors` | L1 | ✔ | `s3:GetBucketCors` | bucket:Read | none | control |
+| `GetBucketCors` | L2 | ✔ | `s3:GetBucketCors` | bucket:Read | none | control |
 | `GetBucketDefaultStorageClass` | L0 | — | `s3:GetBucketDefaultStorageClass` | — | none | control |
-| `GetBucketEncryption` | L1 | ✔ | `s3:GetBucketEncryption` | bucket:Read | none | control |
+| `GetBucketEncryption` | L2 | ✔ | `s3:GetBucketEncryption` | bucket:Read | none | control |
 | `GetBucketIntelligentTieringConfiguration` | L0 | — | `s3:GetBucketIntelligentTieringConfiguration` | — | none | control |
 | `GetBucketInventoryConfiguration` | L0 | — | `s3:GetBucketInventoryConfiguration` | — | none | control |
 | `GetBucketLifecycleConfiguration` | L2 | ✔ | `s3:GetBucketLifecycleConfiguration` | bucket:Read | none | control |
-| `GetBucketLocation` | L1 | ✔ | `s3:GetBucketLocation` | bucket:Read | none | control |
-| `GetBucketLogging` | L1 | ✔ | `s3:GetBucketLogging` | bucket:Read | none | control |
+| `GetBucketLocation` | L2 | ✔ | `s3:GetBucketLocation` | bucket:Read | none | control |
+| `GetBucketLogging` | L2 | ✔ | `s3:GetBucketLogging` | bucket:Read | none | control |
 | `GetBucketMetadataConfiguration` | L0 | — | `s3:GetBucketMetadataConfiguration` | — | none | control |
 | `GetBucketMetadataTableConfiguration` | L0 | — | `s3:GetBucketMetadataTableConfiguration` | — | none | control |
-| `GetBucketMetricsConfiguration` | L1 | ✔ | `s3:GetBucketMetricsConfiguration` | custom | none | control |
+| `GetBucketMetricsConfiguration` | L2 | ✔ | `s3:GetBucketMetricsConfiguration` | custom | none | control |
 | `GetBucketNotificationConfiguration` | L2 | ✔ | `s3:GetBucketNotificationConfiguration` | bucket:Read | none | control |
-| `GetBucketOwnershipControls` | L1 | ✔ | `s3:GetBucketOwnershipControls` | bucket:Read | none | control |
-| `GetBucketPolicy` | L1 | ✔ | `s3:GetBucketPolicy` | bucket:Read | none | control |
+| `GetBucketOwnershipControls` | L2 | ✔ | `s3:GetBucketOwnershipControls` | bucket:Read | none | control |
+| `GetBucketPolicy` | L2 | ✔ | `s3:GetBucketPolicy` | bucket:Read | none | control |
 | `GetBucketPolicyStatus` | L0 | — | `s3:GetBucketPolicyStatus` | — | none | control |
-| `GetBucketReplication` | L1 | ✔ | `s3:GetBucketReplication` | bucket:Read | none | control |
-| `GetBucketRequestPayment` | L1 | ✔ | `s3:GetBucketRequestPayment` | bucket:Read | none | control |
-| `GetBucketTagging` | L1 | ✔ | `s3:GetBucketTagging` | bucket:Read | none | control |
-| `GetBucketVersioning` | L1 | ✔ | `s3:GetBucketVersioning` | bucket:Read | none | control |
-| `GetBucketWebsite` | L1 | ✔ | `s3:GetBucketWebsite` | bucket:Read | none | control |
+| `GetBucketReplication` | L2 | ✔ | `s3:GetBucketReplication` | bucket:Read | none | control |
+| `GetBucketRequestPayment` | L2 | ✔ | `s3:GetBucketRequestPayment` | bucket:Read | none | control |
+| `GetBucketTagging` | L2 | ✔ | `s3:GetBucketTagging` | bucket:Read | none | control |
+| `GetBucketVersioning` | L2 | ✔ | `s3:GetBucketVersioning` | bucket:Read | none | control |
+| `GetBucketWebsite` | L2 | ✔ | `s3:GetBucketWebsite` | bucket:Read | none | control |
 | `GetObject` | L2 | ✔ | `s3:GetObject` | custom | none | data |
 | `GetObjectAcl` | L0 | — | `s3:GetObjectAcl` | — | none | control |
 | `GetObjectAnnotation` | L0 | — | `s3:GetObjectAnnotation` | — | none | control |
 | `GetObjectAttributes` | L0 | — | `s3:GetObjectAttributes` | — | none | control |
 | `GetObjectLegalHold` | L0 | — | `s3:GetObjectLegalHold` | — | none | control |
-| `GetObjectLockConfiguration` | L1 | ✔ | `s3:GetObjectLockConfiguration` | bucket:Read | none | control |
+| `GetObjectLockConfiguration` | L2 | ✔ | `s3:GetObjectLockConfiguration` | bucket:Read | none | control |
 | `GetObjectRetention` | L0 | — | `s3:GetObjectRetention` | — | none | control |
 | `GetObjectTagging` | L2 | ✔ | `s3:GetObjectTagging` | custom | none | data |
 | `GetObjectTorrent` | L0 | — | `s3:GetObjectTorrent` | — | none | control |
 | `GetPart` | L0 | — | `s3:GetPart` | — | none | control |
-| `GetPublicAccessBlock` | L1 | ✔ | `s3:GetPublicAccessBlock` | bucket:Read | none | control |
-| `HeadBucket` | L1 | ✔ | `s3:HeadBucket` | bucket:Read | none | control |
+| `GetPublicAccessBlock` | L2 | ✔ | `s3:GetPublicAccessBlock` | bucket:Read | none | control |
+| `HeadBucket` | L2 | ✔ | `s3:HeadBucket` | bucket:Read | none | control |
 | `HeadObject` | L2 | ✔ | `s3:HeadObject` | custom | none | data |
 | `ListBucketAnalyticsConfigurations` | L0 | — | `s3:ListBucketAnalyticsConfigurations` | — | none | control |
 | `ListBucketIntelligentTieringConfigurations` | L0 | — | `s3:ListBucketIntelligentTieringConfigurations` | — | none | control |
 | `ListBucketInventoryConfigurations` | L0 | — | `s3:ListBucketInventoryConfigurations` | — | none | control |
-| `ListBucketMetricsConfigurations` | L1 | ✔ | `s3:ListBucketMetricsConfigurations` | custom | none | control |
-| `ListBuckets` | L1 | ✔ | `s3:ListBuckets` | bucket:List | none | control |
+| `ListBucketMetricsConfigurations` | L2 | ✔ | `s3:ListBucketMetricsConfigurations` | custom | none | control |
+| `ListBuckets` | L2 | ✔ | `s3:ListBuckets` | bucket:List | none | control |
 | `ListDirectoryBuckets` | L0 | — | `s3:ListDirectoryBuckets` | — | none | control |
 | `ListMultipartUploads` | L2 | ✔ | `s3:ListMultipartUploads` | custom | none | data |
 | `ListObjectAnnotations` | L0 | — | `s3:ListObjectAnnotations` | — | none | control |
@@ -3133,33 +3133,33 @@ S3 — `mcle-svc-aws-s3` — spec `specs/aws/api/s3.json` (smithy, aws/api-model
 | `ListObjectsV2` | L2 | ✔ | `s3:ListObjectsV2` | custom | none | data |
 | `ListParts` | L2 | ✔ | `s3:ListParts` | custom | none | data |
 | `PutBucketAbac` | L0 | — | `s3:PutBucketAbac` | — | none | control |
-| `PutBucketAccelerateConfiguration` | L1 | ✔ | `s3:PutBucketAccelerateConfiguration` | bucket:Update | none | control |
-| `PutBucketAcl` | L1 | ✔ | `s3:PutBucketAcl` | bucket:Update | none | control |
+| `PutBucketAccelerateConfiguration` | L2 | ✔ | `s3:PutBucketAccelerateConfiguration` | bucket:Update | none | control |
+| `PutBucketAcl` | L2 | ✔ | `s3:PutBucketAcl` | bucket:Update | none | control |
 | `PutBucketAnalyticsConfiguration` | L0 | — | `s3:PutBucketAnalyticsConfiguration` | — | none | control |
-| `PutBucketCors` | L1 | ✔ | `s3:PutBucketCors` | bucket:Update | none | control |
+| `PutBucketCors` | L2 | ✔ | `s3:PutBucketCors` | bucket:Update | none | control |
 | `PutBucketDefaultStorageClass` | L0 | — | `s3:PutBucketDefaultStorageClass` | — | none | control |
-| `PutBucketEncryption` | L1 | ✔ | `s3:PutBucketEncryption` | bucket:Update | none | control |
+| `PutBucketEncryption` | L2 | ✔ | `s3:PutBucketEncryption` | bucket:Update | none | control |
 | `PutBucketIntelligentTieringConfiguration` | L0 | — | `s3:PutBucketIntelligentTieringConfiguration` | — | none | control |
 | `PutBucketInventoryConfiguration` | L0 | — | `s3:PutBucketInventoryConfiguration` | — | none | control |
 | `PutBucketLifecycleConfiguration` | L2 | ✔ | `s3:PutBucketLifecycleConfiguration` | bucket:Update | none | control |
 | `PutBucketLogging` | L1 | ✔ | `s3:PutBucketLogging` | bucket:Update | none | control |
-| `PutBucketMetricsConfiguration` | L1 | ✔ | `s3:PutBucketMetricsConfiguration` | custom | none | control |
+| `PutBucketMetricsConfiguration` | L2 | ✔ | `s3:PutBucketMetricsConfiguration` | custom | none | control |
 | `PutBucketNotificationConfiguration` | L2 | ✔ | `s3:PutBucketNotificationConfiguration` | bucket:Update | none | control |
-| `PutBucketOwnershipControls` | L1 | ✔ | `s3:PutBucketOwnershipControls` | bucket:Update | none | control |
-| `PutBucketPolicy` | L1 | ✔ | `s3:PutBucketPolicy` | bucket:Update | none | control |
-| `PutBucketReplication` | L1 | ✔ | `s3:PutBucketReplication` | bucket:Update | none | control |
-| `PutBucketRequestPayment` | L1 | ✔ | `s3:PutBucketRequestPayment` | bucket:Update | none | control |
-| `PutBucketTagging` | L1 | ✔ | `s3:PutBucketTagging` | bucket:Update | none | control |
-| `PutBucketVersioning` | L1 | ✔ | `s3:PutBucketVersioning` | bucket:Update | none | control |
-| `PutBucketWebsite` | L1 | ✔ | `s3:PutBucketWebsite` | bucket:Update | none | control |
+| `PutBucketOwnershipControls` | L2 | ✔ | `s3:PutBucketOwnershipControls` | bucket:Update | none | control |
+| `PutBucketPolicy` | L2 | ✔ | `s3:PutBucketPolicy` | bucket:Update | none | control |
+| `PutBucketReplication` | L2 | ✔ | `s3:PutBucketReplication` | bucket:Update | none | control |
+| `PutBucketRequestPayment` | L2 | ✔ | `s3:PutBucketRequestPayment` | bucket:Update | none | control |
+| `PutBucketTagging` | L2 | ✔ | `s3:PutBucketTagging` | bucket:Update | none | control |
+| `PutBucketVersioning` | L2 | ✔ | `s3:PutBucketVersioning` | bucket:Update | none | control |
+| `PutBucketWebsite` | L2 | ✔ | `s3:PutBucketWebsite` | bucket:Update | none | control |
 | `PutObject` | L2 | ✔ | `s3:PutObject` | custom | none | data |
 | `PutObjectAcl` | L0 | — | `s3:PutObjectAcl` | — | none | control |
 | `PutObjectAnnotation` | L0 | — | `s3:PutObjectAnnotation` | — | none | control |
 | `PutObjectLegalHold` | L0 | — | `s3:PutObjectLegalHold` | — | none | control |
-| `PutObjectLockConfiguration` | L1 | ✔ | `s3:PutObjectLockConfiguration` | bucket:Update | none | control |
+| `PutObjectLockConfiguration` | L2 | ✔ | `s3:PutObjectLockConfiguration` | bucket:Update | none | control |
 | `PutObjectRetention` | L0 | — | `s3:PutObjectRetention` | — | none | control |
 | `PutObjectTagging` | L2 | ✔ | `s3:PutObjectTagging` | custom | none | data |
-| `PutPublicAccessBlock` | L1 | ✔ | `s3:PutPublicAccessBlock` | bucket:Update | none | control |
+| `PutPublicAccessBlock` | L2 | ✔ | `s3:PutPublicAccessBlock` | bucket:Update | none | control |
 | `RenameObject` | L0 | — | `s3:RenameObject` | — | none | control |
 | `RestoreObject` | L0 | — | `s3:RestoreObject` | — | none | control |
 | `SelectObjectContent` | L0 | — | `s3:SelectObjectContent` | — | none | control |
