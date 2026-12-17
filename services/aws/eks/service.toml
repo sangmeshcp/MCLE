@@ -19,164 +19,164 @@ plane = "control"
 
 [ops.CreateCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateClusterConfig]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateClusterVersion]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListClusters]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeUpdate]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListUpdates]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.TagResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UntagResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListTagsForResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeAddonVersions]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListAccessPolicies]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateAddon]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeAddon]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateAddon]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteAddon]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListAddons]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateAccessEntry]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeAccessEntry]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateAccessEntry]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteAccessEntry]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListAccessEntries]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.AssociateAccessPolicy]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DisassociateAccessPolicy]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListAssociatedAccessPolicies]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateNodegroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeNodegroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateNodegroupConfig]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateNodegroupVersion]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteNodegroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListNodegroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateFargateProfile]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeFargateProfile]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteFargateProfile]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListFargateProfiles]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreatePodIdentityAssociation]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribePodIdentityAssociation]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdatePodIdentityAssociation]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeletePodIdentityAssociation]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListPodIdentityAssociations]
 custom = true
-level = "L1"
+level = "L2"

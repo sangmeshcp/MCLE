@@ -19,152 +19,152 @@ plane = "control"
 
 [ops.AttachLoadBalancerTargetGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.AttachLoadBalancers]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.AttachTrafficSources]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateAutoScalingGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateOrUpdateTags]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteAutoScalingGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteLifecycleHook]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteNotificationConfiguration]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeletePolicy]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteScheduledAction]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteTags]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeAutoScalingGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeAutoScalingInstances]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeInstanceRefreshes]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeLifecycleHooks]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeLoadBalancerTargetGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeLoadBalancers]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeNotificationConfigurations]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribePolicies]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeScalingActivities]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeScheduledActions]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeTags]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeTrafficSources]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeWarmPool]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DetachLoadBalancerTargetGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DetachLoadBalancers]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DetachTrafficSources]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DisableMetricsCollection]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.EnableMetricsCollection]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.PutLifecycleHook]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.PutNotificationConfiguration]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.PutScalingPolicy]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.PutScheduledUpdateGroupAction]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ResumeProcesses]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.SetDesiredCapacity]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.SetInstanceProtection]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.SuspendProcesses]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateAutoScalingGroup]
 custom = true
-level = "L1"
+level = "L2"
