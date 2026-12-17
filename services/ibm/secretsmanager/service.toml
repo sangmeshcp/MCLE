@@ -25,6 +25,7 @@ level = "L2"
 
 [ops.create_secret_group]
 custom = true
+level = "L2"
 
 [ops.create_secret_version]
 custom = true
@@ -36,6 +37,7 @@ level = "L2"
 
 [ops.delete_secret_group]
 custom = true
+level = "L2"
 
 [ops.get_secret]
 custom = true
@@ -47,6 +49,7 @@ level = "L2"
 
 [ops.get_secret_group]
 custom = true
+level = "L2"
 
 [ops.get_secret_metadata]
 custom = true
@@ -62,6 +65,7 @@ level = "L2"
 
 [ops.list_secret_groups]
 custom = true
+level = "L2"
 
 [ops.list_secret_versions]
 custom = true
@@ -69,12 +73,15 @@ level = "L2"
 
 [ops.list_secrets]
 custom = true
+level = "L2"
 
 [ops.update_secret_group]
 custom = true
+level = "L2"
 
 [ops.update_secret_metadata]
 custom = true
+level = "L2"
 
 [ops.update_secret_version_metadata]
 custom = true

@@ -21,21 +21,27 @@ plane = "control"
 
 [ops.create_destination]
 custom = true
+level = "L2"
 
 [ops.delete_destination]
 custom = true
+level = "L2"
 
 [ops.get_destination]
 custom = true
+level = "L2"
 
 [ops.list_destinations]
 custom = true
+level = "L2"
 
 [ops.test_destination]
 custom = true
+level = "L2"
 
 [ops.update_destination]
 custom = true
+level = "L2"
 
 [ops.send_notifications]
 custom = true

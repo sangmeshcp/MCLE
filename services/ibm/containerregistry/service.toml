@@ -21,18 +21,23 @@ plane = "control"
 
 [ops.assign_namespace]
 custom = true
+level = "L2"
 
 [ops.create_namespace]
 custom = true
+level = "L2"
 
 [ops.delete_namespace]
 custom = true
+level = "L2"
 
 [ops.list_namespace_details]
 custom = true
+level = "L2"
 
 [ops.list_namespaces]
 custom = true
+level = "L2"
 
 [ops.list_images]
 custom = true
