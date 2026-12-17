@@ -164,10 +164,19 @@ impl EventNotifications {
                 Ok(OpOutput::empty(204))
             }
             "test_destination" => {
-                self.records.get(ctx, &DESTINATION, &key)?;
+                let d = self.records.get(ctx, &DESTINATION, &key)?;
+                let id = self.records.uuid();
+                let event = json!({
+                    "specversion": "1.0",
+                    "id": id,
+                    "type": "com.ibm.cloud.event-notifications.test",
+                    "source": format!("{guid}/test"),
+                    "data": {"message": "Test notification", "destination_id": d["id"]},
+                });
+                self.push_webhook(ctx, &d, event.to_string());
                 Ok(OpOutput::json_status(
                     202,
-                    json!({"status": "accepted", "notification_id": self.records.uuid()}),
+                    json!({"status": "accepted", "notification_id": id}),
                 ))
             }
             _ => self.messaging(ctx, input, guid, op),

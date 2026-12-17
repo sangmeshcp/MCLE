@@ -14,6 +14,7 @@ google-cloud-iam
 oci
 ibm-platform-services
 ibm-cloud-networking-services
+ibm-vpc
 ibm-secrets-manager-sdk
 azure-storage-blob
 google-cloud-storage

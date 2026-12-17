@@ -21,45 +21,59 @@ plane = "control"
 
 [ops.create_app]
 custom = true
+level = "L2"
 
 [ops.create_job]
 custom = true
+level = "L2"
 
 [ops.create_project]
 custom = true
+level = "L2"
 
 [ops.delete_app]
 custom = true
+level = "L2"
 
 [ops.delete_job]
 custom = true
+level = "L2"
 
 [ops.delete_project]
 custom = true
+level = "L2"
 
 [ops.get_app]
 custom = true
+level = "L2"
 
 [ops.get_job]
 custom = true
+level = "L2"
 
 [ops.get_project]
 custom = true
+level = "L2"
 
 [ops.list_apps]
 custom = true
+level = "L2"
 
 [ops.list_jobs]
 custom = true
+level = "L2"
 
 [ops.list_projects]
 custom = true
+level = "L2"
 
 [ops.update_app]
 custom = true
+level = "L2"
 
 [ops.update_job]
 custom = true
+level = "L2"
 
 [ops.create_function]
 custom = true
