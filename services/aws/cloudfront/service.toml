@@ -19,171 +19,171 @@ plane = "control"
 
 [ops.CreateDistribution]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetDistribution]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetDistributionConfig]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateDistribution]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteDistribution]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListDistributions]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CreateCloudFrontOriginAccessIdentity]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetCloudFrontOriginAccessIdentity]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetCloudFrontOriginAccessIdentityConfig]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateCloudFrontOriginAccessIdentity]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteCloudFrontOriginAccessIdentity]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListCloudFrontOriginAccessIdentities]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CreateOriginAccessControl]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetOriginAccessControl]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetOriginAccessControlConfig]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateOriginAccessControl]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteOriginAccessControl]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListOriginAccessControls]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CreateCachePolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetCachePolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetCachePolicyConfig]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateCachePolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteCachePolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListCachePolicies]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CreateOriginRequestPolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetOriginRequestPolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetOriginRequestPolicyConfig]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateOriginRequestPolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteOriginRequestPolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListOriginRequestPolicies]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CreateResponseHeadersPolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetResponseHeadersPolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetResponseHeadersPolicyConfig]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateResponseHeadersPolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteResponseHeadersPolicy]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListResponseHeadersPolicies]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CreateDistributionWithTags]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListTagsForResource]
 custom = true
-level = "L1"
+level = "L2"
 [ops.TagResource]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UntagResource]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CreateInvalidation]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetInvalidation]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListInvalidations]
 custom = true
-level = "L1"
+level = "L2"
 [ops.CreateFunction]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DescribeFunction]
 custom = true
-level = "L1"
+level = "L2"
 [ops.GetFunction]
 custom = true
-level = "L1"
+level = "L2"
 [ops.UpdateFunction]
 custom = true
-level = "L1"
+level = "L2"
 [ops.PublishFunction]
 custom = true
-level = "L1"
+level = "L2"
 [ops.DeleteFunction]
 custom = true
-level = "L1"
+level = "L2"
 [ops.ListFunctions]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateKeyValueStore]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeKeyValueStore]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateKeyValueStore]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteKeyValueStore]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListKeyValueStores]
 custom = true
-level = "L1"
+level = "L2"

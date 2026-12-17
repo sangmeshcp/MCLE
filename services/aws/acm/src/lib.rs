@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use base64::Engine as _;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
@@ -122,6 +123,17 @@ impl Acm {
     fn import(&self, input: &mut OpInput) {
         let now = self.host.clock.now().unix_timestamp() as f64;
         if let Some(body) = input.body.as_object_mut() {
+            for field in ["Certificate", "CertificateChain"] {
+                let pem = body
+                    .get(field)
+                    .and_then(Value::as_str)
+                    .and_then(|b| base64::engine::general_purpose::STANDARD.decode(b).ok())
+                    .and_then(|raw| String::from_utf8(raw).ok());
+                if let Some(pem) = pem {
+                    body.insert(field.into(), json!(pem));
+                }
+            }
+            body.remove("PrivateKey");
             body.insert("Type".into(), json!("IMPORTED"));
             body.insert("Issuer".into(), json!("Imported"));
             body.insert("DomainValidationOptions".into(), json!([]));

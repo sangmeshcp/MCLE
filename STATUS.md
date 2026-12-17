@@ -10,20 +10,20 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
-| aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 45 | 10 | 0 | 0 | 55/55 |
+| aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 45 | 0 | 10 | 0 | 55/55 |
 | aws | [AppConfig](#aws-appconfig) | T0 | custom | 56 | 25 | 0 | 31 | 0 | 56/56 |
 | aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
-| aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 13 | 0 | 0 | 14/14 |
-| aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 38 | 0 | 0 | 68/68 |
-| aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 112 | 55 | 0 | 0 | 167/167 |
+| aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 1 | 12 | 0 | 14/14 |
+| aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 0 | 38 | 0 | 68/68 |
+| aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 112 | 0 | 55 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 44 | 7 | 8 | 0 | 59/59 |
-| aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 21 | 0 | 0 | 21/21 |
+| aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
 | aws | [DynamoDB](#aws-dynamodb) | T0 | custom | 62 | 42 | 4 | 16 | 0 | 62/62 |
 | aws | [DynamoDB Streams](#aws-dynamodbstreams) | T0 | custom | 4 | 0 | 0 | 4 | 0 | 4/4 |
 | aws | [EC2](#aws-ec2) | T0 | custom | 869 | 793 | 4 | 72 | 0 | 869/869 |
 | aws | [Elastic Container Registry](#aws-ecr) | T0 | custom | 62 | 40 | 8 | 14 | 0 | 62/62 |
 | aws | [Elastic Container Service](#aws-ecs) | T0 | generic | 88 | 79 | 0 | 9 | 0 | 88/88 |
-| aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 41 | 0 | 0 | 70/70 |
+| aws | [Elastic Kubernetes Service](#aws-eks) | T1 | custom | 70 | 29 | 0 | 41 | 0 | 70/70 |
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 9 | 2 | 0 | 57/57 |
@@ -35,7 +35,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Lambda](#aws-lambda) | T0 | custom | 99 | 55 | 8 | 36 | 0 | 99/99 |
 | aws | [CloudWatch Logs](#aws-logs) | T0 | custom | 118 | 80 | 24 | 14 | 0 | 118/118 |
 | aws | [Organizations](#aws-organizations) | T0 | custom | 64 | 27 | 0 | 37 | 0 | 64/64 |
-| aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 35 | 6 | 0 | 193/193 |
+| aws | [RDS](#aws-rds) | T0 | custom | 193 | 152 | 2 | 39 | 0 | 193/193 |
 | aws | [Route 53](#aws-route53) | T0 | custom | 83 | 73 | 3 | 7 | 0 | 83/83 |
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 45 | 24 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
@@ -44,7 +44,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 8 | 12 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
-| aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 30 | 0 | 0 | 64/64 |
+| aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 0 | 30 | 0 | 64/64 |
 | azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 22 | 37 | 0 | 0 | 59/59 |
 | azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 12 | 4 | 13 | 0 | 29/29 |
@@ -184,45 +184,45 @@ Certificate Manager — `mcle-svc-aws-acm` — spec `specs/aws/api/acm.json` (sm
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `AddTagsToCertificate` | L1 | ✔ | `acm:AddTagsToCertificate` | certificate:Update | none | control |
+| `AddTagsToCertificate` | L2 | ✔ | `acm:AddTagsToCertificate` | certificate:Update | none | control |
 | `CreateAcmeDomainValidation` | L0 | — | `acm:CreateAcmeDomainValidation` | — | none | control |
 | `CreateAcmeEndpoint` | L0 | — | `acm:CreateAcmeEndpoint` | — | none | control |
 | `CreateAcmeExternalAccountBinding` | L0 | — | `acm:CreateAcmeExternalAccountBinding` | — | none | control |
 | `DeleteAcmeDomainValidation` | L0 | — | `acm:DeleteAcmeDomainValidation` | — | none | control |
 | `DeleteAcmeEndpoint` | L0 | — | `acm:DeleteAcmeEndpoint` | — | none | control |
 | `DeleteAcmeExternalAccountBinding` | L0 | — | `acm:DeleteAcmeExternalAccountBinding` | — | none | control |
-| `DeleteCertificate` | L1 | ✔ | `acm:DeleteCertificate` | certificate:Delete | none | control |
+| `DeleteCertificate` | L2 | ✔ | `acm:DeleteCertificate` | certificate:Delete | none | control |
 | `DeleteMemberCertificate` | L0 | — | `acm:DeleteMemberCertificate` | — | none | control |
 | `DeleteMemberCertificateAuthority` | L0 | — | `acm:DeleteMemberCertificateAuthority` | — | none | control |
 | `DescribeAcmeAccount` | L0 | — | `acm:DescribeAcmeAccount` | — | none | control |
 | `DescribeAcmeDomainValidation` | L0 | — | `acm:DescribeAcmeDomainValidation` | — | none | control |
 | `DescribeAcmeEndpoint` | L0 | — | `acm:DescribeAcmeEndpoint` | — | none | control |
 | `DescribeAcmeExternalAccountBinding` | L0 | — | `acm:DescribeAcmeExternalAccountBinding` | — | none | control |
-| `DescribeCertificate` | L1 | ✔ | `acm:DescribeCertificate` | certificate:Read | none | control |
+| `DescribeCertificate` | L2 | ✔ | `acm:DescribeCertificate` | certificate:Read | none | control |
 | `ExportCertificate` | L0 | — | `acm:ExportCertificate` | — | none | control |
 | `GetAccountConfiguration` | L0 | — | `acm:GetAccountConfiguration` | — | none | control |
 | `GetAcmeExternalAccountBindingCredentials` | L0 | — | `acm:GetAcmeExternalAccountBindingCredentials` | — | none | control |
-| `GetCertificate` | L1 | ✔ | `acm:GetCertificate` | certificate:Read | none | control |
+| `GetCertificate` | L2 | ✔ | `acm:GetCertificate` | certificate:Read | none | control |
 | `GetInventoryConfiguration` | L0 | — | `acm:GetInventoryConfiguration` | — | none | control |
 | `GetInventoryInsights` | L0 | — | `acm:GetInventoryInsights` | — | none | control |
-| `ImportCertificate` | L1 | ✔ | `acm:ImportCertificate` | certificate:Create | none | control |
+| `ImportCertificate` | L2 | ✔ | `acm:ImportCertificate` | certificate:Create | none | control |
 | `ListAcmeAccounts` | L0 | — | `acm:ListAcmeAccounts` | — | none | control |
 | `ListAcmeDomainValidations` | L0 | — | `acm:ListAcmeDomainValidations` | — | none | control |
 | `ListAcmeEndpoints` | L0 | — | `acm:ListAcmeEndpoints` | — | none | control |
 | `ListAcmeExternalAccountBindings` | L0 | — | `acm:ListAcmeExternalAccountBindings` | — | none | control |
 | `ListCertificateDomainValidations` | L0 | — | `acm:ListCertificateDomainValidations` | — | none | control |
-| `ListCertificates` | L1 | ✔ | `acm:ListCertificates` | certificate:List | none | control |
+| `ListCertificates` | L2 | ✔ | `acm:ListCertificates` | certificate:List | none | control |
 | `ListInventoryFindings` | L0 | — | `acm:ListInventoryFindings` | — | none | control |
 | `ListInventoryRelatedResources` | L0 | — | `acm:ListInventoryRelatedResources` | — | none | control |
 | `ListInventoryUsages` | L0 | — | `acm:ListInventoryUsages` | — | none | control |
-| `ListTagsForCertificate` | L1 | ✔ | `acm:ListTagsForCertificate` | certificate:Read | none | control |
+| `ListTagsForCertificate` | L2 | ✔ | `acm:ListTagsForCertificate` | certificate:Read | none | control |
 | `ListTagsForResource` | L0 | — | `acm:ListTagsForResource` | — | none | control |
 | `PutAccountConfiguration` | L0 | — | `acm:PutAccountConfiguration` | — | none | control |
 | `PutInventoryConfiguration` | L0 | — | `acm:PutInventoryConfiguration` | — | none | control |
-| `RemoveTagsFromCertificate` | L1 | ✔ | `acm:RemoveTagsFromCertificate` | certificate:Update | none | control |
+| `RemoveTagsFromCertificate` | L2 | ✔ | `acm:RemoveTagsFromCertificate` | certificate:Update | none | control |
 | `RenewCertificate` | L0 | — | `acm:RenewCertificate` | — | none | control |
 | `RenewMemberCertificate` | L0 | — | `acm:RenewMemberCertificate` | — | none | control |
-| `RequestCertificate` | L1 | ✔ | `acm:RequestCertificate` | certificate:Create | none | control |
+| `RequestCertificate` | L2 | ✔ | `acm:RequestCertificate` | certificate:Create | none | control |
 | `ResendValidationEmail` | L0 | — | `acm:ResendValidationEmail` | — | none | control |
 | `RestoreMemberCertificateAuthority` | L0 | — | `acm:RestoreMemberCertificateAuthority` | — | none | control |
 | `RevokeAcmeAccount` | L0 | — | `acm:RevokeAcmeAccount` | — | none | control |
@@ -236,7 +236,7 @@ Certificate Manager — `mcle-svc-aws-acm` — spec `specs/aws/api/acm.json` (sm
 | `UntagResource` | L0 | — | `acm:UntagResource` | — | none | control |
 | `UpdateAcmeDomainValidation` | L0 | — | `acm:UpdateAcmeDomainValidation` | — | none | control |
 | `UpdateAcmeEndpoint` | L0 | — | `acm:UpdateAcmeEndpoint` | — | none | control |
-| `UpdateCertificateOptions` | L1 | ✔ | `acm:UpdateCertificateOptions` | certificate:Update | none | control |
+| `UpdateCertificateOptions` | L2 | ✔ | `acm:UpdateCertificateOptions` | certificate:Update | none | control |
 | `UpdateMemberCertificateAuthority` | L0 | — | `acm:UpdateMemberCertificateAuthority` | — | none | control |
 | `UpdateMemberCertificateOptions` | L0 | — | `acm:UpdateMemberCertificateOptions` | — | none | control |
 
@@ -318,20 +318,20 @@ Application Auto Scaling — `mcle-svc-aws-applicationautoscaling` — spec `spe
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `DeleteScalingPolicy` | L1 | ✔ | `application-autoscaling:DeleteScalingPolicy` | custom | none | control |
-| `DeleteScheduledAction` | L1 | ✔ | `application-autoscaling:DeleteScheduledAction` | custom | none | control |
-| `DeregisterScalableTarget` | L1 | ✔ | `application-autoscaling:DeregisterScalableTarget` | custom | none | control |
-| `DescribeScalableTargets` | L1 | ✔ | `application-autoscaling:DescribeScalableTargets` | custom | none | control |
+| `DeleteScalingPolicy` | L2 | ✔ | `application-autoscaling:DeleteScalingPolicy` | custom | none | control |
+| `DeleteScheduledAction` | L2 | ✔ | `application-autoscaling:DeleteScheduledAction` | custom | none | control |
+| `DeregisterScalableTarget` | L2 | ✔ | `application-autoscaling:DeregisterScalableTarget` | custom | none | control |
+| `DescribeScalableTargets` | L2 | ✔ | `application-autoscaling:DescribeScalableTargets` | custom | none | control |
 | `DescribeScalingActivities` | L1 | ✔ | `application-autoscaling:DescribeScalingActivities` | custom | none | control |
-| `DescribeScalingPolicies` | L1 | ✔ | `application-autoscaling:DescribeScalingPolicies` | custom | none | control |
-| `DescribeScheduledActions` | L1 | ✔ | `application-autoscaling:DescribeScheduledActions` | custom | none | control |
+| `DescribeScalingPolicies` | L2 | ✔ | `application-autoscaling:DescribeScalingPolicies` | custom | none | control |
+| `DescribeScheduledActions` | L2 | ✔ | `application-autoscaling:DescribeScheduledActions` | custom | none | control |
 | `GetPredictiveScalingForecast` | L0 | — | `application-autoscaling:GetPredictiveScalingForecast` | — | none | control |
-| `ListTagsForResource` | L1 | ✔ | `application-autoscaling:ListTagsForResource` | custom | none | control |
-| `PutScalingPolicy` | L1 | ✔ | `application-autoscaling:PutScalingPolicy` | custom | none | control |
-| `PutScheduledAction` | L1 | ✔ | `application-autoscaling:PutScheduledAction` | custom | none | control |
-| `RegisterScalableTarget` | L1 | ✔ | `application-autoscaling:RegisterScalableTarget` | custom | none | control |
-| `TagResource` | L1 | ✔ | `application-autoscaling:TagResource` | custom | none | control |
-| `UntagResource` | L1 | ✔ | `application-autoscaling:UntagResource` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `application-autoscaling:ListTagsForResource` | custom | none | control |
+| `PutScalingPolicy` | L2 | ✔ | `application-autoscaling:PutScalingPolicy` | custom | none | control |
+| `PutScheduledAction` | L2 | ✔ | `application-autoscaling:PutScheduledAction` | custom | none | control |
+| `RegisterScalableTarget` | L2 | ✔ | `application-autoscaling:RegisterScalableTarget` | custom | none | control |
+| `TagResource` | L2 | ✔ | `application-autoscaling:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `application-autoscaling:UntagResource` | custom | none | control |
 
 ### aws-autoscaling
 
@@ -340,73 +340,73 @@ Auto Scaling — `mcle-svc-aws-autoscaling` — spec `specs/aws/api/autoscaling.
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AttachInstances` | L0 | — | `autoscaling:AttachInstances` | — | none | control |
-| `AttachLoadBalancerTargetGroups` | L1 | ✔ | `autoscaling:AttachLoadBalancerTargetGroups` | custom | none | control |
-| `AttachLoadBalancers` | L1 | ✔ | `autoscaling:AttachLoadBalancers` | custom | none | control |
-| `AttachTrafficSources` | L1 | ✔ | `autoscaling:AttachTrafficSources` | custom | none | control |
+| `AttachLoadBalancerTargetGroups` | L2 | ✔ | `autoscaling:AttachLoadBalancerTargetGroups` | custom | none | control |
+| `AttachLoadBalancers` | L2 | ✔ | `autoscaling:AttachLoadBalancers` | custom | none | control |
+| `AttachTrafficSources` | L2 | ✔ | `autoscaling:AttachTrafficSources` | custom | none | control |
 | `BatchDeleteScheduledAction` | L0 | — | `autoscaling:BatchDeleteScheduledAction` | — | none | control |
 | `BatchPutScheduledUpdateGroupAction` | L0 | — | `autoscaling:BatchPutScheduledUpdateGroupAction` | — | none | control |
 | `CancelInstanceRefresh` | L0 | — | `autoscaling:CancelInstanceRefresh` | — | none | control |
 | `CompleteLifecycleAction` | L0 | — | `autoscaling:CompleteLifecycleAction` | — | none | control |
-| `CreateAutoScalingGroup` | L1 | ✔ | `autoscaling:CreateAutoScalingGroup` | custom | none | control |
+| `CreateAutoScalingGroup` | L2 | ✔ | `autoscaling:CreateAutoScalingGroup` | custom | none | control |
 | `CreateLaunchConfiguration` | L0 | — | `autoscaling:CreateLaunchConfiguration` | — | none | control |
-| `CreateOrUpdateTags` | L1 | ✔ | `autoscaling:CreateOrUpdateTags` | custom | none | control |
-| `DeleteAutoScalingGroup` | L1 | ✔ | `autoscaling:DeleteAutoScalingGroup` | custom | none | control |
+| `CreateOrUpdateTags` | L2 | ✔ | `autoscaling:CreateOrUpdateTags` | custom | none | control |
+| `DeleteAutoScalingGroup` | L2 | ✔ | `autoscaling:DeleteAutoScalingGroup` | custom | none | control |
 | `DeleteLaunchConfiguration` | L0 | — | `autoscaling:DeleteLaunchConfiguration` | — | none | control |
-| `DeleteLifecycleHook` | L1 | ✔ | `autoscaling:DeleteLifecycleHook` | custom | none | control |
-| `DeleteNotificationConfiguration` | L1 | ✔ | `autoscaling:DeleteNotificationConfiguration` | custom | none | control |
-| `DeletePolicy` | L1 | ✔ | `autoscaling:DeletePolicy` | custom | none | control |
-| `DeleteScheduledAction` | L1 | ✔ | `autoscaling:DeleteScheduledAction` | custom | none | control |
-| `DeleteTags` | L1 | ✔ | `autoscaling:DeleteTags` | custom | none | control |
+| `DeleteLifecycleHook` | L2 | ✔ | `autoscaling:DeleteLifecycleHook` | custom | none | control |
+| `DeleteNotificationConfiguration` | L2 | ✔ | `autoscaling:DeleteNotificationConfiguration` | custom | none | control |
+| `DeletePolicy` | L2 | ✔ | `autoscaling:DeletePolicy` | custom | none | control |
+| `DeleteScheduledAction` | L2 | ✔ | `autoscaling:DeleteScheduledAction` | custom | none | control |
+| `DeleteTags` | L2 | ✔ | `autoscaling:DeleteTags` | custom | none | control |
 | `DeleteWarmPool` | L0 | — | `autoscaling:DeleteWarmPool` | — | none | control |
 | `DescribeAccountLimits` | L0 | — | `autoscaling:DescribeAccountLimits` | — | none | control |
 | `DescribeAccountSettings` | L0 | — | `autoscaling:DescribeAccountSettings` | — | none | control |
 | `DescribeAdjustmentTypes` | L0 | — | `autoscaling:DescribeAdjustmentTypes` | — | none | control |
-| `DescribeAutoScalingGroups` | L1 | ✔ | `autoscaling:DescribeAutoScalingGroups` | custom | none | control |
-| `DescribeAutoScalingInstances` | L1 | ✔ | `autoscaling:DescribeAutoScalingInstances` | custom | none | control |
+| `DescribeAutoScalingGroups` | L2 | ✔ | `autoscaling:DescribeAutoScalingGroups` | custom | none | control |
+| `DescribeAutoScalingInstances` | L2 | ✔ | `autoscaling:DescribeAutoScalingInstances` | custom | none | control |
 | `DescribeAutoScalingNotificationTypes` | L0 | — | `autoscaling:DescribeAutoScalingNotificationTypes` | — | none | control |
-| `DescribeInstanceRefreshes` | L1 | ✔ | `autoscaling:DescribeInstanceRefreshes` | custom | none | control |
+| `DescribeInstanceRefreshes` | L2 | ✔ | `autoscaling:DescribeInstanceRefreshes` | custom | none | control |
 | `DescribeLaunchConfigurations` | L0 | — | `autoscaling:DescribeLaunchConfigurations` | — | none | control |
 | `DescribeLifecycleHookTypes` | L0 | — | `autoscaling:DescribeLifecycleHookTypes` | — | none | control |
-| `DescribeLifecycleHooks` | L1 | ✔ | `autoscaling:DescribeLifecycleHooks` | custom | none | control |
-| `DescribeLoadBalancerTargetGroups` | L1 | ✔ | `autoscaling:DescribeLoadBalancerTargetGroups` | custom | none | control |
-| `DescribeLoadBalancers` | L1 | ✔ | `autoscaling:DescribeLoadBalancers` | custom | none | control |
+| `DescribeLifecycleHooks` | L2 | ✔ | `autoscaling:DescribeLifecycleHooks` | custom | none | control |
+| `DescribeLoadBalancerTargetGroups` | L2 | ✔ | `autoscaling:DescribeLoadBalancerTargetGroups` | custom | none | control |
+| `DescribeLoadBalancers` | L2 | ✔ | `autoscaling:DescribeLoadBalancers` | custom | none | control |
 | `DescribeMetricCollectionTypes` | L0 | — | `autoscaling:DescribeMetricCollectionTypes` | — | none | control |
-| `DescribeNotificationConfigurations` | L1 | ✔ | `autoscaling:DescribeNotificationConfigurations` | custom | none | control |
-| `DescribePolicies` | L1 | ✔ | `autoscaling:DescribePolicies` | custom | none | control |
-| `DescribeScalingActivities` | L1 | ✔ | `autoscaling:DescribeScalingActivities` | custom | none | control |
+| `DescribeNotificationConfigurations` | L2 | ✔ | `autoscaling:DescribeNotificationConfigurations` | custom | none | control |
+| `DescribePolicies` | L2 | ✔ | `autoscaling:DescribePolicies` | custom | none | control |
+| `DescribeScalingActivities` | L2 | ✔ | `autoscaling:DescribeScalingActivities` | custom | none | control |
 | `DescribeScalingProcessTypes` | L0 | — | `autoscaling:DescribeScalingProcessTypes` | — | none | control |
-| `DescribeScheduledActions` | L1 | ✔ | `autoscaling:DescribeScheduledActions` | custom | none | control |
-| `DescribeTags` | L1 | ✔ | `autoscaling:DescribeTags` | custom | none | control |
+| `DescribeScheduledActions` | L2 | ✔ | `autoscaling:DescribeScheduledActions` | custom | none | control |
+| `DescribeTags` | L2 | ✔ | `autoscaling:DescribeTags` | custom | none | control |
 | `DescribeTerminationPolicyTypes` | L0 | — | `autoscaling:DescribeTerminationPolicyTypes` | — | none | control |
-| `DescribeTrafficSources` | L1 | ✔ | `autoscaling:DescribeTrafficSources` | custom | none | control |
-| `DescribeWarmPool` | L1 | ✔ | `autoscaling:DescribeWarmPool` | custom | none | control |
+| `DescribeTrafficSources` | L2 | ✔ | `autoscaling:DescribeTrafficSources` | custom | none | control |
+| `DescribeWarmPool` | L2 | ✔ | `autoscaling:DescribeWarmPool` | custom | none | control |
 | `DetachInstances` | L0 | — | `autoscaling:DetachInstances` | — | none | control |
-| `DetachLoadBalancerTargetGroups` | L1 | ✔ | `autoscaling:DetachLoadBalancerTargetGroups` | custom | none | control |
-| `DetachLoadBalancers` | L1 | ✔ | `autoscaling:DetachLoadBalancers` | custom | none | control |
-| `DetachTrafficSources` | L1 | ✔ | `autoscaling:DetachTrafficSources` | custom | none | control |
-| `DisableMetricsCollection` | L1 | ✔ | `autoscaling:DisableMetricsCollection` | custom | none | control |
-| `EnableMetricsCollection` | L1 | ✔ | `autoscaling:EnableMetricsCollection` | custom | none | control |
+| `DetachLoadBalancerTargetGroups` | L2 | ✔ | `autoscaling:DetachLoadBalancerTargetGroups` | custom | none | control |
+| `DetachLoadBalancers` | L2 | ✔ | `autoscaling:DetachLoadBalancers` | custom | none | control |
+| `DetachTrafficSources` | L2 | ✔ | `autoscaling:DetachTrafficSources` | custom | none | control |
+| `DisableMetricsCollection` | L2 | ✔ | `autoscaling:DisableMetricsCollection` | custom | none | control |
+| `EnableMetricsCollection` | L2 | ✔ | `autoscaling:EnableMetricsCollection` | custom | none | control |
 | `EnterStandby` | L0 | — | `autoscaling:EnterStandby` | — | none | control |
 | `ExecutePolicy` | L0 | — | `autoscaling:ExecutePolicy` | — | none | control |
 | `ExitStandby` | L0 | — | `autoscaling:ExitStandby` | — | none | control |
 | `GetPredictiveScalingForecast` | L0 | — | `autoscaling:GetPredictiveScalingForecast` | — | none | control |
 | `LaunchInstances` | L0 | — | `autoscaling:LaunchInstances` | — | none | control |
 | `PutAccountSetting` | L0 | — | `autoscaling:PutAccountSetting` | — | none | control |
-| `PutLifecycleHook` | L1 | ✔ | `autoscaling:PutLifecycleHook` | custom | none | control |
-| `PutNotificationConfiguration` | L1 | ✔ | `autoscaling:PutNotificationConfiguration` | custom | none | control |
-| `PutScalingPolicy` | L1 | ✔ | `autoscaling:PutScalingPolicy` | custom | none | control |
-| `PutScheduledUpdateGroupAction` | L1 | ✔ | `autoscaling:PutScheduledUpdateGroupAction` | custom | none | control |
+| `PutLifecycleHook` | L2 | ✔ | `autoscaling:PutLifecycleHook` | custom | none | control |
+| `PutNotificationConfiguration` | L2 | ✔ | `autoscaling:PutNotificationConfiguration` | custom | none | control |
+| `PutScalingPolicy` | L2 | ✔ | `autoscaling:PutScalingPolicy` | custom | none | control |
+| `PutScheduledUpdateGroupAction` | L2 | ✔ | `autoscaling:PutScheduledUpdateGroupAction` | custom | none | control |
 | `PutWarmPool` | L0 | — | `autoscaling:PutWarmPool` | — | none | control |
 | `RecordLifecycleActionHeartbeat` | L0 | — | `autoscaling:RecordLifecycleActionHeartbeat` | — | none | control |
-| `ResumeProcesses` | L1 | ✔ | `autoscaling:ResumeProcesses` | custom | none | control |
+| `ResumeProcesses` | L2 | ✔ | `autoscaling:ResumeProcesses` | custom | none | control |
 | `RollbackInstanceRefresh` | L0 | — | `autoscaling:RollbackInstanceRefresh` | — | none | control |
-| `SetDesiredCapacity` | L1 | ✔ | `autoscaling:SetDesiredCapacity` | custom | none | control |
+| `SetDesiredCapacity` | L2 | ✔ | `autoscaling:SetDesiredCapacity` | custom | none | control |
 | `SetInstanceHealth` | L0 | — | `autoscaling:SetInstanceHealth` | — | none | control |
-| `SetInstanceProtection` | L1 | ✔ | `autoscaling:SetInstanceProtection` | custom | none | control |
+| `SetInstanceProtection` | L2 | ✔ | `autoscaling:SetInstanceProtection` | custom | none | control |
 | `StartInstanceRefresh` | L0 | — | `autoscaling:StartInstanceRefresh` | — | none | control |
-| `SuspendProcesses` | L1 | ✔ | `autoscaling:SuspendProcesses` | custom | none | control |
+| `SuspendProcesses` | L2 | ✔ | `autoscaling:SuspendProcesses` | custom | none | control |
 | `TerminateInstanceInAutoScalingGroup` | L0 | — | `autoscaling:TerminateInstanceInAutoScalingGroup` | — | none | control |
-| `UpdateAutoScalingGroup` | L1 | ✔ | `autoscaling:UpdateAutoScalingGroup` | custom | none | control |
+| `UpdateAutoScalingGroup` | L2 | ✔ | `autoscaling:UpdateAutoScalingGroup` | custom | none | control |
 
 ### aws-cloudfront
 
@@ -419,108 +419,108 @@ CloudFront — `mcle-svc-aws-cloudfront` — spec `specs/aws/api/cloudfront.json
 | `AssociateDistributionWebACL` | L0 | — | `cloudfront:AssociateDistributionWebACL` | — | none | control |
 | `CopyDistribution` | L0 | — | `cloudfront:CopyDistribution` | — | none | control |
 | `CreateAnycastIpList` | L0 | — | `cloudfront:CreateAnycastIpList` | — | none | control |
-| `CreateCachePolicy` | L1 | ✔ | `cloudfront:CreateCachePolicy` | custom | none | control |
-| `CreateCloudFrontOriginAccessIdentity` | L1 | ✔ | `cloudfront:CreateCloudFrontOriginAccessIdentity` | custom | none | control |
+| `CreateCachePolicy` | L2 | ✔ | `cloudfront:CreateCachePolicy` | custom | none | control |
+| `CreateCloudFrontOriginAccessIdentity` | L2 | ✔ | `cloudfront:CreateCloudFrontOriginAccessIdentity` | custom | none | control |
 | `CreateConnectionFunction` | L0 | — | `cloudfront:CreateConnectionFunction` | — | none | control |
 | `CreateConnectionGroup` | L0 | — | `cloudfront:CreateConnectionGroup` | — | none | control |
 | `CreateContinuousDeploymentPolicy` | L0 | — | `cloudfront:CreateContinuousDeploymentPolicy` | — | none | control |
-| `CreateDistribution` | L1 | ✔ | `cloudfront:CreateDistribution` | custom | none | control |
+| `CreateDistribution` | L2 | ✔ | `cloudfront:CreateDistribution` | custom | none | control |
 | `CreateDistributionTenant` | L0 | — | `cloudfront:CreateDistributionTenant` | — | none | control |
-| `CreateDistributionWithTags` | L1 | ✔ | `cloudfront:CreateDistributionWithTags` | custom | none | control |
+| `CreateDistributionWithTags` | L2 | ✔ | `cloudfront:CreateDistributionWithTags` | custom | none | control |
 | `CreateFieldLevelEncryptionConfig` | L0 | — | `cloudfront:CreateFieldLevelEncryptionConfig` | — | none | control |
 | `CreateFieldLevelEncryptionProfile` | L0 | — | `cloudfront:CreateFieldLevelEncryptionProfile` | — | none | control |
-| `CreateFunction` | L1 | ✔ | `cloudfront:CreateFunction` | custom | none | control |
-| `CreateInvalidation` | L1 | ✔ | `cloudfront:CreateInvalidation` | custom | none | control |
+| `CreateFunction` | L2 | ✔ | `cloudfront:CreateFunction` | custom | none | control |
+| `CreateInvalidation` | L2 | ✔ | `cloudfront:CreateInvalidation` | custom | none | control |
 | `CreateInvalidationForDistributionTenant` | L0 | — | `cloudfront:CreateInvalidationForDistributionTenant` | — | none | control |
 | `CreateKeyGroup` | L0 | — | `cloudfront:CreateKeyGroup` | — | none | control |
-| `CreateKeyValueStore` | L1 | ✔ | `cloudfront:CreateKeyValueStore` | custom | none | control |
+| `CreateKeyValueStore` | L2 | ✔ | `cloudfront:CreateKeyValueStore` | custom | none | control |
 | `CreateMonitoringSubscription` | L0 | — | `cloudfront:CreateMonitoringSubscription` | — | none | control |
-| `CreateOriginAccessControl` | L1 | ✔ | `cloudfront:CreateOriginAccessControl` | custom | none | control |
-| `CreateOriginRequestPolicy` | L1 | ✔ | `cloudfront:CreateOriginRequestPolicy` | custom | none | control |
+| `CreateOriginAccessControl` | L2 | ✔ | `cloudfront:CreateOriginAccessControl` | custom | none | control |
+| `CreateOriginRequestPolicy` | L2 | ✔ | `cloudfront:CreateOriginRequestPolicy` | custom | none | control |
 | `CreatePublicKey` | L0 | — | `cloudfront:CreatePublicKey` | — | none | control |
 | `CreateRealtimeLogConfig` | L0 | — | `cloudfront:CreateRealtimeLogConfig` | — | none | control |
-| `CreateResponseHeadersPolicy` | L1 | ✔ | `cloudfront:CreateResponseHeadersPolicy` | custom | none | control |
+| `CreateResponseHeadersPolicy` | L2 | ✔ | `cloudfront:CreateResponseHeadersPolicy` | custom | none | control |
 | `CreateStreamingDistribution` | L0 | — | `cloudfront:CreateStreamingDistribution` | — | none | control |
 | `CreateStreamingDistributionWithTags` | L0 | — | `cloudfront:CreateStreamingDistributionWithTags` | — | none | control |
 | `CreateTrustStore` | L0 | — | `cloudfront:CreateTrustStore` | — | none | control |
 | `CreateVpcOrigin` | L0 | — | `cloudfront:CreateVpcOrigin` | — | none | control |
 | `DeleteAnycastIpList` | L0 | — | `cloudfront:DeleteAnycastIpList` | — | none | control |
-| `DeleteCachePolicy` | L1 | ✔ | `cloudfront:DeleteCachePolicy` | custom | none | control |
-| `DeleteCloudFrontOriginAccessIdentity` | L1 | ✔ | `cloudfront:DeleteCloudFrontOriginAccessIdentity` | custom | none | control |
+| `DeleteCachePolicy` | L2 | ✔ | `cloudfront:DeleteCachePolicy` | custom | none | control |
+| `DeleteCloudFrontOriginAccessIdentity` | L2 | ✔ | `cloudfront:DeleteCloudFrontOriginAccessIdentity` | custom | none | control |
 | `DeleteConnectionFunction` | L0 | — | `cloudfront:DeleteConnectionFunction` | — | none | control |
 | `DeleteConnectionGroup` | L0 | — | `cloudfront:DeleteConnectionGroup` | — | none | control |
 | `DeleteContinuousDeploymentPolicy` | L0 | — | `cloudfront:DeleteContinuousDeploymentPolicy` | — | none | control |
-| `DeleteDistribution` | L1 | ✔ | `cloudfront:DeleteDistribution` | custom | none | control |
+| `DeleteDistribution` | L2 | ✔ | `cloudfront:DeleteDistribution` | custom | none | control |
 | `DeleteDistributionTenant` | L0 | — | `cloudfront:DeleteDistributionTenant` | — | none | control |
 | `DeleteFieldLevelEncryptionConfig` | L0 | — | `cloudfront:DeleteFieldLevelEncryptionConfig` | — | none | control |
 | `DeleteFieldLevelEncryptionProfile` | L0 | — | `cloudfront:DeleteFieldLevelEncryptionProfile` | — | none | control |
-| `DeleteFunction` | L1 | ✔ | `cloudfront:DeleteFunction` | custom | none | control |
+| `DeleteFunction` | L2 | ✔ | `cloudfront:DeleteFunction` | custom | none | control |
 | `DeleteKeyGroup` | L0 | — | `cloudfront:DeleteKeyGroup` | — | none | control |
-| `DeleteKeyValueStore` | L1 | ✔ | `cloudfront:DeleteKeyValueStore` | custom | none | control |
+| `DeleteKeyValueStore` | L2 | ✔ | `cloudfront:DeleteKeyValueStore` | custom | none | control |
 | `DeleteMonitoringSubscription` | L0 | — | `cloudfront:DeleteMonitoringSubscription` | — | none | control |
-| `DeleteOriginAccessControl` | L1 | ✔ | `cloudfront:DeleteOriginAccessControl` | custom | none | control |
-| `DeleteOriginRequestPolicy` | L1 | ✔ | `cloudfront:DeleteOriginRequestPolicy` | custom | none | control |
+| `DeleteOriginAccessControl` | L2 | ✔ | `cloudfront:DeleteOriginAccessControl` | custom | none | control |
+| `DeleteOriginRequestPolicy` | L2 | ✔ | `cloudfront:DeleteOriginRequestPolicy` | custom | none | control |
 | `DeletePublicKey` | L0 | — | `cloudfront:DeletePublicKey` | — | none | control |
 | `DeleteRealtimeLogConfig` | L0 | — | `cloudfront:DeleteRealtimeLogConfig` | — | none | control |
 | `DeleteResourcePolicy` | L0 | — | `cloudfront:DeleteResourcePolicy` | — | none | control |
-| `DeleteResponseHeadersPolicy` | L1 | ✔ | `cloudfront:DeleteResponseHeadersPolicy` | custom | none | control |
+| `DeleteResponseHeadersPolicy` | L2 | ✔ | `cloudfront:DeleteResponseHeadersPolicy` | custom | none | control |
 | `DeleteStreamingDistribution` | L0 | — | `cloudfront:DeleteStreamingDistribution` | — | none | control |
 | `DeleteTrustStore` | L0 | — | `cloudfront:DeleteTrustStore` | — | none | control |
 | `DeleteVpcOrigin` | L0 | — | `cloudfront:DeleteVpcOrigin` | — | none | control |
 | `DescribeConnectionFunction` | L0 | — | `cloudfront:DescribeConnectionFunction` | — | none | control |
-| `DescribeFunction` | L1 | ✔ | `cloudfront:DescribeFunction` | custom | none | control |
-| `DescribeKeyValueStore` | L1 | ✔ | `cloudfront:DescribeKeyValueStore` | custom | none | control |
+| `DescribeFunction` | L2 | ✔ | `cloudfront:DescribeFunction` | custom | none | control |
+| `DescribeKeyValueStore` | L2 | ✔ | `cloudfront:DescribeKeyValueStore` | custom | none | control |
 | `DisassociateDistributionTenantWebACL` | L0 | — | `cloudfront:DisassociateDistributionTenantWebACL` | — | none | control |
 | `DisassociateDistributionWebACL` | L0 | — | `cloudfront:DisassociateDistributionWebACL` | — | none | control |
 | `GetAnycastIpList` | L0 | — | `cloudfront:GetAnycastIpList` | — | none | control |
-| `GetCachePolicy` | L1 | ✔ | `cloudfront:GetCachePolicy` | custom | none | control |
-| `GetCachePolicyConfig` | L1 | ✔ | `cloudfront:GetCachePolicyConfig` | custom | none | control |
-| `GetCloudFrontOriginAccessIdentity` | L1 | ✔ | `cloudfront:GetCloudFrontOriginAccessIdentity` | custom | none | control |
-| `GetCloudFrontOriginAccessIdentityConfig` | L1 | ✔ | `cloudfront:GetCloudFrontOriginAccessIdentityConfig` | custom | none | control |
+| `GetCachePolicy` | L2 | ✔ | `cloudfront:GetCachePolicy` | custom | none | control |
+| `GetCachePolicyConfig` | L2 | ✔ | `cloudfront:GetCachePolicyConfig` | custom | none | control |
+| `GetCloudFrontOriginAccessIdentity` | L2 | ✔ | `cloudfront:GetCloudFrontOriginAccessIdentity` | custom | none | control |
+| `GetCloudFrontOriginAccessIdentityConfig` | L2 | ✔ | `cloudfront:GetCloudFrontOriginAccessIdentityConfig` | custom | none | control |
 | `GetConnectionFunction` | L0 | — | `cloudfront:GetConnectionFunction` | — | none | control |
 | `GetConnectionGroup` | L0 | — | `cloudfront:GetConnectionGroup` | — | none | control |
 | `GetConnectionGroupByRoutingEndpoint` | L0 | — | `cloudfront:GetConnectionGroupByRoutingEndpoint` | — | none | control |
 | `GetContinuousDeploymentPolicy` | L0 | — | `cloudfront:GetContinuousDeploymentPolicy` | — | none | control |
 | `GetContinuousDeploymentPolicyConfig` | L0 | — | `cloudfront:GetContinuousDeploymentPolicyConfig` | — | none | control |
-| `GetDistribution` | L1 | ✔ | `cloudfront:GetDistribution` | custom | none | control |
-| `GetDistributionConfig` | L1 | ✔ | `cloudfront:GetDistributionConfig` | custom | none | control |
+| `GetDistribution` | L2 | ✔ | `cloudfront:GetDistribution` | custom | none | control |
+| `GetDistributionConfig` | L2 | ✔ | `cloudfront:GetDistributionConfig` | custom | none | control |
 | `GetDistributionTenant` | L0 | — | `cloudfront:GetDistributionTenant` | — | none | control |
 | `GetDistributionTenantByDomain` | L0 | — | `cloudfront:GetDistributionTenantByDomain` | — | none | control |
 | `GetFieldLevelEncryption` | L0 | — | `cloudfront:GetFieldLevelEncryption` | — | none | control |
 | `GetFieldLevelEncryptionConfig` | L0 | — | `cloudfront:GetFieldLevelEncryptionConfig` | — | none | control |
 | `GetFieldLevelEncryptionProfile` | L0 | — | `cloudfront:GetFieldLevelEncryptionProfile` | — | none | control |
 | `GetFieldLevelEncryptionProfileConfig` | L0 | — | `cloudfront:GetFieldLevelEncryptionProfileConfig` | — | none | control |
-| `GetFunction` | L1 | ✔ | `cloudfront:GetFunction` | custom | none | control |
-| `GetInvalidation` | L1 | ✔ | `cloudfront:GetInvalidation` | custom | none | control |
+| `GetFunction` | L2 | ✔ | `cloudfront:GetFunction` | custom | none | control |
+| `GetInvalidation` | L2 | ✔ | `cloudfront:GetInvalidation` | custom | none | control |
 | `GetInvalidationForDistributionTenant` | L0 | — | `cloudfront:GetInvalidationForDistributionTenant` | — | none | control |
 | `GetKeyGroup` | L0 | — | `cloudfront:GetKeyGroup` | — | none | control |
 | `GetKeyGroupConfig` | L0 | — | `cloudfront:GetKeyGroupConfig` | — | none | control |
 | `GetManagedCertificateDetails` | L0 | — | `cloudfront:GetManagedCertificateDetails` | — | none | control |
 | `GetMonitoringSubscription` | L0 | — | `cloudfront:GetMonitoringSubscription` | — | none | control |
-| `GetOriginAccessControl` | L1 | ✔ | `cloudfront:GetOriginAccessControl` | custom | none | control |
-| `GetOriginAccessControlConfig` | L1 | ✔ | `cloudfront:GetOriginAccessControlConfig` | custom | none | control |
-| `GetOriginRequestPolicy` | L1 | ✔ | `cloudfront:GetOriginRequestPolicy` | custom | none | control |
-| `GetOriginRequestPolicyConfig` | L1 | ✔ | `cloudfront:GetOriginRequestPolicyConfig` | custom | none | control |
+| `GetOriginAccessControl` | L2 | ✔ | `cloudfront:GetOriginAccessControl` | custom | none | control |
+| `GetOriginAccessControlConfig` | L2 | ✔ | `cloudfront:GetOriginAccessControlConfig` | custom | none | control |
+| `GetOriginRequestPolicy` | L2 | ✔ | `cloudfront:GetOriginRequestPolicy` | custom | none | control |
+| `GetOriginRequestPolicyConfig` | L2 | ✔ | `cloudfront:GetOriginRequestPolicyConfig` | custom | none | control |
 | `GetPublicKey` | L0 | — | `cloudfront:GetPublicKey` | — | none | control |
 | `GetPublicKeyConfig` | L0 | — | `cloudfront:GetPublicKeyConfig` | — | none | control |
 | `GetRealtimeLogConfig` | L0 | — | `cloudfront:GetRealtimeLogConfig` | — | none | control |
 | `GetResourcePolicy` | L0 | — | `cloudfront:GetResourcePolicy` | — | none | control |
-| `GetResponseHeadersPolicy` | L1 | ✔ | `cloudfront:GetResponseHeadersPolicy` | custom | none | control |
-| `GetResponseHeadersPolicyConfig` | L1 | ✔ | `cloudfront:GetResponseHeadersPolicyConfig` | custom | none | control |
+| `GetResponseHeadersPolicy` | L2 | ✔ | `cloudfront:GetResponseHeadersPolicy` | custom | none | control |
+| `GetResponseHeadersPolicyConfig` | L2 | ✔ | `cloudfront:GetResponseHeadersPolicyConfig` | custom | none | control |
 | `GetStreamingDistribution` | L0 | — | `cloudfront:GetStreamingDistribution` | — | none | control |
 | `GetStreamingDistributionConfig` | L0 | — | `cloudfront:GetStreamingDistributionConfig` | — | none | control |
 | `GetTrustStore` | L0 | — | `cloudfront:GetTrustStore` | — | none | control |
 | `GetVpcOrigin` | L0 | — | `cloudfront:GetVpcOrigin` | — | none | control |
 | `ListAnycastIpLists` | L0 | — | `cloudfront:ListAnycastIpLists` | — | none | control |
-| `ListCachePolicies` | L1 | ✔ | `cloudfront:ListCachePolicies` | custom | none | control |
-| `ListCloudFrontOriginAccessIdentities` | L1 | ✔ | `cloudfront:ListCloudFrontOriginAccessIdentities` | custom | none | control |
+| `ListCachePolicies` | L2 | ✔ | `cloudfront:ListCachePolicies` | custom | none | control |
+| `ListCloudFrontOriginAccessIdentities` | L2 | ✔ | `cloudfront:ListCloudFrontOriginAccessIdentities` | custom | none | control |
 | `ListConflictingAliases` | L0 | — | `cloudfront:ListConflictingAliases` | — | none | control |
 | `ListConnectionFunctions` | L0 | — | `cloudfront:ListConnectionFunctions` | — | none | control |
 | `ListConnectionGroups` | L0 | — | `cloudfront:ListConnectionGroups` | — | none | control |
 | `ListContinuousDeploymentPolicies` | L0 | — | `cloudfront:ListContinuousDeploymentPolicies` | — | none | control |
 | `ListDistributionTenants` | L0 | — | `cloudfront:ListDistributionTenants` | — | none | control |
 | `ListDistributionTenantsByCustomization` | L0 | — | `cloudfront:ListDistributionTenantsByCustomization` | — | none | control |
-| `ListDistributions` | L1 | ✔ | `cloudfront:ListDistributions` | custom | none | control |
+| `ListDistributions` | L2 | ✔ | `cloudfront:ListDistributions` | custom | none | control |
 | `ListDistributionsByAnycastIpListId` | L0 | — | `cloudfront:ListDistributionsByAnycastIpListId` | — | none | control |
 | `ListDistributionsByCachePolicyId` | L0 | — | `cloudfront:ListDistributionsByCachePolicyId` | — | none | control |
 | `ListDistributionsByConnectionFunction` | L0 | — | `cloudfront:ListDistributionsByConnectionFunction` | — | none | control |
@@ -536,47 +536,47 @@ CloudFront — `mcle-svc-aws-cloudfront` — spec `specs/aws/api/cloudfront.json
 | `ListDomainConflicts` | L0 | — | `cloudfront:ListDomainConflicts` | — | none | control |
 | `ListFieldLevelEncryptionConfigs` | L0 | — | `cloudfront:ListFieldLevelEncryptionConfigs` | — | none | control |
 | `ListFieldLevelEncryptionProfiles` | L0 | — | `cloudfront:ListFieldLevelEncryptionProfiles` | — | none | control |
-| `ListFunctions` | L1 | ✔ | `cloudfront:ListFunctions` | custom | none | control |
-| `ListInvalidations` | L1 | ✔ | `cloudfront:ListInvalidations` | custom | none | control |
+| `ListFunctions` | L2 | ✔ | `cloudfront:ListFunctions` | custom | none | control |
+| `ListInvalidations` | L2 | ✔ | `cloudfront:ListInvalidations` | custom | none | control |
 | `ListInvalidationsForDistributionTenant` | L0 | — | `cloudfront:ListInvalidationsForDistributionTenant` | — | none | control |
 | `ListKeyGroups` | L0 | — | `cloudfront:ListKeyGroups` | — | none | control |
-| `ListKeyValueStores` | L1 | ✔ | `cloudfront:ListKeyValueStores` | custom | none | control |
-| `ListOriginAccessControls` | L1 | ✔ | `cloudfront:ListOriginAccessControls` | custom | none | control |
-| `ListOriginRequestPolicies` | L1 | ✔ | `cloudfront:ListOriginRequestPolicies` | custom | none | control |
+| `ListKeyValueStores` | L2 | ✔ | `cloudfront:ListKeyValueStores` | custom | none | control |
+| `ListOriginAccessControls` | L2 | ✔ | `cloudfront:ListOriginAccessControls` | custom | none | control |
+| `ListOriginRequestPolicies` | L2 | ✔ | `cloudfront:ListOriginRequestPolicies` | custom | none | control |
 | `ListPublicKeys` | L0 | — | `cloudfront:ListPublicKeys` | — | none | control |
 | `ListRealtimeLogConfigs` | L0 | — | `cloudfront:ListRealtimeLogConfigs` | — | none | control |
-| `ListResponseHeadersPolicies` | L1 | ✔ | `cloudfront:ListResponseHeadersPolicies` | custom | none | control |
+| `ListResponseHeadersPolicies` | L2 | ✔ | `cloudfront:ListResponseHeadersPolicies` | custom | none | control |
 | `ListStreamingDistributions` | L0 | — | `cloudfront:ListStreamingDistributions` | — | none | control |
-| `ListTagsForResource` | L1 | ✔ | `cloudfront:ListTagsForResource` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `cloudfront:ListTagsForResource` | custom | none | control |
 | `ListTrustStores` | L0 | — | `cloudfront:ListTrustStores` | — | none | control |
 | `ListVpcOrigins` | L0 | — | `cloudfront:ListVpcOrigins` | — | none | control |
 | `PublishConnectionFunction` | L0 | — | `cloudfront:PublishConnectionFunction` | — | none | control |
-| `PublishFunction` | L1 | ✔ | `cloudfront:PublishFunction` | custom | none | control |
+| `PublishFunction` | L2 | ✔ | `cloudfront:PublishFunction` | custom | none | control |
 | `PutResourcePolicy` | L0 | — | `cloudfront:PutResourcePolicy` | — | none | control |
-| `TagResource` | L1 | ✔ | `cloudfront:TagResource` | custom | none | control |
+| `TagResource` | L2 | ✔ | `cloudfront:TagResource` | custom | none | control |
 | `TestConnectionFunction` | L0 | — | `cloudfront:TestConnectionFunction` | — | none | control |
 | `TestFunction` | L0 | — | `cloudfront:TestFunction` | — | none | control |
-| `UntagResource` | L1 | ✔ | `cloudfront:UntagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `cloudfront:UntagResource` | custom | none | control |
 | `UpdateAnycastIpList` | L0 | — | `cloudfront:UpdateAnycastIpList` | — | none | control |
-| `UpdateCachePolicy` | L1 | ✔ | `cloudfront:UpdateCachePolicy` | custom | none | control |
-| `UpdateCloudFrontOriginAccessIdentity` | L1 | ✔ | `cloudfront:UpdateCloudFrontOriginAccessIdentity` | custom | none | control |
+| `UpdateCachePolicy` | L2 | ✔ | `cloudfront:UpdateCachePolicy` | custom | none | control |
+| `UpdateCloudFrontOriginAccessIdentity` | L2 | ✔ | `cloudfront:UpdateCloudFrontOriginAccessIdentity` | custom | none | control |
 | `UpdateConnectionFunction` | L0 | — | `cloudfront:UpdateConnectionFunction` | — | none | control |
 | `UpdateConnectionGroup` | L0 | — | `cloudfront:UpdateConnectionGroup` | — | none | control |
 | `UpdateContinuousDeploymentPolicy` | L0 | — | `cloudfront:UpdateContinuousDeploymentPolicy` | — | none | control |
-| `UpdateDistribution` | L1 | ✔ | `cloudfront:UpdateDistribution` | custom | none | control |
+| `UpdateDistribution` | L2 | ✔ | `cloudfront:UpdateDistribution` | custom | none | control |
 | `UpdateDistributionTenant` | L0 | — | `cloudfront:UpdateDistributionTenant` | — | none | control |
 | `UpdateDistributionWithStagingConfig` | L0 | — | `cloudfront:UpdateDistributionWithStagingConfig` | — | none | control |
 | `UpdateDomainAssociation` | L0 | — | `cloudfront:UpdateDomainAssociation` | — | none | control |
 | `UpdateFieldLevelEncryptionConfig` | L0 | — | `cloudfront:UpdateFieldLevelEncryptionConfig` | — | none | control |
 | `UpdateFieldLevelEncryptionProfile` | L0 | — | `cloudfront:UpdateFieldLevelEncryptionProfile` | — | none | control |
-| `UpdateFunction` | L1 | ✔ | `cloudfront:UpdateFunction` | custom | none | control |
+| `UpdateFunction` | L2 | ✔ | `cloudfront:UpdateFunction` | custom | none | control |
 | `UpdateKeyGroup` | L0 | — | `cloudfront:UpdateKeyGroup` | — | none | control |
-| `UpdateKeyValueStore` | L1 | ✔ | `cloudfront:UpdateKeyValueStore` | custom | none | control |
-| `UpdateOriginAccessControl` | L1 | ✔ | `cloudfront:UpdateOriginAccessControl` | custom | none | control |
-| `UpdateOriginRequestPolicy` | L1 | ✔ | `cloudfront:UpdateOriginRequestPolicy` | custom | none | control |
+| `UpdateKeyValueStore` | L2 | ✔ | `cloudfront:UpdateKeyValueStore` | custom | none | control |
+| `UpdateOriginAccessControl` | L2 | ✔ | `cloudfront:UpdateOriginAccessControl` | custom | none | control |
+| `UpdateOriginRequestPolicy` | L2 | ✔ | `cloudfront:UpdateOriginRequestPolicy` | custom | none | control |
 | `UpdatePublicKey` | L0 | — | `cloudfront:UpdatePublicKey` | — | none | control |
 | `UpdateRealtimeLogConfig` | L0 | — | `cloudfront:UpdateRealtimeLogConfig` | — | none | control |
-| `UpdateResponseHeadersPolicy` | L1 | ✔ | `cloudfront:UpdateResponseHeadersPolicy` | custom | none | control |
+| `UpdateResponseHeadersPolicy` | L2 | ✔ | `cloudfront:UpdateResponseHeadersPolicy` | custom | none | control |
 | `UpdateStreamingDistribution` | L0 | — | `cloudfront:UpdateStreamingDistribution` | — | none | control |
 | `UpdateTrustStore` | L0 | — | `cloudfront:UpdateTrustStore` | — | none | control |
 | `UpdateVpcOrigin` | L0 | — | `cloudfront:UpdateVpcOrigin` | — | none | control |
@@ -654,27 +654,27 @@ DynamoDB Accelerator — `mcle-svc-aws-dax` — spec `specs/aws/api/dax.json` (s
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CreateCluster` | L1 | ✔ | `dax:CreateCluster` | custom | none | control |
-| `CreateParameterGroup` | L1 | ✔ | `dax:CreateParameterGroup` | custom | none | control |
-| `CreateSubnetGroup` | L1 | ✔ | `dax:CreateSubnetGroup` | custom | none | control |
-| `DecreaseReplicationFactor` | L1 | ✔ | `dax:DecreaseReplicationFactor` | custom | none | control |
-| `DeleteCluster` | L1 | ✔ | `dax:DeleteCluster` | custom | none | control |
-| `DeleteParameterGroup` | L1 | ✔ | `dax:DeleteParameterGroup` | custom | none | control |
-| `DeleteSubnetGroup` | L1 | ✔ | `dax:DeleteSubnetGroup` | custom | none | control |
-| `DescribeClusters` | L1 | ✔ | `dax:DescribeClusters` | custom | none | control |
-| `DescribeDefaultParameters` | L1 | ✔ | `dax:DescribeDefaultParameters` | custom | none | control |
+| `CreateCluster` | L2 | ✔ | `dax:CreateCluster` | custom | none | control |
+| `CreateParameterGroup` | L2 | ✔ | `dax:CreateParameterGroup` | custom | none | control |
+| `CreateSubnetGroup` | L2 | ✔ | `dax:CreateSubnetGroup` | custom | none | control |
+| `DecreaseReplicationFactor` | L2 | ✔ | `dax:DecreaseReplicationFactor` | custom | none | control |
+| `DeleteCluster` | L2 | ✔ | `dax:DeleteCluster` | custom | none | control |
+| `DeleteParameterGroup` | L2 | ✔ | `dax:DeleteParameterGroup` | custom | none | control |
+| `DeleteSubnetGroup` | L2 | ✔ | `dax:DeleteSubnetGroup` | custom | none | control |
+| `DescribeClusters` | L2 | ✔ | `dax:DescribeClusters` | custom | none | control |
+| `DescribeDefaultParameters` | L2 | ✔ | `dax:DescribeDefaultParameters` | custom | none | control |
 | `DescribeEvents` | L1 | ✔ | `dax:DescribeEvents` | custom | none | control |
-| `DescribeParameterGroups` | L1 | ✔ | `dax:DescribeParameterGroups` | custom | none | control |
-| `DescribeParameters` | L1 | ✔ | `dax:DescribeParameters` | custom | none | control |
-| `DescribeSubnetGroups` | L1 | ✔ | `dax:DescribeSubnetGroups` | custom | none | control |
-| `IncreaseReplicationFactor` | L1 | ✔ | `dax:IncreaseReplicationFactor` | custom | none | control |
-| `ListTags` | L1 | ✔ | `dax:ListTags` | custom | none | control |
-| `RebootNode` | L1 | ✔ | `dax:RebootNode` | custom | none | control |
-| `TagResource` | L1 | ✔ | `dax:TagResource` | custom | none | control |
-| `UntagResource` | L1 | ✔ | `dax:UntagResource` | custom | none | control |
-| `UpdateCluster` | L1 | ✔ | `dax:UpdateCluster` | custom | none | control |
-| `UpdateParameterGroup` | L1 | ✔ | `dax:UpdateParameterGroup` | custom | none | control |
-| `UpdateSubnetGroup` | L1 | ✔ | `dax:UpdateSubnetGroup` | custom | none | control |
+| `DescribeParameterGroups` | L2 | ✔ | `dax:DescribeParameterGroups` | custom | none | control |
+| `DescribeParameters` | L2 | ✔ | `dax:DescribeParameters` | custom | none | control |
+| `DescribeSubnetGroups` | L2 | ✔ | `dax:DescribeSubnetGroups` | custom | none | control |
+| `IncreaseReplicationFactor` | L2 | ✔ | `dax:IncreaseReplicationFactor` | custom | none | control |
+| `ListTags` | L2 | ✔ | `dax:ListTags` | custom | none | control |
+| `RebootNode` | L2 | ✔ | `dax:RebootNode` | custom | none | control |
+| `TagResource` | L2 | ✔ | `dax:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `dax:UntagResource` | custom | none | control |
+| `UpdateCluster` | L2 | ✔ | `dax:UpdateCluster` | custom | none | control |
+| `UpdateParameterGroup` | L2 | ✔ | `dax:UpdateParameterGroup` | custom | none | control |
+| `UpdateSubnetGroup` | L2 | ✔ | `dax:UpdateSubnetGroup` | custom | none | control |
 
 ### aws-dynamodb
 
@@ -1803,75 +1803,75 @@ Elastic Kubernetes Service — `mcle-svc-aws-eks` — spec `specs/aws/api/eks.js
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `ActivateCertificateAuthority` | L0 | — | `eks:ActivateCertificateAuthority` | — | none | control |
-| `AssociateAccessPolicy` | L1 | ✔ | `eks:AssociateAccessPolicy` | custom | none | control |
+| `AssociateAccessPolicy` | L2 | ✔ | `eks:AssociateAccessPolicy` | custom | none | control |
 | `AssociateEncryptionConfig` | L0 | — | `eks:AssociateEncryptionConfig` | — | none | control |
 | `AssociateIdentityProviderConfig` | L0 | — | `eks:AssociateIdentityProviderConfig` | — | none | control |
 | `CancelUpdate` | L0 | — | `eks:CancelUpdate` | — | none | control |
-| `CreateAccessEntry` | L1 | ✔ | `eks:CreateAccessEntry` | custom | none | control |
-| `CreateAddon` | L1 | ✔ | `eks:CreateAddon` | custom | none | control |
+| `CreateAccessEntry` | L2 | ✔ | `eks:CreateAccessEntry` | custom | none | control |
+| `CreateAddon` | L2 | ✔ | `eks:CreateAddon` | custom | none | control |
 | `CreateCapability` | L0 | — | `eks:CreateCapability` | — | none | control |
 | `CreateCertificateAuthority` | L0 | — | `eks:CreateCertificateAuthority` | — | none | control |
-| `CreateCluster` | L1 | ✔ | `eks:CreateCluster` | custom | none | control |
+| `CreateCluster` | L2 | ✔ | `eks:CreateCluster` | custom | none | control |
 | `CreateEksAnywhereSubscription` | L0 | — | `eks:CreateEksAnywhereSubscription` | — | none | control |
-| `CreateFargateProfile` | L1 | ✔ | `eks:CreateFargateProfile` | custom | none | control |
-| `CreateNodegroup` | L1 | ✔ | `eks:CreateNodegroup` | custom | none | control |
-| `CreatePodIdentityAssociation` | L1 | ✔ | `eks:CreatePodIdentityAssociation` | custom | none | control |
-| `DeleteAccessEntry` | L1 | ✔ | `eks:DeleteAccessEntry` | custom | none | control |
-| `DeleteAddon` | L1 | ✔ | `eks:DeleteAddon` | custom | none | control |
+| `CreateFargateProfile` | L2 | ✔ | `eks:CreateFargateProfile` | custom | none | control |
+| `CreateNodegroup` | L2 | ✔ | `eks:CreateNodegroup` | custom | none | control |
+| `CreatePodIdentityAssociation` | L2 | ✔ | `eks:CreatePodIdentityAssociation` | custom | none | control |
+| `DeleteAccessEntry` | L2 | ✔ | `eks:DeleteAccessEntry` | custom | none | control |
+| `DeleteAddon` | L2 | ✔ | `eks:DeleteAddon` | custom | none | control |
 | `DeleteCapability` | L0 | — | `eks:DeleteCapability` | — | none | control |
 | `DeleteCertificateAuthority` | L0 | — | `eks:DeleteCertificateAuthority` | — | none | control |
-| `DeleteCluster` | L1 | ✔ | `eks:DeleteCluster` | custom | none | control |
+| `DeleteCluster` | L2 | ✔ | `eks:DeleteCluster` | custom | none | control |
 | `DeleteEksAnywhereSubscription` | L0 | — | `eks:DeleteEksAnywhereSubscription` | — | none | control |
-| `DeleteFargateProfile` | L1 | ✔ | `eks:DeleteFargateProfile` | custom | none | control |
-| `DeleteNodegroup` | L1 | ✔ | `eks:DeleteNodegroup` | custom | none | control |
-| `DeletePodIdentityAssociation` | L1 | ✔ | `eks:DeletePodIdentityAssociation` | custom | none | control |
+| `DeleteFargateProfile` | L2 | ✔ | `eks:DeleteFargateProfile` | custom | none | control |
+| `DeleteNodegroup` | L2 | ✔ | `eks:DeleteNodegroup` | custom | none | control |
+| `DeletePodIdentityAssociation` | L2 | ✔ | `eks:DeletePodIdentityAssociation` | custom | none | control |
 | `DeregisterCluster` | L0 | — | `eks:DeregisterCluster` | — | none | control |
-| `DescribeAccessEntry` | L1 | ✔ | `eks:DescribeAccessEntry` | custom | none | control |
-| `DescribeAddon` | L1 | ✔ | `eks:DescribeAddon` | custom | none | control |
+| `DescribeAccessEntry` | L2 | ✔ | `eks:DescribeAccessEntry` | custom | none | control |
+| `DescribeAddon` | L2 | ✔ | `eks:DescribeAddon` | custom | none | control |
 | `DescribeAddonConfiguration` | L0 | — | `eks:DescribeAddonConfiguration` | — | none | control |
-| `DescribeAddonVersions` | L1 | ✔ | `eks:DescribeAddonVersions` | custom | none | control |
+| `DescribeAddonVersions` | L2 | ✔ | `eks:DescribeAddonVersions` | custom | none | control |
 | `DescribeCapability` | L0 | — | `eks:DescribeCapability` | — | none | control |
 | `DescribeCertificateAuthority` | L0 | — | `eks:DescribeCertificateAuthority` | — | none | control |
-| `DescribeCluster` | L1 | ✔ | `eks:DescribeCluster` | custom | none | control |
+| `DescribeCluster` | L2 | ✔ | `eks:DescribeCluster` | custom | none | control |
 | `DescribeClusterVersions` | L0 | — | `eks:DescribeClusterVersions` | — | none | control |
 | `DescribeEksAnywhereSubscription` | L0 | — | `eks:DescribeEksAnywhereSubscription` | — | none | control |
-| `DescribeFargateProfile` | L1 | ✔ | `eks:DescribeFargateProfile` | custom | none | control |
+| `DescribeFargateProfile` | L2 | ✔ | `eks:DescribeFargateProfile` | custom | none | control |
 | `DescribeIdentityProviderConfig` | L0 | — | `eks:DescribeIdentityProviderConfig` | — | none | control |
 | `DescribeInsight` | L0 | — | `eks:DescribeInsight` | — | none | control |
 | `DescribeInsightsRefresh` | L0 | — | `eks:DescribeInsightsRefresh` | — | none | control |
-| `DescribeNodegroup` | L1 | ✔ | `eks:DescribeNodegroup` | custom | none | control |
-| `DescribePodIdentityAssociation` | L1 | ✔ | `eks:DescribePodIdentityAssociation` | custom | none | control |
-| `DescribeUpdate` | L1 | ✔ | `eks:DescribeUpdate` | custom | none | control |
-| `DisassociateAccessPolicy` | L1 | ✔ | `eks:DisassociateAccessPolicy` | custom | none | control |
+| `DescribeNodegroup` | L2 | ✔ | `eks:DescribeNodegroup` | custom | none | control |
+| `DescribePodIdentityAssociation` | L2 | ✔ | `eks:DescribePodIdentityAssociation` | custom | none | control |
+| `DescribeUpdate` | L2 | ✔ | `eks:DescribeUpdate` | custom | none | control |
+| `DisassociateAccessPolicy` | L2 | ✔ | `eks:DisassociateAccessPolicy` | custom | none | control |
 | `DisassociateIdentityProviderConfig` | L0 | — | `eks:DisassociateIdentityProviderConfig` | — | none | control |
-| `ListAccessEntries` | L1 | ✔ | `eks:ListAccessEntries` | custom | none | control |
-| `ListAccessPolicies` | L1 | ✔ | `eks:ListAccessPolicies` | custom | none | control |
-| `ListAddons` | L1 | ✔ | `eks:ListAddons` | custom | none | control |
-| `ListAssociatedAccessPolicies` | L1 | ✔ | `eks:ListAssociatedAccessPolicies` | custom | none | control |
+| `ListAccessEntries` | L2 | ✔ | `eks:ListAccessEntries` | custom | none | control |
+| `ListAccessPolicies` | L2 | ✔ | `eks:ListAccessPolicies` | custom | none | control |
+| `ListAddons` | L2 | ✔ | `eks:ListAddons` | custom | none | control |
+| `ListAssociatedAccessPolicies` | L2 | ✔ | `eks:ListAssociatedAccessPolicies` | custom | none | control |
 | `ListCapabilities` | L0 | — | `eks:ListCapabilities` | — | none | control |
 | `ListCertificateAuthorities` | L0 | — | `eks:ListCertificateAuthorities` | — | none | control |
-| `ListClusters` | L1 | ✔ | `eks:ListClusters` | custom | none | control |
+| `ListClusters` | L2 | ✔ | `eks:ListClusters` | custom | none | control |
 | `ListEksAnywhereSubscriptions` | L0 | — | `eks:ListEksAnywhereSubscriptions` | — | none | control |
-| `ListFargateProfiles` | L1 | ✔ | `eks:ListFargateProfiles` | custom | none | control |
+| `ListFargateProfiles` | L2 | ✔ | `eks:ListFargateProfiles` | custom | none | control |
 | `ListIdentityProviderConfigs` | L0 | — | `eks:ListIdentityProviderConfigs` | — | none | control |
 | `ListInsights` | L0 | — | `eks:ListInsights` | — | none | control |
-| `ListNodegroups` | L1 | ✔ | `eks:ListNodegroups` | custom | none | control |
-| `ListPodIdentityAssociations` | L1 | ✔ | `eks:ListPodIdentityAssociations` | custom | none | control |
-| `ListTagsForResource` | L1 | ✔ | `eks:ListTagsForResource` | custom | none | control |
-| `ListUpdates` | L1 | ✔ | `eks:ListUpdates` | custom | none | control |
+| `ListNodegroups` | L2 | ✔ | `eks:ListNodegroups` | custom | none | control |
+| `ListPodIdentityAssociations` | L2 | ✔ | `eks:ListPodIdentityAssociations` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `eks:ListTagsForResource` | custom | none | control |
+| `ListUpdates` | L2 | ✔ | `eks:ListUpdates` | custom | none | control |
 | `RegisterCluster` | L0 | — | `eks:RegisterCluster` | — | none | control |
 | `StartInsightsRefresh` | L0 | — | `eks:StartInsightsRefresh` | — | none | control |
-| `TagResource` | L1 | ✔ | `eks:TagResource` | custom | none | control |
-| `UntagResource` | L1 | ✔ | `eks:UntagResource` | custom | none | control |
-| `UpdateAccessEntry` | L1 | ✔ | `eks:UpdateAccessEntry` | custom | none | control |
-| `UpdateAddon` | L1 | ✔ | `eks:UpdateAddon` | custom | none | control |
+| `TagResource` | L2 | ✔ | `eks:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `eks:UntagResource` | custom | none | control |
+| `UpdateAccessEntry` | L2 | ✔ | `eks:UpdateAccessEntry` | custom | none | control |
+| `UpdateAddon` | L2 | ✔ | `eks:UpdateAddon` | custom | none | control |
 | `UpdateCapability` | L0 | — | `eks:UpdateCapability` | — | none | control |
-| `UpdateClusterConfig` | L1 | ✔ | `eks:UpdateClusterConfig` | custom | none | control |
-| `UpdateClusterVersion` | L1 | ✔ | `eks:UpdateClusterVersion` | custom | none | control |
+| `UpdateClusterConfig` | L2 | ✔ | `eks:UpdateClusterConfig` | custom | none | control |
+| `UpdateClusterVersion` | L2 | ✔ | `eks:UpdateClusterVersion` | custom | none | control |
 | `UpdateEksAnywhereSubscription` | L0 | — | `eks:UpdateEksAnywhereSubscription` | — | none | control |
-| `UpdateNodegroupConfig` | L1 | ✔ | `eks:UpdateNodegroupConfig` | custom | none | control |
-| `UpdateNodegroupVersion` | L1 | ✔ | `eks:UpdateNodegroupVersion` | custom | none | control |
-| `UpdatePodIdentityAssociation` | L1 | ✔ | `eks:UpdatePodIdentityAssociation` | custom | none | control |
+| `UpdateNodegroupConfig` | L2 | ✔ | `eks:UpdateNodegroupConfig` | custom | none | control |
+| `UpdateNodegroupVersion` | L2 | ✔ | `eks:UpdateNodegroupVersion` | custom | none | control |
+| `UpdatePodIdentityAssociation` | L2 | ✔ | `eks:UpdatePodIdentityAssociation` | custom | none | control |
 
 ### aws-elasticache
 
@@ -2769,7 +2769,7 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `AddRoleToDBCluster` | L0 | — | `rds:AddRoleToDBCluster` | — | none | control |
 | `AddRoleToDBInstance` | L0 | — | `rds:AddRoleToDBInstance` | — | none | control |
 | `AddSourceIdentifierToSubscription` | L0 | — | `rds:AddSourceIdentifierToSubscription` | — | none | control |
-| `AddTagsToResource` | L1 | ✔ | `rds:AddTagsToResource` | custom | none | control |
+| `AddTagsToResource` | L2 | ✔ | `rds:AddTagsToResource` | custom | none | control |
 | `ApplyPendingMaintenanceAction` | L0 | — | `rds:ApplyPendingMaintenanceAction` | — | none | control |
 | `AuthorizeDBSecurityGroupIngress` | L0 | — | `rds:AuthorizeDBSecurityGroupIngress` | — | none | control |
 | `BacktrackDBCluster` | L0 | — | `rds:BacktrackDBCluster` | — | none | control |
@@ -2788,17 +2788,17 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `CreateDBClusterEndpoint` | L0 | — | `rds:CreateDBClusterEndpoint` | — | none | control |
 | `CreateDBClusterGroup` | L0 | — | `rds:CreateDBClusterGroup` | — | none | control |
 | `CreateDBClusterGroupSnapshot` | L0 | — | `rds:CreateDBClusterGroupSnapshot` | — | none | control |
-| `CreateDBClusterParameterGroup` | L1 | ✔ | `rds:CreateDBClusterParameterGroup` | custom | none | control |
-| `CreateDBClusterSnapshot` | L1 | ✔ | `rds:CreateDBClusterSnapshot` | custom | none | control |
+| `CreateDBClusterParameterGroup` | L2 | ✔ | `rds:CreateDBClusterParameterGroup` | custom | none | control |
+| `CreateDBClusterSnapshot` | L2 | ✔ | `rds:CreateDBClusterSnapshot` | custom | none | control |
 | `CreateDBInstance` | L2 | ✔ | `rds:CreateDBInstance` | custom | none | control |
-| `CreateDBInstanceReadReplica` | L1 | ✔ | `rds:CreateDBInstanceReadReplica` | custom | none | control |
-| `CreateDBParameterGroup` | L1 | ✔ | `rds:CreateDBParameterGroup` | custom | none | control |
+| `CreateDBInstanceReadReplica` | L2 | ✔ | `rds:CreateDBInstanceReadReplica` | custom | none | control |
+| `CreateDBParameterGroup` | L2 | ✔ | `rds:CreateDBParameterGroup` | custom | none | control |
 | `CreateDBProxy` | L0 | — | `rds:CreateDBProxy` | — | none | control |
 | `CreateDBProxyEndpoint` | L0 | — | `rds:CreateDBProxyEndpoint` | — | none | control |
 | `CreateDBSecurityGroup` | L0 | — | `rds:CreateDBSecurityGroup` | — | none | control |
 | `CreateDBShardGroup` | L0 | — | `rds:CreateDBShardGroup` | — | none | control |
-| `CreateDBSnapshot` | L1 | ✔ | `rds:CreateDBSnapshot` | custom | none | control |
-| `CreateDBSubnetGroup` | L1 | ✔ | `rds:CreateDBSubnetGroup` | custom | none | control |
+| `CreateDBSnapshot` | L2 | ✔ | `rds:CreateDBSnapshot` | custom | none | control |
+| `CreateDBSubnetGroup` | L2 | ✔ | `rds:CreateDBSubnetGroup` | custom | none | control |
 | `CreateDataGroup` | L0 | — | `rds:CreateDataGroup` | — | none | control |
 | `CreateEventSubscription` | L0 | — | `rds:CreateEventSubscription` | — | none | control |
 | `CreateGlobalCluster` | L0 | — | `rds:CreateGlobalCluster` | — | none | control |
@@ -2814,17 +2814,17 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `DeleteDBClusterGroup` | L0 | — | `rds:DeleteDBClusterGroup` | — | none | control |
 | `DeleteDBClusterGroupAutomatedBackup` | L0 | — | `rds:DeleteDBClusterGroupAutomatedBackup` | — | none | control |
 | `DeleteDBClusterGroupSnapshot` | L0 | — | `rds:DeleteDBClusterGroupSnapshot` | — | none | control |
-| `DeleteDBClusterParameterGroup` | L1 | ✔ | `rds:DeleteDBClusterParameterGroup` | custom | none | control |
-| `DeleteDBClusterSnapshot` | L1 | ✔ | `rds:DeleteDBClusterSnapshot` | custom | none | control |
+| `DeleteDBClusterParameterGroup` | L2 | ✔ | `rds:DeleteDBClusterParameterGroup` | custom | none | control |
+| `DeleteDBClusterSnapshot` | L2 | ✔ | `rds:DeleteDBClusterSnapshot` | custom | none | control |
 | `DeleteDBInstance` | L2 | ✔ | `rds:DeleteDBInstance` | custom | none | control |
 | `DeleteDBInstanceAutomatedBackup` | L0 | — | `rds:DeleteDBInstanceAutomatedBackup` | — | none | control |
-| `DeleteDBParameterGroup` | L1 | ✔ | `rds:DeleteDBParameterGroup` | custom | none | control |
+| `DeleteDBParameterGroup` | L2 | ✔ | `rds:DeleteDBParameterGroup` | custom | none | control |
 | `DeleteDBProxy` | L0 | — | `rds:DeleteDBProxy` | — | none | control |
 | `DeleteDBProxyEndpoint` | L0 | — | `rds:DeleteDBProxyEndpoint` | — | none | control |
 | `DeleteDBSecurityGroup` | L0 | — | `rds:DeleteDBSecurityGroup` | — | none | control |
 | `DeleteDBShardGroup` | L0 | — | `rds:DeleteDBShardGroup` | — | none | control |
-| `DeleteDBSnapshot` | L1 | ✔ | `rds:DeleteDBSnapshot` | custom | none | control |
-| `DeleteDBSubnetGroup` | L1 | ✔ | `rds:DeleteDBSubnetGroup` | custom | none | control |
+| `DeleteDBSnapshot` | L2 | ✔ | `rds:DeleteDBSnapshot` | custom | none | control |
+| `DeleteDBSubnetGroup` | L2 | ✔ | `rds:DeleteDBSubnetGroup` | custom | none | control |
 | `DeleteDataGroup` | L0 | — | `rds:DeleteDataGroup` | — | none | control |
 | `DeleteEventSubscription` | L0 | — | `rds:DeleteEventSubscription` | — | none | control |
 | `DeleteGlobalCluster` | L0 | — | `rds:DeleteGlobalCluster` | — | none | control |
@@ -2844,18 +2844,18 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `DescribeDBClusterGroupAutomatedBackups` | L0 | — | `rds:DescribeDBClusterGroupAutomatedBackups` | — | none | control |
 | `DescribeDBClusterGroupSnapshots` | L0 | — | `rds:DescribeDBClusterGroupSnapshots` | — | none | control |
 | `DescribeDBClusterGroups` | L0 | — | `rds:DescribeDBClusterGroups` | — | none | control |
-| `DescribeDBClusterParameterGroups` | L1 | ✔ | `rds:DescribeDBClusterParameterGroups` | custom | none | control |
+| `DescribeDBClusterParameterGroups` | L2 | ✔ | `rds:DescribeDBClusterParameterGroups` | custom | none | control |
 | `DescribeDBClusterParameters` | L1 | ✔ | `rds:DescribeDBClusterParameters` | custom | none | control |
 | `DescribeDBClusterSnapshotAttributes` | L0 | — | `rds:DescribeDBClusterSnapshotAttributes` | — | none | control |
 | `DescribeDBClusterSnapshotDataGroups` | L0 | — | `rds:DescribeDBClusterSnapshotDataGroups` | — | none | control |
-| `DescribeDBClusterSnapshots` | L1 | ✔ | `rds:DescribeDBClusterSnapshots` | custom | none | control |
+| `DescribeDBClusterSnapshots` | L2 | ✔ | `rds:DescribeDBClusterSnapshots` | custom | none | control |
 | `DescribeDBClusters` | L2 | ✔ | `rds:DescribeDBClusters` | custom | none | control |
-| `DescribeDBEngineVersions` | L1 | ✔ | `rds:DescribeDBEngineVersions` | custom | none | control |
+| `DescribeDBEngineVersions` | L2 | ✔ | `rds:DescribeDBEngineVersions` | custom | none | control |
 | `DescribeDBInstanceAutomatedBackups` | L0 | — | `rds:DescribeDBInstanceAutomatedBackups` | — | none | control |
 | `DescribeDBInstances` | L2 | ✔ | `rds:DescribeDBInstances` | custom | none | control |
 | `DescribeDBLogFiles` | L0 | — | `rds:DescribeDBLogFiles` | — | none | control |
 | `DescribeDBMajorEngineVersions` | L0 | — | `rds:DescribeDBMajorEngineVersions` | — | none | control |
-| `DescribeDBParameterGroups` | L1 | ✔ | `rds:DescribeDBParameterGroups` | custom | none | control |
+| `DescribeDBParameterGroups` | L2 | ✔ | `rds:DescribeDBParameterGroups` | custom | none | control |
 | `DescribeDBParameters` | L1 | ✔ | `rds:DescribeDBParameters` | custom | none | control |
 | `DescribeDBProxies` | L0 | — | `rds:DescribeDBProxies` | — | none | control |
 | `DescribeDBProxyEndpoints` | L0 | — | `rds:DescribeDBProxyEndpoints` | — | none | control |
@@ -2866,8 +2866,8 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `DescribeDBShardGroups` | L0 | — | `rds:DescribeDBShardGroups` | — | none | control |
 | `DescribeDBSnapshotAttributes` | L0 | — | `rds:DescribeDBSnapshotAttributes` | — | none | control |
 | `DescribeDBSnapshotTenantDatabases` | L0 | — | `rds:DescribeDBSnapshotTenantDatabases` | — | none | control |
-| `DescribeDBSnapshots` | L1 | ✔ | `rds:DescribeDBSnapshots` | custom | none | control |
-| `DescribeDBSubnetGroups` | L1 | ✔ | `rds:DescribeDBSubnetGroups` | custom | none | control |
+| `DescribeDBSnapshots` | L2 | ✔ | `rds:DescribeDBSnapshots` | custom | none | control |
+| `DescribeDBSubnetGroups` | L2 | ✔ | `rds:DescribeDBSubnetGroups` | custom | none | control |
 | `DescribeDataGroupRestoreWindows` | L0 | — | `rds:DescribeDataGroupRestoreWindows` | — | none | control |
 | `DescribeDataGroups` | L0 | — | `rds:DescribeDataGroups` | — | none | control |
 | `DescribeEngineDefaultClusterParameters` | L0 | — | `rds:DescribeEngineDefaultClusterParameters` | — | none | control |
@@ -2891,21 +2891,21 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `DisableHttpEndpoint` | L0 | — | `rds:DisableHttpEndpoint` | — | none | control |
 | `DownloadDBLogFilePortion` | L0 | — | `rds:DownloadDBLogFilePortion` | — | none | control |
 | `EnableHttpEndpoint` | L0 | — | `rds:EnableHttpEndpoint` | — | none | control |
-| `FailoverDBCluster` | L1 | ✔ | `rds:FailoverDBCluster` | custom | none | control |
+| `FailoverDBCluster` | L2 | ✔ | `rds:FailoverDBCluster` | custom | none | control |
 | `FailoverGlobalCluster` | L0 | — | `rds:FailoverGlobalCluster` | — | none | control |
-| `ListTagsForResource` | L1 | ✔ | `rds:ListTagsForResource` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `rds:ListTagsForResource` | custom | none | control |
 | `ModifyActivityStream` | L0 | — | `rds:ModifyActivityStream` | — | none | control |
 | `ModifyCertificates` | L0 | — | `rds:ModifyCertificates` | — | none | control |
 | `ModifyCurrentDBClusterCapacity` | L0 | — | `rds:ModifyCurrentDBClusterCapacity` | — | none | control |
 | `ModifyCustomDBEngineVersion` | L0 | — | `rds:ModifyCustomDBEngineVersion` | — | none | control |
 | `ModifyDBCapacityReservation` | L0 | — | `rds:ModifyDBCapacityReservation` | — | none | control |
-| `ModifyDBCluster` | L1 | ✔ | `rds:ModifyDBCluster` | custom | none | control |
+| `ModifyDBCluster` | L2 | ✔ | `rds:ModifyDBCluster` | custom | none | control |
 | `ModifyDBClusterEndpoint` | L0 | — | `rds:ModifyDBClusterEndpoint` | — | none | control |
 | `ModifyDBClusterGroup` | L0 | — | `rds:ModifyDBClusterGroup` | — | none | control |
-| `ModifyDBClusterParameterGroup` | L1 | ✔ | `rds:ModifyDBClusterParameterGroup` | custom | none | control |
+| `ModifyDBClusterParameterGroup` | L2 | ✔ | `rds:ModifyDBClusterParameterGroup` | custom | none | control |
 | `ModifyDBClusterSnapshotAttribute` | L0 | — | `rds:ModifyDBClusterSnapshotAttribute` | — | none | control |
-| `ModifyDBInstance` | L1 | ✔ | `rds:ModifyDBInstance` | custom | none | control |
-| `ModifyDBParameterGroup` | L1 | ✔ | `rds:ModifyDBParameterGroup` | custom | none | control |
+| `ModifyDBInstance` | L2 | ✔ | `rds:ModifyDBInstance` | custom | none | control |
+| `ModifyDBParameterGroup` | L2 | ✔ | `rds:ModifyDBParameterGroup` | custom | none | control |
 | `ModifyDBProxy` | L0 | — | `rds:ModifyDBProxy` | — | none | control |
 | `ModifyDBProxyEndpoint` | L0 | — | `rds:ModifyDBProxyEndpoint` | — | none | control |
 | `ModifyDBProxyTargetGroup` | L0 | — | `rds:ModifyDBProxyTargetGroup` | — | none | control |
@@ -2913,7 +2913,7 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `ModifyDBShardGroup` | L0 | — | `rds:ModifyDBShardGroup` | — | none | control |
 | `ModifyDBSnapshot` | L0 | — | `rds:ModifyDBSnapshot` | — | none | control |
 | `ModifyDBSnapshotAttribute` | L0 | — | `rds:ModifyDBSnapshotAttribute` | — | none | control |
-| `ModifyDBSubnetGroup` | L1 | ✔ | `rds:ModifyDBSubnetGroup` | custom | none | control |
+| `ModifyDBSubnetGroup` | L2 | ✔ | `rds:ModifyDBSubnetGroup` | custom | none | control |
 | `ModifyDataGroup` | L0 | — | `rds:ModifyDataGroup` | — | none | control |
 | `ModifyEventSubscription` | L0 | — | `rds:ModifyEventSubscription` | — | none | control |
 | `ModifyGlobalCluster` | L0 | — | `rds:ModifyGlobalCluster` | — | none | control |
@@ -2925,7 +2925,7 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `PromoteReadReplicaDBCluster` | L0 | — | `rds:PromoteReadReplicaDBCluster` | — | none | control |
 | `PurchaseReservedDBInstancesOffering` | L0 | — | `rds:PurchaseReservedDBInstancesOffering` | — | none | control |
 | `RebootDBCluster` | L0 | — | `rds:RebootDBCluster` | — | none | control |
-| `RebootDBInstance` | L1 | ✔ | `rds:RebootDBInstance` | custom | none | control |
+| `RebootDBInstance` | L2 | ✔ | `rds:RebootDBInstance` | custom | none | control |
 | `RebootDBShardGroup` | L0 | — | `rds:RebootDBShardGroup` | — | none | control |
 | `RegisterDBProxyTargets` | L0 | — | `rds:RegisterDBProxyTargets` | — | none | control |
 | `RemoveDBClusterFromDBClusterGroup` | L0 | — | `rds:RemoveDBClusterFromDBClusterGroup` | — | none | control |
@@ -2933,9 +2933,9 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `RemoveRoleFromDBCluster` | L0 | — | `rds:RemoveRoleFromDBCluster` | — | none | control |
 | `RemoveRoleFromDBInstance` | L0 | — | `rds:RemoveRoleFromDBInstance` | — | none | control |
 | `RemoveSourceIdentifierFromSubscription` | L0 | — | `rds:RemoveSourceIdentifierFromSubscription` | — | none | control |
-| `RemoveTagsFromResource` | L1 | ✔ | `rds:RemoveTagsFromResource` | custom | none | control |
-| `ResetDBClusterParameterGroup` | L1 | ✔ | `rds:ResetDBClusterParameterGroup` | custom | none | control |
-| `ResetDBParameterGroup` | L1 | ✔ | `rds:ResetDBParameterGroup` | custom | none | control |
+| `RemoveTagsFromResource` | L2 | ✔ | `rds:RemoveTagsFromResource` | custom | none | control |
+| `ResetDBClusterParameterGroup` | L2 | ✔ | `rds:ResetDBClusterParameterGroup` | custom | none | control |
+| `ResetDBParameterGroup` | L2 | ✔ | `rds:ResetDBParameterGroup` | custom | none | control |
 | `RestoreDBClusterFromS3` | L0 | — | `rds:RestoreDBClusterFromS3` | — | none | control |
 | `RestoreDBClusterFromSnapshot` | L0 | — | `rds:RestoreDBClusterFromSnapshot` | — | none | control |
 | `RestoreDBClusterGroupFromSnapshot` | L0 | — | `rds:RestoreDBClusterGroupFromSnapshot` | — | none | control |
@@ -2947,13 +2947,13 @@ RDS — `mcle-svc-aws-rds` — spec `specs/aws/api/rds.json` (smithy, aws/api-mo
 | `ResyncIntegration` | L0 | — | `rds:ResyncIntegration` | — | none | control |
 | `RevokeDBSecurityGroupIngress` | L0 | — | `rds:RevokeDBSecurityGroupIngress` | — | none | control |
 | `StartActivityStream` | L0 | — | `rds:StartActivityStream` | — | none | control |
-| `StartDBCluster` | L1 | ✔ | `rds:StartDBCluster` | custom | none | control |
-| `StartDBInstance` | L1 | ✔ | `rds:StartDBInstance` | custom | none | control |
+| `StartDBCluster` | L2 | ✔ | `rds:StartDBCluster` | custom | none | control |
+| `StartDBInstance` | L2 | ✔ | `rds:StartDBInstance` | custom | none | control |
 | `StartDBInstanceAutomatedBackupsReplication` | L0 | — | `rds:StartDBInstanceAutomatedBackupsReplication` | — | none | control |
 | `StartExportTask` | L0 | — | `rds:StartExportTask` | — | none | control |
 | `StopActivityStream` | L0 | — | `rds:StopActivityStream` | — | none | control |
-| `StopDBCluster` | L1 | ✔ | `rds:StopDBCluster` | custom | none | control |
-| `StopDBInstance` | L1 | ✔ | `rds:StopDBInstance` | custom | none | control |
+| `StopDBCluster` | L2 | ✔ | `rds:StopDBCluster` | custom | none | control |
+| `StopDBInstance` | L2 | ✔ | `rds:StopDBInstance` | custom | none | control |
 | `StopDBInstanceAutomatedBackupsReplication` | L0 | — | `rds:StopDBInstanceAutomatedBackupsReplication` | — | none | control |
 | `SwitchoverBlueGreenDeployment` | L0 | — | `rds:SwitchoverBlueGreenDeployment` | — | none | control |
 | `SwitchoverGlobalCluster` | L0 | — | `rds:SwitchoverGlobalCluster` | — | none | control |
@@ -3576,70 +3576,70 @@ WAF — `mcle-svc-aws-wafv2` — spec `specs/aws/api/wafv2.json` (smithy, aws/ap
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `AssociateWebACL` | L1 | ✔ | `wafv2:AssociateWebACL` | custom | none | control |
-| `CheckCapacity` | L1 | ✔ | `wafv2:CheckCapacity` | custom | none | control |
+| `AssociateWebACL` | L2 | ✔ | `wafv2:AssociateWebACL` | custom | none | control |
+| `CheckCapacity` | L2 | ✔ | `wafv2:CheckCapacity` | custom | none | control |
 | `CreateAPIKey` | L0 | — | `wafv2:CreateAPIKey` | — | none | control |
-| `CreateIPSet` | L1 | ✔ | `wafv2:CreateIPSet` | custom | none | control |
-| `CreateRegexPatternSet` | L1 | ✔ | `wafv2:CreateRegexPatternSet` | custom | none | control |
-| `CreateRuleGroup` | L1 | ✔ | `wafv2:CreateRuleGroup` | custom | none | control |
-| `CreateWebACL` | L1 | ✔ | `wafv2:CreateWebACL` | custom | none | control |
+| `CreateIPSet` | L2 | ✔ | `wafv2:CreateIPSet` | custom | none | control |
+| `CreateRegexPatternSet` | L2 | ✔ | `wafv2:CreateRegexPatternSet` | custom | none | control |
+| `CreateRuleGroup` | L2 | ✔ | `wafv2:CreateRuleGroup` | custom | none | control |
+| `CreateWebACL` | L2 | ✔ | `wafv2:CreateWebACL` | custom | none | control |
 | `DeleteAPIKey` | L0 | — | `wafv2:DeleteAPIKey` | — | none | control |
 | `DeleteFirewallManagerRuleGroups` | L0 | — | `wafv2:DeleteFirewallManagerRuleGroups` | — | none | control |
-| `DeleteIPSet` | L1 | ✔ | `wafv2:DeleteIPSet` | custom | none | control |
-| `DeleteLoggingConfiguration` | L1 | ✔ | `wafv2:DeleteLoggingConfiguration` | custom | none | control |
+| `DeleteIPSet` | L2 | ✔ | `wafv2:DeleteIPSet` | custom | none | control |
+| `DeleteLoggingConfiguration` | L2 | ✔ | `wafv2:DeleteLoggingConfiguration` | custom | none | control |
 | `DeletePermissionPolicy` | L0 | — | `wafv2:DeletePermissionPolicy` | — | none | control |
-| `DeleteRegexPatternSet` | L1 | ✔ | `wafv2:DeleteRegexPatternSet` | custom | none | control |
-| `DeleteRuleGroup` | L1 | ✔ | `wafv2:DeleteRuleGroup` | custom | none | control |
-| `DeleteWebACL` | L1 | ✔ | `wafv2:DeleteWebACL` | custom | none | control |
+| `DeleteRegexPatternSet` | L2 | ✔ | `wafv2:DeleteRegexPatternSet` | custom | none | control |
+| `DeleteRuleGroup` | L2 | ✔ | `wafv2:DeleteRuleGroup` | custom | none | control |
+| `DeleteWebACL` | L2 | ✔ | `wafv2:DeleteWebACL` | custom | none | control |
 | `DescribeAllManagedProducts` | L0 | — | `wafv2:DescribeAllManagedProducts` | — | none | control |
 | `DescribeManagedProductsByVendor` | L0 | — | `wafv2:DescribeManagedProductsByVendor` | — | none | control |
 | `DescribeManagedRuleGroup` | L0 | — | `wafv2:DescribeManagedRuleGroup` | — | none | control |
-| `DisassociateWebACL` | L1 | ✔ | `wafv2:DisassociateWebACL` | custom | none | control |
+| `DisassociateWebACL` | L2 | ✔ | `wafv2:DisassociateWebACL` | custom | none | control |
 | `GenerateMobileSdkReleaseUrl` | L0 | — | `wafv2:GenerateMobileSdkReleaseUrl` | — | none | control |
 | `GetDecryptedAPIKey` | L0 | — | `wafv2:GetDecryptedAPIKey` | — | none | control |
 | `GetEvent` | L0 | — | `wafv2:GetEvent` | — | none | control |
 | `GetEventActor` | L0 | — | `wafv2:GetEventActor` | — | none | control |
-| `GetIPSet` | L1 | ✔ | `wafv2:GetIPSet` | custom | none | control |
-| `GetLoggingConfiguration` | L1 | ✔ | `wafv2:GetLoggingConfiguration` | custom | none | control |
+| `GetIPSet` | L2 | ✔ | `wafv2:GetIPSet` | custom | none | control |
+| `GetLoggingConfiguration` | L2 | ✔ | `wafv2:GetLoggingConfiguration` | custom | none | control |
 | `GetManagedRuleSet` | L0 | — | `wafv2:GetManagedRuleSet` | — | none | control |
 | `GetMobileSdkRelease` | L0 | — | `wafv2:GetMobileSdkRelease` | — | none | control |
 | `GetPermissionPolicy` | L0 | — | `wafv2:GetPermissionPolicy` | — | none | control |
 | `GetRateBasedStatementManagedKeys` | L0 | — | `wafv2:GetRateBasedStatementManagedKeys` | — | none | control |
-| `GetRegexPatternSet` | L1 | ✔ | `wafv2:GetRegexPatternSet` | custom | none | control |
+| `GetRegexPatternSet` | L2 | ✔ | `wafv2:GetRegexPatternSet` | custom | none | control |
 | `GetRevenueStatistics` | L0 | — | `wafv2:GetRevenueStatistics` | — | none | control |
 | `GetRevenueStatisticsSummary` | L0 | — | `wafv2:GetRevenueStatisticsSummary` | — | none | control |
 | `GetRevenueStatisticsTimeSeries` | L0 | — | `wafv2:GetRevenueStatisticsTimeSeries` | — | none | control |
-| `GetRuleGroup` | L1 | ✔ | `wafv2:GetRuleGroup` | custom | none | control |
+| `GetRuleGroup` | L2 | ✔ | `wafv2:GetRuleGroup` | custom | none | control |
 | `GetSampledRequests` | L0 | — | `wafv2:GetSampledRequests` | — | none | control |
 | `GetTopPathStatisticsByTraffic` | L0 | — | `wafv2:GetTopPathStatisticsByTraffic` | — | none | control |
-| `GetWebACL` | L1 | ✔ | `wafv2:GetWebACL` | custom | none | control |
-| `GetWebACLForResource` | L1 | ✔ | `wafv2:GetWebACLForResource` | custom | none | control |
+| `GetWebACL` | L2 | ✔ | `wafv2:GetWebACL` | custom | none | control |
+| `GetWebACLForResource` | L2 | ✔ | `wafv2:GetWebACLForResource` | custom | none | control |
 | `ListAPIKeys` | L0 | — | `wafv2:ListAPIKeys` | — | none | control |
 | `ListAvailableManagedRuleGroupVersions` | L0 | — | `wafv2:ListAvailableManagedRuleGroupVersions` | — | none | control |
 | `ListAvailableManagedRuleGroups` | L0 | — | `wafv2:ListAvailableManagedRuleGroups` | — | none | control |
 | `ListEventActors` | L0 | — | `wafv2:ListEventActors` | — | none | control |
 | `ListEvents` | L0 | — | `wafv2:ListEvents` | — | none | control |
 | `ListEventsByWebACL` | L0 | — | `wafv2:ListEventsByWebACL` | — | none | control |
-| `ListIPSets` | L1 | ✔ | `wafv2:ListIPSets` | custom | none | control |
+| `ListIPSets` | L2 | ✔ | `wafv2:ListIPSets` | custom | none | control |
 | `ListLoggingConfigurations` | L0 | — | `wafv2:ListLoggingConfigurations` | — | none | control |
 | `ListManagedRuleSets` | L0 | — | `wafv2:ListManagedRuleSets` | — | none | control |
 | `ListMobileSdkReleases` | L0 | — | `wafv2:ListMobileSdkReleases` | — | none | control |
-| `ListRegexPatternSets` | L1 | ✔ | `wafv2:ListRegexPatternSets` | custom | none | control |
+| `ListRegexPatternSets` | L2 | ✔ | `wafv2:ListRegexPatternSets` | custom | none | control |
 | `ListResourcesForWebACL` | L0 | — | `wafv2:ListResourcesForWebACL` | — | none | control |
-| `ListRuleGroups` | L1 | ✔ | `wafv2:ListRuleGroups` | custom | none | control |
+| `ListRuleGroups` | L2 | ✔ | `wafv2:ListRuleGroups` | custom | none | control |
 | `ListSettlementRecords` | L0 | — | `wafv2:ListSettlementRecords` | — | none | control |
-| `ListTagsForResource` | L1 | ✔ | `wafv2:ListTagsForResource` | custom | none | control |
-| `ListWebACLs` | L1 | ✔ | `wafv2:ListWebACLs` | custom | none | control |
-| `PutLoggingConfiguration` | L1 | ✔ | `wafv2:PutLoggingConfiguration` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `wafv2:ListTagsForResource` | custom | none | control |
+| `ListWebACLs` | L2 | ✔ | `wafv2:ListWebACLs` | custom | none | control |
+| `PutLoggingConfiguration` | L2 | ✔ | `wafv2:PutLoggingConfiguration` | custom | none | control |
 | `PutManagedRuleSetVersions` | L0 | — | `wafv2:PutManagedRuleSetVersions` | — | none | control |
 | `PutPermissionPolicy` | L0 | — | `wafv2:PutPermissionPolicy` | — | none | control |
-| `TagResource` | L1 | ✔ | `wafv2:TagResource` | custom | none | control |
-| `UntagResource` | L1 | ✔ | `wafv2:UntagResource` | custom | none | control |
-| `UpdateIPSet` | L1 | ✔ | `wafv2:UpdateIPSet` | custom | none | control |
+| `TagResource` | L2 | ✔ | `wafv2:TagResource` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `wafv2:UntagResource` | custom | none | control |
+| `UpdateIPSet` | L2 | ✔ | `wafv2:UpdateIPSet` | custom | none | control |
 | `UpdateManagedRuleSetVersionExpiryDate` | L0 | — | `wafv2:UpdateManagedRuleSetVersionExpiryDate` | — | none | control |
-| `UpdateRegexPatternSet` | L1 | ✔ | `wafv2:UpdateRegexPatternSet` | custom | none | control |
-| `UpdateRuleGroup` | L1 | ✔ | `wafv2:UpdateRuleGroup` | custom | none | control |
-| `UpdateWebACL` | L1 | ✔ | `wafv2:UpdateWebACL` | custom | none | control |
+| `UpdateRegexPatternSet` | L2 | ✔ | `wafv2:UpdateRegexPatternSet` | custom | none | control |
+| `UpdateRuleGroup` | L2 | ✔ | `wafv2:UpdateRuleGroup` | custom | none | control |
+| `UpdateWebACL` | L2 | ✔ | `wafv2:UpdateWebACL` | custom | none | control |
 
 ### azure-apimanagement
 

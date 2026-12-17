@@ -1005,6 +1005,7 @@ impl CloudFront {
                         let mut body = rec.body.clone();
                         body["Development"] = json!({ "Config": req["FunctionConfig"], "Code": req["FunctionCode"], "ETag": etag, "LastModifiedTime": self.now() });
                         let rec = self.engine.replace(&ctx.sandbox, rec, body)?;
+                        // The UpdateFunction output model names its ETag header `ETtag`.
                         Ok(Self::with_etag(
                             document(
                                 200,
@@ -1012,7 +1013,8 @@ impl CloudFront {
                                 &Self::function_summary(ctx, &rec, "DEVELOPMENT")?,
                             ),
                             &etag,
-                        ))
+                        )
+                        .with_header("ETtag", &etag))
                     }
                     "PublishFunction" => {
                         Self::check_etag(str_of(&rec.body["Development"], "ETag"), input)?;

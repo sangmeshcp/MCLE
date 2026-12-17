@@ -19,6 +19,7 @@ const POLICY: &str = "autoscaling-policy";
 const HOOK: &str = "autoscaling-lifecycle-hook";
 const SCHEDULED: &str = "autoscaling-scheduled-action";
 const NOTIFICATION: &str = "autoscaling-notification";
+const ACTIVITY: &str = "autoscaling-scaling-activity";
 /// EC2's launch template records, read to report both id and name of a group's template.
 const LAUNCH_TEMPLATE: &str = "launch_template";
 
@@ -237,6 +238,83 @@ impl AutoScaling {
         body["Instances"] = json!(instances);
     }
 
+    /// Records a scaling activity when a group's instance count changes.
+    fn record_activity(&self, ctx: &RequestContext, group: &Value, before: usize, cause: &str) {
+        let after = list(group, "Instances").len();
+        if before == after {
+            return;
+        }
+        let name = str_of(group, "AutoScalingGroupName");
+        let id = self.host.ids.uuid().to_string();
+        let now = self.now();
+        let (verb, detail) = if after > before {
+            (
+                "Launching",
+                format!("{} new EC2 instance(s)", after - before),
+            )
+        } else {
+            ("Terminating", format!("{} EC2 instance(s)", before - after))
+        };
+        let body = json!({
+            "ActivityId": id,
+            "AutoScalingGroupName": name,
+            "AutoScalingGroupARN": group["AutoScalingGroupARN"],
+            "Description": format!("{verb} {detail}"),
+            "Cause": cause,
+            "StartTime": now,
+            "EndTime": now,
+            "StatusCode": "Successful",
+            "Progress": 100,
+            "Details": "{}",
+        });
+        let t = CrudTarget {
+            id: format!("{}#{id}", Self::key(ctx, name)),
+            name: id,
+            parent: parent(ctx),
+        };
+        let _ = self.engine.create(&ctx.sandbox, ACTIVITY, &t, body);
+    }
+
+    fn describe_activities(&self, ctx: &RequestContext, b: &Value) -> Value {
+        let group = str_of(b, "AutoScalingGroupName");
+        let ids = names(b, "ActivityIds");
+        let include_deleted =
+            b["IncludeDeletedGroups"] == true || b["IncludeDeletedGroups"] == "true";
+        let live: std::collections::HashSet<String> = self
+            .engine
+            .list(&ctx.sandbox, GROUP, &parent(ctx))
+            .iter()
+            .filter_map(|g| g.body["AutoScalingGroupARN"].as_str().map(String::from))
+            .collect();
+        let mut recs = self.engine.list(&ctx.sandbox, ACTIVITY, &parent(ctx));
+        recs.sort_by_key(|r| std::cmp::Reverse(r.created));
+        let acts: Vec<Value> = recs
+            .into_iter()
+            .filter(|r| group.is_empty() || r.body["AutoScalingGroupName"] == group)
+            .filter(|r| ids.is_empty() || ids.iter().any(|i| r.body["ActivityId"] == i.as_str()))
+            .filter(|r| {
+                include_deleted
+                    || r.body["AutoScalingGroupARN"]
+                        .as_str()
+                        .is_some_and(|a| live.contains(a))
+            })
+            .map(|r| r.body)
+            .collect();
+        let max = int_of(b, "MaxRecords").filter(|n| *n > 0).unwrap_or(100) as usize;
+        let start = b
+            .get("NextToken")
+            .and_then(Value::as_str)
+            .and_then(|t| t.parse::<usize>().ok())
+            .unwrap_or(0)
+            .min(acts.len());
+        let end = (start + max).min(acts.len());
+        let mut out = json!({ "Activities": acts[start..end] });
+        if end < acts.len() {
+            out["NextToken"] = json!(end.to_string());
+        }
+        out
+    }
+
     fn apply_fields(&self, ctx: &RequestContext, body: &mut Value, input: &Value) {
         for k in GROUP_FIELDS {
             if let Some(v) = input.get(k).filter(|v| !v.is_null()) {
@@ -341,16 +419,24 @@ impl AutoScaling {
             name: name.to_string(),
             parent: parent(ctx),
         };
-        self.engine.create(&ctx.sandbox, GROUP, &t, body)?;
+        self.engine.create(&ctx.sandbox, GROUP, &t, body.clone())?;
+        self.record_activity(ctx, &body, 0, "At creation the group set desired capacity.");
         Ok(json!({}))
     }
 
     fn update_group(&self, ctx: &RequestContext, b: &Value) -> Result<Value, CloudError> {
         let rec = self.group(ctx, str_of(b, "AutoScalingGroupName"))?;
         let mut body = rec.body.clone();
+        let before = list(&body, "Instances").len();
         self.apply_fields(ctx, &mut body, b);
         self.reconcile(&mut body);
-        self.engine.replace(&ctx.sandbox, rec, body)?;
+        self.engine.replace(&ctx.sandbox, rec, body.clone())?;
+        self.record_activity(
+            ctx,
+            &body,
+            before,
+            "An update to the group changed its desired capacity.",
+        );
         Ok(json!({}))
     }
 
@@ -606,9 +692,16 @@ impl AutoScaling {
             return Err(validation(format!("New SetDesiredCapacity value {desired} is outside of the group's min size {min} and max size {max}.")));
         }
         let mut body = rec.body.clone();
+        let before = list(&body, "Instances").len();
         body["DesiredCapacity"] = json!(desired);
         self.reconcile(&mut body);
-        self.engine.replace(&ctx.sandbox, rec, body)?;
+        self.engine.replace(&ctx.sandbox, rec, body.clone())?;
+        self.record_activity(
+            ctx,
+            &body,
+            before,
+            "A user request explicitly set group desired capacity.",
+        );
         Ok(json!({}))
     }
 
@@ -788,9 +881,15 @@ impl AutoScaling {
             "PutNotificationConfiguration"
             | "DeleteNotificationConfiguration"
             | "DescribeNotificationConfigurations" => self.notifications(ctx, op, b),
-            "DescribeScalingActivities" => empty("Activities"),
-            "DescribeInstanceRefreshes" => empty("InstanceRefreshes"),
-            "DescribeWarmPool" => Ok(json!({ "Instances": [] })),
+            "DescribeScalingActivities" => Ok(self.describe_activities(ctx, b)),
+            "DescribeInstanceRefreshes" => {
+                self.group(ctx, str_of(b, "AutoScalingGroupName"))?;
+                empty("InstanceRefreshes")
+            }
+            "DescribeWarmPool" => {
+                self.group(ctx, str_of(b, "AutoScalingGroupName"))?;
+                Ok(json!({ "Instances": [] }))
+            }
             other => Err(CloudError::not_implemented("autoscaling", other)),
         }
     }

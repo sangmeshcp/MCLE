@@ -100,7 +100,7 @@ async fn certificate_lifecycle() {
     let g = call(&s, "GetCertificate", json!({"CertificateArn": iarn}))
         .await
         .json();
-    assert_eq!(g["Certificate"], "Q0VSVA==");
+    assert_eq!(g["Certificate"], "CERT");
     assert!(g.get("PrivateKey").is_none());
     let d = call(&s, "DescribeCertificate", json!({"CertificateArn": iarn}))
         .await

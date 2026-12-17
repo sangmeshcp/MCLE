@@ -19,39 +19,39 @@ plane = "control"
 
 [ops.CreateCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.CreateSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DecreaseReplicationFactor]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DeleteSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeClusters]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeDefaultParameters]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeEvents]
 custom = true
@@ -59,44 +59,44 @@ level = "L1"
 
 [ops.DescribeParameterGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeParameters]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.DescribeSubnetGroups]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.IncreaseReplicationFactor]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.ListTags]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.RebootNode]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.TagResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UntagResource]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateCluster]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateParameterGroup]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateSubnetGroup]
 custom = true
-level = "L1"
+level = "L2"
