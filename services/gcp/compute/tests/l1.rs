@@ -541,6 +541,13 @@ async fn instance_group_managers() {
     call(
         &s,
         "POST",
+        "global/instanceTemplates",
+        json!({"name": "t", "properties": {"machineType": "e2-medium"}}),
+    )
+    .await;
+    call(
+        &s,
+        "POST",
         &format!("{z}/instanceGroupManagers"),
         json!({"name": "igm", "targetSize": 2, "instanceTemplate": "global/instanceTemplates/t"}),
     )

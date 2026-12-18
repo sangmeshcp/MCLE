@@ -132,6 +132,21 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     })
 }
 
+fn valid_resource_name(name: &str) -> bool {
+    let b = name.as_bytes();
+    (1..=63).contains(&b.len())
+        && b[0].is_ascii_lowercase()
+        && b[b.len() - 1] != b'-'
+        && b.iter()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || *c == b'-')
+}
+
+fn parse_cidr(cidr: &str) -> Option<(std::net::Ipv4Addr, u32)> {
+    let (ip, bits) = cidr.split_once('/')?;
+    let bits = bits.parse::<u32>().ok().filter(|b| *b <= 32)?;
+    Some((ip.parse().ok()?, bits))
+}
+
 fn error(kind: ErrorKind, reason: &str, msg: impl Into<String>) -> CloudError {
     CloudError::new(kind, msg).with_code(reason)
 }
@@ -164,6 +179,41 @@ fn location(input: &OpInput, scope: Scope) -> String {
         Scope::Region => format!("regions/{}", input.param("region").unwrap_or_default()),
         Scope::Zone => format!("zones/{}", input.param("zone").unwrap_or_default()),
     }
+}
+
+fn valid_region(r: &str) -> bool {
+    let Some((area, rest)) = r.split_once('-') else {
+        return false;
+    };
+    let letters = rest.trim_end_matches(|c: char| c.is_ascii_digit());
+    !area.is_empty()
+        && area.bytes().all(|c| c.is_ascii_lowercase())
+        && !letters.is_empty()
+        && letters.len() < rest.len()
+        && letters.bytes().all(|c| c.is_ascii_lowercase())
+}
+
+fn valid_zone(z: &str) -> bool {
+    z.rsplit_once('-').is_some_and(|(r, s)| {
+        valid_region(r) && s.len() == 1 && s.bytes().all(|c| c.is_ascii_lowercase())
+    })
+}
+
+fn stale_fingerprint(what: &str) -> CloudError {
+    error(
+        ErrorKind::InvalidArgument,
+        "conditionNotMet",
+        format!("Supplied fingerprint does not match current {what} fingerprint."),
+    )
+    .with_status(412)
+}
+
+fn invalid_field(field: &str, msg: &str) -> CloudError {
+    error(
+        ErrorKind::InvalidArgument,
+        "invalid",
+        format!("Invalid value for field '{field}': {msg}"),
+    )
 }
 
 fn region_of_zone(zone: &str) -> &str {
@@ -363,6 +413,16 @@ impl Compute {
             }
             "instance" => self.instance_defaults(ctx, project, &zone, body)?,
             "instanceGroupManager" => {
+                let Some(tpl) = body.get("instanceTemplate").and_then(Value::as_str) else {
+                    return Err(error(
+                        ErrorKind::InvalidArgument,
+                        "required",
+                        "Required field 'resource.instanceTemplate' not specified",
+                    ));
+                };
+                let tpl = full_url(project, "global", "instanceTemplates", tpl);
+                self.get(ctx, &COLLS[9], tpl.strip_prefix(BASE).unwrap_or(&tpl))?;
+                body.insert("instanceTemplate".into(), json!(tpl));
                 let name = body
                     .get("name")
                     .and_then(Value::as_str)
@@ -554,6 +614,14 @@ impl Compute {
                 )
             })?
             .to_string();
+        if !valid_resource_name(&name) {
+            return Err(error(
+                ErrorKind::InvalidArgument,
+                "invalid",
+                format!("Invalid value for field 'resource.name': '{name}'. Must be a match of regex '[a-z]([-a-z0-9]{{0,61}}[a-z0-9])?'"),
+            ));
+        }
+        self.validate_network_insert(ctx, coll, project, &body)?;
         let key = format!("projects/{project}/{loc}/{}/{name}", coll.segment);
         if self.engine.get(&ctx.sandbox, coll.kind, &key).is_some() {
             return Err(error(
@@ -615,6 +683,68 @@ impl Compute {
             self.link_subnetwork(ctx, &rec.body, true)?;
         }
         Ok(rec.body)
+    }
+
+    fn validate_network_insert(
+        &self,
+        ctx: &RequestContext,
+        coll: &Coll,
+        project: &str,
+        body: &Map<String, Value>,
+    ) -> Result<(), CloudError> {
+        let required = |field: &str| {
+            body.get(field)
+                .and_then(Value::as_str)
+                .filter(|v| !v.is_empty())
+                .ok_or_else(|| {
+                    error(
+                        ErrorKind::InvalidArgument,
+                        "required",
+                        format!("Required field 'resource.{field}' not specified"),
+                    )
+                })
+        };
+        let network_must_exist = |net: &str| {
+            let key = format!("projects/{project}/global/networks/{}", last(net));
+            if last(net) == "default" || self.engine.get(&ctx.sandbox, "network", &key).is_some() {
+                return Ok(());
+            }
+            Err(error(
+                ErrorKind::NotFound,
+                "notFound",
+                format!("The resource '{key}' was not found"),
+            ))
+        };
+        match coll.kind {
+            "subnetwork" => {
+                let net = required("network")?;
+                let cidr = required("ipCidrRange")?;
+                if parse_cidr(cidr).is_none_or(|(_, bits)| !(8..=29).contains(&bits)) {
+                    return Err(error(
+                        ErrorKind::InvalidArgument,
+                        "invalid",
+                        format!("Invalid IPCidrRange: {cidr}"),
+                    ));
+                }
+                network_must_exist(net)?;
+            }
+            "router" => {
+                network_must_exist(required("network")?)?;
+            }
+            "firewall" => {
+                if let Some(p) = body.get("priority").and_then(Value::as_i64) {
+                    if !(0..=65535).contains(&p) {
+                        return Err(error(
+                            ErrorKind::InvalidArgument,
+                            "invalid",
+                            "Invalid value for field 'resource.priority': must be between 0 and 65535",
+                        ));
+                    }
+                }
+            }
+            _ => {}
+        }
+        Ok(())
     }
 
     /// Keeps a network's `subnetworks` list in step with its subnetworks.
@@ -736,6 +866,24 @@ impl Compute {
                         ),
                     ));
                 }
+                if coll.kind == "instanceTemplate" {
+                    let prefix = format!("projects/{project}/");
+                    if let Some(g) = self
+                        .engine
+                        .list(sb, "instanceGroupManager", &prefix)
+                        .into_iter()
+                        .find(|g| g.body["instanceTemplate"] == rec.body["selfLink"])
+                    {
+                        return Err(error(
+                            ErrorKind::InvalidArgument,
+                            "resourceInUseByAnotherResource",
+                            format!(
+                                "The instance_template resource '{key}' is already being used by '{}'",
+                                g.body["selfLink"].as_str().unwrap_or_default()
+                            ),
+                        ));
+                    }
+                }
                 if coll.kind == "subnetwork" {
                     self.link_subnetwork(ctx, &rec.body, false)?;
                 }
@@ -748,6 +896,11 @@ impl Compute {
                     let Some(o) = b.as_object_mut() else {
                         return;
                     };
+                    if replace && matches!(coll.kind, "firewall" | "router") {
+                        o.retain(|k, _| {
+                            OWNED.contains(&k.as_str()) || k == "name" || k == "selfLinkWithId"
+                        });
+                    }
                     if let Some(src) = body.as_object() {
                         for (k, v) in src {
                             if OWNED.contains(&k.as_str()) || k == "name" || k == "selfLinkWithId" {
@@ -771,6 +924,12 @@ impl Compute {
                 method
             }
             "setLabels" => {
+                if body["labelFingerprint"]
+                    .as_str()
+                    .is_some_and(|f| Some(f) != rec.body["labelFingerprint"].as_str())
+                {
+                    return Err(stale_fingerprint("label"));
+                }
                 self.mutate(ctx, rec, |b| {
                     b["labels"] = body["labels"].clone();
                     b["labelFingerprint"] = json!(self.fingerprint());
@@ -778,6 +937,12 @@ impl Compute {
                 "setLabels"
             }
             "setMetadata" => {
+                if body["fingerprint"]
+                    .as_str()
+                    .is_some_and(|f| Some(f) != rec.body["metadata"]["fingerprint"].as_str())
+                {
+                    return Err(stale_fingerprint("metadata"));
+                }
                 self.mutate(ctx, rec, |b| {
                     let mut m = body.clone();
                     m["kind"] = json!("compute#metadata");
@@ -787,6 +952,12 @@ impl Compute {
                 "setMetadata"
             }
             "setTags" => {
+                if body["fingerprint"]
+                    .as_str()
+                    .is_some_and(|f| Some(f) != rec.body["tags"]["fingerprint"].as_str())
+                {
+                    return Err(stale_fingerprint("tags"));
+                }
                 self.mutate(ctx, rec, |b| {
                     let mut t = body.clone();
                     t["fingerprint"] = json!(self.fingerprint());
@@ -804,6 +975,13 @@ impl Compute {
                 method
             }
             "setMachineType" => {
+                if rec.body["status"] != "TERMINATED" {
+                    return Err(error(
+                        ErrorKind::InvalidArgument,
+                        "resourceNotReady",
+                        format!("Instance '{key}' must be stopped to change its machine type."),
+                    ));
+                }
                 let mt = full_url(
                     &project,
                     &loc,
@@ -826,6 +1004,25 @@ impl Compute {
                     let mut d = body.clone();
                     if let Some(src) = d["source"].as_str().map(str::to_string) {
                         d["source"] = json!(full_url(&project, &loc, "disks", &src));
+                    }
+                    if method == "attachDisk" {
+                        let src = d["source"].as_str().unwrap_or_default();
+                        let key = src.strip_prefix(BASE).unwrap_or(src);
+                        self.get(ctx, &COLLS[6], key)?;
+                        if rec.body["disks"]
+                            .as_array()
+                            .is_some_and(|ds| ds.iter().any(|x| x["source"] == d["source"]))
+                        {
+                            return Err(invalid_field("source", "The disk is already attached."));
+                        }
+                    } else if !rec.body["disks"]
+                        .as_array()
+                        .is_some_and(|ds| ds.iter().any(|x| x["deviceName"] == device.as_str()))
+                    {
+                        return Err(invalid_field(
+                            "deviceName",
+                            "No disk with this device name is attached.",
+                        ));
                     }
                     if d["deviceName"].is_null() {
                         d["deviceName"] = json!(last(d["source"].as_str().unwrap_or_default()));
@@ -857,11 +1054,34 @@ impl Compute {
                     .map(str::to_string)
                     .or_else(|| body["sizeGb"].as_u64().map(|n| n.to_string()))
                     .unwrap_or_default();
+                let current = rec.body["sizeGb"]
+                    .as_str()
+                    .and_then(|n| n.parse::<u64>().ok())
+                    .unwrap_or(0);
+                if size.parse::<u64>().is_ok_and(|n| n <= current) {
+                    return Err(invalid_field(
+                        "sizeGb",
+                        "New disk size must be larger than existing size.",
+                    ));
+                }
                 self.mutate(ctx, rec, |b| b["sizeGb"] = json!(size))?;
                 "resize"
             }
             "expandIpCidrRange" => {
                 let cidr = body["ipCidrRange"].clone();
+                let current = rec.body["ipCidrRange"].as_str().and_then(parse_cidr);
+                let wanted = cidr.as_str().and_then(parse_cidr);
+                match (current, wanted) {
+                    (Some((cip, cbits)), Some((nip, nbits)))
+                        if nbits < cbits && u32::from(nip) & (u32::MAX << (32 - nbits)) == u32::from(cip) & (u32::MAX << (32 - nbits)) => {}
+                    _ => {
+                        return Err(error(
+                            ErrorKind::InvalidArgument,
+                            "invalid",
+                            "Invalid IPCidrRange: the new range must contain and be larger than the current range",
+                        ))
+                    }
+                }
                 self.mutate(ctx, rec, |b| b["ipCidrRange"] = cidr)?;
                 "expandIpCidrRange"
             }
@@ -942,6 +1162,26 @@ impl Compute {
                     "zone": p("zone"),
                     "selfLink": format!("{BASE}projects/{project}/zones/{}/machineTypes/{mt}", p("zone")),
                 })
+            }
+            "zones" if !valid_zone(p("zone")) => {
+                return Err(error(
+                    ErrorKind::NotFound,
+                    "notFound",
+                    format!(
+                        "The resource 'projects/{project}/zones/{}' was not found",
+                        p("zone")
+                    ),
+                ))
+            }
+            "regions" if !valid_region(p("region")) => {
+                return Err(error(
+                    ErrorKind::NotFound,
+                    "notFound",
+                    format!(
+                        "The resource 'projects/{project}/regions/{}' was not found",
+                        p("region")
+                    ),
+                ))
             }
             "zones" => json!({
                 "kind": "compute#zone",
