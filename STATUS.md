@@ -82,14 +82,14 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 18 | 25 | 6 | 0 | 49/49 |
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
 | azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 5 | 9 | 0 | 14/14 |
-| azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 36 | 5 | 0 | 459/459 |
+| azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 1 | 40 | 0 | 459/459 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T0 | custom | 76 | 55 | 8 | 13 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T0 | custom | 32 | 11 | 4 | 17 | 0 | 32/32 |
-| gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 55 | 6 | 26 | 0 | 87/87 |
+| gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 55 | 2 | 30 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
 | gcp | [Cloud Scheduler](#gcp-cloudscheduler) | T0 | custom | 16 | 8 | 1 | 7 | 0 | 16/16 |
-| gcp | [Cloud Tasks](#gcp-cloudtasks) | T0 | custom | 24 | 8 | 11 | 5 | 0 | 24/24 |
+| gcp | [Cloud Tasks](#gcp-cloudtasks) | T0 | custom | 24 | 8 | 0 | 16 | 0 | 24/24 |
 | gcp | [Cloud Trace](#gcp-cloudtrace) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | gcp | [Cloud Trace API v1](#gcp-cloudtracev1) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 75 | 0 | 0 | 1025/1025 |
@@ -106,7 +106,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | generic | 18 | 13 | 5 | 0 | 0 | 18/18 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
-| gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 46 | 25 | 16 | 5 | 0 | 46/46 |
+| gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 46 | 25 | 0 | 21 | 0 | 46/46 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
 | gcp | [Cloud Run](#gcp-run) | T0 | custom | 60 | 52 | 0 | 8 | 0 | 60/60 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T0 | custom | 76 | 73 | 0 | 3 | 0 | 76/76 |
@@ -5478,7 +5478,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `CheckNameAvailability` | L1 | ✔ | `Microsoft.Web/checknameavailability/action` | custom | none | control |
+| `CheckNameAvailability` | L2 | ✔ | `Microsoft.Web/checknameavailability/action` | custom | none | control |
 | `GetPublishingUser` | L0 | — | `Microsoft.Web/publishingUsers/read` | — | none | control |
 | `GetSourceControl` | L0 | — | `Microsoft.Web/sourcecontrols/read` | — | none | control |
 | `GetSubscriptionDeploymentLocations` | L0 | — | `Microsoft.Web/deploymentLocations/read` | — | none | control |
@@ -5516,8 +5516,8 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_CreateMSDeployOperation` | L0 | — | `Microsoft.Web/sites/extensions/write` | — | create | control |
 | `WebApps_CreateMSDeployOperationSlot` | L0 | — | `Microsoft.Web/sites/slots/extensions/write` | — | create | control |
 | `WebApps_CreateOneDeployOperation` | L0 | — | `Microsoft.Web/sites/extensions/write` | — | none | control |
-| `WebApps_CreateOrUpdate` | L1 | ✔ | `Microsoft.Web/sites/write` | site:Upsert | create | control |
-| `WebApps_CreateOrUpdateConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_CreateOrUpdate` | L2 | ✔ | `Microsoft.Web/sites/write` | site:Upsert | create | control |
+| `WebApps_CreateOrUpdateConfiguration` | L2 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
 | `WebApps_CreateOrUpdateConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
 | `WebApps_CreateOrUpdateDomainOwnershipIdentifier` | L0 | — | `Microsoft.Web/sites/domainOwnershipIdentifiers/write` | — | none | control |
 | `WebApps_CreateOrUpdateDomainOwnershipIdentifierSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/write` | — | none | control |
@@ -5544,9 +5544,9 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_CreateOrUpdateVnetConnectionGateway` | L0 | — | `Microsoft.Web/sites/virtualNetworkConnections/gateways/write` | — | none | control |
 | `WebApps_CreateOrUpdateVnetConnectionGatewaySlot` | L0 | — | `Microsoft.Web/sites/slots/virtualNetworkConnections/gateways/write` | — | none | control |
 | `WebApps_CreateOrUpdateVnetConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/virtualNetworkConnections/write` | — | none | control |
-| `WebApps_Delete` | L1 | ✔ | `Microsoft.Web/sites/delete` | site:Delete | none | control |
+| `WebApps_Delete` | L2 | ✔ | `Microsoft.Web/sites/delete` | site:Delete | none | control |
 | `WebApps_DeleteBackup` | L0 | — | `Microsoft.Web/sites/backups/delete` | — | none | control |
-| `WebApps_DeleteBackupConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/delete` | custom | none | control |
+| `WebApps_DeleteBackupConfiguration` | L2 | ✔ | `Microsoft.Web/sites/config/delete` | custom | none | control |
 | `WebApps_DeleteBackupConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/delete` | — | none | control |
 | `WebApps_DeleteBackupSlot` | L0 | — | `Microsoft.Web/sites/slots/backups/delete` | — | none | control |
 | `WebApps_DeleteContinuousWebJob` | L0 | — | `Microsoft.Web/sites/continuouswebjobs/delete` | — | none | control |
@@ -5596,22 +5596,22 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_DiscoverBackupSlot` | L0 | — | `Microsoft.Web/sites/slots/discoverbackup/action` | — | none | control |
 | `WebApps_GenerateNewSitePublishingPassword` | L0 | — | `Microsoft.Web/sites/newpassword/action` | — | none | control |
 | `WebApps_GenerateNewSitePublishingPasswordSlot` | L0 | — | `Microsoft.Web/sites/slots/newpassword/action` | — | none | control |
-| `WebApps_Get` | L1 | ✔ | `Microsoft.Web/sites/read` | site:Read | none | control |
+| `WebApps_Get` | L2 | ✔ | `Microsoft.Web/sites/read` | site:Read | none | control |
 | `WebApps_GetAppSettingKeyVaultReference` | L0 | — | `Microsoft.Web/sites/config/appsettings/read` | — | none | control |
 | `WebApps_GetAppSettingKeyVaultReferenceSlot` | L0 | — | `Microsoft.Web/sites/slots/config/appsettings/read` | — | none | control |
 | `WebApps_GetAppSettingsKeyVaultReferences` | L0 | — | `Microsoft.Web/sites/config/appsettings/read` | — | none | control |
 | `WebApps_GetAppSettingsKeyVaultReferencesSlot` | L0 | — | `Microsoft.Web/sites/slots/config/appsettings/read` | — | none | control |
-| `WebApps_GetAuthSettings` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
+| `WebApps_GetAuthSettings` | L2 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
 | `WebApps_GetAuthSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
-| `WebApps_GetAuthSettingsV2` | L1 | ✔ | `Microsoft.Web/sites/config/list/read` | custom | none | control |
+| `WebApps_GetAuthSettingsV2` | L2 | ✔ | `Microsoft.Web/sites/config/list/read` | custom | none | control |
 | `WebApps_GetAuthSettingsV2Slot` | L0 | — | `Microsoft.Web/sites/slots/config/list/read` | — | none | control |
 | `WebApps_GetAuthSettingsV2WithoutSecrets` | L0 | — | `Microsoft.Web/sites/config/read` | — | none | control |
 | `WebApps_GetAuthSettingsV2WithoutSecretsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/read` | — | none | control |
-| `WebApps_GetBackupConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
+| `WebApps_GetBackupConfiguration` | L2 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
 | `WebApps_GetBackupConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
 | `WebApps_GetBackupStatus` | L0 | — | `Microsoft.Web/sites/backups/read` | — | none | control |
 | `WebApps_GetBackupStatusSlot` | L0 | — | `Microsoft.Web/sites/slots/backups/read` | — | none | control |
-| `WebApps_GetConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/read` | custom | none | control |
+| `WebApps_GetConfiguration` | L2 | ✔ | `Microsoft.Web/sites/config/read` | custom | none | control |
 | `WebApps_GetConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/read` | — | none | control |
 | `WebApps_GetConfigurationSnapshot` | L0 | — | `Microsoft.Web/sites/config/snapshots/read` | — | none | control |
 | `WebApps_GetConfigurationSnapshotSlot` | L0 | — | `Microsoft.Web/sites/slots/config/snapshots/read` | — | none | control |
@@ -5621,11 +5621,11 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_GetContinuousWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/continuouswebjobs/read` | — | none | control |
 | `WebApps_GetDeployment` | L0 | — | `Microsoft.Web/sites/deployments/read` | — | none | control |
 | `WebApps_GetDeploymentSlot` | L0 | — | `Microsoft.Web/sites/slots/deployments/read` | — | none | control |
-| `WebApps_GetDiagnosticLogsConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/read` | custom | none | control |
+| `WebApps_GetDiagnosticLogsConfiguration` | L2 | ✔ | `Microsoft.Web/sites/config/read` | custom | none | control |
 | `WebApps_GetDiagnosticLogsConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/read` | — | none | control |
 | `WebApps_GetDomainOwnershipIdentifier` | L0 | — | `Microsoft.Web/sites/domainOwnershipIdentifiers/read` | — | none | control |
 | `WebApps_GetDomainOwnershipIdentifierSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/read` | — | none | control |
-| `WebApps_GetFtpAllowed` | L1 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/read` | custom | none | control |
+| `WebApps_GetFtpAllowed` | L2 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/read` | custom | none | control |
 | `WebApps_GetFtpAllowedSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/read` | — | none | control |
 | `WebApps_GetFunction` | L2 | ✔ | `Microsoft.Web/sites/functions/read` | custom | none | control |
 | `WebApps_GetFunctionsAdminToken` | L0 | — | `Microsoft.Web/sites/functions/token/read` | — | none | control |
@@ -5684,7 +5684,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_GetPublicCertificateSlot` | L0 | — | `Microsoft.Web/sites/slots/publicCertificates/read` | — | none | control |
 | `WebApps_GetRelayServiceConnection` | L0 | — | `Microsoft.Web/sites/hybridconnection/read` | — | none | control |
 | `WebApps_GetRelayServiceConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridconnection/read` | — | none | control |
-| `WebApps_GetScmAllowed` | L1 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/read` | custom | none | control |
+| `WebApps_GetScmAllowed` | L2 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/read` | custom | none | control |
 | `WebApps_GetScmAllowedSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/read` | — | none | control |
 | `WebApps_GetSiteConnectionStringKeyVaultReference` | L0 | — | `Microsoft.Web/sites/config/connectionstrings/read` | — | none | control |
 | `WebApps_GetSiteConnectionStringKeyVaultReferenceSlot` | L0 | — | `Microsoft.Web/sites/slots/config/connectionstrings/read` | — | none | control |
@@ -5719,10 +5719,10 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_InstallSiteExtensionSlot` | L0 | — | `Microsoft.Web/sites/slots/siteextensions/write` | — | create | control |
 | `WebApps_IsCloneable` | L0 | — | `Microsoft.Web/sites/iscloneable/action` | — | none | control |
 | `WebApps_IsCloneableSlot` | L0 | — | `Microsoft.Web/sites/slots/iscloneable/action` | — | none | control |
-| `WebApps_List` | L1 | ✔ | `Microsoft.Web/sites/read` | site:List | none | control |
-| `WebApps_ListApplicationSettings` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
+| `WebApps_List` | L2 | ✔ | `Microsoft.Web/sites/read` | site:List | none | control |
+| `WebApps_ListApplicationSettings` | L2 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
 | `WebApps_ListApplicationSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
-| `WebApps_ListAzureStorageAccounts` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
+| `WebApps_ListAzureStorageAccounts` | L2 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
 | `WebApps_ListAzureStorageAccountsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
 | `WebApps_ListBackupStatusSecrets` | L0 | — | `Microsoft.Web/sites/backups/list/action` | — | none | control |
 | `WebApps_ListBackupStatusSecretsSlot` | L0 | — | `Microsoft.Web/sites/slots/backups/list/action` | — | none | control |
@@ -5730,12 +5730,12 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_ListBackupsSlot` | L0 | — | `Microsoft.Web/sites/slots/backups/read` | — | none | control |
 | `WebApps_ListBasicPublishingCredentialsPolicies` | L0 | — | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/read` | — | none | control |
 | `WebApps_ListBasicPublishingCredentialsPoliciesSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/read` | — | none | control |
-| `WebApps_ListByResourceGroup` | L1 | ✔ | `Microsoft.Web/sites/read` | site:List | none | control |
+| `WebApps_ListByResourceGroup` | L2 | ✔ | `Microsoft.Web/sites/read` | site:List | none | control |
 | `WebApps_ListConfigurationSnapshotInfo` | L0 | — | `Microsoft.Web/sites/config/snapshots/read` | — | none | control |
 | `WebApps_ListConfigurationSnapshotInfoSlot` | L0 | — | `Microsoft.Web/sites/slots/config/snapshots/read` | — | none | control |
 | `WebApps_ListConfigurations` | L0 | — | `Microsoft.Web/sites/config/read` | — | none | control |
 | `WebApps_ListConfigurationsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/read` | — | none | control |
-| `WebApps_ListConnectionStrings` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
+| `WebApps_ListConnectionStrings` | L2 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | none | control |
 | `WebApps_ListConnectionStringsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
 | `WebApps_ListContinuousWebJobs` | L0 | — | `Microsoft.Web/sites/continuouswebjobs/read` | — | none | control |
 | `WebApps_ListContinuousWebJobsSlot` | L0 | — | `Microsoft.Web/sites/slots/continuouswebjobs/read` | — | none | control |
@@ -5783,7 +5783,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_ListProductionSiteDeploymentStatuses` | L0 | — | `Microsoft.Web/sites/deploymentStatus/read` | — | none | control |
 | `WebApps_ListPublicCertificates` | L0 | — | `Microsoft.Web/sites/publicCertificates/read` | — | none | control |
 | `WebApps_ListPublicCertificatesSlot` | L0 | — | `Microsoft.Web/sites/slots/publicCertificates/read` | — | none | control |
-| `WebApps_ListPublishingCredentials` | L1 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | action | control |
+| `WebApps_ListPublishingCredentials` | L2 | ✔ | `Microsoft.Web/sites/config/list/action` | custom | action | control |
 | `WebApps_ListPublishingCredentialsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | action | control |
 | `WebApps_ListPublishingProfileXmlWithSecrets` | L0 | — | `Microsoft.Web/sites/publishxml/action` | — | none | control |
 | `WebApps_ListPublishingProfileXmlWithSecretsSlot` | L0 | — | `Microsoft.Web/sites/slots/publishxml/action` | — | none | control |
@@ -5797,7 +5797,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_ListSiteExtensionsSlot` | L0 | — | `Microsoft.Web/sites/slots/siteextensions/read` | — | none | control |
 | `WebApps_ListSitePushSettings` | L0 | — | `Microsoft.Web/sites/config/list/action` | — | none | control |
 | `WebApps_ListSitePushSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/list/action` | — | none | control |
-| `WebApps_ListSlotConfigurationNames` | L1 | ✔ | `Microsoft.Web/sites/config/read` | custom | none | control |
+| `WebApps_ListSlotConfigurationNames` | L2 | ✔ | `Microsoft.Web/sites/config/read` | custom | none | control |
 | `WebApps_ListSlotDifferencesFromProduction` | L0 | — | `Microsoft.Web/sites/slotsdiffs/action` | — | none | control |
 | `WebApps_ListSlotDifferencesSlot` | L0 | — | `Microsoft.Web/sites/slots/slotsdiffs/action` | — | none | control |
 | `WebApps_ListSlotSiteDeploymentStatusesSlot` | L0 | — | `Microsoft.Web/sites/slots/deploymentStatus/read` | — | none | control |
@@ -5831,7 +5831,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_RecoverSiteConfigurationSnapshotSlot` | L0 | — | `Microsoft.Web/sites/slots/config/snapshots/recover/action` | — | none | control |
 | `WebApps_ResetProductionSlotConfig` | L0 | — | `Microsoft.Web/sites/resetSlotConfig/action` | — | none | control |
 | `WebApps_ResetSlotConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/resetSlotConfig/action` | — | none | control |
-| `WebApps_Restart` | L1 | ✔ | `Microsoft.Web/sites/restart/action` | custom | none | control |
+| `WebApps_Restart` | L2 | ✔ | `Microsoft.Web/sites/restart/action` | custom | none | control |
 | `WebApps_RestartSlot` | L0 | — | `Microsoft.Web/sites/slots/restart/action` | — | none | control |
 | `WebApps_Restore` | L0 | — | `Microsoft.Web/sites/backups/restore/action` | — | action | control |
 | `WebApps_RestoreFromBackupBlob` | L0 | — | `Microsoft.Web/sites/restoreFromBackupBlob/action` | — | action | control |
@@ -5843,7 +5843,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_RestoreSnapshotSlot` | L0 | — | `Microsoft.Web/sites/slots/restoreSnapshot/action` | — | action | control |
 | `WebApps_RunTriggeredWebJob` | L0 | — | `Microsoft.Web/sites/triggeredwebjobs/run/action` | — | none | control |
 | `WebApps_RunTriggeredWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/triggeredwebjobs/run/action` | — | none | control |
-| `WebApps_Start` | L1 | ✔ | `Microsoft.Web/sites/start/action` | custom | none | control |
+| `WebApps_Start` | L2 | ✔ | `Microsoft.Web/sites/start/action` | custom | none | control |
 | `WebApps_StartContinuousWebJob` | L0 | — | `Microsoft.Web/sites/continuouswebjobs/start/action` | — | none | control |
 | `WebApps_StartContinuousWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/continuouswebjobs/start/action` | — | none | control |
 | `WebApps_StartNetworkTrace` | L0 | — | `Microsoft.Web/sites/startNetworkTrace/action` | — | action | control |
@@ -5853,7 +5853,7 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_StartWebSiteNetworkTraceOperation` | L0 | — | `Microsoft.Web/sites/networkTrace/action` | — | action | control |
 | `WebApps_StartWebSiteNetworkTraceOperationSlot` | L0 | — | `Microsoft.Web/sites/slots/networkTrace/action` | — | action | control |
 | `WebApps_StartWebSiteNetworkTraceSlot` | L0 | — | `Microsoft.Web/sites/slots/networkTrace/action` | — | none | control |
-| `WebApps_Stop` | L1 | ✔ | `Microsoft.Web/sites/stop/action` | custom | none | control |
+| `WebApps_Stop` | L2 | ✔ | `Microsoft.Web/sites/stop/action` | custom | none | control |
 | `WebApps_StopContinuousWebJob` | L0 | — | `Microsoft.Web/sites/continuouswebjobs/stop/action` | — | none | control |
 | `WebApps_StopContinuousWebJobSlot` | L0 | — | `Microsoft.Web/sites/slots/continuouswebjobs/stop/action` | — | none | control |
 | `WebApps_StopNetworkTrace` | L0 | — | `Microsoft.Web/sites/stopNetworkTrace/action` | — | none | control |
@@ -5869,26 +5869,26 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_SyncFunctionsSlot` | L0 | — | `Microsoft.Web/sites/slots/host/sync/action` | — | none | control |
 | `WebApps_SyncRepository` | L0 | — | `Microsoft.Web/sites/sync/action` | — | none | control |
 | `WebApps_SyncRepositorySlot` | L0 | — | `Microsoft.Web/sites/slots/sync/action` | — | none | control |
-| `WebApps_Update` | L1 | ✔ | `Microsoft.Web/sites/write` | site:Update | none | control |
-| `WebApps_UpdateApplicationSettings` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_Update` | L2 | ✔ | `Microsoft.Web/sites/write` | site:Update | none | control |
+| `WebApps_UpdateApplicationSettings` | L2 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
 | `WebApps_UpdateApplicationSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
-| `WebApps_UpdateAuthSettings` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateAuthSettings` | L2 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
 | `WebApps_UpdateAuthSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
-| `WebApps_UpdateAuthSettingsV2` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateAuthSettingsV2` | L2 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
 | `WebApps_UpdateAuthSettingsV2Slot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
-| `WebApps_UpdateAzureStorageAccounts` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateAzureStorageAccounts` | L2 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
 | `WebApps_UpdateAzureStorageAccountsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
-| `WebApps_UpdateBackupConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateBackupConfiguration` | L2 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
 | `WebApps_UpdateBackupConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
-| `WebApps_UpdateConfiguration` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateConfiguration` | L2 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
 | `WebApps_UpdateConfigurationSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
-| `WebApps_UpdateConnectionStrings` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateConnectionStrings` | L2 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
 | `WebApps_UpdateConnectionStringsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
-| `WebApps_UpdateDiagnosticLogsConfig` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateDiagnosticLogsConfig` | L2 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
 | `WebApps_UpdateDiagnosticLogsConfigSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
 | `WebApps_UpdateDomainOwnershipIdentifier` | L0 | — | `Microsoft.Web/sites/domainOwnershipIdentifiers/write` | — | none | control |
 | `WebApps_UpdateDomainOwnershipIdentifierSlot` | L0 | — | `Microsoft.Web/sites/slots/domainOwnershipIdentifiers/write` | — | none | control |
-| `WebApps_UpdateFtpAllowed` | L1 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/write` | custom | none | control |
+| `WebApps_UpdateFtpAllowed` | L2 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/write` | custom | none | control |
 | `WebApps_UpdateFtpAllowedSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/write` | — | none | control |
 | `WebApps_UpdateHybridConnection` | L0 | — | `Microsoft.Web/sites/hybridConnectionNamespaces/relays/write` | — | none | control |
 | `WebApps_UpdateHybridConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridConnectionNamespaces/relays/write` | — | none | control |
@@ -5898,12 +5898,12 @@ Azure App Service web and function apps (control plane) — `mcle-svc-azure-web`
 | `WebApps_UpdatePremierAddOnSlot` | L0 | — | `Microsoft.Web/sites/slots/premieraddons/write` | — | none | control |
 | `WebApps_UpdateRelayServiceConnection` | L0 | — | `Microsoft.Web/sites/hybridconnection/write` | — | none | control |
 | `WebApps_UpdateRelayServiceConnectionSlot` | L0 | — | `Microsoft.Web/sites/slots/hybridconnection/write` | — | none | control |
-| `WebApps_UpdateScmAllowed` | L1 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/write` | custom | none | control |
+| `WebApps_UpdateScmAllowed` | L2 | ✔ | `Microsoft.Web/sites/basicPublishingCredentialsPolicies/write` | custom | none | control |
 | `WebApps_UpdateScmAllowedSlot` | L0 | — | `Microsoft.Web/sites/slots/basicPublishingCredentialsPolicies/write` | — | none | control |
 | `WebApps_UpdateSitePushSettings` | L0 | — | `Microsoft.Web/sites/config/write` | — | none | control |
 | `WebApps_UpdateSitePushSettingsSlot` | L0 | — | `Microsoft.Web/sites/slots/config/write` | — | none | control |
 | `WebApps_UpdateSlot` | L0 | — | `Microsoft.Web/sites/slots/write` | — | none | control |
-| `WebApps_UpdateSlotConfigurationNames` | L1 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
+| `WebApps_UpdateSlotConfigurationNames` | L2 | ✔ | `Microsoft.Web/sites/config/write` | custom | none | control |
 | `WebApps_UpdateSourceControl` | L0 | — | `Microsoft.Web/sites/sourcecontrols/write` | — | none | control |
 | `WebApps_UpdateSourceControlSlot` | L0 | — | `Microsoft.Web/sites/slots/sourcecontrols/write` | — | none | control |
 | `WebApps_UpdateSwiftVirtualNetworkConnectionWithCheck` | L0 | — | `Microsoft.Web/sites/networkConfig/write` | — | none | control |
@@ -6171,15 +6171,15 @@ Cloud KMS — `mcle-svc-gcp-cloudkms` — spec `specs/gcp/api/cloudkms.v1.json` 
 | `projects.locations.keyRings.cryptoKeys.delete` | L0 | — | `cloudkms.cryptoKeys.delete` | — | delete | control |
 | `projects.locations.keyRings.cryptoKeys.encrypt` | L2 | ✔ | `cloudkms.cryptoKeys.encrypt` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.get` | L2 | ✔ | `cloudkms.cryptoKeys.get` | crypto_key:Read | none | control |
-| `projects.locations.keyRings.cryptoKeys.getIamPolicy` | L1 | ✔ | `cloudkms.cryptoKeys.getIamPolicy` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.getIamPolicy` | L2 | ✔ | `cloudkms.cryptoKeys.getIamPolicy` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.list` | L2 | ✔ | `cloudkms.cryptoKeys.list` | crypto_key:List | none | control |
 | `projects.locations.keyRings.cryptoKeys.patch` | L2 | ✔ | `cloudkms.cryptoKeys.update` | crypto_key:Update | none | control |
-| `projects.locations.keyRings.cryptoKeys.setIamPolicy` | L1 | ✔ | `cloudkms.cryptoKeys.setIamPolicy` | custom | none | control |
+| `projects.locations.keyRings.cryptoKeys.setIamPolicy` | L2 | ✔ | `cloudkms.cryptoKeys.setIamPolicy` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.testIamPermissions` | L1 | ✔ | `cloudkms.cryptoKeys.testIamPermissions` | custom | none | control |
 | `projects.locations.keyRings.cryptoKeys.updatePrimaryVersion` | L2 | ✔ | `cloudkms.cryptoKeys.updatePrimaryVersion` | custom | none | control |
 | `projects.locations.keyRings.delete` | L0 | — | `cloudkms.keyRings.delete` | — | delete | control |
 | `projects.locations.keyRings.get` | L2 | ✔ | `cloudkms.keyRings.get` | key_ring:Read | none | control |
-| `projects.locations.keyRings.getIamPolicy` | L1 | ✔ | `cloudkms.keyRings.getIamPolicy` | custom | none | control |
+| `projects.locations.keyRings.getIamPolicy` | L2 | ✔ | `cloudkms.keyRings.getIamPolicy` | custom | none | control |
 | `projects.locations.keyRings.importJobs.create` | L2 | ✔ | `cloudkms.importJobs.create` | import_job:Create | none | control |
 | `projects.locations.keyRings.importJobs.get` | L2 | ✔ | `cloudkms.importJobs.get` | import_job:Read | none | control |
 | `projects.locations.keyRings.importJobs.getIamPolicy` | L0 | — | `cloudkms.importJobs.getIamPolicy` | — | none | control |
@@ -6187,7 +6187,7 @@ Cloud KMS — `mcle-svc-gcp-cloudkms` — spec `specs/gcp/api/cloudkms.v1.json` 
 | `projects.locations.keyRings.importJobs.setIamPolicy` | L0 | — | `cloudkms.importJobs.setIamPolicy` | — | none | control |
 | `projects.locations.keyRings.importJobs.testIamPermissions` | L0 | — | `cloudkms.importJobs.testIamPermissions` | — | none | control |
 | `projects.locations.keyRings.list` | L2 | ✔ | `cloudkms.keyRings.list` | key_ring:List | none | control |
-| `projects.locations.keyRings.setIamPolicy` | L1 | ✔ | `cloudkms.keyRings.setIamPolicy` | custom | none | control |
+| `projects.locations.keyRings.setIamPolicy` | L2 | ✔ | `cloudkms.keyRings.setIamPolicy` | custom | none | control |
 | `projects.locations.keyRings.testIamPermissions` | L1 | ✔ | `cloudkms.keyRings.testIamPermissions` | custom | none | control |
 | `projects.locations.list` | L0 | — | `cloudkms.list` | — | none | control |
 | `projects.locations.operations.get` | L0 | — | `cloudkms.operations.get` | — | action | control |
@@ -6291,16 +6291,16 @@ Cloud Tasks — `mcle-svc-gcp-cloudtasks` — spec `specs/gcp/api/cloudtasks.v2.
 | `projects.locations.getCmekConfig` | L0 | — | `cloudtasks.getCmekConfig` | — | none | control |
 | `projects.locations.list` | L0 | — | `cloudtasks.list` | — | none | control |
 | `projects.locations.operations.get` | L0 | — | `cloudtasks.operations.get` | — | action | control |
-| `projects.locations.queues.create` | L1 | ✔ | `cloudtasks.queues.create` | queue:Create | none | control |
-| `projects.locations.queues.delete` | L1 | ✔ | `cloudtasks.queues.delete` | queue:Delete | none | control |
-| `projects.locations.queues.get` | L1 | ✔ | `cloudtasks.queues.get` | queue:Read | none | control |
-| `projects.locations.queues.getIamPolicy` | L1 | ✔ | `cloudtasks.queues.getIamPolicy` | custom | none | control |
-| `projects.locations.queues.list` | L1 | ✔ | `cloudtasks.queues.list` | queue:List | none | control |
-| `projects.locations.queues.patch` | L1 | ✔ | `cloudtasks.queues.update` | queue:Update | none | control |
-| `projects.locations.queues.pause` | L1 | ✔ | `cloudtasks.queues.pause` | custom | none | control |
-| `projects.locations.queues.purge` | L1 | ✔ | `cloudtasks.queues.purge` | custom | none | control |
-| `projects.locations.queues.resume` | L1 | ✔ | `cloudtasks.queues.resume` | custom | none | control |
-| `projects.locations.queues.setIamPolicy` | L1 | ✔ | `cloudtasks.queues.setIamPolicy` | custom | none | control |
+| `projects.locations.queues.create` | L2 | ✔ | `cloudtasks.queues.create` | queue:Create | none | control |
+| `projects.locations.queues.delete` | L2 | ✔ | `cloudtasks.queues.delete` | queue:Delete | none | control |
+| `projects.locations.queues.get` | L2 | ✔ | `cloudtasks.queues.get` | queue:Read | none | control |
+| `projects.locations.queues.getIamPolicy` | L2 | ✔ | `cloudtasks.queues.getIamPolicy` | custom | none | control |
+| `projects.locations.queues.list` | L2 | ✔ | `cloudtasks.queues.list` | queue:List | none | control |
+| `projects.locations.queues.patch` | L2 | ✔ | `cloudtasks.queues.update` | queue:Update | none | control |
+| `projects.locations.queues.pause` | L2 | ✔ | `cloudtasks.queues.pause` | custom | none | control |
+| `projects.locations.queues.purge` | L2 | ✔ | `cloudtasks.queues.purge` | custom | none | control |
+| `projects.locations.queues.resume` | L2 | ✔ | `cloudtasks.queues.resume` | custom | none | control |
+| `projects.locations.queues.setIamPolicy` | L2 | ✔ | `cloudtasks.queues.setIamPolicy` | custom | none | control |
 | `projects.locations.queues.tasks.batchCreate` | L0 | — | `cloudtasks.tasks.batchCreate` | — | action | control |
 | `projects.locations.queues.tasks.batchDelete` | L0 | — | `cloudtasks.tasks.batchDelete` | — | action | control |
 | `projects.locations.queues.tasks.buffer` | L0 | — | `cloudtasks.tasks.buffer` | — | none | control |
@@ -6309,7 +6309,7 @@ Cloud Tasks — `mcle-svc-gcp-cloudtasks` — spec `specs/gcp/api/cloudtasks.v2.
 | `projects.locations.queues.tasks.get` | L2 | ✔ | `cloudtasks.tasks.get` | custom | none | data |
 | `projects.locations.queues.tasks.list` | L2 | ✔ | `cloudtasks.tasks.list` | custom | none | data |
 | `projects.locations.queues.tasks.run` | L2 | ✔ | `cloudtasks.tasks.run` | custom | none | data |
-| `projects.locations.queues.testIamPermissions` | L1 | ✔ | `cloudtasks.queues.testIamPermissions` | custom | none | control |
+| `projects.locations.queues.testIamPermissions` | L2 | ✔ | `cloudtasks.queues.testIamPermissions` | custom | none | control |
 | `projects.locations.updateCmekConfig` | L0 | — | `cloudtasks.updateCmekConfig` | — | none | control |
 
 ### gcp-cloudtrace
@@ -8207,30 +8207,30 @@ Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (disco
 | `projects.snapshots.setIamPolicy` | L0 | — | `pubsub.snapshots.setIamPolicy` | — | none | control |
 | `projects.snapshots.testIamPermissions` | L0 | — | `pubsub.snapshots.testIamPermissions` | — | none | control |
 | `projects.subscriptions.acknowledge` | L2 | ✔ | `pubsub.subscriptions.acknowledge` | custom | none | data |
-| `projects.subscriptions.create` | L1 | ✔ | `pubsub.subscriptions.create` | subscription:Create | none | control |
-| `projects.subscriptions.delete` | L1 | ✔ | `pubsub.subscriptions.delete` | subscription:Delete | none | control |
+| `projects.subscriptions.create` | L2 | ✔ | `pubsub.subscriptions.create` | subscription:Create | none | control |
+| `projects.subscriptions.delete` | L2 | ✔ | `pubsub.subscriptions.delete` | subscription:Delete | none | control |
 | `projects.subscriptions.detach` | L0 | — | `pubsub.subscriptions.detach` | — | none | control |
-| `projects.subscriptions.get` | L1 | ✔ | `pubsub.subscriptions.get` | subscription:Read | none | control |
-| `projects.subscriptions.getIamPolicy` | L1 | ✔ | `pubsub.subscriptions.getIamPolicy` | custom | none | control |
-| `projects.subscriptions.list` | L1 | ✔ | `pubsub.subscriptions.list` | subscription:List | none | control |
+| `projects.subscriptions.get` | L2 | ✔ | `pubsub.subscriptions.get` | subscription:Read | none | control |
+| `projects.subscriptions.getIamPolicy` | L2 | ✔ | `pubsub.subscriptions.getIamPolicy` | custom | none | control |
+| `projects.subscriptions.list` | L2 | ✔ | `pubsub.subscriptions.list` | subscription:List | none | control |
 | `projects.subscriptions.modifyAckDeadline` | L2 | ✔ | `pubsub.subscriptions.modifyAckDeadline` | custom | none | data |
 | `projects.subscriptions.modifyPushConfig` | L2 | ✔ | `pubsub.subscriptions.modifyPushConfig` | custom | none | data |
-| `projects.subscriptions.patch` | L1 | ✔ | `pubsub.subscriptions.update` | subscription:Update | none | control |
+| `projects.subscriptions.patch` | L2 | ✔ | `pubsub.subscriptions.update` | subscription:Update | none | control |
 | `projects.subscriptions.pull` | L2 | ✔ | `pubsub.subscriptions.pull` | custom | none | data |
 | `projects.subscriptions.seek` | L0 | — | `pubsub.subscriptions.seek` | — | none | control |
-| `projects.subscriptions.setIamPolicy` | L1 | ✔ | `pubsub.subscriptions.setIamPolicy` | custom | none | control |
-| `projects.subscriptions.testIamPermissions` | L1 | ✔ | `pubsub.subscriptions.testIamPermissions` | custom | none | control |
-| `projects.topics.create` | L1 | ✔ | `pubsub.topics.create` | topic:Create | none | control |
-| `projects.topics.delete` | L1 | ✔ | `pubsub.topics.delete` | topic:Delete | none | control |
-| `projects.topics.get` | L1 | ✔ | `pubsub.topics.get` | topic:Read | none | control |
-| `projects.topics.getIamPolicy` | L1 | ✔ | `pubsub.topics.getIamPolicy` | custom | none | control |
-| `projects.topics.list` | L1 | ✔ | `pubsub.topics.list` | topic:List | none | control |
-| `projects.topics.patch` | L1 | ✔ | `pubsub.topics.update` | topic:Update | none | control |
+| `projects.subscriptions.setIamPolicy` | L2 | ✔ | `pubsub.subscriptions.setIamPolicy` | custom | none | control |
+| `projects.subscriptions.testIamPermissions` | L2 | ✔ | `pubsub.subscriptions.testIamPermissions` | custom | none | control |
+| `projects.topics.create` | L2 | ✔ | `pubsub.topics.create` | topic:Create | none | control |
+| `projects.topics.delete` | L2 | ✔ | `pubsub.topics.delete` | topic:Delete | none | control |
+| `projects.topics.get` | L2 | ✔ | `pubsub.topics.get` | topic:Read | none | control |
+| `projects.topics.getIamPolicy` | L2 | ✔ | `pubsub.topics.getIamPolicy` | custom | none | control |
+| `projects.topics.list` | L2 | ✔ | `pubsub.topics.list` | topic:List | none | control |
+| `projects.topics.patch` | L2 | ✔ | `pubsub.topics.update` | topic:Update | none | control |
 | `projects.topics.publish` | L2 | ✔ | `pubsub.topics.publish` | custom | none | data |
-| `projects.topics.setIamPolicy` | L1 | ✔ | `pubsub.topics.setIamPolicy` | custom | none | control |
+| `projects.topics.setIamPolicy` | L2 | ✔ | `pubsub.topics.setIamPolicy` | custom | none | control |
 | `projects.topics.snapshots.list` | L0 | — | `pubsub.snapshots.list` | — | none | control |
 | `projects.topics.subscriptions.list` | L0 | — | `pubsub.subscriptions.list` | — | none | control |
-| `projects.topics.testIamPermissions` | L1 | ✔ | `pubsub.topics.testIamPermissions` | custom | none | control |
+| `projects.topics.testIamPermissions` | L2 | ✔ | `pubsub.topics.testIamPermissions` | custom | none | control |
 
 ### gcp-redis
 
