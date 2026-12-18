@@ -413,16 +413,40 @@ impl Compute {
             }
             "instance" => self.instance_defaults(ctx, project, &zone, body)?,
             "instanceGroupManager" => {
-                let Some(tpl) = body.get("instanceTemplate").and_then(Value::as_str) else {
+                let tpl_url = |t: &str| full_url(project, "global", "instanceTemplates", t);
+                let versioned: Vec<String> = body
+                    .get("versions")
+                    .and_then(Value::as_array)
+                    .map(|v| {
+                        v.iter()
+                            .filter_map(|e| e["instanceTemplate"].as_str().map(tpl_url))
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                let top = body
+                    .get("instanceTemplate")
+                    .and_then(Value::as_str)
+                    .map(tpl_url);
+                if top.is_none() && versioned.is_empty() {
                     return Err(error(
                         ErrorKind::InvalidArgument,
                         "required",
                         "Required field 'resource.instanceTemplate' not specified",
                     ));
-                };
-                let tpl = full_url(project, "global", "instanceTemplates", tpl);
-                self.get(ctx, &COLLS[9], tpl.strip_prefix(BASE).unwrap_or(&tpl))?;
-                body.insert("instanceTemplate".into(), json!(tpl));
+                }
+                for tpl in top.iter().chain(versioned.iter()) {
+                    self.get(ctx, &COLLS[9], tpl.strip_prefix(BASE).unwrap_or(tpl))?;
+                }
+                if let Some(tpl) = top {
+                    body.insert("instanceTemplate".into(), json!(tpl));
+                }
+                if let Some(vs) = body.get_mut("versions").and_then(Value::as_array_mut) {
+                    for e in vs {
+                        if let Some(t) = e["instanceTemplate"].as_str().map(tpl_url) {
+                            e["instanceTemplate"] = json!(t);
+                        }
+                    }
+                }
                 let name = body
                     .get("name")
                     .and_then(Value::as_str)
@@ -511,7 +535,9 @@ impl Compute {
                     if i == 0 {
                         name.clone()
                     } else {
-                        format!("{name}-{i}")
+                        let suffix = format!("-{i}");
+                        let keep = 63 - suffix.len();
+                        format!("{}{suffix}", &name[..name.len().min(keep)])
                     }
                 },
                 str::to_string,
@@ -719,7 +745,7 @@ impl Compute {
             "subnetwork" => {
                 let net = required("network")?;
                 let cidr = required("ipCidrRange")?;
-                if parse_cidr(cidr).is_none_or(|(_, bits)| !(8..=29).contains(&bits)) {
+                if parse_cidr(cidr).is_none_or(|(_, bits)| !(4..=29).contains(&bits)) {
                     return Err(error(
                         ErrorKind::InvalidArgument,
                         "invalid",
@@ -872,7 +898,13 @@ impl Compute {
                         .engine
                         .list(sb, "instanceGroupManager", &prefix)
                         .into_iter()
-                        .find(|g| g.body["instanceTemplate"] == rec.body["selfLink"])
+                        .find(|g| {
+                            g.body["instanceTemplate"] == rec.body["selfLink"]
+                                || g.body["versions"].as_array().is_some_and(|v| {
+                                    v.iter()
+                                        .any(|e| e["instanceTemplate"] == rec.body["selfLink"])
+                                })
+                        })
                     {
                         return Err(error(
                             ErrorKind::InvalidArgument,
@@ -912,6 +944,10 @@ impl Compute {
                                 o.insert(k.clone(), v.clone());
                             }
                         }
+                    }
+                    if coll.kind == "firewall" {
+                        o.entry("direction").or_insert(json!("INGRESS"));
+                        o.entry("priority").or_insert(json!(1000));
                     }
                     for f in ["network", "subnetwork"] {
                         if let Some(v) = o.get(f).and_then(Value::as_str) {
@@ -1073,7 +1109,7 @@ impl Compute {
                 let wanted = cidr.as_str().and_then(parse_cidr);
                 match (current, wanted) {
                     (Some((cip, cbits)), Some((nip, nbits)))
-                        if nbits < cbits && u32::from(nip) & (u32::MAX << (32 - nbits)) == u32::from(cip) & (u32::MAX << (32 - nbits)) => {}
+                        if (4..=29).contains(&nbits) && nbits < cbits && u32::from(nip) & (u32::MAX << (32 - nbits)) == u32::from(cip) & (u32::MAX << (32 - nbits)) => {}
                     _ => {
                         return Err(error(
                             ErrorKind::InvalidArgument,

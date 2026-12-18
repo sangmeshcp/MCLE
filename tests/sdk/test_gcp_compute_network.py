@@ -177,6 +177,7 @@ def test_firewall_lifecycle(fws):
     got = fws.get(project=P, firewall="allow-ssh")
     assert list(got.allowed[0].ports) == ["443"] and list(got.source_ranges) == ["0.0.0.0/0"]
     assert list(got.target_tags) == [] and got.disabled is False
+    assert got.priority == 1000 and got.direction == "INGRESS"
     with pytest.raises(ex.NotFound):
         fws.patch(project=P, firewall="missing", firewall_resource=compute_v1.Firewall(disabled=True))
     with pytest.raises(ex.NotFound):

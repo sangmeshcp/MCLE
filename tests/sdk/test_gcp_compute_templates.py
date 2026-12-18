@@ -88,3 +88,15 @@ def test_instance_group_manager_lifecycle(tpl, igm):
     with pytest.raises(ex.NotFound):
         igm.get(project=P, zone=Z, instance_group_manager="g1")
     tpl.delete(project=P, instance_template="gt").result()
+
+
+def test_instance_group_manager_versions_protect_template(tpl, igm):
+    tpl.insert(project=P, instance_template_resource=template("vt")).result()
+    url = f"projects/{P}/global/instanceTemplates/vt"
+    igm.insert(project=P, zone=Z, instance_group_manager_resource=compute_v1.InstanceGroupManager(
+        name="vg", base_instance_name="web",
+        versions=[compute_v1.InstanceGroupManagerVersion(instance_template=url)])).result()
+    with pytest.raises(ex.BadRequest):
+        tpl.delete(project=P, instance_template="vt")
+    igm.delete(project=P, zone=Z, instance_group_manager="vg").result()
+    tpl.delete(project=P, instance_template="vt").result()
