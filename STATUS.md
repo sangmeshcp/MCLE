@@ -410,7 +410,7 @@ Auto Scaling — `mcle-svc-aws-autoscaling` — spec `specs/aws/api/autoscaling.
 
 ### aws-cloudfront
 
-CloudFront — `mcle-svc-aws-cloudfront` — spec `specs/aws/api/cloudfront.json` (smithy, aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16 @ 2020-05-31), protocol `restXml`
+CloudFront — `mcle-svc-aws-cloudfront` — spec `specs/aws/api/cloudfront.json` (smithy, aws/api-models-aws@3d711031c80d8b198bf8f308d4e5cb446b28954b @ 2020-05-31), protocol `restXml`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -2100,7 +2100,7 @@ Application Load Balancer and Lambda function URL endpoints — `mcle-svc-aws-ht
 
 ### aws-iam
 
-IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-models-aws@a9108237cbd60de04f78683a4b17bc8908a259d6 @ 2010-05-08), protocol `awsQuery`
+IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-models-aws@3d711031c80d8b198bf8f308d4e5cb446b28954b @ 2010-05-08), protocol `awsQuery`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -2565,7 +2565,7 @@ Lambda — `mcle-svc-aws-lambda` — spec `specs/aws/api/lambda.json` (smithy, a
 
 ### aws-logs
 
-CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smithy, aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085 @ 2014-03-28), protocol `awsJson1_1`
+CloudWatch Logs — `mcle-svc-aws-logs` — spec `specs/aws/api/logs.json` (smithy, aws/api-models-aws@3d711031c80d8b198bf8f308d4e5cb446b28954b @ 2014-03-28), protocol `awsJson1_1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|

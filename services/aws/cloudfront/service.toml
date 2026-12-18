@@ -8,7 +8,7 @@ owners = ["@mcle/aws"]
 facade = "custom"
 
 [service.api]
-source = "aws/api-models-aws@81e275e7532ce51dbbd1af7b0c15491dc4d39b16"
+source = "aws/api-models-aws@3d711031c80d8b198bf8f308d4e5cb446b28954b"
 format = "smithy"
 spec = "specs/aws/api/cloudfront.json"
 version = "2020-05-31"
