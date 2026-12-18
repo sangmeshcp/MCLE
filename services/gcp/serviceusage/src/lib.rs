@@ -29,6 +29,30 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     })
 }
 
+const BATCH_LIMIT: usize = 20;
+
+fn invalid(msg: String) -> CloudError {
+    CloudError::invalid(msg).with_code("INVALID_ARGUMENT")
+}
+
+fn valid_service(svc: &str) -> bool {
+    svc.contains('.')
+        && svc.len() <= 253
+        && svc
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'.' || b == b'-')
+        && !svc.starts_with(['.', '-'])
+        && !svc.ends_with(['.', '-'])
+}
+
+fn check_service(svc: &str) -> Result<(), CloudError> {
+    if valid_service(svc) {
+        Ok(())
+    } else {
+        Err(invalid(format!("Invalid service name '{svc}'.")))
+    }
+}
+
 impl ServiceUsage {
     fn view(&self, ctx: &RequestContext, parent: &str, svc: &str) -> Value {
         let name = format!("{parent}/services/{svc}");
@@ -107,6 +131,12 @@ impl ServiceFacade for ServiceUsage {
             input.param("v1Id1").unwrap_or_default()
         );
         let svc = input.param("servicesId").unwrap_or_default();
+        if matches!(
+            meta.name,
+            "services.get" | "services.enable" | "services.disable"
+        ) {
+            check_service(svc)?;
+        }
         Ok(match meta.name {
             "services.get" => OpOutput::json(self.view(ctx, &parent, svc)),
             "services.enable" => {
@@ -122,22 +152,49 @@ impl ServiceFacade for ServiceUsage {
                 )
             }
             "services.batchEnable" => {
+                let ids: Vec<&str> = input.body["serviceIds"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .collect();
+                if ids.is_empty() || ids.len() > BATCH_LIMIT {
+                    return Err(invalid(format!(
+                        "serviceIds must contain between 1 and {BATCH_LIMIT} services."
+                    )));
+                }
+                for id in &ids {
+                    check_service(id)?;
+                }
                 let mut services = Vec::new();
-                for id in input.body["serviceIds"].as_array().into_iter().flatten() {
-                    services.push(self.set(ctx, &parent, id.as_str().unwrap_or_default(), true)?);
+                for id in ids {
+                    services.push(self.set(ctx, &parent, id, true)?);
                 }
                 self.operation(json!({"@type": format!("{TYPES}.BatchEnableServicesResponse"), "services": services}))
             }
             "services.batchGet" => {
-                let services: Vec<Value> = input
+                let names: Vec<&str> = input
                     .query
                     .iter()
                     .filter(|(k, _)| k == "names")
-                    .map(|(_, n)| {
-                        let svc = n.rsplit('/').next().unwrap_or_default();
-                        self.view(ctx, &parent, svc)
-                    })
+                    .map(|(_, n)| n.as_str())
                     .collect();
+                if names.len() > BATCH_LIMIT {
+                    return Err(invalid(format!(
+                        "names must contain at most {BATCH_LIMIT} services."
+                    )));
+                }
+                let mut services = Vec::new();
+                for n in names {
+                    let svc = n.rsplit('/').next().unwrap_or_default();
+                    if n != format!("{parent}/services/{svc}") {
+                        return Err(invalid(format!(
+                            "Service name '{n}' does not belong to '{parent}'."
+                        )));
+                    }
+                    check_service(svc)?;
+                    services.push(self.view(ctx, &parent, svc));
+                }
                 OpOutput::json(json!({"services": services}))
             }
             "services.list" => {

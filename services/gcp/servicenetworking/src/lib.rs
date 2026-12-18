@@ -39,6 +39,28 @@ fn peering(service: &str) -> String {
     service.replace('.', "-")
 }
 
+fn invalid(msg: &str) -> CloudError {
+    CloudError::new(ErrorKind::InvalidArgument, msg).with_code("INVALID_ARGUMENT")
+}
+
+fn valid_network(network: &str) -> bool {
+    let parts: Vec<&str> = network.split('/').collect();
+    parts.len() == 5
+        && parts[0] == "projects"
+        && parts[2] == "global"
+        && parts[3] == "networks"
+        && !parts[1].is_empty()
+        && !parts[4].is_empty()
+}
+
+fn not_found(network: &str) -> CloudError {
+    CloudError::new(
+        ErrorKind::NotFound,
+        format!("Connection for network '{network}' was not found"),
+    )
+    .with_code("NOT_FOUND")
+}
+
 impl ServiceNetworking {
     fn service(input: &OpInput) -> String {
         input.param("servicesId").unwrap_or_default().to_string()
@@ -84,11 +106,12 @@ impl ServiceNetworking {
             "services.connections.create" => {
                 let network = input.body["network"].as_str().unwrap_or_default();
                 if network.is_empty() {
-                    return Err(CloudError::new(
-                        ErrorKind::InvalidArgument,
-                        "Field 'network' is required.",
-                    )
-                    .with_code("INVALID_ARGUMENT"));
+                    return Err(invalid("Field 'network' is required."));
+                }
+                if !valid_network(network) {
+                    return Err(invalid(
+                        "Field 'network' must be projects/{project}/global/networks/{network}.",
+                    ));
                 }
                 let service = Self::service(input);
                 let mut body = input.body.clone();
@@ -122,13 +145,9 @@ impl ServiceNetworking {
             }
             "services.connections.patch" => {
                 let network = input.body["network"].as_str().unwrap_or_default();
-                let rec = self.find(ctx, input, network).ok_or_else(|| {
-                    CloudError::new(
-                        ErrorKind::NotFound,
-                        format!("Connection for network '{network}' was not found"),
-                    )
-                    .with_code("NOT_FOUND")
-                })?;
+                let rec = self
+                    .find(ctx, input, network)
+                    .ok_or_else(|| not_found(network))?;
                 let mut body = rec.body.clone();
                 let mask = input.query("updateMask").unwrap_or("reservedPeeringRanges");
                 for field in mask.split(',') {
@@ -147,9 +166,13 @@ impl ServiceNetworking {
             }
             "services.connections.deleteConnection" => {
                 let network = input.body["consumerNetwork"].as_str().unwrap_or_default();
-                if let Some(rec) = self.find(ctx, input, network) {
-                    self.engine.delete(sb, CONNECTION, &rec.id);
+                if network.is_empty() {
+                    return Err(invalid("Field 'consumerNetwork' is required."));
                 }
+                let rec = self
+                    .find(ctx, input, network)
+                    .ok_or_else(|| not_found(network))?;
+                self.engine.delete(sb, CONNECTION, &rec.id);
                 self.operation(
                     ctx,
                     json!({"@type": "type.googleapis.com/google.protobuf.Empty"}),

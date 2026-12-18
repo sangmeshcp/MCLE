@@ -78,3 +78,7 @@ azure-mgmt-apimanagement
 azure-mgmt-appcontainers
 azure-mgmt-cognitiveservices
 azure-mgmt-keyvault
+google-cloud-bigquery
+google-cloud-container
+google-cloud-service-usage
+google-cloud-vpc-access

@@ -19,7 +19,7 @@ plane = "control"
 
 [ops."projects.locations.getServerConfig"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.operations.get"]
 custom = true
@@ -31,52 +31,52 @@ level = "L1"
 
 [ops."projects.locations.clusters.create"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.update"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.delete"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.setResourceLabels"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.nodePools.create"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.nodePools.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.nodePools.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.nodePools.update"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.nodePools.delete"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.nodePools.setSize"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.clusters.nodePools.setManagement"]
 custom = true
-level = "L1"
+level = "L2"

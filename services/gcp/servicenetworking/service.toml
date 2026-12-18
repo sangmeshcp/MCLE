@@ -19,19 +19,19 @@ plane = "control"
 
 [ops."services.connections.create"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."services.connections.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."services.connections.patch"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."services.connections.deleteConnection"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."operations.get"]
 custom = true

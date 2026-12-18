@@ -19,24 +19,24 @@ plane = "control"
 
 [ops."services.enable"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."services.disable"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."services.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."services.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."services.batchEnable"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."services.batchGet"]
 custom = true
-level = "L1"
+level = "L2"

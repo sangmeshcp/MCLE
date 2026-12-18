@@ -57,6 +57,19 @@ fn merge(dst: &mut Value, src: &Value) {
     }
 }
 
+fn valid_name(name: &str) -> bool {
+    let b = name.as_bytes();
+    (1..=40).contains(&b.len())
+        && b[0].is_ascii_lowercase()
+        && b[b.len() - 1] != b'-'
+        && b.iter()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || *c == b'-')
+}
+
+fn invalid(msg: impl Into<String>) -> CloudError {
+    error(ErrorKind::InvalidArgument, "INVALID_ARGUMENT", msg)
+}
+
 fn is_zone(location: &str) -> bool {
     location.matches('-').count() == 2
 }
@@ -238,11 +251,10 @@ impl Container {
         let req = &input.body["cluster"];
         let name = req["name"].as_str().unwrap_or_default().to_string();
         if name.is_empty() {
-            return Err(error(
-                ErrorKind::InvalidArgument,
-                "INVALID_ARGUMENT",
-                "Cluster.name must be provided.",
-            ));
+            return Err(invalid("Cluster.name must be provided."));
+        }
+        if !valid_name(&name) {
+            return Err(invalid(format!("Invalid cluster name: {name}.")));
         }
         let region = region_of(&location).to_string();
         let zones: Vec<String> = if is_zone(&location) {
@@ -340,6 +352,9 @@ impl Container {
         });
         let mut built = Vec::new();
         for p in &pools {
+            if let Some(n) = p["name"].as_str().filter(|n| !valid_name(n)) {
+                return Err(invalid(format!("Invalid node pool name: {n}.")));
+            }
             let mut p = p.clone();
             if p["config"].is_null() {
                 if let Some(o) = p.as_object_mut() {
@@ -484,6 +499,14 @@ impl Container {
             "clusters.setResourceLabels" => {
                 let rec = self.cluster(ctx, input)?;
                 let mut body = rec.body.clone();
+                let fp = input.body["labelFingerprint"].as_str().unwrap_or_default();
+                if !fp.is_empty() && fp != body["labelFingerprint"].as_str().unwrap_or_default() {
+                    return Err(error(
+                        ErrorKind::Conflict,
+                        "ABORTED",
+                        "Label fingerprint does not match the current value; read the cluster again and retry.",
+                    ));
+                }
                 body["resourceLabels"] = input.body["resourceLabels"].clone();
                 body["labelFingerprint"] =
                     json!(self.host.ids.pick_alphabet(8, b"0123456789abcdef"));
@@ -504,6 +527,12 @@ impl Container {
                 let rec = self.cluster(ctx, input)?;
                 let req = &input.body["nodePool"];
                 let name = req["name"].as_str().unwrap_or_default();
+                if name.is_empty() {
+                    return Err(invalid("NodePool.name must be provided."));
+                }
+                if !valid_name(name) {
+                    return Err(invalid(format!("Invalid node pool name: {name}.")));
+                }
                 if rec.body["nodePools"]
                     .as_array()
                     .is_some_and(|a| a.iter().any(|p| p["name"] == name))
@@ -568,7 +597,11 @@ impl Container {
                 self.operation(ctx, input, "DELETE_NODE_POOL", &target)?
             }
             "clusters.nodePools.setSize" => {
-                let n = input.body["nodeCount"].as_u64().unwrap_or(0);
+                let n = input.body["nodeCount"].as_i64().unwrap_or(0);
+                if n < 0 {
+                    return Err(invalid("nodeCount must not be negative."));
+                }
+                let n = n as u64;
                 self.with_pool(ctx, input, "SET_NODE_POOL_SIZE", |s, p| {
                     for url in p["instanceGroupUrls"].as_array().into_iter().flatten() {
                         if let Some(u) = url.as_str() {
@@ -614,12 +647,15 @@ impl Container {
                         p["config"]["imageType"] = json!(i);
                     }
                     for (k, v) in patch.as_object().into_iter().flatten() {
-                        if p["config"].get(k).is_some()
-                            || k == "labels"
-                            || k == "tags"
-                            || k == "taints"
-                            || k == "resourceLabels"
-                        {
+                        let wrapped = match k.as_str() {
+                            "labels" | "resourceLabels" => Some("labels"),
+                            "tags" => Some("tags"),
+                            "taints" => Some("taints"),
+                            _ => None,
+                        };
+                        if let Some(inner) = wrapped {
+                            p["config"][k] = v.get(inner).cloned().unwrap_or_else(|| v.clone());
+                        } else if p["config"].get(k).is_some() {
                             p["config"][k] = v.clone();
                         } else {
                             p[k] = v.clone();

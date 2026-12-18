@@ -84,7 +84,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 5 | 9 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 1 | 40 | 0 | 459/459 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T0 | custom | 76 | 55 | 1 | 20 | 0 | 76/76 |
-| gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
+| gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 0 | 12 | 0 | 48/48 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T0 | custom | 32 | 11 | 4 | 17 | 0 | 32/32 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 55 | 2 | 30 | 0 | 87/87 |
 | gcp | [Resource Manager (projects and project IAM policy)](#gcp-cloudresourcemanager) | T0 | custom | 42 | 34 | 0 | 8 | 0 | 42/42 |
@@ -93,7 +93,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Trace](#gcp-cloudtrace) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | gcp | [Cloud Trace API v1](#gcp-cloudtracev1) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 4 | 71 | 0 | 1025/1025 |
-| gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 16 | 0 | 0 | 71/71 |
+| gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 2 | 14 | 0 | 71/71 |
 | gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T0 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
 | gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 0 | 14 | 0 | 51/51 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 46 | 0 | 14 | 0 | 60/60 |
@@ -111,12 +111,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Run](#gcp-run) | T0 | custom | 60 | 52 | 0 | 8 | 0 | 60/60 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T0 | custom | 76 | 73 | 0 | 3 | 0 | 76/76 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 17 | 13 | 0 | 45/45 |
-| gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 5 | 0 | 0 | 29/29 |
-| gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
+| gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 1 | 4 | 0 | 29/29 |
+| gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 0 | 6 | 0 | 10/10 |
 | gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 92 | 71 | 0 | 21 | 0 | 92/92 |
 | gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 89 | 64 | 1 | 24 | 0 | 89/89 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
-| gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
+| gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 0 | 5 | 0 | 8/8 |
 | ibm | [App Configuration](#ibm-appconfiguration) | T0 | custom | 29 | 0 | 28 | 1 | 0 | 29/29 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
@@ -6027,13 +6027,13 @@ BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `datasets.delete` | L1 | ✔ | `bigquery.datasets.delete` | custom | none | control |
-| `datasets.get` | L1 | ✔ | `bigquery.datasets.get` | custom | none | control |
-| `datasets.insert` | L1 | ✔ | `bigquery.datasets.insert` | custom | none | control |
-| `datasets.list` | L1 | ✔ | `bigquery.datasets.list` | custom | none | control |
-| `datasets.patch` | L1 | ✔ | `bigquery.datasets.update` | custom | none | control |
+| `datasets.delete` | L2 | ✔ | `bigquery.datasets.delete` | custom | none | control |
+| `datasets.get` | L2 | ✔ | `bigquery.datasets.get` | custom | none | control |
+| `datasets.insert` | L2 | ✔ | `bigquery.datasets.insert` | custom | none | control |
+| `datasets.list` | L2 | ✔ | `bigquery.datasets.list` | custom | none | control |
+| `datasets.patch` | L2 | ✔ | `bigquery.datasets.update` | custom | none | control |
 | `datasets.undelete` | L0 | — | `bigquery.datasets.undelete` | — | none | control |
-| `datasets.update` | L1 | ✔ | `bigquery.datasets.update` | custom | none | control |
+| `datasets.update` | L2 | ✔ | `bigquery.datasets.update` | custom | none | control |
 | `jobs.cancel` | L0 | — | `bigquery.jobs.cancel` | — | none | control |
 | `jobs.delete` | L0 | — | `bigquery.jobs.delete` | — | none | control |
 | `jobs.get` | L0 | — | `bigquery.jobs.get` | — | none | control |
@@ -6066,15 +6066,15 @@ BigQuery — `mcle-svc-gcp-bigquery` — spec `specs/gcp/api/bigquery.v2.json` (
 | `rowAccessPolicies.update` | L0 | — | `bigquery.rowAccessPolicies.update` | — | none | control |
 | `tabledata.insertAll` | L0 | — | `bigquery.tabledata.insertAll` | — | none | control |
 | `tabledata.list` | L0 | — | `bigquery.tabledata.list` | — | none | control |
-| `tables.delete` | L1 | ✔ | `bigquery.tables.delete` | custom | none | control |
-| `tables.get` | L1 | ✔ | `bigquery.tables.get` | custom | none | control |
+| `tables.delete` | L2 | ✔ | `bigquery.tables.delete` | custom | none | control |
+| `tables.get` | L2 | ✔ | `bigquery.tables.get` | custom | none | control |
 | `tables.getIamPolicy` | L0 | — | `bigquery.tables.getIamPolicy` | — | none | control |
-| `tables.insert` | L1 | ✔ | `bigquery.tables.insert` | custom | none | control |
-| `tables.list` | L1 | ✔ | `bigquery.tables.list` | custom | none | control |
-| `tables.patch` | L1 | ✔ | `bigquery.tables.update` | custom | none | control |
+| `tables.insert` | L2 | ✔ | `bigquery.tables.insert` | custom | none | control |
+| `tables.list` | L2 | ✔ | `bigquery.tables.list` | custom | none | control |
+| `tables.patch` | L2 | ✔ | `bigquery.tables.update` | custom | none | control |
 | `tables.setIamPolicy` | L0 | — | `bigquery.tables.setIamPolicy` | — | none | control |
 | `tables.testIamPermissions` | L0 | — | `bigquery.tables.testIamPermissions` | — | none | control |
-| `tables.update` | L1 | ✔ | `bigquery.tables.update` | custom | none | control |
+| `tables.update` | L2 | ✔ | `bigquery.tables.update` | custom | none | control |
 
 ### gcp-cloudfunctions
 
@@ -7373,23 +7373,23 @@ Google Kubernetes Engine — `mcle-svc-gcp-container` — spec `specs/gcp/api/co
 | `projects.locations.clusters.checkAutopilotCompatibility` | L0 | — | `container.clusters.checkAutopilotCompatibility` | — | none | control |
 | `projects.locations.clusters.completeControlPlaneUpgrade` | L0 | — | `container.clusters.completeControlPlaneUpgrade` | — | action | control |
 | `projects.locations.clusters.completeIpRotation` | L0 | — | `container.clusters.completeIpRotation` | — | action | control |
-| `projects.locations.clusters.create` | L1 | ✔ | `container.clusters.create` | custom | create | control |
-| `projects.locations.clusters.delete` | L1 | ✔ | `container.clusters.delete` | custom | delete | control |
+| `projects.locations.clusters.create` | L2 | ✔ | `container.clusters.create` | custom | create | control |
+| `projects.locations.clusters.delete` | L2 | ✔ | `container.clusters.delete` | custom | delete | control |
 | `projects.locations.clusters.fetchClusterUpgradeInfo` | L0 | — | `container.clusters.fetchClusterUpgradeInfo` | — | none | control |
-| `projects.locations.clusters.get` | L1 | ✔ | `container.clusters.get` | custom | none | control |
+| `projects.locations.clusters.get` | L2 | ✔ | `container.clusters.get` | custom | none | control |
 | `projects.locations.clusters.getJwks` | L0 | — | `container.clusters.getJwks` | — | none | control |
-| `projects.locations.clusters.list` | L1 | ✔ | `container.clusters.list` | custom | none | control |
+| `projects.locations.clusters.list` | L2 | ✔ | `container.clusters.list` | custom | none | control |
 | `projects.locations.clusters.nodePools.completeUpgrade` | L0 | — | `container.nodePools.completeUpgrade` | — | none | control |
-| `projects.locations.clusters.nodePools.create` | L1 | ✔ | `container.nodePools.create` | custom | create | control |
-| `projects.locations.clusters.nodePools.delete` | L1 | ✔ | `container.nodePools.delete` | custom | delete | control |
+| `projects.locations.clusters.nodePools.create` | L2 | ✔ | `container.nodePools.create` | custom | create | control |
+| `projects.locations.clusters.nodePools.delete` | L2 | ✔ | `container.nodePools.delete` | custom | delete | control |
 | `projects.locations.clusters.nodePools.fetchNodePoolUpgradeInfo` | L0 | — | `container.nodePools.fetchNodePoolUpgradeInfo` | — | none | control |
-| `projects.locations.clusters.nodePools.get` | L1 | ✔ | `container.nodePools.get` | custom | none | control |
-| `projects.locations.clusters.nodePools.list` | L1 | ✔ | `container.nodePools.list` | custom | none | control |
+| `projects.locations.clusters.nodePools.get` | L2 | ✔ | `container.nodePools.get` | custom | none | control |
+| `projects.locations.clusters.nodePools.list` | L2 | ✔ | `container.nodePools.list` | custom | none | control |
 | `projects.locations.clusters.nodePools.rollback` | L0 | — | `container.nodePools.rollback` | — | action | control |
 | `projects.locations.clusters.nodePools.setAutoscaling` | L0 | — | `container.nodePools.setAutoscaling` | — | action | control |
-| `projects.locations.clusters.nodePools.setManagement` | L1 | ✔ | `container.nodePools.setManagement` | custom | action | control |
-| `projects.locations.clusters.nodePools.setSize` | L1 | ✔ | `container.nodePools.setSize` | custom | action | control |
-| `projects.locations.clusters.nodePools.update` | L1 | ✔ | `container.nodePools.update` | custom | update | control |
+| `projects.locations.clusters.nodePools.setManagement` | L2 | ✔ | `container.nodePools.setManagement` | custom | action | control |
+| `projects.locations.clusters.nodePools.setSize` | L2 | ✔ | `container.nodePools.setSize` | custom | action | control |
+| `projects.locations.clusters.nodePools.update` | L2 | ✔ | `container.nodePools.update` | custom | update | control |
 | `projects.locations.clusters.setAddons` | L0 | — | `container.clusters.setAddons` | — | action | control |
 | `projects.locations.clusters.setLegacyAbac` | L0 | — | `container.clusters.setLegacyAbac` | — | action | control |
 | `projects.locations.clusters.setLocations` | L0 | — | `container.clusters.setLocations` | — | action | control |
@@ -7398,12 +7398,12 @@ Google Kubernetes Engine — `mcle-svc-gcp-container` — spec `specs/gcp/api/co
 | `projects.locations.clusters.setMasterAuth` | L0 | — | `container.clusters.setMasterAuth` | — | action | control |
 | `projects.locations.clusters.setMonitoring` | L0 | — | `container.clusters.setMonitoring` | — | action | control |
 | `projects.locations.clusters.setNetworkPolicy` | L0 | — | `container.clusters.setNetworkPolicy` | — | action | control |
-| `projects.locations.clusters.setResourceLabels` | L1 | ✔ | `container.clusters.setResourceLabels` | custom | action | control |
+| `projects.locations.clusters.setResourceLabels` | L2 | ✔ | `container.clusters.setResourceLabels` | custom | action | control |
 | `projects.locations.clusters.startIpRotation` | L0 | — | `container.clusters.startIpRotation` | — | action | control |
-| `projects.locations.clusters.update` | L1 | ✔ | `container.clusters.update` | custom | update | control |
+| `projects.locations.clusters.update` | L2 | ✔ | `container.clusters.update` | custom | update | control |
 | `projects.locations.clusters.updateMaster` | L0 | — | `container.clusters.updateMaster` | — | action | control |
 | `projects.locations.clusters.well-known.getOpenid-configuration` | L0 | — | `container.well-known.getOpenid-configuration` | — | none | control |
-| `projects.locations.getServerConfig` | L1 | ✔ | `container.getServerConfig` | custom | none | control |
+| `projects.locations.getServerConfig` | L2 | ✔ | `container.getServerConfig` | custom | none | control |
 | `projects.locations.operations.cancel` | L0 | — | `container.operations.cancel` | — | none | control |
 | `projects.locations.operations.get` | L1 | ✔ | `container.operations.get` | custom | action | control |
 | `projects.locations.operations.list` | L1 | ✔ | `container.operations.list` | custom | none | control |
@@ -8499,10 +8499,10 @@ Service Networking — `mcle-svc-gcp-servicenetworking` — spec `specs/gcp/api/
 | `operations.get` | L1 | ✔ | `servicenetworking.operations.get` | custom | action | control |
 | `operations.list` | L0 | — | `servicenetworking.operations.list` | — | none | control |
 | `services.addSubnetwork` | L0 | — | `servicenetworking.services.addSubnetwork` | — | action | control |
-| `services.connections.create` | L1 | ✔ | `servicenetworking.connections.create` | custom | create | control |
-| `services.connections.deleteConnection` | L1 | ✔ | `servicenetworking.connections.deleteConnection` | custom | action | control |
-| `services.connections.list` | L1 | ✔ | `servicenetworking.connections.list` | custom | none | control |
-| `services.connections.patch` | L1 | ✔ | `servicenetworking.connections.update` | custom | update | control |
+| `services.connections.create` | L2 | ✔ | `servicenetworking.connections.create` | custom | create | control |
+| `services.connections.deleteConnection` | L2 | ✔ | `servicenetworking.connections.deleteConnection` | custom | action | control |
+| `services.connections.list` | L2 | ✔ | `servicenetworking.connections.list` | custom | none | control |
+| `services.connections.patch` | L2 | ✔ | `servicenetworking.connections.update` | custom | update | control |
 | `services.disableVpcServiceControls` | L0 | — | `servicenetworking.services.disableVpcServiceControls` | — | action | control |
 | `services.dnsRecordSets.add` | L0 | — | `servicenetworking.dnsRecordSets.add` | — | action | control |
 | `services.dnsRecordSets.get` | L0 | — | `servicenetworking.dnsRecordSets.get` | — | none | control |
@@ -8534,12 +8534,12 @@ Service Usage — `mcle-svc-gcp-serviceusage` — spec `specs/gcp/api/serviceusa
 | `operations.delete` | L0 | — | `serviceusage.operations.delete` | — | none | control |
 | `operations.get` | L0 | — | `serviceusage.operations.get` | — | action | control |
 | `operations.list` | L0 | — | `serviceusage.operations.list` | — | none | control |
-| `services.batchEnable` | L1 | ✔ | `serviceusage.services.batchEnable` | custom | action | control |
-| `services.batchGet` | L1 | ✔ | `serviceusage.services.batchGet` | custom | none | control |
-| `services.disable` | L1 | ✔ | `serviceusage.services.disable` | custom | action | control |
-| `services.enable` | L1 | ✔ | `serviceusage.services.enable` | custom | action | control |
-| `services.get` | L1 | ✔ | `serviceusage.services.get` | custom | none | control |
-| `services.list` | L1 | ✔ | `serviceusage.services.list` | custom | none | control |
+| `services.batchEnable` | L2 | ✔ | `serviceusage.services.batchEnable` | custom | action | control |
+| `services.batchGet` | L2 | ✔ | `serviceusage.services.batchGet` | custom | none | control |
+| `services.disable` | L2 | ✔ | `serviceusage.services.disable` | custom | action | control |
+| `services.enable` | L2 | ✔ | `serviceusage.services.enable` | custom | action | control |
+| `services.get` | L2 | ✔ | `serviceusage.services.get` | custom | none | control |
+| `services.list` | L2 | ✔ | `serviceusage.services.list` | custom | none | control |
 
 ### gcp-sql
 
@@ -8754,11 +8754,11 @@ Serverless VPC Access — `mcle-svc-gcp-vpcaccess` — spec `specs/gcp/api/vpcac
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
-| `projects.locations.connectors.create` | L1 | ✔ | `vpcaccess.connectors.create` | connector:Create | create | control |
-| `projects.locations.connectors.delete` | L1 | ✔ | `vpcaccess.connectors.delete` | connector:Delete | delete | control |
-| `projects.locations.connectors.get` | L1 | ✔ | `vpcaccess.connectors.get` | connector:Read | none | control |
-| `projects.locations.connectors.list` | L1 | ✔ | `vpcaccess.connectors.list` | connector:List | none | control |
-| `projects.locations.connectors.patch` | L1 | ✔ | `vpcaccess.connectors.update` | connector:Update | update | control |
+| `projects.locations.connectors.create` | L2 | ✔ | `vpcaccess.connectors.create` | connector:Create | create | control |
+| `projects.locations.connectors.delete` | L2 | ✔ | `vpcaccess.connectors.delete` | connector:Delete | delete | control |
+| `projects.locations.connectors.get` | L2 | ✔ | `vpcaccess.connectors.get` | connector:Read | none | control |
+| `projects.locations.connectors.list` | L2 | ✔ | `vpcaccess.connectors.list` | connector:List | none | control |
+| `projects.locations.connectors.patch` | L2 | ✔ | `vpcaccess.connectors.update` | connector:Update | update | control |
 | `projects.locations.list` | L0 | — | `vpcaccess.list` | — | none | control |
 | `projects.locations.operations.get` | L0 | — | `vpcaccess.operations.get` | — | action | control |
 | `projects.locations.operations.list` | L0 | — | `vpcaccess.operations.list` | — | none | control |
