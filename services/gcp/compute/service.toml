@@ -19,239 +19,239 @@ plane = "control"
 
 [ops."networks.insert"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."networks.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."networks.delete"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."networks.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."networks.patch"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."subnetworks.insert"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."subnetworks.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."subnetworks.delete"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."subnetworks.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."subnetworks.patch"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."subnetworks.expandIpCidrRange"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."subnetworks.setPrivateIpGoogleAccess"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."firewalls.insert"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."firewalls.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."firewalls.delete"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."firewalls.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."firewalls.patch"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."firewalls.update"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."addresses.insert"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."addresses.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."addresses.delete"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."addresses.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."addresses.setLabels"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."globalAddresses.insert"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."globalAddresses.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."globalAddresses.delete"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."globalAddresses.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."globalAddresses.setLabels"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."routers.insert"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."routers.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."routers.delete"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."routers.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."routers.patch"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."routers.update"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."routers.getRouterStatus"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."disks.insert"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."disks.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."disks.delete"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."disks.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."disks.resize"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."disks.setLabels"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.insert"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.delete"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.setLabels"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.setMetadata"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.setTags"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.start"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.stop"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.setMachineType"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.setDeletionProtection"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.attachDisk"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.detachDisk"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instances.update"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instanceTemplates.insert"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instanceTemplates.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instanceTemplates.delete"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instanceTemplates.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."images.get"]
 custom = true
@@ -267,11 +267,11 @@ level = "L1"
 
 [ops."zones.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."regions.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.get"]
 custom = true
@@ -279,40 +279,40 @@ level = "L1"
 
 [ops."globalOperations.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."globalOperations.wait"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."regionOperations.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."regionOperations.wait"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."zoneOperations.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."zoneOperations.wait"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instanceGroupManagers.insert"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instanceGroupManagers.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instanceGroupManagers.list"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."instanceGroupManagers.delete"]
 custom = true
-level = "L1"
+level = "L2"
