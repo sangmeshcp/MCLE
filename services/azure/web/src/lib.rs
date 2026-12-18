@@ -389,7 +389,12 @@ impl Web {
         let engine = self.generic.engine();
         if let Some(rec) = engine.get(&ctx.sandbox, SITE, &site.to_ascii_lowercase()) {
             let mut b = rec.body.clone();
-            b["properties"]["siteConfig"] = web.clone();
+            let mut sc = web.clone();
+            if let Some(o) = sc.as_object_mut() {
+                o.remove("appSettings");
+                o.remove("connectionStrings");
+            }
+            b["properties"]["siteConfig"] = sc;
             engine.replace(&ctx.sandbox, rec, b)?;
         }
         Ok(())

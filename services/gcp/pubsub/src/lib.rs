@@ -70,7 +70,7 @@ fn paginate(out: &mut OpOutput, input: &OpInput, field: &str) {
         .and_then(|t| t.parse::<usize>().ok())
         .unwrap_or(0)
         .min(items.len());
-    let end = (start + size).min(items.len());
+    let end = start.saturating_add(size).min(items.len());
     v[field] = serde_json::Value::Array(items[start..end].to_vec());
     if end < items.len() {
         v["nextPageToken"] = serde_json::Value::String(end.to_string());

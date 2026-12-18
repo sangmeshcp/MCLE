@@ -1,6 +1,6 @@
-# verifies(L2): gcp/iam: projects.roles.create, projects.roles.get, projects.roles.list, projects.roles.patch
-# verifies(L2): gcp/iam: projects.locations.workloadIdentityPools.create, projects.locations.workloadIdentityPools.get, projects.locations.workloadIdentityPools.list, projects.locations.workloadIdentityPools.patch
-# verifies(L2): gcp/iam: projects.locations.workloadIdentityPools.providers.create, projects.locations.workloadIdentityPools.providers.get, projects.locations.workloadIdentityPools.providers.list, projects.locations.workloadIdentityPools.providers.patch
+# verifies(L1): gcp/iam: projects.roles.create, projects.roles.get, projects.roles.list, projects.roles.patch
+# verifies(L1): gcp/iam: projects.locations.workloadIdentityPools.create, projects.locations.workloadIdentityPools.get, projects.locations.workloadIdentityPools.list, projects.locations.workloadIdentityPools.patch
+# verifies(L1): gcp/iam: projects.locations.workloadIdentityPools.providers.create, projects.locations.workloadIdentityPools.providers.get, projects.locations.workloadIdentityPools.providers.list, projects.locations.workloadIdentityPools.providers.patch
 import pytest
 import requests
 

@@ -97,19 +97,19 @@ level = "L2"
 
 [ops."projects.locations.workloadIdentityPools.create"]
 crud = "workload_identity_pool:create"
-level = "L2"
+level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.get"]
 crud = "workload_identity_pool:read"
-level = "L2"
+level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.list"]
 crud = "workload_identity_pool:list"
-level = "L2"
+level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.patch"]
 crud = "workload_identity_pool:update"
-level = "L2"
+level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.delete"]
 crud = "workload_identity_pool:delete"
@@ -117,19 +117,19 @@ level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.providers.create"]
 crud = "workload_identity_pool_provider:create"
-level = "L2"
+level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.providers.get"]
 crud = "workload_identity_pool_provider:read"
-level = "L2"
+level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.providers.list"]
 crud = "workload_identity_pool_provider:list"
-level = "L2"
+level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.providers.patch"]
 crud = "workload_identity_pool_provider:update"
-level = "L2"
+level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.providers.delete"]
 crud = "workload_identity_pool_provider:delete"
@@ -141,19 +141,19 @@ level = "L1"
 
 [ops."projects.roles.create"]
 crud = "project_role:create"
-level = "L2"
+level = "L1"
 
 [ops."projects.roles.get"]
 crud = "project_role:read"
-level = "L2"
+level = "L1"
 
 [ops."projects.roles.list"]
 crud = "project_role:list"
-level = "L2"
+level = "L1"
 
 [ops."projects.roles.patch"]
 crud = "project_role:update"
-level = "L2"
+level = "L1"
 
 [ops."projects.roles.delete"]
 crud = "project_role:delete"

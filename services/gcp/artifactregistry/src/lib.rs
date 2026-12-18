@@ -82,7 +82,7 @@ fn page<T: Clone>(items: &[T], input: &OpInput) -> (Vec<T>, Option<String>) {
         .and_then(|t| t.parse().ok())
         .filter(|n| *n > 0)
         .unwrap_or(1000);
-    let end = (start + size).min(items.len());
+    let end = start.saturating_add(size).min(items.len());
     let next = (end < items.len()).then(|| end.to_string());
     (items.get(start..end).unwrap_or_default().to_vec(), next)
 }

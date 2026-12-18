@@ -127,7 +127,7 @@ impl Iam {
                 .and_then(|t| t.parse::<usize>().ok())
                 .unwrap_or(0);
             if let Some(items) = body.get_mut(field).and_then(Value::as_array_mut) {
-                let end = (start + size).min(items.len());
+                let end = start.saturating_add(size).min(items.len());
                 let more = end < items.len();
                 *items = items.get(start.min(end)..end).unwrap_or_default().to_vec();
                 if more {

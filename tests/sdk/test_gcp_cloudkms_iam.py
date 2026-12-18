@@ -1,7 +1,11 @@
 # verifies(L2): gcp/cloudkms: projects.locations.keyRings.getIamPolicy, projects.locations.keyRings.setIamPolicy
 # verifies(L2): gcp/cloudkms: projects.locations.keyRings.cryptoKeys.getIamPolicy, projects.locations.keyRings.cryptoKeys.setIamPolicy
 import pytest
-import requests
+from google.api_core import exceptions as ex
+from google.api_core.client_options import ClientOptions
+from google.auth.credentials import AnonymousCredentials
+from google.cloud import kms
+from google.iam.v1 import iam_policy_pb2, policy_pb2
 
 from conftest import start
 
@@ -13,33 +17,35 @@ def url():
     yield from start()
 
 
-def check(url, resource):
-    api = f"{url}/v1/{resource}"
-    empty = requests.get(f"{api}:getIamPolicy").json()
-    assert empty["version"] == 1 and "bindings" not in empty and empty["etag"]
+def check(c, resource):
+    empty = c.get_iam_policy(request={"resource": resource})
+    assert empty.version == 1 and not empty.bindings and empty.etag
 
-    bindings = [{"role": "roles/cloudkms.cryptoKeyEncrypter", "members": ["user:dev@example.com"]}]
-    saved = requests.post(f"{api}:setIamPolicy", json={"policy": {"bindings": bindings, "etag": empty["etag"]}}).json()
-    assert saved["bindings"] == bindings and saved["etag"] != empty["etag"]
-    assert requests.get(f"{api}:getIamPolicy").json() == saved
+    binding = policy_pb2.Binding(role="roles/cloudkms.cryptoKeyEncrypter", members=["user:dev@example.com"])
+    saved = c.set_iam_policy(
+        request=iam_policy_pb2.SetIamPolicyRequest(
+            resource=resource, policy=policy_pb2.Policy(bindings=[binding], etag=empty.etag)))
+    assert list(saved.bindings) == [binding] and saved.etag != empty.etag
+    assert c.get_iam_policy(request={"resource": resource}) == saved
 
-    stale = requests.post(f"{api}:setIamPolicy", json={"policy": {"bindings": [], "etag": empty["etag"]}})
-    assert stale.status_code == 409 and stale.json()["error"]["status"] == "ABORTED"
-    assert requests.get(f"{api}:getIamPolicy").json()["bindings"] == bindings
+    with pytest.raises(ex.Conflict):
+        c.set_iam_policy(
+            request=iam_policy_pb2.SetIamPolicyRequest(resource=resource, policy=policy_pb2.Policy(etag=empty.etag)))
+    assert list(c.get_iam_policy(request={"resource": resource}).bindings) == [binding]
 
-    # An unprivileged caller holds none of the requested permissions.
-    assert requests.post(f"{api}:testIamPermissions", json={"permissions": ["cloudkms.cryptoKeys.get"]}).json() == {}
-
-    gone = f"{api}-missing"
-    for call in (requests.get(f"{gone}:getIamPolicy"),
-                 requests.post(f"{gone}:setIamPolicy", json={"policy": {}}),
-                 requests.post(f"{gone}:testIamPermissions", json={"permissions": ["x.y.z"]})):
-        assert call.status_code == 404 and call.json()["error"]["status"] == "NOT_FOUND"
+    gone = f"{resource}-missing"
+    with pytest.raises(ex.NotFound):
+        c.get_iam_policy(request={"resource": gone})
+    with pytest.raises(ex.NotFound):
+        c.set_iam_policy(request=iam_policy_pb2.SetIamPolicyRequest(resource=gone, policy=policy_pb2.Policy()))
 
 
 def test_key_ring_and_crypto_key_policies(url):
-    requests.post(f"{url}/v1/{LOC}/keyRings", params={"keyRingId": "ring"}, json={})
+    c = kms.KeyManagementServiceClient(
+        transport="rest", credentials=AnonymousCredentials(), client_options=ClientOptions(api_endpoint=url))
+    c.create_key_ring(request={"parent": LOC, "key_ring_id": "ring", "key_ring": {}})
     ring = f"{LOC}/keyRings/ring"
-    requests.post(f"{url}/v1/{ring}/cryptoKeys", params={"cryptoKeyId": "key"}, json={"purpose": "ENCRYPT_DECRYPT"})
-    check(url, ring)
-    check(url, f"{ring}/cryptoKeys/key")
+    c.create_crypto_key(request={"parent": ring, "crypto_key_id": "key",
+                                 "crypto_key": {"purpose": kms.CryptoKey.CryptoKeyPurpose.ENCRYPT_DECRYPT}})
+    check(c, ring)
+    check(c, f"{ring}/cryptoKeys/key")

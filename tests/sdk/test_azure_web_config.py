@@ -52,6 +52,13 @@ def test_site_configuration(web, app):
     assert got.http20_enabled is True and got.number_of_workers == 2
     assert web.web_apps.get(rg, name).site_config.linux_fx_version == "NODE|20-lts"
 
+    web.web_apps.update_configuration(
+        rg, name, {"properties": {"appSettings": [{"name": "K", "value": "secret-v"}],
+                                  "connectionStrings": [{"name": "c", "connectionString": "secret-c", "type": "Custom"}]}})
+    site_cfg = web.web_apps.get(rg, name).site_config
+    assert not site_cfg.app_settings and not site_cfg.connection_strings
+    assert site_cfg.linux_fx_version == "NODE|20-lts"
+
     missing = f"missing{uuid.uuid4().hex[:6]}"
     with pytest.raises(ResourceNotFoundError):
         web.web_apps.get_configuration(rg, missing)
