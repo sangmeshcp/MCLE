@@ -16,6 +16,7 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 
 const CLUSTER: &str = "managed_cluster";
+const MAINTENANCE: &str = "maintenance_configuration";
 
 /// Generic ARM CRUD for managed clusters. A cluster gets its API server FQDN, node
 /// resource group and kubelet identity; its agent pools are both inline profiles and
@@ -346,6 +347,13 @@ impl ServiceFacade for ContainerService {
         };
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
+        if binding.resource == MAINTENANCE {
+            let lower = id.to_ascii_lowercase();
+            let cut = lower
+                .find("/maintenanceconfigurations")
+                .unwrap_or(lower.len());
+            self.cluster(ctx, &id[..cut])?;
+        }
         let previous = engine
             .get(sb, binding.resource, &id.to_ascii_lowercase())
             .map(|r| r.body);

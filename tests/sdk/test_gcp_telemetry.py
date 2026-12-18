@@ -3,7 +3,6 @@
 # verifies(L2): gcp/monitoring: projects.timeSeries.create, projects.timeSeries.list
 # verifies(L2): gcp/monitoring: projects.metricDescriptors.create, projects.metricDescriptors.get, projects.metricDescriptors.list
 # verifies(L2): gcp/monitoring: projects.monitoredResourceDescriptors.list
-# verifies(L1): gcp/monitoring: projects.metricDescriptors.delete, projects.monitoredResourceDescriptors.get
 # verifies(L2): gcp/cloudtrace: projects.traces.batchWrite, projects.traces.spans.createSpan
 # verifies(L2): gcp/cloudtracev1: projects.patchTraces, projects.traces.get, projects.traces.list
 """Cloud Logging entries, log-based metrics, Cloud Monitoring time series and Cloud Trace.
