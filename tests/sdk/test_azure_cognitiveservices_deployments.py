@@ -88,3 +88,10 @@ def test_deployments_removed_with_account(cs):
     cs.accounts.begin_delete("rg-dep", "oai").result()
     with pytest.raises(ResourceNotFoundError):
         cs.deployments.get("rg-dep", "oai", "tmp")
+
+
+def test_deployment_named_like_collection(cs):
+    d = cs.deployments.begin_create_or_update("rg-dep", "oai", "deployments-blue", _deployment()).result()
+    assert d.name == "deployments-blue"
+    assert cs.deployments.get("rg-dep", "oai", "deployments-blue").sku.capacity == 10
+    cs.deployments.begin_delete("rg-dep", "oai", "deployments-blue").result()

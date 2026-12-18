@@ -123,3 +123,22 @@ def test_policy_lifecycle(apim):
     with pytest.raises(HttpResponseError) as e:
         pol.create_or_update(RG, SVC, "policy", PolicyContract(value=XML), if_match='"stale"')
     assert e.value.status_code == 412
+
+
+def test_named_value_on_service_named_like_collection(apim):
+    c = apim.api_management_service
+    c.begin_create_or_update(RG, "namedvalues-dev", ApiManagementServiceResource(
+        location="eastus", publisher_email="admin@example.com", publisher_name="Example",
+        sku=ApiManagementServiceSkuProperties(name="Developer", capacity=1))).result()
+    n = apim.named_value.begin_create_or_update(RG, "namedvalues-dev", "nv-x", NamedValueCreateContract(
+        display_name="nv-x", value="1")).result()
+    assert n.name == "nv-x"
+    assert apim.named_value.get(RG, "namedvalues-dev", "nv-x").value == "1"
+
+
+def test_policy_delete_honours_if_match(apim):
+    apim.policy.create_or_update(RG, SVC, "policy", PolicyContract(value=XML, format="xml"))
+    with pytest.raises(HttpResponseError) as e:
+        apim.policy.delete(RG, SVC, "policy", '"stale"')
+    assert e.value.status_code == 412
+    assert "<on-error>" in apim.policy.get(RG, SVC, "policy").value

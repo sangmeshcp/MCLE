@@ -170,8 +170,9 @@ impl ServiceFacade for CognitiveServices {
         if binding.resource == "deployment" {
             let lower = id.to_ascii_lowercase();
             let account = lower
-                .rfind("/deployments")
-                .map_or(lower.as_str(), |i| &lower[..i]);
+                .match_indices('/')
+                .nth(8)
+                .map_or(lower.as_str(), |(i, _)| &lower[..i]);
             if engine.get(sb, ACCOUNT, account).is_none() {
                 return Err(not_found(account.rsplit('/').next().unwrap_or_default()));
             }

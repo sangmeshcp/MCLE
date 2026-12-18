@@ -82,6 +82,30 @@ fn deleted_id(service_id: &str, location: &str) -> Option<String> {
     ))
 }
 
+fn check_if_match(input: &OpInput, current: &str) -> Result<(), CloudError> {
+    match input.header("if-match") {
+        Some(m) if m != "*" && m != current => Err(CloudError::new(
+            mcle_sdk::error::ErrorKind::Conflict,
+            "The ETag specified in the If-Match header does not match the current entity tag.",
+        )
+        .with_code("PreconditionFailed")
+        .with_status(412)),
+        _ => Ok(()),
+    }
+}
+
+/// Resource-group-scoped ARM id truncated to its first named resource (`.../providers/<ns>/<type>/<name>`).
+fn top_level_resource(id: &str) -> &str {
+    let mut end = id.len();
+    for (n, (i, _)) in id.match_indices('/').enumerate() {
+        if n == 8 {
+            end = i;
+            break;
+        }
+    }
+    &id[..end]
+}
+
 fn valid_service_name(name: &str) -> bool {
     let b = name.as_bytes();
     (1..=50).contains(&b.len())
@@ -195,16 +219,7 @@ impl ApiManagement {
                     )
                     .with_code("ValidationError"));
                 }
-                if let Some(m) = input.header("if-match") {
-                    if m != "*" && m != current {
-                        return Err(CloudError::new(
-                            mcle_sdk::error::ErrorKind::Conflict,
-                            "The ETag specified in the If-Match header does not match the current entity tag.",
-                        )
-                        .with_code("PreconditionFailed")
-                        .with_status(412));
-                    }
-                }
+                check_if_match(input, &current)?;
                 if let Some(o) = input.body["properties"].as_object() {
                     for (k, v) in o {
                         props[k] = v.clone();
@@ -236,6 +251,9 @@ impl ApiManagement {
                 }))
             }
             "Delete" => {
+                if stored.is_some() {
+                    check_if_match(input, &current)?;
+                }
                 if let Some(r) = stored {
                     engine.delete(sb, SETTING, &r.id);
                 }
@@ -292,9 +310,7 @@ impl ApiManagement {
 
     fn require_service(&self, ctx: &RequestContext, id: &str) -> Result<(), CloudError> {
         let lower = id.to_ascii_lowercase();
-        let service = lower
-            .find("/namedvalues")
-            .map_or(lower.as_str(), |i| &lower[..i]);
+        let service = top_level_resource(&lower);
         if self
             .generic
             .engine()
