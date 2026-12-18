@@ -47,12 +47,12 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 0 | 30 | 0 | 64/64 |
 | azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 22 | 37 | 0 | 0 | 59/59 |
 | azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
-| azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 12 | 4 | 13 | 0 | 29/29 |
+| azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 12 | 0 | 17 | 0 | 29/29 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T0 | custom | 21 | 7 | 0 | 14 | 0 | 21/21 |
 | azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
-| azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 2 | 15 | 0 | 73/73 |
+| azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 0 | 17 | 0 | 73/73 |
 | azure | [Cognitive Services accounts (control plane)](#azure-cognitiveservices) | T2 | custom | 99 | 84 | 15 | 0 | 0 | 99/99 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Consumption budgets](#azure-consumption) | T2 | generic | 29 | 25 | 4 | 0 | 0 | 29/29 |
@@ -67,7 +67,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T0 | custom | 40 | 13 | 0 | 27 | 0 | 40/40 |
 | azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T0 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
 | azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
-| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 6 | 30 | 0 | 65/65 |
+| azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 3 | 33 | 0 | 65/65 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T0 | custom | 84 | 70 | 0 | 14 | 0 | 84/84 |
 | azure | [Log Analytics query (data plane)](#azure-loganalyticsdata) | T0 | custom | 7 | 0 | 4 | 3 | 0 | 7/7 |
@@ -3764,10 +3764,10 @@ App Configuration stores (control plane) — `mcle-svc-azure-appconfiguration` �
 | `PrivateEndpointConnections_ListByConfigurationStore` | L0 | — | `Microsoft.AppConfiguration/configurationStores/privateEndpointConnections/read` | — | none | control |
 | `PrivateLinkResources_Get` | L0 | — | `Microsoft.AppConfiguration/configurationStores/privateLinkResources/read` | — | none | control |
 | `PrivateLinkResources_ListByConfigurationStore` | L0 | — | `Microsoft.AppConfiguration/configurationStores/privateLinkResources/read` | — | none | control |
-| `Replicas_Create` | L1 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/write` | replica:Upsert | create | control |
-| `Replicas_Delete` | L1 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/delete` | replica:Delete | delete | control |
-| `Replicas_Get` | L1 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/read` | replica:Read | none | control |
-| `Replicas_ListByConfigurationStore` | L1 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/read` | replica:List | none | control |
+| `Replicas_Create` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/write` | replica:Upsert | create | control |
+| `Replicas_Delete` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/delete` | replica:Delete | delete | control |
+| `Replicas_Get` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/read` | replica:Read | none | control |
+| `Replicas_ListByConfigurationStore` | L2 | ✔ | `Microsoft.AppConfiguration/configurationStores/replicas/read` | replica:List | none | control |
 | `Snapshots_Create` | L0 | — | `Microsoft.AppConfiguration/configurationStores/snapshots/write` | — | create | control |
 | `Snapshots_Get` | L0 | — | `Microsoft.AppConfiguration/configurationStores/snapshots/read` | — | none | control |
 
@@ -3968,11 +3968,11 @@ Blob storage (data plane) — `mcle-svc-azure-blob` — spec `specs/azure/api/st
 | `PageBlob_UploadPagesFromURL` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write` | custom | none | data |
 | `Service_FilterBlobs` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
 | `Service_GetAccountInfo` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
-| `Service_GetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
+| `Service_GetProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
 | `Service_GetStatistics` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
 | `Service_GetUserDelegationKey` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | data |
 | `Service_ListContainersSegment` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | data |
-| `Service_SetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | data |
+| `Service_SetProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | data |
 | `Service_SubmitBatch` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | data |
 
 ### azure-cognitiveservices
@@ -4798,7 +4798,7 @@ Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azur
 | `GetCertificateVersions` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
 | `GetCertificates` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
 | `GetCurrentKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
-| `GetCurrentSecret` | L1 | ✔ | `Microsoft.KeyVault/vaults/secrets/getSecret/action` | custom | none | data |
+| `GetCurrentSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/getSecret/action` | custom | none | data |
 | `GetDeletedCertificate` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
 | `GetDeletedCertificates` | L0 | — | `Microsoft.KeyVault/vaults/certificates/read` | custom | none | data |
 | `GetDeletedKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
@@ -4806,7 +4806,7 @@ Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azur
 | `GetDeletedSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
 | `GetDeletedSecrets` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/readMetadata/action` | custom | none | data |
 | `GetKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
-| `GetKeyRotationPolicy` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/read` | custom | none | data |
+| `GetKeyRotationPolicy` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/read` | custom | none | data |
 | `GetKeyVersions` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
 | `GetKeys` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/read` | custom | none | data |
 | `GetRandomBytes` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/rng/action` | custom | none | data |
@@ -4834,7 +4834,7 @@ Key Vault secrets, keys and certificate contacts (data plane) — `mcle-svc-azur
 | `UpdateCertificateOperation` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `UpdateCertificatePolicy` | L0 | — | `Microsoft.KeyVault/vaults/certificates/write` | custom | none | data |
 | `UpdateKey` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/update/action` | custom | none | data |
-| `UpdateKeyRotationPolicy` | L1 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/write` | custom | none | data |
+| `UpdateKeyRotationPolicy` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/rotationPolicy/write` | custom | none | data |
 | `UpdateSecret` | L2 | ✔ | `Microsoft.KeyVault/vaults/secrets/writeMetadata/action` | custom | none | data |
 | `decrypt` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/decrypt/action` | custom | none | data |
 | `encrypt` | L2 | ✔ | `Microsoft.KeyVault/vaults/keys/encrypt/action` | custom | none | data |

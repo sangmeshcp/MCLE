@@ -31,6 +31,12 @@ def test_bucket_lifecycle_and_config(client):
         client.bucket("gcs-cfg-a").reload(if_metageneration_match=99)
     with pytest.raises(ex.NotModified):
         client.bucket("gcs-cfg-a").reload(if_metageneration_not_match=1)
+    pending = client.get_bucket("gcs-cfg-a")
+    pending.labels = {"pending": "x"}
+    with pytest.raises(ex.NotModified):
+        pending.patch(if_metageneration_not_match=pending.metageneration)
+    with pytest.raises(ex.NotModified):
+        pending.update(if_metageneration_not_match=pending.metageneration)
 
     got.labels = {"env": "dev", "team": "a"}
     got.versioning_enabled = True

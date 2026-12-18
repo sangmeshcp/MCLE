@@ -18,6 +18,7 @@ use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
 const STORE: &str = "store";
+const REPLICA: &str = "replica";
 const KV_TYPE: &str = "Microsoft.AppConfiguration/configurationStores/keyValues";
 
 /// Stores are ARM records; their key-values (`keyValues/{key}${label}`) are the same
@@ -42,6 +43,14 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         config: ConfigEngine::new(host),
     })
+}
+
+fn valid_replica_name(name: &str) -> bool {
+    let edge = |c: char| c.is_ascii_alphanumeric();
+    (1..=50).contains(&name.len())
+        && name.chars().all(|c| edge(c) || c == '-')
+        && name.starts_with(edge)
+        && name.ends_with(edge)
 }
 
 fn prefix(store: &str) -> String {
@@ -298,8 +307,48 @@ impl ServiceFacade for AppConfiguration {
             .ok_or_else(|| CloudError::not_implemented("appconfiguration", meta.name))?;
         let id = arm_id(&input.path);
         let engine = self.generic.engine();
+        if binding.resource == REPLICA {
+            let store_id = replica_store_id(&id, binding.verb == CrudVerb::List);
+            self.require_store(ctx, &store_id)?;
+            if matches!(binding.verb, CrudVerb::Upsert | CrudVerb::Update) {
+                let name = Self::store_name(&id);
+                if !valid_replica_name(&name) {
+                    return Err(CloudError::invalid(
+                        "Replica name must be 1-50 characters of letters, digits and hyphens, starting and ending with a letter or digit.",
+                    )
+                    .with_code("InvalidReplicaName"));
+                }
+                if input.body["location"]
+                    .as_str()
+                    .is_none_or(|l| l.trim().is_empty())
+                {
+                    return Err(CloudError::invalid("The replica location is required.")
+                        .with_code("InvalidRequestContent"));
+                }
+                if let Some(p) = input.body.get("properties") {
+                    if !(p.is_object() || p.is_null()) {
+                        return Err(CloudError::invalid(
+                            "The replica properties must be an object.",
+                        )
+                        .with_code("InvalidRequestContent"));
+                    }
+                }
+            }
+        }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
+            (REPLICA, CrudVerb::Upsert | CrudVerb::Update) => {
+                if let Some(rec) = engine.get(sb, REPLICA, &id.to_ascii_lowercase()) {
+                    let mut body = rec.body.clone();
+                    body["properties"]["endpoint"] = json!(format!(
+                        "https://{}-{}.azconfig.io",
+                        Self::store_name(&replica_store_id(&id, false)).to_ascii_lowercase(),
+                        Self::store_name(&id).to_ascii_lowercase()
+                    ));
+                    let rec = engine.replace(sb, rec, body)?;
+                    out.body = Body::Json(rec.body);
+                }
+            }
             (STORE, CrudVerb::Upsert | CrudVerb::Update) => {
                 if let Some(rec) = engine.get(sb, STORE, &id.to_ascii_lowercase()) {
                     let mut body = rec.body.clone();
@@ -325,6 +374,17 @@ impl ServiceFacade for AppConfiguration {
         }
         Ok(out)
     }
+}
+
+/// Parent store id of a replica path; the `replicas` segment matches case-insensitively.
+fn replica_store_id(id: &str, list: bool) -> String {
+    let lower = id.to_ascii_lowercase();
+    let cut = if list {
+        lower.strip_suffix("/replicas").map(str::len)
+    } else {
+        lower.rfind("/replicas/")
+    };
+    cut.map_or_else(|| id.to_string(), |n| id[..n].to_string())
 }
 
 #[cfg(test)]
