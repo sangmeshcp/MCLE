@@ -91,7 +91,8 @@ impl ServiceFacade for Logging {
             }
         }
         let needs_destination = meta.name == "projects.sinks.create"
-            || (meta.name == "projects.sinks.update" && input.query("updateMask").is_none());
+            || (meta.name == "projects.sinks.update"
+                && mcle_cloud_gcp::query(&input, "updateMask").is_none());
         if needs_destination
             && input.body["destination"]
                 .as_str()

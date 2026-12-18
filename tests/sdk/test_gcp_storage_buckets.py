@@ -29,6 +29,8 @@ def test_bucket_lifecycle_and_config(client):
         client.get_bucket("gcs-cfg-missing")
     with pytest.raises(ex.PreconditionFailed):
         client.bucket("gcs-cfg-a").reload(if_metageneration_match=99)
+    with pytest.raises(ex.NotModified):
+        client.bucket("gcs-cfg-a").reload(if_metageneration_not_match=1)
 
     got.labels = {"env": "dev", "team": "a"}
     got.versioning_enabled = True
@@ -73,6 +75,18 @@ def test_bucket_list_paging_and_delete(client):
     assert [[b.name for b in p] for p in pages] == [["gcs-list-a", "gcs-list-b"], ["gcs-list-c"]]
     assert [b.name for b in client.list_buckets(max_results=1, prefix="gcs-list-")] == ["gcs-list-a"]
     assert list(client.list_buckets(prefix="gcs-nothing-")) == []
+
+    first = client.list_buckets(prefix="gcs-list-", page_size=1)
+    page = next(iter(first.pages))
+    assert [b.name for b in page] == ["gcs-list-a"]
+    client.bucket("gcs-list-a").delete()
+    rest = [b.name for p in client.list_buckets(prefix="gcs-list-", page_size=1, page_token=first.next_page_token).pages for b in p]
+    assert rest == ["gcs-list-b", "gcs-list-c"]
+    client.create_bucket("gcs-list-a")
+
+    long_name = "a" * 60 + ".example.com"
+    assert client.create_bucket(long_name).name == long_name
+    client.bucket(long_name).delete()
 
     full = client.bucket("gcs-list-a")
     full.blob("keep").upload_from_string(b"x")

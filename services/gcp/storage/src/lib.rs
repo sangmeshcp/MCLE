@@ -307,17 +307,16 @@ impl Storage {
                     .query("maxResults")
                     .and_then(|n| n.parse::<usize>().ok())
                     .filter(|n| *n > 0)
-                    .unwrap_or(1000);
-                let start = input
-                    .query("pageToken")
-                    .and_then(|t| t.parse::<usize>().ok())
-                    .unwrap_or(0)
-                    .min(items.len());
+                    .unwrap_or(1000)
+                    .min(1000);
+                let start = input.query("pageToken").map_or(0, |after| {
+                    items.partition_point(|b| b["name"].as_str().unwrap_or_default() <= after)
+                });
                 let end = start.saturating_add(size).min(items.len());
                 let more = end < items.len();
                 let mut out = json!({"kind": "storage#buckets", "items": &items[start..end]});
                 if more {
-                    out["nextPageToken"] = json!(end.to_string());
+                    out["nextPageToken"] = items[end - 1]["name"].clone();
                 }
                 out
             }
@@ -419,7 +418,12 @@ impl Storage {
 fn valid_bucket_name(name: &str) -> bool {
     let ok_char =
         |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '-' | '_' | '.');
-    (3..=63).contains(&name.len())
+    let len_ok = if name.contains('.') {
+        (3..=222).contains(&name.len()) && name.split('.').all(|part| part.len() <= 63)
+    } else {
+        (3..=63).contains(&name.len())
+    };
+    len_ok
         && name.chars().all(ok_char)
         && name.starts_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
         && name.ends_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
@@ -443,7 +447,9 @@ fn check_metageneration(input: &OpInput, body: &Value) -> Result<(), CloudError>
     }
     if let Some(m) = input.query("ifMetagenerationNotMatch") {
         if m == current {
-            return Err(precondition_failed());
+            return Err(CloudError::new(ErrorKind::InvalidArgument, "Not Modified")
+                .with_status(304)
+                .with_code("NOT_MODIFIED"));
         }
     }
     Ok(())

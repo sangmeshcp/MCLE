@@ -37,6 +37,13 @@ def test_sink_lifecycle(client):
     again.reload()
     assert again.filter_ == "severity>=WARNING" and again.destination == dest
 
+    masked = client.sink("errors", filter_="severity>=ERROR")
+    masked._client._connection.api_request(
+        "PUT", f"/projects/{client.project}/sinks/errors", query_params={"update_mask": "filter"},
+        data={"name": "errors", "filter": "severity>=ERROR"})
+    again.reload()
+    assert again.filter_ == "severity>=ERROR" and again.destination == dest
+
     client.sink("audit", filter_="logName:audit", destination=dest).create()
     assert sorted(s.name for s in client.list_sinks()) == ["audit", "errors"]
     assert sorted(s.name for s in client.list_sinks(page_size=1)) == ["audit", "errors"]
