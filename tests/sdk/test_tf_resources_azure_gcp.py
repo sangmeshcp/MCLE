@@ -188,10 +188,10 @@ def test_cognitive_workbook_budget_saved_search(sandbox):
 
 def test_google_roles_channels_dashboards(sandbox):
     iam = google(sandbox, "iam.googleapis.com")
-    iam("POST", "/v1/projects/p1/roles", {"roleId": "r1", "role": {"title": "t", "includedPermissions": ["a.b.c"]}})
-    r = iam("PATCH", "/v1/projects/p1/roles/r1", {"title": "u"}, updateMask="title")
+    iam("POST", "/v1/projects/p1/roles", {"roleId": "role1", "role": {"title": "t", "includedPermissions": ["a.b.c"]}})
+    r = iam("PATCH", "/v1/projects/p1/roles/role1", {"title": "u"}, updateMask="title")
     assert r["title"] == "u" and r["includedPermissions"] == ["a.b.c"]
-    assert [x["name"] for x in iam("GET", "/v1/projects/p1/roles")["roles"]] == ["projects/p1/roles/r1"]
+    assert [x["name"] for x in iam("GET", "/v1/projects/p1/roles")["roles"]] == ["projects/p1/roles/role1"]
 
     mon = google(sandbox, "monitoring.googleapis.com")
     ch = mon("POST", "/v3/projects/p1/notificationChannels", {"type": "email", "displayName": "a",

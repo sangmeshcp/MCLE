@@ -67,11 +67,11 @@ level = "L2"
 
 [ops."projects.locations.keyRings.getIamPolicy"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.keyRings.setIamPolicy"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.keyRings.testIamPermissions"]
 custom = true
@@ -95,11 +95,11 @@ level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.getIamPolicy"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.setIamPolicy"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.testIamPermissions"]
 custom = true

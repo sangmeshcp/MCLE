@@ -373,7 +373,26 @@ impl Web {
                 return Ok(OpOutput::empty(200));
             }
         };
+        if path == "config/web" && action != Action::Get {
+            self.mirror_site_config(ctx, site, &body["properties"])?;
+        }
         Ok(OpOutput::json(body))
+    }
+
+    /// A site reads back its current web configuration as `properties.siteConfig`.
+    fn mirror_site_config(
+        &self,
+        ctx: &RequestContext,
+        site: &str,
+        web: &Value,
+    ) -> Result<(), CloudError> {
+        let engine = self.generic.engine();
+        if let Some(rec) = engine.get(&ctx.sandbox, SITE, &site.to_ascii_lowercase()) {
+            let mut b = rec.body.clone();
+            b["properties"]["siteConfig"] = web.clone();
+            engine.replace(&ctx.sandbox, rec, b)?;
+        }
+        Ok(())
     }
 
     fn custom(

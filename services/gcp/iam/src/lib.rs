@@ -7,6 +7,7 @@ use base64::Engine;
 use mcle_cloud_gcp::iam;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::error::ErrorKind;
+use mcle_sdk::io::Body;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest, Store,
@@ -56,6 +57,87 @@ fn digits(host: &Host, n: usize) -> String {
 }
 
 impl Iam {
+    async fn crud_op(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        let op = gen::OPS
+            .iter()
+            .find(|o| o.name == name)
+            .ok_or_else(|| CloudError::internal("crud op"))?;
+        self.generic.serve(ctx, op, input).await
+    }
+
+    /// Role id syntax, stale-etag detection, parent checks and list paging on top of the generic store.
+    async fn serve_crud(
+        &self,
+        ctx: &RequestContext,
+        meta: &OpMeta,
+        input: OpInput,
+    ) -> Result<OpOutput, CloudError> {
+        const POOL_GET: &str = "projects.locations.workloadIdentityPools.get";
+        match meta.name {
+            "projects.roles.create" => {
+                let id = input.body_str("roleId").unwrap_or_default();
+                let valid = (3..=64).contains(&id.len())
+                    && id
+                        .chars()
+                        .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '.');
+                if !valid {
+                    return Err(error(ErrorKind::InvalidArgument, "INVALID_ARGUMENT", format!("Role id {id:?} must be 3-64 characters of letters, digits, '_' or '.'.")));
+                }
+            }
+            "projects.roles.patch" => {
+                if let Some(sent) = input.body_str("etag") {
+                    let current = self
+                        .crud_op(ctx, "projects.roles.get", input.clone())
+                        .await?;
+                    if let Body::Json(role) = &current.body {
+                        if role["etag"].as_str() != Some(sent) {
+                            return Err(error(ErrorKind::Conflict, "ABORTED", "There were concurrent policy changes. Please retry the whole read-modify-write with exponential backoff."));
+                        }
+                    }
+                }
+            }
+            "projects.locations.workloadIdentityPools.providers.create"
+            | "projects.locations.workloadIdentityPools.providers.list" => {
+                self.crud_op(ctx, POOL_GET, input.clone()).await?;
+            }
+            _ => {}
+        }
+        let mut out = self.generic.serve(ctx, meta, input.clone()).await?;
+        let field = match meta.name {
+            "projects.roles.list" => "roles",
+            "projects.locations.workloadIdentityPools.list" => "workloadIdentityPools",
+            "projects.locations.workloadIdentityPools.providers.list" => {
+                "workloadIdentityPoolProviders"
+            }
+            _ => return Ok(out),
+        };
+        if let Body::Json(body) = &mut out.body {
+            let size = input
+                .query("pageSize")
+                .and_then(|n| n.parse::<usize>().ok())
+                .filter(|n| *n > 0)
+                .unwrap_or(300);
+            let start = input
+                .query("pageToken")
+                .and_then(|t| t.parse::<usize>().ok())
+                .unwrap_or(0);
+            if let Some(items) = body.get_mut(field).and_then(Value::as_array_mut) {
+                let end = (start + size).min(items.len());
+                let more = end < items.len();
+                *items = items.get(start.min(end)..end).unwrap_or_default().to_vec();
+                if more {
+                    body["nextPageToken"] = json!(end.to_string());
+                }
+            }
+        }
+        Ok(out)
+    }
+
     /// The account addressed by `projects/{p}/serviceAccounts/{email or uniqueId}` (`p` may be `-`).
     fn find(&self, ctx: &RequestContext, input: &OpInput) -> Result<Value, CloudError> {
         let project = input.param("projectsId").unwrap_or("-");
@@ -152,7 +234,7 @@ impl ServiceFacade for Iam {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         if meta.crud.is_some() {
-            return self.generic.serve(ctx, meta, input).await;
+            return self.serve_crud(ctx, meta, input).await;
         }
         if meta.name == "projects.locations.workloadIdentityPools.listAttestationRules" {
             let get = gen::OPS

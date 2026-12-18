@@ -11,6 +11,7 @@ use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_pubsub::Pusher;
 use mcle_engine_queue::QueueEngine;
 use mcle_sdk::error::ErrorKind;
+use mcle_sdk::io::Body;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -51,6 +52,29 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             .map(|_| ())
     });
     f
+}
+
+/// One page of a list response: `pageSize` (default 100) items from the offset in `pageToken`.
+fn paginate(out: &mut OpOutput, input: &OpInput, field: &str) {
+    let Body::Json(v) = &mut out.body else { return };
+    let Some(items) = v[field].as_array().cloned() else {
+        return;
+    };
+    let size = input
+        .query("pageSize")
+        .and_then(|s| s.parse::<usize>().ok())
+        .filter(|n| *n > 0)
+        .unwrap_or(100);
+    let start = input
+        .query("pageToken")
+        .and_then(|t| t.parse::<usize>().ok())
+        .unwrap_or(0)
+        .min(items.len());
+    let end = (start + size).min(items.len());
+    v[field] = serde_json::Value::Array(items[start..end].to_vec());
+    if end < items.len() {
+        v["nextPageToken"] = serde_json::Value::String(end.to_string());
+    }
 }
 
 #[async_trait::async_trait]
@@ -101,7 +125,13 @@ impl ServiceFacade for PubSub {
                 .map(OpOutput::json);
         }
         self.before_crud(ctx, meta.name, &input)?;
-        let out = self.generic.serve(ctx, meta, input).await?;
+        let page = input.clone();
+        let mut out = self.generic.serve(ctx, meta, input).await?;
+        match meta.name {
+            "projects.topics.list" => paginate(&mut out, &page, "topics"),
+            "projects.subscriptions.list" => paginate(&mut out, &page, "subscriptions"),
+            _ => {}
+        }
         self.after_crud(ctx, meta.name, &name);
         Ok(out)
     }
