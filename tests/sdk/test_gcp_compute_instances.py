@@ -180,3 +180,27 @@ def test_attach_detach_and_update(inst, disks):
     assert not after.scheduling.automatic_restart and after.name == "att" and after.status == "RUNNING"
     with pytest.raises(ex.NotFound):
         inst.update(project=P, zone=Z, instance="missing", instance_resource=cur)
+
+
+def test_instance_invalid_disk_name_leaves_no_orphan(inst, disks):
+    img = "projects/debian-cloud/global/images/family/debian-12"
+
+    def disk(name):
+        return compute_v1.AttachedDisk(initialize_params=compute_v1.AttachedDiskInitializeParams(
+            source_image=img, disk_name=name))
+
+    res = compute_v1.Instance(
+        name="orphan-vm", machine_type=f"zones/{Z}/machineTypes/e2-medium",
+        disks=[disk("boot-ok"), disk("Bad_Name")],
+        network_interfaces=[compute_v1.NetworkInterface(network="global/networks/default")])
+    with pytest.raises(ex.BadRequest):
+        inst.insert(project=P, zone=Z, instance_resource=res).result()
+    assert "boot-ok" not in [d.name for d in disks.list(project=P, zone=Z)]
+
+    long = "a" * 61 + "-1"
+    res = compute_v1.Instance(
+        name=long, machine_type=f"zones/{Z}/machineTypes/e2-medium",
+        disks=[disk(None), disk(None)],
+        network_interfaces=[compute_v1.NetworkInterface(network="global/networks/default")])
+    inst.insert(project=P, zone=Z, instance_resource=res).result()
+    assert len({d.source for d in inst.get(project=P, zone=Z, instance=long).disks}) == 2

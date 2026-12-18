@@ -528,20 +528,42 @@ impl Compute {
             .and_then(Value::as_array)
             .cloned()
             .unwrap_or_default();
+        let disk_names: Vec<String> = disks
+            .iter()
+            .enumerate()
+            .map(|(i, d)| {
+                d["initializeParams"]["diskName"].as_str().map_or_else(
+                    || {
+                        if i == 0 {
+                            return name.clone();
+                        }
+                        let sfx = |tag: &str| {
+                            let suffix = format!("-{tag}{i}");
+                            let keep = 63 - suffix.len();
+                            format!("{}{suffix}", &name[..name.len().min(keep)])
+                        };
+                        let first = sfx("");
+                        if first == name {
+                            sfx("d")
+                        } else {
+                            first
+                        }
+                    },
+                    str::to_string,
+                )
+            })
+            .collect();
+        for (d, n) in disks.iter().zip(&disk_names) {
+            if d["source"].is_null() && !valid_resource_name(n) {
+                return Err(invalid_field(
+                    "disks.initializeParams.diskName",
+                    &format!("'{n}' is not a valid disk name."),
+                ));
+            }
+        }
         for (i, d) in disks.iter_mut().enumerate() {
             let boot = d["boot"].as_bool().unwrap_or(i == 0);
-            let disk_name = d["initializeParams"]["diskName"].as_str().map_or_else(
-                || {
-                    if i == 0 {
-                        name.clone()
-                    } else {
-                        let suffix = format!("-{i}");
-                        let keep = 63 - suffix.len();
-                        format!("{}{suffix}", &name[..name.len().min(keep)])
-                    }
-                },
-                str::to_string,
-            );
+            let disk_name = disk_names[i].clone();
             if d["source"].is_null() {
                 let p = &d["initializeParams"];
                 let mut disk = Map::new();
