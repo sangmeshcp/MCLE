@@ -74,3 +74,7 @@ azure-mgmt-privatedns
 azure-mgmt-storage
 azure-mgmt-containerservice
 google-cloud-compute
+azure-mgmt-apimanagement
+azure-mgmt-appcontainers
+azure-mgmt-cognitiveservices
+azure-mgmt-keyvault

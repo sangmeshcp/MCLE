@@ -47,6 +47,17 @@ pub fn vault_uri(name: &str) -> String {
     format!("https://{}.vault.azure.net/", name.to_ascii_lowercase())
 }
 
+/// 3-24 characters of letters, digits and single hyphens, starting with a letter and ending
+/// with a letter or digit.
+fn valid_vault_name(name: &str) -> bool {
+    let b = name.as_bytes();
+    (3..=24).contains(&b.len())
+        && b[0].is_ascii_alphabetic()
+        && b[b.len() - 1].is_ascii_alphanumeric()
+        && b.iter().all(|c| c.is_ascii_alphanumeric() || *c == b'-')
+        && !name.contains("--")
+}
+
 fn last(id: &str) -> &str {
     id.rsplit('/').next().unwrap_or_default()
 }
@@ -129,6 +140,11 @@ impl KeyVault {
         match name {
             "Vaults_CheckNameAvailability" => {
                 let wanted = input.body["name"].as_str().unwrap_or_default();
+                if !valid_vault_name(wanted) {
+                    return Ok(OpOutput::json(json!({"nameAvailable": false,
+                        "reason": "AccountNameInvalid",
+                        "message": format!("'{wanted}' is not a valid vault name.")})));
+                }
                 let taken = engine
                     .list(sb, VAULT, "/")
                     .iter()
@@ -153,6 +169,12 @@ impl KeyVault {
                     .get(sb, VAULT, &vault_id)
                     .ok_or_else(|| Self::not_found(last(&vault_id)))?;
                 let kind = kind.to_ascii_lowercase();
+                if !matches!(kind.as_str(), "add" | "replace" | "remove") {
+                    return Err(CloudError::invalid(
+                        "The access policy operation must be add, replace or remove.",
+                    )
+                    .with_code("InvalidRequestContent"));
+                }
                 let changes = input.body["properties"]["accessPolicies"]
                     .as_array()
                     .cloned()
@@ -292,6 +314,22 @@ impl ServiceFacade for KeyVault {
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
         let key = id.to_ascii_lowercase();
+        if binding.verb == CrudVerb::Upsert {
+            if !valid_vault_name(last(&id)) {
+                return Err(CloudError::invalid(format!(
+                    "The vault name '{}' is invalid. Use 3-24 letters, digits and hyphens, starting with a letter.",
+                    last(&id)
+                ))
+                .with_code("VaultNameNotValid"));
+            }
+            if input.body["properties"]["tenantId"]
+                .as_str()
+                .is_none_or(|t| t.trim().is_empty())
+            {
+                return Err(CloudError::invalid("The vault tenantId is required.")
+                    .with_code("InvalidRequestContent"));
+            }
+        }
         let before = engine.get(sb, VAULT, &key);
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match binding.verb {

@@ -167,6 +167,26 @@ impl ServiceFacade for CognitiveServices {
                     .with_code("InvalidRequestContent"));
             }
         }
+        if binding.resource == "deployment" {
+            let lower = id.to_ascii_lowercase();
+            let account = lower
+                .match_indices('/')
+                .nth(8)
+                .map_or(lower.as_str(), |(i, _)| &lower[..i]);
+            if engine.get(sb, ACCOUNT, account).is_none() {
+                return Err(not_found(account.rsplit('/').next().unwrap_or_default()));
+            }
+            if binding.verb == CrudVerb::Upsert
+                && input.body["properties"]["model"]["name"]
+                    .as_str()
+                    .is_none_or(|n| n.trim().is_empty())
+            {
+                return Err(
+                    CloudError::invalid("The deployment model name is required.")
+                        .with_code("InvalidRequestContent"),
+                );
+            }
+        }
         let previous = engine.get(sb, ACCOUNT, &id.to_ascii_lowercase());
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {

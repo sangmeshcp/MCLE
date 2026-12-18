@@ -48,3 +48,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0041](0041-http-endpoints.md) | Load balancer and function URL endpoints |
 | [0042](0042-docs-site.md) | The documentation site |
 | [0043](0043-test-sdk-additions.md) | Test SDKs added for the Phase B promotions |
+| [0044](0044-azure-management-test-sdks.md) | Azure management SDKs for the remaining Azure L2 promotions |

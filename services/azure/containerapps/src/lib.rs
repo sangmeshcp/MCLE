@@ -128,7 +128,87 @@ fn redact(body: &mut Value) {
     }
 }
 
+fn valid_name(name: &str, max: usize) -> bool {
+    let b = name.as_bytes();
+    (1..=max).contains(&b.len())
+        && b[0].is_ascii_lowercase()
+        && b[b.len() - 1] != b'-'
+        && !name.contains("--")
+        && b.iter()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || *c == b'-')
+}
+
+fn bad(code: &str, msg: &str) -> CloudError {
+    CloudError::invalid(msg).with_code(code)
+}
+
 impl ContainerApps {
+    fn precheck_upsert(
+        &self,
+        ctx: &RequestContext,
+        ty: &str,
+        id: &str,
+        body: &Value,
+    ) -> Result<(), CloudError> {
+        let name = last(id);
+        let (max, what) = if ty == ENV {
+            (60, "managed environment")
+        } else {
+            (32, "container app")
+        };
+        if !valid_name(name, max) {
+            return Err(bad(
+                "InvalidResourceName",
+                &format!("The {what} name '{name}' is invalid."),
+            ));
+        }
+        if body["location"]
+            .as_str()
+            .is_none_or(|l| l.trim().is_empty())
+        {
+            return Err(bad(
+                "LocationRequired",
+                "The location property is required for this definition.",
+            ));
+        }
+        if ty != APP {
+            return Ok(());
+        }
+        let p = &body["properties"];
+        let env = p["managedEnvironmentId"]
+            .as_str()
+            .or(p["environmentId"].as_str())
+            .filter(|e| !e.is_empty());
+        let Some(env) = env else {
+            return Err(bad(
+                "InvalidRequestContent",
+                "The environmentId or managedEnvironmentId property is required.",
+            ));
+        };
+        if self
+            .generic
+            .engine()
+            .get(&ctx.sandbox, ENV, &env.to_ascii_lowercase())
+            .is_none()
+        {
+            return Err(CloudError::not_found(format!(
+                "The Resource 'Microsoft.App/managedEnvironments/{}' was not found.",
+                last(env)
+            ))
+            .with_code("ResourceNotFound"));
+        }
+        if !p["template"]["containers"]
+            .as_array()
+            .is_some_and(|c| !c.is_empty())
+        {
+            return Err(bad(
+                "InvalidRequestContent",
+                "The template must define at least one container.",
+            ));
+        }
+        Ok(())
+    }
+
     fn custom(&self, ctx: &RequestContext, name: &str, id: &str) -> Result<OpOutput, CloudError> {
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
@@ -191,6 +271,31 @@ impl ServiceFacade for ContainerApps {
         };
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
+        let key = id.to_ascii_lowercase();
+        match binding.verb {
+            CrudVerb::Delete => {
+                if engine.get(sb, binding.resource, &key).is_none() {
+                    return Ok(OpOutput::empty(204));
+                }
+                if binding.resource == ENV {
+                    let used = engine.list(sb, APP, "").into_iter().any(|a| {
+                        let p = &a.body["properties"];
+                        p["managedEnvironmentId"]
+                            .as_str()
+                            .or(p["environmentId"].as_str())
+                            .is_some_and(|e| e.to_ascii_lowercase() == key)
+                    });
+                    if used {
+                        return Err(CloudError::conflict(
+                            "The managed environment still contains container apps.",
+                        )
+                        .with_code("ManagedEnvironmentHasContainerApps"));
+                    }
+                }
+            }
+            CrudVerb::Upsert => self.precheck_upsert(ctx, binding.resource, &id, &input.body)?,
+            _ => {}
+        }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
             (ty, CrudVerb::Upsert | CrudVerb::Update) => {

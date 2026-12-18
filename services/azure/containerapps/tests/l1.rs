@@ -37,7 +37,7 @@ async fn environments_apps_and_secrets() {
     assert_eq!(r.json()["properties"]["defaultDomain"], domain.as_str());
 
     let app = format!("{rg}/containerApps/app1");
-    let r = call(&s, "PUT", &app, json!({"properties": {"managedEnvironmentId": env,
+    let r = call(&s, "PUT", &app, json!({"location": "eastus", "properties": {"managedEnvironmentId": env,
         "configuration": {"secrets": [{"name": "pw", "value": "hunter2"}], "ingress": {"external": true, "targetPort": 80}},
         "template": {"containers": [{"name": "c", "image": "nginx"}]}}})).await;
     let b = r.json();
