@@ -47,8 +47,8 @@ list_pluck = "TableName"
 "default.DescribeTimeToLive" = '{"TimeToLiveDescription":{"TimeToLiveStatus":"DISABLED"}}'
 "field.ListTagsOfResource" = "Tags"
 "out.ListTagsOfResource" = "Tags"
-"field.TagResource" = "Tags"
 "returns.TagResource" = "empty"
+"list_upsert.TagResource" = "Tags:Key"
 not_found_code = "ResourceNotFoundException"
 exists_code = "ResourceInUseException"
 
@@ -66,7 +66,7 @@ crud = "table:delete"
 level = "L2"
 [ops.ListTables]
 crud = "table:list"
-level = "L1"
+level = "L2"
 [ops.DescribeContinuousBackups]
 crud = "table:read"
 level = "L1"
@@ -75,10 +75,10 @@ custom = true
 level = "L2"
 [ops.ListTagsOfResource]
 crud = "table:read"
-level = "L1"
+level = "L2"
 [ops.TagResource]
 crud = "table:update"
-level = "L1"
+level = "L2"
 
 [ops.PutItem]
 custom = true

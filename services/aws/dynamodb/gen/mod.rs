@@ -527,7 +527,7 @@ pub static OPS: [OpMeta; 62] = [
         name: "ListTables",
         iam_action: IamAction("dynamodb:ListTables"),
         resource: ResourceExtractor::Scope,
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -541,7 +541,7 @@ pub static OPS: [OpMeta; 62] = [
         name: "ListTagsOfResource",
         iam_action: IamAction("dynamodb:ListTagsOfResource"),
         resource: ResourceExtractor::BodyField("TableName"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -643,7 +643,7 @@ pub static OPS: [OpMeta; 62] = [
         name: "TagResource",
         iam_action: IamAction("dynamodb:TagResource"),
         resource: ResourceExtractor::BodyField("TableName"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -1042,5 +1042,5 @@ pub static ROUTES: RouteTable = RouteTable {
 };
 
 pub static CRUD_RESOURCES: [CrudResource; 1] = [
-    CrudResource { type_name: "table", hints: &[("arn_output", "TableArn"), ("arn_template", "arn:{partition}:dynamodb:{region}:{account}:table/{name}"), ("copy.CreateTable", "BillingModeSummary.BillingMode=BillingMode"), ("created_field", "CreationDateTime"), ("default.DescribeContinuousBackups", "{\"ContinuousBackupsDescription\":{\"ContinuousBackupsStatus\":\"ENABLED\",\"PointInTimeRecoveryDescription\":{\"PointInTimeRecoveryStatus\":\"DISABLED\"}}}"), ("default.DescribeTimeToLive", "{\"TimeToLiveDescription\":{\"TimeToLiveStatus\":\"DISABLED\"}}"), ("defaults", "{\"TableStatus\":\"ACTIVE\",\"ItemCount\":0,\"TableSizeBytes\":0,\"DeletionProtectionEnabled\":false,\"BillingMode\":\"PROVISIONED\",\"Tags\":[],\"WarmThroughput\":{\"ReadUnitsPerSecond\":12000,\"WriteUnitsPerSecond\":4000,\"Status\":\"ACTIVE\"},\"TableClassSummary\":{\"TableClass\":\"STANDARD\"}}"), ("display", "DynamoDB"), ("exists_code", "ResourceInUseException"), ("field.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("field.DescribeTimeToLive", "TimeToLiveDescription"), ("field.ListTagsOfResource", "Tags"), ("field.TagResource", "Tags"), ("generate", "TableId={uuid}"), ("id_field", "TableName"), ("id_field.ListTagsOfResource", "ResourceArn"), ("id_field.TagResource", "ResourceArn"), ("list_field", "TableNames"), ("list_pluck", "TableName"), ("name_field", "TableName"), ("name_output", "TableName"), ("not_found_code", "ResourceNotFoundException"), ("out.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("out.DescribeTimeToLive", "TimeToLiveDescription"), ("out.ListTagsOfResource", "Tags"), ("redact", "ResourcePolicy"), ("returns", "record"), ("returns.DeleteTable", "record"), ("returns.TagResource", "empty"), ("wrap", "Table"), ("wrap.CreateTable", "TableDescription"), ("wrap.DeleteTable", "TableDescription"), ("wrap.UpdateTable", "TableDescription")] },
+    CrudResource { type_name: "table", hints: &[("arn_output", "TableArn"), ("arn_template", "arn:{partition}:dynamodb:{region}:{account}:table/{name}"), ("copy.CreateTable", "BillingModeSummary.BillingMode=BillingMode"), ("created_field", "CreationDateTime"), ("default.DescribeContinuousBackups", "{\"ContinuousBackupsDescription\":{\"ContinuousBackupsStatus\":\"ENABLED\",\"PointInTimeRecoveryDescription\":{\"PointInTimeRecoveryStatus\":\"DISABLED\"}}}"), ("default.DescribeTimeToLive", "{\"TimeToLiveDescription\":{\"TimeToLiveStatus\":\"DISABLED\"}}"), ("defaults", "{\"TableStatus\":\"ACTIVE\",\"ItemCount\":0,\"TableSizeBytes\":0,\"DeletionProtectionEnabled\":false,\"BillingMode\":\"PROVISIONED\",\"Tags\":[],\"WarmThroughput\":{\"ReadUnitsPerSecond\":12000,\"WriteUnitsPerSecond\":4000,\"Status\":\"ACTIVE\"},\"TableClassSummary\":{\"TableClass\":\"STANDARD\"}}"), ("display", "DynamoDB"), ("exists_code", "ResourceInUseException"), ("field.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("field.DescribeTimeToLive", "TimeToLiveDescription"), ("field.ListTagsOfResource", "Tags"), ("generate", "TableId={uuid}"), ("id_field", "TableName"), ("id_field.ListTagsOfResource", "ResourceArn"), ("id_field.TagResource", "ResourceArn"), ("list_field", "TableNames"), ("list_pluck", "TableName"), ("list_upsert.TagResource", "Tags:Key"), ("name_field", "TableName"), ("name_output", "TableName"), ("not_found_code", "ResourceNotFoundException"), ("out.DescribeContinuousBackups", "ContinuousBackupsDescription"), ("out.DescribeTimeToLive", "TimeToLiveDescription"), ("out.ListTagsOfResource", "Tags"), ("redact", "ResourcePolicy"), ("returns", "record"), ("returns.DeleteTable", "record"), ("returns.TagResource", "empty"), ("wrap", "Table"), ("wrap.CreateTable", "TableDescription"), ("wrap.DeleteTable", "TableDescription"), ("wrap.UpdateTable", "TableDescription")] },
 ];

@@ -739,6 +739,7 @@ impl Ec2 {
                 let mut instances = Vec::new();
                 for n in 0..count {
                     let (id, vol, eni) = (self.id("i"), self.id("vol"), self.id("eni"));
+                    let attach_id = self.id("eni-attach");
                     let d = self.host.ids.pick_alphabet(2, b"0123456789");
                     let ip = format!("10.0.{}.{}", n, 10 + d.parse::<u32>().unwrap_or(0));
                     let dns = format!("ip-{}.ec2.internal", ip.replace('.', "-"));
@@ -753,7 +754,7 @@ impl Ec2 {
                         "BlockDeviceMappings": [{"DeviceName": "/dev/xvda", "Ebs": {"VolumeId": vol, "Status": "attached", "DeleteOnTermination": true, "AttachTime": now}}],
                         "SecurityGroups": groups,
                         "NetworkInterfaces": [{"NetworkInterfaceId": eni, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id, "PrivateIpAddress": ip, "PrivateDnsName": dns, "Status": "in-use", "SourceDestCheck": true, "InterfaceType": "interface", "OwnerId": account,
-                            "Attachment": {"AttachmentId": self.id("eni-attach"), "DeviceIndex": 0, "Status": "attached", "DeleteOnTermination": true, "AttachTime": now, "NetworkCardIndex": 0},
+                            "Attachment": {"AttachmentId": attach_id, "DeviceIndex": 0, "Status": "attached", "DeleteOnTermination": true, "AttachTime": now, "NetworkCardIndex": 0},
                             "Groups": groups, "PrivateIpAddresses": [{"PrivateIpAddress": ip, "PrivateDnsName": dns, "Primary": true}]}],
                         "MetadataOptions": {"State": "applied", "HttpTokens": "required", "HttpPutResponseHopLimit": 2, "HttpEndpoint": "enabled", "HttpProtocolIpv6": "disabled", "InstanceMetadataTags": "disabled"},
                         "CpuOptions": {"CoreCount": 1, "ThreadsPerCore": 2}, "CapacityReservationSpecification": {"CapacityReservationPreference": "open"},
@@ -767,6 +768,14 @@ impl Ec2 {
                         "VolumeId": vol, "Size": 8, "VolumeType": "gp3", "Iops": 3000, "Throughput": 125, "State": "in-use", "AvailabilityZone": az,
                         "Encrypted": false, "MultiAttachEnabled": false, "CreateTime": now, "Tags": [],
                         "Attachments": [{"InstanceId": id, "Device": "/dev/xvda", "State": "attached", "DeleteOnTermination": true, "VolumeId": vol, "AttachTime": now}],
+                    }))?;
+                    self.create(ctx, "network_interface", &eni, json!({
+                        "NetworkInterfaceId": eni, "SubnetId": b.get("SubnetId").cloned().unwrap_or(Value::Null), "VpcId": vpc_id,
+                        "AvailabilityZone": az, "PrivateIpAddress": ip, "PrivateDnsName": dns,
+                        "PrivateIpAddresses": [{"PrivateIpAddress": ip, "PrivateDnsName": dns, "Primary": true}],
+                        "Description": "", "InterfaceType": "interface", "RequesterManaged": false, "Status": "in-use",
+                        "OwnerId": account, "Groups": groups, "SourceDestCheck": true, "Ipv6Addresses": [], "Tags": [],
+                        "Attachment": {"AttachmentId": attach_id, "InstanceId": id, "DeviceIndex": 0, "Status": "attached", "DeleteOnTermination": true, "AttachTime": now},
                     }))?;
                     instances.push(inst);
                 }
@@ -822,6 +831,20 @@ impl Ec2 {
                                     .engine()
                                     .delete(&ctx.sandbox, "volume", &vol.id);
                             }
+                        }
+                    }
+                    for n in body["NetworkInterfaces"]
+                        .as_array()
+                        .cloned()
+                        .unwrap_or_default()
+                    {
+                        if let Some(e) = n["NetworkInterfaceId"]
+                            .as_str()
+                            .and_then(|e| self.get(ctx, "network_interface", e))
+                        {
+                            self.generic
+                                .engine()
+                                .delete(&ctx.sandbox, "network_interface", &e.id);
                         }
                     }
                     self.save(ctx, rec, body)?;
