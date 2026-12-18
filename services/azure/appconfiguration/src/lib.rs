@@ -308,12 +308,7 @@ impl ServiceFacade for AppConfiguration {
         let id = arm_id(&input.path);
         let engine = self.generic.engine();
         if binding.resource == REPLICA {
-            let store_id = match binding.verb {
-                CrudVerb::List => id.strip_suffix("/replicas").unwrap_or(&id).to_string(),
-                _ => id
-                    .rsplit_once("/replicas/")
-                    .map_or(id.clone(), |(s, _)| s.to_string()),
-            };
+            let store_id = replica_store_id(&id, binding.verb == CrudVerb::List);
             self.require_store(ctx, &store_id)?;
             if matches!(binding.verb, CrudVerb::Upsert | CrudVerb::Update) {
                 let name = Self::store_name(&id);
@@ -330,6 +325,14 @@ impl ServiceFacade for AppConfiguration {
                     return Err(CloudError::invalid("The replica location is required.")
                         .with_code("InvalidRequestContent"));
                 }
+                if let Some(p) = input.body.get("properties") {
+                    if !(p.is_object() || p.is_null()) {
+                        return Err(CloudError::invalid(
+                            "The replica properties must be an object.",
+                        )
+                        .with_code("InvalidRequestContent"));
+                    }
+                }
             }
         }
         let mut out = self.generic.serve(ctx, meta, input).await?;
@@ -339,10 +342,7 @@ impl ServiceFacade for AppConfiguration {
                     let mut body = rec.body.clone();
                     body["properties"]["endpoint"] = json!(format!(
                         "https://{}-{}.azconfig.io",
-                        id.rsplit_once("/replicas/")
-                            .map(|(s, _)| Self::store_name(s))
-                            .unwrap_or_default()
-                            .to_ascii_lowercase(),
+                        Self::store_name(&replica_store_id(&id, false)).to_ascii_lowercase(),
                         Self::store_name(&id).to_ascii_lowercase()
                     ));
                     let rec = engine.replace(sb, rec, body)?;
@@ -374,6 +374,17 @@ impl ServiceFacade for AppConfiguration {
         }
         Ok(out)
     }
+}
+
+/// Parent store id of a replica path; the `replicas` segment matches case-insensitively.
+fn replica_store_id(id: &str, list: bool) -> String {
+    let lower = id.to_ascii_lowercase();
+    let cut = if list {
+        lower.strip_suffix("/replicas").map(str::len)
+    } else {
+        lower.rfind("/replicas/")
+    };
+    cut.map_or_else(|| id.to_string(), |n| id[..n].to_string())
 }
 
 #[cfg(test)]
