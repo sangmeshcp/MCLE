@@ -55,6 +55,9 @@ impl Storage {
             .as_str()
             .ok_or_else(|| error(ErrorKind::InvalidArgument, "Required"))?
             .to_string();
+        if !valid_bucket_name(&name) {
+            return Err(error(ErrorKind::InvalidArgument, "Invalid bucket name"));
+        }
         let project = input
             .query("project")
             .unwrap_or(mcle_cloud_gcp::DEFAULT_PROJECT);
@@ -119,6 +122,7 @@ impl Storage {
         replace: bool,
     ) -> Result<Value, CloudError> {
         let rec = self.bucket(ctx, name)?;
+        check_metageneration(input, &rec.body)?;
         let mut body = rec.body.clone();
         let src = input.body.as_object().cloned().unwrap_or_default();
         if let Some(dst) = body.as_object_mut() {
@@ -275,19 +279,47 @@ impl Storage {
         let sb = &ctx.sandbox;
         Ok(OpOutput::json(match op {
             "buckets.insert" => self.insert_bucket(ctx, input)?,
-            "buckets.get" => self.bucket(ctx, &bucket)?.body,
+            "buckets.get" => {
+                let rec = self.bucket(ctx, &bucket)?;
+                check_metageneration(input, &rec.body)?;
+                rec.body
+            }
             "buckets.patch" => self.update_bucket(ctx, &bucket, input, false)?,
             "buckets.update" => self.update_bucket(ctx, &bucket, input, true)?,
             "buckets.list" => {
                 let project = input.query("project").unwrap_or_default();
                 let prefix = format!("projects/{project}/buckets/");
-                let items: Vec<Value> = self
+                let name_prefix = input.query("prefix").unwrap_or_default();
+                let mut items: Vec<Value> = self
                     .engine
                     .list(sb, BUCKET, &prefix)
                     .into_iter()
                     .map(|r| r.body)
+                    .filter(|b| {
+                        b["name"]
+                            .as_str()
+                            .unwrap_or_default()
+                            .starts_with(name_prefix)
+                    })
                     .collect();
-                json!({"kind": "storage#buckets", "items": items})
+                items.sort_by(|a, b| a["name"].as_str().cmp(&b["name"].as_str()));
+                let size = input
+                    .query("maxResults")
+                    .and_then(|n| n.parse::<usize>().ok())
+                    .filter(|n| *n > 0)
+                    .unwrap_or(1000);
+                let start = input
+                    .query("pageToken")
+                    .and_then(|t| t.parse::<usize>().ok())
+                    .unwrap_or(0)
+                    .min(items.len());
+                let end = start.saturating_add(size).min(items.len());
+                let more = end < items.len();
+                let mut out = json!({"kind": "storage#buckets", "items": &items[start..end]});
+                if more {
+                    out["nextPageToken"] = json!(end.to_string());
+                }
+                out
             }
             "buckets.delete" => {
                 let rec = self.bucket(ctx, &bucket)?;
@@ -311,7 +343,13 @@ impl Storage {
                 let mut policy = if op.ends_with("getIamPolicy") {
                     iam::get_policy(&self.host, sb, &resource)
                 } else {
-                    iam::set_policy(&self.host, sb, &resource, input.body.clone())?
+                    iam::set_policy(&self.host, sb, &resource, input.body.clone()).map_err(|e| {
+                        if e.kind == ErrorKind::Conflict {
+                            precondition_failed()
+                        } else {
+                            e
+                        }
+                    })?
                 };
                 policy["kind"] = json!("storage#policy");
                 policy["resourceId"] = json!(resource);
@@ -376,6 +414,39 @@ impl Storage {
             _ => return Err(CloudError::not_implemented("storage", op)),
         }))
     }
+}
+
+fn valid_bucket_name(name: &str) -> bool {
+    let ok_char =
+        |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '-' | '_' | '.');
+    (3..=63).contains(&name.len())
+        && name.chars().all(ok_char)
+        && name.starts_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
+        && name.ends_with(|c: char| c.is_ascii_lowercase() || c.is_ascii_digit())
+}
+
+fn precondition_failed() -> CloudError {
+    CloudError::new(
+        ErrorKind::InvalidArgument,
+        "At least one of the pre-conditions you specified did not hold.",
+    )
+    .with_status(412)
+    .with_code("FAILED_PRECONDITION")
+}
+
+fn check_metageneration(input: &OpInput, body: &Value) -> Result<(), CloudError> {
+    let current = body["metageneration"].as_str().unwrap_or("1");
+    if let Some(m) = input.query("ifMetagenerationMatch") {
+        if m != current {
+            return Err(precondition_failed());
+        }
+    }
+    if let Some(m) = input.query("ifMetagenerationNotMatch") {
+        if m == current {
+            return Err(precondition_failed());
+        }
+    }
+    Ok(())
 }
 
 fn project_number(project: &str) -> String {

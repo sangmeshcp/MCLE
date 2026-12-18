@@ -21,7 +21,7 @@ async fn buckets_iam_and_objects() {
             "POST",
             "/storage/v1/b?project=p",
             &[],
-            &json!({"name": "bk", "location": "us-central1", "labels": {"a": "b"}}),
+            &json!({"name": "bkt", "location": "us-central1", "labels": {"a": "b"}}),
         )
         .await;
     assert_eq!(r.status, 200, "{}", r.json());
@@ -32,7 +32,7 @@ async fn buckets_iam_and_objects() {
             "POST",
             "/storage/v1/b?project=p",
             &[],
-            &json!({"name": "bk"})
+            &json!({"name": "bkt"})
         )
         .await
         .status,
@@ -41,7 +41,7 @@ async fn buckets_iam_and_objects() {
     let r = s
         .json(
             "PATCH",
-            "/storage/v1/b/bk",
+            "/storage/v1/b/bkt",
             &[],
             &json!({"labels": {"c": "d"}, "versioning": {"enabled": true}}),
         )
@@ -51,9 +51,9 @@ async fn buckets_iam_and_objects() {
     let r = s
         .json(
             "PUT",
-            "/storage/v1/b/bk",
+            "/storage/v1/b/bkt",
             &[],
-            &json!({"name": "bk", "labels": {"x": "y"}}),
+            &json!({"name": "bkt", "labels": {"x": "y"}}),
         )
         .await;
     assert_eq!(r.json()["labels"], json!({"x": "y"}));
@@ -62,21 +62,21 @@ async fn buckets_iam_and_objects() {
         s.json("GET", "/storage/v1/b?project=p", &[], &Value::Null)
             .await
             .json()["items"][0]["name"],
-        "bk"
+        "bkt"
     );
 
     let policy =
         json!({"bindings": [{"role": "roles/storage.objectViewer", "members": ["allUsers"]}]});
-    let r = s.json("PUT", "/storage/v1/b/bk/iam", &[], &policy).await;
-    assert_eq!(r.json()["resourceId"], "projects/_/buckets/bk");
+    let r = s.json("PUT", "/storage/v1/b/bkt/iam", &[], &policy).await;
+    assert_eq!(r.json()["resourceId"], "projects/_/buckets/bkt");
     let r = s
-        .json("GET", "/storage/v1/b/bk/iam", &[], &Value::Null)
+        .json("GET", "/storage/v1/b/bkt/iam", &[], &Value::Null)
         .await;
     assert_eq!(r.json()["bindings"][0]["members"][0], "allUsers");
     let r = s
         .json(
             "GET",
-            "/storage/v1/b/bk/iam/testPermissions?permissions=storage.buckets.get",
+            "/storage/v1/b/bkt/iam/testPermissions?permissions=storage.buckets.get",
             &[],
             &Value::Null,
         )
@@ -87,7 +87,7 @@ async fn buckets_iam_and_objects() {
     let r = s
         .request(
             "POST",
-            "/upload/storage/v1/b/bk/o?uploadType=multipart",
+            "/upload/storage/v1/b/bkt/o?uploadType=multipart",
             &[("content-type", "multipart/related; boundary=XX")],
             body,
         )
@@ -102,24 +102,24 @@ async fn buckets_iam_and_objects() {
     let r = s
         .request(
             "POST",
-            "/upload/storage/v1/b/bk/o?uploadType=media&name=raw.bin",
+            "/upload/storage/v1/b/bkt/o?uploadType=media&name=raw.bin",
             &[("content-type", "application/octet-stream")],
             "abc",
         )
         .await;
     assert_eq!(r.json()["size"], "3");
     let r = s
-        .request("GET", "/storage/v1/b/bk/o/hello.txt?alt=media", &[], "")
+        .request("GET", "/storage/v1/b/bkt/o/hello.txt?alt=media", &[], "")
         .await;
     assert_eq!(&r.body[..], b"hello");
     let r = s
-        .json("GET", "/storage/v1/b/bk/o/hello.txt", &[], &Value::Null)
+        .json("GET", "/storage/v1/b/bkt/o/hello.txt", &[], &Value::Null)
         .await;
     assert_eq!(r.json()["metadata"]["k"], "v");
     let r = s
         .json(
             "PATCH",
-            "/storage/v1/b/bk/o/hello.txt",
+            "/storage/v1/b/bkt/o/hello.txt",
             &[],
             &json!({"cacheControl": "no-cache"}),
         )
@@ -128,20 +128,20 @@ async fn buckets_iam_and_objects() {
     let r = s
         .json(
             "POST",
-            "/storage/v1/b/bk/o",
+            "/storage/v1/b/bkt/o",
             &[],
             &json!({"name": "meta-only"}),
         )
         .await;
     assert_eq!(r.json()["size"], "0");
     let l = s
-        .json("GET", "/storage/v1/b/bk/o?prefix=h", &[], &Value::Null)
+        .json("GET", "/storage/v1/b/bkt/o?prefix=h", &[], &Value::Null)
         .await
         .json();
     assert_eq!(l["items"].as_array().unwrap().len(), 1);
 
     assert_eq!(
-        s.json("DELETE", "/storage/v1/b/bk", &[], &Value::Null)
+        s.json("DELETE", "/storage/v1/b/bkt", &[], &Value::Null)
             .await
             .status,
         409
@@ -150,7 +150,7 @@ async fn buckets_iam_and_objects() {
         assert_eq!(
             s.json(
                 "DELETE",
-                &format!("/storage/v1/b/bk/o/{o}"),
+                &format!("/storage/v1/b/bkt/o/{o}"),
                 &[],
                 &Value::Null
             )
@@ -160,19 +160,19 @@ async fn buckets_iam_and_objects() {
         );
     }
     assert_eq!(
-        s.json("GET", "/storage/v1/b/bk/o/hello.txt", &[], &Value::Null)
+        s.json("GET", "/storage/v1/b/bkt/o/hello.txt", &[], &Value::Null)
             .await
             .status,
         404
     );
     assert_eq!(
-        s.json("DELETE", "/storage/v1/b/bk", &[], &Value::Null)
+        s.json("DELETE", "/storage/v1/b/bkt", &[], &Value::Null)
             .await
             .status,
         204
     );
     assert_eq!(
-        s.json("GET", "/storage/v1/b/bk", &[], &Value::Null)
+        s.json("GET", "/storage/v1/b/bkt", &[], &Value::Null)
             .await
             .status,
         404

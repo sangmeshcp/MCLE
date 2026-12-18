@@ -420,7 +420,16 @@ impl ServiceFacade for ArtifactRegistry {
         {
             return Ok(OpOutput::json(self.images_op(ctx, meta.name, &input)?));
         }
+        let paged = meta.name == "projects.locations.repositories.list";
+        let query = input.clone();
         let mut out = self.generic.serve(ctx, meta, input).await?;
+        if paged {
+            if let mcle_sdk::io::Body::Json(v) = &mut out.body {
+                let all = v["repositories"].as_array().cloned().unwrap_or_default();
+                let (items, next) = page(&all, &query);
+                *v = listing("repositories", items, next);
+            }
+        }
         if meta.name.ends_with(".get") || meta.name.ends_with(".list") {
             self.decorate(&mut out);
         }

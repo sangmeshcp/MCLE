@@ -90,6 +90,19 @@ impl ServiceFacade for Logging {
                 return out;
             }
         }
+        let needs_destination = meta.name == "projects.sinks.create"
+            || (meta.name == "projects.sinks.update" && input.query("updateMask").is_none());
+        if needs_destination
+            && input.body["destination"]
+                .as_str()
+                .is_none_or(|d| d.trim().is_empty())
+        {
+            return Err(CloudError::new(
+                ErrorKind::InvalidArgument,
+                "Sink must have a destination",
+            )
+            .with_code("INVALID_ARGUMENT"));
+        }
         self.generic.serve(ctx, meta, input).await
     }
 }
