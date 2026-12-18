@@ -184,6 +184,8 @@ async fn service_properties() {
     let set: &[u8] = b"<?xml version=\"1.0\" encoding=\"utf-8\"?><StorageServiceProperties><DeleteRetentionPolicy><Enabled>true</Enabled><Days>7</Days></DeleteRetentionPolicy></StorageServiceProperties>";
     assert_eq!(blob(&s, "PUT", path, &[], set).await.status, 202);
     let r = blob(&s, "GET", path, &[], b"").await;
-    assert_eq!(r.body, set);
+    let xml = String::from_utf8_lossy(&r.body);
+    assert!(xml.contains("<DeleteRetentionPolicy><Enabled>true</Enabled><Days>7</Days>"));
+    assert!(xml.contains("<HourMetrics>"));
     assert_eq!(blob(&s, "PUT", path, &[], b"nope").await.status, 400);
 }

@@ -147,7 +147,11 @@ impl Blob {
                     "XML specified is not syntactically valid.",
                 ));
             }
-            let body = json!({ "xml": xml });
+            let previous = current
+                .as_ref()
+                .and_then(|r| r.body["xml"].as_str())
+                .unwrap_or(DEFAULT_PROPERTIES);
+            let body = json!({ "xml": merge_properties(previous, &xml) });
             match current {
                 Some(r) => {
                     engine.replace(sb, r, body)?;
@@ -324,6 +328,53 @@ impl ServiceFacade for Blob {
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         self.handle(ctx, meta.name, &input)
     }
+}
+const PROPERTY_SECTIONS: [&str; 7] = [
+    "Logging",
+    "HourMetrics",
+    "MinuteMetrics",
+    "Cors",
+    "DefaultServiceVersion",
+    "DeleteRetentionPolicy",
+    "StaticWebsite",
+];
+
+/// The XML element for a top-level section, whether written `<T>..</T>` or `<T />`.
+fn property_section<'a>(xml: &'a str, tag: &str) -> Option<&'a str> {
+    let open = format!("<{tag}");
+    let mut from = 0;
+    while let Some(i) = xml[from..].find(&open) {
+        let start = from + i;
+        let rest = &xml[start + open.len()..];
+        match rest.chars().next() {
+            Some('>') | Some('/') | Some(' ') => {
+                let close = format!("</{tag}>");
+                let head_end = rest.find('>')?;
+                if rest[..head_end].ends_with('/') {
+                    return Some(&xml[start..start + open.len() + head_end + 1]);
+                }
+                let end = rest.find(&close)? + close.len();
+                return Some(&xml[start..start + open.len() + end]);
+            }
+            _ => from = start + open.len(),
+        }
+    }
+    None
+}
+
+/// Set replaces only the sections it carries; omitted ones keep their stored value.
+fn merge_properties(previous: &str, update: &str) -> String {
+    let mut out =
+        String::from("<?xml version=\"1.0\" encoding=\"utf-8\"?><StorageServiceProperties>");
+    for tag in &PROPERTY_SECTIONS {
+        if let Some(section) =
+            property_section(update, tag).or_else(|| property_section(previous, tag))
+        {
+            out.push_str(section);
+        }
+    }
+    out.push_str("</StorageServiceProperties>");
+    out
 }
 
 #[cfg(test)]

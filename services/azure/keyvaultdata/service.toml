@@ -182,12 +182,12 @@ level = "L2"
 [ops.GetKeyRotationPolicy]
 iam_action = "Microsoft.KeyVault/vaults/keys/rotationPolicy/read"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.UpdateKeyRotationPolicy]
 iam_action = "Microsoft.KeyVault/vaults/keys/rotationPolicy/write"
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetRandomBytes]
 iam_action = "Microsoft.KeyVault/vaults/keys/rng/action"
@@ -196,7 +196,7 @@ level = "L2"
 
 [ops.GetCurrentSecret]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops.GetCurrentKey]
 custom = true

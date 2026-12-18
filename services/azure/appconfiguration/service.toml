@@ -70,13 +70,13 @@ custom = true
 level = "L2"
 [ops.Replicas_Create]
 crud = "replica:upsert"
-level = "L1"
+level = "L2"
 [ops.Replicas_Get]
 crud = "replica:read"
-level = "L1"
+level = "L2"
 [ops.Replicas_Delete]
 crud = "replica:delete"
-level = "L1"
+level = "L2"
 [ops.Replicas_ListByConfigurationStore]
 crud = "replica:list"
-level = "L1"
+level = "L2"
