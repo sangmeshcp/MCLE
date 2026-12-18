@@ -71,3 +71,6 @@ azure-mgmt-loganalytics
 azure-mgmt-servicebus
 azure-mgmt-eventhub
 azure-mgmt-privatedns
+azure-mgmt-storage
+azure-mgmt-containerservice
+google-cloud-compute

@@ -84,6 +84,30 @@ fn service_kind(op: &str) -> Option<(&'static str, Value)> {
     })
 }
 
+fn valid_account_name(name: &str) -> bool {
+    (3..=24).contains(&name.len())
+        && name
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
+}
+
+fn invalid_name(name: &str) -> CloudError {
+    CloudError::invalid(format!(
+        "{name} is not a valid storage account name. Storage account name must be between 3 and 24 characters in length and use numbers and lower-case letters only."
+    ))
+    .with_code("AccountNameInvalid")
+}
+
+fn valid_container_name(name: &str) -> bool {
+    (3..=63).contains(&name.len())
+        && !name.starts_with('-')
+        && !name.ends_with('-')
+        && !name.contains("--")
+        && name
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+}
+
 fn not_found(account: &str) -> CloudError {
     CloudError::not_found(format!("The storage account {account} was not found."))
         .with_code("StorageAccountNotFound")
@@ -211,6 +235,11 @@ impl Storage {
         let sb = &ctx.sandbox;
         if op == "StorageAccounts_CheckNameAvailability" {
             let wanted = input.body["name"].as_str().unwrap_or_default();
+            if !valid_account_name(wanted) {
+                return Ok(OpOutput::json(json!({"nameAvailable": false,
+                    "reason": "AccountNameInvalid",
+                    "message": format!("{wanted} is not a valid storage account name. Storage account name must be between 3 and 24 characters in length and use numbers and lower-case letters only.")})));
+            }
             let taken = self
                 .engine()
                 .list(sb, ACCOUNT, "/")
@@ -335,6 +364,32 @@ impl ServiceFacade for Storage {
         };
         let engine = self.engine();
         let sb = &ctx.sandbox;
+        if binding.verb == CrudVerb::Delete
+            && engine
+                .get(sb, binding.resource, &id.to_ascii_lowercase())
+                .is_none()
+        {
+            return Ok(OpOutput::empty(204));
+        }
+        if binding.resource == ACCOUNT && binding.verb == CrudVerb::Upsert {
+            let name = id.rsplit('/').next().unwrap_or_default();
+            if !valid_account_name(name) {
+                return Err(invalid_name(name));
+            }
+        }
+        if binding.resource == "container" && binding.verb == CrudVerb::Upsert {
+            let lower = id.to_ascii_lowercase();
+            if let Some(end) = lower.find("/blobservices/") {
+                self.account(sb, &id[..end])?;
+            }
+            let name = id.rsplit('/').next().unwrap_or_default();
+            if !valid_container_name(name) {
+                return Err(CloudError::invalid(format!(
+                    "The specified resource name {name} is not valid."
+                ))
+                .with_code("InvalidResourceName"));
+            }
+        }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
             (ACCOUNT, CrudVerb::Upsert | CrudVerb::Update) => {

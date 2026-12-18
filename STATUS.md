@@ -57,7 +57,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Consumption budgets](#azure-consumption) | T2 | generic | 29 | 25 | 4 | 0 | 0 | 29/29 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
-| azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 19 | 0 | 0 | 69/69 |
+| azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 0 | 19 | 0 | 69/69 |
 | azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 104 | 0 | 20 | 0 | 124/124 |
 | azure | [DNS zones and record sets](#azure-dns) | T0 | custom | 14 | 1 | 0 | 13 | 0 | 14/14 |
@@ -80,7 +80,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Azure Cache for Redis (control plane)](#azure-redis) | T0 | custom | 41 | 26 | 0 | 15 | 0 | 41/41 |
 | azure | [Service Bus (namespaces, queues, topics, subscriptions)](#azure-servicebus) | T0 | custom | 70 | 30 | 0 | 40 | 0 | 70/70 |
 | azure | [Azure SQL servers, databases and their policies](#azure-sql) | T0 | custom | 49 | 18 | 25 | 6 | 0 | 49/49 |
-| azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
+| azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 1 | 29 | 0 | 116/116 |
 | azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 5 | 9 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 1 | 40 | 0 | 459/459 |
 | gcp | [Artifact Registry](#gcp-artifactregistry) | T0 | custom | 76 | 55 | 1 | 20 | 0 | 76/76 |
@@ -102,7 +102,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | gcp | [Cloud Logging](#gcp-logging) | T0 | custom | 254 | 239 | 1 | 14 | 0 | 254/254 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
-| gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 38 | 12 | 6 | 0 | 56/56 |
+| gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 38 | 0 | 18 | 0 | 56/56 |
 | gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | generic | 18 | 13 | 5 | 0 | 0 | 18/18 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
@@ -4211,13 +4211,13 @@ Azure Kubernetes Service clusters (control plane) — `mcle-svc-azure-containers
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AgentPools_AbortLatestOperation` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/abort/action` | — | action | control |
-| `AgentPools_CreateOrUpdate` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/write` | custom | create | control |
-| `AgentPools_Delete` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/delete` | custom | delete | control |
+| `AgentPools_CreateOrUpdate` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/write` | custom | create | control |
+| `AgentPools_Delete` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/delete` | custom | delete | control |
 | `AgentPools_DeleteMachines` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/deleteMachines/action` | — | action | control |
-| `AgentPools_Get` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/read` | custom | none | control |
+| `AgentPools_Get` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/read` | custom | none | control |
 | `AgentPools_GetAvailableAgentPoolVersions` | L0 | — | `Microsoft.ContainerService/managedClusters/availableAgentPoolVersions/read` | — | none | control |
 | `AgentPools_GetUpgradeProfile` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/upgradeProfiles/read` | — | none | control |
-| `AgentPools_List` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/read` | custom | none | control |
+| `AgentPools_List` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/agentPools/read` | custom | none | control |
 | `AgentPools_UpgradeNodeImageVersion` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/upgradeNodeImageVersion/action` | — | action | control |
 | `IdentityBindings_CreateOrUpdate` | L0 | — | `Microsoft.ContainerService/managedClusters/identityBindings/write` | — | create | control |
 | `IdentityBindings_Delete` | L0 | — | `Microsoft.ContainerService/managedClusters/identityBindings/delete` | — | delete | control |
@@ -4225,24 +4225,24 @@ Azure Kubernetes Service clusters (control plane) — `mcle-svc-azure-containers
 | `IdentityBindings_ListByManagedCluster` | L0 | — | `Microsoft.ContainerService/managedClusters/identityBindings/read` | — | none | control |
 | `Machines_Get` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/machines/read` | — | none | control |
 | `Machines_List` | L0 | — | `Microsoft.ContainerService/managedClusters/agentPools/machines/read` | — | none | control |
-| `MaintenanceConfigurations_CreateOrUpdate` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/write` | maintenance_configuration:Upsert | none | control |
-| `MaintenanceConfigurations_Delete` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/delete` | maintenance_configuration:Delete | none | control |
-| `MaintenanceConfigurations_Get` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/read` | maintenance_configuration:Read | none | control |
-| `MaintenanceConfigurations_ListByManagedCluster` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/read` | maintenance_configuration:List | none | control |
+| `MaintenanceConfigurations_CreateOrUpdate` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/write` | maintenance_configuration:Upsert | none | control |
+| `MaintenanceConfigurations_Delete` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/delete` | maintenance_configuration:Delete | none | control |
+| `MaintenanceConfigurations_Get` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/read` | maintenance_configuration:Read | none | control |
+| `MaintenanceConfigurations_ListByManagedCluster` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/maintenanceConfigurations/read` | maintenance_configuration:List | none | control |
 | `ManagedClusters_AbortLatestOperation` | L0 | — | `Microsoft.ContainerService/managedClusters/abort/action` | — | action | control |
-| `ManagedClusters_CreateOrUpdate` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/write` | managed_cluster:Upsert | create | control |
-| `ManagedClusters_Delete` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/delete` | managed_cluster:Delete | delete | control |
-| `ManagedClusters_Get` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/read` | managed_cluster:Read | none | control |
+| `ManagedClusters_CreateOrUpdate` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/write` | managed_cluster:Upsert | create | control |
+| `ManagedClusters_Delete` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/delete` | managed_cluster:Delete | delete | control |
+| `ManagedClusters_Get` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/read` | managed_cluster:Read | none | control |
 | `ManagedClusters_GetAccessProfile` | L0 | — | `Microsoft.ContainerService/managedClusters/accessProfiles/listCredential/action` | — | none | control |
 | `ManagedClusters_GetCommandResult` | L0 | — | `Microsoft.ContainerService/managedClusters/commandResults/read` | — | none | control |
 | `ManagedClusters_GetMeshRevisionProfile` | L0 | — | `Microsoft.ContainerService/locations/meshRevisionProfiles/read` | — | none | control |
 | `ManagedClusters_GetMeshUpgradeProfile` | L0 | — | `Microsoft.ContainerService/managedClusters/meshUpgradeProfiles/read` | — | none | control |
 | `ManagedClusters_GetUpgradeProfile` | L0 | — | `Microsoft.ContainerService/managedClusters/upgradeProfiles/read` | — | none | control |
-| `ManagedClusters_List` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/read` | managed_cluster:List | none | control |
-| `ManagedClusters_ListByResourceGroup` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/read` | managed_cluster:List | none | control |
-| `ManagedClusters_ListClusterAdminCredentials` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/listClusterAdminCredential/action` | custom | none | control |
-| `ManagedClusters_ListClusterMonitoringUserCredentials` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/listClusterMonitoringUserCredential/action` | custom | none | control |
-| `ManagedClusters_ListClusterUserCredentials` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/listClusterUserCredential/action` | custom | none | control |
+| `ManagedClusters_List` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/read` | managed_cluster:List | none | control |
+| `ManagedClusters_ListByResourceGroup` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/read` | managed_cluster:List | none | control |
+| `ManagedClusters_ListClusterAdminCredentials` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/listClusterAdminCredential/action` | custom | none | control |
+| `ManagedClusters_ListClusterMonitoringUserCredentials` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/listClusterMonitoringUserCredential/action` | custom | none | control |
+| `ManagedClusters_ListClusterUserCredentials` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/listClusterUserCredential/action` | custom | none | control |
 | `ManagedClusters_ListKubernetesVersions` | L0 | — | `Microsoft.ContainerService/locations/kubernetesVersions/read` | — | none | control |
 | `ManagedClusters_ListMeshRevisionProfiles` | L0 | — | `Microsoft.ContainerService/locations/meshRevisionProfiles/read` | — | none | control |
 | `ManagedClusters_ListMeshUpgradeProfiles` | L0 | — | `Microsoft.ContainerService/managedClusters/meshUpgradeProfiles/read` | — | none | control |
@@ -4252,9 +4252,9 @@ Azure Kubernetes Service clusters (control plane) — `mcle-svc-azure-containers
 | `ManagedClusters_RotateClusterCertificates` | L0 | — | `Microsoft.ContainerService/managedClusters/rotateClusterCertificates/action` | — | action | control |
 | `ManagedClusters_RotateServiceAccountSigningKeys` | L0 | — | `Microsoft.ContainerService/managedClusters/rotateServiceAccountSigningKeys/action` | — | action | control |
 | `ManagedClusters_RunCommand` | L0 | — | `Microsoft.ContainerService/managedClusters/runCommand/action` | — | action | control |
-| `ManagedClusters_Start` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/start/action` | custom | action | control |
-| `ManagedClusters_Stop` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/stop/action` | custom | action | control |
-| `ManagedClusters_UpdateTags` | L1 | ✔ | `Microsoft.ContainerService/managedClusters/write` | managed_cluster:Update | update | control |
+| `ManagedClusters_Start` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/start/action` | custom | action | control |
+| `ManagedClusters_Stop` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/stop/action` | custom | action | control |
+| `ManagedClusters_UpdateTags` | L2 | ✔ | `Microsoft.ContainerService/managedClusters/write` | managed_cluster:Update | update | control |
 | `ManagedNamespaces_CreateOrUpdate` | L0 | — | `Microsoft.ContainerService/managedClusters/managedNamespaces/write` | — | create | control |
 | `ManagedNamespaces_Delete` | L0 | — | `Microsoft.ContainerService/managedClusters/managedNamespaces/delete` | — | delete | control |
 | `ManagedNamespaces_Get` | L0 | — | `Microsoft.ContainerService/managedClusters/managedNamespaces/read` | — | none | control |
@@ -5335,26 +5335,26 @@ Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `BlobContainers_ClearLegalHold` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/clearLegalHold/action` | — | none | control |
-| `BlobContainers_Create` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | container:Upsert | none | control |
+| `BlobContainers_Create` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | container:Upsert | none | control |
 | `BlobContainers_CreateOrUpdateImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies/write` | — | none | control |
-| `BlobContainers_Delete` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/delete` | container:Delete | none | control |
+| `BlobContainers_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/delete` | container:Delete | none | control |
 | `BlobContainers_DeleteImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies/delete` | — | none | control |
 | `BlobContainers_ExtendImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies/extend/action` | — | none | control |
-| `BlobContainers_Get` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | container:Read | none | control |
+| `BlobContainers_Get` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | container:Read | none | control |
 | `BlobContainers_GetImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies/read` | — | none | control |
 | `BlobContainers_Lease` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/lease/action` | — | none | control |
-| `BlobContainers_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | container:List | none | control |
+| `BlobContainers_List` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/read` | container:List | none | control |
 | `BlobContainers_LockImmutabilityPolicy` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies/lock/action` | — | none | control |
 | `BlobContainers_ObjectLevelWorm` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/migrate/action` | — | action | control |
 | `BlobContainers_SetLegalHold` | L0 | — | `Microsoft.Storage/storageAccounts/blobServices/containers/setLegalHold/action` | — | none | control |
-| `BlobContainers_Update` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | container:Update | none | control |
+| `BlobContainers_Update` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/containers/write` | container:Update | none | control |
 | `BlobInventoryPolicies_CreateOrUpdate` | L0 | — | `Microsoft.Storage/storageAccounts/inventoryPolicies/write` | — | none | control |
 | `BlobInventoryPolicies_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/inventoryPolicies/delete` | — | none | control |
 | `BlobInventoryPolicies_Get` | L0 | — | `Microsoft.Storage/storageAccounts/inventoryPolicies/read` | — | none | control |
 | `BlobInventoryPolicies_List` | L0 | — | `Microsoft.Storage/storageAccounts/inventoryPolicies/read` | — | none | control |
-| `BlobServices_GetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | control |
-| `BlobServices_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | control |
-| `BlobServices_SetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | control |
+| `BlobServices_GetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | control |
+| `BlobServices_List` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/read` | custom | none | control |
+| `BlobServices_SetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/blobServices/write` | custom | none | control |
 | `Connectors_Create` | L0 | — | `Microsoft.Storage/storageAccounts/connectors/write` | — | create | control |
 | `Connectors_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/connectors/delete` | — | delete | control |
 | `Connectors_Get` | L0 | — | `Microsoft.Storage/storageAccounts/connectors/read` | — | none | control |
@@ -5372,11 +5372,11 @@ Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage
 | `EncryptionScopes_List` | L0 | — | `Microsoft.Storage/storageAccounts/encryptionScopes/read` | — | none | control |
 | `EncryptionScopes_Patch` | L0 | — | `Microsoft.Storage/storageAccounts/encryptionScopes/write` | — | none | control |
 | `EncryptionScopes_Put` | L0 | — | `Microsoft.Storage/storageAccounts/encryptionScopes/write` | — | none | control |
-| `FileServices_GetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/fileServices/read` | custom | none | control |
+| `FileServices_GetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/fileServices/read` | custom | none | control |
 | `FileServices_GetServiceUsage` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/usages/read` | — | none | control |
-| `FileServices_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/fileServices/read` | custom | none | control |
+| `FileServices_List` | L2 | ✔ | `Microsoft.Storage/storageAccounts/fileServices/read` | custom | none | control |
 | `FileServices_ListServiceUsages` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/usages/read` | — | none | control |
-| `FileServices_SetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/fileServices/write` | custom | none | control |
+| `FileServices_SetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/fileServices/write` | custom | none | control |
 | `FileShares_Create` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/shares/write` | — | none | control |
 | `FileShares_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/shares/delete` | — | none | control |
 | `FileShares_Get` | L0 | — | `Microsoft.Storage/storageAccounts/fileServices/shares/read` | — | none | control |
@@ -5406,9 +5406,9 @@ Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage
 | `PrivateEndpointConnections_List` | L0 | — | `Microsoft.Storage/storageAccounts/privateEndpointConnections/read` | — | none | control |
 | `PrivateEndpointConnections_Put` | L0 | — | `Microsoft.Storage/storageAccounts/privateEndpointConnections/write` | — | none | control |
 | `PrivateLinkResources_ListByStorageAccount` | L0 | — | `Microsoft.Storage/storageAccounts/privateLinkResources/read` | — | none | control |
-| `QueueServices_GetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | control |
-| `QueueServices_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | control |
-| `QueueServices_SetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/write` | custom | none | control |
+| `QueueServices_GetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | control |
+| `QueueServices_List` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/read` | custom | none | control |
+| `QueueServices_SetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/queueServices/write` | custom | none | control |
 | `Queue_Create` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | — | none | control |
 | `Queue_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/delete` | — | none | control |
 | `Queue_Get` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/read` | — | none | control |
@@ -5416,23 +5416,23 @@ Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage
 | `Queue_Update` | L0 | — | `Microsoft.Storage/storageAccounts/queueServices/queues/write` | — | none | control |
 | `Skus_List` | L0 | — | `Microsoft.Storage/skus/read` | — | none | control |
 | `StorageAccounts_AbortHierarchicalNamespaceMigration` | L0 | — | `Microsoft.Storage/storageAccounts/aborthnsonmigration/action` | — | action | control |
-| `StorageAccounts_CheckNameAvailability` | L1 | ✔ | `Microsoft.Storage/checkNameAvailability/action` | custom | none | control |
-| `StorageAccounts_Create` | L1 | ✔ | `Microsoft.Storage/storageAccounts/write` | account:Upsert | create | control |
+| `StorageAccounts_CheckNameAvailability` | L2 | ✔ | `Microsoft.Storage/checkNameAvailability/action` | custom | none | control |
+| `StorageAccounts_Create` | L2 | ✔ | `Microsoft.Storage/storageAccounts/write` | account:Upsert | create | control |
 | `StorageAccounts_CustomerInitiatedMigration` | L0 | — | `Microsoft.Storage/storageAccounts/startAccountMigration/action` | — | action | control |
-| `StorageAccounts_Delete` | L1 | ✔ | `Microsoft.Storage/storageAccounts/delete` | account:Delete | none | control |
+| `StorageAccounts_Delete` | L2 | ✔ | `Microsoft.Storage/storageAccounts/delete` | account:Delete | none | control |
 | `StorageAccounts_Failover` | L0 | — | `Microsoft.Storage/storageAccounts/failover/action` | — | action | control |
 | `StorageAccounts_GetCustomerInitiatedMigration` | L1 | ✔ | `Microsoft.Storage/storageAccounts/accountMigrations/read` | custom | none | control |
-| `StorageAccounts_GetProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/read` | account:Read | none | control |
+| `StorageAccounts_GetProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/read` | account:Read | none | control |
 | `StorageAccounts_HierarchicalNamespaceMigration` | L0 | — | `Microsoft.Storage/storageAccounts/hnsonmigration/action` | — | action | control |
-| `StorageAccounts_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/read` | account:List | none | control |
+| `StorageAccounts_List` | L2 | ✔ | `Microsoft.Storage/storageAccounts/read` | account:List | none | control |
 | `StorageAccounts_ListAccountSAS` | L0 | — | `Microsoft.Storage/storageAccounts/listAccountSas/action` | — | none | control |
-| `StorageAccounts_ListByResourceGroup` | L1 | ✔ | `Microsoft.Storage/storageAccounts/read` | account:List | none | control |
-| `StorageAccounts_ListKeys` | L1 | ✔ | `Microsoft.Storage/storageAccounts/listKeys/action` | custom | none | control |
+| `StorageAccounts_ListByResourceGroup` | L2 | ✔ | `Microsoft.Storage/storageAccounts/read` | account:List | none | control |
+| `StorageAccounts_ListKeys` | L2 | ✔ | `Microsoft.Storage/storageAccounts/listKeys/action` | custom | none | control |
 | `StorageAccounts_ListServiceSAS` | L0 | — | `Microsoft.Storage/storageAccounts/listServiceSas/action` | — | none | control |
-| `StorageAccounts_RegenerateKey` | L1 | ✔ | `Microsoft.Storage/storageAccounts/regenerateKey/action` | custom | none | control |
+| `StorageAccounts_RegenerateKey` | L2 | ✔ | `Microsoft.Storage/storageAccounts/regenerateKey/action` | custom | none | control |
 | `StorageAccounts_RestoreBlobRanges` | L0 | — | `Microsoft.Storage/storageAccounts/restoreBlobRanges/action` | — | action | control |
 | `StorageAccounts_RevokeUserDelegationKeys` | L0 | — | `Microsoft.Storage/storageAccounts/revokeUserDelegationKeys/action` | — | none | control |
-| `StorageAccounts_Update` | L1 | ✔ | `Microsoft.Storage/storageAccounts/write` | account:Update | none | control |
+| `StorageAccounts_Update` | L2 | ✔ | `Microsoft.Storage/storageAccounts/write` | account:Update | none | control |
 | `StorageTaskAssignmentInstancesReport_List` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/reports/read` | — | none | control |
 | `StorageTaskAssignmentsInstancesReport_List` | L0 | — | `Microsoft.Storage/storageAccounts/reports/read` | — | none | control |
 | `StorageTaskAssignments_Create` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/write` | — | create | control |
@@ -5441,9 +5441,9 @@ Storage accounts and blob containers (control plane) — `mcle-svc-azure-storage
 | `StorageTaskAssignments_List` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/read` | — | none | control |
 | `StorageTaskAssignments_StopAssignment` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/stopAssignment/action` | — | action | control |
 | `StorageTaskAssignments_Update` | L0 | — | `Microsoft.Storage/storageAccounts/storageTaskAssignments/write` | — | update | control |
-| `TableServices_GetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | control |
-| `TableServices_List` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | control |
-| `TableServices_SetServiceProperties` | L1 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/write` | custom | none | control |
+| `TableServices_GetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | control |
+| `TableServices_List` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/read` | custom | none | control |
+| `TableServices_SetServiceProperties` | L2 | ✔ | `Microsoft.Storage/storageAccounts/tableServices/write` | custom | none | control |
 | `Table_Create` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/write` | — | none | control |
 | `Table_Delete` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/delete` | — | none | control |
 | `Table_Get` | L0 | — | `Microsoft.Storage/storageAccounts/tableServices/tables/read` | — | none | control |
@@ -8058,11 +8058,11 @@ Cloud Monitoring — `mcle-svc-gcp-monitoring` — spec `specs/gcp/api/monitorin
 |---|---|---|---|---|---|---|
 | `folders.timeSeries.list` | L0 | — | `monitoring.timeSeries.list` | — | none | control |
 | `organizations.timeSeries.list` | L0 | — | `monitoring.timeSeries.list` | — | none | control |
-| `projects.alertPolicies.create` | L1 | ✔ | `monitoring.alertPolicies.create` | alert_policy:Create | none | control |
-| `projects.alertPolicies.delete` | L1 | ✔ | `monitoring.alertPolicies.delete` | alert_policy:Delete | none | control |
-| `projects.alertPolicies.get` | L1 | ✔ | `monitoring.alertPolicies.get` | alert_policy:Read | none | control |
-| `projects.alertPolicies.list` | L1 | ✔ | `monitoring.alertPolicies.list` | alert_policy:List | none | control |
-| `projects.alertPolicies.patch` | L1 | ✔ | `monitoring.alertPolicies.update` | alert_policy:Update | none | control |
+| `projects.alertPolicies.create` | L2 | ✔ | `monitoring.alertPolicies.create` | alert_policy:Create | none | control |
+| `projects.alertPolicies.delete` | L2 | ✔ | `monitoring.alertPolicies.delete` | alert_policy:Delete | none | control |
+| `projects.alertPolicies.get` | L2 | ✔ | `monitoring.alertPolicies.get` | alert_policy:Read | none | control |
+| `projects.alertPolicies.list` | L2 | ✔ | `monitoring.alertPolicies.list` | alert_policy:List | none | control |
+| `projects.alertPolicies.patch` | L2 | ✔ | `monitoring.alertPolicies.update` | alert_policy:Update | none | control |
 | `projects.alerts.get` | L0 | — | `monitoring.alerts.get` | — | none | control |
 | `projects.alerts.list` | L0 | — | `monitoring.alerts.list` | — | none | control |
 | `projects.collectdTimeSeries.create` | L0 | — | `monitoring.collectdTimeSeries.create` | — | none | control |
@@ -8073,19 +8073,19 @@ Cloud Monitoring — `mcle-svc-gcp-monitoring` — spec `specs/gcp/api/monitorin
 | `projects.groups.members.list` | L0 | — | `monitoring.members.list` | — | none | control |
 | `projects.groups.update` | L0 | — | `monitoring.groups.update` | — | none | control |
 | `projects.metricDescriptors.create` | L2 | ✔ | `monitoring.metricDescriptors.create` | custom | none | control |
-| `projects.metricDescriptors.delete` | L1 | ✔ | `monitoring.metricDescriptors.delete` | custom | none | control |
+| `projects.metricDescriptors.delete` | L2 | ✔ | `monitoring.metricDescriptors.delete` | custom | none | control |
 | `projects.metricDescriptors.get` | L2 | ✔ | `monitoring.metricDescriptors.get` | custom | none | control |
 | `projects.metricDescriptors.list` | L2 | ✔ | `monitoring.metricDescriptors.list` | custom | none | control |
-| `projects.monitoredResourceDescriptors.get` | L1 | ✔ | `monitoring.monitoredResourceDescriptors.get` | custom | none | control |
+| `projects.monitoredResourceDescriptors.get` | L2 | ✔ | `monitoring.monitoredResourceDescriptors.get` | custom | none | control |
 | `projects.monitoredResourceDescriptors.list` | L2 | ✔ | `monitoring.monitoredResourceDescriptors.list` | custom | none | control |
 | `projects.notificationChannelDescriptors.get` | L0 | — | `monitoring.notificationChannelDescriptors.get` | — | none | control |
 | `projects.notificationChannelDescriptors.list` | L0 | — | `monitoring.notificationChannelDescriptors.list` | — | none | control |
-| `projects.notificationChannels.create` | L1 | ✔ | `monitoring.notificationChannels.create` | notification_channel:Create | none | control |
-| `projects.notificationChannels.delete` | L1 | ✔ | `monitoring.notificationChannels.delete` | notification_channel:Delete | none | control |
-| `projects.notificationChannels.get` | L1 | ✔ | `monitoring.notificationChannels.get` | notification_channel:Read | none | control |
+| `projects.notificationChannels.create` | L2 | ✔ | `monitoring.notificationChannels.create` | notification_channel:Create | none | control |
+| `projects.notificationChannels.delete` | L2 | ✔ | `monitoring.notificationChannels.delete` | notification_channel:Delete | none | control |
+| `projects.notificationChannels.get` | L2 | ✔ | `monitoring.notificationChannels.get` | notification_channel:Read | none | control |
 | `projects.notificationChannels.getVerificationCode` | L0 | — | `monitoring.notificationChannels.getVerificationCode` | — | none | control |
-| `projects.notificationChannels.list` | L1 | ✔ | `monitoring.notificationChannels.list` | notification_channel:List | none | control |
-| `projects.notificationChannels.patch` | L1 | ✔ | `monitoring.notificationChannels.update` | notification_channel:Update | none | control |
+| `projects.notificationChannels.list` | L2 | ✔ | `monitoring.notificationChannels.list` | notification_channel:List | none | control |
+| `projects.notificationChannels.patch` | L2 | ✔ | `monitoring.notificationChannels.update` | notification_channel:Update | none | control |
 | `projects.notificationChannels.sendVerificationCode` | L0 | — | `monitoring.notificationChannels.sendVerificationCode` | — | none | control |
 | `projects.notificationChannels.verify` | L0 | — | `monitoring.notificationChannels.verify` | — | none | control |
 | `projects.snoozes.create` | L0 | — | `monitoring.snoozes.create` | — | none | control |

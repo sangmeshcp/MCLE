@@ -74,3 +74,6 @@ azure-mgmt-loganalytics==12.0.0
 azure-mgmt-servicebus==8.2.0
 azure-mgmt-eventhub==10.1.0
 azure-mgmt-privatedns==1.0.0
+azure-mgmt-storage==21.0.0
+azure-mgmt-containerservice==29.0.0
+google-cloud-compute==1.14.0

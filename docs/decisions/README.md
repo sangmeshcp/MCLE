@@ -47,3 +47,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0040](0040-dns-server.md) | The DNS engine and server |
 | [0041](0041-http-endpoints.md) | Load balancer and function URL endpoints |
 | [0042](0042-docs-site.md) | The documentation site |
+| [0043](0043-test-sdk-additions.md) | Test SDKs added for the Phase B promotions |
