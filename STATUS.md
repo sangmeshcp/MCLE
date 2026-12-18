@@ -83,7 +83,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Storage accounts and blob containers (control plane)](#azure-storage) | T0 | custom | 116 | 86 | 27 | 3 | 0 | 116/116 |
 | azure | [Table storage (data plane)](#azure-tables) | T0 | custom | 14 | 0 | 5 | 9 | 0 | 14/14 |
 | azure | [Azure App Service web and function apps (control plane)](#azure-web) | T1 | custom | 459 | 418 | 1 | 40 | 0 | 459/459 |
-| gcp | [Artifact Registry](#gcp-artifactregistry) | T0 | custom | 76 | 55 | 8 | 13 | 0 | 76/76 |
+| gcp | [Artifact Registry](#gcp-artifactregistry) | T0 | custom | 76 | 55 | 1 | 20 | 0 | 76/76 |
 | gcp | [BigQuery](#gcp-bigquery) | T1 | custom | 48 | 36 | 12 | 0 | 0 | 48/48 |
 | gcp | [Cloud Functions](#gcp-cloudfunctions) | T0 | custom | 32 | 11 | 4 | 17 | 0 | 32/32 |
 | gcp | [Cloud KMS](#gcp-cloudkms) | T0 | custom | 87 | 55 | 2 | 30 | 0 | 87/87 |
@@ -100,7 +100,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 146 | 118 | 16 | 12 | 0 | 146/146 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
-| gcp | [Cloud Logging](#gcp-logging) | T0 | custom | 254 | 239 | 6 | 9 | 0 | 254/254 |
+| gcp | [Cloud Logging](#gcp-logging) | T0 | custom | 254 | 239 | 1 | 14 | 0 | 254/254 |
 | gcp | [Compute Engine metadata server](#gcp-metadata) | T0 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
 | gcp | [Cloud Monitoring](#gcp-monitoring) | T0 | custom | 56 | 38 | 12 | 6 | 0 | 56/56 |
 | gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | generic | 18 | 13 | 5 | 0 | 0 | 18/18 |
@@ -114,7 +114,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 5 | 0 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 6 | 0 | 0 | 10/10 |
 | gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 92 | 71 | 0 | 21 | 0 | 92/92 |
-| gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 89 | 64 | 9 | 16 | 0 | 89/89 |
+| gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 89 | 64 | 1 | 24 | 0 | 89/89 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 5 | 0 | 0 | 8/8 |
 | ibm | [App Configuration](#ibm-appconfiguration) | T0 | custom | 29 | 0 | 28 | 1 | 0 | 29/29 |
@@ -5959,8 +5959,8 @@ Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/ar
 | `projects.locations.repositories.attachments.get` | L0 | — | `artifactregistry.attachments.get` | — | none | control |
 | `projects.locations.repositories.attachments.list` | L0 | — | `artifactregistry.attachments.list` | — | none | control |
 | `projects.locations.repositories.checkPrewarmedArtifact` | L0 | — | `artifactregistry.repositories.checkPrewarmedArtifact` | — | none | control |
-| `projects.locations.repositories.create` | L1 | ✔ | `artifactregistry.repositories.create` | repository:Create | create | control |
-| `projects.locations.repositories.delete` | L1 | ✔ | `artifactregistry.repositories.delete` | repository:Delete | delete | control |
+| `projects.locations.repositories.create` | L2 | ✔ | `artifactregistry.repositories.create` | repository:Create | create | control |
+| `projects.locations.repositories.delete` | L2 | ✔ | `artifactregistry.repositories.delete` | repository:Delete | delete | control |
 | `projects.locations.repositories.dockerImages.get` | L2 | ✔ | `artifactregistry.dockerImages.get` | custom | none | control |
 | `projects.locations.repositories.dockerImages.list` | L2 | ✔ | `artifactregistry.dockerImages.list` | custom | none | control |
 | `projects.locations.repositories.exportArtifact` | L0 | — | `artifactregistry.repositories.exportArtifact` | — | action | control |
@@ -5973,8 +5973,8 @@ Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/ar
 | `projects.locations.repositories.files.upload.media` | L0 | — | `artifactregistry.files.upload` | — | none | control |
 | `projects.locations.repositories.genericArtifacts.upload` | L0 | — | `artifactregistry.genericArtifacts.upload` | — | none | control |
 | `projects.locations.repositories.genericArtifacts.upload.media` | L0 | — | `artifactregistry.genericArtifacts.upload` | — | none | control |
-| `projects.locations.repositories.get` | L1 | ✔ | `artifactregistry.repositories.get` | repository:Read | none | control |
-| `projects.locations.repositories.getIamPolicy` | L1 | ✔ | `artifactregistry.repositories.getIamPolicy` | custom | none | control |
+| `projects.locations.repositories.get` | L2 | ✔ | `artifactregistry.repositories.get` | repository:Read | none | control |
+| `projects.locations.repositories.getIamPolicy` | L2 | ✔ | `artifactregistry.repositories.getIamPolicy` | custom | none | control |
 | `projects.locations.repositories.goModules.upload` | L0 | — | `artifactregistry.goModules.upload` | — | none | control |
 | `projects.locations.repositories.goModules.upload.media` | L0 | — | `artifactregistry.goModules.upload` | — | none | control |
 | `projects.locations.repositories.googetArtifacts.import` | L0 | — | `artifactregistry.googetArtifacts.import` | — | action | control |
@@ -5982,7 +5982,7 @@ Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/ar
 | `projects.locations.repositories.googetArtifacts.upload.media` | L0 | — | `artifactregistry.googetArtifacts.upload` | — | none | control |
 | `projects.locations.repositories.kfpArtifacts.upload` | L0 | — | `artifactregistry.kfpArtifacts.upload` | — | none | control |
 | `projects.locations.repositories.kfpArtifacts.upload.media` | L0 | — | `artifactregistry.kfpArtifacts.upload` | — | none | control |
-| `projects.locations.repositories.list` | L1 | ✔ | `artifactregistry.repositories.list` | repository:List | none | control |
+| `projects.locations.repositories.list` | L2 | ✔ | `artifactregistry.repositories.list` | repository:List | none | control |
 | `projects.locations.repositories.mavenArtifacts.get` | L0 | — | `artifactregistry.mavenArtifacts.get` | — | none | control |
 | `projects.locations.repositories.mavenArtifacts.list` | L0 | — | `artifactregistry.mavenArtifacts.list` | — | none | control |
 | `projects.locations.repositories.npmPackages.get` | L0 | — | `artifactregistry.npmPackages.get` | — | none | control |
@@ -6001,7 +6001,7 @@ Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/ar
 | `projects.locations.repositories.packages.versions.get` | L2 | ✔ | `artifactregistry.versions.get` | custom | none | control |
 | `projects.locations.repositories.packages.versions.list` | L2 | ✔ | `artifactregistry.versions.list` | custom | none | control |
 | `projects.locations.repositories.packages.versions.patch` | L0 | — | `artifactregistry.versions.update` | — | none | control |
-| `projects.locations.repositories.patch` | L1 | ✔ | `artifactregistry.repositories.update` | repository:Update | none | control |
+| `projects.locations.repositories.patch` | L2 | ✔ | `artifactregistry.repositories.update` | repository:Update | none | control |
 | `projects.locations.repositories.prewarmArtifact` | L0 | — | `artifactregistry.repositories.prewarmArtifact` | — | action | control |
 | `projects.locations.repositories.prewarmedArtifacts.list` | L0 | — | `artifactregistry.prewarmedArtifacts.list` | — | none | control |
 | `projects.locations.repositories.pythonPackages.get` | L0 | — | `artifactregistry.pythonPackages.get` | — | none | control |
@@ -6012,7 +6012,7 @@ Artifact Registry — `mcle-svc-gcp-artifactregistry` — spec `specs/gcp/api/ar
 | `projects.locations.repositories.rules.get` | L0 | — | `artifactregistry.rules.get` | — | none | control |
 | `projects.locations.repositories.rules.list` | L0 | — | `artifactregistry.rules.list` | — | none | control |
 | `projects.locations.repositories.rules.patch` | L0 | — | `artifactregistry.rules.update` | — | none | control |
-| `projects.locations.repositories.setIamPolicy` | L1 | ✔ | `artifactregistry.repositories.setIamPolicy` | custom | none | control |
+| `projects.locations.repositories.setIamPolicy` | L2 | ✔ | `artifactregistry.repositories.setIamPolicy` | custom | none | control |
 | `projects.locations.repositories.testIamPermissions` | L1 | ✔ | `artifactregistry.repositories.testIamPermissions` | custom | none | control |
 | `projects.locations.repositories.yumArtifacts.import` | L0 | — | `artifactregistry.yumArtifacts.import` | — | action | control |
 | `projects.locations.repositories.yumArtifacts.upload` | L0 | — | `artifactregistry.yumArtifacts.upload` | — | none | control |
@@ -8018,12 +8018,12 @@ Cloud Logging — `mcle-svc-gcp-logging` — spec `specs/gcp/api/logging.v2.json
 | `projects.metrics.get` | L2 | ✔ | `logging.metrics.get` | metric:Read | none | control |
 | `projects.metrics.list` | L2 | ✔ | `logging.metrics.list` | metric:List | none | control |
 | `projects.metrics.update` | L2 | ✔ | `logging.metrics.update` | metric:Update | none | control |
-| `projects.sinks.create` | L1 | ✔ | `logging.sinks.create` | sink:Create | none | control |
-| `projects.sinks.delete` | L1 | ✔ | `logging.sinks.delete` | sink:Delete | none | control |
-| `projects.sinks.get` | L1 | ✔ | `logging.sinks.get` | sink:Read | none | control |
-| `projects.sinks.list` | L1 | ✔ | `logging.sinks.list` | sink:List | none | control |
+| `projects.sinks.create` | L2 | ✔ | `logging.sinks.create` | sink:Create | none | control |
+| `projects.sinks.delete` | L2 | ✔ | `logging.sinks.delete` | sink:Delete | none | control |
+| `projects.sinks.get` | L2 | ✔ | `logging.sinks.get` | sink:Read | none | control |
+| `projects.sinks.list` | L2 | ✔ | `logging.sinks.list` | sink:List | none | control |
 | `projects.sinks.patch` | L1 | ✔ | `logging.sinks.update` | sink:Update | none | control |
-| `projects.sinks.update` | L1 | ✔ | `logging.sinks.update` | sink:Update | none | control |
+| `projects.sinks.update` | L2 | ✔ | `logging.sinks.update` | sink:Update | none | control |
 | `sinks.create` | L0 | — | `logging.sinks.create` | — | none | control |
 | `sinks.delete` | L0 | — | `logging.sinks.delete` | — | none | control |
 | `sinks.get` | L0 | — | `logging.sinks.get` | — | none | control |
@@ -8658,23 +8658,23 @@ Cloud Storage — `mcle-svc-gcp-storage` — spec `specs/gcp/api/storage.v1.json
 | `bucketAccessControls.list` | L0 | — | `storage.bucketAccessControls.list` | — | none | control |
 | `bucketAccessControls.patch` | L0 | — | `storage.bucketAccessControls.update` | — | none | control |
 | `bucketAccessControls.update` | L0 | — | `storage.bucketAccessControls.update` | — | none | control |
-| `buckets.delete` | L1 | ✔ | `storage.buckets.delete` | custom | none | control |
-| `buckets.get` | L1 | ✔ | `storage.buckets.get` | custom | none | control |
-| `buckets.getIamPolicy` | L1 | ✔ | `storage.buckets.getIamPolicy` | custom | none | control |
+| `buckets.delete` | L2 | ✔ | `storage.buckets.delete` | custom | none | control |
+| `buckets.get` | L2 | ✔ | `storage.buckets.get` | custom | none | control |
+| `buckets.getIamPolicy` | L2 | ✔ | `storage.buckets.getIamPolicy` | custom | none | control |
 | `buckets.getStorageLayout` | L0 | — | `storage.buckets.getStorageLayout` | — | none | control |
-| `buckets.insert` | L1 | ✔ | `storage.buckets.insert` | custom | none | control |
-| `buckets.list` | L1 | ✔ | `storage.buckets.list` | custom | none | control |
+| `buckets.insert` | L2 | ✔ | `storage.buckets.insert` | custom | none | control |
+| `buckets.list` | L2 | ✔ | `storage.buckets.list` | custom | none | control |
 | `buckets.lockRetentionPolicy` | L0 | — | `storage.buckets.lockRetentionPolicy` | — | none | control |
 | `buckets.operations.advanceRelocateBucket` | L0 | — | `storage.operations.advanceRelocateBucket` | — | none | control |
 | `buckets.operations.cancel` | L0 | — | `storage.operations.cancel` | — | none | control |
 | `buckets.operations.get` | L0 | — | `storage.operations.get` | — | none | control |
 | `buckets.operations.list` | L0 | — | `storage.operations.list` | — | none | control |
-| `buckets.patch` | L1 | ✔ | `storage.buckets.update` | custom | none | control |
+| `buckets.patch` | L2 | ✔ | `storage.buckets.update` | custom | none | control |
 | `buckets.relocate` | L0 | — | `storage.buckets.relocate` | — | none | control |
 | `buckets.restore` | L0 | — | `storage.buckets.restore` | — | none | control |
-| `buckets.setIamPolicy` | L1 | ✔ | `storage.buckets.setIamPolicy` | custom | none | control |
+| `buckets.setIamPolicy` | L2 | ✔ | `storage.buckets.setIamPolicy` | custom | none | control |
 | `buckets.testIamPermissions` | L1 | ✔ | `storage.buckets.testIamPermissions` | custom | none | control |
-| `buckets.update` | L1 | ✔ | `storage.buckets.update` | custom | none | control |
+| `buckets.update` | L2 | ✔ | `storage.buckets.update` | custom | none | control |
 | `defaultObjectAccessControls.delete` | L0 | — | `storage.defaultObjectAccessControls.delete` | — | none | control |
 | `defaultObjectAccessControls.get` | L0 | — | `storage.defaultObjectAccessControls.get` | — | none | control |
 | `defaultObjectAccessControls.insert` | L0 | — | `storage.defaultObjectAccessControls.insert` | — | none | control |
