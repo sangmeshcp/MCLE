@@ -1,12 +1,5 @@
 # Operations behind newer Azure and Google Terraform resources that the fixtures don't call.
-# verifies(L1): azure/apimanagement: ApiManagementService_Update, ApiManagementService_ListByResourceGroup, NamedValue_Update, NamedValue_ListByService
-# verifies(L1): azure/apimanagement: DelegationSettings_CreateOrUpdate, DelegationSettings_Update, DelegationSettings_GetEntityTag, DelegationSettings_ListSecrets
-# verifies(L1): azure/apimanagement: SignInSettings_Update, SignInSettings_GetEntityTag, SignUpSettings_Update, SignUpSettings_GetEntityTag
-# verifies(L1): azure/apimanagement: TenantAccess_Get, TenantAccess_Create, TenantAccess_Update, TenantAccess_GetEntityTag
-# verifies(L1): azure/apimanagement: Policy_CreateOrUpdate, Policy_GetEntityTag, Policy_Delete, DeletedServices_ListBySubscription
-# verifies(L1): azure/apimanagement: TenantAccess_RegeneratePrimaryKey, TenantAccess_RegenerateSecondaryKey
 # verifies(L1): azure/appinsights: Workbooks_Update, Workbooks_ListByResourceGroup
-# verifies(L1): azure/cognitiveservices: Accounts_Update, Accounts_ListByResourceGroup, Accounts_RegenerateKey, DeletedAccounts_List, Deployments_Update, Deployments_List
 # verifies(L1): azure/consumption: Budgets_List
 # verifies(L1): azure/loganalytics: SavedSearches_ListByWorkspace
 # verifies(L1): gcp/iam: projects.roles.list, projects.roles.patch

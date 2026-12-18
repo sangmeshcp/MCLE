@@ -45,7 +45,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
 | aws | [WAF](#aws-wafv2) | T1 | custom | 64 | 34 | 0 | 30 | 0 | 64/64 |
-| azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 22 | 37 | 0 | 0 | 59/59 |
+| azure | [API Management (control plane)](#azure-apimanagement) | T2 | custom | 59 | 22 | 0 | 37 | 0 | 59/59 |
 | azure | [App Configuration key-values, labels and snapshots (data plane)](#azure-appconfigdata) | T0 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 12 | 0 | 17 | 0 | 29/29 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T0 | custom | 21 | 7 | 0 | 14 | 0 | 21/21 |
@@ -53,10 +53,10 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 0 | 17 | 0 | 73/73 |
-| azure | [Cognitive Services accounts (control plane)](#azure-cognitiveservices) | T2 | custom | 99 | 84 | 15 | 0 | 0 | 99/99 |
+| azure | [Cognitive Services accounts (control plane)](#azure-cognitiveservices) | T2 | custom | 99 | 84 | 0 | 15 | 0 | 99/99 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Consumption budgets](#azure-consumption) | T2 | generic | 29 | 25 | 4 | 0 | 0 | 29/29 |
-| azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 15 | 0 | 0 | 35/35 |
+| azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 0 | 15 | 0 | 35/35 |
 | azure | [Azure Kubernetes Service clusters (control plane)](#azure-containerservice) | T1 | custom | 69 | 50 | 0 | 19 | 0 | 69/69 |
 | azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 104 | 0 | 20 | 0 | 124/124 |
@@ -66,7 +66,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
 | azure | [Event Hubs (namespaces, event hubs, consumer groups)](#azure-eventhub) | T0 | custom | 40 | 13 | 0 | 27 | 0 | 40/40 |
 | azure | [Azure Functions host: zip deploy and HTTP triggers (data plane)](#azure-functions) | T0 | custom | 10 | 0 | 0 | 10 | 0 | 10/10 |
-| azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 11 | 0 | 0 | 48/48 |
+| azure | [Key Vault vaults (control plane)](#azure-keyvault) | T0 | custom | 48 | 37 | 0 | 11 | 0 | 48/48 |
 | azure | [Key Vault secrets, keys and certificate contacts (data plane)](#azure-keyvaultdata) | T0 | custom | 65 | 29 | 3 | 33 | 0 | 65/65 |
 | azure | [Azure Load Balancer (control plane)](#azure-loadbalancer) | T1 | custom | 27 | 5 | 22 | 0 | 0 | 27/27 |
 | azure | [Log Analytics workspaces (control plane)](#azure-loganalytics) | T0 | custom | 84 | 70 | 0 | 14 | 0 | 84/84 |
@@ -3652,56 +3652,56 @@ API Management (control plane) — `mcle-svc-azure-apimanagement` — spec `spec
 | `ApiManagementService_ApplyNetworkConfigurationUpdates` | L0 | — | `Microsoft.ApiManagement/service/applynetworkconfigurationupdates/action` | — | action | control |
 | `ApiManagementService_Backup` | L0 | — | `Microsoft.ApiManagement/service/backup/action` | — | action | control |
 | `ApiManagementService_CheckNameAvailability` | L0 | — | `Microsoft.ApiManagement/checkNameAvailability/action` | — | none | control |
-| `ApiManagementService_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/write` | service:Upsert | create | control |
-| `ApiManagementService_Delete` | L1 | ✔ | `Microsoft.ApiManagement/service/delete` | service:Delete | delete | control |
-| `ApiManagementService_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/read` | service:Read | none | control |
+| `ApiManagementService_CreateOrUpdate` | L2 | ✔ | `Microsoft.ApiManagement/service/write` | service:Upsert | create | control |
+| `ApiManagementService_Delete` | L2 | ✔ | `Microsoft.ApiManagement/service/delete` | service:Delete | delete | control |
+| `ApiManagementService_Get` | L2 | ✔ | `Microsoft.ApiManagement/service/read` | service:Read | none | control |
 | `ApiManagementService_GetDomainOwnershipIdentifier` | L0 | — | `Microsoft.ApiManagement/getDomainOwnershipIdentifier/action` | — | none | control |
 | `ApiManagementService_GetSsoToken` | L0 | — | `Microsoft.ApiManagement/service/getssotoken/action` | — | none | control |
 | `ApiManagementService_List` | L0 | — | `Microsoft.ApiManagement/service/read` | — | none | control |
-| `ApiManagementService_ListByResourceGroup` | L1 | ✔ | `Microsoft.ApiManagement/service/read` | service:List | none | control |
+| `ApiManagementService_ListByResourceGroup` | L2 | ✔ | `Microsoft.ApiManagement/service/read` | service:List | none | control |
 | `ApiManagementService_MigrateToStv2` | L0 | — | `Microsoft.ApiManagement/service/migrateToStv2/action` | — | action | control |
 | `ApiManagementService_Restore` | L0 | — | `Microsoft.ApiManagement/service/restore/action` | — | action | control |
-| `ApiManagementService_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/write` | service:Update | update | control |
-| `DelegationSettings_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
-| `DelegationSettings_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
-| `DelegationSettings_GetEntityTag` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
-| `DelegationSettings_ListSecrets` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/listSecrets/action` | custom | none | control |
-| `DelegationSettings_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
-| `DeletedServices_GetByName` | L1 | ✔ | `Microsoft.ApiManagement/locations/deletedservices/read` | custom | none | control |
-| `DeletedServices_ListBySubscription` | L1 | ✔ | `Microsoft.ApiManagement/deletedservices/read` | custom | none | control |
-| `DeletedServices_Purge` | L1 | ✔ | `Microsoft.ApiManagement/locations/deletedservices/delete` | custom | delete | control |
-| `NamedValue_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/namedValues/write` | named_value:Upsert | create | control |
-| `NamedValue_Delete` | L1 | ✔ | `Microsoft.ApiManagement/service/namedValues/delete` | named_value:Delete | none | control |
-| `NamedValue_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/namedValues/read` | named_value:Read | none | control |
+| `ApiManagementService_Update` | L2 | ✔ | `Microsoft.ApiManagement/service/write` | service:Update | update | control |
+| `DelegationSettings_CreateOrUpdate` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `DelegationSettings_Get` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `DelegationSettings_GetEntityTag` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `DelegationSettings_ListSecrets` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/listSecrets/action` | custom | none | control |
+| `DelegationSettings_Update` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `DeletedServices_GetByName` | L2 | ✔ | `Microsoft.ApiManagement/locations/deletedservices/read` | custom | none | control |
+| `DeletedServices_ListBySubscription` | L2 | ✔ | `Microsoft.ApiManagement/deletedservices/read` | custom | none | control |
+| `DeletedServices_Purge` | L2 | ✔ | `Microsoft.ApiManagement/locations/deletedservices/delete` | custom | delete | control |
+| `NamedValue_CreateOrUpdate` | L2 | ✔ | `Microsoft.ApiManagement/service/namedValues/write` | named_value:Upsert | create | control |
+| `NamedValue_Delete` | L2 | ✔ | `Microsoft.ApiManagement/service/namedValues/delete` | named_value:Delete | none | control |
+| `NamedValue_Get` | L2 | ✔ | `Microsoft.ApiManagement/service/namedValues/read` | named_value:Read | none | control |
 | `NamedValue_GetEntityTag` | L0 | — | `Microsoft.ApiManagement/service/namedValues/read` | — | none | control |
-| `NamedValue_ListByService` | L1 | ✔ | `Microsoft.ApiManagement/service/namedValues/read` | named_value:List | none | control |
+| `NamedValue_ListByService` | L2 | ✔ | `Microsoft.ApiManagement/service/namedValues/read` | named_value:List | none | control |
 | `NamedValue_ListValue` | L0 | — | `Microsoft.ApiManagement/service/namedValues/listValue/action` | — | none | control |
 | `NamedValue_RefreshSecret` | L0 | — | `Microsoft.ApiManagement/service/namedValues/refreshSecret/action` | — | action | control |
-| `NamedValue_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/namedValues/write` | named_value:Update | update | control |
-| `Policy_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/policies/write` | custom | none | control |
-| `Policy_Delete` | L1 | ✔ | `Microsoft.ApiManagement/service/policies/delete` | custom | none | control |
-| `Policy_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/policies/read` | custom | none | control |
-| `Policy_GetEntityTag` | L1 | ✔ | `Microsoft.ApiManagement/service/policies/read` | custom | none | control |
+| `NamedValue_Update` | L2 | ✔ | `Microsoft.ApiManagement/service/namedValues/write` | named_value:Update | update | control |
+| `Policy_CreateOrUpdate` | L2 | ✔ | `Microsoft.ApiManagement/service/policies/write` | custom | none | control |
+| `Policy_Delete` | L2 | ✔ | `Microsoft.ApiManagement/service/policies/delete` | custom | none | control |
+| `Policy_Get` | L2 | ✔ | `Microsoft.ApiManagement/service/policies/read` | custom | none | control |
+| `Policy_GetEntityTag` | L2 | ✔ | `Microsoft.ApiManagement/service/policies/read` | custom | none | control |
 | `Policy_ListByService` | L0 | — | `Microsoft.ApiManagement/service/policies/read` | — | none | control |
 | `PortalSettings_ListByService` | L0 | — | `Microsoft.ApiManagement/service/portalsettings/read` | — | none | control |
-| `SignInSettings_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
-| `SignInSettings_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
-| `SignInSettings_GetEntityTag` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
-| `SignInSettings_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
-| `SignUpSettings_CreateOrUpdate` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
-| `SignUpSettings_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
-| `SignUpSettings_GetEntityTag` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
-| `SignUpSettings_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `SignInSettings_CreateOrUpdate` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `SignInSettings_Get` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `SignInSettings_GetEntityTag` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `SignInSettings_Update` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `SignUpSettings_CreateOrUpdate` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
+| `SignUpSettings_Get` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `SignUpSettings_GetEntityTag` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/read` | custom | none | control |
+| `SignUpSettings_Update` | L2 | ✔ | `Microsoft.ApiManagement/service/portalsettings/write` | custom | none | control |
 | `TenantAccessGit_RegeneratePrimaryKey` | L0 | — | `Microsoft.ApiManagement/service/tenant/git/action` | — | none | control |
 | `TenantAccessGit_RegenerateSecondaryKey` | L0 | — | `Microsoft.ApiManagement/service/tenant/git/action` | — | none | control |
-| `TenantAccess_Create` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/write` | custom | none | control |
-| `TenantAccess_Get` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/read` | custom | none | control |
-| `TenantAccess_GetEntityTag` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/read` | custom | none | control |
+| `TenantAccess_Create` | L2 | ✔ | `Microsoft.ApiManagement/service/tenant/write` | custom | none | control |
+| `TenantAccess_Get` | L2 | ✔ | `Microsoft.ApiManagement/service/tenant/read` | custom | none | control |
+| `TenantAccess_GetEntityTag` | L2 | ✔ | `Microsoft.ApiManagement/service/tenant/read` | custom | none | control |
 | `TenantAccess_ListByService` | L0 | — | `Microsoft.ApiManagement/service/tenant/read` | — | none | control |
-| `TenantAccess_ListSecrets` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/listSecrets/action` | custom | none | control |
-| `TenantAccess_RegeneratePrimaryKey` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/regeneratePrimaryKey/action` | custom | none | control |
-| `TenantAccess_RegenerateSecondaryKey` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/regenerateSecondaryKey/action` | custom | none | control |
-| `TenantAccess_Update` | L1 | ✔ | `Microsoft.ApiManagement/service/tenant/write` | custom | none | control |
+| `TenantAccess_ListSecrets` | L2 | ✔ | `Microsoft.ApiManagement/service/tenant/listSecrets/action` | custom | none | control |
+| `TenantAccess_RegeneratePrimaryKey` | L2 | ✔ | `Microsoft.ApiManagement/service/tenant/regeneratePrimaryKey/action` | custom | none | control |
+| `TenantAccess_RegenerateSecondaryKey` | L2 | ✔ | `Microsoft.ApiManagement/service/tenant/regenerateSecondaryKey/action` | custom | none | control |
+| `TenantAccess_Update` | L2 | ✔ | `Microsoft.ApiManagement/service/tenant/write` | custom | none | control |
 | `TenantConfiguration_Deploy` | L0 | — | `Microsoft.ApiManagement/service/tenant/deploy/action` | — | action | control |
 | `TenantConfiguration_GetSyncState` | L0 | — | `Microsoft.ApiManagement/service/tenant/syncState/read` | — | none | control |
 | `TenantConfiguration_Save` | L0 | — | `Microsoft.ApiManagement/service/tenant/save/action` | — | action | control |
@@ -3990,17 +3990,17 @@ Cognitive Services accounts (control plane) — `mcle-svc-azure-cognitiveservice
 | `AccountConnections_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/connections/read` | — | none | control |
 | `AccountConnections_List` | L0 | — | `Microsoft.CognitiveServices/accounts/connections/read` | — | none | control |
 | `AccountConnections_Update` | L0 | — | `Microsoft.CognitiveServices/accounts/connections/write` | — | none | control |
-| `Accounts_Create` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/write` | account:Upsert | create | control |
-| `Accounts_Delete` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/delete` | account:Delete | delete | control |
-| `Accounts_Get` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/read` | account:Read | none | control |
+| `Accounts_Create` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/write` | account:Upsert | create | control |
+| `Accounts_Delete` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/delete` | account:Delete | delete | control |
+| `Accounts_Get` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/read` | account:Read | none | control |
 | `Accounts_List` | L0 | — | `Microsoft.CognitiveServices/accounts/read` | — | none | control |
-| `Accounts_ListByResourceGroup` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/read` | account:List | none | control |
-| `Accounts_ListKeys` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/listKeys/action` | custom | none | control |
+| `Accounts_ListByResourceGroup` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/read` | account:List | none | control |
+| `Accounts_ListKeys` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/listKeys/action` | custom | none | control |
 | `Accounts_ListModels` | L0 | — | `Microsoft.CognitiveServices/accounts/models/read` | — | none | control |
 | `Accounts_ListSkus` | L0 | — | `Microsoft.CognitiveServices/accounts/skus/read` | — | none | control |
 | `Accounts_ListUsages` | L0 | — | `Microsoft.CognitiveServices/accounts/usages/read` | — | none | control |
-| `Accounts_RegenerateKey` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/regenerateKey/action` | custom | none | control |
-| `Accounts_Update` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/write` | account:Update | update | control |
+| `Accounts_RegenerateKey` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/regenerateKey/action` | custom | none | control |
+| `Accounts_Update` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/write` | account:Update | update | control |
 | `CheckDomainAvailability` | L0 | — | `Microsoft.CognitiveServices/checkDomainAvailability/action` | — | none | control |
 | `CheckSkuAvailability` | L0 | — | `Microsoft.CognitiveServices/locations/checkSkuAvailability/action` | — | none | control |
 | `CommitmentPlans_CreateOrUpdate` | L0 | — | `Microsoft.CognitiveServices/accounts/commitmentPlans/write` | — | none | control |
@@ -4022,15 +4022,15 @@ Cognitive Services accounts (control plane) — `mcle-svc-azure-cognitiveservice
 | `DefenderForAISettings_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/defenderForAISettings/read` | — | none | control |
 | `DefenderForAISettings_List` | L0 | — | `Microsoft.CognitiveServices/accounts/defenderForAISettings/read` | — | none | control |
 | `DefenderForAISettings_Update` | L0 | — | `Microsoft.CognitiveServices/accounts/defenderForAISettings/write` | — | none | control |
-| `DeletedAccounts_Get` | L1 | ✔ | `Microsoft.CognitiveServices/locations/resourceGroups/deletedAccounts/read` | custom | none | control |
-| `DeletedAccounts_List` | L1 | ✔ | `Microsoft.CognitiveServices/deletedAccounts/read` | custom | none | control |
-| `DeletedAccounts_Purge` | L1 | ✔ | `Microsoft.CognitiveServices/locations/resourceGroups/deletedAccounts/delete` | custom | delete | control |
-| `Deployments_CreateOrUpdate` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/write` | deployment:Upsert | create | control |
-| `Deployments_Delete` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/delete` | deployment:Delete | delete | control |
-| `Deployments_Get` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/read` | deployment:Read | none | control |
-| `Deployments_List` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/read` | deployment:List | none | control |
+| `DeletedAccounts_Get` | L2 | ✔ | `Microsoft.CognitiveServices/locations/resourceGroups/deletedAccounts/read` | custom | none | control |
+| `DeletedAccounts_List` | L2 | ✔ | `Microsoft.CognitiveServices/deletedAccounts/read` | custom | none | control |
+| `DeletedAccounts_Purge` | L2 | ✔ | `Microsoft.CognitiveServices/locations/resourceGroups/deletedAccounts/delete` | custom | delete | control |
+| `Deployments_CreateOrUpdate` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/write` | deployment:Upsert | create | control |
+| `Deployments_Delete` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/delete` | deployment:Delete | delete | control |
+| `Deployments_Get` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/read` | deployment:Read | none | control |
+| `Deployments_List` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/read` | deployment:List | none | control |
 | `Deployments_ListSkus` | L0 | — | `Microsoft.CognitiveServices/accounts/deployments/skus/read` | — | none | control |
-| `Deployments_Update` | L1 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/write` | deployment:Update | update | control |
+| `Deployments_Update` | L2 | ✔ | `Microsoft.CognitiveServices/accounts/deployments/write` | deployment:Update | update | control |
 | `EncryptionScopes_CreateOrUpdate` | L0 | — | `Microsoft.CognitiveServices/accounts/encryptionScopes/write` | — | none | control |
 | `EncryptionScopes_Delete` | L0 | — | `Microsoft.CognitiveServices/accounts/encryptionScopes/delete` | — | delete | control |
 | `EncryptionScopes_Get` | L0 | — | `Microsoft.CognitiveServices/accounts/encryptionScopes/read` | — | none | control |
@@ -4173,17 +4173,17 @@ Container Apps and managed environments (control plane) — `mcle-svc-azure-cont
 | `Certificates_Get` | L0 | — | `Microsoft.App/managedEnvironments/certificates/read` | — | none | control |
 | `Certificates_List` | L0 | — | `Microsoft.App/managedEnvironments/certificates/read` | — | none | control |
 | `Certificates_Update` | L0 | — | `Microsoft.App/managedEnvironments/certificates/write` | — | none | control |
-| `ContainerApps_CreateOrUpdate` | L1 | ✔ | `Microsoft.App/containerApps/write` | app:Upsert | create | control |
-| `ContainerApps_Delete` | L1 | ✔ | `Microsoft.App/containerApps/delete` | app:Delete | delete | control |
-| `ContainerApps_Get` | L1 | ✔ | `Microsoft.App/containerApps/read` | app:Read | none | control |
+| `ContainerApps_CreateOrUpdate` | L2 | ✔ | `Microsoft.App/containerApps/write` | app:Upsert | create | control |
+| `ContainerApps_Delete` | L2 | ✔ | `Microsoft.App/containerApps/delete` | app:Delete | delete | control |
+| `ContainerApps_Get` | L2 | ✔ | `Microsoft.App/containerApps/read` | app:Read | none | control |
 | `ContainerApps_GetAuthToken` | L0 | — | `Microsoft.App/containerApps/getAuthtoken/action` | — | none | control |
-| `ContainerApps_ListByResourceGroup` | L1 | ✔ | `Microsoft.App/containerApps/read` | app:List | none | control |
-| `ContainerApps_ListBySubscription` | L1 | ✔ | `Microsoft.App/containerApps/read` | app:List | none | control |
+| `ContainerApps_ListByResourceGroup` | L2 | ✔ | `Microsoft.App/containerApps/read` | app:List | none | control |
+| `ContainerApps_ListBySubscription` | L2 | ✔ | `Microsoft.App/containerApps/read` | app:List | none | control |
 | `ContainerApps_ListCustomHostNameAnalysis` | L0 | — | `Microsoft.App/containerApps/listCustomHostNameAnalysis/action` | — | none | control |
-| `ContainerApps_ListSecrets` | L1 | ✔ | `Microsoft.App/containerApps/listSecrets/action` | custom | none | control |
-| `ContainerApps_Start` | L1 | ✔ | `Microsoft.App/containerApps/start/action` | custom | action | control |
-| `ContainerApps_Stop` | L1 | ✔ | `Microsoft.App/containerApps/stop/action` | custom | action | control |
-| `ContainerApps_Update` | L1 | ✔ | `Microsoft.App/containerApps/write` | app:Update | update | control |
+| `ContainerApps_ListSecrets` | L2 | ✔ | `Microsoft.App/containerApps/listSecrets/action` | custom | none | control |
+| `ContainerApps_Start` | L2 | ✔ | `Microsoft.App/containerApps/start/action` | custom | action | control |
+| `ContainerApps_Stop` | L2 | ✔ | `Microsoft.App/containerApps/stop/action` | custom | action | control |
+| `ContainerApps_Update` | L2 | ✔ | `Microsoft.App/containerApps/write` | app:Update | update | control |
 | `ManagedCertificates_CreateOrUpdate` | L0 | — | `Microsoft.App/managedEnvironments/managedCertificates/write` | — | create | control |
 | `ManagedCertificates_Delete` | L0 | — | `Microsoft.App/managedEnvironments/managedCertificates/delete` | — | none | control |
 | `ManagedCertificates_Get` | L0 | — | `Microsoft.App/managedEnvironments/managedCertificates/read` | — | none | control |
@@ -4194,14 +4194,14 @@ Container Apps and managed environments (control plane) — `mcle-svc-azure-cont
 | `ManagedEnvironmentPrivateEndpointConnections_Get` | L0 | — | `Microsoft.App/managedEnvironments/privateEndpointConnections/read` | — | none | control |
 | `ManagedEnvironmentPrivateEndpointConnections_List` | L0 | — | `Microsoft.App/managedEnvironments/privateEndpointConnections/read` | — | none | control |
 | `ManagedEnvironmentPrivateLinkResources_List` | L0 | — | `Microsoft.App/managedEnvironments/privateLinkResources/read` | — | none | control |
-| `ManagedEnvironments_CreateOrUpdate` | L1 | ✔ | `Microsoft.App/managedEnvironments/write` | environment:Upsert | create | control |
-| `ManagedEnvironments_Delete` | L1 | ✔ | `Microsoft.App/managedEnvironments/delete` | environment:Delete | delete | control |
-| `ManagedEnvironments_Get` | L1 | ✔ | `Microsoft.App/managedEnvironments/read` | environment:Read | none | control |
+| `ManagedEnvironments_CreateOrUpdate` | L2 | ✔ | `Microsoft.App/managedEnvironments/write` | environment:Upsert | create | control |
+| `ManagedEnvironments_Delete` | L2 | ✔ | `Microsoft.App/managedEnvironments/delete` | environment:Delete | delete | control |
+| `ManagedEnvironments_Get` | L2 | ✔ | `Microsoft.App/managedEnvironments/read` | environment:Read | none | control |
 | `ManagedEnvironments_GetAuthToken` | L0 | — | `Microsoft.App/managedEnvironments/getAuthtoken/action` | — | none | control |
-| `ManagedEnvironments_ListByResourceGroup` | L1 | ✔ | `Microsoft.App/managedEnvironments/read` | environment:List | none | control |
-| `ManagedEnvironments_ListBySubscription` | L1 | ✔ | `Microsoft.App/managedEnvironments/read` | environment:List | none | control |
+| `ManagedEnvironments_ListByResourceGroup` | L2 | ✔ | `Microsoft.App/managedEnvironments/read` | environment:List | none | control |
+| `ManagedEnvironments_ListBySubscription` | L2 | ✔ | `Microsoft.App/managedEnvironments/read` | environment:List | none | control |
 | `ManagedEnvironments_ListWorkloadProfileStates` | L0 | — | `Microsoft.App/managedEnvironments/workloadProfileStates/read` | — | none | control |
-| `ManagedEnvironments_Update` | L1 | ✔ | `Microsoft.App/managedEnvironments/write` | environment:Update | update | control |
+| `ManagedEnvironments_Update` | L2 | ✔ | `Microsoft.App/managedEnvironments/write` | environment:Update | update | control |
 | `Namespaces_CheckNameAvailability` | L0 | — | `Microsoft.App/managedEnvironments/checkNameAvailability/action` | — | none | control |
 
 ### azure-containerservice
@@ -4759,18 +4759,18 @@ Key Vault vaults (control plane) — `mcle-svc-azure-keyvault` — spec `specs/a
 | `Secrets_Get` | L0 | — | `Microsoft.KeyVault/vaults/secrets/read` | — | none | control |
 | `Secrets_List` | L0 | — | `Microsoft.KeyVault/vaults/secrets/read` | — | none | control |
 | `Secrets_Update` | L0 | — | `Microsoft.KeyVault/vaults/secrets/write` | — | none | control |
-| `Vaults_CheckNameAvailability` | L1 | ✔ | `Microsoft.KeyVault/checkNameAvailability/action` | custom | none | control |
-| `Vaults_CreateOrUpdate` | L1 | ✔ | `Microsoft.KeyVault/vaults/write` | vault:Upsert | create | control |
-| `Vaults_Delete` | L1 | ✔ | `Microsoft.KeyVault/vaults/delete` | vault:Delete | none | control |
-| `Vaults_Get` | L1 | ✔ | `Microsoft.KeyVault/vaults/read` | vault:Read | none | control |
-| `Vaults_GetDeleted` | L1 | ✔ | `Microsoft.KeyVault/locations/deletedVaults/read` | custom | none | control |
+| `Vaults_CheckNameAvailability` | L2 | ✔ | `Microsoft.KeyVault/checkNameAvailability/action` | custom | none | control |
+| `Vaults_CreateOrUpdate` | L2 | ✔ | `Microsoft.KeyVault/vaults/write` | vault:Upsert | create | control |
+| `Vaults_Delete` | L2 | ✔ | `Microsoft.KeyVault/vaults/delete` | vault:Delete | none | control |
+| `Vaults_Get` | L2 | ✔ | `Microsoft.KeyVault/vaults/read` | vault:Read | none | control |
+| `Vaults_GetDeleted` | L2 | ✔ | `Microsoft.KeyVault/locations/deletedVaults/read` | custom | none | control |
 | `Vaults_List` | L0 | — | `Microsoft.Resources/subscriptions/read` | — | none | control |
-| `Vaults_ListByResourceGroup` | L1 | ✔ | `Microsoft.KeyVault/vaults/read` | vault:List | none | control |
-| `Vaults_ListBySubscription` | L1 | ✔ | `Microsoft.KeyVault/vaults/read` | vault:List | none | control |
-| `Vaults_ListDeleted` | L1 | ✔ | `Microsoft.KeyVault/deletedVaults/read` | custom | none | control |
-| `Vaults_PurgeDeleted` | L1 | ✔ | `Microsoft.KeyVault/locations/deletedVaults/purge/action` | custom | action | control |
-| `Vaults_Update` | L1 | ✔ | `Microsoft.KeyVault/vaults/write` | vault:Update | none | control |
-| `Vaults_UpdateAccessPolicy` | L1 | ✔ | `Microsoft.KeyVault/vaults/accessPolicies/write` | custom | none | control |
+| `Vaults_ListByResourceGroup` | L2 | ✔ | `Microsoft.KeyVault/vaults/read` | vault:List | none | control |
+| `Vaults_ListBySubscription` | L2 | ✔ | `Microsoft.KeyVault/vaults/read` | vault:List | none | control |
+| `Vaults_ListDeleted` | L2 | ✔ | `Microsoft.KeyVault/deletedVaults/read` | custom | none | control |
+| `Vaults_PurgeDeleted` | L2 | ✔ | `Microsoft.KeyVault/locations/deletedVaults/purge/action` | custom | action | control |
+| `Vaults_Update` | L2 | ✔ | `Microsoft.KeyVault/vaults/write` | vault:Update | none | control |
+| `Vaults_UpdateAccessPolicy` | L2 | ✔ | `Microsoft.KeyVault/vaults/accessPolicies/write` | custom | none | control |
 
 ### azure-keyvaultdata
 

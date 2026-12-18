@@ -82,6 +82,43 @@ fn deleted_id(service_id: &str, location: &str) -> Option<String> {
     ))
 }
 
+fn valid_service_name(name: &str) -> bool {
+    let b = name.as_bytes();
+    (1..=50).contains(&b.len())
+        && b[0].is_ascii_alphabetic()
+        && b[b.len() - 1] != b'-'
+        && b.iter().all(|c| c.is_ascii_alphanumeric() || *c == b'-')
+}
+
+/// A new service needs a valid name, publisher details and a SKU; a restore carries only the name.
+fn validate_service(id: &str, body: &serde_json::Value, exists: bool) -> Result<(), CloudError> {
+    let name = id.rsplit('/').next().unwrap_or_default();
+    if !valid_service_name(name) {
+        return Err(CloudError::invalid(format!(
+            "The name '{name}' is not valid: use 1-50 letters, digits or hyphens, starting with a letter."
+        ))
+        .with_code("ValidationError"));
+    }
+    if exists || body["properties"]["restore"] == true {
+        return Ok(());
+    }
+    let p = &body["properties"];
+    let missing = |v: &serde_json::Value| v.as_str().is_none_or(|s| s.trim().is_empty());
+    for (field, v) in [
+        ("publisherEmail", &p["publisherEmail"]),
+        ("publisherName", &p["publisherName"]),
+        ("sku.name", &body["sku"]["name"]),
+    ] {
+        if missing(v) {
+            return Err(
+                CloudError::invalid(format!("Required property '{field}' is missing."))
+                    .with_code("ValidationError"),
+            );
+        }
+    }
+    Ok(())
+}
+
 impl ApiManagement {
     fn setting(
         &self,
@@ -148,6 +185,26 @@ impl ApiManagement {
         let current = etag(stored.as_ref().map(|r| r.generation).unwrap_or(0));
         match verb {
             "CreateOrUpdate" | "Update" | "Create" => {
+                if kind == "policies"
+                    && input.body["properties"]["value"]
+                        .as_str()
+                        .is_none_or(|v| v.trim().is_empty())
+                {
+                    return Err(CloudError::invalid(
+                        "Required property 'value' is missing for the policy.",
+                    )
+                    .with_code("ValidationError"));
+                }
+                if let Some(m) = input.header("if-match") {
+                    if m != "*" && m != current {
+                        return Err(CloudError::new(
+                            mcle_sdk::error::ErrorKind::Conflict,
+                            "The ETag specified in the If-Match header does not match the current entity tag.",
+                        )
+                        .with_code("PreconditionFailed")
+                        .with_status(412));
+                    }
+                }
                 if let Some(o) = input.body["properties"].as_object() {
                     for (k, v) in o {
                         props[k] = v.clone();
@@ -231,6 +288,26 @@ impl ApiManagement {
                 OpOutput::json(view(&props)).with_header("ETag", current),
             )),
         }
+    }
+
+    fn require_service(&self, ctx: &RequestContext, id: &str) -> Result<(), CloudError> {
+        let lower = id.to_ascii_lowercase();
+        let service = lower
+            .find("/namedvalues")
+            .map_or(lower.as_str(), |i| &lower[..i]);
+        if self
+            .generic
+            .engine()
+            .get(&ctx.sandbox, SERVICE, service)
+            .is_some()
+        {
+            return Ok(());
+        }
+        Err(CloudError::not_found(format!(
+            "The Resource 'Microsoft.ApiManagement/service/{}' was not found.",
+            service.rsplit('/').next().unwrap_or_default()
+        ))
+        .with_code("ResourceNotFound"))
     }
 
     fn now(&self) -> String {
@@ -366,6 +443,22 @@ impl ServiceFacade for ApiManagement {
                 .with_code("ServiceAlreadyExistsInSoftDeletedState")
                 .with_status(409));
             }
+        }
+        if binding.resource == "named_value" {
+            self.require_service(ctx, &id)?;
+            if binding.verb == CrudVerb::Upsert
+                && input.body["properties"]["displayName"]
+                    .as_str()
+                    .is_none_or(|n| n.trim().is_empty())
+            {
+                return Err(
+                    CloudError::invalid("Required property 'displayName' is missing.")
+                        .with_code("ValidationError"),
+                );
+            }
+        }
+        if binding.resource == SERVICE && binding.verb == CrudVerb::Upsert {
+            validate_service(&id, &input.body, previous.is_some())?;
         }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         if binding.resource == "named_value" {
