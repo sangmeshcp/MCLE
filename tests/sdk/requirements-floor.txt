@@ -81,3 +81,7 @@ azure-mgmt-apimanagement==4.0.0
 azure-mgmt-appcontainers==3.0.0
 azure-mgmt-cognitiveservices==13.6.0
 azure-mgmt-keyvault==10.3.0
+google-cloud-bigquery==3.25.0
+google-cloud-container==2.50.0
+google-cloud-service-usage==1.10.0
+google-cloud-vpc-access==1.10.0

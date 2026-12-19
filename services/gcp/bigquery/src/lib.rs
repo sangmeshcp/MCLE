@@ -47,6 +47,22 @@ fn not_found(what: &str) -> CloudError {
     CloudError::new(ErrorKind::NotFound, format!("Not found: {what}")).with_code("notFound")
 }
 
+fn invalid(msg: String) -> CloudError {
+    CloudError::new(ErrorKind::InvalidArgument, msg).with_code("invalid")
+}
+
+fn valid_dataset_id(id: &str) -> bool {
+    !id.is_empty() && id.len() <= 1024 && id.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+}
+
+fn valid_table_id(id: &str) -> bool {
+    !id.is_empty()
+        && id.chars().count() <= 1024
+        && id
+            .chars()
+            .all(|c| c.is_alphanumeric() || matches!(c, '_' | '-' | ' ' | '$'))
+}
+
 impl BigQuery {
     fn millis(&self) -> String {
         (self.host.clock.now().unix_timestamp_nanos() / 1_000_000).to_string()
@@ -119,6 +135,9 @@ impl BigQuery {
                 let id = input.body["datasetReference"]["datasetId"]
                     .as_str()
                     .unwrap_or_default();
+                if !valid_dataset_id(id) {
+                    return Err(invalid(format!("Invalid dataset ID \"{id}\". Dataset IDs must be alphanumeric (plus underscores) and must be at most 1024 characters long.")));
+                }
                 let key = format!("{project}:{id}");
                 let mut body = input.body.clone();
                 body["kind"] = json!("bigquery#dataset");
@@ -195,6 +214,9 @@ impl BigQuery {
                         let id = input.body["tableReference"]["tableId"]
                             .as_str()
                             .unwrap_or_default();
+                        if !valid_table_id(id) {
+                            return Err(invalid(format!("Invalid table ID \"{id}\".")));
+                        }
                         let key = format!("{ds_key}.{id}");
                         let mut body = input.body.clone();
                         body["kind"] = json!("bigquery#table");
