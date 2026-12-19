@@ -102,8 +102,9 @@ def test_s3_bucket_attributes(sandbox):
     s3.put_bucket_request_payment(RequestPaymentConfiguration={"Payer": "Requester"}, **B)
     assert s3.get_bucket_request_payment(**B)["Payer"] == "Requester"
     assert "LoggingEnabled" not in s3.get_bucket_logging(**B)
-    s3.put_bucket_logging(BucketLoggingStatus={"LoggingEnabled": {"TargetBucket": "logs", "TargetPrefix": "attrs/"}}, **B)
-    assert s3.get_bucket_logging(**B)["LoggingEnabled"]["TargetBucket"] == "logs"
+    s3.create_bucket(Bucket="attrs-logs")
+    s3.put_bucket_logging(BucketLoggingStatus={"LoggingEnabled": {"TargetBucket": "attrs-logs", "TargetPrefix": "attrs/"}}, **B)
+    assert s3.get_bucket_logging(**B)["LoggingEnabled"]["TargetBucket"] == "attrs-logs"
 
     assert code(s3.get_bucket_ownership_controls, **B) == "OwnershipControlsNotFoundError"
     s3.put_bucket_ownership_controls(OwnershipControls={"Rules": [{"ObjectOwnership": "BucketOwnerEnforced"}]}, **B)
