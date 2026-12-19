@@ -8,7 +8,7 @@ owners = ["@mcle/gcp"]
 facade = "custom"
 
 [service.api]
-source = "googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (logging/v2)"
+source = "googleapis/google-api-go-client@85feeeb550c661cefcff29a6d8e8348e12e9240c (logging/v2)"
 format = "discovery"
 spec = "specs/gcp/api/logging.v2.json"
 version = "v2"
