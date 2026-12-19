@@ -2,8 +2,9 @@
 
 - Status: draft
 - Author: Sangamesh patil
-- Affects: `clouds/gcp` (`CloudAdapter::normalize_head`), docs. No change to `mcle-sdk`,
-  `mcle-gateway`, engines or runtime.
+- Affects: `clouds/gcp` (detection rule, `CloudAdapter::normalize_head`), `mcle-gateway`
+  (`pipeline.rs`: strict handling of a pinned service), docs. No change to `mcle-sdk`, engines or
+  runtime.
 
 ## Motivation
 
@@ -30,24 +31,36 @@ carries no id at all.
 ## Design
 
 Accept an optional path prefix that names the service, and turn it back into the host hint the
-router already understands.
+router already understands. `/_mcle/` is reserved for the internal API (the gateway sends every
+such path to `internal::handle` before detection), so the prefix is `/_gcp/`.
 
-1. A request path of the form `/_mcle/<service>/<rest>`, where `<service>` is the Google API
-   hostname label (`container`, `servicenetworking`, …), is normalized by the GCP adapter's
-   `normalize_head` (RFC 0004) to:
+1. **Detection.** The GCP adapter gains `DetectionRule::PathPrefix("/_gcp/")`. Detection runs
+   before `normalize_head`, and a localhost request with no GCP header would otherwise reach the
+   AWS fallback.
+2. **Normalization.** A path of the form `/_gcp/<service>/<rest>`, where `<service>` is the
+   Google API hostname label (`container`, `servicenetworking`, …), is rewritten by the GCP
+   adapter's `normalize_head` (RFC 0004) to:
    - `path = /<rest>`
    - `host = <service>.googleapis.com`
+   - an internal header `x-mcle-pinned-service: <service>`
 
-   `api_host` then returns `<service>` as today and `route_request` restricts routing to that
-   service. Nothing else in the pipeline changes.
-2. Clients opt in by putting the prefix in the endpoint they already configure:
-   - Python and Go client libraries: `api_endpoint="http://127.0.0.1:PORT/_mcle/container"`.
-   - Discovery clients: `rootUrl`/`api_endpoint` with the prefix.
+   `api_host` then returns `<service>` and routing is restricted to that service.
+3. **Unknown services.** Today the pipeline discards a hint that names no installed service and
+   routes by score across the cloud, so a pinned request to an uninstalled service could land on
+   a different one. The pipeline therefore changes in one place: when the request carries
+   `x-mcle-pinned-service` and no installed service of the cloud has that signing name, it
+   answers 404 `no service "<service>" is installed`. Unpinned requests keep the discard
+   behavior. The header is set only by `normalize_head`, which strips any client-supplied copy
+   first.
+4. **Clients opt in** by putting the prefix in the endpoint they already configure. The
+   endpoint ends with a slash so relative request paths keep the prefix:
+   - Python client libraries: `api_endpoint="http://127.0.0.1:PORT/_gcp/container/"`.
+   - Go: `option.WithEndpoint("http://127.0.0.1:PORT/_gcp/container/")`. Generated Go media
+     upload calls use a leading-slash path and drop the prefix, so uploads are out of scope;
+     the three target operations are not uploads.
    - Terraform `google` provider: the per-service `container_custom_endpoint`,
-     `service_networking_custom_endpoint`, … arguments.
-3. Requests without the prefix behave exactly as today.
-4. `mcle` documents the prefix in the client-configuration guide. A request whose `<service>`
-   names no installed service is a 404 from the router, as for an unknown host label.
+     `service_networking_custom_endpoint`, … arguments, also with a trailing slash.
+5. Requests without the prefix behave exactly as today.
 
 ## Alternatives
 
@@ -64,6 +77,12 @@ router already understands.
 
 ## Migration
 
-Additive and opt-in. No client changes unless it wants one of the three operations at L2. After
-acceptance the three operations are promoted by tests that use the prefixed endpoint, with the
-usual `verifies(L2)` markers on both SDK pins. No manifest, spec or generated-file changes.
+Additive and opt-in; unprefixed traffic is unchanged. After acceptance:
+
+1. Implement the detection rule, `normalize_head` and the gateway 404 with tests for the prefix,
+   an unknown service, and a client-supplied `x-mcle-pinned-service`.
+2. Add SDK tests for the three operations that use the prefixed endpoint, with `verifies(L2)`
+   markers, passing on both SDK pins.
+3. Set `level = "L2"` for those operations in `services/gcp/container/service.toml` and
+   `services/gcp/servicenetworking/service.toml`, then run `cargo xtask codegen` and
+   `cargo xtask status` to refresh the generated files and `STATUS.md`.
