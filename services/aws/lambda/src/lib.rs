@@ -831,6 +831,37 @@ impl Lambda {
                 self.save(ctx, rec, body)?;
                 OpOutput::empty(204)
             }
+            "PutRuntimeManagementConfig" => {
+                let mode = b["UpdateRuntimeOn"].as_str().unwrap_or("Auto");
+                if !matches!(mode, "Auto" | "Manual" | "FunctionUpdate") {
+                    return Err(invalid(format!("1 validation error detected: Value '{mode}' at 'updateRuntimeOn' failed to satisfy constraint: Member must satisfy enum value set: [Auto, FunctionUpdate, Manual]")));
+                }
+                let version_arn = b["RuntimeVersionArn"].as_str();
+                if mode == "Manual" && version_arn.is_none() {
+                    return Err(invalid(
+                        "RuntimeVersionArn is required when UpdateRuntimeOn is Manual.",
+                    ));
+                }
+                let mut cfg = json!({"UpdateRuntimeOn": mode});
+                if let (Some(v), "Manual") = (version_arn, mode) {
+                    cfg["RuntimeVersionArn"] = json!(v);
+                }
+                let mut body = rec.body.clone();
+                body["_RuntimeManagement"] = cfg.clone();
+                self.save(ctx, rec, body)?;
+                cfg["FunctionArn"] = json!(arn);
+                OpOutput::json(cfg)
+            }
+            "PutFunctionRecursionConfig" => {
+                let mode = b["RecursiveLoop"].as_str().unwrap_or_default();
+                if !matches!(mode, "Allow" | "Terminate") {
+                    return Err(invalid(format!("1 validation error detected: Value '{mode}' at 'recursiveLoop' failed to satisfy constraint: Member must satisfy enum value set: [Allow, Terminate]")));
+                }
+                let mut body = rec.body.clone();
+                body["_Recursion"] = json!({"RecursiveLoop": mode});
+                self.save(ctx, rec, body)?;
+                OpOutput::json(json!({"RecursiveLoop": mode}))
+            }
             "UntagResource" => {
                 let mut body = rec.body.clone();
                 for (k, v) in &input.query {
@@ -1055,6 +1086,22 @@ impl Lambda {
                     }
                 }
                 Ok(out)
+            }
+            "GetRuntimeManagementConfig" | "GetFunctionRecursionConfig" => {
+                let (rec, _) = self.target(ctx, &input)?;
+                let arn = rec.body["FunctionArn"].clone();
+                if meta.name == "GetFunctionRecursionConfig" {
+                    let v = rec.body["_Recursion"]["RecursiveLoop"]
+                        .as_str()
+                        .unwrap_or("Terminate");
+                    return Ok(OpOutput::json(json!({"RecursiveLoop": v})));
+                }
+                let mut cfg = match &rec.body["_RuntimeManagement"] {
+                    Value::Object(o) => Value::Object(o.clone()),
+                    _ => json!({"UpdateRuntimeOn": "Auto"}),
+                };
+                cfg["FunctionArn"] = arn;
+                Ok(OpOutput::json(cfg))
             }
             _ => self.generic.serve(ctx, meta, input).await,
         }

@@ -69,7 +69,7 @@ crud = "table:list"
 level = "L2"
 [ops.DescribeContinuousBackups]
 crud = "table:read"
-level = "L1"
+level = "L2"
 [ops.DescribeTimeToLive]
 custom = true
 level = "L2"
@@ -121,5 +121,9 @@ custom = true
 level = "L2"
 
 [ops.UpdateTimeToLive]
+custom = true
+level = "L2"
+
+[ops.UpdateContinuousBackups]
 custom = true
 level = "L2"

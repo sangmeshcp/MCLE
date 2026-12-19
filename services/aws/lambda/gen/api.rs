@@ -540,8 +540,8 @@ pub trait Api: Send + Sync {
     async fn put_function_recursion_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutFunctionRecursionConfigRequest>,
+    ) -> Result<PutFunctionRecursionConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn put_function_scaling_config(
@@ -568,8 +568,8 @@ pub trait Api: Send + Sync {
     async fn put_runtime_management_config(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<PutRuntimeManagementConfigRequest>,
+    ) -> Result<PutRuntimeManagementConfigResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn remove_layer_version_permission(
@@ -1216,7 +1216,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_FUNCTION_RECURSION_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutFunctionRecursionConfigRequest = decode(&input.body)?;
             encode(
                 api.put_function_recursion_config(ctx, Request { body, raw: input })
                     .await?,
@@ -1244,7 +1244,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PUT_RUNTIME_MANAGEMENT_CONFIG => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: PutRuntimeManagementConfigRequest = decode(&input.body)?;
             encode(
                 api.put_runtime_management_config(ctx, Request { body, raw: input })
                     .await?,

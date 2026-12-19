@@ -141,7 +141,7 @@ async fn flexible_servers_and_children() {
         (
             "administrators",
             "00000000-0000-0000-0000-0000000000aa",
-            json!({"properties": {"principalType": "User", "principalName": "a@b"}}),
+            json!({"properties": {"principalType": "User", "principalName": "a@b", "tenantId": "11111111-1111-1111-1111-111111111111"}}),
             "principalName",
         ),
     ] {

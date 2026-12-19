@@ -386,8 +386,8 @@ pub trait Api: Send + Sync {
     async fn update_continuous_backups(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<UpdateContinuousBackupsInput>,
+    ) -> Result<UpdateContinuousBackupsOutput, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn update_contributor_insights(
@@ -797,7 +797,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_CONTINUOUS_BACKUPS => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateContinuousBackupsInput = decode(&input.body)?;
             encode(
                 api.update_continuous_backups(ctx, Request { body, raw: input })
                     .await?,

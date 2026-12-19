@@ -115,13 +115,13 @@ crud = "configuration:list"
 level = "L2"
 [ops.AdministratorsMicrosoftEntra_CreateOrUpdate]
 crud = "administrator:upsert"
-level = "L1"
+level = "L2"
 [ops.AdministratorsMicrosoftEntra_Get]
 crud = "administrator:read"
-level = "L1"
+level = "L2"
 [ops.AdministratorsMicrosoftEntra_Delete]
 crud = "administrator:delete"
-level = "L1"
+level = "L2"
 [ops.AdministratorsMicrosoftEntra_ListByServer]
 crud = "administrator:list"
-level = "L1"
+level = "L2"

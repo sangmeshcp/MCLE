@@ -51,15 +51,15 @@ level = "L2"
 
 [ops."projects.locations.functions.getIamPolicy"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.functions.setIamPolicy"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.functions.testIamPermissions"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."projects.locations.functions.generateUploadUrl"]
 custom = true
@@ -72,7 +72,7 @@ plane = "data"
 
 [ops."projects.locations.functions.generateDownloadUrl"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."invoke.get"]
 iam_action = "run.routes.invoke"

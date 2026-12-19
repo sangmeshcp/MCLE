@@ -1,5 +1,4 @@
 # verifies(L2): gcp/logging: projects.sinks.create, projects.sinks.get, projects.sinks.list, projects.sinks.update, projects.sinks.delete
-# verifies(L1): gcp/logging: projects.sinks.patch
 """Sinks through google-cloud-logging's JSON API client; the Logging GAPIC client is gRPC-only."""
 import uuid
 

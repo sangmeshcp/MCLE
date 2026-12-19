@@ -55,6 +55,43 @@ fn server_not_found(server: &str) -> CloudError {
     .with_code("ResourceNotFound")
 }
 
+fn is_guid(v: &str) -> bool {
+    v.len() == 36
+        && v.char_indices().all(|(i, c)| match i {
+            8 | 13 | 18 | 23 => c == '-',
+            _ => c.is_ascii_hexdigit(),
+        })
+}
+
+fn validate_administrator(id: &str, body: &Value) -> Result<(), CloudError> {
+    let invalid = |m: String| CloudError::invalid(m).with_code("InvalidParameterValue");
+    let object_id = id.rsplit('/').next().unwrap_or_default();
+    if !is_guid(object_id) {
+        return Err(invalid(format!(
+            "The administrator object id '{object_id}' must be a GUID."
+        )));
+    }
+    let p = &body["properties"];
+    if !matches!(
+        p["principalType"].as_str(),
+        Some("User" | "Group" | "ServicePrincipal" | "Unknown")
+    ) {
+        return Err(invalid(
+            "principalType must be one of User, Group, ServicePrincipal or Unknown.".into(),
+        ));
+    }
+    if p["principalName"]
+        .as_str()
+        .is_none_or(|n| n.trim().is_empty())
+    {
+        return Err(invalid("principalName is required.".into()));
+    }
+    if p["tenantId"].as_str().is_none_or(|t| !is_guid(t)) {
+        return Err(invalid("tenantId must be a GUID.".into()));
+    }
+    Ok(())
+}
+
 impl PostgreSql {
     fn set_state(&self, ctx: &RequestContext, server: &str, state: &str) -> Result<(), CloudError> {
         let engine = self.generic.engine();
@@ -128,8 +165,39 @@ impl ServiceFacade for PostgreSql {
             .ok_or_else(|| CloudError::not_implemented("postgresql", meta.name))?;
         let engine = self.generic.engine();
         let sb = &ctx.sandbox;
+        if binding.resource == "administrator" {
+            let from_item = if binding.verb == CrudVerb::List { 1 } else { 2 };
+            let server = id.rsplitn(from_item + 1, '/').last().unwrap_or_default();
+            if engine
+                .get(sb, SERVER, &server.to_ascii_lowercase())
+                .is_none()
+            {
+                return Err(server_not_found(server));
+            }
+            if binding.verb == CrudVerb::Upsert {
+                validate_administrator(&id, &input.body)?;
+            }
+            if binding.verb == CrudVerb::Delete
+                && engine
+                    .get(sb, "administrator", &id.to_ascii_lowercase())
+                    .is_none()
+            {
+                return Ok(OpOutput::empty(204));
+            }
+        }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
+            ("administrator", CrudVerb::Upsert) => {
+                if let Some(rec) = engine.get(sb, "administrator", &id.to_ascii_lowercase()) {
+                    let mut body = rec.body.clone();
+                    body["properties"]["objectId"] =
+                        json!(id.rsplit('/').next().unwrap_or_default());
+                    let rec = engine.replace(sb, rec, body)?;
+                    if matches!(out.body, Body::Json(_)) {
+                        out.body = Body::Json(rec.body);
+                    }
+                }
+            }
             (SERVER, CrudVerb::Upsert | CrudVerb::Update) => {
                 if let Some(rec) = engine.get(sb, SERVER, &id.to_ascii_lowercase()) {
                     let name = id.rsplit('/').next().unwrap_or_default();

@@ -410,7 +410,7 @@ pub static OPS: [OpMeta; 89] = [
         name: "buckets.testIamPermissions",
         iam_action: IamAction("storage.buckets.testIamPermissions"),
         resource: ResourceExtractor::PathParam("bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::Natural,

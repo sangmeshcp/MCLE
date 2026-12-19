@@ -90,11 +90,11 @@ level = "L2"
 
 [ops.GetRuntimeManagementConfig]
 crud = "function:read"
-level = "L1"
+level = "L2"
 
 [ops.GetFunctionRecursionConfig]
 crud = "function:read"
-level = "L1"
+level = "L2"
 
 [ops.AddPermission]
 custom = true
@@ -221,5 +221,13 @@ custom = true
 level = "L2"
 
 [ops.ListFunctionEventInvokeConfigs]
+custom = true
+level = "L2"
+
+[ops.PutRuntimeManagementConfig]
+custom = true
+level = "L2"
+
+[ops.PutFunctionRecursionConfig]
 custom = true
 level = "L2"

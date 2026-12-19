@@ -866,6 +866,21 @@ pub struct PointInTimeRecoveryDescription {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct PointInTimeRecoverySpecification {
+    #[serde(
+        rename = "PointInTimeRecoveryEnabled",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub point_in_time_recovery_enabled: Option<bool>,
+    #[serde(
+        rename = "RecoveryPeriodInDays",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub recovery_period_in_days: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Projection {
     #[serde(rename = "NonKeyAttributes", skip_serializing_if = "Option::is_none")]
     pub non_key_attributes: Option<Vec<String>>,
@@ -1571,6 +1586,28 @@ pub struct Update {
     pub table_name: Option<String>,
     #[serde(rename = "UpdateExpression", skip_serializing_if = "Option::is_none")]
     pub update_expression: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateContinuousBackupsInput {
+    #[serde(
+        rename = "PointInTimeRecoverySpecification",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub point_in_time_recovery_specification: Option<Box<PointInTimeRecoverySpecification>>,
+    #[serde(rename = "TableName", skip_serializing_if = "Option::is_none")]
+    pub table_name: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct UpdateContinuousBackupsOutput {
+    #[serde(
+        rename = "ContinuousBackupsDescription",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub continuous_backups_description: Option<Box<ContinuousBackupsDescription>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
