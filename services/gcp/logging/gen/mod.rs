@@ -3000,7 +3000,7 @@ pub static OPS: [OpMeta; 254] = [
         name: "projects.sinks.patch",
         iam_action: IamAction("logging.sinks.update"),
         resource: ResourceExtractor::PathParam("sinksId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

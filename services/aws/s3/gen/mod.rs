@@ -1201,7 +1201,7 @@ pub static OPS: [OpMeta; 115] = [
         name: "PutBucketLogging",
         iam_action: IamAction("s3:PutBucketLogging"),
         resource: ResourceExtractor::PathParam("Bucket"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

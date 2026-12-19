@@ -65,8 +65,7 @@ async fn buckets_iam_and_objects() {
         "bkt"
     );
 
-    let policy =
-        json!({"bindings": [{"role": "roles/storage.objectViewer", "members": ["allUsers"]}]});
+    let policy = json!({"bindings": [{"role": "roles/viewer", "members": ["allUsers"]}]});
     let r = s.json("PUT", "/storage/v1/b/bkt/iam", &[], &policy).await;
     assert_eq!(r.json()["resourceId"], "projects/_/buckets/bkt");
     let r = s
@@ -76,12 +75,12 @@ async fn buckets_iam_and_objects() {
     let r = s
         .json(
             "GET",
-            "/storage/v1/b/bkt/iam/testPermissions?permissions=storage.buckets.get",
+            "/storage/v1/b/bkt/iam/testPermissions?permissions=storage.buckets.get&permissions=storage.buckets.delete",
             &[],
             &Value::Null,
         )
         .await;
-    assert_eq!(r.json()["permissions"][0], "storage.buckets.get");
+    assert_eq!(r.json()["permissions"], json!(["storage.buckets.get"]));
 
     let body = "--XX\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"hello.txt\",\"metadata\":{\"k\":\"v\"}}\r\n--XX\r\nContent-Type: text/plain\r\n\r\nhello\r\n--XX--";
     let r = s

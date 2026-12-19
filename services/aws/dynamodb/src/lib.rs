@@ -413,6 +413,58 @@ impl DynamoDb {
         Ok(json!({"TimeToLiveSpecification": spec}))
     }
 
+    fn continuous_backups(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        body: &Value,
+    ) -> Result<Value, CloudError> {
+        let name = body["TableName"].as_str().unwrap_or_default();
+        let t = self.table(ctx, name).map_err(|e| match e.kind {
+            mcle_sdk::error::ErrorKind::NotFound => {
+                CloudError::not_found(format!("Table not found: {name}"))
+                    .with_code("TableNotFoundException")
+            }
+            _ => e,
+        })?;
+        let describe = |pitr: &Value| {
+            let on = pitr["PointInTimeRecoveryEnabled"] == true;
+            let mut d =
+                json!({"PointInTimeRecoveryStatus": if on { "ENABLED" } else { "DISABLED" }});
+            if on {
+                d["RecoveryPeriodInDays"] = pitr["RecoveryPeriodInDays"].clone();
+                d["EarliestRestorableDateTime"] = pitr["EarliestRestorableDateTime"].clone();
+                d["LatestRestorableDateTime"] = pitr["LatestRestorableDateTime"].clone();
+            }
+            json!({"ContinuousBackupsDescription": {
+                "ContinuousBackupsStatus": "ENABLED",
+                "PointInTimeRecoveryDescription": d,
+            }})
+        };
+        if op == "DescribeContinuousBackups" {
+            return Ok(describe(&t.record.body["_Pitr"]));
+        }
+        let spec = &body["PointInTimeRecoverySpecification"];
+        let Some(on) = spec["PointInTimeRecoveryEnabled"].as_bool() else {
+            return Err(invalid("1 validation error detected: Value null at 'pointInTimeRecoverySpecification' failed to satisfy constraint: Member must not be null"));
+        };
+        let days = spec["RecoveryPeriodInDays"].as_u64().unwrap_or(35);
+        if !(1..=35).contains(&days) {
+            return Err(invalid("RecoveryPeriodInDays must be between 1 and 35."));
+        }
+        let now = self.host.clock.now().unix_timestamp();
+        let pitr = if on {
+            json!({"PointInTimeRecoveryEnabled": true, "RecoveryPeriodInDays": days,
+                   "EarliestRestorableDateTime": now, "LatestRestorableDateTime": now})
+        } else {
+            json!({"PointInTimeRecoveryEnabled": false})
+        };
+        let mut b = t.record.body.clone();
+        b["_Pitr"] = pitr.clone();
+        self.save(ctx, t.record, b)?;
+        Ok(describe(&pitr))
+    }
+
     fn create_check(&self, body: &Value) -> Result<(), CloudError> {
         let defs: Vec<&str> = body["AttributeDefinitions"]
             .as_array()
@@ -501,6 +553,11 @@ impl ServiceFacade for DynamoDb {
             "UpdateTable" => return Ok(OpOutput::json(self.update_table(ctx, &body)?)),
             "UpdateTimeToLive" | "DescribeTimeToLive" => {
                 return Ok(OpOutput::json(self.time_to_live(ctx, meta.name, &body)?))
+            }
+            "DescribeContinuousBackups" | "UpdateContinuousBackups" => {
+                return Ok(OpOutput::json(
+                    self.continuous_backups(ctx, meta.name, &body)?,
+                ))
             }
             _ => {}
         }

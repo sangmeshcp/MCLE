@@ -362,7 +362,16 @@ impl Storage {
                     .filter(|(k, _)| k == "permissions")
                     .map(|(_, v)| v.as_str())
                     .collect();
-                json!({"kind": "storage#testIamPermissionsResponse", "permissions": permissions})
+                let resource = format!("projects/_/buckets/{bucket}");
+                let held: Vec<&str> = permissions
+                    .into_iter()
+                    .filter(|p| {
+                        !iam::modelled(&self.host, sb)
+                            || !iam::granted(&self.host, sb, &ctx.principal.id, &resource, p)
+                                .is_empty()
+                    })
+                    .collect();
+                json!({"kind": "storage#testIamPermissionsResponse", "permissions": held})
             }
             "objects.insert"
             | "objects.insert.media"

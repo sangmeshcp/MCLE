@@ -50,3 +50,4 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0043](0043-test-sdk-additions.md) | Test SDKs added for the Phase B promotions |
 | [0044](0044-azure-management-test-sdks.md) | Azure management SDKs for the remaining Azure L2 promotions |
 | [0045](0045-gcp-management-test-sdks.md) | GCP management SDKs for the remaining GCP L2 promotions |
+| [0046](0046-postgresql-flexible-test-sdk.md) | PostgreSQL Flexible Server SDK for Entra administrator tests |
