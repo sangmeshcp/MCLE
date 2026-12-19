@@ -7773,7 +7773,7 @@ IAM v2 (deny policies) — `mcle-svc-gcp-iamv2` — spec `specs/gcp/api/iam.v2.j
 
 ### gcp-logging
 
-Cloud Logging — `mcle-svc-gcp-logging` — spec `specs/gcp/api/logging.v2.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (logging/v2) @ v2), protocol `gcpRest`
+Cloud Logging — `mcle-svc-gcp-logging` — spec `specs/gcp/api/logging.v2.json` (discovery, googleapis/google-api-go-client@85feeeb550c661cefcff29a6d8e8348e12e9240c (logging/v2) @ v2), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -8438,7 +8438,7 @@ Cloud Run Admin API v1 — `mcle-svc-gcp-runv1` — spec `specs/gcp/api/run.v1.j
 
 ### gcp-secretmanager
 
-Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretmanager.v1.json` (discovery, googleapis/google-api-go-client@630c9a7a1cf641faa51c4fc59c4117752d54ef04 (secretmanager/v1) @ v1), protocol `gcpRest`
+Secret Manager — `mcle-svc-gcp-secretmanager` — spec `specs/gcp/api/secretmanager.v1.json` (discovery, googleapis/google-api-go-client@85feeeb550c661cefcff29a6d8e8348e12e9240c (secretmanager/v1) @ v1), protocol `gcpRest`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
