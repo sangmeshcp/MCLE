@@ -137,6 +137,7 @@ def test_accelerate_payment_logging(s3, bucket):
     assert s3.get_bucket_request_payment(Bucket=bucket)["Payer"] == "Requester"
 
     assert "LoggingEnabled" not in s3.get_bucket_logging(Bucket=bucket)
+    s3.create_bucket(Bucket="logs-bucket")
     s3.put_bucket_logging(Bucket=bucket, BucketLoggingStatus={"LoggingEnabled": {
         "TargetBucket": "logs-bucket", "TargetPrefix": "access/"}})
     assert s3.get_bucket_logging(Bucket=bucket)["LoggingEnabled"] == {

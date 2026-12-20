@@ -82,3 +82,4 @@ google-cloud-bigquery
 google-cloud-container
 google-cloud-service-usage
 google-cloud-vpc-access
+azure-mgmt-postgresqlflexibleservers

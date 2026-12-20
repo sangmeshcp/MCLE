@@ -426,6 +426,27 @@ impl ServiceFacade for S3 {
             self.buckets.test_event(ctx, &bucket);
             return Ok(out);
         }
+        if meta.name == "PutBucketLogging" {
+            let status = input.body.get("BucketLoggingStatus").unwrap_or(&input.body);
+            let target = status["LoggingEnabled"]["TargetBucket"].as_str();
+            if let Some(target) = target {
+                if self.objects.buckets().key(ctx, target).is_err() {
+                    return Err(err(
+                        ErrorKind::InvalidArgument,
+                        "InvalidTargetBucketForLogging",
+                        "The target bucket for logging does not exist",
+                    )
+                    .with_status(400));
+                }
+            } else if !status["LoggingEnabled"].is_null() {
+                return Err(err(
+                    ErrorKind::InvalidArgument,
+                    "MalformedXML",
+                    "The XML you provided was not well-formed or did not validate against our published schema",
+                )
+                .with_status(400));
+            }
+        }
         if matches!(
             meta.name,
             "PutBucketReplication" | "PutObjectLockConfiguration"

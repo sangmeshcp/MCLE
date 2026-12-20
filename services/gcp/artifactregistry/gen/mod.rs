@@ -874,7 +874,7 @@ pub static OPS: [OpMeta; 76] = [
         name: "projects.locations.repositories.testIamPermissions",
         iam_action: IamAction("artifactregistry.repositories.testIamPermissions"),
         resource: ResourceExtractor::PathParam("repositoriesId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,

@@ -51,7 +51,7 @@ level = "L2"
 
 [ops."buckets.testIamPermissions"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."objects.insert"]
 custom = true
