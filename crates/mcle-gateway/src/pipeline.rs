@@ -177,6 +177,8 @@ pub(crate) async fn handle(
     let Some(adapter) = crate::detect::detect(&gw.plugins.adapters, &head) else {
         return crate::internal::plain(404, "MCLE: no enabled cloud adapter matches this request");
     };
+    let mut head = head;
+    head.headers.retain(|(k, _)| k != "x-mcle-pinned-service");
     let head = adapter.normalize_head(head);
     let principal = adapter.principal(&head);
     let sandbox = resolve_sandbox(gw, &head, principal.access_key.as_deref());
@@ -216,6 +218,18 @@ pub(crate) async fn handle(
             .iter()
             .filter(|s| s.manifest().cloud == adapter.cloud())
             .collect();
+        let pinned = head.header("x-mcle-pinned-service");
+        if let Some(p) = pinned {
+            if !cloud_services
+                .iter()
+                .any(|s| s.manifest().signing_name.eq_ignore_ascii_case(p))
+            {
+                return crate::internal::plain(
+                    404,
+                    &format!("MCLE: no service \"{p}\" is installed"),
+                );
+            }
+        }
         let hinted = rreq.service_hint.filter(|h| {
             cloud_services
                 .iter()

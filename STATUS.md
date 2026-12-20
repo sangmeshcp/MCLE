@@ -93,7 +93,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Trace](#gcp-cloudtrace) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | gcp | [Cloud Trace API v1](#gcp-cloudtracev1) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 4 | 71 | 0 | 1025/1025 |
-| gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 2 | 14 | 0 | 71/71 |
+| gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 0 | 16 | 0 | 71/71 |
 | gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T0 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
 | gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 0 | 14 | 0 | 51/51 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 46 | 0 | 14 | 0 | 60/60 |
@@ -111,7 +111,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Run](#gcp-run) | T0 | custom | 60 | 52 | 0 | 8 | 0 | 60/60 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T0 | custom | 76 | 73 | 0 | 3 | 0 | 76/76 |
 | gcp | [Secret Manager](#gcp-secretmanager) | T0 | custom | 45 | 15 | 17 | 13 | 0 | 45/45 |
-| gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 1 | 4 | 0 | 29/29 |
+| gcp | [Service Networking](#gcp-servicenetworking) | T1 | custom | 29 | 24 | 0 | 5 | 0 | 29/29 |
 | gcp | [Service Usage](#gcp-serviceusage) | T1 | custom | 10 | 4 | 0 | 6 | 0 | 10/10 |
 | gcp | [Cloud SQL](#gcp-sql) | T0 | custom | 92 | 71 | 0 | 21 | 0 | 92/92 |
 | gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 89 | 64 | 0 | 25 | 0 | 89/89 |
@@ -7405,8 +7405,8 @@ Google Kubernetes Engine — `mcle-svc-gcp-container` — spec `specs/gcp/api/co
 | `projects.locations.clusters.well-known.getOpenid-configuration` | L0 | — | `container.well-known.getOpenid-configuration` | — | none | control |
 | `projects.locations.getServerConfig` | L2 | ✔ | `container.getServerConfig` | custom | none | control |
 | `projects.locations.operations.cancel` | L0 | — | `container.operations.cancel` | — | none | control |
-| `projects.locations.operations.get` | L1 | ✔ | `container.operations.get` | custom | action | control |
-| `projects.locations.operations.list` | L1 | ✔ | `container.operations.list` | custom | none | control |
+| `projects.locations.operations.get` | L2 | ✔ | `container.operations.get` | custom | action | control |
+| `projects.locations.operations.list` | L2 | ✔ | `container.operations.list` | custom | none | control |
 | `projects.zones.clusters.addons` | L0 | — | `container.clusters.addons` | — | action | control |
 | `projects.zones.clusters.completeControlPlaneUpgrade` | L0 | — | `container.clusters.completeControlPlaneUpgrade` | — | action | control |
 | `projects.zones.clusters.completeIpRotation` | L0 | — | `container.clusters.completeIpRotation` | — | action | control |
@@ -8496,7 +8496,7 @@ Service Networking — `mcle-svc-gcp-servicenetworking` — spec `specs/gcp/api/
 |---|---|---|---|---|---|---|
 | `operations.cancel` | L0 | — | `servicenetworking.operations.cancel` | — | none | control |
 | `operations.delete` | L0 | — | `servicenetworking.operations.delete` | — | none | control |
-| `operations.get` | L1 | ✔ | `servicenetworking.operations.get` | custom | action | control |
+| `operations.get` | L2 | ✔ | `servicenetworking.operations.get` | custom | action | control |
 | `operations.list` | L0 | — | `servicenetworking.operations.list` | — | none | control |
 | `services.addSubnetwork` | L0 | — | `servicenetworking.services.addSubnetwork` | — | action | control |
 | `services.connections.create` | L2 | ✔ | `servicenetworking.connections.create` | custom | create | control |

@@ -36,7 +36,29 @@ pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
     Arc::new(GcpAdapter { host: host.clone() })
 }
 
+/// Pins a request to one service: `/_gcp/<service>/<rest>` is routed as `<rest>` on `<service>.googleapis.com`.
+pub const MOUNT_PREFIX: &str = "/_gcp/";
+/// Set only by `normalize_head`; the gateway answers 404 when the pinned service is not installed.
+pub const PINNED_SERVICE_HEADER: &str = "x-mcle-pinned-service";
+
+fn mount(mut head: RequestHead) -> RequestHead {
+    head.headers.retain(|(k, _)| k != PINNED_SERVICE_HEADER);
+    let Some(rest) = head.path.strip_prefix(MOUNT_PREFIX) else {
+        return head;
+    };
+    let (service, tail) = rest.split_once('/').unwrap_or((rest, ""));
+    if service.is_empty() || service.contains('.') {
+        return head;
+    }
+    let service = service.to_ascii_lowercase();
+    head.path = format!("/{tail}");
+    head.host = format!("{service}.googleapis.com");
+    head.headers.push((PINNED_SERVICE_HEADER.into(), service));
+    head
+}
+
 static RULES: &[DetectionRule] = &[
+    DetectionRule::PathPrefix(MOUNT_PREFIX),
     DetectionRule::HostContains("googleapis"),
     DetectionRule::HostSuffix(".a.run.app"),
     DetectionRule::HostSuffix(".cloudfunctions.net"),
@@ -138,6 +160,10 @@ impl CloudAdapter for GcpAdapter {
 
     fn detection_rules(&self) -> &'static [DetectionRule] {
         RULES
+    }
+
+    fn normalize_head(&self, head: RequestHead) -> RequestHead {
+        mount(head)
     }
 
     fn route_request<'a>(&self, head: &'a RequestHead, body: &'a Value) -> RouteRequest<'a> {
@@ -667,5 +693,45 @@ mod tests {
         );
         assert_eq!(to_camel("expire_time"), "expireTime");
         assert_eq!(canonical(ErrorKind::NotFound), (404, "NOT_FOUND"));
+    }
+}
+
+#[cfg(test)]
+mod mount_tests {
+    use super::*;
+
+    fn head(path: &str, headers: Vec<(String, String)>) -> RequestHead {
+        RequestHead {
+            method: "GET".into(),
+            path: path.into(),
+            query: String::new(),
+            host: "127.0.0.1:4566".into(),
+            headers,
+        }
+    }
+
+    #[test]
+    fn prefix_pins_the_service_and_is_stripped() {
+        let h = mount(head(
+            "/_gcp/container/v1/projects/p/locations/l/operations",
+            vec![],
+        ));
+        assert_eq!(h.path, "/v1/projects/p/locations/l/operations");
+        assert_eq!(h.host, "container.googleapis.com");
+        assert_eq!(h.header(PINNED_SERVICE_HEADER), Some("container"));
+    }
+
+    #[test]
+    fn unprefixed_requests_are_unchanged_and_lose_a_forged_pin() {
+        let forged = vec![(PINNED_SERVICE_HEADER.to_string(), "container".to_string())];
+        let h = mount(head("/v1/operations/op1", forged));
+        assert_eq!(h.path, "/v1/operations/op1");
+        assert_eq!(h.host, "127.0.0.1:4566");
+        assert!(h.header(PINNED_SERVICE_HEADER).is_none());
+    }
+
+    #[test]
+    fn bare_prefix_has_an_empty_path() {
+        assert_eq!(mount(head("/_gcp/container", vec![])).path, "/");
     }
 }
