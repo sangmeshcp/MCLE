@@ -6,6 +6,7 @@ import uuid
 
 import httplib2
 import pytest
+import requests
 from google.api_core import exceptions as ex
 from google.api_core.client_options import ClientOptions
 from google.auth.credentials import AnonymousCredentials
@@ -60,6 +61,12 @@ def test_servicenetworking_operation_through_the_prefix(sn):
 
 
 def test_unknown_service_prefix_is_a_404(mcle):
-    import requests
     r = requests.get(mcle + "/_gcp/nosuchservice/v1/operations/op1")
     assert r.status_code == 404 and "nosuchservice" in r.text
+
+
+def test_pin_wins_over_metadata_header(mcle):
+    hdr = {"Metadata-Flavor": "Google"}
+    assert requests.get(mcle + "/computeMetadata/v1/project/project-id", headers=hdr).status_code == 200
+    r = requests.get(mcle + "/_gcp/container/computeMetadata/v1/project/project-id", headers=hdr)
+    assert r.status_code != 200

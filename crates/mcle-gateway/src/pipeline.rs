@@ -230,7 +230,7 @@ pub(crate) async fn handle(
                 );
             }
         }
-        let hinted = rreq.service_hint.filter(|h| {
+        let hinted = pinned.or(rreq.service_hint).filter(|h| {
             cloud_services
                 .iter()
                 .any(|s| s.manifest().signing_name.eq_ignore_ascii_case(h))
