@@ -255,15 +255,15 @@ level = "L2"
 
 [ops."images.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."images.getFromFamily"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."machineTypes.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."zones.get"]
 custom = true
@@ -275,7 +275,7 @@ level = "L2"
 
 [ops."projects.get"]
 custom = true
-level = "L1"
+level = "L2"
 
 [ops."globalOperations.get"]
 custom = true

@@ -1204,6 +1204,16 @@ impl Compute {
                     "creationTimestamp": "2026-01-01T00:00:00.000-00:00",
                 })
             }
+            "machineTypes" if !valid_zone(p("zone")) => {
+                return Err(error(
+                    ErrorKind::NotFound,
+                    "notFound",
+                    format!(
+                        "The resource 'projects/{project}/zones/{}' was not found",
+                        p("zone")
+                    ),
+                ))
+            }
             "machineTypes" => {
                 let mt = p("machineType");
                 let cpus = mt
