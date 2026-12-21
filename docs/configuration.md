@@ -146,3 +146,20 @@ on the default sandbox ([Sandboxes](testing.md#sandboxes)).
 
 The management API is stable in shape but may gain fields before 1.0. Breaking changes are
 listed in the [changelog](../CHANGELOG.md).
+
+## Addressing one Google Cloud service
+
+Several Google Cloud services serve the same request paths, for example
+`GET /v1/projects/{p}/locations/{l}/operations/{name}`. All Google clients reach MCLE at one
+endpoint, so MCLE cannot tell which service a request is for. To pin a client to one service,
+add `/_gcp/<service>` to its endpoint, where `<service>` is the API hostname label such as
+`container` or `servicenetworking`.
+
+| Client | Setting |
+|---|---|
+| Python GAPIC client (REST transport) | `api_endpoint="http://127.0.0.1:PORT/_gcp/container"`, no trailing slash |
+| Python discovery client | `api_endpoint="http://127.0.0.1:PORT/_gcp/servicenetworking/"`, trailing slash |
+| Terraform `google` provider | the service's `*_custom_endpoint` argument, with a trailing slash |
+
+A request pinned to a service that is not installed returns `404`. Requests without the prefix
+are routed as before. See [RFC 0005](../rfcs/0005-service-mount-prefix.md).

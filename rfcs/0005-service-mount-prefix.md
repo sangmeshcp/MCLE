@@ -1,6 +1,6 @@
 # RFC 0005: Service mount prefix for ambiguous GCP routes
 
-- Status: draft
+- Status: accepted (implemented)
 - Author: Sangamesh patil
 - Affects: `clouds/gcp` (detection rule, `CloudAdapter::normalize_head`), `mcle-gateway`
   (`pipeline.rs`: strict handling of a pinned service), docs. No change to `mcle-sdk`, engines or
@@ -54,7 +54,9 @@ such path to `internal::handle` before detection), so the prefix is `/_gcp/`.
    first.
 4. **Clients opt in** by putting the prefix in the endpoint they already configure. The
    endpoint ends with a slash so relative request paths keep the prefix:
-   - Python client libraries: `api_endpoint="http://127.0.0.1:PORT/_gcp/container/"`.
+   - Python GAPIC clients (REST transport): `api_endpoint="http://127.0.0.1:PORT/_gcp/container"`,
+     without a trailing slash, because request paths already start with `/`.
+   - Python discovery clients: `api_endpoint="http://127.0.0.1:PORT/_gcp/servicenetworking/"`.
    - Go: `option.WithEndpoint("http://127.0.0.1:PORT/_gcp/container/")`. Generated Go media
      upload calls use a leading-slash path and drop the prefix, so uploads are out of scope;
      the three target operations are not uploads.

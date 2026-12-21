@@ -75,7 +75,7 @@ pub static OPS: [OpMeta; 29] = [
         name: "operations.get",
         iam_action: IamAction("servicenetworking.operations.get"),
         resource: ResourceExtractor::PathParam("operationsId"),
-        level: FidelityLevel::L1,
+        level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
         idempotency: Idempotency::Natural,
