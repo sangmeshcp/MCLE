@@ -31,6 +31,8 @@ def test_machine_types(mcle, project):
     mt = mts.get(project=project, zone="us-central1-a", machine_type="e2-standard-4")
     assert mt.name == "e2-standard-4" and mt.guest_cpus == 4 and mt.memory_mb == 4 * 4096
     assert mt.self_link.endswith(f"/projects/{project}/zones/us-central1-a/machineTypes/e2-standard-4")
+    custom = mts.get(project=project, zone="us-central1-a", machine_type="custom-4-5120")
+    assert custom.guest_cpus == 4 and custom.memory_mb == 5120
     with pytest.raises(ex.NotFound):
         mts.get(project=project, zone="nowhere-a", machine_type="e2-standard-4")
 
