@@ -92,7 +92,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Tasks](#gcp-cloudtasks) | T0 | custom | 24 | 8 | 0 | 16 | 0 | 24/24 |
 | gcp | [Cloud Trace](#gcp-cloudtrace) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | gcp | [Cloud Trace API v1](#gcp-cloudtracev1) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
-| gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 4 | 71 | 0 | 1025/1025 |
+| gcp | [Compute Engine](#gcp-compute) | T1 | custom | 1025 | 950 | 0 | 75 | 0 | 1025/1025 |
 | gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 0 | 16 | 0 | 71/71 |
 | gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T0 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
 | gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 0 | 14 | 0 | 51/51 |
@@ -6536,8 +6536,8 @@ Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.jso
 | `imageViews.list` | L0 | — | `compute.imageViews.list` | — | none | control |
 | `images.delete` | L0 | — | `compute.images.delete` | — | delete | control |
 | `images.deprecate` | L0 | — | `compute.images.deprecate` | — | action | control |
-| `images.get` | L1 | ✔ | `compute.images.get` | custom | none | control |
-| `images.getFromFamily` | L1 | ✔ | `compute.images.getFromFamily` | custom | none | control |
+| `images.get` | L2 | ✔ | `compute.images.get` | custom | none | control |
+| `images.getFromFamily` | L2 | ✔ | `compute.images.getFromFamily` | custom | none | control |
 | `images.getIamPolicy` | L0 | — | `compute.images.getIamPolicy` | — | none | control |
 | `images.insert` | L0 | — | `compute.images.insert` | — | action | control |
 | `images.list` | L0 | — | `compute.images.list` | — | none | control |
@@ -6721,7 +6721,7 @@ Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.jso
 | `machineImages.setLabels` | L0 | — | `compute.machineImages.setLabels` | — | action | control |
 | `machineImages.testIamPermissions` | L0 | — | `compute.machineImages.testIamPermissions` | — | none | control |
 | `machineTypes.aggregatedList` | L0 | — | `compute.machineTypes.aggregatedList` | — | none | control |
-| `machineTypes.get` | L1 | ✔ | `compute.machineTypes.get` | custom | none | control |
+| `machineTypes.get` | L2 | ✔ | `compute.machineTypes.get` | custom | none | control |
 | `machineTypes.list` | L0 | — | `compute.machineTypes.list` | — | none | control |
 | `managedRulesets.get` | L0 | — | `compute.managedRulesets.get` | — | none | control |
 | `managedRulesets.list` | L0 | — | `compute.managedRulesets.list` | — | none | control |
@@ -6841,7 +6841,7 @@ Compute Engine — `mcle-svc-gcp-compute` — spec `specs/gcp/api/compute.v1.jso
 | `projects.disableXpnResource` | L0 | — | `compute.disableXpnResource` | — | action | control |
 | `projects.enableXpnHost` | L0 | — | `compute.enableXpnHost` | — | action | control |
 | `projects.enableXpnResource` | L0 | — | `compute.enableXpnResource` | — | action | control |
-| `projects.get` | L1 | ✔ | `compute.get` | custom | none | control |
+| `projects.get` | L2 | ✔ | `compute.get` | custom | none | control |
 | `projects.getXpnHost` | L0 | — | `compute.getXpnHost` | — | none | control |
 | `projects.getXpnResources` | L0 | — | `compute.getXpnResources` | — | none | control |
 | `projects.listXpnHosts` | L0 | — | `compute.listXpnHosts` | — | none | control |

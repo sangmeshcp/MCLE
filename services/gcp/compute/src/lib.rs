@@ -475,6 +475,13 @@ impl Compute {
         zone: &str,
         body: &mut Map<String, Value>,
     ) -> Result<(), CloudError> {
+        if !valid_zone(zone) {
+            return Err(error(
+                ErrorKind::NotFound,
+                "notFound",
+                format!("The resource 'projects/{project}/zones/{zone}' was not found"),
+            ));
+        }
         let region = region_of_zone(zone).to_string();
         if let Some(mt) = body.get("machineType").and_then(Value::as_str) {
             let u = full_url(project, &format!("zones/{zone}"), "machineTypes", mt);
@@ -1204,19 +1211,37 @@ impl Compute {
                     "creationTimestamp": "2026-01-01T00:00:00.000-00:00",
                 })
             }
+            "machineTypes" if !valid_zone(p("zone")) => {
+                return Err(error(
+                    ErrorKind::NotFound,
+                    "notFound",
+                    format!(
+                        "The resource 'projects/{project}/zones/{}' was not found",
+                        p("zone")
+                    ),
+                ))
+            }
             "machineTypes" => {
                 let mt = p("machineType");
-                let cpus = mt
-                    .rsplit('-')
-                    .next()
-                    .and_then(|n| n.parse::<u64>().ok())
-                    .unwrap_or(2);
+                let parts: Vec<&str> = mt.split('-').collect();
+                let num = |i: usize| parts.get(i).and_then(|n| n.parse::<u64>().ok());
+                let (cpus, memory_mb) = match parts.as_slice() {
+                    ["custom", ..] | [_, "custom", ..] => {
+                        let c = parts.len();
+                        let (cpus, mem) = (num(c - 2).unwrap_or(2), num(c - 1));
+                        (cpus, mem.unwrap_or(cpus * 4096))
+                    }
+                    _ => {
+                        let cpus = parts.last().and_then(|n| n.parse().ok()).unwrap_or(2);
+                        (cpus, cpus * 4096)
+                    }
+                };
                 json!({
                     "kind": "compute#machineType",
                     "id": digits(&self.host, 10),
                     "name": mt,
                     "guestCpus": cpus,
-                    "memoryMb": cpus * 4096,
+                    "memoryMb": memory_mb,
                     "zone": p("zone"),
                     "selfLink": format!("{BASE}projects/{project}/zones/{}/machineTypes/{mt}", p("zone")),
                 })
