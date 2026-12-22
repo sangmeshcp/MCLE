@@ -33,7 +33,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "operations.cancel",
         iam_action: IamAction("serviceusage.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template("{operationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -44,7 +44,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "operations.delete",
         iam_action: IamAction("serviceusage.operations.delete"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template("{operationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -55,7 +55,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "operations.get",
         iam_action: IamAction("serviceusage.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template("{operationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -77,7 +77,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "services.batchEnable",
         iam_action: IamAction("serviceusage.services.enable"),
-        resource: ResourceExtractor::PathParam("v1Id1"),
+        resource: ResourceExtractor::Template("{v1Id}/{v1Id1}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -88,7 +88,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "services.batchGet",
         iam_action: IamAction("serviceusage.services.get"),
-        resource: ResourceExtractor::PathParam("v1Id1"),
+        resource: ResourceExtractor::Template("{v1Id}/{v1Id1}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -99,7 +99,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "services.disable",
         iam_action: IamAction("serviceusage.services.disable"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{v1Id}/{v1Id1}/services/{servicesId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -110,7 +110,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "services.enable",
         iam_action: IamAction("serviceusage.services.enable"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{v1Id}/{v1Id1}/services/{servicesId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -121,7 +121,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "services.get",
         iam_action: IamAction("serviceusage.services.get"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{v1Id}/{v1Id1}/services/{servicesId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -132,7 +132,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "services.list",
         iam_action: IamAction("serviceusage.services.list"),
-        resource: ResourceExtractor::PathParam("v1Id1"),
+        resource: ResourceExtractor::Template("{v1Id}/{v1Id1}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

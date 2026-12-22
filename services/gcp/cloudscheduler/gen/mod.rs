@@ -35,11 +35,13 @@ pub mod op {
     pub const PROJECTS_LOCATIONS_UPDATE_CMEK_CONFIG: OpId = OpId(15);
 }
 
+const NAME_0: &str = "projects/{projectsId}/locations/{locationsId}/jobs/{jobsId}";
+const NAME_1: &str = "projects/{projectsId}/locations/{locationsId}/operations/{operationsId}";
 pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.get",
         iam_action: IamAction("cloudscheduler.get"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -50,7 +52,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.getCmekConfig",
         iam_action: IamAction("cloudscheduler.getCmekConfig"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -61,7 +63,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.jobs.create",
         iam_action: IamAction("cloudscheduler.jobs.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -75,7 +77,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.jobs.delete",
         iam_action: IamAction("cloudscheduler.jobs.delete"),
-        resource: ResourceExtractor::PathParam("jobsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -89,7 +91,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.jobs.get",
         iam_action: IamAction("cloudscheduler.jobs.get"),
-        resource: ResourceExtractor::PathParam("jobsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -103,7 +105,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.jobs.list",
         iam_action: IamAction("cloudscheduler.jobs.list"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -117,7 +119,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.jobs.patch",
         iam_action: IamAction("cloudscheduler.jobs.update"),
-        resource: ResourceExtractor::PathParam("jobsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -131,7 +133,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.jobs.pause",
         iam_action: IamAction("cloudscheduler.jobs.pause"),
-        resource: ResourceExtractor::PathParam("jobsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -142,7 +144,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.jobs.resume",
         iam_action: IamAction("cloudscheduler.jobs.enable"),
-        resource: ResourceExtractor::PathParam("jobsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -153,7 +155,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.jobs.run",
         iam_action: IamAction("cloudscheduler.jobs.run"),
-        resource: ResourceExtractor::PathParam("jobsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -164,7 +166,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.list",
         iam_action: IamAction("cloudscheduler.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -175,7 +177,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.operations.cancel",
         iam_action: IamAction("cloudscheduler.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -186,7 +188,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.operations.delete",
         iam_action: IamAction("cloudscheduler.operations.delete"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -197,7 +199,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.operations.get",
         iam_action: IamAction("cloudscheduler.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -208,7 +210,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.operations.list",
         iam_action: IamAction("cloudscheduler.operations.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -219,7 +221,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "projects.locations.updateCmekConfig",
         iam_action: IamAction("cloudscheduler.updateCmekConfig"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],

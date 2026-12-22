@@ -65,7 +65,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "folders.clearOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.clearOrgPolicy"),
-        resource: ResourceExtractor::PathParam("foldersId"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -76,7 +76,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "folders.getEffectiveOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.getEffectiveOrgPolicy"),
-        resource: ResourceExtractor::PathParam("foldersId"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -87,7 +87,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "folders.getOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.getOrgPolicy"),
-        resource: ResourceExtractor::PathParam("foldersId"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -98,7 +98,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "folders.listAvailableOrgPolicyConstraints",
         iam_action: IamAction("cloudresourcemanager.listAvailableOrgPolicyConstraints"),
-        resource: ResourceExtractor::PathParam("foldersId"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -109,7 +109,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "folders.listOrgPolicies",
         iam_action: IamAction("cloudresourcemanager.listOrgPolicies"),
-        resource: ResourceExtractor::PathParam("foldersId"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -120,7 +120,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "folders.setOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.setOrgPolicy"),
-        resource: ResourceExtractor::PathParam("foldersId"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -142,7 +142,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "liens.delete",
         iam_action: IamAction("cloudresourcemanager.liens.delete"),
-        resource: ResourceExtractor::PathParam("liensId"),
+        resource: ResourceExtractor::Template("{liensId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -153,7 +153,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "liens.get",
         iam_action: IamAction("cloudresourcemanager.liens.get"),
-        resource: ResourceExtractor::PathParam("liensId"),
+        resource: ResourceExtractor::Template("{liensId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -175,7 +175,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "operations.get",
         iam_action: IamAction("cloudresourcemanager.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template("{operationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -186,7 +186,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "organizations.clearOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.clearOrgPolicy"),
-        resource: ResourceExtractor::PathParam("organizationsId"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -197,7 +197,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "organizations.get",
         iam_action: IamAction("cloudresourcemanager.get"),
-        resource: ResourceExtractor::PathParam("organizationsId"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -208,7 +208,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "organizations.getEffectiveOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.getEffectiveOrgPolicy"),
-        resource: ResourceExtractor::PathParam("organizationsId"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -219,7 +219,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "organizations.getIamPolicy",
         iam_action: IamAction("cloudresourcemanager.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("organizationsId"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -230,7 +230,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "organizations.getOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.getOrgPolicy"),
-        resource: ResourceExtractor::PathParam("organizationsId"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -241,7 +241,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "organizations.listAvailableOrgPolicyConstraints",
         iam_action: IamAction("cloudresourcemanager.listAvailableOrgPolicyConstraints"),
-        resource: ResourceExtractor::PathParam("organizationsId"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -252,7 +252,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "organizations.listOrgPolicies",
         iam_action: IamAction("cloudresourcemanager.listOrgPolicies"),
-        resource: ResourceExtractor::PathParam("organizationsId"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -274,7 +274,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "organizations.setIamPolicy",
         iam_action: IamAction("cloudresourcemanager.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("organizationsId"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -285,7 +285,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "organizations.setOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.setOrgPolicy"),
-        resource: ResourceExtractor::PathParam("organizationsId"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -296,7 +296,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "organizations.testIamPermissions",
         iam_action: IamAction("cloudresourcemanager.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("organizationsId"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -307,7 +307,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.clearOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.clearOrgPolicy"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -329,7 +329,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.delete",
         iam_action: IamAction("cloudresourcemanager.delete"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -340,7 +340,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.get",
         iam_action: IamAction("resourcemanager.projects.get"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -351,7 +351,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.getAncestry",
         iam_action: IamAction("cloudresourcemanager.getAncestry"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -362,7 +362,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.getEffectiveOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.getEffectiveOrgPolicy"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -373,7 +373,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.getIamPolicy",
         iam_action: IamAction("resourcemanager.projects.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("resource"),
+        resource: ResourceExtractor::Template("projects/{resource}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -384,7 +384,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.getOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.getOrgPolicy"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -406,7 +406,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.listAvailableOrgPolicyConstraints",
         iam_action: IamAction("cloudresourcemanager.listAvailableOrgPolicyConstraints"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -417,7 +417,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.listOrgPolicies",
         iam_action: IamAction("cloudresourcemanager.listOrgPolicies"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -428,7 +428,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.setIamPolicy",
         iam_action: IamAction("resourcemanager.projects.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("resource"),
+        resource: ResourceExtractor::Template("projects/{resource}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -439,7 +439,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.setOrgPolicy",
         iam_action: IamAction("cloudresourcemanager.setOrgPolicy"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -450,7 +450,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.testIamPermissions",
         iam_action: IamAction("none:testIamPermissions"),
-        resource: ResourceExtractor::PathParam("resource"),
+        resource: ResourceExtractor::Template("projects/{resource}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -461,7 +461,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.undelete",
         iam_action: IamAction("cloudresourcemanager.undelete"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -472,7 +472,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "projects.update",
         iam_action: IamAction("cloudresourcemanager.update"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -483,7 +483,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "v3.projects.get",
         iam_action: IamAction("resourcemanager.projects.get"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -494,7 +494,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "v3.projects.getIamPolicy",
         iam_action: IamAction("resourcemanager.projects.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -505,7 +505,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "v3.projects.setIamPolicy",
         iam_action: IamAction("resourcemanager.projects.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -516,7 +516,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "v3.projects.testIamPermissions",
         iam_action: IamAction("none:testIamPermissions"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

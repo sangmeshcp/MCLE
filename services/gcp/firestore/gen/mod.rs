@@ -79,11 +79,25 @@ pub mod op {
     pub const PROJECTS_LOCATIONS_LIST: OpId = OpId(59);
 }
 
+const NAME_0: &str =
+    "projects/{projectsId}/databases/{databasesId}/backupSchedules/{backupSchedulesId}";
+const NAME_1: &str =
+    "projects/{projectsId}/databases/{databasesId}/changeStreams/{changeStreamsId}";
+const NAME_2: &str = "projects/{projectsId}/databases/{databasesId}/collectionGroups/{collectionGroupsId}/fields/{fieldsId}";
+const NAME_3: &str =
+    "projects/{projectsId}/databases/{databasesId}/collectionGroups/{collectionGroupsId}";
+const NAME_4: &str = "projects/{projectsId}/databases/{databasesId}/collectionGroups/{collectionGroupsId}/indexes/{indexesId}";
+const NAME_5: &str = "projects/{projectsId}/databases/{databasesId}/documents/{name}";
+const NAME_6: &str =
+    "projects/{projectsId}/databases/{databasesId}/documents/{documentsId}/{documentsId1}";
+const NAME_7: &str = "projects/{projectsId}/databases/{databasesId}/operations/{operationsId}";
+const NAME_8: &str = "projects/{projectsId}/databases/{databasesId}/userCreds/{userCredsId}";
+const NAME_9: &str = "projects/{projectsId}/locations/{locationsId}/backups/{backupsId}";
 pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.backupSchedules.create",
         iam_action: IamAction("firestore.backupSchedules.create"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -94,7 +108,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.backupSchedules.delete",
         iam_action: IamAction("firestore.backupSchedules.delete"),
-        resource: ResourceExtractor::PathParam("backupSchedulesId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -105,7 +119,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.backupSchedules.get",
         iam_action: IamAction("firestore.backupSchedules.get"),
-        resource: ResourceExtractor::PathParam("backupSchedulesId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -116,7 +130,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.backupSchedules.list",
         iam_action: IamAction("firestore.backupSchedules.list"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -127,7 +141,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.backupSchedules.patch",
         iam_action: IamAction("firestore.backupSchedules.update"),
-        resource: ResourceExtractor::PathParam("backupSchedulesId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -138,7 +152,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.bulkDeleteDocuments",
         iam_action: IamAction("firestore.databases.bulkDeleteDocuments"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -149,7 +163,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.changeStreams.create",
         iam_action: IamAction("firestore.changeStreams.create"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -160,7 +174,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.changeStreams.delete",
         iam_action: IamAction("firestore.changeStreams.delete"),
-        resource: ResourceExtractor::PathParam("changeStreamsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -171,7 +185,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.changeStreams.get",
         iam_action: IamAction("firestore.changeStreams.get"),
-        resource: ResourceExtractor::PathParam("changeStreamsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -182,7 +196,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.changeStreams.list",
         iam_action: IamAction("firestore.changeStreams.list"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -193,7 +207,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.clone",
         iam_action: IamAction("firestore.databases.clone"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -204,7 +218,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.collectionGroups.fields.get",
         iam_action: IamAction("firestore.fields.get"),
-        resource: ResourceExtractor::PathParam("fieldsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -215,7 +229,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.collectionGroups.fields.list",
         iam_action: IamAction("firestore.fields.list"),
-        resource: ResourceExtractor::PathParam("collectionGroupsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -226,7 +240,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.collectionGroups.fields.patch",
         iam_action: IamAction("firestore.fields.update"),
-        resource: ResourceExtractor::PathParam("fieldsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -237,7 +251,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.collectionGroups.indexes.create",
         iam_action: IamAction("firestore.indexes.create"),
-        resource: ResourceExtractor::PathParam("collectionGroupsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -248,7 +262,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.collectionGroups.indexes.delete",
         iam_action: IamAction("firestore.indexes.delete"),
-        resource: ResourceExtractor::PathParam("indexesId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -259,7 +273,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.collectionGroups.indexes.get",
         iam_action: IamAction("firestore.indexes.get"),
-        resource: ResourceExtractor::PathParam("indexesId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -270,7 +284,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.collectionGroups.indexes.list",
         iam_action: IamAction("firestore.indexes.list"),
-        resource: ResourceExtractor::PathParam("collectionGroupsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -281,7 +295,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.create",
         iam_action: IamAction("firestore.databases.create"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -292,7 +306,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.delete",
         iam_action: IamAction("firestore.databases.delete"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -303,7 +317,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.batchGet",
         iam_action: IamAction("datastore.entities.get"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -314,7 +328,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.batchWrite",
         iam_action: IamAction("datastore.entities.update"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -325,7 +339,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.beginTransaction",
         iam_action: IamAction("datastore.databases.get"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -336,7 +350,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.commit",
         iam_action: IamAction("datastore.entities.update"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -347,7 +361,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.createDocument",
         iam_action: IamAction("datastore.entities.create"),
-        resource: ResourceExtractor::PathParam("collectionId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -358,7 +372,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.delete",
         iam_action: IamAction("datastore.entities.delete"),
-        resource: ResourceExtractor::PathParam("documentsId1"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -369,7 +383,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.executePipeline",
         iam_action: IamAction("firestore.documents.executePipeline"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -380,7 +394,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.get",
         iam_action: IamAction("datastore.entities.get"),
-        resource: ResourceExtractor::PathParam("documentsId1"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -391,7 +405,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.list",
         iam_action: IamAction("datastore.entities.list"),
-        resource: ResourceExtractor::PathParam("collectionId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -402,7 +416,9 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.listCollectionIds",
         iam_action: IamAction("datastore.entities.list"),
-        resource: ResourceExtractor::PathParam("documentsId1"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/databases/{databasesId}/{name}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -413,7 +429,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.listDocuments",
         iam_action: IamAction("datastore.entities.list"),
-        resource: ResourceExtractor::PathParam("collectionId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -435,7 +451,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.partitionQuery",
         iam_action: IamAction("firestore.documents.partitionQuery"),
-        resource: ResourceExtractor::PathParam("documentsId1"),
+        resource: ResourceExtractor::Template(NAME_6),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -446,7 +462,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.patch",
         iam_action: IamAction("datastore.entities.update"),
-        resource: ResourceExtractor::PathParam("documentsId1"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -457,7 +473,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.rollback",
         iam_action: IamAction("datastore.databases.get"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -468,7 +484,9 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.runAggregationQuery",
         iam_action: IamAction("datastore.entities.list"),
-        resource: ResourceExtractor::PathParam("documentsId1"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/databases/{databasesId}/{name}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -479,7 +497,9 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.runQuery",
         iam_action: IamAction("datastore.entities.list"),
-        resource: ResourceExtractor::PathParam("documentsId1"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/databases/{databasesId}/{name}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -501,7 +521,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.exportDocuments",
         iam_action: IamAction("firestore.databases.exportDocuments"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -512,7 +532,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.get",
         iam_action: IamAction("firestore.databases.get"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -523,7 +543,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.importDocuments",
         iam_action: IamAction("firestore.databases.importDocuments"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -534,7 +554,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.list",
         iam_action: IamAction("firestore.databases.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -545,7 +565,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.operations.cancel",
         iam_action: IamAction("firestore.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -556,7 +576,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.operations.delete",
         iam_action: IamAction("firestore.operations.delete"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -567,7 +587,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.operations.get",
         iam_action: IamAction("firestore.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -578,7 +598,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.operations.list",
         iam_action: IamAction("firestore.operations.list"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -589,7 +609,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.patch",
         iam_action: IamAction("firestore.databases.update"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -600,7 +620,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.restore",
         iam_action: IamAction("firestore.databases.restore"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -611,7 +631,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.create",
         iam_action: IamAction("firestore.userCreds.create"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -622,7 +642,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.delete",
         iam_action: IamAction("firestore.userCreds.delete"),
-        resource: ResourceExtractor::PathParam("userCredsId"),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -633,7 +653,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.disable",
         iam_action: IamAction("firestore.userCreds.disable"),
-        resource: ResourceExtractor::PathParam("userCredsId"),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -644,7 +664,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.enable",
         iam_action: IamAction("firestore.userCreds.enable"),
-        resource: ResourceExtractor::PathParam("userCredsId"),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -655,7 +675,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.get",
         iam_action: IamAction("firestore.userCreds.get"),
-        resource: ResourceExtractor::PathParam("userCredsId"),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -666,7 +686,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.list",
         iam_action: IamAction("firestore.userCreds.list"),
-        resource: ResourceExtractor::PathParam("databasesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/databases/{databasesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -677,7 +697,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.userCreds.resetPassword",
         iam_action: IamAction("firestore.userCreds.resetPassword"),
-        resource: ResourceExtractor::PathParam("userCredsId"),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -688,7 +708,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.locations.backups.delete",
         iam_action: IamAction("firestore.backups.delete"),
-        resource: ResourceExtractor::PathParam("backupsId"),
+        resource: ResourceExtractor::Template(NAME_9),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -699,7 +719,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.locations.backups.get",
         iam_action: IamAction("firestore.backups.get"),
-        resource: ResourceExtractor::PathParam("backupsId"),
+        resource: ResourceExtractor::Template(NAME_9),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -710,7 +730,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.locations.backups.list",
         iam_action: IamAction("firestore.backups.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -721,7 +741,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.locations.get",
         iam_action: IamAction("firestore.get"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -732,7 +752,7 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.locations.list",
         iam_action: IamAction("firestore.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

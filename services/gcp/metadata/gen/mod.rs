@@ -89,7 +89,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "serviceAccount",
         iam_action: IamAction("none:unauthenticated"),
-        resource: ResourceExtractor::PathParam("account"),
+        resource: ResourceExtractor::Template("{account}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -100,7 +100,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "serviceAccountEmail",
         iam_action: IamAction("none:unauthenticated"),
-        resource: ResourceExtractor::PathParam("account"),
+        resource: ResourceExtractor::Template("{account}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -111,7 +111,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "serviceAccountIdentity",
         iam_action: IamAction("none:unauthenticated"),
-        resource: ResourceExtractor::PathParam("account"),
+        resource: ResourceExtractor::Template("{account}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -122,7 +122,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "serviceAccountScopes",
         iam_action: IamAction("none:unauthenticated"),
-        resource: ResourceExtractor::PathParam("account"),
+        resource: ResourceExtractor::Template("{account}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -133,7 +133,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "serviceAccountToken",
         iam_action: IamAction("none:unauthenticated"),
-        resource: ResourceExtractor::PathParam("account"),
+        resource: ResourceExtractor::Template("{account}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

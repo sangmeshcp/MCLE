@@ -280,6 +280,17 @@ impl CloudAdapter for GcpAdapter {
     fn scope(&self, head: &RequestHead, _p: &Principal, input: &OpInput) -> Scope {
         let project = project_from_path(&head.path)
             .or_else(|| input.query("project").map(str::to_string))
+            // `entries.write` and `entries.list` name their project only in the body.
+            .or_else(|| {
+                let body = &input.body;
+                [
+                    &body["logName"],
+                    &body["resourceNames"][0],
+                    &body["entries"][0]["logName"],
+                ]
+                .iter()
+                .find_map(|v| project_from_path(v.as_str()?))
+            })
             .unwrap_or_else(|| DEFAULT_PROJECT.into());
         let location = {
             let segs: Vec<&str> = head.path.split('/').collect();

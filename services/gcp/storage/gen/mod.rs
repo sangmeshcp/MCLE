@@ -108,11 +108,12 @@ pub mod op {
     pub const RAPID_CACHES_UPDATE: OpId = OpId(88);
 }
 
+const NAME_0: &str = "projects/_/buckets/{destinationBucket}/objects/{destinationObject}";
 pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "anywhereCaches.disable",
         iam_action: IamAction("storage.anywhereCaches.disable"),
-        resource: ResourceExtractor::PathParam("anywhereCacheId"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -123,7 +124,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "anywhereCaches.get",
         iam_action: IamAction("storage.anywhereCaches.get"),
-        resource: ResourceExtractor::PathParam("anywhereCacheId"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -134,7 +135,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "anywhereCaches.insert",
         iam_action: IamAction("storage.anywhereCaches.insert"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -145,7 +146,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "anywhereCaches.list",
         iam_action: IamAction("storage.anywhereCaches.list"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -156,7 +157,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "anywhereCaches.resume",
         iam_action: IamAction("storage.anywhereCaches.resume"),
-        resource: ResourceExtractor::PathParam("anywhereCacheId"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -167,7 +168,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "anywhereCaches.update",
         iam_action: IamAction("storage.anywhereCaches.update"),
-        resource: ResourceExtractor::PathParam("anywhereCacheId"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -178,7 +179,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "bucketAccessControls.delete",
         iam_action: IamAction("storage.bucketAccessControls.delete"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -189,7 +190,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "bucketAccessControls.get",
         iam_action: IamAction("storage.bucketAccessControls.get"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -200,7 +201,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "bucketAccessControls.insert",
         iam_action: IamAction("storage.bucketAccessControls.insert"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -211,7 +212,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "bucketAccessControls.list",
         iam_action: IamAction("storage.bucketAccessControls.list"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -222,7 +223,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "bucketAccessControls.patch",
         iam_action: IamAction("storage.bucketAccessControls.update"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -233,7 +234,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "bucketAccessControls.update",
         iam_action: IamAction("storage.bucketAccessControls.update"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -244,7 +245,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.delete",
         iam_action: IamAction("storage.buckets.delete"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -255,7 +256,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.get",
         iam_action: IamAction("storage.buckets.get"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -266,7 +267,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.getIamPolicy",
         iam_action: IamAction("storage.buckets.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -277,7 +278,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.getStorageLayout",
         iam_action: IamAction("storage.buckets.getStorageLayout"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -310,7 +311,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.lockRetentionPolicy",
         iam_action: IamAction("storage.buckets.lockRetentionPolicy"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -321,7 +322,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.operations.advanceRelocateBucket",
         iam_action: IamAction("storage.operations.advanceRelocateBucket"),
-        resource: ResourceExtractor::PathParam("operationId"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -332,7 +333,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.operations.cancel",
         iam_action: IamAction("storage.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operationId"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -343,7 +344,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.operations.get",
         iam_action: IamAction("storage.operations.get"),
-        resource: ResourceExtractor::PathParam("operationId"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -354,7 +355,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.operations.list",
         iam_action: IamAction("storage.operations.list"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -365,7 +366,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.patch",
         iam_action: IamAction("storage.buckets.update"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -376,7 +377,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.relocate",
         iam_action: IamAction("storage.buckets.relocate"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -387,7 +388,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.restore",
         iam_action: IamAction("storage.buckets.restore"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -398,7 +399,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.setIamPolicy",
         iam_action: IamAction("storage.buckets.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -409,7 +410,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.testIamPermissions",
         iam_action: IamAction("none:testIamPermissions"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -420,7 +421,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "buckets.update",
         iam_action: IamAction("storage.buckets.update"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -431,7 +432,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "defaultObjectAccessControls.delete",
         iam_action: IamAction("storage.defaultObjectAccessControls.delete"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -442,7 +443,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "defaultObjectAccessControls.get",
         iam_action: IamAction("storage.defaultObjectAccessControls.get"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -453,7 +454,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "defaultObjectAccessControls.insert",
         iam_action: IamAction("storage.defaultObjectAccessControls.insert"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -464,7 +465,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "defaultObjectAccessControls.list",
         iam_action: IamAction("storage.defaultObjectAccessControls.list"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -475,7 +476,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "defaultObjectAccessControls.patch",
         iam_action: IamAction("storage.defaultObjectAccessControls.update"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -486,7 +487,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "defaultObjectAccessControls.update",
         iam_action: IamAction("storage.defaultObjectAccessControls.update"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -497,7 +498,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "folders.delete",
         iam_action: IamAction("storage.delete"),
-        resource: ResourceExtractor::PathParam("folder"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -508,7 +509,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "folders.deleteRecursive",
         iam_action: IamAction("storage.deleteRecursive"),
-        resource: ResourceExtractor::PathParam("folder"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -519,7 +520,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "folders.get",
         iam_action: IamAction("storage.get"),
-        resource: ResourceExtractor::PathParam("folder"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -530,7 +531,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "folders.insert",
         iam_action: IamAction("storage.insert"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -541,7 +542,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "folders.list",
         iam_action: IamAction("storage.list"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -552,7 +553,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "folders.rename",
         iam_action: IamAction("storage.rename"),
-        resource: ResourceExtractor::PathParam("destinationFolder"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -563,7 +564,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "managedFolders.delete",
         iam_action: IamAction("storage.managedFolders.delete"),
-        resource: ResourceExtractor::PathParam("managedFolder"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -574,7 +575,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "managedFolders.get",
         iam_action: IamAction("storage.managedFolders.get"),
-        resource: ResourceExtractor::PathParam("managedFolder"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -585,7 +586,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "managedFolders.getIamPolicy",
         iam_action: IamAction("storage.managedFolders.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("managedFolder"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -596,7 +597,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "managedFolders.insert",
         iam_action: IamAction("storage.managedFolders.insert"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -607,7 +608,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "managedFolders.list",
         iam_action: IamAction("storage.managedFolders.list"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -618,7 +619,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "managedFolders.setIamPolicy",
         iam_action: IamAction("storage.managedFolders.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("managedFolder"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -629,7 +630,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "managedFolders.testIamPermissions",
         iam_action: IamAction("storage.managedFolders.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("managedFolder"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -640,7 +641,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "managedFolders.update",
         iam_action: IamAction("storage.managedFolders.update"),
-        resource: ResourceExtractor::PathParam("managedFolder"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -651,7 +652,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "notifications.delete",
         iam_action: IamAction("storage.buckets.update"),
-        resource: ResourceExtractor::PathParam("notification"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -662,7 +663,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "notifications.get",
         iam_action: IamAction("storage.buckets.get"),
-        resource: ResourceExtractor::PathParam("notification"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -673,7 +674,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "notifications.insert",
         iam_action: IamAction("storage.buckets.update"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -684,7 +685,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "notifications.list",
         iam_action: IamAction("storage.buckets.get"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -695,7 +696,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objectAccessControls.delete",
         iam_action: IamAction("storage.objectAccessControls.delete"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -706,7 +707,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objectAccessControls.get",
         iam_action: IamAction("storage.objectAccessControls.get"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -717,7 +718,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objectAccessControls.insert",
         iam_action: IamAction("storage.objectAccessControls.insert"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -728,7 +729,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objectAccessControls.list",
         iam_action: IamAction("storage.objectAccessControls.list"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -739,7 +740,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objectAccessControls.patch",
         iam_action: IamAction("storage.objectAccessControls.update"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -750,7 +751,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objectAccessControls.update",
         iam_action: IamAction("storage.objectAccessControls.update"),
-        resource: ResourceExtractor::PathParam("entity"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -761,7 +762,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.bulkRestore",
         iam_action: IamAction("storage.objects.bulkRestore"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -772,7 +773,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.compose",
         iam_action: IamAction("storage.objects.create"),
-        resource: ResourceExtractor::PathParam("destinationObject"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -783,7 +784,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.copy",
         iam_action: IamAction("storage.objects.create"),
-        resource: ResourceExtractor::PathParam("destinationObject"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -794,7 +795,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.delete",
         iam_action: IamAction("storage.objects.delete"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -805,7 +806,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.download",
         iam_action: IamAction("storage.objects.get"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -816,7 +817,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.get",
         iam_action: IamAction("storage.objects.get"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -827,7 +828,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.getIamPolicy",
         iam_action: IamAction("storage.objects.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -838,7 +839,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.insert",
         iam_action: IamAction("storage.objects.create"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -849,7 +850,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.insert.media",
         iam_action: IamAction("storage.objects.create"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -860,7 +861,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.insert.resumable",
         iam_action: IamAction("storage.objects.create"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -871,7 +872,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.list",
         iam_action: IamAction("storage.objects.list"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -882,7 +883,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.move",
         iam_action: IamAction("storage.objects.move"),
-        resource: ResourceExtractor::PathParam("destinationObject"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{sourceObject}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -893,7 +894,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.patch",
         iam_action: IamAction("storage.objects.update"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -904,7 +905,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.restore",
         iam_action: IamAction("storage.objects.restore"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -915,7 +916,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.rewrite",
         iam_action: IamAction("storage.objects.create"),
-        resource: ResourceExtractor::PathParam("destinationObject"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -926,7 +927,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.setIamPolicy",
         iam_action: IamAction("storage.objects.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -937,7 +938,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.testIamPermissions",
         iam_action: IamAction("storage.objects.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -948,7 +949,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.update",
         iam_action: IamAction("storage.objects.update"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -959,7 +960,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "objects.viewFullContext",
         iam_action: IamAction("storage.objects.viewFullContext"),
-        resource: ResourceExtractor::PathParam("object"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}/objects/{object}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -970,7 +971,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "projects.hmacKeys.create",
         iam_action: IamAction("storage.hmacKeys.create"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -981,7 +982,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "projects.hmacKeys.delete",
         iam_action: IamAction("storage.hmacKeys.delete"),
-        resource: ResourceExtractor::PathParam("accessId"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -992,7 +993,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "projects.hmacKeys.get",
         iam_action: IamAction("storage.hmacKeys.get"),
-        resource: ResourceExtractor::PathParam("accessId"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -1003,7 +1004,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "projects.hmacKeys.list",
         iam_action: IamAction("storage.hmacKeys.list"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -1014,7 +1015,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "projects.hmacKeys.update",
         iam_action: IamAction("storage.hmacKeys.update"),
-        resource: ResourceExtractor::PathParam("accessId"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -1025,7 +1026,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "projects.serviceAccount.get",
         iam_action: IamAction("storage.serviceAccount.get"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -1036,7 +1037,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "rapidCaches.disable",
         iam_action: IamAction("storage.rapidCaches.disable"),
-        resource: ResourceExtractor::PathParam("rapidCacheId"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -1047,7 +1048,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "rapidCaches.get",
         iam_action: IamAction("storage.rapidCaches.get"),
-        resource: ResourceExtractor::PathParam("rapidCacheId"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -1058,7 +1059,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "rapidCaches.insert",
         iam_action: IamAction("storage.rapidCaches.insert"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -1069,7 +1070,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "rapidCaches.list",
         iam_action: IamAction("storage.rapidCaches.list"),
-        resource: ResourceExtractor::PathParam("bucket"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -1080,7 +1081,7 @@ pub static OPS: [OpMeta; 89] = [
     OpMeta {
         name: "rapidCaches.update",
         iam_action: IamAction("storage.rapidCaches.update"),
-        resource: ResourceExtractor::PathParam("rapidCacheId"),
+        resource: ResourceExtractor::Template("projects/_/buckets/{bucket}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

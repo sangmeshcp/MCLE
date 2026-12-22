@@ -111,6 +111,12 @@ impl Storage {
                     "Your previous request to create the named bucket succeeded and you already own it.",
                 )
             })?;
+        iam::set_names(
+            &self.host,
+            &ctx.sandbox,
+            &format!("projects/_/buckets/{}", t.id),
+            &[format!("projects/{project}")],
+        )?;
         Ok(rec.body)
     }
 
@@ -330,6 +336,7 @@ impl Storage {
                     ));
                 }
                 self.engine.delete(sb, BUCKET, &rec.id);
+                iam::remove_names(&self.host, sb, &format!("projects/_/buckets/{bucket}"));
                 self.objects.purge(ctx, &ob);
                 for n in self.engine.list(sb, NOTIFICATION, &format!("{bucket}/")) {
                     self.engine.delete(sb, NOTIFICATION, &n.id);

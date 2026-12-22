@@ -3,6 +3,7 @@
 mod bundle;
 mod deps;
 mod dist;
+mod gcp;
 mod gen;
 mod ir;
 mod lint;

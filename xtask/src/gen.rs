@@ -76,6 +76,24 @@ pub fn render(entry: &ServiceEntry, r: &Resolved) -> Result<String> {
         )?;
     }
     writeln!(o, "}}\n")?;
+    // rustfmt gives up on a whole array that holds a long string, so those are named first.
+    let mut long = std::collections::BTreeMap::new();
+    for op in &r.ops {
+        let literal = op
+            .resource
+            .strip_prefix("ResourceExtractor::Template(")
+            .and_then(|r| r.strip_suffix(')'));
+        if let Some(literal) = literal.filter(|l| l.len() > 60 && s.cloud == "gcp") {
+            let n = long.len();
+            if !long.contains_key(literal) {
+                writeln!(o, "const NAME_{n}: &str = {literal};")?;
+                long.insert(
+                    literal.to_string(),
+                    format!("ResourceExtractor::Template(NAME_{n})"),
+                );
+            }
+        }
+    }
     writeln!(o, "pub static OPS: [OpMeta; {}] = [", r.ops.len())?;
     for op in &r.ops {
         let lro = match op.lro.as_str() {
@@ -105,7 +123,7 @@ pub fn render(entry: &ServiceEntry, r: &Resolved) -> Result<String> {
         writeln!(
             o,
             "    OpMeta {{ name: {:?}, iam_action: IamAction({:?}), resource: {}, level: FidelityLevel::{}, lro: LroBehavior::{lro}, emits: &[{}], idempotency: {idem}, plane: Plane::{}, crud: {crud} }},",
-            op.name, op.iam_action, op.resource, op.level, emits.join(", "), cap(&op.plane)
+            op.name, op.iam_action, op.resource.strip_prefix("ResourceExtractor::Template(").and_then(|r| long.get(r.strip_suffix(')')?)).unwrap_or(&op.resource), op.level, emits.join(", "), cap(&op.plane)
         )?;
     }
     writeln!(o, "];\n")?;

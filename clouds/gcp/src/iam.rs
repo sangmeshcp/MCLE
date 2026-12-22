@@ -16,6 +16,7 @@ use serde_json::{json, Value};
 
 pub const NS: &str = "gcp-iam-policies";
 pub const DENY_NS: &str = "gcp-iam-deny-policies";
+const PARENTS_NS: &str = "gcp-iam-parents";
 
 fn store(host: &Host) -> Store<Value> {
     Store::new(host.state.clone(), NS)
@@ -23,6 +24,58 @@ fn store(host: &Host) -> Store<Value> {
 
 pub fn deny_store(host: &Host) -> Store<Value> {
     Store::new(host.state.clone(), DENY_NS)
+}
+
+fn parents(host: &Host) -> Store<Vec<String>> {
+    Store::new(host.state.clone(), PARENTS_NS)
+}
+
+/// Records what a resource's name does not say: the project of a bucket, or the resources a
+/// function host stands for. Policies on any of `names` and their ancestors apply to `key`.
+pub fn set_names(
+    host: &Host,
+    sb: &SandboxId,
+    key: &str,
+    names: &[String],
+) -> Result<(), CloudError> {
+    parents(host).put(sb, key, &names.to_vec())?;
+    Ok(())
+}
+
+pub fn remove_names(host: &Host, sb: &SandboxId, key: &str) {
+    parents(host).delete(sb, key);
+}
+
+/// A service account named under `projects/-` is in the project its address says.
+fn canonical_name(resource: &str) -> String {
+    if let Some(rest) = resource.strip_prefix("projects/-/serviceAccounts/") {
+        let email = rest.split('/').next().unwrap_or_default();
+        if let Some((_, domain)) = email.split_once('@') {
+            if let Some(project) = domain.strip_suffix(".iam.gserviceaccount.com") {
+                return format!("projects/{project}/serviceAccounts/{rest}");
+            }
+        }
+    }
+    resource.to_string()
+}
+
+/// Every resource whose policy applies to `resource`, itself first.
+fn applicable(host: &Host, sb: &SandboxId, resource: &str) -> Vec<String> {
+    let resource = canonical_name(resource);
+    if resource.starts_with("hosts/") {
+        let known = parents(host).get(sb, &resource).unwrap_or_default();
+        return known.iter().flat_map(|n| lineage(n)).collect();
+    }
+    let mut out = lineage(&resource);
+    if let Some(rest) = resource.strip_prefix("projects/_/buckets/") {
+        let bucket = rest.split('/').next().unwrap_or_default();
+        let key = format!("projects/_/buckets/{bucket}");
+        out.retain(|n| n != "projects/_");
+        for parent in parents(host).get(sb, &key).unwrap_or_default() {
+            out.extend(lineage(&parent));
+        }
+    }
+    out
 }
 
 fn has_conditions(policy: &Value) -> bool {
@@ -54,7 +107,7 @@ pub fn at_version(mut policy: Value, version: i64) -> Value {
 /// The policy on `resource`, or an empty version-1 policy.
 pub fn get_policy(host: &Host, sb: &SandboxId, resource: &str) -> Value {
     store(host)
-        .get(sb, resource)
+        .get(sb, &canonical_name(resource))
         .unwrap_or_else(|| json!({"version": 1, "etag": "ACAB"}))
 }
 
@@ -92,7 +145,7 @@ pub fn set_policy(
     if let Some(o) = policy.as_object_mut() {
         o.retain(|k, _| matches!(k.as_str(), "version" | "etag" | "bindings" | "auditConfigs"));
     }
-    store(host).put(sb, resource, &policy)?;
+    store(host).put(sb, &canonical_name(resource), &policy)?;
     Ok(policy)
 }
 
@@ -387,7 +440,7 @@ pub fn grants(role: &str, permission: &str) -> bool {
 /// model them.
 fn unmodelled_roles(host: &Host, sb: &SandboxId, member: &str, resource: &str) -> Vec<String> {
     let mut out = Vec::new();
-    for name in lineage(resource) {
+    for name in applicable(host, sb, resource) {
         let policy = get_policy(host, sb, &name);
         for b in policy["bindings"].as_array().into_iter().flatten() {
             let role = b["role"].as_str().unwrap_or_default();
@@ -415,10 +468,10 @@ fn names_member(binding: &Value, member: &str) -> bool {
 /// `resource` and its ancestors: `projects/p/secrets/s` → [`projects/p/secrets/s`, `projects/p`].
 pub fn lineage(resource: &str) -> Vec<String> {
     let segs: Vec<&str> = resource.split('/').collect();
-    (1..=segs.len() / 2)
+    let above = (1..=segs.len().saturating_sub(1) / 2)
         .rev()
-        .map(|n| segs[..n * 2].join("/"))
-        .collect()
+        .map(|n| segs[..n * 2].join("/"));
+    std::iter::once(resource.to_string()).chain(above).collect()
 }
 
 pub struct GcpEvaluator {
@@ -444,9 +497,14 @@ pub fn granted(
     resource: &str,
     permission: &str,
 ) -> Vec<String> {
-    let env = cel_env(host, resource, permission);
+    let names = applicable(host, sb, resource);
+    let env = cel_env(
+        host,
+        names.first().map_or(resource, String::as_str),
+        permission,
+    );
     let mut matched = Vec::new();
-    for name in lineage(resource) {
+    for name in names {
         let policy = get_policy(host, sb, &name);
         for b in policy
             .get("bindings")
@@ -545,7 +603,13 @@ pub fn denied(
     resource: &str,
     permission: &str,
 ) -> Option<String> {
-    let project = lineage(resource).last().cloned()?;
+    let names = applicable(host, sb, resource);
+    let project = names
+        .iter()
+        .rev()
+        .find(|n| n.starts_with("projects/"))?
+        .clone();
+    let resource = names.first().map_or(resource, String::as_str);
     let fq = deny_permission(permission);
     let who = deny_principals(member);
     let env = cel_env(host, resource, permission);
@@ -661,6 +725,42 @@ pub fn serve_policy_op(
     })
 }
 
+/// Whether nothing says which project the bucket in `resource` is in.
+fn unplaced_bucket(host: &Host, sb: &SandboxId, resource: &str) -> bool {
+    resource
+        .strip_prefix("projects/_/buckets/")
+        .is_some_and(|rest| {
+            let bucket = rest.split('/').next().unwrap_or_default();
+            parents(host)
+                .get(sb, &format!("projects/_/buckets/{bucket}"))
+                .is_none()
+        })
+}
+
+/// The name a request is judged on: what its path spells, or its project when that names no
+/// resource IAM knows.
+fn evaluated_name(host: &Host, sb: &SandboxId, named: Option<&str>, project: &str) -> String {
+    const ROOTS: [&str; 4] = [
+        "projects/",
+        "organizations/",
+        "folders/",
+        "billingAccounts/",
+    ];
+    let Some(r) = named else {
+        return project.to_string();
+    };
+    if let Some(rest) = r.strip_prefix("policies/cloudresourcemanager.googleapis.com/projects/") {
+        return format!("projects/{}", rest.split('/').next().unwrap_or_default());
+    }
+    let known = ROOTS.iter().any(|root| r.starts_with(root))
+        || (r.starts_with("hosts/") && parents(host).get(sb, r).is_some());
+    if known {
+        r.to_string()
+    } else {
+        project.to_string()
+    }
+}
+
 impl AuthzEvaluator for GcpEvaluator {
     fn cloud(&self) -> CloudId {
         CloudId::GCP
@@ -673,13 +773,16 @@ impl AuthzEvaluator for GcpEvaluator {
                 .cloned()
                 .unwrap_or_else(|| "default".into()),
         );
-        let resource = match (&req.resource, &req.scope) {
-            (Some(r), _) if r.starts_with("projects/") => r.clone(),
-            (_, Scope::Gcp { project, .. }) => format!("projects/{project}"),
+        let project = match &req.scope {
+            Scope::Gcp { project, .. } => format!("projects/{project}"),
             _ => String::new(),
         };
+        let resource = evaluated_name(&self.host, &sb, req.resource.as_deref(), &project);
         let member = req.principal.id.as_str();
-        if let Some(policy) = denied(&self.host, &sb, member, &resource, &req.action) {
+        // A missing bucket is judged by the request's project too, so it can still be a 404.
+        let unplaced = unplaced_bucket(&self.host, &sb, &resource);
+        let deny = |name: &str| denied(&self.host, &sb, member, name, &req.action);
+        if let Some(policy) = deny(&resource).or_else(|| unplaced.then(|| deny(&project))?) {
             return Decision::Deny {
                 reason: format!("denied by IAM deny policy {policy}"),
                 matched: vec![policy],
@@ -690,7 +793,10 @@ impl AuthzEvaluator for GcpEvaluator {
                 matched: vec!["no IAM policies (IAM not modelled)".into()],
             };
         }
-        let matched = granted(&self.host, &sb, member, &resource, &req.action);
+        let mut matched = granted(&self.host, &sb, member, &resource, &req.action);
+        if matched.is_empty() && unplaced {
+            matched = granted(&self.host, &sb, member, &project, &req.action);
+        }
         if matched.is_empty() {
             let mut reason = format!("{member} lacks {} on {resource}", req.action);
             for role in unmodelled_roles(&self.host, &sb, member, &resource) {
@@ -732,5 +838,13 @@ mod tests {
             vec!["projects/p/secrets/s", "projects/p"]
         );
         assert_eq!(lineage("projects/p"), vec!["projects/p"]);
+        assert_eq!(
+            lineage("projects/p/global/networks/n"),
+            vec![
+                "projects/p/global/networks/n",
+                "projects/p/global/networks",
+                "projects/p"
+            ]
+        );
     }
 }

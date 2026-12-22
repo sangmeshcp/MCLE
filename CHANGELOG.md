@@ -35,6 +35,14 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- **GCP roles granted on a resource now work** under `--iam enforce`, and do not reach its
+  siblings. Requests are judged on full resource names (`projects/p/subscriptions/s`, not `s`),
+  and create and list calls on the parent. Bucket grants and project grants on buckets apply.
+  The new names are what the request log, `/_mcle/iam/explain`, `resource.name` conditions and
+  fault rules see, so **a fault rule with `"resource": "s"` must become the full name or a
+  pattern such as `"*/subscriptions/s"`**. Copying or rewriting an object still needs a role on
+  the project. Invoking a function through its `cloudfunctions.net` URL needs a role on the
+  project; its `run.app` URL also accepts one on the function or service.
 - **GCP permission names.** Operations now check Google's permissions rather than names derived
   from REST methods, so under `--iam enforce` predefined roles work: `roles/pubsub.subscriber`
   can pull, `roles/cloudkms.cryptoKeyEncrypter` can encrypt, `roles/datastore.viewer` can read

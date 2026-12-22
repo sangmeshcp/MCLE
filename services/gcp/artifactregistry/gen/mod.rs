@@ -95,11 +95,25 @@ pub mod op {
     pub const PROJECTS_UPDATE_PROJECT_SETTINGS: OpId = OpId(75);
 }
 
+const NAME_0: &str = "projects/{projectsId}/locations/{locationsId}/operations/{operationsId}";
+const NAME_1: &str = "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}";
+const NAME_2: &str = "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/attachments/{attachmentsId}";
+const NAME_3: &str = "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/dockerImages/{dockerImagesId}";
+const NAME_4: &str =
+    "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/files/{filesId}";
+const NAME_5: &str = "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/mavenArtifacts/{mavenArtifactsId}";
+const NAME_6: &str = "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/npmPackages/{npmPackagesId}";
+const NAME_7: &str = "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/packages/{packagesId}";
+const NAME_8: &str = "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/packages/{packagesId}/tags/{tagsId}";
+const NAME_9: &str = "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/packages/{packagesId}/versions/{versionsId}";
+const NAME_10: &str = "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/pythonPackages/{pythonPackagesId}";
+const NAME_11: &str =
+    "projects/{projectsId}/locations/{locationsId}/repositories/{repositoriesId}/rules/{rulesId}";
 pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.getProjectSettings",
         iam_action: IamAction("artifactregistry.getProjectSettings"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -110,7 +124,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.get",
         iam_action: IamAction("artifactregistry.get"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -121,7 +135,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.getProjectConfig",
         iam_action: IamAction("artifactregistry.getProjectConfig"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -132,7 +146,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.getVpcscConfig",
         iam_action: IamAction("artifactregistry.getVpcscConfig"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -143,7 +157,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.list",
         iam_action: IamAction("artifactregistry.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -154,7 +168,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.operations.cancel",
         iam_action: IamAction("artifactregistry.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -165,7 +179,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.operations.get",
         iam_action: IamAction("artifactregistry.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -176,7 +190,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.aptArtifacts.import",
         iam_action: IamAction("artifactregistry.aptArtifacts.import"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -187,7 +201,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.aptArtifacts.upload",
         iam_action: IamAction("artifactregistry.aptArtifacts.upload"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -198,7 +212,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.aptArtifacts.upload.media",
         iam_action: IamAction("artifactregistry.aptArtifacts.upload"),
-        resource: ResourceExtractor::PathParam("+parent"),
+        resource: ResourceExtractor::Template("{+parent}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -209,7 +223,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.attachments.create",
         iam_action: IamAction("artifactregistry.attachments.create"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Create,
         emits: &[],
@@ -220,7 +234,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.attachments.delete",
         iam_action: IamAction("artifactregistry.attachments.delete"),
-        resource: ResourceExtractor::PathParam("attachmentsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -231,7 +245,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.attachments.get",
         iam_action: IamAction("artifactregistry.attachments.get"),
-        resource: ResourceExtractor::PathParam("attachmentsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -242,7 +256,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.attachments.list",
         iam_action: IamAction("artifactregistry.attachments.list"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -253,7 +267,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.checkPrewarmedArtifact",
         iam_action: IamAction("artifactregistry.repositories.checkPrewarmedArtifact"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -264,7 +278,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.create",
         iam_action: IamAction("artifactregistry.repositories.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Create,
         emits: &[],
@@ -278,7 +292,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.delete",
         iam_action: IamAction("artifactregistry.repositories.delete"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -292,7 +306,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.dockerImages.get",
         iam_action: IamAction("artifactregistry.dockerimages.get"),
-        resource: ResourceExtractor::PathParam("dockerImagesId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -303,7 +317,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.dockerImages.list",
         iam_action: IamAction("artifactregistry.dockerimages.list"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -314,7 +328,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.exportArtifact",
         iam_action: IamAction("artifactregistry.repositories.exportArtifact"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -325,7 +339,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.files.delete",
         iam_action: IamAction("artifactregistry.files.delete"),
-        resource: ResourceExtractor::PathParam("filesId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -336,7 +350,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.files.download",
         iam_action: IamAction("artifactregistry.files.download"),
-        resource: ResourceExtractor::PathParam("filesId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -347,7 +361,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.files.get",
         iam_action: IamAction("artifactregistry.files.get"),
-        resource: ResourceExtractor::PathParam("filesId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -358,7 +372,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.files.list",
         iam_action: IamAction("artifactregistry.files.list"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -369,7 +383,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.files.patch",
         iam_action: IamAction("artifactregistry.files.update"),
-        resource: ResourceExtractor::PathParam("filesId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -380,7 +394,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.files.upload",
         iam_action: IamAction("artifactregistry.files.upload"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -391,7 +405,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.files.upload.media",
         iam_action: IamAction("artifactregistry.files.upload"),
-        resource: ResourceExtractor::PathParam("+parent"),
+        resource: ResourceExtractor::Template("{+parent}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -402,7 +416,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.genericArtifacts.upload",
         iam_action: IamAction("artifactregistry.genericArtifacts.upload"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -413,7 +427,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.genericArtifacts.upload.media",
         iam_action: IamAction("artifactregistry.genericArtifacts.upload"),
-        resource: ResourceExtractor::PathParam("+parent"),
+        resource: ResourceExtractor::Template("{+parent}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -424,7 +438,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.get",
         iam_action: IamAction("artifactregistry.repositories.get"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -438,7 +452,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.getIamPolicy",
         iam_action: IamAction("artifactregistry.repositories.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -449,7 +463,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.goModules.upload",
         iam_action: IamAction("artifactregistry.goModules.upload"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -460,7 +474,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.goModules.upload.media",
         iam_action: IamAction("artifactregistry.goModules.upload"),
-        resource: ResourceExtractor::PathParam("+parent"),
+        resource: ResourceExtractor::Template("{+parent}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -471,7 +485,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.googetArtifacts.import",
         iam_action: IamAction("artifactregistry.googetArtifacts.import"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -482,7 +496,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.googetArtifacts.upload",
         iam_action: IamAction("artifactregistry.googetArtifacts.upload"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -493,7 +507,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.googetArtifacts.upload.media",
         iam_action: IamAction("artifactregistry.googetArtifacts.upload"),
-        resource: ResourceExtractor::PathParam("+parent"),
+        resource: ResourceExtractor::Template("{+parent}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -504,7 +518,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.kfpArtifacts.upload",
         iam_action: IamAction("artifactregistry.kfpArtifacts.upload"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -515,7 +529,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.kfpArtifacts.upload.media",
         iam_action: IamAction("artifactregistry.kfpArtifacts.upload"),
-        resource: ResourceExtractor::PathParam("+parent"),
+        resource: ResourceExtractor::Template("{+parent}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -526,7 +540,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.list",
         iam_action: IamAction("artifactregistry.repositories.list"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -540,7 +554,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.mavenArtifacts.get",
         iam_action: IamAction("artifactregistry.mavenArtifacts.get"),
-        resource: ResourceExtractor::PathParam("mavenArtifactsId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -551,7 +565,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.mavenArtifacts.list",
         iam_action: IamAction("artifactregistry.mavenArtifacts.list"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -562,7 +576,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.npmPackages.get",
         iam_action: IamAction("artifactregistry.npmPackages.get"),
-        resource: ResourceExtractor::PathParam("npmPackagesId"),
+        resource: ResourceExtractor::Template(NAME_6),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -573,7 +587,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.npmPackages.list",
         iam_action: IamAction("artifactregistry.npmPackages.list"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -584,7 +598,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.delete",
         iam_action: IamAction("artifactregistry.packages.delete"),
-        resource: ResourceExtractor::PathParam("packagesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -595,7 +609,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.get",
         iam_action: IamAction("artifactregistry.packages.get"),
-        resource: ResourceExtractor::PathParam("packagesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -606,7 +620,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.list",
         iam_action: IamAction("artifactregistry.packages.list"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -617,7 +631,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.patch",
         iam_action: IamAction("artifactregistry.packages.update"),
-        resource: ResourceExtractor::PathParam("packagesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -628,7 +642,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.tags.create",
         iam_action: IamAction("artifactregistry.tags.create"),
-        resource: ResourceExtractor::PathParam("packagesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -639,7 +653,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.tags.delete",
         iam_action: IamAction("artifactregistry.tags.delete"),
-        resource: ResourceExtractor::PathParam("tagsId"),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -650,7 +664,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.tags.get",
         iam_action: IamAction("artifactregistry.tags.get"),
-        resource: ResourceExtractor::PathParam("tagsId"),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -661,7 +675,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.tags.list",
         iam_action: IamAction("artifactregistry.tags.list"),
-        resource: ResourceExtractor::PathParam("packagesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -672,7 +686,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.tags.patch",
         iam_action: IamAction("artifactregistry.tags.update"),
-        resource: ResourceExtractor::PathParam("tagsId"),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -683,7 +697,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.versions.batchDelete",
         iam_action: IamAction("artifactregistry.versions.batchDelete"),
-        resource: ResourceExtractor::PathParam("packagesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -694,7 +708,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.versions.delete",
         iam_action: IamAction("artifactregistry.versions.delete"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(NAME_9),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -705,7 +719,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.versions.get",
         iam_action: IamAction("artifactregistry.versions.get"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(NAME_9),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -716,7 +730,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.versions.list",
         iam_action: IamAction("artifactregistry.versions.list"),
-        resource: ResourceExtractor::PathParam("packagesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -727,7 +741,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.packages.versions.patch",
         iam_action: IamAction("artifactregistry.versions.update"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(NAME_9),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -738,7 +752,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.patch",
         iam_action: IamAction("artifactregistry.repositories.update"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -752,7 +766,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.prewarmArtifact",
         iam_action: IamAction("artifactregistry.repositories.prewarmArtifact"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -763,7 +777,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.prewarmedArtifacts.list",
         iam_action: IamAction("artifactregistry.prewarmedArtifacts.list"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -774,7 +788,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.pythonPackages.get",
         iam_action: IamAction("artifactregistry.pythonPackages.get"),
-        resource: ResourceExtractor::PathParam("pythonPackagesId"),
+        resource: ResourceExtractor::Template(NAME_10),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -785,7 +799,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.pythonPackages.list",
         iam_action: IamAction("artifactregistry.pythonPackages.list"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -796,7 +810,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.removePrewarmedArtifact",
         iam_action: IamAction("artifactregistry.repositories.removePrewarmedArtifact"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -807,7 +821,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.rules.create",
         iam_action: IamAction("artifactregistry.rules.create"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -818,7 +832,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.rules.delete",
         iam_action: IamAction("artifactregistry.rules.delete"),
-        resource: ResourceExtractor::PathParam("rulesId"),
+        resource: ResourceExtractor::Template(NAME_11),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -829,7 +843,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.rules.get",
         iam_action: IamAction("artifactregistry.rules.get"),
-        resource: ResourceExtractor::PathParam("rulesId"),
+        resource: ResourceExtractor::Template(NAME_11),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -840,7 +854,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.rules.list",
         iam_action: IamAction("artifactregistry.rules.list"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -851,7 +865,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.rules.patch",
         iam_action: IamAction("artifactregistry.rules.update"),
-        resource: ResourceExtractor::PathParam("rulesId"),
+        resource: ResourceExtractor::Template(NAME_11),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -862,7 +876,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.setIamPolicy",
         iam_action: IamAction("artifactregistry.repositories.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -873,7 +887,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.testIamPermissions",
         iam_action: IamAction("none:testIamPermissions"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -884,7 +898,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.yumArtifacts.import",
         iam_action: IamAction("artifactregistry.yumArtifacts.import"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -895,7 +909,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.yumArtifacts.upload",
         iam_action: IamAction("artifactregistry.yumArtifacts.upload"),
-        resource: ResourceExtractor::PathParam("repositoriesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -906,7 +920,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.repositories.yumArtifacts.upload.media",
         iam_action: IamAction("artifactregistry.yumArtifacts.upload"),
-        resource: ResourceExtractor::PathParam("+parent"),
+        resource: ResourceExtractor::Template("{+parent}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -917,7 +931,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.updateProjectConfig",
         iam_action: IamAction("artifactregistry.updateProjectConfig"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -928,7 +942,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.locations.updateVpcscConfig",
         iam_action: IamAction("artifactregistry.updateVpcscConfig"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -939,7 +953,7 @@ pub static OPS: [OpMeta; 76] = [
     OpMeta {
         name: "projects.updateProjectSettings",
         iam_action: IamAction("artifactregistry.updateProjectSettings"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

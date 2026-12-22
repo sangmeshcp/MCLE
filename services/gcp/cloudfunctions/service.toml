@@ -80,60 +80,70 @@ level = "L2"
 
 [ops."invoke.get"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.getRoot"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.post"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.postRoot"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.put"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.putRoot"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.patch"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.patchRoot"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.delete"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.deleteRoot"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"

@@ -41,7 +41,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.allocateIds",
         iam_action: IamAction("datastore.entities.allocateIds"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -52,7 +52,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.beginTransaction",
         iam_action: IamAction("datastore.databases.get"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -63,7 +63,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.commit",
         iam_action: IamAction("datastore.entities.update"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -74,7 +74,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.export",
         iam_action: IamAction("datastore.export"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -85,7 +85,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.import",
         iam_action: IamAction("datastore.import"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -96,7 +96,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.indexes.create",
         iam_action: IamAction("datastore.indexes.create"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -107,7 +107,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.indexes.delete",
         iam_action: IamAction("datastore.indexes.delete"),
-        resource: ResourceExtractor::PathParam("indexId"),
+        resource: ResourceExtractor::Template("projects/{projectId}/indexes/{indexId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -118,7 +118,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.indexes.get",
         iam_action: IamAction("datastore.indexes.get"),
-        resource: ResourceExtractor::PathParam("indexId"),
+        resource: ResourceExtractor::Template("projects/{projectId}/indexes/{indexId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -129,7 +129,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.indexes.list",
         iam_action: IamAction("datastore.indexes.list"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -140,7 +140,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.lookup",
         iam_action: IamAction("datastore.entities.get"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -151,7 +151,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.operations.cancel",
         iam_action: IamAction("datastore.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/operations/{operationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -162,7 +162,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.operations.delete",
         iam_action: IamAction("datastore.operations.delete"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/operations/{operationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -173,7 +173,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.operations.get",
         iam_action: IamAction("datastore.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/operations/{operationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -184,7 +184,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.operations.list",
         iam_action: IamAction("datastore.operations.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -195,7 +195,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.reserveIds",
         iam_action: IamAction("datastore.entities.allocateIds"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -206,7 +206,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.rollback",
         iam_action: IamAction("datastore.databases.get"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -217,7 +217,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.runAggregationQuery",
         iam_action: IamAction("datastore.entities.list"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -228,7 +228,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.runQuery",
         iam_action: IamAction("datastore.entities.list"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
