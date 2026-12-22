@@ -45,6 +45,10 @@ pub struct ServiceSection {
     /// Service the client addresses, when the spec does not say (an Azure data-plane host).
     #[serde(default)]
     pub signing_name: Option<String>,
+    /// Behaviour that differs from the cloud and that fidelity levels do not show, one
+    /// sentence each.
+    #[serde(default)]
+    pub known_gaps: Vec<String>,
     pub api: ApiSection,
 }
 

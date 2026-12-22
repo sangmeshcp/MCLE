@@ -1,0 +1,46 @@
+# Two ways to use MCLE in CircleCI. The orb is not published to the CircleCI registry: paste
+# the `commands` of orb.yml into your config (as below, or as an inline orb).
+version: 2.1
+
+jobs:
+  # MCLE as a secondary container. It shares the primary container's network, so it is on
+  # localhost and the default public host works.
+  secondary-image:
+    docker:
+      - image: cimg/python:3.12
+      - image: ghcr.io/sangmeshcp/mcle:0.1.0
+    steps:
+      - checkout
+      - run:
+          name: Wait for MCLE and export client settings
+          command: |
+            for i in $(seq 1 150); do
+              curl -fsS -o /dev/null http://localhost:4700/_mcle/ready && break
+              sleep 0.2
+            done
+            curl -fsS 'http://localhost:4700/_mcle/env?format=sh' >> "$BASH_ENV"
+            curl -fsS -o /tmp/mcle-ca.pem http://localhost:4700/_mcle/ca.pem
+            cat /etc/ssl/certs/ca-certificates.crt /tmp/mcle-ca.pem > /tmp/mcle-bundle.pem
+            echo 'export SSL_CERT_FILE=/tmp/mcle-bundle.pem REQUESTS_CA_BUNDLE=/tmp/mcle-bundle.pem AWS_CA_BUNDLE=/tmp/mcle-bundle.pem CURL_CA_BUNDLE=/tmp/mcle-bundle.pem NODE_EXTRA_CA_CERTS=/tmp/mcle-ca.pem' >> "$BASH_ENV"
+      - run: pytest tests/
+
+  # MCLE installed in the job. Copy the `start` and `report` steps from orb.yml, or:
+  binary:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - checkout
+      - run:
+          name: Test against MCLE
+          command: |
+            curl -fsSL https://raw.githubusercontent.com/sangmeshcp/MCLE/main/install.sh |
+              sh -s -- --version v0.1.0 --dir /tmp/mcle-bin
+            /tmp/mcle-bin/mcle run --strict=L1 --artifacts-dir mcle-report -- pytest tests/
+      - store_artifacts:
+          path: mcle-report
+
+workflows:
+  test:
+    jobs:
+      - secondary-image
+      - binary

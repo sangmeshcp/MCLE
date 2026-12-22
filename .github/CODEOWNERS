@@ -5,6 +5,8 @@
 /wire/                  @mcle/core
 /xtask/                 @mcle/core
 /services/aws/acm/ @mcle/aws
+/services/aws/apigateway/ @mcle/aws
+/services/aws/apigatewayv2/ @mcle/aws
 /services/aws/appconfig/ @mcle/aws
 /services/aws/appconfigdata/ @mcle/aws
 /services/aws/applicationautoscaling/ @mcle/aws
@@ -21,6 +23,7 @@
 /services/aws/elasticache/ @mcle/aws
 /services/aws/elbv2/ @mcle/aws
 /services/aws/events/ @mcle/aws
+/services/aws/executeapi/ @mcle/aws
 /services/aws/httpendpoints/ @mcle/aws
 /services/aws/iam/ @mcle/aws
 /services/aws/imds/ @mcle/aws

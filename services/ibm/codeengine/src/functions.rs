@@ -219,7 +219,9 @@ impl CodeEngine {
             payload: Bytes::from(params(input).to_string()),
             client_context: None,
         };
-        let out = Functions::global().invoke(&inv).await;
+        let out = Functions::global()
+            .invoke_in(self.origin(&ctx.sandbox), &inv)
+            .await;
         if let Some(e) = &out.error {
             let msg: Value = serde_json::from_str(e).unwrap_or(json!({"errorMessage": e}));
             return Ok(OpOutput::json_status(

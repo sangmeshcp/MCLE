@@ -1,0 +1,48 @@
+# GitLab CI templates for MCLE. Include this file and `extends:` one of the hidden jobs.
+
+variables:
+  MCLE_VERSION: "0.1.0"
+  # Git ref of the MCLE repository that .mcle-binary downloads its scripts from.
+  MCLE_REF: main
+
+# MCLE as a service container, reachable as `mcle`. The job image needs `curl`.
+.mcle-service:
+  services:
+    - name: ghcr.io/sangmeshcp/mcle:${MCLE_VERSION}
+      alias: mcle
+      command: ["start", "--public-host", "mcle"]
+  variables:
+    # The image exposes several ports; wait for the HTTP one.
+    HEALTHCHECK_TCP_PORT: "4700"
+  before_script:
+    - |
+      i=0
+      until curl -fsS --noproxy '*' -o /dev/null http://mcle:4700/_mcle/ready; do
+        i=$((i + 1))
+        [ "$i" -lt 150 ] || { echo "mcle service not ready" >&2; exit 1; }
+        sleep 0.2
+      done
+    - export NO_PROXY="mcle${NO_PROXY:+,$NO_PROXY}"
+    - eval "$(curl -fsS 'http://mcle:4700/_mcle/env?format=sh')"
+    # HTTPS clients (Azure) need the instance's CA on top of the image's roots.
+    - curl -fsS -o /tmp/mcle-ca.pem http://mcle:4700/_mcle/ca.pem
+    - cat /etc/ssl/certs/ca-certificates.crt /tmp/mcle-ca.pem > /tmp/mcle-bundle.pem 2>/dev/null || cp /tmp/mcle-ca.pem /tmp/mcle-bundle.pem
+    - export SSL_CERT_FILE=/tmp/mcle-bundle.pem REQUESTS_CA_BUNDLE=/tmp/mcle-bundle.pem AWS_CA_BUNDLE=/tmp/mcle-bundle.pem CURL_CA_BUNDLE=/tmp/mcle-bundle.pem NODE_EXTRA_CA_CERTS=/tmp/mcle-ca.pem
+
+# MCLE as a background process inside the job (Linux job images with `curl` and `tar`).
+# `after_script` cannot fail a job. To fail on coverage gaps, end your `script` with
+# `MCLE_CI_STRICT=L1 MCLE_CI_DIR="$CI_PROJECT_DIR/.mcle-ci" sh /tmp/mcle-ci.sh report`.
+.mcle-binary:
+  before_script:
+    - curl -fsSL -o /tmp/mcle-ci.sh "https://raw.githubusercontent.com/sangmeshcp/MCLE/${MCLE_REF}/integrations/mcle-ci.sh"
+    - MCLE_CI_VERSION="v${MCLE_VERSION}" MCLE_CI_REF="$MCLE_REF" MCLE_CI_DIR="$CI_PROJECT_DIR/.mcle-ci" sh /tmp/mcle-ci.sh start
+    - . "$CI_PROJECT_DIR/.mcle-ci/env.sh"
+  script:
+    - echo "override this"
+  after_script:
+    - MCLE_CI_DIR="$CI_PROJECT_DIR/.mcle-ci" sh /tmp/mcle-ci.sh report mcle-report
+    - MCLE_CI_DIR="$CI_PROJECT_DIR/.mcle-ci" sh /tmp/mcle-ci.sh stop
+  artifacts:
+    when: always
+    paths:
+      - mcle-report/

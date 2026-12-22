@@ -1,0 +1,266 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "AWS API Gateway invoke URLs",
+    "version": "latest"
+  },
+  "x-mcle-excerpt": "MCLE-authored: requests to an API's invoke URL (<api-id>.execute-api.<region>.amazonaws.com) carry the caller's own paths. The AWS adapter moves the host into a /_aws-exec/{apihost} prefix so they cannot collide with service routes.",
+  "paths": {
+    "/_aws-exec/{apihost}": {
+      "get": {
+        "operationId": "ExecGetRoot",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "ExecPostRoot",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "ExecPutRoot",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "ExecPatchRoot",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "ExecDeleteRoot",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "head": {
+        "operationId": "ExecHeadRoot",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "options": {
+        "operationId": "ExecOptionsRoot",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/_aws-exec/{apihost}/{path+}": {
+      "get": {
+        "operationId": "ExecGetPath",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "ExecPostPath",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "ExecPutPath",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "ExecPatchPath",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "ExecDeletePath",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "head": {
+        "operationId": "ExecHeadPath",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "options": {
+        "operationId": "ExecOptionsPath",
+        "x-mcle-iam-action": "execute-api:Invoke",
+        "parameters": [
+          {
+            "name": "apihost",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

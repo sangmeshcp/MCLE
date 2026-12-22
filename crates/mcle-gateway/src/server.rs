@@ -34,6 +34,9 @@ pub struct GatewayConfig {
     pub seed: u64,
     /// Serve HTTPS on the same port (detected per connection) when set.
     pub tls: Option<TlsSettings>,
+    /// Fixed JSON answers to `GET` and `HEAD` on exact paths, served ahead of the cloud
+    /// adapters and left out of coverage.
+    pub static_json: BTreeMap<String, serde_json::Value>,
 }
 
 impl Default for GatewayConfig {
@@ -43,6 +46,7 @@ impl Default for GatewayConfig {
             strict: None,
             seed: 0,
             tls: None,
+            static_json: BTreeMap::new(),
         }
     }
 }
@@ -61,10 +65,13 @@ pub struct Gateway {
     pub(crate) iam: IamEngine,
     pub(crate) faults: FaultSet,
     pub(crate) coverage: CoverageRecorder,
+    pub(crate) requests: crate::requests::RequestLog,
+    pub(crate) provisioner: std::sync::OnceLock<Arc<dyn crate::Provisioner>>,
     pub(crate) sandboxes: SandboxRegistry,
     pub(crate) config: GatewayConfig,
     pub(crate) ready: AtomicBool,
     pub(crate) ports: std::sync::RwLock<BTreeMap<String, u16>>,
+    wire: std::sync::RwLock<Vec<Arc<dyn mcle_sdk::WireServer>>>,
     pub(crate) tls: Option<(Arc<crate::tls::LocalCa>, tokio_rustls::TlsAcceptor)>,
 }
 
@@ -104,10 +111,13 @@ impl Gateway {
             iam,
             faults: FaultSet::default(),
             coverage: CoverageRecorder::default(),
+            requests: Default::default(),
+            provisioner: Default::default(),
             sandboxes: SandboxRegistry::default(),
             config,
             ready: AtomicBool::new(false),
             ports: Default::default(),
+            wire: Default::default(),
             tls,
         })
     }
@@ -133,6 +143,46 @@ impl Gateway {
 
     pub fn host(&self) -> &Host {
         &self.host
+    }
+
+    /// Enables seeding through the management API. Only the first call takes effect.
+    pub fn set_provisioner(&self, p: Arc<dyn crate::Provisioner>) {
+        let _ = self.provisioner.set(p);
+    }
+
+    /// Records a handled call for the coverage report and `/_mcle/requests`.
+    pub(crate) fn record(
+        &self,
+        entry: mcle_core::coverage::CoverageEntry,
+        principal: &str,
+        resource: Option<&str>,
+        started: std::time::Instant,
+    ) {
+        let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+        let now = self.host.clock.now();
+        self.requests
+            .push(&entry, principal, resource, now, duration_ms);
+        self.coverage.record(entry);
+    }
+
+    /// Calls `f` for every service and listening wire server that can be inspected.
+    pub(crate) fn each_inspector(&self, mut f: impl FnMut(&dyn mcle_sdk::Inspector)) {
+        for s in &self.plugins.services {
+            if let Some(i) = s.inspector() {
+                f(i);
+            }
+        }
+        let wire = self.wire.read().map(|w| w.clone()).unwrap_or_default();
+        for w in &wire {
+            if let Some(i) = w.inspector() {
+                f(i);
+            }
+        }
+    }
+
+    /// Drops captured history for a reset sandbox, or for all of them.
+    pub(crate) fn forget_captures(&self, sandbox: Option<&mcle_sdk::SandboxId>) {
+        self.each_inspector(|i| i.forget(sandbox));
     }
 
     pub fn coverage(&self) -> &CoverageRecorder {
@@ -166,6 +216,9 @@ impl Gateway {
         let bound = listener.local_addr()?;
         if let Ok(mut p) = self.ports.write() {
             p.insert(server.name().into(), bound.port());
+        }
+        if let Ok(mut w) = self.wire.write() {
+            w.push(server.clone());
         }
         tokio::spawn(async move {
             if let Err(e) = server.serve(listener).await {
@@ -226,6 +279,8 @@ impl Gateway {
                     for sb in reaper.sandboxes.expire(reaper.host.clock.now()) {
                         reaper.host.state.reset(Some(&sb));
                         reaper.coverage.reset(Some(&sb.0));
+                        reaper.requests.reset(Some(&sb.0));
+                        reaper.forget_captures(Some(&sb));
                     }
                 }
             });
@@ -303,6 +358,11 @@ impl Gateway {
         let head = crate::pipeline::head_from_parts(&parts);
         if head.path.starts_with("/_mcle/") || head.path == "/_mcle" {
             return crate::internal::handle(&self, head, raw, secure).await;
+        }
+        if matches!(head.method.as_str(), "GET" | "HEAD") {
+            if let Some(v) = self.config.static_json.get(&head.path) {
+                return crate::internal::json_resp(200, v.clone());
+            }
         }
         crate::pipeline::handle(&self, head, raw, secure, peer).await
     }

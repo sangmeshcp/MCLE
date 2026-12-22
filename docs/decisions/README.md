@@ -51,3 +51,5 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0044](0044-azure-management-test-sdks.md) | Azure management SDKs for the remaining Azure L2 promotions |
 | [0045](0045-gcp-management-test-sdks.md) | GCP management SDKs for the remaining GCP L2 promotions |
 | [0046](0046-postgresql-flexible-test-sdk.md) | PostgreSQL Flexible Server SDK for Entra administrator tests |
+| [0047](0047-wave2-specs.md) | Specs to vendor for Wave 2 (proposed) |
+| [0048](0048-api-gateway.md) | API Gateway specs and invoke URLs |

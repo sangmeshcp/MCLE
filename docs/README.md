@@ -11,6 +11,8 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 | [Configuration](configuration.md) | Flags, environment variables, HTTPS, IAM modes, determinism, management API |
 | [Testing and CI](testing.md) | `mcle run`, coverage reports, sandboxes, fault injection, state snapshots, GitHub Actions |
 | [Terraform](terraform.md) | `mcle tf`, supported providers and versions, the fixture suite |
+| [Coding agents](agents.md) | Instructions to give a coding agent that tests with MCLE |
+| [Migrating from LocalStack](migrating-from-localstack.md) | Settings, init hooks, IDs, persistence and what is missing |
 | [Identity](identity.md) | Token, metadata and federation endpoints; CI identity tokens |
 | [Compatibility](compatibility.md) | Fidelity levels, supported client versions, upstream API tracking |
 
@@ -34,6 +36,9 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 |---|---|
 | [STATUS.md](../STATUS.md) | Every service and operation with its fidelity level (generated) |
 | [CHANGELOG.md](../CHANGELOG.md) | Notable changes in each release |
+| [Known gaps](known-gaps.md) | Every operation at L0 or L1 (generated) |
+| [coverage.json](../coverage/coverage.json), [llms.txt](../llms.txt) | Fidelity levels and a documentation index for tools (generated) |
+| [Examples](../examples) | Small programs for each cloud, run in CI |
 
 ## Developing MCLE
 

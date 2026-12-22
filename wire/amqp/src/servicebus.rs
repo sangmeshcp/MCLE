@@ -17,7 +17,7 @@ use std::time::Duration;
 use time::OffsetDateTime;
 use tokio::sync::Notify;
 
-const PREFIX: &str = "servicebus/";
+pub(crate) const PREFIX: &str = "servicebus/";
 const DLQ: &str = "/$deadletterqueue";
 const BATCH_FORMAT: u32 = 0x8001_3700;
 const LOCK_TOKEN: &str = "x-opt-lock-token";
@@ -126,7 +126,7 @@ fn encode(msg: &Message<Body<Value>>) -> String {
     B64.encode(serde_amqp::to_vec(&Serializable(msg)).unwrap_or_default())
 }
 
-fn decode(bytes: &[u8]) -> Option<Message<Body<Value>>> {
+pub(crate) fn decode(bytes: &[u8]) -> Option<Message<Body<Value>>> {
     serde_amqp::from_slice::<Deserializable<Message<Body<Value>>>>(bytes)
         .ok()
         .map(|m| m.0)

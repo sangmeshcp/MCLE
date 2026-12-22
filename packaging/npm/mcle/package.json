@@ -1,0 +1,11 @@
+{
+  "name": "mcle",
+  "version": "0.0.0",
+  "description": "Local emulator for AWS, Azure, Google Cloud, OCI and IBM Cloud",
+  "homepage": "https://github.com/sangmeshcp/MCLE",
+  "repository": { "type": "git", "url": "git+https://github.com/sangmeshcp/MCLE.git" },
+  "license": "Apache-2.0",
+  "bin": { "mcle": "bin/mcle.js" },
+  "files": ["bin"],
+  "engines": { "node": ">=18" }
+}

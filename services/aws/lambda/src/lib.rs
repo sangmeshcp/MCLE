@@ -11,11 +11,13 @@ use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_object::ObjectEngine;
 use mcle_runtime::{Flavor, Functions, Invocation, Outcome};
 use mcle_sdk::error::ErrorKind;
+use mcle_sdk::inspect::InspectedInvocation;
 use mcle_sdk::io::Body;
 use mcle_sdk::{
     CloudAdapter, CloudError, CrudRecord, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, Scope, ServiceFacade, ServiceManifest,
 };
+use mcle_sdk::{CloudId, Inspector, SandboxId};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
 use std::sync::Arc;
@@ -363,12 +365,14 @@ impl Lambda {
         }
         let inv = self.invocation(ctx, &rec, &cfg, &version, input);
         if kind == "Event" {
+            let origin = self.origin(&ctx.sandbox);
             tokio::spawn(async move {
-                Functions::global().invoke(&inv).await;
+                Functions::global().invoke_in(origin, &inv).await;
             });
             return Ok(OpOutput::empty(202).with_header("X-Amz-Executed-Version", version));
         }
-        let out = Functions::global().invoke(&inv).await;
+        let origin = self.origin(&ctx.sandbox);
+        let out = Functions::global().invoke_in(origin, &inv).await;
         let mut resp = OpOutput {
             status: 200,
             headers: vec![("X-Amz-Executed-Version".into(), version)],
@@ -415,7 +419,14 @@ impl Lambda {
                         .get(..10)
                         .unwrap_or_default()
                         .replace('-', "/"),
-                    self.host.ids.hex(32)
+                    // Stable, as a changing variable would replace the warm worker on each call.
+                    mcle_cloud_aws::md5::hex(
+                        format!(
+                            "{account}/{name}:{version}:{}",
+                            cfg["RevisionId"].as_str().unwrap_or_default()
+                        )
+                        .as_bytes()
+                    )
                 ),
             ),
             ("AWS_REGION", region.clone()),
@@ -441,7 +452,7 @@ impl Lambda {
         }
         let image = cfg["PackageType"] == "Image";
         Invocation {
-            function: format!("{account}/{name}:{version}"),
+            function: format!("{}|{account}/{name}:{version}", ctx.sandbox.0),
             arn: rec.body["FunctionArn"]
                 .as_str()
                 .map(|a| {
@@ -584,8 +595,9 @@ impl Lambda {
             let (rec, _) = self.target(ctx, input)?;
             let (cfg, version) = self.resolve(&rec, None)?;
             let inv = self.invocation(ctx, &rec, &cfg, &version, input);
+            let origin = self.origin(&ctx.sandbox);
             tokio::spawn(async move {
-                Functions::global().invoke(&inv).await;
+                Functions::global().invoke_in(origin, &inv).await;
             });
             return Ok(OpOutput::json_status(202, json!({"Status": 202})));
         }
@@ -884,7 +896,8 @@ impl Lambda {
     fn pool_prefix(&self, ctx: &RequestContext, rec: &CrudRecord) -> String {
         let (account, _) = scope(ctx);
         format!(
-            "{account}/{}:",
+            "{}|{account}/{}:",
+            ctx.sandbox.0,
             rec.body["FunctionName"].as_str().unwrap_or_default()
         )
     }
@@ -1024,6 +1037,9 @@ impl ServiceFacade for Facade {
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
     }
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(self)
+    }
 
     async fn dispatch(
         &self,
@@ -1106,4 +1122,35 @@ impl Lambda {
             _ => self.generic.serve(ctx, meta, input).await,
         }
     }
+}
+
+impl Lambda {
+    pub(crate) fn origin(&self, sb: &SandboxId) -> mcle_runtime::Origin {
+        mcle_runtime::Origin {
+            sandbox: sb.clone(),
+            cloud: CloudId::AWS,
+            service: "lambda",
+            time: self.host.clock.now(),
+        }
+    }
+}
+
+impl Inspector for Facade {
+    fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
+        mcle_runtime::Functions::global()
+            .history(&CloudId::AWS, "lambda", sb)
+            .into_iter()
+            .map(|i| (function_name(&i.function), i))
+            .collect()
+    }
+
+    fn forget(&self, sb: Option<&SandboxId>) {
+        mcle_runtime::Functions::global().forget_history(&CloudId::AWS, "lambda", sb);
+    }
+}
+
+/// The function's name in an ARN, which may carry a version after it.
+fn function_name(arn: &str) -> String {
+    let tail = arn.split_once(":function:").map_or(arn, |(_, t)| t);
+    tail.split(':').next().unwrap_or_default().to_string()
 }

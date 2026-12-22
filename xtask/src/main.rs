@@ -8,6 +8,8 @@ mod ir;
 mod lint;
 mod manifest;
 mod markers;
+mod pins;
+mod published;
 mod resolve;
 mod scaffold;
 mod shapes;
@@ -22,7 +24,8 @@ const HELP: &str = "cargo xtask <command>
 Commands:
   codegen [--check]        generate services/*/*/gen/mod.rs from specs + service.toml
   bundle [--check]         generate crates/mcle-bundle (plugin registry + features)
-  status [--check]         generate STATUS.md and .github/CODEOWNERS
+  status [--check]         generate STATUS.md, .github/CODEOWNERS, coverage/coverage.json,
+                           llms.txt and docs/known-gaps.md
   check-deps               enforce core/sdk/engines never depend on clouds/services
   lint-manifests           every op declared; every fidelity claim test-backed
   new-service --cloud C --service S [--tier T0|T1|T2] [--format smithy|openapi|discovery]
@@ -32,7 +35,7 @@ Commands:
   spec-sync [--write] [--report FILE]
                            fetch vendored specs at upstream HEAD, report contract changes;
                            --write updates them and retains operations removed upstream
-  ci                       all of: codegen --check, bundle --check, status --check, check-deps, lint-manifests
+  ci                       all of: codegen --check, bundle --check, status --check, check-deps, doc release pins, lint-manifests
   tf-test --cloud C        (P3) Terraform check pipeline
   parity-record            (P4) record parity fixtures against a real account
 ";
@@ -87,6 +90,7 @@ fn main() -> Result<()> {
             bundle::run(true)?;
             status::run(true)?;
             deps::run()?;
+            pins::run()?;
             lint::run()
         }
         Some("tf-test") | Some("parity-record") => {

@@ -1,0 +1,22 @@
+#!/bin/bash
+# Report, annotate, upload and stop. A strict violation fails the step.
+set -euo pipefail
+
+# Nothing to do if the environment hook never started an instance.
+[[ -n "${MCLE_CI_DIR:-}" && -f "$MCLE_CI_DIR/env" ]] || exit 0
+
+status=0
+MCLE_CI_STRICT="${BUILDKITE_PLUGIN_MCLE_STRICT:-}" sh "$MCLE_CI_SCRIPT" report mcle-report || status=$?
+
+if command -v buildkite-agent >/dev/null && [[ -f mcle-report/report.md ]]; then
+  style=info
+  [[ $status -eq 0 ]] || style=error
+  buildkite-agent annotate --style "$style" --context mcle <mcle-report/report.md ||
+    echo "mcle: annotation failed" >&2
+  if [[ "${BUILDKITE_PLUGIN_MCLE_ARTIFACTS:-true}" == true ]]; then
+    buildkite-agent artifact upload "mcle-report/*" || echo "mcle: artifact upload failed" >&2
+  fi
+fi
+
+sh "$MCLE_CI_SCRIPT" stop
+exit "$status"

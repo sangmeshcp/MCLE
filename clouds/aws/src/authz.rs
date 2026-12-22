@@ -488,6 +488,21 @@ impl AuthzEvaluator for AwsEvaluator {
             _ => (String::new(), String::new()),
         };
         let account = req.principal.account.clone().unwrap_or(account);
+        // API Gateway requests are public; what needs permission is the functions they invoke.
+        if req.context.get("mcle:service").map(String::as_str) == Some(crate::apigw::DATA_SERVICE) {
+            let sb = SandboxId(
+                req.context
+                    .get("mcle:sandbox")
+                    .cloned()
+                    .unwrap_or_else(|| "default".into()),
+            );
+            return crate::apigw::invoke_permission(
+                &self.host,
+                &self.crud,
+                &sb,
+                req.resource.as_deref().unwrap_or_default(),
+            );
+        }
         // Unauthenticated callers (the default test credentials) are not restricted.
         if arn.is_empty() || req.principal.kind == "anonymous" {
             return Decision::Allow {

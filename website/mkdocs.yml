@@ -77,7 +77,10 @@ nav:
       - Configuration: configuration.md
       - Identity: identity.md
       - Testing and CI: testing.md
+      - Test libraries: test-libraries.md
       - Terraform: terraform.md
+      - Coding agents: agents.md
+      - Migrating from LocalStack: migrating-from-localstack.md
   - Services:
       - services/index.md
       - Object storage: services/storage.md
@@ -91,6 +94,7 @@ nav:
   - Reference:
       - Compatibility: compatibility.md
       - Service status: reference/status.md
+      - Known gaps: known-gaps.md
       - Changelog: reference/changelog.md
   - Development:
       - Contributing: reference/contributing.md

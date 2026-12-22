@@ -1191,6 +1191,8 @@ dependencies = [
  "mcle-gateway",
  "mcle-sdk",
  "mcle-svc-aws-acm",
+ "mcle-svc-aws-apigateway",
+ "mcle-svc-aws-apigatewayv2",
  "mcle-svc-aws-appconfig",
  "mcle-svc-aws-appconfigdata",
  "mcle-svc-aws-applicationautoscaling",
@@ -1207,6 +1209,7 @@ dependencies = [
  "mcle-svc-aws-elasticache",
  "mcle-svc-aws-elbv2",
  "mcle-svc-aws-events",
+ "mcle-svc-aws-executeapi",
  "mcle-svc-aws-httpendpoints",
  "mcle-svc-aws-iam",
  "mcle-svc-aws-imds",
@@ -1356,6 +1359,7 @@ name = "mcle-cli"
 version = "0.1.1"
 dependencies = [
  "anyhow",
+ "async-trait",
  "base64 0.22.1",
  "bytes",
  "clap",
@@ -1369,6 +1373,7 @@ dependencies = [
  "mcle-engine-telemetry",
  "mcle-gateway",
  "mcle-persist",
+ "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
  "mcle-wire-amqp",
@@ -1376,6 +1381,7 @@ dependencies = [
  "mcle-wire-kafka",
  "mcle-wire-oci-distribution",
  "rsa",
+ "serde",
  "serde_json",
  "tokio",
  "tracing",
@@ -1480,6 +1486,23 @@ dependencies = [
  "time",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "mcle-embed"
+version = "0.1.1"
+dependencies = [
+ "bytes",
+ "http",
+ "http-body-util",
+ "hyper-util",
+ "mcle-bundle",
+ "mcle-core",
+ "mcle-gateway",
+ "mcle-sdk",
+ "serde_json",
+ "thiserror",
+ "tokio",
 ]
 
 [[package]]
@@ -1647,6 +1670,8 @@ dependencies = [
 name = "mcle-gateway"
 version = "0.1.1"
 dependencies = [
+ "async-trait",
+ "base64 0.22.1",
  "bytes",
  "http",
  "http-body-util",
@@ -1704,6 +1729,7 @@ dependencies = [
  "mcle-sdk",
  "serde_json",
  "sha2 0.10.9",
+ "time",
  "tokio",
 ]
 
@@ -1745,6 +1771,31 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-apigateway"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mcle-svc-aws-apigatewayv2"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-aws",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
  "tokio",
 ]
 
@@ -2001,12 +2052,33 @@ dependencies = [
 ]
 
 [[package]]
-name = "mcle-svc-aws-httpendpoints"
+name = "mcle-svc-aws-executeapi"
 version = "0.1.1"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
  "bytes",
+ "http",
+ "http-body-util",
+ "hyper-util",
+ "mcle-cloud-aws",
+ "mcle-identity",
+ "mcle-runtime",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-httpendpoints"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "mcle-cloud-aws",
  "mcle-engine-crud",
  "mcle-runtime",
  "mcle-sdk",

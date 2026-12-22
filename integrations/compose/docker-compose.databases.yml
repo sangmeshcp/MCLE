@@ -1,0 +1,59 @@
+# Adds real database servers for the managed database services:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.databases.yml up -d --wait
+#
+# MCLE hands these addresses to clients, so they resolve from other containers in the project,
+# not from the host. These are throwaway test credentials.
+services:
+  mcle:
+    environment:
+      MCLE_EXTERNAL_POSTGRES_URL: postgres://mcle:mcle-test@postgres:5432/mcle
+      MCLE_EXTERNAL_MYSQL_URL: mysql://mcle:mcle-test@mysql:3306/mcle
+      MCLE_EXTERNAL_REDIS_URL: redis://valkey:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    user: "70:70"
+    environment:
+      POSTGRES_USER: mcle
+      POSTGRES_PASSWORD: mcle-test
+      POSTGRES_DB: mcle
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "mcle"]
+      interval: 2s
+      retries: 30
+
+  mysql:
+    image: mysql:8.4
+    user: "999:999"
+    environment:
+      MYSQL_USER: mcle
+      MYSQL_PASSWORD: mcle-test
+      MYSQL_DATABASE: mcle
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-umcle", "-pmcle-test"]
+      interval: 3s
+      retries: 40
+
+  valkey:
+    image: valkey/valkey:8.0-alpine
+    user: "999:1000"
+    command: ["valkey-server", "--save", ""]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 2s
+      retries: 30

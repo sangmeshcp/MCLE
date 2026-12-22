@@ -49,6 +49,101 @@ jobs:
       - run: pip install -r tests/sdk/requirements.txt
       - run: pytest tests/sdk -q
 
+  # The programs under examples/, each under `mcle run --strict=L2`.
+  examples:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, go, node]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - if: matrix.language == 'python'
+        run: for f in examples/*/python/requirements.txt; do pip install -r "$f"; done
+      - if: matrix.language == 'go'
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.26"
+          cache-dependency-path: examples/*/go/go.sum
+      - if: matrix.language == 'node'
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: cargo build -p mcle-cli
+      - run: examples/run.sh ${{ matrix.language }}
+        env:
+          MCLE_BIN: ${{ github.workspace }}/target/debug/mcle
+
+  # The test libraries against a built binary. mcle-embed's tests also run in `test`.
+  testlibs:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        requirements: [requirements.txt, requirements-floor.txt]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - run: cargo build -p mcle-cli
+      - run: cargo test -p mcle-embed
+      - run: pip install -r tests/sdk/${{ matrix.requirements }} ./integrations/python pytest-xdist
+      - run: pytest integrations/python/tests -q
+        env:
+          MCLE_BIN: ${{ github.workspace }}/target/debug/mcle
+      - name: Go tests
+        working-directory: integrations/go
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test -count=1 ./...
+        env:
+          MCLE_BIN: ${{ github.workspace }}/target/debug/mcle
+
+  # The Testcontainers helpers against an image of this commit.
+  testlibs-containers:
+    runs-on: ubuntu-latest
+    env:
+      CC_x86_64_unknown_linux_musl: musl-gcc
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq musl-tools
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: musl
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - run: cargo xtask dist --target x86_64-unknown-linux-musl --out dist
+      - run: docker build --build-arg TARGETOS=linux --build-arg TARGETARCH=amd64 -t mcle:ci .
+      - run: pip install -r tests/sdk/requirements.txt "./integrations/python[testcontainers]"
+      - run: pytest integrations/python/tests/test_container.py -q -rs
+        env:
+          MCLE_IMAGE: mcle:ci
+      - run: go test -v -count=1 ./...
+        working-directory: integrations/go/testcontainers
+        env:
+          MCLE_IMAGE: mcle:ci
+
   # Database and cache data planes against real containers (opt-in sidecars; core jobs stay
   # hermetic).
   sidecars:

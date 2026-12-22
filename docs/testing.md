@@ -17,6 +17,9 @@ mcle run -- npm test
 Because each `mcle run` uses its own port and state, parallel CI jobs on one machine don't
 interfere.
 
+For pytest, Go and Rust helpers that manage the emulator for you, see
+[Test libraries](test-libraries.md).
+
 ## Coverage report
 
 MCLE records every operation your code calls, along with the fidelity level at which it is
@@ -44,6 +47,10 @@ To fail the build on gaps, add `--strict`. MCLE then exits with code `10`:
 |---|---|
 | `--strict` or `--strict=L1` | Any operation called is not emulated (L0). |
 | `--strict=L2` | Any data-plane operation is emulated only at L1 (CRUD). |
+
+A call that fails because MCLE does not implement it counts as L0, whatever level its operation
+has, for example an option it rejects. This includes calls to services MCLE does not have, and
+gRPC calls. Errors you inject with fault rules do not count.
 
 A running instance serves the same report at `mcle report --format md|json|junit`.
 
@@ -112,25 +119,62 @@ mcle run --seed 1 --clock fixed:2030-01-01T00:00:00Z -- pytest tests/
 
 ## GitHub Actions
 
+The `action` directory of the MCLE repository holds `setup-mcle`. It installs a release
+(checked against its checksums), starts it in the background on free ports, waits for it, and
+exports the variables `mcle env` prints to the following steps. The `action/report` step adds
+the coverage report to the job summary, uploads it and stops the instance. Pin both actions to
+a commit SHA.
+
 ```yaml
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install MCLE
-        run: |
-          curl -fsSL https://github.com/sangmeshcp/MCLE/releases/download/v0.1.0-rc.6/mcle-0.1.0-x86_64-unknown-linux-musl.tar.gz \
-            | sudo tar -xz --strip-components=1 -C /usr/local/bin --wildcards '*/mcle'
-      - name: Test
-        run: mcle run --strict --artifacts-dir mcle-report -- pytest tests/
-      - uses: actions/upload-artifact@v4
+      - uses: sangmeshcp/MCLE/action@main
+        with:
+          version: v0.1.0
+      - run: pytest tests/
+      - uses: sangmeshcp/MCLE/action/report@main
         if: always()
         with:
-          name: mcle-report
-          path: mcle-report
+          strict: L1
 ```
 
-To run MCLE as a service container instead, use the image with `--public-host` set to the
-service alias ([Installation](installation.md#container-image)), and `mcle wait` to block
-until it is ready.
+| `setup-mcle` input | Default | Meaning |
+|---|---|---|
+| `version` | `latest` | Release tag. |
+| `port` | `0` | HTTP port; `0` picks free ports, the wire protocols included. |
+| `args` | | Extra `mcle start` flags, such as `--clouds aws --iam enforce`. |
+| `timeout` | `30` | Seconds to wait for readiness. |
+
+The `endpoint` output holds the URL. `action/report` takes `strict` (`L1`, `L2` or empty) and
+`artifact-name` (empty skips the upload); give each job of a matrix its own name. The runner
+must be Linux or macOS.
+
+## Other CI systems
+
+Each of these starts MCLE either as a service container or as a background process. The
+background form runs
+[`integrations/mcle-ci.sh`](https://github.com/sangmeshcp/MCLE/blob/main/integrations/mcle-ci.sh),
+which you can also use in any other shell-based CI:
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/sangmeshcp/MCLE/main/integrations/mcle-ci.sh
+MCLE_CI_VERSION=v0.1.0 sh mcle-ci.sh start
+. .mcle-ci/env.sh
+pytest tests/
+MCLE_CI_STRICT=L1 sh mcle-ci.sh report mcle-report   # exit code 10 on coverage gaps
+sh mcle-ci.sh stop
+```
+
+| CI system | What to use |
+|---|---|
+| GitLab CI | [`integrations/gitlab/mcle.gitlab-ci.yml`](https://github.com/sangmeshcp/MCLE/blob/main/integrations/gitlab/mcle.gitlab-ci.yml): `include:` it and `extends:` `.mcle-service` or `.mcle-binary`. |
+| CircleCI | [`integrations/circleci`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/circleci): orb source (paste it into your config; it is not in the orb registry) and a secondary-container example. |
+| Buildkite | [`integrations/buildkite`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/buildkite): a plugin to vendor. Copy the directory to `.buildkite/plugins/mcle` and add `plugins: [{ ./.buildkite/plugins/mcle: { version: v0.1.0 } }]` to a command step. |
+
+To run MCLE as a service container yourself, use the image with `--public-host` set to the
+service alias ([Installation](installation.md#container-image)). A job can fetch its client
+variables from `http://<alias>:4700/_mcle/env?format=sh` and the CA certificate from
+`/_mcle/ca.pem`.

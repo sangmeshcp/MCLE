@@ -19,7 +19,7 @@ use std::time::Duration;
 use time::OffsetDateTime;
 use tokio::sync::Notify;
 
-const PREFIX: &str = "kafka/";
+pub(crate) const PREFIX: &str = "kafka/";
 const BATCH_FORMAT: u32 = 0x8001_3700;
 const DEFAULT_PARTITIONS: u64 = 4;
 const RETENTION_SECS: u64 = 7 * 86400;
@@ -56,7 +56,7 @@ fn annotation<'a>(msg: &'a Message<Body<Value>>, name: &str) -> Option<&'a Value
 }
 
 /// The bytes Kafka clients see as the record value.
-fn body_bytes(b: &Body<Value>) -> Vec<u8> {
+pub(crate) fn body_bytes(b: &Body<Value>) -> Vec<u8> {
     match b {
         Body::Data(batch) => batch.iter().flat_map(|d| d.0.to_vec()).collect(),
         Body::Value(AmqpValue(Value::String(s))) => s.clone().into_bytes(),
@@ -67,7 +67,7 @@ fn body_bytes(b: &Body<Value>) -> Vec<u8> {
     }
 }
 
-fn simple_to_bytes(v: &SimpleValue) -> Vec<u8> {
+pub(crate) fn simple_to_bytes(v: &SimpleValue) -> Vec<u8> {
     match v {
         SimpleValue::String(s) => s.clone().into_bytes(),
         SimpleValue::Symbol(s) => s.as_str().as_bytes().to_vec(),

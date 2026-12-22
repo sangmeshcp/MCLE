@@ -1,0 +1,9 @@
+apiVersion: v2
+name: mcle
+description: Local multi-cloud emulator, as one in-cluster instance for development and CI.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/sangmeshcp/MCLE
+sources:
+  - https://github.com/sangmeshcp/MCLE

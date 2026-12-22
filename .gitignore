@@ -30,3 +30,6 @@ __pycache__/
 
 # Release artifacts
 /dist/
+node_modules/
+/integrations/python/build/
+*.egg-info/

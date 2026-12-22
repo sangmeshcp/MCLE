@@ -166,6 +166,33 @@ fn resolve_sandbox(gw: &Gateway, head: &RequestHead, access_key: Option<&str>) -
     SandboxId::default()
 }
 
+fn is_grpc(head: &RequestHead) -> bool {
+    head.header("content-type").is_some_and(|ct| {
+        ct.strip_prefix("application/grpc")
+            .is_some_and(|rest| rest.is_empty() || rest.starts_with(['+', ';']))
+    })
+}
+
+/// A trailers-only response: HTTP 200 with the status in the headers and no body.
+fn grpc_unimplemented(method: &str) -> OpOutput {
+    let message = format!(
+        "MCLE does not implement gRPC ({method}); use the client's REST transport with this \
+         endpoint, and unset any *_EMULATOR_HOST variable, which forces gRPC; fidelity L0"
+    );
+    // `grpc-message` is percent-encoded UTF-8.
+    let encoded: String = message
+        .bytes()
+        .map(|b| match b {
+            b' '..=b'~' if b != b'%' => char::from(b).to_string(),
+            _ => format!("%{b:02X}"),
+        })
+        .collect();
+    OpOutput::empty(200)
+        .with_header("content-type", "application/grpc")
+        .with_header("grpc-status", "12")
+        .with_header("grpc-message", &encoded)
+}
+
 pub(crate) async fn handle(
     gw: &Arc<Gateway>,
     head: RequestHead,
@@ -173,6 +200,7 @@ pub(crate) async fn handle(
     secure: bool,
     peer: std::net::IpAddr,
 ) -> Response<Full<Bytes>> {
+    let started = std::time::Instant::now();
     let request_id = gw.host.ids.uuid().to_string();
     let Some(adapter) = crate::detect::detect(&gw.plugins.adapters, &head) else {
         return crate::internal::plain(404, "MCLE: no enabled cloud adapter matches this request");
@@ -182,6 +210,30 @@ pub(crate) async fn handle(
     let head = adapter.normalize_head(head);
     let principal = adapter.principal(&head);
     let sandbox = resolve_sandbox(gw, &head, principal.access_key.as_deref());
+    // No service speaks gRPC, and its framing must not reach a cloud's body parser.
+    if is_grpc(&head) {
+        let method = head.path.trim_start_matches('/');
+        let (service, op) = method.rsplit_once('/').unwrap_or(("<unknown>", method));
+        let entry = CoverageEntry {
+            request_id: request_id.clone(),
+            sandbox: sandbox.0.clone(),
+            cloud: adapter.cloud().to_string(),
+            service: service.to_string(),
+            op: op.to_string(),
+            level: FidelityLevel::L0,
+            plane: Plane::Data,
+            outcome: "NotImplemented".into(),
+            status: 200,
+            iam: "n/a".into(),
+            fault: None,
+        };
+        gw.record(entry, &principal.id, None, started);
+        return to_response(
+            grpc_unimplemented(method),
+            adapter.request_id_header(),
+            &request_id,
+        );
+    }
     let api_version = adapter.api_version(&head);
     let base_ctx = |service: &str, op: &str, scope: Scope, protocol: &str| RequestContext {
         request_id: request_id.clone(),
@@ -207,7 +259,7 @@ pub(crate) async fn handle(
         }
     };
     let query = parse_query(&head.query);
-    let (best, route_label) = {
+    let (best, route_label, hint) = {
         let mut rreq = adapter.route_request(&head, &body);
         rreq.query_keys
             .extend(query.iter().map(|(k, _)| k.as_str()));
@@ -230,11 +282,9 @@ pub(crate) async fn handle(
                 );
             }
         }
-        let hinted = pinned.or(rreq.service_hint).filter(|h| {
-            cloud_services
-                .iter()
-                .any(|s| s.manifest().signing_name.eq_ignore_ascii_case(h))
-        });
+        // A hint no installed service answers to leaves nothing to route: a neighbour must
+        // not answer for it (RFC 0006).
+        let hinted = pinned.or(rreq.service_hint);
         for svc in cloud_services
             .into_iter()
             .filter(|s| hinted.is_none_or(|h| s.manifest().signing_name.eq_ignore_ascii_case(h)))
@@ -245,7 +295,11 @@ pub(crate) async fn handle(
                 }
             }
         }
-        (best, rreq.target.or(rreq.action).map(str::to_string))
+        (
+            best,
+            rreq.target.or(rreq.action).map(str::to_string),
+            rreq.service_hint.map(str::to_string),
+        )
     };
     let input_base = OpInput {
         method: head.method.clone(),
@@ -259,19 +313,21 @@ pub(crate) async fn handle(
     let Some((svc, hit)) = best else {
         let scope = adapter.scope(&head, &principal, &input_base);
         let op_name = route_label.clone().unwrap_or_else(|| "<unknown>".into());
-        let ctx = base_ctx("<unknown>", &op_name, scope, "");
+        let service = hint.unwrap_or_else(|| "<unknown>".into());
+        let protocol = adapter.request_protocol(&head, "");
+        let ctx = base_ctx(&service, &op_name, scope, &protocol);
         let err = CloudError::new(
             mcle_sdk::error::ErrorKind::NotImplemented,
             format!(
-                "MCLE: no service in this build handles {} {} (target={:?}); fidelity L0",
+                "MCLE: no service in this build handles {} {} (service={service}, target={:?}); fidelity L0",
                 head.method, head.path, route_label
             ),
         );
-        gw.coverage.record(CoverageEntry {
+        let entry = CoverageEntry {
             request_id: request_id.clone(),
             sandbox: sandbox.0.clone(),
             cloud: adapter.cloud().to_string(),
-            service: "<unknown>".into(),
+            service,
             op: op_name,
             level: FidelityLevel::L0,
             plane: Plane::Data,
@@ -279,9 +335,10 @@ pub(crate) async fn handle(
             status: err.http_status,
             iam: "n/a".into(),
             fault: None,
-        });
+        };
+        gw.record(entry, &principal.id, None, started);
         return to_response(
-            adapter.render_error(&ctx, "", &err),
+            adapter.render_error(&ctx, &protocol, &err),
             adapter.request_id_header(),
             &request_id,
         );
@@ -326,6 +383,7 @@ pub(crate) async fn handle(
         )
     };
     let mut fault_label = None;
+    let mut injected_error = false;
     let result: Result<OpOutput, CloudError> = if outcome.blocked {
         let reason = match &outcome.decision {
             mcle_sdk::Decision::Deny { reason, .. } => reason.clone(),
@@ -360,6 +418,7 @@ pub(crate) async fn handle(
             }
             injected = f.error;
         }
+        injected_error = injected.is_some();
         match injected {
             Some(e) => Err(e),
             None => run_layers_and_dispatch(gw, &ctx, meta, &*svc, hit.op, input).await,
@@ -376,19 +435,31 @@ pub(crate) async fn handle(
             },
         ),
     };
-    gw.coverage.record(CoverageEntry {
+    // A call that was refused as not implemented is a gap even on an L1 or L2 operation;
+    // an injected fault of the same kind is not.
+    let unimplemented = !injected_error
+        && matches!(&result, Err(e) if e.kind == mcle_sdk::error::ErrorKind::NotImplemented);
+    let entry = CoverageEntry {
         request_id: request_id.clone(),
         sandbox: sandbox.0.clone(),
         cloud: adapter.cloud().to_string(),
         service: manifest.name.to_string(),
         op: meta.name.to_string(),
-        level: meta.level,
+        level: if unimplemented {
+            FidelityLevel::L0
+        } else {
+            meta.level
+        },
         plane: meta.plane,
         outcome: outcome_label,
         status,
         iam: outcome.label,
         fault: fault_label,
-    });
+    };
+    let logged = resource
+        .as_deref()
+        .filter(|_| !crate::requests::extracts_secret(&meta.resource));
+    gw.record(entry, &principal.id, logged, started);
     let out = match result {
         Ok(o) => adapter.render_output(&ctx, protocol, o),
         Err(e) => adapter.render_error(&ctx, protocol, &e),

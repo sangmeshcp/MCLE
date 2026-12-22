@@ -10,10 +10,12 @@ use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_object::ObjectEngine;
 use mcle_runtime::{Flavor, Functions, Invocation};
 use mcle_sdk::error::ErrorKind;
+use mcle_sdk::inspect::InspectedInvocation;
 use mcle_sdk::{
     CloudAdapter, CloudError, CrudRecord, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, ServiceFacade, ServiceManifest,
 };
+use mcle_sdk::{CloudId, Inspector, SandboxId};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::sync::{Arc, Weak};
@@ -58,8 +60,9 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             .ok_or_else(|| not_found(name))?;
         let payload = Bytes::from(json!({"event": input["event"]}).to_string());
         let inv = cf.invocation(ctx, &rec, payload)?;
+        let origin = cf.origin(&ctx.sandbox);
         tokio::spawn(async move {
-            Functions::global().invoke(&inv).await;
+            Functions::global().invoke_in(origin, &inv).await;
         });
         Ok(())
     });
@@ -279,7 +282,9 @@ impl CloudFunctions {
         };
         let url = format!("https://{host}{path}");
         let inv = self.invocation(ctx, &rec, mcle_runtime::http::request(input, &url, &route))?;
-        let out = Functions::global().invoke(&inv).await;
+        let out = Functions::global()
+            .invoke_in(self.origin(&ctx.sandbox), &inv)
+            .await;
         Ok(mcle_runtime::http::response(&out))
     }
 }
@@ -294,6 +299,9 @@ impl ServiceFacade for Facade {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(self)
     }
 
     async fn dispatch(
@@ -408,5 +416,39 @@ impl ServiceFacade for Facade {
             }
         }
         cf.generic.serve(ctx, meta, input).await
+    }
+}
+
+impl CloudFunctions {
+    fn origin(&self, sb: &SandboxId) -> mcle_runtime::Origin {
+        mcle_runtime::Origin {
+            sandbox: sb.clone(),
+            cloud: CloudId::GCP,
+            service: "cloudfunctions",
+            time: self.host.clock.now(),
+        }
+    }
+}
+
+impl Inspector for Facade {
+    fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
+        mcle_runtime::Functions::global()
+            .history(&CloudId::GCP, "cloudfunctions", sb)
+            .into_iter()
+            .map(|i| {
+                (
+                    i.function
+                        .rsplit('/')
+                        .next()
+                        .unwrap_or_default()
+                        .to_string(),
+                    i,
+                )
+            })
+            .collect()
+    }
+
+    fn forget(&self, sb: Option<&SandboxId>) {
+        mcle_runtime::Functions::global().forget_history(&CloudId::GCP, "cloudfunctions", sb);
     }
 }

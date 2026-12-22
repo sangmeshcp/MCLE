@@ -395,3 +395,19 @@ fn ack_ids(body: &Value) -> Result<Vec<String>, CloudError> {
     }
     Ok(ids)
 }
+
+/// Replaces a stored Pub/Sub message with the data and attributes the publisher sent.
+pub(crate) fn unwrap(m: &mut mcle_sdk::inspect::InspectedMessage) {
+    let Ok(stored) = serde_json::from_slice::<Value>(&m.body) else {
+        return;
+    };
+    let data = stored["data"].as_str().unwrap_or_default();
+    if let Ok(data) = base64::engine::general_purpose::STANDARD.decode(data) {
+        m.body = data;
+        m.attributes = attrs(&stored).into_iter().collect();
+        m.key = stored["orderingKey"]
+            .as_str()
+            .filter(|k| !k.is_empty())
+            .map(|k| k.as_bytes().to_vec());
+    }
+}

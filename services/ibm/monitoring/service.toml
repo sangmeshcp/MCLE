@@ -7,6 +7,7 @@ engines = ["telemetry"]
 owners = ["@mcle/ibm"]
 facade = "custom"
 protocol = "ibmRest"
+signing_name = "monitoring"
 
 [service.api]
 source = "MCLE-authored excerpt (IBM Cloud Monitoring Prometheus endpoints)"

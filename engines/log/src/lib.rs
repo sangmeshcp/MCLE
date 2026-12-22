@@ -5,6 +5,7 @@
 //! ranges, topic configuration) in `Config::meta` and `Partition::meta`.
 
 use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
+use mcle_sdk::inspect::InspectedMessage;
 use mcle_sdk::{CloudError, Host, SandboxId, Store};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -404,6 +405,43 @@ impl LogEngine {
         })
     }
 
+    /// The newest `limit` records across partitions by arrival time, oldest first, for
+    /// inspection. No group offset moves and nothing is written.
+    pub fn inspect(&self, sb: &SandboxId, key: &str, limit: usize) -> Vec<InspectedMessage> {
+        let Some(log) = self.logs.get(sb, key) else {
+            return Vec::new();
+        };
+        let oldest = log
+            .config
+            .retention
+            .map(|s| self.host.clock.now() - Duration::seconds(s as i64));
+        let lossy = |v: &str| String::from_utf8_lossy(&unb64(v)).into_owned();
+        let mut out = Vec::new();
+        for p in 0..log.partitions.len() as u32 {
+            let stored = self
+                .records
+                .get(sb, &Self::rkey(key, p))
+                .unwrap_or_default();
+            let kept = stored.iter().filter(|r| oldest.is_none_or(|t| r.time > t));
+            for r in kept.rev().take(limit) {
+                let mut m = InspectedMessage::new(format!("{p}-{}", r.offset), unb64(&r.value));
+                m.key = r.key.as_deref().map(unb64);
+                m.attributes = r
+                    .headers
+                    .iter()
+                    .map(|(k, v)| (k.clone(), lossy(v)))
+                    .collect();
+                m.time = Some(r.time);
+                m.partition = Some(p);
+                m.offset = Some(r.offset);
+                out.push(m);
+            }
+        }
+        out.sort_by_key(|m| (m.time, m.partition, m.offset));
+        out.drain(..out.len().saturating_sub(limit));
+        out
+    }
+
     /// The first offset whose record arrived at or after `at`, or the next offset.
     pub fn offset_at(
         &self,
@@ -487,6 +525,38 @@ mod tests {
     use serde_json::json;
 
     const L: &str = "acct/stream";
+
+    #[test]
+    fn inspection_moves_no_cursor_and_writes_nothing() {
+        let host = mcle_core::build_host(&mcle_core::CoreOptions {
+            clock: "fixed:2026-01-01T00:00:00Z".into(),
+            ..Default::default()
+        })
+        .unwrap();
+        let e = LogEngine::new(&host);
+        let sb = SandboxId::default();
+        let cfg = Config {
+            retention: Some(60),
+            ..Default::default()
+        };
+        e.create(&sb, L, vec![Value::Null; 2], cfg).unwrap();
+        let record = |v: &str| NewRecord {
+            value: v.into(),
+            ..Default::default()
+        };
+        e.append(&sb, L, 0, vec![record("old")]).unwrap();
+        host.clock.advance(Duration::seconds(40));
+        e.append(&sb, L, 1, vec![record("a"), record("b")]).unwrap();
+        e.commit(&sb, L, "g", 1, 1, Value::Null).unwrap();
+        host.clock.advance(Duration::seconds(30));
+        let before = host.state.export();
+        let seen: Vec<_> = e.inspect(&sb, L, 10).into_iter().map(|m| m.body).collect();
+        assert_eq!(seen, [b"a".to_vec(), b"b".to_vec()]);
+        assert_eq!(e.inspect(&sb, L, 1)[0].offset, Some(1));
+        assert_eq!(host.state.export(), before);
+        assert_eq!(e.committed(&sb, L, "g").unwrap()[&1].0, 1);
+        assert!(e.inspect(&SandboxId("other".into()), L, 10).is_empty());
+    }
 
     fn engine() -> (LogEngine, Host) {
         let host = mcle_core::build_host(&mcle_core::CoreOptions {

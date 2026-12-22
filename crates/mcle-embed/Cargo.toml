@@ -1,0 +1,33 @@
+[package]
+name = "mcle-embed"
+description = "Runs the MCLE emulator inside a test process."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+bytes.workspace = true
+http.workspace = true
+http-body-util.workspace = true
+hyper-util.workspace = true
+mcle-bundle.workspace = true
+mcle-core.workspace = true
+mcle-gateway.workspace = true
+mcle-sdk.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[features]
+default = ["all"]
+all = ["mcle-bundle/all"]
+cloud-aws = ["mcle-bundle/all-aws"]
+cloud-azure = ["mcle-bundle/all-azure"]
+cloud-gcp = ["mcle-bundle/all-gcp"]
+cloud-oci = ["mcle-bundle/all-oci"]
+cloud-ibm = ["mcle-bundle/all-ibm"]
+
+[lints]
+workspace = true

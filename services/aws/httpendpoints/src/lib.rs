@@ -6,8 +6,8 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
-use base64::Engine as _;
 use bytes::Bytes;
+use mcle_cloud_aws::http_event::{body_field, lower_headers, plain, proxy_response, query_string};
 use mcle_engine_crud::CrudEngine;
 use mcle_runtime::{Functions, Outcome};
 use mcle_sdk::{
@@ -41,17 +41,6 @@ struct Request<'a> {
 impl Request<'_> {
     fn header(&self, name: &str) -> Option<&str> {
         self.input.header(name)
-    }
-}
-
-fn plain(status: u16, content_type: &str, body: &str) -> OpOutput {
-    OpOutput {
-        status,
-        headers: vec![],
-        body: Body::Text {
-            content_type: content_type.into(),
-            data: body.into(),
-        },
     }
 }
 
@@ -147,135 +136,12 @@ fn priority(rule: &Value) -> u64 {
     }
 }
 
-fn query_string(input: &OpInput) -> String {
-    let enc = |s: &str| {
-        s.bytes()
-            .map(|b| match b {
-                b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
-                    (b as char).to_string()
-                }
-                _ => format!("%{b:02X}"),
-            })
-            .collect::<String>()
-    };
-    input
-        .query
-        .iter()
-        .map(|(k, v)| format!("{}={}", enc(k), enc(v)))
-        .collect::<Vec<_>>()
-        .join("&")
-}
-
-fn lower_headers(input: &OpInput) -> Map<String, Value> {
-    let mut out = Map::new();
-    for (k, v) in &input.headers {
-        let k = k.to_ascii_lowercase();
-        match out.get_mut(&k) {
-            Some(Value::String(s)) => {
-                s.push(',');
-                s.push_str(v);
-            }
-            _ => {
-                out.insert(k, json!(v));
-            }
-        }
-    }
-    out
-}
-
-fn body_field(raw: &Bytes, headers: &Map<String, Value>) -> (String, bool) {
-    let ct = headers
-        .get("content-type")
-        .and_then(Value::as_str)
-        .unwrap_or_default();
-    let textual = ct.is_empty()
-        || ct.starts_with("text/")
-        || ct.contains("json")
-        || ct.contains("xml")
-        || ct.contains("x-www-form-urlencoded")
-        || ct.contains("javascript");
-    match std::str::from_utf8(raw) {
-        Ok(s) if textual => (s.to_string(), false),
-        _ => (base64::engine::general_purpose::STANDARD.encode(raw), true),
-    }
-}
-
-/// Maps a Lambda proxy response (`statusCode`, `headers`, `body`, `isBase64Encoded`) to HTTP.
-/// With `loose`, as for function URLs, any other JSON result becomes a 200 JSON body.
-fn proxy_response(outcome: &Outcome, loose: bool) -> OpOutput {
-    if outcome.error.is_some() {
-        return html_error(502, "Bad Gateway");
-    }
-    let parsed: Option<Value> = serde_json::from_slice(&outcome.payload).ok();
-    let Some(Value::Object(r)) = parsed.clone().filter(|v| v.get("statusCode").is_some()) else {
-        return match parsed {
-            Some(v) if loose => match v {
-                Value::String(s) => plain(200, "application/json", &s),
-                other => OpOutput::json(other),
-            },
-            _ => html_error(502, "Bad Gateway"),
-        };
-    };
-    let status = r["statusCode"]
-        .as_u64()
-        .or_else(|| r["statusCode"].as_str().and_then(|s| s.parse().ok()))
-        .and_then(|s| u16::try_from(s).ok())
-        .unwrap_or(502);
-    let mut headers: Vec<(String, String)> = vec![];
-    let mut content_type = None;
-    let mut add = |k: &str, v: String| {
-        if k.eq_ignore_ascii_case("content-type") {
-            content_type = Some(v);
-        } else {
-            headers.push((k.to_string(), v));
-        }
-    };
-    if let Some(h) = r.get("headers").and_then(Value::as_object) {
-        for (k, v) in h {
-            add(k, v.as_str().map_or_else(|| v.to_string(), String::from));
-        }
-    }
-    if let Some(h) = r.get("multiValueHeaders").and_then(Value::as_object) {
-        for (k, vs) in h {
-            for v in strings(vs) {
-                add(k, v);
-            }
-        }
-    }
-    for c in strings(r.get("cookies").unwrap_or(&Value::Null)) {
-        add("set-cookie", c);
-    }
-    let text = match r.get("body") {
-        Some(Value::String(s)) => s.clone(),
-        Some(Value::Null) | None => String::new(),
-        Some(v) => v.to_string(),
-    };
-    let data = if r.get("isBase64Encoded") == Some(&json!(true)) {
-        base64::engine::general_purpose::STANDARD
-            .decode(text.as_bytes())
-            .unwrap_or_default()
-    } else {
-        text.into_bytes()
-    };
-    let content_type = content_type.unwrap_or_else(|| {
-        if loose {
-            "application/json".into()
-        } else {
-            "application/octet-stream".into()
-        }
-    });
-    OpOutput {
-        status,
-        headers,
-        body: if data.is_empty() {
-            Body::Empty
-        } else {
-            Body::Bytes {
-                content_type,
-                data: Bytes::from(data),
-            }
-        },
-    }
+/// A Lambda proxy response, or the load balancer's 502.
+fn proxied(outcome: &Outcome, loose: bool) -> OpOutput {
+    Some(outcome)
+        .filter(|o| o.error.is_none())
+        .and_then(|o| proxy_response(&o.payload, loose))
+        .unwrap_or_else(|| html_error(502, "Bad Gateway"))
 }
 
 impl HttpEndpoints {
@@ -361,7 +227,7 @@ impl HttpEndpoints {
                         .replace("#{path}", req.path.trim_start_matches('/'))
                         .replace("#{port}", "80")
                         .replace("#{protocol}", "http")
-                        .replace("#{query}", &query_string(req.input))
+                        .replace("#{query}", &query_string(&req.input.query))
                 };
                 let protocol = pick("Protocol", "#{protocol}").to_ascii_lowercase();
                 let port = pick("Port", "#{port}");
@@ -441,10 +307,10 @@ impl HttpEndpoints {
         });
         let payload = Bytes::from(event.to_string());
         match Functions::global()
-            .invoke_target("aws:lambda", ctx, target, payload)
+            .invoke_target_in(self.lambda_origin(ctx), "aws:lambda", ctx, target, payload)
             .await
         {
-            Some(o) => proxy_response(&o, false),
+            Some(o) => proxied(&o, false),
             None => html_error(502, "Bad Gateway"),
         }
     }
@@ -478,7 +344,7 @@ impl HttpEndpoints {
             "version": "2.0",
             "routeKey": "$default",
             "rawPath": req.path,
-            "rawQueryString": query_string(req.input),
+            "rawQueryString": query_string(&req.input.query),
             "headers": headers,
             "requestContext": {
                 "accountId": account,
@@ -511,10 +377,10 @@ impl HttpEndpoints {
         }
         let payload = Bytes::from(event.to_string());
         match Functions::global()
-            .invoke_target("aws:lambda-url", ctx, id, payload)
+            .invoke_target_in(self.lambda_origin(ctx), "aws:lambda-url", ctx, id, payload)
             .await
         {
-            Some(o) => proxy_response(&o, true),
+            Some(o) => proxied(&o, true),
             None => plain(404, "application/json", r#"{"Message":null}"#),
         }
     }
@@ -523,6 +389,18 @@ impl HttpEndpoints {
 const EVENT_TIME: &[time::format_description::FormatItem<'static>] = time::macros::format_description!(
     "[day]/[month repr:short]/[year]:[hour]:[minute]:[second] +0000"
 );
+
+impl HttpEndpoints {
+    /// Calls made here run Lambda functions and are listed under Lambda.
+    fn lambda_origin(&self, ctx: &RequestContext) -> mcle_runtime::Origin {
+        mcle_runtime::Origin {
+            sandbox: ctx.sandbox.clone(),
+            cloud: ctx.cloud.clone(),
+            service: "lambda",
+            time: self.host.clock.now(),
+        }
+    }
+}
 
 #[async_trait::async_trait]
 impl ServiceFacade for HttpEndpoints {
