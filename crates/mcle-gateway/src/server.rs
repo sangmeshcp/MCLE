@@ -300,6 +300,8 @@ impl Gateway {
                         let Ok((stream, peer)) = acc else { continue };
                         let gw = gw.clone();
                         let watcher = graceful.watcher();
+                        // Small gRPC frames and trailers otherwise wait out a delayed ACK.
+                        let _ = stream.set_nodelay(true);
                         tokio::spawn(async move {
                             let svc = |secure: bool| {
                                 let gw = gw.clone();

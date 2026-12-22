@@ -1,6 +1,8 @@
 # RFC 0008: GCP gRPC transport
 
-- Status: draft
+- Status: accepted
+- Implemented: Secret Manager, Pub/Sub, Firestore. Not yet: Logging, Monitoring, Trace, KMS,
+  Tasks, Datastore, Storage v2.
 - Author: Sangamesh patil
 - Affects: `mcle-sdk` (`CloudAdapter`, `ServiceFacade`), `mcle-gateway` (`server.rs`,
   `pipeline.rs`), new `crates/mcle-grpc`, `clouds/gcp`, `services/gcp/*`, `xtask`, `specs/`.
@@ -10,8 +12,8 @@
 
 Most Google client libraries default to gRPC, and several (Pub/Sub, Firestore) offer little else.
 `mcle env` exports `PUBSUB_EMULATOR_HOST`, but the default client fails because the gateway only
-speaks JSON over HTTP. DESIGN §7.1 already plans `tonic` on the same listener. W0.3 makes the
-failure clear; this RFC replaces it with support.
+speaks JSON over HTTP. DESIGN §7.1 plans gRPC on the same listener. W0.3 makes the failure
+clear; this RFC replaces it with support.
 
 Order: Pub/Sub (including `StreamingPull`) and Firestore (including `Listen`), then Secret
 Manager, Logging, Monitoring, Trace, KMS, Tasks and Datastore. Storage v2 is last (see below).
@@ -28,24 +30,22 @@ transports. No facade gains a second implementation of an operation.
 ```
 h2 request, content-type application/grpc*
   → mcle-grpc: find method in the adapter's descriptor set, decode protobuf → proto3 JSON
-  → apply google.api.http → RequestHead + JSON body (host = the service's default_host)
+  → apply google.api.http → RequestHead + JSON body
   → the existing pipeline: identity → route → IAM → faults → dispatch → coverage
-  → mcle-grpc: OpOutput JSON → protobuf, or CloudError → grpc-status
+  → mcle-grpc: OpOutput JSON → protobuf, or the adapter's error → grpc-status
 ```
 
-`pipeline::handle` is split so both transports call one function and render separately:
+A server-streaming method that has an HTTP rule (Firestore `RunQuery`, `BatchGetDocuments`,
+`RunAggregationQuery`) takes the same path: its REST form answers a JSON array, and each
+element goes out as one message.
 
-```rust
-pub(crate) struct Executed {
-    pub ctx: RequestContext,
-    pub result: Result<OpOutput, CloudError>, // not yet rendered by the adapter
-}
-pub(crate) async fn execute(gw: &Arc<Gateway>, head: RequestHead, raw: Bytes,
-                            secure: bool, peer: IpAddr) -> Executed;
-```
+The pipeline is split in three so that other callers (RFC 0012's `Invoker`) can reuse it:
+`execute` detects the cloud from a request head, `execute_for` takes a known adapter, and
+`invoke` runs IAM, faults, dispatch and recording for an already routed call. None of them
+renders.
 
-The transcoder sets the service hint from the proto `google.api.default_host`
-(`pubsub.googleapis.com`) with the pinned-service header of RFC 0005, so routing never guesses.
+The request's host is the proto's `google.api.default_host` when that routes to an installed
+service, and the client's authority otherwise, so routing never guesses and needs no header.
 
 ### Core stays cloud-agnostic
 
@@ -57,6 +57,9 @@ adapter supplies the data:
 pub struct GrpcDescriptors {
     /// Serialized `FileDescriptorSet`, including `google.api.http` options.
     pub file_set: &'static [u8],
+    /// HTTP rules that replace the protos', where REST serves an operation differently
+    /// (`IAMPolicy.GetIamPolicy` is a `GET` in the Discovery documents).
+    pub http_overrides: &'static [HttpOverride],
 }
 pub trait CloudAdapter {
     fn grpc(&self) -> Option<&'static GrpcDescriptors> { None }
@@ -68,9 +71,13 @@ looked up in each enabled adapter's set. An unknown method answers `UNIMPLEMENTE
 L0 under the gRPC method name (the W0.3 behaviour). `annotations.proto` is a widely used public
 convention, so reading it in a core crate does not tie the core to one cloud.
 
-Status codes come from `ErrorKind` in `mcle-grpc`. An explicit `CloudError.code` that names a
-canonical status (`ABORTED`, `FAILED_PRECONDITION`) wins, matching `clouds/gcp::canonical`.
-IAM details go in `grpc-status-details-bin` as `google.rpc.Status` with `ErrorInfo`.
+The adapter renders errors as it does for REST, and `mcle-grpc` reads the canonical status
+name, message and `details` from that JSON, so the two transports cannot disagree. The result
+goes out as `grpc-status`, `grpc-message` and `google.rpc.Status` in `grpc-status-details-bin`.
+
+`mcle-grpc` implements the protocol on hyper directly, without `tonic`: length-prefixed frames,
+trailers, `grpc-timeout` and gzip-compressed requests through `mcle-wire-gzip`. Responses are
+not compressed, which the protocol allows.
 
 ### Streaming
 
@@ -96,8 +103,9 @@ pub struct StreamOp {
 }
 ```
 
-`server.rs` today collects the whole body and returns `Full<Bytes>`. For gRPC only, it passes
-the `Incoming` body through and returns a boxed streaming body with trailers. REST is unchanged.
+For gRPC only, `server.rs` passes the `Incoming` body through and returns a streaming body with
+trailers. A stream's outbound channel is bounded, so a slow client slows the facade. REST is
+unchanged.
 
 Semantics are shared by moving logic below both entry points:
 
@@ -106,11 +114,14 @@ Semantics are shared by moving logic below both entry points:
   and `pull`. REST `pull` and `StreamingPull` both call them; both keep using `QueueEngine`.
   Waiting polls the queue, as `pull` does now. Flow-control limits from the first request are
   honoured; exactly-once delivery options are rejected.
-- **Firestore.** `Listen` evaluates query targets with the existing `run`, and reads changes
-  from the kvdoc change stream (`KvdocEngine::set_stream` / `changes`), whose sequence number
-  is the resume token. `Write` calls the same `apply` as `commit`.
-- `StreamingPull` is absent from the Discovery document, so it is declared in `service.toml`.
-  Codegen must accept a proto-only op [VERIFY xtask/src/gen.rs].
+- **Firestore.** `Listen` runs each query target with the existing `run`, every 100 ms, and
+  sends the difference from what the client already holds. That also covers resets and imports,
+  which a change stream would not. No history is kept: a resume token is answered with `RESET`
+  and the full result. `Write` calls the same `apply` as `commit`. `PartitionQuery` and
+  `ExecutePipeline` are not served.
+- `StreamingPull`, `Listen` and `Write` are not in the Discovery REST surface or cannot be
+  transcoded. `StreamingPull` is declared with `extra_ops` (method `GRPC`); `listen` and `write`
+  exist in Discovery and only needed an `[ops]` entry. Codegen needed no change.
 
 ### Not covered by transcoding
 
@@ -120,7 +131,8 @@ hand-written mapping onto the `object` engine and gets its own follow-up after t
 ### IAM, coverage, faults, sandboxes
 
 - **IAM.** Unary calls pass through the same `authorize`. A stream is authorized once, when its
-  first message names the resource; a later message naming another resource ends the stream.
+  first message names the resource; a later message naming another resource ends the stream. A
+  change of policy does not end an open stream.
 - **Coverage.** Unary calls record as today, with the REST op name, so `--strict` behaves the
   same. A stream records one entry when it closes.
 - **Faults.** Unary as today. For streams the rule is checked at open and before each outbound
@@ -131,10 +143,10 @@ hand-written mapping onto the `object` engine and gets its own follow-up after t
 ### Security
 
 No new listener or port; loopback defaults are unchanged. TLS already advertises `h2`
-(`tls.rs`); emulator-mode clients use cleartext h2c. Set explicit limits: 20 MB inbound message
-[VERIFY Pub/Sub publish limit], 128 concurrent streams per connection, and end idle streams on
-shutdown within the 2 s budget (DESIGN §15.1). Descriptors are compiled in; no reflection
-service and no egress.
+(`tls.rs`); emulator-mode clients use cleartext h2c. Limits: 20 MiB per inbound message (above
+Pub/Sub's 10 MB publish request), 128 concurrent HTTP/2 streams per connection (REST over h2
+included), 100 targets per `Listen` stream; open streams end on shutdown. Descriptors are
+compiled in; no reflection service and no egress.
 
 ## Specs, dependencies, licences
 
@@ -142,19 +154,27 @@ service and no egress.
   served services and their imports under `specs/gcp/proto/`, with a `specs.lock` entry and
   `specs/LICENSES/googleapis.Apache-2.0.txt`. `spec-sync` must track them.
 - `xtask codegen` compiles them into `clouds/gcp/gen/descriptors.binpb`, checked by `--check`.
-- `tonic` (MIT) and `prost` (Apache-2.0) are in DESIGN §20.
-- **Need approval:** `prost-reflect` (runtime; dynamic messages and proto3 JSON) and `protox`
-  (xtask only; compiles protos without `protoc`). Both are MIT OR Apache-2.0 per crates.io.
+- `prost` (Apache-2.0) is in DESIGN §20. Approved and added there: `prost-reflect` (runtime;
+  dynamic messages and proto3 JSON) and `protox` (xtask only; compiles protos without
+  `protoc`), both MIT OR Apache-2.0. `tonic` is not used.
 
 ## Cost against DESIGN §1.4
 
-Estimates, all [VERIFY] by measurement in PR 1:
+Measured with release builds on a 4-core Linux machine, before and after these changes:
 
-- Start-up: none expected; the descriptor pool is built on the first gRPC request.
-- Binary: +1 to 3 MB. Idle RSS: under +2 MB; under +5 MB after first use.
-- Compile time: moderate; `mcle-grpc` sits behind the `cloud-gcp` feature.
+| | Before | After |
+|---|---|---|
+| `mcle run -- true`, median of 40 | 26.8 ms | 27.2 ms |
+| Binary | 43.5 MB | 45.2 MB |
+| Idle RSS, all clouds | 29 MB | 29 MB |
+| RSS after the first gRPC call | | 37 MB |
+| First gRPC call | | about 10 ms |
 
-The existing `startup-budget` CI job gates start-up. PR 1 records size and RSS before and after.
+The RSS cost of first use (8 MB) is above the 5 MB first estimated, and within the 80 MB target.
+
+The descriptor pool is built on the first gRPC request, so start-up does not pay for it.
+`mcle-grpc` is not feature-gated: the gateway always depends on it, and the descriptors are part
+of `clouds/gcp`.
 
 ## Testing
 
@@ -175,12 +195,14 @@ All without Docker or egress, on port 0:
 - **The official Google emulators as sidecars:** Java and Docker; breaks principle 8, shares no
   state, IAM or coverage.
 - **A second port for gRPC:** breaks the one-port contract.
-- **Hand-written framing without tonic:** small, but departs from DESIGN §7.1 for little gain.
+- **`tonic` for the transport:** its compression needs `flate2`, which is not approved, and its
+  typed services are not used by transcoding. MCLE needs a small part of the protocol, so it is
+  written against hyper.
 
 ## Migration
 
-Additive; REST behaviour is unchanged. `mcle env` adds `FIRESTORE_EMULATOR_HOST` when Firestore
-lands. The W0.3 note in `docs/getting-started.md` is removed per service.
+Additive; REST behaviour is unchanged. `mcle env` also sets `FIRESTORE_EMULATOR_HOST`. The W0.3 note in
+`docs/getting-started.md` changes per service.
 
 ## PR breakdown
 
@@ -195,12 +217,10 @@ lands. The W0.3 note in `docs/getting-started.md` is removed per service.
    raised to L2.
 7. Storage v2 (may become its own RFC).
 
-## Open questions
+## Decisions
 
-1. New dependencies? **Recommend** approving `prost-reflect` and `protox`.
-2. Emulator clients send no credential (or `Bearer owner`), so `--iam enforce` denies them.
-   **Recommend** keeping one rule for both transports (deny) and documenting how to attach a
-   token. Sandbox users who cannot set metadata use REST until there is a concrete need.
-3. gRPC-Web and server reflection? **Recommend** neither until requested.
-4. Must coverage distinguish transports? **Recommend** not at first; an entry field would
-   change `mcle-core`. But a level claimed for both must be tested on both.
+1. `prost-reflect` and `protox` are approved.
+2. Emulator clients send no credential, so `--iam enforce` denies them once a policy applies,
+   on both transports.
+3. No gRPC-Web and no server reflection until requested.
+4. Coverage does not distinguish transports; a level claimed for both is tested on both.
