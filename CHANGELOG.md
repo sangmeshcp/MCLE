@@ -9,6 +9,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **CloudFormation** (RFC 0013): stacks, change sets, rollback, exports and `RoleARN` with
+  `iam:PassRole`, for JSON templates of the
+  [listed resource types](docs/services/cloudformation.md). Every resource is made through the
+  service's own operations. IAM gains `UpdateAssumeRolePolicy`.
 - **Internal calls** (RFC 0012): a call one service makes to another from inside MCLE passes
   IAM, faults, strict mode and the request log like a client's, and the coverage report names
   its origin in `via`.

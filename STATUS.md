@@ -17,6 +17,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 1 | 12 | 0 | 14/14 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 0 | 38 | 0 | 68/68 |
+| aws | [CloudFormation](#aws-cloudformation) | T2 | custom | 92 | 70 | 0 | 22 | 0 | 92/92 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 112 | 0 | 55 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 44 | 0 | 15 | 0 | 59/59 |
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
@@ -31,7 +32,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 0 | 11 | 0 | 57/57 |
 | aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
-| aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
+| aws | [IAM](#aws-iam) | T0 | custom | 211 | 153 | 1 | 57 | 0 | 211/211 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | aws | [Kinesis Data Streams](#aws-kinesis) | T0 | custom | 57 | 23 | 0 | 34 | 0 | 57/57 |
 | aws | [Key Management Service](#aws-kms) | T0 | custom | 56 | 17 | 0 | 39 | 0 | 56/56 |
@@ -651,6 +652,105 @@ Auto Scaling — `mcle-svc-aws-autoscaling` — spec `specs/aws/api/autoscaling.
 | `SuspendProcesses` | L2 | ✔ | `autoscaling:SuspendProcesses` | custom | none | control |
 | `TerminateInstanceInAutoScalingGroup` | L0 | — | `autoscaling:TerminateInstanceInAutoScalingGroup` | — | none | control |
 | `UpdateAutoScalingGroup` | L2 | ✔ | `autoscaling:UpdateAutoScalingGroup` | custom | none | control |
+
+### aws-cloudformation
+
+CloudFormation — `mcle-svc-aws-cloudformation` — spec `specs/aws/api/cloudformation.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2010-05-15), protocol `awsQuery`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ActivateOrganizationsAccess` | L0 | — | `cloudformation:ActivateOrganizationsAccess` | — | none | control |
+| `ActivateType` | L0 | — | `cloudformation:ActivateType` | — | none | control |
+| `BatchDescribeTypeConfigurations` | L0 | — | `cloudformation:BatchDescribeTypeConfigurations` | — | none | control |
+| `CancelUpdateStack` | L2 | ✔ | `cloudformation:CancelUpdateStack` | custom | none | control |
+| `ContinueUpdateRollback` | L2 | ✔ | `cloudformation:ContinueUpdateRollback` | custom | none | control |
+| `CreateChangeSet` | L2 | ✔ | `cloudformation:CreateChangeSet` | custom | none | control |
+| `CreateGeneratedTemplate` | L0 | — | `cloudformation:CreateGeneratedTemplate` | — | none | control |
+| `CreateStack` | L2 | ✔ | `cloudformation:CreateStack` | custom | none | control |
+| `CreateStackInstances` | L0 | — | `cloudformation:CreateStackInstances` | — | none | control |
+| `CreateStackRefactor` | L0 | — | `cloudformation:CreateStackRefactor` | — | none | control |
+| `CreateStackSet` | L0 | — | `cloudformation:CreateStackSet` | — | none | control |
+| `DeactivateOrganizationsAccess` | L0 | — | `cloudformation:DeactivateOrganizationsAccess` | — | none | control |
+| `DeactivateType` | L0 | — | `cloudformation:DeactivateType` | — | none | control |
+| `DeleteChangeSet` | L2 | ✔ | `cloudformation:DeleteChangeSet` | custom | none | control |
+| `DeleteGeneratedTemplate` | L0 | — | `cloudformation:DeleteGeneratedTemplate` | — | none | control |
+| `DeleteStack` | L2 | ✔ | `cloudformation:DeleteStack` | custom | none | control |
+| `DeleteStackInstances` | L0 | — | `cloudformation:DeleteStackInstances` | — | none | control |
+| `DeleteStackSet` | L0 | — | `cloudformation:DeleteStackSet` | — | none | control |
+| `DeregisterType` | L0 | — | `cloudformation:DeregisterType` | — | none | control |
+| `DescribeAccountLimits` | L0 | — | `cloudformation:DescribeAccountLimits` | — | none | control |
+| `DescribeChangeSet` | L2 | ✔ | `cloudformation:DescribeChangeSet` | custom | none | control |
+| `DescribeChangeSetHooks` | L0 | — | `cloudformation:DescribeChangeSetHooks` | — | none | control |
+| `DescribeEvents` | L0 | — | `cloudformation:DescribeEvents` | — | none | control |
+| `DescribeGeneratedTemplate` | L0 | — | `cloudformation:DescribeGeneratedTemplate` | — | none | control |
+| `DescribeOrganizationsAccess` | L0 | — | `cloudformation:DescribeOrganizationsAccess` | — | none | control |
+| `DescribePublisher` | L0 | — | `cloudformation:DescribePublisher` | — | none | control |
+| `DescribeResourceScan` | L0 | — | `cloudformation:DescribeResourceScan` | — | none | control |
+| `DescribeStackDriftDetectionStatus` | L0 | — | `cloudformation:DescribeStackDriftDetectionStatus` | — | none | control |
+| `DescribeStackEvents` | L2 | ✔ | `cloudformation:DescribeStackEvents` | custom | none | control |
+| `DescribeStackInstance` | L0 | — | `cloudformation:DescribeStackInstance` | — | none | control |
+| `DescribeStackRefactor` | L0 | — | `cloudformation:DescribeStackRefactor` | — | none | control |
+| `DescribeStackResource` | L2 | ✔ | `cloudformation:DescribeStackResource` | custom | none | control |
+| `DescribeStackResourceDrifts` | L0 | — | `cloudformation:DescribeStackResourceDrifts` | — | none | control |
+| `DescribeStackResources` | L2 | ✔ | `cloudformation:DescribeStackResources` | custom | none | control |
+| `DescribeStackSet` | L0 | — | `cloudformation:DescribeStackSet` | — | none | control |
+| `DescribeStackSetOperation` | L0 | — | `cloudformation:DescribeStackSetOperation` | — | none | control |
+| `DescribeStacks` | L2 | ✔ | `cloudformation:DescribeStacks` | custom | none | control |
+| `DescribeType` | L0 | — | `cloudformation:DescribeType` | — | none | control |
+| `DescribeTypeRegistration` | L0 | — | `cloudformation:DescribeTypeRegistration` | — | none | control |
+| `DetectStackDrift` | L0 | — | `cloudformation:DetectStackDrift` | — | none | control |
+| `DetectStackResourceDrift` | L0 | — | `cloudformation:DetectStackResourceDrift` | — | none | control |
+| `DetectStackSetDrift` | L0 | — | `cloudformation:DetectStackSetDrift` | — | none | control |
+| `EstimateTemplateCost` | L0 | — | `cloudformation:EstimateTemplateCost` | — | none | control |
+| `ExecuteChangeSet` | L2 | ✔ | `cloudformation:ExecuteChangeSet` | custom | none | control |
+| `ExecuteStackRefactor` | L0 | — | `cloudformation:ExecuteStackRefactor` | — | none | control |
+| `GetGeneratedTemplate` | L0 | — | `cloudformation:GetGeneratedTemplate` | — | none | control |
+| `GetHookResult` | L0 | — | `cloudformation:GetHookResult` | — | none | control |
+| `GetStackPolicy` | L0 | — | `cloudformation:GetStackPolicy` | — | none | control |
+| `GetTemplate` | L2 | ✔ | `cloudformation:GetTemplate` | custom | none | control |
+| `GetTemplateSummary` | L2 | ✔ | `cloudformation:GetTemplateSummary` | custom | none | control |
+| `ImportStacksToStackSet` | L0 | — | `cloudformation:ImportStacksToStackSet` | — | none | control |
+| `ListChangeSets` | L2 | ✔ | `cloudformation:ListChangeSets` | custom | none | control |
+| `ListExports` | L2 | ✔ | `cloudformation:ListExports` | custom | none | control |
+| `ListGeneratedTemplates` | L0 | — | `cloudformation:ListGeneratedTemplates` | — | none | control |
+| `ListHookResults` | L0 | — | `cloudformation:ListHookResults` | — | none | control |
+| `ListImports` | L2 | ✔ | `cloudformation:ListImports` | custom | none | control |
+| `ListResourceScanRelatedResources` | L0 | — | `cloudformation:ListResourceScanRelatedResources` | — | none | control |
+| `ListResourceScanResources` | L0 | — | `cloudformation:ListResourceScanResources` | — | none | control |
+| `ListResourceScans` | L0 | — | `cloudformation:ListResourceScans` | — | none | control |
+| `ListStackInstanceResourceDrifts` | L0 | — | `cloudformation:ListStackInstanceResourceDrifts` | — | none | control |
+| `ListStackInstances` | L0 | — | `cloudformation:ListStackInstances` | — | none | control |
+| `ListStackRefactorActions` | L0 | — | `cloudformation:ListStackRefactorActions` | — | none | control |
+| `ListStackRefactors` | L0 | — | `cloudformation:ListStackRefactors` | — | none | control |
+| `ListStackResources` | L2 | ✔ | `cloudformation:ListStackResources` | custom | none | control |
+| `ListStackSetAutoDeploymentTargets` | L0 | — | `cloudformation:ListStackSetAutoDeploymentTargets` | — | none | control |
+| `ListStackSetOperationResults` | L0 | — | `cloudformation:ListStackSetOperationResults` | — | none | control |
+| `ListStackSetOperations` | L0 | — | `cloudformation:ListStackSetOperations` | — | none | control |
+| `ListStackSets` | L0 | — | `cloudformation:ListStackSets` | — | none | control |
+| `ListStacks` | L2 | ✔ | `cloudformation:ListStacks` | custom | none | control |
+| `ListTypeRegistrations` | L0 | — | `cloudformation:ListTypeRegistrations` | — | none | control |
+| `ListTypeVersions` | L0 | — | `cloudformation:ListTypeVersions` | — | none | control |
+| `ListTypes` | L0 | — | `cloudformation:ListTypes` | — | none | control |
+| `PublishType` | L0 | — | `cloudformation:PublishType` | — | none | control |
+| `RecordHandlerProgress` | L0 | — | `cloudformation:RecordHandlerProgress` | — | none | control |
+| `RegisterPublisher` | L0 | — | `cloudformation:RegisterPublisher` | — | none | control |
+| `RegisterType` | L0 | — | `cloudformation:RegisterType` | — | none | control |
+| `RemoveAlias` | L0 | — | `cloudformation:RemoveAlias` | — | none | control |
+| `RollbackStack` | L0 | — | `cloudformation:RollbackStack` | — | none | control |
+| `SetAlias` | L0 | — | `cloudformation:SetAlias` | — | none | control |
+| `SetStackPolicy` | L0 | — | `cloudformation:SetStackPolicy` | — | none | control |
+| `SetTypeConfiguration` | L0 | — | `cloudformation:SetTypeConfiguration` | — | none | control |
+| `SetTypeDefaultVersion` | L0 | — | `cloudformation:SetTypeDefaultVersion` | — | none | control |
+| `SignalResource` | L0 | — | `cloudformation:SignalResource` | — | none | control |
+| `StartResourceScan` | L0 | — | `cloudformation:StartResourceScan` | — | none | control |
+| `StopStackSetOperation` | L0 | — | `cloudformation:StopStackSetOperation` | — | none | control |
+| `TestType` | L0 | — | `cloudformation:TestType` | — | none | control |
+| `UpdateGeneratedTemplate` | L0 | — | `cloudformation:UpdateGeneratedTemplate` | — | none | control |
+| `UpdateStack` | L2 | ✔ | `cloudformation:UpdateStack` | custom | none | control |
+| `UpdateStackInstances` | L0 | — | `cloudformation:UpdateStackInstances` | — | none | control |
+| `UpdateStackSet` | L0 | — | `cloudformation:UpdateStackSet` | — | none | control |
+| `UpdateTerminationProtection` | L2 | ✔ | `cloudformation:UpdateTerminationProtection` | custom | none | control |
+| `ValidateTemplate` | L2 | ✔ | `cloudformation:ValidateTemplate` | custom | none | control |
 
 ### aws-cloudfront
 
@@ -2520,6 +2620,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `ListWorkloadIdentityProviders` | L0 | — | `iam:ListWorkloadIdentityProviders` | — | none | control |
 | `ListWorkloadIdentityTemplateTags` | L0 | — | `iam:ListWorkloadIdentityTemplateTags` | — | none | control |
 | `ListWorkloadIdentityTemplates` | L0 | — | `iam:ListWorkloadIdentityTemplates` | — | none | control |
+| `PassRole` | L1 | ✔ | `iam:PassRole` | custom | none | control |
 | `PutAccountProperties` | L0 | — | `iam:PutAccountProperties` | — | none | control |
 | `PutGroupPolicy` | L0 | — | `iam:PutGroupPolicy` | — | none | control |
 | `PutRolePermissionsBoundary` | L2 | ✔ | `iam:PutRolePermissionsBoundary` | custom | none | control |
@@ -2561,7 +2662,7 @@ IAM — `mcle-svc-aws-iam` — spec `specs/aws/api/iam.json` (smithy, aws/api-mo
 | `UntagWorkloadIdentityTemplate` | L0 | — | `iam:UntagWorkloadIdentityTemplate` | — | none | control |
 | `UpdateAccessKey` | L0 | — | `iam:UpdateAccessKey` | — | none | control |
 | `UpdateAccountPasswordPolicy` | L0 | — | `iam:UpdateAccountPasswordPolicy` | — | none | control |
-| `UpdateAssumeRolePolicy` | L0 | — | `iam:UpdateAssumeRolePolicy` | — | none | control |
+| `UpdateAssumeRolePolicy` | L2 | ✔ | `iam:UpdateAssumeRolePolicy` | custom | none | control |
 | `UpdateDelegationRequest` | L0 | — | `iam:UpdateDelegationRequest` | — | none | control |
 | `UpdateGroup` | L0 | — | `iam:UpdateGroup` | — | none | control |
 | `UpdateLoginProfile` | L0 | — | `iam:UpdateLoginProfile` | — | none | control |

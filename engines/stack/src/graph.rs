@@ -143,6 +143,10 @@ impl StackEngine {
             .or(r.physical.as_ref())
             .map(|p| p.id.clone())
             .unwrap_or_default();
+        let now = self.now();
+        if let Some(r) = state(s, slot) {
+            r.updated = now;
+        }
         self.event(sb, s, (&logical, &type_name, &physical), status, &reason);
     }
 

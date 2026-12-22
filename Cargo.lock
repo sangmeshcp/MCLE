@@ -1197,6 +1197,7 @@ dependencies = [
  "mcle-svc-aws-appconfigdata",
  "mcle-svc-aws-applicationautoscaling",
  "mcle-svc-aws-autoscaling",
+ "mcle-svc-aws-cloudformation",
  "mcle-svc-aws-cloudfront",
  "mcle-svc-aws-cloudwatch",
  "mcle-svc-aws-dax",
@@ -1876,6 +1877,20 @@ dependencies = [
  "serde_json",
  "time",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-cloudformation"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-engine-stack",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
 ]
 
 [[package]]

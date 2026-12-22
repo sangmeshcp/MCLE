@@ -15,6 +15,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
         "aws-applicationautoscaling",
     ),
     ("aws", "autoscaling", "aws-autoscaling"),
+    ("aws", "cloudformation", "aws-cloudformation"),
     ("aws", "cloudfront", "aws-cloudfront"),
     ("aws", "cloudwatch", "aws-cloudwatch"),
     ("aws", "dax", "aws-dax"),
@@ -199,6 +200,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-autoscaling")]
         p.services
             .push(mcle_svc_aws_autoscaling::facade(host, &*adapter));
+        #[cfg(feature = "aws-cloudformation")]
+        p.services
+            .push(mcle_svc_aws_cloudformation::facade(host, &*adapter));
         #[cfg(feature = "aws-cloudfront")]
         p.services
             .push(mcle_svc_aws_cloudfront::facade(host, &*adapter));
