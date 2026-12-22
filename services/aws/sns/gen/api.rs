@@ -22,8 +22,8 @@ pub trait Api: Send + Sync {
     async fn check_if_phone_number_is_opted_out(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<CheckIfPhoneNumberIsOptedOutInput>,
+    ) -> Result<CheckIfPhoneNumberIsOptedOutResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn confirm_subscription(
@@ -113,8 +113,8 @@ pub trait Api: Send + Sync {
     async fn get_sms_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<GetSMSAttributesInput>,
+    ) -> Result<GetSMSAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn get_sms_sandbox_account_status(
@@ -204,8 +204,8 @@ pub trait Api: Send + Sync {
     async fn opt_in_phone_number(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<OptInPhoneNumberInput>,
+    ) -> Result<OptInPhoneNumberResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn publish(
@@ -253,8 +253,8 @@ pub trait Api: Send + Sync {
     async fn set_sms_attributes(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<SetSMSAttributesInput>,
+    ) -> Result<SetSMSAttributesResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn set_subscription_attributes(
@@ -338,7 +338,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::CHECK_IF_PHONE_NUMBER_IS_OPTED_OUT => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: CheckIfPhoneNumberIsOptedOutInput = decode(&input.body)?;
             encode(
                 api.check_if_phone_number_is_opted_out(ctx, Request { body, raw: input })
                     .await?,
@@ -423,7 +423,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::GET_SMS_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: GetSMSAttributesInput = decode(&input.body)?;
             encode(
                 api.get_sms_attributes(ctx, Request { body, raw: input })
                     .await?,
@@ -511,7 +511,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             encode(api.list_topics(ctx, Request { body, raw: input }).await?)
         }
         super::op::OPT_IN_PHONE_NUMBER => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: OptInPhoneNumberInput = decode(&input.body)?;
             encode(
                 api.opt_in_phone_number(ctx, Request { body, raw: input })
                     .await?,
@@ -554,7 +554,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::SET_SMS_ATTRIBUTES => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: SetSMSAttributesInput = decode(&input.body)?;
             encode(
                 api.set_sms_attributes(ctx, Request { body, raw: input })
                     .await?,

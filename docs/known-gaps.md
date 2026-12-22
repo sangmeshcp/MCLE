@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 40 | 3649 | 2578 | 12 |
+| AWS | 40 | 3649 | 2574 | 12 |
 | Azure | 40 | 2056 | 1361 | 112 |
 | Google Cloud | 34 | 2587 | 2107 | 39 |
 | Oracle Cloud | 27 | 485 | 1 | 15 |
@@ -170,7 +170,12 @@ This page cannot list everything that is missing:
 
 **L1** (4): `CreateTopic`, `DeleteTopic`, `GetTopicAttributes`, `ListTopics`
 
-**L0** (26): `AddPermission`, `CheckIfPhoneNumberIsOptedOut`, `CreatePlatformApplication`, `CreatePlatformEndpoint`, `CreateSMSSandboxPhoneNumber`, `DeleteEndpoint`, `DeletePlatformApplication`, `DeleteSMSSandboxPhoneNumber`, `GetDataProtectionPolicy`, `GetEndpointAttributes`, `GetPlatformApplicationAttributes`, `GetSMSAttributes`, `GetSMSSandboxAccountStatus`, `ListEndpointsByPlatformApplication`, `ListOriginationNumbers`, `ListPhoneNumbersOptedOut`, `ListPlatformApplications`, `ListSMSSandboxPhoneNumbers`, `OptInPhoneNumber`, `PutDataProtectionPolicy`, `RemovePermission`, `SetEndpointAttributes`, `SetPlatformApplicationAttributes`, `SetSMSAttributes`, `UntagResource`, `VerifySMSSandboxPhoneNumber`
+**L0** (22): `AddPermission`, `CreatePlatformApplication`, `CreatePlatformEndpoint`, `CreateSMSSandboxPhoneNumber`, `DeleteEndpoint`, `DeletePlatformApplication`, `DeleteSMSSandboxPhoneNumber`, `GetDataProtectionPolicy`, `GetEndpointAttributes`, `GetPlatformApplicationAttributes`, `GetSMSSandboxAccountStatus`, `ListEndpointsByPlatformApplication`, `ListOriginationNumbers`, `ListPhoneNumbersOptedOut`, `ListPlatformApplications`, `ListSMSSandboxPhoneNumbers`, `PutDataProtectionPolicy`, `RemovePermission`, `SetEndpointAttributes`, `SetPlatformApplicationAttributes`, `UntagResource`, `VerifySMSSandboxPhoneNumber`
+
+**Known differences**
+
+- Text messages are captured for `/_mcle/mailbox` and never sent; there are no delivery status logs or spend limits
+- No number ever opts out by itself, so CheckIfPhoneNumberIsOptedOut is always false
 
 ### Simple Queue Service (`aws/sqs`)
 

@@ -3,9 +3,13 @@ cloud = "aws"
 name = "sns"
 display = "Simple Notification Service"
 tier = "T0"
-engines = ["crud", "pubsub", "queue"]
+engines = ["crud", "mail", "pubsub", "queue"]
 owners = ["@mcle/aws"]
 facade = "custom"
+known_gaps = [
+  "Text messages are captured for `/_mcle/mailbox` and never sent; there are no delivery status logs or spend limits",
+  "No number ever opts out by itself, so CheckIfPhoneNumberIsOptedOut is always false",
+]
 
 [service.api]
 source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
@@ -114,5 +118,17 @@ custom = true
 plane = "data"
 level = "L2"
 [ops.ConfirmSubscription]
+custom = true
+level = "L2"
+[ops.SetSMSAttributes]
+custom = true
+level = "L2"
+[ops.GetSMSAttributes]
+custom = true
+level = "L2"
+[ops.CheckIfPhoneNumberIsOptedOut]
+custom = true
+level = "L2"
+[ops.OptInPhoneNumber]
 custom = true
 level = "L2"

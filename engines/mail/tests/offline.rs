@@ -13,6 +13,7 @@ const SOURCES: &[&str] = &[
     "services/azure/communication/src",
     "services/azure/emaildata/src",
     "services/oci/email/src",
+    "services/aws/sns/src/sms.rs",
 ];
 
 const NETWORK: &[&str] = &[

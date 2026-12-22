@@ -45,7 +45,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Email Service](#aws-ses) | T1 | custom | 71 | 52 | 0 | 19 | 0 | 71/71 |
 | aws | [Simple Email Service v2](#aws-sesv2) | T1 | custom | 119 | 90 | 0 | 29 | 0 | 119/119 |
-| aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 4 | 12 | 0 | 42/42 |
+| aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 22 | 4 | 16 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
 | aws | [Security Token Service](#aws-sts) | T0 | custom | 15 | 11 | 0 | 4 | 0 | 15/15 |
@@ -3789,7 +3789,7 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
 | `AddPermission` | L0 | — | `sns:AddPermission` | — | none | control |
-| `CheckIfPhoneNumberIsOptedOut` | L0 | — | `sns:CheckIfPhoneNumberIsOptedOut` | — | none | control |
+| `CheckIfPhoneNumberIsOptedOut` | L2 | ✔ | `sns:CheckIfPhoneNumberIsOptedOut` | custom | none | control |
 | `ConfirmSubscription` | L2 | ✔ | `sns:ConfirmSubscription` | custom | none | control |
 | `CreatePlatformApplication` | L0 | — | `sns:CreatePlatformApplication` | — | none | control |
 | `CreatePlatformEndpoint` | L0 | — | `sns:CreatePlatformEndpoint` | — | none | control |
@@ -3802,7 +3802,7 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `GetDataProtectionPolicy` | L0 | — | `sns:GetDataProtectionPolicy` | — | none | control |
 | `GetEndpointAttributes` | L0 | — | `sns:GetEndpointAttributes` | — | none | control |
 | `GetPlatformApplicationAttributes` | L0 | — | `sns:GetPlatformApplicationAttributes` | — | none | control |
-| `GetSMSAttributes` | L0 | — | `sns:GetSMSAttributes` | — | none | control |
+| `GetSMSAttributes` | L2 | ✔ | `sns:GetSMSAttributes` | custom | none | control |
 | `GetSMSSandboxAccountStatus` | L0 | — | `sns:GetSMSSandboxAccountStatus` | — | none | control |
 | `GetSubscriptionAttributes` | L2 | ✔ | `sns:GetSubscriptionAttributes` | subscription:Read | none | control |
 | `GetTopicAttributes` | L1 | ✔ | `sns:GetTopicAttributes` | topic:Read | none | control |
@@ -3815,14 +3815,14 @@ Simple Notification Service — `mcle-svc-aws-sns` — spec `specs/aws/api/sns.j
 | `ListSubscriptionsByTopic` | L2 | ✔ | `sns:ListSubscriptionsByTopic` | subscription:List | none | control |
 | `ListTagsForResource` | L2 | ✔ | `sns:ListTagsForResource` | topic:Read | none | control |
 | `ListTopics` | L1 | ✔ | `sns:ListTopics` | topic:List | none | control |
-| `OptInPhoneNumber` | L0 | — | `sns:OptInPhoneNumber` | — | none | control |
+| `OptInPhoneNumber` | L2 | ✔ | `sns:OptInPhoneNumber` | custom | none | control |
 | `Publish` | L2 | ✔ | `sns:Publish` | custom | none | data |
 | `PublishBatch` | L2 | ✔ | `sns:PublishBatch` | custom | none | data |
 | `PutDataProtectionPolicy` | L0 | — | `sns:PutDataProtectionPolicy` | — | none | control |
 | `RemovePermission` | L0 | — | `sns:RemovePermission` | — | none | control |
 | `SetEndpointAttributes` | L0 | — | `sns:SetEndpointAttributes` | — | none | control |
 | `SetPlatformApplicationAttributes` | L0 | — | `sns:SetPlatformApplicationAttributes` | — | none | control |
-| `SetSMSAttributes` | L0 | — | `sns:SetSMSAttributes` | — | none | control |
+| `SetSMSAttributes` | L2 | ✔ | `sns:SetSMSAttributes` | custom | none | control |
 | `SetSubscriptionAttributes` | L2 | ✔ | `sns:SetSubscriptionAttributes` | subscription:Update | none | control |
 | `SetTopicAttributes` | L2 | ✔ | `sns:SetTopicAttributes` | topic:Update | none | control |
 | `Subscribe` | L2 | ✔ | `sns:Subscribe` | subscription:Create | none | control |

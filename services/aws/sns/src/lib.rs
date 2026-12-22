@@ -4,22 +4,27 @@
 pub mod gen;
 
 mod publish;
+mod sms;
 
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
+use mcle_engine_mail::MailEngine;
 use mcle_engine_pubsub::Pusher;
 use mcle_engine_queue::QueueEngine;
 use mcle_sdk::{
-    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    CloudAdapter, CloudError, Host, Inspector, OpId, OpInput, OpMeta, OpOutput, RequestContext,
+    RouteTable, ServiceFacade, ServiceManifest, Store,
 };
 use std::sync::Arc;
 
 /// Topics and subscriptions are CRUD records. Publishing fans out through the filter policies
-/// to SQS queues (the queue engine) and HTTP endpoints (push delivery).
+/// to SQS queues (the queue engine) and HTTP endpoints (push delivery). Text messages go to
+/// the mail engine.
 pub struct Sns {
     generic: GenericCrudFacade,
     queues: QueueEngine,
     pusher: Pusher,
+    mail: MailEngine,
+    sms: Store<serde_json::Value>,
     host: Host,
 }
 
@@ -38,6 +43,8 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         queues: QueueEngine::new(host),
         pusher: Pusher::new(host),
+        mail: MailEngine::new(host),
+        sms: Store::new(host.state.clone(), "sns-sms-attributes"),
         host: host.clone(),
     });
     let handler = f.clone();
@@ -57,6 +64,9 @@ impl ServiceFacade for Sns {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(&self.mail)
     }
 
     async fn dispatch(

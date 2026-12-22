@@ -8,6 +8,7 @@
 # verifies(L2): azure/emaildata: Email_Send, Email_GetSendResult
 import base64
 import json
+import urllib.error
 import urllib.request
 
 import pytest
@@ -75,6 +76,13 @@ def test_resources(mcle, mgmt):
         domains.begin_create_or_update("rg", "nope", "x.example", {"location": "global", "properties": {
             "domainManagement": "CustomerManaged"}}).result()
     assert e.value.status_code == 404
+    request = urllib.request.Request(
+        f"{mcle}/subscriptions/{SUB}/resourceGroups/rg/providers/Microsoft.Communication/emailServices/mail-one"
+        "/domains/bad.example?api-version=2025-05-01", method="PUT", data=b'{"properties": "x"}',
+        headers={"content-type": "application/json", "authorization": "Bearer e30.eyJvaWQiOiJ0ZXN0In0."})
+    with pytest.raises(urllib.error.HTTPError) as bad:
+        urllib.request.urlopen(request)
+    assert bad.value.code == 400
     domains.begin_delete("rg", "mail-one", "corp.example").result()
     domains.begin_delete("rg", "mail-one", "AzureManagedDomain").result()
     email.begin_delete("rg", "mail-one").result()

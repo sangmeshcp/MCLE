@@ -169,6 +169,11 @@ impl ServiceFacade for Communication {
             .ok_or_else(|| CloudError::not_implemented("communication", meta.name))?;
         let id = arm_id(&input.path);
         let writes = matches!(binding.verb, CrudVerb::Upsert | CrudVerb::Update);
+        let properties = &input.body["properties"];
+        if writes && !(properties.is_null() || properties.is_object()) {
+            return Err(CloudError::invalid("properties must be an object.")
+                .with_code("InvalidRequestContent"));
+        }
         if binding.resource == DOMAIN && writes {
             let parent = id
                 .to_ascii_lowercase()

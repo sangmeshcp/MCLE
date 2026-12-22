@@ -10,6 +10,7 @@ serde.workspace = true
 serde_json.workspace = true
 mcle-cloud-aws.workspace = true
 mcle-engine-crud.workspace = true
+mcle-engine-mail.workspace = true
 mcle-engine-pubsub.workspace = true
 mcle-engine-queue.workspace = true
 mcle-sdk.workspace = true

@@ -31,6 +31,13 @@ Sending from anything else raises `MessageRejected`.
   in SES. A configuration set's SNS or EventBridge destination receives the events.
 - IAM applies to the `ses:` actions on the identity, template and configuration set ARNs.
 
+## Amazon SNS text messages
+
+`Publish` with `PhoneNumber` (E.164, up to 1600 characters) and publishing to a topic with
+`sms` subscriptions capture rows with `channel=sms`. `SetSMSAttributes` accepts
+`DefaultSMSType`, `DefaultSenderID` and `MonthlySpendLimit` (stored, not enforced); delivery
+status and usage report settings are not implemented. No number ever opts out by itself.
+
 ## Azure Communication Services
 
 Create an email service and a domain with the management API or Terraform, then send with

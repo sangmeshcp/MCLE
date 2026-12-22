@@ -2338,6 +2338,7 @@ dependencies = [
  "async-trait",
  "mcle-cloud-aws",
  "mcle-engine-crud",
+ "mcle-engine-mail",
  "mcle-engine-pubsub",
  "mcle-engine-queue",
  "mcle-sdk",

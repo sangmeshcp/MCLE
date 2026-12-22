@@ -18,6 +18,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Azure Communication Services Email** and **OCI Email Delivery** at L2: resources, senders and
   sending through the official SDKs, with captured messages in the mailbox. See
   [Email and SMS](docs/services/mail.md).
+- **SNS SMS** at L2: `Publish` to a phone number or an `sms` subscription, SMS attributes and the
+  opt-out operations. Text messages are captured in the mailbox.
 - **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
   Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a
   Rust test. Their `assert_no_gaps` fails a test whose code called something MCLE does not

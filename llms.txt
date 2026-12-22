@@ -54,7 +54,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Secrets Manager (`secretsmanager`): 10 of 26 operations at L2 or above, 3 at L1
 - Simple Email Service (`ses`): 19 of 71 operations at L2 or above, 0 at L1
 - Simple Email Service v2 (`sesv2`): 29 of 119 operations at L2 or above, 0 at L1
-- Simple Notification Service (`sns`): 12 of 42 operations at L2 or above, 4 at L1
+- Simple Notification Service (`sns`): 16 of 42 operations at L2 or above, 4 at L1
 - Simple Queue Service (`sqs`): 20 of 23 operations at L2 or above, 0 at L1
 - Systems Manager (Parameter Store) (`ssm`): 13 of 154 operations at L2 or above, 0 at L1
 - Security Token Service (`sts`): 4 of 15 operations at L2 or above, 0 at L1
