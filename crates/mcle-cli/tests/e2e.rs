@@ -569,3 +569,81 @@ curl -sf -X POST "$MCLE_ENDPOINT/" \
 
     std::fs::remove_dir_all(dir).ok();
 }
+
+#[tokio::test]
+async fn requests_are_sandbox_scoped_and_hold_no_secrets() {
+    let s = all(IamMode::Audit).await;
+    let one = ("x-mcle-sandbox", "one");
+    let auth = (
+        "authorization",
+        "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/secretsmanager/aws4_request, \
+         SignedHeaders=host, Signature=sig456",
+    );
+    s.request(
+        "POST",
+        "/",
+        &[SM_CREATE, JSON11, one, auth],
+        r#"{"Name":"db","SecretString":"hunter2"}"#,
+    )
+    .await;
+    s.request(
+        "POST",
+        "/?X-Amz-Signature=sig123",
+        &[("x-amz-target", "secretsmanager.ListSecrets"), JSON11, one],
+        "{}",
+    )
+    .await;
+    s.request("POST", "/", &[SM_CREATE, JSON11], r#"{"Name":"other"}"#)
+        .await;
+
+    let get = |path: &'static str, sandbox: &'static str| {
+        let s = &s;
+        async move {
+            s.request("GET", path, &[("x-mcle-sandbox", sandbox)], "")
+                .await
+        }
+    };
+    let log = get("/_mcle/requests", "one").await;
+    let text = log.text();
+    for secret in ["hunter2", "sig123", "sig456", "AKID", "Signature", "other"] {
+        assert!(!text.contains(secret), "{secret} in {text}");
+    }
+    let rows = log.json();
+    let ops: Vec<&str> = rows
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["op"].as_str().unwrap())
+        .collect();
+    assert_eq!(ops, ["CreateSecret", "ListSecrets"]);
+    assert_eq!(rows[0]["level"], "L2");
+    assert_eq!(rows[0]["status"], 200);
+    assert!(rows[0]["principal"].as_str().unwrap().starts_with("arn:"));
+    assert_eq!(
+        get("/_mcle/requests", "default")
+            .await
+            .json()
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    let filtered = get("/_mcle/requests?op=ListSecrets&limit=1", "one").await;
+    assert_eq!(filtered.json().as_array().unwrap().len(), 1);
+    assert_eq!(get("/_mcle/requests?nope=1", "one").await.status, 400);
+    assert_eq!(get("/_mcle/mailbox", "one").await.json(), json!([]));
+
+    s.request("POST", "/_mcle/reset", &[one], "").await;
+    assert_eq!(get("/_mcle/requests", "one").await.json(), json!([]));
+    // Without a host binary there is nothing to seed with.
+    assert_eq!(
+        s.request("POST", "/_mcle/seed", &[], "{}").await.status,
+        501
+    );
+    assert_eq!(
+        s.request("POST", "/_mcle/reset?init=1", &[], "")
+            .await
+            .status,
+        501
+    );
+}

@@ -33,6 +33,27 @@ described with each service under [Services](services/index.md).
 | `--no-dns` | `MCLE_NO_DNS` | off | Do not serve DNS. |
 | `--otlp-endpoint` | `MCLE_OTLP_ENDPOINT` | — | Export ingested logs, metrics and traces over OTLP/HTTP (JSON) to this `http://` collector (see [Logs, metrics and alarms](services/telemetry.md#logs-metrics-and-alarms)). |
 
+## Background instances
+
+`mcle start -d` takes the server settings above, plus:
+
+| Flag | Default | Description |
+|---|---|---|
+| `-d`, `--detach` | off | Run in the background and return once ready. |
+| `--name` | `default` | Instance name, used by `stop`, `status`, `logs`, `exec` and `inspect`. |
+| `--wait-timeout` | `60` | Seconds to wait for readiness before giving up (exit code `4`). |
+
+Each instance keeps its process ID, ports, client variables and log in
+`$XDG_DATA_HOME/mcle/run/<name>/` (default `~/.local/share/mcle/run/<name>/`), readable only
+by you. `mcle stop` signals a process only when its command line shows it is that instance, so
+state left behind by a crash never affects a process that reused the ID. `mcle status` exits
+`0` only when the instance answers; `--json` prints its state and ports.
+
+`mcle exec` and `mcle inspect` choose their instance in this order: `--url`, `--name`,
+`MCLE_ENDPOINT`, the running instance `default`, then `http://localhost:4700`.
+
+## Other commands
+
 `mcle run` and `mcle tf` add coverage settings ([Testing and CI](testing.md)). `mcle tf` also
 adds Terraform settings ([Terraform](terraform.md)).
 
@@ -137,12 +158,46 @@ on the default sandbox ([Sandboxes](testing.md#sandboxes)).
 | `GET /_mcle/env?format=sh\|json&cloud=<cloud>` | The variables `mcle env` prints. |
 | `GET /_mcle/ca.pem` | The local CA certificate. |
 | `POST /_mcle/reset` | Delete all resources (in the sandbox, or everywhere). |
+| `POST /_mcle/reset?init=1` | The same, then run the startup seed files and init hooks again (see [Seeding](#seeding-and-resetting)). |
+| `POST /_mcle/seed` | Apply a seed document (JSON or YAML) to the sandbox. |
+| `GET /_mcle/requests` | Recent API calls (see [Inspection](#inspection)). |
+| `GET /_mcle/mailbox` | Mail the emulator accepted. Always `[]` until a mail service exists. |
 | `GET /_mcle/state/export`, `POST /_mcle/state/import` | Export or import a state snapshot. |
 | `POST /_mcle/sandboxes`, `GET /_mcle/sandboxes`, `DELETE /_mcle/sandboxes/<id>` | Manage sandboxes. |
 | `GET`, `POST`, `PUT`, `DELETE /_mcle/faults` | Read, add, replace or clear fault rules. |
 | `GET /_mcle/report?format=md\|json\|junit` | Coverage report. |
 | `GET /_mcle/lro`, `GET /_mcle/lro/<id>` | Long-running operations. |
 | `GET /_mcle/iam/explain?request_id=<id>` | The IAM decision for a request. |
+
+### Seeding and resetting
+
+`POST /_mcle/seed` takes the same document as `--seed-file`. It rejects unknown keys, and its
+`requests` cannot call `/_mcle`:
+
+```sh
+curl --data-binary @mcle.seed.yaml http://localhost:4700/_mcle/seed
+```
+
+`POST /_mcle/reset?init=1` without a sandbox header resets everything, then repeats
+`--state-import`, `--seed-file` and `--init-dir`, including its shell scripts. With the header
+it resets one sandbox and applies only the declarative seeds to it. State snapshots and shell
+scripts are listed under `init.skipped`, because they cannot be confined to a sandbox.
+
+### Inspection
+
+`GET /_mcle/requests` returns the sandbox's newest calls, oldest first, each with `time`,
+`request_id`, `cloud`, `service`, `op`, `level`, `status`, `outcome`, `principal`, `resource`
+and `duration_ms`. Filter with `cloud`, `service`, `op`, `level`, `status`, `outcome`,
+`principal` or `request_id`; `limit` defaults to 100. MCLE keeps the last 5000 calls across
+all sandboxes. It records no bodies, headers, query strings, credentials or secret values.
+Calls on the Kafka, AMQP, registry and DNS ports are not recorded.
+
+```sh
+mcle inspect requests --service sqs
+mcle inspect requests --sandbox "$MCLE_SANDBOX" --json
+```
+
+Without a sandbox header this shows the default sandbox only.
 
 The management API is stable in shape but may gain fields before 1.0. Breaking changes are
 listed in the [changelog](../CHANGELOG.md).

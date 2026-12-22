@@ -1356,6 +1356,7 @@ name = "mcle-cli"
 version = "0.1.1"
 dependencies = [
  "anyhow",
+ "async-trait",
  "base64 0.22.1",
  "bytes",
  "clap",
@@ -1376,6 +1377,7 @@ dependencies = [
  "mcle-wire-kafka",
  "mcle-wire-oci-distribution",
  "rsa",
+ "serde",
  "serde_json",
  "tokio",
  "tracing",
@@ -1647,6 +1649,7 @@ dependencies = [
 name = "mcle-gateway"
 version = "0.1.1"
 dependencies = [
+ "async-trait",
  "bytes",
  "http",
  "http-body-util",

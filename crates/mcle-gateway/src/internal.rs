@@ -144,14 +144,23 @@ pub(crate) async fn handle(
                 )
             }
         }
-        ("POST", ["reset"]) => {
-            gw.host.state.reset(sandbox.as_ref());
-            gw.coverage.reset(sandbox.as_ref().map(|s| s.0.as_str()));
-            json_resp(
-                200,
-                json!({"reset": sandbox.map(|s| s.0).unwrap_or_else(|| "all".into())}),
-            )
+        ("POST", ["reset"]) => reset(gw, sandbox, qv("init")).await,
+        ("POST", ["seed"]) => {
+            let Some(p) = gw.provisioner.get() else {
+                return plain(501, "this instance cannot seed");
+            };
+            let Ok(doc) = std::str::from_utf8(&raw) else {
+                return plain(400, "the seed document is not UTF-8");
+            };
+            let sb = sandbox.unwrap_or_default();
+            match p.seed(doc, &sb).await {
+                Ok(()) => json_resp(200, json!({"seeded": sb.0})),
+                Err(e) => plain(400, &e),
+            }
         }
+        ("GET", ["requests"]) => requests(gw, sandbox.unwrap_or_default(), &q),
+        // Filled once a mail service exists.
+        ("GET", ["mailbox"]) => json_resp(200, json!([])),
         ("GET", ["state", "export"]) => {
             match serde_json::to_value(mcle_persist::export(&*gw.host.state)) {
                 Ok(v) => json_resp(200, v),
@@ -222,6 +231,7 @@ pub(crate) async fn handle(
             Some(sb) => {
                 gw.host.state.reset(Some(&sb.id));
                 gw.coverage.reset(Some(&sb.id.0));
+                gw.requests.reset(Some(&sb.id.0));
                 json_resp(200, json!({"deleted": sb.id}))
             }
             None => plain(404, "no such sandbox"),
@@ -304,4 +314,61 @@ pub(crate) async fn handle(
         ),
         _ => plain(404, &format!("unknown internal endpoint {m} {}", head.path)),
     }
+}
+
+async fn reset(
+    gw: &Gateway,
+    sandbox: Option<SandboxId>,
+    init: Option<&str>,
+) -> Response<Full<Bytes>> {
+    let provisioner = match init {
+        None | Some("0" | "false") => None,
+        Some("" | "1" | "true") => match gw.provisioner.get() {
+            Some(p) => Some(p),
+            None => return plain(501, "this instance has no init hooks"),
+        },
+        Some(other) => return plain(400, &format!("bad init value `{other}` (use 1 or 0)")),
+    };
+    let id = sandbox.as_ref().map(|s| s.0.as_str());
+    gw.host.state.reset(sandbox.as_ref());
+    gw.coverage.reset(id);
+    gw.requests.reset(id);
+    let mut out = json!({"reset": id.unwrap_or("all")});
+    if let Some(p) = provisioner {
+        match p.init(sandbox.as_ref()).await {
+            Ok(skipped) => out["init"] = json!({"skipped": skipped}),
+            Err(e) => return plain(500, &format!("reset done, but init failed: {e}")),
+        }
+    }
+    json_resp(200, out)
+}
+
+fn requests(gw: &Gateway, sandbox: SandboxId, q: &[(String, String)]) -> Response<Full<Bytes>> {
+    let mut limit = 100;
+    let mut filters = Vec::new();
+    for (k, v) in q {
+        match k.as_str() {
+            "sandbox" => {}
+            "limit" => match v.parse::<usize>() {
+                Ok(n) => limit = n,
+                Err(_) => return plain(400, &format!("bad limit `{v}`")),
+            },
+            "cloud" | "service" | "op" | "level" | "status" | "outcome" | "principal"
+            | "request_id" => filters.push((k.as_str(), v.as_str())),
+            _ => return plain(400, &format!("unknown filter `{k}`")),
+        }
+    }
+    let records = gw.requests.recent(&sandbox.0, limit, |r| {
+        filters.iter().all(|&(k, v)| match k {
+            "cloud" => r.cloud == v,
+            "service" => r.service == v,
+            "op" => r.op == v,
+            "level" => r.level.to_string().eq_ignore_ascii_case(v),
+            "status" => r.status.to_string() == v,
+            "outcome" => r.outcome == v,
+            "principal" => r.principal == v,
+            _ => r.request_id == v,
+        })
+    });
+    json_resp(200, serde_json::to_value(records).unwrap_or(Value::Null))
 }

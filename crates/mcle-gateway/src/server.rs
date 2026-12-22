@@ -61,6 +61,8 @@ pub struct Gateway {
     pub(crate) iam: IamEngine,
     pub(crate) faults: FaultSet,
     pub(crate) coverage: CoverageRecorder,
+    pub(crate) requests: crate::requests::RequestLog,
+    pub(crate) provisioner: std::sync::OnceLock<Arc<dyn crate::Provisioner>>,
     pub(crate) sandboxes: SandboxRegistry,
     pub(crate) config: GatewayConfig,
     pub(crate) ready: AtomicBool,
@@ -104,6 +106,8 @@ impl Gateway {
             iam,
             faults: FaultSet::default(),
             coverage: CoverageRecorder::default(),
+            requests: Default::default(),
+            provisioner: Default::default(),
             sandboxes: SandboxRegistry::default(),
             config,
             ready: AtomicBool::new(false),
@@ -133,6 +137,26 @@ impl Gateway {
 
     pub fn host(&self) -> &Host {
         &self.host
+    }
+
+    /// Enables seeding through the management API. Only the first call takes effect.
+    pub fn set_provisioner(&self, p: Arc<dyn crate::Provisioner>) {
+        let _ = self.provisioner.set(p);
+    }
+
+    /// Records a handled call for the coverage report and `/_mcle/requests`.
+    pub(crate) fn record(
+        &self,
+        entry: mcle_core::coverage::CoverageEntry,
+        principal: &str,
+        resource: Option<&str>,
+        started: std::time::Instant,
+    ) {
+        let duration_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+        let now = self.host.clock.now();
+        self.requests
+            .push(&entry, principal, resource, now, duration_ms);
+        self.coverage.record(entry);
     }
 
     pub fn coverage(&self) -> &CoverageRecorder {
@@ -226,6 +250,7 @@ impl Gateway {
                     for sb in reaper.sandboxes.expire(reaper.host.clock.now()) {
                         reaper.host.state.reset(Some(&sb));
                         reaper.coverage.reset(Some(&sb.0));
+                        reaper.requests.reset(Some(&sb.0));
                     }
                 }
             });
