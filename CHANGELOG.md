@@ -11,6 +11,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 - Lambda: concurrent changes to one function's aliases, versions, permissions and tags no
   longer overwrite each other.
+- IAM: concurrent changes to one role's or user's policies no longer overwrite each other.
 
 ### Added
 

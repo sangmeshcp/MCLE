@@ -19,6 +19,8 @@ const NS: &str = "https://iam.amazonaws.com/doc/2010-05-08/";
 pub struct Iam {
     generic: GenericCrudFacade,
     host: Host,
+    /// Held while a role, user or group record is read, changed and written back.
+    records: std::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -35,6 +37,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         host: host.clone(),
+        records: Default::default(),
     })
 }
 
@@ -159,6 +162,7 @@ impl Iam {
     }
 
     fn custom(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
+        let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
         let (kind, name_field) = principal_kind(op);
         Ok(match op {
             "GetPolicyVersion" => {
