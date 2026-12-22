@@ -1,7 +1,10 @@
 #![forbid(unsafe_code)]
 
+pub mod apigw;
 pub mod authz;
 pub mod cbor;
+pub mod egress;
+pub mod http_event;
 pub mod keys;
 pub mod orgs;
 pub mod query;
@@ -43,9 +46,11 @@ pub fn adapter(host: &Host) -> Arc<dyn CloudAdapter> {
 static RULES: &[DetectionRule] = &[
     DetectionRule::HostSuffix(".amazonaws.com"),
     DetectionRule::HostContains(".amazonaws."),
+    DetectionRule::HostContains(".execute-api."),
     DetectionRule::AuthPrefix("AWS4-HMAC-SHA256"),
     DetectionRule::Header("x-amz-target"),
     DetectionRule::PathPrefix("/latest/"),
+    DetectionRule::PathPrefix(apigw::PREFIX),
 ];
 
 pub fn default_code(kind: ErrorKind) -> &'static str {
@@ -187,6 +192,11 @@ impl CloudAdapter for AwsAdapter {
     }
 
     fn normalize_head(&self, head: RequestHead) -> RequestHead {
+        if let Some(host) = apigw::api_host(&head.host) {
+            let mut head = head;
+            head.path = format!("{}{host}{}", apigw::PREFIX, head.path);
+            return head;
+        }
         match http_endpoint(&head.host) {
             Some(host) => {
                 let mut head = head;
@@ -206,6 +216,8 @@ impl CloudAdapter for AwsAdapter {
             action: body.get("Action").and_then(Value::as_str),
             service_hint: if head.path.starts_with(HTTP_ENDPOINTS) {
                 Some("httpendpoints")
+            } else if head.path.starts_with(apigw::PREFIX) {
+                Some(apigw::DATA_SERVICE)
             } else if is_classic_elb(head, body) {
                 // Classic ELB shares `elasticloadbalancing` with ELBv2, which must not
                 // answer for it.
@@ -338,6 +350,10 @@ impl CloudAdapter for AwsAdapter {
     }
 
     fn render_error(&self, ctx: &RequestContext, protocol: &str, err: &CloudError) -> OpOutput {
+        // A function that does not permit API Gateway is an integration failure to the caller.
+        if ctx.service == apigw::DATA_SERVICE && err.details.get("iamDenied").is_some() {
+            return http_event::plain(500, "application/json", apigw::INTERNAL_ERROR);
+        }
         let denied = iam_denial(err, protocol, ctx);
         let err = denied.as_ref().unwrap_or(err);
         let code = if err.code.is_empty() {

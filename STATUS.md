@@ -11,6 +11,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
 | aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 45 | 0 | 10 | 0 | 55/55 |
+| aws | [API Gateway REST APIs](#aws-apigateway) | T1 | custom | 124 | 66 | 0 | 58 | 0 | 124/124 |
+| aws | [API Gateway HTTP APIs](#aws-apigatewayv2) | T1 | custom | 103 | 69 | 0 | 34 | 0 | 103/103 |
 | aws | [AppConfig](#aws-appconfig) | T0 | custom | 56 | 25 | 0 | 31 | 0 | 56/56 |
 | aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 1 | 12 | 0 | 14/14 |
@@ -27,6 +29,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [ElastiCache](#aws-elasticache) | T0 | custom | 77 | 41 | 0 | 36 | 0 | 77/77 |
 | aws | [Elastic Load Balancing v2](#aws-elbv2) | T0 | custom | 51 | 28 | 0 | 23 | 0 | 51/51 |
 | aws | [EventBridge](#aws-events) | T0 | custom | 57 | 46 | 0 | 11 | 0 | 57/57 |
+| aws | [API Gateway invoke URLs](#aws-executeapi) | T1 | custom | 14 | 0 | 0 | 14 | 0 | 14/14 |
 | aws | [Application Load Balancer and Lambda function URL endpoints](#aws-httpendpoints) | T1 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
 | aws | [IAM](#aws-iam) | T0 | custom | 210 | 154 | 0 | 56 | 0 | 210/210 |
 | aws | [EC2 Instance Metadata Service (IMDSv2)](#aws-imds) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
@@ -239,6 +242,247 @@ Certificate Manager — `mcle-svc-aws-acm` — spec `specs/aws/api/acm.json` (sm
 | `UpdateCertificateOptions` | L2 | ✔ | `acm:UpdateCertificateOptions` | certificate:Update | none | control |
 | `UpdateMemberCertificateAuthority` | L0 | — | `acm:UpdateMemberCertificateAuthority` | — | none | control |
 | `UpdateMemberCertificateOptions` | L0 | — | `acm:UpdateMemberCertificateOptions` | — | none | control |
+
+### aws-apigateway
+
+API Gateway REST APIs — `mcle-svc-aws-apigateway` — spec `specs/aws/api/apigateway.json` (smithy, aws/api-models-aws@79d181d32e98412be91ee2ce97236ea94581ca07 @ 2015-07-09), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateApiKey` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateAuthorizer` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateBasePathMapping` | L0 | — | `apigateway:CreateBasePathMapping` | — | none | control |
+| `CreateDeployment` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateDocumentationPart` | L0 | — | `apigateway:CreateDocumentationPart` | — | none | control |
+| `CreateDocumentationVersion` | L0 | — | `apigateway:CreateDocumentationVersion` | — | none | control |
+| `CreateDomainName` | L0 | — | `apigateway:CreateDomainName` | — | none | control |
+| `CreateDomainNameAccessAssociation` | L0 | — | `apigateway:CreateDomainNameAccessAssociation` | — | none | control |
+| `CreateModel` | L0 | — | `apigateway:CreateModel` | — | none | control |
+| `CreateRequestValidator` | L0 | — | `apigateway:CreateRequestValidator` | — | none | control |
+| `CreateResource` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateRestApi` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateStage` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateUsagePlan` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateUsagePlanKey` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateVpcLink` | L0 | — | `apigateway:CreateVpcLink` | — | none | control |
+| `DeleteApiKey` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteAuthorizer` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteBasePathMapping` | L0 | — | `apigateway:DeleteBasePathMapping` | — | none | control |
+| `DeleteClientCertificate` | L0 | — | `apigateway:DeleteClientCertificate` | — | none | control |
+| `DeleteDeployment` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteDocumentationPart` | L0 | — | `apigateway:DeleteDocumentationPart` | — | none | control |
+| `DeleteDocumentationVersion` | L0 | — | `apigateway:DeleteDocumentationVersion` | — | none | control |
+| `DeleteDomainName` | L0 | — | `apigateway:DeleteDomainName` | — | none | control |
+| `DeleteDomainNameAccessAssociation` | L0 | — | `apigateway:DeleteDomainNameAccessAssociation` | — | none | control |
+| `DeleteGatewayResponse` | L0 | — | `apigateway:DeleteGatewayResponse` | — | none | control |
+| `DeleteIntegration` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteIntegrationResponse` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteMethod` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteMethodResponse` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteModel` | L0 | — | `apigateway:DeleteModel` | — | none | control |
+| `DeleteRequestValidator` | L0 | — | `apigateway:DeleteRequestValidator` | — | none | control |
+| `DeleteResource` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteRestApi` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteStage` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteUsagePlan` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteUsagePlanKey` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteVpcLink` | L0 | — | `apigateway:DeleteVpcLink` | — | none | control |
+| `FlushStageAuthorizersCache` | L0 | — | `apigateway:FlushStageAuthorizersCache` | — | none | control |
+| `FlushStageCache` | L0 | — | `apigateway:FlushStageCache` | — | none | control |
+| `GenerateClientCertificate` | L0 | — | `apigateway:GenerateClientCertificate` | — | none | control |
+| `GetAccount` | L0 | — | `apigateway:GetAccount` | — | none | control |
+| `GetApiKey` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetApiKeys` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetAuthorizer` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetAuthorizers` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetBasePathMapping` | L0 | — | `apigateway:GetBasePathMapping` | — | none | control |
+| `GetBasePathMappings` | L0 | — | `apigateway:GetBasePathMappings` | — | none | control |
+| `GetClientCertificate` | L0 | — | `apigateway:GetClientCertificate` | — | none | control |
+| `GetClientCertificates` | L0 | — | `apigateway:GetClientCertificates` | — | none | control |
+| `GetDeployment` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetDeployments` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetDocumentationPart` | L0 | — | `apigateway:GetDocumentationPart` | — | none | control |
+| `GetDocumentationParts` | L0 | — | `apigateway:GetDocumentationParts` | — | none | control |
+| `GetDocumentationVersion` | L0 | — | `apigateway:GetDocumentationVersion` | — | none | control |
+| `GetDocumentationVersions` | L0 | — | `apigateway:GetDocumentationVersions` | — | none | control |
+| `GetDomainName` | L0 | — | `apigateway:GetDomainName` | — | none | control |
+| `GetDomainNameAccessAssociations` | L0 | — | `apigateway:GetDomainNameAccessAssociations` | — | none | control |
+| `GetDomainNames` | L0 | — | `apigateway:GetDomainNames` | — | none | control |
+| `GetExport` | L0 | — | `apigateway:GetExport` | — | none | control |
+| `GetGatewayResponse` | L0 | — | `apigateway:GetGatewayResponse` | — | none | control |
+| `GetGatewayResponses` | L0 | — | `apigateway:GetGatewayResponses` | — | none | control |
+| `GetIntegration` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetIntegrationResponse` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetMethod` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetMethodResponse` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetModel` | L0 | — | `apigateway:GetModel` | — | none | control |
+| `GetModelTemplate` | L0 | — | `apigateway:GetModelTemplate` | — | none | control |
+| `GetModels` | L0 | — | `apigateway:GetModels` | — | none | control |
+| `GetRequestValidator` | L0 | — | `apigateway:GetRequestValidator` | — | none | control |
+| `GetRequestValidators` | L0 | — | `apigateway:GetRequestValidators` | — | none | control |
+| `GetResource` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetResources` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetRestApi` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetRestApis` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetSdk` | L0 | — | `apigateway:GetSdk` | — | none | control |
+| `GetSdkType` | L0 | — | `apigateway:GetSdkType` | — | none | control |
+| `GetSdkTypes` | L0 | — | `apigateway:GetSdkTypes` | — | none | control |
+| `GetStage` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetStages` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetTags` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetUsage` | L0 | — | `apigateway:GetUsage` | — | none | control |
+| `GetUsagePlan` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetUsagePlanKey` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetUsagePlanKeys` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetUsagePlans` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetVpcLink` | L0 | — | `apigateway:GetVpcLink` | — | none | control |
+| `GetVpcLinks` | L0 | — | `apigateway:GetVpcLinks` | — | none | control |
+| `ImportApiKeys` | L0 | — | `apigateway:ImportApiKeys` | — | none | control |
+| `ImportDocumentationParts` | L0 | — | `apigateway:ImportDocumentationParts` | — | none | control |
+| `ImportRestApi` | L0 | — | `apigateway:ImportRestApi` | — | none | control |
+| `PutGatewayResponse` | L0 | — | `apigateway:PutGatewayResponse` | — | none | control |
+| `PutIntegration` | L2 | ✔ | `apigateway:PUT` | custom | none | control |
+| `PutIntegrationResponse` | L2 | ✔ | `apigateway:PUT` | custom | none | control |
+| `PutMethod` | L2 | ✔ | `apigateway:PUT` | custom | none | control |
+| `PutMethodResponse` | L2 | ✔ | `apigateway:PUT` | custom | none | control |
+| `PutRestApi` | L0 | — | `apigateway:PutRestApi` | — | none | control |
+| `RejectDomainNameAccessAssociation` | L0 | — | `apigateway:RejectDomainNameAccessAssociation` | — | none | control |
+| `TagResource` | L2 | ✔ | `apigateway:PUT` | custom | none | control |
+| `TestInvokeAuthorizer` | L0 | — | `apigateway:TestInvokeAuthorizer` | — | none | control |
+| `TestInvokeMethod` | L0 | — | `apigateway:TestInvokeMethod` | — | none | control |
+| `UntagResource` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `UpdateAccount` | L0 | — | `apigateway:UpdateAccount` | — | none | control |
+| `UpdateApiKey` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateAuthorizer` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateBasePathMapping` | L0 | — | `apigateway:UpdateBasePathMapping` | — | none | control |
+| `UpdateClientCertificate` | L0 | — | `apigateway:UpdateClientCertificate` | — | none | control |
+| `UpdateDeployment` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateDocumentationPart` | L0 | — | `apigateway:UpdateDocumentationPart` | — | none | control |
+| `UpdateDocumentationVersion` | L0 | — | `apigateway:UpdateDocumentationVersion` | — | none | control |
+| `UpdateDomainName` | L0 | — | `apigateway:UpdateDomainName` | — | none | control |
+| `UpdateGatewayResponse` | L0 | — | `apigateway:UpdateGatewayResponse` | — | none | control |
+| `UpdateIntegration` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateIntegrationResponse` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateMethod` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateMethodResponse` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateModel` | L0 | — | `apigateway:UpdateModel` | — | none | control |
+| `UpdateRequestValidator` | L0 | — | `apigateway:UpdateRequestValidator` | — | none | control |
+| `UpdateResource` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateRestApi` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateStage` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateUsage` | L0 | — | `apigateway:UpdateUsage` | — | none | control |
+| `UpdateUsagePlan` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateVpcLink` | L0 | — | `apigateway:UpdateVpcLink` | — | none | control |
+
+### aws-apigatewayv2
+
+API Gateway HTTP APIs — `mcle-svc-aws-apigatewayv2` — spec `specs/aws/api/apigatewayv2.json` (smithy, aws/api-models-aws@79d181d32e98412be91ee2ce97236ea94581ca07 @ 2018-11-29), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateApi` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateApiMapping` | L0 | — | `apigateway:CreateApiMapping` | — | none | control |
+| `CreateAuthorizer` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateDeployment` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateDomainName` | L0 | — | `apigateway:CreateDomainName` | — | none | control |
+| `CreateIntegration` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateIntegrationResponse` | L0 | — | `apigateway:CreateIntegrationResponse` | — | none | control |
+| `CreateModel` | L0 | — | `apigateway:CreateModel` | — | none | control |
+| `CreatePortal` | L0 | — | `apigateway:CreatePortal` | — | none | control |
+| `CreatePortalProduct` | L0 | — | `apigateway:CreatePortalProduct` | — | none | control |
+| `CreateProductPage` | L0 | — | `apigateway:CreateProductPage` | — | none | control |
+| `CreateProductRestEndpointPage` | L0 | — | `apigateway:CreateProductRestEndpointPage` | — | none | control |
+| `CreateRoute` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateRouteResponse` | L0 | — | `apigateway:CreateRouteResponse` | — | none | control |
+| `CreateRoutingRule` | L0 | — | `apigateway:CreateRoutingRule` | — | none | control |
+| `CreateStage` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateVpcLink` | L0 | — | `apigateway:CreateVpcLink` | — | none | control |
+| `DeleteAccessLogSettings` | L0 | — | `apigateway:DeleteAccessLogSettings` | — | none | control |
+| `DeleteApi` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteApiMapping` | L0 | — | `apigateway:DeleteApiMapping` | — | none | control |
+| `DeleteAuthorizer` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteCorsConfiguration` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteDeployment` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteDomainName` | L0 | — | `apigateway:DeleteDomainName` | — | none | control |
+| `DeleteIntegration` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteIntegrationResponse` | L0 | — | `apigateway:DeleteIntegrationResponse` | — | none | control |
+| `DeleteModel` | L0 | — | `apigateway:DeleteModel` | — | none | control |
+| `DeletePortal` | L0 | — | `apigateway:DeletePortal` | — | none | control |
+| `DeletePortalProduct` | L0 | — | `apigateway:DeletePortalProduct` | — | none | control |
+| `DeletePortalProductSharingPolicy` | L0 | — | `apigateway:DeletePortalProductSharingPolicy` | — | none | control |
+| `DeleteProductPage` | L0 | — | `apigateway:DeleteProductPage` | — | none | control |
+| `DeleteProductRestEndpointPage` | L0 | — | `apigateway:DeleteProductRestEndpointPage` | — | none | control |
+| `DeleteRoute` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteRouteRequestParameter` | L0 | — | `apigateway:DeleteRouteRequestParameter` | — | none | control |
+| `DeleteRouteResponse` | L0 | — | `apigateway:DeleteRouteResponse` | — | none | control |
+| `DeleteRouteSettings` | L0 | — | `apigateway:DeleteRouteSettings` | — | none | control |
+| `DeleteRoutingRule` | L0 | — | `apigateway:DeleteRoutingRule` | — | none | control |
+| `DeleteStage` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteVpcLink` | L0 | — | `apigateway:DeleteVpcLink` | — | none | control |
+| `DisablePortal` | L0 | — | `apigateway:DisablePortal` | — | none | control |
+| `ExportApi` | L0 | — | `apigateway:ExportApi` | — | none | control |
+| `GetApi` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetApiMapping` | L0 | — | `apigateway:GetApiMapping` | — | none | control |
+| `GetApiMappings` | L0 | — | `apigateway:GetApiMappings` | — | none | control |
+| `GetApis` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetAuthorizer` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetAuthorizers` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetDeployment` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetDeployments` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetDomainName` | L0 | — | `apigateway:GetDomainName` | — | none | control |
+| `GetDomainNames` | L0 | — | `apigateway:GetDomainNames` | — | none | control |
+| `GetIntegration` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetIntegrationResponse` | L0 | — | `apigateway:GetIntegrationResponse` | — | none | control |
+| `GetIntegrationResponses` | L0 | — | `apigateway:GetIntegrationResponses` | — | none | control |
+| `GetIntegrations` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetModel` | L0 | — | `apigateway:GetModel` | — | none | control |
+| `GetModelTemplate` | L0 | — | `apigateway:GetModelTemplate` | — | none | control |
+| `GetModels` | L0 | — | `apigateway:GetModels` | — | none | control |
+| `GetPortal` | L0 | — | `apigateway:GetPortal` | — | none | control |
+| `GetPortalProduct` | L0 | — | `apigateway:GetPortalProduct` | — | none | control |
+| `GetPortalProductSharingPolicy` | L0 | — | `apigateway:GetPortalProductSharingPolicy` | — | none | control |
+| `GetProductPage` | L0 | — | `apigateway:GetProductPage` | — | none | control |
+| `GetProductRestEndpointPage` | L0 | — | `apigateway:GetProductRestEndpointPage` | — | none | control |
+| `GetRoute` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetRouteResponse` | L0 | — | `apigateway:GetRouteResponse` | — | none | control |
+| `GetRouteResponses` | L0 | — | `apigateway:GetRouteResponses` | — | none | control |
+| `GetRoutes` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetRoutingRule` | L0 | — | `apigateway:GetRoutingRule` | — | none | control |
+| `GetStage` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetStages` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetTags` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetVpcLink` | L0 | — | `apigateway:GetVpcLink` | — | none | control |
+| `GetVpcLinks` | L0 | — | `apigateway:GetVpcLinks` | — | none | control |
+| `ImportApi` | L0 | — | `apigateway:ImportApi` | — | none | control |
+| `ListPortalProducts` | L0 | — | `apigateway:ListPortalProducts` | — | none | control |
+| `ListPortals` | L0 | — | `apigateway:ListPortals` | — | none | control |
+| `ListProductPages` | L0 | — | `apigateway:ListProductPages` | — | none | control |
+| `ListProductRestEndpointPages` | L0 | — | `apigateway:ListProductRestEndpointPages` | — | none | control |
+| `ListRoutingRules` | L0 | — | `apigateway:ListRoutingRules` | — | none | control |
+| `PreviewPortal` | L0 | — | `apigateway:PreviewPortal` | — | none | control |
+| `PublishPortal` | L0 | — | `apigateway:PublishPortal` | — | none | control |
+| `PutPortalProductSharingPolicy` | L0 | — | `apigateway:PutPortalProductSharingPolicy` | — | none | control |
+| `PutRoutingRule` | L0 | — | `apigateway:PutRoutingRule` | — | none | control |
+| `ReimportApi` | L0 | — | `apigateway:ReimportApi` | — | none | control |
+| `ResetAuthorizersCache` | L0 | — | `apigateway:ResetAuthorizersCache` | — | none | control |
+| `TagResource` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `UpdateApi` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateApiMapping` | L0 | — | `apigateway:UpdateApiMapping` | — | none | control |
+| `UpdateAuthorizer` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateDeployment` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateDomainName` | L0 | — | `apigateway:UpdateDomainName` | — | none | control |
+| `UpdateIntegration` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateIntegrationResponse` | L0 | — | `apigateway:UpdateIntegrationResponse` | — | none | control |
+| `UpdateModel` | L0 | — | `apigateway:UpdateModel` | — | none | control |
+| `UpdatePortal` | L0 | — | `apigateway:UpdatePortal` | — | none | control |
+| `UpdatePortalProduct` | L0 | — | `apigateway:UpdatePortalProduct` | — | none | control |
+| `UpdateProductPage` | L0 | — | `apigateway:UpdateProductPage` | — | none | control |
+| `UpdateProductRestEndpointPage` | L0 | — | `apigateway:UpdateProductRestEndpointPage` | — | none | control |
+| `UpdateRoute` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateRouteResponse` | L0 | — | `apigateway:UpdateRouteResponse` | — | none | control |
+| `UpdateStage` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateVpcLink` | L0 | — | `apigateway:UpdateVpcLink` | — | none | control |
 
 ### aws-appconfig
 
@@ -2078,6 +2322,27 @@ EventBridge — `mcle-svc-aws-events` — spec `specs/aws/api/events.json` (smit
 | `UpdateConnection` | L0 | — | `events:UpdateConnection` | — | none | control |
 | `UpdateEndpoint` | L0 | — | `events:UpdateEndpoint` | — | none | control |
 | `UpdateEventBus` | L0 | — | `events:UpdateEventBus` | — | none | control |
+
+### aws-executeapi
+
+API Gateway invoke URLs — `mcle-svc-aws-executeapi` — spec `specs/aws/api/executeapi.json` (openapi, MCLE-authored (API Gateway developer guide: invoking APIs) @ latest), protocol `http`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ExecDeletePath` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecDeleteRoot` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecGetPath` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecGetRoot` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecHeadPath` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecHeadRoot` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecOptionsPath` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecOptionsRoot` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecPatchPath` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecPatchRoot` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecPostPath` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecPostRoot` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecPutPath` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
+| `ExecPutRoot` | L2 | ✔ | `execute-api:Invoke` | custom | none | data |
 
 ### aws-httpendpoints
 
