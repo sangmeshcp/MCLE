@@ -5,8 +5,8 @@ Every modelled operation that is not at L2 or above. **L0** operations return a 
 
 This page cannot list everything that is missing:
 
-- Services MCLE does not model at all are not listed. Calls to some of them are answered by another service today (on AWS, usually S3), so `--strict` does not catch them.
-- Behaviour differences within an L2 operation are not listed.
+- Services MCLE does not model at all are not listed. Calls to them fail as not implemented, and `--strict` reports them.
+- Behaviour differences within an L2 operation are listed only where they have been recorded, under **Known differences**.
 
 ## Summary
 

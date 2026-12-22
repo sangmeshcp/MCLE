@@ -95,9 +95,9 @@ aws:
 ## Accounts, regions and IDs
 
 - The account is `000000000000`, as in LocalStack's default.
-- An access key does **not** select the account. LocalStack reads a 12-digit access key ID as
-  the account ID; MCLE answers `000000000000` for any such key. To isolate tests, use
-  [sandboxes](testing.md#sandboxes).
+- An access key ID of exactly 12 digits selects that account, as in LocalStack. To isolate
+  tests, prefer [sandboxes](testing.md#sandboxes). S3 presigned POST forms are an exception:
+  they always use the default account.
 - The region comes from the request's signature, `us-east-1` by default.
 - Queue URLs have the form `http://localhost:4566/000000000000/<queue>`, not
   `sqs.<region>.localhost.localstack.cloud`. `--public-host` changes the hostname.
@@ -120,26 +120,19 @@ Cloud Pods cannot be imported.
 This table was checked against MCLE with boto3. [Known gaps](known-gaps.md) lists the
 operations that are missing inside the services MCLE does have.
 
-### Services that are answered by the wrong service
+### Services
 
-!!! warning
-    Calls to these services are not modelled, and today **S3 answers them**. They usually fail
-    with `404 NoSuchBucket`, some requests may succeed with S3's meaning, and the coverage
-    report records them as S3 operations. `--strict` therefore **does not catch them**.
+Calls to a service MCLE does not have fail as not implemented (boto3 raises a `ClientError`
+with code `NotImplementedException`), and `--strict` exits `10`. Among them:
 
-| Service | What you see |
-|---|---|
-| API Gateway (v1 and v2), EventBridge Scheduler and Pipes, OpenSearch (`es`, `opensearch`), Athena, AppSync, MSK (`kafka`), EFS, Bedrock, Amazon MQ | S3 `404` |
-| Classic Elastic Load Balancing (`elb`) | Answered by Elastic Load Balancing v2 |
+- **Compute and integration:** API Gateway (v1 and v2), Step Functions, EventBridge Scheduler
+  and Pipes, SWF, Batch, AppSync, Elastic Beanstalk, classic Elastic Load Balancing.
+- **Data:** OpenSearch, Athena, Glue, Redshift, Firehose, MSK, Amazon MQ, EFS.
+- **Everything else:** CloudFormation, Cognito, SES (v1 and v2), Bedrock, Transcribe, Config,
+  CodeBuild, X-Ray, Resource Groups Tagging, Route 53 Resolver.
 
-This list is not complete.
-
-### Services that fail clearly
-
-| Service | What you see |
-|---|---|
-| Step Functions, SES v2, Firehose, Cognito (user and identity pools), Glue, Resource Groups Tagging, Route 53 Resolver, SWF, Transcribe, Config, Batch, CodeBuild, X-Ray | `NotImplementedException`; `--strict` exits `10` |
-| CloudFormation, SES v1, Redshift, Elastic Beanstalk | Not implemented, but the reply is JSON, so boto3 raises `ResponseParserError`; `--strict` exits `10` |
+This list is not complete. Versions up to 0.1.0 answer some of these calls from S3 instead,
+usually with `404 NoSuchBucket`.
 
 Without CloudFormation, deployments through CDK, SAM and the Serverless Framework do not
 work. Terraform does ([Terraform](terraform.md)).

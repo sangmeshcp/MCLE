@@ -1,6 +1,6 @@
 # RFC 0007: Inspection trait for messages and invocations
 
-- Status: accepted in principle
+- Status: accepted (2026-12-22)
 - Author: MCLE maintainers
 - Affects: `mcle-sdk` (new `inspect` module; one default method on `ServiceFacade` and on
   `WireServer`), `mcle-runtime`, `mcle-gateway`, the queue and log engines, messaging and

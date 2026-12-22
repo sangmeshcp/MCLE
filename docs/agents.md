@@ -15,9 +15,6 @@ MCLE emulates AWS, Azure, Google Cloud, Oracle Cloud and IBM Cloud on one local 
   `mcle-report/report.md`. Do not remove `--strict` to make the run pass: tell the user
   which operation is missing.
 - A passing run is not proof that the code works in the real cloud.
-- `--strict` misses calls to some services MCLE does not model, because another service
-  answers them (on AWS, usually S3 with `404 NoSuchBucket`). If the report shows S3
-  operations your code never makes, the service you called is not emulated.
 - Check what exists before writing code: https://sangmeshcp.github.io/MCLE/coverage/coverage.json
   (`cloud`, `service`, `operation`, `level`). L0 is not implemented, L1 is CRUD only.
 - Google Cloud is REST only. Use `transport="rest"` (Python), `fallback: true` (Node.js) or

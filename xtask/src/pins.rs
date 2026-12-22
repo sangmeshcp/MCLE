@@ -4,7 +4,7 @@ use crate::manifest::root;
 use anyhow::{bail, Context, Result};
 use std::path::{Path, PathBuf};
 
-/// The release the documentation tells users to install. It must already be published.
+/// The release the documentation and connectors install. It must already be published.
 const DOC_RELEASE: &str = "v0.1.0";
 
 /// Text that precedes a pinned release, and whether it takes the tag (`v0.1.0`) or the
@@ -14,6 +14,14 @@ const PINS: &[(&str, bool)] = &[
     ("TAG=", true),
     ("/mcle:", false),
     ("mcle-", false),
+    ("--version ", true),
+    ("version: v", false),
+    ("MCLE_TAG: ", true),
+    ("MCLE_VERSION: \"", false),
+    ("MCLE_VERSION:-", false),
+    ("appVersion: \"", false),
+    ("tag=${1:-", true),
+    ("version=${1:-", false),
 ];
 
 fn pinned_versions(text: &str) -> Vec<(usize, String, bool)> {
@@ -46,13 +54,17 @@ fn pinned_versions(text: &str) -> Vec<(usize, String, bool)> {
     found
 }
 
-fn markdown_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
+fn collect(dir: &Path, wanted: &[&str], out: &mut Vec<PathBuf>) -> Result<()> {
     for entry in std::fs::read_dir(dir).with_context(|| dir.display().to_string())? {
         let path = entry?.path();
         // Decision records name the releases they were written about.
         if path.is_dir() && !path.ends_with("decisions") {
-            markdown_files(&path, out)?;
-        } else if path.extension().is_some_and(|e| e == "md") {
+            collect(&path, wanted, out)?;
+        } else if path
+            .extension()
+            .and_then(|e| e.to_str())
+            .is_some_and(|e| wanted.contains(&e))
+        {
             out.push(path);
         }
     }
@@ -60,8 +72,15 @@ fn markdown_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
 }
 
 pub fn run() -> Result<()> {
-    let mut files = vec![root().join("README.md")];
-    markdown_files(&root().join("docs"), &mut files)?;
+    let mut files = vec![
+        root().join("README.md"),
+        root().join("install.sh"),
+        root().join(".github/workflows/connectors.yml"),
+    ];
+    collect(&root().join("docs"), &["md"], &mut files)?;
+    for dir in ["action", "integrations", "packaging"] {
+        collect(&root().join(dir), &["md", "yml", "yaml", "sh"], &mut files)?;
+    }
     let mut wrong = Vec::new();
     for file in files {
         for (line, pin, is_tag) in pinned_versions(&std::fs::read_to_string(&file)?) {
