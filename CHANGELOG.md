@@ -37,6 +37,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - `GET /_mcle/messages` and `/_mcle/invocations`, and `mcle inspect messages|invocations`:
   read queue and stream contents without consuming them, and function calls with their
   payloads and results (RFC 0007). `service.toml` accepts an optional `known_gaps` list.
+- **Install script:** `install.sh` installs a release binary after checking it against
+  `SHA256SUMS`.
+- **CI and deployment connectors:** the `setup-mcle` GitHub action, GitLab CI templates,
+  CircleCI orb source, a Buildkite plugin, Docker Compose files and a Helm chart.
 - **Documentation site** at <https://sangmeshcp.github.io/MCLE/>, built from `docs/` and
   deployed to GitHub Pages. Service guides moved into a new Services section, with an
   overview of the data planes on each cloud.

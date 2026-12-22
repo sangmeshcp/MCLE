@@ -1,0 +1,20 @@
+name: MCLE
+description: Run MCLE, a local multi-cloud emulator, around a Buildkite command step.
+author: MCLE
+requirements:
+  - curl
+  - tar
+configuration:
+  properties:
+    version:
+      type: string
+    args:
+      type: string
+    ref:
+      type: string
+    strict:
+      type: string
+      enum: ["L1", "L2"]
+    artifacts:
+      type: boolean
+  additionalProperties: false

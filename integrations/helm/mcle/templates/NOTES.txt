@@ -1,0 +1,6 @@
+MCLE is reachable inside the cluster at http://{{ include "mcle.publicHost" . }}:4700
+
+From your machine (set publicHost=localhost if URLs that MCLE generates must work there):
+
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "mcle.fullname" . }} 4700:4700
+  eval "$(curl -fsS 'http://localhost:4700/_mcle/env?format=sh')"

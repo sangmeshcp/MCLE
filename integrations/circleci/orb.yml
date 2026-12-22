@@ -1,0 +1,52 @@
+version: 2.1
+description: Run MCLE, a local multi-cloud emulator, in CircleCI jobs.
+
+commands:
+  start:
+    description: Install MCLE, start it in the background and export the client settings.
+    parameters:
+      version:
+        type: string
+        default: latest
+      args:
+        type: string
+        default: ""
+        description: Extra `mcle start` flags, split on whitespace.
+      ref:
+        type: string
+        default: main
+        description: Git ref of the MCLE repository to download the scripts from.
+    steps:
+      - run:
+          name: Start MCLE
+          environment:
+            MCLE_CI_VERSION: << parameters.version >>
+            MCLE_CI_ARGS: << parameters.args >>
+            MCLE_CI_REF: << parameters.ref >>
+          command: |
+            curl -fsSL -o /tmp/mcle-ci.sh "https://raw.githubusercontent.com/sangmeshcp/MCLE/${MCLE_CI_REF}/integrations/mcle-ci.sh"
+            MCLE_CI_DIR=/tmp/mcle sh /tmp/mcle-ci.sh start
+            echo ". /tmp/mcle/env.sh" >> "$BASH_ENV"
+  report:
+    description: Write the coverage report, stop MCLE and optionally fail on gaps.
+    parameters:
+      strict:
+        type: enum
+        enum: ["", "L1", "L2"]
+        default: ""
+    steps:
+      - run:
+          name: MCLE report
+          when: always
+          environment:
+            MCLE_CI_STRICT: << parameters.strict >>
+          command: |
+            status=0
+            MCLE_CI_DIR=/tmp/mcle sh /tmp/mcle-ci.sh report /tmp/mcle-report || status=$?
+            MCLE_CI_DIR=/tmp/mcle sh /tmp/mcle-ci.sh stop
+            exit "$status"
+      - store_artifacts:
+          path: /tmp/mcle-report
+          destination: mcle-report
+      - store_test_results:
+          path: /tmp/mcle-report
