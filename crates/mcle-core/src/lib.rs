@@ -50,5 +50,6 @@ pub fn build_host(opts: &CoreOptions) -> Result<Host, String> {
         bus,
         lro,
         config: Arc::new(RwLock::new(opts.config.clone())),
+        invoker: Default::default(),
     })
 }

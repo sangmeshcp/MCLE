@@ -355,6 +355,7 @@ mod tests {
             status: 200,
             iam: "allow".into(),
             fault: None,
+            via: None,
         };
         let stored = entry(FidelityLevel::L1, Plane::Data);
         assert!(is_gap(&stored, Level::L2) && !is_gap(&stored, Level::L1));

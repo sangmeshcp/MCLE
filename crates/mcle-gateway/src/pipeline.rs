@@ -10,7 +10,7 @@ use mcle_sdk::io::RequestHead;
 use mcle_sdk::util::parse_query;
 use mcle_sdk::{
     AuthzRequest, Body, CloudAdapter, CloudError, FidelityLevel, OpInput, OpMeta, OpOutput, Plane,
-    RequestContext, ResourceExtractor, SandboxId, Scope, ServiceFacade,
+    RequestContext, ResourceExtractor, SandboxId, Scope, ServiceFacade, DEPTH_HEADER,
 };
 use std::sync::Arc;
 
@@ -216,6 +216,8 @@ pub(crate) struct Call<'a> {
     pub op: mcle_sdk::OpId,
     pub input: OpInput,
     pub source_ip: String,
+    /// Set for internal calls, see [`CoverageEntry::via`].
+    pub via: Option<String>,
 }
 
 pub(crate) async fn handle(
@@ -243,6 +245,83 @@ pub(crate) async fn handle(
     }
 }
 
+pub(crate) struct Routed {
+    pub best: Option<(Arc<dyn ServiceFacade>, mcle_sdk::route::RouteHit)>,
+    pub label: Option<String>,
+    pub hint: Option<String>,
+}
+
+/// The service and operation a request addresses. `Err` names a pinned service nothing
+/// installed answers to.
+pub(crate) fn route(
+    gw: &Gateway,
+    adapter: &dyn CloudAdapter,
+    head: &RequestHead,
+    body: &serde_json::Value,
+    query: &[(String, String)],
+) -> Result<Routed, String> {
+    let mut rreq = adapter.route_request(head, body);
+    rreq.query_keys
+        .extend(query.iter().map(|(k, _)| k.as_str()));
+    let mut best: Option<(Arc<dyn ServiceFacade>, mcle_sdk::route::RouteHit)> = None;
+    let cloud_services: Vec<_> = gw
+        .plugins
+        .services
+        .iter()
+        .filter(|s| s.manifest().cloud == adapter.cloud())
+        .collect();
+    let pinned = head.header("x-mcle-pinned-service");
+    if let Some(p) = pinned {
+        if !cloud_services
+            .iter()
+            .any(|s| s.manifest().signing_name.eq_ignore_ascii_case(p))
+        {
+            return Err(format!("MCLE: no service \"{p}\" is installed"));
+        }
+    }
+    // A hint no installed service answers to leaves nothing to route: a neighbour must
+    // not answer for it (RFC 0006).
+    let hinted = pinned.or(rreq.service_hint);
+    for svc in cloud_services
+        .into_iter()
+        .filter(|s| hinted.is_none_or(|h| s.manifest().signing_name.eq_ignore_ascii_case(h)))
+    {
+        if let Some(hit) = svc.routes().find(&rreq) {
+            if best.as_ref().is_none_or(|(_, b)| hit.score > b.score) {
+                best = Some((svc.clone(), hit));
+            }
+        }
+    }
+    Ok(Routed {
+        best,
+        label: rreq.target.or(rreq.action).map(str::to_string),
+        hint: rreq.service_hint.map(str::to_string),
+    })
+}
+
+/// The coverage entry for a call no installed service handles.
+pub(crate) fn unrouted_entry(
+    ctx: &RequestContext,
+    service: String,
+    op: String,
+    status: u16,
+) -> CoverageEntry {
+    CoverageEntry {
+        request_id: ctx.request_id.clone(),
+        sandbox: ctx.sandbox.0.clone(),
+        cloud: ctx.cloud.to_string(),
+        service,
+        op,
+        level: FidelityLevel::L0,
+        plane: Plane::Data,
+        outcome: "NotImplemented".into(),
+        status,
+        iam: "n/a".into(),
+        fault: None,
+        via: None,
+    }
+}
+
 /// Detects the cloud, authenticates and routes a request, then [`invoke`]s it.
 pub(crate) async fn execute(
     gw: &Arc<Gateway>,
@@ -257,7 +336,8 @@ pub(crate) async fn execute(
         return Executed::Unclaimed("MCLE: no enabled cloud adapter matches this request".into());
     };
     let mut head = head;
-    head.headers.retain(|(k, _)| k != "x-mcle-pinned-service");
+    head.headers
+        .retain(|(k, _)| k != "x-mcle-pinned-service" && k != DEPTH_HEADER);
     let head = adapter.normalize_head(head);
     let principal = adapter.principal(&head);
     let sandbox = resolve_sandbox(gw, &head, principal.access_key.as_deref());
@@ -297,6 +377,7 @@ pub(crate) async fn execute(
             status: 200,
             iam: "n/a".into(),
             fault: None,
+            via: None,
         };
         gw.record(entry, &principal.id, None, started);
         return Executed::Rendered(to_response(
@@ -310,45 +391,11 @@ pub(crate) async fn execute(
         Err(e) => return done(base_ctx("", "", fallback_scope(&*adapter), ""), Err(e)),
     };
     let query = parse_query(&head.query);
-    let (best, route_label, hint) = {
-        let mut rreq = adapter.route_request(&head, &body);
-        rreq.query_keys
-            .extend(query.iter().map(|(k, _)| k.as_str()));
-        let mut best: Option<(Arc<dyn ServiceFacade>, mcle_sdk::route::RouteHit)> = None;
-        let cloud_services: Vec<_> = gw
-            .plugins
-            .services
-            .iter()
-            .filter(|s| s.manifest().cloud == adapter.cloud())
-            .collect();
-        let pinned = head.header("x-mcle-pinned-service");
-        if let Some(p) = pinned {
-            if !cloud_services
-                .iter()
-                .any(|s| s.manifest().signing_name.eq_ignore_ascii_case(p))
-            {
-                return Executed::Unclaimed(format!("MCLE: no service \"{p}\" is installed"));
-            }
-        }
-        // A hint no installed service answers to leaves nothing to route: a neighbour must
-        // not answer for it (RFC 0006).
-        let hinted = pinned.or(rreq.service_hint);
-        for svc in cloud_services
-            .into_iter()
-            .filter(|s| hinted.is_none_or(|h| s.manifest().signing_name.eq_ignore_ascii_case(h)))
-        {
-            if let Some(hit) = svc.routes().find(&rreq) {
-                if best.as_ref().is_none_or(|(_, b)| hit.score > b.score) {
-                    best = Some((svc.clone(), hit));
-                }
-            }
-        }
-        (
-            best,
-            rreq.target.or(rreq.action).map(str::to_string),
-            rreq.service_hint.map(str::to_string),
-        )
+    let Routed { best, label, hint } = match route(gw, &*adapter, &head, &body, &query) {
+        Ok(r) => r,
+        Err(unclaimed) => return Executed::Unclaimed(unclaimed),
     };
+    let route_label = label;
     let input_base = OpInput {
         method: head.method.clone(),
         path: head.path.clone(),
@@ -371,19 +418,7 @@ pub(crate) async fn execute(
                 head.method, head.path, route_label
             ),
         );
-        let entry = CoverageEntry {
-            request_id: request_id.clone(),
-            sandbox: sandbox.0.clone(),
-            cloud: adapter.cloud().to_string(),
-            service,
-            op: op_name,
-            level: FidelityLevel::L0,
-            plane: Plane::Data,
-            outcome: "NotImplemented".into(),
-            status: err.http_status,
-            iam: "n/a".into(),
-            fault: None,
-        };
+        let entry = unrouted_entry(&ctx, service, op_name, err.http_status);
         gw.record(entry, &principal.id, None, started);
         return done(ctx, Err(err));
     };
@@ -402,6 +437,7 @@ pub(crate) async fn execute(
         op: hit.op,
         input,
         source_ip: source_ip(&head, peer),
+        via: None,
     };
     let result = invoke(gw, call, started).await;
     done(ctx, result)
@@ -419,6 +455,7 @@ pub(crate) async fn invoke(
         op,
         input,
         source_ip,
+        via,
     } = call;
     let meta = service.op_meta(op);
     let resource = resource_of(meta, &input, &ctx.scope);
@@ -454,6 +491,7 @@ pub(crate) async fn invoke(
             iam,
             fault: fault_label,
             injected_error,
+            via,
         },
         match &result {
             Ok(o) => Ok(o.status),
@@ -537,6 +575,7 @@ pub(crate) struct Recorded<'a> {
     pub iam: String,
     pub fault: Option<String>,
     pub injected_error: bool,
+    pub via: Option<String>,
 }
 
 /// Adds one call to coverage and the request log. `result` is the success status or the error.
@@ -577,6 +616,7 @@ pub(crate) fn record(
         status,
         iam: r.iam,
         fault: r.fault,
+        via: r.via,
     };
     let logged = r
         .resource

@@ -9,6 +9,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Internal calls** (RFC 0012): a call one service makes to another from inside MCLE passes
+  IAM, faults, strict mode and the request log like a client's, and the coverage report names
+  its origin in `via`.
 - **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
   Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a
   Rust test. Their `assert_no_gaps` fails a test whose code called something MCLE does not

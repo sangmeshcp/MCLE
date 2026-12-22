@@ -3,6 +3,7 @@
 mod detect;
 mod inspect;
 mod internal;
+mod invoker;
 mod pipeline;
 mod provision;
 mod requests;

@@ -105,7 +105,7 @@ impl Gateway {
         for e in &plugins.evaluators {
             iam.register(e.clone());
         }
-        Arc::new(Gateway {
+        let gateway = Arc::new(Gateway {
             host,
             plugins,
             iam,
@@ -119,7 +119,13 @@ impl Gateway {
             ports: Default::default(),
             wire: Default::default(),
             tls,
-        })
+        });
+        // Only the first gateway built over a host answers its internal calls.
+        let _ = gateway
+            .host
+            .invoker
+            .set(Arc::new(crate::invoker::GatewayInvoker::new(&gateway)));
+        gateway
     }
 
     /// The local CA certificate (PEM) when TLS is enabled.
