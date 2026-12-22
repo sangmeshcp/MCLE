@@ -1,0 +1,6 @@
+azure-identity
+azure-mgmt-storage
+azure-mgmt-web
+azure-storage-blob
+azure-storage-queue
+requests
