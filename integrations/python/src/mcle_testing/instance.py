@@ -34,10 +34,14 @@ class Instance:
         command = [binary or find_binary(), "start", "--port", "0", "--port-file", str(port_file)]
         for wire in ("kafka", "amqp", "registry", "dns"):
             command += [f"--{wire}-port", "0"]
-        with log.open("wb") as out:
-            self._process = subprocess.Popen(
-                command + list(args), stdin=subprocess.DEVNULL, stdout=out, stderr=out, env=env
-            )
+        try:
+            with log.open("wb") as out:
+                self._process = subprocess.Popen(
+                    command + list(args), stdin=subprocess.DEVNULL, stdout=out, stderr=out, env=env
+                )
+        except OSError as e:
+            self._dir.cleanup()
+            raise McleError(f"cannot run mcle: {e}") from None
         deadline = time.monotonic() + timeout
         try:
             while True:

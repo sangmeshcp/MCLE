@@ -32,14 +32,13 @@ class Gap:
     calls: int
 
     def __str__(self):
-        why = "not implemented" if self.level == "L0" or self.status == 501 else "stored only (L1)"
+        why = "not implemented" if self.level == "L0" else "stored only (L1)"
         return f"{self.cloud}/{self.service}/{self.op}: {why}, {self.calls} call(s)"
 
 
 def _is_gap(entry, level):
+    # MCLE records unknown services and refused options as L0.
     if entry["level"] == "L0":
-        return True
-    if entry["status"] == 501 and not entry.get("fault"):
         return True
     return level == "L2" and entry["level"] == "L1" and entry["plane"] == "Data"
 
@@ -117,9 +116,17 @@ class Client:
 
     def advance_clock(self, by):
         """Move the emulator's clock forward (seconds or timedelta). Affects the whole
-        instance and cannot be undone."""
+        instance and cannot be undone. The instance needs ``MCLE_CLOCK=fixed:<time>``."""
         seconds = by.total_seconds() if isinstance(by, timedelta) else by
-        self._call("POST", "clock/advance", body={"ms": int(seconds * 1000)})
+        before = self._call("POST", "clock/advance", body={"ms": 0})["now"]
+        after = self._call("POST", "clock/advance", body={"ms": int(seconds * 1000)})["now"]
+        # The real clock ignores the request without saying so. Times are whole seconds, so
+        # very short advances cannot be checked.
+        if seconds >= 2 and after - before < seconds - 1:
+            raise McleError(
+                "the clock did not move: start the instance with --clock fixed:<RFC 3339 time> "
+                "(or MCLE_CLOCK)"
+            )
 
     def faults(self, *rules):
         """Add fault rules (dicts as in ``--faults``) and return all rules. Rules apply to

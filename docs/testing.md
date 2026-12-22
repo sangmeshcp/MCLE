@@ -17,6 +17,9 @@ mcle run -- npm test
 Because each `mcle run` uses its own port and state, parallel CI jobs on one machine don't
 interfere.
 
+For pytest, Go and Rust helpers that manage the emulator for you, see
+[Test libraries](test-libraries.md).
+
 ## Coverage report
 
 MCLE records every operation your code calls, along with the fidelity level at which it is

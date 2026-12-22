@@ -251,10 +251,24 @@ func (c *Client) Reset() {
 	c.baseline = nil
 }
 
-// AdvanceClock moves the emulator's clock forward, for the whole instance and for good.
+// AdvanceClock moves the emulator's clock forward, for the whole instance and for good. The
+// instance needs `--clock fixed:<time>`.
 func (c *Client) AdvanceClock(d time.Duration) {
 	c.t.Helper()
-	c.call("POST", "clock/advance", nil, "", map[string]any{"ms": d.Milliseconds()}, nil)
+	advance := func(d time.Duration) int64 {
+		c.t.Helper()
+		var out struct {
+			Now int64 `json:"now"`
+		}
+		c.call("POST", "clock/advance", nil, "", map[string]any{"ms": d.Milliseconds()}, &out)
+		return out.Now
+	}
+	before := advance(0)
+	// The real clock ignores the request without saying so. Times are whole seconds, so very
+	// short advances cannot be checked.
+	if moved := advance(d) - before; d >= 2*time.Second && moved < int64(d/time.Second)-1 {
+		c.t.Fatalf("mcletest: the clock did not move: start the instance with --clock fixed:<RFC 3339 time>")
+	}
 }
 
 // Fault is a fault rule, as in `--faults`. Empty selectors match everything.
@@ -330,11 +344,11 @@ type entry struct {
 	Level     string `json:"level"`
 	Plane     string `json:"plane"`
 	Status    int    `json:"status"`
-	Fault     string `json:"fault"`
 }
 
 func (e entry) isGap(level Level) bool {
-	return e.Level == "L0" || (e.Status == 501 && e.Fault == "") ||
+	// MCLE records unknown services and refused options as L0.
+	return e.Level == "L0" ||
 		(level == L2 && e.Level == "L1" && e.Plane == "Data")
 }
 
@@ -346,7 +360,7 @@ type Gap struct {
 
 func (g Gap) String() string {
 	why := "stored only (L1)"
-	if g.Level == "L0" || g.Status == 501 {
+	if g.Level == "L0" {
 		why = "not implemented"
 	}
 	return fmt.Sprintf("%s/%s/%s: %s, %d call(s)", g.Cloud, g.Service, g.Op, why, g.Calls)
