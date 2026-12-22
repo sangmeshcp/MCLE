@@ -311,6 +311,7 @@ defaults = '{"Tags":[]}'
 not_found_code = "InvalidLaunchTemplateId.NotFound"
 
 [ops.CreateVpc]
+resource = "template:*"
 crud = "vpc:create"
 level = "L2"
 
@@ -319,10 +320,12 @@ crud = "vpc:list"
 level = "L2"
 
 [ops.DeleteVpc]
+resource = "template:vpc/{VpcId}"
 crud = "vpc:delete"
 level = "L2"
 
 [ops.CreateRouteTable]
+resource = "template:*"
 crud = "route_table:create"
 level = "L2"
 
@@ -331,10 +334,12 @@ crud = "route_table:list"
 level = "L2"
 
 [ops.DeleteRouteTable]
+resource = "template:route-table/{RouteTableId}"
 crud = "route_table:delete"
 level = "L2"
 
 [ops.CreateNetworkAcl]
+resource = "template:*"
 crud = "network_acl:create"
 level = "L2"
 
@@ -343,10 +348,12 @@ crud = "network_acl:list"
 level = "L2"
 
 [ops.DeleteNetworkAcl]
+resource = "template:network-acl/{NetworkAclId}"
 crud = "network_acl:delete"
 level = "L2"
 
 [ops.CreateSecurityGroup]
+resource = "template:*"
 crud = "security_group:create"
 level = "L2"
 
@@ -355,10 +362,12 @@ crud = "security_group:list"
 level = "L2"
 
 [ops.DeleteSecurityGroup]
+resource = "template:security-group/{GroupId}"
 crud = "security_group:delete"
 level = "L2"
 
 [ops.ModifyVpcAttribute]
+resource = "template:vpc/{VpcId}"
 custom = true
 level = "L2"
 
@@ -367,10 +376,12 @@ custom = true
 level = "L2"
 
 [ops.CreateTags]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.DeleteTags]
+resource = "template:*"
 custom = true
 level = "L2"
 
@@ -379,6 +390,7 @@ custom = true
 level = "L2"
 
 [ops.CreateSubnet]
+resource = "template:*"
 crud = "subnet:create"
 level = "L2"
 
@@ -387,10 +399,12 @@ crud = "subnet:list"
 level = "L2"
 
 [ops.DeleteSubnet]
+resource = "template:subnet/{SubnetId}"
 crud = "subnet:delete"
 level = "L2"
 
 [ops.CreateInternetGateway]
+resource = "template:*"
 crud = "internet_gateway:create"
 level = "L2"
 
@@ -399,6 +413,7 @@ crud = "internet_gateway:list"
 level = "L2"
 
 [ops.DeleteInternetGateway]
+resource = "template:internet-gateway/{InternetGatewayId}"
 crud = "internet_gateway:delete"
 level = "L2"
 
@@ -407,6 +422,7 @@ crud = "address:list"
 level = "L2"
 
 [ops.ReleaseAddress]
+resource = "template:elastic-ip/{AllocationId}"
 crud = "address:delete"
 level = "L2"
 
@@ -423,70 +439,87 @@ crud = "security_group_rule:list"
 level = "L2"
 
 [ops.ModifySubnetAttribute]
+resource = "template:subnet/{SubnetId}"
 custom = true
 level = "L2"
 
 [ops.AttachInternetGateway]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.DetachInternetGateway]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.AllocateAddress]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.AssociateAddress]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.DisassociateAddress]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.CreateNatGateway]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.DeleteNatGateway]
+resource = "template:natgateway/{NatGatewayId}"
 custom = true
 level = "L2"
 
 [ops.AuthorizeSecurityGroupIngress]
+resource = "template:security-group/{GroupId}"
 custom = true
 level = "L2"
 
 [ops.AuthorizeSecurityGroupEgress]
+resource = "template:security-group/{GroupId}"
 custom = true
 level = "L2"
 
 [ops.RevokeSecurityGroupIngress]
+resource = "template:security-group/{GroupId}"
 custom = true
 level = "L2"
 
 [ops.RevokeSecurityGroupEgress]
+resource = "template:security-group/{GroupId}"
 custom = true
 level = "L2"
 
 [ops.CreateRoute]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.DeleteRoute]
+resource = "template:route-table/{RouteTableId}"
 custom = true
 level = "L2"
 
 [ops.ReplaceRoute]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.AssociateRouteTable]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.DisassociateRouteTable]
+resource = "template:*"
 custom = true
 level = "L2"
 
@@ -499,6 +532,7 @@ crud = "volume:list"
 level = "L2"
 
 [ops.RunInstances]
+resource = "template:*"
 custom = true
 level = "L2"
 
@@ -507,6 +541,7 @@ custom = true
 level = "L2"
 
 [ops.TerminateInstances]
+resource = "template:instance/*"
 custom = true
 level = "L2"
 
@@ -527,14 +562,17 @@ crud = "vpc_endpoint:list"
 level = "L2"
 
 [ops.CreateLaunchTemplate]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.CreateLaunchTemplateVersion]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.ModifyLaunchTemplate]
+resource = "template:launch-template/{LaunchTemplateId}"
 custom = true
 level = "L2"
 
@@ -547,22 +585,27 @@ custom = true
 level = "L2"
 
 [ops.DeleteLaunchTemplateVersions]
+resource = "template:launch-template/{LaunchTemplateId}"
 custom = true
 level = "L2"
 
 [ops.DeleteLaunchTemplate]
+resource = "template:launch-template/{LaunchTemplateId}"
 custom = true
 level = "L2"
 
 [ops.CreateVpcEndpoint]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.ModifyVpcEndpoint]
+resource = "template:vpc-endpoint/{VpcEndpointId}"
 custom = true
 level = "L2"
 
 [ops.DeleteVpcEndpoints]
+resource = "template:vpc-endpoint/*"
 custom = true
 level = "L2"
 
@@ -575,6 +618,7 @@ custom = true
 level = "L2"
 
 [ops.CreateTransitGateway]
+resource = "template:*"
 custom = true
 level = "L2"
 
@@ -583,14 +627,17 @@ crud = "transit_gateway:list"
 level = "L2"
 
 [ops.ModifyTransitGateway]
+resource = "template:transit-gateway/{TransitGatewayId}"
 custom = true
 level = "L2"
 
 [ops.DeleteTransitGateway]
+resource = "template:transit-gateway/{TransitGatewayId}"
 custom = true
 level = "L2"
 
 [ops.CreateTransitGatewayVpcAttachment]
+resource = "template:*"
 custom = true
 level = "L2"
 
@@ -599,17 +646,21 @@ crud = "transit_gateway_vpc_attachment:list"
 level = "L2"
 
 [ops.ModifyTransitGatewayVpcAttachment]
+resource = "template:transit-gateway-attachment/{TransitGatewayAttachmentId}"
 custom = true
 level = "L2"
 
 [ops.DeleteTransitGatewayVpcAttachment]
+resource = "template:transit-gateway-attachment/{TransitGatewayAttachmentId}"
 custom = true
 level = "L2"
 
 [ops.GetTransitGatewayRouteTableAssociations]
+resource = "template:transit-gateway-route-table/{TransitGatewayRouteTableId}"
 custom = true
 level = "L2"
 
 [ops.GetTransitGatewayRouteTablePropagations]
+resource = "template:transit-gateway-route-table/{TransitGatewayRouteTableId}"
 custom = true
 level = "L2"

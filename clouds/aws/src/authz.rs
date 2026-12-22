@@ -7,9 +7,9 @@
 //! to allow it too. Supports wildcards, `NotAction`/`NotResource`/`NotPrincipal` and the
 //! common string/ARN/bool condition operators with `IfExists`.
 //!
-//! Resources: ops whose manifest declares an ARN template are matched as ARNs; for others the
-//! request carries only a name, which matches `*`, a pattern equal to it, or a pattern whose
-//! final ARN segment matches it.
+//! Resources are matched as ARNs only (see `arn`). Where MCLE cannot tell which resource a
+//! request is about, or what a condition key holds or an operator means, nothing is allowed on
+//! the strength of it and a `Deny` that could apply does.
 
 use mcle_engine_crud::CrudEngine;
 use mcle_sdk::{
@@ -122,23 +122,68 @@ fn strings(v: Option<&Value>) -> Vec<&str> {
     }
 }
 
-fn resource_matches(pattern: &str, resource: Option<&str>) -> bool {
-    if pattern == "*" {
-        return true;
+/// Whether some string matches both globs.
+fn overlaps(a: &[u8], b: &[u8]) -> bool {
+    match (a.first(), b.first()) {
+        (None, None) => true,
+        (Some(b'*'), _) => overlaps(&a[1..], b) || (!b.is_empty() && overlaps(a, &b[1..])),
+        (_, Some(b'*')) => overlaps(a, &b[1..]) || (!a.is_empty() && overlaps(&a[1..], b)),
+        (Some(&x), Some(&y)) => (x == y || x == b'?' || y == b'?') && overlaps(&a[1..], &b[1..]),
+        _ => false,
     }
-    let Some(r) = resource else { return false };
-    if glob(pattern, r, false) {
-        return true;
-    }
-    // Name-only resources match the final segment of an ARN pattern.
-    !r.starts_with("arn:")
-        && pattern
-            .rsplit([':', '/'])
-            .next()
-            .is_some_and(|tail| glob(tail, r, false))
 }
 
-fn condition_holds(op: &str, key: &str, expected: &Value, ctx: &BTreeMap<String, String>) -> bool {
+/// The ARNs a request's resource goes by: a log group is written with and without `:*`.
+fn forms(resource: &str) -> Vec<String> {
+    let mut out = vec![resource.to_string()];
+    if resource.starts_with("arn:aws:logs:")
+        && resource.contains(":log-group:")
+        && !resource.contains(":log-stream:")
+    {
+        out.push(match resource.strip_suffix(":*") {
+            Some(bare) => bare.to_string(),
+            None => format!("{resource}:*"),
+        });
+    }
+    out
+}
+
+/// Whether `pattern` matches every resource the request could be about.
+fn covers(pattern: &str, resource: Option<&str>) -> bool {
+    pattern == "*" || resource.is_some_and(|r| forms(r).iter().any(|f| glob(pattern, f, false)))
+}
+
+/// Whether `pattern` matches any resource the request could be about.
+fn may_match(pattern: &str, resource: Option<&str>) -> bool {
+    pattern == "*"
+        || resource.is_some_and(|r| {
+            forms(r)
+                .iter()
+                .any(|f| overlaps(pattern.as_bytes(), f.as_bytes()))
+        })
+}
+
+/// Condition keys MCLE fills in, so that their absence means the request has none.
+fn known_key(key: &str) -> bool {
+    let key = key.to_ascii_lowercase();
+    [
+        "aws:principalaccount",
+        "aws:principalarn",
+        "aws:requestedregion",
+        "aws:resourceaccount",
+    ]
+    .contains(&key.as_str())
+        || key.starts_with("aws:principaltag/")
+        || key.starts_with("aws:resourcetag/")
+}
+
+/// `None` when MCLE cannot judge the condition.
+fn condition_holds(
+    op: &str,
+    key: &str,
+    expected: &Value,
+    ctx: &BTreeMap<String, String>,
+) -> Option<bool> {
     let (op, if_exists) = match op.strip_suffix("IfExists") {
         Some(o) => (o, true),
         None => (op, false),
@@ -150,12 +195,15 @@ fn condition_holds(op: &str, key: &str, expected: &Value, ctx: &BTreeMap<String,
         .iter()
         .find(|(k, _)| k.eq_ignore_ascii_case(key))
         .map(|(_, v)| v.as_str());
-    let Some(actual) = actual else {
-        return if_exists || op == "Null" && strings(Some(expected)).contains(&"true");
-    };
     let want = strings(Some(expected));
+    let Some(actual) = actual else {
+        if !known_key(key) {
+            return None;
+        }
+        return Some(if_exists || op.contains("Not") || op == "Null" && want.contains(&"true"));
+    };
     let any = |f: &dyn Fn(&str) -> bool| want.iter().any(|w| f(w));
-    match op {
+    Some(match op {
         "StringEquals" | "ArnEquals" => any(&|w| w == actual),
         "StringNotEquals" | "ArnNotEquals" => !any(&|w| w == actual),
         "StringEqualsIgnoreCase" => any(&|w| w.eq_ignore_ascii_case(actual)),
@@ -164,29 +212,39 @@ fn condition_holds(op: &str, key: &str, expected: &Value, ctx: &BTreeMap<String,
         "StringNotLike" | "ArnNotLike" => !any(&|w| glob(w, actual, false)),
         "Bool" => any(&|w| w.eq_ignore_ascii_case(actual)),
         "Null" => any(&|w| w == "false"),
-        _ => false,
-    }
+        _ => return None,
+    })
 }
 
-/// Whether `stmt` applies to the request (ignoring its effect).
+/// Whether `stmt` applies to the request. A `Deny` applies whenever it might; anything else only
+/// when it certainly does.
 fn applies(
     stmt: &Value,
     action: &str,
     resource: Option<&str>,
     ctx: &BTreeMap<String, String>,
 ) -> bool {
+    let deny = stmt.get("Effect").and_then(Value::as_str) == Some("Deny");
     let action_ok = match (stmt.get("Action"), stmt.get("NotAction")) {
         (Some(a), _) => strings(Some(a)).iter().any(|p| glob(p, action, true)),
         (None, Some(n)) => !strings(Some(n)).iter().any(|p| glob(p, action, true)),
         _ => false,
     };
     let resource_ok = match (stmt.get("Resource"), stmt.get("NotResource")) {
-        (Some(r), _) => strings(Some(r))
-            .iter()
-            .any(|p| resource_matches(p, resource)),
-        (None, Some(n)) => !strings(Some(n))
-            .iter()
-            .any(|p| resource_matches(p, resource)),
+        (Some(r), _) => strings(Some(r)).iter().any(|p| {
+            if deny {
+                may_match(p, resource)
+            } else {
+                covers(p, resource)
+            }
+        }),
+        (None, Some(n)) => !strings(Some(n)).iter().any(|p| {
+            if deny {
+                covers(p, resource)
+            } else {
+                may_match(p, resource)
+            }
+        }),
         _ => false,
     };
     let conditions_ok = stmt
@@ -194,8 +252,10 @@ fn applies(
         .and_then(Value::as_object)
         .is_none_or(|ops| {
             ops.iter().all(|(op, keys)| {
-                keys.as_object()
-                    .is_none_or(|k| k.iter().all(|(key, v)| condition_holds(op, key, v, ctx)))
+                keys.as_object().is_none_or(|k| {
+                    k.iter()
+                        .all(|(key, v)| condition_holds(op, key, v, ctx).unwrap_or(deny))
+                })
             })
         });
     action_ok && resource_ok && conditions_ok
@@ -476,12 +536,40 @@ impl AwsEvaluator {
     }
 }
 
+impl AwsEvaluator {
+    /// A copy writes its destination and reads its source. The source is named in a header the
+    /// evaluator does not see, so reading has to be allowed on every object.
+    fn copy(&self, req: &AuthzRequest, policies: &PolicySet) -> Decision {
+        let ask = |action: &str, resource: Option<String>| {
+            let req = AuthzRequest {
+                action: action.into(),
+                resource,
+                ..req.clone()
+            };
+            self.evaluate(&req, policies)
+        };
+        match ask("s3:PutObject", req.resource.clone()) {
+            Decision::Allow { mut matched } => match ask("s3:GetObject", Some("*".into())) {
+                Decision::Allow { matched: more } => {
+                    matched.extend(more);
+                    Decision::Allow { matched }
+                }
+                other => other,
+            },
+            other => other,
+        }
+    }
+}
+
 impl AuthzEvaluator for AwsEvaluator {
     fn cloud(&self) -> CloudId {
         CloudId::AWS
     }
 
     fn evaluate(&self, req: &AuthzRequest, _policies: &PolicySet) -> Decision {
+        if matches!(req.action.as_str(), "s3:CopyObject" | "s3:UploadPartCopy") {
+            return self.copy(req, _policies);
+        }
         let arn = req.principal.id.as_str();
         let (account, region) = match &req.scope {
             Scope::Aws { account, region } => (account.clone(), region.clone()),
@@ -519,11 +607,13 @@ impl AuthzEvaluator for AwsEvaluator {
         let target = req
             .resource
             .as_deref()
+            .filter(|r| *r != req.scope.to_string())
             .and_then(|r| self.target(&sb, service, &account, &region, r));
-        let resource = target
-            .as_ref()
-            .map(|t| t.arn.clone())
-            .or_else(|| req.resource.clone());
+        let resource = target.as_ref().map(|t| t.arn.clone()).or_else(|| {
+            req.resource
+                .as_deref()
+                .and_then(|r| crate::arn::resource_arn(&req.action, &req.scope, r))
+        });
         let mut ctx = req.context.clone();
         ctx.insert("aws:PrincipalAccount".into(), account.clone());
         ctx.insert("aws:RequestedRegion".into(), region);
@@ -706,6 +796,12 @@ mod tests {
         assert!(eval(
             doc.clone(),
             "SecretsManager:describesecret",
+            Some("arn:aws:secretsmanager:us-east-1:1:secret:app/db")
+        ));
+        // Only ARNs are resources: a bare name is not matched by its likeness to one.
+        assert!(!eval(
+            doc.clone(),
+            "secretsmanager:DescribeSecret",
             Some("app/db")
         ));
         assert!(!eval(

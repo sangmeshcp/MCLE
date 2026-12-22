@@ -144,7 +144,7 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "CreateCluster",
         iam_action: IamAction("ecs:CreateCluster"),
-        resource: ResourceExtractor::BodyField("clusterName"),
+        resource: ResourceExtractor::Template("cluster/{clusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -246,7 +246,7 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "DeleteCluster",
         iam_action: IamAction("ecs:DeleteCluster"),
-        resource: ResourceExtractor::BodyField("cluster"),
+        resource: ResourceExtractor::Template("cluster/{cluster}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -348,7 +348,7 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "DeregisterTaskDefinition",
         iam_action: IamAction("ecs:DeregisterTaskDefinition"),
-        resource: ResourceExtractor::BodyField("taskDefinition"),
+        resource: ResourceExtractor::Template("task-definition/{taskDefinition}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -373,7 +373,7 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "DescribeClusters",
         iam_action: IamAction("ecs:DescribeClusters"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -519,7 +519,7 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "DescribeTaskDefinition",
         iam_action: IamAction("ecs:DescribeTaskDefinition"),
-        resource: ResourceExtractor::BodyField("taskDefinition"),
+        resource: ResourceExtractor::Template("task-definition/{taskDefinition}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -742,7 +742,7 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("ecs:ListTagsForResource"),
-        resource: ResourceExtractor::BodyField("cluster"),
+        resource: ResourceExtractor::Template("{resourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -858,7 +858,7 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "RegisterTaskDefinition",
         iam_action: IamAction("ecs:RegisterTaskDefinition"),
-        resource: ResourceExtractor::BodyField("family"),
+        resource: ResourceExtractor::Template("task-definition/{family}:*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -949,7 +949,7 @@ pub static OPS: [OpMeta; 88] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("ecs:TagResource"),
-        resource: ResourceExtractor::BodyField("cluster"),
+        resource: ResourceExtractor::Template("{resourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

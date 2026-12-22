@@ -49,6 +49,7 @@ not_found_code = "ResourceNotFoundException"
 exists_code = "ResourceConflictException"
 
 [ops.CreateFunction]
+resource = "template:{FunctionName}"
 crud = "function:create"
 level = "L2"
 
@@ -113,6 +114,7 @@ custom = true
 level = "L2"
 
 [ops.Invoke]
+iam_action = "lambda:InvokeFunction"
 custom = true
 level = "L2"
 
@@ -165,10 +167,12 @@ custom = true
 level = "L2"
 
 [ops.CreateEventSourceMapping]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.GetEventSourceMapping]
+resource = "template:event-source-mapping:{UUID}"
 custom = true
 level = "L2"
 
@@ -177,10 +181,12 @@ custom = true
 level = "L2"
 
 [ops.UpdateEventSourceMapping]
+resource = "template:event-source-mapping:{UUID}"
 custom = true
 level = "L2"
 
 [ops.DeleteEventSourceMapping]
+resource = "template:event-source-mapping:{UUID}"
 custom = true
 level = "L2"
 

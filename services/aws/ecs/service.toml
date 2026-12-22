@@ -55,27 +55,35 @@ list_pluck = "taskDefinitionArn"
 not_found_code = "ClientException"
 
 [ops.CreateCluster]
+resource = "template:cluster/{clusterName}"
 crud = "cluster:create"
 level = "L2"
 [ops.DescribeClusters]
+resource = "template:cluster/*"
 crud = "cluster:list"
 level = "L2"
 [ops.DeleteCluster]
+resource = "template:cluster/{cluster}"
 crud = "cluster:delete"
 level = "L2"
 [ops.ListTagsForResource]
+resource = "template:{resourceArn}"
 crud = "cluster:read"
 level = "L2"
 [ops.TagResource]
+resource = "template:{resourceArn}"
 crud = "cluster:update"
 level = "L2"
 [ops.RegisterTaskDefinition]
+resource = "template:task-definition/{family}:*"
 crud = "task_definition:create"
 level = "L2"
 [ops.DescribeTaskDefinition]
+resource = "template:task-definition/{taskDefinition}"
 crud = "task_definition:read"
 level = "L2"
 [ops.DeregisterTaskDefinition]
+resource = "template:task-definition/{taskDefinition}"
 crud = "task_definition:delete"
 level = "L2"
 [ops.ListTaskDefinitions]

@@ -78,7 +78,7 @@ pub static OPS: [OpMeta; 23] = [
     },
     OpMeta {
         name: "ChangeMessageVisibilityBatch",
-        iam_action: IamAction("sqs:ChangeMessageVisibilityBatch"),
+        iam_action: IamAction("sqs:ChangeMessageVisibility"),
         resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -114,7 +114,7 @@ pub static OPS: [OpMeta; 23] = [
     },
     OpMeta {
         name: "DeleteMessageBatch",
-        iam_action: IamAction("sqs:DeleteMessageBatch"),
+        iam_action: IamAction("sqs:DeleteMessage"),
         resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -261,7 +261,7 @@ pub static OPS: [OpMeta; 23] = [
     },
     OpMeta {
         name: "SendMessageBatch",
-        iam_action: IamAction("sqs:SendMessageBatch"),
+        iam_action: IamAction("sqs:SendMessage"),
         resource: ResourceExtractor::BodyField("QueueUrl"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

@@ -102,7 +102,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "AttachLoadBalancerTargetGroups",
         iam_action: IamAction("autoscaling:AttachLoadBalancerTargetGroups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -113,7 +115,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "AttachLoadBalancers",
         iam_action: IamAction("autoscaling:AttachLoadBalancers"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -124,7 +128,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "AttachTrafficSources",
         iam_action: IamAction("autoscaling:AttachTrafficSources"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -179,7 +185,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "CreateAutoScalingGroup",
         iam_action: IamAction("autoscaling:CreateAutoScalingGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -212,7 +220,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DeleteAutoScalingGroup",
         iam_action: IamAction("autoscaling:DeleteAutoScalingGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -234,7 +244,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DeleteLifecycleHook",
         iam_action: IamAction("autoscaling:DeleteLifecycleHook"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -245,7 +257,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DeleteNotificationConfiguration",
         iam_action: IamAction("autoscaling:DeleteNotificationConfiguration"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -256,7 +270,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DeletePolicy",
         iam_action: IamAction("autoscaling:DeletePolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -267,7 +283,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DeleteScheduledAction",
         iam_action: IamAction("autoscaling:DeleteScheduledAction"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -366,7 +384,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DescribeInstanceRefreshes",
         iam_action: IamAction("autoscaling:DescribeInstanceRefreshes"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -399,7 +419,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DescribeLifecycleHooks",
         iam_action: IamAction("autoscaling:DescribeLifecycleHooks"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -410,7 +432,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DescribeLoadBalancerTargetGroups",
         iam_action: IamAction("autoscaling:DescribeLoadBalancerTargetGroups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -421,7 +445,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DescribeLoadBalancers",
         iam_action: IamAction("autoscaling:DescribeLoadBalancers"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -454,7 +480,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DescribePolicies",
         iam_action: IamAction("autoscaling:DescribePolicies"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -465,7 +493,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DescribeScalingActivities",
         iam_action: IamAction("autoscaling:DescribeScalingActivities"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -487,7 +517,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DescribeScheduledActions",
         iam_action: IamAction("autoscaling:DescribeScheduledActions"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -520,7 +552,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DescribeTrafficSources",
         iam_action: IamAction("autoscaling:DescribeTrafficSources"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -531,7 +565,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DescribeWarmPool",
         iam_action: IamAction("autoscaling:DescribeWarmPool"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -553,7 +589,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DetachLoadBalancerTargetGroups",
         iam_action: IamAction("autoscaling:DetachLoadBalancerTargetGroups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -564,7 +602,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DetachLoadBalancers",
         iam_action: IamAction("autoscaling:DetachLoadBalancers"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -575,7 +615,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DetachTrafficSources",
         iam_action: IamAction("autoscaling:DetachTrafficSources"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -586,7 +628,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "DisableMetricsCollection",
         iam_action: IamAction("autoscaling:DisableMetricsCollection"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -597,7 +641,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "EnableMetricsCollection",
         iam_action: IamAction("autoscaling:EnableMetricsCollection"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -674,7 +720,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "PutLifecycleHook",
         iam_action: IamAction("autoscaling:PutLifecycleHook"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -685,7 +733,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "PutNotificationConfiguration",
         iam_action: IamAction("autoscaling:PutNotificationConfiguration"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -696,7 +746,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "PutScalingPolicy",
         iam_action: IamAction("autoscaling:PutScalingPolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -707,7 +759,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "PutScheduledUpdateGroupAction",
         iam_action: IamAction("autoscaling:PutScheduledUpdateGroupAction"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -740,7 +794,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "ResumeProcesses",
         iam_action: IamAction("autoscaling:ResumeProcesses"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -762,7 +818,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "SetDesiredCapacity",
         iam_action: IamAction("autoscaling:SetDesiredCapacity"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -784,7 +842,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "SetInstanceProtection",
         iam_action: IamAction("autoscaling:SetInstanceProtection"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -806,7 +866,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "SuspendProcesses",
         iam_action: IamAction("autoscaling:SuspendProcesses"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -828,7 +890,9 @@ pub static OPS: [OpMeta; 68] = [
     OpMeta {
         name: "UpdateAutoScalingGroup",
         iam_action: IamAction("autoscaling:UpdateAutoScalingGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

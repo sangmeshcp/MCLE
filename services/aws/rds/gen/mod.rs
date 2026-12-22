@@ -260,7 +260,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "AddTagsToResource",
         iam_action: IamAction("rds:AddTagsToResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -425,7 +425,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateDBCluster",
         iam_action: IamAction("rds:CreateDBCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -469,7 +469,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateDBClusterParameterGroup",
         iam_action: IamAction("rds:CreateDBClusterParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster-pg:{DBClusterParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -480,7 +480,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateDBClusterSnapshot",
         iam_action: IamAction("rds:CreateDBClusterSnapshot"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster-snapshot:{DBClusterSnapshotIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -491,7 +491,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateDBInstance",
         iam_action: IamAction("rds:CreateDBInstance"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -502,7 +502,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateDBInstanceReadReplica",
         iam_action: IamAction("rds:CreateDBInstanceReadReplica"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -513,7 +513,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateDBParameterGroup",
         iam_action: IamAction("rds:CreateDBParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("pg:{DBParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -568,7 +568,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateDBSnapshot",
         iam_action: IamAction("rds:CreateDBSnapshot"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("snapshot:{DBSnapshotIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -579,7 +579,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "CreateDBSubnetGroup",
         iam_action: IamAction("rds:CreateDBSubnetGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("subgrp:{DBSubnetGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -689,7 +689,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteDBCluster",
         iam_action: IamAction("rds:DeleteDBCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -755,7 +755,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteDBClusterParameterGroup",
         iam_action: IamAction("rds:DeleteDBClusterParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster-pg:{DBClusterParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -766,7 +766,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteDBClusterSnapshot",
         iam_action: IamAction("rds:DeleteDBClusterSnapshot"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster-snapshot:{DBClusterSnapshotIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -777,7 +777,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteDBInstance",
         iam_action: IamAction("rds:DeleteDBInstance"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -799,7 +799,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteDBParameterGroup",
         iam_action: IamAction("rds:DeleteDBParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("pg:{DBParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -854,7 +854,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteDBSnapshot",
         iam_action: IamAction("rds:DeleteDBSnapshot"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("snapshot:{DBSnapshotIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -865,7 +865,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DeleteDBSubnetGroup",
         iam_action: IamAction("rds:DeleteDBSubnetGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("subgrp:{DBSubnetGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1085,7 +1085,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBClusterParameterGroups",
         iam_action: IamAction("rds:DescribeDBClusterParameterGroups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster-pg:{DBClusterParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1096,7 +1096,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBClusterParameters",
         iam_action: IamAction("rds:DescribeDBClusterParameters"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster-pg:{DBClusterParameterGroupName}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -1129,7 +1129,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBClusterSnapshots",
         iam_action: IamAction("rds:DescribeDBClusterSnapshots"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster-snapshot:{DBClusterSnapshotIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1140,7 +1140,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBClusters",
         iam_action: IamAction("rds:DescribeDBClusters"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1173,7 +1173,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBInstances",
         iam_action: IamAction("rds:DescribeDBInstances"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1206,7 +1206,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBParameterGroups",
         iam_action: IamAction("rds:DescribeDBParameterGroups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("pg:{DBParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1217,7 +1217,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBParameters",
         iam_action: IamAction("rds:DescribeDBParameters"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("pg:{DBParameterGroupName}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -1327,7 +1327,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBSnapshots",
         iam_action: IamAction("rds:DescribeDBSnapshots"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("snapshot:{DBSnapshotIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1338,7 +1338,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "DescribeDBSubnetGroups",
         iam_action: IamAction("rds:DescribeDBSubnetGroups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("subgrp:{DBSubnetGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1602,7 +1602,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "FailoverDBCluster",
         iam_action: IamAction("rds:FailoverDBCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1624,7 +1624,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("rds:ListTagsForResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1690,7 +1690,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ModifyDBCluster",
         iam_action: IamAction("rds:ModifyDBCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1723,7 +1723,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ModifyDBClusterParameterGroup",
         iam_action: IamAction("rds:ModifyDBClusterParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster-pg:{DBClusterParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1745,7 +1745,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ModifyDBInstance",
         iam_action: IamAction("rds:ModifyDBInstance"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1756,7 +1756,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ModifyDBParameterGroup",
         iam_action: IamAction("rds:ModifyDBParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("pg:{DBParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1844,7 +1844,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ModifyDBSubnetGroup",
         iam_action: IamAction("rds:ModifyDBSubnetGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("subgrp:{DBSubnetGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1976,7 +1976,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "RebootDBInstance",
         iam_action: IamAction("rds:RebootDBInstance"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2064,7 +2064,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "RemoveTagsFromResource",
         iam_action: IamAction("rds:RemoveTagsFromResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2075,7 +2075,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ResetDBClusterParameterGroup",
         iam_action: IamAction("rds:ResetDBClusterParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster-pg:{DBClusterParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2086,7 +2086,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "ResetDBParameterGroup",
         iam_action: IamAction("rds:ResetDBParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("pg:{DBParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2218,7 +2218,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "StartDBCluster",
         iam_action: IamAction("rds:StartDBCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2229,7 +2229,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "StartDBInstance",
         iam_action: IamAction("rds:StartDBInstance"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2273,7 +2273,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "StopDBCluster",
         iam_action: IamAction("rds:StopDBCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster:{DBClusterIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2284,7 +2284,7 @@ pub static OPS: [OpMeta; 193] = [
     OpMeta {
         name: "StopDBInstance",
         iam_action: IamAction("rds:StopDBInstance"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("db:{DBInstanceIdentifier}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

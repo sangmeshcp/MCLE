@@ -87,7 +87,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "AssociateWebACL",
         iam_action: IamAction("wafv2:AssociateWebACL"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{WebACLArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -120,7 +120,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "CreateIPSet",
         iam_action: IamAction("wafv2:CreateIPSet"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/ipset/{Name}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -131,7 +131,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "CreateRegexPatternSet",
         iam_action: IamAction("wafv2:CreateRegexPatternSet"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/regexpatternset/{Name}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -142,7 +142,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "CreateRuleGroup",
         iam_action: IamAction("wafv2:CreateRuleGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/rulegroup/{Name}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -153,7 +153,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "CreateWebACL",
         iam_action: IamAction("wafv2:CreateWebACL"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/webacl/{Name}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -186,7 +186,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "DeleteIPSet",
         iam_action: IamAction("wafv2:DeleteIPSet"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/ipset/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -197,7 +197,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "DeleteLoggingConfiguration",
         iam_action: IamAction("wafv2:DeleteLoggingConfiguration"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -219,7 +219,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "DeleteRegexPatternSet",
         iam_action: IamAction("wafv2:DeleteRegexPatternSet"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/regexpatternset/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -230,7 +230,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "DeleteRuleGroup",
         iam_action: IamAction("wafv2:DeleteRuleGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/rulegroup/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -241,7 +241,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "DeleteWebACL",
         iam_action: IamAction("wafv2:DeleteWebACL"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/webacl/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -285,7 +285,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "DisassociateWebACL",
         iam_action: IamAction("wafv2:DisassociateWebACL"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -340,7 +340,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "GetIPSet",
         iam_action: IamAction("wafv2:GetIPSet"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/ipset/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -351,7 +351,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "GetLoggingConfiguration",
         iam_action: IamAction("wafv2:GetLoggingConfiguration"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -406,7 +406,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "GetRegexPatternSet",
         iam_action: IamAction("wafv2:GetRegexPatternSet"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/regexpatternset/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -450,7 +450,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "GetRuleGroup",
         iam_action: IamAction("wafv2:GetRuleGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/rulegroup/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -483,7 +483,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "GetWebACL",
         iam_action: IamAction("wafv2:GetWebACL"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/webacl/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -494,7 +494,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "GetWebACLForResource",
         iam_action: IamAction("wafv2:GetWebACLForResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -659,7 +659,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("wafv2:ListTagsForResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -714,7 +714,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("wafv2:TagResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -725,7 +725,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("wafv2:UntagResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -736,7 +736,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "UpdateIPSet",
         iam_action: IamAction("wafv2:UpdateIPSet"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/ipset/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -758,7 +758,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "UpdateRegexPatternSet",
         iam_action: IamAction("wafv2:UpdateRegexPatternSet"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/regexpatternset/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -769,7 +769,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "UpdateRuleGroup",
         iam_action: IamAction("wafv2:UpdateRuleGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/rulegroup/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -780,7 +780,7 @@ pub static OPS: [OpMeta; 64] = [
     OpMeta {
         name: "UpdateWebACL",
         iam_action: IamAction("wafv2:UpdateWebACL"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{Scope}/webacl/{Name}/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

@@ -79,7 +79,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "CancelKeyDeletion",
         iam_action: IamAction("kms:CancelKeyDeletion"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -162,7 +162,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "Decrypt",
         iam_action: IamAction("kms:Decrypt"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -198,7 +198,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "DeleteImportedKeyMaterial",
         iam_action: IamAction("kms:DeleteImportedKeyMaterial"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -231,7 +231,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "DescribeKey",
         iam_action: IamAction("kms:DescribeKey"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -245,7 +245,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "DisableKey",
         iam_action: IamAction("kms:DisableKey"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -256,7 +256,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "DisableKeyRotation",
         iam_action: IamAction("kms:DisableKeyRotation"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -278,7 +278,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "EnableKey",
         iam_action: IamAction("kms:EnableKey"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -289,7 +289,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "EnableKeyRotation",
         iam_action: IamAction("kms:EnableKeyRotation"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -311,7 +311,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "Encrypt",
         iam_action: IamAction("kms:Encrypt"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -322,7 +322,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GenerateDataKey",
         iam_action: IamAction("kms:GenerateDataKey"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -333,7 +333,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GenerateDataKeyPair",
         iam_action: IamAction("kms:GenerateDataKeyPair"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -344,7 +344,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GenerateDataKeyPairWithoutPlaintext",
         iam_action: IamAction("kms:GenerateDataKeyPairWithoutPlaintext"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -355,7 +355,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GenerateDataKeyWithoutPlaintext",
         iam_action: IamAction("kms:GenerateDataKeyWithoutPlaintext"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -366,7 +366,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GenerateMac",
         iam_action: IamAction("kms:GenerateMac"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -399,7 +399,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetKeyPolicy",
         iam_action: IamAction("kms:GetKeyPolicy"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -413,7 +413,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetKeyRotationStatus",
         iam_action: IamAction("kms:GetKeyRotationStatus"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -424,7 +424,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetParametersForImport",
         iam_action: IamAction("kms:GetParametersForImport"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -435,7 +435,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetPublicKey",
         iam_action: IamAction("kms:GetPublicKey"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -446,7 +446,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ImportKeyMaterial",
         iam_action: IamAction("kms:ImportKeyMaterial"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -457,7 +457,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ListAliases",
         iam_action: IamAction("kms:ListAliases"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -482,7 +482,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ListKeyPolicies",
         iam_action: IamAction("kms:ListKeyPolicies"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -493,7 +493,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ListKeyRotations",
         iam_action: IamAction("kms:ListKeyRotations"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -518,7 +518,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ListResourceTags",
         iam_action: IamAction("kms:ListResourceTags"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -543,7 +543,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "PutKeyPolicy",
         iam_action: IamAction("kms:PutKeyPolicy"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -601,7 +601,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "RotateKeyOnDemand",
         iam_action: IamAction("kms:RotateKeyOnDemand"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -612,7 +612,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ScheduleKeyDeletion",
         iam_action: IamAction("kms:ScheduleKeyDeletion"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -623,7 +623,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "Sign",
         iam_action: IamAction("kms:Sign"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -634,7 +634,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("kms:TagResource"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -648,7 +648,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("kms:UntagResource"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -684,7 +684,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "UpdateKeyDescription",
         iam_action: IamAction("kms:UpdateKeyDescription"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -709,7 +709,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "Verify",
         iam_action: IamAction("kms:Verify"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -720,7 +720,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "VerifyMac",
         iam_action: IamAction("kms:VerifyMac"),
-        resource: ResourceExtractor::BodyField("KeyId"),
+        resource: ResourceExtractor::Template("{KeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

@@ -266,7 +266,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "AddRoleToInstanceProfile",
         iam_action: IamAction("iam:AddRoleToInstanceProfile"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("instance-profile/{InstanceProfileName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -310,7 +310,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "AttachRolePolicy",
         iam_action: IamAction("iam:AttachRolePolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -321,7 +321,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "AttachUserPolicy",
         iam_action: IamAction("iam:AttachUserPolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -343,7 +343,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "CreateAccessKey",
         iam_action: IamAction("iam:CreateAccessKey"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -387,7 +387,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "CreateInstanceProfile",
         iam_action: IamAction("iam:CreateInstanceProfile"),
-        resource: ResourceExtractor::BodyField("InstanceProfileName"),
+        resource: ResourceExtractor::Template("instance-profile/{InstanceProfileName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -412,7 +412,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "CreateOpenIDConnectProvider",
         iam_action: IamAction("iam:CreateOpenIDConnectProvider"),
-        resource: ResourceExtractor::BodyField("Url"),
+        resource: ResourceExtractor::Template("oidc-provider/{Url}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -426,7 +426,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "CreatePolicy",
         iam_action: IamAction("iam:CreatePolicy"),
-        resource: ResourceExtractor::BodyField("PolicyName"),
+        resource: ResourceExtractor::Template("policy/{PolicyName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -451,7 +451,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "CreateRole",
         iam_action: IamAction("iam:CreateRole"),
-        resource: ResourceExtractor::BodyField("RoleName"),
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -498,7 +498,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "CreateUser",
         iam_action: IamAction("iam:CreateUser"),
-        resource: ResourceExtractor::BodyField("UserName"),
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -567,7 +567,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DeleteAccessKey",
         iam_action: IamAction("iam:DeleteAccessKey"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -622,7 +622,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DeleteInstanceProfile",
         iam_action: IamAction("iam:DeleteInstanceProfile"),
-        resource: ResourceExtractor::BodyField("InstanceProfileName"),
+        resource: ResourceExtractor::Template("instance-profile/{InstanceProfileName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -636,7 +636,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DeleteLoginProfile",
         iam_action: IamAction("iam:DeleteLoginProfile"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -647,7 +647,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DeleteOpenIDConnectProvider",
         iam_action: IamAction("iam:DeleteOpenIDConnectProvider"),
-        resource: ResourceExtractor::BodyField("OpenIDConnectProviderArn"),
+        resource: ResourceExtractor::Template("{OpenIDConnectProviderArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -661,7 +661,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DeletePolicy",
         iam_action: IamAction("iam:DeletePolicy"),
-        resource: ResourceExtractor::BodyField("PolicyArn"),
+        resource: ResourceExtractor::Template("{PolicyArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -686,7 +686,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DeleteRole",
         iam_action: IamAction("iam:DeleteRole"),
-        resource: ResourceExtractor::BodyField("RoleName"),
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -700,7 +700,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DeleteRolePermissionsBoundary",
         iam_action: IamAction("iam:DeleteRolePermissionsBoundary"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -711,7 +711,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DeleteRolePolicy",
         iam_action: IamAction("iam:DeleteRolePolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -788,7 +788,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DeleteUser",
         iam_action: IamAction("iam:DeleteUser"),
-        resource: ResourceExtractor::BodyField("UserName"),
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -802,7 +802,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DeleteUserPermissionsBoundary",
         iam_action: IamAction("iam:DeleteUserPermissionsBoundary"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -813,7 +813,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DeleteUserPolicy",
         iam_action: IamAction("iam:DeleteUserPolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -901,7 +901,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DetachRolePolicy",
         iam_action: IamAction("iam:DetachRolePolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -912,7 +912,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "DetachUserPolicy",
         iam_action: IamAction("iam:DetachUserPolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1209,7 +1209,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "GetInstanceProfile",
         iam_action: IamAction("iam:GetInstanceProfile"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("instance-profile/{InstanceProfileName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1220,7 +1220,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "GetLoginProfile",
         iam_action: IamAction("iam:GetLoginProfile"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1242,7 +1242,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "GetOpenIDConnectProvider",
         iam_action: IamAction("iam:GetOpenIDConnectProvider"),
-        resource: ResourceExtractor::BodyField("OpenIDConnectProviderArn"),
+        resource: ResourceExtractor::Template("{OpenIDConnectProviderArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1278,7 +1278,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "GetPolicy",
         iam_action: IamAction("iam:GetPolicy"),
-        resource: ResourceExtractor::BodyField("PolicyArn"),
+        resource: ResourceExtractor::Template("{PolicyArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1292,7 +1292,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "GetPolicyVersion",
         iam_action: IamAction("iam:GetPolicyVersion"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{PolicyArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1303,7 +1303,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "GetRole",
         iam_action: IamAction("iam:GetRole"),
-        resource: ResourceExtractor::BodyField("RoleName"),
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1317,7 +1317,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "GetRolePolicy",
         iam_action: IamAction("iam:GetRolePolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1405,7 +1405,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "GetUser",
         iam_action: IamAction("iam:GetUser"),
-        resource: ResourceExtractor::BodyField("UserName"),
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1419,7 +1419,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "GetUserPolicy",
         iam_action: IamAction("iam:GetUserPolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1485,7 +1485,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListAccessKeys",
         iam_action: IamAction("iam:ListAccessKeys"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1518,7 +1518,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListAttachedRolePolicies",
         iam_action: IamAction("iam:ListAttachedRolePolicies"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1529,7 +1529,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListAttachedUserPolicies",
         iam_action: IamAction("iam:ListAttachedUserPolicies"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1551,7 +1551,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListEntitiesForPolicy",
         iam_action: IamAction("iam:ListEntitiesForPolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{PolicyArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1584,7 +1584,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListGroupsForUser",
         iam_action: IamAction("iam:ListGroupsForUser"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1620,7 +1620,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListInstanceProfilesForRole",
         iam_action: IamAction("iam:ListInstanceProfilesForRole"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1642,7 +1642,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListMFADevices",
         iam_action: IamAction("iam:ListMFADevices"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1653,7 +1653,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListOpenIDConnectProviderTags",
         iam_action: IamAction("iam:ListOpenIDConnectProviderTags"),
-        resource: ResourceExtractor::BodyField("OpenIDConnectProviderArn"),
+        resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1728,7 +1728,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListPolicyVersions",
         iam_action: IamAction("iam:ListPolicyVersions"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{PolicyArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1739,7 +1739,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListRolePolicies",
         iam_action: IamAction("iam:ListRolePolicies"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1797,7 +1797,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListSSHPublicKeys",
         iam_action: IamAction("iam:ListSSHPublicKeys"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1830,7 +1830,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListServiceSpecificCredentials",
         iam_action: IamAction("iam:ListServiceSpecificCredentials"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1841,7 +1841,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListSigningCertificates",
         iam_action: IamAction("iam:ListSigningCertificates"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1852,7 +1852,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "ListUserPolicies",
         iam_action: IamAction("iam:ListUserPolicies"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1976,7 +1976,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "PutRolePermissionsBoundary",
         iam_action: IamAction("iam:PutRolePermissionsBoundary"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1987,7 +1987,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "PutRolePolicy",
         iam_action: IamAction("iam:PutRolePolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1998,7 +1998,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "PutUserPermissionsBoundary",
         iam_action: IamAction("iam:PutUserPermissionsBoundary"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2009,7 +2009,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "PutUserPolicy",
         iam_action: IamAction("iam:PutUserPolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user/{UserName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2064,7 +2064,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "RemoveRoleFromInstanceProfile",
         iam_action: IamAction("iam:RemoveRoleFromInstanceProfile"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("instance-profile/{InstanceProfileName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2471,7 +2471,7 @@ pub static OPS: [OpMeta; 210] = [
     OpMeta {
         name: "UpdateRole",
         iam_action: IamAction("iam:UpdateRole"),
-        resource: ResourceExtractor::BodyField("RoleName"),
+        resource: ResourceExtractor::Template("role/{RoleName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

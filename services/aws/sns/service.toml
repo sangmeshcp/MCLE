@@ -64,15 +64,18 @@ not_found_code = "NotFound"
 crud = "topic:create"
 
 [ops.GetTopicAttributes]
+resource = "template:{TopicArn}"
 crud = "topic:read"
 
 [ops.ListTopics]
 crud = "topic:list"
 
 [ops.DeleteTopic]
+resource = "template:{TopicArn}"
 crud = "topic:delete"
 
 [ops.SetTopicAttributes]
+resource = "template:{TopicArn}"
 crud = "topic:update"
 level = "L2"
 
@@ -85,6 +88,7 @@ crud = "topic:update"
 level = "L2"
 
 [ops.Subscribe]
+resource = "template:{TopicArn}"
 crud = "subscription:create"
 level = "L2"
 [ops.GetSubscriptionAttributes]
@@ -100,6 +104,7 @@ level = "L2"
 crud = "subscription:list"
 level = "L2"
 [ops.ListSubscriptionsByTopic]
+resource = "template:{TopicArn}"
 crud = "subscription:list"
 level = "L2"
 
@@ -109,10 +114,12 @@ custom = true
 plane = "data"
 level = "L2"
 [ops.PublishBatch]
-resource = "body:TopicArn"
+iam_action = "sns:Publish"
+resource = "template:{TopicArn}"
 custom = true
 plane = "data"
 level = "L2"
 [ops.ConfirmSubscription]
+resource = "template:{TopicArn}"
 custom = true
 level = "L2"

@@ -52,6 +52,7 @@ custom = true
 resource = "body:Name"
 level = "L2"
 [ops.GetParameters]
+resource = "template:*"
 custom = true
 level = "L2"
 [ops.GetParametersByPath]
@@ -66,6 +67,7 @@ custom = true
 resource = "body:Name"
 level = "L2"
 [ops.DeleteParameters]
+resource = "template:*"
 custom = true
 level = "L2"
 [ops.GetParameterHistory]

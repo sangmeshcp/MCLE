@@ -24,7 +24,7 @@ pub mod op {
 pub static OPS: [OpMeta; 2] = [
     OpMeta {
         name: "GetLatestConfiguration",
-        iam_action: IamAction("appconfigdata:GetLatestConfiguration"),
+        iam_action: IamAction("appconfig:GetLatestConfiguration"),
         resource: ResourceExtractor::QueryParam("configuration_token"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -35,7 +35,7 @@ pub static OPS: [OpMeta; 2] = [
     },
     OpMeta {
         name: "StartConfigurationSession",
-        iam_action: IamAction("appconfigdata:StartConfigurationSession"),
+        iam_action: IamAction("appconfig:StartConfigurationSession"),
         resource: ResourceExtractor::BodyField("ApplicationIdentifier"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

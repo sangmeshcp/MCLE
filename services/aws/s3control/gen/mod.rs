@@ -934,7 +934,7 @@ pub static OPS: [OpMeta; 97] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("s3:ListTagsForResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1121,7 +1121,7 @@ pub static OPS: [OpMeta; 97] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("s3:TagResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1132,7 +1132,7 @@ pub static OPS: [OpMeta; 97] = [
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("s3:UntagResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

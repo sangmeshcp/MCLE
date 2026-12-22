@@ -38,49 +38,61 @@ redact = "SecretString,SecretBinary,ClientRequestToken,ForceOverwriteReplicaSecr
 "unset.DeleteResourcePolicy" = "1"
 
 [ops.GetSecretValue]
+resource = "template:{SecretId}"
 plane = "data"
 custom = true
 level = "L2"
 
 [ops.PutSecretValue]
+resource = "template:{SecretId}"
 plane = "data"
 custom = true
 level = "L2"
 
 [ops.GetResourcePolicy]
+resource = "template:{SecretId}"
 crud = "secret:read"
 
 [ops.PutResourcePolicy]
+resource = "template:{SecretId}"
 crud = "secret:update"
 
 [ops.DeleteResourcePolicy]
+resource = "template:{SecretId}"
 crud = "secret:update"
 
 [ops.ListSecretVersionIds]
+resource = "template:{SecretId}"
 custom = true
 level = "L2"
 
 [ops.UpdateSecretVersionStage]
+resource = "template:{SecretId}"
 custom = true
 level = "L2"
 
 [ops.DeleteSecret]
+resource = "template:{SecretId}"
 custom = true
 level = "L2"
 
 [ops.RestoreSecret]
+resource = "template:{SecretId}"
 custom = true
 level = "L2"
 
 [ops.CreateSecret]
+resource = "template:{Name}-??????"
 crud = "secret:create"
 level = "L2"
 
 [ops.UpdateSecret]
+resource = "template:{SecretId}"
 crud = "secret:update"
 level = "L2"
 
 [ops.DescribeSecret]
+resource = "template:{SecretId}"
 crud = "secret:read"
 level = "L2"
 

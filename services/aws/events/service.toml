@@ -47,33 +47,42 @@ returns = "record"
 not_found_code = "ResourceNotFoundException"
 
 [ops.PutRule]
+resource = "template:{Name}"
 crud = "rule:upsert"
 level = "L2"
 [ops.DescribeRule]
+resource = "template:{Name}"
 crud = "rule:read"
 level = "L2"
 [ops.ListRules]
 crud = "rule:list"
 level = "L2"
 [ops.DeleteRule]
+resource = "template:{Name}"
 crud = "rule:delete"
 level = "L2"
 [ops.PutTargets]
+resource = "template:{Rule}"
 crud = "rule:update"
 level = "L2"
 [ops.RemoveTargets]
+resource = "template:{Rule}"
 crud = "rule:update"
 level = "L2"
 [ops.ListTargetsByRule]
+resource = "template:{Rule}"
 crud = "rule:read"
 level = "L2"
 [ops.ListTagsForResource]
+resource = "template:{ResourceARN}"
 crud = "rule:read"
 level = "L2"
 [ops.TagResource]
+resource = "template:{ResourceARN}"
 crud = "rule:update"
 level = "L2"
 [ops.PutEvents]
+resource = "template:event-bus/*"
 custom = true
 level = "L2"
 plane = "data"

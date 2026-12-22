@@ -104,7 +104,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "AssociateAccessPolicy",
         iam_action: IamAction("eks:AssociateAccessPolicy"),
-        resource: ResourceExtractor::PathParam("principalArn"),
+        resource: ResourceExtractor::Template("access-entry/{clusterName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -148,7 +148,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "CreateAccessEntry",
         iam_action: IamAction("eks:CreateAccessEntry"),
-        resource: ResourceExtractor::PathParam("clusterName"),
+        resource: ResourceExtractor::Template("access-entry/{clusterName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -159,7 +159,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "CreateAddon",
         iam_action: IamAction("eks:CreateAddon"),
-        resource: ResourceExtractor::PathParam("clusterName"),
+        resource: ResourceExtractor::Template("addon/{clusterName}/{addonName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -192,7 +192,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "CreateCluster",
         iam_action: IamAction("eks:CreateCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -214,7 +214,9 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "CreateFargateProfile",
         iam_action: IamAction("eks:CreateFargateProfile"),
-        resource: ResourceExtractor::PathParam("clusterName"),
+        resource: ResourceExtractor::Template(
+            "fargateprofile/{clusterName}/{fargateProfileName}/*",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -225,7 +227,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "CreateNodegroup",
         iam_action: IamAction("eks:CreateNodegroup"),
-        resource: ResourceExtractor::PathParam("clusterName"),
+        resource: ResourceExtractor::Template("nodegroup/{clusterName}/{nodegroupName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -236,7 +238,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "CreatePodIdentityAssociation",
         iam_action: IamAction("eks:CreatePodIdentityAssociation"),
-        resource: ResourceExtractor::PathParam("clusterName"),
+        resource: ResourceExtractor::Template("cluster/{clusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -247,7 +249,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DeleteAccessEntry",
         iam_action: IamAction("eks:DeleteAccessEntry"),
-        resource: ResourceExtractor::PathParam("principalArn"),
+        resource: ResourceExtractor::Template("access-entry/{clusterName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -258,7 +260,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DeleteAddon",
         iam_action: IamAction("eks:DeleteAddon"),
-        resource: ResourceExtractor::PathParam("addonName"),
+        resource: ResourceExtractor::Template("addon/{clusterName}/{addonName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -291,7 +293,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DeleteCluster",
         iam_action: IamAction("eks:DeleteCluster"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("cluster/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -313,7 +315,9 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DeleteFargateProfile",
         iam_action: IamAction("eks:DeleteFargateProfile"),
-        resource: ResourceExtractor::PathParam("fargateProfileName"),
+        resource: ResourceExtractor::Template(
+            "fargateprofile/{clusterName}/{fargateProfileName}/*",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -324,7 +328,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DeleteNodegroup",
         iam_action: IamAction("eks:DeleteNodegroup"),
-        resource: ResourceExtractor::PathParam("nodegroupName"),
+        resource: ResourceExtractor::Template("nodegroup/{clusterName}/{nodegroupName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -335,7 +339,9 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DeletePodIdentityAssociation",
         iam_action: IamAction("eks:DeletePodIdentityAssociation"),
-        resource: ResourceExtractor::PathParam("associationId"),
+        resource: ResourceExtractor::Template(
+            "podidentityassociation/{clusterName}/{associationId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -357,7 +363,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DescribeAccessEntry",
         iam_action: IamAction("eks:DescribeAccessEntry"),
-        resource: ResourceExtractor::PathParam("principalArn"),
+        resource: ResourceExtractor::Template("access-entry/{clusterName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -368,7 +374,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DescribeAddon",
         iam_action: IamAction("eks:DescribeAddon"),
-        resource: ResourceExtractor::PathParam("addonName"),
+        resource: ResourceExtractor::Template("addon/{clusterName}/{addonName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -423,7 +429,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DescribeCluster",
         iam_action: IamAction("eks:DescribeCluster"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("cluster/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -456,7 +462,9 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DescribeFargateProfile",
         iam_action: IamAction("eks:DescribeFargateProfile"),
-        resource: ResourceExtractor::PathParam("fargateProfileName"),
+        resource: ResourceExtractor::Template(
+            "fargateprofile/{clusterName}/{fargateProfileName}/*",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -500,7 +508,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DescribeNodegroup",
         iam_action: IamAction("eks:DescribeNodegroup"),
-        resource: ResourceExtractor::PathParam("nodegroupName"),
+        resource: ResourceExtractor::Template("nodegroup/{clusterName}/{nodegroupName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -511,7 +519,9 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DescribePodIdentityAssociation",
         iam_action: IamAction("eks:DescribePodIdentityAssociation"),
-        resource: ResourceExtractor::PathParam("associationId"),
+        resource: ResourceExtractor::Template(
+            "podidentityassociation/{clusterName}/{associationId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -522,7 +532,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DescribeUpdate",
         iam_action: IamAction("eks:DescribeUpdate"),
-        resource: ResourceExtractor::PathParam("updateId"),
+        resource: ResourceExtractor::Template("cluster/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -533,7 +543,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "DisassociateAccessPolicy",
         iam_action: IamAction("eks:DisassociateAccessPolicy"),
-        resource: ResourceExtractor::PathParam("policyArn"),
+        resource: ResourceExtractor::Template("access-entry/{clusterName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -555,7 +565,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "ListAccessEntries",
         iam_action: IamAction("eks:ListAccessEntries"),
-        resource: ResourceExtractor::PathParam("clusterName"),
+        resource: ResourceExtractor::Template("cluster/{clusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -577,7 +587,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "ListAddons",
         iam_action: IamAction("eks:ListAddons"),
-        resource: ResourceExtractor::PathParam("clusterName"),
+        resource: ResourceExtractor::Template("cluster/{clusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -588,7 +598,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "ListAssociatedAccessPolicies",
         iam_action: IamAction("eks:ListAssociatedAccessPolicies"),
-        resource: ResourceExtractor::PathParam("principalArn"),
+        resource: ResourceExtractor::Template("access-entry/{clusterName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -643,7 +653,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "ListFargateProfiles",
         iam_action: IamAction("eks:ListFargateProfiles"),
-        resource: ResourceExtractor::PathParam("clusterName"),
+        resource: ResourceExtractor::Template("cluster/{clusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -676,7 +686,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "ListNodegroups",
         iam_action: IamAction("eks:ListNodegroups"),
-        resource: ResourceExtractor::PathParam("clusterName"),
+        resource: ResourceExtractor::Template("cluster/{clusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -687,7 +697,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "ListPodIdentityAssociations",
         iam_action: IamAction("eks:ListPodIdentityAssociations"),
-        resource: ResourceExtractor::PathParam("clusterName"),
+        resource: ResourceExtractor::Template("cluster/{clusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -698,7 +708,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("eks:ListTagsForResource"),
-        resource: ResourceExtractor::PathParam("resourceArn"),
+        resource: ResourceExtractor::Template("{resourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -709,7 +719,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "ListUpdates",
         iam_action: IamAction("eks:ListUpdates"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("cluster/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -742,7 +752,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("eks:TagResource"),
-        resource: ResourceExtractor::PathParam("resourceArn"),
+        resource: ResourceExtractor::Template("{resourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -753,7 +763,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("eks:UntagResource"),
-        resource: ResourceExtractor::PathParam("resourceArn"),
+        resource: ResourceExtractor::Template("{resourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -764,7 +774,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "UpdateAccessEntry",
         iam_action: IamAction("eks:UpdateAccessEntry"),
-        resource: ResourceExtractor::PathParam("principalArn"),
+        resource: ResourceExtractor::Template("access-entry/{clusterName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -775,7 +785,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "UpdateAddon",
         iam_action: IamAction("eks:UpdateAddon"),
-        resource: ResourceExtractor::PathParam("addonName"),
+        resource: ResourceExtractor::Template("addon/{clusterName}/{addonName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -797,7 +807,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "UpdateClusterConfig",
         iam_action: IamAction("eks:UpdateClusterConfig"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("cluster/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -808,7 +818,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "UpdateClusterVersion",
         iam_action: IamAction("eks:UpdateClusterVersion"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("cluster/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -830,7 +840,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "UpdateNodegroupConfig",
         iam_action: IamAction("eks:UpdateNodegroupConfig"),
-        resource: ResourceExtractor::PathParam("nodegroupName"),
+        resource: ResourceExtractor::Template("nodegroup/{clusterName}/{nodegroupName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -841,7 +851,7 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "UpdateNodegroupVersion",
         iam_action: IamAction("eks:UpdateNodegroupVersion"),
-        resource: ResourceExtractor::PathParam("nodegroupName"),
+        resource: ResourceExtractor::Template("nodegroup/{clusterName}/{nodegroupName}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -852,7 +862,9 @@ pub static OPS: [OpMeta; 70] = [
     OpMeta {
         name: "UpdatePodIdentityAssociation",
         iam_action: IamAction("eks:UpdatePodIdentityAssociation"),
-        resource: ResourceExtractor::PathParam("associationId"),
+        resource: ResourceExtractor::Template(
+            "podidentityassociation/{clusterName}/{associationId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

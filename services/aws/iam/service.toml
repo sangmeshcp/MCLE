@@ -115,99 +115,127 @@ returns = "record"
 not_found_code = "NoSuchEntity"
 exists_code = "EntityAlreadyExists"
 [ops.CreateRole]
+resource = "template:role/{RoleName}"
 crud = "role:create"
 level = "L2"
 [ops.GetRole]
+resource = "template:role/{RoleName}"
 crud = "role:read"
 level = "L2"
 [ops.ListRoles]
 crud = "role:list"
 level = "L2"
 [ops.UpdateRole]
+resource = "template:role/{RoleName}"
 crud = "role:update"
 level = "L2"
 [ops.DeleteRole]
+resource = "template:role/{RoleName}"
 crud = "role:delete"
 level = "L2"
 
 [ops.CreateUser]
+resource = "template:user/{UserName}"
 crud = "user:create"
 level = "L2"
 [ops.GetUser]
+resource = "template:user/{UserName}"
 crud = "user:read"
 level = "L2"
 [ops.ListUsers]
 crud = "user:list"
 level = "L2"
 [ops.DeleteUser]
+resource = "template:user/{UserName}"
 crud = "user:delete"
 level = "L2"
 
 [ops.CreatePolicy]
+resource = "template:policy/{PolicyName}"
 crud = "policy:create"
 level = "L2"
 [ops.GetPolicy]
+resource = "template:{PolicyArn}"
 crud = "policy:read"
 level = "L2"
 [ops.ListPolicies]
 crud = "policy:list"
 level = "L2"
 [ops.DeletePolicy]
+resource = "template:{PolicyArn}"
 crud = "policy:delete"
 level = "L2"
 
 [ops.GetPolicyVersion]
+resource = "template:{PolicyArn}"
 custom = true
 level = "L2"
 [ops.AttachRolePolicy]
+resource = "template:role/{RoleName}"
 custom = true
 level = "L2"
 [ops.DetachRolePolicy]
+resource = "template:role/{RoleName}"
 custom = true
 level = "L2"
 [ops.ListAttachedRolePolicies]
+resource = "template:role/{RoleName}"
 custom = true
 level = "L2"
 [ops.PutRolePolicy]
+resource = "template:role/{RoleName}"
 custom = true
 level = "L2"
 [ops.GetRolePolicy]
+resource = "template:role/{RoleName}"
 custom = true
 level = "L2"
 [ops.DeleteRolePolicy]
+resource = "template:role/{RoleName}"
 custom = true
 level = "L2"
 [ops.ListRolePolicies]
+resource = "template:role/{RoleName}"
 custom = true
 level = "L2"
 [ops.AttachUserPolicy]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.DetachUserPolicy]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.ListAttachedUserPolicies]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.PutUserPolicy]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.GetUserPolicy]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.DeleteUserPolicy]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.ListUserPolicies]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.CreateAccessKey]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.ListAccessKeys]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.DeleteAccessKey]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 
@@ -216,77 +244,100 @@ level = "L2"
 crud = "none"
 
 [ops.CreateInstanceProfile]
+resource = "template:instance-profile/{InstanceProfileName}"
 crud = "instance_profile:create"
 level = "L2"
 [ops.GetInstanceProfile]
+resource = "template:instance-profile/{InstanceProfileName}"
 custom = true
 level = "L2"
 [ops.ListInstanceProfiles]
 crud = "instance_profile:list"
 level = "L2"
 [ops.DeleteInstanceProfile]
+resource = "template:instance-profile/{InstanceProfileName}"
 crud = "instance_profile:delete"
 level = "L2"
 [ops.AddRoleToInstanceProfile]
+resource = "template:instance-profile/{InstanceProfileName}"
 custom = true
 level = "L2"
 [ops.RemoveRoleFromInstanceProfile]
+resource = "template:instance-profile/{InstanceProfileName}"
 custom = true
 level = "L2"
 [ops.ListInstanceProfilesForRole]
+resource = "template:role/{RoleName}"
 custom = true
 level = "L2"
 [ops.ListPolicyVersions]
+resource = "template:{PolicyArn}"
 custom = true
 level = "L2"
 [ops.ListEntitiesForPolicy]
+resource = "template:{PolicyArn}"
 custom = true
 level = "L2"
 [ops.ListGroupsForUser]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.ListSSHPublicKeys]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.ListServiceSpecificCredentials]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.ListSigningCertificates]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.ListMFADevices]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.GetLoginProfile]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.DeleteLoginProfile]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.CreateOpenIDConnectProvider]
+resource = "template:oidc-provider/{Url}"
 crud = "oidc_provider:create"
 level = "L2"
 [ops.GetOpenIDConnectProvider]
+resource = "template:{OpenIDConnectProviderArn}"
 crud = "oidc_provider:read"
 level = "L2"
 [ops.ListOpenIDConnectProviders]
 crud = "oidc_provider:list"
 level = "L2"
 [ops.DeleteOpenIDConnectProvider]
+resource = "template:{OpenIDConnectProviderArn}"
 crud = "oidc_provider:delete"
 level = "L2"
 [ops.ListOpenIDConnectProviderTags]
+resource = "scope"
 crud = "oidc_provider:read"
 level = "L2"
 [ops.PutRolePermissionsBoundary]
+resource = "template:role/{RoleName}"
 custom = true
 level = "L2"
 [ops.PutUserPermissionsBoundary]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"
 [ops.DeleteRolePermissionsBoundary]
+resource = "template:role/{RoleName}"
 custom = true
 level = "L2"
 [ops.DeleteUserPermissionsBoundary]
+resource = "template:user/{UserName}"
 custom = true
 level = "L2"

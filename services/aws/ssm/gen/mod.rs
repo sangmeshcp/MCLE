@@ -433,7 +433,7 @@ pub static OPS: [OpMeta; 154] = [
     OpMeta {
         name: "DeleteParameters",
         iam_action: IamAction("ssm:DeleteParameters"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1148,7 +1148,7 @@ pub static OPS: [OpMeta; 154] = [
     OpMeta {
         name: "GetParameters",
         iam_action: IamAction("ssm:GetParameters"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

@@ -79,6 +79,7 @@ custom = true
 plane = "data"
 level = "L2"
 [ops.SendMessageBatch]
+iam_action = "sqs:SendMessage"
 resource = "body:QueueUrl"
 custom = true
 plane = "data"
@@ -94,6 +95,7 @@ custom = true
 plane = "data"
 level = "L2"
 [ops.DeleteMessageBatch]
+iam_action = "sqs:DeleteMessage"
 resource = "body:QueueUrl"
 custom = true
 plane = "data"
@@ -104,6 +106,7 @@ custom = true
 plane = "data"
 level = "L2"
 [ops.ChangeMessageVisibilityBatch]
+iam_action = "sqs:ChangeMessageVisibility"
 resource = "body:QueueUrl"
 custom = true
 plane = "data"

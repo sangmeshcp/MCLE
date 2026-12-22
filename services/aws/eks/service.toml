@@ -18,22 +18,27 @@ level = "L0"
 plane = "control"
 
 [ops.CreateCluster]
+resource = "template:cluster/{name}"
 custom = true
 level = "L2"
 
 [ops.DescribeCluster]
+resource = "template:cluster/{name}"
 custom = true
 level = "L2"
 
 [ops.UpdateClusterConfig]
+resource = "template:cluster/{name}"
 custom = true
 level = "L2"
 
 [ops.UpdateClusterVersion]
+resource = "template:cluster/{name}"
 custom = true
 level = "L2"
 
 [ops.DeleteCluster]
+resource = "template:cluster/{name}"
 custom = true
 level = "L2"
 
@@ -42,22 +47,27 @@ custom = true
 level = "L2"
 
 [ops.DescribeUpdate]
+resource = "template:cluster/{name}"
 custom = true
 level = "L2"
 
 [ops.ListUpdates]
+resource = "template:cluster/{name}"
 custom = true
 level = "L2"
 
 [ops.TagResource]
+resource = "template:{resourceArn}"
 custom = true
 level = "L2"
 
 [ops.UntagResource]
+resource = "template:{resourceArn}"
 custom = true
 level = "L2"
 
 [ops.ListTagsForResource]
+resource = "template:{resourceArn}"
 custom = true
 level = "L2"
 
@@ -70,113 +80,141 @@ custom = true
 level = "L2"
 
 [ops.CreateAddon]
+resource = "template:addon/{clusterName}/{addonName}/*"
 custom = true
 level = "L2"
 
 [ops.DescribeAddon]
+resource = "template:addon/{clusterName}/{addonName}/*"
 custom = true
 level = "L2"
 
 [ops.UpdateAddon]
+resource = "template:addon/{clusterName}/{addonName}/*"
 custom = true
 level = "L2"
 
 [ops.DeleteAddon]
+resource = "template:addon/{clusterName}/{addonName}/*"
 custom = true
 level = "L2"
 
 [ops.ListAddons]
+resource = "template:cluster/{clusterName}"
 custom = true
 level = "L2"
 
 [ops.CreateAccessEntry]
+resource = "template:access-entry/{clusterName}/*"
 custom = true
 level = "L2"
 
 [ops.DescribeAccessEntry]
+resource = "template:access-entry/{clusterName}/*"
 custom = true
 level = "L2"
 
 [ops.UpdateAccessEntry]
+resource = "template:access-entry/{clusterName}/*"
 custom = true
 level = "L2"
 
 [ops.DeleteAccessEntry]
+resource = "template:access-entry/{clusterName}/*"
 custom = true
 level = "L2"
 
 [ops.ListAccessEntries]
+resource = "template:cluster/{clusterName}"
 custom = true
 level = "L2"
 
 [ops.AssociateAccessPolicy]
+resource = "template:access-entry/{clusterName}/*"
 custom = true
 level = "L2"
 
 [ops.DisassociateAccessPolicy]
+resource = "template:access-entry/{clusterName}/*"
 custom = true
 level = "L2"
 
 [ops.ListAssociatedAccessPolicies]
+resource = "template:access-entry/{clusterName}/*"
 custom = true
 level = "L2"
 
 [ops.CreateNodegroup]
+resource = "template:nodegroup/{clusterName}/{nodegroupName}/*"
 custom = true
 level = "L2"
 
 [ops.DescribeNodegroup]
+resource = "template:nodegroup/{clusterName}/{nodegroupName}/*"
 custom = true
 level = "L2"
 
 [ops.UpdateNodegroupConfig]
+resource = "template:nodegroup/{clusterName}/{nodegroupName}/*"
 custom = true
 level = "L2"
 
 [ops.UpdateNodegroupVersion]
+resource = "template:nodegroup/{clusterName}/{nodegroupName}/*"
 custom = true
 level = "L2"
 
 [ops.DeleteNodegroup]
+resource = "template:nodegroup/{clusterName}/{nodegroupName}/*"
 custom = true
 level = "L2"
 
 [ops.ListNodegroups]
+resource = "template:cluster/{clusterName}"
 custom = true
 level = "L2"
 
 [ops.CreateFargateProfile]
+resource = "template:fargateprofile/{clusterName}/{fargateProfileName}/*"
 custom = true
 level = "L2"
 
 [ops.DescribeFargateProfile]
+resource = "template:fargateprofile/{clusterName}/{fargateProfileName}/*"
 custom = true
 level = "L2"
 
 [ops.DeleteFargateProfile]
+resource = "template:fargateprofile/{clusterName}/{fargateProfileName}/*"
 custom = true
 level = "L2"
 
 [ops.ListFargateProfiles]
+resource = "template:cluster/{clusterName}"
 custom = true
 level = "L2"
 
 [ops.CreatePodIdentityAssociation]
+resource = "template:cluster/{clusterName}"
 custom = true
 level = "L2"
 
 [ops.DescribePodIdentityAssociation]
+resource = "template:podidentityassociation/{clusterName}/{associationId}"
 custom = true
 level = "L2"
 
 [ops.UpdatePodIdentityAssociation]
+resource = "template:podidentityassociation/{clusterName}/{associationId}"
 custom = true
 level = "L2"
 
 [ops.DeletePodIdentityAssociation]
+resource = "template:podidentityassociation/{clusterName}/{associationId}"
 custom = true
 level = "L2"
 
 [ops.ListPodIdentityAssociations]
+resource = "template:cluster/{clusterName}"
 custom = true
 level = "L2"

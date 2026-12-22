@@ -18,18 +18,22 @@ level = "L0"
 plane = "control"
 
 [ops.AttachLoadBalancerTargetGroups]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.AttachLoadBalancers]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.AttachTrafficSources]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.CreateAutoScalingGroup]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
@@ -38,22 +42,27 @@ custom = true
 level = "L2"
 
 [ops.DeleteAutoScalingGroup]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DeleteLifecycleHook]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DeleteNotificationConfiguration]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DeletePolicy]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DeleteScheduledAction]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
@@ -70,18 +79,22 @@ custom = true
 level = "L2"
 
 [ops.DescribeInstanceRefreshes]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeLifecycleHooks]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeLoadBalancerTargetGroups]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeLoadBalancers]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
@@ -90,14 +103,17 @@ custom = true
 level = "L2"
 
 [ops.DescribePolicies]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeScalingActivities]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeScheduledActions]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
@@ -106,65 +122,81 @@ custom = true
 level = "L2"
 
 [ops.DescribeTrafficSources]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeWarmPool]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DetachLoadBalancerTargetGroups]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DetachLoadBalancers]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DetachTrafficSources]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.DisableMetricsCollection]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.EnableMetricsCollection]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.PutLifecycleHook]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.PutNotificationConfiguration]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.PutScalingPolicy]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.PutScheduledUpdateGroupAction]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.ResumeProcesses]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.SetDesiredCapacity]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.SetInstanceProtection]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.SuspendProcesses]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
 [ops.UpdateAutoScalingGroup]
+resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"

@@ -19,3 +19,28 @@ Not judged, so a policy that needs them grants nothing: other attributes (`keyRi
 management tags, and time conditions. The instance of a collection call that names it in a header
 (Key Protect, Secrets Manager, Object Storage bucket listing) is not known. Context-based
 restrictions err the other way: what cannot be judged counts as matching.
+
+## AWS
+
+Operations now name their resource (`resource = "template:..."` in each `service.toml`), and the
+evaluator turns it into an ARN. Only ARNs are matched; a resource MCLE cannot tell matches
+`Resource: "*"` or a pattern that covers every such resource, and every `Deny` it could be.
+The ARN forms follow the AWS service authorization reference as remembered, and were not
+confirmed against a live account.
+
+Judged more strictly than AWS, so a narrow grant can be refused:
+
+- An operation on a list (`BatchGetItem`, `TransactWriteItems`, `TerminateInstances`, ECR
+  `DescribeRepositories`, ELB `DescribeTargetGroups`, ECS `DescribeClusters`) is judged as on all
+  of them, and `DeleteObjects` as on every key of the bucket.
+- `CopyObject` and `UploadPartCopy` need `s3:PutObject` on the destination and `s3:GetObject` on
+  every object: the source is named in a header the evaluator does not receive.
+- Organizations and Application Auto Scaling operations, and a few create calls whose ARN holds
+  an identifier the service makes up, take only `Resource: "*"`.
+- Condition keys MCLE does not fill in (among them `aws:SourceIp`, `aws:SourceArn`, `s3:prefix`,
+  `sts:ExternalId`) and operators it does not know: an `Allow` using one grants nothing and a
+  `Deny` using one applies.
+
+Judged only approximately: EC2 operations on more than one kind of resource (`AttachVolume`) are
+judged as unknown, and MCLE asks for one permission per request, so a second one AWS would also
+check (`kms:ReEncryptFrom` and `To`, `iam:PassRole`) is not asked for.

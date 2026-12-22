@@ -100,7 +100,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "AddTagsToResource",
         iam_action: IamAction("elasticache:AddTagsToResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -177,7 +177,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "CreateCacheCluster",
         iam_action: IamAction("elasticache:CreateCacheCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster:{CacheClusterId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -188,7 +188,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "CreateCacheParameterGroup",
         iam_action: IamAction("elasticache:CreateCacheParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("parametergroup:{CacheParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -210,7 +210,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "CreateCacheSubnetGroup",
         iam_action: IamAction("elasticache:CreateCacheSubnetGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("subnetgroup:{CacheSubnetGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -232,7 +232,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "CreateReplicationGroup",
         iam_action: IamAction("elasticache:CreateReplicationGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("replicationgroup:{ReplicationGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -243,7 +243,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "CreateServerlessCache",
         iam_action: IamAction("elasticache:CreateServerlessCache"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("serverlesscache:{ServerlessCacheName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -276,7 +276,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "CreateUser",
         iam_action: IamAction("elasticache:CreateUser"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user:{UserId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -287,7 +287,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "CreateUserGroup",
         iam_action: IamAction("elasticache:CreateUserGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("usergroup:{UserGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -309,7 +309,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DecreaseReplicaCount",
         iam_action: IamAction("elasticache:DecreaseReplicaCount"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("replicationgroup:{ReplicationGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -320,7 +320,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DeleteCacheCluster",
         iam_action: IamAction("elasticache:DeleteCacheCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster:{CacheClusterId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -331,7 +331,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DeleteCacheParameterGroup",
         iam_action: IamAction("elasticache:DeleteCacheParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("parametergroup:{CacheParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -353,7 +353,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DeleteCacheSubnetGroup",
         iam_action: IamAction("elasticache:DeleteCacheSubnetGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("subnetgroup:{CacheSubnetGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -375,7 +375,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DeleteReplicationGroup",
         iam_action: IamAction("elasticache:DeleteReplicationGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("replicationgroup:{ReplicationGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -386,7 +386,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DeleteServerlessCache",
         iam_action: IamAction("elasticache:DeleteServerlessCache"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("serverlesscache:{ServerlessCacheName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -419,7 +419,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DeleteUser",
         iam_action: IamAction("elasticache:DeleteUser"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user:{UserId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -430,7 +430,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DeleteUserGroup",
         iam_action: IamAction("elasticache:DeleteUserGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("usergroup:{UserGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -441,7 +441,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DescribeCacheClusters",
         iam_action: IamAction("elasticache:DescribeCacheClusters"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster:{CacheClusterId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -463,7 +463,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DescribeCacheParameterGroups",
         iam_action: IamAction("elasticache:DescribeCacheParameterGroups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("parametergroup:{CacheParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -474,7 +474,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DescribeCacheParameters",
         iam_action: IamAction("elasticache:DescribeCacheParameters"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("parametergroup:{CacheParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -496,7 +496,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DescribeCacheSubnetGroups",
         iam_action: IamAction("elasticache:DescribeCacheSubnetGroups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("subnetgroup:{CacheSubnetGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -540,7 +540,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DescribeReplicationGroups",
         iam_action: IamAction("elasticache:DescribeReplicationGroups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("replicationgroup:{ReplicationGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -584,7 +584,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DescribeServerlessCaches",
         iam_action: IamAction("elasticache:DescribeServerlessCaches"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("serverlesscache:{ServerlessCacheName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -628,7 +628,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DescribeUserGroups",
         iam_action: IamAction("elasticache:DescribeUserGroups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("usergroup:{UserGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -639,7 +639,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "DescribeUsers",
         iam_action: IamAction("elasticache:DescribeUsers"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user:{UserId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -694,7 +694,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "IncreaseReplicaCount",
         iam_action: IamAction("elasticache:IncreaseReplicaCount"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("replicationgroup:{ReplicationGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -716,7 +716,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("elasticache:ListTagsForResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -727,7 +727,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "ModifyCacheCluster",
         iam_action: IamAction("elasticache:ModifyCacheCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cluster:{CacheClusterId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -738,7 +738,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "ModifyCacheParameterGroup",
         iam_action: IamAction("elasticache:ModifyCacheParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("parametergroup:{CacheParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -749,7 +749,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "ModifyCacheSubnetGroup",
         iam_action: IamAction("elasticache:ModifyCacheSubnetGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("subnetgroup:{CacheSubnetGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -771,7 +771,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "ModifyReplicationGroup",
         iam_action: IamAction("elasticache:ModifyReplicationGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("replicationgroup:{ReplicationGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -793,7 +793,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "ModifyServerlessCache",
         iam_action: IamAction("elasticache:ModifyServerlessCache"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("serverlesscache:{ServerlessCacheName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -804,7 +804,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "ModifyUser",
         iam_action: IamAction("elasticache:ModifyUser"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("user:{UserId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -815,7 +815,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "ModifyUserGroup",
         iam_action: IamAction("elasticache:ModifyUserGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("usergroup:{UserGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -870,7 +870,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "RemoveTagsFromResource",
         iam_action: IamAction("elasticache:RemoveTagsFromResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -881,7 +881,7 @@ pub static OPS: [OpMeta; 77] = [
     OpMeta {
         name: "ResetCacheParameterGroup",
         iam_action: IamAction("elasticache:ResetCacheParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("parametergroup:{CacheParameterGroupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

@@ -79,7 +79,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "CreateApplication",
         iam_action: IamAction("appconfig:CreateApplication"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -90,7 +90,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "CreateConfigurationProfile",
         iam_action: IamAction("appconfig:CreateConfigurationProfile"),
-        resource: ResourceExtractor::PathParam("ApplicationId"),
+        resource: ResourceExtractor::Template("application/{ApplicationId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -101,7 +101,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "CreateDeploymentStrategy",
         iam_action: IamAction("appconfig:CreateDeploymentStrategy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -112,7 +112,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "CreateEnvironment",
         iam_action: IamAction("appconfig:CreateEnvironment"),
-        resource: ResourceExtractor::PathParam("ApplicationId"),
+        resource: ResourceExtractor::Template("application/{ApplicationId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -156,7 +156,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "CreateHostedConfigurationVersion",
         iam_action: IamAction("appconfig:CreateHostedConfigurationVersion"),
-        resource: ResourceExtractor::PathParam("ConfigurationProfileId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/configurationprofile/{ConfigurationProfileId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -167,7 +169,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "DeleteApplication",
         iam_action: IamAction("appconfig:DeleteApplication"),
-        resource: ResourceExtractor::PathParam("ApplicationId"),
+        resource: ResourceExtractor::Template("application/{ApplicationId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -178,7 +180,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "DeleteConfigurationProfile",
         iam_action: IamAction("appconfig:DeleteConfigurationProfile"),
-        resource: ResourceExtractor::PathParam("ConfigurationProfileId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/configurationprofile/{ConfigurationProfileId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -189,7 +193,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "DeleteDeploymentStrategy",
         iam_action: IamAction("appconfig:DeleteDeploymentStrategy"),
-        resource: ResourceExtractor::PathParam("DeploymentStrategyId"),
+        resource: ResourceExtractor::Template("deploymentstrategy/{DeploymentStrategyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -200,7 +204,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "DeleteEnvironment",
         iam_action: IamAction("appconfig:DeleteEnvironment"),
-        resource: ResourceExtractor::PathParam("EnvironmentId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/environment/{EnvironmentId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -244,7 +250,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "DeleteHostedConfigurationVersion",
         iam_action: IamAction("appconfig:DeleteHostedConfigurationVersion"),
-        resource: ResourceExtractor::PathParam("ConfigurationProfileId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/configurationprofile/{ConfigurationProfileId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -266,7 +274,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetApplication",
         iam_action: IamAction("appconfig:GetApplication"),
-        resource: ResourceExtractor::PathParam("ApplicationId"),
+        resource: ResourceExtractor::Template("application/{ApplicationId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -288,7 +296,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetConfigurationProfile",
         iam_action: IamAction("appconfig:GetConfigurationProfile"),
-        resource: ResourceExtractor::PathParam("ConfigurationProfileId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/configurationprofile/{ConfigurationProfileId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -299,7 +309,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetDeployment",
         iam_action: IamAction("appconfig:GetDeployment"),
-        resource: ResourceExtractor::PathParam("EnvironmentId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/environment/{EnvironmentId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -310,7 +322,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetDeploymentStrategy",
         iam_action: IamAction("appconfig:GetDeploymentStrategy"),
-        resource: ResourceExtractor::PathParam("DeploymentStrategyId"),
+        resource: ResourceExtractor::Template("deploymentstrategy/{DeploymentStrategyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -321,7 +333,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetEnvironment",
         iam_action: IamAction("appconfig:GetEnvironment"),
-        resource: ResourceExtractor::PathParam("EnvironmentId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/environment/{EnvironmentId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -376,7 +390,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "GetHostedConfigurationVersion",
         iam_action: IamAction("appconfig:GetHostedConfigurationVersion"),
-        resource: ResourceExtractor::PathParam("ConfigurationProfileId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/configurationprofile/{ConfigurationProfileId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -398,7 +414,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ListConfigurationProfiles",
         iam_action: IamAction("appconfig:ListConfigurationProfiles"),
-        resource: ResourceExtractor::PathParam("ApplicationId"),
+        resource: ResourceExtractor::Template("application/{ApplicationId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -420,7 +436,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ListDeployments",
         iam_action: IamAction("appconfig:ListDeployments"),
-        resource: ResourceExtractor::PathParam("EnvironmentId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/environment/{EnvironmentId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -431,7 +449,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ListEnvironments",
         iam_action: IamAction("appconfig:ListEnvironments"),
-        resource: ResourceExtractor::PathParam("ApplicationId"),
+        resource: ResourceExtractor::Template("application/{ApplicationId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -497,7 +515,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ListHostedConfigurationVersions",
         iam_action: IamAction("appconfig:ListHostedConfigurationVersions"),
-        resource: ResourceExtractor::PathParam("ConfigurationProfileId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/configurationprofile/{ConfigurationProfileId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -508,7 +528,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("appconfig:ListTagsForResource"),
-        resource: ResourceExtractor::PathParam("ResourceArn"),
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -519,7 +539,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "StartDeployment",
         iam_action: IamAction("appconfig:StartDeployment"),
-        resource: ResourceExtractor::PathParam("EnvironmentId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/environment/{EnvironmentId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -541,7 +563,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "StopDeployment",
         iam_action: IamAction("appconfig:StopDeployment"),
-        resource: ResourceExtractor::PathParam("EnvironmentId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/environment/{EnvironmentId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -563,7 +587,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("appconfig:TagResource"),
-        resource: ResourceExtractor::PathParam("ResourceArn"),
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -574,7 +598,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("appconfig:UntagResource"),
-        resource: ResourceExtractor::PathParam("ResourceArn"),
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -596,7 +620,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "UpdateApplication",
         iam_action: IamAction("appconfig:UpdateApplication"),
-        resource: ResourceExtractor::PathParam("ApplicationId"),
+        resource: ResourceExtractor::Template("application/{ApplicationId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -607,7 +631,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "UpdateConfigurationProfile",
         iam_action: IamAction("appconfig:UpdateConfigurationProfile"),
-        resource: ResourceExtractor::PathParam("ConfigurationProfileId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/configurationprofile/{ConfigurationProfileId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -618,7 +644,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "UpdateDeploymentStrategy",
         iam_action: IamAction("appconfig:UpdateDeploymentStrategy"),
-        resource: ResourceExtractor::PathParam("DeploymentStrategyId"),
+        resource: ResourceExtractor::Template("deploymentstrategy/{DeploymentStrategyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -629,7 +655,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "UpdateEnvironment",
         iam_action: IamAction("appconfig:UpdateEnvironment"),
-        resource: ResourceExtractor::PathParam("EnvironmentId"),
+        resource: ResourceExtractor::Template(
+            "application/{ApplicationId}/environment/{EnvironmentId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

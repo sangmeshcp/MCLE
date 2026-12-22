@@ -199,7 +199,7 @@ pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "CreateEventSourceMapping",
         iam_action: IamAction("lambda:CreateEventSourceMapping"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -210,7 +210,7 @@ pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "CreateFunction",
         iam_action: IamAction("lambda:CreateFunction"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{FunctionName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -290,7 +290,7 @@ pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "DeleteEventSourceMapping",
         iam_action: IamAction("lambda:DeleteEventSourceMapping"),
-        resource: ResourceExtractor::PathParam("UUID"),
+        resource: ResourceExtractor::Template("event-source-mapping:{UUID}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -488,7 +488,7 @@ pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "GetEventSourceMapping",
         iam_action: IamAction("lambda:GetEventSourceMapping"),
-        resource: ResourceExtractor::PathParam("UUID"),
+        resource: ResourceExtractor::Template("event-source-mapping:{UUID}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -683,7 +683,7 @@ pub static OPS: [OpMeta; 99] = [
     },
     OpMeta {
         name: "Invoke",
-        iam_action: IamAction("lambda:Invoke"),
+        iam_action: IamAction("lambda:InvokeFunction"),
         resource: ResourceExtractor::PathParam("FunctionName"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1166,7 +1166,7 @@ pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "UpdateEventSourceMapping",
         iam_action: IamAction("lambda:UpdateEventSourceMapping"),
-        resource: ResourceExtractor::PathParam("UUID"),
+        resource: ResourceExtractor::Template("event-source-mapping:{UUID}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

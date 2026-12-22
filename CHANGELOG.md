@@ -35,6 +35,14 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- **AWS grants and denies on one resource now mean that resource.** Under `--iam enforce` a grant
+  on one CloudWatch Logs log group allowed the others, and grants on DynamoDB tables, secrets,
+  Kinesis streams, ECR repositories and many other resources never matched. Every L2 operation
+  whose resource AWS names by ARN is now judged on that ARN, and a resource MCLE cannot tell
+  needs `Resource: "*"`. **Actions** now carry AWS's names: `cloudwatch:` (was `monitoring:`),
+  `appconfig:` for AppConfig Data, `lambda:InvokeFunction`, `sqs:SendMessage` and `sns:Publish`
+  for their batch forms, and S3's (`s3:ListBucket` for listing, `s3:PutObject` for multipart
+  uploads, and so on). A condition MCLE cannot judge no longer lets a `Deny` be skipped.
 - **IBM Cloud policies scoped to one resource no longer reach the others.** Under `--iam enforce`
   `serviceInstance`, `resourceType`, `resource`, `region` and `resourceGroupId` are now checked;
   only `accountId` and `serviceName` were. A policy with an attribute, operator, tag or time

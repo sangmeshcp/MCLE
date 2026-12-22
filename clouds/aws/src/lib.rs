@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod apigw;
+mod arn;
 pub mod authz;
 pub mod cbor;
 pub mod egress;
@@ -67,24 +68,6 @@ pub fn default_code(kind: ErrorKind) -> &'static str {
     }
 }
 
-/// The ARN AWS names in errors for a resource the request identified by name or URL.
-fn resource_arn(service: &str, scope: &Scope, r: &str) -> String {
-    let (account, region) = match scope {
-        Scope::Aws { account, region } => (account.as_str(), region.as_str()),
-        _ => ("", ""),
-    };
-    match service {
-        _ if r.starts_with("arn:") || r == "*" => r.to_string(),
-        "s3" => format!("arn:aws:s3:::{r}"),
-        "sqs" => format!(
-            "arn:aws:sqs:{region}:{account}:{}",
-            r.rsplit('/').next().unwrap_or(r)
-        ),
-        "kms" if !r.starts_with("alias/") => format!("arn:aws:kms:{region}:{account}:key/{r}"),
-        _ => r.to_string(),
-    }
-}
-
 /// The error AWS returns when IAM denies a request (`AccessDenied` for query/XML protocols).
 fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<CloudError> {
     let d = err.details.get("iamDenied")?;
@@ -107,7 +90,7 @@ fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<
             "User: {} is not authorized to perform: {} on resource: {}{why}",
             s("principal"),
             s("action"),
-            resource_arn(service, &ctx.scope, s("resource"))
+            arn::resource_arn(s("action"), &ctx.scope, s("resource")).unwrap_or_else(|| "*".into())
         ))
         .with_code(code)
         // JSON services that keep their query error codes for older clients.

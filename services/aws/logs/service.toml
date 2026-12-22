@@ -48,66 +48,86 @@ not_found_code = "ResourceNotFoundException"
 exists_code = "ResourceAlreadyExistsException"
 
 [ops.CreateLogGroup]
+resource = "template:{logGroupName}"
 crud = "log_group:create"
 level = "L2"
 [ops.DescribeLogGroups]
 crud = "log_group:list"
 level = "L2"
 [ops.DeleteLogGroup]
+resource = "template:{logGroupName}"
 crud = "log_group:delete"
 level = "L2"
 [ops.PutRetentionPolicy]
+resource = "template:{logGroupName}"
 crud = "log_group:update"
 level = "L2"
 [ops.DeleteRetentionPolicy]
+resource = "template:{logGroupName}"
 crud = "log_group:update"
 level = "L2"
 [ops.ListTagsForResource]
+resource = "template:{resourceArn}"
 crud = "log_group:read"
 level = "L2"
 [ops.ListTagsLogGroup]
+resource = "template:{logGroupName}"
 crud = "log_group:read"
 level = "L2"
 [ops.TagResource]
+resource = "template:{resourceArn}"
 crud = "log_group:update"
 level = "L2"
 [ops.TagLogGroup]
+resource = "template:{logGroupName}"
 crud = "log_group:update"
 level = "L2"
 [ops.PutMetricFilter]
+resource = "template:{logGroupName}"
 custom = true
 level = "L2"
 [ops.DescribeMetricFilters]
+resource = "template:{logGroupName}"
 custom = true
 level = "L2"
 [ops.DeleteMetricFilter]
+resource = "template:{logGroupName}"
 custom = true
 level = "L2"
 [ops.PutSubscriptionFilter]
+resource = "template:{logGroupName}"
 custom = true
 level = "L2"
 [ops.DescribeSubscriptionFilters]
+resource = "template:{logGroupName}"
 custom = true
 level = "L2"
 [ops.DeleteSubscriptionFilter]
+resource = "template:{logGroupName}"
 custom = true
 level = "L2"
 [ops.CreateLogStream]
+resource = "template:{logGroupName}"
 custom = true
 level = "L2"
 [ops.DeleteLogStream]
+resource = "template:{logGroupName}:log-stream:{logStreamName}"
 custom = true
 level = "L2"
 [ops.DescribeLogStreams]
+resource = "template:{logGroupName}|{logGroupIdentifier}"
 custom = true
 level = "L2"
 [ops.PutLogEvents]
+resource = "template:{logGroupName}:log-stream:{logStreamName}"
 custom = true
 level = "L2"
 [ops.GetLogEvents]
+resource = "template:{logGroupName}:log-stream:{logStreamName}|{logGroupIdentifier}:log-stream:{logStreamName}"
 custom = true
 level = "L2"
 [ops.FilterLogEvents]
+resource = "template:{logGroupName}|{logGroupIdentifier}"
 custom = true
 level = "L2"
 [ops.TestMetricFilter]
@@ -115,10 +135,12 @@ custom = true
 level = "L2"
 
 [ops.PutDeliverySource]
+resource = "template:delivery-source:{name}"
 custom = true
 level = "L2"
 
 [ops.GetDeliverySource]
+resource = "template:delivery-source:{name}"
 custom = true
 level = "L2"
 
@@ -127,14 +149,17 @@ custom = true
 level = "L2"
 
 [ops.DeleteDeliverySource]
+resource = "template:delivery-source:{name}"
 custom = true
 level = "L2"
 
 [ops.PutDeliveryDestination]
+resource = "template:delivery-destination:{name}"
 custom = true
 level = "L2"
 
 [ops.GetDeliveryDestination]
+resource = "template:delivery-destination:{name}"
 custom = true
 level = "L2"
 
@@ -143,26 +168,32 @@ custom = true
 level = "L2"
 
 [ops.DeleteDeliveryDestination]
+resource = "template:delivery-destination:{name}"
 custom = true
 level = "L2"
 
 [ops.PutDeliveryDestinationPolicy]
+resource = "template:delivery-destination:{deliveryDestinationName}"
 custom = true
 level = "L2"
 
 [ops.GetDeliveryDestinationPolicy]
+resource = "template:delivery-destination:{deliveryDestinationName}"
 custom = true
 level = "L2"
 
 [ops.DeleteDeliveryDestinationPolicy]
+resource = "template:delivery-destination:{deliveryDestinationName}"
 custom = true
 level = "L2"
 
 [ops.CreateDelivery]
+resource = "template:delivery-source:{deliverySourceName}"
 custom = true
 level = "L2"
 
 [ops.GetDelivery]
+resource = "template:delivery:{id}"
 custom = true
 level = "L2"
 
@@ -171,9 +202,11 @@ custom = true
 level = "L2"
 
 [ops.UpdateDeliveryConfiguration]
+resource = "template:delivery:{id}"
 custom = true
 level = "L2"
 
 [ops.DeleteDelivery]
+resource = "template:delivery:{id}"
 custom = true
 level = "L2"

@@ -18,9 +18,11 @@ level = "L2"
 plane = "data"
 
 [ops.StartConfigurationSession]
+iam_action = "appconfig:StartConfigurationSession"
 custom = true
 resource = "body:ApplicationIdentifier"
 
 [ops.GetLatestConfiguration]
+iam_action = "appconfig:GetLatestConfiguration"
 custom = true
 resource = "query:configuration_token"
