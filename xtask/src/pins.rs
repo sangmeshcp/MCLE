@@ -47,7 +47,10 @@ fn pinned_versions(text: &str) -> Vec<(usize, String, bool)> {
                     Some(plain + rc)
                 };
                 let pin = rest[..end.unwrap_or(rest.len())].trim_end_matches('.');
-                found.push((n + 1, pin.to_string(), is_tag));
+                // A bare number is a port (`http://mcle:4700`).
+                if pin.contains('.') {
+                    found.push((n + 1, pin.to_string(), is_tag));
+                }
             }
         }
     }
@@ -116,7 +119,7 @@ mod tests {
         let text = "curl https://x/releases/download/v0.1.0-rc.6/mcle-0.1.0-x86_64.tar.gz\n\
                     TAG=v0.2.0\n\
                     docker run ghcr.io/o/mcle:0.1.0-rc.2.\n\
-                    mcle-report mcle-${TARGET} releases/download/${TAG}/";
+                    http://x/mcle:4700/ mcle-report mcle-${TARGET} releases/download/${TAG}/";
         let got: Vec<_> = pinned_versions(text)
             .into_iter()
             .map(|(line, pin, _)| (line, pin))
