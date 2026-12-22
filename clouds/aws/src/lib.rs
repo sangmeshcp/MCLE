@@ -171,7 +171,10 @@ impl CloudAdapter for AwsAdapter {
         }
         if ct.starts_with("application/x-www-form-urlencoded") {
             let s = String::from_utf8_lossy(raw);
-            return Ok(query::decode(parse_query(&s)));
+            return query::decode(parse_query(&s)).ok_or_else(|| {
+                CloudError::invalid("a parameter name is nested too deeply")
+                    .with_code("MalformedInput")
+            });
         }
         if ct.contains("xml") || (!ct.contains("json") && raw.first() == Some(&b'<')) {
             // Object payloads may be any bytes; services that need the XML reject a null body.

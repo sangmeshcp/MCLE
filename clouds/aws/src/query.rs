@@ -5,48 +5,61 @@ use serde_json::{Map, Value};
 
 use crate::xml::{self, escape};
 
+/// Deeper than any AWS input; the tree is built and dropped recursively.
+const MAX_DEPTH: usize = 64;
+
 fn insert(node: &mut Value, tokens: &[&str], value: String) {
     let Some((head, rest)) = tokens.split_first() else {
         *node = Value::String(value);
         return;
     };
-    let child = if let Ok(i) = head.parse::<usize>() {
-        if !node.is_array() {
-            *node = Value::Array(Vec::new());
-        }
-        let Some(arr) = node.as_array_mut() else {
-            return;
-        };
-        let Some(idx) = i.checked_sub(1) else { return };
-        while arr.len() <= idx {
-            arr.push(Value::Null);
-        }
-        &mut arr[idx]
-    } else {
-        if !node.is_object() {
-            *node = Value::Object(Map::new());
-        }
-        let Some(obj) = node.as_object_mut() else {
-            return;
-        };
-        obj.entry(head.to_string()).or_insert(Value::Null)
-    };
-    insert(child, rest, value);
+    if !node.is_object() {
+        *node = Value::Object(Map::new());
+    }
+    if let Some(obj) = node.as_object_mut() {
+        let child = obj.entry(head.to_string()).or_insert(Value::Null);
+        insert(child, rest, value);
+    }
 }
 
 /// Rebuilds nested input from flattened query keys:
 /// `Tags.member.1.Key=a` → `{"Tags": [{"Key": "a"}]}`; `X.entry.N.key/value` → `{"X": {k: v}}`.
-pub fn decode(pairs: Vec<(String, String)>) -> Value {
+/// `None` when a key is nested too deeply.
+pub fn decode(pairs: Vec<(String, String)>) -> Option<Value> {
     let mut root = Value::Object(Map::new());
     for (k, v) in pairs {
         let tokens: Vec<&str> = k
             .split('.')
             .filter(|t| *t != "member" && *t != "entry")
+            .take(MAX_DEPTH + 1)
             .collect();
+        if tokens.len() > MAX_DEPTH {
+            return None;
+        }
         insert(&mut root, &tokens, v);
     }
+    if let Some(o) = root.as_object_mut() {
+        o.values_mut().for_each(lists);
+    }
     maps(&mut root);
-    root
+    Some(root)
+}
+
+// Members keyed by list index become a list in index order. Indexes come from the client, so
+// they order the members and never size anything.
+fn lists(v: &mut Value) {
+    let Value::Object(o) = v else { return };
+    o.values_mut().for_each(lists);
+    let indexed: Option<Vec<usize>> = o.keys().map(|k| k.parse().ok()).collect();
+    if let Some(indexes) = indexed {
+        let mut items: Vec<(usize, Value)> = indexes
+            .into_iter()
+            .zip(o.values_mut().map(Value::take))
+            .filter(|(i, _)| *i > 0)
+            .collect();
+        items.sort_by_key(|(i, _)| *i);
+        *v = Value::Array(items.into_iter().map(|(_, item)| item).collect());
+    }
 }
 
 // `X.entry.N.key/value` pairs decode to `[{"key", "value"}]`; turn those into objects.
@@ -159,7 +172,7 @@ mod tests {
             ("Attributes.entry.1.value".into(), "v".into()),
         ];
         assert_eq!(
-            decode(pairs),
+            decode(pairs).unwrap(),
             json!({
                 "Action": "AssumeRole",
                 "RoleArn": "arn:aws:iam::1:role/r",
@@ -167,6 +180,24 @@ mod tests {
                 "Attributes": {"k": "v"}
             })
         );
+    }
+
+    #[test]
+    fn indexes_order_members_and_allocate_nothing() {
+        let pairs = |keys: &[&str]| {
+            keys.iter()
+                .map(|k| (k.to_string(), k.to_string()))
+                .collect()
+        };
+        assert_eq!(
+            decode(pairs(&[
+                "L.member.18446744073709551615",
+                "L.member.10",
+                "L.member.2"
+            ])),
+            Some(json!({"L": ["L.member.2", "L.member.10", "L.member.18446744073709551615"]}))
+        );
+        assert_eq!(decode(pairs(&[&"a.".repeat(100_000)])), None);
     }
 
     #[test]
