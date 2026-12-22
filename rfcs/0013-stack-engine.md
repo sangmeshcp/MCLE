@@ -1,6 +1,6 @@
 # RFC 0013: Stack engine for CloudFormation and ARM deployments (W2.7)
 
-- Status: accepted
+- Status: accepted; migration steps 1 to 5 implemented, the SAM transform is not
 - Author: Sangamesh patil
 - Affects: new `engines/stack`; new `services/aws/cloudformation`; `services/azure/arm`
   (deployments); `mcle-sdk` only through `Invoker` (RFC 0012). DESIGN §12.3, §17.6.
@@ -160,6 +160,20 @@ change sets, resume. SDK tests with boto3 `cloudformation` (waiters) and
 pinned offline `[VERIFY]`; until then they are manual. IAM allow and deny under `enforce`.
 Terraform: `aws_cloudformation_stack`, `azurerm_resource_group_template_deployment`.
 
+As implemented:
+
+- The supported types, properties and functions are listed in
+  `docs/services/cloudformation.md` and `docs/services/arm-deployments.md`, which replace the
+  lists above. `AWS::Events::EventBus` is not supported: MCLE has no `CreateEventBus`.
+  `Fn::Cidr` is not supported.
+- CDK was checked by hand, not in CI. Its Node custom resources (`autoDeleteObjects`, bucket
+  notifications) do not run.
+- The CloudFormation response URL is plain HTTP when MCLE is, unlike AWS.
+- ARM `what-if` reports `Create`, `Deploy` and `Delete`; it does not compare properties.
+- An ARM resource type is supported only if a service of its own handles it: a list, not
+  the generic handler. A redeploy of a name replaces its history and `PUT`s every resource.
+- The ARM error codes remain `[VERIFY]`.
+
 ## Alternatives
 
 - **Write records straight into engines:** faster, but skips validation, IAM and coverage.
@@ -181,10 +195,8 @@ Terraform: `aws_cloudformation_stack`, `azurerm_resource_group_template_deployme
 
 ## Open questions
 
-1. **YAML crate** (not in DESIGN §20). *Recommend* approving one maintained crate, shared with
-   RFC 0012; `aws cloudformation deploy` and SAM send YAML.
-2. **Vendoring ARM `deployments.json`:** the vendored `resources.json` has no deployment
-   operations. *Recommend* vendoring it (decision 0047).
+1. **YAML crate:** resolved, `saphyr-parser` (DESIGN §20).
+2. **Vendoring ARM `deployments.json`:** resolved, vendored (decision 0047).
 3. **Termination protection, stack sets, drift detection.** *Recommend* termination protection
    in PR 2; reject the other two as not implemented.
 4. **A supported type with a partly supported property set:** fail or warn? *Recommend* fail.
