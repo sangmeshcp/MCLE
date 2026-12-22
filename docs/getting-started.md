@@ -94,6 +94,9 @@ named `localhost`. Pass the MCLE CA bundle as `connection_verify`, which `mcle e
 `REQUESTS_CA_BUNDLE`. [`mcle tf`](terraform.md) routes the real hostnames to the emulator
 automatically.
 
+ARM templates are not deployed yet: a deployment whose template has resources fails as not
+implemented. An empty template succeeds.
+
 ## Google Cloud
 
 Use the REST transport and the emulator as the API endpoint. Requests need no credentials
@@ -124,9 +127,34 @@ print(client.access_secret_version(name=f"{secret.name}/versions/latest").payloa
 `mcle env` also sets these:
 
 - `STORAGE_EMULATOR_HOST` for Cloud Storage.
-- `PUBSUB_EMULATOR_HOST` for Pub/Sub.
+- `PUBSUB_EMULATOR_HOST` for Pub/Sub ([see below](#pubsub-over-rest)).
 - `GCE_METADATA_HOST` for the metadata server.
 - The `gcloud` endpoint overrides.
+
+### Pub/Sub over REST
+
+MCLE does not serve gRPC yet, so a gRPC call fails with `UNIMPLEMENTED`. A client that reads
+`PUBSUB_EMULATOR_HOST` uses gRPC, and in Python `transport="rest"` is not enough while the
+variable is set. Remove it from the environment, and give the client the REST transport and the
+endpoint:
+
+```python
+import os
+
+from google.api_core.client_options import ClientOptions
+from google.auth.credentials import AnonymousCredentials
+from google.cloud import pubsub_v1
+
+os.environ.pop("PUBSUB_EMULATOR_HOST", None)
+publisher = pubsub_v1.PublisherClient(
+    transport="rest",
+    credentials=AnonymousCredentials(),
+    client_options=ClientOptions(api_endpoint=os.environ["MCLE_ENDPOINT"]),
+)
+publisher.create_topic(name=f"projects/{os.environ['GOOGLE_CLOUD_PROJECT']}/topics/jobs")
+```
+
+Client libraries that offer only gRPC cannot use MCLE's Pub/Sub yet.
 
 ## Oracle Cloud Infrastructure
 

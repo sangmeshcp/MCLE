@@ -8,6 +8,7 @@ mod ir;
 mod lint;
 mod manifest;
 mod markers;
+mod pins;
 mod resolve;
 mod scaffold;
 mod shapes;
@@ -32,7 +33,7 @@ Commands:
   spec-sync [--write] [--report FILE]
                            fetch vendored specs at upstream HEAD, report contract changes;
                            --write updates them and retains operations removed upstream
-  ci                       all of: codegen --check, bundle --check, status --check, check-deps, lint-manifests
+  ci                       all of: codegen --check, bundle --check, status --check, check-deps, doc release pins, lint-manifests
   tf-test --cloud C        (P3) Terraform check pipeline
   parity-record            (P4) record parity fixtures against a real account
 ";
@@ -87,6 +88,7 @@ fn main() -> Result<()> {
             bundle::run(true)?;
             status::run(true)?;
             deps::run()?;
+            pins::run()?;
             lint::run()
         }
         Some("tf-test") | Some("parity-record") => {
