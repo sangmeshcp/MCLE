@@ -10,6 +10,7 @@ described with each service under [Services](services/index.md).
 | Flag | Environment variable | Default | Description |
 |---|---|---|---|
 | `--bind` | `MCLE_BIND` | `127.0.0.1` | Address to listen on. The container image sets `0.0.0.0`. |
+| `--compat` | `MCLE_COMPAT` | — | `localstack`: `start` listens on `4566` and `/_localstack/health` is served (see [Migrating from LocalStack](migrating-from-localstack.md)). |
 | `--port` | `MCLE_PORT` | `4700` (`start`); a free port (`run`, `tf`) | Port for HTTP and HTTPS. `0` picks a free port. |
 | `--port-file` | `MCLE_PORT_FILE` | — | Once listening, write `{"http": <port>, "url": ..., "kafka": <port>, "amqp": <port>, "registry": <port>, "dns": <port>}` to this file. |
 | `--public-host` | `MCLE_PUBLIC_HOST` | `localhost` | Hostname used in URLs MCLE generates, such as a Compose or CI service alias. |
