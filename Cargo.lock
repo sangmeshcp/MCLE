@@ -1223,6 +1223,8 @@ dependencies = [
  "mcle-svc-aws-s3",
  "mcle-svc-aws-s3control",
  "mcle-svc-aws-secretsmanager",
+ "mcle-svc-aws-ses",
+ "mcle-svc-aws-sesv2",
  "mcle-svc-aws-sns",
  "mcle-svc-aws-sqs",
  "mcle-svc-aws-ssm",
@@ -1396,6 +1398,8 @@ dependencies = [
  "bytes",
  "mcle-core",
  "mcle-engine-crud",
+ "mcle-engine-mail",
+ "mcle-engine-pubsub",
  "mcle-identity",
  "mcle-s3",
  "mcle-sdk",
@@ -2291,6 +2295,36 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-ses"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-engine-mail",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-sesv2"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-engine-mail",
+ "mcle-sdk",
+ "mcle-testkit",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 

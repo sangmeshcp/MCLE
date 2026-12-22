@@ -1,0 +1,154 @@
+[service]
+cloud = "aws"
+name = "sesv2"
+display = "Simple Email Service v2"
+tier = "T1"
+engines = ["mail", "pubsub"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+  "No email is ever delivered: messages are captured for `/_mcle/mailbox`",
+  "Identities are verified as soon as they are created; there is no SES sandbox mode and no DKIM or DNS check",
+  "Templates support `{{name}}` and dotted paths only; block helpers and partials are rejected",
+  "Delivery events reach SNS and EventBridge without an IAM check on that hop",
+  "The IAM resource of a send is the sender address as the request gives it, so a policy on a domain identity or an address with a display name does not match",
+  "`SendBulkEmail`, contact lists, dedicated IP pools, open and click tracking and DKIM signing options are not implemented",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/sesv2.json"
+version = "2019-09-27"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateEmailIdentity]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{EmailIdentity}"
+
+[ops.GetEmailIdentity]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{EmailIdentity}"
+
+[ops.DeleteEmailIdentity]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{EmailIdentity}"
+
+[ops.ListEmailIdentities]
+custom = true
+level = "L2"
+
+[ops.ListEmailTemplates]
+custom = true
+level = "L2"
+
+[ops.ListConfigurationSets]
+custom = true
+level = "L2"
+
+[ops.GetAccount]
+custom = true
+level = "L2"
+
+[ops.ListSuppressedDestinations]
+custom = true
+level = "L2"
+
+[ops.PutSuppressedDestination]
+custom = true
+level = "L2"
+
+[ops.GetSuppressedDestination]
+custom = true
+level = "L2"
+
+[ops.DeleteSuppressedDestination]
+custom = true
+level = "L2"
+
+[ops.SendEmail]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{FromEmailAddress}"
+plane = "data"
+
+[ops.CreateEmailTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:template/{TemplateName}"
+
+[ops.GetEmailTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:template/{TemplateName}"
+
+[ops.UpdateEmailTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:template/{TemplateName}"
+
+[ops.DeleteEmailTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:template/{TemplateName}"
+
+[ops.TestRenderEmailTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:template/{TemplateName}"
+
+[ops.CreateConfigurationSet]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}"
+
+[ops.GetConfigurationSet]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}"
+
+[ops.DeleteConfigurationSet]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}"
+
+[ops.CreateConfigurationSetEventDestination]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}"
+
+[ops.GetConfigurationSetEventDestinations]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}"
+
+[ops.UpdateConfigurationSetEventDestination]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}"
+
+[ops.DeleteConfigurationSetEventDestination]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:configuration-set/{ConfigurationSetName}"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+resource = "query:ResourceArn"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+resource = "body:ResourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+resource = "query:ResourceArn"

@@ -43,6 +43,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 0 | 69 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
+| aws | [Simple Email Service](#aws-ses) | T1 | custom | 71 | 52 | 0 | 19 | 0 | 71/71 |
+| aws | [Simple Email Service v2](#aws-sesv2) | T1 | custom | 117 | 90 | 0 | 27 | 0 | 117/117 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 4 | 12 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
@@ -3572,6 +3574,208 @@ Secrets Manager — `mcle-svc-aws-secretsmanager` — spec `specs/aws/api/secret
 | `UpdateSecret` | L2 | ✔ | `secretsmanager:UpdateSecret` | secret:Update | none | control |
 | `UpdateSecretVersionStage` | L2 | ✔ | `secretsmanager:UpdateSecretVersionStage` | custom | none | control |
 | `ValidateResourcePolicy` | L0 | — | `secretsmanager:ValidateResourcePolicy` | — | none | control |
+
+### aws-ses
+
+Simple Email Service — `mcle-svc-aws-ses` — spec `specs/aws/api/ses.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2010-12-01), protocol `awsQuery`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CloneReceiptRuleSet` | L0 | — | `ses:CloneReceiptRuleSet` | — | none | control |
+| `CreateConfigurationSet` | L0 | — | `ses:CreateConfigurationSet` | — | none | control |
+| `CreateConfigurationSetEventDestination` | L0 | — | `ses:CreateConfigurationSetEventDestination` | — | none | control |
+| `CreateConfigurationSetTrackingOptions` | L0 | — | `ses:CreateConfigurationSetTrackingOptions` | — | none | control |
+| `CreateCustomVerificationEmailTemplate` | L0 | — | `ses:CreateCustomVerificationEmailTemplate` | — | none | control |
+| `CreateReceiptFilter` | L0 | — | `ses:CreateReceiptFilter` | — | none | control |
+| `CreateReceiptRule` | L0 | — | `ses:CreateReceiptRule` | — | none | control |
+| `CreateReceiptRuleSet` | L0 | — | `ses:CreateReceiptRuleSet` | — | none | control |
+| `CreateTemplate` | L2 | ✔ | `ses:CreateTemplate` | custom | none | control |
+| `DeleteConfigurationSet` | L0 | — | `ses:DeleteConfigurationSet` | — | none | control |
+| `DeleteConfigurationSetEventDestination` | L0 | — | `ses:DeleteConfigurationSetEventDestination` | — | none | control |
+| `DeleteConfigurationSetTrackingOptions` | L0 | — | `ses:DeleteConfigurationSetTrackingOptions` | — | none | control |
+| `DeleteCustomVerificationEmailTemplate` | L0 | — | `ses:DeleteCustomVerificationEmailTemplate` | — | none | control |
+| `DeleteIdentity` | L2 | ✔ | `ses:DeleteIdentity` | custom | none | control |
+| `DeleteIdentityPolicy` | L0 | — | `ses:DeleteIdentityPolicy` | — | none | control |
+| `DeleteReceiptFilter` | L0 | — | `ses:DeleteReceiptFilter` | — | none | control |
+| `DeleteReceiptRule` | L0 | — | `ses:DeleteReceiptRule` | — | none | control |
+| `DeleteReceiptRuleSet` | L0 | — | `ses:DeleteReceiptRuleSet` | — | none | control |
+| `DeleteTemplate` | L2 | ✔ | `ses:DeleteTemplate` | custom | none | control |
+| `DeleteVerifiedEmailAddress` | L2 | ✔ | `ses:DeleteVerifiedEmailAddress` | custom | none | control |
+| `DescribeActiveReceiptRuleSet` | L0 | — | `ses:DescribeActiveReceiptRuleSet` | — | none | control |
+| `DescribeConfigurationSet` | L0 | — | `ses:DescribeConfigurationSet` | — | none | control |
+| `DescribeReceiptRule` | L0 | — | `ses:DescribeReceiptRule` | — | none | control |
+| `DescribeReceiptRuleSet` | L0 | — | `ses:DescribeReceiptRuleSet` | — | none | control |
+| `GetAccountSendingEnabled` | L0 | — | `ses:GetAccountSendingEnabled` | — | none | control |
+| `GetCustomVerificationEmailTemplate` | L0 | — | `ses:GetCustomVerificationEmailTemplate` | — | none | control |
+| `GetIdentityDkimAttributes` | L0 | — | `ses:GetIdentityDkimAttributes` | — | none | control |
+| `GetIdentityMailFromDomainAttributes` | L0 | — | `ses:GetIdentityMailFromDomainAttributes` | — | none | control |
+| `GetIdentityNotificationAttributes` | L0 | — | `ses:GetIdentityNotificationAttributes` | — | none | control |
+| `GetIdentityPolicies` | L0 | — | `ses:GetIdentityPolicies` | — | none | control |
+| `GetIdentityVerificationAttributes` | L2 | ✔ | `ses:GetIdentityVerificationAttributes` | custom | none | control |
+| `GetSendQuota` | L2 | ✔ | `ses:GetSendQuota` | custom | none | control |
+| `GetSendStatistics` | L0 | — | `ses:GetSendStatistics` | — | none | control |
+| `GetTemplate` | L2 | ✔ | `ses:GetTemplate` | custom | none | control |
+| `ListConfigurationSets` | L0 | — | `ses:ListConfigurationSets` | — | none | control |
+| `ListCustomVerificationEmailTemplates` | L0 | — | `ses:ListCustomVerificationEmailTemplates` | — | none | control |
+| `ListIdentities` | L2 | ✔ | `ses:ListIdentities` | custom | none | control |
+| `ListIdentityPolicies` | L0 | — | `ses:ListIdentityPolicies` | — | none | control |
+| `ListReceiptFilters` | L0 | — | `ses:ListReceiptFilters` | — | none | control |
+| `ListReceiptRuleSets` | L0 | — | `ses:ListReceiptRuleSets` | — | none | control |
+| `ListTemplates` | L2 | ✔ | `ses:ListTemplates` | custom | none | control |
+| `ListVerifiedEmailAddresses` | L2 | ✔ | `ses:ListVerifiedEmailAddresses` | custom | none | control |
+| `PutConfigurationSetDeliveryOptions` | L0 | — | `ses:PutConfigurationSetDeliveryOptions` | — | none | control |
+| `PutIdentityPolicy` | L0 | — | `ses:PutIdentityPolicy` | — | none | control |
+| `ReorderReceiptRuleSet` | L0 | — | `ses:ReorderReceiptRuleSet` | — | none | control |
+| `SendBounce` | L0 | — | `ses:SendBounce` | — | none | control |
+| `SendBulkTemplatedEmail` | L2 | ✔ | `ses:SendBulkTemplatedEmail` | custom | none | data |
+| `SendCustomVerificationEmail` | L0 | — | `ses:SendCustomVerificationEmail` | — | none | control |
+| `SendEmail` | L2 | ✔ | `ses:SendEmail` | custom | none | data |
+| `SendRawEmail` | L2 | ✔ | `ses:SendRawEmail` | custom | none | data |
+| `SendTemplatedEmail` | L2 | ✔ | `ses:SendTemplatedEmail` | custom | none | data |
+| `SetActiveReceiptRuleSet` | L0 | — | `ses:SetActiveReceiptRuleSet` | — | none | control |
+| `SetIdentityDkimEnabled` | L0 | — | `ses:SetIdentityDkimEnabled` | — | none | control |
+| `SetIdentityFeedbackForwardingEnabled` | L0 | — | `ses:SetIdentityFeedbackForwardingEnabled` | — | none | control |
+| `SetIdentityHeadersInNotificationsEnabled` | L0 | — | `ses:SetIdentityHeadersInNotificationsEnabled` | — | none | control |
+| `SetIdentityMailFromDomain` | L0 | — | `ses:SetIdentityMailFromDomain` | — | none | control |
+| `SetIdentityNotificationTopic` | L0 | — | `ses:SetIdentityNotificationTopic` | — | none | control |
+| `SetReceiptRulePosition` | L0 | — | `ses:SetReceiptRulePosition` | — | none | control |
+| `TestRenderTemplate` | L2 | ✔ | `ses:TestRenderTemplate` | custom | none | control |
+| `UpdateAccountSendingEnabled` | L0 | — | `ses:UpdateAccountSendingEnabled` | — | none | control |
+| `UpdateConfigurationSetEventDestination` | L0 | — | `ses:UpdateConfigurationSetEventDestination` | — | none | control |
+| `UpdateConfigurationSetReputationMetricsEnabled` | L0 | — | `ses:UpdateConfigurationSetReputationMetricsEnabled` | — | none | control |
+| `UpdateConfigurationSetSendingEnabled` | L0 | — | `ses:UpdateConfigurationSetSendingEnabled` | — | none | control |
+| `UpdateConfigurationSetTrackingOptions` | L0 | — | `ses:UpdateConfigurationSetTrackingOptions` | — | none | control |
+| `UpdateCustomVerificationEmailTemplate` | L0 | — | `ses:UpdateCustomVerificationEmailTemplate` | — | none | control |
+| `UpdateReceiptRule` | L0 | — | `ses:UpdateReceiptRule` | — | none | control |
+| `UpdateTemplate` | L2 | ✔ | `ses:UpdateTemplate` | custom | none | control |
+| `VerifyDomainDkim` | L0 | — | `ses:VerifyDomainDkim` | — | none | control |
+| `VerifyDomainIdentity` | L2 | ✔ | `ses:VerifyDomainIdentity` | custom | none | control |
+| `VerifyEmailAddress` | L2 | ✔ | `ses:VerifyEmailAddress` | custom | none | control |
+| `VerifyEmailIdentity` | L2 | ✔ | `ses:VerifyEmailIdentity` | custom | none | control |
+
+### aws-sesv2
+
+Simple Email Service v2 — `mcle-svc-aws-sesv2` — spec `specs/aws/api/sesv2.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2019-09-27), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `AssociateEmailIdentityCertificate` | L0 | — | `ses:AssociateEmailIdentityCertificate` | — | none | control |
+| `BatchGetMetricData` | L0 | — | `ses:BatchGetMetricData` | — | none | control |
+| `CancelExportJob` | L0 | — | `ses:CancelExportJob` | — | none | control |
+| `CreateConfigurationSet` | L2 | ✔ | `ses:CreateConfigurationSet` | custom | none | control |
+| `CreateConfigurationSetEventDestination` | L2 | ✔ | `ses:CreateConfigurationSetEventDestination` | custom | none | control |
+| `CreateContact` | L0 | — | `ses:CreateContact` | — | none | control |
+| `CreateContactList` | L0 | — | `ses:CreateContactList` | — | none | control |
+| `CreateCustomVerificationEmailTemplate` | L0 | — | `ses:CreateCustomVerificationEmailTemplate` | — | none | control |
+| `CreateDedicatedIpPool` | L0 | — | `ses:CreateDedicatedIpPool` | — | none | control |
+| `CreateDeliverabilityTestReport` | L0 | — | `ses:CreateDeliverabilityTestReport` | — | none | control |
+| `CreateEmailIdentity` | L2 | ✔ | `ses:CreateEmailIdentity` | custom | none | control |
+| `CreateEmailIdentityPolicy` | L0 | — | `ses:CreateEmailIdentityPolicy` | — | none | control |
+| `CreateEmailTemplate` | L2 | ✔ | `ses:CreateEmailTemplate` | custom | none | control |
+| `CreateExportJob` | L0 | — | `ses:CreateExportJob` | — | none | control |
+| `CreateImportJob` | L0 | — | `ses:CreateImportJob` | — | none | control |
+| `CreateMultiRegionEndpoint` | L0 | — | `ses:CreateMultiRegionEndpoint` | — | none | control |
+| `CreateTenant` | L0 | — | `ses:CreateTenant` | — | none | control |
+| `CreateTenantResourceAssociation` | L0 | — | `ses:CreateTenantResourceAssociation` | — | none | control |
+| `DeleteConfigurationSet` | L2 | ✔ | `ses:DeleteConfigurationSet` | custom | none | control |
+| `DeleteConfigurationSetEventDestination` | L2 | ✔ | `ses:DeleteConfigurationSetEventDestination` | custom | none | control |
+| `DeleteContact` | L0 | — | `ses:DeleteContact` | — | none | control |
+| `DeleteContactList` | L0 | — | `ses:DeleteContactList` | — | none | control |
+| `DeleteCustomVerificationEmailTemplate` | L0 | — | `ses:DeleteCustomVerificationEmailTemplate` | — | none | control |
+| `DeleteDedicatedIpPool` | L0 | — | `ses:DeleteDedicatedIpPool` | — | none | control |
+| `DeleteEmailIdentity` | L2 | ✔ | `ses:DeleteEmailIdentity` | custom | none | control |
+| `DeleteEmailIdentityPolicy` | L0 | — | `ses:DeleteEmailIdentityPolicy` | — | none | control |
+| `DeleteEmailTemplate` | L2 | ✔ | `ses:DeleteEmailTemplate` | custom | none | control |
+| `DeleteMultiRegionEndpoint` | L0 | — | `ses:DeleteMultiRegionEndpoint` | — | none | control |
+| `DeleteSuppressedDestination` | L2 | ✔ | `ses:DeleteSuppressedDestination` | custom | none | control |
+| `DeleteTenant` | L0 | — | `ses:DeleteTenant` | — | none | control |
+| `DeleteTenantResourceAssociation` | L0 | — | `ses:DeleteTenantResourceAssociation` | — | none | control |
+| `DisassociateEmailIdentityCertificate` | L0 | — | `ses:DisassociateEmailIdentityCertificate` | — | none | control |
+| `GetAccount` | L2 | ✔ | `ses:GetAccount` | custom | none | control |
+| `GetBlacklistReports` | L0 | — | `ses:GetBlacklistReports` | — | none | control |
+| `GetConfigurationSet` | L2 | ✔ | `ses:GetConfigurationSet` | custom | none | control |
+| `GetConfigurationSetEventDestinations` | L2 | ✔ | `ses:GetConfigurationSetEventDestinations` | custom | none | control |
+| `GetContact` | L0 | — | `ses:GetContact` | — | none | control |
+| `GetContactList` | L0 | — | `ses:GetContactList` | — | none | control |
+| `GetCustomVerificationEmailTemplate` | L0 | — | `ses:GetCustomVerificationEmailTemplate` | — | none | control |
+| `GetDedicatedIp` | L0 | — | `ses:GetDedicatedIp` | — | none | control |
+| `GetDedicatedIpPool` | L0 | — | `ses:GetDedicatedIpPool` | — | none | control |
+| `GetDedicatedIps` | L0 | — | `ses:GetDedicatedIps` | — | none | control |
+| `GetDeliverabilityDashboardOptions` | L0 | — | `ses:GetDeliverabilityDashboardOptions` | — | none | control |
+| `GetDeliverabilityTestReport` | L0 | — | `ses:GetDeliverabilityTestReport` | — | none | control |
+| `GetDomainDeliverabilityCampaign` | L0 | — | `ses:GetDomainDeliverabilityCampaign` | — | none | control |
+| `GetDomainStatisticsReport` | L0 | — | `ses:GetDomainStatisticsReport` | — | none | control |
+| `GetEmailAddressInsights` | L0 | — | `ses:GetEmailAddressInsights` | — | none | control |
+| `GetEmailIdentity` | L2 | ✔ | `ses:GetEmailIdentity` | custom | none | control |
+| `GetEmailIdentityPolicies` | L0 | — | `ses:GetEmailIdentityPolicies` | — | none | control |
+| `GetEmailTemplate` | L2 | ✔ | `ses:GetEmailTemplate` | custom | none | control |
+| `GetExportJob` | L0 | — | `ses:GetExportJob` | — | none | control |
+| `GetImportJob` | L0 | — | `ses:GetImportJob` | — | none | control |
+| `GetMessageInsights` | L0 | — | `ses:GetMessageInsights` | — | none | control |
+| `GetMultiRegionEndpoint` | L0 | — | `ses:GetMultiRegionEndpoint` | — | none | control |
+| `GetReputationEntity` | L0 | — | `ses:GetReputationEntity` | — | none | control |
+| `GetSuppressedDestination` | L2 | ✔ | `ses:GetSuppressedDestination` | custom | none | control |
+| `GetTenant` | L0 | — | `ses:GetTenant` | — | none | control |
+| `ListConfigurationSets` | L2 | ✔ | `ses:ListConfigurationSets` | custom | none | control |
+| `ListContactLists` | L0 | — | `ses:ListContactLists` | — | none | control |
+| `ListContacts` | L0 | — | `ses:ListContacts` | — | none | control |
+| `ListCustomVerificationEmailTemplates` | L0 | — | `ses:ListCustomVerificationEmailTemplates` | — | none | control |
+| `ListDedicatedIpPools` | L0 | — | `ses:ListDedicatedIpPools` | — | none | control |
+| `ListDeliverabilityTestReports` | L0 | — | `ses:ListDeliverabilityTestReports` | — | none | control |
+| `ListDomainDeliverabilityCampaigns` | L0 | — | `ses:ListDomainDeliverabilityCampaigns` | — | none | control |
+| `ListEmailIdentities` | L2 | ✔ | `ses:ListEmailIdentities` | custom | none | control |
+| `ListEmailIdentityCertificates` | L0 | — | `ses:ListEmailIdentityCertificates` | — | none | control |
+| `ListEmailTemplates` | L2 | ✔ | `ses:ListEmailTemplates` | custom | none | control |
+| `ListExportJobs` | L0 | — | `ses:ListExportJobs` | — | none | control |
+| `ListImportJobs` | L0 | — | `ses:ListImportJobs` | — | none | control |
+| `ListMultiRegionEndpoints` | L0 | — | `ses:ListMultiRegionEndpoints` | — | none | control |
+| `ListRecommendations` | L0 | — | `ses:ListRecommendations` | — | none | control |
+| `ListReputationEntities` | L0 | — | `ses:ListReputationEntities` | — | none | control |
+| `ListResourceTenants` | L0 | — | `ses:ListResourceTenants` | — | none | control |
+| `ListSuppressedDestinations` | L2 | ✔ | `ses:ListSuppressedDestinations` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `ses:ListTagsForResource` | custom | none | control |
+| `ListTenantResources` | L0 | — | `ses:ListTenantResources` | — | none | control |
+| `ListTenants` | L0 | — | `ses:ListTenants` | — | none | control |
+| `PutAccountDedicatedIpWarmupAttributes` | L0 | — | `ses:PutAccountDedicatedIpWarmupAttributes` | — | none | control |
+| `PutAccountDeliveryAttributes` | L0 | — | `ses:PutAccountDeliveryAttributes` | — | none | control |
+| `PutAccountDetails` | L0 | — | `ses:PutAccountDetails` | — | none | control |
+| `PutAccountPricingAttributes` | L0 | — | `ses:PutAccountPricingAttributes` | — | none | control |
+| `PutAccountSendingAttributes` | L0 | — | `ses:PutAccountSendingAttributes` | — | none | control |
+| `PutAccountSuppressionAttributes` | L0 | — | `ses:PutAccountSuppressionAttributes` | — | none | control |
+| `PutAccountVdmAttributes` | L0 | — | `ses:PutAccountVdmAttributes` | — | none | control |
+| `PutConfigurationSetArchivingOptions` | L0 | — | `ses:PutConfigurationSetArchivingOptions` | — | none | control |
+| `PutConfigurationSetDeliveryOptions` | L0 | — | `ses:PutConfigurationSetDeliveryOptions` | — | none | control |
+| `PutConfigurationSetReputationOptions` | L0 | — | `ses:PutConfigurationSetReputationOptions` | — | none | control |
+| `PutConfigurationSetSendingOptions` | L0 | — | `ses:PutConfigurationSetSendingOptions` | — | none | control |
+| `PutConfigurationSetSuppressionOptions` | L0 | — | `ses:PutConfigurationSetSuppressionOptions` | — | none | control |
+| `PutConfigurationSetTrackingOptions` | L0 | — | `ses:PutConfigurationSetTrackingOptions` | — | none | control |
+| `PutConfigurationSetVdmOptions` | L0 | — | `ses:PutConfigurationSetVdmOptions` | — | none | control |
+| `PutDedicatedIpInPool` | L0 | — | `ses:PutDedicatedIpInPool` | — | none | control |
+| `PutDedicatedIpPoolScalingAttributes` | L0 | — | `ses:PutDedicatedIpPoolScalingAttributes` | — | none | control |
+| `PutDedicatedIpWarmupAttributes` | L0 | — | `ses:PutDedicatedIpWarmupAttributes` | — | none | control |
+| `PutDeliverabilityDashboardOption` | L0 | — | `ses:PutDeliverabilityDashboardOption` | — | none | control |
+| `PutEmailIdentityConfigurationSetAttributes` | L0 | — | `ses:PutEmailIdentityConfigurationSetAttributes` | — | none | control |
+| `PutEmailIdentityDkimAttributes` | L0 | — | `ses:PutEmailIdentityDkimAttributes` | — | none | control |
+| `PutEmailIdentityDkimSigningAttributes` | L0 | — | `ses:PutEmailIdentityDkimSigningAttributes` | — | none | control |
+| `PutEmailIdentityFeedbackAttributes` | L0 | — | `ses:PutEmailIdentityFeedbackAttributes` | — | none | control |
+| `PutEmailIdentityMailFromAttributes` | L0 | — | `ses:PutEmailIdentityMailFromAttributes` | — | none | control |
+| `PutSuppressedDestination` | L2 | ✔ | `ses:PutSuppressedDestination` | custom | none | control |
+| `PutTenantSuppressionAttributes` | L0 | — | `ses:PutTenantSuppressionAttributes` | — | none | control |
+| `SendBulkEmail` | L0 | — | `ses:SendBulkEmail` | — | none | control |
+| `SendCustomVerificationEmail` | L0 | — | `ses:SendCustomVerificationEmail` | — | none | control |
+| `SendEmail` | L2 | ✔ | `ses:SendEmail` | custom | none | data |
+| `TagResource` | L2 | ✔ | `ses:TagResource` | custom | none | control |
+| `TestRenderEmailTemplate` | L2 | ✔ | `ses:TestRenderEmailTemplate` | custom | none | control |
+| `UntagResource` | L2 | ✔ | `ses:UntagResource` | custom | none | control |
+| `UpdateConfigurationSet` | L0 | — | `ses:UpdateConfigurationSet` | — | none | control |
+| `UpdateConfigurationSetEventDestination` | L2 | ✔ | `ses:UpdateConfigurationSetEventDestination` | custom | none | control |
+| `UpdateContact` | L0 | — | `ses:UpdateContact` | — | none | control |
+| `UpdateContactList` | L0 | — | `ses:UpdateContactList` | — | none | control |
+| `UpdateCustomVerificationEmailTemplate` | L0 | — | `ses:UpdateCustomVerificationEmailTemplate` | — | none | control |
+| `UpdateEmailIdentityPolicy` | L0 | — | `ses:UpdateEmailIdentityPolicy` | — | none | control |
+| `UpdateEmailTemplate` | L2 | ✔ | `ses:UpdateEmailTemplate` | custom | none | control |
+| `UpdateReputationEntityCustomerManagedStatus` | L0 | — | `ses:UpdateReputationEntityCustomerManagedStatus` | — | none | control |
+| `UpdateReputationEntityPolicy` | L0 | — | `ses:UpdateReputationEntityPolicy` | — | none | control |
 
 ### aws-sns
 

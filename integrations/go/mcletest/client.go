@@ -227,7 +227,7 @@ func (c *Client) Invocations(f Filter) []Invocation {
 	return rows[Invocation](c, "invocations", f.query())
 }
 
-// Mailbox lists accepted mail. It is empty until MCLE has a mail service.
+// Mailbox lists the email and SMS the emulator accepted and did not deliver, oldest first.
 func (c *Client) Mailbox() []map[string]any {
 	c.t.Helper()
 	return rows[map[string]any](c, "mailbox", nil)

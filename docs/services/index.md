@@ -21,6 +21,7 @@ differ only in each cloud's shapes and errors.
 | [Container registries](registry.md) | ECR | — | Artifact Registry | Container Registry | Container Registry |
 | [Logs, metrics and traces](telemetry.md) | CloudWatch, CloudWatch Logs | Azure Monitor, Log Analytics, Application Insights | Cloud Logging, Monitoring, Trace | Logging, Monitoring | Cloud Logs, Cloud Monitoring |
 | [DNS and load balancers](networking.md) | Route 53, Application Load Balancer | DNS, Private DNS | Cloud DNS | DNS | DNS Services |
+| [Email and SMS](mail.md) | SES, SNS SMS | — | — | — | — |
 
 Events flow between services as they do in the cloud. An S3 upload can notify an SQS queue,
 an SNS topic, EventBridge or a Lambda function; a Pub/Sub message can trigger a Cloud

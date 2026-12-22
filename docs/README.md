@@ -26,6 +26,7 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 | [Functions](services/functions.md) | Running function code and its triggers |
 | [Secrets, keys and configuration](services/secrets.md) | Secret versions, real cryptography, configuration values |
 | [Databases](services/databases.md) | Document and key-value databases, relational databases and caches |
+| [Email and SMS](services/mail.md) | Captured mail, the mailbox, SES |
 | [Container registries](services/registry.md) | Pushing and pulling images |
 | [Logs, metrics and traces](services/telemetry.md) | Ingestion, query languages, alarms and OTLP export |
 | [DNS and load balancers](services/networking.md) | The DNS server, load balancer rules and function URLs |

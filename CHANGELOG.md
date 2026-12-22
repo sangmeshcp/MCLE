@@ -12,6 +12,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Mail engine** (RFC 0011): `GET /_mcle/mailbox` (filters `channel`, `to`, `from`, `since`),
   `DELETE /_mcle/mailbox` and `mcle inspect mailbox` show the email and SMS your code sent, per
   sandbox. Nothing is ever delivered: MCLE has no SMTP client and opens no connection for mail.
+- **Amazon SES** (v1 and v2) at L2: identities, `SendEmail`, `SendRawEmail`, templates, the
+  suppression list, the mailbox simulator, and configuration sets whose SNS or EventBridge
+  destinations receive send, delivery, bounce and complaint events.
 - **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
   Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a
   Rust test. Their `assert_no_gaps` fails a test whose code called something MCLE does not

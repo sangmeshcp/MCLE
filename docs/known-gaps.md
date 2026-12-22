@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 38 | 3459 | 2436 | 12 |
+| AWS | 40 | 3647 | 2578 | 12 |
 | Azure | 38 | 2031 | 1358 | 112 |
 | Google Cloud | 34 | 2587 | 2107 | 39 |
 | Oracle Cloud | 26 | 464 | 1 | 15 |
@@ -139,6 +139,32 @@ This page cannot list everything that is missing:
 **L1** (3): `DeleteResourcePolicy`, `GetResourcePolicy`, `PutResourcePolicy`
 
 **L0** (13): `AssociateCrossAccountReplica`, `BatchGetSecretValue`, `CancelRotateSecret`, `DisassociateCrossAccountReplica`, `GetRandomPassword`, `ListResourcePolicies`, `RemoveRegionsFromReplication`, `ReplicateSecretToRegions`, `RotateSecret`, `StopReplicationToReplica`, `TagResource`, `UntagResource`, `ValidateResourcePolicy`
+
+### Simple Email Service (`aws/ses`)
+
+**L0** (52): `CloneReceiptRuleSet`, `CreateConfigurationSet`, `CreateConfigurationSetEventDestination`, `CreateConfigurationSetTrackingOptions`, `CreateCustomVerificationEmailTemplate`, `CreateReceiptFilter`, `CreateReceiptRule`, `CreateReceiptRuleSet`, `DeleteConfigurationSet`, `DeleteConfigurationSetEventDestination`, `DeleteConfigurationSetTrackingOptions`, `DeleteCustomVerificationEmailTemplate`, `DeleteIdentityPolicy`, `DeleteReceiptFilter`, `DeleteReceiptRule`, `DeleteReceiptRuleSet`, `DescribeActiveReceiptRuleSet`, `DescribeConfigurationSet`, `DescribeReceiptRule`, `DescribeReceiptRuleSet`, `GetAccountSendingEnabled`, `GetCustomVerificationEmailTemplate`, `GetIdentityDkimAttributes`, `GetIdentityMailFromDomainAttributes`, `GetIdentityNotificationAttributes`, `GetIdentityPolicies`, `GetSendStatistics`, `ListConfigurationSets`, `ListCustomVerificationEmailTemplates`, `ListIdentityPolicies`, `ListReceiptFilters`, `ListReceiptRuleSets`, `PutConfigurationSetDeliveryOptions`, `PutIdentityPolicy`, `ReorderReceiptRuleSet`, `SendBounce`, `SendCustomVerificationEmail`, `SetActiveReceiptRuleSet`, `SetIdentityDkimEnabled`, `SetIdentityFeedbackForwardingEnabled`, `SetIdentityHeadersInNotificationsEnabled`, `SetIdentityMailFromDomain`, `SetIdentityNotificationTopic`, `SetReceiptRulePosition`, `UpdateAccountSendingEnabled`, `UpdateConfigurationSetEventDestination`, `UpdateConfigurationSetReputationMetricsEnabled`, `UpdateConfigurationSetSendingEnabled`, `UpdateConfigurationSetTrackingOptions`, `UpdateCustomVerificationEmailTemplate`, `UpdateReceiptRule`, `VerifyDomainDkim`
+
+**Known differences**
+
+- No email is ever delivered: messages are captured for `/_mcle/mailbox`
+- Identities are verified as soon as they are created; there is no SES sandbox mode and no DKIM or DNS check
+- Templates support `{{name}}` and dotted paths only; block helpers and partials are rejected
+- Delivery events reach SNS and EventBridge without an IAM check on that hop
+- The IAM resource of a send is the sender address as the request gives it, so a policy on a domain identity or an address with a display name does not match
+- Configuration sets are managed through the SES v2 API only; receipt rules, dedicated IPs and identity notification topics are not implemented
+
+### Simple Email Service v2 (`aws/sesv2`)
+
+**L0** (90): `AssociateEmailIdentityCertificate`, `BatchGetMetricData`, `CancelExportJob`, `CreateContact`, `CreateContactList`, `CreateCustomVerificationEmailTemplate`, `CreateDedicatedIpPool`, `CreateDeliverabilityTestReport`, `CreateEmailIdentityPolicy`, `CreateExportJob`, `CreateImportJob`, `CreateMultiRegionEndpoint`, `CreateTenant`, `CreateTenantResourceAssociation`, `DeleteContact`, `DeleteContactList`, `DeleteCustomVerificationEmailTemplate`, `DeleteDedicatedIpPool`, `DeleteEmailIdentityPolicy`, `DeleteMultiRegionEndpoint`, `DeleteTenant`, `DeleteTenantResourceAssociation`, `DisassociateEmailIdentityCertificate`, `GetBlacklistReports`, `GetContact`, `GetContactList`, `GetCustomVerificationEmailTemplate`, `GetDedicatedIp`, `GetDedicatedIpPool`, `GetDedicatedIps`, `GetDeliverabilityDashboardOptions`, `GetDeliverabilityTestReport`, `GetDomainDeliverabilityCampaign`, `GetDomainStatisticsReport`, `GetEmailAddressInsights`, `GetEmailIdentityPolicies`, `GetExportJob`, `GetImportJob`, `GetMessageInsights`, `GetMultiRegionEndpoint`, `GetReputationEntity`, `GetTenant`, `ListContactLists`, `ListContacts`, `ListCustomVerificationEmailTemplates`, `ListDedicatedIpPools`, `ListDeliverabilityTestReports`, `ListDomainDeliverabilityCampaigns`, `ListEmailIdentityCertificates`, `ListExportJobs`, `ListImportJobs`, `ListMultiRegionEndpoints`, `ListRecommendations`, `ListReputationEntities`, `ListResourceTenants`, `ListTenantResources`, `ListTenants`, `PutAccountDedicatedIpWarmupAttributes`, `PutAccountDeliveryAttributes`, `PutAccountDetails`, `PutAccountPricingAttributes`, `PutAccountSendingAttributes`, `PutAccountSuppressionAttributes`, `PutAccountVdmAttributes`, `PutConfigurationSetArchivingOptions`, `PutConfigurationSetDeliveryOptions`, `PutConfigurationSetReputationOptions`, `PutConfigurationSetSendingOptions`, `PutConfigurationSetSuppressionOptions`, `PutConfigurationSetTrackingOptions`, `PutConfigurationSetVdmOptions`, `PutDedicatedIpInPool`, `PutDedicatedIpPoolScalingAttributes`, `PutDedicatedIpWarmupAttributes`, `PutDeliverabilityDashboardOption`, `PutEmailIdentityConfigurationSetAttributes`, `PutEmailIdentityDkimAttributes`, `PutEmailIdentityDkimSigningAttributes`, `PutEmailIdentityFeedbackAttributes`, `PutEmailIdentityMailFromAttributes`, `PutTenantSuppressionAttributes`, `SendBulkEmail`, `SendCustomVerificationEmail`, `UpdateConfigurationSet`, `UpdateContact`, `UpdateContactList`, `UpdateCustomVerificationEmailTemplate`, `UpdateEmailIdentityPolicy`, `UpdateReputationEntityCustomerManagedStatus`, `UpdateReputationEntityPolicy`
+
+**Known differences**
+
+- No email is ever delivered: messages are captured for `/_mcle/mailbox`
+- Identities are verified as soon as they are created; there is no SES sandbox mode and no DKIM or DNS check
+- Templates support `{{name}}` and dotted paths only; block helpers and partials are rejected
+- Delivery events reach SNS and EventBridge without an IAM check on that hop
+- The IAM resource of a send is the sender address as the request gives it, so a policy on a domain identity or an address with a display name does not match
+- `SendBulkEmail`, contact lists, dedicated IP pools, open and click tracking and DKIM signing options are not implemented
 
 ### Simple Notification Service (`aws/sns`)
 
