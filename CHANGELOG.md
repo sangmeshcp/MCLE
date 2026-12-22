@@ -7,6 +7,13 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Fixed (Lambda sandboxes)
+
+- Lambda warm workers are kept per sandbox. Two sandboxes with a function of the same name
+  could share one, and deleting it in one stopped the other's.
+- Lambda warm workers are reused between invocations. A new log stream name on every call had
+  replaced the worker each time.
+
 ### Added
 
 - **Background instances:** `mcle start -d` (with `--name`), `stop`, `status`, `logs` and

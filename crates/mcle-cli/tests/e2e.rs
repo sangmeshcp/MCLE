@@ -846,3 +846,35 @@ async fn invocations_are_captured_per_sandbox() {
     s.request("POST", "/_mcle/reset", &[one], "").await;
     assert_eq!(get("fn").await.json(), json!([]));
 }
+
+#[tokio::test]
+async fn warm_workers_are_not_shared_between_sandboxes() {
+    let s = all(IamMode::Off).await;
+    let call = |sandbox: &'static str, method: &'static str, path: &'static str, body: Value| {
+        let s = &s;
+        async move {
+            let h = [("x-mcle-sandbox", sandbox), ("authorization", LAMBDA_AUTH)];
+            s.json(method, path, &h, &body).await
+        }
+    };
+    // The count lives as long as the worker process does.
+    let source = "n = 0\ndef handler(e, c):\n    global n\n    n += 1\n    return n\n";
+    let function = json!({"FunctionName": "count", "Runtime": "python3.12", "Handler": "app.handler",
+        "Role": "arn:aws:iam::000000000000:role/r",
+        "Code": {"ZipFile": B64.encode(mcle_runtime::zip::stored(&[("app.py", source.as_bytes())]))}});
+    let invoke = "/2015-03-31/functions/count/invocations";
+    for sandbox in ["warm-a", "warm-b"] {
+        let made = call(sandbox, "POST", "/2015-03-31/functions", function.clone()).await;
+        assert_eq!(made.status, 201, "{}", made.text());
+    }
+    for (sandbox, expected) in [("warm-a", 1), ("warm-b", 1), ("warm-a", 2), ("warm-b", 2)] {
+        let got = call(sandbox, "POST", invoke, json!({})).await;
+        assert_eq!(got.json(), json!(expected), "{sandbox}");
+    }
+    let gone = call("warm-b", "DELETE", "/2015-03-31/functions/count", json!({})).await;
+    assert_eq!(gone.status, 204, "{}", gone.text());
+    assert_eq!(
+        call("warm-a", "POST", invoke, json!({})).await.json(),
+        json!(3)
+    );
+}
