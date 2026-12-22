@@ -195,6 +195,8 @@ pub fn leaked_state_keys(
 ) -> Vec<String> {
     snapshot_keys(after)
         .difference(baseline)
+        // `_aux.` namespaces hold counters and indexes, not resources.
+        .filter(|(ns, _, _)| !ns.starts_with("_aux."))
         .filter(|(ns, _, k)| !is_ignored_s3_state_key(ns, k, ignored_s3_object))
         .map(|(ns, sb, k)| {
             if sb.is_empty() || sb == "default" {

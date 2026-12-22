@@ -12,7 +12,7 @@ use mcle_engine_kvdoc::{Change, Key, KvdocEngine, Record, Write, WriteError};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    SandboxId, ServiceFacade, ServiceManifest,
 };
 use serde_json::{json, Map, Value};
 use sql::{Env, Expr, Stmt};
@@ -27,6 +27,8 @@ static TABLE: Kind =
 
 /// Tables are OCID records holding their schema and indexes; each table's rows are a kvdoc
 /// container keyed by the shard key and the full primary key.
+const VERSION_NS: &str = "_aux.nosql-version";
+
 pub struct NoSql {
     ocids: Ocids,
     kv: KvdocEngine,
@@ -117,10 +119,14 @@ impl NoSql {
         r.expires.is_none_or(|e| e > self.now_secs())
     }
 
-    fn next_version(&self) -> String {
+    // Kept in state so that restored rows cannot see a version twice, as under a fixed clock.
+    fn next_version(&self, sb: &SandboxId) -> String {
         let now = (self.host.clock.now().unix_timestamp_nanos() / 1000) as i64;
         let mut s = self.seq.lock().unwrap_or_else(|e| e.into_inner());
-        *s = (*s + 1).max(now);
+        let saved = self.host.state.get(VERSION_NS, sb, "last");
+        let last = (*s).max(saved.and_then(|v| v.as_i64()).unwrap_or(0));
+        *s = (last + 1).max(now);
+        self.host.state.put(VERSION_NS, sb, "last", json!(*s));
         B64.encode(s.to_be_bytes())
     }
 
@@ -222,7 +228,7 @@ impl NoSql {
         ttl_hours: Option<u64>,
     ) -> Result<(Option<String>, Option<Record>), CloudError> {
         let (shard, key) = schema.key_of(&row).map_err(invalid)?;
-        let version = self.next_version();
+        let version = self.next_version(&ctx.sandbox);
         let expires = ttl_hours
             .filter(|h| *h > 0)
             .map(|h| self.now_secs() + h as i64 * 3600);

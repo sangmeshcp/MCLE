@@ -43,6 +43,11 @@ struct Instance {
 }
 
 fn root() -> Result<PathBuf> {
+    Ok(data_dir()?.join("run"))
+}
+
+/// `$XDG_DATA_HOME/mcle`, or `~/.local/share/mcle`.
+pub fn data_dir() -> Result<PathBuf> {
     let set = |k: &str| {
         std::env::var_os(k)
             .map(PathBuf::from)
@@ -50,11 +55,12 @@ fn root() -> Result<PathBuf> {
     };
     set("XDG_DATA_HOME")
         .or_else(|| set("HOME").map(|h| h.join(".local/share")))
-        .map(|d| d.join("mcle").join("run"))
+        .map(|d| d.join("mcle"))
         .context("neither XDG_DATA_HOME nor HOME is set")
 }
 
-fn run_dir(name: &str) -> Result<PathBuf> {
+/// Names become file names, so they cannot contain a path.
+pub fn check_name(what: &str, name: &str) -> Result<()> {
     let ok = !name.is_empty()
         && name.len() <= 64
         && !name.starts_with('.')
@@ -62,8 +68,13 @@ fn run_dir(name: &str) -> Result<PathBuf> {
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'));
     if !ok {
-        bail!("bad instance name `{name}`: use letters, digits, `-`, `_` and `.`");
+        bail!("bad {what} name `{name}`: use letters, digits, `-`, `_` and `.`");
     }
+    Ok(())
+}
+
+fn run_dir(name: &str) -> Result<PathBuf> {
+    check_name("instance", name)?;
     Ok(root()?.join(name))
 }
 

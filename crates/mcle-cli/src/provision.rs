@@ -48,8 +48,7 @@ impl StartupHooks {
             match id {
                 Some(_) => skipped.push(p.display().to_string()),
                 None => {
-                    let snap = mcle_persist::parse(crate::read_json(p)?)?;
-                    mcle_persist::import(&*gw.host().state, snap);
+                    gw.import_snapshot(crate::read_json(p)?)?;
                 }
             }
         }

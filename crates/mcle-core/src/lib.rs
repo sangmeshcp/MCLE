@@ -33,9 +33,21 @@ impl Default for CoreOptions {
 }
 
 pub fn build_host(opts: &CoreOptions) -> Result<Host, String> {
+    build_host_with(
+        opts,
+        Arc::new(store::MemoryStateStore::default()),
+        Arc::new(ids::SeededIds::new(opts.seed)),
+    )
+}
+
+/// [`build_host`] over a caller's state store and ID sequence.
+pub fn build_host_with(
+    opts: &CoreOptions,
+    state: Arc<dyn mcle_sdk::StateStore>,
+    ids: Arc<ids::SeededIds>,
+) -> Result<Host, String> {
     let clock = clock::from_spec(&opts.clock)?;
-    let ids: Arc<dyn mcle_sdk::IdGen> = Arc::new(ids::SeededIds::new(opts.seed));
-    let state: Arc<dyn mcle_sdk::StateStore> = Arc::new(store::MemoryStateStore::default());
+    let ids: Arc<dyn mcle_sdk::IdGen> = ids;
     let bus: Arc<dyn mcle_sdk::EventBus> = Arc::new(bus::InMemoryBus::new(3));
     let lro: Arc<dyn mcle_sdk::LroManager> = Arc::new(lro::Lros::new(
         state.clone(),
