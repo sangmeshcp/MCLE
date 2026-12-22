@@ -15,6 +15,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Amazon SES** (v1 and v2) at L2: identities, `SendEmail`, `SendRawEmail`, templates, the
   suppression list, the mailbox simulator, and configuration sets whose SNS or EventBridge
   destinations receive send, delivery, bounce and complaint events.
+- **Azure Communication Services Email** and **OCI Email Delivery** at L2: resources, senders and
+  sending through the official SDKs, with captured messages in the mailbox. See
+  [Email and SMS](docs/services/mail.md).
 - **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
   Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a
   Rust test. Their `assert_no_gaps` fails a test whose code called something MCLE does not

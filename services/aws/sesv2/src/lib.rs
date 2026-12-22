@@ -367,7 +367,7 @@ impl SesV2 {
                 ses.mail.delete_identity(sb, scope, &name);
                 json!({})
             }
-            "ListEmailIdentities" => {
+            "ListEmailIdentities" | "ListEmailIdentitiesGet" => {
                 let items: Vec<Value> = ses
                     .mail
                     .identities(sb, scope)
@@ -508,7 +508,7 @@ impl SesV2 {
                 json!({"ConfigurationSetName": set.name, "Tags": set.tags,
                        "SendingOptions": {"SendingEnabled": !set.sending_disabled}})
             }
-            "ListConfigurationSets" => {
+            "ListConfigurationSets" | "ListConfigurationSetsGet" => {
                 let names: Vec<String> = ses.config_sets(ctx).into_iter().map(|s| s.name).collect();
                 json!({ "ConfigurationSets": names })
             }

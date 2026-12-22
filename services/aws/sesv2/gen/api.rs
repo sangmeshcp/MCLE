@@ -418,6 +418,13 @@ pub trait Api: Send + Sync {
     ) -> Result<ListConfigurationSetsResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn list_configuration_sets_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn list_contact_lists(
         &self,
         ctx: &RequestContext,
@@ -465,6 +472,13 @@ pub trait Api: Send + Sync {
         ctx: &RequestContext,
         req: Request<ListEmailIdentitiesRequest>,
     ) -> Result<ListEmailIdentitiesResponse, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn list_email_identities_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn list_email_identity_certificates(
@@ -1246,6 +1260,13 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::LIST_CONFIGURATION_SETS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_configuration_sets_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::LIST_CONTACT_LISTS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -1289,6 +1310,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: ListEmailIdentitiesRequest = decode(&input.body)?;
             encode(
                 api.list_email_identities(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::LIST_EMAIL_IDENTITIES_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.list_email_identities_get(ctx, Request { body, raw: input })
                     .await?,
             )
         }

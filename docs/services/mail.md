@@ -31,4 +31,23 @@ Sending from anything else raises `MessageRejected`.
   in SES. A configuration set's SNS or EventBridge destination receives the events.
 - IAM applies to the `ses:` actions on the identity, template and configuration set ARNs.
 
+## Azure Communication Services
+
+Create an email service and a domain with the management API or Terraform, then send with
+`azure-communication-email`. A domain is verified as soon as it exists. Point the client at the
+HTTPS endpoint (`https://127.0.0.1:<port>`) with any base64 access key, and trust the local CA:
+
+```python
+EmailClient.from_connection_string(f"endpoint={url}/;accesskey={key}", connection_verify=ca)
+```
+
+A sender whose domain does not exist gets `DomainNotLinked`. Every recipient is delivered.
+
+## OCI Email Delivery
+
+Approved senders, email domains, suppressions, `SubmitEmail` and `SubmitRawEmail`. Both the
+envelope sender and, for raw messages, the `From` header must be approved senders of the
+compartment in the request. Suppressed addresses are returned in `suppressedRecipients`.
+There is no SMTP endpoint.
+
 See [known gaps](../known-gaps.md) for what differs.

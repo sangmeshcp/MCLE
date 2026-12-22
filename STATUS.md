@@ -44,7 +44,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Email Service](#aws-ses) | T1 | custom | 71 | 52 | 0 | 19 | 0 | 71/71 |
-| aws | [Simple Email Service v2](#aws-sesv2) | T1 | custom | 117 | 90 | 0 | 27 | 0 | 117/117 |
+| aws | [Simple Email Service v2](#aws-sesv2) | T1 | custom | 119 | 90 | 0 | 29 | 0 | 119/119 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 4 | 12 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
@@ -59,6 +59,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 0 | 17 | 0 | 73/73 |
 | azure | [Cognitive Services accounts (control plane)](#azure-cognitiveservices) | T2 | custom | 99 | 84 | 0 | 15 | 0 | 99/99 |
+| azure | [Communication Services and Email Communication Services (control plane)](#azure-communication) | T2 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
 | azure | [Azure virtual machines and managed disks (control plane)](#azure-compute) | T1 | custom | 38 | 16 | 22 | 0 | 0 | 38/38 |
 | azure | [Consumption budgets](#azure-consumption) | T2 | generic | 29 | 25 | 4 | 0 | 0 | 29/29 |
 | azure | [Container Apps and managed environments (control plane)](#azure-containerapps) | T1 | custom | 35 | 20 | 0 | 15 | 0 | 35/35 |
@@ -66,6 +67,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [Cosmos DB for NoSQL (data plane)](#azure-cosmosdata) | T0 | custom | 17 | 0 | 0 | 17 | 0 | 17/17 |
 | azure | [Azure Cosmos DB accounts, SQL databases and containers (control plane)](#azure-cosmosdb) | T0 | custom | 124 | 104 | 0 | 20 | 0 | 124/124 |
 | azure | [DNS zones and record sets](#azure-dns) | T0 | custom | 14 | 1 | 0 | 13 | 0 | 14/14 |
+| azure | [Communication Services Email (data plane)](#azure-emaildata) | T2 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | azure | [Entra ID (token and discovery endpoints)](#azure-entra) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | azure | [Event Grid (topics and event subscriptions)](#azure-eventgrid) | T0 | custom | 170 | 142 | 0 | 28 | 0 | 170/170 |
 | azure | [Event Grid publishing (data plane)](#azure-eventgriddata) | T0 | custom | 1 | 0 | 0 | 1 | 0 | 1/1 |
@@ -155,6 +157,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | oci | [Core Services (Networking, Compute, Block Volume)](#oci-core) | T1 | custom | 120 | 0 | 0 | 120 | 0 | 120/120 |
 | oci | [Database](#oci-database) | T0 | custom | 8 | 0 | 0 | 8 | 0 | 8/8 |
 | oci | [DNS](#oci-dns) | T0 | custom | 12 | 0 | 0 | 12 | 0 | 12/12 |
+| oci | [Email Delivery](#oci-email) | T2 | custom | 21 | 0 | 0 | 21 | 0 | 21/21 |
 | oci | [Events](#oci-events) | T0 | custom | 5 | 0 | 0 | 5 | 0 | 5/5 |
 | oci | [Functions](#oci-functions) | T0 | custom | 14 | 0 | 3 | 11 | 0 | 14/14 |
 | oci | [Identity and Access Management](#oci-identity) | T0 | custom | 46 | 0 | 0 | 46 | 0 | 46/46 |
@@ -3717,6 +3720,7 @@ Simple Email Service v2 — `mcle-svc-aws-sesv2` — spec `specs/aws/api/sesv2.j
 | `GetSuppressedDestination` | L2 | ✔ | `ses:GetSuppressedDestination` | custom | none | control |
 | `GetTenant` | L0 | — | `ses:GetTenant` | — | none | control |
 | `ListConfigurationSets` | L2 | ✔ | `ses:ListConfigurationSets` | custom | none | control |
+| `ListConfigurationSetsGet` | L2 | ✔ | `ses:ListConfigurationSets` | custom | none | control |
 | `ListContactLists` | L0 | — | `ses:ListContactLists` | — | none | control |
 | `ListContacts` | L0 | — | `ses:ListContacts` | — | none | control |
 | `ListCustomVerificationEmailTemplates` | L0 | — | `ses:ListCustomVerificationEmailTemplates` | — | none | control |
@@ -3724,6 +3728,7 @@ Simple Email Service v2 — `mcle-svc-aws-sesv2` — spec `specs/aws/api/sesv2.j
 | `ListDeliverabilityTestReports` | L0 | — | `ses:ListDeliverabilityTestReports` | — | none | control |
 | `ListDomainDeliverabilityCampaigns` | L0 | — | `ses:ListDomainDeliverabilityCampaigns` | — | none | control |
 | `ListEmailIdentities` | L2 | ✔ | `ses:ListEmailIdentities` | custom | none | control |
+| `ListEmailIdentitiesGet` | L2 | ✔ | `ses:ListEmailIdentities` | custom | none | control |
 | `ListEmailIdentityCertificates` | L0 | — | `ses:ListEmailIdentityCertificates` | — | none | control |
 | `ListEmailTemplates` | L2 | ✔ | `ses:ListEmailTemplates` | custom | none | control |
 | `ListExportJobs` | L0 | — | `ses:ListExportJobs` | — | none | control |
@@ -4550,6 +4555,36 @@ Cognitive Services accounts (control plane) — `mcle-svc-azure-cognitiveservice
 | `Usages_List` | L0 | — | `Microsoft.CognitiveServices/locations/usages/read` | — | none | control |
 | `calculateModelCapacity` | L0 | — | `Microsoft.CognitiveServices/calculateModelCapacity/action` | — | none | control |
 
+### azure-communication
+
+Communication Services and Email Communication Services (control plane) — `mcle-svc-azure-communication` — spec `specs/azure/api/communication.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Microsoft.Communication 2025-05-01) @ 2025-05-01), protocol `arm`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CommunicationServices_CheckNameAvailability` | L2 | ✔ | `Microsoft.Communication/checkNameAvailability/action` | custom | none | control |
+| `CommunicationServices_CreateOrUpdate` | L2 | ✔ | `Microsoft.Communication/communicationServices/write` | service:Upsert | create | control |
+| `CommunicationServices_Delete` | L2 | ✔ | `Microsoft.Communication/communicationServices/delete` | service:Delete | delete | control |
+| `CommunicationServices_Get` | L2 | ✔ | `Microsoft.Communication/communicationServices/read` | service:Read | none | control |
+| `CommunicationServices_LinkNotificationHub` | L0 | — | `Microsoft.Communication/communicationServices/linkNotificationHub/action` | — | none | control |
+| `CommunicationServices_ListByResourceGroup` | L2 | ✔ | `Microsoft.Communication/communicationServices/read` | service:List | none | control |
+| `CommunicationServices_ListBySubscription` | L2 | ✔ | `Microsoft.Communication/communicationServices/read` | service:List | none | control |
+| `CommunicationServices_ListKeys` | L2 | ✔ | `Microsoft.Communication/communicationServices/listKeys/action` | custom | none | control |
+| `CommunicationServices_RegenerateKey` | L2 | ✔ | `Microsoft.Communication/communicationServices/regenerateKey/action` | custom | none | control |
+| `CommunicationServices_Update` | L2 | ✔ | `Microsoft.Communication/communicationServices/write` | service:Update | none | control |
+| `Domains_CreateOrUpdate` | L2 | ✔ | `Microsoft.Communication/emailServices/domains/write` | domain:Upsert | create | control |
+| `Domains_Delete` | L2 | ✔ | `Microsoft.Communication/emailServices/domains/delete` | domain:Delete | delete | control |
+| `Domains_Get` | L2 | ✔ | `Microsoft.Communication/emailServices/domains/read` | domain:Read | none | control |
+| `Domains_ListByEmailServiceResource` | L2 | ✔ | `Microsoft.Communication/emailServices/domains/read` | domain:List | none | control |
+| `Domains_Update` | L2 | ✔ | `Microsoft.Communication/emailServices/domains/write` | domain:Update | update | control |
+| `EmailServices_CreateOrUpdate` | L2 | ✔ | `Microsoft.Communication/emailServices/write` | email:Upsert | create | control |
+| `EmailServices_Delete` | L2 | ✔ | `Microsoft.Communication/emailServices/delete` | email:Delete | delete | control |
+| `EmailServices_Get` | L2 | ✔ | `Microsoft.Communication/emailServices/read` | email:Read | none | control |
+| `EmailServices_ListByResourceGroup` | L2 | ✔ | `Microsoft.Communication/emailServices/read` | email:List | none | control |
+| `EmailServices_ListBySubscription` | L2 | ✔ | `Microsoft.Communication/emailServices/read` | email:List | none | control |
+| `EmailServices_ListVerifiedExchangeOnlineDomains` | L0 | — | `Microsoft.Communication/listVerifiedExchangeOnlineDomains/action` | — | none | control |
+| `EmailServices_Update` | L2 | ✔ | `Microsoft.Communication/emailServices/write` | email:Update | update | control |
+| `Operations_List` | L0 | — | `Microsoft.Communication/operations/read` | — | none | control |
+
 ### azure-compute
 
 Azure virtual machines and managed disks (control plane) — `mcle-svc-azure-compute` — spec `specs/azure/api/compute-vm.json` (openapi, Azure/azure-rest-api-specs@b91250a776d1e3e8c54ab1c2a482d13a4f9c4b96 (Microsoft.Compute virtual machines 2024-03-01, disks 2023-04-02) @ 2024-03-01), protocol `arm`
@@ -4924,6 +4959,15 @@ DNS zones and record sets — `mcle-svc-azure-dns` — spec `specs/azure/api/dns
 | `Zones_List` | L2 | ✔ | `Microsoft.Network/dnszones/read` | zone:List | none | control |
 | `Zones_ListByResourceGroup` | L2 | ✔ | `Microsoft.Network/dnsZones/read` | zone:List | none | control |
 | `Zones_Update` | L2 | ✔ | `Microsoft.Network/dnsZones/write` | zone:Update | none | control |
+
+### azure-emaildata
+
+Communication Services Email (data plane) — `mcle-svc-azure-emaildata` — spec `specs/azure/api/emaildata.json` (openapi, Azure/azure-rest-api-specs@f86561b919c8bae20918c6f362cea772a674dc56 (Communication Services Email 2025-09-01) @ 2025-09-01), protocol `rest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `Email_GetSendResult` | L2 | ✔ | `Microsoft.Communication/CommunicationServices/read` | custom | none | data |
+| `Email_Send` | L2 | ✔ | `Microsoft.Communication/EmailServices/write` | custom | action | data |
 
 ### azure-entra
 
@@ -10080,6 +10124,34 @@ DNS — `mcle-svc-oci-dns` — spec `specs/oci/api/dns.json` (openapi, MCLE-auth
 | `UpdateRRSet` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
 | `UpdateZone` | L2 | ✔ | `DNS_ZONE_UPDATE` | custom | none | control |
 | `UpdateZoneRecords` | L2 | ✔ | `DNS_RECORD_UPDATE` | custom | none | control |
+
+### oci-email
+
+Email Delivery — `mcle-svc-oci-email` — spec `specs/oci/api/email.json` (openapi, MCLE-authored excerpt (OCI Email Delivery API 20170907 and 20220926) @ 20170907), protocol `ociRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `ChangeEmailDomainCompartment` | L2 | ✔ | `EMAIL_DOMAIN_MOVE` | custom | none | control |
+| `ChangeSenderCompartment` | L2 | ✔ | `APPROVED_SENDER_MOVE` | custom | none | control |
+| `CreateEmailDomain` | L2 | ✔ | `EMAIL_DOMAIN_CREATE` | custom | none | control |
+| `CreateSender` | L2 | ✔ | `APPROVED_SENDER_CREATE` | custom | none | control |
+| `CreateSuppression` | L2 | ✔ | `SUPPRESSION_CREATE` | custom | none | control |
+| `DeleteEmailDomain` | L2 | ✔ | `EMAIL_DOMAIN_DELETE` | custom | none | control |
+| `DeleteSender` | L2 | ✔ | `APPROVED_SENDER_DELETE` | custom | none | control |
+| `DeleteSuppression` | L2 | ✔ | `SUPPRESSION_DELETE` | custom | none | control |
+| `GetEmailDomain` | L2 | ✔ | `EMAIL_DOMAIN_READ` | custom | none | control |
+| `GetSender` | L2 | ✔ | `APPROVED_SENDER_READ` | custom | none | control |
+| `GetSuppression` | L2 | ✔ | `SUPPRESSION_READ` | custom | none | control |
+| `GetWorkRequest` | L2 | ✔ | `EMAIL_DOMAIN_READ` | custom | none | control |
+| `ListEmailDomains` | L2 | ✔ | `EMAIL_DOMAIN_INSPECT` | custom | none | control |
+| `ListSenders` | L2 | ✔ | `APPROVED_SENDER_INSPECT` | custom | none | control |
+| `ListSuppressions` | L2 | ✔ | `SUPPRESSION_INSPECT` | custom | none | control |
+| `ListWorkRequestErrors` | L2 | ✔ | `EMAIL_DOMAIN_READ` | custom | none | control |
+| `ListWorkRequestLogs` | L2 | ✔ | `EMAIL_DOMAIN_READ` | custom | none | control |
+| `SubmitEmail` | L2 | ✔ | `APPROVED_SENDER_USE` | custom | none | data |
+| `SubmitRawEmail` | L2 | ✔ | `APPROVED_SENDER_USE` | custom | none | data |
+| `UpdateEmailDomain` | L2 | ✔ | `EMAIL_DOMAIN_UPDATE` | custom | none | control |
+| `UpdateSender` | L2 | ✔ | `APPROVED_SENDER_UPDATE` | custom | none | control |
 
 ### oci-events
 

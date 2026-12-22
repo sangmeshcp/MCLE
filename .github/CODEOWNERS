@@ -53,6 +53,7 @@
 /services/azure/authorization/ @mcle/azure
 /services/azure/blob/ @mcle/azure
 /services/azure/cognitiveservices/ @mcle/azure
+/services/azure/communication/ @mcle/azure
 /services/azure/compute/ @mcle/azure
 /services/azure/consumption/ @mcle/azure
 /services/azure/containerapps/ @mcle/azure
@@ -60,6 +61,7 @@
 /services/azure/cosmosdata/ @mcle/azure
 /services/azure/cosmosdb/ @mcle/azure
 /services/azure/dns/ @mcle/azure
+/services/azure/emaildata/ @mcle/azure
 /services/azure/entra/ @mcle/azure
 /services/azure/eventgrid/ @mcle/azure
 /services/azure/eventgriddata/ @mcle/azure
@@ -149,6 +151,7 @@
 /services/oci/core/ @mcle/oci
 /services/oci/database/ @mcle/oci
 /services/oci/dns/ @mcle/oci
+/services/oci/email/ @mcle/oci
 /services/oci/events/ @mcle/oci
 /services/oci/functions/ @mcle/oci
 /services/oci/identity/ @mcle/oci

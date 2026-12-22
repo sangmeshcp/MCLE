@@ -10,6 +10,9 @@ const SOURCES: &[&str] = &[
     "clouds/aws/src/ses.rs",
     "services/aws/ses/src",
     "services/aws/sesv2/src",
+    "services/azure/communication/src",
+    "services/azure/emaildata/src",
+    "services/oci/email/src",
 ];
 
 const NETWORK: &[&str] = &[

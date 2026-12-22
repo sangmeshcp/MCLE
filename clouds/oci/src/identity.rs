@@ -63,6 +63,9 @@ fn family_contains(family: &str, ty: &str) -> bool {
     family.eq_ignore_ascii_case(ty)
         || family == "all-resources"
         || match family {
+            "email-family" => {
+                matches!(ty, "approved-senders" | "email-domains" | "suppressions")
+            }
             "object-family" => matches!(ty, "buckets" | "objects" | "objectstorage-namespaces"),
             "secret-family" => matches!(ty, "secrets" | "secret-bundles"),
             "vault-family" | "key-family" => matches!(ty, "vaults" | "keys" | "key-delegate"),

@@ -1,0 +1,120 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "OCI Email Delivery API (excerpt)",
+  "version": "20170907"
+ },
+ "x-mcle-excerpt": "MCLE-authored excerpt: Oracle's published Email Delivery API spec has no open-source licence (docs/decisions/0003). Operation ids and paths follow the OCI API reference and the OCI SDK; permission names are as recalled and unverified [VERIFY].",
+ "paths": {
+  "/20170907/senders": {
+   "post": {
+    "operationId": "CreateSender",
+    "x-mcle-iam-action": "APPROVED_SENDER_CREATE"
+   },
+   "get": {
+    "operationId": "ListSenders",
+    "x-mcle-iam-action": "APPROVED_SENDER_INSPECT"
+   }
+  },
+  "/20170907/senders/{senderId}": {
+   "get": {
+    "operationId": "GetSender",
+    "x-mcle-iam-action": "APPROVED_SENDER_READ"
+   },
+   "delete": {
+    "operationId": "DeleteSender",
+    "x-mcle-iam-action": "APPROVED_SENDER_DELETE"
+   },
+   "put": {
+    "operationId": "UpdateSender",
+    "x-mcle-iam-action": "APPROVED_SENDER_UPDATE"
+   }
+  },
+  "/20170907/senders/{senderId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeSenderCompartment",
+    "x-mcle-iam-action": "APPROVED_SENDER_MOVE"
+   }
+  },
+  "/20170907/emailDomains": {
+   "post": {
+    "operationId": "CreateEmailDomain",
+    "x-mcle-iam-action": "EMAIL_DOMAIN_CREATE"
+   },
+   "get": {
+    "operationId": "ListEmailDomains",
+    "x-mcle-iam-action": "EMAIL_DOMAIN_INSPECT"
+   }
+  },
+  "/20170907/emailDomains/{emailDomainId}": {
+   "get": {
+    "operationId": "GetEmailDomain",
+    "x-mcle-iam-action": "EMAIL_DOMAIN_READ"
+   },
+   "delete": {
+    "operationId": "DeleteEmailDomain",
+    "x-mcle-iam-action": "EMAIL_DOMAIN_DELETE"
+   },
+   "put": {
+    "operationId": "UpdateEmailDomain",
+    "x-mcle-iam-action": "EMAIL_DOMAIN_UPDATE"
+   }
+  },
+  "/20170907/emailDomains/{emailDomainId}/actions/changeCompartment": {
+   "post": {
+    "operationId": "ChangeEmailDomainCompartment",
+    "x-mcle-iam-action": "EMAIL_DOMAIN_MOVE"
+   }
+  },
+  "/20170907/suppressions": {
+   "post": {
+    "operationId": "CreateSuppression",
+    "x-mcle-iam-action": "SUPPRESSION_CREATE"
+   },
+   "get": {
+    "operationId": "ListSuppressions",
+    "x-mcle-iam-action": "SUPPRESSION_INSPECT"
+   }
+  },
+  "/20170907/suppressions/{suppressionId}": {
+   "get": {
+    "operationId": "GetSuppression",
+    "x-mcle-iam-action": "SUPPRESSION_READ"
+   },
+   "delete": {
+    "operationId": "DeleteSuppression",
+    "x-mcle-iam-action": "SUPPRESSION_DELETE"
+   }
+  },
+  "/20170907/workRequests/{workRequestId}": {
+   "get": {
+    "operationId": "GetWorkRequest",
+    "x-mcle-iam-action": "EMAIL_DOMAIN_READ"
+   }
+  },
+  "/20170907/workRequests/{workRequestId}/errors": {
+   "get": {
+    "operationId": "ListWorkRequestErrors",
+    "x-mcle-iam-action": "EMAIL_DOMAIN_READ"
+   }
+  },
+  "/20170907/workRequests/{workRequestId}/logs": {
+   "get": {
+    "operationId": "ListWorkRequestLogs",
+    "x-mcle-iam-action": "EMAIL_DOMAIN_READ"
+   }
+  },
+  "/20220926/actions/submitEmail": {
+   "post": {
+    "operationId": "SubmitEmail",
+    "x-mcle-iam-action": "APPROVED_SENDER_USE"
+   }
+  },
+  "/20220926/actions/submitRawEmail": {
+   "post": {
+    "operationId": "SubmitRawEmail",
+    "x-mcle-iam-action": "APPROVED_SENDER_USE"
+   }
+  }
+ }
+}

@@ -12,10 +12,10 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 40 | 3647 | 2578 | 12 |
-| Azure | 38 | 2031 | 1358 | 112 |
+| AWS | 40 | 3649 | 2578 | 12 |
+| Azure | 40 | 2056 | 1361 | 112 |
 | Google Cloud | 34 | 2587 | 2107 | 39 |
-| Oracle Cloud | 26 | 464 | 1 | 15 |
+| Oracle Cloud | 27 | 485 | 1 | 15 |
 | IBM Cloud | 26 | 439 | 0 | 89 |
 
 ## AWS
@@ -224,6 +224,16 @@ This page cannot list everything that is missing:
 
 **L0** (84): `AccountCapabilityHosts_CreateOrUpdate`, `AccountCapabilityHosts_Delete`, `AccountCapabilityHosts_Get`, `AccountCapabilityHosts_List`, `AccountConnections_Create`, `AccountConnections_Delete`, `AccountConnections_Get`, `AccountConnections_List`, `AccountConnections_Update`, `Accounts_List`, `Accounts_ListModels`, `Accounts_ListSkus`, `Accounts_ListUsages`, `CheckDomainAvailability`, `CheckSkuAvailability`, `CommitmentPlans_CreateOrUpdate`, `CommitmentPlans_CreateOrUpdateAssociation`, `CommitmentPlans_CreateOrUpdatePlan`, `CommitmentPlans_Delete`, `CommitmentPlans_DeleteAssociation`, `CommitmentPlans_DeletePlan`, `CommitmentPlans_Get`, `CommitmentPlans_GetAssociation`, `CommitmentPlans_GetPlan`, `CommitmentPlans_List`, `CommitmentPlans_ListAssociations`, `CommitmentPlans_ListPlansByResourceGroup`, `CommitmentPlans_ListPlansBySubscription`, `CommitmentPlans_UpdatePlan`, `CommitmentTiers_List`, `DefenderForAISettings_CreateOrUpdate`, `DefenderForAISettings_Get`, `DefenderForAISettings_List`, `DefenderForAISettings_Update`, `Deployments_ListSkus`, `EncryptionScopes_CreateOrUpdate`, `EncryptionScopes_Delete`, `EncryptionScopes_Get`, `EncryptionScopes_List`, `LocationBasedModelCapacities_List`, `ModelCapacities_List`, `Models_List`, `NetworkSecurityPerimeterConfigurations_Get`, `NetworkSecurityPerimeterConfigurations_List`, `NetworkSecurityPerimeterConfigurations_Reconcile`, `Operations_List`, `PrivateEndpointConnections_CreateOrUpdate`, `PrivateEndpointConnections_Delete`, `PrivateEndpointConnections_Get`, `PrivateEndpointConnections_List`, `PrivateLinkResources_List`, `ProjectCapabilityHosts_CreateOrUpdate`, `ProjectCapabilityHosts_Delete`, `ProjectCapabilityHosts_Get`, `ProjectCapabilityHosts_List`, `ProjectConnections_Create`, `ProjectConnections_Delete`, `ProjectConnections_Get`, `ProjectConnections_List`, `ProjectConnections_Update`, `Projects_Create`, `Projects_Delete`, `Projects_Get`, `Projects_List`, `Projects_Update`, `RaiBlocklistItems_BatchAdd`, `RaiBlocklistItems_BatchDelete`, `RaiBlocklistItems_CreateOrUpdate`, `RaiBlocklistItems_Delete`, `RaiBlocklistItems_Get`, `RaiBlocklistItems_List`, `RaiBlocklists_CreateOrUpdate`, `RaiBlocklists_Delete`, `RaiBlocklists_Get`, `RaiBlocklists_List`, `RaiContentFilters_Get`, `RaiContentFilters_List`, `RaiPolicies_CreateOrUpdate`, `RaiPolicies_Delete`, `RaiPolicies_Get`, `RaiPolicies_List`, `ResourceSkus_List`, `Usages_List`, `calculateModelCapacity`
 
+### Communication Services and Email Communication Services (control plane) (`azure/communication`)
+
+**L0** (3): `CommunicationServices_LinkNotificationHub`, `EmailServices_ListVerifiedExchangeOnlineDomains`, `Operations_List`
+
+**Known differences**
+
+- Domains are verified as soon as they are created; there are no DNS checks
+- Email can be sent from any domain created in the sandbox, whether or not it is linked to the sending resource, and with any sender username
+- Sender usernames, suppression lists, SMTP usernames and domain verification operations are not implemented
+
 ### Azure virtual machines and managed disks (control plane) (`azure/compute`)
 
 **L1** (22): `Disks_CreateOrUpdate`, `Disks_Delete`, `Disks_Get`, `Disks_List`, `Disks_ListByResourceGroup`, `Disks_Update`, `VirtualMachineExtensions_CreateOrUpdate`, `VirtualMachineExtensions_Delete`, `VirtualMachineExtensions_Get`, `VirtualMachineExtensions_List`, `VirtualMachineExtensions_Update`, `VirtualMachines_CreateOrUpdate`, `VirtualMachines_Deallocate`, `VirtualMachines_Delete`, `VirtualMachines_Get`, `VirtualMachines_InstanceView`, `VirtualMachines_List`, `VirtualMachines_ListAll`, `VirtualMachines_PowerOff`, `VirtualMachines_Restart`, `VirtualMachines_Start`, `VirtualMachines_Update`
@@ -251,6 +261,15 @@ This page cannot list everything that is missing:
 ### DNS zones and record sets (`azure/dns`)
 
 **L0** (1): `DnsResourceReference_GetByTargetResources`
+
+### Communication Services Email (data plane) (`azure/emaildata`)
+
+**Known differences**
+
+- No email is ever delivered: messages are captured for `/_mcle/mailbox`
+- The access key and request signature are not checked
+- Every recipient is reported as delivered; there are no bounce or delivery events through Event Grid
+- A send operation has already succeeded when it is first polled
 
 ### Event Grid (topics and event subscriptions) (`azure/eventgrid`)
 
@@ -455,6 +474,15 @@ This page cannot list everything that is missing:
 ### Artifacts and Container Registry (`oci/artifacts`)
 
 **L1** (1): `UpdateContainerRepository`
+
+### Email Delivery (`oci/email`)
+
+**Known differences**
+
+- No email is ever delivered: submissions are captured for `/_mcle/mailbox`
+- The SMTP endpoint and SMTP credentials are not served; use the submit operations
+- Email domains are not DNS-verified, and DKIM, return paths, IP pools, locks and the email configuration are not implemented
+- Permission names, limits (2 MB, 50 recipients) and message id formats are unverified
 
 ### Functions (`oci/functions`)
 

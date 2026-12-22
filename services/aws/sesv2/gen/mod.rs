@@ -75,68 +75,70 @@ pub mod op {
     pub const GET_SUPPRESSED_DESTINATION: OpId = OpId(55);
     pub const GET_TENANT: OpId = OpId(56);
     pub const LIST_CONFIGURATION_SETS: OpId = OpId(57);
-    pub const LIST_CONTACT_LISTS: OpId = OpId(58);
-    pub const LIST_CONTACTS: OpId = OpId(59);
-    pub const LIST_CUSTOM_VERIFICATION_EMAIL_TEMPLATES: OpId = OpId(60);
-    pub const LIST_DEDICATED_IP_POOLS: OpId = OpId(61);
-    pub const LIST_DELIVERABILITY_TEST_REPORTS: OpId = OpId(62);
-    pub const LIST_DOMAIN_DELIVERABILITY_CAMPAIGNS: OpId = OpId(63);
-    pub const LIST_EMAIL_IDENTITIES: OpId = OpId(64);
-    pub const LIST_EMAIL_IDENTITY_CERTIFICATES: OpId = OpId(65);
-    pub const LIST_EMAIL_TEMPLATES: OpId = OpId(66);
-    pub const LIST_EXPORT_JOBS: OpId = OpId(67);
-    pub const LIST_IMPORT_JOBS: OpId = OpId(68);
-    pub const LIST_MULTI_REGION_ENDPOINTS: OpId = OpId(69);
-    pub const LIST_RECOMMENDATIONS: OpId = OpId(70);
-    pub const LIST_REPUTATION_ENTITIES: OpId = OpId(71);
-    pub const LIST_RESOURCE_TENANTS: OpId = OpId(72);
-    pub const LIST_SUPPRESSED_DESTINATIONS: OpId = OpId(73);
-    pub const LIST_TAGS_FOR_RESOURCE: OpId = OpId(74);
-    pub const LIST_TENANT_RESOURCES: OpId = OpId(75);
-    pub const LIST_TENANTS: OpId = OpId(76);
-    pub const PUT_ACCOUNT_DEDICATED_IP_WARMUP_ATTRIBUTES: OpId = OpId(77);
-    pub const PUT_ACCOUNT_DELIVERY_ATTRIBUTES: OpId = OpId(78);
-    pub const PUT_ACCOUNT_DETAILS: OpId = OpId(79);
-    pub const PUT_ACCOUNT_PRICING_ATTRIBUTES: OpId = OpId(80);
-    pub const PUT_ACCOUNT_SENDING_ATTRIBUTES: OpId = OpId(81);
-    pub const PUT_ACCOUNT_SUPPRESSION_ATTRIBUTES: OpId = OpId(82);
-    pub const PUT_ACCOUNT_VDM_ATTRIBUTES: OpId = OpId(83);
-    pub const PUT_CONFIGURATION_SET_ARCHIVING_OPTIONS: OpId = OpId(84);
-    pub const PUT_CONFIGURATION_SET_DELIVERY_OPTIONS: OpId = OpId(85);
-    pub const PUT_CONFIGURATION_SET_REPUTATION_OPTIONS: OpId = OpId(86);
-    pub const PUT_CONFIGURATION_SET_SENDING_OPTIONS: OpId = OpId(87);
-    pub const PUT_CONFIGURATION_SET_SUPPRESSION_OPTIONS: OpId = OpId(88);
-    pub const PUT_CONFIGURATION_SET_TRACKING_OPTIONS: OpId = OpId(89);
-    pub const PUT_CONFIGURATION_SET_VDM_OPTIONS: OpId = OpId(90);
-    pub const PUT_DEDICATED_IP_IN_POOL: OpId = OpId(91);
-    pub const PUT_DEDICATED_IP_POOL_SCALING_ATTRIBUTES: OpId = OpId(92);
-    pub const PUT_DEDICATED_IP_WARMUP_ATTRIBUTES: OpId = OpId(93);
-    pub const PUT_DELIVERABILITY_DASHBOARD_OPTION: OpId = OpId(94);
-    pub const PUT_EMAIL_IDENTITY_CONFIGURATION_SET_ATTRIBUTES: OpId = OpId(95);
-    pub const PUT_EMAIL_IDENTITY_DKIM_ATTRIBUTES: OpId = OpId(96);
-    pub const PUT_EMAIL_IDENTITY_DKIM_SIGNING_ATTRIBUTES: OpId = OpId(97);
-    pub const PUT_EMAIL_IDENTITY_FEEDBACK_ATTRIBUTES: OpId = OpId(98);
-    pub const PUT_EMAIL_IDENTITY_MAIL_FROM_ATTRIBUTES: OpId = OpId(99);
-    pub const PUT_SUPPRESSED_DESTINATION: OpId = OpId(100);
-    pub const PUT_TENANT_SUPPRESSION_ATTRIBUTES: OpId = OpId(101);
-    pub const SEND_BULK_EMAIL: OpId = OpId(102);
-    pub const SEND_CUSTOM_VERIFICATION_EMAIL: OpId = OpId(103);
-    pub const SEND_EMAIL: OpId = OpId(104);
-    pub const TAG_RESOURCE: OpId = OpId(105);
-    pub const TEST_RENDER_EMAIL_TEMPLATE: OpId = OpId(106);
-    pub const UNTAG_RESOURCE: OpId = OpId(107);
-    pub const UPDATE_CONFIGURATION_SET: OpId = OpId(108);
-    pub const UPDATE_CONFIGURATION_SET_EVENT_DESTINATION: OpId = OpId(109);
-    pub const UPDATE_CONTACT: OpId = OpId(110);
-    pub const UPDATE_CONTACT_LIST: OpId = OpId(111);
-    pub const UPDATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE: OpId = OpId(112);
-    pub const UPDATE_EMAIL_IDENTITY_POLICY: OpId = OpId(113);
-    pub const UPDATE_EMAIL_TEMPLATE: OpId = OpId(114);
-    pub const UPDATE_REPUTATION_ENTITY_CUSTOMER_MANAGED_STATUS: OpId = OpId(115);
-    pub const UPDATE_REPUTATION_ENTITY_POLICY: OpId = OpId(116);
+    pub const LIST_CONFIGURATION_SETS_GET: OpId = OpId(58);
+    pub const LIST_CONTACT_LISTS: OpId = OpId(59);
+    pub const LIST_CONTACTS: OpId = OpId(60);
+    pub const LIST_CUSTOM_VERIFICATION_EMAIL_TEMPLATES: OpId = OpId(61);
+    pub const LIST_DEDICATED_IP_POOLS: OpId = OpId(62);
+    pub const LIST_DELIVERABILITY_TEST_REPORTS: OpId = OpId(63);
+    pub const LIST_DOMAIN_DELIVERABILITY_CAMPAIGNS: OpId = OpId(64);
+    pub const LIST_EMAIL_IDENTITIES: OpId = OpId(65);
+    pub const LIST_EMAIL_IDENTITIES_GET: OpId = OpId(66);
+    pub const LIST_EMAIL_IDENTITY_CERTIFICATES: OpId = OpId(67);
+    pub const LIST_EMAIL_TEMPLATES: OpId = OpId(68);
+    pub const LIST_EXPORT_JOBS: OpId = OpId(69);
+    pub const LIST_IMPORT_JOBS: OpId = OpId(70);
+    pub const LIST_MULTI_REGION_ENDPOINTS: OpId = OpId(71);
+    pub const LIST_RECOMMENDATIONS: OpId = OpId(72);
+    pub const LIST_REPUTATION_ENTITIES: OpId = OpId(73);
+    pub const LIST_RESOURCE_TENANTS: OpId = OpId(74);
+    pub const LIST_SUPPRESSED_DESTINATIONS: OpId = OpId(75);
+    pub const LIST_TAGS_FOR_RESOURCE: OpId = OpId(76);
+    pub const LIST_TENANT_RESOURCES: OpId = OpId(77);
+    pub const LIST_TENANTS: OpId = OpId(78);
+    pub const PUT_ACCOUNT_DEDICATED_IP_WARMUP_ATTRIBUTES: OpId = OpId(79);
+    pub const PUT_ACCOUNT_DELIVERY_ATTRIBUTES: OpId = OpId(80);
+    pub const PUT_ACCOUNT_DETAILS: OpId = OpId(81);
+    pub const PUT_ACCOUNT_PRICING_ATTRIBUTES: OpId = OpId(82);
+    pub const PUT_ACCOUNT_SENDING_ATTRIBUTES: OpId = OpId(83);
+    pub const PUT_ACCOUNT_SUPPRESSION_ATTRIBUTES: OpId = OpId(84);
+    pub const PUT_ACCOUNT_VDM_ATTRIBUTES: OpId = OpId(85);
+    pub const PUT_CONFIGURATION_SET_ARCHIVING_OPTIONS: OpId = OpId(86);
+    pub const PUT_CONFIGURATION_SET_DELIVERY_OPTIONS: OpId = OpId(87);
+    pub const PUT_CONFIGURATION_SET_REPUTATION_OPTIONS: OpId = OpId(88);
+    pub const PUT_CONFIGURATION_SET_SENDING_OPTIONS: OpId = OpId(89);
+    pub const PUT_CONFIGURATION_SET_SUPPRESSION_OPTIONS: OpId = OpId(90);
+    pub const PUT_CONFIGURATION_SET_TRACKING_OPTIONS: OpId = OpId(91);
+    pub const PUT_CONFIGURATION_SET_VDM_OPTIONS: OpId = OpId(92);
+    pub const PUT_DEDICATED_IP_IN_POOL: OpId = OpId(93);
+    pub const PUT_DEDICATED_IP_POOL_SCALING_ATTRIBUTES: OpId = OpId(94);
+    pub const PUT_DEDICATED_IP_WARMUP_ATTRIBUTES: OpId = OpId(95);
+    pub const PUT_DELIVERABILITY_DASHBOARD_OPTION: OpId = OpId(96);
+    pub const PUT_EMAIL_IDENTITY_CONFIGURATION_SET_ATTRIBUTES: OpId = OpId(97);
+    pub const PUT_EMAIL_IDENTITY_DKIM_ATTRIBUTES: OpId = OpId(98);
+    pub const PUT_EMAIL_IDENTITY_DKIM_SIGNING_ATTRIBUTES: OpId = OpId(99);
+    pub const PUT_EMAIL_IDENTITY_FEEDBACK_ATTRIBUTES: OpId = OpId(100);
+    pub const PUT_EMAIL_IDENTITY_MAIL_FROM_ATTRIBUTES: OpId = OpId(101);
+    pub const PUT_SUPPRESSED_DESTINATION: OpId = OpId(102);
+    pub const PUT_TENANT_SUPPRESSION_ATTRIBUTES: OpId = OpId(103);
+    pub const SEND_BULK_EMAIL: OpId = OpId(104);
+    pub const SEND_CUSTOM_VERIFICATION_EMAIL: OpId = OpId(105);
+    pub const SEND_EMAIL: OpId = OpId(106);
+    pub const TAG_RESOURCE: OpId = OpId(107);
+    pub const TEST_RENDER_EMAIL_TEMPLATE: OpId = OpId(108);
+    pub const UNTAG_RESOURCE: OpId = OpId(109);
+    pub const UPDATE_CONFIGURATION_SET: OpId = OpId(110);
+    pub const UPDATE_CONFIGURATION_SET_EVENT_DESTINATION: OpId = OpId(111);
+    pub const UPDATE_CONTACT: OpId = OpId(112);
+    pub const UPDATE_CONTACT_LIST: OpId = OpId(113);
+    pub const UPDATE_CUSTOM_VERIFICATION_EMAIL_TEMPLATE: OpId = OpId(114);
+    pub const UPDATE_EMAIL_IDENTITY_POLICY: OpId = OpId(115);
+    pub const UPDATE_EMAIL_TEMPLATE: OpId = OpId(116);
+    pub const UPDATE_REPUTATION_ENTITY_CUSTOMER_MANAGED_STATUS: OpId = OpId(117);
+    pub const UPDATE_REPUTATION_ENTITY_POLICY: OpId = OpId(118);
 }
 
-pub static OPS: [OpMeta; 117] = [
+pub static OPS: [OpMeta; 119] = [
     OpMeta {
         name: "AssociateEmailIdentityCertificate",
         iam_action: IamAction("ses:AssociateEmailIdentityCertificate"),
@@ -800,6 +802,17 @@ pub static OPS: [OpMeta; 117] = [
         crud: None,
     },
     OpMeta {
+        name: "ListConfigurationSetsGet",
+        iam_action: IamAction("ses:ListConfigurationSets"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
         name: "ListContactLists",
         iam_action: IamAction("ses:ListContactLists"),
         resource: ResourceExtractor::Scope,
@@ -867,6 +880,17 @@ pub static OPS: [OpMeta; 117] = [
     },
     OpMeta {
         name: "ListEmailIdentities",
+        iam_action: IamAction("ses:ListEmailIdentities"),
+        resource: ResourceExtractor::Scope,
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "ListEmailIdentitiesGet",
         iam_action: IamAction("ses:ListEmailIdentities"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
@@ -1517,65 +1541,67 @@ pub static ROUTES: RouteTable = RouteTable { case_insensitive: false, routes: &[
     Route { op: OpId(55), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/suppression/addresses/{EmailAddress}", query: &[] } },
     Route { op: OpId(56), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/tenants/get", query: &[] } },
     Route { op: OpId(57), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/list-configuration-sets", query: &[] } },
-    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/contact-lists", query: &[] } },
-    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/contact-lists/{ContactListName}/contacts/list", query: &[] } },
-    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/custom-verification-email-templates", query: &[] } },
-    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/dedicated-ip-pools", query: &[] } },
-    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/deliverability-dashboard/test-reports", query: &[] } },
-    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/deliverability-dashboard/domains/{SubscribedDomain}/campaigns", query: &["EndDate", "StartDate"] } },
-    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/list-identities", query: &[] } },
-    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/identity/certificates/list", query: &[] } },
-    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/templates", query: &[] } },
-    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/list-export-jobs", query: &[] } },
-    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/import-jobs/list", query: &[] } },
-    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/multi-region-endpoints", query: &[] } },
-    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/vdm/recommendations", query: &[] } },
-    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/reputation/entities", query: &[] } },
-    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/resources/tenants/list", query: &[] } },
-    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/suppression/addresses", query: &[] } },
-    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/tags", query: &["ResourceArn"] } },
-    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/tenants/resources/list", query: &[] } },
-    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/tenants/list", query: &[] } },
-    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/account/dedicated-ips/warmup", query: &[] } },
-    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/account/delivery", query: &[] } },
-    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/account/details", query: &[] } },
-    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/account/pricing-attributes", query: &[] } },
-    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/account/sending", query: &[] } },
-    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/account/suppression", query: &[] } },
-    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/account/vdm", query: &[] } },
-    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/archiving-options", query: &[] } },
-    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/delivery-options", query: &[] } },
-    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/reputation-options", query: &[] } },
-    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/sending", query: &[] } },
-    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/suppression-options", query: &[] } },
-    Route { op: OpId(89), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/tracking-options", query: &[] } },
-    Route { op: OpId(90), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/vdm-options", query: &[] } },
-    Route { op: OpId(91), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/dedicated-ips/{Ip}/pool", query: &[] } },
-    Route { op: OpId(92), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/dedicated-ip-pools/{PoolName}/scaling", query: &[] } },
-    Route { op: OpId(93), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/dedicated-ips/{Ip}/warmup", query: &[] } },
-    Route { op: OpId(94), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/deliverability-dashboard", query: &[] } },
-    Route { op: OpId(95), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/configuration-set", query: &[] } },
-    Route { op: OpId(96), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/dkim", query: &[] } },
-    Route { op: OpId(97), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/dkim/signing", query: &[] } },
-    Route { op: OpId(98), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/feedback", query: &[] } },
-    Route { op: OpId(99), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/mail-from", query: &[] } },
-    Route { op: OpId(100), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/suppression/addresses", query: &[] } },
-    Route { op: OpId(101), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/tenant/suppression", query: &[] } },
-    Route { op: OpId(102), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/outbound-bulk-emails", query: &[] } },
-    Route { op: OpId(103), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/outbound-custom-verification-emails", query: &[] } },
-    Route { op: OpId(104), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/outbound-emails", query: &[] } },
-    Route { op: OpId(105), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/tags", query: &[] } },
-    Route { op: OpId(106), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/templates/{TemplateName}/render", query: &[] } },
-    Route { op: OpId(107), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/email/tags", query: &["ResourceArn", "TagKeys"] } },
-    Route { op: OpId(108), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/update-configuration-sets", query: &[] } },
-    Route { op: OpId(109), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}", query: &[] } },
-    Route { op: OpId(110), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}", query: &[] } },
-    Route { op: OpId(111), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/contact-lists/{ContactListName}", query: &[] } },
-    Route { op: OpId(112), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/custom-verification-email-templates/{TemplateName}", query: &[] } },
-    Route { op: OpId(113), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/policies/{PolicyName}", query: &[] } },
-    Route { op: OpId(114), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/templates/{TemplateName}", query: &[] } },
-    Route { op: OpId(115), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/customer-managed-status", query: &[] } },
-    Route { op: OpId(116), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/policy", query: &[] } },
+    Route { op: OpId(58), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/configuration-sets", query: &[] } },
+    Route { op: OpId(59), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/contact-lists", query: &[] } },
+    Route { op: OpId(60), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/contact-lists/{ContactListName}/contacts/list", query: &[] } },
+    Route { op: OpId(61), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/custom-verification-email-templates", query: &[] } },
+    Route { op: OpId(62), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/dedicated-ip-pools", query: &[] } },
+    Route { op: OpId(63), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/deliverability-dashboard/test-reports", query: &[] } },
+    Route { op: OpId(64), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/deliverability-dashboard/domains/{SubscribedDomain}/campaigns", query: &["EndDate", "StartDate"] } },
+    Route { op: OpId(65), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/list-identities", query: &[] } },
+    Route { op: OpId(66), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/identities", query: &[] } },
+    Route { op: OpId(67), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/identity/certificates/list", query: &[] } },
+    Route { op: OpId(68), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/templates", query: &[] } },
+    Route { op: OpId(69), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/list-export-jobs", query: &[] } },
+    Route { op: OpId(70), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/import-jobs/list", query: &[] } },
+    Route { op: OpId(71), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/multi-region-endpoints", query: &[] } },
+    Route { op: OpId(72), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/vdm/recommendations", query: &[] } },
+    Route { op: OpId(73), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/reputation/entities", query: &[] } },
+    Route { op: OpId(74), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/resources/tenants/list", query: &[] } },
+    Route { op: OpId(75), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/suppression/addresses", query: &[] } },
+    Route { op: OpId(76), matcher: RouteMatch::Rest { method: "GET", path: "/v2/email/tags", query: &["ResourceArn"] } },
+    Route { op: OpId(77), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/tenants/resources/list", query: &[] } },
+    Route { op: OpId(78), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/tenants/list", query: &[] } },
+    Route { op: OpId(79), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/account/dedicated-ips/warmup", query: &[] } },
+    Route { op: OpId(80), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/account/delivery", query: &[] } },
+    Route { op: OpId(81), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/account/details", query: &[] } },
+    Route { op: OpId(82), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/account/pricing-attributes", query: &[] } },
+    Route { op: OpId(83), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/account/sending", query: &[] } },
+    Route { op: OpId(84), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/account/suppression", query: &[] } },
+    Route { op: OpId(85), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/account/vdm", query: &[] } },
+    Route { op: OpId(86), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/archiving-options", query: &[] } },
+    Route { op: OpId(87), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/delivery-options", query: &[] } },
+    Route { op: OpId(88), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/reputation-options", query: &[] } },
+    Route { op: OpId(89), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/sending", query: &[] } },
+    Route { op: OpId(90), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/suppression-options", query: &[] } },
+    Route { op: OpId(91), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/tracking-options", query: &[] } },
+    Route { op: OpId(92), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/vdm-options", query: &[] } },
+    Route { op: OpId(93), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/dedicated-ips/{Ip}/pool", query: &[] } },
+    Route { op: OpId(94), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/dedicated-ip-pools/{PoolName}/scaling", query: &[] } },
+    Route { op: OpId(95), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/dedicated-ips/{Ip}/warmup", query: &[] } },
+    Route { op: OpId(96), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/deliverability-dashboard", query: &[] } },
+    Route { op: OpId(97), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/configuration-set", query: &[] } },
+    Route { op: OpId(98), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/dkim", query: &[] } },
+    Route { op: OpId(99), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/dkim/signing", query: &[] } },
+    Route { op: OpId(100), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/feedback", query: &[] } },
+    Route { op: OpId(101), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/mail-from", query: &[] } },
+    Route { op: OpId(102), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/suppression/addresses", query: &[] } },
+    Route { op: OpId(103), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/tenant/suppression", query: &[] } },
+    Route { op: OpId(104), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/outbound-bulk-emails", query: &[] } },
+    Route { op: OpId(105), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/outbound-custom-verification-emails", query: &[] } },
+    Route { op: OpId(106), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/outbound-emails", query: &[] } },
+    Route { op: OpId(107), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/tags", query: &[] } },
+    Route { op: OpId(108), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/templates/{TemplateName}/render", query: &[] } },
+    Route { op: OpId(109), matcher: RouteMatch::Rest { method: "DELETE", path: "/v2/email/tags", query: &["ResourceArn", "TagKeys"] } },
+    Route { op: OpId(110), matcher: RouteMatch::Rest { method: "POST", path: "/v2/email/update-configuration-sets", query: &[] } },
+    Route { op: OpId(111), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}", query: &[] } },
+    Route { op: OpId(112), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}", query: &[] } },
+    Route { op: OpId(113), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/contact-lists/{ContactListName}", query: &[] } },
+    Route { op: OpId(114), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/custom-verification-email-templates/{TemplateName}", query: &[] } },
+    Route { op: OpId(115), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/identities/{EmailIdentity}/policies/{PolicyName}", query: &[] } },
+    Route { op: OpId(116), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/templates/{TemplateName}", query: &[] } },
+    Route { op: OpId(117), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/customer-managed-status", query: &[] } },
+    Route { op: OpId(118), matcher: RouteMatch::Rest { method: "PUT", path: "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/policy", query: &[] } },
 ] };
 
 pub static CRUD_RESOURCES: [CrudResource; 0] = [];

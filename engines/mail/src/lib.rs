@@ -3,6 +3,7 @@
 //! suppressions, and hand accepted messages to [`MailEngine::send`]. Nothing is delivered:
 //! this crate has no network code.
 
+pub mod acs;
 pub mod address;
 pub mod mime;
 pub mod template;

@@ -57,6 +57,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "authorization", "azure-authorization"),
     ("azure", "blob", "azure-blob"),
     ("azure", "cognitiveservices", "azure-cognitiveservices"),
+    ("azure", "communication", "azure-communication"),
     ("azure", "compute", "azure-compute"),
     ("azure", "consumption", "azure-consumption"),
     ("azure", "containerapps", "azure-containerapps"),
@@ -64,6 +65,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("azure", "cosmosdata", "azure-cosmosdata"),
     ("azure", "cosmosdb", "azure-cosmosdb"),
     ("azure", "dns", "azure-dns"),
+    ("azure", "emaildata", "azure-emaildata"),
     ("azure", "entra", "azure-entra"),
     ("azure", "eventgrid", "azure-eventgrid"),
     ("azure", "eventgriddata", "azure-eventgriddata"),
@@ -153,6 +155,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("oci", "core", "oci-core"),
     ("oci", "database", "oci-database"),
     ("oci", "dns", "oci-dns"),
+    ("oci", "email", "oci-email"),
     ("oci", "events", "oci-events"),
     ("oci", "functions", "oci-functions"),
     ("oci", "identity", "oci-identity"),
@@ -313,6 +316,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "azure-cognitiveservices")]
         p.services
             .push(mcle_svc_azure_cognitiveservices::facade(host, &*adapter));
+        #[cfg(feature = "azure-communication")]
+        p.services
+            .push(mcle_svc_azure_communication::facade(host, &*adapter));
         #[cfg(feature = "azure-compute")]
         p.services
             .push(mcle_svc_azure_compute::facade(host, &*adapter));
@@ -333,6 +339,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_azure_cosmosdb::facade(host, &*adapter));
         #[cfg(feature = "azure-dns")]
         p.services.push(mcle_svc_azure_dns::facade(host, &*adapter));
+        #[cfg(feature = "azure-emaildata")]
+        p.services
+            .push(mcle_svc_azure_emaildata::facade(host, &*adapter));
         #[cfg(feature = "azure-entra")]
         p.services
             .push(mcle_svc_azure_entra::facade(host, &*adapter));
@@ -599,6 +608,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
             .push(mcle_svc_oci_database::facade(host, &*adapter));
         #[cfg(feature = "oci-dns")]
         p.services.push(mcle_svc_oci_dns::facade(host, &*adapter));
+        #[cfg(feature = "oci-email")]
+        p.services.push(mcle_svc_oci_email::facade(host, &*adapter));
         #[cfg(feature = "oci-events")]
         p.services
             .push(mcle_svc_oci_events::facade(host, &*adapter));

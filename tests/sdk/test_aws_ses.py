@@ -183,6 +183,8 @@ def test_v1_templates(sandbox):
 
 
 # verifies(L2): aws/sesv2:CreateEmailIdentity,GetEmailIdentity,ListEmailIdentities,DeleteEmailIdentity
+# The `Get` routes are what the oldest supported SDK calls.
+# verifies(L2): aws/sesv2:ListEmailIdentitiesGet,ListConfigurationSetsGet
 # verifies(L2): aws/sesv2:SendEmail,GetAccount,TagResource,UntagResource,ListTagsForResource
 def test_v2_identities_and_send(sandbox):
     ses = client(sandbox, "sesv2")
