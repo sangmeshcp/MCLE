@@ -7,6 +7,13 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Added
+
+- **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
+  Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a
+  Rust test. Their `assert_no_gaps` fails a test whose code called something MCLE does not
+  emulate. See [Test libraries](docs/test-libraries.md).
+
 ### Changed
 
 - **A service MCLE does not have now says so** (RFC 0006). A call signed for, or addressed to,

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcle-testing"
+version = "0.1.0"
+description = "pytest plugin and test client for the MCLE multi-cloud emulator"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+dependencies = ["pytest>=7"]
+
+[project.optional-dependencies]
+testcontainers = ["testcontainers>=4"]
+
+[project.entry-points.pytest11]
+mcle = "mcle_testing.plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]

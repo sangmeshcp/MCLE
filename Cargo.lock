@@ -1489,6 +1489,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-embed"
+version = "0.1.1"
+dependencies = [
+ "bytes",
+ "http",
+ "http-body-util",
+ "hyper-util",
+ "mcle-bundle",
+ "mcle-core",
+ "mcle-gateway",
+ "mcle-sdk",
+ "serde_json",
+ "thiserror",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-engine-config"
 version = "0.1.1"
 dependencies = [
