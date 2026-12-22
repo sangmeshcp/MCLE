@@ -9,6 +9,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Mail engine** (RFC 0011): `GET /_mcle/mailbox` (filters `channel`, `to`, `from`, `since`),
+  `DELETE /_mcle/mailbox` and `mcle inspect mailbox` show the email and SMS your code sent, per
+  sandbox. Nothing is ever delivered: MCLE has no SMTP client and opens no connection for mail.
 - **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
   Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a
   Rust test. Their `assert_no_gaps` fails a test whose code called something MCLE does not

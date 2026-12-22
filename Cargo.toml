@@ -32,6 +32,7 @@ mcle-engine-crud = { path = "engines/crud" }
 mcle-engine-object = { path = "engines/object" }
 mcle-engine-pubsub = { path = "engines/pubsub" }
 mcle-engine-log = { path = "engines/log" }
+mcle-engine-mail = { path = "engines/mail" }
 mcle-wire-amqp = { path = "wire/amqp" }
 mcle-wire-gzip = { path = "wire/gzip" }
 mcle-wire-dns = { path = "wire/dns" }

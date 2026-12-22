@@ -1584,6 +1584,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-mail"
+version = "0.1.1"
+dependencies = [
+ "base64 0.22.1",
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+]
+
+[[package]]
 name = "mcle-engine-object"
 version = "0.1.1"
 dependencies = [
