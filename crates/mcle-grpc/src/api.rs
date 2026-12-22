@@ -15,7 +15,8 @@ use std::collections::HashMap;
 pub struct Method {
     input: MessageDescriptor,
     output: MessageDescriptor,
-    streaming: bool,
+    client_streaming: bool,
+    server_streaming: bool,
     /// The host clients address this service by (`google.api.default_host`).
     default_host: Option<String>,
     rules: Vec<Rule>,
@@ -58,7 +59,8 @@ impl Api {
                     Method {
                         input: m.input(),
                         output: m.output(),
-                        streaming: m.is_client_streaming() || m.is_server_streaming(),
+                        client_streaming: m.is_client_streaming(),
+                        server_streaming: m.is_server_streaming(),
                         default_host: default_host.clone(),
                         rules,
                     },
@@ -107,8 +109,15 @@ pub(crate) fn bare_status(status: &Status) -> (HeaderMap, GrpcBody) {
 }
 
 impl Method {
-    pub fn is_streaming(&self) -> bool {
-        self.streaming
+    /// The client sends a stream of messages, which no REST request can stand for.
+    pub fn is_client_streaming(&self) -> bool {
+        self.client_streaming
+    }
+
+    /// The server answers with a stream. Without client streaming, the REST form of such a
+    /// method answers a JSON array of the messages.
+    pub fn is_server_streaming(&self) -> bool {
+        self.server_streaming
     }
 
     pub fn default_host(&self) -> Option<&str> {

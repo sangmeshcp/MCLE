@@ -14,7 +14,7 @@ This page cannot list everything that is missing:
 |---|---|---|---|---|
 | AWS | 38 | 3459 | 2436 | 12 |
 | Azure | 38 | 2031 | 1358 | 112 |
-| Google Cloud | 34 | 2588 | 2107 | 39 |
+| Google Cloud | 34 | 2588 | 2105 | 39 |
 | Oracle Cloud | 26 | 464 | 1 | 15 |
 | IBM Cloud | 26 | 439 | 0 | 89 |
 
@@ -348,7 +348,12 @@ This page cannot list everything that is missing:
 
 ### Firestore (Native mode) (`gcp/firestore`)
 
-**L0** (46): `projects.databases.backupSchedules.create`, `projects.databases.backupSchedules.delete`, `projects.databases.backupSchedules.get`, `projects.databases.backupSchedules.list`, `projects.databases.backupSchedules.patch`, `projects.databases.bulkDeleteDocuments`, `projects.databases.changeStreams.create`, `projects.databases.changeStreams.delete`, `projects.databases.changeStreams.get`, `projects.databases.changeStreams.list`, `projects.databases.clone`, `projects.databases.collectionGroups.fields.get`, `projects.databases.collectionGroups.fields.list`, `projects.databases.collectionGroups.fields.patch`, `projects.databases.collectionGroups.indexes.create`, `projects.databases.collectionGroups.indexes.delete`, `projects.databases.collectionGroups.indexes.get`, `projects.databases.collectionGroups.indexes.list`, `projects.databases.create`, `projects.databases.delete`, `projects.databases.documents.executePipeline`, `projects.databases.documents.listen`, `projects.databases.documents.partitionQuery`, `projects.databases.documents.write`, `projects.databases.exportDocuments`, `projects.databases.get`, `projects.databases.importDocuments`, `projects.databases.list`, `projects.databases.operations.cancel`, `projects.databases.operations.delete`, `projects.databases.operations.get`, `projects.databases.operations.list`, `projects.databases.patch`, `projects.databases.restore`, `projects.databases.userCreds.create`, `projects.databases.userCreds.delete`, `projects.databases.userCreds.disable`, `projects.databases.userCreds.enable`, `projects.databases.userCreds.get`, `projects.databases.userCreds.list`, `projects.databases.userCreds.resetPassword`, `projects.locations.backups.delete`, `projects.locations.backups.get`, `projects.locations.backups.list`, `projects.locations.get`, `projects.locations.list`
+**L0** (44): `projects.databases.backupSchedules.create`, `projects.databases.backupSchedules.delete`, `projects.databases.backupSchedules.get`, `projects.databases.backupSchedules.list`, `projects.databases.backupSchedules.patch`, `projects.databases.bulkDeleteDocuments`, `projects.databases.changeStreams.create`, `projects.databases.changeStreams.delete`, `projects.databases.changeStreams.get`, `projects.databases.changeStreams.list`, `projects.databases.clone`, `projects.databases.collectionGroups.fields.get`, `projects.databases.collectionGroups.fields.list`, `projects.databases.collectionGroups.fields.patch`, `projects.databases.collectionGroups.indexes.create`, `projects.databases.collectionGroups.indexes.delete`, `projects.databases.collectionGroups.indexes.get`, `projects.databases.collectionGroups.indexes.list`, `projects.databases.create`, `projects.databases.delete`, `projects.databases.documents.executePipeline`, `projects.databases.documents.partitionQuery`, `projects.databases.exportDocuments`, `projects.databases.get`, `projects.databases.importDocuments`, `projects.databases.list`, `projects.databases.operations.cancel`, `projects.databases.operations.delete`, `projects.databases.operations.get`, `projects.databases.operations.list`, `projects.databases.patch`, `projects.databases.restore`, `projects.databases.userCreds.create`, `projects.databases.userCreds.delete`, `projects.databases.userCreds.disable`, `projects.databases.userCreds.enable`, `projects.databases.userCreds.get`, `projects.databases.userCreds.list`, `projects.databases.userCreds.resetPassword`, `projects.locations.backups.delete`, `projects.locations.backups.get`, `projects.locations.backups.list`, `projects.locations.get`, `projects.locations.list`
+
+**Known differences**
+
+- `listen` and `write` are served over gRPC only
+- A resumed `listen` target is reset and sent again in full
 
 ### IAM (service accounts and keys) (`gcp/iam`)
 

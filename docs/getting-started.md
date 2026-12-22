@@ -123,8 +123,8 @@ implemented. An empty template succeeds.
 
 ## Google Cloud
 
-Pub/Sub and Secret Manager work over gRPC, the clients' default, and over REST. Other services
-are REST only. Requests need no credentials unless you turn on IAM enforcement. With the REST
+Firestore, Pub/Sub and Secret Manager work over gRPC, the clients' default, and over REST. Other
+services are REST only. Requests need no credentials unless you turn on IAM enforcement. With the REST
 transport, point the client at the emulator:
 
 ```python
@@ -152,7 +152,8 @@ print(client.access_secret_version(name=f"{secret.name}/versions/latest").payloa
 `mcle env` also sets these:
 
 - `STORAGE_EMULATOR_HOST` for Cloud Storage.
-- `PUBSUB_EMULATOR_HOST` for Pub/Sub ([see below](#grpc)).
+- `PUBSUB_EMULATOR_HOST` and `FIRESTORE_EMULATOR_HOST` for Pub/Sub and Firestore
+  ([see below](#grpc)).
 - `GCE_METADATA_HOST` for the metadata server.
 - The `gcloud` endpoint overrides.
 
@@ -170,6 +171,10 @@ from google.cloud import pubsub_v1
 publisher = pubsub_v1.PublisherClient()
 publisher.create_topic(name=f"projects/{os.environ['GOOGLE_CLOUD_PROJECT']}/topics/jobs")
 ```
+
+With `FIRESTORE_EMULATOR_HOST` set, `google.cloud.firestore.Client()` connects the same way,
+including `on_snapshot`. A listener whose resume token is presented again gets its target reset
+and sent in full.
 
 Secret Manager has no emulator variable, so give its client a channel:
 

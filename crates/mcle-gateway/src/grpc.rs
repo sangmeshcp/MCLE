@@ -153,7 +153,7 @@ pub(crate) async fn handle(
     let Some((cloud, desc)) = found else {
         return unimplemented(gw, &head, &method).into_response();
     };
-    if desc.is_streaming() {
+    if desc.is_client_streaming() {
         let served = gw
             .plugins
             .services
@@ -414,10 +414,17 @@ async fn unary(
         ctx,
         result,
     } = *done;
-    let response = match result {
+    let encode_all = |v: serde_json::Value| match v {
+        // The REST form of a server-streaming method answers the messages as an array.
+        serde_json::Value::Array(all) if method.is_server_streaming() => {
+            all.into_iter().map(|m| method.encode(m)).collect()
+        }
+        v => method.encode(v).map(|m| vec![m]),
+    };
+    let response: Result<Vec<Vec<u8>>, Status> = match result {
         Ok(out) if out.status < 400 => match out.body {
-            Body::Json(v) => method.encode(v),
-            Body::Empty => method.encode(serde_json::Value::Null),
+            Body::Json(v) => encode_all(v),
+            Body::Empty => encode_all(serde_json::Value::Null),
             _ => Err(Status::new(Code::Internal, "the response is not JSON")),
         },
         Ok(out) => Err(Status::new(
@@ -434,9 +441,9 @@ async fn unary(
         }
     };
     let mut reply = match response {
-        Ok(message) => Reply {
+        Ok(messages) => Reply {
             headers: HeaderMap::new(),
-            body: GrpcBody::unary(&message),
+            body: GrpcBody::messages(&messages),
             request_id: None,
         },
         Err(status) => failed(api, &status),

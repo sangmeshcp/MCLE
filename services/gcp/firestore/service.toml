@@ -6,6 +6,10 @@ tier = "T0"
 engines = ["kvdoc"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = [
+    "`listen` and `write` are served over gRPC only",
+    "A resumed `listen` target is reset and sent again in full",
+]
 
 [service.api]
 source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (firestore/v1)"
@@ -81,3 +85,13 @@ path = "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:runAggregation
 custom = true
 level = "L2"
 path = "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:listCollectionIds"
+
+[ops."projects.databases.documents.listen"]
+custom = true
+level = "L2"
+resource = "body:database"
+
+[ops."projects.databases.documents.write"]
+custom = true
+level = "L2"
+resource = "body:database"

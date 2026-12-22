@@ -17,14 +17,14 @@ MCLE emulates AWS, Azure, Google Cloud, Oracle Cloud and IBM Cloud on one local 
 - A passing run is not proof that the code works in the real cloud.
 - Check what exists before writing code: https://sangmeshcp.github.io/MCLE/coverage/coverage.json
   (`cloud`, `service`, `operation`, `level`). L0 is not implemented, L1 is CRUD only.
-- Google Cloud serves gRPC for Pub/Sub and Secret Manager only. For other services use
+- Google Cloud serves gRPC for Firestore, Pub/Sub and Secret Manager only. For other services use
   `transport="rest"` (Python), `fallback: true` (Node.js) or the REST clients (Go).
 ````
 
 ## Google Cloud client settings
 
-`mcle run` and `mcle env` set `PUBSUB_EMULATOR_HOST`, which is all the Python Pub/Sub client
-needs, and `STORAGE_EMULATOR_HOST`. Some clients need more than that:
+`mcle run` and `mcle env` set `PUBSUB_EMULATOR_HOST` and `FIRESTORE_EMULATOR_HOST`, which is all
+the Python Pub/Sub and Firestore clients need, and `STORAGE_EMULATOR_HOST`. Some clients need more than that:
 
 | Client | What to do |
 |---|---|

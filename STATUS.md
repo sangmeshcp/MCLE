@@ -99,7 +99,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Google Kubernetes Engine](#gcp-container) | T1 | custom | 71 | 55 | 0 | 16 | 0 | 71/71 |
 | gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T0 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
 | gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 0 | 14 | 0 | 51/51 |
-| gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 46 | 0 | 14 | 0 | 60/60 |
+| gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 44 | 0 | 16 | 0 | 60/60 |
 | gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 146 | 118 | 16 | 12 | 0 | 146/146 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
@@ -7826,13 +7826,13 @@ Firestore (Native mode) — `mcle-svc-gcp-firestore` — spec `specs/gcp/api/fir
 | `projects.databases.documents.list` | L2 | ✔ | `firestore.documents.list` | custom | none | data |
 | `projects.databases.documents.listCollectionIds` | L2 | ✔ | `firestore.documents.listCollectionIds` | custom | none | data |
 | `projects.databases.documents.listDocuments` | L2 | ✔ | `firestore.documents.listDocuments` | custom | none | data |
-| `projects.databases.documents.listen` | L0 | — | `firestore.documents.listen` | — | none | data |
+| `projects.databases.documents.listen` | L2 | ✔ | `firestore.documents.listen` | custom | none | data |
 | `projects.databases.documents.partitionQuery` | L0 | — | `firestore.documents.partitionQuery` | — | none | data |
 | `projects.databases.documents.patch` | L2 | ✔ | `firestore.documents.update` | custom | none | data |
 | `projects.databases.documents.rollback` | L2 | ✔ | `firestore.documents.rollback` | custom | none | data |
 | `projects.databases.documents.runAggregationQuery` | L2 | ✔ | `firestore.documents.runAggregationQuery` | custom | none | data |
 | `projects.databases.documents.runQuery` | L2 | ✔ | `firestore.documents.runQuery` | custom | none | data |
-| `projects.databases.documents.write` | L0 | — | `firestore.documents.write` | — | none | data |
+| `projects.databases.documents.write` | L2 | ✔ | `firestore.documents.write` | custom | none | data |
 | `projects.databases.exportDocuments` | L0 | — | `firestore.databases.exportDocuments` | — | none | data |
 | `projects.databases.get` | L0 | — | `firestore.databases.get` | — | none | data |
 | `projects.databases.importDocuments` | L0 | — | `firestore.databases.importDocuments` | — | none | data |

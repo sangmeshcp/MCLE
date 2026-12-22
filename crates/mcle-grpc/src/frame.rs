@@ -166,10 +166,14 @@ pub enum GrpcBody {
 }
 
 impl GrpcBody {
-    /// One message and an `OK` status.
-    pub fn unary(message: &[u8]) -> Self {
+    /// Messages known up front and an `OK` status.
+    pub fn messages(messages: &[Vec<u8>]) -> Self {
+        let mut data = BytesMut::new();
+        for m in messages {
+            data.extend_from_slice(&framed(m));
+        }
         GrpcBody::Ready {
-            data: Some(framed(message)),
+            data: (!data.is_empty()).then(|| data.freeze()),
             trailers: Some(status_headers(&Status::new(Code::Ok, ""), None)),
         }
     }

@@ -360,7 +360,8 @@ impl CloudAdapter for GcpAdapter {
             ("STORAGE_EMULATOR_HOST".into(), base_url.into()),
             ("GCE_METADATA_HOST".into(), hostport.clone()),
             ("GCE_METADATA_IP".into(), hostport.clone()),
-            ("PUBSUB_EMULATOR_HOST".into(), hostport),
+            ("PUBSUB_EMULATOR_HOST".into(), hostport.clone()),
+            ("FIRESTORE_EMULATOR_HOST".into(), hostport),
             (
                 "CLOUDSDK_API_ENDPOINT_OVERRIDES_SECRETMANAGER".into(),
                 format!("{base_url}/"),

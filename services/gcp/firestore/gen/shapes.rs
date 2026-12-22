@@ -104,6 +104,24 @@ pub struct BeginTransactionResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct BitSequence {
+    #[serde(rename = "bitmap", skip_serializing_if = "Option::is_none")]
+    pub bitmap: Option<String>,
+    #[serde(rename = "padding", skip_serializing_if = "Option::is_none")]
+    pub padding: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BloomFilter {
+    #[serde(rename = "bits", skip_serializing_if = "Option::is_none")]
+    pub bits: Option<Box<BitSequence>>,
+    #[serde(rename = "hashCount", skip_serializing_if = "Option::is_none")]
+    pub hash_count: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct CollectionSelector {
     #[serde(rename = "allDescendants", skip_serializing_if = "Option::is_none")]
     pub all_descendants: Option<bool>,
@@ -171,9 +189,42 @@ pub struct Document {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct DocumentChange {
+    #[serde(rename = "document", skip_serializing_if = "Option::is_none")]
+    pub document: Option<Box<Document>>,
+    #[serde(rename = "removedTargetIds", skip_serializing_if = "Option::is_none")]
+    pub removed_target_ids: Option<Vec<i64>>,
+    #[serde(rename = "targetIds", skip_serializing_if = "Option::is_none")]
+    pub target_ids: Option<Vec<i64>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DocumentDelete {
+    #[serde(rename = "document", skip_serializing_if = "Option::is_none")]
+    pub document: Option<String>,
+    #[serde(rename = "readTime", skip_serializing_if = "Option::is_none")]
+    pub read_time: Option<String>,
+    #[serde(rename = "removedTargetIds", skip_serializing_if = "Option::is_none")]
+    pub removed_target_ids: Option<Vec<i64>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DocumentMask {
     #[serde(rename = "fieldPaths", skip_serializing_if = "Option::is_none")]
     pub field_paths: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DocumentRemove {
+    #[serde(rename = "document", skip_serializing_if = "Option::is_none")]
+    pub document: Option<String>,
+    #[serde(rename = "readTime", skip_serializing_if = "Option::is_none")]
+    pub read_time: Option<String>,
+    #[serde(rename = "removedTargetIds", skip_serializing_if = "Option::is_none")]
+    pub removed_target_ids: Option<Vec<i64>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -183,6 +234,13 @@ pub struct DocumentTransform {
     pub document: Option<String>,
     #[serde(rename = "fieldTransforms", skip_serializing_if = "Option::is_none")]
     pub field_transforms: Option<Vec<FieldTransform>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DocumentsTarget {
+    #[serde(rename = "documents", skip_serializing_if = "Option::is_none")]
+    pub documents: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -200,6 +258,17 @@ pub struct ExecutionStats {
     pub read_operations: Option<String>,
     #[serde(rename = "resultsReturned", skip_serializing_if = "Option::is_none")]
     pub results_returned: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ExistenceFilter {
+    #[serde(rename = "count", skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(rename = "targetId", skip_serializing_if = "Option::is_none")]
+    pub target_id: Option<i64>,
+    #[serde(rename = "unchangedNames", skip_serializing_if = "Option::is_none")]
+    pub unchanged_names: Option<Box<BloomFilter>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -342,6 +411,34 @@ pub struct ListDocumentsResponse {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct ListenRequest {
+    #[serde(rename = "addTarget", skip_serializing_if = "Option::is_none")]
+    pub add_target: Option<Box<Target>>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "removeTarget", skip_serializing_if = "Option::is_none")]
+    pub remove_target: Option<i64>,
+    #[serde(rename = "requestOptions", skip_serializing_if = "Option::is_none")]
+    pub request_options: Option<Box<RequestOptions>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ListenResponse {
+    #[serde(rename = "documentChange", skip_serializing_if = "Option::is_none")]
+    pub document_change: Option<Box<DocumentChange>>,
+    #[serde(rename = "documentDelete", skip_serializing_if = "Option::is_none")]
+    pub document_delete: Option<Box<DocumentDelete>>,
+    #[serde(rename = "documentRemove", skip_serializing_if = "Option::is_none")]
+    pub document_remove: Option<Box<DocumentRemove>>,
+    #[serde(rename = "filter", skip_serializing_if = "Option::is_none")]
+    pub filter: Option<Box<ExistenceFilter>>,
+    #[serde(rename = "targetChange", skip_serializing_if = "Option::is_none")]
+    pub target_change: Option<Box<TargetChange>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct MapValue {
     #[serde(rename = "fields", skip_serializing_if = "Option::is_none")]
     pub fields: Option<std::collections::BTreeMap<String, ValueShape>>,
@@ -384,6 +481,15 @@ pub struct Precondition {
 pub struct Projection {
     #[serde(rename = "fields", skip_serializing_if = "Option::is_none")]
     pub fields: Option<Vec<FieldReference>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct QueryTarget {
+    #[serde(rename = "parent", skip_serializing_if = "Option::is_none")]
+    pub parent: Option<String>,
+    #[serde(rename = "structuredQuery", skip_serializing_if = "Option::is_none")]
+    pub structured_query: Option<Box<StructuredQuery>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -548,6 +654,40 @@ pub struct Sum {
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Target {
+    #[serde(rename = "documents", skip_serializing_if = "Option::is_none")]
+    pub documents: Option<Box<DocumentsTarget>>,
+    #[serde(rename = "expectedCount", skip_serializing_if = "Option::is_none")]
+    pub expected_count: Option<i64>,
+    #[serde(rename = "once", skip_serializing_if = "Option::is_none")]
+    pub once: Option<bool>,
+    #[serde(rename = "query", skip_serializing_if = "Option::is_none")]
+    pub query: Option<Box<QueryTarget>>,
+    #[serde(rename = "readTime", skip_serializing_if = "Option::is_none")]
+    pub read_time: Option<String>,
+    #[serde(rename = "resumeToken", skip_serializing_if = "Option::is_none")]
+    pub resume_token: Option<String>,
+    #[serde(rename = "targetId", skip_serializing_if = "Option::is_none")]
+    pub target_id: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TargetChange {
+    #[serde(rename = "cause", skip_serializing_if = "Option::is_none")]
+    pub cause: Option<Box<Status>>,
+    #[serde(rename = "readTime", skip_serializing_if = "Option::is_none")]
+    pub read_time: Option<String>,
+    #[serde(rename = "resumeToken", skip_serializing_if = "Option::is_none")]
+    pub resume_token: Option<String>,
+    #[serde(rename = "targetChangeType", skip_serializing_if = "Option::is_none")]
+    pub target_change_type: Option<String>,
+    #[serde(rename = "targetIds", skip_serializing_if = "Option::is_none")]
+    pub target_ids: Option<Vec<i64>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct TransactionOptions {
     #[serde(rename = "readOnly", skip_serializing_if = "Option::is_none")]
     pub read_only: Option<Box<ReadOnly>>,
@@ -620,6 +760,34 @@ pub struct Write {
     pub update_mask: Option<Box<DocumentMask>>,
     #[serde(rename = "updateTransforms", skip_serializing_if = "Option::is_none")]
     pub update_transforms: Option<Vec<FieldTransform>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WriteRequest {
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(rename = "requestOptions", skip_serializing_if = "Option::is_none")]
+    pub request_options: Option<Box<RequestOptions>>,
+    #[serde(rename = "streamId", skip_serializing_if = "Option::is_none")]
+    pub stream_id: Option<String>,
+    #[serde(rename = "streamToken", skip_serializing_if = "Option::is_none")]
+    pub stream_token: Option<String>,
+    #[serde(rename = "writes", skip_serializing_if = "Option::is_none")]
+    pub writes: Option<Vec<Write>>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WriteResponse {
+    #[serde(rename = "commitTime", skip_serializing_if = "Option::is_none")]
+    pub commit_time: Option<String>,
+    #[serde(rename = "streamId", skip_serializing_if = "Option::is_none")]
+    pub stream_id: Option<String>,
+    #[serde(rename = "streamToken", skip_serializing_if = "Option::is_none")]
+    pub stream_token: Option<String>,
+    #[serde(rename = "writeResults", skip_serializing_if = "Option::is_none")]
+    pub write_results: Option<Vec<WriteResult>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

@@ -1901,3 +1901,111 @@ ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/api/routing.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/api/routing.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/firestore/v1/aggregation_result.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/firestore/v1/aggregation_result.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/firestore/v1/bloom_filter.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/firestore/v1/bloom_filter.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/firestore/v1/common.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/firestore/v1/common.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/firestore/v1/document.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/firestore/v1/document.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/firestore/v1/explain_stats.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/firestore/v1/explain_stats.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/firestore/v1/firestore.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/firestore/v1/firestore.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/firestore/v1/pipeline.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/firestore/v1/pipeline.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/firestore/v1/query.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/firestore/v1/query.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/firestore/v1/query_profile.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/firestore/v1/query_profile.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/firestore/v1/write.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/firestore/v1/write.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/type/latlng.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/type/latlng.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"

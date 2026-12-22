@@ -17,10 +17,14 @@ const SERVED: &[(&str, &str)] = &[
     ),
     ("google.pubsub.v1.Publisher", "pubsub"),
     ("google.pubsub.v1.Subscriber", "pubsub"),
+    ("google.firestore.v1.Firestore", "firestore"),
 ];
 
 /// Served methods with no REST route, answered `UNIMPLEMENTED`.
-const UNSUPPORTED: &[&str] = &[];
+const UNSUPPORTED: &[&str] = &[
+    "google.firestore.v1.Firestore/ExecutePipeline",
+    "google.firestore.v1.Firestore/PartitionQuery",
+];
 
 async fn server() -> TestServer {
     TestServer::start_with(
@@ -63,7 +67,7 @@ async fn every_served_method_maps_to_a_route() {
         let mut seen = 0;
         for (method, desc) in api.methods().filter(|(m, _)| m.starts_with(&prefix)) {
             seen += 1;
-            if desc.is_streaming() || UNSUPPORTED.contains(&method) {
+            if desc.is_client_streaming() || UNSUPPORTED.contains(&method) {
                 continue;
             }
             let routed = desc.sample_calls().iter().any(|(verb, path)| {
@@ -185,4 +189,98 @@ async fn pubsub_responses_survive_protobuf() {
     }
     let update = json!({"topic": {"labels": {"c": "d"}}, "updateMask": "labels"});
     check(&s, &api, &p("UpdateTopic"), "PATCH", topic, update).await;
+}
+
+#[tokio::test]
+async fn firestore_responses_survive_protobuf() {
+    let s = server().await;
+    let (_, api) = gcp(&s);
+    let m = |name: &str| format!("google.firestore.v1.Firestore/{name}");
+    let root = "projects/p/databases/(default)/documents";
+    let docs = format!("/v1/{root}");
+    let fields = json!({"fields": {"s": {"stringValue": ""}, "i": {"integerValue": "0"},
+        "d": {"doubleValue": "NaN"}, "n": {"nullValue": null}, "b": {"booleanValue": false},
+        "t": {"timestampValue": "2026-01-01T00:00:00Z"}, "y": {"bytesValue": "aGk="},
+        "r": {"referenceValue": format!("{root}/c/x")}, "a": {"arrayValue": {}},
+        "m": {"mapValue": {"fields": {"g": {"geoPointValue": {"latitude": 1.5, "longitude": 0}}}}}}});
+    let create = format!("{docs}/c?documentId=a");
+    check(
+        &s,
+        &api,
+        &m("CreateDocument"),
+        "POST",
+        &create,
+        fields.clone(),
+    )
+    .await;
+    let doc = format!("{docs}/c/a");
+    check(&s, &api, &m("GetDocument"), "GET", &doc, Value::Null).await;
+    check(&s, &api, &m("UpdateDocument"), "PATCH", &doc, fields).await;
+    check(
+        &s,
+        &api,
+        &m("ListDocuments"),
+        "GET",
+        &format!("{docs}/c"),
+        Value::Null,
+    )
+    .await;
+    let write = json!({"writes": [{"update": {"name": format!("{root}/c/b"), "fields": {}},
+        "updateTransforms": [{"fieldPath": "at", "setToServerValue": "REQUEST_TIME"}]}]});
+    check(
+        &s,
+        &api,
+        &m("Commit"),
+        "POST",
+        &format!("{docs}:commit"),
+        write.clone(),
+    )
+    .await;
+    check(
+        &s,
+        &api,
+        &m("BatchWrite"),
+        "POST",
+        &format!("{docs}:batchWrite"),
+        write,
+    )
+    .await;
+    let empty = json!({});
+    check(
+        &s,
+        &api,
+        &m("BeginTransaction"),
+        "POST",
+        &format!("{docs}:beginTransaction"),
+        empty.clone(),
+    )
+    .await;
+    check(
+        &s,
+        &api,
+        &m("ListCollectionIds"),
+        "POST",
+        &format!("{docs}:listCollectionIds"),
+        empty,
+    )
+    .await;
+    let query = json!({"structuredQuery": {"from": [{"collectionId": "c"}]}});
+    let aggregation = json!({"structuredAggregationQuery": {
+        "structuredQuery": {"from": [{"collectionId": "c"}]},
+        "aggregations": [{"alias": "n", "count": {}}]}});
+    let get = json!({"documents": [format!("{root}/c/a"), format!("{root}/c/none")]});
+    // Server-streaming methods answer an array over REST, one message per element.
+    for (method, verb, body) in [
+        ("RunQuery", "runQuery", query),
+        ("RunAggregationQuery", "runAggregationQuery", aggregation),
+        ("BatchGetDocuments", "batchGet", get),
+    ] {
+        let r = s.json("POST", &format!("{docs}:{verb}"), &[], &body).await;
+        assert_eq!(r.status, 200, "{verb}: {}", r.text());
+        for item in r.json().as_array().unwrap() {
+            let desc = api.method(&m(method)).unwrap();
+            desc.check_response(item.clone())
+                .unwrap_or_else(|e| panic!("{method}: {e}"));
+        }
+    }
 }

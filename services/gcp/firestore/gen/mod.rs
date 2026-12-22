@@ -424,8 +424,8 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.listen",
         iam_action: IamAction("firestore.documents.listen"),
-        resource: ResourceExtractor::PathParam("databasesId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("database"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
@@ -490,8 +490,8 @@ pub static OPS: [OpMeta; 60] = [
     OpMeta {
         name: "projects.databases.documents.write",
         iam_action: IamAction("firestore.documents.write"),
-        resource: ResourceExtractor::PathParam("databasesId"),
-        level: FidelityLevel::L0,
+        resource: ResourceExtractor::BodyField("database"),
+        level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
         idempotency: Idempotency::None,
