@@ -123,9 +123,6 @@ fn read(path: &Path) -> Result<Read, PersistError> {
 
 impl StateDir {
     /// Creates `path` if needed and takes its lock; fails when another process holds it.
-    // `File::try_lock` is newer than the declared `rust-version`, which dependencies already
-    // exceed.
-    #[allow(clippy::incompatible_msrv)]
     pub fn open(path: &Path) -> std::io::Result<StateDir> {
         create_private_dir(path)?;
         let lock = private()

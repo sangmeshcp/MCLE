@@ -99,7 +99,7 @@ class Client:
         return self._rows("invocations", dict(service=service, name=name, cloud=cloud, limit=limit))
 
     def mailbox(self):
-        """Mail the emulator accepted. Empty until MCLE has a mail service."""
+        """Email and SMS the emulator captured and did not send, oldest first."""
         return self._rows("mailbox", {})
 
     def requests(self, **filters):

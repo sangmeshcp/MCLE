@@ -1,6 +1,6 @@
 # RFC 0011: Mail engine for captured email and SMS (W2.2)
 
-- Status: draft
+- Status: accepted (2026-12-22)
 - Author: Sangamesh patil
 - Affects: new `engines/mail`; new facades `services/aws/{ses,sesv2}`,
   `services/azure/{communication,emaildata}`, `services/oci/email`; `services/aws/sns` (SMS);
@@ -17,61 +17,16 @@ outbound messages plus an inspection API. It is a new engine trait surface, so i
 ### Engine
 
 `engines/mail` depends only on `mcle-sdk`. State goes through `Host::state`, time through
-`Host::clock`, IDs through `Host::ids`.
+`Host::clock`; facades mint message IDs, because their formats are vendor conventions. It has no
+network code.
 
-```rust
-pub enum Channel { Email, Sms }
-
-pub struct Outbound {
-    pub channel: Channel,
-    pub source: ResourceId,            // sending identity, for events and IAM audit
-    pub from: String,
-    pub to: Vec<String>,
-    pub cc: Vec<String>,
-    pub bcc: Vec<String>,
-    pub reply_to: Vec<String>,
-    pub subject: Option<String>,
-    pub text: Option<String>,
-    pub html: Option<String>,
-    pub raw: Option<Vec<u8>>,          // MIME as submitted
-    pub headers: Vec<(String, String)>,
-    pub tags: BTreeMap<String, String>,
-}
-
-/// Decided by the facade: simulator addresses are a vendor convention.
-pub enum Outcome { Delivered, Bounced { permanent: bool }, Complained, Suppressed }
-
-pub struct Captured {
-    pub id: String,
-    pub service: String,               // "ses", "sns", "emaildata", ...
-    pub message: Outbound,
-    #[serde(with = "time::serde::rfc3339")]
-    pub created: OffsetDateTime,
-    pub recipients: Vec<(String, Outcome)>,
-}
-
-pub struct Identity { pub name: String, pub verified: bool, pub attributes: Value }
-pub struct Template { pub name: String, pub subject: String, pub text: String, pub html: String }
-
-pub enum MailError {
-    UnknownIdentity(String), NotVerified(String), Invalid(String),
-    TooLarge { limit: usize }, TooManyRecipients { limit: usize },
-    TemplateMissing(String), TemplateVariableMissing(String), QuotaExceeded,
-}
-
-impl MailEngine {
-    pub fn new(host: &Host) -> Self;
-    pub fn put_identity(&self, sb: &SandboxId, scope: &Scope, id: Identity) -> Result<(), MailError>;
-    pub fn put_template(&self, sb: &SandboxId, scope: &Scope, t: Template) -> Result<(), MailError>;
-    pub fn render(&self, sb: &SandboxId, scope: &Scope, name: &str, data: &Value)
-        -> Result<Rendered, MailError>;
-    pub fn send(&self, sb: &SandboxId, scope: &Scope, m: Outbound,
-                outcome: &dyn Fn(&str) -> Outcome) -> Result<Captured, MailError>;
-    pub fn list(&self, sb: &SandboxId, filter: &MailFilter) -> Vec<Captured>;
-    pub fn suppress(&self, sb: &SandboxId, scope: &Scope, address: &str, on: bool);
-}
-impl mcle_sdk::Engine for MailEngine { /* name, reset */ }
-```
+`Outbound` is a message (channel, source identity, from, to/cc/bcc, reply-to, subject, text,
+html, raw MIME, headers, tags, attachments). `Outcome` is what became of one recipient:
+`delivered`, `bounced`, `complained`, `suppressed`, or `failed` with a reason (accepted and then
+dropped, such as a template that did not render). `MailEngine` keeps captured messages,
+identities, templates and the suppression list, matches a sender against verified addresses and
+domains (parents included), renders templates, parses MIME, and checks limits before
+`send(sandbox, scope, service, id, message, limits, outcome)` captures a message.
 
 Scope is part of the store key, so identities in one account or subscription are not visible in
 another. The engine never builds vendor strings (ARNs, simulator domains, error codes).
@@ -82,38 +37,55 @@ another. The engine never builds vendor strings (ARNs, simulator domains, error 
 |---|---|
 | SES v1 (query) | `VerifyEmailIdentity`, `VerifyDomainIdentity`, identity get/list/delete, `SendEmail`, `SendRawEmail`, template CRUD, `SendTemplatedEmail`, `SendBulkTemplatedEmail` |
 | SES v2 (rest-json) | email identities, `SendEmail` (simple, raw, template), templates, suppression list, configuration sets with event destinations |
-| SNS | `Publish` with `PhoneNumber`, SMS attributes, `CheckIfPhoneNumberIsOptedOut`, `OptInPhoneNumber` |
+| SNS | `Publish` with `PhoneNumber` or to an `sms` subscription, SMS attributes, `CheckIfPhoneNumberIsOptedOut`, `OptInPhoneNumber` |
 | Azure Communication | ARM `communicationServices`, `emailServices`, domains; data plane `emails:send` and its operation status (LRO) |
-| OCI Email Delivery | senders, email domains, suppressions, HTTP submit `[VERIFY submission API shape]` |
+| OCI Email Delivery | senders, email domains, suppressions, `SubmitEmail` and `SubmitRawEmail` (`/20220926/actions/...`, confirmed against the official Python SDK 2.193.0) |
 
 SES v1 and v2 both sign as `ses`; route shapes differ (form `Action` against `/v2/email/...`), so
 the existing score-based routing separates them. SNS SMS stays in the SNS crate and calls the
-engine directly. An unsupported option (dedicated IP pools, DKIM signing behavior, S/MIME) is
-rejected with the vendor's validation error, never accepted and dropped.
+engine directly. An unsupported option (dedicated IP pools, DKIM signing behavior, SMS delivery
+logging) is rejected with a validation or not-implemented error, never accepted and dropped. The
+logic SES v1 and v2 share lives in `clouds/aws`, because a service crate cannot depend on another.
 
 Simulated outcomes: the SES facades map `success@`, `bounce@`, `complaint@` and
 `suppressionlist@simulator.amazonses.com` as SES does; every other address is `Delivered`.
-Other clouds use their vendor's test addresses where documented `[VERIFY]`.
+The other clouds report every recipient delivered, except OCI suppressions.
 
 Identities follow the cloud: a send from an unknown identity fails. Verification is immediate on
-create (there is no mail to click).
+create (there is no mail to click). A template that lacks a value is accepted, as SES accepts it,
+and captured with outcome `failed`; nothing is delivered.
 
 ### Delivery events
 
-The engine publishes `CloudEvent`s `mail:delivery`, `mail:bounce` and `mail:complaint` with
-`source` set to the identity. Each facade subscribes, builds its vendor's notification JSON and
-sends it to the configured destination (SNS topic, EventBridge bus, Event Grid). Delivery to the
-destination uses `Invoker` (RFC 0012), with the vendor's service principal (for example
-`ses.amazonaws.com`), so IAM, faults and coverage apply. If RFC 0012 is not accepted, it uses
-`mcle_engine_pubsub::relay::send`, as S3 notifications do today, and IAM is not evaluated on that
-hop; the service page must say so.
+The engine publishes nothing: an outcome is decided by the facade when it sends, so the facade
+that owns the destination configuration reports it. The shared SES module builds the send,
+delivery, bounce, complaint and rendering-failure notifications and hands them to SNS or
+EventBridge with `mcle_engine_pubsub::relay::send`, as S3 notifications do. IAM is not evaluated
+on that hop; RFC 0012 (`Invoker`) is still a draft. Azure Event Grid delivery reports are not
+implemented.
 
 ### Inspection
 
-`MailEngine` implements the RFC 0007 inspection trait `[VERIFY name once 0007 is written]`.
-`GET /_mcle/mailbox?channel=&to=&from=&since=` returns `Captured` as JSON, scoped by the sandbox
-header. `DELETE /_mcle/mailbox` clears the sandbox. `raw` is base64. `mcle inspect mailbox` reads
-the same endpoint.
+RFC 0007's `Inspector` gains one defaulted method:
+
+```rust
+fn mailbox(&self, sandbox: &SandboxId, clear: bool) -> Vec<serde_json::Value>;
+```
+
+It returns the captured messages as the rows the endpoint reports and, with `clear`, removes
+them. The gateway therefore needs no dependency on the engine. `MailEngine` implements it and
+every sending facade returns the engine from `inspector()`; the gateway drops duplicate rows
+by message ID. No new SDK type and no other SDK, engine-trait or core change is needed.
+
+`GET /_mcle/mailbox?channel=&cloud=&service=&from=&to=&since=&limit=` returns an array, oldest
+first, of at most 1000 rows, scoped by the sandbox header. `from` and `to` (which also searches
+cc and bcc) match substrings, `since` is RFC 3339. Each row has `id`, `cloud`, `service`,
+`channel`, `from`, `to`, `cc`, `bcc`, `reply_to`, `subject`, `text`, `html`, `raw` (base64 or
+null), `headers` (`[{name, value}]`), `tags`, `attachments` (`filename`, `content_type`,
+`size`, base64 `content`), `time` and `recipients` (`address`, `outcome`, and `permanent` or
+`reason`). `DELETE /_mcle/mailbox` clears the sandbox. `mcle inspect mailbox` reads the same
+endpoint. Request headers, signatures and keys are never part of a row; the content of a
+message is returned as the code under test submitted it.
 
 ### Cloud-agnostic rule
 
@@ -122,7 +94,8 @@ neutral; anything vendor-shaped lives in a facade.
 
 ### Persistence
 
-Namespaces `mail-messages`, `mail-identities`, `mail-templates`, `mail-suppressions` in
+Namespaces `mail-messages`, `mail-index`, `mail-identities`, `mail-templates`,
+`mail-suppressions` (and facade records such as `sns-sms-attributes`) in
 `StateStore`, so `mcle state export/import` covers them without a new snapshot version
 (decision 0006). Messages are stored inline, bounded by the limits below.
 
@@ -130,23 +103,26 @@ Namespaces `mail-messages`, `mail-identities`, `mail-templates`, `mail-suppressi
 
 - Nothing leaves the machine: the crate has no network dependency and there is no relay, SMTP
   client or "forward to" setting. Adding one needs its own RFC.
-- Limits: message size at the vendor's documented maximum `[VERIFY per API]`, 50 recipients per
-  SES send `[VERIFY]`, and per sandbox 1,000 messages or 64 MiB, oldest evicted first.
+- Limits: message size and recipient count at the vendor's documented maximum (decision 0049),
+  40 MiB at most, and per sandbox 1,000 messages or 64 MiB, oldest evicted first. MIME is
+  bounded too: 64 KiB of headers per part, 200 headers, 100 parts, 8 levels.
 - CR or LF in an address, subject or header name or value is rejected (header injection).
 - HTML and attachments are stored as data. They are only served as JSON, never as `text/html`.
 - Recursion: a notification topic subscribed by a function that sends mail can loop. The bus
-  already bounds attempts, not cycles; a per-sandbox rate cap (100 sends per second of MCLE
-  clock) returns the vendor's throttling error.
+  already bounds attempts, not cycles; a per-sandbox rate cap (100 messages per real second,
+  because a fixed test clock never moves) returns the vendor's throttling error.
 - The mailbox holds real content such as reset links. It follows the `/_mcle` exposure rules; a
   non-loopback `--bind` exposes it, which the docs must state.
 
 ## Testing
 
 No Docker or egress. Unit tests in the engine with `ManualClock` and seeded IDs. SDK tests in
-`tests/sdk` with boto3 (`ses`, `sesv2`, `sns`), `azure-communication-email` `[VERIFY test
-requirement]` and `oci`, each L2 operation marked `verifies(L2)`. IAM allow and deny under
+`tests/sdk` with boto3 (`ses`, `sesv2`, `sns`), `azure-communication-email`,
+`azure-mgmt-communication` and `oci`, each L2 operation marked `verifies(L2)`. IAM allow and deny under
 `--iam enforce` (`ses:SendEmail` on the identity ARN). Terraform fixtures: `aws_ses_email_identity`,
-`aws_sesv2_email_identity`, `azurerm_communication_service`, `oci_email_sender`.
+`aws_sesv2_email_identity`, `aws_sns_sms_preferences`, `azurerm_communication_service`,
+`azurerm_email_communication_service_domain`, `oci_email_sender`. A source check asserts that the
+engine and the facades that feed it have no network code.
 Cross-service: SES send to the bounce address → SNS → SQS.
 
 ## Alternatives
@@ -170,6 +146,9 @@ Additive. PRs in order:
 5. OCI Email Delivery. *Accept:* sender CRUD and a submit visible in the mailbox.
 
 ## Open questions
+
+Accepted with each recommendation below: no SMTP listener, `{{name}}` templates, SES sandbox
+mode off, IBM later.
 
 1. **SMTP listener** (`WireServer`) for apps that use SES or OCI SMTP? *Recommend* a later PR,
    opt-in, port 0 supported, same capture path, no relay.

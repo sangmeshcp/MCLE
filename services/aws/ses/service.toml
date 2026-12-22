@@ -1,0 +1,120 @@
+[service]
+cloud = "aws"
+name = "ses"
+display = "Simple Email Service"
+tier = "T1"
+engines = ["mail", "pubsub"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+  "No email is ever delivered: messages are captured for `/_mcle/mailbox`",
+  "Identities are verified as soon as they are created; there is no SES sandbox mode and no DKIM or DNS check",
+  "Templates support `{{name}}` and dotted paths only; block helpers and partials are rejected",
+  "Delivery events reach SNS and EventBridge without an IAM check on that hop",
+  "The IAM resource of a send is the sender address as the request gives it, so a policy on a domain identity or an address with a display name does not match",
+  "Configuration sets are managed through the SES v2 API only; receipt rules, dedicated IPs and identity notification topics are not implemented",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/ses.json"
+version = "2010-12-01"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.VerifyEmailIdentity]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{EmailAddress}"
+
+[ops.VerifyEmailAddress]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{EmailAddress}"
+
+[ops.VerifyDomainIdentity]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{Domain}"
+
+[ops.DeleteIdentity]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{Identity}"
+
+[ops.DeleteVerifiedEmailAddress]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{EmailAddress}"
+
+[ops.ListIdentities]
+custom = true
+level = "L2"
+
+[ops.ListVerifiedEmailAddresses]
+custom = true
+level = "L2"
+
+[ops.GetIdentityVerificationAttributes]
+custom = true
+level = "L2"
+
+[ops.ListTemplates]
+custom = true
+level = "L2"
+
+[ops.GetSendQuota]
+custom = true
+level = "L2"
+
+[ops.SendEmail]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{Source}"
+plane = "data"
+
+[ops.SendRawEmail]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{Source}"
+plane = "data"
+
+[ops.SendTemplatedEmail]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{Source}"
+plane = "data"
+
+[ops.SendBulkTemplatedEmail]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:identity/{Source}"
+plane = "data"
+
+[ops.CreateTemplate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.UpdateTemplate]
+custom = true
+level = "L2"
+resource = "scope"
+
+[ops.GetTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:template/{TemplateName}"
+
+[ops.DeleteTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:template/{TemplateName}"
+
+[ops.TestRenderTemplate]
+custom = true
+level = "L2"
+resource = "template:arn:aws:ses:{region}:{account}:template/{TemplateName}"

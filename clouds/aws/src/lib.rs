@@ -8,6 +8,7 @@ pub mod http_event;
 pub mod keys;
 pub mod orgs;
 pub mod query;
+pub mod ses;
 pub mod sessions;
 pub mod shaper;
 pub mod template;

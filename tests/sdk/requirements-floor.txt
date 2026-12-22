@@ -86,3 +86,5 @@ google-cloud-container==2.50.0
 google-cloud-service-usage==1.10.0
 google-cloud-vpc-access==1.10.0
 azure-mgmt-postgresqlflexibleservers==2.0.0
+azure-communication-email==1.0.0
+azure-mgmt-communication==2.2.0

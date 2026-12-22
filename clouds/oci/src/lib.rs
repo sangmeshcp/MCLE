@@ -88,6 +88,7 @@ impl CloudAdapter for OciAdapter {
     fn parse_body(&self, head: &RequestHead, raw: &Bytes) -> Result<Value, CloudError> {
         if raw.is_empty()
             || is_object_data(&head.method, &head.path)
+            || head.path.contains("/actions/submitRawEmail")
             || head
                 .path
                 .split('?')
@@ -151,6 +152,13 @@ impl CloudAdapter for OciAdapter {
             .query("compartmentId")
             .map(str::to_string)
             .or_else(|| input.body_str("compartmentId").map(str::to_string))
+            // Email submissions name it on the sender, or in a header for raw messages.
+            .or_else(|| {
+                input.body["sender"]["compartmentId"]
+                    .as_str()
+                    .or_else(|| input.header("compartment-id"))
+                    .map(str::to_string)
+            })
             .unwrap_or_else(|| tenancy.clone());
         Scope::Oci {
             tenancy,

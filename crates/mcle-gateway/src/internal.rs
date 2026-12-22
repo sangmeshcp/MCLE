@@ -163,8 +163,9 @@ pub(crate) async fn handle(
         ("GET", ["invocations"]) => {
             crate::inspect::invocations(gw, &sandbox.unwrap_or_default(), &q)
         }
-        // Filled once a mail service exists.
-        ("GET", ["mailbox"]) => json_resp(200, json!([])),
+        ("GET" | "DELETE", ["mailbox"]) => {
+            crate::inspect::mailbox(gw, &sandbox.unwrap_or_default(), &q, m == "DELETE")
+        }
         ("GET", ["state", "export"]) => match gw.export_snapshot() {
             Ok(v) => json_resp(200, v),
             Err(e) => plain(500, &e.to_string()),

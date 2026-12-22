@@ -101,6 +101,28 @@ func TestStartMessagesAndRequests(t *testing.T) {
 	c.AssertNoGaps(L2)
 }
 
+func TestMailboxShowsSentMail(t *testing.T) {
+	t.Setenv("MCLE_ENDPOINT", "")
+	c := Start(t)
+	form := func(body string) {
+		status, out := send(t, "POST", c.URL()+"/", body, map[string]string{
+			"authorization": "AWS4-HMAC-SHA256 Credential=" + c.AccessKey() +
+				"/20300101/us-east-1/ses/aws4_request, SignedHeaders=host, Signature=0",
+			"content-type": "application/x-www-form-urlencoded",
+		})
+		if status != 200 {
+			t.Fatalf("%s: %d %s", body, status, out)
+		}
+	}
+	form("Action=VerifyEmailIdentity&EmailAddress=app%40example.com")
+	form("Action=SendEmail&Source=app%40example.com&Destination.ToAddresses.member.1=a%40example.net" +
+		"&Message.Subject.Data=Reset&Message.Body.Text.Data=link")
+	mail := c.Mailbox()
+	if len(mail) != 1 || mail[0]["subject"] != "Reset" || mail[0]["channel"] != "email" {
+		t.Fatalf("mailbox: %+v", mail)
+	}
+}
+
 func TestInstancesAreIsolatedInParallel(t *testing.T) {
 	t.Setenv("MCLE_ENDPOINT", "")
 	for _, name := range []string{"a", "b", "c"} {

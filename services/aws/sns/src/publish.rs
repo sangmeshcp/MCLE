@@ -48,7 +48,7 @@ fn truthy(v: &Value) -> bool {
 }
 
 /// Message attributes as a map, from JSON or the query protocol's `entry.N.Name/Value` list.
-fn attributes(v: &Value) -> Map<String, Value> {
+pub(crate) fn attributes(v: &Value) -> Map<String, Value> {
     match v {
         Value::Object(m) => m.clone(),
         Value::Array(items) => items
@@ -295,6 +295,10 @@ impl Sns {
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
         let out = match op {
+            "SetSMSAttributes"
+            | "GetSMSAttributes"
+            | "CheckIfPhoneNumberIsOptedOut"
+            | "OptInPhoneNumber" => return self.sms_op(ctx, op, &input.body),
             "Publish" => self.publish(ctx, &input.body)?,
             "PublishBatch" => {
                 let entries = input.body["PublishBatchRequestEntries"]
@@ -407,6 +411,25 @@ impl Sns {
             .or_else(|| body["TargetArn"].as_str())
             .unwrap_or_default()
             .to_string();
+        if !body["PhoneNumber"].is_null() {
+            if !arn.is_empty() {
+                return Err(invalid(
+                    "Invalid parameter: PhoneNumber cannot be used with TopicArn or TargetArn",
+                ));
+            }
+            let number = crate::sms::phone_number(&body["PhoneNumber"])?;
+            let message = body["Message"].as_str().unwrap_or_default();
+            if !body["MessageStructure"].is_null() {
+                return Err(CloudError::not_implemented(
+                    "sns",
+                    "MessageStructure for SMS",
+                ));
+            }
+            let id = self.host.ids.uuid().to_string();
+            let attrs = attributes(&body["MessageAttributes"]);
+            self.text(ctx, number, message, &attrs, id.clone())?;
+            return Ok(json!({ "MessageId": id }));
+        }
         if arn.is_empty() {
             return Err(invalid(
                 "Invalid parameter: TopicArn or TargetArn Reason: no value for required parameter",
@@ -609,7 +632,12 @@ impl Sns {
                         json!({"FunctionName": endpoint, "Payload": event}),
                     );
                 }
-                // Email, SMS, mobile and Firehose endpoints are not delivered to.
+                "sms" => {
+                    let number = s["Endpoint"].as_str().unwrap_or_default();
+                    // One bad subscriber does not fail the publish.
+                    let _ = self.text(ctx, number, &text, &attrs, format!("{id}/{}", sub.name));
+                }
+                // Email, mobile and Firehose endpoints are not delivered to.
                 _ => {}
             }
         }

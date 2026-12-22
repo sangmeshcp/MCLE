@@ -35,7 +35,6 @@ UNMODELLED = [
     ("efs", "describe_file_systems", {}, "elasticfilesystem"),
     ("elb", "describe_load_balancers", {}, "elb"),
     ("cloudformation", "list_stacks", {}, "cloudformation"),
-    ("ses", "list_identities", {}, "ses"),
 ]
 
 

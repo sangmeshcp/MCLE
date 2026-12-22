@@ -83,3 +83,5 @@ google-cloud-container
 google-cloud-service-usage
 google-cloud-vpc-access
 azure-mgmt-postgresqlflexibleservers
+azure-communication-email
+azure-mgmt-communication
