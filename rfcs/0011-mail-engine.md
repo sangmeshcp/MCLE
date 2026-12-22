@@ -37,18 +37,19 @@ another. The engine never builds vendor strings (ARNs, simulator domains, error 
 |---|---|
 | SES v1 (query) | `VerifyEmailIdentity`, `VerifyDomainIdentity`, identity get/list/delete, `SendEmail`, `SendRawEmail`, template CRUD, `SendTemplatedEmail`, `SendBulkTemplatedEmail` |
 | SES v2 (rest-json) | email identities, `SendEmail` (simple, raw, template), templates, suppression list, configuration sets with event destinations |
-| SNS | `Publish` with `PhoneNumber`, SMS attributes, `CheckIfPhoneNumberIsOptedOut`, `OptInPhoneNumber` |
+| SNS | `Publish` with `PhoneNumber` or to an `sms` subscription, SMS attributes, `CheckIfPhoneNumberIsOptedOut`, `OptInPhoneNumber` |
 | Azure Communication | ARM `communicationServices`, `emailServices`, domains; data plane `emails:send` and its operation status (LRO) |
 | OCI Email Delivery | senders, email domains, suppressions, `SubmitEmail` and `SubmitRawEmail` (`/20220926/actions/...`, confirmed against the official Python SDK 2.193.0) |
 
 SES v1 and v2 both sign as `ses`; route shapes differ (form `Action` against `/v2/email/...`), so
 the existing score-based routing separates them. SNS SMS stays in the SNS crate and calls the
-engine directly. An unsupported option (dedicated IP pools, DKIM signing behavior, S/MIME) is
-rejected with the vendor's validation error, never accepted and dropped.
+engine directly. An unsupported option (dedicated IP pools, DKIM signing behavior, SMS delivery
+logging) is rejected with a validation or not-implemented error, never accepted and dropped. The
+logic SES v1 and v2 share lives in `clouds/aws`, because a service crate cannot depend on another.
 
 Simulated outcomes: the SES facades map `success@`, `bounce@`, `complaint@` and
 `suppressionlist@simulator.amazonses.com` as SES does; every other address is `Delivered`.
-Other clouds use their vendor's test addresses where documented `[VERIFY]`.
+The other clouds report every recipient delivered, except OCI suppressions.
 
 Identities follow the cloud: a send from an unknown identity fails. Verification is immediate on
 create (there is no mail to click). A template that lacks a value is accepted, as SES accepts it,
@@ -56,13 +57,12 @@ and captured with outcome `failed`; nothing is delivered.
 
 ### Delivery events
 
-The engine publishes `CloudEvent`s `mail:delivery`, `mail:bounce` and `mail:complaint` with
-`source` set to the identity. Each facade subscribes, builds its vendor's notification JSON and
-sends it to the configured destination (SNS topic, EventBridge bus, Event Grid). Delivery to the
-destination uses `Invoker` (RFC 0012), with the vendor's service principal (for example
-`ses.amazonaws.com`), so IAM, faults and coverage apply. If RFC 0012 is not accepted, it uses
-`mcle_engine_pubsub::relay::send`, as S3 notifications do today, and IAM is not evaluated on that
-hop; the service page must say so.
+The engine publishes nothing: an outcome is decided by the facade when it sends, so the facade
+that owns the destination configuration reports it. The shared SES module builds the send,
+delivery, bounce, complaint and rendering-failure notifications and hands them to SNS or
+EventBridge with `mcle_engine_pubsub::relay::send`, as S3 notifications do. IAM is not evaluated
+on that hop; RFC 0012 (`Invoker`) is still a draft. Azure Event Grid delivery reports are not
+implemented.
 
 ### Inspection
 
@@ -74,7 +74,7 @@ fn mailbox(&self, sandbox: &SandboxId, clear: bool) -> Vec<serde_json::Value>;
 
 It returns the captured messages as the rows the endpoint reports and, with `clear`, removes
 them. The gateway therefore needs no dependency on the engine. `MailEngine` implements it and
-every facade that sends returns the engine from `inspector()`; the gateway drops duplicate rows
+every sending facade returns the engine from `inspector()`; the gateway drops duplicate rows
 by message ID. No new SDK type and no other SDK, engine-trait or core change is needed.
 
 `GET /_mcle/mailbox?channel=&cloud=&service=&from=&to=&since=&limit=` returns an array, oldest
@@ -94,7 +94,8 @@ neutral; anything vendor-shaped lives in a facade.
 
 ### Persistence
 
-Namespaces `mail-messages`, `mail-identities`, `mail-templates`, `mail-suppressions` in
+Namespaces `mail-messages`, `mail-index`, `mail-identities`, `mail-templates`,
+`mail-suppressions` (and facade records such as `sns-sms-attributes`) in
 `StateStore`, so `mcle state export/import` covers them without a new snapshot version
 (decision 0006). Messages are stored inline, bounded by the limits below.
 
@@ -116,10 +117,12 @@ Namespaces `mail-messages`, `mail-identities`, `mail-templates`, `mail-suppressi
 ## Testing
 
 No Docker or egress. Unit tests in the engine with `ManualClock` and seeded IDs. SDK tests in
-`tests/sdk` with boto3 (`ses`, `sesv2`, `sns`), `azure-communication-email` `[VERIFY test
-requirement]` and `oci`, each L2 operation marked `verifies(L2)`. IAM allow and deny under
+`tests/sdk` with boto3 (`ses`, `sesv2`, `sns`), `azure-communication-email`,
+`azure-mgmt-communication` and `oci`, each L2 operation marked `verifies(L2)`. IAM allow and deny under
 `--iam enforce` (`ses:SendEmail` on the identity ARN). Terraform fixtures: `aws_ses_email_identity`,
-`aws_sesv2_email_identity`, `azurerm_communication_service`, `oci_email_sender`.
+`aws_sesv2_email_identity`, `aws_sns_sms_preferences`, `azurerm_communication_service`,
+`azurerm_email_communication_service_domain`, `oci_email_sender`. A source check asserts that the
+engine and the facades that feed it have no network code.
 Cross-service: SES send to the bounce address → SNS → SQS.
 
 ## Alternatives

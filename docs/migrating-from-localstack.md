@@ -129,7 +129,7 @@ with code `NotImplementedException`), and `--strict` exits `10`. Among them:
 - **Compute and integration:** Step Functions, EventBridge Scheduler and Pipes, SWF, Batch,
   AppSync, Elastic Beanstalk, classic Elastic Load Balancing.
 - **Data:** OpenSearch, Athena, Glue, Redshift, Firehose, MSK, Amazon MQ, EFS.
-- **Everything else:** CloudFormation, Cognito, SES (v1 and v2), Bedrock, Transcribe, Config,
+- **Everything else:** CloudFormation, Cognito, Bedrock, Transcribe, Config,
   CodeBuild, X-Ray, Resource Groups Tagging, Route 53 Resolver.
 
 This list is not complete. Versions up to 0.1.0 answer some of these calls from S3 instead,
@@ -146,7 +146,7 @@ work. Terraform does ([Terraform](terraform.md)).
 | ECS, EKS, EC2 | Control plane only. No containers, clusters or instances run. |
 | RDS, ElastiCache | A database or cache server runs only with `--sidecars` ([Databases](services/databases.md)). |
 | API Gateway | HTTP and REST APIs, on their own hostnames. No WebSocket APIs, VTL templates or `_user_request_` paths ([Networking](services/networking.md)). |
-| Email and SMS | None. |
+| Email and SMS | SES (v1 and v2) and SNS SMS are captured, never sent, and read from `/_mcle/mailbox`, not LocalStack's `/_aws/ses`. No SMTP ([Email and SMS](services/mail.md)). |
 | Web console | None. |
 | Testcontainers module | None. |
 | Persistence | Manual export and import only. |

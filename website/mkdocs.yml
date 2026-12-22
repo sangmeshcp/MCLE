@@ -85,6 +85,7 @@ nav:
       - services/index.md
       - Object storage: services/storage.md
       - Messaging and streaming: services/messaging.md
+      - Email and SMS: services/mail.md
       - Functions: services/functions.md
       - Secrets, keys and configuration: services/secrets.md
       - Databases: services/databases.md

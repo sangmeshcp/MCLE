@@ -175,7 +175,7 @@ on the default sandbox ([Sandboxes](testing.md#sandboxes)).
 | `GET /_mcle/requests` | Recent API calls (see [Inspection](#inspection)). |
 | `GET /_mcle/messages` | Contents of queues, subscriptions and streams, without consuming them. |
 | `GET /_mcle/invocations` | Function calls with payloads, results and errors. |
-| `GET /_mcle/mailbox` | Mail the emulator accepted. Always `[]` until a mail service exists. |
+| `GET /_mcle/mailbox` | Email and SMS the emulator captured and did not send ([Email and SMS](services/mail.md)). `DELETE` clears them. |
 | `GET /_mcle/state/export`, `POST /_mcle/state/import` | Export or import a state snapshot. |
 | `POST /_mcle/sandboxes`, `GET /_mcle/sandboxes`, `DELETE /_mcle/sandboxes/<id>` | Manage sandboxes. |
 | `GET`, `POST`, `PUT`, `DELETE /_mcle/faults` | Read, add, replace or clear fault rules. |

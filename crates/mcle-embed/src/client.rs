@@ -160,7 +160,7 @@ impl Client {
         self.rows("invocations", filters).await
     }
 
-    /// Mail the emulator accepted. Empty until MCLE has a mail service.
+    /// Email and SMS the emulator captured and did not send, oldest first.
     pub async fn mailbox(&self) -> Result<Vec<Value>, Error> {
         self.rows("mailbox", &[]).await
     }
