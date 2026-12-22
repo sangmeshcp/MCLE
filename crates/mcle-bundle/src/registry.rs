@@ -5,6 +5,7 @@ use mcle_sdk::Host;
 
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "acm", "aws-acm"),
+    ("aws", "apigateway", "aws-apigateway"),
     ("aws", "apigatewayv2", "aws-apigatewayv2"),
     ("aws", "appconfig", "aws-appconfig"),
     ("aws", "appconfigdata", "aws-appconfigdata"),
@@ -180,6 +181,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         let adapter = mcle_cloud_aws::adapter(host);
         #[cfg(feature = "aws-acm")]
         p.services.push(mcle_svc_aws_acm::facade(host, &*adapter));
+        #[cfg(feature = "aws-apigateway")]
+        p.services
+            .push(mcle_svc_aws_apigateway::facade(host, &*adapter));
         #[cfg(feature = "aws-apigatewayv2")]
         p.services
             .push(mcle_svc_aws_apigatewayv2::facade(host, &*adapter));

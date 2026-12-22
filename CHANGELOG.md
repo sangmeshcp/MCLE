@@ -14,6 +14,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   and `<api-id>.execute-api.localhost`. Lambda proxy (payload 1.0 and 2.0) and HTTP proxy
   integrations, CORS, stage variables, JWT and Lambda authorizers. HTTP proxy integrations
   reach only loopback addresses and MCLE itself.
+- **AWS API Gateway REST APIs** (`apigateway`): resources, methods, integrations and their
+  responses, deployments, stages, authorizers, API keys, usage plans and tags. Lambda proxy,
+  HTTP proxy and `MOCK` integrations, and Lambda `TOKEN` and `REQUEST` authorizers.
 - **Documentation site** at <https://sangmeshcp.github.io/MCLE/>, built from `docs/` and
   deployed to GitHub Pages. Service guides moved into a new Services section, with an
   overview of the data planes on each cloud.

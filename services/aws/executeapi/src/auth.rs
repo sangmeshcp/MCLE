@@ -15,6 +15,8 @@ use std::time::Duration;
 pub enum Refusal {
     Unauthorized(String),
     Forbidden,
+    /// A REST authorizer policy does not allow the method; `true` when it denies explicitly.
+    Denied(bool),
     Error,
 }
 
@@ -191,6 +193,90 @@ async fn lambda(m: &Matched, req: &Request<'_>, authorizer: &Value) -> Result<Va
             Ok(json!({ "lambda": context }))
         }
         Decision::Deny { .. } => Err(Refusal::Forbidden),
+    }
+}
+
+/// The value a REST API identity source selects.
+fn rest_identity(source: &str, req: &Request, m: &Matched) -> Option<String> {
+    let dollar = match source.strip_prefix("method.request.") {
+        Some(rest) => format!("$request.{rest}"),
+        None => format!("${source}"),
+    };
+    identity(&dollar, req, m)
+}
+
+/// The flat `requestContext.authorizer` map of a REST API's Lambda authorizer.
+pub async fn rest_api(m: &Matched, req: &Request<'_>) -> Result<Value, Refusal> {
+    let Some(a) = &m.authorizer else {
+        return Ok(Value::Null);
+    };
+    let sources: Vec<&str> = a["identitySource"]
+        .as_str()
+        .unwrap_or_default()
+        .split(',')
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .collect();
+    let mut values = vec![];
+    for s in sources {
+        values.push(rest_identity(s, req, m).ok_or_else(|| Refusal::Unauthorized(String::new()))?);
+    }
+    let method_arn = m.method_arn(&req.input.method);
+    let event = if a["type"] == "TOKEN" {
+        json!({
+            "type": "TOKEN",
+            "authorizationToken": values.join(","),
+            "methodArn": method_arn,
+        })
+    } else {
+        let mut e = req.rest_event(m, &Value::Null, None);
+        e["type"] = json!("REQUEST");
+        e["methodArn"] = json!(method_arn);
+        if let Some(o) = e.as_object_mut() {
+            o.remove("body");
+            o.remove("isBase64Encoded");
+        }
+        e
+    };
+    let arn = m.lambda(&a["authorizerUri"]).ok_or(Refusal::Error)?;
+    let outcome = function_payload(req, m, &arn, &event)
+        .await
+        .ok_or(Refusal::Error)?;
+    let result: Value = serde_json::from_slice(&outcome.payload).unwrap_or(Value::Null);
+    if outcome.error.is_some() {
+        return Err(if result["errorMessage"] == "Unauthorized" {
+            Refusal::Unauthorized(String::new())
+        } else {
+            Refusal::Error
+        });
+    }
+    let (Some(principal), Some(policy)) =
+        (result["principalId"].as_str(), result.get("policyDocument"))
+    else {
+        return Err(Refusal::Error);
+    };
+    match evaluate_documents(
+        &[("authorizer".into(), policy.clone())],
+        "execute-api:Invoke",
+        Some(&method_arn),
+        &BTreeMap::new(),
+    ) {
+        Decision::Allow { .. } => {
+            let mut context: Map<String, Value> = result["context"]
+                .as_object()
+                .map(|o| {
+                    o.iter()
+                        .map(|(k, v)| {
+                            let s = v.as_str().map_or_else(|| v.to_string(), str::to_string);
+                            (k.clone(), json!(s))
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+            context.insert("principalId".into(), json!(principal));
+            Ok(Value::Object(context))
+        }
+        Decision::Deny { reason, .. } => Err(Refusal::Denied(reason == "explicit deny")),
     }
 }
 

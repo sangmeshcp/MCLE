@@ -11,6 +11,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | cloud | service | tier | facade | ops | L0 | L1 | L2 | L3 | test-backed |
 |---|---|---|---|---|---|---|---|---|---|
 | aws | [Certificate Manager](#aws-acm) | T1 | custom | 55 | 45 | 0 | 10 | 0 | 55/55 |
+| aws | [API Gateway REST APIs](#aws-apigateway) | T1 | custom | 124 | 66 | 0 | 58 | 0 | 124/124 |
 | aws | [API Gateway HTTP APIs](#aws-apigatewayv2) | T1 | custom | 103 | 69 | 0 | 34 | 0 | 103/103 |
 | aws | [AppConfig](#aws-appconfig) | T0 | custom | 56 | 25 | 0 | 31 | 0 | 56/56 |
 | aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
@@ -241,6 +242,137 @@ Certificate Manager — `mcle-svc-aws-acm` — spec `specs/aws/api/acm.json` (sm
 | `UpdateCertificateOptions` | L2 | ✔ | `acm:UpdateCertificateOptions` | certificate:Update | none | control |
 | `UpdateMemberCertificateAuthority` | L0 | — | `acm:UpdateMemberCertificateAuthority` | — | none | control |
 | `UpdateMemberCertificateOptions` | L0 | — | `acm:UpdateMemberCertificateOptions` | — | none | control |
+
+### aws-apigateway
+
+API Gateway REST APIs — `mcle-svc-aws-apigateway` — spec `specs/aws/api/apigateway.json` (smithy, aws/api-models-aws@79d181d32e98412be91ee2ce97236ea94581ca07 @ 2015-07-09), protocol `restJson1`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateApiKey` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateAuthorizer` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateBasePathMapping` | L0 | — | `apigateway:CreateBasePathMapping` | — | none | control |
+| `CreateDeployment` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateDocumentationPart` | L0 | — | `apigateway:CreateDocumentationPart` | — | none | control |
+| `CreateDocumentationVersion` | L0 | — | `apigateway:CreateDocumentationVersion` | — | none | control |
+| `CreateDomainName` | L0 | — | `apigateway:CreateDomainName` | — | none | control |
+| `CreateDomainNameAccessAssociation` | L0 | — | `apigateway:CreateDomainNameAccessAssociation` | — | none | control |
+| `CreateModel` | L0 | — | `apigateway:CreateModel` | — | none | control |
+| `CreateRequestValidator` | L0 | — | `apigateway:CreateRequestValidator` | — | none | control |
+| `CreateResource` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateRestApi` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateStage` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateUsagePlan` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateUsagePlanKey` | L2 | ✔ | `apigateway:POST` | custom | none | control |
+| `CreateVpcLink` | L0 | — | `apigateway:CreateVpcLink` | — | none | control |
+| `DeleteApiKey` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteAuthorizer` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteBasePathMapping` | L0 | — | `apigateway:DeleteBasePathMapping` | — | none | control |
+| `DeleteClientCertificate` | L0 | — | `apigateway:DeleteClientCertificate` | — | none | control |
+| `DeleteDeployment` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteDocumentationPart` | L0 | — | `apigateway:DeleteDocumentationPart` | — | none | control |
+| `DeleteDocumentationVersion` | L0 | — | `apigateway:DeleteDocumentationVersion` | — | none | control |
+| `DeleteDomainName` | L0 | — | `apigateway:DeleteDomainName` | — | none | control |
+| `DeleteDomainNameAccessAssociation` | L0 | — | `apigateway:DeleteDomainNameAccessAssociation` | — | none | control |
+| `DeleteGatewayResponse` | L0 | — | `apigateway:DeleteGatewayResponse` | — | none | control |
+| `DeleteIntegration` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteIntegrationResponse` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteMethod` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteMethodResponse` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteModel` | L0 | — | `apigateway:DeleteModel` | — | none | control |
+| `DeleteRequestValidator` | L0 | — | `apigateway:DeleteRequestValidator` | — | none | control |
+| `DeleteResource` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteRestApi` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteStage` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteUsagePlan` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteUsagePlanKey` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `DeleteVpcLink` | L0 | — | `apigateway:DeleteVpcLink` | — | none | control |
+| `FlushStageAuthorizersCache` | L0 | — | `apigateway:FlushStageAuthorizersCache` | — | none | control |
+| `FlushStageCache` | L0 | — | `apigateway:FlushStageCache` | — | none | control |
+| `GenerateClientCertificate` | L0 | — | `apigateway:GenerateClientCertificate` | — | none | control |
+| `GetAccount` | L0 | — | `apigateway:GetAccount` | — | none | control |
+| `GetApiKey` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetApiKeys` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetAuthorizer` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetAuthorizers` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetBasePathMapping` | L0 | — | `apigateway:GetBasePathMapping` | — | none | control |
+| `GetBasePathMappings` | L0 | — | `apigateway:GetBasePathMappings` | — | none | control |
+| `GetClientCertificate` | L0 | — | `apigateway:GetClientCertificate` | — | none | control |
+| `GetClientCertificates` | L0 | — | `apigateway:GetClientCertificates` | — | none | control |
+| `GetDeployment` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetDeployments` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetDocumentationPart` | L0 | — | `apigateway:GetDocumentationPart` | — | none | control |
+| `GetDocumentationParts` | L0 | — | `apigateway:GetDocumentationParts` | — | none | control |
+| `GetDocumentationVersion` | L0 | — | `apigateway:GetDocumentationVersion` | — | none | control |
+| `GetDocumentationVersions` | L0 | — | `apigateway:GetDocumentationVersions` | — | none | control |
+| `GetDomainName` | L0 | — | `apigateway:GetDomainName` | — | none | control |
+| `GetDomainNameAccessAssociations` | L0 | — | `apigateway:GetDomainNameAccessAssociations` | — | none | control |
+| `GetDomainNames` | L0 | — | `apigateway:GetDomainNames` | — | none | control |
+| `GetExport` | L0 | — | `apigateway:GetExport` | — | none | control |
+| `GetGatewayResponse` | L0 | — | `apigateway:GetGatewayResponse` | — | none | control |
+| `GetGatewayResponses` | L0 | — | `apigateway:GetGatewayResponses` | — | none | control |
+| `GetIntegration` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetIntegrationResponse` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetMethod` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetMethodResponse` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetModel` | L0 | — | `apigateway:GetModel` | — | none | control |
+| `GetModelTemplate` | L0 | — | `apigateway:GetModelTemplate` | — | none | control |
+| `GetModels` | L0 | — | `apigateway:GetModels` | — | none | control |
+| `GetRequestValidator` | L0 | — | `apigateway:GetRequestValidator` | — | none | control |
+| `GetRequestValidators` | L0 | — | `apigateway:GetRequestValidators` | — | none | control |
+| `GetResource` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetResources` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetRestApi` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetRestApis` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetSdk` | L0 | — | `apigateway:GetSdk` | — | none | control |
+| `GetSdkType` | L0 | — | `apigateway:GetSdkType` | — | none | control |
+| `GetSdkTypes` | L0 | — | `apigateway:GetSdkTypes` | — | none | control |
+| `GetStage` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetStages` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetTags` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetUsage` | L0 | — | `apigateway:GetUsage` | — | none | control |
+| `GetUsagePlan` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetUsagePlanKey` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetUsagePlanKeys` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetUsagePlans` | L2 | ✔ | `apigateway:GET` | custom | none | control |
+| `GetVpcLink` | L0 | — | `apigateway:GetVpcLink` | — | none | control |
+| `GetVpcLinks` | L0 | — | `apigateway:GetVpcLinks` | — | none | control |
+| `ImportApiKeys` | L0 | — | `apigateway:ImportApiKeys` | — | none | control |
+| `ImportDocumentationParts` | L0 | — | `apigateway:ImportDocumentationParts` | — | none | control |
+| `ImportRestApi` | L0 | — | `apigateway:ImportRestApi` | — | none | control |
+| `PutGatewayResponse` | L0 | — | `apigateway:PutGatewayResponse` | — | none | control |
+| `PutIntegration` | L2 | ✔ | `apigateway:PUT` | custom | none | control |
+| `PutIntegrationResponse` | L2 | ✔ | `apigateway:PUT` | custom | none | control |
+| `PutMethod` | L2 | ✔ | `apigateway:PUT` | custom | none | control |
+| `PutMethodResponse` | L2 | ✔ | `apigateway:PUT` | custom | none | control |
+| `PutRestApi` | L0 | — | `apigateway:PutRestApi` | — | none | control |
+| `RejectDomainNameAccessAssociation` | L0 | — | `apigateway:RejectDomainNameAccessAssociation` | — | none | control |
+| `TagResource` | L2 | ✔ | `apigateway:PUT` | custom | none | control |
+| `TestInvokeAuthorizer` | L0 | — | `apigateway:TestInvokeAuthorizer` | — | none | control |
+| `TestInvokeMethod` | L0 | — | `apigateway:TestInvokeMethod` | — | none | control |
+| `UntagResource` | L2 | ✔ | `apigateway:DELETE` | custom | none | control |
+| `UpdateAccount` | L0 | — | `apigateway:UpdateAccount` | — | none | control |
+| `UpdateApiKey` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateAuthorizer` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateBasePathMapping` | L0 | — | `apigateway:UpdateBasePathMapping` | — | none | control |
+| `UpdateClientCertificate` | L0 | — | `apigateway:UpdateClientCertificate` | — | none | control |
+| `UpdateDeployment` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateDocumentationPart` | L0 | — | `apigateway:UpdateDocumentationPart` | — | none | control |
+| `UpdateDocumentationVersion` | L0 | — | `apigateway:UpdateDocumentationVersion` | — | none | control |
+| `UpdateDomainName` | L0 | — | `apigateway:UpdateDomainName` | — | none | control |
+| `UpdateGatewayResponse` | L0 | — | `apigateway:UpdateGatewayResponse` | — | none | control |
+| `UpdateIntegration` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateIntegrationResponse` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateMethod` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateMethodResponse` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateModel` | L0 | — | `apigateway:UpdateModel` | — | none | control |
+| `UpdateRequestValidator` | L0 | — | `apigateway:UpdateRequestValidator` | — | none | control |
+| `UpdateResource` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateRestApi` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateStage` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateUsage` | L0 | — | `apigateway:UpdateUsage` | — | none | control |
+| `UpdateUsagePlan` | L2 | ✔ | `apigateway:PATCH` | custom | none | control |
+| `UpdateVpcLink` | L0 | — | `apigateway:UpdateVpcLink` | — | none | control |
 
 ### aws-apigatewayv2
 

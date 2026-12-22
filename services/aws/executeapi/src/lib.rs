@@ -6,6 +6,7 @@ mod auth;
 #[path = "../gen/mod.rs"]
 pub mod gen;
 mod outbound;
+mod rest;
 
 use auth::Refusal;
 use bytes::Bytes;
@@ -301,6 +302,19 @@ fn refusal(r: Refusal) -> OpOutput {
             out
         }
         Refusal::Forbidden => message(403, "Forbidden"),
+        Refusal::Denied(explicit) => {
+            let why = if explicit {
+                " with an explicit deny"
+            } else {
+                ""
+            };
+            plain(
+                403,
+                "application/json",
+                &json!({"Message": format!("User is not authorized to access this resource{why}")})
+                    .to_string(),
+            )
+        }
         Refusal::Error => internal_error(),
     }
 }
@@ -357,6 +371,9 @@ impl ExecuteApi {
         else {
             return not_found();
         };
+        if doc["kind"] == "REST" {
+            return self.serve_rest(req, &account, &region, api_id, &doc).await;
+        }
         if doc["api"]["disableExecuteApiEndpoint"] == true {
             return not_found();
         }

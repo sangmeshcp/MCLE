@@ -39,7 +39,7 @@ types answer 502, and `AWS_IAM` auth on function URLs is not enforced. See
 
 ## API Gateway (AWS)
 
-HTTP APIs (`apigatewayv2`) are served on their invoke URL. Send the API's host name in `Host`,
+HTTP APIs (`apigatewayv2`) and REST APIs (`apigateway`) are served on their invoke URL. Send the API's host name in `Host`,
 or use `<api-id>.execute-api.localhost`, which `curl` and browsers resolve to loopback (not
 every C library does):
 
@@ -51,6 +51,8 @@ curl -H "Host: <api-id>.execute-api.us-east-1.amazonaws.com" http://127.0.0.1:47
 `ApiEndpoint` is the `.localhost` form while MCLE's public host is loopback, and
 `<public-url>/_aws-exec/<api-id>.execute-api.<region>.amazonaws.com` otherwise.
 
+### HTTP APIs
+
 | Supported | Behaviour |
 |---|---|
 | Routes | Exact paths beat `{name}`, which beats `{proxy+}`; a named method beats `ANY`; `$default` catches the rest. |
@@ -59,7 +61,24 @@ curl -H "Host: <api-id>.execute-api.us-east-1.amazonaws.com" http://127.0.0.1:47
 | CORS | Preflight and response headers from the API's configuration. |
 | Authorizers | JWT (RS256, ES256; issuer, audience, expiry, scopes) and Lambda `REQUEST` (payload 1.0 and 2.0, simple or IAM policy responses). |
 
-Limits:
+### REST APIs
+
+A REST API is invoked under its stage, as in `/prod/items`, and serves the snapshot taken by
+the stage's deployment.
+
+| Supported | Behaviour |
+|---|---|
+| Resources | `{name}` and `{proxy+}` path parts, with `ANY` methods. |
+| Integrations | `AWS_PROXY` to Lambda, `HTTP_PROXY` (request parameter mappings and literals) and `MOCK`. |
+| Templates | Literal text only, without `$` or `#`: enough for the usual `MOCK` CORS preflight. |
+| Authorizers | Lambda `TOKEN` and `REQUEST`, answering with an IAM policy. |
+| API keys | `apiKeyRequired` methods accept an enabled key from a usage plan that lists the stage. |
+
+Also rejected on REST APIs: private endpoints, `AWS` and `HTTP` non-proxy integrations,
+`AWS_IAM` and Cognito authorization, models and request validators, usage plan quotas and
+throttling, stage caching, canaries and tracing.
+
+### Limits
 
 - **No egress.** HTTP proxy integrations reach only loopback addresses, `localhost` names and
   MCLE's own endpoints (`https` only to MCLE). Redirects are returned, not followed. Other
@@ -70,7 +89,7 @@ Limits:
   `apigateway.amazonaws.com` invoke it from the API's `execute-api` ARN, else requests get 500.
   Invocations are not otherwise authorized; `AWS_IAM` route authorization is rejected.
 - Authorizer results are not cached.
-- Rejected with an error: WebSocket APIs, VPC links, TLS settings, parameter mappings, mapping
+- Rejected with an error on HTTP APIs: WebSocket APIs, VPC links, TLS settings, parameter mappings, mapping
   templates, AWS service integrations, API keys, route throttling and access logs.
 - Not implemented (501): import and export, models, custom domain names and VPC link calls.
 - Requests that carry neither a sandbox header nor a sandbox key use the default sandbox.

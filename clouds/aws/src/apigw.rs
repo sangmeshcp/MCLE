@@ -11,6 +11,9 @@ use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 
 pub const NS: &str = "apigw";
+/// API keys and usage plans of REST APIs, keyed `{account}/{region}/{id}`.
+pub const KEYS_NS: &str = "apigw-keys";
+pub const PLANS_NS: &str = "apigw-plans";
 /// Manifest name of the facade serving invoke URLs.
 pub const DATA_SERVICE: &str = "executeapi";
 /// Path prefix the adapter moves an invoke host under.
@@ -70,6 +73,12 @@ pub fn substitute(s: &str, vars: &Value) -> String {
         }
     }
     out
+}
+
+/// Whether a mapping template is plain text, using none of VTL's `$` references or `#`
+/// directives. Only such templates are honoured.
+pub fn literal_template(s: &str) -> bool {
+    !s.contains(['$', '#'])
 }
 
 /// The function a Lambda integration or authorizer URI names: a function ARN, or the
@@ -282,6 +291,66 @@ pub fn resolve_http(
     })
 }
 
+/// Resolves a request on a REST API: the first segment names the stage, the rest a resource.
+/// `Err` carries whether the stage exists, which decides what the caller is told.
+pub fn resolve_rest(
+    account: &str,
+    region: &str,
+    api_id: &str,
+    doc: &Value,
+    method: &str,
+    path: &str,
+) -> Result<Matched, bool> {
+    let trimmed = path.trim_start_matches('/');
+    let (stage_name, rest) = trimmed.split_once('/').unwrap_or((trimmed, ""));
+    let stage = doc["stages"].get(stage_name).ok_or(false)?;
+    let config = stage["deploymentId"]
+        .as_str()
+        .and_then(|d| doc["deployments"].get(d))
+        .and_then(|d| d.get("config"))
+        .ok_or(false)?;
+    let path = format!("/{rest}");
+    let mut methods: BTreeMap<String, (&str, &Value)> = BTreeMap::new();
+    for r in config["resources"].as_object().into_iter().flatten() {
+        let template = r.1["path"].as_str().unwrap_or_default();
+        for (m, v) in r.1["resourceMethods"].as_object().into_iter().flatten() {
+            methods.insert(format!("{m} {template}"), (template, v));
+        }
+    }
+    let (route_key, _, params) =
+        match_route(methods.keys().map(String::as_str), method, &path).ok_or(true)?;
+    let (template, found) = methods[route_key];
+    let integration = &found["methodIntegration"];
+    let authorizer = found["authorizerId"]
+        .as_str()
+        .filter(|_| found["authorizationType"] == "CUSTOM")
+        .and_then(|a| config["authorizers"].get(a))
+        .map(|a| {
+            json!({
+                "authorizerType": "REQUEST", "authorizerId": a["id"],
+                "authorizerUri": a["authorizerUri"], "type": a["type"],
+                "identitySource": a["identitySource"],
+            })
+        });
+    Ok(Matched {
+        account: account.to_string(),
+        region: region.to_string(),
+        api_id: api_id.to_string(),
+        api: doc["api"].clone(),
+        stage_name: stage_name.to_string(),
+        stage: json!({"stageVariables": stage["variables"]}),
+        path,
+        route_key: route_key.to_string(),
+        route_path: template.to_string(),
+        route: found.clone(),
+        integration: json!({
+            "integrationType": integration["type"], "integrationUri": integration["uri"],
+        }),
+        authorizer,
+        params,
+    })
+}
+
 /// Whether the resource policy of the function lets `apigateway.amazonaws.com` invoke it from
 /// `source_arn`. A function that does not exist is left to the integration to report.
 fn permits(crud: &CrudEngine, sb: &SandboxId, arn: &str, source_arn: &str) -> Option<String> {
@@ -363,7 +432,11 @@ pub fn resolve(
     method: &str,
     path: &str,
 ) -> Option<Matched> {
-    resolve_http(account, region, api_id, doc, method, path)
+    if doc["kind"] == "REST" {
+        resolve_rest(account, region, api_id, doc, method, path).ok()
+    } else {
+        resolve_http(account, region, api_id, doc, method, path)
+    }
 }
 
 #[cfg(test)]
