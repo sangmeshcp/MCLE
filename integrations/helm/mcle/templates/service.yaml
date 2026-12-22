@@ -1,0 +1,22 @@
+{{- if and (ne .Values.service.type "ClusterIP") (not .Values.service.allowExternal) }}
+{{- fail "service.type other than ClusterIP exposes an unauthenticated emulator; set service.allowExternal=true to accept that" }}
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "mcle.fullname" . }}
+  labels:
+    {{- include "mcle.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    {{- include "mcle.selectorLabels" . | nindent 4 }}
+  ports:
+    - {name: http, port: 4700, targetPort: http}
+    - {name: kafka, port: 9092, targetPort: kafka}
+    - {name: amqp, port: 5672, targetPort: amqp}
+    - {name: registry, port: 5000, targetPort: registry}
+    {{- if .Values.dns.enabled }}
+    - {name: dns, port: 5353, targetPort: dns, protocol: UDP}
+    - {name: dns-tcp, port: 5353, targetPort: dns-tcp}
+    {{- end }}

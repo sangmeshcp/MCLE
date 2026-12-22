@@ -12,7 +12,7 @@ pub static MANIFEST: ServiceManifest = ServiceManifest {
     tier: Tier::T0,
     engines: &["telemetry"],
     protocol: "ibmRest",
-    signing_name: "",
+    signing_name: "monitoring",
 };
 
 pub mod op {

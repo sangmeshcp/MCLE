@@ -1,0 +1,4 @@
+ibm-code-engine-sdk
+ibm-cos-sdk
+ibm-platform-services
+requests

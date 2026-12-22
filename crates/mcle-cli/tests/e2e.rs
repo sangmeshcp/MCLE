@@ -109,6 +109,199 @@ async fn coverage_report_and_strict_violations() {
     assert!(junit.contains("failures=\"1\""));
 }
 
+const FORM: (&str, &str) = ("content-type", "application/x-www-form-urlencoded");
+
+fn sigv4(key: &str, service: &str) -> String {
+    format!("AWS4-HMAC-SHA256 Credential={key}/20261222/us-east-1/{service}/aws4_request, SignedHeaders=host, Signature=x")
+}
+
+/// Every recorded call as `cloud/service/op level`.
+async fn recorded(s: &TestServer) -> Vec<String> {
+    let report = s.report().await;
+    let s = |v: &Value| v.as_str().unwrap().to_string();
+    report["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| {
+            format!(
+                "{}/{}/{} {}",
+                s(&e["cloud"]),
+                s(&e["service"]),
+                s(&e["op"]),
+                s(&e["level"])
+            )
+        })
+        .collect()
+}
+
+#[tokio::test]
+async fn unmodelled_services_are_not_answered_by_a_neighbour() {
+    let s = all(IamMode::Off).await;
+    let auth = sigv4("test", "apigateway");
+    let r = s
+        .request("GET", "/restapis", &[("authorization", &auth)], "")
+        .await;
+    assert_eq!(
+        (r.status, r.json()["__type"].clone()),
+        (501, json!("NotImplementedException"))
+    );
+    let auth = sigv4("test", "elasticloadbalancing");
+    let form = [("authorization", auth.as_str()), FORM];
+    let classic = "Action=DescribeLoadBalancers&Version=2012-06-01";
+    let r = s.request("POST", "/", &form, classic).await;
+    assert_eq!(r.status, 501);
+    assert!(r.text().contains("<Code>NotImplementedException</Code>"));
+    let v2 = "Action=DescribeLoadBalancers&Version=2015-12-01";
+    assert_eq!(s.request("POST", "/", &form, v2).await.status, 200);
+    let r = s
+        .request(
+            "GET",
+            "/v1/projects/p/locations/us-central1/clusters",
+            &[("host", "managedkafka.googleapis.com")],
+            "",
+        )
+        .await;
+    assert_eq!(r.json()["error"]["status"], "UNIMPLEMENTED");
+    let calls = recorded(&s).await;
+    assert_eq!(calls[0], "aws/apigateway/<unknown> L0");
+    assert_eq!(calls[1], "aws/elb/DescribeLoadBalancers L0");
+    assert!(calls[2].starts_with("aws/elbv2/"));
+    assert_eq!(calls[3], "gcp/managedkafka/<unknown> L0");
+}
+
+#[tokio::test]
+async fn unrouted_errors_follow_the_callers_protocol() {
+    let s = all(IamMode::Off).await;
+    let auth = sigv4("test", "cloudformation");
+    let body = "Action=ListStacks&Version=2010-05-15";
+    let r = s
+        .request("POST", "/", &[("authorization", &auth), FORM], body)
+        .await;
+    assert!(r.header("content-type").unwrap().starts_with("text/xml"));
+    assert!(r.text().starts_with("<ErrorResponse>"));
+    // Unsigned requests keep JSON.
+    let r = s.request("POST", "/", &[FORM], "Action=Nope").await;
+    assert_eq!(r.json()["__type"], "NotImplementedException");
+}
+
+#[tokio::test]
+async fn grpc_is_unimplemented_in_the_callers_protocol() {
+    let s = all(IamMode::Off).await;
+    for (ct, header) in [
+        ("application/grpc", "x-goog-api-client"),
+        ("application/grpc+proto", "x-goog-api-client"),
+    ] {
+        let r = s
+            .request(
+                "POST",
+                "/google.pubsub.v1.Publisher/CreateTopic",
+                &[("content-type", ct), (header, "gl-python")],
+                vec![0u8, 0, 0, 0, 1, 10],
+            )
+            .await;
+        assert_eq!((r.status, r.header("grpc-status")), (200, Some("12")));
+        assert!(r.header("grpc-message").unwrap().contains("REST transport"));
+        assert!(r.body.is_empty());
+    }
+    assert_eq!(
+        recorded(&s).await[0],
+        "gcp/google.pubsub.v1.Publisher/CreateTopic L0"
+    );
+}
+
+#[tokio::test]
+async fn a_not_implemented_failure_counts_as_l0() {
+    let s = all(IamMode::Off).await;
+    let rg = "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg";
+    let api = "?api-version=2021-04-01";
+    s.json(
+        "PUT",
+        &format!("{rg}{api}"),
+        &[],
+        &json!({"location": "eastus"}),
+    )
+    .await;
+    let deployment = format!("{rg}/providers/Microsoft.Resources/deployments/d{api}");
+    let template = json!({"properties": {"mode": "Incremental", "template": {"resources": [{"type": "Microsoft.Storage/storageAccounts"}]}}});
+    let r = s.json("PUT", &deployment, &[], &template).await;
+    assert_eq!(
+        (r.status, r.json()["error"]["code"].clone()),
+        (501, json!("NotImplemented"))
+    );
+    assert_eq!(
+        s.json("GET", &deployment, &[], &Value::Null).await.status,
+        404
+    );
+    let linked = json!({"properties": {"templateLink": {"uri": "https://example.com/t.json"}}});
+    assert_eq!(s.json("PUT", &deployment, &[], &linked).await.status, 501);
+    let symbolic = json!({"properties": {"template": {"resources": {"a": {}}}}});
+    assert_eq!(s.json("PUT", &deployment, &[], &symbolic).await.status, 501);
+    let empty = json!({"properties": {"mode": "Incremental", "template": {"resources": []}}});
+    let r = s.json("PUT", &deployment, &[], &empty).await;
+    assert_eq!(r.json()["properties"]["provisioningState"], "Succeeded");
+    let calls = recorded(&s).await;
+    assert_eq!(calls[1], "azure/arm/Resources_CreateOrUpdate L0");
+    assert!(!calls[5].ends_with(" L0"), "{}", calls[5]);
+
+    // An injected error of the same kind is a test's own doing, not a gap.
+    let rule = json!({"cloud": "aws", "op": "CreateSecret", "error": {"code": "NotImplementedException", "status": 501}, "times": 1});
+    s.json("POST", "/_mcle/faults", &[], &rule).await;
+    let r = s
+        .request("POST", "/", &[SM_CREATE, JSON11], r#"{"Name":"a"}"#)
+        .await;
+    assert_eq!(r.status, 501);
+    let last = recorded(&s).await.pop().unwrap();
+    assert!(
+        last.starts_with("aws/secretsmanager/CreateSecret") && !last.ends_with(" L0"),
+        "{last}"
+    );
+}
+
+#[tokio::test]
+async fn twelve_digit_access_keys_select_the_account() {
+    let s = all(IamMode::Enforce).await;
+    let call = |key: &'static str, action: &'static str| {
+        let s = &s;
+        async move {
+            let auth = sigv4(key, "sqs");
+            let target = format!("AmazonSQS.{action}");
+            s.request(
+                "POST",
+                "/",
+                &[
+                    ("authorization", auth.as_str()),
+                    ("x-amz-target", &target),
+                    ("content-type", "application/x-amz-json-1.0"),
+                ],
+                r#"{"QueueName":"q"}"#,
+            )
+            .await
+        }
+    };
+    assert_eq!(call("111111111111", "CreateQueue").await.status, 200);
+    assert_eq!(call("111111111111", "GetQueueUrl").await.status, 200);
+    assert_eq!(call("222222222222", "GetQueueUrl").await.status, 404);
+    assert_eq!(call("test", "GetQueueUrl").await.status, 404);
+}
+
+#[test]
+fn run_strict_fails_on_a_not_implemented_option() {
+    if Command::new("curl").arg("--version").output().is_err() {
+        return;
+    }
+    let script = r#"rg="$MCLE_ENDPOINT/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg"
+curl -s -o /dev/null -X PUT "$rg?api-version=2021-04-01" -H 'content-type: application/json' -d '{"location":"eastus"}'
+curl -s -o /dev/null -X PUT "$rg/providers/Microsoft.Resources/deployments/d?api-version=2021-04-01" -H 'content-type: application/json' -d '{"properties":{"template":{"resources":[{}]}}}'"#;
+    let out = mcle()
+        .args(["run", "--strict=L1", "--", "sh", "-c", script])
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(10));
+    assert!(String::from_utf8_lossy(&out.stderr)
+        .contains("azure/arm/Resources_CreateOrUpdate: fidelity L0"));
+}
+
 #[tokio::test]
 async fn fault_injection() {
     let s = all(IamMode::Off).await;
@@ -845,4 +1038,36 @@ async fn invocations_are_captured_per_sandbox() {
     assert_eq!(get("default").await.json(), json!([]));
     s.request("POST", "/_mcle/reset", &[one], "").await;
     assert_eq!(get("fn").await.json(), json!([]));
+}
+
+#[tokio::test]
+async fn warm_workers_are_not_shared_between_sandboxes() {
+    let s = all(IamMode::Off).await;
+    let call = |sandbox: &'static str, method: &'static str, path: &'static str, body: Value| {
+        let s = &s;
+        async move {
+            let h = [("x-mcle-sandbox", sandbox), ("authorization", LAMBDA_AUTH)];
+            s.json(method, path, &h, &body).await
+        }
+    };
+    // The count lives as long as the worker process does.
+    let source = "n = 0\ndef handler(e, c):\n    global n\n    n += 1\n    return n\n";
+    let function = json!({"FunctionName": "count", "Runtime": "python3.12", "Handler": "app.handler",
+        "Role": "arn:aws:iam::000000000000:role/r",
+        "Code": {"ZipFile": B64.encode(mcle_runtime::zip::stored(&[("app.py", source.as_bytes())]))}});
+    let invoke = "/2015-03-31/functions/count/invocations";
+    for sandbox in ["warm-a", "warm-b"] {
+        let made = call(sandbox, "POST", "/2015-03-31/functions", function.clone()).await;
+        assert_eq!(made.status, 201, "{}", made.text());
+    }
+    for (sandbox, expected) in [("warm-a", 1), ("warm-b", 1), ("warm-a", 2), ("warm-b", 2)] {
+        let got = call(sandbox, "POST", invoke, json!({})).await;
+        assert_eq!(got.json(), json!(expected), "{sandbox}");
+    }
+    let gone = call("warm-b", "DELETE", "/2015-03-31/functions/count", json!({})).await;
+    assert_eq!(gone.status, 204, "{}", gone.text());
+    assert_eq!(
+        call("warm-a", "POST", invoke, json!({})).await.json(),
+        json!(3)
+    );
 }

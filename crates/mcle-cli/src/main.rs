@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 mod client;
+mod compat;
 mod daemon;
 mod doctor;
 mod inspect;
@@ -308,6 +309,10 @@ struct ServerArgs {
     /// sorted order once the server is listening.
     #[arg(long, env = "MCLE_INIT_DIR")]
     init_dir: Option<PathBuf>,
+    /// Behave like another emulator: `localstack` serves `/_localstack/health`, and `start`
+    /// listens on 4566 unless --port is given.
+    #[arg(long, env = "MCLE_COMPAT", value_enum)]
+    compat: Option<compat::Compat>,
 }
 
 enum Failure {
@@ -411,7 +416,10 @@ fn init_logging(format: &str) {
 async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGateway, Failure> {
     let iam =
         IamMode::parse(&a.iam).ok_or_else(|| Failure::Config(format!("bad --iam `{}`", a.iam)))?;
-    let port = a.port.unwrap_or(default_port);
+    let port = a.port.unwrap_or(match a.compat {
+        Some(c) if default_port != 0 => c.port(),
+        _ => default_port,
+    });
     let public = match &a.public_host {
         Some(h) if h.contains("://") => format!("{h}:{port}"),
         Some(h) => format!("http://{h}:{port}"),
@@ -450,12 +458,14 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
             a.clouds
         )));
     }
+    let static_json = compat::static_json(a.compat, &plugins);
     let gw = Gateway::new(
         host,
         plugins,
         GatewayConfig {
             iam,
             strict: None,
+            static_json,
             seed: a.seed,
             tls: (!a.no_tls).then(|| TlsSettings {
                 ca_dir: a.ca_dir.clone().or_else(mcle_gateway::tls::default_dir),

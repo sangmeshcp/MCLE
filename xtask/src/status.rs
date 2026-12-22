@@ -1,5 +1,6 @@
 use crate::manifest::{load_all, root};
 use crate::markers::{satisfies, verified};
+use crate::published;
 use crate::resolve::resolve;
 use anyhow::{bail, Result};
 use std::collections::BTreeMap;
@@ -132,9 +133,19 @@ fn codeowners() -> Result<String> {
 }
 
 pub fn run(check: bool) -> Result<()> {
+    let services = published::collect()?;
     let outputs = [
         (root().join("STATUS.md"), status_md()?),
         (root().join(".github").join("CODEOWNERS"), codeowners()?),
+        (
+            root().join("coverage").join("coverage.json"),
+            published::coverage_json(&services),
+        ),
+        (root().join("llms.txt"), published::llms_txt(&services)?),
+        (
+            root().join("docs").join("known-gaps.md"),
+            published::known_gaps(&services)?,
+        ),
     ];
     let mut stale = Vec::new();
     for (p, text) in outputs {

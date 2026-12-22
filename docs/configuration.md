@@ -10,6 +10,7 @@ described with each service under [Services](services/index.md).
 | Flag | Environment variable | Default | Description |
 |---|---|---|---|
 | `--bind` | `MCLE_BIND` | `127.0.0.1` | Address to listen on. The container image sets `0.0.0.0`. |
+| `--compat` | `MCLE_COMPAT` | — | `localstack`: `start` listens on `4566` and `/_localstack/health` is served (see [Migrating from LocalStack](migrating-from-localstack.md)). |
 | `--port` | `MCLE_PORT` | `4700` (`start`); a free port (`run`, `tf`) | Port for HTTP and HTTPS. `0` picks a free port. |
 | `--port-file` | `MCLE_PORT_FILE` | — | Once listening, write `{"http": <port>, "url": ..., "kafka": <port>, "amqp": <port>, "registry": <port>, "dns": <port>}` to this file. |
 | `--public-host` | `MCLE_PUBLIC_HOST` | `localhost` | Hostname used in URLs MCLE generates, such as a Compose or CI service alias. |
@@ -135,6 +136,17 @@ The decision records describe how each cloud is evaluated:
 - Enforcement and resource policies: [0025](decisions/0025-iam-enforce.md)
 - Guardrails and conditions: [0026](decisions/0026-iam-guardrails.md)
 
+## AWS accounts
+
+Requests act in account `000000000000`. An access key id of exactly 12 digits, with any secret,
+acts in that account instead, so two such keys see separate resources:
+
+```sh
+AWS_ACCESS_KEY_ID=111111111111 aws sqs create-queue --queue-name jobs
+```
+
+Keys created with IAM and `AssumeRole` credentials keep the account they were issued in.
+
 ## Determinism
 
 Use `--seed` and `--clock fixed:...` together for reproducible tests. Generated IDs, ARNs,
@@ -217,9 +229,10 @@ Code Engine function calls: `name`, `function`, `request_id`, `time`, `payload`,
 Both filter with `cloud`, `service`, `name` and `limit` (default 100; for messages, per queue
 or stream), return at most 1000 rows, and are cleared or emptied by `reset`. **Message bodies,
 payloads, results and function logs are returned as stored**, so they hold whatever your code
-sent or printed. Secrets, KMS keys and function environment variables are never included. A
-function behind a URL or API receives the caller's headers in its payload, `Authorization`
-included. `name` is the function's id for OCI Functions and Code Engine.
+sent or printed. Secrets, KMS keys and function environment variables are never included.
+Credential headers (`Authorization`, cookies, API keys, tokens and the like) and signature
+query parameters in captured HTTP events and responses read `redacted`; the function still
+receives them. Credentials in a message or request body are not detected. `name` is the function's id for OCI Functions and Code Engine.
 
 ```sh
 mcle inspect messages --service sqs --resource jobs

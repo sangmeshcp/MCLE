@@ -96,8 +96,12 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
         });
     }
     host.split('.').find(|l| {
-        !matches!(*l, "api" | "private" | "direct" | "public")
-            && !is_region(l)
+        // `tags.` is Global Tagging's host prefix, `ingest`/`ingress` are those of the
+        // Monitoring and Logs ingestion endpoints.
+        !matches!(
+            *l,
+            "api" | "private" | "direct" | "public" | "tags" | "ingest" | "ingress"
+        ) && !is_region(l)
             && !(l.len() == 36 && l.matches('-').count() == 4)
     })
 }
@@ -555,6 +559,20 @@ mod tests {
             api_host(&head).map(str::to_string)
         };
         assert_eq!(hint("us-south.kms.cloud.ibm.com").as_deref(), Some("kms"));
+        for (host, service) in [
+            (
+                "tags.global-search-tagging.cloud.ibm.com",
+                "global-search-tagging",
+            ),
+            (
+                "0f5e1c8a-2b3d-4e5f-8a9b-0c1d2e3f4a5b.ingress.us-south.logs.cloud.ibm.com",
+                "logs",
+            ),
+            ("ingest.us-south.monitoring.cloud.ibm.com", "monitoring"),
+            ("api.metadata.cloud.ibm.com", "metadata"),
+        ] {
+            assert_eq!(hint(host).as_deref(), Some(service), "{host}");
+        }
         assert_eq!(
             hint("s3.private.us-south.cloud-object-storage.appdomain.cloud").as_deref(),
             Some("cos")

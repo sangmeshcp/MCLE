@@ -315,16 +315,21 @@ mod tests {
             fields: Value::Null,
         };
         logs("g", "s", &[ev]);
+        // Metrics are exported on their own schedule, so they may arrive first.
+        let arrived = || got.lock().unwrap().iter().any(|(p, _)| p == "/v1/logs");
         for _ in 0..100 {
-            if !got.lock().unwrap().is_empty() {
+            if arrived() {
                 break;
             }
             tokio::time::sleep(Duration::from_millis(20)).await;
         }
         let got = got.lock().unwrap();
-        assert_eq!(got[0].0, "/v1/logs");
+        let (_, body) = got
+            .iter()
+            .find(|(p, _)| p == "/v1/logs")
+            .expect("logs export");
         assert_eq!(
-            got[0].1["resourceLogs"][0]["scopeLogs"][0]["logRecords"][0]["body"]["stringValue"],
+            body["resourceLogs"][0]["scopeLogs"][0]["logRecords"][0]["body"]["stringValue"],
             "m"
         );
     }

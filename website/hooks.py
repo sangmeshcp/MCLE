@@ -20,6 +20,8 @@ PAGES = {
     "DESIGN.md": "reference/design.md",
     "CONTRIBUTING.md": "reference/contributing.md",
 }
+# Generated files served as they are.
+ASSETS = ("llms.txt", "coverage/coverage.json")
 LINK = re.compile(r"(\]\(|\]: )(?!https?:|mailto:|#)([^)\s#]+)(#[^)\s]*)?")
 ALERT = re.compile(r"^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\n((?:>.*\n?)*)", re.M)
 
@@ -28,6 +30,8 @@ def _target(repo_path, page_uri):
     """The link for repository path `repo_path`, written from the site page `page_uri`."""
     if repo_path in PAGES:
         dest = PAGES[repo_path]
+    elif repo_path in ASSETS:
+        dest = repo_path
     elif repo_path.startswith("docs/") and repo_path.endswith(".md"):
         dest = repo_path[len("docs/"):]
         if dest == "README.md":
@@ -68,6 +72,8 @@ def on_files(files, config):
         if src == "README.md":
             text = re.sub(r'<div align="center">|</div>', "", text)
         files.append(File.generated(config, uri, content=text))
+    for path in ASSETS:
+        files.append(File.generated(config, path, content=(ROOT / path).read_text(encoding="utf-8")))
     return files
 
 

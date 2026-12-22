@@ -49,6 +49,36 @@ jobs:
       - run: pip install -r tests/sdk/requirements.txt
       - run: pytest tests/sdk -q
 
+  # The programs under examples/, each under `mcle run --strict=L2`.
+  examples:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, go, node]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - if: matrix.language == 'python'
+        run: for f in examples/*/python/requirements.txt; do pip install -r "$f"; done
+      - if: matrix.language == 'go'
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.26"
+          cache-dependency-path: examples/*/go/go.sum
+      - if: matrix.language == 'node'
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: cargo build -p mcle-cli
+      - run: examples/run.sh ${{ matrix.language }}
+        env:
+          MCLE_BIN: ${{ github.workspace }}/target/debug/mcle
+
   # Database and cache data planes against real containers (opt-in sidecars; core jobs stay
   # hermetic).
   sidecars:

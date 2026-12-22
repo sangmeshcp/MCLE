@@ -1,0 +1,32 @@
+name: mcle-report
+description: >-
+  Publish the MCLE coverage report of the instance started by setup-mcle, stop it, and optionally
+  fail on gaps. Run it with `if: always()`.
+inputs:
+  strict:
+    description: "Fail on coverage gaps: L1 (not emulated) or L2 (also CRUD-only data-plane calls). Empty never fails."
+    default: ""
+  artifact-name:
+    description: Name of the uploaded report artifact. Empty skips the upload.
+    default: mcle-report
+runs:
+  using: composite
+  steps:
+    - id: report
+      shell: bash
+      env:
+        MCLE_CI_STRICT: ${{ inputs.strict }}
+      run: |
+        dir=$MCLE_CI_DIR/report
+        echo "dir=$dir" >>"$GITHUB_OUTPUT"
+        status=0
+        sh "$MCLE_CI_SCRIPT" report "$dir" || status=$?
+        if [ -f "$dir/report.md" ]; then cat "$dir/report.md" >>"$GITHUB_STEP_SUMMARY"; fi
+        sh "$MCLE_CI_SCRIPT" stop
+        exit "$status"
+    - if: always() && inputs.artifact-name != '' && steps.report.outputs.dir != ''
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.report.outputs.dir }}
+        if-no-files-found: ignore

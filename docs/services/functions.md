@@ -9,7 +9,7 @@ runtimes with a `bootstrap` executable. No container engine is needed.
 | Google Cloud Functions | Upload URL or a Cloud Storage object | The function's `run.app` and `cloudfunctions.net` URLs; Pub/Sub event triggers (CloudEvents) |
 | Azure Functions | Kudu zip deploy or OneDeploy | HTTP triggers on `<app>.azurewebsites.net/api/<route>` |
 | IBM Code Engine | Inline code or a zip | The function's `codeengine.appdomain.cloud` URL |
-| OCI Functions | Image reference (not run) | `InvokeFunction` returns the request body |
+| OCI Functions | Image reference (not run), or a pre-built function with a `data:` URL as its source | `InvokeFunction` runs `data:` URL sources; for images it returns the request body |
 
 To reach a function's own hostname, route it to MCLE (for example with `mcle tf`'s proxy or
 the [DNS server](networking.md#dns)), or send the request to MCLE with the hostname in the
