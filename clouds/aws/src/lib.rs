@@ -206,6 +206,10 @@ impl CloudAdapter for AwsAdapter {
             action: body.get("Action").and_then(Value::as_str),
             service_hint: if head.path.starts_with(HTTP_ENDPOINTS) {
                 Some("httpendpoints")
+            } else if is_classic_elb(head, body) {
+                // Classic ELB shares `elasticloadbalancing` with ELBv2, which must not
+                // answer for it.
+                Some("elb")
             } else {
                 signing_service(head)
             },
@@ -213,7 +217,7 @@ impl CloudAdapter for AwsAdapter {
     }
 
     fn principal(&self, head: &RequestHead) -> Principal {
-        let account = self.host.config().aws_account;
+        let configured = self.host.config().aws_account;
         match head.header("authorization").and_then(parse_sigv4) {
             Some(s) => {
                 let session = sessions::lookup(&self.host, &s.access_key).or_else(|| {
@@ -230,6 +234,9 @@ impl CloudAdapter for AwsAdapter {
                         tags: vec![],
                     })
                 });
+                let account = numeric_account(&s.access_key)
+                    .filter(|_| session.is_none())
+                    .map_or(configured, str::to_string);
                 Principal {
                     cloud: Some(CloudId::AWS),
                     id: session
@@ -255,11 +262,29 @@ impl CloudAdapter for AwsAdapter {
                     }),
                 }
             }
-            None => Principal {
-                cloud: Some(CloudId::AWS),
-                account: Some(account),
-                ..Principal::anonymous()
-            },
+            None => {
+                let mut p = Principal {
+                    cloud: Some(CloudId::AWS),
+                    account: Some(configured.clone()),
+                    ..Principal::anonymous()
+                };
+                // Presigned URLs and SigV2 requests stay anonymous to IAM, but must reach the
+                // signer's account.
+                if let Some((key, region)) = presigned_credential(&head.query).or_else(|| {
+                    let key = head.header("authorization").and_then(sigv2_access_key)?;
+                    Some((key, None))
+                }) {
+                    let account = sessions::lookup(&self.host, key)
+                        .map(|x| x.account)
+                        .or_else(|| keys::lookup(&self.host, key).map(|k| k.account))
+                        .or_else(|| numeric_account(key).map(str::to_string));
+                    if let Some(a) = account.filter(|a| *a != configured) {
+                        p.account = Some(a);
+                        p.region = region.map(str::to_string);
+                    }
+                }
+                p
+            }
         }
     }
 
@@ -456,6 +481,41 @@ fn signing_service(head: &RequestHead) -> Option<&str> {
         .filter(|s| !s.is_empty() && !s.contains('%'))
 }
 
+/// An access key id of exactly 12 digits names the account it acts in.
+fn numeric_account(access_key: &str) -> Option<&str> {
+    (access_key.len() == 12 && access_key.bytes().all(|b| b.is_ascii_digit())).then_some(access_key)
+}
+
+/// Access key id of a SigV2 `Authorization: AWS <key>:<signature>` header.
+fn sigv2_access_key(authorization: &str) -> Option<&str> {
+    Some(authorization.strip_prefix("AWS ")?.split_once(':')?.0)
+}
+
+/// Access key id of a presigned URL, and its region when the signature names one (SigV4's
+/// `X-Amz-Credential`; SigV2 gives only `AWSAccessKeyId`).
+fn presigned_credential(query: &str) -> Option<(&str, Option<&str>)> {
+    let param = |name: &str| query.split('&').find_map(|kv| kv.strip_prefix(name));
+    let Some(cred) = param("X-Amz-Credential=") else {
+        return param("AWSAccessKeyId=").map(|key| (key, None));
+    };
+    let sep = if cred.contains('/') { "/" } else { "%2F" };
+    let mut parts = cred.split(sep);
+    let key = parts.next()?;
+    Some((key, parts.nth(1)))
+}
+
+/// The `Version` of the classic Elastic Load Balancing query API (ELBv2 is `2015-12-01`).
+const CLASSIC_ELB_VERSION: &str = "2012-06-01";
+
+fn is_classic_elb(head: &RequestHead, body: &Value) -> bool {
+    signing_service(head) == Some("elasticloadbalancing")
+        && (body["Version"].as_str() == Some(CLASSIC_ELB_VERSION)
+            || head
+                .query
+                .split('&')
+                .any(|kv| kv.strip_prefix("Version=") == Some(CLASSIC_ELB_VERSION)))
+}
+
 const HTTP_ENDPOINTS: &str = "/_aws-http/";
 
 /// The host (lower case, without port) when it names a load balancer or a Lambda function URL:
@@ -514,6 +574,9 @@ fn virtual_bucket(host: &str, signed_s3: bool) -> Option<(String, String)> {
 
 /// RPC protocols are told apart by their headers; REST services keep their manifest protocol.
 fn request_protocol<'a>(head: &RequestHead, manifest: &'a str) -> &'a str {
+    if manifest.is_empty() {
+        return unrouted_protocol(head);
+    }
     if !matches!(
         manifest,
         "awsJson1_0" | "awsJson1_1" | "awsQuery" | "rpcv2Cbor"
@@ -539,6 +602,29 @@ fn request_protocol<'a>(head: &RequestHead, manifest: &'a str) -> &'a str {
         "awsQuery"
     } else {
         manifest
+    }
+}
+
+/// The error format for a request no service matched: a signed query or CBOR client cannot
+/// parse the JSON everyone else gets.
+fn unrouted_protocol(head: &RequestHead) -> &'static str {
+    let Some(service) = signing_service(head) else {
+        return "";
+    };
+    let ct = head.header("content-type").unwrap_or("");
+    if head.header("smithy-protocol") == Some("rpc-v2-cbor") {
+        "rpcv2Cbor"
+    } else if head.header("x-amz-target").is_none()
+        && (ct.starts_with("application/x-www-form-urlencoded")
+            || (head.method == "GET" && head.query.contains("Action=")))
+    {
+        if service == "ec2" {
+            "ec2Query"
+        } else {
+            "awsQuery"
+        }
+    } else {
+        ""
     }
 }
 
@@ -626,5 +712,42 @@ mod tests {
         assert_eq!(signing_service(&q), Some("sqs"));
         assert_eq!(signing_service(&head(Some("Bearer x"), "")), None);
         assert_eq!(signing_service(&head(None, "")), None);
+    }
+
+    #[test]
+    fn classic_elb_is_told_apart_by_version() {
+        let mut h = head(Some("AWS4-HMAC-SHA256 Credential=test/20261222/us-east-1/elasticloadbalancing/aws4_request, SignedHeaders=host, Signature=x"), "");
+        let v = |v: &str| serde_json::json!({ "Version": v });
+        assert!(is_classic_elb(&h, &v("2012-06-01")));
+        assert!(!is_classic_elb(&h, &v("2015-12-01")));
+        h.query = "Action=DescribeTags&Version=2012-06-01".into();
+        assert!(is_classic_elb(&h, &Value::Null));
+    }
+
+    #[test]
+    fn numeric_access_keys_and_presigned_credentials() {
+        assert_eq!(numeric_account("123456789012"), Some("123456789012"));
+        for k in ["test", "12345678901", "1234567890123", "AKIA12345678"] {
+            assert_eq!(numeric_account(k), None, "{k}");
+        }
+        for q in [
+            "X-Amz-Credential=123456789012%2F20261222%2Feu-west-1%2Fs3%2Faws4_request",
+            "a=b&X-Amz-Credential=123456789012/20261222/eu-west-1/s3/aws4_request",
+        ] {
+            assert_eq!(
+                presigned_credential(q),
+                Some(("123456789012", Some("eu-west-1")))
+            );
+        }
+        assert_eq!(
+            presigned_credential("AWSAccessKeyId=123456789012&Signature=x"),
+            Some(("123456789012", None))
+        );
+        assert_eq!(presigned_credential("a=b"), None);
+        assert_eq!(
+            sigv2_access_key("AWS 123456789012:sig="),
+            Some("123456789012")
+        );
+        assert_eq!(sigv2_access_key("AWS4-HMAC-SHA256 Credential=x"), None);
     }
 }

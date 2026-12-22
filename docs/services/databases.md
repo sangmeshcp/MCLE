@@ -155,6 +155,9 @@ endpoints on port 8111. Nothing listens on those endpoints: point the DAX client
 DynamoDB endpoint instead. Only `query-ttl-millis` and `record-ttl-millis` can be set in a
 parameter group.
 
+DocumentDB and Neptune clients sign as `rds` and share its API, so MCLE's RDS operations answer
+them, and the report lists their calls under `rds`.
+
 ## Databases and caches
 
 RDS, ElastiCache, Azure Cache for Redis, Azure Database for PostgreSQL, Azure SQL, Memorystore

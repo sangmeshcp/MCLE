@@ -5,6 +5,7 @@ pub mod gen;
 
 use mcle_cloud_azure::{lro_headers, DEFAULT_SUBSCRIPTION, DEFAULT_TENANT};
 use mcle_engine_crud::CrudEngine;
+use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
     CloudAdapter, CloudError, CloudId, CrudRecord, CrudTarget, Host, LroBehavior, LroState, OpId,
     OpInput, OpMeta, OpOutput, RequestContext, RouteTable, ServiceFacade, ServiceManifest,
@@ -409,6 +410,12 @@ impl Arm {
         };
         match op {
             RESOURCES_CREATE_OR_UPDATE => {
+                if pp
+                    .type_name()
+                    .eq_ignore_ascii_case("Microsoft.Resources/deployments")
+                {
+                    reject_template(&input.body)?;
+                }
                 let mut body = input.body.as_object().cloned().unwrap_or_default();
                 body.insert("id".into(), Value::String(display_id));
                 body.insert(
@@ -452,6 +459,26 @@ impl Arm {
             _ => Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         }
     }
+}
+
+/// Templates are not expanded yet, so a deployment that would create resources must fail
+/// rather than report success. An empty template creates nothing and is stored.
+fn reject_template(body: &Value) -> Result<(), CloudError> {
+    let props = &body["properties"];
+    // `resources` is an array, or an object in `languageVersion` 2.0 templates.
+    let has_resources = match &props["template"]["resources"] {
+        Value::Array(a) => !a.is_empty(),
+        Value::Object(o) => !o.is_empty(),
+        _ => false,
+    };
+    if has_resources || !props["templateLink"].is_null() {
+        return Err(CloudError::new(
+            ErrorKind::NotImplemented,
+            "MCLE does not implement ARM template deployment; create the resources with their \
+             own API calls",
+        ));
+    }
+    Ok(())
 }
 
 #[async_trait::async_trait]

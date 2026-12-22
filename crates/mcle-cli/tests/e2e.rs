@@ -108,6 +108,166 @@ async fn coverage_report_and_strict_violations() {
     assert!(junit.contains("failures=\"1\""));
 }
 
+const FORM: (&str, &str) = ("content-type", "application/x-www-form-urlencoded");
+
+fn sigv4(key: &str, service: &str) -> String {
+    format!("AWS4-HMAC-SHA256 Credential={key}/20261222/us-east-1/{service}/aws4_request, SignedHeaders=host, Signature=x")
+}
+
+/// Every recorded call as `cloud/service/op level`.
+async fn recorded(s: &TestServer) -> Vec<String> {
+    let report = s.report().await;
+    let s = |v: &Value| v.as_str().unwrap().to_string();
+    report["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| {
+            format!(
+                "{}/{}/{} {}",
+                s(&e["cloud"]),
+                s(&e["service"]),
+                s(&e["op"]),
+                s(&e["level"])
+            )
+        })
+        .collect()
+}
+
+#[tokio::test]
+async fn unmodelled_services_are_not_answered_by_a_neighbour() {
+    let s = all(IamMode::Off).await;
+    let auth = sigv4("test", "apigateway");
+    let r = s
+        .request("GET", "/restapis", &[("authorization", &auth)], "")
+        .await;
+    assert_eq!(
+        (r.status, r.json()["__type"].clone()),
+        (501, json!("NotImplementedException"))
+    );
+    let auth = sigv4("test", "elasticloadbalancing");
+    let form = [("authorization", auth.as_str()), FORM];
+    let classic = "Action=DescribeLoadBalancers&Version=2012-06-01";
+    let r = s.request("POST", "/", &form, classic).await;
+    assert_eq!(r.status, 501);
+    assert!(r.text().contains("<Code>NotImplementedException</Code>"));
+    let v2 = "Action=DescribeLoadBalancers&Version=2015-12-01";
+    assert_eq!(s.request("POST", "/", &form, v2).await.status, 200);
+    let r = s
+        .request(
+            "GET",
+            "/v1/projects/p/locations/us-central1/clusters",
+            &[("host", "managedkafka.googleapis.com")],
+            "",
+        )
+        .await;
+    assert_eq!(r.json()["error"]["status"], "UNIMPLEMENTED");
+    let calls = recorded(&s).await;
+    assert_eq!(calls[0], "aws/apigateway/<unknown> L0");
+    assert_eq!(calls[1], "aws/elb/DescribeLoadBalancers L0");
+    assert!(calls[2].starts_with("aws/elbv2/"));
+    assert_eq!(calls[3], "gcp/managedkafka/<unknown> L0");
+}
+
+#[tokio::test]
+async fn unrouted_errors_follow_the_callers_protocol() {
+    let s = all(IamMode::Off).await;
+    let auth = sigv4("test", "cloudformation");
+    let body = "Action=ListStacks&Version=2010-05-15";
+    let r = s
+        .request("POST", "/", &[("authorization", &auth), FORM], body)
+        .await;
+    assert!(r.header("content-type").unwrap().starts_with("text/xml"));
+    assert!(r.text().starts_with("<ErrorResponse>"));
+    // Unsigned requests keep JSON.
+    let r = s.request("POST", "/", &[FORM], "Action=Nope").await;
+    assert_eq!(r.json()["__type"], "NotImplementedException");
+}
+
+#[tokio::test]
+async fn grpc_is_unimplemented_in_the_callers_protocol() {
+    let s = all(IamMode::Off).await;
+    for (ct, header) in [
+        ("application/grpc", "x-goog-api-client"),
+        ("application/grpc+proto", "x-goog-api-client"),
+    ] {
+        let r = s
+            .request(
+                "POST",
+                "/google.pubsub.v1.Publisher/CreateTopic",
+                &[("content-type", ct), (header, "gl-python")],
+                vec![0u8, 0, 0, 0, 1, 10],
+            )
+            .await;
+        assert_eq!((r.status, r.header("grpc-status")), (200, Some("12")));
+        assert!(r.header("grpc-message").unwrap().contains("REST transport"));
+        assert!(r.body.is_empty());
+    }
+    assert_eq!(
+        recorded(&s).await[0],
+        "gcp/google.pubsub.v1.Publisher/CreateTopic L0"
+    );
+}
+
+#[tokio::test]
+async fn arm_template_deployments_do_not_fake_success() {
+    let s = all(IamMode::Off).await;
+    let rg = "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg";
+    let api = "?api-version=2021-04-01";
+    s.json(
+        "PUT",
+        &format!("{rg}{api}"),
+        &[],
+        &json!({"location": "eastus"}),
+    )
+    .await;
+    let deployment = format!("{rg}/providers/Microsoft.Resources/deployments/d{api}");
+    let template = json!({"properties": {"mode": "Incremental", "template": {"resources": [{"type": "Microsoft.Storage/storageAccounts"}]}}});
+    let r = s.json("PUT", &deployment, &[], &template).await;
+    assert_eq!(
+        (r.status, r.json()["error"]["code"].clone()),
+        (501, json!("NotImplemented"))
+    );
+    assert_eq!(
+        s.json("GET", &deployment, &[], &Value::Null).await.status,
+        404
+    );
+    let linked = json!({"properties": {"templateLink": {"uri": "https://example.com/t.json"}}});
+    assert_eq!(s.json("PUT", &deployment, &[], &linked).await.status, 501);
+    let symbolic = json!({"properties": {"template": {"resources": {"a": {}}}}});
+    assert_eq!(s.json("PUT", &deployment, &[], &symbolic).await.status, 501);
+    let empty = json!({"properties": {"mode": "Incremental", "template": {"resources": []}}});
+    let r = s.json("PUT", &deployment, &[], &empty).await;
+    assert_eq!(r.json()["properties"]["provisioningState"], "Succeeded");
+}
+
+#[tokio::test]
+async fn twelve_digit_access_keys_select_the_account() {
+    let s = all(IamMode::Enforce).await;
+    let call = |key: &'static str, action: &'static str| {
+        let s = &s;
+        async move {
+            let auth = sigv4(key, "sqs");
+            let target = format!("AmazonSQS.{action}");
+            s.request(
+                "POST",
+                "/",
+                &[
+                    ("authorization", auth.as_str()),
+                    ("x-amz-target", &target),
+                    ("content-type", "application/x-amz-json-1.0"),
+                ],
+                r#"{"QueueName":"q"}"#,
+            )
+            .await
+        }
+    };
+    assert_eq!(call("111111111111", "CreateQueue").await.status, 200);
+    assert_eq!(call("111111111111", "GetQueueUrl").await.status, 200);
+    assert_eq!(call("222222222222", "GetQueueUrl").await.status, 404);
+    assert_eq!(call("test", "GetQueueUrl").await.status, 404);
+}
+
 #[tokio::test]
 async fn fault_injection() {
     let s = all(IamMode::Off).await;

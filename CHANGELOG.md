@@ -7,6 +7,22 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Changed
+
+- **A service MCLE does not have now says so** (RFC 0006). A call signed for, or addressed to,
+  an unmodelled service (for example `apigateway`, classic `elb` or
+  `managedkafka.googleapis.com`) returns a native not-implemented error and is reported as L0,
+  instead of being answered by a similar service. `--strict` now fails such runs.
+- **ARM template deployments** with resources now fail as not implemented; they used to report
+  success and create nothing.
+- **A 12-digit AWS access key id selects that account.**
+
+### Fixed
+
+- Unrouted requests from AWS query and CBOR clients get an error in their own format.
+- gRPC requests get `grpc-status: 12` (UNIMPLEMENTED) and an L0 report entry, instead of HTTP
+  400.
+
 ### Added
 
 - **Documentation site** at <https://sangmeshcp.github.io/MCLE/>, built from `docs/` and

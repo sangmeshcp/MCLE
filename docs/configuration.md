@@ -114,6 +114,17 @@ The decision records describe how each cloud is evaluated:
 - Enforcement and resource policies: [0025](decisions/0025-iam-enforce.md)
 - Guardrails and conditions: [0026](decisions/0026-iam-guardrails.md)
 
+## AWS accounts
+
+Requests act in account `000000000000`. An access key id of exactly 12 digits, with any secret,
+acts in that account instead, so two such keys see separate resources:
+
+```sh
+AWS_ACCESS_KEY_ID=111111111111 aws sqs create-queue --queue-name jobs
+```
+
+Keys created with IAM and `AssumeRole` credentials keep the account they were issued in.
+
 ## Determinism
 
 Use `--seed` and `--clock fixed:...` together for reproducible tests. Generated IDs, ARNs,

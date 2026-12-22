@@ -149,8 +149,30 @@ pub fn api_host(head: &RequestHead) -> Option<&str> {
     if head.header("metadata-flavor").is_some() || host == "metadata.google.internal" {
         return Some("metadata");
     }
-    host.strip_suffix(".googleapis.com")
-        .filter(|h| !h.contains('.') && *h != "www")
+    let name = host.strip_suffix(".googleapis.com")?;
+    // `<service>.<region>.rep` and `<service>.mtls` name the service first; other dotted
+    // names are not service endpoints (`<bucket>.storage`).
+    let label = match name.split_once('.') {
+        None => Some(name),
+        Some((first, rest)) => (rest == "mtls" || rest.ends_with(".rep")).then_some(first),
+    };
+    label
+        .map(service_label)
+        // Shared front doors name no service.
+        .filter(|h| !matches!(*h, "www" | "content" | "private" | "restricted"))
+}
+
+/// The service in a `googleapis.com` label, without the `content-` prefix of browser clients
+/// or the `<region>-` prefix of regional endpoints (`us-central1-run`).
+fn service_label(label: &str) -> &str {
+    let label = label.strip_prefix("content-").unwrap_or(label);
+    let mut parts = label.splitn(3, '-');
+    match (parts.next(), parts.next(), parts.next()) {
+        (Some(_), Some(zone), Some(service)) if zone.ends_with(|c: char| c.is_ascii_digit()) => {
+            service
+        }
+        _ => label,
+    }
 }
 
 impl CloudAdapter for GcpAdapter {
@@ -684,6 +706,35 @@ fn to_camel(s: &str) -> String {
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn hosts_name_their_service() {
+        let hint = |h: &str| {
+            let head = RequestHead {
+                host: h.into(),
+                ..RequestHead::default()
+            };
+            api_host(&head).map(str::to_string)
+        };
+        for (host, service) in [
+            ("managedkafka.googleapis.com", "managedkafka"),
+            ("oauth2.googleapis.com", "oauth2"),
+            ("us-central1-run.googleapis.com", "run"),
+            ("content-storage.googleapis.com", "storage"),
+            ("logging.us-central1.rep.googleapis.com", "logging"),
+            ("storage.mtls.googleapis.com", "storage"),
+        ] {
+            assert_eq!(hint(host).as_deref(), Some(service), "{host}");
+        }
+        for host in [
+            "www.googleapis.com",
+            "private.googleapis.com",
+            "bucket.storage.googleapis.com",
+            "localhost",
+        ] {
+            assert_eq!(hint(host), None, "{host}");
+        }
+    }
 
     #[test]
     fn helpers() {
