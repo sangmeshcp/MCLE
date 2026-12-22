@@ -1,7 +1,6 @@
 // Pub/Sub message -> Cloud Function -> Cloud Storage object, against MCLE.
 //
-// MCLE serves Google Cloud over REST only, not gRPC: the clients use their REST
-// transport (`fallback: true`).
+// The clients use their REST transport (`fallback: true`), which MCLE serves for all of them.
 //
 // Run: mcle run --strict=L2 -- node main.js
 import assert from "node:assert/strict";

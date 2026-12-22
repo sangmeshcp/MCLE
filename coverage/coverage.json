@@ -7605,6 +7605,7 @@
     {"cloud": "gcp", "service": "pubsub", "operation": "projects.subscriptions.pull", "level": "L2"},
     {"cloud": "gcp", "service": "pubsub", "operation": "projects.subscriptions.seek", "level": "L0"},
     {"cloud": "gcp", "service": "pubsub", "operation": "projects.subscriptions.setIamPolicy", "level": "L2"},
+    {"cloud": "gcp", "service": "pubsub", "operation": "projects.subscriptions.streamingPull", "level": "L2"},
     {"cloud": "gcp", "service": "pubsub", "operation": "projects.subscriptions.testIamPermissions", "level": "L2"},
     {"cloud": "gcp", "service": "pubsub", "operation": "projects.topics.create", "level": "L2"},
     {"cloud": "gcp", "service": "pubsub", "operation": "projects.topics.delete", "level": "L2"},

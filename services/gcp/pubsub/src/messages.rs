@@ -15,7 +15,7 @@ pub(crate) fn not_found(what: &str) -> CloudError {
     CloudError::not_found(format!("Resource not found (resource={what}).")).with_code("NOT_FOUND")
 }
 
-fn invalid(msg: impl Into<String>) -> CloudError {
+pub(crate) fn invalid(msg: impl Into<String>) -> CloudError {
     CloudError::invalid(msg).with_code("INVALID_ARGUMENT")
 }
 
@@ -66,7 +66,11 @@ impl PubSub {
     }
 
     /// The subscription's queue, created or brought in line with its settings.
-    fn queue(&self, ctx: &RequestContext, sub: &CrudRecord) -> Result<String, CloudError> {
+    pub(crate) fn queue(
+        &self,
+        ctx: &RequestContext,
+        sub: &CrudRecord,
+    ) -> Result<String, CloudError> {
         let k = key(&sub.id);
         let want = config(&sub.body);
         let sb = &ctx.sandbox;
@@ -162,29 +166,19 @@ impl PubSub {
             }
             return Ok(json!({"messageIds": ids}));
         }
-        let sub = self
-            .record(ctx, "subscription", name)
-            .ok_or_else(|| not_found(short(name)))?;
+        let sub = self.subscription(ctx, name)?;
         let k = self.queue(ctx, &sub)?;
         let sb = &ctx.sandbox;
         match op {
             "projects.subscriptions.pull" => self.pull(ctx, &sub, &k, &input.body).await,
             "projects.subscriptions.acknowledge" => {
-                for id in ack_ids(&input.body)? {
-                    let _ = self.queues.delete(sb, &k, &id);
-                }
+                self.ack(ctx, &k, &ack_ids(&input.body)?);
                 Ok(json!({}))
             }
             "projects.subscriptions.modifyAckDeadline" => {
                 let secs = input.body["ackDeadlineSeconds"].as_u64().unwrap_or(0);
-                if secs > 600 {
-                    return Err(invalid(format!(
-                        "Invalid ack deadline given: {secs}. The ack deadline must be between 0 and 600 seconds."
-                    )));
-                }
-                for id in ack_ids(&input.body)? {
-                    let _ = self.queues.change_visibility(sb, &k, &id, secs);
-                }
+                check_deadline(secs)?;
+                self.modify_deadline(ctx, &k, &ack_ids(&input.body)?, secs);
                 Ok(json!({}))
             }
             "projects.subscriptions.modifyPushConfig" => {
@@ -198,6 +192,63 @@ impl PubSub {
             }
             _ => Err(CloudError::not_implemented("pubsub", op)),
         }
+    }
+
+    pub(crate) fn subscription(
+        &self,
+        ctx: &RequestContext,
+        name: &str,
+    ) -> Result<CrudRecord, CloudError> {
+        self.record(ctx, "subscription", name)
+            .ok_or_else(|| not_found(short(name)))
+    }
+
+    pub(crate) fn ack(&self, ctx: &RequestContext, k: &str, ids: &[String]) {
+        for id in ids {
+            let _ = self.queues.delete(&ctx.sandbox, k, id);
+        }
+    }
+
+    pub(crate) fn modify_deadline(&self, ctx: &RequestContext, k: &str, ids: &[String], secs: u64) {
+        for id in ids {
+            let _ = self.queues.change_visibility(&ctx.sandbox, k, id, secs);
+        }
+    }
+
+    /// Leases up to `max` messages for `visibility` seconds (the subscription's ack deadline
+    /// when `None`), in `ReceivedMessage` form. Messages past their delivery attempts move to
+    /// the dead letter topic instead.
+    pub(crate) fn lease(
+        &self,
+        ctx: &RequestContext,
+        sub: &CrudRecord,
+        k: &str,
+        max: usize,
+        visibility: Option<u64>,
+    ) -> Result<Vec<Value>, CloudError> {
+        let dead = &sub.body["deadLetterPolicy"];
+        let dead_topic = dead["deadLetterTopic"].as_str().filter(|t| !t.is_empty());
+        let max_attempts = dead["maxDeliveryAttempts"].as_u64().unwrap_or(5) as u32;
+        let got = self
+            .queues
+            .receive(&ctx.sandbox, k, max, visibility)
+            .map_err(engine_err)?;
+        let mut out = Vec::new();
+        for m in got {
+            if let Some(t) = dead_topic.filter(|_| m.receives > max_attempts) {
+                let _ = self.queues.delete_id(&ctx.sandbox, k, &m.id);
+                if let Ok(v) = serde_json::from_str::<Value>(&m.body) {
+                    let _ = self.publish(
+                        ctx,
+                        t,
+                        json!({"data": v["data"], "attributes": v["attributes"], "orderingKey": v["orderingKey"]}),
+                    );
+                }
+                continue;
+            }
+            out.push(received(&m, dead_topic.is_some()));
+        }
+        Ok(out)
     }
 
     pub(crate) fn publish(
@@ -337,30 +388,9 @@ impl PubSub {
             return Err(invalid("maxMessages must be positive."));
         }
         let wait = !body["returnImmediately"].as_bool().unwrap_or(false);
-        let dead = &sub.body["deadLetterPolicy"];
-        let dead_topic = dead["deadLetterTopic"].as_str().filter(|t| !t.is_empty());
-        let max_attempts = dead["maxDeliveryAttempts"].as_u64().unwrap_or(5) as u32;
         let mut tries = 0;
         loop {
-            let got = self
-                .queues
-                .receive(&ctx.sandbox, k, max as usize, None)
-                .map_err(engine_err)?;
-            let mut out = Vec::new();
-            for m in got {
-                if let Some(t) = dead_topic.filter(|_| m.receives > max_attempts) {
-                    let _ = self.queues.delete_id(&ctx.sandbox, k, &m.id);
-                    if let Ok(v) = serde_json::from_str::<Value>(&m.body) {
-                        let _ = self.publish(
-                            ctx,
-                            t,
-                            json!({"data": v["data"], "attributes": v["attributes"], "orderingKey": v["orderingKey"]}),
-                        );
-                    }
-                    continue;
-                }
-                out.push(received(&m, dead_topic.is_some()));
-            }
+            let out = self.lease(ctx, sub, k, max as usize, None)?;
             tries += 1;
             if !out.is_empty() || !wait || tries >= 20 {
                 return Ok(if out.is_empty() {
@@ -381,6 +411,15 @@ fn received(m: &Message, attempts: bool) -> Value {
         r["deliveryAttempt"] = json!(m.receives);
     }
     r
+}
+
+pub(crate) fn check_deadline(secs: u64) -> Result<(), CloudError> {
+    if secs > 600 {
+        return Err(invalid(format!(
+            "Invalid ack deadline given: {secs}. The ack deadline must be between 0 and 600 seconds."
+        )));
+    }
+    Ok(())
 }
 
 fn ack_ids(body: &Value) -> Result<Vec<String>, CloudError> {

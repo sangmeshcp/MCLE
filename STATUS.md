@@ -109,7 +109,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Monitoring dashboards (v1)](#gcp-monitoringv1) | T2 | generic | 18 | 13 | 5 | 0 | 0 | 18/18 |
 | gcp | [OAuth 2.0 token endpoint](#gcp-oauth2) | T0 | custom | 3 | 0 | 0 | 3 | 0 | 3/3 |
 | gcp | [Parameter Manager](#gcp-parametermanager) | T0 | custom | 24 | 13 | 0 | 11 | 0 | 24/24 |
-| gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 46 | 25 | 0 | 21 | 0 | 46/46 |
+| gcp | [Pub/Sub](#gcp-pubsub) | T0 | custom | 47 | 25 | 0 | 22 | 0 | 47/47 |
 | gcp | [Memorystore for Redis](#gcp-redis) | T0 | custom | 47 | 41 | 0 | 6 | 0 | 47/47 |
 | gcp | [Cloud Run](#gcp-run) | T0 | custom | 60 | 52 | 0 | 8 | 0 | 60/60 |
 | gcp | [Cloud Run Admin API v1](#gcp-runv1) | T0 | custom | 76 | 73 | 0 | 3 | 0 | 76/76 |
@@ -8484,6 +8484,7 @@ Pub/Sub — `mcle-svc-gcp-pubsub` — spec `specs/gcp/api/pubsub.v1.json` (disco
 | `projects.subscriptions.pull` | L2 | ✔ | `pubsub.subscriptions.pull` | custom | none | data |
 | `projects.subscriptions.seek` | L0 | — | `pubsub.subscriptions.seek` | — | none | control |
 | `projects.subscriptions.setIamPolicy` | L2 | ✔ | `pubsub.subscriptions.setIamPolicy` | custom | none | control |
+| `projects.subscriptions.streamingPull` | L2 | ✔ | `pubsub.subscriptions.pull` | custom | none | data |
 | `projects.subscriptions.testIamPermissions` | L2 | ✔ | `pubsub.subscriptions.testIamPermissions` | custom | none | control |
 | `projects.topics.create` | L2 | ✔ | `pubsub.topics.create` | topic:Create | none | control |
 | `projects.topics.delete` | L2 | ✔ | `pubsub.topics.delete` | topic:Delete | none | control |

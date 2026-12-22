@@ -10,10 +10,14 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 
 /// gRPC services served by transcoding, with the MCLE service that answers them.
-const SERVED: &[(&str, &str)] = &[(
-    "google.cloud.secretmanager.v1.SecretManagerService",
-    "secretmanager",
-)];
+const SERVED: &[(&str, &str)] = &[
+    (
+        "google.cloud.secretmanager.v1.SecretManagerService",
+        "secretmanager",
+    ),
+    ("google.pubsub.v1.Publisher", "pubsub"),
+    ("google.pubsub.v1.Subscriber", "pubsub"),
+];
 
 /// Served methods with no REST route, answered `UNIMPLEMENTED`.
 const UNSUPPORTED: &[&str] = &[];
@@ -138,4 +142,47 @@ async fn secret_manager_responses_survive_protobuf() {
         policy,
     )
     .await;
+}
+
+#[tokio::test]
+async fn pubsub_responses_survive_protobuf() {
+    let s = server().await;
+    let (_, api) = gcp(&s);
+    let p = |name: &str| format!("google.pubsub.v1.Publisher/{name}");
+    let c = |name: &str| format!("google.pubsub.v1.Subscriber/{name}");
+    let topic = "/v1/projects/p/topics/t";
+    let sub = "/v1/projects/p/subscriptions/s";
+    let none = Value::Null;
+    let full = json!({"labels": {"a": "b"}, "messageRetentionDuration": "3600s"});
+    check(&s, &api, &p("CreateTopic"), "PUT", topic, full).await;
+    let body = json!({"topic": "projects/p/topics/t", "enableMessageOrdering": true,
+        "filter": "attributes.k = \"v\"", "retryPolicy": {"minimumBackoff": "10s"},
+        "deadLetterPolicy": {"deadLetterTopic": "projects/p/topics/t", "maxDeliveryAttempts": 6}});
+    check(&s, &api, &c("CreateSubscription"), "PUT", sub, body).await;
+    let publish =
+        json!({"messages": [{"data": "aGk=", "attributes": {"k": "v"}, "orderingKey": "o"}]});
+    check(
+        &s,
+        &api,
+        &p("Publish"),
+        "POST",
+        &format!("{topic}:publish"),
+        publish,
+    )
+    .await;
+    let pull = json!({"maxMessages": 5, "returnImmediately": true});
+    check(&s, &api, &c("Pull"), "POST", &format!("{sub}:pull"), pull).await;
+    for (method, path) in [
+        (p("GetTopic"), topic.to_string()),
+        (p("ListTopics"), "/v1/projects/p/topics".to_string()),
+        (c("GetSubscription"), sub.to_string()),
+        (
+            c("ListSubscriptions"),
+            "/v1/projects/p/subscriptions".to_string(),
+        ),
+    ] {
+        check(&s, &api, &method, "GET", &path, none.clone()).await;
+    }
+    let update = json!({"topic": {"labels": {"c": "d"}}, "updateMask": "labels"});
+    check(&s, &api, &p("UpdateTopic"), "PATCH", topic, update).await;
 }

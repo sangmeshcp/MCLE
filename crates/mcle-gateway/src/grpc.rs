@@ -1,18 +1,20 @@
 //! gRPC requests (RFC 0008): a unary call becomes the REST request its descriptor describes and
 //! runs through the same pipeline; anything no descriptor serves is answered `UNIMPLEMENTED`.
 
-use crate::pipeline::{Done, Executed};
+use crate::pipeline::{Done, Executed, StreamCall};
 use crate::server::Gateway;
 use bytes::Bytes;
 use http::request::Parts;
 use http::{HeaderMap, HeaderValue, Response};
-use hyper::body::Incoming;
+use hyper::body::{Frame, Incoming};
 use mcle_core::coverage::CoverageEntry;
 use mcle_grpc::{Api, Code, Encoding, GrpcBody, MessageReader, Status};
+use mcle_sdk::error::ErrorKind;
 use mcle_sdk::io::{Body, RequestHead};
-use mcle_sdk::{CloudAdapter, FidelityLevel, Plane};
+use mcle_sdk::{CloudAdapter, CloudError, FidelityLevel, MessageSink, MessageSource, Plane};
 use std::net::IpAddr;
 use std::sync::Arc;
+use tokio::sync::mpsc;
 
 pub(crate) struct CloudApi {
     pub adapter: Arc<dyn CloudAdapter>,
@@ -100,8 +102,9 @@ fn unimplemented(gw: &Gateway, head: &RequestHead, method: &str) -> Reply {
     let status = Status::new(
         Code::Unimplemented,
         format!(
-            "MCLE does not implement gRPC ({method}); use the client's REST transport with this \
-             endpoint, and unset any *_EMULATOR_HOST variable, which forces gRPC; fidelity L0"
+            "MCLE does not implement the gRPC method {method}; if its service has a REST API, use \
+             the client's REST transport with this endpoint, and unset the service's \
+             *_EMULATOR_HOST variable, which forces gRPC; fidelity L0"
         ),
     );
     let mut reply = failed(None, &status);
@@ -147,11 +150,163 @@ pub(crate) async fn handle(
     let found = apis(gw)
         .iter()
         .find_map(|c| Some((c, c.api.method(&method)?)));
-    let Some((cloud, desc)) = found.filter(|(_, m)| !m.is_streaming() && m.has_http_rule()) else {
+    let Some((cloud, desc)) = found else {
         return unimplemented(gw, &head, &method).into_response();
     };
+    if desc.is_streaming() {
+        let served = gw
+            .plugins
+            .services
+            .iter()
+            .filter(|s| s.manifest().cloud == cloud.adapter.cloud())
+            .find_map(|s| {
+                let found = s.stream_ops().iter().find(|o| o.method == method)?;
+                Some((s.clone(), found.op))
+            });
+        let Some((service, op)) = served else {
+            return unimplemented(gw, &head, &method).into_response();
+        };
+        let call = StreamCall {
+            adapter: cloud.adapter.clone(),
+            service,
+            op,
+            head,
+            request_id: gw.host.ids.uuid().to_string(),
+            secure,
+            peer,
+        };
+        return streaming(gw, method, call, body).into_response();
+    }
+    if !desc.has_http_rule() {
+        return unimplemented(gw, &head, &method).into_response();
+    }
     let call = unary(gw, cloud, desc, head, body, secure, peer);
     call.await.into_response()
+}
+
+/// Response frames buffered before the producer waits for the client to read.
+const STREAM_BUFFER: usize = 4;
+
+struct Source {
+    reader: MessageReader<Incoming>,
+    gw: Arc<Gateway>,
+    method: String,
+}
+
+fn method_of<'a>(gw: &'a Gateway, name: &str) -> Option<(&'a CloudApi, &'a mcle_grpc::Method)> {
+    apis(gw).iter().find_map(|c| Some((c, c.api.method(name)?)))
+}
+
+fn error_of(status: Status) -> CloudError {
+    let (kind, http) = match status.code {
+        Code::InvalidArgument => (ErrorKind::InvalidArgument, 400),
+        Code::ResourceExhausted => (ErrorKind::Throttled, 429),
+        Code::Unimplemented => (ErrorKind::NotImplemented, 501),
+        Code::DeadlineExceeded => (ErrorKind::Internal, 504),
+        Code::Unavailable => (ErrorKind::Internal, 503),
+        _ => (ErrorKind::Internal, 500),
+    };
+    CloudError::new(kind, status.message)
+        .with_code(status.code.name())
+        .with_status(http)
+}
+
+#[async_trait::async_trait]
+impl MessageSource for Source {
+    async fn recv(&mut self) -> Option<Result<serde_json::Value, CloudError>> {
+        let message = match self.reader.next().await {
+            Ok(m) => m?,
+            // The client reset the stream: there is nothing more to read.
+            Err(e) if e.code == Code::Cancelled => return None,
+            Err(e) => return Some(Err(error_of(e))),
+        };
+        let (_, method) = method_of(&self.gw, &self.method)?;
+        Some(method.decode(message).map_err(error_of))
+    }
+}
+
+struct Sink {
+    frames: mpsc::Sender<Frame<Bytes>>,
+    gw: Arc<Gateway>,
+    method: String,
+}
+
+#[async_trait::async_trait]
+impl MessageSink for Sink {
+    async fn send(&mut self, message: serde_json::Value) -> Result<(), CloudError> {
+        let gone = || error_of(Status::new(Code::Cancelled, "the client is gone"));
+        let (_, method) = method_of(&self.gw, &self.method).ok_or_else(gone)?;
+        let encoded = method.encode(message).map_err(error_of)?;
+        self.frames
+            .send(GrpcBody::message_frame(&encoded))
+            .await
+            .map_err(|_| gone())
+    }
+}
+
+/// Answers at once and runs the stream in a task of its own; its status follows in the trailers.
+fn streaming(gw: &Arc<Gateway>, method: String, call: StreamCall, body: Incoming) -> Reply {
+    let head = &call.head;
+    let encoding = match Encoding::from_header(head.header("grpc-encoding")) {
+        Ok(e) => e,
+        Err(status) => return failed(None, &status),
+    };
+    let deadline = head
+        .header("grpc-timeout")
+        .and_then(mcle_grpc::parse_timeout)
+        .and_then(|d| tokio::time::Instant::now().checked_add(d));
+    let adapter = call.adapter.clone();
+    let request_id = (adapter.request_id_header(), call.request_id.clone());
+    let (frames, rx) = mpsc::channel(STREAM_BUFFER);
+    let mut source = Source {
+        reader: MessageReader::new(body, encoding),
+        gw: gw.clone(),
+        method: method.clone(),
+    };
+    let mut sink = Sink {
+        frames: frames.clone(),
+        gw: gw.clone(),
+        method: method.clone(),
+    };
+    let gw = gw.clone();
+    let mut stopping = gw.stopping.subscribe();
+    tokio::spawn(async move {
+        let watched = frames.clone();
+        let stopped = async move {
+            let expired = async {
+                match deadline {
+                    Some(at) => tokio::time::sleep_until(at).await,
+                    None => std::future::pending().await,
+                }
+            };
+            tokio::select! {
+                _ = watched.closed() => Ok(()),
+                _ = stopping.wait_for(|s| *s) => Err(error_of(Status::new(Code::Unavailable, "MCLE is shutting down"))),
+                _ = expired => Err(error_of(Status::new(Code::DeadlineExceeded, "the call's deadline passed"))),
+            }
+        };
+        let end = crate::pipeline::stream(&gw, call, &mut source, &mut sink, stopped).await;
+        let status = match end.result {
+            Ok(()) => Status::new(Code::Ok, ""),
+            Err(e) => {
+                let rendered = adapter.render_error(&end.ctx, &end.ctx.protocol, &e);
+                let envelope = match rendered.body {
+                    Body::Json(v) => v,
+                    _ => serde_json::Value::Null,
+                };
+                Status::from_error(&e, &envelope)
+            }
+        };
+        if let Some((cloud, _)) = method_of(&gw, &method) {
+            let trailers = cloud.api.status_headers(&status);
+            let _ = frames.send(Frame::trailers(trailers)).await;
+        }
+    });
+    Reply {
+        headers: HeaderMap::new(),
+        body: GrpcBody::Stream(rx),
+        request_id: Some(request_id),
+    }
 }
 
 /// Metadata and routing for the REST request that stands for a call.

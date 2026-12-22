@@ -9,8 +9,9 @@ use mcle_core::sandbox::ACCESS_KEY_PREFIX;
 use mcle_sdk::io::RequestHead;
 use mcle_sdk::util::parse_query;
 use mcle_sdk::{
-    AuthzRequest, Body, CloudAdapter, CloudError, FidelityLevel, OpInput, OpMeta, OpOutput, Plane,
-    RequestContext, ResourceExtractor, SandboxId, Scope, ServiceFacade,
+    AuthzRequest, Body, CloudAdapter, CloudError, FidelityLevel, MessageSink, MessageSource,
+    OpInput, OpMeta, OpOutput, Plane, RequestContext, ResourceExtractor, SandboxId, Scope,
+    ServiceFacade,
 };
 use std::sync::Arc;
 
@@ -544,6 +545,223 @@ pub(crate) fn record(
         .resource
         .filter(|_| !crate::requests::extracts_secret(&r.meta.resource));
     gw.record(entry, &r.ctx.principal.id, logged, started);
+}
+
+/// A stream about to open: its context still to be built from the first message.
+pub(crate) struct StreamCall {
+    pub adapter: Arc<dyn CloudAdapter>,
+    pub service: Arc<dyn ServiceFacade>,
+    pub op: mcle_sdk::OpId,
+    /// Metadata of the call.
+    pub head: RequestHead,
+    pub request_id: String,
+    pub secure: bool,
+    pub peer: std::net::IpAddr,
+}
+
+/// Outbound messages pass the fault rules before they reach the wire.
+struct FaultedSink<'a> {
+    gw: &'a Gateway,
+    ctx: &'a RequestContext,
+    meta: &'static OpMeta,
+    resource: Option<&'a str>,
+    inner: &'a mut dyn MessageSink,
+    fault: &'a mut Option<String>,
+    injected_error: &'a mut bool,
+}
+
+#[async_trait::async_trait]
+impl MessageSink for FaultedSink<'_> {
+    async fn send(&mut self, message: serde_json::Value) -> Result<(), CloudError> {
+        if let Some(f) = check_fault(self.gw, self.ctx, self.meta, self.resource) {
+            *self.fault = Some(f.label.clone());
+            if f.latency_ms > 0 {
+                tokio::time::sleep(std::time::Duration::from_millis(f.latency_ms)).await;
+            }
+            if let Some(e) = f.error {
+                *self.injected_error = true;
+                return Err(e);
+            }
+        }
+        self.inner.send(message).await
+    }
+}
+
+/// Messages that must keep naming the resource the stream was authorized for.
+struct PinnedSource<'a> {
+    meta: &'static OpMeta,
+    scope: &'a Scope,
+    resource: Option<&'a str>,
+    first: Option<serde_json::Value>,
+    inner: &'a mut dyn MessageSource,
+}
+
+fn message_resource(meta: &OpMeta, body: &serde_json::Value, scope: &Scope) -> Option<String> {
+    let input = OpInput {
+        body: body.clone(),
+        ..OpInput::default()
+    };
+    resource_of(meta, &input, scope).filter(|r| !r.is_empty())
+}
+
+#[async_trait::async_trait]
+impl MessageSource for PinnedSource<'_> {
+    async fn recv(&mut self) -> Option<Result<serde_json::Value, CloudError>> {
+        if let Some(first) = self.first.take() {
+            return Some(Ok(first));
+        }
+        let message = match self.inner.recv().await? {
+            Ok(m) => m,
+            Err(e) => return Some(Err(e)),
+        };
+        match message_resource(self.meta, &message, self.scope) {
+            Some(named) if self.resource.is_some_and(|r| r != named) => {
+                Some(Err(CloudError::invalid(format!(
+                    "a stream cannot move to another resource ({named})"
+                ))))
+            }
+            _ => Some(Ok(message)),
+        }
+    }
+}
+
+/// How a stream ended, for the adapter to render.
+pub(crate) struct StreamEnd {
+    pub ctx: RequestContext,
+    pub result: Result<(), CloudError>,
+}
+
+/// IAM, faults, layers, dispatch, coverage and the request log for one stream. `stopped`
+/// resolves when the stream has to end from outside: `Ok` if the client went away.
+pub(crate) async fn stream(
+    gw: &Gateway,
+    call: StreamCall,
+    input: &mut dyn MessageSource,
+    output: &mut dyn MessageSink,
+    stopped: impl std::future::Future<Output = Result<(), CloudError>> + Send,
+) -> StreamEnd {
+    let started = std::time::Instant::now();
+    let StreamCall {
+        adapter,
+        service,
+        op,
+        mut head,
+        request_id,
+        secure,
+        peer,
+    } = call;
+    let meta = service.op_meta(op);
+    let principal = adapter.principal(&head);
+    let sandbox = resolve_sandbox(gw, &head, principal.access_key.as_deref());
+    let mut ctx = RequestContext {
+        request_id,
+        sandbox,
+        cloud: adapter.cloud(),
+        service: service.manifest().name.to_string(),
+        op: meta.name.to_string(),
+        principal,
+        scope: fallback_scope(&*adapter),
+        public_base_url: gw.public_base(secure),
+        protocol: "grpc".into(),
+        api_version: None,
+    };
+    let mut stopped = std::pin::pin!(stopped);
+    let first = tokio::select! {
+        m = input.recv() => m,
+        r = &mut stopped => r.err().map(Err),
+    };
+    let first = match first {
+        Some(Ok(m)) => m,
+        // A stream that closes without naming a resource did nothing to record.
+        None => {
+            return StreamEnd {
+                ctx,
+                result: Ok(()),
+            }
+        }
+        Some(Err(e)) => {
+            return StreamEnd {
+                ctx,
+                result: Err(e),
+            }
+        }
+    };
+    let body = OpInput {
+        body: first.clone(),
+        headers: head.headers.clone(),
+        ..OpInput::default()
+    };
+    // Scope is read from the resource's name, as a REST path would carry it.
+    head.path = format!(
+        "/{}",
+        message_resource(meta, &first, &ctx.scope).unwrap_or_default()
+    );
+    ctx.scope = adapter.scope(&head, &ctx.principal, &body);
+    let resource = message_resource(meta, &first, &ctx.scope);
+    let ip = source_ip(&head, peer);
+    let (iam, denied) = authorize(gw, &ctx, meta, resource.as_deref(), &ip);
+    let mut fault = None;
+    let mut injected_error = false;
+    let result = 'run: {
+        if let Some(e) = denied {
+            break 'run Err(e);
+        }
+        if let Some(f) = check_fault(gw, &ctx, meta, resource.as_deref()) {
+            fault = Some(f.label.clone());
+            if f.latency_ms > 0 {
+                tokio::time::sleep(std::time::Duration::from_millis(f.latency_ms)).await;
+            }
+            if let Some(e) = f.error {
+                injected_error = true;
+                break 'run Err(e);
+            }
+        }
+        for l in &gw.plugins.layers {
+            if let Err(e) = l.before(&ctx, meta, &body).await {
+                break 'run Err(e);
+            }
+        }
+        let scope = ctx.scope.clone();
+        let mut source = PinnedSource {
+            meta,
+            scope: &scope,
+            resource: resource.as_deref(),
+            first: Some(first),
+            inner: input,
+        };
+        let mut sink = FaultedSink {
+            gw,
+            ctx: &ctx,
+            meta,
+            resource: resource.as_deref(),
+            inner: output,
+            fault: &mut fault,
+            injected_error: &mut injected_error,
+        };
+        let r = tokio::select! {
+            r = service.dispatch_stream(&ctx, op, &mut source, &mut sink) => r,
+            r = &mut stopped => r,
+        };
+        let after = r.clone().map(|()| OpOutput::empty(200));
+        for l in &gw.plugins.layers {
+            l.after(&ctx, meta, &after).await;
+        }
+        r
+    };
+    record(
+        gw,
+        Recorded {
+            ctx: &ctx,
+            meta,
+            resource: resource.as_deref(),
+            iam,
+            fault,
+            injected_error,
+        },
+        result.as_ref().map(|()| 200),
+        started,
+    );
+    StreamEnd { ctx, result }
 }
 
 async fn run_layers_and_dispatch(

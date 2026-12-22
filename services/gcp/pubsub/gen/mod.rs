@@ -51,21 +51,22 @@ pub mod op {
     pub const PROJECTS_SUBSCRIPTIONS_PULL: OpId = OpId(31);
     pub const PROJECTS_SUBSCRIPTIONS_SEEK: OpId = OpId(32);
     pub const PROJECTS_SUBSCRIPTIONS_SET_IAM_POLICY: OpId = OpId(33);
-    pub const PROJECTS_SUBSCRIPTIONS_TEST_IAM_PERMISSIONS: OpId = OpId(34);
-    pub const PROJECTS_TOPICS_CREATE: OpId = OpId(35);
-    pub const PROJECTS_TOPICS_DELETE: OpId = OpId(36);
-    pub const PROJECTS_TOPICS_GET: OpId = OpId(37);
-    pub const PROJECTS_TOPICS_GET_IAM_POLICY: OpId = OpId(38);
-    pub const PROJECTS_TOPICS_LIST: OpId = OpId(39);
-    pub const PROJECTS_TOPICS_PATCH: OpId = OpId(40);
-    pub const PROJECTS_TOPICS_PUBLISH: OpId = OpId(41);
-    pub const PROJECTS_TOPICS_SET_IAM_POLICY: OpId = OpId(42);
-    pub const PROJECTS_TOPICS_SNAPSHOTS_LIST: OpId = OpId(43);
-    pub const PROJECTS_TOPICS_SUBSCRIPTIONS_LIST: OpId = OpId(44);
-    pub const PROJECTS_TOPICS_TEST_IAM_PERMISSIONS: OpId = OpId(45);
+    pub const PROJECTS_SUBSCRIPTIONS_STREAMING_PULL: OpId = OpId(34);
+    pub const PROJECTS_SUBSCRIPTIONS_TEST_IAM_PERMISSIONS: OpId = OpId(35);
+    pub const PROJECTS_TOPICS_CREATE: OpId = OpId(36);
+    pub const PROJECTS_TOPICS_DELETE: OpId = OpId(37);
+    pub const PROJECTS_TOPICS_GET: OpId = OpId(38);
+    pub const PROJECTS_TOPICS_GET_IAM_POLICY: OpId = OpId(39);
+    pub const PROJECTS_TOPICS_LIST: OpId = OpId(40);
+    pub const PROJECTS_TOPICS_PATCH: OpId = OpId(41);
+    pub const PROJECTS_TOPICS_PUBLISH: OpId = OpId(42);
+    pub const PROJECTS_TOPICS_SET_IAM_POLICY: OpId = OpId(43);
+    pub const PROJECTS_TOPICS_SNAPSHOTS_LIST: OpId = OpId(44);
+    pub const PROJECTS_TOPICS_SUBSCRIPTIONS_LIST: OpId = OpId(45);
+    pub const PROJECTS_TOPICS_TEST_IAM_PERMISSIONS: OpId = OpId(46);
 }
 
-pub static OPS: [OpMeta; 46] = [
+pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.schemas.commit",
         iam_action: IamAction("pubsub.schemas.commit"),
@@ -453,6 +454,17 @@ pub static OPS: [OpMeta; 46] = [
         emits: &[],
         idempotency: Idempotency::None,
         plane: Plane::Control,
+        crud: None,
+    },
+    OpMeta {
+        name: "projects.subscriptions.streamingPull",
+        iam_action: IamAction("pubsub.subscriptions.pull"),
+        resource: ResourceExtractor::BodyField("subscription"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
         crud: None,
     },
     OpMeta {
@@ -882,6 +894,14 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(34),
             matcher: RouteMatch::Rest {
+                method: "GRPC",
+                path: "/google.pubsub.v1.Subscriber/StreamingPull",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(35),
+            matcher: RouteMatch::Rest {
                 method: "POST",
                 path:
                     "/v1/projects/{projectsId}/subscriptions/{subscriptionsId}:testIamPermissions",
@@ -889,7 +909,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(35),
+            op: OpId(36),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}",
@@ -897,17 +917,9 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(36),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/projects/{projectsId}/topics/{topicsId}",
-                query: &[],
-            },
-        },
-        Route {
             op: OpId(37),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}",
                 query: &[],
             },
@@ -916,7 +928,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(38),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v1/projects/{projectsId}/topics/{topicsId}:getIamPolicy",
+                path: "/v1/projects/{projectsId}/topics/{topicsId}",
                 query: &[],
             },
         },
@@ -924,12 +936,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(39),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v1/projects/{projectsId}/topics",
+                path: "/v1/projects/{projectsId}/topics/{topicsId}:getIamPolicy",
                 query: &[],
             },
         },
         Route {
             op: OpId(40),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/projects/{projectsId}/topics",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(41),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}",
@@ -937,7 +957,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(41),
+            op: OpId(42),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}:publish",
@@ -945,7 +965,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(42),
+            op: OpId(43),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}:setIamPolicy",
@@ -953,7 +973,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(43),
+            op: OpId(44),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}/snapshots",
@@ -961,7 +981,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(44),
+            op: OpId(45),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}/subscriptions",
@@ -969,7 +989,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(45),
+            op: OpId(46),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}:testIamPermissions",

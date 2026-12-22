@@ -6,6 +6,7 @@ tier = "T0"
 engines = ["crud", "pubsub", "queue"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = ["`StreamingPull` answers `UNIMPLEMENTED` on a subscription with exactly-once delivery"]
 
 [service.api]
 source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (pubsub/v1)"
@@ -120,3 +121,15 @@ plane = "data"
 custom = true
 level = "L2"
 plane = "data"
+
+# gRPC only, so absent from the Discovery document (RFC 0008). The route matches no HTTP request.
+[extra_ops."projects.subscriptions.streamingPull"]
+method = "GRPC"
+path = "/google.pubsub.v1.Subscriber/StreamingPull"
+iam_action = "pubsub.subscriptions.pull"
+
+[ops."projects.subscriptions.streamingPull"]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:subscription"

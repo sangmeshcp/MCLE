@@ -19,6 +19,30 @@ use std::sync::Arc;
 
 pub use crate::route::{RouteHit, RouteRequest};
 
+/// A streaming method a facade serves itself, having no REST form to transcode to (RFC 0008).
+#[derive(Clone, Copy, Debug)]
+pub struct StreamOp {
+    /// `package.Service/Method`.
+    pub method: &'static str,
+    /// The op whose [`OpMeta`] governs IAM, faults and coverage. Its resource is read from the
+    /// first message.
+    pub op: OpId,
+}
+
+/// The messages a client sends on a stream, in proto3 JSON.
+#[async_trait::async_trait]
+pub trait MessageSource: Send {
+    /// `None` once the client has finished sending. Cancel-safe.
+    async fn recv(&mut self) -> Option<Result<Value, CloudError>>;
+}
+
+/// The messages sent back on a stream, in proto3 JSON.
+#[async_trait::async_trait]
+pub trait MessageSink: Send {
+    /// Waits while the client is not reading. An error ends the stream with that status.
+    async fn send(&mut self, message: Value) -> Result<(), CloudError>;
+}
+
 #[async_trait::async_trait]
 pub trait ServiceFacade: Send + Sync + 'static {
     fn manifest(&self) -> &'static ServiceManifest;
@@ -33,6 +57,21 @@ pub trait ServiceFacade: Send + Sync + 'static {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError>;
+    fn stream_ops(&self) -> &'static [StreamOp] {
+        &[]
+    }
+    /// Runs a stream opened on one of [`ServiceFacade::stream_ops`]. It may be dropped at any
+    /// await point, when the client goes away.
+    async fn dispatch_stream(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: &mut dyn MessageSource,
+        output: &mut dyn MessageSink,
+    ) -> Result<(), CloudError> {
+        let _ = (op, input, output);
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     /// What this service holds that `/_mcle` can show.
     fn inspector(&self) -> Option<&dyn Inspector> {
         None

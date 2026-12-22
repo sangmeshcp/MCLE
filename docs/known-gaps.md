@@ -14,7 +14,7 @@ This page cannot list everything that is missing:
 |---|---|---|---|---|
 | AWS | 38 | 3459 | 2436 | 12 |
 | Azure | 38 | 2031 | 1358 | 112 |
-| Google Cloud | 34 | 2587 | 2107 | 39 |
+| Google Cloud | 34 | 2588 | 2107 | 39 |
 | Oracle Cloud | 26 | 464 | 1 | 15 |
 | IBM Cloud | 26 | 439 | 0 | 89 |
 
@@ -381,6 +381,10 @@ This page cannot list everything that is missing:
 ### Pub/Sub (`gcp/pubsub`)
 
 **L0** (25): `projects.schemas.commit`, `projects.schemas.create`, `projects.schemas.delete`, `projects.schemas.deleteRevision`, `projects.schemas.get`, `projects.schemas.getIamPolicy`, `projects.schemas.list`, `projects.schemas.listRevisions`, `projects.schemas.rollback`, `projects.schemas.setIamPolicy`, `projects.schemas.testIamPermissions`, `projects.schemas.validate`, `projects.schemas.validateMessage`, `projects.snapshots.create`, `projects.snapshots.delete`, `projects.snapshots.get`, `projects.snapshots.getIamPolicy`, `projects.snapshots.list`, `projects.snapshots.patch`, `projects.snapshots.setIamPolicy`, `projects.snapshots.testIamPermissions`, `projects.subscriptions.detach`, `projects.subscriptions.seek`, `projects.topics.snapshots.list`, `projects.topics.subscriptions.list`
+
+**Known differences**
+
+- `StreamingPull` answers `UNIMPLEMENTED` on a subscription with exactly-once delivery
 
 ### Memorystore for Redis (`gcp/redis`)
 

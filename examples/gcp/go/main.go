@@ -1,6 +1,6 @@
 // Pub/Sub message -> Cloud Function -> Cloud Storage object, against MCLE.
 //
-// MCLE serves Google Cloud over REST only, not gRPC: this program uses the REST clients.
+// This program uses the REST clients, which MCLE serves for all of these services.
 //
 // Run: mcle run --strict=L2 -- go run .
 package main
