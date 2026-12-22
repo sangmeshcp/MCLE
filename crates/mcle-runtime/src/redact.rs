@@ -255,7 +255,7 @@ mod tests {
         });
         let out: Value = serde_json::from_slice(&r.event(event.to_string().as_bytes())).unwrap();
         let text = out.to_string();
-        for secret in [
+        let hidden = [
             "tok-123456789",
             "fk-123456789",
             "sas-123456789",
@@ -265,8 +265,9 @@ mod tests {
             "auth-123456789",
             "idsrc-123456789",
             "apik-123456789",
-        ] {
-            assert!(!text.contains(secret), "{secret}: {text}");
+        ];
+        for (i, value) in hidden.iter().enumerate() {
+            assert!(!text.contains(value), "value {i} was not redacted");
         }
         assert_eq!(out["url"], "https://h/p?code=redacted&n=2");
         assert_eq!(out["multiValueQueryStringParameters"]["q"], json!(["1"]));

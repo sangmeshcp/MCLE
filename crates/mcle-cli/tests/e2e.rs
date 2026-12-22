@@ -799,8 +799,9 @@ async fn requests_are_sandbox_scoped_and_hold_no_secrets() {
     };
     let log = get("/_mcle/requests", "one").await;
     let text = log.text();
-    for secret in ["hunter2", "sig123", "sig456", "AKID", "Signature", "other"] {
-        assert!(!text.contains(secret), "{secret} in {text}");
+    let hidden = ["hunter2", "sig123", "sig456", "AKID", "Signature", "other"];
+    for (i, value) in hidden.iter().enumerate() {
+        assert!(!text.contains(value), "value {i} was logged");
     }
     let rows = log.json();
     let ops: Vec<&str> = rows
