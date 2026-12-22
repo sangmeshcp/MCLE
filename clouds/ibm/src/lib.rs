@@ -21,6 +21,7 @@ pub mod cbr;
 pub mod databases;
 pub mod hash;
 pub mod records;
+mod target;
 pub mod tokens;
 pub mod xml;
 

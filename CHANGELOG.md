@@ -35,6 +35,14 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- **IBM Cloud policies scoped to one resource no longer reach the others.** Under `--iam enforce`
+  `serviceInstance`, `resourceType`, `resource`, `region` and `resourceGroupId` are now checked;
+  only `accountId` and `serviceName` were. A policy with an attribute, operator, tag or time
+  condition MCLE cannot judge grants nothing and `/_mcle/iam/explain` names it, and Editor and
+  Operator no longer write access policies. Context-based restriction rules naming an instance or
+  bucket now apply to it. App Configuration, Event Notifications, DNS Services, Code Engine and
+  Databases resources are now shown as paths (`instances/{guid}/environments/{id}`): update fault
+  rules that named a bare id (`docs/decisions/0051-resource-scoped-access.md`).
 - **Creating a Monitoring dashboard keeps a supplied `name`** instead of generating one.
 - **GCP custom roles grant their `includedPermissions`** under `--iam enforce`, until disabled or
   deleted, and only inside their sandbox (a project's role only inside that project).

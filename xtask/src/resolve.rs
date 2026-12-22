@@ -237,6 +237,9 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
             {
                 crate::gcp::resource(&o.name, method, path)
             }
+            Matcher::Rest { path, .. } if ov.resource.is_none() && t.service.cloud == "ibm" => {
+                crate::ibm::resource(path).unwrap_or(resource)
+            }
             _ => resource,
         };
         ops.push(ResolvedOp {

@@ -5,6 +5,7 @@ mod deps;
 mod dist;
 mod gcp;
 mod gen;
+mod ibm;
 mod ir;
 mod lint;
 mod manifest;
