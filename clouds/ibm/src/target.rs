@@ -95,7 +95,7 @@ pub fn of(host: &Host, sb: &SandboxId, req: &AuthzRequest) -> Target {
         {
             let segs: Vec<&str> = r.split('/').collect();
             t.instance = segs.get(1).map(|i| crn_instance(i).to_string());
-            if segs.len() >= 4 && segs.len() % 2 == 0 {
+            if segs.len() >= 4 && segs.len().is_multiple_of(2) {
                 let collection = segs[segs.len() - 2];
                 t.resource_type = Some(collection.trim_end_matches('s').to_string());
                 t.resource = segs.last().map(|s| s.to_string());
