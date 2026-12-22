@@ -651,13 +651,16 @@ async fn tasks_responses_survive_protobuf() {
 #[tokio::test]
 async fn dashboard_responses_survive_protobuf() {
     let boards = "/v1/projects/p/dashboards";
-    let board = json!({"displayName": "d",
+    let named = "/v1/projects/p/dashboards/named";
+    let board = json!({"name": "projects/p/dashboards/named", "displayName": "d",
         "gridLayout": {"columns": "2", "widgets": [{"title": "t", "text": {"content": "c"}}]}});
     check_all(
         "google.monitoring.dashboard.v1.DashboardsService",
         &[
             ("CreateDashboard", "POST", boards, board),
             ("ListDashboards", "GET", boards, Value::Null),
+            ("GetDashboard", "GET", named, Value::Null),
+            ("DeleteDashboard", "DELETE", named, Value::Null),
         ],
     )
     .await;

@@ -35,6 +35,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- **Creating a Monitoring dashboard keeps a supplied `name`** instead of generating one.
 - **GCP custom roles grant their `includedPermissions`** under `--iam enforce`, until disabled or
   deleted, and only inside their sandbox (a project's role only inside that project).
   Organization roles (`organizations.roles`) are now served. Roles created by an earlier run of

@@ -282,6 +282,7 @@ pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {
         ("collection", "dashboards"),
         ("etag", "true"),
         ("generate_id", "true"),
+        ("id_body", "name"),
         ("id_param", "dashboardsId"),
         ("list_field", "dashboards"),
         ("parent_template", "projects/{projectsId}"),
