@@ -37,6 +37,7 @@
 /services/aws/s3/ @mcle/aws
 /services/aws/s3control/ @mcle/aws
 /services/aws/secretsmanager/ @mcle/aws
+/services/aws/sfn/ @mcle/aws
 /services/aws/sns/ @mcle/aws
 /services/aws/sqs/ @mcle/aws
 /services/aws/ssm/ @mcle/aws

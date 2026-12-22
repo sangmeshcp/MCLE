@@ -126,7 +126,7 @@ operations that are missing inside the services MCLE does have.
 Calls to a service MCLE does not have fail as not implemented (boto3 raises a `ClientError`
 with code `NotImplementedException`), and `--strict` exits `10`. Among them:
 
-- **Compute and integration:** Step Functions, EventBridge Scheduler and Pipes, SWF, Batch,
+- **Compute and integration:** EventBridge Scheduler and Pipes, SWF, Batch,
   AppSync, Elastic Beanstalk, classic Elastic Load Balancing.
 - **Data:** OpenSearch, Athena, Glue, Redshift, Firehose, MSK, Amazon MQ, EFS.
 - **Everything else:** CloudFormation, Cognito, SES (v1 and v2), Bedrock, Transcribe, Config,

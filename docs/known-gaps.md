@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 38 | 3459 | 2436 | 12 |
+| AWS | 39 | 3496 | 2446 | 12 |
 | Azure | 38 | 2031 | 1358 | 112 |
 | Google Cloud | 34 | 2587 | 2107 | 39 |
 | Oracle Cloud | 26 | 464 | 1 | 15 |
@@ -139,6 +139,16 @@ This page cannot list everything that is missing:
 **L1** (3): `DeleteResourcePolicy`, `GetResourcePolicy`, `PutResourcePolicy`
 
 **L0** (13): `AssociateCrossAccountReplica`, `BatchGetSecretValue`, `CancelRotateSecret`, `DisassociateCrossAccountReplica`, `GetRandomPassword`, `ListResourcePolicies`, `RemoveRegionsFromReplication`, `ReplicateSecretToRegions`, `RotateSecret`, `StopReplicationToReplica`, `TagResource`, `UntagResource`, `ValidateResourcePolicy`
+
+### Step Functions (`aws/sfn`)
+
+**L0** (10): `CreateStateMachineAlias`, `DeleteStateMachineAlias`, `DescribeMapRun`, `DescribeStateMachineAlias`, `ListMapRuns`, `ListStateMachineAliases`, `RedriveExecution`, `TestState`, `UpdateMapRun`, `UpdateStateMachineAlias`
+
+**Known differences**
+
+- JSONata (QueryLanguage) is rejected at creation; only JSONPath definitions run.
+- Distributed Map, aliases, redrive, TestState and Map runs are not implemented.
+- A task in flight when state is exported runs again after import (at-least-once).
 
 ### Simple Notification Service (`aws/sns`)
 

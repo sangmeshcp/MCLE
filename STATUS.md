@@ -43,6 +43,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [S3](#aws-s3) | T0 | custom | 115 | 46 | 0 | 69 | 0 | 115/115 |
 | aws | [S3 Control](#aws-s3control) | T1 | custom | 97 | 94 | 0 | 3 | 0 | 97/97 |
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
+| aws | [Step Functions](#aws-sfn) | T1 | custom | 37 | 10 | 0 | 27 | 0 | 37/37 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 26 | 4 | 12 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
@@ -3572,6 +3573,50 @@ Secrets Manager — `mcle-svc-aws-secretsmanager` — spec `specs/aws/api/secret
 | `UpdateSecret` | L2 | ✔ | `secretsmanager:UpdateSecret` | secret:Update | none | control |
 | `UpdateSecretVersionStage` | L2 | ✔ | `secretsmanager:UpdateSecretVersionStage` | custom | none | control |
 | `ValidateResourcePolicy` | L0 | — | `secretsmanager:ValidateResourcePolicy` | — | none | control |
+
+### aws-sfn
+
+Step Functions — `mcle-svc-aws-sfn` — spec `specs/aws/api/sfn.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2016-11-23), protocol `awsJson1_0`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateActivity` | L2 | ✔ | `states:CreateActivity` | custom | none | control |
+| `CreateStateMachine` | L2 | ✔ | `states:CreateStateMachine` | custom | none | control |
+| `CreateStateMachineAlias` | L0 | — | `states:CreateStateMachineAlias` | — | none | control |
+| `DeleteActivity` | L2 | ✔ | `states:DeleteActivity` | custom | none | control |
+| `DeleteStateMachine` | L2 | ✔ | `states:DeleteStateMachine` | custom | none | control |
+| `DeleteStateMachineAlias` | L0 | — | `states:DeleteStateMachineAlias` | — | none | control |
+| `DeleteStateMachineVersion` | L2 | ✔ | `states:DeleteStateMachineVersion` | custom | none | control |
+| `DescribeActivity` | L2 | ✔ | `states:DescribeActivity` | custom | none | control |
+| `DescribeExecution` | L2 | ✔ | `states:DescribeExecution` | custom | none | data |
+| `DescribeMapRun` | L0 | — | `states:DescribeMapRun` | — | none | control |
+| `DescribeStateMachine` | L2 | ✔ | `states:DescribeStateMachine` | custom | none | control |
+| `DescribeStateMachineAlias` | L0 | — | `states:DescribeStateMachineAlias` | — | none | control |
+| `DescribeStateMachineForExecution` | L2 | ✔ | `states:DescribeStateMachineForExecution` | custom | none | control |
+| `GetActivityTask` | L2 | ✔ | `states:GetActivityTask` | custom | none | data |
+| `GetExecutionHistory` | L2 | ✔ | `states:GetExecutionHistory` | custom | none | data |
+| `ListActivities` | L2 | ✔ | `states:ListActivities` | custom | none | control |
+| `ListExecutions` | L2 | ✔ | `states:ListExecutions` | custom | none | data |
+| `ListMapRuns` | L0 | — | `states:ListMapRuns` | — | none | control |
+| `ListStateMachineAliases` | L0 | — | `states:ListStateMachineAliases` | — | none | control |
+| `ListStateMachineVersions` | L2 | ✔ | `states:ListStateMachineVersions` | custom | none | control |
+| `ListStateMachines` | L2 | ✔ | `states:ListStateMachines` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `states:ListTagsForResource` | custom | none | control |
+| `PublishStateMachineVersion` | L2 | ✔ | `states:PublishStateMachineVersion` | custom | none | control |
+| `RedriveExecution` | L0 | — | `states:RedriveExecution` | — | none | control |
+| `SendTaskFailure` | L2 | ✔ | `states:SendTaskFailure` | custom | none | data |
+| `SendTaskHeartbeat` | L2 | ✔ | `states:SendTaskHeartbeat` | custom | none | data |
+| `SendTaskSuccess` | L2 | ✔ | `states:SendTaskSuccess` | custom | none | data |
+| `StartExecution` | L2 | ✔ | `states:StartExecution` | custom | none | data |
+| `StartSyncExecution` | L2 | ✔ | `states:StartSyncExecution` | custom | none | data |
+| `StopExecution` | L2 | ✔ | `states:StopExecution` | custom | none | data |
+| `TagResource` | L2 | ✔ | `states:TagResource` | custom | none | control |
+| `TestState` | L0 | — | `states:TestState` | — | none | control |
+| `UntagResource` | L2 | ✔ | `states:UntagResource` | custom | none | control |
+| `UpdateMapRun` | L0 | — | `states:UpdateMapRun` | — | none | control |
+| `UpdateStateMachine` | L2 | ✔ | `states:UpdateStateMachine` | custom | none | control |
+| `UpdateStateMachineAlias` | L0 | — | `states:UpdateStateMachineAlias` | — | none | control |
+| `ValidateStateMachineDefinition` | L2 | ✔ | `states:ValidateStateMachineDefinition` | custom | none | control |
 
 ### aws-sns
 
