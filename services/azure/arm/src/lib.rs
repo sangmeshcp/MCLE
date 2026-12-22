@@ -621,7 +621,10 @@ impl ServiceFacade for Arm {
             | RESOURCES_GET
             | RESOURCES_CHECK_EXISTENCE
             | RESOURCES_UPDATE
-            | RESOURCES_DELETE => self.generic(ctx, op, &input),
+            | RESOURCES_DELETE => match self.generic_deployment(ctx, op, &input) {
+                Some(out) => out,
+                None => self.generic(ctx, op, &input),
+            },
             DEPLOYMENTS_CREATE_OR_UPDATE
             | DEPLOYMENTS_GET
             | DEPLOYMENTS_CHECK_EXISTENCE

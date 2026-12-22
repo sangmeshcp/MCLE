@@ -474,6 +474,44 @@ impl Arm {
         json!({"status": "Succeeded", "properties": {"changes": changes}})
     }
 
+    /// Deployments named through the generic resource operations, as a client joining an empty
+    /// parent path does (`Microsoft.Resources//deployments/{name}`). The generic handler must
+    /// never store one: it would look deployed.
+    pub(crate) fn generic_deployment(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: &OpInput,
+    ) -> Option<Result<OpOutput, CloudError>> {
+        use gen::op::*;
+        let path: Vec<&str> = input
+            .param("resourcePath")?
+            .split('/')
+            .filter(|s| !s.is_empty())
+            .collect();
+        let [namespace, kind, rest @ ..] = path.as_slice() else {
+            return None;
+        };
+        if !format!("{namespace}/{kind}").eq_ignore_ascii_case(STACK_TYPE) {
+            return None;
+        }
+        let op = match (op, rest) {
+            (RESOURCES_CREATE_OR_UPDATE, [_]) => DEPLOYMENTS_CREATE_OR_UPDATE,
+            (RESOURCES_GET, [_]) => DEPLOYMENTS_GET,
+            (RESOURCES_GET, []) => DEPLOYMENTS_LIST_BY_RESOURCE_GROUP,
+            (RESOURCES_CHECK_EXISTENCE, [_]) => DEPLOYMENTS_CHECK_EXISTENCE,
+            (RESOURCES_DELETE, [_]) => DEPLOYMENTS_DELETE,
+            _ => return Some(Err(CloudError::not_implemented(&ctx.service, &ctx.op))),
+        };
+        let mut input = input.clone();
+        if let [name] = rest {
+            input
+                .path_params
+                .push(("deploymentName".into(), name.to_string()));
+        }
+        Some(self.deployment(ctx, op, &input))
+    }
+
     pub(crate) fn deployment(
         &self,
         ctx: &RequestContext,

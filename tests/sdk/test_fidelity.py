@@ -133,14 +133,20 @@ def test_arm_template_deployment_does_not_fake_success(mcle):
     client.resource_groups.create_or_update("deploy-rg", {"location": "eastus"})
     ident = dict(resource_group_name="deploy-rg", resource_provider_namespace="Microsoft.Resources",
                  parent_resource_path="", resource_type="deployments", resource_name="d", api_version="2021-04-01")
-    account = {"type": "Microsoft.Storage/storageAccounts", "name": "deploysa", "apiVersion": "2023-01-01"}
-    template = {"properties": {"mode": "Incremental", "template": {"resources": [account]}}}
+    account = {"type": "Microsoft.Storage/storageAccounts", "name": "deploysa", "apiVersion": "2023-01-01",
+               "location": "eastus"}
+    machine = {"type": "Microsoft.Compute/virtualMachines", "name": "vm", "apiVersion": "2023-01-01"}
+
+    def deployment(*resources):
+        return {"properties": {"mode": "Incremental", "template": {"resources": list(resources)}}}
+
     with pytest.raises(HttpResponseError) as e:
-        client.resources.begin_create_or_update(**ident, parameters=template).result()
-    assert (e.value.status_code, e.value.error.code) == (501, "NotImplemented")
-    empty = {"properties": {"mode": "Incremental", "template": {"resources": []}}}
-    done = client.resources.begin_create_or_update(**ident, parameters=empty).result()
+        client.resources.begin_create_or_update(**ident, parameters=deployment(account, machine)).result()
+    assert (e.value.status_code, e.value.error.code) == (400, "InvalidTemplateDeployment")
+    assert list(client.resources.list_by_resource_group("deploy-rg")) == []
+    done = client.resources.begin_create_or_update(**ident, parameters=deployment(account)).result()
     assert done.properties["provisioningState"] == "Succeeded"
+    assert [r.name for r in client.resources.list_by_resource_group("deploy-rg")] == ["deploysa"]
     client.resource_groups.begin_delete("deploy-rg").result()
 
 
