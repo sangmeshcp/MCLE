@@ -136,6 +136,9 @@ fn role_permissions(role: &str) -> &'static [&'static str] {
         "roles/storage.admin" => &["storage.*"],
         "roles/storage.objectViewer" => &["storage.objects.get", "storage.objects.list"],
         "roles/storage.objectAdmin" => &["storage.objects.*"],
+        "roles/workflows.admin" | "roles/workflows.editor" => &["workflows.*"],
+        "roles/workflows.viewer" => &["workflows.*.get", "workflows.*.list"],
+        "roles/workflows.invoker" => &["workflows.executions.*", "workflows.workflows.get"],
         "roles/pubsub.publisher" => &["pubsub.topics.publish"],
         "roles/pubsub.subscriber" => &[
             "pubsub.subscriptions.consume",

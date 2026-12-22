@@ -18,6 +18,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   EventBridge, nested executions and a set of `aws-sdk:` operations as the state machine's
   role. Waits follow MCLE's clock. JSONata and distributed Map are rejected. SDK clients need
   `inject_host_prefix=False` (or equivalent) for `StartSyncExecution`.
+- **Google Workflows and Executions** (RFC 0012): deploy YAML or JSON sources and run them:
+  steps, subworkflows, `switch`, `for`, `parallel`, `try`/`retry`/`except`, expressions and a
+  part of the standard library, `http.*` calls to Google APIs, functions and loopback, and
+  connectors for Pub/Sub, Cloud Storage, Secret Manager, Firestore and Workflow Executions, as
+  the workflow's service account. `sys.sleep` follows MCLE's clock. Callbacks are not
+  supported yet, and the `roles/workflows.*` roles are now known to IAM.
 - **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
   Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a
   Rust test. Their `assert_no_gaps` fails a test whose code called something MCLE does not

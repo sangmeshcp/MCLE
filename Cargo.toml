@@ -66,6 +66,7 @@ hyper = { version = "1", features = ["server", "client", "http1", "http2"] }
 hyper-util = { version = "0.1", features = ["tokio", "server", "server-auto", "server-graceful", "client-legacy", "http1", "http2"] }
 proptest = "1"
 rsa = { version = "0.10", features = ["pkcs1v15", "hazmat"] }
+saphyr-parser = "0.4"
 p256 = { version = "0.14", default-features = false, features = ["ecdsa", "pkcs8", "std"] }
 quick-xml = "0.42"
 ring = "0.17"

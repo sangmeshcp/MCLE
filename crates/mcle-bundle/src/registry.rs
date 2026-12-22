@@ -119,6 +119,8 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "storage", "gcp-storage"),
     ("gcp", "sts", "gcp-sts"),
     ("gcp", "vpcaccess", "gcp-vpcaccess"),
+    ("gcp", "workflowexecutions", "gcp-workflowexecutions"),
+    ("gcp", "workflows", "gcp-workflows"),
     ("ibm", "appconfiguration", "ibm-appconfiguration"),
     ("ibm", "atracker", "ibm-atracker"),
     ("ibm", "cbr", "ibm-cbr"),
@@ -493,6 +495,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-vpcaccess")]
         p.services
             .push(mcle_svc_gcp_vpcaccess::facade(host, &*adapter));
+        #[cfg(feature = "gcp-workflowexecutions")]
+        p.services
+            .push(mcle_svc_gcp_workflowexecutions::facade(host, &*adapter));
+        #[cfg(feature = "gcp-workflows")]
+        p.services
+            .push(mcle_svc_gcp_workflows::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_gcp::evaluators(host));
         p.adapters.push(adapter);
     }

@@ -121,6 +121,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 89 | 64 | 0 | 25 | 0 | 89/89 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 0 | 5 | 0 | 8/8 |
+| gcp | [Workflow Executions](#gcp-workflowexecutions) | T1 | custom | 10 | 6 | 0 | 4 | 0 | 10/10 |
+| gcp | [Workflows](#gcp-workflows) | T1 | custom | 11 | 6 | 0 | 5 | 0 | 11/11 |
 | ibm | [App Configuration](#ibm-appconfiguration) | T0 | custom | 29 | 0 | 28 | 1 | 0 | 29/29 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
@@ -9072,6 +9074,41 @@ Serverless VPC Access — `mcle-svc-gcp-vpcaccess` — spec `specs/gcp/api/vpcac
 | `projects.locations.list` | L0 | — | `vpcaccess.list` | — | none | control |
 | `projects.locations.operations.get` | L0 | — | `vpcaccess.operations.get` | — | action | control |
 | `projects.locations.operations.list` | L0 | — | `vpcaccess.operations.list` | — | none | control |
+
+### gcp-workflowexecutions
+
+Workflow Executions — `mcle-svc-gcp-workflowexecutions` — spec `specs/gcp/api/workflowexecutions.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (workflowexecutions/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.workflows.executions.callbacks.list` | L0 | — | `workflowexecutions.callbacks.list` | — | none | data |
+| `projects.locations.workflows.executions.cancel` | L2 | ✔ | `workflows.executions.cancel` | custom | none | data |
+| `projects.locations.workflows.executions.create` | L2 | ✔ | `workflows.executions.create` | custom | none | data |
+| `projects.locations.workflows.executions.deleteExecutionHistory` | L0 | — | `workflowexecutions.executions.deleteExecutionHistory` | — | none | data |
+| `projects.locations.workflows.executions.exportData` | L0 | — | `workflowexecutions.executions.exportData` | — | none | data |
+| `projects.locations.workflows.executions.get` | L2 | ✔ | `workflows.executions.get` | custom | none | data |
+| `projects.locations.workflows.executions.list` | L2 | ✔ | `workflows.executions.list` | custom | none | data |
+| `projects.locations.workflows.executions.stepEntries.get` | L0 | — | `workflowexecutions.stepEntries.get` | — | none | data |
+| `projects.locations.workflows.executions.stepEntries.list` | L0 | — | `workflowexecutions.stepEntries.list` | — | none | data |
+| `projects.locations.workflows.triggerPubsubExecution` | L0 | — | `workflowexecutions.workflows.triggerPubsubExecution` | — | none | data |
+
+### gcp-workflows
+
+Workflows — `mcle-svc-gcp-workflows` — spec `specs/gcp/api/workflows.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (workflows/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.get` | L0 | — | `workflows.get` | — | none | control |
+| `projects.locations.list` | L0 | — | `workflows.list` | — | none | control |
+| `projects.locations.operations.delete` | L0 | — | `workflows.operations.delete` | — | none | control |
+| `projects.locations.operations.get` | L0 | — | `workflows.operations.get` | — | action | control |
+| `projects.locations.operations.list` | L0 | — | `workflows.operations.list` | — | none | control |
+| `projects.locations.workflows.create` | L2 | ✔ | `workflows.workflows.create` | workflow:Create | create | control |
+| `projects.locations.workflows.delete` | L2 | ✔ | `workflows.workflows.delete` | workflow:Delete | delete | control |
+| `projects.locations.workflows.get` | L2 | ✔ | `workflows.workflows.get` | workflow:Read | none | control |
+| `projects.locations.workflows.list` | L2 | ✔ | `workflows.workflows.list` | workflow:List | none | control |
+| `projects.locations.workflows.listRevisions` | L0 | — | `workflows.workflows.listRevisions` | — | none | control |
+| `projects.locations.workflows.patch` | L2 | ✔ | `workflows.workflows.update` | workflow:Update | update | control |
 
 ### ibm-appconfiguration
 

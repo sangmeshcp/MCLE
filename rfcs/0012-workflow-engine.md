@@ -1,6 +1,6 @@
 # RFC 0012: Workflow engine and internal calls (W2.4)
 
-- Status: partly implemented (the `Invoker`, migration step 1); the workflow engine is not
+- Status: accepted and implemented, except JSONata (migration step 5); see "As implemented"
 - Author: Sangamesh patil
 - Affects: new `engines/workflow`; `mcle-sdk` (`Invoker`, `Host`), `mcle-core` (host wiring,
   `CoverageEntry`), `mcle-gateway` (pipeline split); new `services/aws/sfn`,
@@ -128,6 +128,21 @@ unless they are loopback.
 Parsers live in the facades (`services/aws/sfn/src/asl.rs`), so a definition error uses the
 vendor's wording and a new dialect needs no engine change.
 
+As implemented (the sketch above is replaced by `engines/workflow`):
+
+- There is no `register()`: each facade owns a `WorkflowEngine::new(host, name, dialect, runner,
+  limits)`, with its own state namespaces.
+- A `Program` is a list of blocks of named steps. Besides the nodes above it has `Call`
+  (subworkflow with its own variables), `Try` (a block with handlers, sharing variables) and
+  `Return`. `Parallel` and `Map` may name variables their branches share.
+- `Dialect` has `eval`, `apply` (which may change variables), `matches` (error predicates),
+  `limit_error` and `timeout_error`, so error names are the vendor's.
+- `TaskPoll::Await { submitted }` carries what the request that handed out the token returned.
+- Activities are claimed from the engine (`WorkflowEngine::claim`), not `engines/queue`.
+- History is also capped by size. A facade may turn recording off (Express, Google).
+- The role is not checked for existence; an existing role whose trust policy does not name
+  Step Functions is refused.
+
 ### Time, IDs and scheduling
 
 Deadlines (`Wait`, retry backoff, timeouts, heartbeats, `.sync` polls) are stored as absolute
@@ -185,7 +200,7 @@ mode. IAM allow and deny under `--iam enforce`. Terraform: `aws_sfn_state_machin
 3. Step Functions with JSONPath and Lambda, SQS, SNS, DynamoDB tasks. *Accept:* boto3 tests and
    `aws_sfn_state_machine` apply and destroy.
 4. Parallel, Map, `.sync`, callback tokens, Express `StartSyncExecution`.
-5. JSONata (see question 1).
+5. JSONata (see question 1). *Not done:* no crate is approved; it is refused at creation.
 6. GCP Workflows and Executions. *Accept:* a workflow publishes to Pub/Sub under `enforce`.
 
 ## Open questions
