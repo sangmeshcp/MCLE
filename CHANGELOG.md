@@ -35,6 +35,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- **GCP custom roles grant their `includedPermissions`** under `--iam enforce`, until disabled or
+  deleted, and only inside their sandbox (a project's role only inside that project).
+  Organization roles (`organizations.roles`) are now served. Roles created by an earlier run of
+  persisted state grant nothing until patched.
 - **GCP roles granted on a resource now work** under `--iam enforce`, and do not reach its
   siblings. Requests are judged on full resource names (`projects/p/subscriptions/s`, not `s`),
   and create and list calls on the parent. Bucket grants and project grants on buckets apply.

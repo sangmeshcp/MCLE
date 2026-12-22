@@ -27,6 +27,16 @@ list_field = "roles"
 etag = "true"
 defaults = '{"stage": "GA", "includedPermissions": []}'
 
+[crud.resources.organization_role]
+parent_template = "organizations/{organizationsId}"
+collection = "roles"
+id_body = "roleId"
+id_param = "rolesId"
+create_wrapper = "role"
+list_field = "roles"
+etag = "true"
+defaults = '{"stage": "GA", "includedPermissions": []}'
+
 [crud.resources.workload_identity_pool]
 parent_template = "projects/{projectsId}/locations/{locationsId}"
 collection = "workloadIdentityPools"
@@ -147,6 +157,26 @@ level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.listAttestationRules"]
 custom = true
+level = "L1"
+
+[ops."organizations.roles.create"]
+crud = "organization_role:create"
+level = "L1"
+
+[ops."organizations.roles.get"]
+crud = "organization_role:read"
+level = "L1"
+
+[ops."organizations.roles.list"]
+crud = "organization_role:list"
+level = "L1"
+
+[ops."organizations.roles.patch"]
+crud = "organization_role:update"
+level = "L1"
+
+[ops."organizations.roles.delete"]
+crud = "organization_role:delete"
 level = "L1"
 
 [ops."projects.roles.create"]

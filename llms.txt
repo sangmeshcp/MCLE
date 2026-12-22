@@ -115,7 +115,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - Datastore (Firestore in Datastore mode) (`datastore`): 8 of 18 operations at L2 or above, 0 at L1
 - Cloud DNS (`dns`): 14 of 51 operations at L2 or above, 0 at L1
 - Firestore (Native mode) (`firestore`): 16 of 60 operations at L2 or above, 0 at L1
-- IAM (service accounts and keys) (`iam`): 12 of 146 operations at L2 or above, 16 at L1
+- IAM (service accounts and keys) (`iam`): 12 of 146 operations at L2 or above, 21 at L1
 - IAM Service Account Credentials (`iamcredentials`): 2 of 7 operations at L2 or above, 0 at L1
 - IAM v2 (deny policies) (`iamv2`): 6 of 6 operations at L2 or above, 0 at L1
 - Cloud Logging (`logging`): 15 of 254 operations at L2 or above, 0 at L1

@@ -17,6 +17,7 @@ use serde_json::{json, Value};
 pub const NS: &str = "gcp-iam-policies";
 pub const DENY_NS: &str = "gcp-iam-deny-policies";
 const PARENTS_NS: &str = "gcp-iam-parents";
+const ROLES_NS: &str = "gcp-iam-custom-roles";
 
 fn store(host: &Host) -> Store<Value> {
     Store::new(host.state.clone(), NS)
@@ -44,6 +45,46 @@ pub fn set_names(
 
 pub fn remove_names(host: &Host, sb: &SandboxId, key: &str) {
     parents(host).delete(sb, key);
+}
+
+fn custom_roles(host: &Host) -> Store<Value> {
+    Store::new(host.state.clone(), ROLES_NS)
+}
+
+/// Records a custom role (`projects/p/roles/r`, `organizations/o/roles/r`) as it now stands.
+pub fn put_role(host: &Host, sb: &SandboxId, role: &Value) -> Result<(), CloudError> {
+    if let Some(name) = role["name"].as_str() {
+        custom_roles(host).put(sb, name, role)?;
+    }
+    Ok(())
+}
+
+pub fn remove_role(host: &Host, sb: &SandboxId, name: &str) {
+    custom_roles(host).delete(sb, name);
+}
+
+fn is_custom(role: &str) -> bool {
+    (role.starts_with("projects/") || role.starts_with("organizations/"))
+        && role.contains("/roles/")
+}
+
+/// Whether `role` gives `permission` on the resource whose own and ancestors' names are `names`.
+fn holds(host: &Host, sb: &SandboxId, role: &str, permission: &str, names: &[String]) -> bool {
+    if !is_custom(role) {
+        return grants(role, permission);
+    }
+    // A project's role is only usable inside that project.
+    let outside = role.split_once("/roles/").is_some_and(|(owner, _)| {
+        owner.starts_with("projects/") && !names.iter().any(|n| n == owner)
+    });
+    let Some(def) = custom_roles(host).get(sb, role).filter(|_| !outside) else {
+        return false;
+    };
+    def["stage"] != "DISABLED"
+        && def["deleted"] != true
+        && def["includedPermissions"]
+            .as_array()
+            .is_some_and(|all| all.iter().any(|p| p == permission))
 }
 
 /// A service account named under `projects/-` is in the project its address says.
@@ -444,7 +485,7 @@ fn unmodelled_roles(host: &Host, sb: &SandboxId, member: &str, resource: &str) -
         let policy = get_policy(host, sb, &name);
         for b in policy["bindings"].as_array().into_iter().flatten() {
             let role = b["role"].as_str().unwrap_or_default();
-            if names_member(b, member) && role_permissions(role).is_none() {
+            if names_member(b, member) && !is_custom(role) && role_permissions(role).is_none() {
                 out.push(role.to_string());
             }
         }
@@ -504,8 +545,8 @@ pub fn granted(
         permission,
     );
     let mut matched = Vec::new();
-    for name in names {
-        let policy = get_policy(host, sb, &name);
+    for name in &names {
+        let policy = get_policy(host, sb, name);
         for b in policy
             .get("bindings")
             .and_then(Value::as_array)
@@ -514,11 +555,11 @@ pub fn granted(
         {
             let role = b.get("role").and_then(Value::as_str).unwrap_or_default();
             let hit = names_member(b, member);
-            let holds = b
+            let met = b
                 .pointer("/condition/expression")
                 .and_then(Value::as_str)
                 .is_none_or(|e| cel::evaluate(e, &env));
-            if hit && holds && grants(role, permission) {
+            if hit && met && holds(host, sb, role, permission, &names) {
                 matched.push(format!("{name}: {role}"));
             }
         }
@@ -740,19 +781,22 @@ fn unplaced_bucket(host: &Host, sb: &SandboxId, resource: &str) -> bool {
 /// The name a request is judged on: what its path spells, or its project when that names no
 /// resource IAM knows.
 fn evaluated_name(host: &Host, sb: &SandboxId, named: Option<&str>, project: &str) -> String {
-    const ROOTS: [&str; 4] = [
-        "projects/",
-        "organizations/",
-        "folders/",
-        "billingAccounts/",
-    ];
     let Some(r) = named else {
         return project.to_string();
     };
-    if let Some(rest) = r.strip_prefix("policies/cloudresourcemanager.googleapis.com/projects/") {
-        return format!("projects/{}", rest.split('/').next().unwrap_or_default());
+    if let Some(attached) = r.strip_prefix("policies/").and_then(|r| {
+        let mut parts = r.split('/');
+        let first = parts.next()?;
+        // The attachment point is one escaped segment, or three once decoded.
+        attachment_project(first).or_else(|| {
+            let kind = parts.next()?;
+            attachment_project(&format!("{first}/{kind}/{}", parts.next()?))
+        })
+    }) {
+        return format!("projects/{attached}");
     }
-    let known = ROOTS.iter().any(|root| r.starts_with(root))
+    // No policy can be set on an organization or folder here, so those fall back to the project.
+    let known = r.starts_with("projects/")
         || (r.starts_with("hosts/") && parents(host).get(sb, r).is_some());
     if known {
         r.to_string()

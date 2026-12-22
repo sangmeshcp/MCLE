@@ -100,7 +100,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Datastore (Firestore in Datastore mode)](#gcp-datastore) | T0 | custom | 18 | 10 | 0 | 8 | 0 | 18/18 |
 | gcp | [Cloud DNS](#gcp-dns) | T0 | custom | 51 | 37 | 0 | 14 | 0 | 51/51 |
 | gcp | [Firestore (Native mode)](#gcp-firestore) | T0 | custom | 60 | 44 | 0 | 16 | 0 | 60/60 |
-| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 146 | 118 | 16 | 12 | 0 | 146/146 |
+| gcp | [IAM (service accounts and keys)](#gcp-iam) | T0 | custom | 146 | 113 | 21 | 12 | 0 | 146/146 |
 | gcp | [IAM Service Account Credentials](#gcp-iamcredentials) | T0 | custom | 7 | 5 | 0 | 2 | 0 | 7/7 |
 | gcp | [IAM v2 (deny policies)](#gcp-iamv2) | T0 | custom | 6 | 0 | 0 | 6 | 0 | 6/6 |
 | gcp | [Cloud Logging](#gcp-logging) | T0 | custom | 254 | 239 | 0 | 15 | 0 | 254/254 |
@@ -7914,11 +7914,11 @@ IAM (service accounts and keys) — `mcle-svc-gcp-iam` — spec `specs/gcp/api/i
 | `organizations.locations.workloadIdentityPools.get` | L0 | — | `iam.workloadIdentityPools.get` | — | none | control |
 | `organizations.locations.workloadIdentityPools.list` | L0 | — | `iam.workloadIdentityPools.list` | — | none | control |
 | `organizations.locations.workloadIdentityPools.patch` | L0 | — | `iam.workloadIdentityPools.update` | — | update | control |
-| `organizations.roles.create` | L0 | — | `iam.roles.create` | — | none | control |
-| `organizations.roles.delete` | L0 | — | `iam.roles.delete` | — | none | control |
-| `organizations.roles.get` | L0 | — | `iam.roles.get` | — | none | control |
-| `organizations.roles.list` | L0 | — | `iam.roles.list` | — | none | control |
-| `organizations.roles.patch` | L0 | — | `iam.roles.update` | — | none | control |
+| `organizations.roles.create` | L1 | ✔ | `iam.roles.create` | organization_role:Create | none | control |
+| `organizations.roles.delete` | L1 | ✔ | `iam.roles.delete` | organization_role:Delete | none | control |
+| `organizations.roles.get` | L1 | ✔ | `iam.roles.get` | organization_role:Read | none | control |
+| `organizations.roles.list` | L1 | ✔ | `iam.roles.list` | organization_role:List | none | control |
+| `organizations.roles.patch` | L1 | ✔ | `iam.roles.update` | organization_role:Update | none | control |
 | `organizations.roles.undelete` | L0 | — | `iam.roles.undelete` | — | none | control |
 | `permissions.queryTestablePermissions` | L0 | — | `iam.permissions.queryTestablePermissions` | — | none | control |
 | `projects.locations.oauthClients.create` | L0 | — | `iam.oauthClients.create` | — | none | control |
