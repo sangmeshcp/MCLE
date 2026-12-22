@@ -30,6 +30,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- The Go Testcontainers module moves to Testcontainers 0.45, which drops dependencies with known
+  vulnerabilities. It needs Go 1.26 or newer; `mcletest` itself still needs only Go 1.22.
 - Building from source needs Rust 1.90 or newer; the declared 1.80 was already too old for the
   dependencies.
 - Importing a snapshot moves the ID generator forward, so later IDs cannot repeat ones the
