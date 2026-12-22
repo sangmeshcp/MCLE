@@ -53,7 +53,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   can pull, `roles/cloudkms.cryptoKeyEncrypter` can encrypt, `roles/datastore.viewer` can read
   Firestore documents. `testIamPermissions` needs no permission, more predefined roles are
   modelled, and a denial explains when a bound role is not modelled
-  (`docs/decisions/0049-gcp-permission-names.md`).
+  (`docs/decisions/0050-gcp-permission-names.md`).
 - Unrouted requests from AWS query and CBOR clients get an error in their own format.
 - gRPC requests get `grpc-status: 12` (UNIMPLEMENTED) and an L0 report entry, instead of HTTP
   400.

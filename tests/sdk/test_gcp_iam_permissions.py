@@ -1,5 +1,5 @@
 # Predefined roles grant the permissions Google names, which are not the method names
-# (docs/decisions/0049-gcp-permission-names.md).
+# (docs/decisions/0050-gcp-permission-names.md).
 # verifies(L2): gcp/pubsub: projects.subscriptions.pull, projects.subscriptions.acknowledge, projects.subscriptions.modifyAckDeadline
 # verifies(L2): gcp/pubsub: projects.subscriptions.streamingPull, projects.topics.publish
 import base64
