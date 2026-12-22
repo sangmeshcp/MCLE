@@ -35,6 +35,13 @@ impl SandboxRegistry {
         sb
     }
 
+    /// Replaces every sandbox with a saved set.
+    pub fn restore(&self, sandboxes: Vec<Sandbox>) {
+        if let Ok(mut g) = self.inner.write() {
+            *g = sandboxes.into_iter().map(|s| (s.id.0.clone(), s)).collect();
+        }
+    }
+
     pub fn get(&self, id: &str) -> Option<Sandbox> {
         self.inner.read().ok()?.get(id).cloned()
     }

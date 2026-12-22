@@ -85,6 +85,11 @@ impl ServiceFacade for CloudTasks {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        // Stored tasks outlive the process that was dispatching them. Creation is left out:
+        // it dispatches its own task, and bulk creation should not rescan every time.
+        if !meta.name.ends_with(".tasks.create") {
+            self.tasks.resume(&ctx.sandbox);
+        }
         if meta.name.contains(".tasks.") {
             let name = iam::resource_name(&input);
             return self

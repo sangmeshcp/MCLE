@@ -18,6 +18,9 @@ use time::OffsetDateTime;
 use tokio::sync::Notify;
 
 pub(crate) const PREFIX: &str = "servicebus/";
+// Message ids of scheduled sends by `<queue>\0<sequence number>`, in state so that they can
+// still be cancelled after a restart.
+const SCHEDULED_NS: &str = "_aux.servicebus-scheduled";
 const DLQ: &str = "/$deadletterqueue";
 const BATCH_FORMAT: u32 = 0x8001_3700;
 const LOCK_TOKEN: &str = "x-opt-lock-token";
@@ -38,7 +41,6 @@ pub(crate) struct ServiceBus {
     crud: CrudEngine,
     sent: Notify,
     locks: Mutex<HashMap<[u8; 16], Lock>>,
-    scheduled: Mutex<HashMap<(SandboxId, String, i64), String>>,
 }
 
 fn sym(k: &str) -> OwnedKey {
@@ -168,7 +170,6 @@ impl ServiceBus {
             crud: CrudEngine::new(host),
             sent: Notify::new(),
             locks: Mutex::new(HashMap::new()),
-            scheduled: Mutex::new(HashMap::new()),
         }
     }
 
@@ -296,9 +297,8 @@ impl ServiceBus {
             if let Ok(sent) = self.queues.send(sb, &k, m) {
                 seqs.push(sent.seq as i64);
                 if delay.is_some() {
-                    if let Ok(mut s) = self.scheduled.lock() {
-                        s.insert((sb.clone(), k.clone(), sent.seq as i64), sent.id);
-                    }
+                    let at = format!("{k}\0{}", sent.seq);
+                    self.host.state.put(SCHEDULED_NS, sb, &at, json!(sent.id));
                 }
             }
         }
@@ -636,22 +636,17 @@ impl ServiceBus {
             "com.microsoft:cancel-scheduled-message" => {
                 for v in items(get(body, "sequence-numbers")) {
                     let Some(seq) = int(Some(&v)) else { continue };
-                    let mut sched = self
-                        .scheduled
-                        .lock()
-                        .map_err(|_| (500, "lock".to_string()))?;
-                    let hits: Vec<(SandboxId, String, i64)> = sched
-                        .keys()
-                        .filter(|(s, q, n)| {
-                            s == sb
-                                && *n == seq
-                                && (q == &k || q.starts_with(&format!("{k}/subscriptions/")))
-                        })
-                        .cloned()
-                        .collect();
-                    for h in hits {
-                        if let Some(id) = sched.remove(&h) {
-                            let _ = self.queues.delete_id(sb, &h.1, &id);
+                    for (at, id) in self.host.state.list(SCHEDULED_NS, sb, &k) {
+                        let Some((q, n)) = at.split_once('\0') else {
+                            continue;
+                        };
+                        if n.parse() == Ok(seq)
+                            && (q == k || q.starts_with(&format!("{k}/subscriptions/")))
+                        {
+                            self.host.state.delete(SCHEDULED_NS, sb, &at);
+                            if let Some(id) = id.as_str() {
+                                let _ = self.queues.delete_id(sb, q, id);
+                            }
                         }
                     }
                 }

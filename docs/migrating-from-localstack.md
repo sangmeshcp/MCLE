@@ -106,15 +106,25 @@ aws:
 
 ## Persistence
 
-MCLE keeps state in memory and does not save it on its own. Export it and load it explicitly:
+MCLE keeps state in memory unless you name a directory, the counterpart of `PERSISTENCE=1`:
 
 ```sh
-mcle state export --url http://localhost:4566 --file state.json
-mcle start --compat localstack --state-import state.json
+mcle start --compat localstack --state-dir ./mcle-state
 ```
 
-State changed after the last export is lost when the process stops. LocalStack state files and
-Cloud Pods cannot be imported.
+State is loaded at start, saved at shutdown, and saved every 5 seconds while it changes
+(`--state-interval-ms`). Unlike LocalStack's init hooks, `--init-dir` and `--seed-file` are
+skipped when state was restored, unless you pass `--init-on-restore`.
+[Persistence](configuration.md#persistence) lists what is not saved.
+
+Named snapshots, the counterpart of local Cloud Pods, work on any running instance:
+
+```sh
+mcle state save baseline --url http://localhost:4566
+mcle state load baseline --url http://localhost:4566
+```
+
+LocalStack state files and Cloud Pods cannot be imported.
 
 ## What is missing
 
@@ -149,5 +159,5 @@ work. Terraform does ([Terraform](terraform.md)).
 | Email and SMS | None. |
 | Web console | None. |
 | Testcontainers module | None. |
-| Persistence | Manual export and import only. |
+| Persistence | `--state-dir` and local named snapshots; no remote Cloud Pods. |
 | Windows | No native binary. |

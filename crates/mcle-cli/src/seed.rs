@@ -91,8 +91,8 @@ pub async fn run_init_dir(
             let raw = std::fs::read_to_string(&path)?;
             let doc: Value = serde_json::from_str(&raw)
                 .with_context(|| format!("parsing state snapshot {}", path.display()))?;
-            let snap = mcle_persist::parse(doc).map_err(|e| anyhow!("{}: {e}", path.display()))?;
-            mcle_persist::import(&*gw.host().state, snap);
+            gw.import_snapshot(doc)
+                .map_err(|e| anyhow!("{}: {e}", path.display()))?;
         } else if is_seed_hook(&name) {
             apply_seed_file(base_url, &path, None).await?;
         } else if name.ends_with(".sh") {

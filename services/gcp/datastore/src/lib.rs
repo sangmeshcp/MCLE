@@ -13,7 +13,6 @@ use mcle_sdk::{
 use serde_json::{json, Map, Value};
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
-use std::sync::atomic::{AtomicI64, Ordering as AtomicOrdering};
 use std::sync::{Arc, Mutex};
 use time::OffsetDateTime;
 
@@ -25,15 +24,18 @@ pub struct Datastore {
     kv: KvdocEngine,
     host: Host,
     last: Mutex<OffsetDateTime>,
-    next_id: AtomicI64,
+    next_id: Mutex<i64>,
 }
+
+// Where the next allocated ID is kept, so that restored state cannot hand one out twice.
+const IDS_NS: &str = "_aux.datastore-ids";
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Datastore {
         kv: KvdocEngine::new(host),
         host: host.clone(),
         last: Mutex::new(OffsetDateTime::UNIX_EPOCH),
-        next_id: AtomicI64::new(5_629_499_534_213_120),
+        next_id: Mutex::new(5_629_499_534_213_120),
     })
 }
 
@@ -330,10 +332,22 @@ impl Datastore {
         t
     }
 
-    fn allocate(&self, path: &mut [Elem]) {
+    /// Raises the next free ID to at least `floor`, then takes `count` of them; returns the first.
+    fn take_ids(&self, sb: &SandboxId, floor: i64, count: i64) -> i64 {
+        let mut next = self.next_id.lock().unwrap_or_else(|e| e.into_inner());
+        let saved = self.host.state.get(IDS_NS, sb, "next");
+        let first = (*next)
+            .max(floor)
+            .max(saved.and_then(|v| v.as_i64()).unwrap_or(0));
+        *next = first + count;
+        self.host.state.put(IDS_NS, sb, "next", json!(*next));
+        first
+    }
+
+    fn allocate(&self, sb: &SandboxId, path: &mut [Elem]) {
         if let Some(last) = path.last_mut() {
             if last.1.is_none() && last.2.is_none() {
-                last.1 = Some(self.next_id.fetch_add(1, AtomicOrdering::Relaxed));
+                last.1 = Some(self.take_ids(sb, 0, 1));
             }
         }
     }
@@ -417,7 +431,7 @@ impl Datastore {
                     if last.1.is_some() || last.2.is_some() {
                         return Err(invalid("allocateIds keys must be incomplete."));
                     }
-                    self.allocate(&mut path);
+                    self.allocate(sb, &mut path);
                     keys.push(key_json(&part, &path));
                 }
                 json!({"keys": keys})
@@ -425,7 +439,7 @@ impl Datastore {
             "projects.reserveIds" => {
                 for k in b["keys"].as_array().into_iter().flatten() {
                     if let Some(id) = path_of(k)?.last().and_then(|e| e.1) {
-                        self.next_id.fetch_max(id + 1, AtomicOrdering::Relaxed);
+                        self.take_ids(sb, id + 1, 0);
                     }
                 }
                 json!({})
@@ -533,7 +547,7 @@ impl Datastore {
             let mut path = path_of(key)?;
             let allocated = mode != "update" && mode != "delete" && !is_complete(&path);
             if allocated {
-                self.allocate(&mut path);
+                self.allocate(sb, &mut path);
             }
             if !is_complete(&path) {
                 return Err(invalid(format!("A {mode} mutation needs a complete key.")));

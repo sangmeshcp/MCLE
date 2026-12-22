@@ -9,6 +9,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Persistence:** `mcle start --state-dir DIR` (`MCLE_STATE_DIR`) keeps state across
+  restarts and crashes, and `mcle state save|load|list <name>` manages named snapshots. See
+  [Persistence](docs/configuration.md#persistence).
 - **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
   Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a
   Rust test. Their `assert_no_gaps` fails a test whose code called something MCLE does not
@@ -16,6 +19,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Changed
 
+- Importing a snapshot moves the ID generator forward, so later IDs cannot repeat ones the
+  snapshot holds. Exported snapshots carry an extra `host` field, which older releases ignore.
+- `mcle state export`, `mcle tf --state` and run artifacts write `state.json` readable only by
+  its owner.
 - **A service MCLE does not have now says so** (RFC 0006). A call signed for, or addressed to,
   an unmodelled service (for example `scheduler`, classic `elb` or
   `managedkafka.googleapis.com`) returns a native not-implemented error and is reported as L0,
@@ -28,6 +35,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- Datastore allocated IDs, Cloudant sequence numbers and OCI NoSQL row versions are no longer
+  reissued after state is imported, and scheduled Service Bus messages can still be cancelled.
 - Unrouted requests from AWS query and CBOR clients get an error in their own format.
 - gRPC requests get `grpc-status: 12` (UNIMPLEMENTED) and an L0 report entry, instead of HTTP
   400.
