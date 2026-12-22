@@ -224,7 +224,7 @@ async fn poll(me: Weak<Lambda>, sb: SandboxId, id: String) {
             esm["FunctionArn"].as_str().unwrap_or_default(),
             json!({"Records": records}),
         ) {
-            Some(inv) => Some(Functions::global().invoke(&inv).await),
+            Some(inv) => Some(Functions::global().invoke_in(lam.origin(&sb), &inv).await),
             None => None,
         };
         let Some(out) = out else {
@@ -314,8 +314,9 @@ pub fn register(lam: &Arc<Lambda>) {
         let inv = lam
             .prepare(ctx, target, input["Payload"].clone())
             .ok_or_else(|| not_found(format!("Function not found: {target}")))?;
+        let origin = lam.origin(&ctx.sandbox);
         tokio::spawn(async move {
-            Functions::global().invoke(&inv).await;
+            Functions::global().invoke_in(origin, &inv).await;
         });
         Ok(())
     });

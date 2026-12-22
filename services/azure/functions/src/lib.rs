@@ -9,10 +9,12 @@ use mcle_engine_crud::CrudEngine;
 use mcle_runtime::{Flavor, Functions, Invocation};
 use mcle_sdk::crud::CrudRecord;
 use mcle_sdk::error::ErrorKind;
+use mcle_sdk::inspect::InspectedInvocation;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
 };
+use mcle_sdk::{CloudId, Inspector, SandboxId};
 use serde_json::json;
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -206,7 +208,9 @@ impl AzureFunctions {
             ),
             client_context: None,
         };
-        let out = Functions::global().invoke(&inv).await;
+        let out = Functions::global()
+            .invoke_in(self.origin(&ctx.sandbox), &inv)
+            .await;
         Ok(mcle_runtime::http::response(&out))
     }
 }
@@ -221,6 +225,9 @@ impl ServiceFacade for AzureFunctions {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(self)
     }
 
     async fn dispatch(
@@ -270,5 +277,39 @@ impl ServiceFacade for AzureFunctions {
             }
             _ => Err(not_found("Not found.")),
         }
+    }
+}
+
+impl AzureFunctions {
+    fn origin(&self, sb: &SandboxId) -> mcle_runtime::Origin {
+        mcle_runtime::Origin {
+            sandbox: sb.clone(),
+            cloud: CloudId::AZURE,
+            service: "functions",
+            time: self.host.clock.now(),
+        }
+    }
+}
+
+impl Inspector for AzureFunctions {
+    fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
+        mcle_runtime::Functions::global()
+            .history(&CloudId::AZURE, "functions", sb)
+            .into_iter()
+            .map(|i| {
+                (
+                    i.function
+                        .rsplit('/')
+                        .next()
+                        .unwrap_or_default()
+                        .to_string(),
+                    i,
+                )
+            })
+            .collect()
+    }
+
+    fn forget(&self, sb: Option<&SandboxId>) {
+        mcle_runtime::Functions::global().forget_history(&CloudId::AZURE, "functions", sb);
     }
 }

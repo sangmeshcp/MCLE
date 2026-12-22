@@ -19,6 +19,33 @@ pub struct Common {
     json: bool,
 }
 
+#[derive(Args, Clone)]
+pub struct Filter {
+    #[arg(long)]
+    cloud: Option<String>,
+    #[arg(long)]
+    service: Option<String>,
+    /// Queue, stream or function name.
+    #[arg(long = "resource")]
+    resource: Option<String>,
+}
+
+impl Filter {
+    fn path(&self, endpoint: &str, limit: usize) -> String {
+        let mut path = format!("/_mcle/{endpoint}?limit={limit}");
+        for (k, v) in [
+            ("cloud", &self.cloud),
+            ("service", &self.service),
+            ("name", &self.resource),
+        ] {
+            if let Some(v) = v {
+                path.push_str(&format!("&{k}={}", encode(v)));
+            }
+        }
+        path
+    }
+}
+
 #[derive(Subcommand)]
 pub enum InspectCmd {
     /// Recent API calls, oldest first.
@@ -32,6 +59,25 @@ pub enum InspectCmd {
         #[arg(long)]
         op: Option<String>,
         /// Show at most this many of the newest calls.
+        #[arg(long, default_value = "100")]
+        limit: usize,
+    },
+    /// Contents of queues, subscriptions and streams, without consuming them.
+    Messages {
+        #[command(flatten)]
+        common: Common,
+        #[command(flatten)]
+        filter: Filter,
+        /// Newest messages shown per queue or stream.
+        #[arg(long, default_value = "100")]
+        limit: usize,
+    },
+    /// Function calls with their payloads, results and errors.
+    Invocations {
+        #[command(flatten)]
+        common: Common,
+        #[command(flatten)]
+        filter: Filter,
         #[arg(long, default_value = "100")]
         limit: usize,
     },
@@ -103,6 +149,53 @@ async fn run_inner(cmd: InspectCmd) -> Result<()> {
                     text(&r, "level"),
                     r["duration_ms"],
                     text(&r, "resource"),
+                );
+            }
+        }
+        InspectCmd::Messages {
+            common,
+            filter,
+            limit,
+        } => {
+            let body = fetch(&common, &filter.path("messages", limit)).await?;
+            if common.json {
+                println!("{body}");
+                return Ok(());
+            }
+            let rows: Vec<Value> = serde_json::from_str(&body).context("reading the response")?;
+            for r in rows {
+                println!(
+                    "{}/{}  {}  {}  {}",
+                    text(&r, "cloud"),
+                    text(&r, "service"),
+                    text(&r, "name"),
+                    text(&r, "state"),
+                    text(&r, "body"),
+                );
+            }
+        }
+        InspectCmd::Invocations {
+            common,
+            filter,
+            limit,
+        } => {
+            let body = fetch(&common, &filter.path("invocations", limit)).await?;
+            if common.json {
+                println!("{body}");
+                return Ok(());
+            }
+            let rows: Vec<Value> = serde_json::from_str(&body).context("reading the response")?;
+            for r in rows {
+                println!(
+                    "{}  {}/{} {}  {}  {}ms  {} -> {}",
+                    text(&r, "time"),
+                    text(&r, "cloud"),
+                    text(&r, "service"),
+                    text(&r, "name"),
+                    r["error"].as_str().unwrap_or("ok"),
+                    r["duration_ms"],
+                    text(&r, "payload"),
+                    text(&r, "result"),
                 );
             }
         }

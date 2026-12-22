@@ -161,6 +161,8 @@ on the default sandbox ([Sandboxes](testing.md#sandboxes)).
 | `POST /_mcle/reset?init=1` | The same, then run the startup seed files and init hooks again (see [Seeding](#seeding-and-resetting)). |
 | `POST /_mcle/seed` | Apply a seed document (JSON or YAML) to the sandbox. |
 | `GET /_mcle/requests` | Recent API calls (see [Inspection](#inspection)). |
+| `GET /_mcle/messages` | Contents of queues, subscriptions and streams, without consuming them. |
+| `GET /_mcle/invocations` | Function calls with payloads, results and errors. |
 | `GET /_mcle/mailbox` | Mail the emulator accepted. Always `[]` until a mail service exists. |
 | `GET /_mcle/state/export`, `POST /_mcle/state/import` | Export or import a state snapshot. |
 | `POST /_mcle/sandboxes`, `GET /_mcle/sandboxes`, `DELETE /_mcle/sandboxes/<id>` | Manage sandboxes. |
@@ -198,6 +200,31 @@ mcle inspect requests --sandbox "$MCLE_SANDBOX" --json
 ```
 
 Without a sandbox header this shows the default sandbox only.
+
+`GET /_mcle/messages` reads queues (SQS, Azure Queue Storage, Service Bus, Pub/Sub
+subscriptions, OCI Queue) and streams (Kinesis, Kafka and Event Hubs, OCI Streaming). Reading
+consumes nothing: visibility timeouts, receive counts, consumer offsets and acknowledgements
+stay as they are. Each row has `cloud`, `service`, `kind`, `name`, `id`, `body`,
+`body_encoding` (`utf-8` or `base64`), `attributes` and `time`; queue rows add `state`
+(`visible`, `in_flight` or `delayed`) and `receives`, stream rows add `partition` and `offset`.
+Topics keep no messages, so look at the queue or subscription they deliver to. Cloud Tasks
+queues are not listed.
+
+`GET /_mcle/invocations` lists Lambda, Cloud Functions, Azure Functions, OCI Functions and
+Code Engine function calls: `name`, `function`, `request_id`, `time`, `payload`, `result`,
+`error`, `logs` and `duration_ms`. The last 200 calls are kept, up to 64 KiB of each field.
+
+Both filter with `cloud`, `service`, `name` and `limit` (default 100; for messages, per queue
+or stream), return at most 1000 rows, and are cleared or emptied by `reset`. **Message bodies,
+payloads, results and function logs are returned as stored**, so they hold whatever your code
+sent or printed. Secrets, KMS keys and function environment variables are never included. A
+function behind a URL or API receives the caller's headers in its payload, `Authorization`
+included. `name` is the function's id for OCI Functions and Code Engine.
+
+```sh
+mcle inspect messages --service sqs --resource jobs
+mcle inspect invocations --json
+```
 
 The management API is stable in shape but may gain fields before 1.0. Breaking changes are
 listed in the [changelog](../CHANGELOG.md).

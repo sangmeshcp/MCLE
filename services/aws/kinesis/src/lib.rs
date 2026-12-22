@@ -6,10 +6,12 @@ pub mod gen;
 use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use mcle_engine_log::{Config, LogEngine, LogError, NewRecord, Partition};
 use mcle_sdk::error::ErrorKind;
+use mcle_sdk::inspect::{Container, ContainerKind, InspectedMessage};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     Scope, ServiceFacade, ServiceManifest,
 };
+use mcle_sdk::{CloudId, Inspector, SandboxId};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::{Duration, OffsetDateTime};
@@ -994,6 +996,9 @@ impl ServiceFacade for Kinesis {
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
     }
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(self)
+    }
 
     async fn dispatch(
         &self,
@@ -1016,5 +1021,28 @@ impl ServiceFacade for Kinesis {
         };
         let _ = Duration::ZERO;
         Ok(OpOutput::json(self.handle(&r, meta.name)?))
+    }
+}
+
+impl Inspector for Kinesis {
+    fn containers(&self, sb: &SandboxId) -> Vec<Container> {
+        self.logs
+            .list(sb, "kinesis/")
+            .into_iter()
+            .map(|(key, _)| {
+                let name = key.rsplit('/').next().unwrap_or(&key).to_string();
+                Container::new(
+                    Some(CloudId::AWS),
+                    "kinesis",
+                    ContainerKind::Stream,
+                    name,
+                    key,
+                )
+            })
+            .collect()
+    }
+
+    fn messages(&self, sb: &SandboxId, id: &str, limit: usize) -> Vec<InspectedMessage> {
+        self.logs.inspect(sb, id, limit)
     }
 }

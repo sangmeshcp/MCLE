@@ -67,6 +67,7 @@ pub struct Gateway {
     pub(crate) config: GatewayConfig,
     pub(crate) ready: AtomicBool,
     pub(crate) ports: std::sync::RwLock<BTreeMap<String, u16>>,
+    wire: std::sync::RwLock<Vec<Arc<dyn mcle_sdk::WireServer>>>,
     pub(crate) tls: Option<(Arc<crate::tls::LocalCa>, tokio_rustls::TlsAcceptor)>,
 }
 
@@ -112,6 +113,7 @@ impl Gateway {
             config,
             ready: AtomicBool::new(false),
             ports: Default::default(),
+            wire: Default::default(),
             tls,
         })
     }
@@ -159,6 +161,26 @@ impl Gateway {
         self.coverage.record(entry);
     }
 
+    /// Calls `f` for every service and listening wire server that can be inspected.
+    pub(crate) fn each_inspector(&self, mut f: impl FnMut(&dyn mcle_sdk::Inspector)) {
+        for s in &self.plugins.services {
+            if let Some(i) = s.inspector() {
+                f(i);
+            }
+        }
+        let wire = self.wire.read().map(|w| w.clone()).unwrap_or_default();
+        for w in &wire {
+            if let Some(i) = w.inspector() {
+                f(i);
+            }
+        }
+    }
+
+    /// Drops captured history for a reset sandbox, or for all of them.
+    pub(crate) fn forget_captures(&self, sandbox: Option<&mcle_sdk::SandboxId>) {
+        self.each_inspector(|i| i.forget(sandbox));
+    }
+
     pub fn coverage(&self) -> &CoverageRecorder {
         &self.coverage
     }
@@ -190,6 +212,9 @@ impl Gateway {
         let bound = listener.local_addr()?;
         if let Ok(mut p) = self.ports.write() {
             p.insert(server.name().into(), bound.port());
+        }
+        if let Ok(mut w) = self.wire.write() {
+            w.push(server.clone());
         }
         tokio::spawn(async move {
             if let Err(e) = server.serve(listener).await {
@@ -251,6 +276,7 @@ impl Gateway {
                         reaper.host.state.reset(Some(&sb));
                         reaper.coverage.reset(Some(&sb.0));
                         reaper.requests.reset(Some(&sb.0));
+                        reaper.forget_captures(Some(&sb));
                     }
                 }
             });

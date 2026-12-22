@@ -27,7 +27,7 @@ pub(crate) fn plain(status: u16, msg: &str) -> Response<Full<Bytes>> {
     )
 }
 
-fn json_resp(status: u16, v: Value) -> Response<Full<Bytes>> {
+pub(crate) fn json_resp(status: u16, v: Value) -> Response<Full<Bytes>> {
     to_response(OpOutput::json_status(status, v), "", "")
 }
 
@@ -159,6 +159,10 @@ pub(crate) async fn handle(
             }
         }
         ("GET", ["requests"]) => requests(gw, sandbox.unwrap_or_default(), &q),
+        ("GET", ["messages"]) => crate::inspect::messages(gw, &sandbox.unwrap_or_default(), &q),
+        ("GET", ["invocations"]) => {
+            crate::inspect::invocations(gw, &sandbox.unwrap_or_default(), &q)
+        }
         // Filled once a mail service exists.
         ("GET", ["mailbox"]) => json_resp(200, json!([])),
         ("GET", ["state", "export"]) => {
@@ -232,6 +236,7 @@ pub(crate) async fn handle(
                 gw.host.state.reset(Some(&sb.id));
                 gw.coverage.reset(Some(&sb.id.0));
                 gw.requests.reset(Some(&sb.id.0));
+                gw.forget_captures(Some(&sb.id));
                 json_resp(200, json!({"deleted": sb.id}))
             }
             None => plain(404, "no such sandbox"),
@@ -333,6 +338,7 @@ async fn reset(
     gw.host.state.reset(sandbox.as_ref());
     gw.coverage.reset(id);
     gw.requests.reset(id);
+    gw.forget_captures(sandbox.as_ref());
     let mut out = json!({"reset": id.unwrap_or("all")});
     if let Some(p) = provisioner {
         match p.init(sandbox.as_ref()).await {

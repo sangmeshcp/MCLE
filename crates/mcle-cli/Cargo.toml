@@ -48,6 +48,8 @@ cloud-oci = ["mcle-bundle/all-oci"]
 cloud-ibm = ["mcle-bundle/all-ibm"]
 
 [dev-dependencies]
+base64.workspace = true
+mcle-runtime.workspace = true
 mcle-testkit.workspace = true
 
 [package.metadata.binstall]

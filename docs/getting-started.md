@@ -206,6 +206,16 @@ Instance-scoped services, such as Secrets Manager at
 `https://<instance>.<region>.secrets-manager.appdomain.cloud`, identify the instance by its
 hostname. Through the endpoint, send that hostname in the `Host` header.
 
+## See what your code did
+
+```sh
+mcle inspect requests      # recent API calls
+mcle inspect messages      # what is in queues and streams, without consuming it
+mcle inspect invocations   # function calls, payloads and results
+```
+
+See [Inspection](configuration.md#inspection).
+
 ## Next steps
 
 - [Testing and CI](testing.md): isolate tests, inject faults and fail builds on coverage gaps.

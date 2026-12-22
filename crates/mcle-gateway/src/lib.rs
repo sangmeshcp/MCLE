@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 mod detect;
+mod inspect;
 mod internal;
 mod pipeline;
 mod provision;

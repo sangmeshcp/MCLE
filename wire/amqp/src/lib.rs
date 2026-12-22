@@ -2,6 +2,7 @@
 //! the Kafka server.
 
 mod eventhubs;
+mod inspect;
 mod pad;
 mod servicebus;
 
@@ -56,6 +57,10 @@ impl AmqpServer {
 
 #[async_trait::async_trait]
 impl WireServer for AmqpServer {
+    fn inspector(&self) -> Option<&dyn mcle_sdk::Inspector> {
+        Some(self)
+    }
+
     fn name(&self) -> &'static str {
         "amqp"
     }

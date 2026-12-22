@@ -7,10 +7,12 @@ mod messages;
 
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_queue::QueueEngine;
+use mcle_sdk::inspect::{Container, ContainerKind, InspectedMessage};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, ServiceFacade, ServiceManifest,
 };
+use mcle_sdk::{CloudId, Inspector, SandboxId};
 use std::sync::Arc;
 
 /// SQS queues are CRUD records; their messages live in the queue engine under
@@ -49,6 +51,9 @@ impl ServiceFacade for Sqs {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(self)
     }
 
     async fn dispatch(
@@ -188,5 +193,41 @@ fn shape_error(e: CloudError) -> CloudError {
                 .with_details(serde_json::json!({ "queryError": q }))
         }
         None => e,
+    }
+}
+
+impl Inspector for Sqs {
+    fn containers(&self, sb: &SandboxId) -> Vec<Container> {
+        self.queues
+            .list(sb, "sqs/")
+            .into_iter()
+            .map(|(key, _)| {
+                let name = key.rsplit('/').next().unwrap_or(&key).to_string();
+                Container::new(Some(CloudId::AWS), "sqs", ContainerKind::Queue, name, key)
+            })
+            .collect()
+    }
+
+    fn messages(&self, sb: &SandboxId, id: &str, limit: usize) -> Vec<InspectedMessage> {
+        let mut out = self.queues.inspect(sb, id, limit);
+        let stored = self
+            .queues
+            .browse(sb, id, 0, usize::MAX)
+            .unwrap_or_default();
+        for m in &mut out {
+            let attributes = stored
+                .iter()
+                .find(|s| s.id == m.id)
+                .and_then(|s| s.meta["attributes"].as_object());
+            m.attributes = attributes
+                .into_iter()
+                .flatten()
+                .map(|(name, a)| {
+                    let value = a["StringValue"].as_str().or(a["BinaryValue"].as_str());
+                    (name.clone(), value.unwrap_or_default().to_string())
+                })
+                .collect();
+        }
+        out
     }
 }

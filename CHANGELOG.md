@@ -16,6 +16,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Management API:** `GET /_mcle/requests` (recent calls, without bodies or credentials),
   `POST /_mcle/seed`, `POST /_mcle/reset?init=1`, `GET /_mcle/mailbox` (empty for now) and
   `mcle inspect requests|mailbox`.
+- `GET /_mcle/messages` and `/_mcle/invocations`, and `mcle inspect messages|invocations`:
+  read queue and stream contents without consuming them, and function calls with their
+  payloads and results (RFC 0007). `service.toml` accepts an optional `known_gaps` list.
 - **Documentation site** at <https://sangmeshcp.github.io/MCLE/>, built from `docs/` and
   deployed to GitHub Pages. Service guides moved into a new Services section, with an
   overview of the data planes on each cloud.

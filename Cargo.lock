@@ -1370,6 +1370,7 @@ dependencies = [
  "mcle-engine-telemetry",
  "mcle-gateway",
  "mcle-persist",
+ "mcle-runtime",
  "mcle-sdk",
  "mcle-testkit",
  "mcle-wire-amqp",
@@ -1650,6 +1651,7 @@ name = "mcle-gateway"
 version = "0.1.1"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "bytes",
  "http",
  "http-body-util",
@@ -1707,6 +1709,7 @@ dependencies = [
  "mcle-sdk",
  "serde_json",
  "sha2 0.10.9",
+ "time",
  "tokio",
 ]
 

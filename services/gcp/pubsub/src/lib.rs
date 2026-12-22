@@ -11,11 +11,13 @@ use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_pubsub::Pusher;
 use mcle_engine_queue::QueueEngine;
 use mcle_sdk::error::ErrorKind;
+use mcle_sdk::inspect::{Container, ContainerKind, InspectedMessage};
 use mcle_sdk::io::Body;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
 };
+use mcle_sdk::{CloudId, Inspector, SandboxId};
 use std::sync::Arc;
 
 /// Topics and subscriptions are CRUD records; each pull subscription's messages live in the
@@ -88,6 +90,9 @@ impl ServiceFacade for PubSub {
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
     }
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(self)
+    }
 
     async fn dispatch(
         &self,
@@ -134,5 +139,31 @@ impl ServiceFacade for PubSub {
         }
         self.after_crud(ctx, meta.name, &name);
         Ok(out)
+    }
+}
+
+impl Inspector for PubSub {
+    fn containers(&self, sb: &SandboxId) -> Vec<Container> {
+        self.queues
+            .list(sb, "pubsub/")
+            .into_iter()
+            .map(|(key, _)| {
+                let name = key.rsplit('/').next().unwrap_or(&key).to_string();
+                Container::new(
+                    Some(CloudId::GCP),
+                    "pubsub",
+                    ContainerKind::Queue,
+                    name,
+                    key,
+                )
+            })
+            .collect()
+    }
+
+    fn messages(&self, sb: &SandboxId, id: &str, limit: usize) -> Vec<InspectedMessage> {
+        let mut messages = self.queues.inspect(sb, id, limit);
+        // The queue holds the publisher's message in its REST form.
+        messages.iter_mut().for_each(messages::unwrap);
+        messages
     }
 }

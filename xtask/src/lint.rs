@@ -10,6 +10,14 @@ pub fn run() -> Result<()> {
         let r = resolve(&e)?;
         let v = verified(&e);
         let id = format!("{}/{}", e.toml.service.cloud, e.toml.service.name);
+        if e.toml
+            .service
+            .known_gaps
+            .iter()
+            .any(|g| g.trim().is_empty())
+        {
+            errors.push(format!("{id}: empty entry in `known_gaps`"));
+        }
         for k in &r.unknown_overrides {
             errors.push(format!(
                 "{id}: [ops.{k}] does not match any operation in the spec"

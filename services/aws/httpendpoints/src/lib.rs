@@ -441,7 +441,7 @@ impl HttpEndpoints {
         });
         let payload = Bytes::from(event.to_string());
         match Functions::global()
-            .invoke_target("aws:lambda", ctx, target, payload)
+            .invoke_target_in(self.lambda_origin(ctx), "aws:lambda", ctx, target, payload)
             .await
         {
             Some(o) => proxy_response(&o, false),
@@ -511,7 +511,7 @@ impl HttpEndpoints {
         }
         let payload = Bytes::from(event.to_string());
         match Functions::global()
-            .invoke_target("aws:lambda-url", ctx, id, payload)
+            .invoke_target_in(self.lambda_origin(ctx), "aws:lambda-url", ctx, id, payload)
             .await
         {
             Some(o) => proxy_response(&o, true),
@@ -523,6 +523,18 @@ impl HttpEndpoints {
 const EVENT_TIME: &[time::format_description::FormatItem<'static>] = time::macros::format_description!(
     "[day]/[month repr:short]/[year]:[hour]:[minute]:[second] +0000"
 );
+
+impl HttpEndpoints {
+    /// Calls made here run Lambda functions and are listed under Lambda.
+    fn lambda_origin(&self, ctx: &RequestContext) -> mcle_runtime::Origin {
+        mcle_runtime::Origin {
+            sandbox: ctx.sandbox.clone(),
+            cloud: ctx.cloud.clone(),
+            service: "lambda",
+            time: self.host.clock.now(),
+        }
+    }
+}
 
 #[async_trait::async_trait]
 impl ServiceFacade for HttpEndpoints {
