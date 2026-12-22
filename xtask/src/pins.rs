@@ -1,0 +1,113 @@
+//! Keeps the release pinned in install snippets in one place.
+
+use crate::manifest::root;
+use anyhow::{bail, Context, Result};
+use std::path::{Path, PathBuf};
+
+/// The release the documentation tells users to install. It must already be published.
+const DOC_RELEASE: &str = "v0.1.0";
+
+/// Text that precedes a pinned release, and whether it takes the tag (`v0.1.0`) or the
+/// version (`0.1.0`).
+const PINS: &[(&str, bool)] = &[
+    ("releases/download/", true),
+    ("TAG=", true),
+    ("/mcle:", false),
+    ("mcle-", false),
+];
+
+fn pinned_versions(text: &str) -> Vec<(usize, String, bool)> {
+    let mut found = Vec::new();
+    for (n, line) in text.lines().enumerate() {
+        for &(marker, is_tag) in PINS {
+            for (at, _) in line.match_indices(marker) {
+                let rest = &line[at + marker.len()..];
+                let version = rest.strip_prefix('v').unwrap_or(rest);
+                if !version.starts_with(|c: char| c.is_ascii_digit()) {
+                    continue;
+                }
+                let end = if is_tag {
+                    rest.find(|c: char| !(c.is_ascii_alphanumeric() || ".-".contains(c)))
+                } else {
+                    // An archive name continues with `-<target>`; only `-rc.N` belongs to it.
+                    let plain = rest
+                        .find(|c: char| !(c.is_ascii_digit() || c == '.'))
+                        .unwrap_or(rest.len());
+                    let rc = rest[plain..].strip_prefix("-rc.").map_or(0, |r| {
+                        4 + r.find(|c: char| !c.is_ascii_digit()).unwrap_or(r.len())
+                    });
+                    Some(plain + rc)
+                };
+                let pin = rest[..end.unwrap_or(rest.len())].trim_end_matches('.');
+                found.push((n + 1, pin.to_string(), is_tag));
+            }
+        }
+    }
+    found
+}
+
+fn markdown_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
+    for entry in std::fs::read_dir(dir).with_context(|| dir.display().to_string())? {
+        let path = entry?.path();
+        // Decision records name the releases they were written about.
+        if path.is_dir() && !path.ends_with("decisions") {
+            markdown_files(&path, out)?;
+        } else if path.extension().is_some_and(|e| e == "md") {
+            out.push(path);
+        }
+    }
+    Ok(())
+}
+
+pub fn run() -> Result<()> {
+    let mut files = vec![root().join("README.md")];
+    markdown_files(&root().join("docs"), &mut files)?;
+    let mut wrong = Vec::new();
+    for file in files {
+        for (line, pin, is_tag) in pinned_versions(&std::fs::read_to_string(&file)?) {
+            let want = if is_tag {
+                DOC_RELEASE
+            } else {
+                DOC_RELEASE.trim_start_matches('v')
+            };
+            if pin != want {
+                wrong.push(format!(
+                    "{}:{line}: pins {pin}, expected {want}",
+                    file.display()
+                ));
+            }
+        }
+    }
+    if !wrong.is_empty() {
+        bail!(
+            "documented release pins differ from DOC_RELEASE (xtask/src/pins.rs):\n{}",
+            wrong.join("\n")
+        );
+    }
+    println!("doc pins: ok ({DOC_RELEASE})");
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn finds_tags_and_versions() {
+        let text = "curl https://x/releases/download/v0.1.0-rc.6/mcle-0.1.0-x86_64.tar.gz\n\
+                    TAG=v0.2.0\n\
+                    docker run ghcr.io/o/mcle:0.1.0-rc.2.\n\
+                    mcle-report mcle-${TARGET} releases/download/${TAG}/";
+        let got: Vec<_> = pinned_versions(text)
+            .into_iter()
+            .map(|(line, pin, _)| (line, pin))
+            .collect();
+        let want = [
+            (1, "v0.1.0-rc.6"),
+            (1, "0.1.0"),
+            (2, "v0.2.0"),
+            (3, "0.1.0-rc.2"),
+        ];
+        assert_eq!(got, want.map(|(l, p)| (l, p.to_string())));
+    }
+}

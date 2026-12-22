@@ -120,7 +120,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install MCLE
         run: |
-          curl -fsSL https://github.com/sangmeshcp/MCLE/releases/download/v0.1.0-rc.6/mcle-0.1.0-x86_64-unknown-linux-musl.tar.gz \
+          curl -fsSL https://github.com/sangmeshcp/MCLE/releases/download/v0.1.0/mcle-0.1.0-x86_64-unknown-linux-musl.tar.gz \
             | sudo tar -xz --strip-components=1 -C /usr/local/bin --wildcards '*/mcle'
       - name: Test
         run: mcle run --strict --artifacts-dir mcle-report -- pytest tests/
