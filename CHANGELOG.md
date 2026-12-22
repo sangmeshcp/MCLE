@@ -35,6 +35,12 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- **OCI compartment grants now work on the resources in them.** Under `--iam enforce` reads of a
+  VCN, stream, object and most other resources were judged in the tenancy. A resource is now judged
+  in its own compartment, a policy reaches only the compartment it is attached to and below (and
+  keeps that attachment: policies are no longer all moved to the tenancy), and `target.stream.id`
+  and similar conditions are evaluated. Resources in logs and errors are named by their whole path
+  (`namespace/bucket/object`).
 - **Azure role assignments at one resource now work.** Under `--iam enforce` an assignment on a
   vault, storage account, namespace, database account and most other resources never matched.
   Management operations are judged on their ARM ID and data-plane ones on the account their host

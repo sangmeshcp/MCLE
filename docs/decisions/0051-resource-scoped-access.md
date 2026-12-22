@@ -56,3 +56,16 @@ subscription, so only assignments there or above allow it. Service Bus and Event
 over AMQP is not checked against role assignments at all. A role condition MCLE cannot parse or
 resolve grants nothing and lifts no deny. The ARM IDs used for data-plane scopes were not
 confirmed against a live tenant.
+
+## OCI
+
+A resource is judged in the compartment its stored record names, found from the outermost OCID (or
+bucket, table or zone name) in the request path; the request's own `compartmentId` only places
+lists and creates. One MCLE cannot find is left to tenancy-wide statements. A policy reaches the
+compartment it is attached to and those below, and `compartment a:b` names a path from there.
+
+Not judged: operations that name their resource only in the body (KMS crypto operations, secret
+bundles by name) are judged on the request's compartment, which is the tenancy when none is sent.
+Moving a resource asks for permission on its current compartment only. `target.<type>.id` and
+`.name` are known for the types in the path; other `target.*` variables make a condition false.
+The variable names were not all confirmed against OCI's policy reference.

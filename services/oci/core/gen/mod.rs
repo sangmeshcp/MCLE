@@ -143,7 +143,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "AddNetworkSecurityGroupSecurityRules",
         iam_action: IamAction("NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES"),
-        resource: ResourceExtractor::PathParam("networkSecurityGroupId"),
+        resource: ResourceExtractor::Template("{networkSecurityGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -176,7 +176,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "ConnectLocalPeeringGateways",
         iam_action: IamAction("LOCAL_PEERING_GATEWAY_CONNECT_FROM"),
-        resource: ResourceExtractor::PathParam("localPeeringGatewayId"),
+        resource: ResourceExtractor::Template("{localPeeringGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -363,7 +363,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteBootVolume",
         iam_action: IamAction("BOOT_VOLUME_DELETE"),
-        resource: ResourceExtractor::PathParam("bootVolumeId"),
+        resource: ResourceExtractor::Template("{bootVolumeId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -374,7 +374,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteDhcpOptions",
         iam_action: IamAction("DHCP_DELETE"),
-        resource: ResourceExtractor::PathParam("dhcpId"),
+        resource: ResourceExtractor::Template("{dhcpId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -385,7 +385,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteDrg",
         iam_action: IamAction("DRG_DELETE"),
-        resource: ResourceExtractor::PathParam("drgId"),
+        resource: ResourceExtractor::Template("{drgId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -396,7 +396,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteDrgAttachment",
         iam_action: IamAction("DRG_ATTACHMENT_DELETE"),
-        resource: ResourceExtractor::PathParam("drgAttachmentId"),
+        resource: ResourceExtractor::Template("{drgAttachmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -407,7 +407,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteInternetGateway",
         iam_action: IamAction("INTERNET_GATEWAY_DELETE"),
-        resource: ResourceExtractor::PathParam("igId"),
+        resource: ResourceExtractor::Template("{igId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -418,7 +418,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteLocalPeeringGateway",
         iam_action: IamAction("LOCAL_PEERING_GATEWAY_DELETE"),
-        resource: ResourceExtractor::PathParam("localPeeringGatewayId"),
+        resource: ResourceExtractor::Template("{localPeeringGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -429,7 +429,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteNatGateway",
         iam_action: IamAction("NAT_GATEWAY_DELETE"),
-        resource: ResourceExtractor::PathParam("natGatewayId"),
+        resource: ResourceExtractor::Template("{natGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -440,7 +440,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteNetworkSecurityGroup",
         iam_action: IamAction("NETWORK_SECURITY_GROUP_DELETE"),
-        resource: ResourceExtractor::PathParam("networkSecurityGroupId"),
+        resource: ResourceExtractor::Template("{networkSecurityGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -451,7 +451,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeletePublicIp",
         iam_action: IamAction("PUBLIC_IP_DELETE"),
-        resource: ResourceExtractor::PathParam("publicIpId"),
+        resource: ResourceExtractor::Template("{publicIpId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -462,7 +462,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteRemotePeeringConnection",
         iam_action: IamAction("REMOTE_PEERING_CONNECTION_DELETE"),
-        resource: ResourceExtractor::PathParam("remotePeeringConnectionId"),
+        resource: ResourceExtractor::Template("{remotePeeringConnectionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -473,7 +473,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteRouteTable",
         iam_action: IamAction("ROUTE_TABLE_DELETE"),
-        resource: ResourceExtractor::PathParam("rtId"),
+        resource: ResourceExtractor::Template("{rtId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -484,7 +484,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteSecurityList",
         iam_action: IamAction("SECURITY_LIST_DELETE"),
-        resource: ResourceExtractor::PathParam("securityListId"),
+        resource: ResourceExtractor::Template("{securityListId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -495,7 +495,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteServiceGateway",
         iam_action: IamAction("SERVICE_GATEWAY_DELETE"),
-        resource: ResourceExtractor::PathParam("serviceGatewayId"),
+        resource: ResourceExtractor::Template("{serviceGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -506,7 +506,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteSubnet",
         iam_action: IamAction("SUBNET_DELETE"),
-        resource: ResourceExtractor::PathParam("subnetId"),
+        resource: ResourceExtractor::Template("{subnetId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -517,7 +517,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteVcn",
         iam_action: IamAction("VCN_DELETE"),
-        resource: ResourceExtractor::PathParam("vcnId"),
+        resource: ResourceExtractor::Template("{vcnId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -528,7 +528,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteVolume",
         iam_action: IamAction("VOLUME_DELETE"),
-        resource: ResourceExtractor::PathParam("volumeId"),
+        resource: ResourceExtractor::Template("{volumeId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -539,7 +539,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DeleteVolumeBackupPolicyAssignment",
         iam_action: IamAction("VOLUME_BACKUP_POLICY_ASSIGNMENT_DELETE"),
-        resource: ResourceExtractor::PathParam("policyAssignmentId"),
+        resource: ResourceExtractor::Template("{policyAssignmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -550,7 +550,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DetachVnic",
         iam_action: IamAction("VNIC_ATTACHMENT_DELETE"),
-        resource: ResourceExtractor::PathParam("vnicAttachmentId"),
+        resource: ResourceExtractor::Template("{vnicAttachmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -561,7 +561,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "DetachVolume",
         iam_action: IamAction("VOLUME_ATTACHMENT_DELETE"),
-        resource: ResourceExtractor::PathParam("volumeAttachmentId"),
+        resource: ResourceExtractor::Template("{volumeAttachmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -572,7 +572,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetBootVolume",
         iam_action: IamAction("BOOT_VOLUME_READ"),
-        resource: ResourceExtractor::PathParam("bootVolumeId"),
+        resource: ResourceExtractor::Template("{bootVolumeId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -583,7 +583,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetBootVolumeAttachment",
         iam_action: IamAction("BOOT_VOLUME_ATTACHMENT_READ"),
-        resource: ResourceExtractor::PathParam("bootVolumeAttachmentId"),
+        resource: ResourceExtractor::Template("{bootVolumeAttachmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -594,7 +594,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetDhcpOptions",
         iam_action: IamAction("DHCP_READ"),
-        resource: ResourceExtractor::PathParam("dhcpId"),
+        resource: ResourceExtractor::Template("{dhcpId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -605,7 +605,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetDrg",
         iam_action: IamAction("DRG_READ"),
-        resource: ResourceExtractor::PathParam("drgId"),
+        resource: ResourceExtractor::Template("{drgId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -616,7 +616,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetDrgAttachment",
         iam_action: IamAction("DRG_ATTACHMENT_READ"),
-        resource: ResourceExtractor::PathParam("drgAttachmentId"),
+        resource: ResourceExtractor::Template("{drgAttachmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -627,7 +627,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetDrgRedundancyStatus",
         iam_action: IamAction("DRG_READ"),
-        resource: ResourceExtractor::PathParam("drgId"),
+        resource: ResourceExtractor::Template("{drgId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -638,7 +638,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetImage",
         iam_action: IamAction("INSTANCE_IMAGE_READ"),
-        resource: ResourceExtractor::PathParam("imageId"),
+        resource: ResourceExtractor::Template("{imageId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -649,7 +649,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetInstance",
         iam_action: IamAction("INSTANCE_READ"),
-        resource: ResourceExtractor::PathParam("instanceId"),
+        resource: ResourceExtractor::Template("{instanceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -660,7 +660,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetInternetGateway",
         iam_action: IamAction("INTERNET_GATEWAY_READ"),
-        resource: ResourceExtractor::PathParam("igId"),
+        resource: ResourceExtractor::Template("{igId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -671,7 +671,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetLocalPeeringGateway",
         iam_action: IamAction("LOCAL_PEERING_GATEWAY_READ"),
-        resource: ResourceExtractor::PathParam("localPeeringGatewayId"),
+        resource: ResourceExtractor::Template("{localPeeringGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -682,7 +682,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetNatGateway",
         iam_action: IamAction("NAT_GATEWAY_READ"),
-        resource: ResourceExtractor::PathParam("natGatewayId"),
+        resource: ResourceExtractor::Template("{natGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -693,7 +693,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetNetworkSecurityGroup",
         iam_action: IamAction("NETWORK_SECURITY_GROUP_READ"),
-        resource: ResourceExtractor::PathParam("networkSecurityGroupId"),
+        resource: ResourceExtractor::Template("{networkSecurityGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -704,7 +704,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetPrivateIp",
         iam_action: IamAction("PRIVATE_IP_READ"),
-        resource: ResourceExtractor::PathParam("privateIpId"),
+        resource: ResourceExtractor::Template("{privateIpId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -715,7 +715,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetPublicIp",
         iam_action: IamAction("PUBLIC_IP_READ"),
-        resource: ResourceExtractor::PathParam("publicIpId"),
+        resource: ResourceExtractor::Template("{publicIpId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -737,7 +737,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetRemotePeeringConnection",
         iam_action: IamAction("REMOTE_PEERING_CONNECTION_READ"),
-        resource: ResourceExtractor::PathParam("remotePeeringConnectionId"),
+        resource: ResourceExtractor::Template("{remotePeeringConnectionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -748,7 +748,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetRouteTable",
         iam_action: IamAction("ROUTE_TABLE_READ"),
-        resource: ResourceExtractor::PathParam("rtId"),
+        resource: ResourceExtractor::Template("{rtId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -759,7 +759,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetSecurityList",
         iam_action: IamAction("SECURITY_LIST_READ"),
-        resource: ResourceExtractor::PathParam("securityListId"),
+        resource: ResourceExtractor::Template("{securityListId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -770,7 +770,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetService",
         iam_action: IamAction("SERVICE_READ"),
-        resource: ResourceExtractor::PathParam("serviceId"),
+        resource: ResourceExtractor::Template("{serviceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -781,7 +781,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetServiceGateway",
         iam_action: IamAction("SERVICE_GATEWAY_READ"),
-        resource: ResourceExtractor::PathParam("serviceGatewayId"),
+        resource: ResourceExtractor::Template("{serviceGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -792,7 +792,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetSubnet",
         iam_action: IamAction("SUBNET_READ"),
-        resource: ResourceExtractor::PathParam("subnetId"),
+        resource: ResourceExtractor::Template("{subnetId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -803,7 +803,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetVcn",
         iam_action: IamAction("VCN_READ"),
-        resource: ResourceExtractor::PathParam("vcnId"),
+        resource: ResourceExtractor::Template("{vcnId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -814,7 +814,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetVnic",
         iam_action: IamAction("VNIC_READ"),
-        resource: ResourceExtractor::PathParam("vnicId"),
+        resource: ResourceExtractor::Template("{vnicId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -825,7 +825,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetVnicAttachment",
         iam_action: IamAction("VNIC_ATTACHMENT_READ"),
-        resource: ResourceExtractor::PathParam("vnicAttachmentId"),
+        resource: ResourceExtractor::Template("{vnicAttachmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -836,7 +836,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetVolume",
         iam_action: IamAction("VOLUME_READ"),
-        resource: ResourceExtractor::PathParam("volumeId"),
+        resource: ResourceExtractor::Template("{volumeId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -847,7 +847,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetVolumeAttachment",
         iam_action: IamAction("VOLUME_ATTACHMENT_READ"),
-        resource: ResourceExtractor::PathParam("volumeAttachmentId"),
+        resource: ResourceExtractor::Template("{volumeAttachmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -858,7 +858,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetVolumeBackupPolicy",
         iam_action: IamAction("VOLUME_BACKUP_POLICY_READ"),
-        resource: ResourceExtractor::PathParam("policyId"),
+        resource: ResourceExtractor::Template("{policyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -880,7 +880,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "GetVolumeBackupPolicyAssignment",
         iam_action: IamAction("VOLUME_BACKUP_POLICY_ASSIGNMENT_READ"),
-        resource: ResourceExtractor::PathParam("policyAssignmentId"),
+        resource: ResourceExtractor::Template("{policyAssignmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -891,7 +891,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "InstanceAction",
         iam_action: IamAction("INSTANCE_POWER_ACTIONS"),
-        resource: ResourceExtractor::PathParam("instanceId"),
+        resource: ResourceExtractor::Template("{instanceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1034,7 +1034,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "ListNetworkSecurityGroupSecurityRules",
         iam_action: IamAction("NETWORK_SECURITY_GROUP_READ"),
-        resource: ResourceExtractor::PathParam("networkSecurityGroupId"),
+        resource: ResourceExtractor::Template("{networkSecurityGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1210,7 +1210,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "RemoveExportDrgRouteDistribution",
         iam_action: IamAction("DRG_ATTACHMENT_UPDATE"),
-        resource: ResourceExtractor::PathParam("drgAttachmentId"),
+        resource: ResourceExtractor::Template("{drgAttachmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1221,7 +1221,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "RemoveNetworkSecurityGroupSecurityRules",
         iam_action: IamAction("NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES"),
-        resource: ResourceExtractor::PathParam("networkSecurityGroupId"),
+        resource: ResourceExtractor::Template("{networkSecurityGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1232,7 +1232,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "TerminateInstance",
         iam_action: IamAction("INSTANCE_DELETE"),
-        resource: ResourceExtractor::PathParam("instanceId"),
+        resource: ResourceExtractor::Template("{instanceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1243,7 +1243,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateBootVolume",
         iam_action: IamAction("BOOT_VOLUME_UPDATE"),
-        resource: ResourceExtractor::PathParam("bootVolumeId"),
+        resource: ResourceExtractor::Template("{bootVolumeId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1254,7 +1254,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateDhcpOptions",
         iam_action: IamAction("DHCP_UPDATE"),
-        resource: ResourceExtractor::PathParam("dhcpId"),
+        resource: ResourceExtractor::Template("{dhcpId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1265,7 +1265,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateDrg",
         iam_action: IamAction("DRG_UPDATE"),
-        resource: ResourceExtractor::PathParam("drgId"),
+        resource: ResourceExtractor::Template("{drgId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1276,7 +1276,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateDrgAttachment",
         iam_action: IamAction("DRG_ATTACHMENT_UPDATE"),
-        resource: ResourceExtractor::PathParam("drgAttachmentId"),
+        resource: ResourceExtractor::Template("{drgAttachmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1287,7 +1287,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateInstance",
         iam_action: IamAction("INSTANCE_UPDATE"),
-        resource: ResourceExtractor::PathParam("instanceId"),
+        resource: ResourceExtractor::Template("{instanceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1298,7 +1298,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateInternetGateway",
         iam_action: IamAction("INTERNET_GATEWAY_UPDATE"),
-        resource: ResourceExtractor::PathParam("igId"),
+        resource: ResourceExtractor::Template("{igId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1309,7 +1309,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateLocalPeeringGateway",
         iam_action: IamAction("LOCAL_PEERING_GATEWAY_UPDATE"),
-        resource: ResourceExtractor::PathParam("localPeeringGatewayId"),
+        resource: ResourceExtractor::Template("{localPeeringGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1320,7 +1320,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateNatGateway",
         iam_action: IamAction("NAT_GATEWAY_UPDATE"),
-        resource: ResourceExtractor::PathParam("natGatewayId"),
+        resource: ResourceExtractor::Template("{natGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1331,7 +1331,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateNetworkSecurityGroup",
         iam_action: IamAction("NETWORK_SECURITY_GROUP_UPDATE"),
-        resource: ResourceExtractor::PathParam("networkSecurityGroupId"),
+        resource: ResourceExtractor::Template("{networkSecurityGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1342,7 +1342,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateNetworkSecurityGroupSecurityRules",
         iam_action: IamAction("NETWORK_SECURITY_GROUP_UPDATE_SECURITY_RULES"),
-        resource: ResourceExtractor::PathParam("networkSecurityGroupId"),
+        resource: ResourceExtractor::Template("{networkSecurityGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1353,7 +1353,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdatePrivateIp",
         iam_action: IamAction("PRIVATE_IP_UPDATE"),
-        resource: ResourceExtractor::PathParam("privateIpId"),
+        resource: ResourceExtractor::Template("{privateIpId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1364,7 +1364,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdatePublicIp",
         iam_action: IamAction("PUBLIC_IP_UPDATE"),
-        resource: ResourceExtractor::PathParam("publicIpId"),
+        resource: ResourceExtractor::Template("{publicIpId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1375,7 +1375,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateRemotePeeringConnection",
         iam_action: IamAction("REMOTE_PEERING_CONNECTION_UPDATE"),
-        resource: ResourceExtractor::PathParam("remotePeeringConnectionId"),
+        resource: ResourceExtractor::Template("{remotePeeringConnectionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1386,7 +1386,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateRouteTable",
         iam_action: IamAction("ROUTE_TABLE_UPDATE"),
-        resource: ResourceExtractor::PathParam("rtId"),
+        resource: ResourceExtractor::Template("{rtId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1397,7 +1397,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateSecurityList",
         iam_action: IamAction("SECURITY_LIST_UPDATE"),
-        resource: ResourceExtractor::PathParam("securityListId"),
+        resource: ResourceExtractor::Template("{securityListId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1408,7 +1408,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateServiceGateway",
         iam_action: IamAction("SERVICE_GATEWAY_UPDATE"),
-        resource: ResourceExtractor::PathParam("serviceGatewayId"),
+        resource: ResourceExtractor::Template("{serviceGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1419,7 +1419,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateSubnet",
         iam_action: IamAction("SUBNET_UPDATE"),
-        resource: ResourceExtractor::PathParam("subnetId"),
+        resource: ResourceExtractor::Template("{subnetId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1430,7 +1430,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateVcn",
         iam_action: IamAction("VCN_UPDATE"),
-        resource: ResourceExtractor::PathParam("vcnId"),
+        resource: ResourceExtractor::Template("{vcnId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1441,7 +1441,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateVnic",
         iam_action: IamAction("VNIC_UPDATE"),
-        resource: ResourceExtractor::PathParam("vnicId"),
+        resource: ResourceExtractor::Template("{vnicId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1452,7 +1452,7 @@ pub static OPS: [OpMeta; 120] = [
     OpMeta {
         name: "UpdateVolume",
         iam_action: IamAction("VOLUME_UPDATE"),
-        resource: ResourceExtractor::PathParam("volumeId"),
+        resource: ResourceExtractor::Template("{volumeId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

@@ -11,6 +11,7 @@ mod ir;
 mod lint;
 mod manifest;
 mod markers;
+mod oci;
 mod pins;
 mod proto;
 mod published;

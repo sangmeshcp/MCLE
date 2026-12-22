@@ -43,7 +43,7 @@ pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "DeleteDbSystem",
         iam_action: IamAction("MYSQL_INSTANCE_DELETE"),
-        resource: ResourceExtractor::PathParam("dbSystemId"),
+        resource: ResourceExtractor::Template("{dbSystemId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -54,7 +54,7 @@ pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "GetDbSystem",
         iam_action: IamAction("MYSQL_INSTANCE_READ"),
-        resource: ResourceExtractor::PathParam("dbSystemId"),
+        resource: ResourceExtractor::Template("{dbSystemId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -98,7 +98,7 @@ pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "StartDbSystem",
         iam_action: IamAction("MYSQL_INSTANCE_UPDATE"),
-        resource: ResourceExtractor::PathParam("dbSystemId"),
+        resource: ResourceExtractor::Template("{dbSystemId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -109,7 +109,7 @@ pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "StopDbSystem",
         iam_action: IamAction("MYSQL_INSTANCE_UPDATE"),
-        resource: ResourceExtractor::PathParam("dbSystemId"),
+        resource: ResourceExtractor::Template("{dbSystemId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -120,7 +120,7 @@ pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "UpdateDbSystem",
         iam_action: IamAction("MYSQL_INSTANCE_UPDATE"),
-        resource: ResourceExtractor::PathParam("dbSystemId"),
+        resource: ResourceExtractor::Template("{dbSystemId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

@@ -39,7 +39,7 @@ pub static OPS: [OpMeta; 5] = [
     OpMeta {
         name: "DeleteRule",
         iam_action: IamAction("CLOUD_EVENTS_RULE_DELETE"),
-        resource: ResourceExtractor::PathParam("ruleId"),
+        resource: ResourceExtractor::Template("{ruleId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -50,7 +50,7 @@ pub static OPS: [OpMeta; 5] = [
     OpMeta {
         name: "GetRule",
         iam_action: IamAction("CLOUD_EVENTS_RULE_READ"),
-        resource: ResourceExtractor::PathParam("ruleId"),
+        resource: ResourceExtractor::Template("{ruleId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -72,7 +72,7 @@ pub static OPS: [OpMeta; 5] = [
     OpMeta {
         name: "UpdateRule",
         iam_action: IamAction("CLOUD_EVENTS_RULE_UPDATE"),
-        resource: ResourceExtractor::PathParam("ruleId"),
+        resource: ResourceExtractor::Template("{ruleId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

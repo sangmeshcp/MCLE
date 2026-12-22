@@ -23,7 +23,7 @@ pub mod op {
 pub static OPS: [OpMeta; 1] = [OpMeta {
     name: "PutLogs",
     iam_action: IamAction("LOG_CONTENT_PUSH"),
-    resource: ResourceExtractor::PathParam("logId"),
+    resource: ResourceExtractor::Template("{logId}"),
     level: FidelityLevel::L2,
     lro: LroBehavior::None,
     emits: &[],

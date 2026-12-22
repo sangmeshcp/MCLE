@@ -45,7 +45,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "ChangeTableCompartment",
         iam_action: IamAction("NOSQL_TABLE_MOVE"),
-        resource: ResourceExtractor::PathParam("tableNameOrId"),
+        resource: ResourceExtractor::Template("{tableNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -56,7 +56,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "CreateIndex",
         iam_action: IamAction("NOSQL_INDEX_CREATE"),
-        resource: ResourceExtractor::PathParam("tableNameOrId"),
+        resource: ResourceExtractor::Template("{tableNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -78,7 +78,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "DeleteIndex",
         iam_action: IamAction("NOSQL_INDEX_DROP"),
-        resource: ResourceExtractor::PathParam("indexName"),
+        resource: ResourceExtractor::Template("{tableNameOrId}/{indexName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -89,7 +89,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "DeleteRow",
         iam_action: IamAction("NOSQL_ROWS_DELETE"),
-        resource: ResourceExtractor::PathParam("tableNameOrId"),
+        resource: ResourceExtractor::Template("{tableNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -100,7 +100,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "DeleteTable",
         iam_action: IamAction("NOSQL_TABLE_DROP"),
-        resource: ResourceExtractor::PathParam("tableNameOrId"),
+        resource: ResourceExtractor::Template("{tableNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -111,7 +111,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "DeleteWorkRequest",
         iam_action: IamAction("NOSQL_TABLE_ALTER"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -122,7 +122,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "GetIndex",
         iam_action: IamAction("NOSQL_TABLE_READ"),
-        resource: ResourceExtractor::PathParam("indexName"),
+        resource: ResourceExtractor::Template("{tableNameOrId}/{indexName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -133,7 +133,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "GetRow",
         iam_action: IamAction("NOSQL_ROWS_READ"),
-        resource: ResourceExtractor::PathParam("tableNameOrId"),
+        resource: ResourceExtractor::Template("{tableNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -144,7 +144,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "GetTable",
         iam_action: IamAction("NOSQL_TABLE_READ"),
-        resource: ResourceExtractor::PathParam("tableNameOrId"),
+        resource: ResourceExtractor::Template("{tableNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -155,7 +155,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "GetWorkRequest",
         iam_action: IamAction("NOSQL_TABLE_INSPECT"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -166,7 +166,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "ListIndexes",
         iam_action: IamAction("NOSQL_TABLE_READ"),
-        resource: ResourceExtractor::PathParam("tableNameOrId"),
+        resource: ResourceExtractor::Template("{tableNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -177,7 +177,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "ListTableUsage",
         iam_action: IamAction("NOSQL_TABLE_READ"),
-        resource: ResourceExtractor::PathParam("tableNameOrId"),
+        resource: ResourceExtractor::Template("{tableNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -199,7 +199,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "ListWorkRequestErrors",
         iam_action: IamAction("NOSQL_TABLE_INSPECT"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -210,7 +210,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "ListWorkRequestLogs",
         iam_action: IamAction("NOSQL_TABLE_INSPECT"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -265,7 +265,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "UpdateRow",
         iam_action: IamAction("NOSQL_ROWS_INSERT"),
-        resource: ResourceExtractor::PathParam("tableNameOrId"),
+        resource: ResourceExtractor::Template("{tableNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -276,7 +276,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "UpdateTable",
         iam_action: IamAction("NOSQL_TABLE_ALTER"),
-        resource: ResourceExtractor::PathParam("tableNameOrId"),
+        resource: ResourceExtractor::Template("{tableNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

@@ -58,7 +58,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "DeleteDeployment",
         iam_action: IamAction("API_DEPLOYMENT_DELETE"),
-        resource: ResourceExtractor::PathParam("deploymentId"),
+        resource: ResourceExtractor::Template("{deploymentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -69,7 +69,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "DeleteGateway",
         iam_action: IamAction("API_GATEWAY_DELETE"),
-        resource: ResourceExtractor::PathParam("gatewayId"),
+        resource: ResourceExtractor::Template("{gatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -80,7 +80,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "GetDeployment",
         iam_action: IamAction("API_DEPLOYMENT_READ"),
-        resource: ResourceExtractor::PathParam("deploymentId"),
+        resource: ResourceExtractor::Template("{deploymentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -91,7 +91,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "GetGateway",
         iam_action: IamAction("API_GATEWAY_READ"),
-        resource: ResourceExtractor::PathParam("gatewayId"),
+        resource: ResourceExtractor::Template("{gatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -102,7 +102,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "GetWorkRequest",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -135,7 +135,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "ListWorkRequestErrors",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -146,7 +146,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "ListWorkRequestLogs",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -157,7 +157,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "UpdateDeployment",
         iam_action: IamAction("API_DEPLOYMENT_UPDATE"),
-        resource: ResourceExtractor::PathParam("deploymentId"),
+        resource: ResourceExtractor::Template("{deploymentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -168,7 +168,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "UpdateGateway",
         iam_action: IamAction("API_GATEWAY_UPDATE"),
-        resource: ResourceExtractor::PathParam("gatewayId"),
+        resource: ResourceExtractor::Template("{gatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

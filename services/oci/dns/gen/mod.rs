@@ -46,7 +46,7 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "DeleteRRSet",
         iam_action: IamAction("DNS_RECORD_DELETE"),
-        resource: ResourceExtractor::PathParam("rtype"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}/{domain}/{rtype}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -57,7 +57,7 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "DeleteZone",
         iam_action: IamAction("DNS_ZONE_DELETE"),
-        resource: ResourceExtractor::PathParam("zoneNameOrId"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -68,7 +68,7 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "GetRRSet",
         iam_action: IamAction("DNS_RECORD_READ"),
-        resource: ResourceExtractor::PathParam("rtype"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}/{domain}/{rtype}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -79,7 +79,7 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "GetZone",
         iam_action: IamAction("DNS_ZONE_READ"),
-        resource: ResourceExtractor::PathParam("zoneNameOrId"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -90,7 +90,7 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "GetZoneRecords",
         iam_action: IamAction("DNS_RECORD_READ"),
-        resource: ResourceExtractor::PathParam("zoneNameOrId"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -112,7 +112,7 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "PatchRRSet",
         iam_action: IamAction("DNS_RECORD_UPDATE"),
-        resource: ResourceExtractor::PathParam("rtype"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}/{domain}/{rtype}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -123,7 +123,7 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "PatchZoneRecords",
         iam_action: IamAction("DNS_RECORD_UPDATE"),
-        resource: ResourceExtractor::PathParam("zoneNameOrId"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -134,7 +134,7 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "UpdateRRSet",
         iam_action: IamAction("DNS_RECORD_UPDATE"),
-        resource: ResourceExtractor::PathParam("rtype"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}/{domain}/{rtype}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -145,7 +145,7 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "UpdateZone",
         iam_action: IamAction("DNS_ZONE_UPDATE"),
-        resource: ResourceExtractor::PathParam("zoneNameOrId"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -156,7 +156,7 @@ pub static OPS: [OpMeta; 12] = [
     OpMeta {
         name: "UpdateZoneRecords",
         iam_action: IamAction("DNS_RECORD_UPDATE"),
-        resource: ResourceExtractor::PathParam("zoneNameOrId"),
+        resource: ResourceExtractor::Template("{zoneNameOrId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

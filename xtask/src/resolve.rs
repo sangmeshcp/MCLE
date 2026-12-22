@@ -243,6 +243,9 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
             Matcher::Rest { path, .. } if ov.resource.is_none() && t.service.cloud == "azure" => {
                 crate::azure::resource(&t.service.name, path).unwrap_or(resource)
             }
+            Matcher::Rest { path, .. } if ov.resource.is_none() && t.service.cloud == "oci" => {
+                crate::oci::resource(path).unwrap_or(resource)
+            }
             _ => resource,
         };
         ops.push(ResolvedOp {

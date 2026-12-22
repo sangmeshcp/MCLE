@@ -44,7 +44,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "DeleteAlarm",
         iam_action: IamAction("ALARM_DELETE"),
-        resource: ResourceExtractor::PathParam("alarmId"),
+        resource: ResourceExtractor::Template("{alarmId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -55,7 +55,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "GetAlarm",
         iam_action: IamAction("ALARM_READ"),
-        resource: ResourceExtractor::PathParam("alarmId"),
+        resource: ResourceExtractor::Template("{alarmId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -66,7 +66,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "GetAlarmHistory",
         iam_action: IamAction("ALARM_READ"),
-        resource: ResourceExtractor::PathParam("alarmId"),
+        resource: ResourceExtractor::Template("{alarmId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -132,7 +132,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "UpdateAlarm",
         iam_action: IamAction("ALARM_UPDATE"),
-        resource: ResourceExtractor::PathParam("alarmId"),
+        resource: ResourceExtractor::Template("{alarmId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

@@ -50,7 +50,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "CreateKubeconfig",
         iam_action: IamAction("CLUSTER_USE"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template("{clusterId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -72,7 +72,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "DeleteCluster",
         iam_action: IamAction("CLUSTER_DELETE"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template("{clusterId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -83,7 +83,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "DeleteNodePool",
         iam_action: IamAction("CLUSTER_NODE_POOL_DELETE"),
-        resource: ResourceExtractor::PathParam("nodePoolId"),
+        resource: ResourceExtractor::Template("{nodePoolId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -94,7 +94,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "GetCluster",
         iam_action: IamAction("CLUSTER_READ"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template("{clusterId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -105,7 +105,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "GetClusterOptions",
         iam_action: IamAction("CLUSTER_INSPECT"),
-        resource: ResourceExtractor::PathParam("clusterOptionId"),
+        resource: ResourceExtractor::Template("{clusterOptionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -116,7 +116,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "GetNodePool",
         iam_action: IamAction("CLUSTER_NODE_POOL_READ"),
-        resource: ResourceExtractor::PathParam("nodePoolId"),
+        resource: ResourceExtractor::Template("{nodePoolId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -127,7 +127,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "GetNodePoolOptions",
         iam_action: IamAction("CLUSTER_NODE_POOL_INSPECT"),
-        resource: ResourceExtractor::PathParam("nodePoolOptionId"),
+        resource: ResourceExtractor::Template("{nodePoolOptionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -138,7 +138,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "GetWorkRequest",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -171,7 +171,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "ListWorkRequestErrors",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -182,7 +182,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "ListWorkRequestLogs",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -193,7 +193,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "UpdateCluster",
         iam_action: IamAction("CLUSTER_UPDATE"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template("{clusterId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -204,7 +204,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "UpdateNodePool",
         iam_action: IamAction("CLUSTER_NODE_POOL_UPDATE"),
-        resource: ResourceExtractor::PathParam("nodePoolId"),
+        resource: ResourceExtractor::Template("{nodePoolId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
