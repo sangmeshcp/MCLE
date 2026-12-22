@@ -229,9 +229,10 @@ Code Engine function calls: `name`, `function`, `request_id`, `time`, `payload`,
 Both filter with `cloud`, `service`, `name` and `limit` (default 100; for messages, per queue
 or stream), return at most 1000 rows, and are cleared or emptied by `reset`. **Message bodies,
 payloads, results and function logs are returned as stored**, so they hold whatever your code
-sent or printed. Secrets, KMS keys and function environment variables are never included. A
-function behind a URL or API receives the caller's headers in its payload, `Authorization`
-included. `name` is the function's id for OCI Functions and Code Engine.
+sent or printed. Secrets, KMS keys and function environment variables are never included.
+Credential headers (`Authorization`, cookies, API keys, tokens and the like) and signature
+query parameters in captured HTTP events and responses read `redacted`; the function still
+receives them. Credentials in a message or request body are not detected. `name` is the function's id for OCI Functions and Code Engine.
 
 ```sh
 mcle inspect messages --service sqs --resource jobs

@@ -419,7 +419,14 @@ impl Lambda {
                         .get(..10)
                         .unwrap_or_default()
                         .replace('-', "/"),
-                    self.host.ids.hex(32)
+                    // Stable, as a changing variable would replace the warm worker on each call.
+                    mcle_cloud_aws::md5::hex(
+                        format!(
+                            "{account}/{name}:{version}:{}",
+                            cfg["RevisionId"].as_str().unwrap_or_default()
+                        )
+                        .as_bytes()
+                    )
                 ),
             ),
             ("AWS_REGION", region.clone()),
@@ -445,7 +452,7 @@ impl Lambda {
         }
         let image = cfg["PackageType"] == "Image";
         Invocation {
-            function: format!("{account}/{name}:{version}"),
+            function: format!("{}|{account}/{name}:{version}", ctx.sandbox.0),
             arn: rec.body["FunctionArn"]
                 .as_str()
                 .map(|a| {
@@ -889,7 +896,8 @@ impl Lambda {
     fn pool_prefix(&self, ctx: &RequestContext, rec: &CrudRecord) -> String {
         let (account, _) = scope(ctx);
         format!(
-            "{account}/{}:",
+            "{}|{account}/{}:",
+            ctx.sandbox.0,
             rec.body["FunctionName"].as_str().unwrap_or_default()
         )
     }

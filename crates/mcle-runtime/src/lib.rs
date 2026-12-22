@@ -3,6 +3,7 @@
 pub mod http;
 mod inspect;
 mod process;
+mod redact;
 pub mod zip;
 
 use bytes::Bytes;

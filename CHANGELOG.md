@@ -24,6 +24,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - Unrouted requests from AWS query and CBOR clients get an error in their own format.
 - gRPC requests get `grpc-status: 12` (UNIMPLEMENTED) and an L0 report entry, instead of HTTP
   400.
+- Lambda warm workers are kept per sandbox. Two sandboxes with a function of the same name
+  could share one, and deleting it in one stopped the other's.
+- Lambda warm workers are reused between invocations. A new log stream name on every call had
+  replaced the worker each time.
 
 ### Added
 
@@ -36,7 +40,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   `mcle inspect requests|mailbox`.
 - `GET /_mcle/messages` and `/_mcle/invocations`, and `mcle inspect messages|invocations`:
   read queue and stream contents without consuming them, and function calls with their
-  payloads and results (RFC 0007). `service.toml` accepts an optional `known_gaps` list.
+  payloads and results, with credentials redacted (RFC 0007). `service.toml` accepts an
+  optional `known_gaps` list.
 - **Install script:** `install.sh` installs a release binary after checking it against
   `SHA256SUMS`.
 - **CI and deployment connectors:** the `setup-mcle` GitHub action, GitLab CI templates,
