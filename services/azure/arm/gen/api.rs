@@ -12,6 +12,391 @@ pub struct Request<T> {
 
 #[async_trait::async_trait]
 pub trait Api: Send + Sync {
+    async fn deployment_operations_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<DeploymentOperation, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployment_operations_get_at_management_group_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployment_operations_get_at_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployment_operations_get_at_subscription_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployment_operations_get_at_tenant_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployment_operations_list(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<DeploymentOperationsListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployment_operations_list_at_management_group_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployment_operations_list_at_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployment_operations_list_at_subscription_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployment_operations_list_at_tenant_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_calculate_template_hash(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_cancel(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_cancel_at_management_group_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_cancel_at_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_cancel_at_subscription_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_cancel_at_tenant_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_check_existence(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_check_existence_at_management_group_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_check_existence_at_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_check_existence_at_subscription_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_check_existence_at_tenant_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_create_or_update(
+        &self,
+        ctx: &RequestContext,
+        req: Request<Deployment>,
+    ) -> Result<DeploymentExtended, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_create_or_update_at_management_group_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_create_or_update_at_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_create_or_update_at_subscription_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_create_or_update_at_tenant_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_delete(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_delete_at_management_group_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_delete_at_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_delete_at_subscription_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_delete_at_tenant_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_export_template(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<DeploymentExportResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_export_template_at_management_group_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_export_template_at_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_export_template_at_subscription_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_export_template_at_tenant_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_get(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<DeploymentExtended, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_get_at_management_group_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_get_at_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_get_at_subscription_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_get_at_tenant_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_list_at_management_group_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_list_at_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_list_at_subscription_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_list_at_tenant_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_list_by_resource_group(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<DeploymentListResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_validate(
+        &self,
+        ctx: &RequestContext,
+        req: Request<Deployment>,
+    ) -> Result<DeploymentValidateResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_validate_at_management_group_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_validate_at_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_validate_at_subscription_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_validate_at_tenant_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_what_if(
+        &self,
+        ctx: &RequestContext,
+        req: Request<DeploymentWhatIf>,
+    ) -> Result<WhatIfOperationResult, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_what_if_at_management_group_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_what_if_at_subscription_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
+    async fn deployments_what_if_at_tenant_scope(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn metadata_endpoints(
         &self,
         ctx: &RequestContext,
@@ -372,6 +757,427 @@ pub async fn dispatch<A: Api + ?Sized>(
             .map_err(|e| CloudError::internal(e.to_string()))
     }
     match op {
+        super::op::DEPLOYMENT_OPERATIONS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployment_operations_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENT_OPERATIONS_GET_AT_MANAGEMENT_GROUP_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployment_operations_get_at_management_group_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENT_OPERATIONS_GET_AT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployment_operations_get_at_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENT_OPERATIONS_GET_AT_SUBSCRIPTION_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployment_operations_get_at_subscription_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENT_OPERATIONS_GET_AT_TENANT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployment_operations_get_at_tenant_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENT_OPERATIONS_LIST => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployment_operations_list(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENT_OPERATIONS_LIST_AT_MANAGEMENT_GROUP_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployment_operations_list_at_management_group_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENT_OPERATIONS_LIST_AT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployment_operations_list_at_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENT_OPERATIONS_LIST_AT_SUBSCRIPTION_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployment_operations_list_at_subscription_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENT_OPERATIONS_LIST_AT_TENANT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployment_operations_list_at_tenant_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CALCULATE_TEMPLATE_HASH => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_calculate_template_hash(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CANCEL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_cancel(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CANCEL_AT_MANAGEMENT_GROUP_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_cancel_at_management_group_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CANCEL_AT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_cancel_at_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CANCEL_AT_SUBSCRIPTION_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_cancel_at_subscription_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CANCEL_AT_TENANT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_cancel_at_tenant_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CHECK_EXISTENCE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_check_existence(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CHECK_EXISTENCE_AT_MANAGEMENT_GROUP_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_check_existence_at_management_group_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CHECK_EXISTENCE_AT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_check_existence_at_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CHECK_EXISTENCE_AT_SUBSCRIPTION_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_check_existence_at_subscription_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CHECK_EXISTENCE_AT_TENANT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_check_existence_at_tenant_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CREATE_OR_UPDATE => {
+            let body: Deployment = decode(&input.body)?;
+            encode(
+                api.deployments_create_or_update(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CREATE_OR_UPDATE_AT_MANAGEMENT_GROUP_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_create_or_update_at_management_group_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CREATE_OR_UPDATE_AT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_create_or_update_at_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CREATE_OR_UPDATE_AT_SUBSCRIPTION_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_create_or_update_at_subscription_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_CREATE_OR_UPDATE_AT_TENANT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_create_or_update_at_tenant_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_DELETE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_delete(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_DELETE_AT_MANAGEMENT_GROUP_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_delete_at_management_group_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_DELETE_AT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_delete_at_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_DELETE_AT_SUBSCRIPTION_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_delete_at_subscription_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_DELETE_AT_TENANT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_delete_at_tenant_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_EXPORT_TEMPLATE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_export_template(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_EXPORT_TEMPLATE_AT_MANAGEMENT_GROUP_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_export_template_at_management_group_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_EXPORT_TEMPLATE_AT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_export_template_at_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_EXPORT_TEMPLATE_AT_SUBSCRIPTION_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_export_template_at_subscription_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_EXPORT_TEMPLATE_AT_TENANT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_export_template_at_tenant_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_GET => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_get(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_GET_AT_MANAGEMENT_GROUP_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_get_at_management_group_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_GET_AT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_get_at_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_GET_AT_SUBSCRIPTION_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_get_at_subscription_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_GET_AT_TENANT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_get_at_tenant_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_LIST_AT_MANAGEMENT_GROUP_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_list_at_management_group_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_LIST_AT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_list_at_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_LIST_AT_SUBSCRIPTION_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_list_at_subscription_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_LIST_AT_TENANT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_list_at_tenant_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_LIST_BY_RESOURCE_GROUP => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_list_by_resource_group(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_VALIDATE => {
+            let body: Deployment = decode(&input.body)?;
+            encode(
+                api.deployments_validate(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_VALIDATE_AT_MANAGEMENT_GROUP_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_validate_at_management_group_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_VALIDATE_AT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_validate_at_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_VALIDATE_AT_SUBSCRIPTION_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_validate_at_subscription_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_VALIDATE_AT_TENANT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_validate_at_tenant_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_WHAT_IF => {
+            let body: DeploymentWhatIf = decode(&input.body)?;
+            encode(
+                api.deployments_what_if(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_WHAT_IF_AT_MANAGEMENT_GROUP_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_what_if_at_management_group_scope(
+                    ctx,
+                    Request { body, raw: input },
+                )
+                .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_WHAT_IF_AT_SUBSCRIPTION_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_what_if_at_subscription_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::DEPLOYMENTS_WHAT_IF_AT_TENANT_SCOPE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.deployments_what_if_at_tenant_scope(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
         super::op::METADATA_ENDPOINTS => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(

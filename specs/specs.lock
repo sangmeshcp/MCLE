@@ -522,6 +522,15 @@ license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
 
 [[spec]]
+path = "specs/azure/api/deployments.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/resources/resource-manager/Microsoft.Resources/deployments/stable/2025-04-01/deployments.json"
+format = "openapi"
+ref = "a4cb6169f575877aabf70fd232d610d118b938e9"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
 path = "specs/azure/api/resources.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/resources/resource-manager/Microsoft.Resources/resources/stable/2021-04-01/resources.json"
 format = "openapi"

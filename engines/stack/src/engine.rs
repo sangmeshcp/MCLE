@@ -680,6 +680,24 @@ impl StackEngine {
         self.put_new(sb, &s)
     }
 
+    /// Stops a deployment under way, whether it creates or updates the stack. What it made
+    /// stays or goes as `on_failure` says.
+    pub fn abort(&self, sb: &SandboxId, id: &str) -> Result<(), StackError> {
+        let _g = lock(&self.gate);
+        let mut s = self.require(sb, id)?;
+        if !matches!(
+            s.status,
+            StackStatus::CreateInProgress | StackStatus::UpdateInProgress
+        ) {
+            return Err(StackError::new(format!(
+                "nothing is being deployed in status {}",
+                s.status.as_str()
+            )));
+        }
+        s.cancel = true;
+        self.put_new(sb, &s)
+    }
+
     pub fn save_change_set(&self, sb: &SandboxId, c: &ChangeSet) -> Result<(), StackError> {
         store(&self.host, CHANGE_SETS)
             .put(sb, &self.key(&c.id), c)

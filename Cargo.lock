@@ -2487,14 +2487,17 @@ name = "mcle-svc-azure-arm"
 version = "0.1.1"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-azure",
  "mcle-core",
  "mcle-engine-crud",
+ "mcle-engine-stack",
  "mcle-gateway",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tokio",
  "uuid",
 ]

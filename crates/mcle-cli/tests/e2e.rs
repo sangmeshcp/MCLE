@@ -173,8 +173,8 @@ async fn unmodelled_services_are_not_answered_by_a_neighbour() {
 #[tokio::test]
 async fn unrouted_errors_follow_the_callers_protocol() {
     let s = all(IamMode::Off).await;
-    let auth = sigv4("test", "cloudformation");
-    let body = "Action=ListStacks&Version=2010-05-15";
+    let auth = sigv4("test", "elasticbeanstalk");
+    let body = "Action=DescribeApplications&Version=2010-12-01";
     let r = s
         .request("POST", "/", &[("authorization", &auth), FORM], body)
         .await;
@@ -223,25 +223,24 @@ async fn a_not_implemented_failure_counts_as_l0() {
     )
     .await;
     let deployment = format!("{rg}/providers/Microsoft.Resources/deployments/d{api}");
-    let template = json!({"properties": {"mode": "Incremental", "template": {"resources": [{"type": "Microsoft.Storage/storageAccounts"}]}}});
+    let template = json!({"properties": {"mode": "Incremental", "template": {"resources": [{"type": "Microsoft.Compute/virtualMachines"}]}}});
     let r = s.json("PUT", &deployment, &[], &template).await;
     assert_eq!(
         (r.status, r.json()["error"]["code"].clone()),
-        (501, json!("NotImplemented"))
+        (400, json!("InvalidTemplateDeployment"))
     );
     assert_eq!(
         s.json("GET", &deployment, &[], &Value::Null).await.status,
         404
     );
     let linked = json!({"properties": {"templateLink": {"uri": "https://example.com/t.json"}}});
-    assert_eq!(s.json("PUT", &deployment, &[], &linked).await.status, 501);
+    assert_eq!(s.json("PUT", &deployment, &[], &linked).await.status, 400);
     let symbolic = json!({"properties": {"template": {"resources": {"a": {}}}}});
-    assert_eq!(s.json("PUT", &deployment, &[], &symbolic).await.status, 501);
+    assert_eq!(s.json("PUT", &deployment, &[], &symbolic).await.status, 400);
     let empty = json!({"properties": {"mode": "Incremental", "template": {"resources": []}}});
-    let r = s.json("PUT", &deployment, &[], &empty).await;
-    assert_eq!(r.json()["properties"]["provisioningState"], "Succeeded");
+    assert_eq!(s.json("PUT", &deployment, &[], &empty).await.status, 201);
     let calls = recorded(&s).await;
-    assert_eq!(calls[1], "azure/arm/Resources_CreateOrUpdate L0");
+    assert_eq!(calls[1], "azure/arm/Deployments_CreateOrUpdate L0");
     assert!(!calls[5].ends_with(" L0"), "{}", calls[5]);
 
     // An injected error of the same kind is a test's own doing, not a gap.
@@ -292,14 +291,14 @@ fn run_strict_fails_on_a_not_implemented_option() {
     }
     let script = r#"rg="$MCLE_ENDPOINT/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg"
 curl -s -o /dev/null -X PUT "$rg?api-version=2021-04-01" -H 'content-type: application/json' -d '{"location":"eastus"}'
-curl -s -o /dev/null -X PUT "$rg/providers/Microsoft.Resources/deployments/d?api-version=2021-04-01" -H 'content-type: application/json' -d '{"properties":{"template":{"resources":[{}]}}}'"#;
+curl -s -o /dev/null -X PUT "$rg/providers/Microsoft.Resources/deployments/d?api-version=2021-04-01" -H 'content-type: application/json' -d '{"properties":{"mode":"Incremental","template":{"resources":[{"type":"Microsoft.Compute/disks"}]}}}'"#;
     let out = mcle()
         .args(["run", "--strict=L1", "--", "sh", "-c", script])
         .output()
         .unwrap();
     assert_eq!(out.status.code(), Some(10));
     assert!(String::from_utf8_lossy(&out.stderr)
-        .contains("azure/arm/Resources_CreateOrUpdate: fidelity L0"));
+        .contains("azure/arm/Deployments_CreateOrUpdate: fidelity L0"));
 }
 
 #[tokio::test]

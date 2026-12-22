@@ -54,7 +54,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | azure | [App Configuration stores (control plane)](#azure-appconfiguration) | T0 | custom | 29 | 12 | 0 | 17 | 0 | 29/29 |
 | azure | [Application Insights components (control plane)](#azure-appinsights) | T0 | custom | 21 | 7 | 0 | 14 | 0 | 21/21 |
 | azure | [Application Insights telemetry ingestion (data plane)](#azure-appinsightsdata) | T0 | custom | 2 | 0 | 1 | 1 | 0 | 2/2 |
-| azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 48 | 28 | 20 | 0 | 0 | 48/48 |
+| azure | [Resource Manager (generic ARM)](#azure-arm) | T0 | custom | 103 | 72 | 20 | 11 | 0 | 103/103 |
 | azure | [Authorization (RBAC role assignments and definitions)](#azure-authorization) | T0 | custom | 25 | 8 | 0 | 17 | 0 | 25/25 |
 | azure | [Blob storage (data plane)](#azure-blob) | T0 | custom | 73 | 56 | 0 | 17 | 0 | 73/73 |
 | azure | [Cognitive Services accounts (control plane)](#azure-cognitiveservices) | T2 | custom | 99 | 84 | 0 | 15 | 0 | 99/99 |
@@ -4181,6 +4181,61 @@ Resource Manager (generic ARM) — `mcle-svc-azure-arm` — spec `specs/azure/ap
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
+| `DeploymentOperations_Get` | L2 | ✔ | `Microsoft.Resources/deployments/operations/read` | custom | none | control |
+| `DeploymentOperations_GetAtManagementGroupScope` | L0 | — | `Microsoft.Resources/deployments/operations/read` | — | none | control |
+| `DeploymentOperations_GetAtScope` | L0 | — | `Microsoft.Resources/deployments/operations/read` | — | none | control |
+| `DeploymentOperations_GetAtSubscriptionScope` | L0 | — | `Microsoft.Resources/deployments/operations/read` | — | none | control |
+| `DeploymentOperations_GetAtTenantScope` | L0 | — | `Microsoft.Resources/deployments/operations/read` | — | none | control |
+| `DeploymentOperations_List` | L2 | ✔ | `Microsoft.Resources/deployments/operations/read` | custom | none | control |
+| `DeploymentOperations_ListAtManagementGroupScope` | L0 | — | `Microsoft.Resources/deployments/operations/read` | — | none | control |
+| `DeploymentOperations_ListAtScope` | L0 | — | `Microsoft.Resources/deployments/operations/read` | — | none | control |
+| `DeploymentOperations_ListAtSubscriptionScope` | L0 | — | `Microsoft.Resources/deployments/operations/read` | — | none | control |
+| `DeploymentOperations_ListAtTenantScope` | L0 | — | `Microsoft.Resources/deployments/operations/read` | — | none | control |
+| `Deployments_CalculateTemplateHash` | L0 | — | `Microsoft.Resources/calculateTemplateHash/action` | — | none | control |
+| `Deployments_Cancel` | L2 | ✔ | `Microsoft.Resources/deployments/cancel/action` | custom | none | control |
+| `Deployments_CancelAtManagementGroupScope` | L0 | — | `Microsoft.Resources/deployments/cancel/action` | — | none | control |
+| `Deployments_CancelAtScope` | L0 | — | `Microsoft.Resources/deployments/cancel/action` | — | none | control |
+| `Deployments_CancelAtSubscriptionScope` | L0 | — | `Microsoft.Resources/deployments/cancel/action` | — | none | control |
+| `Deployments_CancelAtTenantScope` | L0 | — | `Microsoft.Resources/deployments/cancel/action` | — | none | control |
+| `Deployments_CheckExistence` | L2 | ✔ | `Microsoft.Resources/deployments/read` | custom | none | control |
+| `Deployments_CheckExistenceAtManagementGroupScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_CheckExistenceAtScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_CheckExistenceAtSubscriptionScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_CheckExistenceAtTenantScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_CreateOrUpdate` | L2 | ✔ | `Microsoft.Resources/deployments/write` | custom | create | control |
+| `Deployments_CreateOrUpdateAtManagementGroupScope` | L0 | — | `Microsoft.Resources/deployments/write` | — | create | control |
+| `Deployments_CreateOrUpdateAtScope` | L0 | — | `Microsoft.Resources/deployments/write` | — | create | control |
+| `Deployments_CreateOrUpdateAtSubscriptionScope` | L0 | — | `Microsoft.Resources/deployments/write` | — | create | control |
+| `Deployments_CreateOrUpdateAtTenantScope` | L0 | — | `Microsoft.Resources/deployments/write` | — | create | control |
+| `Deployments_Delete` | L2 | ✔ | `Microsoft.Resources/deployments/delete` | custom | delete | control |
+| `Deployments_DeleteAtManagementGroupScope` | L0 | — | `Microsoft.Resources/deployments/delete` | — | delete | control |
+| `Deployments_DeleteAtScope` | L0 | — | `Microsoft.Resources/deployments/delete` | — | delete | control |
+| `Deployments_DeleteAtSubscriptionScope` | L0 | — | `Microsoft.Resources/deployments/delete` | — | delete | control |
+| `Deployments_DeleteAtTenantScope` | L0 | — | `Microsoft.Resources/deployments/delete` | — | delete | control |
+| `Deployments_ExportTemplate` | L2 | ✔ | `Microsoft.Resources/deployments/exportTemplate/action` | custom | none | control |
+| `Deployments_ExportTemplateAtManagementGroupScope` | L0 | — | `Microsoft.Resources/deployments/exportTemplate/action` | — | none | control |
+| `Deployments_ExportTemplateAtScope` | L0 | — | `Microsoft.Resources/deployments/exportTemplate/action` | — | none | control |
+| `Deployments_ExportTemplateAtSubscriptionScope` | L0 | — | `Microsoft.Resources/deployments/exportTemplate/action` | — | none | control |
+| `Deployments_ExportTemplateAtTenantScope` | L0 | — | `Microsoft.Resources/deployments/exportTemplate/action` | — | none | control |
+| `Deployments_Get` | L2 | ✔ | `Microsoft.Resources/deployments/read` | custom | none | control |
+| `Deployments_GetAtManagementGroupScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_GetAtScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_GetAtSubscriptionScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_GetAtTenantScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_ListAtManagementGroupScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_ListAtScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_ListAtSubscriptionScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_ListAtTenantScope` | L0 | — | `Microsoft.Resources/deployments/read` | — | none | control |
+| `Deployments_ListByResourceGroup` | L2 | ✔ | `Microsoft.Resources/deployments/read` | custom | none | control |
+| `Deployments_Validate` | L2 | ✔ | `Microsoft.Resources/deployments/validate/action` | custom | action | control |
+| `Deployments_ValidateAtManagementGroupScope` | L0 | — | `Microsoft.Resources/deployments/validate/action` | — | action | control |
+| `Deployments_ValidateAtScope` | L0 | — | `Microsoft.Resources/deployments/validate/action` | — | action | control |
+| `Deployments_ValidateAtSubscriptionScope` | L0 | — | `Microsoft.Resources/deployments/validate/action` | — | action | control |
+| `Deployments_ValidateAtTenantScope` | L0 | — | `Microsoft.Resources/deployments/validate/action` | — | action | control |
+| `Deployments_WhatIf` | L2 | ✔ | `Microsoft.Resources/deployments/whatIf/action` | custom | action | control |
+| `Deployments_WhatIfAtManagementGroupScope` | L0 | — | `Microsoft.Resources/deployments/whatIf/action` | — | action | control |
+| `Deployments_WhatIfAtSubscriptionScope` | L0 | — | `Microsoft.Resources/deployments/whatIf/action` | — | action | control |
+| `Deployments_WhatIfAtTenantScope` | L0 | — | `Microsoft.Resources/deployments/whatIf/action` | — | action | control |
 | `Metadata_Endpoints` | L1 | ✔ | `none:unauthenticated` | custom | none | control |
 | `Operations_List` | L0 | — | `Microsoft.Resources/operations/read` | — | none | control |
 | `ProviderResourceTypes_List` | L0 | — | `Microsoft.Resources/subscriptions/providers/read` | — | none | control |

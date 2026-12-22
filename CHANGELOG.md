@@ -9,6 +9,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- Azure paths that start with `//subscriptions/`, as Terraform sends when it deletes what a
+  template deployment made, are routed.
 - Lambda: concurrent changes to one function's aliases, versions, permissions and tags no
   longer overwrite each other.
 - IAM: concurrent changes to one role's or user's policies no longer overwrite each other.
@@ -19,6 +21,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   `iam:PassRole`, for JSON and YAML templates of the
   [listed resource types](docs/services/cloudformation.md). Every resource is made through the
   service's own operations. IAM gains `UpdateAssumeRolePolicy`.
+- **ARM template deployments** (RFC 0013) at resource group scope, with `Complete` mode,
+  nested deployments, validate and what-if, for the
+  [listed resource types](docs/services/arm-deployments.md).
 - **Internal calls** (RFC 0012): a call one service makes to another from inside MCLE passes
   IAM, faults, strict mode and the request log like a client's, and the coverage report names
   its origin in `via`.
@@ -35,7 +40,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   instead of being answered by a similar service. `--strict` now fails such runs.
 - **A call that fails as not implemented counts as L0**, whatever level its operation declares,
   so `--strict` fails on rejected options. Injected faults are not counted.
-- **ARM template deployments** with resources now fail as not implemented; they used to report
+- **ARM template deployments** that MCLE cannot carry out now fail; they used to report
   success and create nothing.
 - **A 12-digit AWS access key id selects that account.**
 

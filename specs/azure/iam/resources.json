@@ -12,9 +12,19 @@
     "*/register/action",
     "Microsoft.Resources/providers/read",
     "*/unregister/action",
-    "Microsoft.Resources/tenants/read"
+    "Microsoft.Resources/tenants/read",
+    "Microsoft.Resources/deployments/read",
+    "Microsoft.Resources/deployments/write",
+    "Microsoft.Resources/deployments/delete",
+    "Microsoft.Resources/deployments/cancel/action",
+    "Microsoft.Resources/deployments/validate/action",
+    "Microsoft.Resources/deployments/whatIf/action",
+    "Microsoft.Resources/deployments/exportTemplate/action",
+    "Microsoft.Resources/deployments/operations/read"
   ],
   "operations": {
+    "DeploymentOperations_List": "Microsoft.Resources/deployments/operations/read",
+    "DeploymentOperations_Get": "Microsoft.Resources/deployments/operations/read",
     "Providers_List": "Microsoft.Resources/subscriptions/providers/read",
     "Providers_Get": "Microsoft.Resources/subscriptions/providers/read",
     "Providers_Register": "*/register/action",

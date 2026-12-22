@@ -20,7 +20,7 @@ differ only in each cloud's shapes and errors.
 | [Databases](databases.md) | DynamoDB, RDS, ElastiCache, DAX | Cosmos DB, Table storage, Azure SQL, PostgreSQL, Cache for Redis | Firestore, Datastore, Cloud SQL, Memorystore | NoSQL Database, MySQL HeatWave | Cloudant, Cloud Databases |
 | [Container registries](registry.md) | ECR | — | Artifact Registry | Container Registry | Container Registry |
 | [Logs, metrics and traces](telemetry.md) | CloudWatch, CloudWatch Logs | Azure Monitor, Log Analytics, Application Insights | Cloud Logging, Monitoring, Trace | Logging, Monitoring | Cloud Logs, Cloud Monitoring |
-| [Template deployments](cloudformation.md) | CloudFormation | — | — | — | — |
+| Template deployments | [CloudFormation](cloudformation.md) | [ARM](arm-deployments.md) | — | — | — |
 | [DNS and load balancers](networking.md) | Route 53, Application Load Balancer | DNS, Private DNS | Cloud DNS | DNS | DNS Services |
 
 Events flow between services as they do in the cloud. An S3 upload can notify an SQS queue,
