@@ -1,8 +1,8 @@
 # RFC 0008: GCP gRPC transport
 
 - Status: accepted
-- Implemented: Secret Manager, Pub/Sub, Firestore. Not yet: Logging, Monitoring, Trace, KMS,
-  Tasks, Datastore, Storage v2.
+- Implemented: Pub/Sub, Firestore, Secret Manager, Logging, Monitoring, Trace, KMS, Tasks,
+  Datastore. Not implemented: Storage v2.
 - Author: Sangamesh patil
 - Affects: `mcle-sdk` (`CloudAdapter`, `ServiceFacade`), `mcle-gateway` (`server.rs`,
   `pipeline.rs`), new `crates/mcle-grpc`, `clouds/gcp`, `services/gcp/*`, `xtask`, `specs/`.

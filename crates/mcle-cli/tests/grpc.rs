@@ -18,6 +18,24 @@ const SERVED: &[(&str, &str)] = &[
     ("google.pubsub.v1.Publisher", "pubsub"),
     ("google.pubsub.v1.Subscriber", "pubsub"),
     ("google.firestore.v1.Firestore", "firestore"),
+    ("google.logging.v2.LoggingServiceV2", "logging"),
+    ("google.logging.v2.ConfigServiceV2", "logging"),
+    ("google.logging.v2.MetricsServiceV2", "logging"),
+    ("google.monitoring.v3.MetricService", "monitoring"),
+    ("google.monitoring.v3.AlertPolicyService", "monitoring"),
+    (
+        "google.monitoring.v3.NotificationChannelService",
+        "monitoring",
+    ),
+    (
+        "google.monitoring.dashboard.v1.DashboardsService",
+        "monitoringv1",
+    ),
+    ("google.devtools.cloudtrace.v1.TraceService", "cloudtracev1"),
+    ("google.devtools.cloudtrace.v2.TraceService", "cloudtrace"),
+    ("google.cloud.kms.v1.KeyManagementService", "cloudkms"),
+    ("google.cloud.tasks.v2.CloudTasks", "cloudtasks"),
+    ("google.datastore.v1.Datastore", "datastore"),
 ];
 
 /// Served methods with no REST route, answered `UNIMPLEMENTED`.
@@ -283,4 +301,364 @@ async fn firestore_responses_survive_protobuf() {
                 .unwrap_or_else(|e| panic!("{method}: {e}"));
         }
     }
+}
+
+/// Runs each call over REST and collects the methods whose answer protobuf cannot hold.
+/// `{token}` in a path or body is replaced by the last `name` answered.
+async fn check_all(service: &str, calls: &[(&str, &str, &str, Value)]) {
+    let s = server().await;
+    let (_, api) = gcp(&s);
+    let mut problems = Vec::new();
+    for (method, verb, path, body) in calls {
+        let full = format!("{service}/{method}");
+        let desc = api.method(&full).unwrap_or_else(|| panic!("{full}"));
+        // As the transcoder does: some paths (`/v2/entries:write`) only route by host.
+        let host: &[(&str, &str)] = match desc.default_host() {
+            Some("logging.googleapis.com") => &[("host", "logging.googleapis.com")],
+            _ => &[],
+        };
+        let r = s.json(verb, path, host, body).await;
+        if r.status != 200 {
+            problems.push(format!("{method}: {} {}", r.status, r.text()));
+            continue;
+        }
+        let answer = if r.text().is_empty() {
+            Value::Null
+        } else {
+            r.json()
+        };
+        let items = match answer {
+            Value::Array(all) if desc.is_server_streaming() => all,
+            v => vec![v],
+        };
+        for item in items {
+            if let Err(e) = desc.check_response(item) {
+                problems.push(format!("{method}: {e}\n  {}", r.text()));
+            }
+        }
+    }
+    assert!(problems.is_empty(), "{problems:#?}");
+}
+
+#[tokio::test]
+async fn logging_responses_survive_protobuf() {
+    let p = "/v2/projects/p";
+    let entry = json!({"logName": "projects/p/logs/app", "resource": {"type": "global"},
+        "entries": [{"textPayload": "a", "severity": "ERROR", "labels": {"k": "v"}},
+            {"jsonPayload": {"n": 1, "o": {"b": true}}, "timestamp": "2026-01-01T00:00:00Z"},
+            {"httpRequest": {"status": 200, "requestMethod": "GET", "latency": "1s"},
+             "trace": "projects/p/traces/t", "spanId": "s", "insertId": "i"}]});
+    let sink = json!({"name": "s", "destination": "storage.googleapis.com/b", "filter": "severity>=ERROR"});
+    let metric = json!({"name": "m", "filter": "severity>=ERROR", "description": "d"});
+    let list = json!({"resourceNames": ["projects/p"]});
+    check_all(
+        "google.logging.v2.LoggingServiceV2",
+        &[
+            (
+                "WriteLogEntries",
+                "POST",
+                "/v2/entries:write",
+                entry.clone(),
+            ),
+            ("ListLogEntries", "POST", "/v2/entries:list", list),
+            ("ListLogs", "GET", &format!("{p}/logs"), Value::Null),
+            ("DeleteLog", "DELETE", &format!("{p}/logs/app"), Value::Null),
+        ],
+    )
+    .await;
+    check_all(
+        "google.logging.v2.ConfigServiceV2",
+        &[
+            ("CreateSink", "POST", &format!("{p}/sinks"), sink.clone()),
+            ("GetSink", "GET", &format!("{p}/sinks/s"), Value::Null),
+            ("ListSinks", "GET", &format!("{p}/sinks"), Value::Null),
+            (
+                "UpdateSink",
+                "PATCH",
+                &format!("{p}/sinks/s?updateMask=filter"),
+                sink,
+            ),
+            ("DeleteSink", "DELETE", &format!("{p}/sinks/s"), Value::Null),
+        ],
+    )
+    .await;
+    check_all(
+        "google.logging.v2.MetricsServiceV2",
+        &[
+            (
+                "CreateLogMetric",
+                "POST",
+                &format!("{p}/metrics"),
+                metric.clone(),
+            ),
+            (
+                "GetLogMetric",
+                "GET",
+                &format!("{p}/metrics/m"),
+                Value::Null,
+            ),
+            (
+                "ListLogMetrics",
+                "GET",
+                &format!("{p}/metrics"),
+                Value::Null,
+            ),
+            ("UpdateLogMetric", "PUT", &format!("{p}/metrics/m"), metric),
+            (
+                "DeleteLogMetric",
+                "DELETE",
+                &format!("{p}/metrics/m"),
+                Value::Null,
+            ),
+        ],
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn monitoring_responses_survive_protobuf() {
+    let p = "/v3/projects/p";
+    let descriptor = json!({"type": "custom.googleapis.com/n", "metricKind": "GAUGE",
+        "valueType": "INT64", "labels": [{"key": "k"}]});
+    let series = json!({"timeSeries": [{"metric": {"type": "custom.googleapis.com/n", "labels": {"k": "v"}},
+        "resource": {"type": "global"}, "points": [{"interval": {"endTime": "2026-01-01T00:00:00Z"},
+        "value": {"int64Value": "4"}}]}]});
+    let query = format!("{p}/timeSeries?filter=metric.type%3D%22custom.googleapis.com%2Fn%22&interval.startTime=2025-01-01T00:00:00Z&interval.endTime=2027-01-01T00:00:00Z");
+    let kind = format!("{p}/metricDescriptors/custom.googleapis.com/n");
+    check_all(
+        "google.monitoring.v3.MetricService",
+        &[
+            (
+                "CreateMetricDescriptor",
+                "POST",
+                &format!("{p}/metricDescriptors"),
+                descriptor,
+            ),
+            ("GetMetricDescriptor", "GET", &kind, Value::Null),
+            (
+                "ListMetricDescriptors",
+                "GET",
+                &format!("{p}/metricDescriptors"),
+                Value::Null,
+            ),
+            (
+                "CreateTimeSeries",
+                "POST",
+                &format!("{p}/timeSeries"),
+                series,
+            ),
+            ("ListTimeSeries", "GET", &query, Value::Null),
+            (
+                "ListMonitoredResourceDescriptors",
+                "GET",
+                &format!("{p}/monitoredResourceDescriptors"),
+                Value::Null,
+            ),
+            (
+                "GetMonitoredResourceDescriptor",
+                "GET",
+                &format!("{p}/monitoredResourceDescriptors/global"),
+                Value::Null,
+            ),
+            ("DeleteMetricDescriptor", "DELETE", &kind, Value::Null),
+        ],
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn trace_responses_survive_protobuf() {
+    let span = json!({"name": "projects/p/traces/0af7651916cd43dd8448eb211c80319c/spans/b7ad6b7169203331",
+        "spanId": "b7ad6b7169203331", "displayName": {"value": "op"},
+        "startTime": "2026-01-01T00:00:00Z", "endTime": "2026-01-01T00:00:01Z",
+        "attributes": {"attributeMap": {"k": {"stringValue": {"value": "v"}}}}});
+    check_all(
+        "google.devtools.cloudtrace.v2.TraceService",
+        &[
+            ("BatchWriteSpans", "POST", "/v2/projects/p/traces:batchWrite", json!({"spans": [span]})),
+            ("CreateSpan", "POST", "/v2/projects/p/traces/0af7651916cd43dd8448eb211c80319c/spans/b7ad6b7169203332",
+             json!({"name": "projects/p/traces/0af7651916cd43dd8448eb211c80319c/spans/b7ad6b7169203332",
+                "spanId": "b7ad6b7169203332", "displayName": {"value": "o"},
+                "startTime": "2026-01-01T00:00:00Z", "endTime": "2026-01-01T00:00:01Z"})),
+        ],
+    )
+    .await;
+    let traces = json!({"traces": [{"projectId": "p", "traceId": "1af7651916cd43dd8448eb211c80319c",
+        "spans": [{"spanId": "7", "name": "v1", "startTime": "2026-01-01T00:00:00Z",
+        "endTime": "2026-01-01T00:00:01Z", "labels": {"a": "b"}}]}]});
+    check_all(
+        "google.devtools.cloudtrace.v1.TraceService",
+        &[
+            ("PatchTraces", "PATCH", "/v1/projects/p/traces", traces),
+            (
+                "GetTrace",
+                "GET",
+                "/v1/projects/p/traces/1af7651916cd43dd8448eb211c80319c",
+                Value::Null,
+            ),
+            (
+                "ListTraces",
+                "GET",
+                "/v1/projects/p/traces?view=COMPLETE",
+                Value::Null,
+            ),
+        ],
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn datastore_responses_survive_protobuf() {
+    let p = "/v1/projects/p";
+    let key = json!({"partitionId": {"projectId": "p"}, "path": [{"kind": "K", "name": "a"}]});
+    let incomplete = json!({"path": [{"kind": "K"}]});
+    let entity = json!({"key": key, "properties": {"s": {"stringValue": ""}, "i": {"integerValue": "0"},
+        "n": {"nullValue": null}, "t": {"timestampValue": "2026-01-01T00:00:00Z"},
+        "a": {"arrayValue": {"values": [{"doubleValue": "NaN"}]}},
+        "e": {"entityValue": {"properties": {}}}, "x": {"booleanValue": false, "excludeFromIndexes": true}}});
+    let commit = json!({"mode": "NON_TRANSACTIONAL", "mutations": [{"upsert": entity},
+        {"insert": {"key": incomplete, "properties": {}}}]});
+    let query = json!({"query": {"kind": [{"name": "K"}]}});
+    let count = json!({"aggregationQuery": {"nestedQuery": {"kind": [{"name": "K"}]},
+        "aggregations": [{"alias": "n", "count": {}}]}});
+    check_all(
+        "google.datastore.v1.Datastore",
+        &[
+            ("Commit", "POST", &format!("{p}:commit"), commit),
+            (
+                "Lookup",
+                "POST",
+                &format!("{p}:lookup"),
+                json!({"keys": [key, {"path": [{"kind": "K", "name": "no"}]}]}),
+            ),
+            ("RunQuery", "POST", &format!("{p}:runQuery"), query),
+            (
+                "RunAggregationQuery",
+                "POST",
+                &format!("{p}:runAggregationQuery"),
+                count,
+            ),
+            (
+                "AllocateIds",
+                "POST",
+                &format!("{p}:allocateIds"),
+                json!({"keys": [incomplete]}),
+            ),
+            (
+                "ReserveIds",
+                "POST",
+                &format!("{p}:reserveIds"),
+                json!({"keys": [key]}),
+            ),
+            (
+                "BeginTransaction",
+                "POST",
+                &format!("{p}:beginTransaction"),
+                json!({}),
+            ),
+        ],
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn kms_responses_survive_protobuf() {
+    let l = "/v1/projects/p/locations/global";
+    let ring = format!("{l}/keyRings/r");
+    let key = format!("{ring}/cryptoKeys/k");
+    let signer = format!("{ring}/cryptoKeys/sig");
+    let version = format!("{signer}/cryptoKeyVersions/1");
+    let digest = json!({"digest": {"sha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="}});
+    check_all(
+        "google.cloud.kms.v1.KeyManagementService",
+        &[
+            ("CreateKeyRing", "POST", &format!("{l}/keyRings?keyRingId=r"), json!({})),
+            ("GetKeyRing", "GET", &ring, Value::Null),
+            ("ListKeyRings", "GET", &format!("{l}/keyRings"), Value::Null),
+            ("CreateCryptoKey", "POST", &format!("{ring}/cryptoKeys?cryptoKeyId=k"),
+             json!({"purpose": "ENCRYPT_DECRYPT", "labels": {"a": "b"}})),
+            ("GetCryptoKey", "GET", &key, Value::Null),
+            ("ListCryptoKeys", "GET", &format!("{ring}/cryptoKeys"), Value::Null),
+            ("UpdateCryptoKey", "PATCH", &format!("{key}?updateMask=labels"), json!({"labels": {"c": "d"}})),
+            ("Encrypt", "POST", &format!("{key}:encrypt"), json!({"plaintext": "aGk="})),
+            ("CreateCryptoKeyVersion", "POST", &format!("{key}/cryptoKeyVersions"), json!({})),
+            ("ListCryptoKeyVersions", "GET", &format!("{key}/cryptoKeyVersions"), Value::Null),
+            ("UpdateCryptoKeyPrimaryVersion", "POST", &format!("{key}:updatePrimaryVersion"), json!({"cryptoKeyVersionId": "2"})),
+            ("DestroyCryptoKeyVersion", "POST", &format!("{key}/cryptoKeyVersions/1:destroy"), json!({})),
+            ("RestoreCryptoKeyVersion", "POST", &format!("{key}/cryptoKeyVersions/1:restore"), json!({})),
+            ("CreateCryptoKey", "POST", &format!("{ring}/cryptoKeys?cryptoKeyId=sig"),
+             json!({"purpose": "ASYMMETRIC_SIGN", "versionTemplate": {"algorithm": "EC_SIGN_P256_SHA256"}})),
+            ("GetCryptoKeyVersion", "GET", &version, Value::Null),
+            ("GetPublicKey", "GET", &format!("{version}/publicKey"), Value::Null),
+            ("AsymmetricSign", "POST", &format!("{version}:asymmetricSign"), digest),
+            ("GenerateRandomBytes", "POST", &format!("{l}:generateRandomBytes"), json!({"lengthBytes": 16, "protectionLevel": "HSM"})),
+            ("CreateImportJob", "POST", &format!("{ring}/importJobs?importJobId=j"),
+             json!({"importMethod": "RSA_OAEP_3072_SHA256", "protectionLevel": "SOFTWARE"})),
+            ("GetImportJob", "GET", &format!("{ring}/importJobs/j"), Value::Null),
+            ("ListImportJobs", "GET", &format!("{ring}/importJobs"), Value::Null),
+        ],
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn tasks_responses_survive_protobuf() {
+    let l = "/v2/projects/p/locations/us-central1";
+    let q = format!("{l}/queues/q");
+    let name = "projects/p/locations/us-central1/queues/q";
+    let task = json!({"task": {"name": format!("{name}/tasks/t"), "scheduleTime": "2030-01-01T00:00:00Z",
+        "httpRequest": {"url": "http://127.0.0.1:1/x", "httpMethod": "POST", "body": "aGk=", "headers": {"a": "b"}}}});
+    check_all(
+        "google.cloud.tasks.v2.CloudTasks",
+        &[
+            (
+                "CreateQueue",
+                "POST",
+                &format!("{l}/queues"),
+                json!({"name": name}),
+            ),
+            ("GetQueue", "GET", &q, Value::Null),
+            ("ListQueues", "GET", &format!("{l}/queues"), Value::Null),
+            (
+                "UpdateQueue",
+                "PATCH",
+                &format!("{q}?updateMask=retryConfig"),
+                json!({"retryConfig": {"maxAttempts": 3}}),
+            ),
+            ("PauseQueue", "POST", &format!("{q}:pause"), json!({})),
+            ("CreateTask", "POST", &format!("{q}/tasks"), task),
+            ("GetTask", "GET", &format!("{q}/tasks/t"), Value::Null),
+            (
+                "ListTasks",
+                "GET",
+                &format!("{q}/tasks?responseView=FULL"),
+                Value::Null,
+            ),
+            ("RunTask", "POST", &format!("{q}/tasks/t:run"), json!({})),
+            ("ResumeQueue", "POST", &format!("{q}:resume"), json!({})),
+            ("PurgeQueue", "POST", &format!("{q}:purge"), json!({})),
+            (
+                "GetIamPolicy",
+                "POST",
+                &format!("{q}:getIamPolicy"),
+                json!({}),
+            ),
+        ],
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn dashboard_responses_survive_protobuf() {
+    let boards = "/v1/projects/p/dashboards";
+    let board = json!({"displayName": "d",
+        "gridLayout": {"columns": "2", "widgets": [{"title": "t", "text": {"content": "c"}}]}});
+    check_all(
+        "google.monitoring.dashboard.v1.DashboardsService",
+        &[
+            ("CreateDashboard", "POST", boards, board),
+            ("ListDashboards", "GET", boards, Value::Null),
+        ],
+    )
+    .await;
 }

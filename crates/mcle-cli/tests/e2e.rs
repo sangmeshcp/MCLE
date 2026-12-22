@@ -195,7 +195,7 @@ async fn grpc_is_unimplemented_in_the_callers_protocol() {
         let r = s
             .request(
                 "POST",
-                "/google.logging.v2.LoggingServiceV2/WriteLogEntries",
+                "/google.bigtable.v2.Bigtable/ReadRows",
                 &[("content-type", ct), (header, "gl-python")],
                 vec![0u8, 0, 0, 0, 1, 10],
             )
@@ -206,7 +206,7 @@ async fn grpc_is_unimplemented_in_the_callers_protocol() {
     }
     assert_eq!(
         recorded(&s).await[0],
-        "gcp/google.logging.v2.LoggingServiceV2/WriteLogEntries L0"
+        "gcp/google.bigtable.v2.Bigtable/ReadRows L0"
     );
 }
 

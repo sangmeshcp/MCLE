@@ -12,7 +12,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **gRPC for Google Cloud** (RFC 0008), on the same port as REST, with and without TLS. Served:
   Secret Manager, and Pub/Sub including `StreamingPull`, so the default Python client works with
   `PUBSUB_EMULATOR_HOST`, and Firestore including `Listen` and `Write`, so `on_snapshot` works with
-  `FIRESTORE_EMULATOR_HOST`, which `mcle env` now sets. It shares state, IAM, faults, sandboxes and `--strict` with the REST API.
+  `FIRESTORE_EMULATOR_HOST`; Datastore with `DATASTORE_EMULATOR_HOST`; and Cloud KMS, Cloud Tasks,
+  Logging, Monitoring and Trace with a channel to the emulator. `mcle env` now sets both
+  variables. It shares state, IAM, faults, sandboxes and `--strict` with the REST API.
   Other gRPC methods still answer `UNIMPLEMENTED`.
 - **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
   Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a

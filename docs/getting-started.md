@@ -123,8 +123,8 @@ implemented. An empty template succeeds.
 
 ## Google Cloud
 
-Firestore, Pub/Sub and Secret Manager work over gRPC, the clients' default, and over REST. Other
-services are REST only. Requests need no credentials unless you turn on IAM enforcement. With the REST
+Firestore, Datastore, Pub/Sub, Secret Manager, Cloud KMS, Cloud Tasks, Logging, Monitoring and
+Trace work over gRPC, the clients' default, and over REST. Other services are REST only. Requests need no credentials unless you turn on IAM enforcement. With the REST
 transport, point the client at the emulator:
 
 ```python
@@ -152,8 +152,8 @@ print(client.access_secret_version(name=f"{secret.name}/versions/latest").payloa
 `mcle env` also sets these:
 
 - `STORAGE_EMULATOR_HOST` for Cloud Storage.
-- `PUBSUB_EMULATOR_HOST` and `FIRESTORE_EMULATOR_HOST` for Pub/Sub and Firestore
-  ([see below](#grpc)).
+- `PUBSUB_EMULATOR_HOST`, `FIRESTORE_EMULATOR_HOST` and `DATASTORE_EMULATOR_HOST` for Pub/Sub,
+  Firestore and Datastore ([see below](#grpc)).
 - `GCE_METADATA_HOST` for the metadata server.
 - The `gcloud` endpoint overrides.
 
@@ -176,7 +176,9 @@ With `FIRESTORE_EMULATOR_HOST` set, `google.cloud.firestore.Client()` connects t
 including `on_snapshot`. A listener whose resume token is presented again gets its target reset
 and sent in full.
 
-Secret Manager has no emulator variable, so give its client a channel:
+`google.cloud.datastore.Client()` uses `DATASTORE_EMULATOR_HOST` the same way. Secret Manager,
+Cloud KMS, Cloud Tasks, Logging, Monitoring and Trace have no emulator variable, so give their
+clients a channel. For Secret Manager:
 
 ```python
 import os
