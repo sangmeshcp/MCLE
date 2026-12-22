@@ -34,6 +34,9 @@ pub struct GatewayConfig {
     pub seed: u64,
     /// Serve HTTPS on the same port (detected per connection) when set.
     pub tls: Option<TlsSettings>,
+    /// Fixed JSON answers to `GET` and `HEAD` on exact paths, served ahead of the cloud
+    /// adapters and left out of coverage.
+    pub static_json: BTreeMap<String, serde_json::Value>,
 }
 
 impl Default for GatewayConfig {
@@ -43,6 +46,7 @@ impl Default for GatewayConfig {
             strict: None,
             seed: 0,
             tls: None,
+            static_json: BTreeMap::new(),
         }
     }
 }
@@ -303,6 +307,11 @@ impl Gateway {
         let head = crate::pipeline::head_from_parts(&parts);
         if head.path.starts_with("/_mcle/") || head.path == "/_mcle" {
             return crate::internal::handle(&self, head, raw, secure).await;
+        }
+        if matches!(head.method.as_str(), "GET" | "HEAD") {
+            if let Some(v) = self.config.static_json.get(&head.path) {
+                return crate::internal::json_resp(200, v.clone());
+            }
         }
         crate::pipeline::handle(&self, head, raw, secure, peer).await
     }

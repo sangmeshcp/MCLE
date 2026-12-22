@@ -27,7 +27,7 @@ pub(crate) fn plain(status: u16, msg: &str) -> Response<Full<Bytes>> {
     )
 }
 
-fn json_resp(status: u16, v: Value) -> Response<Full<Bytes>> {
+pub(crate) fn json_resp(status: u16, v: Value) -> Response<Full<Bytes>> {
     to_response(OpOutput::json_status(status, v), "", "")
 }
 
