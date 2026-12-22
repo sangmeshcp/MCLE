@@ -18,6 +18,8 @@ const QUERY_MAPS: &[&str] = &[
     "querystringparameters",
     "multivaluequerystringparameters",
 ];
+/// Event fields that hold a caller's credential themselves, as authorizer events have.
+const CREDENTIALS: &[&str] = &["authorizationtoken", "identitysource", "apikey"];
 const URLS: &[&str] = &["url", "path", "rawpath"];
 const QUERY_STRINGS: &[&str] = &["rawquerystring", "__ce_query"];
 
@@ -220,6 +222,7 @@ impl Redactor {
                     })
                 }
                 Value::Array(_) if k == "cookies" => self.blank(value),
+                _ if CREDENTIALS.contains(&k.as_str()) => self.blank(value),
                 Value::String(_) if URLS.contains(&k.as_str()) => self.query(value, false),
                 Value::String(_) if QUERY_STRINGS.contains(&k.as_str()) => self.query(value, true),
                 _ if merged_query && credential_param(&k) => self.blank(value),
@@ -244,6 +247,9 @@ mod tests {
             "headers": {"X-Functions-Key": "fk-123456789", "referer": "http://a/b?sig=sas-123456789&x=1"},
             "multiValueQueryStringParameters": {"X-Amz-Signature": ["abc-123456789"], "q": ["1"]},
             "cookies": ["sid=cookie-123456789"],
+            "authorizationToken": "Bearer auth-123456789",
+            "identitySource": ["Bearer idsrc-123456789"],
+            "requestContext": {"identity": {"apiKey": "apik-123456789"}},
             "url": "https://h/p?code=code-123456789&n=2",
             "body": {"authorization": "a field of the caller's own"},
         });
@@ -256,6 +262,9 @@ mod tests {
             "abc-123456789",
             "cookie-123456789",
             "code-123456789",
+            "auth-123456789",
+            "idsrc-123456789",
+            "apik-123456789",
         ] {
             assert!(!text.contains(secret), "{secret}: {text}");
         }

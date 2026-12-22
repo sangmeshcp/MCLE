@@ -25,8 +25,7 @@ SUB = "00000000-0000-0000-0000-000000000000"
 
 # (boto3 service, operation, arguments, service the report names)
 UNMODELLED = [
-    ("apigateway", "get_rest_apis", {}, "apigateway"),
-    ("apigatewayv2", "get_apis", {}, "apigateway"),
+    ("appsync", "list_graphql_apis", {}, "appsync"),
     ("scheduler", "list_schedules", {}, "scheduler"),
     ("pipes", "list_pipes", {}, "pipes"),
     ("kafka", "list_clusters", {}, "kafka"),
@@ -78,7 +77,7 @@ def test_document_databases_still_answer_as_rds(mcle):
 STRICT_SCRIPT = """
 import os, urllib.error, urllib.request
 import boto3
-for service, op in [("apigateway", "get_rest_apis"), ("elb", "describe_load_balancers")]:
+for service, op in [("scheduler", "list_schedules"), ("elb", "describe_load_balancers")]:
     try:
         getattr(boto3.client(service), op)()
     except Exception as e:
@@ -98,7 +97,7 @@ def test_strict_run_fails_on_unmodelled_services(tmp_path):
                           sys.executable, "-c", STRICT_SCRIPT], env=env, capture_output=True, text=True, timeout=120)
     assert run.returncode == 10, run.stdout + run.stderr
     violations = json.loads((tmp_path / "report.json").read_text())["violations"]
-    assert [v.split("/")[1] for v in violations] == ["apigateway", "elb", "managedkafka"]
+    assert [v.split("/")[1] for v in violations] == ["elb", "scheduler", "managedkafka"]
 
 
 def test_grpc_pubsub_client_raises_unimplemented(mcle, monkeypatch):

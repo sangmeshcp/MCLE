@@ -2,7 +2,7 @@ use crate::ir::{guess_crud, last_path_param, IrOp, IrService, Matcher};
 use anyhow::{anyhow, Result};
 use serde_json::Value;
 
-const METHODS: &[&str] = &["get", "put", "post", "patch", "delete", "head"];
+const METHODS: &[&str] = &["get", "put", "post", "patch", "delete", "head", "options"];
 
 fn azure_action(path: &str, method: &str) -> Option<String> {
     let segs: Vec<&str> = path.split('/').filter(|s| !s.is_empty()).collect();

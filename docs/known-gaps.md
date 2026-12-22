@@ -12,7 +12,7 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 35 | 3218 | 2301 | 12 |
+| AWS | 38 | 3459 | 2436 | 12 |
 | Azure | 38 | 2031 | 1358 | 112 |
 | Google Cloud | 34 | 2587 | 2107 | 39 |
 | Oracle Cloud | 26 | 464 | 1 | 15 |
@@ -23,6 +23,14 @@ This page cannot list everything that is missing:
 ### Certificate Manager (`aws/acm`)
 
 **L0** (45): `CreateAcmeDomainValidation`, `CreateAcmeEndpoint`, `CreateAcmeExternalAccountBinding`, `DeleteAcmeDomainValidation`, `DeleteAcmeEndpoint`, `DeleteAcmeExternalAccountBinding`, `DeleteMemberCertificate`, `DeleteMemberCertificateAuthority`, `DescribeAcmeAccount`, `DescribeAcmeDomainValidation`, `DescribeAcmeEndpoint`, `DescribeAcmeExternalAccountBinding`, `ExportCertificate`, `GetAccountConfiguration`, `GetAcmeExternalAccountBindingCredentials`, `GetInventoryConfiguration`, `GetInventoryInsights`, `ListAcmeAccounts`, `ListAcmeDomainValidations`, `ListAcmeEndpoints`, `ListAcmeExternalAccountBindings`, `ListCertificateDomainValidations`, `ListInventoryFindings`, `ListInventoryRelatedResources`, `ListInventoryUsages`, `ListTagsForResource`, `PutAccountConfiguration`, `PutInventoryConfiguration`, `RenewCertificate`, `RenewMemberCertificate`, `ResendValidationEmail`, `RestoreMemberCertificateAuthority`, `RevokeAcmeAccount`, `RevokeAcmeExternalAccountBinding`, `RevokeCertificate`, `RevokeMemberCertificate`, `RevokeMemberIssuedCertificate`, `SearchCertificates`, `SearchInventory`, `TagResource`, `UntagResource`, `UpdateAcmeDomainValidation`, `UpdateAcmeEndpoint`, `UpdateMemberCertificateAuthority`, `UpdateMemberCertificateOptions`
+
+### API Gateway REST APIs (`aws/apigateway`)
+
+**L0** (66): `CreateBasePathMapping`, `CreateDocumentationPart`, `CreateDocumentationVersion`, `CreateDomainName`, `CreateDomainNameAccessAssociation`, `CreateModel`, `CreateRequestValidator`, `CreateVpcLink`, `DeleteBasePathMapping`, `DeleteClientCertificate`, `DeleteDocumentationPart`, `DeleteDocumentationVersion`, `DeleteDomainName`, `DeleteDomainNameAccessAssociation`, `DeleteGatewayResponse`, `DeleteModel`, `DeleteRequestValidator`, `DeleteVpcLink`, `FlushStageAuthorizersCache`, `FlushStageCache`, `GenerateClientCertificate`, `GetAccount`, `GetBasePathMapping`, `GetBasePathMappings`, `GetClientCertificate`, `GetClientCertificates`, `GetDocumentationPart`, `GetDocumentationParts`, `GetDocumentationVersion`, `GetDocumentationVersions`, `GetDomainName`, `GetDomainNameAccessAssociations`, `GetDomainNames`, `GetExport`, `GetGatewayResponse`, `GetGatewayResponses`, `GetModel`, `GetModelTemplate`, `GetModels`, `GetRequestValidator`, `GetRequestValidators`, `GetSdk`, `GetSdkType`, `GetSdkTypes`, `GetUsage`, `GetVpcLink`, `GetVpcLinks`, `ImportApiKeys`, `ImportDocumentationParts`, `ImportRestApi`, `PutGatewayResponse`, `PutRestApi`, `RejectDomainNameAccessAssociation`, `TestInvokeAuthorizer`, `TestInvokeMethod`, `UpdateAccount`, `UpdateBasePathMapping`, `UpdateClientCertificate`, `UpdateDocumentationPart`, `UpdateDocumentationVersion`, `UpdateDomainName`, `UpdateGatewayResponse`, `UpdateModel`, `UpdateRequestValidator`, `UpdateUsage`, `UpdateVpcLink`
+
+### API Gateway HTTP APIs (`aws/apigatewayv2`)
+
+**L0** (69): `CreateApiMapping`, `CreateDomainName`, `CreateIntegrationResponse`, `CreateModel`, `CreatePortal`, `CreatePortalProduct`, `CreateProductPage`, `CreateProductRestEndpointPage`, `CreateRouteResponse`, `CreateRoutingRule`, `CreateVpcLink`, `DeleteAccessLogSettings`, `DeleteApiMapping`, `DeleteDomainName`, `DeleteIntegrationResponse`, `DeleteModel`, `DeletePortal`, `DeletePortalProduct`, `DeletePortalProductSharingPolicy`, `DeleteProductPage`, `DeleteProductRestEndpointPage`, `DeleteRouteRequestParameter`, `DeleteRouteResponse`, `DeleteRouteSettings`, `DeleteRoutingRule`, `DeleteVpcLink`, `DisablePortal`, `ExportApi`, `GetApiMapping`, `GetApiMappings`, `GetDomainName`, `GetDomainNames`, `GetIntegrationResponse`, `GetIntegrationResponses`, `GetModel`, `GetModelTemplate`, `GetModels`, `GetPortal`, `GetPortalProduct`, `GetPortalProductSharingPolicy`, `GetProductPage`, `GetProductRestEndpointPage`, `GetRouteResponse`, `GetRouteResponses`, `GetRoutingRule`, `GetVpcLink`, `GetVpcLinks`, `ImportApi`, `ListPortalProducts`, `ListPortals`, `ListProductPages`, `ListProductRestEndpointPages`, `ListRoutingRules`, `PreviewPortal`, `PublishPortal`, `PutPortalProductSharingPolicy`, `PutRoutingRule`, `ReimportApi`, `ResetAuthorizersCache`, `UpdateApiMapping`, `UpdateDomainName`, `UpdateIntegrationResponse`, `UpdateModel`, `UpdatePortal`, `UpdatePortalProduct`, `UpdateProductPage`, `UpdateProductRestEndpointPage`, `UpdateRouteResponse`, `UpdateVpcLink`
 
 ### AppConfig (`aws/appconfig`)
 

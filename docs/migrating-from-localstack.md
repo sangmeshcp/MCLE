@@ -24,8 +24,9 @@ mcle start --compat localstack
 The flag is off by default. `MCLE_COMPAT=localstack` sets it too.
 
 Hostnames under `localhost.localstack.cloud` work with or without the flag, including
-virtual-hosted buckets (`<bucket>.s3.localhost.localstack.cloud`) and Lambda function URLs
-(`<id>.lambda-url.<region>.localhost.localstack.cloud`). The names resolve to `127.0.0.1`
+virtual-hosted buckets (`<bucket>.s3.localhost.localstack.cloud`), Lambda function URLs
+(`<id>.lambda-url.<region>.localhost.localstack.cloud`) and API Gateway invoke URLs
+(`<id>.execute-api.localhost.localstack.cloud`). The names resolve to `127.0.0.1`
 through public DNS, so they need a network that can resolve them.
 
 In a container, publish the port and point the health check at it:
@@ -125,8 +126,8 @@ operations that are missing inside the services MCLE does have.
 Calls to a service MCLE does not have fail as not implemented (boto3 raises a `ClientError`
 with code `NotImplementedException`), and `--strict` exits `10`. Among them:
 
-- **Compute and integration:** API Gateway (v1 and v2), Step Functions, EventBridge Scheduler
-  and Pipes, SWF, Batch, AppSync, Elastic Beanstalk, classic Elastic Load Balancing.
+- **Compute and integration:** Step Functions, EventBridge Scheduler and Pipes, SWF, Batch,
+  AppSync, Elastic Beanstalk, classic Elastic Load Balancing.
 - **Data:** OpenSearch, Athena, Glue, Redshift, Firehose, MSK, Amazon MQ, EFS.
 - **Everything else:** CloudFormation, Cognito, SES (v1 and v2), Bedrock, Transcribe, Config,
   CodeBuild, X-Ray, Resource Groups Tagging, Route 53 Resolver.
@@ -144,6 +145,7 @@ work. Terraform does ([Terraform](terraform.md)).
 | Lambda runtimes | Python, Node.js and `provided.*`, run as local processes. No Java, .NET or Ruby, and no container images ([Functions](services/functions.md)). |
 | ECS, EKS, EC2 | Control plane only. No containers, clusters or instances run. |
 | RDS, ElastiCache | A database or cache server runs only with `--sidecars` ([Databases](services/databases.md)). |
+| API Gateway | HTTP and REST APIs, on their own hostnames. No WebSocket APIs, VTL templates or `_user_request_` paths ([Networking](services/networking.md)). |
 | Email and SMS | None. |
 | Web console | None. |
 | Testcontainers module | None. |

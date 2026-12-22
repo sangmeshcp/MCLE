@@ -1,0 +1,223 @@
+[service]
+cloud = "aws"
+name = "apigatewayv2"
+display = "API Gateway HTTP APIs"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+signing_name = "apigateway"
+
+[service.api]
+source = "aws/api-models-aws@79d181d32e98412be91ee2ce97236ea94581ca07"
+format = "smithy"
+spec = "specs/aws/api/apigatewayv2.json"
+version = "2018-11-29"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateApi]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/apis"
+
+[ops.GetApis]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis"
+
+[ops.GetApi]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}"
+
+[ops.UpdateApi]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}"
+
+[ops.DeleteApi]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}"
+
+[ops.DeleteCorsConfiguration]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/cors"
+
+[ops.CreateRoute]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes"
+
+[ops.GetRoutes]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes"
+
+[ops.GetRoute]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes/{RouteId}"
+
+[ops.UpdateRoute]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes/{RouteId}"
+
+[ops.DeleteRoute]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/routes/{RouteId}"
+
+[ops.CreateIntegration]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/integrations"
+
+[ops.GetIntegrations]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/integrations"
+
+[ops.GetIntegration]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/integrations/{IntegrationId}"
+
+[ops.UpdateIntegration]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/integrations/{IntegrationId}"
+
+[ops.DeleteIntegration]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/integrations/{IntegrationId}"
+
+[ops.CreateStage]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/stages"
+
+[ops.GetStages]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/stages"
+
+[ops.GetStage]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/stages/{StageName}"
+
+[ops.UpdateStage]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/stages/{StageName}"
+
+[ops.DeleteStage]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/stages/{StageName}"
+
+[ops.CreateDeployment]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/deployments"
+
+[ops.GetDeployments]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/deployments"
+
+[ops.GetDeployment]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/deployments/{DeploymentId}"
+
+[ops.UpdateDeployment]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/deployments/{DeploymentId}"
+
+[ops.DeleteDeployment]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/deployments/{DeploymentId}"
+
+[ops.CreateAuthorizer]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/authorizers"
+
+[ops.GetAuthorizers]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/authorizers"
+
+[ops.GetAuthorizer]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/authorizers/{AuthorizerId}"
+
+[ops.UpdateAuthorizer]
+custom = true
+level = "L2"
+iam_action = "apigateway:PATCH"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/authorizers/{AuthorizerId}"
+
+[ops.DeleteAuthorizer]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:arn:aws:apigateway:{region}::/apis/{ApiId}/authorizers/{AuthorizerId}"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+iam_action = "apigateway:POST"
+resource = "template:{ResourceArn}"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+iam_action = "apigateway:DELETE"
+resource = "template:{ResourceArn}"
+
+[ops.GetTags]
+custom = true
+level = "L2"
+iam_action = "apigateway:GET"
+resource = "template:{ResourceArn}"

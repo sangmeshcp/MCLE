@@ -20,6 +20,8 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 ## AWS services
 
 - Certificate Manager (`acm`): 10 of 55 operations at L2 or above, 0 at L1
+- API Gateway REST APIs (`apigateway`): 58 of 124 operations at L2 or above, 0 at L1
+- API Gateway HTTP APIs (`apigatewayv2`): 34 of 103 operations at L2 or above, 0 at L1
 - AppConfig (`appconfig`): 31 of 56 operations at L2 or above, 0 at L1
 - AppConfig Data (`appconfigdata`): 2 of 2 operations at L2 or above, 0 at L1
 - Application Auto Scaling (`applicationautoscaling`): 12 of 14 operations at L2 or above, 1 at L1
@@ -36,6 +38,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - ElastiCache (`elasticache`): 36 of 77 operations at L2 or above, 0 at L1
 - Elastic Load Balancing v2 (`elbv2`): 23 of 51 operations at L2 or above, 0 at L1
 - EventBridge (`events`): 11 of 57 operations at L2 or above, 0 at L1
+- API Gateway invoke URLs (`executeapi`): 14 of 14 operations at L2 or above, 0 at L1
 - Application Load Balancer and Lambda function URL endpoints (`httpendpoints`): 12 of 12 operations at L2 or above, 0 at L1
 - IAM (`iam`): 56 of 210 operations at L2 or above, 0 at L1
 - EC2 Instance Metadata Service (IMDSv2) (`imds`): 8 of 8 operations at L2 or above, 0 at L1

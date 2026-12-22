@@ -5,6 +5,8 @@ use mcle_sdk::Host;
 
 pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "acm", "aws-acm"),
+    ("aws", "apigateway", "aws-apigateway"),
+    ("aws", "apigatewayv2", "aws-apigatewayv2"),
     ("aws", "appconfig", "aws-appconfig"),
     ("aws", "appconfigdata", "aws-appconfigdata"),
     (
@@ -25,6 +27,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "elasticache", "aws-elasticache"),
     ("aws", "elbv2", "aws-elbv2"),
     ("aws", "events", "aws-events"),
+    ("aws", "executeapi", "aws-executeapi"),
     ("aws", "httpendpoints", "aws-httpendpoints"),
     ("aws", "iam", "aws-iam"),
     ("aws", "imds", "aws-imds"),
@@ -178,6 +181,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         let adapter = mcle_cloud_aws::adapter(host);
         #[cfg(feature = "aws-acm")]
         p.services.push(mcle_svc_aws_acm::facade(host, &*adapter));
+        #[cfg(feature = "aws-apigateway")]
+        p.services
+            .push(mcle_svc_aws_apigateway::facade(host, &*adapter));
+        #[cfg(feature = "aws-apigatewayv2")]
+        p.services
+            .push(mcle_svc_aws_apigatewayv2::facade(host, &*adapter));
         #[cfg(feature = "aws-appconfig")]
         p.services
             .push(mcle_svc_aws_appconfig::facade(host, &*adapter));
@@ -220,6 +229,9 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "aws-events")]
         p.services
             .push(mcle_svc_aws_events::facade(host, &*adapter));
+        #[cfg(feature = "aws-executeapi")]
+        p.services
+            .push(mcle_svc_aws_executeapi::facade(host, &*adapter));
         #[cfg(feature = "aws-httpendpoints")]
         p.services
             .push(mcle_svc_aws_httpendpoints::facade(host, &*adapter));
