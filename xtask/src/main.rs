@@ -9,6 +9,7 @@ mod lint;
 mod manifest;
 mod markers;
 mod pins;
+mod published;
 mod resolve;
 mod scaffold;
 mod shapes;
@@ -23,7 +24,8 @@ const HELP: &str = "cargo xtask <command>
 Commands:
   codegen [--check]        generate services/*/*/gen/mod.rs from specs + service.toml
   bundle [--check]         generate crates/mcle-bundle (plugin registry + features)
-  status [--check]         generate STATUS.md and .github/CODEOWNERS
+  status [--check]         generate STATUS.md, .github/CODEOWNERS, coverage/coverage.json,
+                           llms.txt and docs/known-gaps.md
   check-deps               enforce core/sdk/engines never depend on clouds/services
   lint-manifests           every op declared; every fidelity claim test-backed
   new-service --cloud C --service S [--tier T0|T1|T2] [--format smithy|openapi|discovery]

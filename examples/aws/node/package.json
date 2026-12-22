@@ -1,0 +1,13 @@
+{
+  "name": "mcle-example-aws",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node main.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-lambda": "3.1195.0",
+    "@aws-sdk/client-s3": "3.1195.0",
+    "@aws-sdk/client-sqs": "3.1195.0"
+  }
+}

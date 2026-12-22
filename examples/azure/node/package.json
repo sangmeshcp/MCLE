@@ -1,0 +1,15 @@
+{
+  "name": "mcle-example-azure",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node main.js"
+  },
+  "dependencies": {
+    "@azure/arm-appservice": "19.1.0",
+    "@azure/arm-storage": "21.0.0",
+    "@azure/identity": "4.14.1",
+    "@azure/storage-blob": "12.34.0",
+    "@azure/storage-queue": "12.32.0"
+  }
+}

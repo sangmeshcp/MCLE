@@ -518,6 +518,9 @@ fn is_classic_elb(head: &RequestHead, body: &Value) -> bool {
 
 const HTTP_ENDPOINTS: &str = "/_aws-http/";
 
+/// The wildcard name LocalStack users point clients at; it resolves to `127.0.0.1`.
+const LOCALSTACK_HOST: &str = ".localhost.localstack.cloud";
+
 /// The host (lower case, without port) when it names a load balancer or a Lambda function URL:
 /// `*.elb.amazonaws.com`, `*.lambda-url.<region>.on.aws`, or the same under `.localhost`.
 fn http_endpoint(host: &str) -> Option<String> {
@@ -529,7 +532,9 @@ fn http_endpoint(host: &str) -> Option<String> {
     let hit = name.ends_with(".elb.amazonaws.com")
         || name.ends_with(".elb.localhost")
         || (name.contains(".lambda-url.")
-            && (name.ends_with(".on.aws") || name.ends_with(".localhost")));
+            && (name.ends_with(".on.aws")
+                || name.ends_with(".localhost")
+                || name.ends_with(LOCALSTACK_HOST)));
     hit.then_some(name)
 }
 
@@ -563,6 +568,10 @@ fn virtual_bucket(host: &str, signed_s3: bool) -> Option<(String, String)> {
             return None;
         }
         at
+    } else if let Some(prefix) = name.strip_suffix(LOCALSTACK_HOST) {
+        // `<bucket>.s3[.<region>]`; the leading dot lets `.s3` end the prefix.
+        let dotted = format!("{prefix}.");
+        dotted.find(".s3.")?
     } else if signed_s3 {
         name.strip_suffix(".localhost")?.len()
     } else {
@@ -675,6 +684,16 @@ mod tests {
             pair("b", "s3-eu-west-1.amazonaws.com")
         );
         assert_eq!(v("b.localhost:4700", true), pair("b", "localhost:4700"));
+        assert_eq!(
+            v("b.s3.localhost.localstack.cloud:4566", false),
+            pair("b", "s3.localhost.localstack.cloud:4566")
+        );
+        assert_eq!(
+            v("b.s3.eu-west-1.localhost.localstack.cloud", true),
+            pair("b", "s3.eu-west-1.localhost.localstack.cloud")
+        );
+        assert_eq!(v("s3.localhost.localstack.cloud:4566", true), None);
+        assert_eq!(v("sqs.us-east-1.localhost.localstack.cloud", false), None);
         assert_eq!(v("b.localhost:4700", false), None);
         assert_eq!(v("s3.amazonaws.com", false), None);
         assert_eq!(v("sqs.us-east-1.amazonaws.com", false), None);

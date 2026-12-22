@@ -11,6 +11,8 @@ on:
       - "CHANGELOG.md"
       - "DESIGN.md"
       - "CONTRIBUTING.md"
+      - "llms.txt"
+      - "coverage/coverage.json"
       - ".github/workflows/docs.yml"
   pull_request:
     paths:
@@ -21,6 +23,8 @@ on:
       - "CHANGELOG.md"
       - "DESIGN.md"
       - "CONTRIBUTING.md"
+      - "llms.txt"
+      - "coverage/coverage.json"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 

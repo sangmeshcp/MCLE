@@ -1,0 +1,5 @@
+google-auth
+google-cloud-functions
+google-cloud-pubsub
+google-cloud-storage
+requests
