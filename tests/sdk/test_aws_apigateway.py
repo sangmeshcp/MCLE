@@ -19,7 +19,7 @@ import requests
 from botocore.exceptions import ClientError
 
 from conftest import start
-from test_aws_apigatewayv2 import Invoke, backend, client, code, function  # noqa: F401
+from test_aws_apigatewayv2 import Invoke, backend, client, code, function, new_functions_removed  # noqa: F401
 
 ECHO = """
 import json
@@ -90,7 +90,8 @@ class Api:
 
 @pytest.fixture
 def aws(mcle):
-    return client(mcle, "apigateway"), client(mcle, "lambda")
+    with new_functions_removed(mcle) as lam:
+        yield client(mcle, "apigateway"), lam
 
 
 def patch(path, value=None, op="replace"):

@@ -7,6 +7,7 @@
 # verifies(L2): aws/apigatewayv2: TagResource, UntagResource, GetTags
 # verifies(L2): aws/executeapi: ExecGetRoot, ExecPostRoot, ExecPutRoot, ExecPatchRoot, ExecDeleteRoot, ExecHeadRoot, ExecOptionsRoot
 # verifies(L2): aws/executeapi: ExecGetPath, ExecPostPath, ExecPutPath, ExecPatchPath, ExecDeletePath, ExecHeadPath, ExecOptionsPath
+import contextlib
 import base64
 import io
 import json
@@ -104,9 +105,21 @@ class Invoke:
                                 allow_redirects=False, **kw)
 
 
+@contextlib.contextmanager
+def new_functions_removed(url):
+    """Other tests on the shared instance list every function."""
+    lam = client(url, "lambda")
+    names = lambda: {f["FunctionName"] for p in lam.get_paginator("list_functions").paginate() for f in p["Functions"]}
+    before = names()
+    yield lam
+    for name in names() - before:
+        lam.delete_function(FunctionName=name)
+
+
 @pytest.fixture
 def aws(mcle):
-    return client(mcle, "apigatewayv2"), client(mcle, "lambda")
+    with new_functions_removed(mcle) as lam:
+        yield client(mcle, "apigatewayv2"), lam
 
 
 def make_api(gw, base, **kw):
