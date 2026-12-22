@@ -18,7 +18,7 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   `mcle inspect requests|mailbox`.
 - `GET /_mcle/messages` and `/_mcle/invocations`, and `mcle inspect messages|invocations`:
   read queue and stream contents without consuming them, and function calls with their
-  payloads and results (RFC 0007). `service.toml` accepts an optional `known_gaps` list.
+  payloads and results, credentials redacted (RFC 0007). `service.toml` accepts an optional `known_gaps` list.
 - **Documentation site** at <https://sangmeshcp.github.io/MCLE/>, built from `docs/` and
   deployed to GitHub Pages. Service guides moved into a new Services section, with an
   overview of the data planes on each cloud.

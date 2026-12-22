@@ -1,6 +1,7 @@
 //! Finished calls, kept in memory for `/_mcle/invocations`. Like [`Functions`] the history is
-//! process-wide. Function environment variables are never captured.
+//! process-wide. Function environment variables are never captured, and credentials are redacted.
 
+use crate::redact::Redactor;
 use crate::{Functions, Invocation, Outcome};
 use bytes::Bytes;
 use mcle_sdk::inspect::InspectedInvocation;
@@ -36,21 +37,27 @@ impl Functions {
     /// [`Functions::invoke`], captured for inspection.
     pub async fn invoke_in(&self, origin: Origin, inv: &Invocation) -> Outcome {
         let out = self.invoke(inv).await;
+        // Credentials go before anything is cut, so a clipped value cannot slip through.
+        let mut redactor = Redactor::default();
+        let payload = redactor.event(&inv.payload);
+        let result = redactor.event(&out.payload);
+        let (payload, result) = (redactor.scrub(payload), redactor.scrub(result));
+        let logs = redactor.scrub_text(&out.logs);
         let mut truncated = false;
         let mut clip = |b: &[u8]| {
             truncated |= b.len() > CAPTURE;
             b[..b.len().min(CAPTURE)].to_vec()
         };
         // The end of a log explains a failure best.
-        let logs = out.logs.as_bytes();
+        let logs = logs.as_bytes();
         let tail = &logs[logs.len().saturating_sub(CAPTURE)..];
         let mut record = InspectedInvocation::default();
         record.function = inv.arn.clone();
         record.request_id = out.request_id.clone();
         record.time = Some(origin.time);
-        record.payload = clip(&inv.payload);
-        record.result = clip(&out.payload);
-        record.error = out.error.clone();
+        record.payload = clip(&payload);
+        record.result = clip(&result);
+        record.error = out.error.as_deref().map(|e| redactor.scrub_text(e));
         record.logs = String::from_utf8_lossy(tail).into_owned();
         record.duration_ms = u64::try_from(out.duration.as_millis()).unwrap_or(u64::MAX);
         record.truncated = truncated || logs.len() > CAPTURE;

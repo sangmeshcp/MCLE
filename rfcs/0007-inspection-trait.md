@@ -43,7 +43,7 @@ Every method has a default, so existing plugins compile unchanged. No existing t
   Service Bus AMQP message, a Pub/Sub REST message), the producer's payload is taken out of it.
 - **Never secrets.** No implementation may report the secrets or KMS engines' contents.
   Receipt handles, lock tokens, sender identities and function environment variables are left
-  out.
+  out. Captured invocations have credentials redacted (see Invocations).
 - `forget` drops captured history after a reset. It never touches resources.
 
 ### Response shapes
@@ -80,7 +80,16 @@ what reached a queue. Its push delivery records carry no body and are not expose
 
 The runtime keeps the last 200 finished calls, 64 KiB of each payload, result and log.
 `Functions::invoke_in(origin, invocation)` records a call under a sandbox, cloud and service;
-`invoke_target_in` does the same for calls made through a registered target. `invoke` and
+`invoke_target_in` does the same for calls made through a registered target.
+
+The captured copy, never what the function receives, is redacted by default, before the
+64 KiB clip. In HTTP events and responses the values of credential headers (`Authorization`,
+`Proxy-Authorization`, `Cookie`, `Set-Cookie`, API, function and subscription keys, tokens,
+signatures and assertions; names match in any case), of `cookies` lists, and of signature, key
+and token query parameters (in parameter maps, query strings and URLs) become `redacted`.
+Values of 8 bytes or more that were removed are also removed from the result, error and logs.
+Bodies are otherwise untouched: a credential the caller puts in a body, or one a function
+obtains or transforms itself and prints, is captured. `invoke` and
 `invoke_target` are unchanged and record nothing, so external facades opt in. `Invocation` is
 unchanged. Like `Functions` itself the history is process-wide: two gateways in one process
 share it.
