@@ -26,7 +26,7 @@ pub struct Diff {
     /// Model facts only in the new spec.
     pub facts_added: Vec<String>,
     /// Shapes (structures, schemas) of the old spec.
-    old_shapes: BTreeSet<String>,
+    pub old_shapes: BTreeSet<String>,
 }
 
 impl Diff {
@@ -479,8 +479,12 @@ pub fn sync(write: bool, report_path: Option<&str>) -> Result<bool> {
         }
         changed += 1;
         let parse = |b: &[u8]| serde_json::from_slice::<Value>(b);
-        let d = diff(&e.format, &parse(&old)?, &parse(&new)?)
-            .with_context(|| format!("diffing {}", e.path))?;
+        let d = if e.format == "proto" {
+            crate::proto::diff(&old, &new)
+        } else {
+            diff(&e.format, &parse(&old)?, &parse(&new)?)
+                .with_context(|| format!("diffing {}", e.path))?
+        };
         let breaking = d.breaking();
         report.push_str(&format!(
             "## `{}`\n\n{} → {}{}\n\n",

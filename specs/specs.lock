@@ -1748,3 +1748,138 @@ source = "MCLE-authored (see x-mcle-excerpt in the file)"
 format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
+
+[[spec]]
+path = "specs/gcp/proto/google/api/annotations.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/api/annotations.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/api/client.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/api/client.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/api/field_behavior.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/api/field_behavior.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/api/http.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/api/http.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/api/launch_stage.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/api/launch_stage.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/api/resource.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/api/resource.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/cloud/secretmanager/v1/resources.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/cloud/secretmanager/v1/resources.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/cloud/secretmanager/v1/service.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/cloud/secretmanager/v1/service.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/iam/v1/iam_policy.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/iam/v1/iam_policy.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/iam/v1/options.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/iam/v1/options.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/iam/v1/policy.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/iam/v1/policy.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/iam/v1/resource_policy_member.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/iam/v1/resource_policy_member.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/rpc/error_details.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/rpc/error_details.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/rpc/status.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/rpc/status.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/gcp/proto/google/type/expr.proto"
+source = "https://github.com/googleapis/googleapis/blob/{ref}/google/type/expr.proto"
+format = "proto"
+ref = "172e6463a2dfae51c381cbeff940454b04f62bff"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/googleapis.Apache-2.0.txt"
+status = "vendored"

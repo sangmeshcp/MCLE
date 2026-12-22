@@ -9,6 +9,7 @@ mod lint;
 mod manifest;
 mod markers;
 mod pins;
+mod proto;
 mod published;
 mod resolve;
 mod scaffold;

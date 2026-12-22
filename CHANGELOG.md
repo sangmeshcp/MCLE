@@ -9,6 +9,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **gRPC for Google Cloud** (RFC 0008), on the same port as REST, with and without TLS. Served:
+  Secret Manager. It shares state, IAM, faults, sandboxes and `--strict` with the REST API.
+  Other gRPC methods still answer `UNIMPLEMENTED`.
 - **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
   Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a
   Rust test. Their `assert_no_gaps` fails a test whose code called something MCLE does not

@@ -62,8 +62,31 @@ pub fn path_matches(pattern: &str, path: &str) -> bool {
     p.len() == q.len() && p.iter().zip(&q).all(|(a, b)| a == "*" || a == b)
 }
 
+/// The gRPC surface of a cloud (RFC 0008).
+#[derive(Clone, Copy, Debug)]
+pub struct GrpcDescriptors {
+    /// Serialized `FileDescriptorSet`, including `google.api.http` options.
+    pub file_set: &'static [u8],
+    /// HTTP rules the cloud's service configuration substitutes for the ones in the protos.
+    pub http_overrides: &'static [HttpOverride],
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct HttpOverride {
+    /// `package.Service/Method`.
+    pub method: &'static str,
+    pub verb: &'static str,
+    /// Path template, as in `google.api.http`.
+    pub path: &'static str,
+    /// `""`, `"*"` or a field name.
+    pub body: &'static str,
+}
+
 pub trait CloudAdapter: Send + Sync + 'static {
     fn cloud(&self) -> CloudId;
+    fn grpc(&self) -> Option<&'static GrpcDescriptors> {
+        None
+    }
     fn detection_rules(&self) -> &'static [DetectionRule];
     fn is_fallback(&self) -> bool {
         false

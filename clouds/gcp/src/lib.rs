@@ -14,14 +14,26 @@ use mcle_sdk::io::RequestHead;
 use mcle_sdk::traits::DetectionRule;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CloudId, CrudRecord, CrudResource, CrudShaper, CrudTarget,
-    CrudVerb, Host, LroOperation, LroRenderer, LroState, OpInput, OpOutput, Principal,
-    RequestContext, RouteRequest, Scope,
+    CrudVerb, GrpcDescriptors, Host, HttpOverride, LroOperation, LroRenderer, LroState, OpInput,
+    OpOutput, Principal, RequestContext, RouteRequest, Scope,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
 pub const DEFAULT_PROJECT: &str = "mcle-project";
+
+/// The vendored protos of `specs/gcp/proto`, compiled by `cargo xtask codegen`.
+static GRPC: GrpcDescriptors = GrpcDescriptors {
+    file_set: include_bytes!("../gen/descriptors.binpb"),
+    // Each service's configuration serves the IAM mixin's `getIamPolicy` as a GET.
+    http_overrides: &[HttpOverride {
+        method: "google.iam.v1.IAMPolicy/GetIamPolicy",
+        verb: "get",
+        path: "/v1/{resource=**}:getIamPolicy",
+        body: "",
+    }],
+};
 
 pub struct GcpAdapter {
     host: Host,
@@ -178,6 +190,10 @@ fn service_label(label: &str) -> &str {
 impl CloudAdapter for GcpAdapter {
     fn cloud(&self) -> CloudId {
         CloudId::GCP
+    }
+
+    fn grpc(&self) -> Option<&'static GrpcDescriptors> {
+        Some(&GRPC)
     }
 
     fn detection_rules(&self) -> &'static [DetectionRule] {

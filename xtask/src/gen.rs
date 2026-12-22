@@ -181,6 +181,7 @@ pub fn rustfmt(src: &str) -> String {
 
 pub fn run(check: bool) -> Result<()> {
     let mut stale = Vec::new();
+    crate::proto::run(check, &mut stale)?;
     for e in crate::manifest::load_all()? {
         let r = resolve(&e)?;
         let (shapes, api) = crate::shapes::render(&e, &r)?;

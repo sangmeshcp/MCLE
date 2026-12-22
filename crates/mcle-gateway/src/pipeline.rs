@@ -146,7 +146,7 @@ fn resource_of(meta: &OpMeta, input: &OpInput, scope: &Scope) -> Option<String> 
 }
 
 /// The caller's address: the first `X-Forwarded-For` hop, else the TCP peer.
-fn source_ip(head: &RequestHead, peer: std::net::IpAddr) -> String {
+pub(crate) fn source_ip(head: &RequestHead, peer: std::net::IpAddr) -> String {
     head.header("x-forwarded-for")
         .and_then(|v| v.split(',').next())
         .map(|v| v.trim().to_string())
@@ -154,7 +154,11 @@ fn source_ip(head: &RequestHead, peer: std::net::IpAddr) -> String {
         .unwrap_or_else(|| peer.to_string())
 }
 
-fn resolve_sandbox(gw: &Gateway, head: &RequestHead, access_key: Option<&str>) -> SandboxId {
+pub(crate) fn resolve_sandbox(
+    gw: &Gateway,
+    head: &RequestHead,
+    access_key: Option<&str>,
+) -> SandboxId {
     if let Some(h) = head.header("x-mcle-sandbox") {
         return SandboxId(h.to_string());
     }
@@ -166,39 +170,10 @@ fn resolve_sandbox(gw: &Gateway, head: &RequestHead, access_key: Option<&str>) -
     SandboxId::default()
 }
 
-fn is_grpc(head: &RequestHead) -> bool {
-    head.header("content-type").is_some_and(|ct| {
-        ct.strip_prefix("application/grpc")
-            .is_some_and(|rest| rest.is_empty() || rest.starts_with(['+', ';']))
-    })
-}
-
-/// A trailers-only response: HTTP 200 with the status in the headers and no body.
-fn grpc_unimplemented(method: &str) -> OpOutput {
-    let message = format!(
-        "MCLE does not implement gRPC ({method}); use the client's REST transport with this \
-         endpoint, and unset any *_EMULATOR_HOST variable, which forces gRPC; fidelity L0"
-    );
-    // `grpc-message` is percent-encoded UTF-8.
-    let encoded: String = message
-        .bytes()
-        .map(|b| match b {
-            b' '..=b'~' if b != b'%' => char::from(b).to_string(),
-            _ => format!("%{b:02X}"),
-        })
-        .collect();
-    OpOutput::empty(200)
-        .with_header("content-type", "application/grpc")
-        .with_header("grpc-status", "12")
-        .with_header("grpc-message", &encoded)
-}
-
 /// A request's outcome before the cloud adapter renders it for a transport.
 pub(crate) enum Executed {
     /// No adapter or service claims the request, so there is no cloud to render for.
     Unclaimed(String),
-    /// A response already in its wire form.
-    Rendered(Response<Full<Bytes>>),
     Done(Box<Done>),
 }
 
@@ -227,7 +202,6 @@ pub(crate) async fn handle(
 ) -> Response<Full<Bytes>> {
     match execute(gw, head, raw, secure, peer).await {
         Executed::Unclaimed(message) => crate::internal::plain(404, &message),
-        Executed::Rendered(response) => response,
         Executed::Done(done) => {
             let Done {
                 adapter,
@@ -251,11 +225,23 @@ pub(crate) async fn execute(
     secure: bool,
     peer: std::net::IpAddr,
 ) -> Executed {
+    match crate::detect::detect(&gw.plugins.adapters, &head) {
+        Some(adapter) => execute_for(gw, adapter, head, raw, secure, peer).await,
+        None => Executed::Unclaimed("MCLE: no enabled cloud adapter matches this request".into()),
+    }
+}
+
+/// [`execute`] for a request whose cloud is already known.
+pub(crate) async fn execute_for(
+    gw: &Arc<Gateway>,
+    adapter: Arc<dyn CloudAdapter>,
+    head: RequestHead,
+    raw: Bytes,
+    secure: bool,
+    peer: std::net::IpAddr,
+) -> Executed {
     let started = std::time::Instant::now();
     let request_id = gw.host.ids.uuid().to_string();
-    let Some(adapter) = crate::detect::detect(&gw.plugins.adapters, &head) else {
-        return Executed::Unclaimed("MCLE: no enabled cloud adapter matches this request".into());
-    };
     let mut head = head;
     head.headers.retain(|(k, _)| k != "x-mcle-pinned-service");
     let head = adapter.normalize_head(head);
@@ -281,30 +267,6 @@ pub(crate) async fn execute(
             result,
         }))
     };
-    // No service speaks gRPC, and its framing must not reach a cloud's body parser.
-    if is_grpc(&head) {
-        let method = head.path.trim_start_matches('/');
-        let (service, op) = method.rsplit_once('/').unwrap_or(("<unknown>", method));
-        let entry = CoverageEntry {
-            request_id: request_id.clone(),
-            sandbox: sandbox.0.clone(),
-            cloud: adapter.cloud().to_string(),
-            service: service.to_string(),
-            op: op.to_string(),
-            level: FidelityLevel::L0,
-            plane: Plane::Data,
-            outcome: "NotImplemented".into(),
-            status: 200,
-            iam: "n/a".into(),
-            fault: None,
-        };
-        gw.record(entry, &principal.id, None, started);
-        return Executed::Rendered(to_response(
-            grpc_unimplemented(method),
-            adapter.request_id_header(),
-            &request_id,
-        ));
-    }
     let body = match adapter.parse_body(&head, &raw) {
         Ok(b) => b,
         Err(e) => return done(base_ctx("", "", fallback_scope(&*adapter), ""), Err(e)),

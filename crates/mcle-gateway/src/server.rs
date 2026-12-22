@@ -1,6 +1,6 @@
 use bytes::Bytes;
 use http::{Request, Response};
-use http_body_util::{BodyExt, Full};
+use http_body_util::{BodyExt, Either, Full};
 use hyper::body::Incoming;
 use hyper::service::service_fn;
 use hyper_util::rt::{TokioExecutor, TokioIo};
@@ -9,6 +9,7 @@ use hyper_util::server::graceful::GracefulShutdown;
 use mcle_core::coverage::{CoverageRecorder, Strict};
 use mcle_core::faults::FaultSet;
 use mcle_core::sandbox::SandboxRegistry;
+use mcle_grpc::GrpcBody;
 use mcle_iam::IamEngine;
 use mcle_sdk::{AuthzEvaluator, CloudAdapter, Host, IamMode, PipelineLayer, ServiceFacade};
 use std::collections::BTreeMap;
@@ -73,7 +74,14 @@ pub struct Gateway {
     pub(crate) ports: std::sync::RwLock<BTreeMap<String, u16>>,
     wire: std::sync::RwLock<Vec<Arc<dyn mcle_sdk::WireServer>>>,
     pub(crate) tls: Option<(Arc<crate::tls::LocalCa>, tokio_rustls::TlsAcceptor)>,
+    /// Descriptor pools, built on the first gRPC request.
+    pub(crate) grpc: std::sync::OnceLock<Vec<crate::grpc::CloudApi>>,
+    /// Becomes true when the listener stops, so open streams can end.
+    pub(crate) stopping: watch::Sender<bool>,
 }
+
+/// Streams one HTTP/2 connection may have open at once.
+const MAX_STREAMS: u32 = 128;
 
 pub struct RunningGateway {
     pub addr: SocketAddr,
@@ -119,6 +127,8 @@ impl Gateway {
             ports: Default::default(),
             wire: Default::default(),
             tls,
+            grpc: Default::default(),
+            stopping: watch::Sender::new(false),
         })
     }
 
@@ -298,7 +308,8 @@ impl Gateway {
                                     async move { Ok::<_, std::convert::Infallible>(gw.handle(req, secure, peer.ip()).await) }
                                 })
                             };
-                            let builder = Builder::new(TokioExecutor::new());
+                            let mut builder = Builder::new(TokioExecutor::new());
+                            builder.http2().max_concurrent_streams(MAX_STREAMS);
                             // A TLS ClientHello starts with record type 0x16; anything else is plain HTTP.
                             let mut first = [0u8; 1];
                             let acceptor = gw.tls.as_ref().map(|(_, a)| a.clone());
@@ -331,6 +342,7 @@ impl Gateway {
                 }
             }
             reap.abort();
+            gw.stopping.send_replace(true);
             let _ = tokio::time::timeout(Duration::from_millis(1500), graceful.shutdown()).await;
         });
         self.ready.store(true, Ordering::SeqCst);
@@ -347,8 +359,25 @@ impl Gateway {
         req: Request<Incoming>,
         secure: bool,
         peer: std::net::IpAddr,
-    ) -> Response<Full<Bytes>> {
+    ) -> Response<Either<Full<Bytes>, GrpcBody>> {
         let (parts, body) = req.into_parts();
+        if crate::grpc::is_grpc(&parts) {
+            return crate::grpc::handle(&self, parts, body, secure, peer)
+                .await
+                .map(Either::Right);
+        }
+        self.handle_http(parts, body, secure, peer)
+            .await
+            .map(Either::Left)
+    }
+
+    async fn handle_http(
+        self: Arc<Self>,
+        parts: http::request::Parts,
+        body: Incoming,
+        secure: bool,
+        peer: std::net::IpAddr,
+    ) -> Response<Full<Bytes>> {
         let raw = match body.collect().await {
             Ok(b) => b.to_bytes(),
             Err(e) => {

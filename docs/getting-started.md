@@ -157,7 +157,7 @@ print(client.access_secret_version(name=f"{secret.name}/versions/latest").payloa
 
 ### Pub/Sub over REST
 
-MCLE does not serve gRPC yet, so a gRPC call fails with `UNIMPLEMENTED`. A client that reads
+MCLE serves gRPC for Secret Manager only, so a Pub/Sub gRPC call fails with `UNIMPLEMENTED`. A client that reads
 `PUBSUB_EMULATOR_HOST` uses gRPC, and in Python `transport="rest"` is not enough while the
 variable is set. Remove it from the environment, and give the client the REST transport and the
 endpoint:
