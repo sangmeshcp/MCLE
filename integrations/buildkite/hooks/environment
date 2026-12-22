@@ -1,0 +1,17 @@
+#!/bin/bash
+# Sourced by the agent, so the exports reach the command; no `set -u` or `exit 0` here.
+
+export MCLE_CI_DIR="${TMPDIR:-/tmp}/mcle-${BUILDKITE_JOB_ID:-local}"
+export MCLE_CI_SCRIPT="${MCLE_CI_DIR}.sh"
+mcle_ref="${BUILDKITE_PLUGIN_MCLE_REF:-main}"
+curl -fsSL -o "$MCLE_CI_SCRIPT" \
+  "${MCLE_CI_SCRIPT_URL:-https://raw.githubusercontent.com/sangmeshcp/MCLE/${mcle_ref}/integrations/mcle-ci.sh}" ||
+  return 1
+
+MCLE_CI_VERSION="${BUILDKITE_PLUGIN_MCLE_VERSION:-latest}" \
+  MCLE_CI_ARGS="${BUILDKITE_PLUGIN_MCLE_ARGS:-}" \
+  MCLE_CI_REF="$mcle_ref" \
+  sh "$MCLE_CI_SCRIPT" start || return 1
+
+# shellcheck disable=SC1091
+. "$MCLE_CI_DIR/env.sh"

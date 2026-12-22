@@ -1,0 +1,37 @@
+# MCLE has no user authentication by default: keep it inside the cluster. To reach it from your
+# machine, use `kubectl port-forward`.
+image:
+  repository: ghcr.io/sangmeshcp/mcle
+  # Defaults to the chart's appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+service:
+  # Only ClusterIP is accepted unless `allowExternal` is true.
+  type: ClusterIP
+  allowExternal: false
+
+# Host name MCLE puts in the URLs it generates. Empty: <service>.<namespace>.svc, which works
+# for pods in the cluster. Set to `localhost` when clients only use `kubectl port-forward`.
+publicHost: ""
+
+# off | audit | enforce
+iam: audit
+
+# Clouds to enable; empty means all.
+clouds: []
+
+# Extra `mcle start` flags.
+extraArgs: []
+
+# Extra environment variables, such as MCLE_EXTERNAL_POSTGRES_URL.
+env: []
+
+# DNS zones created through the cloud DNS APIs are served on port 5353 (UDP and TCP).
+dns:
+  enabled: false
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}

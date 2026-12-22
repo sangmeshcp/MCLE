@@ -1,0 +1,220 @@
+# End-to-end checks of install.sh, the CI connectors, the deployment files and the package
+# wrappers against a published release.
+name: connectors
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "install.sh"
+      - "action/**"
+      - "integrations/**"
+      - "packaging/**"
+      - "crates/mcle-cli/Cargo.toml"
+      - "xtask/src/dist.rs"
+      - ".github/workflows/connectors.yml"
+  pull_request:
+    paths:
+      - "install.sh"
+      - "action/**"
+      - "integrations/**"
+      - "packaging/**"
+      - "crates/mcle-cli/Cargo.toml"
+      - "xtask/src/dist.rs"
+      - ".github/workflows/connectors.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: connectors-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The release the checks install. Keep in step with the chart and compose defaults.
+  MCLE_TAG: v0.1.0
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: >-
+          shellcheck install.sh integrations/mcle-ci.sh integrations/test/*.sh
+          integrations/buildkite/hooks/* packaging/homebrew/generate.sh
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: sh integrations/test/install_test.sh "$MCLE_TAG"
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Parse the YAML files
+        run: |
+          python - <<'PY'
+          import glob, yaml
+          files = glob.glob("action/**/action.yml", recursive=True)
+          files += glob.glob("integrations/**/*.yml", recursive=True) + ["integrations/helm/mcle/Chart.yaml"]
+          for f in files:
+              yaml.safe_load(open(f))
+              print("ok", f)
+          PY
+      - run: bash integrations/test/connectors_test.sh "$MCLE_TAG"
+
+  action:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: mcle
+        uses: ./action
+        with:
+          version: ${{ env.MCLE_TAG }}
+      - name: Later steps see the instance
+        env:
+          ENDPOINT: ${{ steps.mcle.outputs.endpoint }}
+        run: |
+          test "$ENDPOINT" = "$AWS_ENDPOINT_URL"
+          test -n "$MCLE_KAFKA_BOOTSTRAP"
+          mcle --version
+          curl -fsS "$MCLE_ENDPOINT/_mcle/ready"
+          curl -s -o /dev/null -H 'X-Amz-Target: DynamoDB_20120810.NoSuchOp' -d '{}' "$MCLE_ENDPOINT/"
+      - id: report
+        continue-on-error: true
+        uses: ./action/report
+        with:
+          strict: L1
+          artifact-name: mcle-report-${{ matrix.os }}
+      - name: Strict mode failed the report step and the instance stopped
+        env:
+          OUTCOME: ${{ steps.report.outcome }}
+        run: |
+          test "$OUTCOME" = failure
+          grep -q NoSuchOp "$MCLE_CI_DIR/report/report.md"
+          if curl -fsS --max-time 2 "$MCLE_ENDPOINT/_mcle/ready"; then exit 1; fi
+
+  compose:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrations/compose
+    steps:
+      - uses: actions/checkout@v7
+      - name: Base file
+        run: |
+          docker compose up -d --wait
+          curl -fsS http://localhost:4700/_mcle/ready
+          curl -fsS 'http://localhost:4700/_mcle/env?format=sh' >env.sh
+          grep -q '^export AWS_ENDPOINT_URL=' env.sh
+          id=$(docker compose ps -q mcle)
+          test "$(docker inspect --format '{{.Config.User}}' "$id")" = 65532:65532
+          docker compose port mcle 4700 >port.txt
+          grep -q '^127\.0\.0\.1:' port.txt
+          docker compose down -v
+      - name: With database servers
+        run: |
+          files=(-f docker-compose.yml -f docker-compose.databases.yml)
+          docker compose "${files[@]}" up -d --wait || { docker compose "${files[@]}" logs; exit 1; }
+          docker compose "${files[@]}" exec -T postgres pg_isready -U mcle
+          docker compose "${files[@]}" exec -T mysql mysql -umcle -pmcle-test -e 'select 1' mcle
+          docker compose "${files[@]}" exec -T valkey valkey-cli ping
+          docker compose "${files[@]}" down -v
+
+  helm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lint and template
+        run: |
+          chart=integrations/helm/mcle
+          helm lint --strict "$chart"
+          helm template t "$chart" >default.yaml
+          grep -q 'type: ClusterIP' default.yaml
+          if grep -E 'type: (LoadBalancer|NodePort)|hostPort|hostNetwork|kind: Ingress' default.yaml; then exit 1; fi
+          if helm template t "$chart" --set service.type=LoadBalancer; then exit 1; fi
+          helm template t "$chart" --set dns.enabled=true --set 'clouds={aws}' >/dev/null
+      - name: Install on a kind cluster
+        run: |
+          kind create cluster --wait 120s
+          helm install mcle integrations/helm/mcle --wait --timeout 3m ||
+            { kubectl describe pods; kubectl logs deploy/mcle; exit 1; }
+          kubectl port-forward svc/mcle 4700:4700 >/dev/null &
+          for _ in $(seq 1 50); do curl -sf localhost:4700/_mcle/ready && break; sleep 0.2; done
+          curl -fsS localhost:4700/_mcle/info >info.json
+          grep -q '"clouds"' info.json
+          kill %1
+
+  packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Download the release
+        run: |
+          base=${MCLE_TAG#v}
+          mkdir rel && cd rel
+          for f in SHA256SUMS "mcle-$base-x86_64-unknown-linux-musl.tar.gz" \
+            "mcle-$base-aarch64-unknown-linux-musl.tar.gz" "mcle-$base-universal-apple-darwin.tar.gz"; do
+            curl -fsSLO "https://github.com/sangmeshcp/MCLE/releases/download/$MCLE_TAG/$f"
+          done
+      - name: Wheel installs and runs
+        run: |
+          python packaging/pypi/build_wheels.py --tag "$MCLE_TAG" --dist rel --out wheels
+          python -m venv venv
+          venv/bin/pip install --no-index --find-links wheels mcle
+          venv/bin/mcle --version
+          venv/bin/mcle run -- true
+      - name: npm packages install and run
+        run: |
+          node packaging/npm/build.mjs --tag "$MCLE_TAG" --dist rel --out npm
+          mkdir packed app
+          for d in npm/*; do (cd packed && npm pack "../$d"); done
+          case "$RUNNER_OS" in Linux) p=linux-x64 ;; macOS) p=darwin ;; esac
+          cd app && npm init -y >/dev/null
+          npm install --offline ../packed/mcle-"$p"-*.tgz ../packed/mcle-[0-9]*.tgz
+          npx --offline mcle run -- true
+      - name: Homebrew formula installs and passes its test
+        if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          brew tap-new --no-git local/mcle
+          sh packaging/homebrew/generate.sh "$MCLE_TAG" rel/SHA256SUMS \
+            >"$(brew --repository local/mcle)/Formula/mcle.rb"
+          brew install local/mcle/mcle
+          brew test local/mcle/mcle
+
+  binstall:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-binstall
+      - run: sh integrations/test/binstall_test.sh "${MCLE_TAG#v}"

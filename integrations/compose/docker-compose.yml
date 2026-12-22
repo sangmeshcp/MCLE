@@ -1,0 +1,20 @@
+# MCLE on the loopback interface of the Docker host.
+#
+#   docker compose up -d --wait
+#   eval "$(curl -fsS 'http://localhost:4700/_mcle/env?format=sh')"
+#
+# Other services in this Compose project reach it as http://mcle:4700 when MCLE_PUBLIC_HOST=mcle
+# (URLs that MCLE generates use that name). Keep the default for clients on the host.
+services:
+  mcle:
+    image: ghcr.io/sangmeshcp/mcle:${MCLE_VERSION:-0.1.0}
+    command: ["start", "--public-host", "${MCLE_PUBLIC_HOST:-localhost}"]
+    user: "65532:65532"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:4700:4700"
+      - "127.0.0.1:9092:9092"
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:5000:5000"

@@ -1,0 +1,40 @@
+name: setup-mcle
+description: Install MCLE, start it in the background and export the client settings to later steps.
+inputs:
+  version:
+    description: Release tag to install, such as v0.1.0, or latest.
+    default: latest
+  port:
+    description: HTTP port. 0 picks free ports, the wire protocols included.
+    default: "0"
+  args:
+    description: Extra `mcle start` flags, split on whitespace, such as `--clouds aws --iam enforce`.
+    default: ""
+  timeout:
+    description: Seconds to wait for MCLE to be ready.
+    default: "30"
+outputs:
+  endpoint:
+    description: URL of the running instance.
+    value: ${{ steps.start.outputs.endpoint }}
+runs:
+  using: composite
+  steps:
+    - id: start
+      shell: bash
+      env:
+        MCLE_CI_VERSION: ${{ inputs.version }}
+        MCLE_CI_PORT: ${{ inputs.port }}
+        MCLE_CI_ARGS: ${{ inputs.args }}
+        MCLE_CI_TIMEOUT: ${{ inputs.timeout }}
+        MCLE_CI_DIR: ${{ runner.temp }}/mcle
+        MCLE_CI_CACHE: ${{ runner.tool_cache }}/mcle
+      run: |
+        sh "$GITHUB_ACTION_PATH/../integrations/mcle-ci.sh" start
+        cat "$MCLE_CI_DIR/env" >>"$GITHUB_ENV"
+        {
+          echo "MCLE_CI_DIR=$MCLE_CI_DIR"
+          echo "MCLE_CI_SCRIPT=$GITHUB_ACTION_PATH/../integrations/mcle-ci.sh"
+        } >>"$GITHUB_ENV"
+        dirname "$(cat "$MCLE_CI_DIR/binary")" >>"$GITHUB_PATH"
+        echo "endpoint=$(sed -n 's/^MCLE_ENDPOINT=//p' "$MCLE_CI_DIR/env")" >>"$GITHUB_OUTPUT"

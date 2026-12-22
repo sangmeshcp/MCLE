@@ -1,0 +1,30 @@
+class Mcle < Formula
+  desc "Local emulator for AWS, Azure, Google Cloud, OCI and IBM Cloud"
+  homepage "https://github.com/sangmeshcp/MCLE"
+  version "@VERSION@"
+  license "Apache-2.0"
+
+  on_macos do
+    url "https://github.com/sangmeshcp/MCLE/releases/download/@TAG@/mcle-@BASE@-universal-apple-darwin.tar.gz"
+    sha256 "@SHA_DARWIN@"
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/sangmeshcp/MCLE/releases/download/@TAG@/mcle-@BASE@-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "@SHA_ARM64@"
+    end
+    on_intel do
+      url "https://github.com/sangmeshcp/MCLE/releases/download/@TAG@/mcle-@BASE@-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "@SHA_X86_64@"
+    end
+  end
+
+  def install
+    bin.install "mcle"
+  end
+
+  test do
+    assert_match "@BASE@", shell_output("#{bin}/mcle --version")
+  end
+end

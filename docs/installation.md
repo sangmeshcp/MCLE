@@ -11,6 +11,35 @@ MCLE is a single static binary named `mcle`. There is no runtime to install.
 
 Windows is not supported.
 
+## Install script
+
+On Linux and macOS, [`install.sh`](https://github.com/sangmeshcp/MCLE/blob/main/install.sh)
+downloads a release, checks it against the release's `SHA256SUMS` and puts `mcle` in
+`~/.local/bin`. It stops without installing anything if the checksum is missing or wrong. It
+does not use `sudo` or edit your shell profile.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sangmeshcp/MCLE/main/install.sh |
+  sh -s -- --version v0.1.0
+```
+
+| Option | Meaning |
+|---|---|
+| `--version VERSION` | Release tag to install. The default is the latest stable release. |
+| `--dir DIR` | Install directory. The default is `~/.local/bin`. |
+
+The checksum proves the download is intact, not who built it. For that, see
+[Verifying a release](#verifying-a-release).
+
+## cargo binstall
+
+[`cargo binstall`](https://github.com/cargo-bins/cargo-binstall) downloads the same release
+binary. MCLE is not on crates.io, so name the repository and a release tag:
+
+```sh
+cargo binstall --git https://github.com/sangmeshcp/MCLE --tag v0.1.0 mcle-cli
+```
+
 ## Release binary
 
 Download an archive from [GitHub Releases](https://github.com/sangmeshcp/MCLE/releases) and put
@@ -48,6 +77,43 @@ services:
     command: ["start", "--public-host", "mcle"]
     ports: ["4700:4700", "9092:9092"]
 ```
+
+## Docker Compose
+
+[`integrations/compose`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/compose)
+runs the image as a non-root, read-only container with its ports published on the loopback
+interface only:
+
+```sh
+cd integrations/compose
+docker compose up -d --wait
+eval "$(curl -fsS 'http://localhost:4700/_mcle/env?format=sh')"
+```
+
+Set `MCLE_PUBLIC_HOST=mcle` when the clients are other services in the same Compose project.
+Adding `-f docker-compose.databases.yml` also starts PostgreSQL, MySQL and Valkey and points
+the [managed database services](services/databases.md) at them. Those addresses resolve inside
+the Compose network, not from the host.
+
+## Kubernetes
+
+The Helm chart in
+[`integrations/helm/mcle`](https://github.com/sangmeshcp/MCLE/tree/main/integrations/helm/mcle)
+runs one instance with a `ClusterIP` service, so nothing is exposed outside the cluster:
+
+```sh
+git clone https://github.com/sangmeshcp/MCLE.git
+helm install mcle MCLE/integrations/helm/mcle
+kubectl port-forward svc/mcle 4700:4700
+```
+
+Pods in the cluster use `http://mcle.<namespace>.svc:4700`. If clients only reach MCLE through
+`kubectl port-forward`, install with `--set publicHost=localhost` so the URLs it generates work.
+The chart refuses other service types unless `service.allowExternal=true`: anyone who can
+reach MCLE can read and change its state.
+
+Kubernetes sets `MCLE_PORT` in other pods of the namespace of a service named `mcle`. If those
+pods run the `mcle` binary, set `enableServiceLinks: false` on them.
 
 ## From source
 
