@@ -948,7 +948,6 @@ impl Turn<'_> {
             Some(Phase::Task(t)) => self.task_due(id, &t),
             _ => {}
         }
-        self.share(id, false);
         true
     }
 
@@ -1008,6 +1007,9 @@ impl Turn<'_> {
         result: Option<&Value>,
         error: Option<&WorkflowError>,
     ) -> Result<(), WorkflowError> {
+        // Read and write shared variables here, so a result arriving between turns does not
+        // put back what another branch has since changed.
+        self.share(id, true);
         let f = self.x.frames.get(&id).ok_or_else(gone)?;
         let mut vars = f.vars.clone();
         let data = self.inner.dialect.apply(
@@ -1029,6 +1031,7 @@ impl Turn<'_> {
             f.data = data;
             f.vars = vars;
         }
+        self.share(id, false);
         Ok(())
     }
 
