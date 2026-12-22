@@ -92,7 +92,7 @@ pub static OPS: [OpMeta; 48] = [
     },
     OpMeta {
         name: "datasets.insert",
-        iam_action: IamAction("bigquery.datasets.insert"),
+        iam_action: IamAction("bigquery.datasets.create"),
         resource: ResourceExtractor::PathParam("projectsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -103,7 +103,7 @@ pub static OPS: [OpMeta; 48] = [
     },
     OpMeta {
         name: "datasets.list",
-        iam_action: IamAction("bigquery.datasets.list"),
+        iam_action: IamAction("bigquery.datasets.get"),
         resource: ResourceExtractor::PathParam("projectsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -532,7 +532,7 @@ pub static OPS: [OpMeta; 48] = [
     },
     OpMeta {
         name: "tables.insert",
-        iam_action: IamAction("bigquery.tables.insert"),
+        iam_action: IamAction("bigquery.tables.create"),
         resource: ResourceExtractor::PathParam("datasetsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

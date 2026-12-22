@@ -141,7 +141,7 @@ pub static OPS: [OpMeta; 16] = [
     },
     OpMeta {
         name: "projects.locations.jobs.resume",
-        iam_action: IamAction("cloudscheduler.jobs.resume"),
+        iam_action: IamAction("cloudscheduler.jobs.enable"),
         resource: ResourceExtractor::PathParam("jobsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

@@ -106,7 +106,7 @@ pub static OPS: [OpMeta; 29] = [
     },
     OpMeta {
         name: "services.connections.create",
-        iam_action: IamAction("servicenetworking.connections.create"),
+        iam_action: IamAction("servicenetworking.services.addPeering"),
         resource: ResourceExtractor::PathParam("servicesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Create,
@@ -117,7 +117,7 @@ pub static OPS: [OpMeta; 29] = [
     },
     OpMeta {
         name: "services.connections.deleteConnection",
-        iam_action: IamAction("servicenetworking.connections.deleteConnection"),
+        iam_action: IamAction("servicenetworking.services.deleteConnection"),
         resource: ResourceExtractor::PathParam("connectionsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -128,7 +128,7 @@ pub static OPS: [OpMeta; 29] = [
     },
     OpMeta {
         name: "services.connections.list",
-        iam_action: IamAction("servicenetworking.connections.list"),
+        iam_action: IamAction("servicenetworking.services.get"),
         resource: ResourceExtractor::PathParam("servicesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -139,7 +139,7 @@ pub static OPS: [OpMeta; 29] = [
     },
     OpMeta {
         name: "services.connections.patch",
-        iam_action: IamAction("servicenetworking.connections.update"),
+        iam_action: IamAction("servicenetworking.services.addPeering"),
         resource: ResourceExtractor::PathParam("connectionsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,

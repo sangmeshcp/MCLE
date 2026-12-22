@@ -771,7 +771,7 @@ pub static OPS: [OpMeta; 254] = [
     },
     OpMeta {
         name: "entries.list",
-        iam_action: IamAction("logging.entries.list"),
+        iam_action: IamAction("logging.logEntries.list"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -793,7 +793,7 @@ pub static OPS: [OpMeta; 254] = [
     },
     OpMeta {
         name: "entries.write",
-        iam_action: IamAction("logging.entries.write"),
+        iam_action: IamAction("logging.logEntries.create"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -2872,7 +2872,7 @@ pub static OPS: [OpMeta; 254] = [
     },
     OpMeta {
         name: "projects.metrics.create",
-        iam_action: IamAction("logging.metrics.create"),
+        iam_action: IamAction("logging.logMetrics.create"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -2886,7 +2886,7 @@ pub static OPS: [OpMeta; 254] = [
     },
     OpMeta {
         name: "projects.metrics.delete",
-        iam_action: IamAction("logging.metrics.delete"),
+        iam_action: IamAction("logging.logMetrics.delete"),
         resource: ResourceExtractor::PathParam("metricsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -2900,7 +2900,7 @@ pub static OPS: [OpMeta; 254] = [
     },
     OpMeta {
         name: "projects.metrics.get",
-        iam_action: IamAction("logging.metrics.get"),
+        iam_action: IamAction("logging.logMetrics.get"),
         resource: ResourceExtractor::PathParam("metricsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -2914,7 +2914,7 @@ pub static OPS: [OpMeta; 254] = [
     },
     OpMeta {
         name: "projects.metrics.list",
-        iam_action: IamAction("logging.metrics.list"),
+        iam_action: IamAction("logging.logMetrics.list"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -2928,7 +2928,7 @@ pub static OPS: [OpMeta; 254] = [
     },
     OpMeta {
         name: "projects.metrics.update",
-        iam_action: IamAction("logging.metrics.update"),
+        iam_action: IamAction("logging.logMetrics.update"),
         resource: ResourceExtractor::PathParam("metricsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

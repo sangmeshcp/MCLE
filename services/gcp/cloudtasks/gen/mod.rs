@@ -303,7 +303,7 @@ pub static OPS: [OpMeta; 24] = [
     },
     OpMeta {
         name: "projects.locations.queues.testIamPermissions",
-        iam_action: IamAction("cloudtasks.queues.testIamPermissions"),
+        iam_action: IamAction("none:testIamPermissions"),
         resource: ResourceExtractor::PathParam("queuesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

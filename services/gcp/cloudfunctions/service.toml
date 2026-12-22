@@ -58,19 +58,23 @@ custom = true
 level = "L2"
 
 [ops."projects.locations.functions.testIamPermissions"]
+iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
 
 [ops."projects.locations.functions.generateUploadUrl"]
+iam_action = "cloudfunctions.functions.sourceCodeSet"
 custom = true
 level = "L2"
 
 [ops."projects.locations.functions.uploadSource"]
+iam_action = "cloudfunctions.functions.sourceCodeSet"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."projects.locations.functions.generateDownloadUrl"]
+iam_action = "cloudfunctions.functions.sourceCodeGet"
 custom = true
 level = "L2"
 

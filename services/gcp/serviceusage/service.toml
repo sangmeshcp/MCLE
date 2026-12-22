@@ -34,9 +34,11 @@ custom = true
 level = "L2"
 
 [ops."services.batchEnable"]
+iam_action = "serviceusage.services.enable"
 custom = true
 level = "L2"
 
 [ops."services.batchGet"]
+iam_action = "serviceusage.services.get"
 custom = true
 level = "L2"

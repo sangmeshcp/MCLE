@@ -76,7 +76,7 @@ pub static OPS: [OpMeta; 10] = [
     },
     OpMeta {
         name: "services.batchEnable",
-        iam_action: IamAction("serviceusage.services.batchEnable"),
+        iam_action: IamAction("serviceusage.services.enable"),
         resource: ResourceExtractor::PathParam("v1Id1"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -87,7 +87,7 @@ pub static OPS: [OpMeta; 10] = [
     },
     OpMeta {
         name: "services.batchGet",
-        iam_action: IamAction("serviceusage.services.batchGet"),
+        iam_action: IamAction("serviceusage.services.get"),
         resource: ResourceExtractor::PathParam("v1Id1"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

@@ -18,85 +18,106 @@ level = "L0"
 plane = "control"
 
 [ops."sql.instances.insert"]
+iam_action = "cloudsql.instances.create"
 custom = true
 level = "L2"
 
 [ops."sql.instances.get"]
+iam_action = "cloudsql.instances.get"
 custom = true
 level = "L2"
 
 [ops."sql.instances.list"]
+iam_action = "cloudsql.instances.list"
 custom = true
 level = "L2"
 
 [ops."sql.instances.patch"]
+iam_action = "cloudsql.instances.update"
 custom = true
 level = "L2"
 
 [ops."sql.instances.update"]
+iam_action = "cloudsql.instances.update"
 custom = true
 level = "L2"
 
 [ops."sql.instances.delete"]
+iam_action = "cloudsql.instances.delete"
 custom = true
 level = "L2"
 
 [ops."sql.instances.restart"]
+iam_action = "cloudsql.instances.restart"
 custom = true
 level = "L2"
 
 [ops."sql.databases.insert"]
+iam_action = "cloudsql.databases.create"
 custom = true
 level = "L2"
 
 [ops."sql.databases.get"]
+iam_action = "cloudsql.databases.get"
 custom = true
 level = "L2"
 
 [ops."sql.databases.list"]
+iam_action = "cloudsql.databases.list"
 custom = true
 level = "L2"
 
 [ops."sql.databases.patch"]
+iam_action = "cloudsql.databases.update"
 custom = true
 level = "L2"
 
 [ops."sql.databases.update"]
+iam_action = "cloudsql.databases.update"
 custom = true
 level = "L2"
 
 [ops."sql.databases.delete"]
+iam_action = "cloudsql.databases.delete"
 custom = true
 level = "L2"
 
 [ops."sql.users.insert"]
+iam_action = "cloudsql.users.create"
 custom = true
 level = "L2"
 
 [ops."sql.users.get"]
+iam_action = "cloudsql.users.get"
 custom = true
 level = "L2"
 
 [ops."sql.users.list"]
+iam_action = "cloudsql.users.list"
 custom = true
 level = "L2"
 
 [ops."sql.users.update"]
+iam_action = "cloudsql.users.update"
 custom = true
 level = "L2"
 
 [ops."sql.users.delete"]
+iam_action = "cloudsql.users.delete"
 custom = true
 level = "L2"
 
 [ops."sql.operations.get"]
+iam_action = "cloudsql.instances.get"
 custom = true
 level = "L2"
 
 [ops."sql.operations.list"]
+iam_action = "cloudsql.instances.get"
 custom = true
 level = "L2"
 
 [ops."sql.tiers.list"]
+iam_action = "none:tiers.list"
 custom = true
 level = "L2"

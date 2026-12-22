@@ -300,7 +300,7 @@ pub static OPS: [OpMeta; 47] = [
     },
     OpMeta {
         name: "projects.subscriptions.acknowledge",
-        iam_action: IamAction("pubsub.subscriptions.acknowledge"),
+        iam_action: IamAction("pubsub.subscriptions.consume"),
         resource: ResourceExtractor::PathParam("subscriptionsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -389,7 +389,7 @@ pub static OPS: [OpMeta; 47] = [
     },
     OpMeta {
         name: "projects.subscriptions.modifyAckDeadline",
-        iam_action: IamAction("pubsub.subscriptions.modifyAckDeadline"),
+        iam_action: IamAction("pubsub.subscriptions.consume"),
         resource: ResourceExtractor::PathParam("subscriptionsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -400,7 +400,7 @@ pub static OPS: [OpMeta; 47] = [
     },
     OpMeta {
         name: "projects.subscriptions.modifyPushConfig",
-        iam_action: IamAction("pubsub.subscriptions.modifyPushConfig"),
+        iam_action: IamAction("pubsub.subscriptions.update"),
         resource: ResourceExtractor::PathParam("subscriptionsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -425,7 +425,7 @@ pub static OPS: [OpMeta; 47] = [
     },
     OpMeta {
         name: "projects.subscriptions.pull",
-        iam_action: IamAction("pubsub.subscriptions.pull"),
+        iam_action: IamAction("pubsub.subscriptions.consume"),
         resource: ResourceExtractor::PathParam("subscriptionsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -458,7 +458,7 @@ pub static OPS: [OpMeta; 47] = [
     },
     OpMeta {
         name: "projects.subscriptions.streamingPull",
-        iam_action: IamAction("pubsub.subscriptions.pull"),
+        iam_action: IamAction("pubsub.subscriptions.consume"),
         resource: ResourceExtractor::BodyField("subscription"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -469,7 +469,7 @@ pub static OPS: [OpMeta; 47] = [
     },
     OpMeta {
         name: "projects.subscriptions.testIamPermissions",
-        iam_action: IamAction("pubsub.subscriptions.testIamPermissions"),
+        iam_action: IamAction("none:testIamPermissions"),
         resource: ResourceExtractor::PathParam("subscriptionsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -605,7 +605,7 @@ pub static OPS: [OpMeta; 47] = [
     },
     OpMeta {
         name: "projects.topics.testIamPermissions",
-        iam_action: IamAction("pubsub.topics.testIamPermissions"),
+        iam_action: IamAction("none:testIamPermissions"),
         resource: ResourceExtractor::PathParam("topicsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

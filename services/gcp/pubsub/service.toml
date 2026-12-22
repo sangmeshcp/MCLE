@@ -62,6 +62,7 @@ custom = true
 level = "L2"
 
 [ops."projects.topics.testIamPermissions"]
+iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
 
@@ -94,6 +95,7 @@ custom = true
 level = "L2"
 
 [ops."projects.subscriptions.testIamPermissions"]
+iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
 
@@ -103,21 +105,25 @@ level = "L2"
 plane = "data"
 
 [ops."projects.subscriptions.pull"]
+iam_action = "pubsub.subscriptions.consume"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."projects.subscriptions.acknowledge"]
+iam_action = "pubsub.subscriptions.consume"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."projects.subscriptions.modifyAckDeadline"]
+iam_action = "pubsub.subscriptions.consume"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."projects.subscriptions.modifyPushConfig"]
+iam_action = "pubsub.subscriptions.update"
 custom = true
 level = "L2"
 plane = "data"
@@ -126,7 +132,7 @@ plane = "data"
 [extra_ops."projects.subscriptions.streamingPull"]
 method = "GRPC"
 path = "/google.pubsub.v1.Subscriber/StreamingPull"
-iam_action = "pubsub.subscriptions.pull"
+iam_action = "pubsub.subscriptions.consume"
 
 [ops."projects.subscriptions.streamingPull"]
 custom = true

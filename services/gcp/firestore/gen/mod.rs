@@ -302,7 +302,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.batchGet",
-        iam_action: IamAction("firestore.documents.batchGet"),
+        iam_action: IamAction("datastore.entities.get"),
         resource: ResourceExtractor::PathParam("databasesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -313,7 +313,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.batchWrite",
-        iam_action: IamAction("firestore.documents.batchWrite"),
+        iam_action: IamAction("datastore.entities.update"),
         resource: ResourceExtractor::PathParam("databasesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -324,7 +324,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.beginTransaction",
-        iam_action: IamAction("firestore.documents.beginTransaction"),
+        iam_action: IamAction("datastore.databases.get"),
         resource: ResourceExtractor::PathParam("databasesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -335,7 +335,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.commit",
-        iam_action: IamAction("firestore.documents.commit"),
+        iam_action: IamAction("datastore.entities.update"),
         resource: ResourceExtractor::PathParam("databasesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -346,7 +346,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.createDocument",
-        iam_action: IamAction("firestore.documents.createDocument"),
+        iam_action: IamAction("datastore.entities.create"),
         resource: ResourceExtractor::PathParam("collectionId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -357,7 +357,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.delete",
-        iam_action: IamAction("firestore.documents.delete"),
+        iam_action: IamAction("datastore.entities.delete"),
         resource: ResourceExtractor::PathParam("documentsId1"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -379,7 +379,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.get",
-        iam_action: IamAction("firestore.documents.get"),
+        iam_action: IamAction("datastore.entities.get"),
         resource: ResourceExtractor::PathParam("documentsId1"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -390,7 +390,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.list",
-        iam_action: IamAction("firestore.documents.list"),
+        iam_action: IamAction("datastore.entities.list"),
         resource: ResourceExtractor::PathParam("collectionId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -401,7 +401,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.listCollectionIds",
-        iam_action: IamAction("firestore.documents.listCollectionIds"),
+        iam_action: IamAction("datastore.entities.list"),
         resource: ResourceExtractor::PathParam("documentsId1"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -412,7 +412,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.listDocuments",
-        iam_action: IamAction("firestore.documents.listDocuments"),
+        iam_action: IamAction("datastore.entities.list"),
         resource: ResourceExtractor::PathParam("collectionId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -423,7 +423,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.listen",
-        iam_action: IamAction("firestore.documents.listen"),
+        iam_action: IamAction("datastore.entities.get"),
         resource: ResourceExtractor::BodyField("database"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -445,7 +445,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.patch",
-        iam_action: IamAction("firestore.documents.update"),
+        iam_action: IamAction("datastore.entities.update"),
         resource: ResourceExtractor::PathParam("documentsId1"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -456,7 +456,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.rollback",
-        iam_action: IamAction("firestore.documents.rollback"),
+        iam_action: IamAction("datastore.databases.get"),
         resource: ResourceExtractor::PathParam("databasesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -467,7 +467,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.runAggregationQuery",
-        iam_action: IamAction("firestore.documents.runAggregationQuery"),
+        iam_action: IamAction("datastore.entities.list"),
         resource: ResourceExtractor::PathParam("documentsId1"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -478,7 +478,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.runQuery",
-        iam_action: IamAction("firestore.documents.runQuery"),
+        iam_action: IamAction("datastore.entities.list"),
         resource: ResourceExtractor::PathParam("documentsId1"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -489,7 +489,7 @@ pub static OPS: [OpMeta; 60] = [
     },
     OpMeta {
         name: "projects.databases.documents.write",
-        iam_action: IamAction("firestore.documents.write"),
+        iam_action: IamAction("datastore.entities.update"),
         resource: ResourceExtractor::BodyField("database"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

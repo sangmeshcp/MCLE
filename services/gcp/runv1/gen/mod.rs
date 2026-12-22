@@ -890,7 +890,7 @@ pub static OPS: [OpMeta; 76] = [
     },
     OpMeta {
         name: "projects.locations.services.testIamPermissions",
-        iam_action: IamAction("run.services.testIamPermissions"),
+        iam_action: IamAction("none:testIamPermissions"),
         resource: ResourceExtractor::PathParam("servicesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

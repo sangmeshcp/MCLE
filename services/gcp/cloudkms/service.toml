@@ -74,6 +74,7 @@ custom = true
 level = "L2"
 
 [ops."projects.locations.keyRings.testIamPermissions"]
+iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
 
@@ -102,6 +103,7 @@ custom = true
 level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.testIamPermissions"]
+iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
 
@@ -126,14 +128,17 @@ custom = true
 level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.encrypt"]
+iam_action = "cloudkms.cryptoKeyVersions.useToEncrypt"
 custom = true
 level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.decrypt"]
+iam_action = "cloudkms.cryptoKeyVersions.useToDecrypt"
 custom = true
 level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.updatePrimaryVersion"]
+iam_action = "cloudkms.cryptoKeys.update"
 custom = true
 level = "L2"
 
@@ -142,30 +147,37 @@ custom = true
 level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricSign"]
+iam_action = "cloudkms.cryptoKeyVersions.useToSign"
 custom = true
 level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.asymmetricDecrypt"]
+iam_action = "cloudkms.cryptoKeyVersions.useToDecrypt"
 custom = true
 level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.getPublicKey"]
+iam_action = "cloudkms.cryptoKeyVersions.viewPublicKey"
 custom = true
 level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macSign"]
+iam_action = "cloudkms.cryptoKeyVersions.useToSign"
 custom = true
 level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.macVerify"]
+iam_action = "cloudkms.cryptoKeyVersions.useToVerify"
 custom = true
 level = "L2"
 
 [ops."projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.import"]
+iam_action = "cloudkms.cryptoKeyVersions.create"
 custom = true
 level = "L2"
 
 [ops."projects.locations.generateRandomBytes"]
+iam_action = "cloudkms.locations.generateRandomBytes"
 custom = true
 level = "L2"
 

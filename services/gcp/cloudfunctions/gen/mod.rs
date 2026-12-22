@@ -236,7 +236,7 @@ pub static OPS: [OpMeta; 32] = [
     },
     OpMeta {
         name: "projects.locations.functions.generateDownloadUrl",
-        iam_action: IamAction("cloudfunctions.functions.generateDownloadUrl"),
+        iam_action: IamAction("cloudfunctions.functions.sourceCodeGet"),
         resource: ResourceExtractor::PathParam("functionsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -247,7 +247,7 @@ pub static OPS: [OpMeta; 32] = [
     },
     OpMeta {
         name: "projects.locations.functions.generateUploadUrl",
-        iam_action: IamAction("cloudfunctions.functions.generateUploadUrl"),
+        iam_action: IamAction("cloudfunctions.functions.sourceCodeSet"),
         resource: ResourceExtractor::PathParam("locationsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -355,7 +355,7 @@ pub static OPS: [OpMeta; 32] = [
     },
     OpMeta {
         name: "projects.locations.functions.testIamPermissions",
-        iam_action: IamAction("cloudfunctions.functions.testIamPermissions"),
+        iam_action: IamAction("none:testIamPermissions"),
         resource: ResourceExtractor::PathParam("functionsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -366,7 +366,7 @@ pub static OPS: [OpMeta; 32] = [
     },
     OpMeta {
         name: "projects.locations.functions.uploadSource",
-        iam_action: IamAction("cloudfunctions.functions.uploadSource"),
+        iam_action: IamAction("cloudfunctions.functions.sourceCodeSet"),
         resource: ResourceExtractor::PathParam("locationsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

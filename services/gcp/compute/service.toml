@@ -18,6 +18,7 @@ level = "L0"
 plane = "control"
 
 [ops."networks.insert"]
+iam_action = "compute.networks.create"
 custom = true
 level = "L2"
 
@@ -38,6 +39,7 @@ custom = true
 level = "L2"
 
 [ops."subnetworks.insert"]
+iam_action = "compute.subnetworks.create"
 custom = true
 level = "L2"
 
@@ -66,6 +68,7 @@ custom = true
 level = "L2"
 
 [ops."firewalls.insert"]
+iam_action = "compute.firewalls.create"
 custom = true
 level = "L2"
 
@@ -90,6 +93,7 @@ custom = true
 level = "L2"
 
 [ops."addresses.insert"]
+iam_action = "compute.addresses.create"
 custom = true
 level = "L2"
 
@@ -110,6 +114,7 @@ custom = true
 level = "L2"
 
 [ops."globalAddresses.insert"]
+iam_action = "compute.globalAddresses.create"
 custom = true
 level = "L2"
 
@@ -130,6 +135,7 @@ custom = true
 level = "L2"
 
 [ops."routers.insert"]
+iam_action = "compute.routers.create"
 custom = true
 level = "L2"
 
@@ -154,10 +160,12 @@ custom = true
 level = "L2"
 
 [ops."routers.getRouterStatus"]
+iam_action = "compute.routers.get"
 custom = true
 level = "L2"
 
 [ops."disks.insert"]
+iam_action = "compute.disks.create"
 custom = true
 level = "L2"
 
@@ -182,6 +190,7 @@ custom = true
 level = "L2"
 
 [ops."instances.insert"]
+iam_action = "compute.instances.create"
 custom = true
 level = "L2"
 
@@ -238,6 +247,7 @@ custom = true
 level = "L2"
 
 [ops."instanceTemplates.insert"]
+iam_action = "compute.instanceTemplates.create"
 custom = true
 level = "L2"
 
@@ -274,6 +284,7 @@ custom = true
 level = "L2"
 
 [ops."projects.get"]
+iam_action = "compute.projects.get"
 custom = true
 level = "L2"
 
@@ -282,6 +293,7 @@ custom = true
 level = "L2"
 
 [ops."globalOperations.wait"]
+iam_action = "compute.globalOperations.get"
 custom = true
 level = "L2"
 
@@ -290,6 +302,7 @@ custom = true
 level = "L2"
 
 [ops."regionOperations.wait"]
+iam_action = "compute.regionOperations.get"
 custom = true
 level = "L2"
 
@@ -298,10 +311,12 @@ custom = true
 level = "L2"
 
 [ops."zoneOperations.wait"]
+iam_action = "compute.zoneOperations.get"
 custom = true
 level = "L2"
 
 [ops."instanceGroupManagers.insert"]
+iam_action = "compute.instanceGroupManagers.create"
 custom = true
 level = "L2"
 

@@ -291,7 +291,7 @@ pub static OPS: [OpMeta; 76] = [
     },
     OpMeta {
         name: "projects.locations.repositories.dockerImages.get",
-        iam_action: IamAction("artifactregistry.dockerImages.get"),
+        iam_action: IamAction("artifactregistry.dockerimages.get"),
         resource: ResourceExtractor::PathParam("dockerImagesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -302,7 +302,7 @@ pub static OPS: [OpMeta; 76] = [
     },
     OpMeta {
         name: "projects.locations.repositories.dockerImages.list",
-        iam_action: IamAction("artifactregistry.dockerImages.list"),
+        iam_action: IamAction("artifactregistry.dockerimages.list"),
         resource: ResourceExtractor::PathParam("repositoriesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -872,7 +872,7 @@ pub static OPS: [OpMeta; 76] = [
     },
     OpMeta {
         name: "projects.locations.repositories.testIamPermissions",
-        iam_action: IamAction("artifactregistry.repositories.testIamPermissions"),
+        iam_action: IamAction("none:testIamPermissions"),
         resource: ResourceExtractor::PathParam("repositoriesId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

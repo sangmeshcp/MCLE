@@ -25,7 +25,7 @@ pub mod op {
 pub static OPS: [OpMeta; 3] = [
     OpMeta {
         name: "projects.patchTraces",
-        iam_action: IamAction("cloudtrace.patchTraces"),
+        iam_action: IamAction("cloudtrace.traces.patch"),
         resource: ResourceExtractor::PathParam("projectId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

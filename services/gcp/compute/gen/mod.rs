@@ -1113,7 +1113,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "addresses.insert",
-        iam_action: IamAction("compute.addresses.insert"),
+        iam_action: IamAction("compute.addresses.create"),
         resource: ResourceExtractor::PathParam("region"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -1806,7 +1806,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "disks.insert",
-        iam_action: IamAction("compute.disks.insert"),
+        iam_action: IamAction("compute.disks.create"),
         resource: ResourceExtractor::PathParam("zone"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -2224,7 +2224,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "firewalls.insert",
-        iam_action: IamAction("compute.firewalls.insert"),
+        iam_action: IamAction("compute.firewalls.create"),
         resource: ResourceExtractor::PathParam("project"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -2466,7 +2466,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "globalAddresses.insert",
-        iam_action: IamAction("compute.globalAddresses.insert"),
+        iam_action: IamAction("compute.globalAddresses.create"),
         resource: ResourceExtractor::PathParam("project"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -2741,7 +2741,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "globalOperations.wait",
-        iam_action: IamAction("compute.globalOperations.wait"),
+        iam_action: IamAction("compute.globalOperations.get"),
         resource: ResourceExtractor::PathParam("operation"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -3478,7 +3478,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "instanceGroupManagers.insert",
-        iam_action: IamAction("compute.instanceGroupManagers.insert"),
+        iam_action: IamAction("compute.instanceGroupManagers.create"),
         resource: ResourceExtractor::PathParam("zone"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -3830,7 +3830,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "instanceTemplates.insert",
-        iam_action: IamAction("compute.instanceTemplates.insert"),
+        iam_action: IamAction("compute.instanceTemplates.create"),
         resource: ResourceExtractor::PathParam("project"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -4061,7 +4061,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "instances.insert",
-        iam_action: IamAction("compute.instances.insert"),
+        iam_action: IamAction("compute.instances.create"),
         resource: ResourceExtractor::PathParam("zone"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -5876,7 +5876,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "networks.insert",
-        iam_action: IamAction("compute.networks.insert"),
+        iam_action: IamAction("compute.networks.create"),
         resource: ResourceExtractor::PathParam("project"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -6593,7 +6593,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "projects.get",
-        iam_action: IamAction("compute.get"),
+        iam_action: IamAction("compute.projects.get"),
         resource: ResourceExtractor::PathParam("project"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -8815,7 +8815,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "regionOperations.wait",
-        iam_action: IamAction("compute.regionOperations.wait"),
+        iam_action: IamAction("compute.regionOperations.get"),
         resource: ResourceExtractor::PathParam("operation"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -10157,7 +10157,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "routers.getRouterStatus",
-        iam_action: IamAction("compute.routers.getRouterStatus"),
+        iam_action: IamAction("compute.routers.get"),
         resource: ResourceExtractor::PathParam("router"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -10168,7 +10168,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "routers.insert",
-        iam_action: IamAction("compute.routers.insert"),
+        iam_action: IamAction("compute.routers.create"),
         resource: ResourceExtractor::PathParam("region"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -11070,7 +11070,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "subnetworks.insert",
-        iam_action: IamAction("compute.subnetworks.insert"),
+        iam_action: IamAction("compute.subnetworks.create"),
         resource: ResourceExtractor::PathParam("region"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -12236,7 +12236,7 @@ pub static OPS: [OpMeta; 1025] = [
     },
     OpMeta {
         name: "zoneOperations.wait",
-        iam_action: IamAction("compute.zoneOperations.wait"),
+        iam_action: IamAction("compute.zoneOperations.get"),
         resource: ResourceExtractor::PathParam("operation"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,

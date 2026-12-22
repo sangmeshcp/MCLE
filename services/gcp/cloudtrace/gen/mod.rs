@@ -24,7 +24,7 @@ pub mod op {
 pub static OPS: [OpMeta; 2] = [
     OpMeta {
         name: "projects.traces.batchWrite",
-        iam_action: IamAction("cloudtrace.traces.batchWrite"),
+        iam_action: IamAction("cloudtrace.traces.patch"),
         resource: ResourceExtractor::PathParam("projectsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -35,7 +35,7 @@ pub static OPS: [OpMeta; 2] = [
     },
     OpMeta {
         name: "projects.traces.spans.createSpan",
-        iam_action: IamAction("cloudtrace.spans.createSpan"),
+        iam_action: IamAction("cloudtrace.traces.patch"),
         resource: ResourceExtractor::PathParam("spansId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

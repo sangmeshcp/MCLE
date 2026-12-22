@@ -339,7 +339,7 @@ pub static OPS: [OpMeta; 42] = [
     },
     OpMeta {
         name: "projects.get",
-        iam_action: IamAction("cloudresourcemanager.get"),
+        iam_action: IamAction("resourcemanager.projects.get"),
         resource: ResourceExtractor::PathParam("projectId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -372,7 +372,7 @@ pub static OPS: [OpMeta; 42] = [
     },
     OpMeta {
         name: "projects.getIamPolicy",
-        iam_action: IamAction("cloudresourcemanager.getIamPolicy"),
+        iam_action: IamAction("resourcemanager.projects.getIamPolicy"),
         resource: ResourceExtractor::PathParam("resource"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -427,7 +427,7 @@ pub static OPS: [OpMeta; 42] = [
     },
     OpMeta {
         name: "projects.setIamPolicy",
-        iam_action: IamAction("cloudresourcemanager.setIamPolicy"),
+        iam_action: IamAction("resourcemanager.projects.setIamPolicy"),
         resource: ResourceExtractor::PathParam("resource"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -449,7 +449,7 @@ pub static OPS: [OpMeta; 42] = [
     },
     OpMeta {
         name: "projects.testIamPermissions",
-        iam_action: IamAction("cloudresourcemanager.testIamPermissions"),
+        iam_action: IamAction("none:testIamPermissions"),
         resource: ResourceExtractor::PathParam("resource"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -515,7 +515,7 @@ pub static OPS: [OpMeta; 42] = [
     },
     OpMeta {
         name: "v3.projects.testIamPermissions",
-        iam_action: IamAction("resourcemanager.projects.testIamPermissions"),
+        iam_action: IamAction("none:testIamPermissions"),
         resource: ResourceExtractor::PathParam("projectsId"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

@@ -287,7 +287,7 @@ pub static OPS: [OpMeta; 89] = [
     },
     OpMeta {
         name: "buckets.insert",
-        iam_action: IamAction("storage.buckets.insert"),
+        iam_action: IamAction("storage.buckets.create"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -408,7 +408,7 @@ pub static OPS: [OpMeta; 89] = [
     },
     OpMeta {
         name: "buckets.testIamPermissions",
-        iam_action: IamAction("storage.buckets.testIamPermissions"),
+        iam_action: IamAction("none:testIamPermissions"),
         resource: ResourceExtractor::PathParam("bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -771,7 +771,7 @@ pub static OPS: [OpMeta; 89] = [
     },
     OpMeta {
         name: "objects.compose",
-        iam_action: IamAction("storage.objects.compose"),
+        iam_action: IamAction("storage.objects.create"),
         resource: ResourceExtractor::PathParam("destinationObject"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -782,7 +782,7 @@ pub static OPS: [OpMeta; 89] = [
     },
     OpMeta {
         name: "objects.copy",
-        iam_action: IamAction("storage.objects.copy"),
+        iam_action: IamAction("storage.objects.create"),
         resource: ResourceExtractor::PathParam("destinationObject"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -837,7 +837,7 @@ pub static OPS: [OpMeta; 89] = [
     },
     OpMeta {
         name: "objects.insert",
-        iam_action: IamAction("storage.objects.insert"),
+        iam_action: IamAction("storage.objects.create"),
         resource: ResourceExtractor::PathParam("bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -848,7 +848,7 @@ pub static OPS: [OpMeta; 89] = [
     },
     OpMeta {
         name: "objects.insert.media",
-        iam_action: IamAction("storage.objects.insert"),
+        iam_action: IamAction("storage.objects.create"),
         resource: ResourceExtractor::PathParam("bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -914,7 +914,7 @@ pub static OPS: [OpMeta; 89] = [
     },
     OpMeta {
         name: "objects.rewrite",
-        iam_action: IamAction("storage.objects.rewrite"),
+        iam_action: IamAction("storage.objects.create"),
         resource: ResourceExtractor::PathParam("destinationObject"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

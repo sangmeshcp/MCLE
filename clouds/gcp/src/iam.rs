@@ -96,21 +96,31 @@ pub fn set_policy(
     Ok(policy)
 }
 
-/// Permissions of a predefined role (abbreviated; wildcards allowed).
-fn role_permissions(role: &str) -> &'static [&'static str] {
-    match role {
-        "roles/owner" => &["*"],
-        "roles/editor" => &["*"],
+/// Permissions of the predefined roles MCLE models (abbreviated; wildcards allowed). Any other
+/// role, custom roles included, grants nothing.
+fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
+    Some(match role {
+        "roles/owner" | "roles/editor" => &["*"],
         "roles/viewer" => &["*.get", "*.list", "*.getIamPolicy"],
         "roles/secretmanager.admin" => &["secretmanager.*"],
         "roles/secretmanager.secretAccessor" => &["secretmanager.versions.access"],
         "roles/secretmanager.viewer" => &[
-            "secretmanager.*.get",
-            "secretmanager.*.list",
+            "secretmanager.secrets.get",
+            "secretmanager.secrets.list",
+            "secretmanager.secrets.getIamPolicy",
+            "secretmanager.versions.get",
+            "secretmanager.versions.list",
             "secretmanager.locations.*",
         ],
         "roles/secretmanager.secretVersionAdder" => &["secretmanager.versions.add"],
-        "roles/secretmanager.secretVersionManager" => &["secretmanager.versions.*"],
+        "roles/secretmanager.secretVersionManager" => &[
+            "secretmanager.versions.add",
+            "secretmanager.versions.destroy",
+            "secretmanager.versions.disable",
+            "secretmanager.versions.enable",
+            "secretmanager.versions.get",
+            "secretmanager.versions.list",
+        ],
         "roles/iam.serviceAccountAdmin" => &["iam.serviceAccounts.*"],
         "roles/iam.serviceAccountUser" => &[
             "iam.serviceAccounts.actAs",
@@ -135,14 +145,210 @@ fn role_permissions(role: &str) -> &'static [&'static str] {
         ],
         "roles/storage.admin" => &["storage.*"],
         "roles/storage.objectViewer" => &["storage.objects.get", "storage.objects.list"],
+        "roles/storage.objectCreator" => &["storage.objects.create"],
         "roles/storage.objectAdmin" => &["storage.objects.*"],
+        "roles/storage.objectUser" => &[
+            "storage.objects.create",
+            "storage.objects.delete",
+            "storage.objects.get",
+            "storage.objects.list",
+            "storage.objects.update",
+        ],
+        "roles/storage.legacyBucketReader" => &["storage.buckets.get", "storage.objects.list"],
+        "roles/storage.legacyBucketWriter" => &[
+            "storage.buckets.get",
+            "storage.objects.list",
+            "storage.objects.create",
+            "storage.objects.delete",
+        ],
+        "roles/storage.legacyBucketOwner" => &[
+            "storage.buckets.get",
+            "storage.buckets.update",
+            "storage.buckets.getIamPolicy",
+            "storage.buckets.setIamPolicy",
+            "storage.objects.list",
+            "storage.objects.create",
+            "storage.objects.delete",
+        ],
+        "roles/storage.legacyObjectReader" => &["storage.objects.get"],
+        "roles/pubsub.admin" => &["pubsub.*"],
+        "roles/pubsub.editor" => &[
+            "pubsub.topics.create",
+            "pubsub.topics.delete",
+            "pubsub.topics.get",
+            "pubsub.topics.list",
+            "pubsub.topics.update",
+            "pubsub.topics.publish",
+            "pubsub.topics.attachSubscription",
+            "pubsub.subscriptions.*.get",
+            "pubsub.subscriptions.create",
+            "pubsub.subscriptions.delete",
+            "pubsub.subscriptions.get",
+            "pubsub.subscriptions.list",
+            "pubsub.subscriptions.update",
+            "pubsub.subscriptions.consume",
+        ],
+        "roles/pubsub.viewer" => &[
+            "pubsub.topics.get",
+            "pubsub.topics.list",
+            "pubsub.subscriptions.get",
+            "pubsub.subscriptions.list",
+        ],
         "roles/pubsub.publisher" => &["pubsub.topics.publish"],
         "roles/pubsub.subscriber" => &[
             "pubsub.subscriptions.consume",
             "pubsub.topics.attachSubscription",
         ],
-        _ => &[],
-    }
+        "roles/cloudkms.admin" => &[
+            "cloudkms.keyRings.*",
+            "cloudkms.cryptoKeys.*",
+            "cloudkms.cryptoKeyVersions.create",
+            "cloudkms.cryptoKeyVersions.destroy",
+            "cloudkms.cryptoKeyVersions.get",
+            "cloudkms.cryptoKeyVersions.list",
+            "cloudkms.cryptoKeyVersions.restore",
+            "cloudkms.cryptoKeyVersions.update",
+            "cloudkms.importJobs.*",
+        ],
+        "roles/cloudkms.viewer" => &["cloudkms.*.get", "cloudkms.*.list"],
+        "roles/cloudkms.cryptoKeyEncrypter" => &["cloudkms.cryptoKeyVersions.useToEncrypt"],
+        "roles/cloudkms.cryptoKeyDecrypter" => &["cloudkms.cryptoKeyVersions.useToDecrypt"],
+        "roles/cloudkms.cryptoKeyEncrypterDecrypter" => &[
+            "cloudkms.cryptoKeyVersions.useToEncrypt",
+            "cloudkms.cryptoKeyVersions.useToDecrypt",
+        ],
+        "roles/cloudkms.signer" => &["cloudkms.cryptoKeyVersions.useToSign"],
+        "roles/cloudkms.verifier" => &[
+            "cloudkms.cryptoKeyVersions.useToVerify",
+            "cloudkms.cryptoKeyVersions.viewPublicKey",
+        ],
+        "roles/cloudkms.signerVerifier" => &[
+            "cloudkms.cryptoKeyVersions.useToSign",
+            "cloudkms.cryptoKeyVersions.useToVerify",
+            "cloudkms.cryptoKeyVersions.viewPublicKey",
+        ],
+        "roles/cloudkms.publicKeyViewer" => &["cloudkms.cryptoKeyVersions.viewPublicKey"],
+        "roles/cloudkms.cryptoOperator" => &[
+            "cloudkms.cryptoKeyVersions.useToEncrypt",
+            "cloudkms.cryptoKeyVersions.useToDecrypt",
+            "cloudkms.cryptoKeyVersions.useToSign",
+            "cloudkms.cryptoKeyVersions.useToVerify",
+            "cloudkms.cryptoKeyVersions.viewPublicKey",
+            "cloudkms.locations.generateRandomBytes",
+        ],
+        "roles/datastore.owner" => &["datastore.*"],
+        "roles/datastore.user" => &[
+            "datastore.databases.get",
+            "datastore.databases.list",
+            "datastore.entities.*",
+            "datastore.indexes.list",
+            "datastore.namespaces.get",
+            "datastore.namespaces.list",
+            "datastore.statistics.get",
+            "datastore.statistics.list",
+        ],
+        "roles/datastore.viewer" => &[
+            "datastore.databases.get",
+            "datastore.databases.list",
+            "datastore.entities.get",
+            "datastore.entities.list",
+            "datastore.indexes.get",
+            "datastore.indexes.list",
+            "datastore.namespaces.get",
+            "datastore.namespaces.list",
+            "datastore.statistics.get",
+            "datastore.statistics.list",
+        ],
+        "roles/cloudtasks.admin" => &["cloudtasks.*"],
+        "roles/cloudtasks.viewer" => &[
+            "cloudtasks.*.get",
+            "cloudtasks.*.list",
+            "cloudtasks.tasks.get",
+            "cloudtasks.tasks.list",
+            "cloudtasks.queues.get",
+            "cloudtasks.queues.list",
+        ],
+        "roles/cloudtasks.queueAdmin" => &["cloudtasks.queues.*"],
+        "roles/cloudtasks.enqueuer" => &["cloudtasks.tasks.create", "cloudtasks.tasks.fullView"],
+        "roles/cloudtasks.taskRunner" => &["cloudtasks.tasks.run", "cloudtasks.tasks.fullView"],
+        "roles/cloudtasks.taskDeleter" => &["cloudtasks.tasks.delete"],
+        "roles/logging.admin" => &["logging.*"],
+        "roles/logging.viewer" => &[
+            "logging.logEntries.list",
+            "logging.logs.list",
+            "logging.logMetrics.get",
+            "logging.logMetrics.list",
+            "logging.sinks.get",
+            "logging.sinks.list",
+        ],
+        "roles/logging.privateLogViewer" => &[
+            "logging.logEntries.list",
+            "logging.privateLogEntries.list",
+            "logging.logs.list",
+            "logging.logMetrics.get",
+            "logging.logMetrics.list",
+            "logging.sinks.get",
+            "logging.sinks.list",
+        ],
+        "roles/logging.logWriter" => &["logging.logEntries.create"],
+        "roles/logging.configWriter" => &[
+            "logging.logMetrics.*",
+            "logging.sinks.*",
+            "logging.logs.list",
+        ],
+        "roles/monitoring.admin" => &["monitoring.*"],
+        "roles/monitoring.editor" => &["monitoring.*"],
+        "roles/monitoring.viewer" => &["monitoring.*.get", "monitoring.*.list"],
+        "roles/monitoring.metricWriter" => &[
+            "monitoring.timeSeries.create",
+            "monitoring.metricDescriptors.create",
+            "monitoring.metricDescriptors.get",
+            "monitoring.metricDescriptors.list",
+            "monitoring.monitoredResourceDescriptors.get",
+            "monitoring.monitoredResourceDescriptors.list",
+        ],
+        "roles/monitoring.alertPolicyEditor" => &["monitoring.alertPolicies.*"],
+        "roles/monitoring.dashboardEditor" => &["monitoring.dashboards.*"],
+        "roles/monitoring.notificationChannelEditor" => &["monitoring.notificationChannels.*"],
+        "roles/cloudtrace.admin" => &["cloudtrace.*"],
+        "roles/cloudtrace.agent" => &["cloudtrace.traces.patch"],
+        "roles/cloudtrace.user" => &["cloudtrace.traces.get", "cloudtrace.traces.list"],
+        "roles/cloudfunctions.admin" => &["cloudfunctions.*"],
+        "roles/cloudfunctions.developer" => &[
+            "cloudfunctions.functions.create",
+            "cloudfunctions.functions.delete",
+            "cloudfunctions.functions.get",
+            "cloudfunctions.functions.list",
+            "cloudfunctions.functions.update",
+            "cloudfunctions.functions.invoke",
+            "cloudfunctions.functions.getIamPolicy",
+            "cloudfunctions.functions.sourceCodeGet",
+            "cloudfunctions.functions.sourceCodeSet",
+        ],
+        "roles/cloudfunctions.viewer" => &[
+            "cloudfunctions.functions.get",
+            "cloudfunctions.functions.list",
+            "cloudfunctions.functions.getIamPolicy",
+        ],
+        "roles/cloudfunctions.invoker" => &["cloudfunctions.functions.invoke"],
+        "roles/run.admin" => &["run.*"],
+        "roles/run.developer" => &[
+            "run.services.create",
+            "run.services.delete",
+            "run.services.get",
+            "run.services.list",
+            "run.services.update",
+            "run.services.getIamPolicy",
+            "run.routes.invoke",
+        ],
+        "roles/run.viewer" => &[
+            "run.services.get",
+            "run.services.list",
+            "run.services.getIamPolicy",
+        ],
+        "roles/run.invoker" => &["run.routes.invoke"],
+        _ => return None,
+    })
 }
 
 fn glob(pattern: &str, value: &str) -> bool {
@@ -174,7 +380,36 @@ pub fn grants(role: &str, permission: &str) -> bool {
     if role == "roles/editor" && permission.ends_with(".setIamPolicy") {
         return false;
     }
-    role_permissions(role).iter().any(|p| glob(p, permission))
+    role_permissions(role).is_some_and(|all| all.iter().any(|p| glob(p, permission)))
+}
+
+/// Roles bound to `member` on `resource` or above that grant nothing because MCLE does not
+/// model them.
+fn unmodelled_roles(host: &Host, sb: &SandboxId, member: &str, resource: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    for name in lineage(resource) {
+        let policy = get_policy(host, sb, &name);
+        for b in policy["bindings"].as_array().into_iter().flatten() {
+            let role = b["role"].as_str().unwrap_or_default();
+            if names_member(b, member) && role_permissions(role).is_none() {
+                out.push(role.to_string());
+            }
+        }
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
+fn names_member(binding: &Value, member: &str) -> bool {
+    binding["members"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .any(|m| {
+            m == member || m == "allUsers" || (m == "allAuthenticatedUsers" && member != "allUsers")
+        })
 }
 
 /// `resource` and its ancestors: `projects/p/secrets/s` → [`projects/p/secrets/s`, `projects/p`].
@@ -220,17 +455,7 @@ pub fn granted(
             .flatten()
         {
             let role = b.get("role").and_then(Value::as_str).unwrap_or_default();
-            let hit = b
-                .get("members")
-                .and_then(Value::as_array)
-                .into_iter()
-                .flatten()
-                .filter_map(Value::as_str)
-                .any(|m| {
-                    m == member
-                        || m == "allUsers"
-                        || (m == "allAuthenticatedUsers" && member != "allUsers")
-                });
+            let hit = names_member(b, member);
             let holds = b
                 .pointer("/condition/expression")
                 .and_then(Value::as_str)
@@ -467,10 +692,13 @@ impl AuthzEvaluator for GcpEvaluator {
         }
         let matched = granted(&self.host, &sb, member, &resource, &req.action);
         if matched.is_empty() {
-            Decision::Deny {
-                reason: format!("{member} lacks {} on {resource}", req.action),
-                matched,
+            let mut reason = format!("{member} lacks {} on {resource}", req.action);
+            for role in unmodelled_roles(&self.host, &sb, member, &resource) {
+                reason.push_str(&format!(
+                    "; {role} is not modelled by MCLE and grants nothing"
+                ));
             }
+            Decision::Deny { reason, matched }
         } else {
             Decision::Allow { matched }
         }

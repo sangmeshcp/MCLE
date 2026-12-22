@@ -334,7 +334,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.delete",
-        iam_action: IamAction("sqladmin.databases.delete"),
+        iam_action: IamAction("cloudsql.databases.delete"),
         resource: ResourceExtractor::PathParam("database"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
@@ -345,7 +345,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.get",
-        iam_action: IamAction("sqladmin.databases.get"),
+        iam_action: IamAction("cloudsql.databases.get"),
         resource: ResourceExtractor::PathParam("database"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -356,7 +356,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.insert",
-        iam_action: IamAction("sqladmin.databases.insert"),
+        iam_action: IamAction("cloudsql.databases.create"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -367,7 +367,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.list",
-        iam_action: IamAction("sqladmin.databases.list"),
+        iam_action: IamAction("cloudsql.databases.list"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -378,7 +378,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.patch",
-        iam_action: IamAction("sqladmin.databases.update"),
+        iam_action: IamAction("cloudsql.databases.update"),
         resource: ResourceExtractor::PathParam("database"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
@@ -389,7 +389,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.update",
-        iam_action: IamAction("sqladmin.databases.update"),
+        iam_action: IamAction("cloudsql.databases.update"),
         resource: ResourceExtractor::PathParam("database"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
@@ -510,7 +510,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.delete",
-        iam_action: IamAction("sqladmin.instances.delete"),
+        iam_action: IamAction("cloudsql.instances.delete"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
@@ -587,7 +587,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.get",
-        iam_action: IamAction("sqladmin.instances.get"),
+        iam_action: IamAction("cloudsql.instances.get"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -609,7 +609,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.insert",
-        iam_action: IamAction("sqladmin.instances.insert"),
+        iam_action: IamAction("cloudsql.instances.create"),
         resource: ResourceExtractor::PathParam("project"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -620,7 +620,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.list",
-        iam_action: IamAction("sqladmin.instances.list"),
+        iam_action: IamAction("cloudsql.instances.list"),
         resource: ResourceExtractor::PathParam("project"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -642,7 +642,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.patch",
-        iam_action: IamAction("sqladmin.instances.update"),
+        iam_action: IamAction("cloudsql.instances.update"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
@@ -719,7 +719,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.restart",
-        iam_action: IamAction("sqladmin.instances.restart"),
+        iam_action: IamAction("cloudsql.instances.restart"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -818,7 +818,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.update",
-        iam_action: IamAction("sqladmin.instances.update"),
+        iam_action: IamAction("cloudsql.instances.update"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
@@ -840,7 +840,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.operations.get",
-        iam_action: IamAction("sqladmin.operations.get"),
+        iam_action: IamAction("cloudsql.instances.get"),
         resource: ResourceExtractor::PathParam("operation"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -851,7 +851,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.operations.list",
-        iam_action: IamAction("sqladmin.operations.list"),
+        iam_action: IamAction("cloudsql.instances.get"),
         resource: ResourceExtractor::PathParam("project"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1005,7 +1005,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.tiers.list",
-        iam_action: IamAction("sqladmin.tiers.list"),
+        iam_action: IamAction("none:tiers.list"),
         resource: ResourceExtractor::PathParam("project"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1016,7 +1016,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.users.delete",
-        iam_action: IamAction("sqladmin.users.delete"),
+        iam_action: IamAction("cloudsql.users.delete"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
@@ -1027,7 +1027,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.users.get",
-        iam_action: IamAction("sqladmin.users.get"),
+        iam_action: IamAction("cloudsql.users.get"),
         resource: ResourceExtractor::PathParam("name"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1038,7 +1038,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.users.insert",
-        iam_action: IamAction("sqladmin.users.insert"),
+        iam_action: IamAction("cloudsql.users.create"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
@@ -1049,7 +1049,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.users.list",
-        iam_action: IamAction("sqladmin.users.list"),
+        iam_action: IamAction("cloudsql.users.list"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1060,7 +1060,7 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.users.update",
-        iam_action: IamAction("sqladmin.users.update"),
+        iam_action: IamAction("cloudsql.users.update"),
         resource: ResourceExtractor::PathParam("instance"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
