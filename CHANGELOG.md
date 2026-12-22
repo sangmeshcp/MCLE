@@ -9,6 +9,11 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **AWS API Gateway HTTP APIs** (`apigatewayv2`): APIs, routes, integrations, stages,
+  deployments, authorizers and tags, served on `<api-id>.execute-api.<region>.amazonaws.com`
+  and `<api-id>.execute-api.localhost`. Lambda proxy (payload 1.0 and 2.0) and HTTP proxy
+  integrations, CORS, stage variables, JWT and Lambda authorizers. HTTP proxy integrations
+  reach only loopback addresses and MCLE itself.
 - **Documentation site** at <https://sangmeshcp.github.io/MCLE/>, built from `docs/` and
   deployed to GitHub Pages. Service guides moved into a new Services section, with an
   overview of the data planes on each cloud.

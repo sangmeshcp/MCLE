@@ -1714,3 +1714,37 @@ ref = "f86561b919c8bae20918c6f362cea772a674dc56"
 license = "MIT"
 license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/apigateway.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/api-gateway/service/2015-07-09/api-gateway-2015-07-09.json"
+format = "smithy"
+ref = "79d181d32e98412be91ee2ce97236ea94581ca07"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/apigatewayv2.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json"
+format = "smithy"
+ref = "79d181d32e98412be91ee2ce97236ea94581ca07"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/apigatewaymanagementapi.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/apigatewaymanagementapi/service/2018-11-29/apigatewaymanagementapi-2018-11-29.json"
+format = "smithy"
+ref = "79d181d32e98412be91ee2ce97236ea94581ca07"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/executeapi.json"
+source = "MCLE-authored (see x-mcle-excerpt in the file)"
+format = "openapi"
+ref = "UNPINNED"
+status = "excerpt"

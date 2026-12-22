@@ -1,0 +1,76 @@
+[service]
+cloud = "aws"
+name = "executeapi"
+display = "API Gateway invoke URLs"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/aws"]
+facade = "custom"
+protocol = "http"
+signing_name = "executeapi"
+
+[service.api]
+source = "MCLE-authored (API Gateway developer guide: invoking APIs)"
+format = "openapi"
+spec = "specs/aws/api/executeapi.json"
+version = "latest"
+
+[defaults]
+level = "L2"
+plane = "data"
+
+[ops.ExecGetRoot]
+custom = true
+resource = "template:GET {apihost} /"
+
+[ops.ExecPostRoot]
+custom = true
+resource = "template:POST {apihost} /"
+
+[ops.ExecPutRoot]
+custom = true
+resource = "template:PUT {apihost} /"
+
+[ops.ExecPatchRoot]
+custom = true
+resource = "template:PATCH {apihost} /"
+
+[ops.ExecDeleteRoot]
+custom = true
+resource = "template:DELETE {apihost} /"
+
+[ops.ExecHeadRoot]
+custom = true
+resource = "template:HEAD {apihost} /"
+
+[ops.ExecOptionsRoot]
+custom = true
+resource = "template:OPTIONS {apihost} /"
+
+[ops.ExecGetPath]
+custom = true
+resource = "template:GET {apihost} /{path}"
+
+[ops.ExecPostPath]
+custom = true
+resource = "template:POST {apihost} /{path}"
+
+[ops.ExecPutPath]
+custom = true
+resource = "template:PUT {apihost} /{path}"
+
+[ops.ExecPatchPath]
+custom = true
+resource = "template:PATCH {apihost} /{path}"
+
+[ops.ExecDeletePath]
+custom = true
+resource = "template:DELETE {apihost} /{path}"
+
+[ops.ExecHeadPath]
+custom = true
+resource = "template:HEAD {apihost} /{path}"
+
+[ops.ExecOptionsPath]
+custom = true
+resource = "template:OPTIONS {apihost} /{path}"

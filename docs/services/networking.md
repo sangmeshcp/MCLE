@@ -1,6 +1,6 @@
 # DNS and load balancers
 
-Names and HTTP endpoints that cloud resources get are served locally.
+Names, HTTP endpoints and APIs that cloud resources get are served locally.
 
 ## DNS
 
@@ -36,3 +36,41 @@ Listener rules (path, host, method, header and query conditions) choose between
 invokes the function with the ALB event; function URLs use payload format 2.0. Other target
 types answer 502, and `AWS_IAM` auth on function URLs is not enforced. See
 [0041](../decisions/0041-http-endpoints.md).
+
+## API Gateway (AWS)
+
+HTTP APIs (`apigatewayv2`) are served on their invoke URL. Send the API's host name in `Host`,
+or use `<api-id>.execute-api.localhost`, which `curl` and browsers resolve to loopback (not
+every C library does):
+
+```sh
+curl http://<api-id>.execute-api.localhost:4700/items
+curl -H "Host: <api-id>.execute-api.us-east-1.amazonaws.com" http://127.0.0.1:4700/items
+```
+
+`ApiEndpoint` is the `.localhost` form while MCLE's public host is loopback, and
+`<public-url>/_aws-exec/<api-id>.execute-api.<region>.amazonaws.com` otherwise.
+
+| Supported | Behaviour |
+|---|---|
+| Routes | Exact paths beat `{name}`, which beats `{proxy+}`; a named method beats `ANY`; `$default` catches the rest. |
+| Stages | `$default` at the root, others under `/<stage>`. A stage serves its deployment's snapshot, or the live configuration with auto-deploy. Stage variables work in integration URIs. |
+| Integrations | `AWS_PROXY` to Lambda (payload 1.0 and 2.0) and `HTTP_PROXY`. |
+| CORS | Preflight and response headers from the API's configuration. |
+| Authorizers | JWT (RS256, ES256; issuer, audience, expiry, scopes) and Lambda `REQUEST` (payload 1.0 and 2.0, simple or IAM policy responses). |
+
+Limits:
+
+- **No egress.** HTTP proxy integrations reach only loopback addresses, `localhost` names and
+  MCLE's own endpoints (`https` only to MCLE). Redirects are returned, not followed. Other
+  names are never resolved.
+- **JWT keys** are discovered only from loopback or MCLE issuers. Other issuers, such as a
+  real identity provider, need their JWKS listed in `MCLE_OIDC_JWKS`.
+- **Lambda permission.** With `--iam enforce`, a function needs a resource policy that lets
+  `apigateway.amazonaws.com` invoke it from the API's `execute-api` ARN, else requests get 500.
+  Invocations are not otherwise authorized; `AWS_IAM` route authorization is rejected.
+- Authorizer results are not cached.
+- Rejected with an error: WebSocket APIs, VPC links, TLS settings, parameter mappings, mapping
+  templates, AWS service integrations, API keys, route throttling and access logs.
+- Not implemented (501): import and export, models, custom domain names and VPC link calls.
+- Requests that carry neither a sandbox header nor a sandbox key use the default sandbox.
