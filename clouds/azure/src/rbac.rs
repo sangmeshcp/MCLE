@@ -213,10 +213,11 @@ pub fn grants(def: &Value, action: &str) -> bool {
     permits(def.pointer("/properties/permissions"), action)
 }
 
-fn condition_holds(props: &Value, env: &abac::Env) -> bool {
+/// `None` when the condition cannot be judged, which grants nothing and lifts no deny.
+fn condition_holds(props: &Value, env: &abac::Env) -> Option<bool> {
     match props["condition"].as_str().filter(|c| !c.trim().is_empty()) {
         Some(c) => abac::evaluate(c, env),
-        None => true,
+        None => Some(true),
     }
 }
 
@@ -249,7 +250,7 @@ pub fn denies(d: &Value, who: &str, env: &abac::Env) -> bool {
                     .is_some_and(|id| id.eq_ignore_ascii_case(who))
             })
         && permits(p.get("permissions"), env.action)
-        && condition_holds(p, env)
+        && condition_holds(p, env) != Some(false)
 }
 
 /// `Microsoft.KeyVault/vaults` from `/subscriptions/…/providers/Microsoft.KeyVault/vaults/kv`.
@@ -299,9 +300,12 @@ impl AuthzEvaluator for AzureEvaluator {
             };
         }
         let id = match (&req.resource, &req.scope) {
-            (Some(r), _) if r.starts_with("/subscriptions/") => r.clone(),
+            (Some(r), _) if r.starts_with('/') => arm_id(r),
             (Some(r), Scope::Azure { subscription, .. }) if r.contains(".blob.") => {
                 self.blob_id(&sb, &subscription.to_string(), r)
+            }
+            (Some(r), _) if self.data_id(&sb, r).is_some() => {
+                self.data_id(&sb, r).unwrap_or_default()
             }
             (
                 _,
@@ -356,7 +360,9 @@ impl AuthzEvaluator for AzureEvaluator {
             {
                 continue;
             }
-            if !contains(p["scope"].as_str().unwrap_or("/"), &id) || !condition_holds(p, &env) {
+            if !contains(p["scope"].as_str().unwrap_or("/"), &id)
+                || condition_holds(p, &env) != Some(true)
+            {
                 continue;
             }
             let guid = p["roleDefinitionId"]
@@ -386,7 +392,53 @@ impl AuthzEvaluator for AzureEvaluator {
     }
 }
 
+/// `/{scope}/…` substitutes a scope that starts with a slash of its own, or none.
+fn arm_id(resource: &str) -> String {
+    let segments: Vec<&str> = resource.split('/').filter(|s| !s.is_empty()).collect();
+    format!("/{}", segments.join("/"))
+}
+
 impl AzureEvaluator {
+    /// The ARM ID behind a data-plane resource (`name.vault.azure.net/secrets/s`). `None` when
+    /// the host names no account MCLE has, which leaves only the subscription to judge on.
+    fn data_id(&self, sb: &SandboxId, resource: &str) -> Option<String> {
+        let (host, path) = resource.split_once('/').unwrap_or((resource, ""));
+        let (account, domain) = host.split_once('.')?;
+        let account = account.strip_suffix("-secondary").unwrap_or(account);
+        let (provider, inner) = match domain.split('.').next()? {
+            "vault" => ("microsoft.keyvault/vaults", ""),
+            "queue" => (
+                "microsoft.storage/storageaccounts",
+                "queueServices/default/queues",
+            ),
+            "table" => (
+                "microsoft.storage/storageaccounts",
+                "tableServices/default/tables",
+            ),
+            "documents" => ("microsoft.documentdb/databaseaccounts", ""),
+            "azconfig" => ("microsoft.appconfiguration/configurationstores", ""),
+            _ if domain.contains(".eventgrid.") => ("microsoft.eventgrid/topics", ""),
+            _ => return None,
+        };
+        let suffix = format!("/{provider}/{}", account.to_ascii_lowercase());
+        let base = CrudEngine::new(&self.host)
+            .list_all_with_id_prefix(sb, "/")
+            .into_iter()
+            .map(|r| arm_id(&r.id))
+            .find(|id| id.to_ascii_lowercase().ends_with(&suffix))?;
+        let path: Vec<&str> = path
+            .split('/')
+            .filter(|s| !s.is_empty() && *s != "*")
+            .collect();
+        if path.is_empty() {
+            return Some(base);
+        }
+        Some(match inner {
+            "" => format!("{base}/{}", path.join("/")),
+            inner => format!("{base}/{inner}/{}", path.join("/")),
+        })
+    }
+
     /// The ARM ID behind a blob data-plane resource (`acct.blob.core.windows.net/c/b`).
     fn blob_id(&self, sb: &SandboxId, subscription: &str, resource: &str) -> String {
         let (host, path) = resource.split_once('/').unwrap_or((resource, ""));

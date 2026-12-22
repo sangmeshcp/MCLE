@@ -35,6 +35,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- **Azure role assignments at one resource now work.** Under `--iam enforce` an assignment on a
+  vault, storage account, namespace, database account and most other resources never matched.
+  Management operations are judged on their ARM ID and data-plane ones on the account their host
+  names. A role condition MCLE cannot judge stays unjudged under `NOT`, instead of becoming true.
 - **AWS grants and denies on one resource now mean that resource.** Under `--iam enforce` a grant
   on one CloudWatch Logs log group allowed the others, and grants on DynamoDB tables, secrets,
   Kinesis streams, ECR repositories and many other resources never matched. Every L2 operation

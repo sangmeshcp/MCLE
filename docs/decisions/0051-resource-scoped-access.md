@@ -44,3 +44,15 @@ Judged more strictly than AWS, so a narrow grant can be refused:
 Judged only approximately: EC2 operations on more than one kind of resource (`AttachVolume`) are
 judged as unknown, and MCLE asks for one permission per request, so a second one AWS would also
 check (`kms:ReEncryptFrom` and `To`, `iam:PassRole`) is not asked for.
+
+## Azure
+
+A management operation is judged on the ARM ID its path spells, up to the last resource named (an
+action or a collection is judged on its parent). A data-plane operation is judged on the account
+its host names (`name.vault.azure.net`, `name.queue.core.windows.net`, …) and the path inside it.
+
+Not judged: a data-plane request to any other host (such as `localhost`) is judged on the
+subscription, so only assignments there or above allow it. Service Bus and Event Hubs messaging
+over AMQP is not checked against role assignments at all. A role condition MCLE cannot parse or
+resolve grants nothing and lifts no deny. The ARM IDs used for data-plane scopes were not
+confirmed against a live tenant.

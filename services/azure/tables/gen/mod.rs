@@ -37,7 +37,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "Service_GetProperties",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/tableServices/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -48,7 +48,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "Service_GetStatistics",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/tableServices/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -59,7 +59,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "Service_SetProperties",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/tableServices/write"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -70,7 +70,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "Table_Create",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/tableServices/tables/write"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -81,7 +81,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "Table_Delete",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/tableServices/tables/delete"),
-        resource: ResourceExtractor::PathParam("table"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -94,7 +94,7 @@ pub static OPS: [OpMeta; 14] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/tableServices/tables/entities/delete",
         ),
-        resource: ResourceExtractor::PathParam("table"),
+        resource: ResourceExtractor::Template("{host}/{entity}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -105,7 +105,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "Table_GetAccessPolicy",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/tableServices/tables/read"),
-        resource: ResourceExtractor::PathParam("table"),
+        resource: ResourceExtractor::Template("{host}/{table}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -118,7 +118,7 @@ pub static OPS: [OpMeta; 14] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/tableServices/tables/entities/add/action",
         ),
-        resource: ResourceExtractor::PathParam("table"),
+        resource: ResourceExtractor::Template("{host}/{table}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -131,7 +131,7 @@ pub static OPS: [OpMeta; 14] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/tableServices/tables/entities/write",
         ),
-        resource: ResourceExtractor::PathParam("table"),
+        resource: ResourceExtractor::Template("{host}/{entity}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -142,7 +142,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "Table_Query",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/tableServices/tables/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -155,7 +155,7 @@ pub static OPS: [OpMeta; 14] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/tableServices/tables/entities/read",
         ),
-        resource: ResourceExtractor::PathParam("table"),
+        resource: ResourceExtractor::Template("{host}/{table}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -168,7 +168,7 @@ pub static OPS: [OpMeta; 14] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/tableServices/tables/entities/read",
         ),
-        resource: ResourceExtractor::PathParam("table"),
+        resource: ResourceExtractor::Template("{host}/{entity}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -179,7 +179,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "Table_SetAccessPolicy",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/tableServices/tables/write"),
-        resource: ResourceExtractor::PathParam("table"),
+        resource: ResourceExtractor::Template("{host}/{table}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -192,7 +192,7 @@ pub static OPS: [OpMeta; 14] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/tableServices/tables/entities/write",
         ),
-        resource: ResourceExtractor::PathParam("table"),
+        resource: ResourceExtractor::Template("{host}/{entity}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

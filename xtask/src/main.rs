@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+mod azure;
 mod bundle;
 mod deps;
 mod dist;
