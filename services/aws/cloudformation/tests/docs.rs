@@ -53,7 +53,11 @@ fn table() -> String {
         )
         .unwrap();
     }
-    out.push_str("| `AWS::CDK::Metadata` | any (records nothing) | |\n");
+    out.push_str(
+        "| `AWS::CloudFormation::Stack` | `TemplateURL` (required), `Parameters`, `Tags[{Key, Value}]`, `TimeoutInMinutes` | `Outputs.*` |\n\
+         | `AWS::CloudFormation::CustomResource`, `Custom::*` | `ServiceToken` (required) (replaces), `ServiceTimeout`, any | any `Data` member |\n\
+         | `AWS::CDK::Metadata` | any (records nothing) | |\n",
+    );
     out
 }
 
@@ -70,6 +74,9 @@ fn the_service_page_lists_what_is_supported() {
     if std::env::var_os("UPDATE_DOCS").is_some() {
         std::fs::write(path, format!("{head}{BEGIN}{want}{END}{tail}")).unwrap();
     } else {
-        assert_eq!(listed, want, "docs/services/cloudformation.md is out of date");
+        assert_eq!(
+            listed, want,
+            "docs/services/cloudformation.md is out of date"
+        );
     }
 }

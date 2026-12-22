@@ -1,9 +1,15 @@
 //! Resource types: a property schema each, and the service calls behind it. The schema is the
 //! whole of what a template may say; anything else fails before a resource is created.
 
+pub mod custom;
 mod dynamodb;
+mod events;
 mod iam;
+mod lambda;
+mod logs_ssm;
+pub mod nested;
 mod s3;
+mod secrets_kms;
 mod sns;
 mod sqs;
 
@@ -11,7 +17,7 @@ use mcle_engine_stack::{
     Impact, Physical, Progress, ResourceProvider, StackCx, StackEngine, StackError,
 };
 use mcle_sdk::error::ErrorKind;
-use mcle_sdk::{Body, CallTarget, CloudError, Scope};
+use mcle_sdk::{Body, CallTarget, CloudError, OpOutput, Scope};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
@@ -98,6 +104,18 @@ pub const TYPES: &[&TypeDef] = &[
     &iam::POLICY,
     &iam::MANAGED_POLICY,
     &iam::INSTANCE_PROFILE,
+    &lambda::FUNCTION,
+    &lambda::PERMISSION,
+    &lambda::VERSION,
+    &lambda::ALIAS,
+    &lambda::EVENT_SOURCE_MAPPING,
+    &logs_ssm::LOG_GROUP,
+    &logs_ssm::PARAMETER,
+    &secrets_kms::SECRET,
+    &secrets_kms::KEY,
+    &secrets_kms::KMS_ALIAS,
+    &events::RULE,
+    &events::REPOSITORY,
 ];
 
 pub fn lookup(name: &str) -> Option<&'static TypeDef> {
@@ -109,6 +127,9 @@ pub fn register(engine: &StackEngine) {
         engine.register(t.name, Arc::new(Provider(t)));
     }
     engine.register("AWS::CDK::Metadata", Arc::new(Metadata));
+    engine.register(custom::TYPE, Arc::new(custom::Custom));
+    engine.register(custom::PREFIXED, Arc::new(custom::Custom));
+    engine.register(nested::TYPE, Arc::new(nested::Nested));
 }
 
 /// The intrinsic `v` is, if it is one.
@@ -131,6 +152,10 @@ pub fn check(v: &Value, kind: Kind, path: &str) -> Result<(), StackError> {
                 check(branch, kind, path)?;
             }
         }
+        return Ok(());
+    }
+    // A dynamic reference is a string whatever it stands for.
+    if v.as_str().is_some_and(|s| s.contains("{{resolve:")) {
         return Ok(());
     }
     let ok = match kind {
@@ -380,6 +405,27 @@ impl Api<'_> {
         format!("{head}-{suffix}")
     }
 
+    #[allow(clippy::too_many_arguments)]
+    pub async fn raw(
+        &self,
+        service: &str,
+        op: &str,
+        params: Vec<(String, String)>,
+        query: Vec<(String, String)>,
+        headers: Vec<(String, String)>,
+        body: Value,
+        raw: Vec<u8>,
+    ) -> Result<OpOutput, CloudError> {
+        let target = CallTarget::Op {
+            service: service.into(),
+            op: op.into(),
+            path_params: params,
+        };
+        self.0
+            .invoke(target, query, headers, body, raw.into())
+            .await
+    }
+
     async fn send(
         &self,
         service: &str,
@@ -388,27 +434,10 @@ impl Api<'_> {
         body: Value,
         raw: Vec<u8>,
     ) -> Result<Value, CloudError> {
-        let target = CallTarget::Op {
-            service: service.into(),
-            op: op.into(),
-            path_params: params,
-        };
         let out = self
-            .0
-            .invoke(target, Vec::new(), Vec::new(), body, raw.into())
+            .raw(service, op, params, Vec::new(), Vec::new(), body, raw)
             .await?;
-        Ok(match out.body {
-            Body::Json(v) => v,
-            Body::Text { data, .. } => {
-                let parsed = mcle_cloud_aws::xml::parse(data.as_bytes()).unwrap_or(Value::Null);
-                match parsed.get(format!("{op}Response")) {
-                    Some(r) => r.get(format!("{op}Result")).cloned().unwrap_or(Value::Null),
-                    None => parsed,
-                }
-            }
-            Body::Bytes { data, .. } => Value::String(String::from_utf8_lossy(&data).into_owned()),
-            Body::Empty => Value::Null,
-        })
+        Ok(parsed(op, out.body))
     }
 
     /// A JSON or query-protocol operation.
@@ -477,6 +506,25 @@ fn element(name: &str, v: &Value, out: &mut String) {
     out.push_str("</");
     out.push_str(name);
     out.push('>');
+}
+
+/// A response body as JSON, whatever the service's protocol.
+pub fn parsed(op: &str, body: Body) -> Value {
+    match body {
+        Body::Json(v) => v,
+        Body::Text { data, .. } => match serde_json::from_str(&data) {
+            Ok(v) => v,
+            Err(_) => {
+                let xml = mcle_cloud_aws::xml::parse(data.as_bytes()).unwrap_or(Value::Null);
+                match xml.get(format!("{op}Response")) {
+                    Some(r) => r.get(format!("{op}Result")).cloned().unwrap_or(Value::Null),
+                    None => xml,
+                }
+            }
+        },
+        Body::Bytes { data, .. } => serde_json::from_slice(&data).unwrap_or(Value::Null),
+        Body::Empty => Value::Null,
+    }
 }
 
 /// The stack error a failed call shows in the resource's events.

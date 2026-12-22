@@ -17,7 +17,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [AppConfig Data](#aws-appconfigdata) | T0 | custom | 2 | 0 | 0 | 2 | 0 | 2/2 |
 | aws | [Application Auto Scaling](#aws-applicationautoscaling) | T1 | custom | 14 | 1 | 1 | 12 | 0 | 14/14 |
 | aws | [Auto Scaling](#aws-autoscaling) | T1 | custom | 68 | 30 | 0 | 38 | 0 | 68/68 |
-| aws | [CloudFormation](#aws-cloudformation) | T2 | custom | 92 | 70 | 0 | 22 | 0 | 92/92 |
+| aws | [CloudFormation](#aws-cloudformation) | T2 | custom | 93 | 70 | 0 | 23 | 0 | 93/93 |
 | aws | [CloudFront](#aws-cloudfront) | T1 | custom | 167 | 112 | 0 | 55 | 0 | 167/167 |
 | aws | [CloudWatch](#aws-cloudwatch) | T0 | custom | 59 | 44 | 0 | 15 | 0 | 59/59 |
 | aws | [DynamoDB Accelerator](#aws-dax) | T2 | custom | 21 | 0 | 1 | 20 | 0 | 21/21 |
@@ -670,6 +670,7 @@ CloudFormation — `mcle-svc-aws-cloudformation` — spec `specs/aws/api/cloudfo
 | `CreateStackInstances` | L0 | — | `cloudformation:CreateStackInstances` | — | none | control |
 | `CreateStackRefactor` | L0 | — | `cloudformation:CreateStackRefactor` | — | none | control |
 | `CreateStackSet` | L0 | — | `cloudformation:CreateStackSet` | — | none | control |
+| `CustomResourceResponse` | L2 | ✔ | `cloudformation:CustomResourceResponse` | custom | none | data |
 | `DeactivateOrganizationsAccess` | L0 | — | `cloudformation:DeactivateOrganizationsAccess` | — | none | control |
 | `DeactivateType` | L0 | — | `cloudformation:DeactivateType` | — | none | control |
 | `DeleteChangeSet` | L2 | ✔ | `cloudformation:DeleteChangeSet` | custom | none | control |

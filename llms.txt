@@ -26,7 +26,7 @@ Start it with `mcle start` (port 4700), or wrap a test command with `mcle run --
 - AppConfig Data (`appconfigdata`): 2 of 2 operations at L2 or above, 0 at L1
 - Application Auto Scaling (`applicationautoscaling`): 12 of 14 operations at L2 or above, 1 at L1
 - Auto Scaling (`autoscaling`): 38 of 68 operations at L2 or above, 0 at L1
-- CloudFormation (`cloudformation`): 22 of 92 operations at L2 or above, 0 at L1
+- CloudFormation (`cloudformation`): 23 of 93 operations at L2 or above, 0 at L1
 - CloudFront (`cloudfront`): 55 of 167 operations at L2 or above, 0 at L1
 - CloudWatch (`cloudwatch`): 15 of 59 operations at L2 or above, 0 at L1
 - DynamoDB Accelerator (`dax`): 20 of 21 operations at L2 or above, 1 at L1

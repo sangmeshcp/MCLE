@@ -7,9 +7,11 @@
 pub mod gen;
 
 mod api;
+mod dynamic;
 mod pattern;
 mod template;
 pub mod types;
+mod yaml;
 
 use mcle_engine_stack::{Loader, Stack, StackEngine, StackError, Template};
 use mcle_sdk::{
@@ -76,6 +78,33 @@ struct CloudFormation {
     engine: Arc<StackEngine>,
 }
 
+impl CloudFormation {
+    fn custom_response(&self, input: &OpInput) -> Result<OpOutput, CloudError> {
+        let sandbox: Option<String> = input.param("Sandbox").and_then(|h| {
+            let bytes: Option<Vec<u8>> = (0..h.len())
+                .step_by(2)
+                .map(|i| u8::from_str_radix(h.get(i..i + 2)?, 16).ok())
+                .collect();
+            String::from_utf8(bytes?).ok()
+        });
+        let token = input.param("Token").unwrap_or_default();
+        let taken = sandbox.is_some_and(|sb| {
+            types::custom::respond(&self.host, &SandboxId(sb), token, &input.raw)
+        });
+        if !taken {
+            let mut e = CloudError::access_denied("Request has expired or is not valid")
+                .with_code("AccessDenied");
+            e.http_status = 403;
+            return Err(e);
+        }
+        Ok(OpOutput {
+            status: 200,
+            headers: Vec::new(),
+            body: mcle_sdk::Body::Empty,
+        })
+    }
+}
+
 pub fn facade(host: &Host, _: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let loader = Arc::new(CfnLoader::default());
     let engine = StackEngine::new(host, CloudId::AWS, "cloudformation", loader.clone());
@@ -108,6 +137,9 @@ impl ServiceFacade for CloudFormation {
         let meta = gen::OPS
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
+        if meta.name == "CustomResourceResponse" {
+            return self.custom_response(&input);
+        }
         // Stacks left mid-operation by a state import carry on.
         self.engine.resume_pending(&ctx.sandbox);
         let r = api::Request::new(&self.host, &self.engine, ctx, input);

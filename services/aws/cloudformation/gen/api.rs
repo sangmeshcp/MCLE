@@ -89,6 +89,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn custom_resource_response(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn deactivate_organizations_access(
         &self,
         ctx: &RequestContext,
@@ -748,6 +755,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: serde_json::Value = decode(&input.body)?;
             encode(
                 api.create_stack_set(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::CUSTOM_RESOURCE_RESPONSE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.custom_resource_response(ctx, Request { body, raw: input })
                     .await?,
             )
         }

@@ -51,7 +51,11 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::Header("x-amz-target"),
     DetectionRule::PathPrefix("/latest/"),
     DetectionRule::PathPrefix(apigw::PREFIX),
+    DetectionRule::PathPrefix(CFN_RESPONSE),
 ];
+
+/// Path of the one-time URLs that custom resource handlers answer CloudFormation on.
+const CFN_RESPONSE: &str = "/_aws-cfn-response/";
 
 pub fn default_code(kind: ErrorKind) -> &'static str {
     match kind {
@@ -218,6 +222,8 @@ impl CloudAdapter for AwsAdapter {
                 Some("httpendpoints")
             } else if head.path.starts_with(apigw::PREFIX) {
                 Some(apigw::DATA_SERVICE)
+            } else if head.path.starts_with(CFN_RESPONSE) {
+                Some("cloudformation")
             } else if is_classic_elb(head, body) {
                 // Classic ELB shares `elasticloadbalancing` with ELBv2, which must not
                 // answer for it.

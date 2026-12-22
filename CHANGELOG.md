@@ -7,10 +7,15 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+### Fixed
+
+- Lambda: concurrent changes to one function's aliases, versions, permissions and tags no
+  longer overwrite each other.
+
 ### Added
 
 - **CloudFormation** (RFC 0013): stacks, change sets, rollback, exports and `RoleARN` with
-  `iam:PassRole`, for JSON templates of the
+  `iam:PassRole`, for JSON and YAML templates of the
   [listed resource types](docs/services/cloudformation.md). Every resource is made through the
   service's own operations. IAM gains `UpdateAssumeRolePolicy`.
 - **Internal calls** (RFC 0012): a call one service makes to another from inside MCLE passes

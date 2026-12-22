@@ -485,8 +485,8 @@ impl<'a> Request<'a> {
         let outputs = |source: &Value| {
             source["body"]
                 .as_str()
-                .and_then(|b| serde_json::from_str::<Value>(b).ok())
-                .map(|t| t["Outputs"].clone())
+                .and_then(|b| template::parse(b).ok())
+                .and_then(|t| t.get("Outputs").cloned())
         };
         let changes = self
             .engine

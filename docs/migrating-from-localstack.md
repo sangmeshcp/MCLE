@@ -135,7 +135,7 @@ with code `NotImplementedException`), and `--strict` exits `10`. Among them:
 This list is not complete. Versions up to 0.1.0 answer some of these calls from S3 instead,
 usually with `404 NoSuchBucket`.
 
-CloudFormation deploys JSON templates of the [listed resource types](services/cloudformation.md)
+CloudFormation deploys JSON and YAML templates of the [listed resource types](services/cloudformation.md)
 and fails on anything else, so check a CDK, SAM or Serverless Framework app against that list.
 
 ### Other differences

@@ -120,3 +120,14 @@ resource = "body:StackName"
 custom = true
 level = "L2"
 resource = "body:StackName"
+
+# Where a custom resource's handler sends its answer. The path holds the only credential.
+[extra_ops.CustomResourceResponse]
+method = "PUT"
+path = "/_aws-cfn-response/{Sandbox}/{Token}"
+iam_action = "cloudformation:CustomResourceResponse"
+
+[ops.CustomResourceResponse]
+custom = true
+level = "L2"
+plane = "data"

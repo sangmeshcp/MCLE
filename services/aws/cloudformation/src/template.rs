@@ -1,7 +1,7 @@
 //! CloudFormation templates: parameters, conditions and intrinsic functions.
 
 use crate::types;
-use mcle_engine_stack::{DeletionPolicy, Output, Physical, ResourceDecl, StackError};
+use mcle_engine_stack::{DeletionPolicy, Output, Physical, ResourceDecl, StackCx, StackError};
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -51,8 +51,12 @@ pub fn parse(body: &str) -> Result<Map<String, Value>, StackError> {
     if body.len() > MAX_BODY {
         return Err(format("template is larger than 1 MB"));
     }
-    let v: Value = serde_json::from_str(body)
-        .map_err(|e| format(format_args!("JSON not well-formed. ({e})")))?;
+    let v: Value = if body.trim_start().starts_with('{') {
+        serde_json::from_str(body)
+            .map_err(|e| format(format_args!("JSON not well-formed. ({e})")))?
+    } else {
+        crate::yaml::parse(body).map_err(|e| format(format_args!("YAML not well-formed. ({e})")))?
+    };
     let Value::Object(o) = v else {
         return Err(format("the template must be an object"));
     };
@@ -256,6 +260,7 @@ impl CfnTemplate {
 
         for (id, type_name, r) in &active {
             let properties = t.reduce(r.get("Properties").unwrap_or(&Value::Null), 0)?;
+            crate::dynamic::check(&properties)?;
             let mut refs = BTreeSet::new();
             t.walk(&properties, &types_of, &mut refs, 0)?;
             let mut depends: BTreeSet<String> = refs.clone();
@@ -506,6 +511,13 @@ impl CfnTemplate {
         };
         let mut uses = |this: &Self, target: &str, attribute: Option<&str>| {
             if let Some(type_name) = types_of.get(target) {
+                if type_name == types::nested::TYPE {
+                    if let Some(a) = attribute.filter(|a| !a.starts_with("Outputs.")) {
+                        return Err(failed(format_args!(
+                            "resource {target} does not support attribute type {a} in Fn::GetAtt"
+                        )));
+                    }
+                }
                 if let (Some(a), Some(def)) = (attribute, types::lookup(type_name)) {
                     if !def.attributes.contains(&a) {
                         return Err(failed(format_args!(
@@ -821,5 +833,9 @@ impl mcle_engine_stack::Template for CfnTemplate {
 
     fn imports(&self) -> Vec<String> {
         self.imports.clone()
+    }
+
+    async fn expand(&self, cx: &StackCx, v: Value) -> Result<Value, StackError> {
+        crate::dynamic::expand(cx, v).await
     }
 }

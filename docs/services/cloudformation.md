@@ -1,6 +1,6 @@
 # CloudFormation
 
-MCLE deploys JSON templates. Every resource is created, changed and deleted through the same
+MCLE deploys JSON and YAML templates. Every resource is created, changed and deleted through the same
 operations a client would call, so IAM, faults and the coverage report apply to them. See
 [RFC 0013](../../rfcs/0013-stack-engine.md).
 
@@ -15,6 +15,9 @@ rollback, `ContinueUpdateRollback` (with `ResourcesToSkip`), `CancelUpdateStack`
 `RetainResources` and termination protection; change sets; stacks, resources, events, exports
 and imports; `GetTemplate`, `GetTemplateSummary` and `ValidateTemplate`. `TemplateURL` must
 name an object in MCLE's own S3; no other address is fetched.
+
+YAML is read with the short intrinsic tags (`!Ref`, `!GetAtt`, ...). Anchors, aliases,
+duplicate keys, other tags and more than one document are rejected.
 
 ## IAM
 
@@ -39,6 +42,20 @@ for `iam:PassRole` again.
   rules `Fn::Equals`, `Fn::Not`, `Fn::And`, `Fn::Or`, `Fn::Contains`, `Condition`.
 - Pseudo parameters: `AWS::AccountId`, `AWS::Region`, `AWS::Partition`, `AWS::URLSuffix`,
   `AWS::StackId`, `AWS::StackName`, `AWS::NotificationARNs`, `AWS::NoValue`.
+- Dynamic references: `{{resolve:ssm:…}}` and `{{resolve:secretsmanager:…}}` (`SecretString`
+  only). They are read with the stack's principal just before each resource call; the
+  template and the stored properties keep the reference.
+
+## Custom resources and nested stacks
+
+A custom resource's `ServiceToken` is a Lambda function or SNS topic of the same account and
+region. The handler answers with a `PUT` to the event's `ResponseURL`, a one-time URL on
+MCLE's own endpoint; the request needs no credentials. The URL has MCLE's scheme and port,
+so a handler must honour them: the `cfnresponse` modules that AWS adds to `ZipFile` code are
+not provided, and Node helpers that always use HTTPS on port 443 (including several that CDK
+bundles) cannot answer a plain HTTP MCLE.
+
+The `TemplateURL` of a nested stack must name an object in MCLE's S3.
 
 ## Resource types
 
@@ -60,12 +77,30 @@ old one is deleted.
 | `AWS::IAM::Policy` | `PolicyName` (required), `PolicyDocument` (required), `Roles[]`, `Users[]` | `Id` |
 | `AWS::IAM::ManagedPolicy` | `ManagedPolicyName` (replaces), `Path` (replaces), `Description` (replaces), `PolicyDocument` (required), `Roles[]`, `Users[]` | `PolicyArn` |
 | `AWS::IAM::InstanceProfile` | `InstanceProfileName` (replaces), `Path` (replaces), `Roles[]` (required) | `Arn` |
+| `AWS::Lambda::Function` | `FunctionName` (replaces), `PackageType: Zip\|Image` (replaces), `Code{ZipFile, S3Bucket, S3Key, S3ObjectVersion, ImageUri}` (required), `Role` (required), `Runtime`, `Handler`, `Description`, `Timeout`, `MemorySize`, `Environment{Variables}`, `Architectures[]`, `Layers[]`, `DeadLetterConfig{TargetArn}`, `TracingConfig{Mode: Active\|PassThrough}`, `EphemeralStorage{Size}`, `ReservedConcurrentExecutions`, `Tags[{Key, Value}]` | `Arn` |
+| `AWS::Lambda::Permission` | `FunctionName` (required) (replaces), `Action` (required) (replaces), `Principal` (required) (replaces), `SourceArn` (replaces), `SourceAccount` (replaces), `PrincipalOrgID` (replaces), `EventSourceToken` (replaces), `FunctionUrlAuthType: AWS_IAM\|NONE` (replaces) | `Id` |
+| `AWS::Lambda::Version` | `FunctionName` (required) (replaces), `Description` (replaces), `CodeSha256` (replaces) | `Version`, `FunctionArn` |
+| `AWS::Lambda::Alias` | `FunctionName` (required) (replaces), `Name` (required) (replaces), `FunctionVersion` (required), `Description` | `AliasArn` |
+| `AWS::Lambda::EventSourceMapping` | `FunctionName` (required), `EventSourceArn` (required) (replaces), `BatchSize`, `Enabled`, `MaximumBatchingWindowInSeconds`, `FunctionResponseTypes[]`, `FilterCriteria{Filters[{Pattern}]}`, `ScalingConfig{MaximumConcurrency}` | `Id`, `EventSourceMappingArn` |
+| `AWS::Logs::LogGroup` | `LogGroupName` (replaces), `RetentionInDays`, `Tags[{Key, Value}]` | `Arn` |
+| `AWS::SSM::Parameter` | `Name` (replaces), `Type: String\|StringList` (required), `Value` (required), `Description`, `AllowedPattern`, `Tier: Standard\|Advanced\|Intelligent-Tiering`, `Tags` | `Type`, `Value` |
+| `AWS::SecretsManager::Secret` | `Name` (replaces), `Description`, `SecretString`, `GenerateSecretString{SecretStringTemplate, GenerateStringKey, PasswordLength, ExcludeCharacters, ExcludeLowercase, ExcludeUppercase, ExcludeNumbers, ExcludePunctuation, IncludeSpace, RequireEachIncludedType}`, `KmsKeyId`, `Tags[{Key, Value}]` | `Id` |
+| `AWS::KMS::Key` | `Description`, `KeyPolicy`, `KeyUsage` (replaces), `KeySpec` (replaces), `MultiRegion` (replaces), `Enabled`, `EnableKeyRotation`, `PendingWindowInDays`, `Tags[{Key, Value}]` | `Arn`, `KeyId` |
+| `AWS::KMS::Alias` | `AliasName` (required) (replaces), `TargetKeyId` (required) |  |
+| `AWS::Events::Rule` | `Name` (replaces), `EventBusName: default` (replaces), `Description`, `ScheduleExpression`, `EventPattern`, `State: ENABLED\|DISABLED`, `RoleArn`, `Targets[{Id, Arn, Input, InputPath, RoleArn, InputTransformer{InputPathsMap, InputTemplate}, SqsParameters{MessageGroupId}, DeadLetterConfig{Arn}, RetryPolicy{MaximumRetryAttempts, MaximumEventAgeInSeconds}}]` | `Arn` |
+| `AWS::ECR::Repository` | `RepositoryName` (replaces), `ImageTagMutability: MUTABLE\|IMMUTABLE` (replaces), `ImageScanningConfiguration{ScanOnPush}` (replaces), `EncryptionConfiguration{EncryptionType: AES256\|KMS, KmsKey}` (replaces), `LifecyclePolicy{LifecyclePolicyText}`, `RepositoryPolicyText`, `EmptyOnDelete`, `Tags[{Key, Value}]` | `Arn`, `RepositoryUri` |
+| `AWS::CloudFormation::Stack` | `TemplateURL` (required), `Parameters`, `Tags[{Key, Value}]`, `TimeoutInMinutes` | `Outputs.*` |
+| `AWS::CloudFormation::CustomResource`, `Custom::*` | `ServiceToken` (required) (replaces), `ServiceTimeout`, any | any `Data` member |
 | `AWS::CDK::Metadata` | any (records nothing) | |
 <!-- /types -->
 
 ## Differences from AWS
 
 - Changing only a stack's tags does not reach resources that are not otherwise updated.
+- A nested stack is updated only when its properties change, so a changed template needs a
+  new `TemplateURL`.
+- Changing the tags of a secret, KMS key or ECR repository fails, as does removing a tag from
+  a log group.
 - Removing a tag fails for SQS queues, SNS topics and DynamoDB tables, and changing the tags
   of an IAM role fails: MCLE does not have the operations.
 - Changing the document of an `AWS::IAM::ManagedPolicy` fails: MCLE has no policy versions.

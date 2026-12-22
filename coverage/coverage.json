@@ -434,6 +434,7 @@
     {"cloud": "aws", "service": "cloudformation", "operation": "CreateStackInstances", "level": "L0"},
     {"cloud": "aws", "service": "cloudformation", "operation": "CreateStackRefactor", "level": "L0"},
     {"cloud": "aws", "service": "cloudformation", "operation": "CreateStackSet", "level": "L0"},
+    {"cloud": "aws", "service": "cloudformation", "operation": "CustomResourceResponse", "level": "L2"},
     {"cloud": "aws", "service": "cloudformation", "operation": "DeactivateOrganizationsAccess", "level": "L0"},
     {"cloud": "aws", "service": "cloudformation", "operation": "DeactivateType", "level": "L0"},
     {"cloud": "aws", "service": "cloudformation", "operation": "DeleteChangeSet", "level": "L2"},
