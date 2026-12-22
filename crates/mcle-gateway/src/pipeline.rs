@@ -380,6 +380,7 @@ pub(crate) async fn handle(
         )
     };
     let mut fault_label = None;
+    let mut injected_error = false;
     let result: Result<OpOutput, CloudError> = if outcome.blocked {
         let reason = match &outcome.decision {
             mcle_sdk::Decision::Deny { reason, .. } => reason.clone(),
@@ -414,6 +415,7 @@ pub(crate) async fn handle(
             }
             injected = f.error;
         }
+        injected_error = injected.is_some();
         match injected {
             Some(e) => Err(e),
             None => run_layers_and_dispatch(gw, &ctx, meta, &*svc, hit.op, input).await,
@@ -430,13 +432,21 @@ pub(crate) async fn handle(
             },
         ),
     };
+    // A call that was refused as not implemented is a gap even on an L1 or L2 operation;
+    // an injected fault of the same kind is not.
+    let unimplemented = !injected_error
+        && matches!(&result, Err(e) if e.kind == mcle_sdk::error::ErrorKind::NotImplemented);
     gw.coverage.record(CoverageEntry {
         request_id: request_id.clone(),
         sandbox: sandbox.0.clone(),
         cloud: adapter.cloud().to_string(),
         service: manifest.name.to_string(),
         op: meta.name.to_string(),
-        level: meta.level,
+        level: if unimplemented {
+            FidelityLevel::L0
+        } else {
+            meta.level
+        },
         plane: meta.plane,
         outcome: outcome_label,
         status,

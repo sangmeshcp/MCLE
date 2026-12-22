@@ -112,6 +112,8 @@ pub fn summarize(entries: &[CoverageEntry]) -> Vec<OpSummary> {
                 level: Some(e.level),
                 ..Default::default()
             });
+        // The lowest level seen: one unimplemented call makes the op a gap.
+        s.level = s.level.min(Some(e.level));
         s.calls += 1;
         if e.outcome != "ok" {
             s.errors += 1;
@@ -221,6 +223,21 @@ mod tests {
             iam: "allow".into(),
             fault: None,
         }
+    }
+
+    #[test]
+    fn summary_takes_the_lowest_level_of_an_op() {
+        let es = vec![
+            e("PutObject", FidelityLevel::L2, Plane::Data),
+            e("PutObject", FidelityLevel::L0, Plane::Data),
+            e("PutObject", FidelityLevel::L2, Plane::Data),
+        ];
+        let rows = summarize(&es);
+        assert_eq!((rows.len(), rows[0].calls), (1, 3));
+        assert_eq!(rows[0].level, Some(FidelityLevel::L0));
+        assert_eq!(violations(&es, Strict::L1).len(), 1);
+        let junit = render(&es, "junit", Some(Strict::L1));
+        assert!(junit.contains("tests=\"1\" failures=\"1\""));
     }
 
     #[test]

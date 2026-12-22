@@ -45,6 +45,10 @@ To fail the build on gaps, add `--strict`. MCLE then exits with code `10`:
 | `--strict` or `--strict=L1` | Any operation called is not emulated (L0). |
 | `--strict=L2` | Any data-plane operation is emulated only at L1 (CRUD). |
 
+A call that fails because MCLE does not implement it counts as L0, whatever level its operation
+has, for example an option it rejects. This includes calls to services MCLE does not have, and
+gRPC calls. Errors you inject with fault rules do not count.
+
 A running instance serves the same report at `mcle report --format md|json|junit`.
 
 ## Sandboxes

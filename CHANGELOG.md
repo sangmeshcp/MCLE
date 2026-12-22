@@ -13,6 +13,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   an unmodelled service (for example `apigateway`, classic `elb` or
   `managedkafka.googleapis.com`) returns a native not-implemented error and is reported as L0,
   instead of being answered by a similar service. `--strict` now fails such runs.
+- **A call that fails as not implemented counts as L0**, whatever level its operation declares,
+  so `--strict` fails on rejected options. Injected faults are not counted.
 - **ARM template deployments** with resources now fail as not implemented; they used to report
   success and create nothing.
 - **A 12-digit AWS access key id selects that account.**

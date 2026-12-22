@@ -210,7 +210,7 @@ async fn grpc_is_unimplemented_in_the_callers_protocol() {
 }
 
 #[tokio::test]
-async fn arm_template_deployments_do_not_fake_success() {
+async fn a_not_implemented_failure_counts_as_l0() {
     let s = all(IamMode::Off).await;
     let rg = "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg";
     let api = "?api-version=2021-04-01";
@@ -239,6 +239,22 @@ async fn arm_template_deployments_do_not_fake_success() {
     let empty = json!({"properties": {"mode": "Incremental", "template": {"resources": []}}});
     let r = s.json("PUT", &deployment, &[], &empty).await;
     assert_eq!(r.json()["properties"]["provisioningState"], "Succeeded");
+    let calls = recorded(&s).await;
+    assert_eq!(calls[1], "azure/arm/Resources_CreateOrUpdate L0");
+    assert!(!calls[5].ends_with(" L0"), "{}", calls[5]);
+
+    // An injected error of the same kind is a test's own doing, not a gap.
+    let rule = json!({"cloud": "aws", "op": "CreateSecret", "error": {"code": "NotImplementedException", "status": 501}, "times": 1});
+    s.json("POST", "/_mcle/faults", &[], &rule).await;
+    let r = s
+        .request("POST", "/", &[SM_CREATE, JSON11], r#"{"Name":"a"}"#)
+        .await;
+    assert_eq!(r.status, 501);
+    let last = recorded(&s).await.pop().unwrap();
+    assert!(
+        last.starts_with("aws/secretsmanager/CreateSecret") && !last.ends_with(" L0"),
+        "{last}"
+    );
 }
 
 #[tokio::test]
@@ -266,6 +282,23 @@ async fn twelve_digit_access_keys_select_the_account() {
     assert_eq!(call("111111111111", "GetQueueUrl").await.status, 200);
     assert_eq!(call("222222222222", "GetQueueUrl").await.status, 404);
     assert_eq!(call("test", "GetQueueUrl").await.status, 404);
+}
+
+#[test]
+fn run_strict_fails_on_a_not_implemented_option() {
+    if Command::new("curl").arg("--version").output().is_err() {
+        return;
+    }
+    let script = r#"rg="$MCLE_ENDPOINT/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg"
+curl -s -o /dev/null -X PUT "$rg?api-version=2021-04-01" -H 'content-type: application/json' -d '{"location":"eastus"}'
+curl -s -o /dev/null -X PUT "$rg/providers/Microsoft.Resources/deployments/d?api-version=2021-04-01" -H 'content-type: application/json' -d '{"properties":{"template":{"resources":[{}]}}}'"#;
+    let out = mcle()
+        .args(["run", "--strict=L1", "--", "sh", "-c", script])
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(10));
+    assert!(String::from_utf8_lossy(&out.stderr)
+        .contains("azure/arm/Resources_CreateOrUpdate: fidelity L0"));
 }
 
 #[tokio::test]
