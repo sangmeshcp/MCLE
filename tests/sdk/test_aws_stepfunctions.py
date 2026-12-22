@@ -537,6 +537,7 @@ def test_tasks_run_as_the_role_under_enforce(enforcing):
         "Type": "Task", "Resource": "arn:aws:states:::sqs:sendMessage", "End": True,
         "Parameters": {"QueueUrl": queue, "MessageBody": "hi"}}}, role=role)
     d = run(sfn, machine)
+    denied = d["executionArn"]
     assert (d["status"], d["error"]) == ("FAILED", "SQS.AccessDeniedException"), d
     assert "sqs:SendMessage" in d["cause"]
     iam.put_role_policy(RoleName="flow", PolicyName="send", PolicyDocument=json.dumps({
@@ -548,4 +549,5 @@ def test_tasks_run_as_the_role_under_enforce(enforcing):
     assert error_of(sfn.create_state_machine, name="x", roleArn=other["Role"]["Arn"],
                     definition='{"StartAt":"A","States":{"A":{"Type":"Succeed"}}}') == "AccessDeniedException"
     entries = json.load(urllib.request.urlopen(f"{enforcing}/_mcle/requests"))
-    assert "sfn:execution" in json.dumps(entries) or ":execution:send:" in json.dumps(entries) or "send:" in json.dumps(entries)
+    entries = entries if isinstance(entries, list) else entries["requests"]
+    assert denied in [e.get("via") for e in entries]

@@ -547,8 +547,8 @@ pub fn origin(execution_arn: &str) -> ResourceId {
         region,
         account,
         resource: execution_arn
-            .rsplit(":execution:")
-            .next()
+            .splitn(6, ':')
+            .nth(5)
             .unwrap_or_default()
             .into(),
     }
