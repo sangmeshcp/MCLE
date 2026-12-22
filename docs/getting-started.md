@@ -13,7 +13,31 @@ MCLE listens on `localhost:4700` and serves all five clouds on that one port, ov
 HTTPS. It tells requests apart by their hosts, paths and headers, so every client uses the
 same endpoint.
 
-In another shell, export the settings the clients need:
+### In the background
+
+`mcle start -d` returns once the emulator is ready and prints its endpoint and process ID.
+`mcle exec` then runs any command with the client settings, so no shell setup is needed:
+
+```sh
+mcle start -d
+mcle exec -- aws s3 ls
+mcle exec -- terraform version
+mcle status
+mcle logs -f
+mcle stop
+```
+
+The command's exit code and signals are passed through. `--name` runs more than one
+instance; give the others their own ports, for example `--port 0`. Background instances are
+supported on Linux and macOS.
+
+If something does not connect, `mcle doctor` checks for busy ports, proxy settings that
+capture `localhost`, certificate trust, the clock and the optional tools, and prints a fix for
+each problem. `mcle services aws/s3` lists what each operation of a service emulates.
+
+### In the foreground
+
+With `mcle start` running, export in another shell the settings the clients need:
 
 ```sh
 eval "$(mcle env)"
@@ -30,7 +54,7 @@ eval "$(mcle env)"
 
 Use `mcle env --cloud aws` for one cloud only.
 
-Instead of a long-running emulator, you can wrap a single command. `mcle run` starts MCLE on a
+Instead of a long-running emulator, you can also wrap a single command. `mcle run` starts MCLE on a
 free port, exports the same variables, runs the command and stops:
 
 ```sh
@@ -209,6 +233,16 @@ instance = client.create_resource_instance(
 Instance-scoped services, such as Secrets Manager at
 `https://<instance>.<region>.secrets-manager.appdomain.cloud`, identify the instance by its
 hostname. Through the endpoint, send that hostname in the `Host` header.
+
+## See what your code did
+
+```sh
+mcle inspect requests      # recent API calls
+mcle inspect messages      # what is in queues and streams, without consuming it
+mcle inspect invocations   # function calls, payloads and results
+```
+
+See [Inspection](configuration.md#inspection).
 
 ## Next steps
 

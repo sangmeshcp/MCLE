@@ -27,6 +27,16 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Background instances:** `mcle start -d` (with `--name`), `stop`, `status`, `logs` and
+  `exec -- <cmd>`, which runs any command with the client settings of a running instance.
+- `mcle services` lists the fidelity level of each operation, and `mcle doctor` checks ports,
+  proxy settings, certificate trust, the clock and optional tools.
+- **Management API:** `GET /_mcle/requests` (recent calls, without bodies or credentials),
+  `POST /_mcle/seed`, `POST /_mcle/reset?init=1`, `GET /_mcle/mailbox` (empty for now) and
+  `mcle inspect requests|mailbox`.
+- `GET /_mcle/messages` and `/_mcle/invocations`, and `mcle inspect messages|invocations`:
+  read queue and stream contents without consuming them, and function calls with their
+  payloads and results (RFC 0007). `service.toml` accepts an optional `known_gaps` list.
 - **Documentation site** at <https://sangmeshcp.github.io/MCLE/>, built from `docs/` and
   deployed to GitHub Pages. Service guides moved into a new Services section, with an
   overview of the data planes on each cloud.

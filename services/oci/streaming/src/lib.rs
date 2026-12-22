@@ -7,10 +7,12 @@ mod messages;
 
 use mcle_cloud_oci::ocid::{defaults, Kind, Ocids};
 use mcle_engine_log::LogEngine;
+use mcle_sdk::inspect::{Container, ContainerKind, InspectedMessage};
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
 };
+use mcle_sdk::{CloudId, Inspector, SandboxId};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
@@ -151,6 +153,9 @@ impl ServiceFacade for Streaming {
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
     }
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(self)
+    }
 
     async fn dispatch(
         &self,
@@ -162,5 +167,28 @@ impl ServiceFacade for Streaming {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         self.handle(ctx, meta.name, &input)
+    }
+}
+
+impl Inspector for Streaming {
+    fn containers(&self, sb: &SandboxId) -> Vec<Container> {
+        self.logs
+            .list(sb, "ocistream/")
+            .into_iter()
+            .map(|(key, _)| {
+                let name = key.rsplit('/').next().unwrap_or(&key).to_string();
+                Container::new(
+                    Some(CloudId::OCI),
+                    "streaming",
+                    ContainerKind::Stream,
+                    name,
+                    key,
+                )
+            })
+            .collect()
+    }
+
+    fn messages(&self, sb: &SandboxId, id: &str, limit: usize) -> Vec<InspectedMessage> {
+        self.logs.inspect(sb, id, limit)
     }
 }

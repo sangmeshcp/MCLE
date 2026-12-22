@@ -1,7 +1,12 @@
 #![forbid(unsafe_code)]
 
 mod client;
+mod daemon;
+mod doctor;
+mod inspect;
+mod provision;
 mod seed;
+mod services;
 mod tf;
 mod tf_check;
 
@@ -38,8 +43,54 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Run the emulator in the foreground.
-    Start(ServerArgs),
+    /// Run the emulator, in the foreground or with `-d` in the background.
+    Start {
+        #[command(flatten)]
+        server: ServerArgs,
+        #[command(flatten)]
+        daemon: daemon::DaemonArgs,
+    },
+    /// Stop a background instance.
+    Stop {
+        #[arg(long, default_value = daemon::DEFAULT_NAME)]
+        name: String,
+    },
+    /// Show whether a background instance is running (exit 0 only if it answers).
+    Status {
+        #[arg(long, default_value = daemon::DEFAULT_NAME)]
+        name: String,
+        #[arg(long)]
+        json: bool,
+    },
+    /// Print the log of a background instance.
+    Logs {
+        #[arg(long, default_value = daemon::DEFAULT_NAME)]
+        name: String,
+        /// Keep printing until the instance exits.
+        #[arg(short, long)]
+        follow: bool,
+    },
+    /// Run a command with the variables of a running instance.
+    Exec {
+        #[command(flatten)]
+        target: daemon::TargetArgs,
+        #[arg(last = true, required = true)]
+        command: Vec<String>,
+    },
+    /// List services and the fidelity level of each operation.
+    Services {
+        /// `cloud` or `cloud/service`, such as `aws/s3`.
+        filter: Option<String>,
+        #[arg(long)]
+        json: bool,
+    },
+    /// Check ports, CA trust, proxy settings, clock and tools.
+    Doctor,
+    /// Show what was sent to a running instance.
+    Inspect {
+        #[command(subcommand)]
+        cmd: inspect::InspectCmd,
+    },
     /// Start the emulator, run a command against it, then stop.
     Run {
         #[command(flatten)]
@@ -444,22 +495,24 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
     if !a.no_dns {
         start_dns(a, &gw, default_port)?;
     }
+    gw.set_provisioner(Arc::new(provision::StartupHooks {
+        gateway: Arc::downgrade(&gw),
+        base_url: format!("http://{}", loopback(running.addr)),
+        env: env_pairs(&gw),
+        state_import: a.state_import.clone(),
+        seed_file: a.seed_file.clone(),
+        init_dir: a.init_dir.clone(),
+        running: Default::default(),
+    }));
     if let Some(pf) = &a.port_file {
-        let doc = json!({
-            "http": running.addr.port(),
-            "url": gw.host().config().public_base_url,
-            "kafka": gw.port("kafka"),
-            "amqp": gw.port("amqp"),
-            "registry": gw.port("registry"),
-            "dns": gw.port("dns"),
-        });
+        let doc = ports_doc(&running);
         std::fs::write(pf, doc.to_string())
             .map_err(|e| Failure::Config(format!("port file: {e}")))?;
     }
     if a.seed_file.is_some() || a.init_dir.is_some() {
         let base_url = format!("http://{}", loopback(running.addr));
         if let Some(p) = &a.seed_file {
-            if let Err(e) = seed::apply_seed_file(&base_url, p).await {
+            if let Err(e) = seed::apply_seed_file(&base_url, p, None).await {
                 stop(running).await;
                 return Err(Failure::Config(format!("--seed-file: {e}")));
             }
@@ -473,6 +526,18 @@ async fn start_server(a: &ServerArgs, default_port: u16) -> Result<RunningGatewa
         }
     }
     Ok(running)
+}
+
+fn ports_doc(running: &RunningGateway) -> Value {
+    let gw = &running.gateway;
+    json!({
+        "http": running.addr.port(),
+        "url": gw.host().config().public_base_url,
+        "kafka": gw.port("kafka"),
+        "amqp": gw.port("amqp"),
+        "registry": gw.port("registry"),
+        "dns": gw.port("dns"),
+    })
 }
 
 fn read_json(p: &PathBuf) -> Result<Value> {
@@ -869,7 +934,11 @@ async fn ok_body(r: Result<(u16, String)>) -> Result<String> {
 async fn main() -> ExitCode {
     let cli = Cli::parse();
     match cli.cmd {
-        Cmd::Start(a) => {
+        Cmd::Start { server, daemon } if daemon.detach && daemon.daemon_id.is_none() => {
+            init_logging(&server.log_format);
+            daemon::start(&daemon.name, daemon.wait_timeout)
+        }
+        Cmd::Start { server: a, daemon } => {
             init_logging(&a.log_format);
             let running = match start_server(&a, 4700).await {
                 Ok(r) => r,
@@ -880,10 +949,29 @@ async fn main() -> ExitCode {
                 running.addr,
                 running.gateway.adapters().len()
             );
+            if daemon.daemon_id.is_some() {
+                let mut ports = ports_doc(&running);
+                ports["local"] = json!(format!("http://{}", loopback(running.addr)));
+                let env = env_pairs(&running.gateway);
+                if let Err(e) = daemon::publish(&daemon.name, &ports, &env) {
+                    stop(running).await;
+                    return failure_code(Failure::Config(format!("{e:#}")));
+                }
+            }
             shutdown_signal().await;
             stop(running).await;
+            if let Some(id) = &daemon.daemon_id {
+                daemon::withdraw(&daemon.name, id);
+            }
             ExitCode::SUCCESS
         }
+        Cmd::Stop { name } => daemon::stop(&name),
+        Cmd::Status { name, json } => daemon::status(&name, json).await,
+        Cmd::Logs { name, follow } => daemon::logs(&name, follow),
+        Cmd::Exec { target, command } => daemon::exec(&target, &command).await,
+        Cmd::Services { filter, json } => services::run(filter.as_deref(), json),
+        Cmd::Doctor => doctor::run().await,
+        Cmd::Inspect { cmd } => inspect::run(cmd).await,
         Cmd::Run {
             server,
             strict,

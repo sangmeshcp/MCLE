@@ -80,8 +80,29 @@ impl KafkaServer {
     }
 }
 
+impl Inspector for KafkaServer {
+    fn containers(&self, sb: &SandboxId) -> Vec<Container> {
+        LogEngine::new(&self.host)
+            .list(sb, PREFIX)
+            .into_iter()
+            .map(|(key, _)| {
+                let name = key.strip_prefix(PREFIX).unwrap_or(&key).to_string();
+                Container::new(None, "kafka", ContainerKind::Stream, name, key)
+            })
+            .collect()
+    }
+
+    fn messages(&self, sb: &SandboxId, id: &str, limit: usize) -> Vec<InspectedMessage> {
+        LogEngine::new(&self.host).inspect(sb, id, limit)
+    }
+}
+
 #[async_trait::async_trait]
 impl WireServer for KafkaServer {
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(self)
+    }
+
     fn name(&self) -> &'static str {
         "kafka"
     }
@@ -1218,3 +1239,4 @@ use kafka_protocol::messages::offset_fetch_response::{
     OffsetFetchResponseTopic, OffsetFetchResponseTopics,
 };
 use kafka_protocol::messages::produce_response::{PartitionProduceResponse, TopicProduceResponse};
+use mcle_sdk::inspect::{Container, ContainerKind, InspectedMessage, Inspector};

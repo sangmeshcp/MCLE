@@ -4,6 +4,7 @@
 //! dead-letter queue after too many receives. Facades keep each queue's wire attributes in
 //! `Config::meta` (or their own records) and map these results to their wire shapes.
 
+use mcle_sdk::inspect::{InspectedMessage, MessageState};
 use mcle_sdk::{CloudError, Host, SandboxId, Store};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -372,6 +373,29 @@ impl QueueEngine {
             .collect())
     }
 
+    /// The newest `limit` messages in send order, whatever their state, for inspection.
+    /// Nothing is received, moved or written; the body is the stored string.
+    pub fn inspect(&self, sb: &SandboxId, key: &str, limit: usize) -> Vec<InspectedMessage> {
+        let mut all = self.browse(sb, key, 0, usize::MAX).unwrap_or_default();
+        let now = self.now();
+        all.drain(..all.len().saturating_sub(limit));
+        all.into_iter()
+            .map(|m| {
+                let mut out = InspectedMessage::new(m.id, m.body);
+                out.time = Some(m.sent);
+                out.receives = Some(m.receives);
+                out.state = Some(if m.visible_at <= now {
+                    MessageState::Visible
+                } else if m.receipt.is_some() {
+                    MessageState::InFlight
+                } else {
+                    MessageState::Delayed
+                });
+                out
+            })
+            .collect()
+    }
+
     /// Deletes the message last received with `receipt`. Returns false when no message holds
     /// it (already deleted, or received again since).
     pub fn delete(&self, sb: &SandboxId, key: &str, receipt: &str) -> Result<bool, QueueError> {
@@ -688,6 +712,37 @@ mod tests {
         host.clock.advance(Duration::seconds(31));
         assert_eq!(e.redrive(&sb(), "acct/dlq", None, None).unwrap(), 1);
         assert_eq!(e.receive(&sb(), Q, 1, None).unwrap()[0].receives, 1);
+    }
+
+    #[test]
+    fn inspection_changes_nothing() {
+        let (e, host) = engine();
+        let cfg = Config {
+            dead_letter: Some(DeadLetter {
+                queue: "acct/dlq".into(),
+                max_receives: 1,
+            }),
+            visibility: 5,
+            ..Default::default()
+        };
+        e.create(&sb(), Q, cfg).unwrap();
+        for body in ["a", "b", "c"] {
+            e.send(&sb(), Q, msg(body)).unwrap();
+        }
+        e.receive(&sb(), Q, 1, None).unwrap();
+        let before = host.state.export();
+        let seen = e.inspect(&sb(), Q, 2);
+        assert_eq!(seen[0].body, b"b");
+        assert_eq!(seen[1].body, b"c");
+        let first = e.inspect(&sb(), Q, 10).remove(0);
+        assert_eq!(first.state, Some(MessageState::InFlight));
+        assert_eq!(first.receives, Some(1));
+        host.clock.advance(Duration::seconds(6));
+        // Due for the dead-letter queue, but only a receive moves it.
+        assert_eq!(e.inspect(&sb(), Q, 10).len(), 3);
+        assert!(e.inspect(&sb(), "acct/dlq", 10).is_empty());
+        assert_eq!(host.state.export(), before);
+        assert!(e.inspect(&SandboxId("other".into()), Q, 10).is_empty());
     }
 
     #[test]

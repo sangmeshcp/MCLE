@@ -5,10 +5,12 @@ pub mod gen;
 
 use mcle_engine_crud::CrudEngine;
 use mcle_engine_queue::{Config, Message, NewMessage, QueueEngine, QueueError};
+use mcle_sdk::inspect::{Container, ContainerKind, InspectedMessage};
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, SandboxId, ServiceFacade, ServiceManifest,
 };
+use mcle_sdk::{CloudId, Inspector};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::OffsetDateTime;
@@ -552,6 +554,9 @@ impl ServiceFacade for Queues {
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
     }
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(self)
+    }
 
     async fn dispatch(
         &self,
@@ -565,6 +570,29 @@ impl ServiceFacade for Queues {
         let mut out = self.handle(ctx, meta.name, &input)?;
         out.headers.push(("x-ms-version".into(), VERSION.into()));
         Ok(out)
+    }
+}
+
+impl Inspector for Queues {
+    fn containers(&self, sb: &SandboxId) -> Vec<Container> {
+        self.queues
+            .list(sb, "azure-queue/")
+            .into_iter()
+            .map(|(key, _)| {
+                let name = key.rsplit('/').next().unwrap_or(&key).to_string();
+                Container::new(
+                    Some(CloudId::AZURE),
+                    "queue",
+                    ContainerKind::Queue,
+                    name,
+                    key,
+                )
+            })
+            .collect()
+    }
+
+    fn messages(&self, sb: &SandboxId, id: &str, limit: usize) -> Vec<InspectedMessage> {
+        self.queues.inspect(sb, id, limit)
     }
 }
 

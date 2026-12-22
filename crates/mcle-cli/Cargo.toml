@@ -19,7 +19,9 @@ http.workspace = true
 http-body-util.workspace = true
 hyper.workspace = true
 hyper-util.workspace = true
+serde.workspace = true
 serde_json.workspace = true
+async-trait.workspace = true
 mcle-bundle = { workspace = true, default-features = true }
 mcle-core.workspace = true
 mcle-engine-dbserver.workspace = true
@@ -46,6 +48,8 @@ cloud-oci = ["mcle-bundle/all-oci"]
 cloud-ibm = ["mcle-bundle/all-ibm"]
 
 [dev-dependencies]
+base64.workspace = true
+mcle-runtime.workspace = true
 mcle-testkit.workspace = true
 
 [package.metadata.binstall]

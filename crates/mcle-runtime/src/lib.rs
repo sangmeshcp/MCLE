@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 pub mod http;
+mod inspect;
 mod process;
 pub mod zip;
 
@@ -12,6 +13,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::sync::{Arc, OnceLock, RwLock};
 use std::time::{Duration, Instant};
 
+pub use inspect::Origin;
 pub use process::ProcessRuntime;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -192,6 +194,7 @@ pub struct Functions {
     pub mock: MockRuntime,
     process: ProcessRuntime,
     targets: RwLock<HashMap<String, Arc<TargetResolver>>>,
+    history: inspect::History,
 }
 
 impl Functions {
@@ -209,6 +212,7 @@ impl Functions {
                 mock: MockRuntime::default(),
                 process: ProcessRuntime::default(),
                 targets: RwLock::default(),
+                history: Default::default(),
             }
         })
     }

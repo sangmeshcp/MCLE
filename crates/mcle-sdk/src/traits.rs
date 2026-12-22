@@ -4,6 +4,7 @@ use crate::context::{Principal, RequestContext};
 use crate::crud::CrudShaper;
 use crate::error::CloudError;
 use crate::event::CloudEvent;
+use crate::inspect::Inspector;
 use crate::io::{OpInput, OpOutput, RequestHead};
 use crate::lro::LroOperation;
 use crate::manifest::ServiceManifest;
@@ -32,6 +33,10 @@ pub trait ServiceFacade: Send + Sync + 'static {
         op: OpId,
         input: OpInput,
     ) -> Result<OpOutput, CloudError>;
+    /// What this service holds that `/_mcle` can show.
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        None
+    }
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -126,6 +131,10 @@ pub trait WireServer: Send + Sync + 'static {
     fn name(&self) -> &'static str;
     fn default_port(&self) -> u16;
     async fn serve(&self, listener: std::net::TcpListener) -> Result<(), String>;
+    /// What this server's clients stored that `/_mcle` can show.
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        None
+    }
 }
 
 pub trait IdentityProvider: Send + Sync + 'static {

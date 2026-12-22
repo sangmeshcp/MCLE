@@ -200,6 +200,7 @@ pub(crate) async fn handle(
     secure: bool,
     peer: std::net::IpAddr,
 ) -> Response<Full<Bytes>> {
+    let started = std::time::Instant::now();
     let request_id = gw.host.ids.uuid().to_string();
     let Some(adapter) = crate::detect::detect(&gw.plugins.adapters, &head) else {
         return crate::internal::plain(404, "MCLE: no enabled cloud adapter matches this request");
@@ -213,7 +214,7 @@ pub(crate) async fn handle(
     if is_grpc(&head) {
         let method = head.path.trim_start_matches('/');
         let (service, op) = method.rsplit_once('/').unwrap_or(("<unknown>", method));
-        gw.coverage.record(CoverageEntry {
+        let entry = CoverageEntry {
             request_id: request_id.clone(),
             sandbox: sandbox.0.clone(),
             cloud: adapter.cloud().to_string(),
@@ -225,7 +226,8 @@ pub(crate) async fn handle(
             status: 200,
             iam: "n/a".into(),
             fault: None,
-        });
+        };
+        gw.record(entry, &principal.id, None, started);
         return to_response(
             grpc_unimplemented(method),
             adapter.request_id_header(),
@@ -321,7 +323,7 @@ pub(crate) async fn handle(
                 head.method, head.path, route_label
             ),
         );
-        gw.coverage.record(CoverageEntry {
+        let entry = CoverageEntry {
             request_id: request_id.clone(),
             sandbox: sandbox.0.clone(),
             cloud: adapter.cloud().to_string(),
@@ -333,7 +335,8 @@ pub(crate) async fn handle(
             status: err.http_status,
             iam: "n/a".into(),
             fault: None,
-        });
+        };
+        gw.record(entry, &principal.id, None, started);
         return to_response(
             adapter.render_error(&ctx, &protocol, &err),
             adapter.request_id_header(),
@@ -436,7 +439,7 @@ pub(crate) async fn handle(
     // an injected fault of the same kind is not.
     let unimplemented = !injected_error
         && matches!(&result, Err(e) if e.kind == mcle_sdk::error::ErrorKind::NotImplemented);
-    gw.coverage.record(CoverageEntry {
+    let entry = CoverageEntry {
         request_id: request_id.clone(),
         sandbox: sandbox.0.clone(),
         cloud: adapter.cloud().to_string(),
@@ -452,7 +455,11 @@ pub(crate) async fn handle(
         status,
         iam: outcome.label,
         fault: fault_label,
-    });
+    };
+    let logged = resource
+        .as_deref()
+        .filter(|_| !crate::requests::extracts_secret(&meta.resource));
+    gw.record(entry, &principal.id, logged, started);
     let out = match result {
         Ok(o) => adapter.render_output(&ctx, protocol, o),
         Err(e) => adapter.render_error(&ctx, protocol, &e),

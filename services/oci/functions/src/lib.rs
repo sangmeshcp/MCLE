@@ -8,10 +8,12 @@ use bytes::Bytes;
 use mcle_cloud_oci::ocid::{defaults, Kind, Ocids};
 use mcle_runtime::{Flavor, Functions as RuntimeFunctions, Invocation};
 use mcle_sdk::error::ErrorKind;
+use mcle_sdk::inspect::InspectedInvocation;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, ServiceFacade, ServiceManifest,
 };
+use mcle_sdk::{CloudId, Inspector, SandboxId};
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -41,11 +43,13 @@ static KINDS: [Kind; 2] = [
 /// Functions: applications and the functions deployed in them.
 pub struct Functions {
     ocids: Ocids,
+    host: Host,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Functions {
         ocids: Ocids::new(host),
+        host: host.clone(),
     })
 }
 
@@ -178,13 +182,16 @@ impl Functions {
             };
 
             if detached {
+                let origin = self.origin(&ctx.sandbox);
                 tokio::spawn(async move {
-                    let _ = RuntimeFunctions::global().invoke(&inv).await;
+                    let _ = RuntimeFunctions::global().invoke_in(origin, &inv).await;
                 });
                 return Ok(OpOutput::empty(202).with_header("fn-call-id", call));
             }
 
-            let out = RuntimeFunctions::global().invoke(&inv).await;
+            let out = RuntimeFunctions::global()
+                .invoke_in(self.origin(&ctx.sandbox), &inv)
+                .await;
             if let Some(err) = out.error {
                 return Err(CloudError::new(
                     ErrorKind::Internal,
@@ -312,6 +319,9 @@ impl ServiceFacade for Functions {
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
     }
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(self)
+    }
 
     async fn dispatch(
         &self,
@@ -323,5 +333,30 @@ impl ServiceFacade for Functions {
             .get(op.0 as usize)
             .ok_or_else(|| CloudError::internal("unknown op id"))?;
         self.handle(ctx, meta.name, &input).await
+    }
+}
+
+impl Functions {
+    fn origin(&self, sb: &SandboxId) -> mcle_runtime::Origin {
+        mcle_runtime::Origin {
+            sandbox: sb.clone(),
+            cloud: CloudId::OCI,
+            service: "functions",
+            time: self.host.clock.now(),
+        }
+    }
+}
+
+impl Inspector for Functions {
+    fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
+        mcle_runtime::Functions::global()
+            .history(&CloudId::OCI, "functions", sb)
+            .into_iter()
+            .map(|i| (i.function.clone(), i))
+            .collect()
+    }
+
+    fn forget(&self, sb: Option<&SandboxId>) {
+        mcle_runtime::Functions::global().forget_history(&CloudId::OCI, "functions", sb);
     }
 }

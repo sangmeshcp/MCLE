@@ -7,10 +7,12 @@ mod functions;
 
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
+use mcle_sdk::inspect::InspectedInvocation;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
 };
+use mcle_sdk::{CloudId, Inspector, SandboxId};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
@@ -50,11 +52,13 @@ const JOB_DEFAULTS: [Fill; 4] = [
 
 pub struct CodeEngine {
     records: Records,
+    host: Host,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(CodeEngine {
         records: Records::new(host),
+        host: host.clone(),
     })
 }
 
@@ -409,6 +413,9 @@ impl ServiceFacade for CodeEngine {
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
     }
+    fn inspector(&self) -> Option<&dyn Inspector> {
+        Some(self)
+    }
 
     async fn dispatch(
         &self,
@@ -438,5 +445,39 @@ impl ServiceFacade for CodeEngine {
             input: &input,
         };
         self.handle(&r, meta.name)
+    }
+}
+
+impl CodeEngine {
+    pub(crate) fn origin(&self, sb: &SandboxId) -> mcle_runtime::Origin {
+        mcle_runtime::Origin {
+            sandbox: sb.clone(),
+            cloud: CloudId::IBM,
+            service: "codeengine",
+            time: self.host.clock.now(),
+        }
+    }
+}
+
+impl Inspector for CodeEngine {
+    fn invocations(&self, sb: &SandboxId) -> Vec<(String, InspectedInvocation)> {
+        mcle_runtime::Functions::global()
+            .history(&CloudId::IBM, "codeengine", sb)
+            .into_iter()
+            .map(|i| {
+                (
+                    i.function
+                        .rsplit('/')
+                        .next()
+                        .unwrap_or_default()
+                        .to_string(),
+                    i,
+                )
+            })
+            .collect()
+    }
+
+    fn forget(&self, sb: Option<&SandboxId>) {
+        mcle_runtime::Functions::global().forget_history(&CloudId::IBM, "codeengine", sb);
     }
 }

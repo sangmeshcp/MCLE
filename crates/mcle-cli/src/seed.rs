@@ -41,9 +41,39 @@ pub fn parse_seed_file(path: &Path) -> Result<Value> {
 }
 
 /// Apply a single declarative seed file against `base_url` (e.g. `http://127.0.0.1:4700`).
-pub async fn apply_seed_file(base_url: &str, path: &Path) -> Result<()> {
+pub async fn apply_seed_file(base_url: &str, path: &Path, sandbox: Option<&str>) -> Result<()> {
     let doc = parse_seed_file(path)?;
-    apply_seed_value(base_url, &doc).await
+    apply_seed_value(base_url, &doc, sandbox).await
+}
+
+pub fn is_snapshot_hook(name: &str) -> bool {
+    name == "state.json" || name.ends_with(".state.json")
+}
+
+pub fn is_seed_hook(name: &str) -> bool {
+    name.ends_with(".seed.yaml")
+        || name.ends_with(".seed.yml")
+        || name.ends_with(".seed.json")
+        || name == "mcle.seed.yaml"
+        || name == "mcle.seed.yml"
+        || name == "mcle.seed.json"
+}
+
+/// The hooks in an init directory, in the order they run, with their lowercased names.
+pub fn init_hooks(dir: &Path) -> Result<Vec<(String, PathBuf)>> {
+    let mut entries: Vec<PathBuf> = std::fs::read_dir(dir)
+        .with_context(|| format!("reading --init-dir {}", dir.display()))?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.is_file())
+        .collect();
+    entries.sort();
+    Ok(entries
+        .into_iter()
+        .map(|p| {
+            let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("");
+            (name.to_ascii_lowercase(), p)
+        })
+        .collect())
 }
 
 /// Process all entries in `--init-dir` in deterministic sorted order:
@@ -56,33 +86,15 @@ pub async fn run_init_dir(
     env: &[(String, String)],
     dir: &Path,
 ) -> Result<()> {
-    let mut entries: Vec<PathBuf> = std::fs::read_dir(dir)
-        .with_context(|| format!("reading --init-dir {}", dir.display()))?
-        .filter_map(|e| e.ok().map(|e| e.path()))
-        .filter(|p| p.is_file())
-        .collect();
-    entries.sort();
-
-    for path in entries {
-        let name = path
-            .file_name()
-            .and_then(|n| n.to_str())
-            .unwrap_or("")
-            .to_ascii_lowercase();
-        if name == "state.json" || name.ends_with(".state.json") {
+    for (name, path) in init_hooks(dir)? {
+        if is_snapshot_hook(&name) {
             let raw = std::fs::read_to_string(&path)?;
             let doc: Value = serde_json::from_str(&raw)
                 .with_context(|| format!("parsing state snapshot {}", path.display()))?;
             let snap = mcle_persist::parse(doc).map_err(|e| anyhow!("{}: {e}", path.display()))?;
             mcle_persist::import(&*gw.host().state, snap);
-        } else if name.ends_with(".seed.yaml")
-            || name.ends_with(".seed.yml")
-            || name.ends_with(".seed.json")
-            || name == "mcle.seed.yaml"
-            || name == "mcle.seed.yml"
-            || name == "mcle.seed.json"
-        {
-            apply_seed_file(base_url, &path).await?;
+        } else if is_seed_hook(&name) {
+            apply_seed_file(base_url, &path, None).await?;
         } else if name.ends_with(".sh") {
             let status = tokio::process::Command::new("sh")
                 .arg(&path)
@@ -110,7 +122,23 @@ async fn expect_ok(label: &str, resp: Result<(u16, String)>) -> Result<()> {
     bail!("seed {label} failed (HTTP {status}): {body}");
 }
 
-pub async fn apply_seed_value(base_url: &str, doc: &Value) -> Result<()> {
+/// Sends one seed request, in `sandbox` when given whatever the document's headers say.
+async fn send(
+    sandbox: Option<&str>,
+    method: &str,
+    url: &str,
+    headers: &[(String, String)],
+    body: Vec<u8>,
+) -> Result<(u16, String)> {
+    let mut headers = headers.to_vec();
+    if let Some(id) = sandbox {
+        headers.retain(|(k, _)| !k.eq_ignore_ascii_case("x-mcle-sandbox"));
+        headers.push(("x-mcle-sandbox".into(), id.into()));
+    }
+    client::request(method, url, &headers, body).await
+}
+
+pub async fn apply_seed_value(base_url: &str, doc: &Value, sandbox: Option<&str>) -> Result<()> {
     let base = base_url.trim_end_matches('/');
 
     // 1. AWS declarative shortcuts
@@ -130,7 +158,8 @@ pub async fn apply_seed_value(base_url: &str, doc: &Value) -> Result<()> {
                 }
                 expect_ok(
                     &format!("aws bucket `{name}`"),
-                    client::request(
+                    send(
+                        sandbox,
                         "PUT",
                         &format!("{base}/{name}"),
                         &[("authorization".into(), AWS_AUTH_S3.into())],
@@ -148,7 +177,8 @@ pub async fn apply_seed_value(base_url: &str, doc: &Value) -> Result<()> {
                         }
                         expect_ok(
                             &format!("aws object `{name}/{key}`"),
-                            client::request(
+                            send(
+                                sandbox,
                                 "PUT",
                                 &format!("{base}/{name}/{}", encode_s3_key(key)),
                                 &[
@@ -174,7 +204,8 @@ pub async fn apply_seed_value(base_url: &str, doc: &Value) -> Result<()> {
                 let payload = json!({ "Name": name, "SecretString": value }).to_string();
                 expect_ok(
                     &format!("aws secret `{name}`"),
-                    client::request(
+                    send(
+                        sandbox,
                         "POST",
                         &format!("{base}/"),
                         &[
@@ -206,7 +237,8 @@ pub async fn apply_seed_value(base_url: &str, doc: &Value) -> Result<()> {
                 .to_string();
                 expect_ok(
                     &format!("aws parameter `{name}`"),
-                    client::request(
+                    send(
+                        sandbox,
                         "POST",
                         &format!("{base}/"),
                         &[
@@ -235,7 +267,8 @@ pub async fn apply_seed_value(base_url: &str, doc: &Value) -> Result<()> {
                 let payload = json!({ "QueueName": name }).to_string();
                 expect_ok(
                     &format!("aws queue `{name}`"),
-                    client::request(
+                    send(
+                        sandbox,
                         "POST",
                         &format!("{base}/"),
                         &[
@@ -264,7 +297,8 @@ pub async fn apply_seed_value(base_url: &str, doc: &Value) -> Result<()> {
                 let form = format!("Action=CreateTopic&Name={name}&Version=2010-03-31");
                 expect_ok(
                     &format!("aws topic `{name}`"),
-                    client::request(
+                    send(
+                        sandbox,
                         "POST",
                         &format!("{base}/"),
                         &[
@@ -308,7 +342,7 @@ pub async fn apply_seed_value(base_url: &str, doc: &Value) -> Result<()> {
             };
             expect_ok(
                 &format!("request #{idx} ({method} {path})"),
-                client::request(method, &url, &headers, body).await,
+                send(sandbox, method, &url, &headers, body).await,
             )
             .await?;
         }

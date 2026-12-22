@@ -1,5 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
+use base64::{engine::general_purpose::STANDARD as B64, Engine as _};
 use mcle_core::CoreOptions;
 use mcle_gateway::GatewayConfig;
 use mcle_sdk::IamMode;
@@ -761,4 +762,280 @@ curl -sf -X POST "$MCLE_ENDPOINT/" \
     assert_eq!(status.code(), Some(0));
 
     std::fs::remove_dir_all(dir).ok();
+}
+
+#[tokio::test]
+async fn requests_are_sandbox_scoped_and_hold_no_secrets() {
+    let s = all(IamMode::Audit).await;
+    let one = ("x-mcle-sandbox", "one");
+    let auth = (
+        "authorization",
+        "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/secretsmanager/aws4_request, \
+         SignedHeaders=host, Signature=sig456",
+    );
+    s.request(
+        "POST",
+        "/",
+        &[SM_CREATE, JSON11, one, auth],
+        r#"{"Name":"db","SecretString":"hunter2"}"#,
+    )
+    .await;
+    s.request(
+        "POST",
+        "/?X-Amz-Signature=sig123",
+        &[("x-amz-target", "secretsmanager.ListSecrets"), JSON11, one],
+        "{}",
+    )
+    .await;
+    s.request("POST", "/", &[SM_CREATE, JSON11], r#"{"Name":"other"}"#)
+        .await;
+
+    let get = |path: &'static str, sandbox: &'static str| {
+        let s = &s;
+        async move {
+            s.request("GET", path, &[("x-mcle-sandbox", sandbox)], "")
+                .await
+        }
+    };
+    let log = get("/_mcle/requests", "one").await;
+    let text = log.text();
+    for secret in ["hunter2", "sig123", "sig456", "AKID", "Signature", "other"] {
+        assert!(!text.contains(secret), "{secret} in {text}");
+    }
+    let rows = log.json();
+    let ops: Vec<&str> = rows
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["op"].as_str().unwrap())
+        .collect();
+    assert_eq!(ops, ["CreateSecret", "ListSecrets"]);
+    assert_eq!(rows[0]["level"], "L2");
+    assert_eq!(rows[0]["status"], 200);
+    assert!(rows[0]["principal"].as_str().unwrap().starts_with("arn:"));
+    assert_eq!(
+        get("/_mcle/requests", "default")
+            .await
+            .json()
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    let filtered = get("/_mcle/requests?op=ListSecrets&limit=1", "one").await;
+    assert_eq!(filtered.json().as_array().unwrap().len(), 1);
+    assert_eq!(get("/_mcle/requests?nope=1", "one").await.status, 400);
+    assert_eq!(get("/_mcle/mailbox", "one").await.json(), json!([]));
+
+    s.request("POST", "/_mcle/reset", &[one], "").await;
+    assert_eq!(get("/_mcle/requests", "one").await.json(), json!([]));
+    // Without a host binary there is nothing to seed with.
+    assert_eq!(
+        s.request("POST", "/_mcle/seed", &[], "{}").await.status,
+        501
+    );
+    assert_eq!(
+        s.request("POST", "/_mcle/reset?init=1", &[], "")
+            .await
+            .status,
+        501
+    );
+}
+
+#[tokio::test]
+async fn inspecting_messages_consumes_nothing() {
+    let s = all(IamMode::Off).await;
+    let one = ("x-mcle-sandbox", "msg");
+    let sqs = |op: &'static str, body: Value| {
+        let s = &s;
+        async move {
+            let target = format!("AmazonSQS.{op}");
+            let h = [
+                ("x-amz-target", target.as_str()),
+                ("content-type", "application/x-amz-json-1.0"),
+                one,
+            ];
+            s.request("POST", "/", &h, body.to_string()).await.json()
+        }
+    };
+    let url = sqs("CreateQueue", json!({"QueueName": "jobs"})).await["QueueUrl"].clone();
+    for body in ["first", "second"] {
+        sqs(
+            "SendMessage",
+            json!({"QueueUrl": url, "MessageBody": body,
+                   "MessageAttributes": {"kind": {"DataType": "String", "StringValue": "test"}}}),
+        )
+        .await;
+    }
+    let inspect = |path: &'static str, sandbox: &'static str| {
+        let s = &s;
+        async move {
+            s.request("GET", path, &[("x-mcle-sandbox", sandbox)], "")
+                .await
+                .json()
+        }
+    };
+    let seen = inspect("/_mcle/messages?cloud=aws&service=sqs&name=jobs", "msg").await;
+    assert_eq!(seen[0]["body"], "first");
+    assert_eq!(seen[0]["state"], "visible");
+    assert_eq!(seen[0]["receives"], 0);
+    assert_eq!(seen[0]["attributes"]["kind"], "test");
+    assert_eq!(seen[1]["body"], "second");
+    assert_eq!(
+        inspect("/_mcle/messages?limit=1", "msg").await[0]["body"],
+        "second"
+    );
+    assert_eq!(inspect("/_mcle/messages", "default").await, json!([]));
+
+    // Both messages are still there for the consumer, on their first receive.
+    let got = sqs(
+        "ReceiveMessage",
+        json!({"QueueUrl": url, "MaxNumberOfMessages": 10,
+               "AttributeNames": ["All"]}),
+    )
+    .await;
+    let got = got["Messages"].as_array().unwrap();
+    assert_eq!(got.len(), 2, "{got:?}");
+    assert_eq!(got[0]["Attributes"]["ApproximateReceiveCount"], "1");
+    let seen = inspect("/_mcle/messages", "msg").await;
+    assert_eq!(seen[0]["state"], "in_flight");
+    assert!(!seen
+        .to_string()
+        .contains(got[0]["ReceiptHandle"].as_str().unwrap()));
+
+    // Pub/Sub, through a subscription.
+    let base = "/v1/projects/p";
+    let gcp = |method: &'static str, path: String, body: Value| {
+        let s = &s;
+        async move {
+            s.json(method, &path, &[("x-mcle-cloud", "gcp"), one], &body)
+                .await
+                .json()
+        }
+    };
+    gcp("PUT", format!("{base}/topics/t"), json!({})).await;
+    gcp(
+        "PUT",
+        format!("{base}/subscriptions/sub"),
+        json!({"topic": "projects/p/topics/t"}),
+    )
+    .await;
+    gcp(
+        "POST",
+        format!("{base}/topics/t:publish"),
+        json!({"messages": [{"data": "aGVsbG8=", "attributes": {"a": "1"}}]}),
+    )
+    .await;
+    let seen = inspect("/_mcle/messages?service=pubsub", "msg").await;
+    assert_eq!(
+        (
+            &seen[0]["name"],
+            &seen[0]["body"],
+            &seen[0]["attributes"]["a"]
+        ),
+        (&json!("sub"), &json!("hello"), &json!("1")),
+        "{seen}"
+    );
+    let pulled = gcp(
+        "POST",
+        format!("{base}/subscriptions/sub:pull"),
+        json!({"maxMessages": 10}),
+    )
+    .await;
+    assert_eq!(pulled["receivedMessages"][0]["message"]["data"], "aGVsbG8=");
+
+    // Kinesis records stay readable, and a reset clears them.
+    let kinesis = |op: &'static str, body: Value| {
+        let s = &s;
+        async move {
+            let target = format!("Kinesis_20131202.{op}");
+            let h = [("x-amz-target", target.as_str()), JSON11, one];
+            s.request("POST", "/", &h, body.to_string()).await.status
+        }
+    };
+    assert_eq!(
+        kinesis("CreateStream", json!({"StreamName": "ev", "ShardCount": 1})).await,
+        200
+    );
+    assert_eq!(
+        kinesis(
+            "PutRecord",
+            json!({"StreamName": "ev", "PartitionKey": "k1", "Data": "aGk="})
+        )
+        .await,
+        200
+    );
+    let seen = inspect("/_mcle/messages?service=kinesis", "msg").await;
+    assert_eq!(
+        (&seen[0]["kind"], &seen[0]["body"], &seen[0]["offset"]),
+        (&json!("stream"), &json!("hi"), &json!(0)),
+        "{seen}"
+    );
+    s.request("POST", "/_mcle/reset", &[one], "").await;
+    assert_eq!(inspect("/_mcle/messages", "msg").await, json!([]));
+    assert_eq!(
+        s.request("GET", "/_mcle/messages?nope=1", &[], "")
+            .await
+            .status,
+        400
+    );
+}
+
+const LAMBDA_AUTH: &str = "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20260101/us-east-1/lambda/aws4_request, SignedHeaders=host, Signature=mcle";
+
+#[tokio::test]
+async fn invocations_are_captured_per_sandbox() {
+    let s = all(IamMode::Off).await;
+    let one = ("x-mcle-sandbox", "fn");
+    let lambda = |method: &'static str, path: &'static str, body: Value| {
+        let s = &s;
+        async move {
+            s.json(method, path, &[one, ("authorization", LAMBDA_AUTH)], &body)
+                .await
+        }
+    };
+    let source =
+        "def handler(e, c):\n    print('seen', e['n'])\n    return {'double': e['n'] * 2}\n";
+    let created = lambda(
+        "POST",
+        "/2015-03-31/functions",
+        json!({"FunctionName": "double", "Runtime": "python3.12", "Handler": "app.handler",
+               "Role": "arn:aws:iam::000000000000:role/r",
+               "Environment": {"Variables": {"DB_PASSWORD": "hunter2"}},
+               "Code": {"ZipFile": B64.encode(mcle_runtime::zip::stored(&[("app.py", source.as_bytes())]))}}),
+    )
+    .await;
+    assert_eq!(created.status, 201, "{}", created.text());
+    let called = lambda(
+        "POST",
+        "/2015-03-31/functions/double/invocations",
+        json!({"n": 21}),
+    )
+    .await;
+    assert_eq!(called.json()["double"], 42, "{}", called.text());
+
+    let get = |sandbox: &'static str| {
+        let s = &s;
+        async move {
+            s.request(
+                "GET",
+                "/_mcle/invocations?cloud=aws&service=lambda&name=double",
+                &[("x-mcle-sandbox", sandbox)],
+                "",
+            )
+            .await
+        }
+    };
+    let seen = get("fn").await;
+    assert!(!seen.text().contains("hunter2"));
+    let seen = seen.json();
+    assert_eq!(seen.as_array().unwrap().len(), 1, "{seen}");
+    assert_eq!(seen[0]["name"], "double");
+    assert_eq!(seen[0]["payload"], r#"{"n":21}"#);
+    assert_eq!(seen[0]["result"], r#"{"double": 42}"#);
+    assert_eq!(seen[0]["error"], Value::Null);
+    assert!(seen[0]["logs"].as_str().unwrap().contains("seen 21"));
+    assert_eq!(get("default").await.json(), json!([]));
+    s.request("POST", "/_mcle/reset", &[one], "").await;
+    assert_eq!(get("fn").await.json(), json!([]));
 }
