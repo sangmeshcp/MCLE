@@ -171,6 +171,8 @@ Measured with release builds on a 4-core Linux machine, before and after these c
 | First gRPC call | | about 10 ms |
 
 The RSS cost of first use (8 MB) is above the 5 MB first estimated, and within the 80 MB target.
+These were measured with Secret Manager, Pub/Sub and Firestore. The later services add 164 kB
+of descriptors (102 kB to 266 kB); they were not measured again.
 
 The descriptor pool is built on the first gRPC request, so start-up does not pay for it.
 `mcle-grpc` is not feature-gated: the gateway always depends on it, and the descriptors are part
