@@ -1,0 +1,820 @@
+use crate::graph::Slot;
+use crate::model::*;
+use crate::provider::{Loader, ResourceProvider, Template};
+use mcle_sdk::{CloudId, Host, Principal, SandboxId, Scope, Store};
+use serde_json::Value;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::sync::{Arc, Mutex, MutexGuard, RwLock};
+use time::format_description::well_known::Rfc3339;
+
+const STACKS: &str = "stack-stacks";
+const EVENTS: &str = "stack-events";
+const CHANGE_SETS: &str = "stack-changesets";
+
+pub struct NewStack {
+    pub id: String,
+    pub name: String,
+    pub scope: Scope,
+    pub source: Value,
+    pub extra: Value,
+    pub settings: Value,
+    pub principal: Principal,
+    pub depth: u8,
+}
+
+pub struct Update {
+    pub source: Value,
+    pub extra: Value,
+    pub principal: Principal,
+    pub depth: u8,
+    pub on_failure: OnFailure,
+}
+
+pub struct StackEngine {
+    pub(crate) host: Host,
+    pub(crate) cloud: CloudId,
+    dialect: &'static str,
+    pub(crate) loader: Arc<dyn Loader>,
+    providers: RwLock<BTreeMap<String, Arc<dyn ResourceProvider>>>,
+    /// The run driving each stack, by sandbox and stack id.
+    running: Mutex<HashMap<(SandboxId, String), u64>>,
+    runs: std::sync::atomic::AtomicU64,
+    /// Serialises checking a stack's status and starting the next operation on it.
+    gate: Mutex<()>,
+}
+
+fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(|p| p.into_inner())
+}
+
+fn store<T: serde::Serialize + serde::de::DeserializeOwned>(
+    host: &Host,
+    ns: &'static str,
+) -> Store<T> {
+    Store::new(host.state.clone(), ns)
+}
+
+fn busy(s: &Stack) -> StackError {
+    StackError::new(format!(
+        "Stack:{} is in {} state and can not be updated.",
+        s.id,
+        s.status.as_str()
+    ))
+}
+
+impl StackEngine {
+    /// `dialect` keeps one facade's stacks apart from another's.
+    pub fn new(
+        host: &Host,
+        cloud: CloudId,
+        dialect: &'static str,
+        loader: Arc<dyn Loader>,
+    ) -> Arc<Self> {
+        Arc::new(StackEngine {
+            host: host.clone(),
+            cloud,
+            dialect,
+            loader,
+            providers: RwLock::default(),
+            running: Mutex::default(),
+            runs: Default::default(),
+            gate: Mutex::default(),
+        })
+    }
+
+    pub fn register(&self, type_name: &str, provider: Arc<dyn ResourceProvider>) {
+        if let Ok(mut p) = self.providers.write() {
+            p.insert(type_name.to_string(), provider);
+        }
+    }
+
+    /// The provider of a type; a name ending in `*` covers its prefix.
+    pub fn provider(&self, type_name: &str) -> Option<Arc<dyn ResourceProvider>> {
+        let p = self.providers.read().ok()?;
+        p.get(type_name)
+            .or_else(|| {
+                p.iter()
+                    .find(|(k, _)| {
+                        k.strip_suffix('*')
+                            .is_some_and(|x| type_name.starts_with(x))
+                    })
+                    .map(|(_, v)| v)
+            })
+            .cloned()
+    }
+
+    pub(crate) fn now(&self) -> String {
+        self.host.clock.now().format(&Rfc3339).unwrap_or_default()
+    }
+
+    fn key(&self, id: &str) -> String {
+        format!("{}/{id}", self.dialect)
+    }
+
+    pub fn get(&self, sb: &SandboxId, id: &str) -> Option<Stack> {
+        store(&self.host, STACKS).get(sb, &self.key(id))
+    }
+
+    pub fn list(&self, sb: &SandboxId) -> Vec<Stack> {
+        store(&self.host, STACKS)
+            .list(sb, &self.key(""))
+            .into_iter()
+            .map(|(_, s)| s)
+            .collect()
+    }
+
+    /// The stack of that name which has not been deleted.
+    pub fn find(&self, sb: &SandboxId, scope: &Scope, name: &str) -> Option<Stack> {
+        self.list(sb).into_iter().find(|s| {
+            s.name == name
+                && s.scope.as_ref() == Some(scope)
+                && s.status != StackStatus::DeleteComplete
+        })
+    }
+
+    /// Writes a stack this caller owns; `false` when something else wrote it since.
+    pub(crate) fn save(&self, sb: &SandboxId, s: &mut Stack) -> bool {
+        let stacks: Store<Stack> = store(&self.host, STACKS);
+        let key = self.key(&s.id);
+        let Some(stored) = stacks.get(sb, &key) else {
+            return false;
+        };
+        if stored.seq != s.seq {
+            return false;
+        }
+        s.seq += 1;
+        s.settings = stored.settings;
+        s.cancel |= stored.cancel;
+        stacks.put(sb, &key, s).is_ok()
+    }
+
+    fn put_new(&self, sb: &SandboxId, s: &Stack) -> Result<(), StackError> {
+        store(&self.host, STACKS)
+            .put(sb, &self.key(&s.id), s)
+            .map_err(|e| StackError::new(e.message))
+    }
+
+    /// Changes facade settings without disturbing an operation under way.
+    pub fn set_settings(&self, sb: &SandboxId, id: &str, settings: Value) {
+        let _g = lock(&self.gate);
+        if let Some(mut s) = self.get(sb, id) {
+            s.settings = settings;
+            let _ = self.put_new(sb, &s);
+        }
+    }
+
+    pub(crate) fn event(
+        &self,
+        sb: &SandboxId,
+        s: &mut Stack,
+        (logical_id, type_name, physical_id): (&str, &str, &str),
+        status: &str,
+        reason: &str,
+    ) {
+        s.events += 1;
+        let e = StackEvent {
+            id: self.host.ids.uuid().to_string(),
+            time: self.now(),
+            logical_id: logical_id.into(),
+            physical_id: physical_id.into(),
+            type_name: type_name.into(),
+            status: status.into(),
+            reason: reason.into(),
+        };
+        let key = format!("{}\n{:010}", self.key(&s.id), s.events);
+        let _ = store(&self.host, EVENTS).put(sb, &key, &e);
+    }
+
+    pub(crate) fn status(
+        &self,
+        sb: &SandboxId,
+        s: &mut Stack,
+        status: StackStatus,
+        reason: impl Into<String>,
+    ) {
+        s.status = status;
+        s.reason = reason.into();
+        let (name, id, reason) = (s.name.clone(), s.id.clone(), s.reason.clone());
+        self.event(
+            sb,
+            s,
+            (&name, self.loader.stack_type(), &id),
+            &status.as_str(),
+            &reason,
+        );
+    }
+
+    /// Oldest first.
+    pub fn events(&self, sb: &SandboxId, id: &str) -> Vec<StackEvent> {
+        store(&self.host, EVENTS)
+            .list(sb, &format!("{}\n", self.key(id)))
+            .into_iter()
+            .map(|(_, e)| e)
+            .collect()
+    }
+
+    /// Exports of live stacks in `scope`: name to value and the exporting stack's id.
+    pub fn exports(&self, sb: &SandboxId, scope: &Scope) -> BTreeMap<String, (Value, String)> {
+        self.list(sb)
+            .into_iter()
+            .filter(|s| s.scope.as_ref() == Some(scope) && s.status != StackStatus::DeleteComplete)
+            .flat_map(|s| {
+                let id = s.id;
+                s.outputs
+                    .into_iter()
+                    .filter_map(move |o| Some((o.export?, (o.value, id.clone()))))
+            })
+            .collect()
+    }
+
+    /// Names of the live stacks that import `export`.
+    pub fn importers(&self, sb: &SandboxId, scope: &Scope, export: &str) -> Vec<String> {
+        self.list(sb)
+            .into_iter()
+            .filter(|s| {
+                s.scope.as_ref() == Some(scope)
+                    && s.status != StackStatus::DeleteComplete
+                    && s.imports.iter().any(|i| i == export)
+            })
+            .map(|s| s.name)
+            .collect()
+    }
+
+    fn template(&self, sb: &SandboxId, s: &Stack) -> Result<Arc<dyn Template>, StackError> {
+        self.loader.load(sb, s)
+    }
+
+    /// The declarations of `template`, checked: every type known, every property supported and
+    /// the dependencies acyclic. Nothing is created unless this passes.
+    pub fn check(&self, template: &dyn Template) -> Result<Vec<ResourceDecl>, StackError> {
+        let decls = template.resources();
+        let unknown: BTreeSet<&str> = decls
+            .iter()
+            .filter(|d| self.provider(&d.type_name).is_none())
+            .map(|d| d.type_name.as_str())
+            .collect();
+        if !unknown.is_empty() {
+            return Err(StackError::new(format!(
+                "Template format error: Unrecognized resource types: [{}]",
+                unknown.into_iter().collect::<Vec<_>>().join(", ")
+            )));
+        }
+        for d in &decls {
+            if let Some(p) = self.provider(&d.type_name) {
+                p.validate(&d.properties).map_err(|e| StackError {
+                    message: format!("Resource {}: {}", d.logical_id, e.message),
+                    ..e
+                })?;
+            }
+        }
+        let ids: BTreeSet<&str> = decls.iter().map(|d| d.logical_id.as_str()).collect();
+        for d in &decls {
+            if let Some(missing) = d.depends_on.iter().find(|x| !ids.contains(x.as_str())) {
+                return Err(StackError::new(format!(
+                    "Template format error: Unresolved resource dependencies [{missing}] in the \
+                     Resources block of the template"
+                )));
+            }
+        }
+        let mut done: BTreeSet<&str> = BTreeSet::new();
+        loop {
+            let ready: Vec<&str> = decls
+                .iter()
+                .filter(|d| !done.contains(d.logical_id.as_str()))
+                .filter(|d| d.depends_on.iter().all(|x| done.contains(x.as_str())))
+                .map(|d| d.logical_id.as_str())
+                .collect();
+            if ready.is_empty() {
+                break;
+            }
+            done.extend(ready);
+        }
+        let stuck: Vec<&str> = ids.difference(&done).copied().collect();
+        if !stuck.is_empty() {
+            return Err(StackError::new(format!(
+                "Circular dependency between resources: [{}]",
+                stuck.join(", ")
+            )));
+        }
+        Ok(decls)
+    }
+
+    /// What deploying `source` would do to `current`, computed without calling anything.
+    pub fn plan(
+        &self,
+        sb: &SandboxId,
+        current: &Stack,
+        source: &Value,
+        extra: &Value,
+    ) -> Result<Vec<Change>, StackError> {
+        let mut next = current.clone();
+        next.source = source.clone();
+        next.extra = extra.clone();
+        let template = self.template(sb, &next)?;
+        let decls = self.check(&*template)?;
+        let physicals: BTreeMap<String, Physical> = current
+            .resources
+            .iter()
+            .filter_map(|(k, r)| Some((k.clone(), r.physical.clone()?)))
+            .collect();
+        let mut changes = Vec::new();
+        let mut moved: BTreeSet<String> = BTreeSet::new();
+        let mut left: Vec<&ResourceDecl> = decls.iter().collect();
+        while !left.is_empty() {
+            let i = left
+                .iter()
+                .position(|d| {
+                    d.depends_on
+                        .iter()
+                        .all(|x| !left.iter().any(|o| &o.logical_id == x))
+                })
+                .unwrap_or(0);
+            let d = left.remove(i);
+            let cur = current
+                .resources
+                .get(&d.logical_id)
+                .filter(|r| r.physical.is_some());
+            let change = |action, replacement| Change {
+                action,
+                logical_id: d.logical_id.clone(),
+                physical_id: cur.and_then(|r| r.physical.as_ref()).map(|p| p.id.clone()),
+                type_name: d.type_name.clone(),
+                replacement,
+            };
+            let Some(cur) = cur else {
+                moved.insert(d.logical_id.clone());
+                changes.push(change(ChangeAction::Add, None));
+                continue;
+            };
+            if cur.decl.type_name != d.type_name {
+                moved.insert(d.logical_id.clone());
+                changes.push(change(ChangeAction::Modify, Some(Some(true))));
+                continue;
+            }
+            let Some(provider) = self.provider(&d.type_name) else {
+                continue;
+            };
+            // A reference to a resource that gets a new id has no value yet.
+            let follows = template.references(d).iter().any(|x| moved.contains(x));
+            let resolved = template.resolve(&d.properties, &physicals);
+            let policy =
+                cur.decl.deletion != d.deletion || cur.decl.update_replace != d.update_replace;
+            let replacement = match resolved {
+                Ok(v) if !follows => match provider.impact(&cur.applied, &v) {
+                    _ if v == cur.applied => (policy).then_some(Some(false)),
+                    Impact::NoChange => (policy).then_some(Some(false)),
+                    Impact::InPlace => Some(Some(false)),
+                    Impact::Replace => Some(Some(true)),
+                },
+                _ if !follows && cur.decl.properties == d.properties => {
+                    policy.then_some(Some(false))
+                }
+                _ => Some(None),
+            };
+            if let Some(r) = replacement {
+                if r != Some(false) {
+                    moved.insert(d.logical_id.clone());
+                }
+                changes.push(change(ChangeAction::Modify, Some(r)));
+            }
+        }
+        for (id, r) in &current.resources {
+            if r.physical.is_some() && !decls.iter().any(|d| &d.logical_id == id) {
+                changes.push(Change {
+                    action: ChangeAction::Remove,
+                    logical_id: id.clone(),
+                    physical_id: r.physical.as_ref().map(|p| p.id.clone()),
+                    type_name: r.decl.type_name.clone(),
+                    replacement: None,
+                });
+            }
+        }
+        Ok(changes)
+    }
+
+    fn blank(&self, new: NewStack) -> Stack {
+        Stack {
+            id: new.id,
+            name: new.name,
+            scope: Some(new.scope),
+            source: new.source,
+            extra: new.extra,
+            settings: new.settings,
+            principal: new.principal,
+            depth: new.depth,
+            created: self.now(),
+            ..Default::default()
+        }
+    }
+
+    fn name_free(&self, sb: &SandboxId, scope: &Scope, name: &str) -> Result<(), StackError> {
+        match self.find(sb, scope, name) {
+            Some(_) => Err(StackError::new(format!("Stack [{name}] already exists"))
+                .with_code("AlreadyExistsException")),
+            None => Ok(()),
+        }
+    }
+
+    /// A stack that exists only to hold the change sets of its first deployment.
+    pub fn review(&self, sb: &SandboxId, new: NewStack) -> Result<Stack, StackError> {
+        let _g = lock(&self.gate);
+        self.name_free(sb, &new.scope, &new.name)?;
+        let mut s = self.blank(new);
+        s.source = Value::Null;
+        self.put_new(sb, &s)?;
+        self.status(sb, &mut s, StackStatus::ReviewInProgress, "User Initiated");
+        self.put_new(sb, &s)?;
+        Ok(s)
+    }
+
+    pub fn create(
+        self: &Arc<Self>,
+        sb: &SandboxId,
+        new: NewStack,
+        on_failure: OnFailure,
+    ) -> Result<Stack, StackError> {
+        let g = lock(&self.gate);
+        self.name_free(sb, &new.scope, &new.name)?;
+        let mut s = self.blank(new);
+        let template = self.template(sb, &s)?;
+        let decls = self.check(&*template)?;
+        self.put_new(sb, &s)?;
+        s.on_failure = Some(on_failure);
+        self.begin_deploy(&mut s, decls, &*template);
+        s.revision = 1;
+        self.status(sb, &mut s, StackStatus::CreateInProgress, "User Initiated");
+        s.seq += 1;
+        self.put_new(sb, &s)?;
+        drop(g);
+        self.spawn(sb, &s.id);
+        Ok(s)
+    }
+
+    fn begin_deploy(&self, s: &mut Stack, decls: Vec<ResourceDecl>, template: &dyn Template) {
+        for d in decls {
+            let r = s.resources.entry(d.logical_id.clone()).or_default();
+            // A resource left behind by a failed create holds no usable state.
+            r.decl = d;
+            r.reset_call();
+        }
+        s.imports = template.imports();
+        s.cancel = false;
+        s.retain.clear();
+    }
+
+    pub fn update(
+        self: &Arc<Self>,
+        sb: &SandboxId,
+        id: &str,
+        update: Update,
+    ) -> Result<Stack, StackError> {
+        use StackStatus::*;
+        let g = lock(&self.gate);
+        let mut s = self.require(sb, id)?;
+        let first = s.status == ReviewInProgress;
+        if !first
+            && !matches!(
+                s.status,
+                CreateComplete
+                    | CreateFailed
+                    | UpdateComplete
+                    | UpdateFailed
+                    | UpdateRollbackComplete
+            )
+        {
+            return Err(busy(&s));
+        }
+        let previous = (!first).then(|| Snapshot {
+            source: s.source.clone(),
+            resources: s
+                .resources
+                .iter()
+                .filter(|(_, r)| r.physical.is_some())
+                .map(|(k, r)| (k.clone(), r.clone()))
+                .collect(),
+            outputs: s.outputs.clone(),
+            imports: s.imports.clone(),
+            extra: s.extra.clone(),
+        });
+        s.source = update.source;
+        s.extra = update.extra;
+        let template = self.template(sb, &s)?;
+        let decls = self.check(&*template)?;
+        // A removed resource stays until the update has succeeded.
+        s.resources
+            .retain(|k, r| r.physical.is_some() || decls.iter().any(|d| &d.logical_id == k));
+        for r in s.resources.values_mut() {
+            r.reset_call();
+        }
+        s.previous = previous;
+        s.principal = update.principal;
+        s.depth = update.depth;
+        s.on_failure = Some(update.on_failure);
+        self.begin_deploy(&mut s, decls, &*template);
+        s.revision += 1;
+        s.updated = Some(self.now());
+        let status = if first {
+            CreateInProgress
+        } else {
+            UpdateInProgress
+        };
+        self.status(sb, &mut s, status, "User Initiated");
+        s.seq += 1;
+        self.put_new(sb, &s)?;
+        drop(g);
+        self.spawn(sb, id);
+        Ok(s)
+    }
+
+    fn require(&self, sb: &SandboxId, id: &str) -> Result<Stack, StackError> {
+        self.get(sb, id)
+            .ok_or_else(|| StackError::new(format!("Stack with id {id} does not exist")))
+    }
+
+    /// Deletes a stack's resources, except those named in `retain` and those whose policy
+    /// keeps them. An operation under way is abandoned.
+    pub fn delete(
+        self: &Arc<Self>,
+        sb: &SandboxId,
+        id: &str,
+        principal: Principal,
+        depth: u8,
+        retain: Vec<String>,
+    ) -> Result<(), StackError> {
+        use StackStatus::*;
+        let g = lock(&self.gate);
+        let mut s = self.require(sb, id)?;
+        if matches!(s.status, DeleteComplete | DeleteInProgress) {
+            return Ok(());
+        }
+        if !retain.is_empty() && s.status != DeleteFailed {
+            return Err(StackError::new(format!(
+                "Invalid operation on stack in {} state: resources can be retained only after a \
+                 delete failed",
+                s.status.as_str()
+            )));
+        }
+        if let Some(scope) = &s.scope {
+            for o in &s.outputs {
+                let Some(export) = &o.export else { continue };
+                let users = self.importers(sb, scope, export);
+                if !users.is_empty() {
+                    return Err(StackError::new(format!(
+                        "Export {export} cannot be deleted as it is in use by {}",
+                        users.join(", ")
+                    )));
+                }
+            }
+        }
+        s.principal = principal;
+        s.depth = depth;
+        s.on_failure = None;
+        s.revision += 1;
+        s.cancel = false;
+        s.retain = retain;
+        self.enter_teardown(&mut s);
+        self.status(sb, &mut s, DeleteInProgress, "User Initiated");
+        s.seq += 1;
+        self.put_new(sb, &s)?;
+        drop(g);
+        self.spawn(sb, id);
+        Ok(())
+    }
+
+    /// Retries a failed rollback; resources in `skip` are taken to be rolled back already.
+    pub fn continue_rollback(
+        self: &Arc<Self>,
+        sb: &SandboxId,
+        id: &str,
+        principal: Principal,
+        depth: u8,
+        skip: &[String],
+    ) -> Result<(), StackError> {
+        let g = lock(&self.gate);
+        let mut s = self.require(sb, id)?;
+        if s.status != StackStatus::UpdateRollbackFailed {
+            return Err(busy(&s));
+        }
+        if let Some(bad) = skip.iter().find(|x| {
+            !s.resources
+                .get(x.as_str())
+                .is_some_and(|r| r.status == "UPDATE_FAILED")
+        }) {
+            return Err(StackError::new(format!(
+                "Resources to skip must have failed to roll back: {bad}"
+            )));
+        }
+        s.principal = principal;
+        s.depth = depth;
+        s.cancel = false;
+        s.revision += 1;
+        for (id, r) in &mut s.resources {
+            if skip.contains(id) {
+                r.action = None;
+                r.done = true;
+                r.status = "UPDATE_COMPLETE".into();
+                r.reason = "Resource update skipped".into();
+            } else if !r.done {
+                r.pending = None;
+                r.issued = false;
+            }
+        }
+        self.status(
+            sb,
+            &mut s,
+            StackStatus::UpdateRollbackInProgress,
+            "User Initiated",
+        );
+        s.seq += 1;
+        self.put_new(sb, &s)?;
+        drop(g);
+        self.spawn(sb, id);
+        Ok(())
+    }
+
+    /// Asks an update under way to stop and roll back.
+    pub fn cancel(&self, sb: &SandboxId, id: &str) -> Result<(), StackError> {
+        let _g = lock(&self.gate);
+        let mut s = self.require(sb, id)?;
+        if s.status != StackStatus::UpdateInProgress {
+            return Err(StackError::new(format!(
+                "CancelUpdateStack cannot be called from current stack status {}",
+                s.status.as_str()
+            )));
+        }
+        s.cancel = true;
+        self.put_new(sb, &s)
+    }
+
+    pub fn save_change_set(&self, sb: &SandboxId, c: &ChangeSet) -> Result<(), StackError> {
+        store(&self.host, CHANGE_SETS)
+            .put(sb, &self.key(&c.id), c)
+            .map_err(|e| StackError::new(e.message))
+    }
+
+    pub fn change_sets(&self, sb: &SandboxId, stack_id: &str) -> Vec<ChangeSet> {
+        store::<ChangeSet>(&self.host, CHANGE_SETS)
+            .list(sb, &self.key(""))
+            .into_iter()
+            .map(|(_, c)| c)
+            .filter(|c| c.stack_id == stack_id)
+            .collect()
+    }
+
+    pub fn delete_change_set(&self, sb: &SandboxId, id: &str) {
+        store::<ChangeSet>(&self.host, CHANGE_SETS).delete(sb, &self.key(id));
+    }
+
+    pub fn execute_change_set(
+        self: &Arc<Self>,
+        sb: &SandboxId,
+        set: &ChangeSet,
+        principal: Principal,
+        depth: u8,
+        on_failure: OnFailure,
+    ) -> Result<Stack, StackError> {
+        let stack = self.require(sb, &set.stack_id)?;
+        if stack.revision != set.revision || set.executed {
+            return Err(StackError::new(format!(
+                "ChangeSet [{}] cannot be executed in its current execution status of [OBSOLETE]",
+                set.id
+            ))
+            .with_code("InvalidChangeSetStatus"));
+        }
+        let out = self.update(
+            sb,
+            &set.stack_id,
+            Update {
+                source: set.source.clone(),
+                extra: set.extra.clone(),
+                principal,
+                depth,
+                on_failure,
+            },
+        )?;
+        for mut c in self.change_sets(sb, &set.stack_id) {
+            if c.id == set.id {
+                c.executed = true;
+                self.save_change_set(sb, &c)?;
+            } else {
+                self.delete_change_set(sb, &c.id);
+            }
+        }
+        Ok(out)
+    }
+
+    /// Removes a settled stack's record and history, without touching its resources.
+    pub fn forget(&self, sb: &SandboxId, id: &str) {
+        let _g = lock(&self.gate);
+        store::<Stack>(&self.host, STACKS).delete(sb, &self.key(id));
+        let events: Store<StackEvent> = store(&self.host, EVENTS);
+        for (k, _) in events.list(sb, &format!("{}\n", self.key(id))) {
+            events.delete(sb, &k);
+        }
+    }
+
+    fn spawn(self: &Arc<Self>, sb: &SandboxId, id: &str) {
+        let run = self.runs.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
+        lock(&self.running).insert((sb.clone(), id.to_string()), run);
+        self.spawn_run(sb.clone(), id.to_string(), run);
+    }
+
+    fn spawn_run(self: &Arc<Self>, sb: SandboxId, id: String, run: u64) {
+        let engine = self.clone();
+        tokio::spawn(async move {
+            engine.drive(&sb, &id).await;
+            let mut g = lock(&engine.running);
+            let key = (sb, id);
+            if g.get(&key) == Some(&run) {
+                g.remove(&key);
+            }
+        });
+    }
+
+    /// Continues operations that have no run, as after a state import or a restart.
+    pub fn resume_pending(self: &Arc<Self>, sb: &SandboxId) {
+        for s in self.list(sb) {
+            if !s.status.in_progress() {
+                continue;
+            }
+            let key = (sb.clone(), s.id.clone());
+            let run = {
+                let mut g = lock(&self.running);
+                if g.contains_key(&key) {
+                    continue;
+                }
+                let run = self.runs.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
+                g.insert(key, run);
+                run
+            };
+            self.spawn_run(sb.clone(), s.id, run);
+        }
+    }
+
+    /// Waits for the operation under way to settle.
+    pub async fn wait(&self, sb: &SandboxId, id: &str) -> Option<Stack> {
+        loop {
+            let s = self.get(sb, id)?;
+            if !s.status.in_progress() {
+                return Some(s);
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(2)).await;
+        }
+    }
+
+    async fn drive(self: &Arc<Self>, sb: &SandboxId, id: &str) {
+        use StackStatus::*;
+        loop {
+            let Some(mut s) = self.get(sb, id) else {
+                return;
+            };
+            if !s.status.in_progress() {
+                return;
+            }
+            let template = match self.template(sb, &s) {
+                Ok(t) => t,
+                Err(e) => {
+                    let failed = match s.status {
+                        CreateInProgress | RollbackInProgress => CreateFailed,
+                        DeleteInProgress => DeleteFailed,
+                        UpdateInProgress | UpdateCompleteCleanupInProgress => UpdateFailed,
+                        _ => UpdateRollbackFailed,
+                    };
+                    self.status(sb, &mut s, failed, e.message);
+                    self.save(sb, &mut s);
+                    return;
+                }
+            };
+            let went = match s.status {
+                CreateInProgress | UpdateInProgress => self.deploy(sb, &mut s, &template).await,
+                UpdateRollbackInProgress => self.restore(sb, &mut s, &template).await,
+                RollbackInProgress => self.tear_down_all(sb, &mut s, &template, true).await,
+                DeleteInProgress => {
+                    let rolling_back = s.on_failure == Some(OnFailure::Delete);
+                    self.tear_down_all(sb, &mut s, &template, rolling_back)
+                        .await
+                }
+                _ => self.clean_up(sb, &mut s, &template).await,
+            };
+            if !went {
+                return;
+            }
+        }
+    }
+
+    /// Marks everything a delete or a create rollback has to visit.
+    pub(crate) fn enter_teardown(&self, s: &mut Stack) {
+        for r in s.resources.values_mut().chain(s.cleanup.iter_mut()) {
+            r.reset_call();
+        }
+    }
+
+    pub(crate) fn slots(s: &Stack) -> Vec<Slot> {
+        s.resources
+            .keys()
+            .cloned()
+            .map(Slot::Resource)
+            .chain((0..s.cleanup.len()).map(Slot::Cleanup))
+            .collect()
+    }
+}

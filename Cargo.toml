@@ -47,6 +47,7 @@ mcle-engine-kvdoc = { path = "engines/kvdoc" }
 mcle-engine-dbserver = { path = "engines/dbserver" }
 mcle-engine-telemetry = { path = "engines/telemetry" }
 mcle-engine-registry = { path = "engines/registry" }
+mcle-engine-stack = { path = "engines/stack" }
 mcle-cloud-aws = { path = "clouds/aws" }
 mcle-cloud-azure = { path = "clouds/azure" }
 mcle-cloud-gcp = { path = "clouds/gcp" }

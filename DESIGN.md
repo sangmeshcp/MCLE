@@ -163,7 +163,7 @@ mcle/
 │   └── mcle-cli/                 # `mcle` binary
 ├── engines/                      # one crate per engine
 │   ├── object/  queue/  pubsub/  log/  kvdoc/  secrets/  kms/  config/
-│   ├── registry/  telemetry/  dns/  mail/  workflow/  crud/   # crud = generic L1 engine
+│   ├── registry/  telemetry/  dns/  mail/  workflow/  stack/  crud/   # crud = generic L1 engine
 ├── wire/                         # non-HTTP protocol servers
 │   ├── kafka/  amqp/  oci-distribution/  dns/
 ├── clouds/                       # one adapter crate per cloud

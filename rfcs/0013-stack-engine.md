@@ -1,6 +1,6 @@
 # RFC 0013: Stack engine for CloudFormation and ARM deployments (W2.7)
 
-- Status: draft
+- Status: accepted
 - Author: Sangamesh patil
 - Affects: new `engines/stack`; new `services/aws/cloudformation`; `services/azure/arm`
   (deployments); `mcle-sdk` only through `Invoker` (RFC 0012). DESIGN §12.3, §17.6.
@@ -67,6 +67,21 @@ faults. Level L1 operations used by a stack fail `--strict` in the same way as d
 
 Independent resources run concurrently (cap 10). Creation order, physical name suffixes and IDs
 derive from `SHA-256(stack id, logical id, generation)`; events use `Host::clock`.
+
+As implemented, the shapes differ from the sketch above:
+
+- A facade gives `StackEngine::new` a `Loader` that turns a stored `Stack` back into a
+  `Template`, so an operation can resume from state alone. `Template` also has `references`,
+  `imports` and an async `expand` (for dynamic references, which are never stored).
+- `update` and `delete` get the previously applied properties, `validate` runs again on resolved
+  properties, and `Progress::Wait` and `StackError` can name a resource that already exists so a
+  rollback deletes it.
+- Operations are `create`, `update`, `delete`, `continue_rollback`, `cancel` and
+  `execute_change_set`; `plan` returns the changes and the facade stores the change set.
+  Settled state is read with `get`, and `resume_pending` restarts interrupted operations when a
+  facade is next called.
+- A call that was in flight at a restart is issued again with `StackCx::resumed` set, which is
+  what lets a provider adopt the resource it finds rather than fail or take over a stranger's.
 
 ### Unsupported input fails
 

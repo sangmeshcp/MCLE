@@ -1649,6 +1649,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-stack"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-engine-telemetry"
 version = "0.1.1"
 dependencies = [
