@@ -254,6 +254,10 @@ pub struct Change {
     /// `None` for additions and removals; `Some(None)` when it depends on values that do not
     /// exist yet.
     pub replacement: Option<Option<bool>>,
+    /// The top-level properties of a modified resource that change, and whether each one
+    /// replaces it (`None` when its new value is not known yet).
+    #[serde(default)]
+    pub properties: Vec<(String, Option<bool>)>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]

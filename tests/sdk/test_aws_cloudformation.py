@@ -538,3 +538,36 @@ def test_cancel_and_resume_after_a_state_import(faulty):
         assert {"first", "second"} <= set(queues(other))
     finally:
         next(server, None)
+
+
+def test_change_sets_name_the_properties_that_change(sandbox):
+    url, sb = sandbox
+    cfn = scoped(sb)(url, "cloudformation")
+    cfn.create_stack(StackName="s", TemplateBody=template(Q=queue(QueueName="a", DelaySeconds=1)))
+    assert settled(cfn, "s") == "CREATE_COMPLETE"
+    made = cfn.create_change_set(StackName="s", ChangeSetName="c",
+                                 TemplateBody=template(Q=queue(QueueName="b", DelaySeconds=1)))
+    change = cfn.describe_change_set(ChangeSetName=made["Id"])["Changes"][0]["ResourceChange"]
+    assert change["Scope"] == ["Properties"] and change["Replacement"] == "True"
+    assert [(d["Target"]["Name"], d["Target"]["RequiresRecreation"]) for d in change["Details"]] == [("QueueName", "Always")]
+    cfn.delete_change_set(StackName="s", ChangeSetName="c")
+    cfn.delete_change_set(StackName="s", ChangeSetName="c")
+
+
+def test_the_arguments_cdk_sends(sandbox):
+    url, sb = sandbox
+    cfn = scoped(sb)(url, "cloudformation")
+    # Older SDKs do not know DeploymentConfig.
+    newer = "DeploymentConfig" in cfn.meta.service_model.operation_model("CreateChangeSet").input_shape.members
+    mode = {"DeploymentConfig": {"Mode": "STANDARD"}} if newer else {}
+    made = cfn.create_change_set(
+        StackName="s", ChangeSetName="cdk-deploy-change-set", ChangeSetType="CREATE",
+        TemplateBody=template(Q=queue(QueueName="q")), ClientToken="create-1",
+        ImportExistingResources=True, IncludeNestedStacks=True, **mode)
+    cfn.get_waiter("change_set_create_complete").wait(ChangeSetName=made["Id"], **QUICK)
+    cfn.execute_change_set(ChangeSetName=made["Id"])
+    assert settled(cfn, "s") == "CREATE_COMPLETE"
+    if newer:
+        with pytest.raises(ClientError) as e:
+            cfn.update_stack(StackName="s", UsePreviousTemplate=True, DeploymentConfig={"DisableRollback": True})
+        assert "DeploymentConfig" in message(e)

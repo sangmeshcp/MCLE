@@ -53,9 +53,25 @@ fn required<'a>(body: &'a Value, key: &str) -> Result<&'a str, CloudError> {
 
 /// Rejects arguments that would change what an operation does and are not implemented.
 fn accept(body: &Value, supported: &[&str]) -> Result<(), CloudError> {
-    let ignorable = ["Action", "Version", "ClientRequestToken", "NextToken"];
+    let ignorable = [
+        "Action",
+        "Version",
+        "ClientRequestToken",
+        "ClientToken",
+        "NextToken",
+    ];
     for (k, v) in body.as_object().into_iter().flatten() {
-        let empty = v.as_str() == Some("") || v.as_array().is_some_and(Vec::is_empty);
+        // Both deployment modes are the same here: a resource is ready once it is made.
+        let mode_only =
+            k == "DeploymentConfig" && v.as_object().is_some_and(|o| o.keys().all(|k| k == "Mode"));
+        // Change sets here import nothing (a resource that already exists fails the
+        // deployment) and do not describe what changes inside a nested stack.
+        let off = matches!(
+            k.as_str(),
+            "ImportExistingResources" | "IncludeNestedStacks"
+        );
+        let empty =
+            mode_only || off || v.as_str() == Some("") || v.as_array().is_some_and(Vec::is_empty);
         if !empty && !supported.contains(&k.as_str()) && !ignorable.contains(&k.as_str()) {
             return Err(invalid(format!("MCLE does not support the parameter {k}")));
         }
@@ -1084,8 +1100,20 @@ impl<'a> Request<'a> {
                     },
                     "LogicalResourceId": x.logical_id,
                     "ResourceType": x.type_name,
-                    "Scope": [],
-                    "Details": [],
+                    "Scope": if x.properties.is_empty() { json!([]) } else { json!(["Properties"]) },
+                    "Details": x.properties.iter().map(|(name, replaces)| json!({
+                        "ChangeSource": "DirectModification",
+                        "Evaluation": if replaces.is_some() { "Static" } else { "Dynamic" },
+                        "Target": {
+                            "Attribute": "Properties",
+                            "Name": name,
+                            "RequiresRecreation": match replaces {
+                                Some(true) => "Always",
+                                Some(false) => "Never",
+                                None => "Conditionally",
+                            },
+                        },
+                    })).collect::<Vec<_>>(),
                 });
                 if let Some(p) = &x.physical_id {
                     change["PhysicalResourceId"] = json!(p);
@@ -1171,9 +1199,13 @@ impl<'a> Request<'a> {
         Ok(json!({}))
     }
 
+    /// Deleting a change set that is not there succeeds, as long as its stack is.
     pub fn delete_change_set(&self) -> Result<Value, CloudError> {
-        let (_, set) = self.change_set()?;
-        self.engine.delete_change_set(&self.ctx.sandbox, &set.id);
+        match self.change_set() {
+            Ok((_, set)) => self.engine.delete_change_set(&self.ctx.sandbox, &set.id),
+            Err(e) if e.code == "ChangeSetNotFound" => {}
+            Err(e) => return Err(e),
+        }
         Ok(json!({}))
     }
 

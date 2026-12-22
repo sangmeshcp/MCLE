@@ -94,6 +94,24 @@ old one is deleted.
 | `AWS::CDK::Metadata` | any (records nothing) | |
 <!-- /types -->
 
+## CDK
+
+`cdk bootstrap`, `deploy`, `diff` and `destroy` work with the environment pointed at MCLE:
+
+```sh
+export AWS_ENDPOINT_URL=http://127.0.0.1:4700
+export AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_REGION=us-east-1
+cdk bootstrap aws://000000000000/us-east-1
+cdk deploy
+```
+
+Use the address rather than `localhost`, so that S3 requests are not sent to bucket
+subdomains. This was checked by hand with aws-cdk 2.1151.0 and an app of a bucket, queues, a
+topic, a table and a Python function from an asset; it is not part of CI. Constructs that
+CDK implements with its own Node custom resources, such as `autoDeleteObjects` and bucket
+notifications, fail and roll back: MCLE does not bundle the AWS SDK for Node, and their
+handlers only answer over HTTPS on port 443.
+
 ## Differences from AWS
 
 - Changing only a stack's tags does not reach resources that are not otherwise updated.
@@ -104,6 +122,9 @@ old one is deleted.
 - Removing a tag fails for SQS queues, SNS topics and DynamoDB tables, and changing the tags
   of an IAM role fails: MCLE does not have the operations.
 - Changing the document of an `AWS::IAM::ManagedPolicy` fails: MCLE has no policy versions.
+- Change sets accept `ImportExistingResources` but import nothing, so a resource that already
+  exists fails the deployment, and `IncludeNestedStacks` does not describe the changes inside
+  a nested stack.
 - `TimeoutInMinutes` is accepted; stacks here finish far sooner.
 - Not implemented: stack sets, drift detection, stack policies, `RollbackStack`, resource
   import, notification ARNs, rollback triggers.

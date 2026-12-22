@@ -340,6 +340,7 @@ impl StackEngine {
                 physical_id: cur.and_then(|r| r.physical.as_ref()).map(|p| p.id.clone()),
                 type_name: d.type_name.clone(),
                 replacement,
+                properties: Vec::new(),
             };
             let Some(cur) = cur else {
                 moved.insert(d.logical_id.clone());
@@ -359,6 +360,35 @@ impl StackEngine {
             let resolved = template.resolve(&d.properties, &physicals);
             let policy =
                 cur.decl.deletion != d.deletion || cur.decl.update_replace != d.update_replace;
+            let properties = match &resolved {
+                Ok(v) if !follows => changed(&cur.applied, v)
+                    .map(|k| {
+                        let mut one = cur.applied.clone();
+                        if let Some(o) = one.as_object_mut() {
+                            match v.get(&k) {
+                                Some(x) => o.insert(k.clone(), x.clone()),
+                                None => o.remove(&k),
+                            };
+                        }
+                        let replaces = provider.impact(&cur.applied, &one) == Impact::Replace;
+                        (k, Some(replaces))
+                    })
+                    .collect::<Vec<_>>(),
+                // What is written differently, or names a resource that gets a new id.
+                _ => {
+                    let written = d.properties.as_object().into_iter().flatten();
+                    let new_ids = |v: &Value| {
+                        let text = v.to_string();
+                        moved.iter().any(|m| text.contains(m.as_str()))
+                    };
+                    written
+                        .filter(|(k, v)| {
+                            cur.decl.properties.get(k.as_str()) != Some(v) || new_ids(v)
+                        })
+                        .map(|(k, _)| (k.clone(), None))
+                        .collect()
+                }
+            };
             let replacement = match resolved {
                 Ok(v) if !follows => match provider.impact(&cur.applied, &v) {
                     _ if v == cur.applied => (policy).then_some(Some(false)),
@@ -375,7 +405,10 @@ impl StackEngine {
                 if r != Some(false) {
                     moved.insert(d.logical_id.clone());
                 }
-                changes.push(change(ChangeAction::Modify, Some(r)));
+                changes.push(Change {
+                    properties,
+                    ..change(ChangeAction::Modify, Some(r))
+                });
             }
         }
         for (id, r) in &current.resources {
@@ -386,6 +419,7 @@ impl StackEngine {
                     physical_id: r.physical.as_ref().map(|p| p.id.clone()),
                     type_name: r.decl.type_name.clone(),
                     replacement: None,
+                    properties: Vec::new(),
                 });
             }
         }
@@ -817,4 +851,13 @@ impl StackEngine {
             .chain((0..s.cleanup.len()).map(Slot::Cleanup))
             .collect()
     }
+}
+
+/// The top-level keys whose values differ between two property sets.
+fn changed<'a>(old: &'a Value, new: &'a Value) -> impl Iterator<Item = String> + 'a {
+    let keys = |v: &'a Value| v.as_object().into_iter().flat_map(|o| o.keys());
+    keys(old)
+        .chain(keys(new).filter(move |k| old.get(k.as_str()).is_none()))
+        .filter(move |k| old.get(k.as_str()) != new.get(k.as_str()))
+        .cloned()
 }
