@@ -44,6 +44,7 @@ jobs:
           shellcheck install.sh integrations/mcle-ci.sh integrations/test/*.sh
           integrations/buildkite/hooks/* packaging/homebrew/generate.sh
           packaging/npm/publish.sh packaging/npm/publish_test.sh packaging/go/tag.sh
+          packaging/verify-macos.sh
 
   install:
     strategy:
@@ -54,6 +55,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: sh integrations/test/install_test.sh "$MCLE_TAG"
+      - if: runner.os == 'macOS'
+        run: sh packaging/verify-macos.sh "$MCLE_TAG"
 
   scripts:
     runs-on: ubuntu-latest

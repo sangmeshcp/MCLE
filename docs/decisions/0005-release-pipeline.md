@@ -31,7 +31,12 @@ container build and smoke test).
 After publishing, `verify` and `verify-macos` re-download the release and check it as a user
 would: `sha256sum -c`, `cosign verify-blob` / `cosign verify` pinned to this repo's
 `release.yml` identity, `gh attestation verify` for archives and image, static linking,
-`--version` on both image platforms, a readiness probe, and `lipo -archs` + startup for macOS.
+`--version` on both image platforms, a readiness probe, and `packaging/verify-macos.sh` for macOS.
+
+GitHub is often out of Apple silicon runners, so `release` uses Intel Macs only. There,
+`verify-macos` starts the Intel half and checks the signature of the Apple silicon half. The
+`apple-silicon` workflow starts that half after a tagged release; nothing waits for it, and it can
+be run by hand for any tag.
 
 ## Windows
 
