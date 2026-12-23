@@ -12,9 +12,9 @@ This page cannot list everything that is missing:
 
 | Cloud | Services | Operations | L0 | L1 |
 |---|---|---|---|---|
-| AWS | 41 | 3743 | 2643 | 13 |
+| AWS | 42 | 3780 | 2653 | 13 |
 | Azure | 40 | 2111 | 1405 | 112 |
-| Google Cloud | 34 | 2588 | 2100 | 44 |
+| Google Cloud | 36 | 2609 | 2112 | 44 |
 | Oracle Cloud | 27 | 485 | 1 | 15 |
 | IBM Cloud | 26 | 439 | 0 | 89 |
 
@@ -171,6 +171,16 @@ This page cannot list everything that is missing:
 - Delivery events reach SNS and EventBridge without an IAM check on that hop
 - The IAM resource of a send is the sender address as the request gives it, so a policy on a domain identity or an address with a display name does not match
 - `SendBulkEmail`, contact lists, dedicated IP pools, open and click tracking and DKIM signing options are not implemented
+
+### Step Functions (`aws/sfn`)
+
+**L0** (10): `CreateStateMachineAlias`, `DeleteStateMachineAlias`, `DescribeMapRun`, `DescribeStateMachineAlias`, `ListMapRuns`, `ListStateMachineAliases`, `RedriveExecution`, `TestState`, `UpdateMapRun`, `UpdateStateMachineAlias`
+
+**Known differences**
+
+- JSONata (QueryLanguage) is rejected at creation; only JSONPath definitions run.
+- Distributed Map, aliases, redrive, TestState and Map runs are not implemented.
+- A task in flight when state is exported runs again after import (at-least-once).
 
 ### Simple Notification Service (`aws/sns`)
 
@@ -488,6 +498,25 @@ This page cannot list everything that is missing:
 ### Serverless VPC Access (`gcp/vpcaccess`)
 
 **L0** (3): `projects.locations.list`, `projects.locations.operations.get`, `projects.locations.operations.list`
+
+### Workflow Executions (`gcp/workflowexecutions`)
+
+**L0** (6): `projects.locations.workflows.executions.callbacks.list`, `projects.locations.workflows.executions.deleteExecutionHistory`, `projects.locations.workflows.executions.exportData`, `projects.locations.workflows.executions.stepEntries.get`, `projects.locations.workflows.executions.stepEntries.list`, `projects.locations.workflows.triggerPubsubExecution`
+
+**Known differences**
+
+- REST only: google-cloud-workflows' Python executions client is gRPC and is not served
+- No step entries, callbacks or Pub/Sub trigger; http calls to loopback are plain http; a task in flight at a restart runs again
+
+### Workflows (`gcp/workflows`)
+
+**L0** (6): `projects.locations.get`, `projects.locations.list`, `projects.locations.operations.delete`, `projects.locations.operations.get`, `projects.locations.operations.list`, `projects.locations.workflows.listRevisions`
+
+**Known differences**
+
+- No revisions list or history: only the current revision is kept and run
+- events.create_callback_endpoint/await_callback are refused at deployment; googleapis connectors are limited to a listed set
+- Retry predicates of your own may only use switch, assign and return; parallel exception_policy continueAll is refused
 
 ## Oracle Cloud
 

@@ -40,6 +40,7 @@
 /services/aws/secretsmanager/ @mcle/aws
 /services/aws/ses/ @mcle/aws
 /services/aws/sesv2/ @mcle/aws
+/services/aws/sfn/ @mcle/aws
 /services/aws/sns/ @mcle/aws
 /services/aws/sqs/ @mcle/aws
 /services/aws/ssm/ @mcle/aws
@@ -119,6 +120,8 @@
 /services/gcp/storage/ @mcle/gcp
 /services/gcp/sts/ @mcle/gcp
 /services/gcp/vpcaccess/ @mcle/gcp
+/services/gcp/workflowexecutions/ @mcle/gcp
+/services/gcp/workflows/ @mcle/gcp
 /services/ibm/appconfiguration/ @mcle/ibm
 /services/ibm/atracker/ @mcle/ibm
 /services/ibm/cbr/ @mcle/ibm

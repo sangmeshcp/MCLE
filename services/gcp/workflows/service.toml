@@ -1,0 +1,59 @@
+[service]
+cloud = "gcp"
+name = "workflows"
+display = "Workflows"
+tier = "T1"
+engines = ["crud"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "No revisions list or history: only the current revision is kept and run",
+  "events.create_callback_endpoint/await_callback are refused at deployment; googleapis connectors are limited to a listed set",
+  "Retry predicates of your own may only use switch, assign and return; parallel exception_policy continueAll is refused",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (workflows/v1)"
+format = "discovery"
+spec = "specs/gcp/api/workflows.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[crud.resources.workflow]
+parent_template = "projects/{projectsId}/locations/{locationsId}"
+collection = "workflows"
+id_query = "workflowId"
+id_param = "workflowsId"
+list_field = "workflows"
+lro = "true"
+lro_type = "type.googleapis.com/google.cloud.workflows.v1.Workflow"
+lro_metadata_type = "type.googleapis.com/google.cloud.workflows.v1.OperationMetadata"
+create_time = "createTime"
+
+[ops."projects.locations.workflows.create"]
+crud = "workflow:create"
+iam_action = "workflows.workflows.create"
+level = "L2"
+
+[ops."projects.locations.workflows.get"]
+crud = "workflow:read"
+iam_action = "workflows.workflows.get"
+level = "L2"
+
+[ops."projects.locations.workflows.list"]
+crud = "workflow:list"
+iam_action = "workflows.workflows.list"
+level = "L2"
+
+[ops."projects.locations.workflows.patch"]
+crud = "workflow:update"
+iam_action = "workflows.workflows.update"
+level = "L2"
+
+[ops."projects.locations.workflows.delete"]
+crud = "workflow:delete"
+iam_action = "workflows.workflows.delete"
+level = "L2"

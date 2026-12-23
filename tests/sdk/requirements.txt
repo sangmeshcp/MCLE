@@ -36,6 +36,7 @@ google-cloud-parametermanager
 ibm-appconfiguration-python-sdk
 azure-mgmt-web
 google-cloud-functions
+google-cloud-workflows
 ibm-code-engine-sdk
 kafka-python
 confluent-kafka

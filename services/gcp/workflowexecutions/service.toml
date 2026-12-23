@@ -1,0 +1,42 @@
+[service]
+cloud = "gcp"
+name = "workflowexecutions"
+display = "Workflow Executions"
+tier = "T1"
+engines = ["crud", "workflow"]
+owners = ["@mcle/gcp"]
+facade = "custom"
+known_gaps = [
+  "REST only: google-cloud-workflows' Python executions client is gRPC and is not served",
+  "No step entries, callbacks or Pub/Sub trigger; http calls to loopback are plain http; a task in flight at a restart runs again",
+]
+
+[service.api]
+source = "googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (workflowexecutions/v1)"
+format = "discovery"
+spec = "specs/gcp/api/workflowexecutions.v1.json"
+version = "v1"
+
+[defaults]
+level = "L0"
+plane = "data"
+
+[ops."projects.locations.workflows.executions.create"]
+iam_action = "workflows.executions.create"
+custom = true
+level = "L2"
+
+[ops."projects.locations.workflows.executions.get"]
+iam_action = "workflows.executions.get"
+custom = true
+level = "L2"
+
+[ops."projects.locations.workflows.executions.list"]
+iam_action = "workflows.executions.list"
+custom = true
+level = "L2"
+
+[ops."projects.locations.workflows.executions.cancel"]
+iam_action = "workflows.executions.cancel"
+custom = true
+level = "L2"

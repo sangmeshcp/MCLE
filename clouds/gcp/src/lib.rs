@@ -6,6 +6,8 @@ pub mod iam;
 pub mod telemetry;
 pub mod tokens;
 
+pub mod flows;
+
 use bytes::Bytes;
 use mcle_identity::{bearer, jwt_claims};
 use mcle_sdk::crud::CrudResult;

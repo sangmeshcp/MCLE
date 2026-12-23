@@ -1279,6 +1279,7 @@ dependencies = [
  "mcle-svc-aws-secretsmanager",
  "mcle-svc-aws-ses",
  "mcle-svc-aws-sesv2",
+ "mcle-svc-aws-sfn",
  "mcle-svc-aws-sns",
  "mcle-svc-aws-sqs",
  "mcle-svc-aws-ssm",
@@ -1358,6 +1359,8 @@ dependencies = [
  "mcle-svc-gcp-storage",
  "mcle-svc-gcp-sts",
  "mcle-svc-gcp-vpcaccess",
+ "mcle-svc-gcp-workflowexecutions",
+ "mcle-svc-gcp-workflows",
  "mcle-svc-ibm-appconfiguration",
  "mcle-svc-ibm-atracker",
  "mcle-svc-ibm-cbr",
@@ -1496,11 +1499,14 @@ dependencies = [
  "bytes",
  "mcle-core",
  "mcle-engine-telemetry",
+ "mcle-engine-workflow",
  "mcle-identity",
  "mcle-sdk",
+ "saphyr-parser",
  "serde",
  "serde_json",
  "time",
+ "tracing",
  "uuid",
 ]
 
@@ -1755,6 +1761,20 @@ dependencies = [
  "time",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "mcle-engine-workflow"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "time",
+ "tokio",
 ]
 
 [[package]]
@@ -2436,6 +2456,25 @@ dependencies = [
  "mcle-testkit",
  "serde",
  "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-aws-sfn"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-engine-workflow",
+ "mcle-sdk",
+ "ring",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "time",
  "tokio",
 ]
 
@@ -3650,6 +3689,37 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-workflowexecutions"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-engine-workflow",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-workflows"
+version = "0.1.1"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

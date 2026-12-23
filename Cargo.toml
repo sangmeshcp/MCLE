@@ -32,6 +32,7 @@ mcle-bundle = { path = "crates/mcle-bundle", default-features = false }
 mcle-engine-crud = { path = "engines/crud" }
 mcle-engine-object = { path = "engines/object" }
 mcle-engine-pubsub = { path = "engines/pubsub" }
+mcle-engine-workflow = { path = "engines/workflow" }
 mcle-engine-log = { path = "engines/log" }
 mcle-engine-mail = { path = "engines/mail" }
 mcle-wire-amqp = { path = "wire/amqp" }
@@ -71,6 +72,7 @@ prost = "0.14"
 prost-reflect = { version = "0.16", features = ["serde"] }
 protox = "0.10"
 rsa = { version = "0.10", features = ["pkcs1v15", "hazmat"] }
+saphyr-parser = "0.4"
 p256 = { version = "0.14", default-features = false, features = ["ecdsa", "pkcs8", "std"] }
 quick-xml = "0.42"
 ring = "0.17"
@@ -78,7 +80,6 @@ rcgen = { version = "0.14", default-features = false, features = ["ring", "pem",
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
 tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
 serde = { version = "1", features = ["derive"] }
-saphyr-parser = "0.4"
 serde_json = "1"
 sha2 = "0.10"
 thiserror = "2"

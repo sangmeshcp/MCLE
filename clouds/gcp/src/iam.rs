@@ -288,6 +288,9 @@ fn role_permissions(role: &str) -> Option<&'static [&'static str]> {
             "pubsub.subscriptions.get",
             "pubsub.subscriptions.list",
         ],
+        "roles/workflows.admin" | "roles/workflows.editor" => &["workflows.*"],
+        "roles/workflows.viewer" => &["workflows.*.get", "workflows.*.list"],
+        "roles/workflows.invoker" => &["workflows.executions.*", "workflows.workflows.get"],
         "roles/pubsub.publisher" => &["pubsub.topics.publish"],
         "roles/pubsub.subscriber" => &[
             "pubsub.subscriptions.consume",

@@ -46,6 +46,7 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | aws | [Secrets Manager](#aws-secretsmanager) | T0 | custom | 26 | 13 | 3 | 10 | 0 | 26/26 |
 | aws | [Simple Email Service](#aws-ses) | T1 | custom | 71 | 52 | 0 | 19 | 0 | 71/71 |
 | aws | [Simple Email Service v2](#aws-sesv2) | T1 | custom | 119 | 90 | 0 | 29 | 0 | 119/119 |
+| aws | [Step Functions](#aws-sfn) | T1 | custom | 37 | 10 | 0 | 27 | 0 | 37/37 |
 | aws | [Simple Notification Service](#aws-sns) | T0 | custom | 42 | 22 | 4 | 16 | 0 | 42/42 |
 | aws | [Simple Queue Service](#aws-sqs) | T0 | custom | 23 | 3 | 0 | 20 | 0 | 23/23 |
 | aws | [Systems Manager (Parameter Store)](#aws-ssm) | T0 | custom | 154 | 141 | 0 | 13 | 0 | 154/154 |
@@ -125,6 +126,8 @@ A ✔ means the declared level is backed by a test marker (`verifies(Lx): ...`).
 | gcp | [Cloud Storage](#gcp-storage) | T0 | custom | 89 | 64 | 0 | 25 | 0 | 89/89 |
 | gcp | [Security Token Service (workload identity federation)](#gcp-sts) | T0 | custom | 5 | 4 | 0 | 1 | 0 | 5/5 |
 | gcp | [Serverless VPC Access](#gcp-vpcaccess) | T1 | custom | 8 | 3 | 0 | 5 | 0 | 8/8 |
+| gcp | [Workflow Executions](#gcp-workflowexecutions) | T1 | custom | 10 | 6 | 0 | 4 | 0 | 10/10 |
+| gcp | [Workflows](#gcp-workflows) | T1 | custom | 11 | 6 | 0 | 5 | 0 | 11/11 |
 | ibm | [App Configuration](#ibm-appconfiguration) | T0 | custom | 29 | 0 | 28 | 1 | 0 | 29/29 |
 | ibm | [Activity Tracker Event Routing](#ibm-atracker) | T1 | custom | 10 | 0 | 10 | 0 | 0 | 10/10 |
 | ibm | [Context Based Restrictions](#ibm-cbr) | T1 | custom | 11 | 0 | 0 | 11 | 0 | 11/11 |
@@ -3883,6 +3886,50 @@ Simple Email Service v2 — `mcle-svc-aws-sesv2` — spec `specs/aws/api/sesv2.j
 | `UpdateEmailTemplate` | L2 | ✔ | `ses:UpdateEmailTemplate` | custom | none | control |
 | `UpdateReputationEntityCustomerManagedStatus` | L0 | — | `ses:UpdateReputationEntityCustomerManagedStatus` | — | none | control |
 | `UpdateReputationEntityPolicy` | L0 | — | `ses:UpdateReputationEntityPolicy` | — | none | control |
+
+### aws-sfn
+
+Step Functions — `mcle-svc-aws-sfn` — spec `specs/aws/api/sfn.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2016-11-23), protocol `awsJson1_0`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `CreateActivity` | L2 | ✔ | `states:CreateActivity` | custom | none | control |
+| `CreateStateMachine` | L2 | ✔ | `states:CreateStateMachine` | custom | none | control |
+| `CreateStateMachineAlias` | L0 | — | `states:CreateStateMachineAlias` | — | none | control |
+| `DeleteActivity` | L2 | ✔ | `states:DeleteActivity` | custom | none | control |
+| `DeleteStateMachine` | L2 | ✔ | `states:DeleteStateMachine` | custom | none | control |
+| `DeleteStateMachineAlias` | L0 | — | `states:DeleteStateMachineAlias` | — | none | control |
+| `DeleteStateMachineVersion` | L2 | ✔ | `states:DeleteStateMachineVersion` | custom | none | control |
+| `DescribeActivity` | L2 | ✔ | `states:DescribeActivity` | custom | none | control |
+| `DescribeExecution` | L2 | ✔ | `states:DescribeExecution` | custom | none | data |
+| `DescribeMapRun` | L0 | — | `states:DescribeMapRun` | — | none | control |
+| `DescribeStateMachine` | L2 | ✔ | `states:DescribeStateMachine` | custom | none | control |
+| `DescribeStateMachineAlias` | L0 | — | `states:DescribeStateMachineAlias` | — | none | control |
+| `DescribeStateMachineForExecution` | L2 | ✔ | `states:DescribeStateMachineForExecution` | custom | none | control |
+| `GetActivityTask` | L2 | ✔ | `states:GetActivityTask` | custom | none | data |
+| `GetExecutionHistory` | L2 | ✔ | `states:GetExecutionHistory` | custom | none | data |
+| `ListActivities` | L2 | ✔ | `states:ListActivities` | custom | none | control |
+| `ListExecutions` | L2 | ✔ | `states:ListExecutions` | custom | none | data |
+| `ListMapRuns` | L0 | — | `states:ListMapRuns` | — | none | control |
+| `ListStateMachineAliases` | L0 | — | `states:ListStateMachineAliases` | — | none | control |
+| `ListStateMachineVersions` | L2 | ✔ | `states:ListStateMachineVersions` | custom | none | control |
+| `ListStateMachines` | L2 | ✔ | `states:ListStateMachines` | custom | none | control |
+| `ListTagsForResource` | L2 | ✔ | `states:ListTagsForResource` | custom | none | control |
+| `PublishStateMachineVersion` | L2 | ✔ | `states:PublishStateMachineVersion` | custom | none | control |
+| `RedriveExecution` | L0 | — | `states:RedriveExecution` | — | none | control |
+| `SendTaskFailure` | L2 | ✔ | `states:SendTaskFailure` | custom | none | data |
+| `SendTaskHeartbeat` | L2 | ✔ | `states:SendTaskHeartbeat` | custom | none | data |
+| `SendTaskSuccess` | L2 | ✔ | `states:SendTaskSuccess` | custom | none | data |
+| `StartExecution` | L2 | ✔ | `states:StartExecution` | custom | none | data |
+| `StartSyncExecution` | L2 | ✔ | `states:StartSyncExecution` | custom | none | data |
+| `StopExecution` | L2 | ✔ | `states:StopExecution` | custom | none | data |
+| `TagResource` | L2 | ✔ | `states:TagResource` | custom | none | control |
+| `TestState` | L0 | — | `states:TestState` | — | none | control |
+| `UntagResource` | L2 | ✔ | `states:UntagResource` | custom | none | control |
+| `UpdateMapRun` | L0 | — | `states:UpdateMapRun` | — | none | control |
+| `UpdateStateMachine` | L2 | ✔ | `states:UpdateStateMachine` | custom | none | control |
+| `UpdateStateMachineAlias` | L0 | — | `states:UpdateStateMachineAlias` | — | none | control |
+| `ValidateStateMachineDefinition` | L2 | ✔ | `states:ValidateStateMachineDefinition` | custom | none | control |
 
 ### aws-sns
 
@@ -9433,6 +9480,41 @@ Serverless VPC Access — `mcle-svc-gcp-vpcaccess` — spec `specs/gcp/api/vpcac
 | `projects.locations.list` | L0 | — | `vpcaccess.list` | — | none | control |
 | `projects.locations.operations.get` | L0 | — | `vpcaccess.operations.get` | — | action | control |
 | `projects.locations.operations.list` | L0 | — | `vpcaccess.operations.list` | — | none | control |
+
+### gcp-workflowexecutions
+
+Workflow Executions — `mcle-svc-gcp-workflowexecutions` — spec `specs/gcp/api/workflowexecutions.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (workflowexecutions/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.workflows.executions.callbacks.list` | L0 | — | `workflowexecutions.callbacks.list` | — | none | data |
+| `projects.locations.workflows.executions.cancel` | L2 | ✔ | `workflows.executions.cancel` | custom | none | data |
+| `projects.locations.workflows.executions.create` | L2 | ✔ | `workflows.executions.create` | custom | none | data |
+| `projects.locations.workflows.executions.deleteExecutionHistory` | L0 | — | `workflowexecutions.executions.deleteExecutionHistory` | — | none | data |
+| `projects.locations.workflows.executions.exportData` | L0 | — | `workflowexecutions.executions.exportData` | — | none | data |
+| `projects.locations.workflows.executions.get` | L2 | ✔ | `workflows.executions.get` | custom | none | data |
+| `projects.locations.workflows.executions.list` | L2 | ✔ | `workflows.executions.list` | custom | none | data |
+| `projects.locations.workflows.executions.stepEntries.get` | L0 | — | `workflowexecutions.stepEntries.get` | — | none | data |
+| `projects.locations.workflows.executions.stepEntries.list` | L0 | — | `workflowexecutions.stepEntries.list` | — | none | data |
+| `projects.locations.workflows.triggerPubsubExecution` | L0 | — | `workflowexecutions.workflows.triggerPubsubExecution` | — | none | data |
+
+### gcp-workflows
+
+Workflows — `mcle-svc-gcp-workflows` — spec `specs/gcp/api/workflows.v1.json` (discovery, googleapis/google-api-go-client@1be593613920c8bef887e96e1a82e9a97398628c (workflows/v1) @ v1), protocol `gcpRest`
+
+| op | level | ✔ | IAM action | CRUD | LRO | plane |
+|---|---|---|---|---|---|---|
+| `projects.locations.get` | L0 | — | `workflows.get` | — | none | control |
+| `projects.locations.list` | L0 | — | `workflows.list` | — | none | control |
+| `projects.locations.operations.delete` | L0 | — | `workflows.operations.delete` | — | none | control |
+| `projects.locations.operations.get` | L0 | — | `workflows.operations.get` | — | action | control |
+| `projects.locations.operations.list` | L0 | — | `workflows.operations.list` | — | none | control |
+| `projects.locations.workflows.create` | L2 | ✔ | `workflows.workflows.create` | workflow:Create | create | control |
+| `projects.locations.workflows.delete` | L2 | ✔ | `workflows.workflows.delete` | workflow:Delete | delete | control |
+| `projects.locations.workflows.get` | L2 | ✔ | `workflows.workflows.get` | workflow:Read | none | control |
+| `projects.locations.workflows.list` | L2 | ✔ | `workflows.workflows.list` | workflow:List | none | control |
+| `projects.locations.workflows.listRevisions` | L0 | — | `workflows.workflows.listRevisions` | — | none | control |
+| `projects.locations.workflows.patch` | L2 | ✔ | `workflows.workflows.update` | workflow:Update | update | control |
 
 ### ibm-appconfiguration
 

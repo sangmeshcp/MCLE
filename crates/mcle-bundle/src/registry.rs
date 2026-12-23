@@ -44,6 +44,7 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("aws", "secretsmanager", "aws-secretsmanager"),
     ("aws", "ses", "aws-ses"),
     ("aws", "sesv2", "aws-sesv2"),
+    ("aws", "sfn", "aws-sfn"),
     ("aws", "sns", "aws-sns"),
     ("aws", "sqs", "aws-sqs"),
     ("aws", "ssm", "aws-ssm"),
@@ -123,6 +124,8 @@ pub const KNOWN_SERVICES: &[(&str, &str, &str)] = &[
     ("gcp", "storage", "gcp-storage"),
     ("gcp", "sts", "gcp-sts"),
     ("gcp", "vpcaccess", "gcp-vpcaccess"),
+    ("gcp", "workflowexecutions", "gcp-workflowexecutions"),
+    ("gcp", "workflows", "gcp-workflows"),
     ("ibm", "appconfiguration", "ibm-appconfiguration"),
     ("ibm", "atracker", "ibm-atracker"),
     ("ibm", "cbr", "ibm-cbr"),
@@ -278,6 +281,8 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         p.services.push(mcle_svc_aws_ses::facade(host, &*adapter));
         #[cfg(feature = "aws-sesv2")]
         p.services.push(mcle_svc_aws_sesv2::facade(host, &*adapter));
+        #[cfg(feature = "aws-sfn")]
+        p.services.push(mcle_svc_aws_sfn::facade(host, &*adapter));
         #[cfg(feature = "aws-sns")]
         p.services.push(mcle_svc_aws_sns::facade(host, &*adapter));
         #[cfg(feature = "aws-sqs")]
@@ -509,6 +514,12 @@ pub fn plugins(host: &Host, clouds: &[String]) -> Plugins {
         #[cfg(feature = "gcp-vpcaccess")]
         p.services
             .push(mcle_svc_gcp_vpcaccess::facade(host, &*adapter));
+        #[cfg(feature = "gcp-workflowexecutions")]
+        p.services
+            .push(mcle_svc_gcp_workflowexecutions::facade(host, &*adapter));
+        #[cfg(feature = "gcp-workflows")]
+        p.services
+            .push(mcle_svc_gcp_workflows::facade(host, &*adapter));
         p.evaluators.extend(mcle_cloud_gcp::evaluators(host));
         p.adapters.push(adapter);
     }
