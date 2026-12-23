@@ -1069,6 +1069,13 @@ pub trait Api: Send + Sync {
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn pass_role(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn put_account_properties(
         &self,
         ctx: &RequestContext,
@@ -1359,7 +1366,7 @@ pub trait Api: Send + Sync {
     async fn update_assume_role_policy(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
+        req: Request<UpdateAssumeRolePolicyRequest>,
     ) -> Result<serde_json::Value, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
@@ -2551,6 +2558,10 @@ pub async fn dispatch<A: Api + ?Sized>(
                     .await?,
             )
         }
+        super::op::PASS_ROLE => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(api.pass_role(ctx, Request { body, raw: input }).await?)
+        }
         super::op::PUT_ACCOUNT_PROPERTIES => {
             let body: serde_json::Value = decode(&input.body)?;
             encode(
@@ -2830,7 +2841,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::UPDATE_ASSUME_ROLE_POLICY => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: UpdateAssumeRolePolicyRequest = decode(&input.body)?;
             encode(
                 api.update_assume_role_policy(ctx, Request { body, raw: input })
                     .await?,

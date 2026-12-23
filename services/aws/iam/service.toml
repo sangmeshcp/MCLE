@@ -290,3 +290,20 @@ level = "L2"
 [ops.DeleteUserPermissionsBoundary]
 custom = true
 level = "L2"
+
+[ops.UpdateAssumeRolePolicy]
+custom = true
+level = "L2"
+resource = "body:RoleName"
+
+# Not an IAM API: the permission check a service makes before it takes a role. Only internal
+# calls reach it.
+[extra_ops.PassRole]
+method = "POST"
+path = "/_mcle/iam/pass-role"
+iam_action = "iam:PassRole"
+
+[ops.PassRole]
+custom = true
+level = "L1"
+resource = "body:RoleArn"

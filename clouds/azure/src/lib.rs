@@ -150,6 +150,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/common/"),
     DetectionRule::PathPrefix("/organizations/"),
     DetectionRule::PathPrefix("/subscriptions"),
+    // Terraform deletes what a template deployment made by joining an id to a trailing `/`.
+    DetectionRule::PathPrefix("//subscriptions/"),
     DetectionRule::PathPrefix("/providers/Microsoft."),
     DetectionRule::PathPrefix("/tenants"),
     DetectionRule::PathPrefix("/emails"),

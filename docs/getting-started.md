@@ -118,8 +118,9 @@ named `localhost`. Pass the MCLE CA bundle as `connection_verify`, which `mcle e
 `REQUESTS_CA_BUNDLE`. [`mcle tf`](terraform.md) routes the real hostnames to the emulator
 automatically.
 
-ARM templates are not deployed yet: a deployment whose template has resources fails as not
-implemented. An empty template succeeds.
+ARM templates deploy at resource group scope for the
+[listed resource types](services/arm-deployments.md); anything else fails before a resource is
+created.
 
 ## Google Cloud
 

@@ -139,14 +139,14 @@ with code `NotImplementedException`), and `--strict` exits `10`. Among them:
 - **Compute and integration:** Step Functions, EventBridge Scheduler and Pipes, SWF, Batch,
   AppSync, Elastic Beanstalk, classic Elastic Load Balancing.
 - **Data:** OpenSearch, Athena, Glue, Redshift, Firehose, MSK, Amazon MQ, EFS.
-- **Everything else:** CloudFormation, Cognito, Bedrock, Transcribe, Config,
+- **Everything else:** Cognito, Bedrock, Transcribe, Config,
   CodeBuild, X-Ray, Resource Groups Tagging, Route 53 Resolver.
 
 This list is not complete. Versions up to 0.1.0 answer some of these calls from S3 instead,
 usually with `404 NoSuchBucket`.
 
-Without CloudFormation, deployments through CDK, SAM and the Serverless Framework do not
-work. Terraform does ([Terraform](terraform.md)).
+CloudFormation deploys JSON and YAML templates of the [listed resource types](services/cloudformation.md)
+and fails on anything else, so check a CDK, SAM or Serverless Framework app against that list.
 
 ### Other differences
 

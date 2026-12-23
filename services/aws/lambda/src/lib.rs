@@ -33,6 +33,8 @@ pub struct Lambda {
     host: Host,
     queues: mcle_engine_queue::QueueEngine,
     pollers: triggers::Pollers,
+    /// Held while a function record is read, changed and written back.
+    records: std::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -50,6 +52,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         host: host.clone(),
         queues: mcle_engine_queue::QueueEngine::new(host),
+        records: Default::default(),
         pollers: triggers::Pollers::default(),
     });
     triggers::register(&lam);
@@ -607,6 +610,8 @@ impl Lambda {
         ) {
             return Err(CloudError::not_implemented(&ctx.service, &ctx.op));
         }
+        // Nothing below awaits.
+        let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
         let (rec, q) = self.target(ctx, input)?;
         if op.contains("FunctionUrlConfig") {
             return self.url_op(ctx, op, input, &rec, q.as_deref());

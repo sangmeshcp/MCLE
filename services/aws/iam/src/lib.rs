@@ -19,6 +19,8 @@ const NS: &str = "https://iam.amazonaws.com/doc/2010-05-08/";
 pub struct Iam {
     generic: GenericCrudFacade,
     host: Host,
+    /// Held while a role, user or group record is read, changed and written back.
+    records: std::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -35,6 +37,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         host: host.clone(),
+        records: Default::default(),
     })
 }
 
@@ -159,6 +162,7 @@ impl Iam {
     }
 
     fn custom(&self, ctx: &RequestContext, op: &str, input: &OpInput) -> Result<Value, CloudError> {
+        let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
         let (kind, name_field) = principal_kind(op);
         Ok(match op {
             "GetPolicyVersion" => {
@@ -483,8 +487,65 @@ impl Iam {
                 self.save(ctx, rec, body)?;
                 json!({})
             }
+            "UpdateAssumeRolePolicy" => {
+                let doc = required(input, "PolicyDocument")?;
+                if serde_json::from_str::<Value>(doc).is_err() {
+                    return Err(CloudError::invalid("Syntax errors in policy.")
+                        .with_code("MalformedPolicyDocument"));
+                }
+                let rec = self.load(ctx, "role", required(input, "RoleName")?)?;
+                let mut body = rec.body.clone();
+                body["AssumeRolePolicyDocument"] = json!(doc);
+                self.save(ctx, rec, body)?;
+                json!({})
+            }
+            "PassRole" => {
+                self.pass_role(ctx, input)?;
+                json!({})
+            }
             _ => return Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         })
+    }
+
+    /// The role must exist in the account and let CloudFormation assume it. IAM has already
+    /// decided whether the caller may pass it.
+    fn pass_role(&self, ctx: &RequestContext, input: &OpInput) -> Result<(), CloudError> {
+        let internal = input
+            .headers
+            .iter()
+            .any(|(k, _)| k.eq_ignore_ascii_case(mcle_sdk::DEPTH_HEADER));
+        if !internal {
+            return Err(
+                CloudError::invalid("Could not find operation PassRole").with_code("InvalidAction")
+            );
+        }
+        let arn = required(input, "RoleArn")?;
+        let refused = || {
+            CloudError::invalid(format!("Role {arn} is invalid or cannot be assumed"))
+                .with_code("ValidationError")
+        };
+        let role = self
+            .load(ctx, "role", required(input, "RoleName")?)
+            .map_err(|_| refused())?;
+        if role.body["Arn"] != arn {
+            return Err(refused());
+        }
+        let trust: Value = role.body["AssumeRolePolicyDocument"]
+            .as_str()
+            .and_then(|d| serde_json::from_str(d).ok())
+            .ok_or_else(refused)?;
+        let many = |v: &Value| match v {
+            Value::Array(a) => a.clone(),
+            v => vec![v.clone()],
+        };
+        let trusted = many(&trust["Statement"]).iter().any(|s| {
+            s["Effect"] == "Allow"
+                && many(&s["Principal"]["Service"])
+                    .iter()
+                    .any(|p| p == "cloudformation.amazonaws.com")
+                && many(&s["Action"]).iter().any(|a| a == "sts:AssumeRole")
+        });
+        trusted.then_some(()).ok_or_else(refused)
     }
 
     /// The `PermissionsBoundary` element IAM returns for a boundary policy ARN.

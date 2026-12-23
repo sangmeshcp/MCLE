@@ -3,7 +3,7 @@ cloud = "azure"
 name = "arm"
 display = "Resource Manager (generic ARM)"
 tier = "T0"
-engines = ["crud"]
+engines = ["crud", "stack"]
 owners = ["@mcle/azure"]
 facade = "custom"
 protocol = "arm"
@@ -13,7 +13,7 @@ case_insensitive_paths = true
 source = "Azure/azure-rest-api-specs@a4cb6169f575877aabf70fd232d610d118b938e9 (Microsoft.Resources)"
 format = "openapi"
 spec = "specs/azure/api/resources.json"
-extra_specs = ["specs/azure/api/subscriptions.json", "specs/azure/api/arm-metadata.json"]
+extra_specs = ["specs/azure/api/subscriptions.json", "specs/azure/api/arm-metadata.json", "specs/azure/api/deployments.json"]
 version = "2021-04-01"
 iam_catalog = "specs/azure/iam/resources.json"
 
@@ -71,6 +71,48 @@ resource = "template:/subscriptions/{subscriptionId}/resourceGroups/{resourceGro
 path = "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourcePath+}"
 [ops.Resources_ListBySubscriptionAndType]
 custom = true
+
+[ops.Deployments_CreateOrUpdate]
+custom = true
+level = "L2"
+
+[ops.Deployments_Get]
+custom = true
+level = "L2"
+
+[ops.Deployments_CheckExistence]
+custom = true
+level = "L2"
+
+[ops.Deployments_Delete]
+custom = true
+level = "L2"
+
+[ops.Deployments_Cancel]
+custom = true
+level = "L2"
+
+[ops.Deployments_Validate]
+custom = true
+level = "L2"
+
+[ops.Deployments_WhatIf]
+custom = true
+level = "L2"
+
+[ops.Deployments_ExportTemplate]
+custom = true
+level = "L2"
+
+[ops.Deployments_ListByResourceGroup]
+custom = true
+level = "L2"
+[ops.DeploymentOperations_List]
+custom = true
+level = "L2"
+[ops.DeploymentOperations_Get]
+custom = true
+level = "L2"
 
 [extra_ops.Resources_ListBySubscriptionAndType]
 method = "GET"

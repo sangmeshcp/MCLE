@@ -2,6 +2,7 @@ use crate::cloud::CloudId;
 use crate::context::SandboxId;
 use crate::error::CloudError;
 use crate::event::CloudEvent;
+use crate::invoke::Invoker;
 use crate::lro::LroOperation;
 use crate::meta::LroBehavior;
 use serde::de::DeserializeOwned;
@@ -180,9 +181,18 @@ pub struct Host {
     pub bus: Arc<dyn EventBus>,
     pub lro: Arc<dyn LroManager>,
     pub config: Arc<std::sync::RwLock<HostConfig>>,
+    /// Filled by the gateway when it is built; empty in unit tests without one.
+    pub invoker: Arc<std::sync::OnceLock<Arc<dyn Invoker>>>,
 }
 
 impl Host {
+    pub fn invoker(&self) -> Result<Arc<dyn Invoker>, CloudError> {
+        self.invoker
+            .get()
+            .cloned()
+            .ok_or_else(|| CloudError::internal("MCLE: internal calls need a running gateway"))
+    }
+
     pub fn config(&self) -> HostConfig {
         match self.config.read() {
             Ok(c) => c.clone(),

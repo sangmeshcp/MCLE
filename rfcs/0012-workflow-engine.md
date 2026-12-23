@@ -1,6 +1,6 @@
 # RFC 0012: Workflow engine and internal calls (W2.4)
 
-- Status: draft
+- Status: partly implemented (the `Invoker`, migration step 1); the workflow engine is not
 - Author: Sangamesh patil
 - Affects: new `engines/workflow`; `mcle-sdk` (`Invoker`, `Host`), `mcle-core` (host wiring,
   `CoverageEntry`), `mcle-gateway` (pipeline split); new `services/aws/sfn`,
@@ -58,6 +58,17 @@ rendering. So IAM modes, `--strict`, the report, faults and sandboxes apply unch
 `OpInput.body` must have the shape the facade receives from a client. Each integration has a
 test that proves it. `depth` is passed to the callee as an internal header `x-mcle-depth`,
 stripped from client requests like `x-mcle-pinned-service`; calls with `depth > 16` fail.
+
+As implemented:
+
+- The split is `pipeline::invoke`; the gateway fills the slot when it is built, not at start,
+  and holds itself weakly in it. `/_mcle/requests` entries carry `via` too.
+- A `Rest` call's scope is derived from its path by the adapter, as for a client. Taking it from
+  the caller would let a path and the scope IAM sees disagree. `InternalCall::scope` applies to
+  `Op` calls.
+- An `Op` call gets the method, path and query of the op's first REST route, or `POST /`.
+  `raw` defaults to `body` as JSON.
+- A call to a service or op that is not installed is recorded as L0, like a client's.
 
 ### Engine
 

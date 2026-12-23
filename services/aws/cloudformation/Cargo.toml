@@ -1,0 +1,28 @@
+[package]
+name = "mcle-svc-aws-cloudformation"
+description = "MCLE facade: AWS CloudFormation."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+mcle-cloud-aws.workspace = true
+mcle-engine-stack.workspace = true
+mcle-runtime.workspace = true
+uuid.workspace = true
+mcle-sdk.workspace = true
+saphyr-parser.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+
+[dev-dependencies]
+mcle-cloud-aws.workspace = true
+mcle-testkit.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

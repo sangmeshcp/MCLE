@@ -76,6 +76,35 @@ pub fn managed_policy(name: &str) -> Option<Value> {
             "*:Head*",
             "*:BatchGet*"
         ])),
+        "AWSLambdaBasicExecutionRole" => allow(json!([
+            "logs:CreateLogGroup",
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+        ])),
+        "AWSLambdaSQSQueueExecutionRole" => allow(json!([
+            "sqs:ReceiveMessage",
+            "sqs:DeleteMessage",
+            "sqs:GetQueueAttributes",
+            "logs:CreateLogGroup",
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+        ])),
+        "AWSLambdaDynamoDBExecutionRole" => allow(json!([
+            "dynamodb:DescribeStream",
+            "dynamodb:GetRecords",
+            "dynamodb:GetShardIterator",
+            "dynamodb:ListStreams",
+            "logs:CreateLogGroup",
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+        ])),
+        "AWSCloudFormationReadOnlyAccess" => allow(json!([
+            "cloudformation:Describe*",
+            "cloudformation:EstimateTemplateCost",
+            "cloudformation:Get*",
+            "cloudformation:List*",
+            "cloudformation:ValidateTemplate"
+        ])),
         "PowerUserAccess" => json!({"Version": "2012-10-17", "Statement": [
             {"Effect": "Allow", "NotAction": ["iam:*", "organizations:*", "account:*"], "Resource": "*"},
             {"Effect": "Allow", "Action": ["iam:CreateServiceLinkedRole", "iam:DeleteServiceLinkedRole", "iam:ListRoles", "organizations:DescribeOrganization"], "Resource": "*"}
@@ -425,6 +454,19 @@ impl AwsEvaluator {
                     };
                     (arn, "queue", "QueueArn", &["Attributes", "Policy"], "Tags")
                 }
+                "cloudformation" => {
+                    let arn = if resource.starts_with("arn:") {
+                        resource.to_string()
+                    } else {
+                        arn_of("cloudformation", &format!("stack/{resource}/-"))
+                    };
+                    return Some(Target {
+                        arn,
+                        account: account.to_string(),
+                        policy: None,
+                        tags: Vec::new(),
+                    });
+                }
                 "sns" => (
                     resource.to_string(),
                     "topic",
@@ -525,6 +567,13 @@ impl AuthzEvaluator for AwsEvaluator {
             .map(|t| t.arn.clone())
             .or_else(|| req.resource.clone());
         let mut ctx = req.context.clone();
+        // CloudFormation is the only service that asks to have a role passed to it.
+        if service == "iam" && req.action == "iam:PassRole" {
+            ctx.insert(
+                "iam:PassedToService".into(),
+                "cloudformation.amazonaws.com".into(),
+            );
+        }
         ctx.insert("aws:PrincipalAccount".into(), account.clone());
         ctx.insert("aws:RequestedRegion".into(), region);
         if let Some(t) = &target {

@@ -13,11 +13,6 @@ license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
 
-
-
-
-
-
 [[spec]]
 path = "specs/aws/api/dynamodbstreams.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/dynamodb-streams/service/2012-08-10/dynamodb-streams-2012-08-10.json"
@@ -44,6 +39,7 @@ ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
 [[spec]]
 path = "specs/aws/api/sqs.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/sqs/service/2012-11-05/sqs-2012-11-05.json"
@@ -79,6 +75,7 @@ ref = "3d711031c80d8b198bf8f308d4e5cb446b28954b"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
 [[spec]]
 path = "specs/aws/api/iam.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/iam/service/2010-05-08/iam-2010-05-08.json"
@@ -87,6 +84,7 @@ ref = "3d711031c80d8b198bf8f308d4e5cb446b28954b"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
 [[spec]]
 path = "specs/aws/api/sts.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/sts/service/2011-06-15/sts-2011-06-15.json"
@@ -370,6 +368,7 @@ ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
 tracks_ref = "v65.132.0"
+
 [[spec]]
 path = "specs/aws/api/sns.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/sns/service/2010-03-31/sns-2010-03-31.json"
@@ -405,6 +404,7 @@ ref = "a9108237cbd60de04f78683a4b17bc8908a259d6"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
 [[spec]]
 path = "specs/aws/api/s3control.json"
 source = "https://github.com/aws/api-models-aws/blob/{ref}/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json"
@@ -413,6 +413,7 @@ ref = "55c751ae4746cb336ca88feed4c6bbeb5553527e"
 license = "Apache-2.0"
 license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
 status = "vendored"
+
 [[spec]]
 path = "specs/azure/api/dns.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/dns/resource-manager/Microsoft.Network/Dns/stable/2018-05-01/dns.json"
@@ -539,7 +540,6 @@ license = "MIT"
 license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
 status = "vendored"
 
-
 [[spec]]
 path = "specs/azure/api/authorization-roleassignments.json"
 source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/stable/2022-04-01/authorization-RoleAssignmentsCalls.json"
@@ -573,6 +573,7 @@ source = "MCLE-authored (see x-mcle-excerpt in the file)"
 format = "openapi"
 ref = "UNPINNED"
 status = "excerpt"
+
 [[spec]]
 path = "specs/gcp/api/pubsub.v1.json"
 source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/pubsub/v1/pubsub-api.json"
@@ -762,7 +763,6 @@ license = "BSD-3-Clause"
 license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"
 
-
 [[spec]]
 path = "specs/gcp/api/cloudresourcemanager.v1.json"
 source = "https://github.com/googleapis/google-api-go-client/blob/{ref}/cloudresourcemanager/v1/cloudresourcemanager-api.json"
@@ -789,6 +789,7 @@ ref = "cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9"
 license = "BSD-3-Clause"
 license_file = "specs/LICENSES/google-api-go-client.BSD-3-Clause.txt"
 status = "vendored"
+
 [[spec]]
 path = "specs/oci/api/objectstorage.json"
 source = "https://docs.oracle.com/en-us/iaas/api/specs/c69b18d689f4a8981c8e382754fcdec5e5724348bd146172f4c0d20fe94f0a0d.yaml (verified against, not vendored)"
@@ -1802,3 +1803,21 @@ ref = "UNPINNED"
 status = "excerpt"
 tracks = "https://github.com/oracle/oci-go-sdk"
 tracks_ref = "v65.132.0"
+
+[[spec]]
+path = "specs/azure/api/deployments.json"
+source = "https://github.com/Azure/azure-rest-api-specs/blob/{ref}/specification/resources/resource-manager/Microsoft.Resources/deployments/stable/2025-04-01/deployments.json"
+format = "openapi"
+ref = "a4cb6169f575877aabf70fd232d610d118b938e9"
+license = "MIT"
+license_file = "specs/LICENSES/azure-rest-api-specs.MIT.txt"
+status = "vendored"
+
+[[spec]]
+path = "specs/aws/api/cloudformation.json"
+source = "https://github.com/aws/api-models-aws/blob/{ref}/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json"
+format = "smithy"
+ref = "d504436b2739873d202b10a26bdecb620fa1e4f0"
+license = "Apache-2.0"
+license_file = "specs/LICENSES/aws-api-models-aws.Apache-2.0.txt"
+status = "vendored"
