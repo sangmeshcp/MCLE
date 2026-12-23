@@ -598,7 +598,9 @@ impl AwsEvaluator {
                 sub.context.insert("iam:PassedToService".into(), to.clone());
                 sub.context.insert("mcle:service".into(), "iam".into());
                 if !self.names_its_role(&sub) {
-                    sub.resource = Some("role/*".into());
+                    let role = need.resource.as_deref().unwrap_or_default();
+                    let owner = role.split(':').nth(4).unwrap_or_default();
+                    sub.resource = Some(format!("arn:aws:iam::{owner}:role/*"));
                 }
             }
             match self.single(&sub, policies) {
