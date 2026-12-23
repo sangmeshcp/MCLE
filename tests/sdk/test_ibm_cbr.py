@@ -97,3 +97,25 @@ def test_zones_and_rules(url):
     with pytest.raises(ApiException) as e:
         cbr.get_zone(zone_id=zone["id"])
     assert e.value.status_code == 404
+
+
+def test_a_context_that_cannot_be_judged_admits_nothing():
+    """The restriction stays in force where a context also asks for something MCLE cannot see."""
+    server = start()
+    url = next(server)
+    try:
+        cbr = svc(ContextBasedRestrictionsV1, url)
+        zone = cbr.create_zone(name="office", account_id=ACCOUNT,
+                               addresses=addresses(("ipAddress", OFFICE))).get_result()
+        cbr.create_rule(
+            contexts=[{"attributes": [{"name": "networkZoneId", "value": zone["id"]},
+                                      {"name": "mfa", "value": "LEVEL1"}]}],
+            resources=[{"attributes": [{"name": "accountId", "value": ACCOUNT},
+                                       {"name": "serviceName", "value": "resource-controller"}]}],
+            enforcement_mode="enabled")
+        requests.post(f"{url}/_mcle/iam/mode", json={"mode": "enforce"})
+        with pytest.raises(ApiException) as e:
+            svc(ResourceControllerV2, url, OFFICE).list_resource_instances()
+        assert e.value.status_code == 403
+    finally:
+        next(server, None)

@@ -5,8 +5,8 @@
 //! counts as matching. An applicable rule allows the request only if
 //! the caller's IP is in a zone one of its contexts names (`networkZoneId`) and not in that zone's
 //! `excluded` list. Zone addresses of type `ipAddress`, `ipRange` and `subnet` are matched; `vpc`
-//! and `serviceRef` addresses never match. Context attributes other than `networkZoneId`
-//! (`endpointType`, `mfa`) are ignored.
+//! and `serviceRef` addresses never match. A context with any attribute other than
+//! `networkZoneId` (`endpointType`, `mfa`) cannot be judged, so it admits nothing.
 
 use crate::access::{all, get};
 use crate::target::Target;
@@ -110,11 +110,16 @@ pub fn denied(
             return None;
         }
         let allowed = rule["contexts"].as_array().into_iter().flatten().any(|c| {
-            attr(&c["attributes"], "networkZoneId").is_some_and(|ids| {
-                ids.split(',')
-                    .filter_map(|id| get(host, sb, ZONE, id.trim()))
-                    .any(|z| in_zone(&z, ip))
-            })
+            let judged = c["attributes"]
+                .as_array()
+                .is_some_and(|a| a.iter().all(|a| a["name"] == "networkZoneId"));
+            attr(&c["attributes"], "networkZoneId")
+                .filter(|_| judged)
+                .is_some_and(|ids| {
+                    ids.split(',')
+                        .filter_map(|id| get(host, sb, ZONE, id.trim()))
+                        .any(|z| in_zone(&z, ip))
+                })
         });
         (!allowed).then(|| rule["id"].as_str().unwrap_or_default().to_string())
     })

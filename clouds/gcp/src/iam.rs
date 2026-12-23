@@ -555,10 +555,11 @@ pub fn granted(
         {
             let role = b.get("role").and_then(Value::as_str).unwrap_or_default();
             let hit = names_member(b, member);
-            let met = b
-                .pointer("/condition/expression")
-                .and_then(Value::as_str)
-                .is_none_or(|e| cel::evaluate(e, &env));
+            let met = b.get("condition").filter(|c| !c.is_null()).is_none_or(|c| {
+                c["expression"]
+                    .as_str()
+                    .is_some_and(|e| cel::evaluate(e, &env))
+            });
             if hit && met && holds(host, sb, role, permission, &names) {
                 matched.push(format!("{name}: {role}"));
             }
@@ -679,7 +680,7 @@ pub fn denied(
             let cond = r
                 .pointer("/denialCondition/expression")
                 .and_then(Value::as_str)
-                .is_none_or(|e| cel::evaluate(e, &env));
+                .is_none_or(|e| cel::judge(e, &env) != Some(false));
             if principal && perm && cond {
                 return Some(name.to_string());
             }

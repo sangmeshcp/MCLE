@@ -5,8 +5,8 @@
 //! string literals, integers, `true`/`false`, `resource.name`, `resource.type`,
 //! `resource.service`, `request.time`, `timestamp('…')`, the string methods `startsWith`,
 //! `endsWith` and `contains`, and the timestamp methods `getFullYear`, `getMonth`, `getDate`,
-//! `getDayOfWeek`, `getHours` and `getMinutes` (UTC). Anything else, `matches()` included, makes
-//! the expression false.
+//! `getDayOfWeek`, `getHours` and `getMinutes` (UTC). Anything else, `matches()` included, leaves
+//! the expression unknown: an allow binding then grants nothing and a deny rule stays in force.
 
 use std::collections::BTreeMap;
 use time::format_description::well_known::Rfc3339;
@@ -156,6 +156,10 @@ impl Parser<'_> {
                     (Val::Time(x), Val::Time(y)) => Some(x.cmp(y)),
                     _ => None,
                 };
+                // CEL has no comparison across types.
+                if std::mem::discriminant(&a) != std::mem::discriminant(&b) {
+                    return None;
+                }
                 return Some(Val::Bool(match op {
                     "==" => a == b,
                     "!=" => a != b,
@@ -277,9 +281,12 @@ fn method(recv: &Val, name: &str, args: &[Val]) -> Option<Val> {
 
 /// Whether `expr` evaluates to `true` in `env`.
 pub fn evaluate(expr: &str, env: &Env) -> bool {
-    let Some(toks) = lex(expr) else {
-        return false;
-    };
+    judge(expr, env) == Some(true)
+}
+
+/// What `expr` evaluates to in `env`; `None` when MCLE can't say.
+pub fn judge(expr: &str, env: &Env) -> Option<bool> {
+    let toks = lex(expr)?;
     let s = |v: &str| Val::Str(v.to_string());
     let vars = BTreeMap::from([
         (
@@ -300,7 +307,8 @@ pub fn evaluate(expr: &str, env: &Env) -> bool {
         at: 0,
         vars: &vars,
     };
-    matches!(p.or(), Some(Val::Bool(true))) && p.at == p.toks.len()
+    let value = p.or()?;
+    truthy(&value).filter(|_| p.at == p.toks.len())
 }
 
 #[cfg(test)]
@@ -347,5 +355,17 @@ mod tests {
         assert!(!evaluate("resource.name.matches('.*')", &e));
         assert!(!evaluate("resource.name", &e));
         assert!(!evaluate("(true", &e));
+        assert_eq!(judge("resource.name == 'x'", &e), Some(false));
+        for unknown in [
+            "resource.name.matches('.*')",
+            "resource.matchTag('1/env', 'prod')",
+            "resource.name != 5",
+            "resource.name",
+            "(true",
+            "true true",
+            "#",
+        ] {
+            assert_eq!(judge(unknown, &e), None, "{unknown}");
+        }
     }
 }

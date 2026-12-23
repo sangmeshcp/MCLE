@@ -187,8 +187,13 @@ impl Parser<'_, '_> {
     }
 }
 
+/// Whether `cond` is known to hold for `env`.
+pub fn evaluate(cond: &str, env: &Env) -> bool {
+    judge(cond, env) == Some(true)
+}
+
 /// Whether `cond` holds for `env`; `None` when MCLE can't parse or resolve enough of it to say.
-pub fn evaluate(cond: &str, env: &Env) -> Option<bool> {
+pub fn judge(cond: &str, env: &Env) -> Option<bool> {
     let mut p = Parser {
         toks: lex(cond)?,
         at: 0,
@@ -306,7 +311,7 @@ mod tests {
     }
 
     fn holds(cond: &str, env: &Env) -> bool {
-        evaluate(cond, env) == Some(true)
+        super::evaluate(cond, env)
     }
 
     #[test]
@@ -342,21 +347,18 @@ mod tests {
     fn what_cannot_be_judged_stays_unknown_under_not() {
         let tag = "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs/tags:k] StringEquals 'v'";
         let read = env("Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read");
-        assert_eq!(evaluate(&format!("!({tag})"), &read), None);
+        assert_eq!(judge(&format!("!({tag})"), &read), None);
         assert_eq!(
-            evaluate(
+            judge(
                 &format!("NOT SubOperationMatches{{'Blob.List'}} AND {tag}"),
                 &read
             ),
             None
         );
         assert_eq!(
-            evaluate(&format!("{tag} OR ActionMatches{{'*/read'}}"), &read),
+            judge(&format!("{tag} OR ActionMatches{{'*/read'}}"), &read),
             Some(true)
         );
-        assert_eq!(
-            evaluate("@Environment[UtcNow] NumericEquals '1'", &read),
-            None
-        );
+        assert_eq!(judge("@Environment[UtcNow] NumericEquals '1'", &read), None);
     }
 }

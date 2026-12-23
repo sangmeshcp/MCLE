@@ -216,7 +216,7 @@ pub fn grants(def: &Value, action: &str) -> bool {
 /// `None` when the condition cannot be judged, which grants nothing and lifts no deny.
 fn condition_holds(props: &Value, env: &abac::Env) -> Option<bool> {
     match props["condition"].as_str().filter(|c| !c.trim().is_empty()) {
-        Some(c) => abac::evaluate(c, env),
+        Some(c) => abac::judge(c, env),
         None => Some(true),
     }
 }

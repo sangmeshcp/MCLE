@@ -35,6 +35,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- A GCP deny rule whose condition MCLE cannot evaluate now applies, and an allow binding with one
+  grants nothing. An IBM context-based restriction context naming anything besides a network zone
+  admits no request.
 - IAM wildcard matching takes time linear in pattern times value (it was exponential on patterns
   with many stars), and a `*` in the matched value no longer uses up the pattern's `*`.
 - **AWS `iam:PassRole` is now checked** where a role is handed to a service (Lambda, API Gateway,
