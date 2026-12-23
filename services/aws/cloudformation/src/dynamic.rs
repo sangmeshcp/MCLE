@@ -6,6 +6,8 @@ use mcle_engine_stack::{StackCx, StackError};
 use serde_json::{json, Value};
 
 const OPEN: &str = "{{resolve:";
+/// AWS's limit per template; here it is also per resource, after functions have run.
+const MAX_REFERENCES: usize = 60;
 
 /// The references in `s`, as the byte range and what is between the braces.
 fn references(s: &str) -> Result<Vec<(std::ops::Range<usize>, &str)>, StackError> {
@@ -23,6 +25,9 @@ fn references(s: &str) -> Result<Vec<(std::ops::Range<usize>, &str)>, StackError
 
 /// Refuses, before anything is created, the references that cannot be resolved later.
 pub fn check(v: &Value) -> Result<(), StackError> {
+    if count(v)? > MAX_REFERENCES {
+        return Err(too_many());
+    }
     match v {
         Value::String(s) => {
             for (_, inner) in references(s)? {
@@ -38,6 +43,21 @@ pub fn check(v: &Value) -> Result<(), StackError> {
         Value::Object(o) => o.values().try_for_each(check),
         _ => Ok(()),
     }
+}
+
+fn count(v: &Value) -> Result<usize, StackError> {
+    Ok(match v {
+        Value::String(s) => references(s)?.len(),
+        Value::Array(a) => a.iter().map(count).sum::<Result<_, _>>()?,
+        Value::Object(o) => o.values().map(count).sum::<Result<_, _>>()?,
+        _ => 0,
+    })
+}
+
+fn too_many() -> StackError {
+    StackError::new(format!(
+        "Template format error: more than {MAX_REFERENCES} dynamic references"
+    ))
 }
 
 async fn value(api: &Api<'_>, inner: &str) -> Result<String, StackError> {
@@ -89,6 +109,9 @@ async fn value(api: &Api<'_>, inner: &str) -> Result<String, StackError> {
 }
 
 pub async fn expand(cx: &StackCx, v: Value) -> Result<Value, StackError> {
+    if count(&v)? > MAX_REFERENCES {
+        return Err(too_many());
+    }
     let api = Api(cx);
     let mut out = v;
     let mut left = vec![&mut out];

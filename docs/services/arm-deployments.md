@@ -53,6 +53,15 @@ Every resource also takes `type`, `apiVersion`, `name`, `dependsOn`, `condition`
   contains expressions needs `expressionEvaluationOptions.scope` set to `inner`. Nesting is
   limited to 5.
 
+## Limits
+
+- 800 resources; 256 parameters, variables and outputs each; values nested at most 64 deep.
+- Expressions nest at most 64 deep, and at most 96 function calls may be under way across the
+  variables they read.
+- A template may build at most 4 MB of values, counting every function result and each copy of
+  a resource body. `union` takes at most 10,000 array items.
+- A sandbox holds at most 500 deployments (Azure keeps 800 per resource group).
+
 ## Operations
 
 Create or update, get, check existence, list by resource group, delete (the history only),

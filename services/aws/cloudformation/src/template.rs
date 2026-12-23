@@ -1,9 +1,13 @@
 //! CloudFormation templates: parameters, conditions and intrinsic functions.
 
 use crate::types;
-use mcle_engine_stack::{DeletionPolicy, Output, Physical, ResourceDecl, StackCx, StackError};
+use mcle_engine_stack::{
+    nests_deeper, weight, DeletionPolicy, Output, Physical, ResourceDecl, StackCx, StackError,
+    MAX_VALUE_DEPTH,
+};
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 pub const MAX_BODY: usize = 1_000_000;
 const SECTIONS: &[&str] = &[
@@ -37,6 +41,9 @@ const PSEUDO: &[&str] = &[
     "AWS::NoValue",
 ];
 const MAX_DEPTH: usize = 64;
+const MAX_RESOURCES: usize = 500;
+/// What a template's functions may build over one operation.
+const MAX_BUILT: usize = 16 * 1024 * 1024;
 
 fn format(message: impl std::fmt::Display) -> StackError {
     StackError::new(format!("Template format error: {message}"))
@@ -57,6 +64,9 @@ pub fn parse(body: &str) -> Result<Map<String, Value>, StackError> {
     } else {
         crate::yaml::parse(body).map_err(|e| format(format_args!("YAML not well-formed. ({e})")))?
     };
+    if nests_deeper(&v, MAX_VALUE_DEPTH) {
+        return Err(format("the template is nested too deeply"));
+    }
     let Value::Object(o) = v else {
         return Err(format("the template must be an object"));
     };
@@ -195,6 +205,7 @@ pub struct CfnTemplate {
     references: BTreeMap<String, Vec<String>>,
     outputs: Map<String, Value>,
     imports: Vec<String>,
+    built: AtomicUsize,
 }
 
 /// Names a `Fn::Sub` string refers to, `${!Literal}` excluded.
@@ -215,6 +226,7 @@ impl CfnTemplate {
             references: BTreeMap::new(),
             outputs: Map::new(),
             imports: Vec::new(),
+            built: AtomicUsize::new(0),
         };
         let empty = Map::new();
         let object = |k: &str| template.get(k).and_then(Value::as_object).unwrap_or(&empty);
@@ -225,6 +237,11 @@ impl CfnTemplate {
         t.rules(object("Rules"))?;
 
         let resources = object("Resources");
+        if resources.len() > MAX_RESOURCES {
+            return Err(format(format_args!(
+                "a template may declare at most {MAX_RESOURCES} resources"
+            )));
+        }
         let mut active = Vec::new();
         for (id, r) in resources {
             if id.is_empty() || !id.chars().all(|c| c.is_ascii_alphanumeric()) {
@@ -615,7 +632,34 @@ impl CfnTemplate {
         }
     }
 
+    fn charge(&self, bytes: usize) -> Result<(), StackError> {
+        let before = self.built.fetch_add(bytes, Ordering::Relaxed);
+        if before.saturating_add(bytes) > MAX_BUILT {
+            return Err(failed(
+                "the template's functions build more than 16 MB of values",
+            ));
+        }
+        Ok(())
+    }
+
+    /// Evaluates `v`; what its functions build is counted and measured.
     fn eval(
+        &self,
+        v: &Value,
+        done: &BTreeMap<String, Physical>,
+        depth: usize,
+    ) -> Result<Value, StackError> {
+        let out = self.eval_one(v, done, depth)?;
+        if types::intrinsic(v).is_some() {
+            if nests_deeper(&out, MAX_VALUE_DEPTH) {
+                return Err(failed("a function builds a value nested too deeply"));
+            }
+            self.charge(weight(&out))?;
+        }
+        Ok(out)
+    }
+
+    fn eval_one(
         &self,
         v: &Value,
         done: &BTreeMap<String, Physical>,
@@ -673,7 +717,11 @@ impl CfnTemplate {
                     return Err(failed("Fn::Join needs a list"));
                 };
                 let items: Result<Vec<String>, _> = items.into_iter().map(text).collect();
-                json!(items?.join(separator))
+                let items = items?;
+                if separator.len().saturating_mul(items.len()) > MAX_BUILT {
+                    return Err(failed("Fn::Join builds too long a string"));
+                }
+                json!(items.join(separator))
             }
             "Fn::Sub" => {
                 let (s, vars) = sub_args(args)?;
@@ -696,6 +744,10 @@ impl CfnTemplate {
                         out.push_str(&text(self.lookup(n, done)?)?);
                     }
                     rest = &rest[start + end + 1..];
+                    // Each name may stand for a large value.
+                    if out.len() > MAX_BUILT {
+                        return Err(failed("Fn::Sub builds too long a string"));
+                    }
                 }
                 out.push_str(rest);
                 json!(out)
@@ -805,7 +857,11 @@ impl mcle_engine_stack::Template for CfnTemplate {
     }
 
     fn resolve(&self, v: &Value, done: &BTreeMap<String, Physical>) -> Result<Value, StackError> {
-        self.eval(v, done, 0)
+        let out = self.eval(v, done, 0)?;
+        if nests_deeper(&out, MAX_VALUE_DEPTH) {
+            return Err(failed("a property is nested too deeply"));
+        }
+        Ok(out)
     }
 
     fn outputs(&self, done: &BTreeMap<String, Physical>) -> Result<Vec<Output>, StackError> {
@@ -837,5 +893,129 @@ impl mcle_engine_stack::Template for CfnTemplate {
 
     async fn expand(&self, cx: &StackCx, v: Value) -> Result<Value, StackError> {
         crate::dynamic::expand(cx, v).await
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    fn build(template: Value) -> Result<CfnTemplate, StackError> {
+        let template = parse(&template.to_string())?;
+        CfnTemplate::new(
+            &template,
+            Scope {
+                account: "000000000000".into(),
+                region: "us-east-1".into(),
+                stack_id: "id".into(),
+                stack_name: "s".into(),
+                notification_arns: Vec::new(),
+                parameters: BTreeMap::new(),
+                exports: BTreeMap::new(),
+            },
+        )
+    }
+
+    /// Hostile input must be refused, not exhaust the stack, which is small here to show it.
+    fn on_a_small_stack(f: impl FnOnce() + Send + 'static) {
+        std::thread::Builder::new()
+            .stack_size(1 << 20)
+            .spawn(f)
+            .unwrap()
+            .join()
+            .unwrap();
+    }
+
+    fn queue(properties: Value) -> Value {
+        json!({"Resources": {"Q": {"Type": "AWS::SQS::Queue", "Properties": properties}}})
+    }
+
+    fn resolved(template: Value) -> Result<Value, StackError> {
+        use mcle_engine_stack::Template;
+        let t = build(template)?;
+        let properties = t.resources()[0].properties.clone();
+        t.resolve(&properties, &BTreeMap::new())
+    }
+
+    #[test]
+    fn refuses_deeply_nested_documents() {
+        on_a_small_stack(|| {
+            let n = 100_000;
+            let block: String = (0..2000)
+                .map(|i| format!("{}a:\n", " ".repeat(i)))
+                .collect();
+            let bodies = [
+                format!("a: {}{}", "[".repeat(n), "]".repeat(n)),
+                format!("a: {}1{}", "{a: ".repeat(n), "}".repeat(n)),
+                format!("a:\n {}1", "- ".repeat(n)),
+                block,
+                format!("a: {}x{}", "!Base64 [".repeat(n), "]".repeat(n)),
+                // Within the reader's own limit, but twice as deep as written.
+                format!("a: {}x{}", "!GetAtt [".repeat(40), "]".repeat(40)),
+                format!("{{\"a\":{}{}}}", "[".repeat(n), "]".repeat(n)),
+                format!("{{\"a\":{}{}}}", "[".repeat(100), "]".repeat(100)),
+            ];
+            for body in bodies {
+                assert!(parse(&body).is_err(), "{}", &body[..40]);
+            }
+        });
+    }
+
+    #[test]
+    fn refuses_conditions_that_reach_themselves() {
+        on_a_small_stack(|| {
+            for conditions in [
+                json!({"A": {"Fn::Not": [{"Condition": "A"}]}}),
+                json!({"A": {"Fn::And": [{"Condition": "B"}, {"Condition": "B"}]},
+                       "B": {"Fn::Or": [{"Condition": "A"}, {"Condition": "A"}]}}),
+            ] {
+                let mut t = queue(json!({}));
+                t["Conditions"] = conditions;
+                assert!(build(t).is_err());
+            }
+        });
+    }
+
+    #[test]
+    fn bounds_what_functions_build() {
+        on_a_small_stack(|| {
+            let big = "x".repeat(200_000);
+            let many = "${a}".repeat(10_000);
+            let sub = queue(json!({"QueueName": {"Fn::Sub": [many, {"a": big}]}}));
+            let join = queue(json!({"QueueName": {"Fn::Join": [big, vec!["y"; 10_000]]}}));
+            let mut map = queue(json!({"Tags": vec![
+                json!({"Fn::FindInMap": ["m", "k", "v"]}); 200
+            ]}));
+            map["Mappings"] = json!({"m": {"k": {"v": big}}});
+            for t in [sub, join, map] {
+                let e = resolved(t).unwrap_err();
+                assert!(
+                    e.message.contains("too long") || e.message.contains("16 MB"),
+                    "{}",
+                    e.message
+                );
+            }
+            let mut deep = json!("x");
+            for _ in 0..60 {
+                deep = json!([deep]);
+            }
+            let mut t = queue(json!({"Tags": {"Fn::FindInMap": ["m", "k", "v"]}}));
+            for _ in 0..10 {
+                t["Resources"]["Q"]["Properties"] = json!({"a": t["Resources"]["Q"]["Properties"]});
+            }
+            t["Mappings"] = json!({"m": {"k": {"v": deep}}});
+            assert!(resolved(t).is_err());
+        });
+    }
+
+    #[test]
+    fn bounds_resources_and_dynamic_references() {
+        let resources: Map<String, Value> = (0..501)
+            .map(|i| (format!("Q{i}"), json!({"Type": "AWS::SQS::Queue"})))
+            .collect();
+        assert!(build(json!({ "Resources": resources })).is_err());
+        let refs = "{{resolve:ssm:p}}".repeat(61);
+        assert!(build(queue(json!({ "QueueName": refs }))).is_err());
     }
 }

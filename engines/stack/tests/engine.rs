@@ -336,6 +336,7 @@ async fn bad_input_creates_nothing() {
         json!({"resources": {"a": {}, "b": {"props": {"bogus": 1}}}}),
         json!({"resources": {"a": {"deps": ["b"]}, "b": {"deps": ["a"]}, "c": {}}}),
         json!({"resources": {"a": {"deps": ["zz"]}}}),
+        json!({"resources": {"a": {"deps": ["a"]}}}),
     ] {
         let e = r
             .engine
@@ -641,4 +642,36 @@ async fn cancel_and_delete_during_an_operation() {
     let s = r.delete("s", &[]).await;
     assert_eq!(s.status, StackStatus::DeleteComplete);
     assert!(r.world.live().is_empty(), "{:?}", r.world.live());
+}
+
+#[tokio::test]
+async fn stacks_cannot_multiply_past_the_quota() {
+    let r = rig();
+    for i in 0..500 {
+        r.engine
+            .review(&r.sb, new(&format!("s{i}"), Value::Null))
+            .unwrap();
+    }
+    let e = r
+        .engine
+        .create(
+            &r.sb,
+            new("more", chain("1", "1", "1")),
+            OnFailure::Rollback,
+        )
+        .unwrap_err();
+    assert_eq!(e.code, "LimitExceededException", "{}", e.message);
+    assert!(r.world.take_log().is_empty());
+}
+
+#[test]
+fn values_are_measured_without_recursing_past_the_limit() {
+    let mut v = json!("x");
+    for _ in 0..100_000 {
+        v = Value::Array(vec![v]);
+    }
+    assert!(mcle_engine_stack::nests_deeper(&v, 64));
+    // Dropping a value recurses as deep as it is.
+    std::mem::forget(v);
+    assert!(!mcle_engine_stack::nests_deeper(&json!({"a": [1]}), 2));
 }

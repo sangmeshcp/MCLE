@@ -280,3 +280,27 @@ pub struct ChangeSet {
     pub created: String,
     pub executed: bool,
 }
+
+/// The deepest a template, or a value built from one, may nest. Stored state wraps values in
+/// a few more levels and must stay below the 128 that reading it back accepts.
+pub const MAX_VALUE_DEPTH: usize = 64;
+
+/// Whether arrays and objects in `v` nest more than `limit` deep; recursion stops there.
+pub fn nests_deeper(v: &Value, limit: usize) -> bool {
+    let deeper = |x: &Value| limit == 0 || nests_deeper(x, limit - 1);
+    match v {
+        Value::Array(a) => a.iter().any(deeper),
+        Value::Object(o) => o.values().any(deeper),
+        _ => false,
+    }
+}
+
+/// The bytes `v` takes, roughly.
+pub fn weight(v: &Value) -> usize {
+    match v {
+        Value::String(s) => s.len() + 2,
+        Value::Array(a) => a.iter().map(weight).sum::<usize>() + 2,
+        Value::Object(o) => o.iter().map(|(k, v)| k.len() + weight(v)).sum::<usize>() + 2,
+        _ => 8,
+    }
+}

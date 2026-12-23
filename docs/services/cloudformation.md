@@ -112,6 +112,16 @@ CDK implements with its own Node custom resources, such as `autoDeleteObjects` a
 notifications, fail and roll back: MCLE does not bundle the AWS SDK for Node, and their
 handlers only answer over HTTPS on port 443.
 
+## Limits
+
+A template over any of these fails with the usual validation error before anything is created,
+or, for values only known during deployment, fails that resource.
+
+- 1 MB per template, 500 resources, values nested at most 64 deep (including YAML short forms).
+- Functions may build at most 16 MB of values in one operation.
+- At most 60 dynamic references in a template, and in any one resource.
+- Nested stacks go 5 deep; a sandbox holds at most 500 stacks (AWS's default is 2000).
+
 ## Differences from AWS
 
 - Changing only a stack's tags does not reach resources that are not otherwise updated.

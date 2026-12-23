@@ -3,6 +3,8 @@
 use crate::expr::{invalid, parse, Expr};
 use crate::types;
 use base64::Engine;
+use mcle_engine_stack::nests_deeper;
+use mcle_engine_stack::{weight, MAX_VALUE_DEPTH};
 use mcle_engine_stack::{DeletionPolicy, Output, Physical, ResourceDecl, StackError};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
@@ -13,6 +15,11 @@ const MAX_RESOURCES: usize = 800;
 const MAX_NESTING: usize = 5;
 /// Bytes of values one evaluation may build, so that templates cannot grow without bound.
 const MAX_BUILT: usize = 4 * 1024 * 1024;
+/// ARM's own limits; they also bound how far one variable or parameter can lead to the next.
+const MAX_DECLARED: usize = 256;
+/// Function calls under way at once, across the variables they read.
+const MAX_RUNNING: usize = 96;
+const MAX_UNION: usize = 10_000;
 /// Resources cleared away in `Complete` mode, as one more step of the deployment.
 pub const CLEANUP: &str = "_mcle/complete-mode";
 
@@ -114,6 +121,7 @@ pub struct ArmTemplate {
     evaluated: RefCell<BTreeMap<String, Value>>,
     visiting: RefCell<BTreeSet<String>>,
     built: Cell<usize>,
+    running: Cell<usize>,
     resources: Vec<Resource>,
     depends: BTreeMap<String, BTreeSet<String>>,
     outputs: Vec<OutputDecl>,
@@ -198,6 +206,21 @@ impl ArmTemplate {
         if let Some(k) = sections.keys().find(|k| !SECTIONS.contains(&k.as_str())) {
             return Err(unsupported(format_args!("the template section '{k}'")));
         }
+        if nests_deeper(template, MAX_VALUE_DEPTH) || nests_deeper(parameters, MAX_VALUE_DEPTH) {
+            return Err(invalid(
+                "the template or its parameters are nested too deeply",
+            ));
+        }
+        for section in ["parameters", "variables", "outputs"] {
+            if template[section]
+                .as_object()
+                .is_some_and(|o| o.len() > MAX_DECLARED)
+            {
+                return Err(invalid(format_args!(
+                    "a template may have at most {MAX_DECLARED} {section}"
+                )));
+            }
+        }
         let mut t = ArmTemplate {
             deployment,
             params: BTreeMap::new(),
@@ -209,6 +232,7 @@ impl ArmTemplate {
             evaluated: Default::default(),
             visiting: Default::default(),
             built: Cell::new(0),
+            running: Cell::new(0),
             resources: Vec::new(),
             depends: BTreeMap::new(),
             outputs: Vec::new(),
@@ -397,16 +421,8 @@ impl ArmTemplate {
         Ok(v)
     }
 
-    fn charge(&self, v: &Value) -> Result<(), StackError> {
-        fn size(v: &Value) -> usize {
-            match v {
-                Value::String(s) => s.len() + 2,
-                Value::Array(a) => a.iter().map(size).sum::<usize>() + 2,
-                Value::Object(o) => o.iter().map(|(k, v)| k.len() + size(v)).sum::<usize>() + 2,
-                _ => 8,
-            }
-        }
-        let total = self.built.get().saturating_add(size(v));
+    fn charge_bytes(&self, bytes: usize) -> Result<(), StackError> {
+        let total = self.built.get().saturating_add(bytes);
         self.built.set(total);
         if total > MAX_BUILT {
             return Err(invalid("the template builds more than 4 MB of values"));
@@ -418,11 +434,7 @@ impl ArmTemplate {
     fn eval(&self, v: &Value, at: At<'_>) -> Result<Value, StackError> {
         Ok(match v {
             Value::String(s) => match parse(s)? {
-                Some(e) => {
-                    let out = self.run(&e, at)?;
-                    self.charge(&out)?;
-                    out
-                }
+                Some(e) => self.run(&e, at)?,
                 None if s.starts_with("[[") => json!(s[1..]),
                 None => v.clone(),
             },
@@ -465,7 +477,27 @@ impl ArmTemplate {
         })
     }
 
+    /// Evaluates one expression. Every value a function builds is counted and measured, so
+    /// that no chain of calls can grow one past the limits.
     fn run(&self, e: &Expr, at: At<'_>) -> Result<Value, StackError> {
+        if !matches!(e, Expr::Call(..)) {
+            return self.run_one(e, at);
+        }
+        if self.running.get() >= MAX_RUNNING {
+            return Err(invalid("expressions are nested too deeply"));
+        }
+        self.running.set(self.running.get() + 1);
+        let out = self.run_one(e, at);
+        self.running.set(self.running.get() - 1);
+        let out = out?;
+        if nests_deeper(&out, MAX_VALUE_DEPTH) {
+            return Err(invalid("an expression builds a value nested too deeply"));
+        }
+        self.charge_bytes(weight(&out))?;
+        Ok(out)
+    }
+
+    fn run_one(&self, e: &Expr, at: At<'_>) -> Result<Value, StackError> {
         Ok(match e {
             Expr::Lit(v) => v.clone(),
             Expr::Member(of, key) => {
@@ -501,10 +533,23 @@ impl ArmTemplate {
         if name == "reference" {
             return self.reference(args, at);
         }
-        let values: Vec<Value> = args
-            .iter()
-            .map(|a| self.run(a, at))
-            .collect::<Result<_, _>>()?;
+        let mut values = Vec::with_capacity(args.len());
+        for a in args {
+            values.push(self.run(a, at)?);
+        }
+        // Reading a variable evaluates it, so this stays apart from the other functions: the
+        // frames on the path of a recursion must be small.
+        if name == "variables" {
+            let [key] = values.as_slice() else {
+                return Err(invalid("'variables' takes one argument"));
+            };
+            return self.variable(text(key)?);
+        }
+        self.apply(name, values, at)
+    }
+
+    #[inline(never)]
+    fn apply(&self, name: &str, values: Vec<Value>, at: At<'_>) -> Result<Value, StackError> {
         let arity = |low: usize, high: usize| {
             if (low..=high).contains(&values.len()) {
                 Ok(())
@@ -532,10 +577,6 @@ impl ArmTemplate {
                     .get(&key.to_ascii_lowercase())
                     .cloned()
                     .ok_or_else(|| invalid(format_args!("the parameter '{key}' is not defined")))?
-            }
-            "variables" => {
-                arity(1, 1)?;
-                self.variable(text(&values[0])?)?
             }
             "resourcegroup" => {
                 arity(0, 0)?;
@@ -685,7 +726,11 @@ impl ArmTemplate {
                     .iter()
                     .map(scalar)
                     .collect::<Result<_, _>>()?;
-                json!(items.join(text(&values[1])?))
+                let separator = text(&values[1])?;
+                if separator.len().saturating_mul(items.len()) > MAX_BUILT {
+                    return Err(invalid("'join' builds too long a string"));
+                }
+                json!(items.join(separator))
             }
             "length" => {
                 arity(1, 1)?;
@@ -741,6 +786,14 @@ impl ArmTemplate {
             }
             "union" => {
                 arity(2, 64)?;
+                // Removing duplicates compares every pair.
+                let items: usize = values
+                    .iter()
+                    .map(|v| v.as_array().map_or(0, Vec::len))
+                    .sum();
+                if items > MAX_UNION {
+                    return Err(invalid("'union' is given too many items"));
+                }
                 match &values[0] {
                     Value::Array(_) => {
                         let mut out: Vec<Value> = Vec::new();
@@ -1064,6 +1117,8 @@ impl ArmTemplate {
                     .filter(|(k, _)| !DIRECTIVES.contains(&k.as_str()))
                     .map(|(k, v)| (k.clone(), v.clone()))
                     .collect();
+                // A loop repeats the body.
+                self.charge_bytes(body.iter().map(|(k, v)| k.len() + weight(v)).sum::<usize>())?;
                 let mut depends = Vec::new();
                 for d in o
                     .get("dependsOn")
@@ -1481,4 +1536,137 @@ pub fn operation_id(id: &str, resource: &str) -> String {
         .take(8)
         .map(|b| format!("{b:02X}"))
         .collect()
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    fn build(template: Value) -> Result<(), StackError> {
+        let deployment = Deployment {
+            name: "d".into(),
+            group: "g".into(),
+            ..Default::default()
+        };
+        ArmTemplate::new(&template, &json!({}), deployment, Vec::new()).map(|_| ())
+    }
+
+    /// Hostile templates must be refused, not exhaust the stack, which is small here to show
+    /// it (a server thread has twice this).
+    fn refused(templates: Vec<Value>) {
+        std::thread::Builder::new()
+            .stack_size(1 << 20)
+            .spawn(move || {
+                for t in templates {
+                    let text: String = t.to_string().chars().take(120).collect();
+                    assert!(build(t).is_err(), "{text}");
+                }
+            })
+            .unwrap()
+            .join()
+            .unwrap();
+    }
+
+    fn variables(n: usize, of: impl Fn(usize) -> Value) -> Value {
+        let variables: Map<String, Value> = (0..n).map(|i| (format!("v{i:03}"), of(i))).collect();
+        json!({ "variables": variables })
+    }
+
+    fn call(i: usize, f: &str) -> String {
+        format!("[{f}(variables('v{:03}'))]", i + 1)
+    }
+
+    #[test]
+    fn refuses_references_that_go_round_or_too_far() {
+        let chain = |n: usize| {
+            variables(n, move |i| {
+                if i + 1 == n {
+                    json!("x")
+                } else {
+                    json!(format!(
+                        "{}{}{}",
+                        "[".to_owned() + &"concat(".repeat(50),
+                        format_args!("variables('v{:03}')", i + 1),
+                        ")".repeat(50) + "]"
+                    ))
+                }
+            })
+        };
+        let parameters: Map<String, Value> = (0..200)
+            .map(|i| {
+                let next = format!("[parameters('p{}')]", (i + 1) % 200);
+                (
+                    format!("p{i}"),
+                    json!({"type": "string", "defaultValue": next}),
+                )
+            })
+            .collect();
+        refused(vec![
+            variables(1, |_| json!("[variables('v000')]")),
+            chain(256),
+            chain(257),
+            json!({ "parameters": parameters }),
+        ]);
+        std::thread::spawn(move || build(chain(2)).unwrap())
+            .join()
+            .unwrap();
+    }
+
+    #[test]
+    fn refuses_values_that_grow_without_bound() {
+        let last = json!("x".repeat(1000));
+        let doubling = |f: &'static str| {
+            let last = last.clone();
+            variables(40, move |i| match i {
+                39 => last.clone(),
+                _ => json!(format!(
+                    "[{f}(variables('v{0:03}'), variables('v{0:03}'))]",
+                    i + 1
+                )),
+            })
+        };
+        let deeper = variables(200, |i| match i {
+            199 => json!("x"),
+            _ => json!(call(i, "createArray")),
+        });
+        let repeated = format!("[createArray({})]", vec!["variables('a')"; 5000].join(","));
+        let join = json!({"variables": {
+            "s": "x".repeat(100_000),
+            "a": format!("[split('{}', ',')]", ",".repeat(1000)),
+            "j": "[join(variables('a'), variables('s'))]",
+        }});
+        let union = json!({"variables": {
+            "a": format!("[split('{}', ',')]", ",".repeat(20_000)),
+            "u": "[union(variables('a'), variables('a'))]",
+        }});
+        let copies = json!({"resources": [{
+            "type": "Microsoft.ManagedIdentity/userAssignedIdentities", "apiVersion": "1",
+            "name": "[concat('n', copyIndex())]", "tags": {"t": "x".repeat(10_000)},
+            "copy": {"name": "c", "count": 800},
+        }]});
+        let mut nested = json!("x");
+        for _ in 0..70 {
+            nested = json!([nested]);
+        }
+        refused(vec![
+            doubling("concat"),
+            doubling("createArray"),
+            deeper,
+            json!({"variables": {"a": "x".repeat(10_000), "b": repeated}}),
+            join,
+            union,
+            copies,
+            json!({ "variables": { "a": nested } }),
+        ]);
+    }
+
+    #[test]
+    fn refuses_resources_that_wait_for_each_other_or_themselves() {
+        let identity = |name: &str, on: &str| {
+            json!({"type": "Microsoft.ManagedIdentity/userAssignedIdentities", "apiVersion": "1",
+                   "name": name, "location": format!("[reference('{on}').x]")})
+        };
+        refused(vec![json!({"resources": [identity("a", "a")]})]);
+    }
 }

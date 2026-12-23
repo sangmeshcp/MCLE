@@ -31,7 +31,21 @@ pub fn parse(s: &str) -> Result<Option<Expr>, StackError> {
     if !p.rest.trim_start().is_empty() {
         return Err(p.error());
     }
+    // Member chains build a tree deeper than the parser's own recursion.
+    if taller(&e, MAX_DEPTH) {
+        return Err(invalid("an expression is nested too deeply"));
+    }
     Ok(Some(e))
+}
+
+fn taller(e: &Expr, limit: usize) -> bool {
+    let child = |e: &Expr| limit == 0 || taller(e, limit - 1);
+    match e {
+        Expr::Lit(_) => false,
+        Expr::Call(_, args) => args.iter().any(child),
+        Expr::Member(of, _) => child(of),
+        Expr::Index(of, i) => child(of) || child(i),
+    }
 }
 
 struct Parser<'a> {
@@ -153,6 +167,17 @@ mod tests {
         assert!(matches!(e, Some(Expr::Index(..))));
         for bad in ["[]", "[a(]", "[a('x]", "[a() b]", "[parameters]"] {
             assert!(parse(bad).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn refuses_expressions_nested_too_deeply() {
+        let nested = format!("[{}'a'{}]", "concat(".repeat(100_000), ")".repeat(100_000));
+        let chained = format!("[a(){}]", ".b".repeat(100_000));
+        let mixed = format!("[{}a{}]", "a(".repeat(40), ").b.b.b.b".repeat(40));
+        let indexed = format!("[a(){}0{}]", "[a()".repeat(100_000), "]".repeat(100_000));
+        for bad in [nested, chained, mixed, indexed] {
+            assert!(parse(&bad).is_err());
         }
     }
 }

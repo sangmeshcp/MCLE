@@ -11,6 +11,9 @@ const STACKS: &str = "stack-stacks";
 const EVENTS: &str = "stack-events";
 const CHANGE_SETS: &str = "stack-changesets";
 
+/// Below AWS's default of 2000: each new stack is checked against all the others.
+const MAX_STACKS: usize = 500;
+
 pub struct NewStack {
     pub id: String,
     pub name: String,
@@ -442,6 +445,14 @@ impl StackEngine {
     }
 
     fn name_free(&self, sb: &SandboxId, scope: &Scope, name: &str) -> Result<(), StackError> {
+        // Without a quota, stacks that nest or create stacks could multiply without end.
+        let live = |s: &Stack| s.status != StackStatus::DeleteComplete;
+        if self.list(sb).iter().filter(|s| live(s)).count() >= MAX_STACKS {
+            return Err(
+                StackError::new(format!("Limit of {MAX_STACKS} stacks exceeded"))
+                    .with_code("LimitExceededException"),
+            );
+        }
         match self.find(sb, scope, name) {
             Some(_) => Err(StackError::new(format!("Stack [{name}] already exists"))
                 .with_code("AlreadyExistsException")),

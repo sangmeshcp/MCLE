@@ -11,6 +11,9 @@ const PROPERTIES: &[Prop] = &[
     p("TimeoutInMinutes", Kind::Num),
 ];
 
+/// The root stack's resources are made at call depth 1.
+const MAX_NESTING: u8 = 5;
+
 pub struct Nested;
 
 fn cfn(e: CloudError) -> StackError {
@@ -127,6 +130,11 @@ impl ResourceProvider for Nested {
     }
 
     async fn create(&self, cx: &StackCx, props: Value) -> Result<Progress, StackError> {
+        if cx.depth > MAX_NESTING + 1 {
+            return Err(StackError::new(format!(
+                "MCLE nests stacks at most {MAX_NESTING} deep"
+            )));
+        }
         let api = Api(cx);
         let mut name = api.name(128).replace('_', "-");
         name.truncate(128);
