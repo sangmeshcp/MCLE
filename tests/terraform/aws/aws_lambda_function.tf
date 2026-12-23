@@ -1,6 +1,6 @@
 # verifies(L1): aws/iam: CreateRole, DeleteRole, GetRole, ListAttachedRolePolicies, ListInstanceProfilesForRole, ListRolePolicies
 # verifies(L1): aws/lambda: CreateFunction, DeleteFunction, GetFunction, GetFunctionCodeSigningConfig, ListVersionsByFunction
-# verifies(L1): aws/s3: CopyObject, CreateBucket, DeleteBucket, DeleteObject, GetBucketAccelerateConfiguration, GetBucketAcl, GetBucketCors, GetBucketEncryption, GetBucketLifecycleConfiguration, GetBucketLogging, GetBucketPolicy, GetBucketReplication, GetBucketRequestPayment, GetBucketTagging, GetBucketVersioning, GetBucketWebsite, GetObjectLockConfiguration, GetObjectTagging, HeadBucket, HeadObject
+# verifies(L1): aws/s3: CreateBucket, DeleteBucket, DeleteObject, GetBucketAccelerateConfiguration, GetBucketAcl, GetBucketCors, GetBucketEncryption, GetBucketLifecycleConfiguration, GetBucketLogging, GetBucketPolicy, GetBucketReplication, GetBucketRequestPayment, GetBucketTagging, GetBucketVersioning, GetBucketWebsite, GetObjectLockConfiguration, GetObjectTagging, HeadBucket, HeadObject, PutObject
 
 resource "aws_s3_bucket" "code" {
   bucket = "mcle-tf-lambda-code"
