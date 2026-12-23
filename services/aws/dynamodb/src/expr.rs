@@ -6,6 +6,13 @@ use std::cmp::Ordering;
 
 pub type Item = Map<String, Value>;
 
+/// DynamoDB's documented limits on an expression and on the paths in it.
+const MAX_BYTES: usize = 4096;
+const MAX_OPERATORS: usize = 300;
+const MAX_PATH: usize = 32;
+/// Parentheses, `NOT` and functions inside one another; each costs a parser stack frame.
+const MAX_NESTING: usize = 100;
+
 #[derive(Clone, Debug, PartialEq)]
 enum Tok {
     Ident(String),
@@ -114,6 +121,8 @@ pub struct Ctx<'a> {
 struct Parser<'a> {
     toks: Vec<Tok>,
     pos: usize,
+    nesting: usize,
+    operators: usize,
     ctx: &'a Ctx<'a>,
 }
 
@@ -190,9 +199,17 @@ const RESERVED: &[&str] = &[
 
 impl<'a> Parser<'a> {
     fn new(s: &str, ctx: &'a Ctx<'a>) -> Result<Self, String> {
+        if s.len() > MAX_BYTES {
+            return Err(format!(
+                "Expression size has exceeded the maximum allowed size; expression size: {}",
+                s.len()
+            ));
+        }
         Ok(Parser {
             toks: tokens(s)?,
             pos: 0,
+            nesting: 0,
+            operators: 0,
             ctx,
         })
     }
@@ -247,6 +264,27 @@ impl<'a> Parser<'a> {
         false
     }
 
+    fn operator(&mut self) -> Result<(), String> {
+        self.operators += 1;
+        if self.operators > MAX_OPERATORS {
+            return Err(format!(
+                "The expression contains too many operators; operator count: {}",
+                self.operators
+            ));
+        }
+        Ok(())
+    }
+
+    fn nested<T>(&mut self, f: impl FnOnce(&mut Self) -> Result<T, String>) -> Result<T, String> {
+        if self.nesting == MAX_NESTING {
+            return Err("The expression is nested too deeply".into());
+        }
+        self.nesting += 1;
+        let out = f(self);
+        self.nesting -= 1;
+        out
+    }
+
     fn done(&self) -> Result<(), String> {
         match self.peek() {
             None => Ok(()),
@@ -282,6 +320,9 @@ impl<'a> Parser<'a> {
     fn path_from(&mut self, first: Tok) -> Result<Path, String> {
         let mut p = vec![Seg::Name(self.name(first)?)];
         loop {
+            if p.len() > MAX_PATH {
+                return Err("Nesting Levels have exceeded supported limits".into());
+            }
             if self.sym(".") {
                 let t = self.next().ok_or("Syntax error; path ends with '.'")?;
                 p.push(Seg::Name(self.name(t)?));
@@ -318,9 +359,11 @@ impl<'a> Parser<'a> {
     fn operand(&mut self) -> Result<Operand, String> {
         let left = self.term()?;
         if self.sym("+") {
+            self.operator()?;
             return Ok(Operand::Plus(Box::new(left), Box::new(self.term()?)));
         }
         if self.sym("-") {
+            self.operator()?;
             return Ok(Operand::Minus(Box::new(left), Box::new(self.term()?)));
         }
         Ok(left)
@@ -331,17 +374,18 @@ impl<'a> Parser<'a> {
             Some(Tok::Val(v)) => Ok(Operand::Value(self.value(&v)?)),
             Some(Tok::Ident(f)) if self.peek() == Some(&Tok::Sym("(")) => {
                 self.pos += 1;
+                self.operator()?;
                 let out = match f.as_str() {
                     "size" => Operand::Size(self.path()?),
                     "if_not_exists" => {
                         let p = self.path()?;
                         self.expect(",")?;
-                        Operand::IfNotExists(p, Box::new(self.operand()?))
+                        Operand::IfNotExists(p, Box::new(self.nested(Self::operand)?))
                     }
                     "list_append" => {
-                        let a = self.operand()?;
+                        let a = self.nested(Self::operand)?;
                         self.expect(",")?;
-                        Operand::ListAppend(Box::new(a), Box::new(self.operand()?))
+                        Operand::ListAppend(Box::new(a), Box::new(self.nested(Self::operand)?))
                     }
                     f => return Err(format!("Invalid function name; function: {f}")),
                 };
@@ -354,31 +398,34 @@ impl<'a> Parser<'a> {
     }
 
     fn cond(&mut self) -> Result<Cond, String> {
-        let mut left = self.and()?;
+        let mut terms = vec![self.and()?];
         while self.keyword("OR") {
-            left = Cond::Or(Box::new(left), Box::new(self.and()?));
+            self.operator()?;
+            terms.push(self.and()?);
         }
-        Ok(left)
+        Ok(balanced(terms, Cond::Or))
     }
 
     fn and(&mut self) -> Result<Cond, String> {
-        let mut left = self.not()?;
+        let mut terms = vec![self.not()?];
         while self.keyword("AND") {
-            left = Cond::And(Box::new(left), Box::new(self.not()?));
+            self.operator()?;
+            terms.push(self.not()?);
         }
-        Ok(left)
+        Ok(balanced(terms, Cond::And))
     }
 
     fn not(&mut self) -> Result<Cond, String> {
         if self.keyword("NOT") {
-            return Ok(Cond::Not(Box::new(self.not()?)));
+            self.operator()?;
+            return Ok(Cond::Not(Box::new(self.nested(Self::not)?)));
         }
         self.atom()
     }
 
     fn atom(&mut self) -> Result<Cond, String> {
         if self.sym("(") {
-            let c = self.cond()?;
+            let c = self.nested(Self::cond)?;
             self.expect(")")?;
             return Ok(c);
         }
@@ -395,6 +442,7 @@ impl<'a> Parser<'a> {
                     | "contains"
             ) {
                 self.pos += 2;
+                self.operator()?;
                 let mut args = vec![self.operand()?];
                 while self.sym(",") {
                     args.push(self.operand()?);
@@ -404,6 +452,7 @@ impl<'a> Parser<'a> {
             }
         }
         let left = self.operand()?;
+        self.operator()?;
         if self.keyword("BETWEEN") {
             let lo = self.operand()?;
             if !self.keyword("AND") {
@@ -425,6 +474,21 @@ impl<'a> Parser<'a> {
             t => return Err(format!("Syntax error; expected a comparator near {t:?}")),
         };
         Ok(Cond::Cmp(left, op, self.operand()?))
+    }
+}
+
+/// Joins an `AND` or `OR` chain into a tree of logarithmic height, keeping the order, so that a
+/// long chain can be evaluated and dropped without deep recursion.
+fn balanced(mut terms: Vec<Cond>, join: fn(Box<Cond>, Box<Cond>) -> Cond) -> Cond {
+    let right = terms.split_off(terms.len().div_ceil(2));
+    let left = match terms.len() {
+        1 => terms.remove(0),
+        _ => balanced(terms, join),
+    };
+    if right.is_empty() {
+        left
+    } else {
+        join(Box::new(left), Box::new(balanced(right, join)))
     }
 }
 
@@ -908,4 +972,46 @@ pub fn set_paths(actions: &[Action]) -> Vec<&Path> {
             Action::Set(p, _) | Action::Remove(p) | Action::Add(p, _) | Action::Delete(p, _) => p,
         })
         .collect()
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    use super::*;
+
+    fn parse(s: &str) -> Result<Cond, String> {
+        let values = json!({":v": {"S": "1"}});
+        condition(
+            s,
+            &Ctx {
+                names: None,
+                values: values.as_object(),
+            },
+        )
+    }
+
+    #[test]
+    fn deep_and_long_expressions_are_refused() {
+        for s in [
+            format!("{}a = :v{}", "(".repeat(30_000), ")".repeat(30_000)),
+            format!("{}a = :v", "NOT ".repeat(30_000)),
+            format!("{}a = :v{}", "(".repeat(200), ")".repeat(200)),
+            format!("{}a = :v", "NOT ".repeat(400)),
+            format!("a{} = :v", ".b".repeat(33)),
+        ] {
+            assert!(parse(&s).is_err(), "{}", &s[..40.min(s.len())]);
+        }
+        let deepest = format!("{}a = :v{}", "(".repeat(100), ")".repeat(100));
+        assert!(parse(&deepest).is_ok());
+        let chain = vec!["a = :v"; 150].join(" AND ");
+        let item = json!({"a": {"S": "1"}});
+        assert!(check(item.as_object().unwrap(), &parse(&chain).unwrap()).unwrap());
+    }
+
+    #[test]
+    fn items_nest_at_most_32_levels() {
+        let nest = |n: usize| (1..n).fold(json!({"S": "x"}), |v, _| json!({"L": [v]}));
+        assert!(attr::validate(&nest(32)).is_ok());
+        assert!(attr::validate(&nest(33)).is_err());
+    }
 }

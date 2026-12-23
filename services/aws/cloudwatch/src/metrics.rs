@@ -341,6 +341,7 @@ mod expr {
     struct P<'a> {
         t: Vec<String>,
         i: usize,
+        nesting: usize,
         env: &'a BTreeMap<String, Series>,
     }
 
@@ -426,7 +427,17 @@ mod expr {
             }
             Ok(v)
         }
+        // Every recursion in this grammar passes through here.
         fn atom(&mut self) -> Result<V, String> {
+            if self.nesting == 64 {
+                return Err("the expression is nested too deeply".into());
+            }
+            self.nesting += 1;
+            let out = self.value();
+            self.nesting -= 1;
+            out
+        }
+        fn value(&mut self) -> Result<V, String> {
             let t = self.next().ok_or("unexpected end of expression")?;
             if t == "(" {
                 let v = self.sum()?;
@@ -491,9 +502,14 @@ mod expr {
     }
 
     pub(crate) fn eval(src: &str, env: &BTreeMap<String, Series>) -> Result<Series, String> {
+        // The documented length limit of a metric math expression.
+        if src.len() > 2048 {
+            return Err("the expression is longer than 2048 characters".into());
+        }
         let mut p = P {
             t: lex(src)?,
             i: 0,
+            nesting: 0,
             env,
         };
         let v = p.sum()?;
@@ -532,6 +548,9 @@ mod expr {
             );
             assert!(eval("c", &env).is_err());
             assert!(eval("1 + 2", &env).is_err());
+            let deep = format!("{}a{}", "(".repeat(900), ")".repeat(900));
+            assert!(eval(&deep, &env).is_err());
+            assert!(eval(&format!("{}a", "-".repeat(2000)), &env).is_err());
         }
     }
 }

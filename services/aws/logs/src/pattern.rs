@@ -55,7 +55,17 @@ pub enum Lit {
 /// A match: the values the pattern named, for metric values and dimensions.
 pub type Extracted = Map<String, Value>;
 
+/// The documented length limit of a filter pattern.
+const MAX_PATTERN: usize = 1024;
+/// Parentheses inside one another; each costs a parser stack frame.
+const MAX_NESTING: usize = 64;
+
 pub fn parse(src: &str) -> Result<Pattern, String> {
+    if src.len() > MAX_PATTERN {
+        return Err(format!(
+            "filter patterns are limited to {MAX_PATTERN} characters"
+        ));
+    }
     let s = src.trim();
     if s.is_empty() {
         return Ok(Pattern::All);
@@ -64,6 +74,7 @@ pub fn parse(src: &str) -> Result<Pattern, String> {
         let mut p = Parser {
             s: inner.as_bytes(),
             i: 0,
+            nesting: 0,
         };
         let e = p.or()?;
         p.ws();
@@ -174,6 +185,7 @@ fn lit(s: &str) -> Result<Lit, String> {
 struct Parser<'a> {
     s: &'a [u8],
     i: usize,
+    nesting: usize,
 }
 
 impl Parser<'_> {
@@ -194,24 +206,29 @@ impl Parser<'_> {
     }
 
     fn or(&mut self) -> Result<Expr, String> {
-        let mut e = self.and()?;
+        let mut terms = vec![self.and()?];
         while self.eat("||") {
-            e = Expr::Or(Box::new(e), Box::new(self.and()?));
+            terms.push(self.and()?);
         }
-        Ok(e)
+        Ok(balanced(terms, Expr::Or))
     }
 
     fn and(&mut self) -> Result<Expr, String> {
-        let mut e = self.term()?;
+        let mut terms = vec![self.term()?];
         while self.eat("&&") {
-            e = Expr::And(Box::new(e), Box::new(self.term()?));
+            terms.push(self.term()?);
         }
-        Ok(e)
+        Ok(balanced(terms, Expr::And))
     }
 
     fn term(&mut self) -> Result<Expr, String> {
         if self.eat("(") {
+            if self.nesting == MAX_NESTING {
+                return Err("the pattern is nested too deeply".into());
+            }
+            self.nesting += 1;
             let e = self.or()?;
+            self.nesting -= 1;
             if !self.eat(")") {
                 return Err("missing )".into());
             }
@@ -289,6 +306,21 @@ impl Parser<'_> {
                 return Ok(segs);
             }
         }
+    }
+}
+
+/// Joins an `&&` or `||` chain into a tree of logarithmic height, keeping the order, so that a
+/// long chain can be evaluated and dropped without deep recursion.
+fn balanced(mut terms: Vec<Expr>, join: fn(Box<Expr>, Box<Expr>) -> Expr) -> Expr {
+    let right = terms.split_off(terms.len().div_ceil(2));
+    let left = match terms.len() {
+        1 => terms.remove(0),
+        _ => balanced(terms, join),
+    };
+    if right.is_empty() {
+        left
+    } else {
+        join(Box::new(left), Box::new(balanced(right, join)))
     }
 }
 
@@ -534,5 +566,21 @@ mod tests {
         let got = matches(&parse("[..., code, bytes]").unwrap(), line).unwrap();
         assert_eq!(got["$bytes"], "1534");
         assert_eq!(got["$code"], "404");
+    }
+}
+
+#[cfg(test)]
+mod depth_tests {
+    use super::*;
+
+    #[test]
+    fn deep_and_long_patterns_are_refused() {
+        let deep = |n: usize| format!("{{{}$.a=1{}}}", "(".repeat(n), ")".repeat(n));
+        assert!(parse(&deep(30_000)).is_err());
+        assert!(parse(&deep(65)).is_err());
+        assert!(parse(&deep(64)).is_ok());
+        let chain = format!("{{{}}}", vec!["$.a=1"; 100].join("&&"));
+        let msg = serde_json::json!({"a": 1}).to_string();
+        assert!(matches(&parse(&chain).unwrap(), &msg).is_some());
     }
 }

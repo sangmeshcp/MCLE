@@ -694,6 +694,12 @@ impl Ec2 {
                     .and_then(|c| c.parse::<usize>().ok())
                     .unwrap_or(1)
                     .max(1);
+                if count > 1000 {
+                    return Err(invalid(
+                        "InstanceLimitExceeded",
+                        "You have requested more instances than your current instance limit allows.",
+                    ));
+                }
                 let subnet = match b.get("SubnetId").and_then(Value::as_str) {
                     Some(id) => Some(self.need(ctx, "subnet", id)?),
                     None => None,
