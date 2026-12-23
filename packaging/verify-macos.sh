@@ -19,7 +19,8 @@ bin=$dir/$name/mcle
 
 lipo "$bin" -verify_arch x86_64 arm64
 codesign --verify --strict --architecture arm64 "$bin"
-"$bin" --version | grep -F "$version"
+said=$("$bin" --version)
+echo "$said" | grep -F "$version"
 
 "$bin" start --port 0 --port-file "$dir/port.json" &
 pid=$!
