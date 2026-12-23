@@ -281,13 +281,21 @@ impl OciEvaluator {
         };
         let mut records: Vec<(String, Value)> = Vec::new();
         if os {
-            let bucket = segments.get(1).or(segments.first())?;
-            if let Some(b) = crud
-                .list(sb, "bucket", "")
-                .into_iter()
-                .find(|x| x.name == *bucket)
-            {
-                records.push((bucket.clone(), b.body));
+            // `{namespace}/{bucket}[/{object}]`. Other clouds keep buckets in the same engine,
+            // and a name that leads to two compartments places the request in neither.
+            let (namespace, bucket) = match segments.as_slice() {
+                [namespace, bucket, ..] => (Some(namespace.as_str()), bucket),
+                _ => (None, segments.first()?),
+            };
+            let mut found = crud.list(sb, "bucket", "").into_iter().filter(|x| {
+                x.name == *bucket
+                    && x.body["compartmentId"].is_string()
+                    && namespace.is_none_or(|n| x.body["namespace"] == n)
+            });
+            if let Some(first) = found.next() {
+                if found.all(|x| x.body["compartmentId"] == first.body["compartmentId"]) {
+                    records.push((bucket.clone(), first.body));
+                }
             }
         }
         for id in segments.iter().filter(|s| s.starts_with("ocid1.")) {

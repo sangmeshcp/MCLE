@@ -218,3 +218,20 @@ def test_location_names_are_read_from_the_policy_compartment(world):
         assert codes == [200, 404]
     finally:
         enforce(t.url, "audit")
+
+
+def test_a_bucket_is_the_one_in_the_namespace_asked(world):
+    """Two namespaces may each hold a bucket of one name, in different compartments."""
+    t, where = world
+    for namespace, compartment in [("first", where["app"]), ("second", where["other"])]:
+        ok(requests.post(f"{t.url}/n/{namespace}/b/", auth=t.admin,
+                         json={"name": "twin", "compartmentId": compartment}))
+    _, in_app = t.principal("twin-app", "Allow group {group} to manage all-resources in compartment app")
+    _, in_other = t.principal("twin-other", "Allow group {group} to manage all-resources in compartment other")
+    enforce(t.url)
+    try:
+        get = lambda who, namespace: requests.get(f"{t.url}/n/{namespace}/b/twin", auth=who).status_code
+        assert get(in_app, "first") == 200 and get(in_other, "second") == 200
+        assert get(in_app, "second") == 404 and get(in_other, "first") == 404
+    finally:
+        enforce(t.url, "audit")
