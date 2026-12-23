@@ -31,6 +31,10 @@ No registry token is stored anywhere: PyPI and npm trust the workflow's OpenID C
 
 ## One-time account setup
 
+Until a package is published, nothing holds its name, so no page may tell users to install it. After
+the first upload, add the `pip` and `npm` commands to `README.md`, `docs/installation.md`,
+`docs/test-libraries.md` and `integrations/python/README.md`.
+
 ### PyPI
 
 1. Create an account at <https://pypi.org> and turn on two-factor authentication.
@@ -55,7 +59,7 @@ No registry token is stored anywhere: PyPI and npm trust the workflow's OpenID C
 ### npm
 
 npm can only be told to trust a workflow for a package that exists, so publish the first
-version of each by hand, once 0.2.0 is out. Use a stable release, because a package's first
+version of each by hand. Use a stable release, because a package's first
 version becomes `latest` whatever tag it is given. From a clone, on Linux or macOS (Windows loses the
 executable bit), with Node 24:
 

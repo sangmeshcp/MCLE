@@ -61,9 +61,9 @@ advanced only when it is fixed (`MCLE_CLOCK=fixed:2030-01-01T00:00:00Z`).
 ## Python
 
 ```sh
-pip install mcle mcle-testing                     # from 0.2.0
-pip install "mcle-testing[testcontainers]"
-pip install ./integrations/python                 # from a clone
+# From a clone; not on PyPI yet.
+pip install ./integrations/python
+pip install "./integrations/python[testcontainers]"
 ```
 
 ```python

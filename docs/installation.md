@@ -11,19 +11,17 @@ MCLE is a single static binary named `mcle`. There is no runtime to install.
 
 Windows is not supported.
 
-## Package managers
-
-Available from 0.2.0. Each installs the binary of the matching GitHub release.
+## Homebrew
 
 ```sh
-pip install mcle                        # Python 3.8+; add mcle-testing for pytest fixtures
-npm install -g mcle                     # Node 18+; or run it once with: npx mcle start
-brew install sangmeshcp/mcle/mcle       # the tap follows the latest stable release within a day
+brew install sangmeshcp/mcle/mcle
 ```
 
-A release candidate is installed only when asked for: `pip install mcle==<version>rc<N>` or
-`npm install -g mcle@next`. Do not pass `--omit=optional` to npm: the binary is an optional
-dependency, one per platform. For the Go test helpers, see [Test libraries](test-libraries.md#go).
+This works on macOS and Linux and installs the binary of the latest stable release, within a day
+of it coming out.
+
+MCLE is **not on PyPI or npm yet**. A package named `mcle` there is not from this project unless
+this page says so. For the Python and Go test helpers, see [Test libraries](test-libraries.md).
 
 ## Install script
 
