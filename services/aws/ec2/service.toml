@@ -8,7 +8,7 @@ owners = ["@mcle/aws"]
 facade = "custom"
 
 [service.api]
-source = "aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085"
+source = "aws/api-models-aws@b62fee37db08daa9e8155b8217b59c755bf40ea0"
 format = "smithy"
 spec = "specs/aws/api/ec2.json"
 version = "2016-11-15"
