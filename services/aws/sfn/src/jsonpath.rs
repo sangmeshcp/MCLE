@@ -39,6 +39,8 @@ pub struct Path {
     pub segments: Vec<Segment>,
 }
 
+const MAX_SEGMENTS: usize = 100;
+
 struct Parser<'a> {
     s: &'a [u8],
     i: usize,
@@ -99,6 +101,10 @@ impl<'a> Parser<'a> {
     fn segments(&mut self) -> Result<Vec<Segment>> {
         let mut out = Vec::new();
         loop {
+            // A ResultPath nests one level per segment, and matching recurses once per segment.
+            if out.len() > MAX_SEGMENTS {
+                return Err("the path has too many segments".into());
+            }
             match self.peek() {
                 Some(b'.') => {
                     self.i += 1;
@@ -435,6 +441,15 @@ mod tests {
 
     fn read(p: &str, v: &Value) -> Option<Value> {
         parse(p).unwrap().read(v)
+    }
+
+    #[test]
+    fn long_paths_are_refused() {
+        assert!(parse(&format!("${}", ".a".repeat(100_000))).is_err());
+        assert!(parse(&format!("$[?(@{}==1)]", ".a".repeat(100_000))).is_err());
+        assert!(parse(&format!("$[?({}@.a)]", "!".repeat(100_000))).is_err());
+        assert!(parse(&format!("$[?({}@.a)]", "(".repeat(100_000))).is_err());
+        assert!(parse(&format!("${}", ".a".repeat(100))).is_ok());
     }
 
     #[test]

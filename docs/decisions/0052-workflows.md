@@ -2,6 +2,14 @@
 
 Date: 2026-12-22 · Status: accepted (RFC 0012)
 
+## Both
+
+- Values, variables and definitions nest at most 100 deep: they are serialised and dropped
+  recursively, and a state import reads at most 128 levels. Past it the execution fails with the
+  dialect's payload-limit error (`States.DataLimitExceeded`, `ResourceLimitError`).
+- A Google Workflows expression is at most 400 characters, as documented, and evaluates at most
+  64 levels deep (operator chains do not count).
+
 ## Step Functions
 
 - `GetActivityTask` waits 5 s for a task, not AWS's 60 s, so a test with an idle worker ends.

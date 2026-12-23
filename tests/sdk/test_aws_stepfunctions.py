@@ -551,3 +551,14 @@ def test_tasks_run_as_the_role_under_enforce(enforcing):
     entries = json.load(urllib.request.urlopen(f"{enforcing}/_mcle/requests"))
     entries = entries if isinstance(entries, list) else entries["requests"]
     assert denied in [e.get("via") for e in entries]
+
+
+def test_data_that_nests_for_ever_fails_the_execution(mcle):
+    sfn = anonymous(mcle, "stepfunctions")
+    for state in ({"Type": "Pass", "Parameters": {"a.$": "$"}, "Next": "W"},
+                  {"Type": "Pass", "Assign": {"v": {"v.$": "$v"}}, "Next": "W"}):
+        start = {"Type": "Pass", "Assign": {"v": 1}, "Next": "W"}
+        machine = create(sfn, f"deep{uuid.uuid4().hex[:6]}", {"S": start, "W": state})
+        d = run(sfn, machine)
+        assert (d["status"], d["error"]) == ("FAILED", "States.DataLimitExceeded"), d
+    assert sfn.describe_state_machine(stateMachineArn=machine)["status"] == "ACTIVE"

@@ -11,7 +11,10 @@ pub use engine::{
     Env, Event, ExecInfo, Execution, Limits, StartError, StartRequest, Status, TaskCtx, TaskError,
     WorkflowEngine,
 };
-pub use model::{Block, Catch, Expr, Handlers, Node, Program, Retry, Step, Vars, WorkflowError};
+pub use model::{
+    too_deep, Block, Catch, Expr, Handlers, Node, Program, Retry, Step, Vars, WorkflowError,
+    MAX_DEPTH,
+};
 
 use serde_json::Value;
 

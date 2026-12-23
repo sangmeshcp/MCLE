@@ -477,6 +477,15 @@ main:
     assert [m.message.data for m in pulled] == [b"hello"]
 
 
+def test_nesting_is_limited(env):
+    with pytest.raises(BadRequest, match="longer than 400"):
+        env.deploy("- a:\n    return: ${" + "not " * 30000 + "true}\n")
+    for value in ("${[x]}", '{"a": "${x}"}'):
+        x = env.run(f"- a:\n    assign:\n      - x: 1\n- b:\n    assign:\n      - x: {value}\n    next: b\n")
+        assert x["state"] == "FAILED" and "ResourceLimitError" in x["error"]["payload"], x
+    assert env.result("- a:\n    return: 1\n") == 1
+
+
 @pytest.fixture(scope="module")
 def clocked():
     yield from start({"MCLE_CLOCK": "fixed:2026-01-01T00:00:00Z", "MCLE_IAM": "enforce"})

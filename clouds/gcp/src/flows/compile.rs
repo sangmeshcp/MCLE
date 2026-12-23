@@ -216,6 +216,9 @@ impl Compiler {
     }
 
     fn steps(&mut self, b: &mut Builder, steps: &Value, depth: u32) -> R<()> {
+        if steps.as_array().is_some_and(Vec::is_empty) {
+            return Err("steps must not be empty".into());
+        }
         if depth > 16 {
             return Err("steps are nested too deeply".into());
         }

@@ -170,3 +170,23 @@ impl WorkflowError {
 }
 
 pub type Vars = Map<String, Value>;
+
+/// How deeply a value an execution holds may nest. Values are serialised, compared and dropped
+/// recursively, and a state export must stay under the 128 levels an import reads.
+pub const MAX_DEPTH: usize = 100;
+
+/// Whether `v` nests deeper than [`MAX_DEPTH`], found without recursion.
+pub fn too_deep(v: &Value) -> bool {
+    let mut open = vec![(v, 1)];
+    while let Some((v, depth)) = open.pop() {
+        if depth > MAX_DEPTH && (v.is_array() || v.is_object()) {
+            return true;
+        }
+        match v {
+            Value::Array(a) => open.extend(a.iter().map(|v| (v, depth + 1))),
+            Value::Object(o) => open.extend(o.values().map(|v| (v, depth + 1))),
+            _ => {}
+        }
+    }
+    false
+}

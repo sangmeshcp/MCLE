@@ -4,6 +4,13 @@ use base64::Engine as _;
 use mcle_engine_workflow::{Env, Vars, WorkflowError};
 use serde_json::{json, Map, Number, Value};
 
+/// Google's limit on the length of one expression. It also bounds how deep a parsed
+/// expression, which is evaluated and dropped recursively, can be.
+const MAX_EXPRESSION: usize = 400;
+
+/// How deep evaluation may recurse; a chain of binary operators is walked in a loop instead.
+const MAX_HEIGHT: usize = 64;
+
 /// The longest string or list a function builds.
 const MAX_SIZE: usize = 512 * 1024;
 
@@ -215,7 +222,13 @@ impl Parser {
         };
         // `not` binds looser than comparisons.
         if level == 2 && self.word("not") {
-            return Ok(Ex::Not(Box::new(self.binary(level)?)));
+            self.depth += 1;
+            if self.depth > 40 {
+                return Err("the expression is nested too deeply".into());
+            }
+            let e = self.binary(level);
+            self.depth -= 1;
+            return Ok(Ex::Not(Box::new(e?)));
         }
         let mut left = self.binary(level + 1)?;
         let mut terms = 0;
@@ -337,6 +350,11 @@ fn dotted(e: &Ex) -> Option<String> {
 }
 
 pub fn parse(source: &str) -> Result<Ex, String> {
+    if source.chars().nth(MAX_EXPRESSION).is_some() {
+        return Err(format!(
+            "the expression is longer than {MAX_EXPRESSION} characters"
+        ));
+    }
     let mut p = Parser {
         t: lex(source)?,
         i: 0,
@@ -346,7 +364,41 @@ pub fn parse(source: &str) -> Result<Ex, String> {
     if p.i != p.t.len() {
         return Err(format!("unexpected text in ${{{source}}}"));
     }
+    if too_high(&e) {
+        return Err("the expression is nested too deeply".into());
+    }
     Ok(e)
+}
+
+/// Whether evaluating `e` would recurse deeper than [`MAX_HEIGHT`], found without recursion.
+fn too_high(e: &Ex) -> bool {
+    let mut open = vec![(e, 1)];
+    while let Some((e, height)) = open.pop() {
+        if height > MAX_HEIGHT {
+            return true;
+        }
+        let below = height + 1;
+        match e {
+            Ex::Lit(_) | Ex::Var(_) => {}
+            Ex::Member(a, _) | Ex::Not(a) | Ex::Neg(a) => open.push((a, below)),
+            Ex::Index(a, b) => open.extend([(a.as_ref(), below), (b.as_ref(), below)]),
+            Ex::Call(_, items) | Ex::List(items) => {
+                open.extend(items.iter().map(|i| (i, below)));
+            }
+            Ex::Map(pairs) => {
+                open.extend(pairs.iter().flat_map(|(k, v)| [(k, below), (v, below)]));
+            }
+            // The left operand continues the chain.
+            Ex::Binary(_, a, b) => {
+                let left = match a.as_ref() {
+                    Ex::Binary(..) => height,
+                    _ => below,
+                };
+                open.extend([(a.as_ref(), left), (b.as_ref(), below)]);
+            }
+        }
+    }
+    false
 }
 
 /// The expression inside a `${…}` string.
@@ -628,19 +680,7 @@ impl Scope<'_, '_> {
                 }
             },
             Ex::Neg(e) => binary("-", json!(0), self.eval(e)?)?,
-            Ex::Binary(op @ ("and" | "or"), a, b) => {
-                let boolean = |v: Value| {
-                    v.as_bool()
-                        .ok_or_else(|| type_error(format!("'{op}' needs booleans")))
-                };
-                let left = boolean(self.eval(a)?)?;
-                if left == (*op == "or") {
-                    json!(left)
-                } else {
-                    json!(boolean(self.eval(b)?)?)
-                }
-            }
-            Ex::Binary(op, a, b) => binary(op, self.eval(a)?, self.eval(b)?)?,
+            Ex::Binary(..) => self.chain(e)?,
             Ex::Call(name, args) => {
                 let args = args
                     .iter()
@@ -649,6 +689,34 @@ impl Scope<'_, '_> {
                 self.call(name, &args)?
             }
         })
+    }
+
+    /// A chain of binary operators, folded from its leftmost operand without recursing down it.
+    fn chain(&self, e: &Ex) -> Result<Value, WorkflowError> {
+        let mut rest = Vec::new();
+        let mut first = e;
+        while let Ex::Binary(op, a, b) = first {
+            rest.push((*op, b.as_ref()));
+            first = a;
+        }
+        let mut value = self.eval(first)?;
+        for (op, right) in rest.into_iter().rev() {
+            value = match op {
+                "and" | "or" => {
+                    let boolean = |v: Value| {
+                        v.as_bool()
+                            .ok_or_else(|| type_error(format!("'{op}' needs booleans")))
+                    };
+                    let left = boolean(value)?;
+                    match left == (op == "or") {
+                        true => json!(left),
+                        false => json!(boolean(self.eval(right)?)?),
+                    }
+                }
+                _ => binary(op, value, self.eval(right)?)?,
+            };
+        }
+        Ok(value)
     }
 
     pub fn call(&self, name: &str, args: &[Value]) -> Result<Value, WorkflowError> {
@@ -895,5 +963,24 @@ mod tests {
         assert!(parse("1 +").is_err());
         assert!(parse("os.system(1)").is_err());
         assert!(parse(&format!("{}1{}", "(".repeat(100), ")".repeat(100))).is_err());
+        for deep in ["not ", "-", "(", "[", "{1:", "int("] {
+            assert!(
+                parse(&format!("{}1", deep.repeat(30_000))).is_err(),
+                "{deep}"
+            );
+            assert!(parse(&format!("{}1", deep.repeat(399 / deep.len()))).is_err());
+        }
+        // The longest chains allowed evaluate and drop on a test thread's stack.
+        assert!(parse(&"not ".repeat(39)).is_err());
+        assert_eq!(eval(&format!("{}true", "not ".repeat(38))), Ok(json!(true)));
+        assert_eq!(eval(&format!("1{}", "+1".repeat(199))), Ok(json!(200)));
+        let parens = format!("{}1{}", "(".repeat(39), ")".repeat(39));
+        assert_eq!(eval(&parens), Ok(json!(1)));
+        assert!(parse(&format!("m{}", ".a".repeat(100))).is_err());
+        assert_eq!(
+            eval(&format!("m{}", ".a".repeat(62))),
+            Err("TypeError".into())
+        );
+        assert!(parse(&"1+".repeat(300)).is_err());
     }
 }

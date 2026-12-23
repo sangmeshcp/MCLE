@@ -161,9 +161,9 @@ impl Executions {
             .engine
             .start(&ctx.sandbox, request)
             .map_err(|e| match e {
-                StartError::InputTooLarge => {
-                    CloudError::invalid("Argument exceeds the size limit of 512 KB")
-                }
+                StartError::InputTooLarge => CloudError::invalid(
+                    "Argument exceeds the size limit of 512 KB or is nested too deeply",
+                ),
                 StartError::TooManyRunning => {
                     CloudError::new(ErrorKind::Throttled, "Too many executions are running")
                 }

@@ -1,7 +1,7 @@
 //! What the compiled expressions mean.
 
 use super::expr::{self, error, Ex, Scope};
-use mcle_engine_workflow::{Env, ExecInfo, Expr, Vars, WorkflowError};
+use mcle_engine_workflow::{too_deep, Env, ExecInfo, Expr, Vars, WorkflowError};
 use serde_json::{json, Map, Value};
 
 /// The longest list a `for` range expands to.
@@ -175,6 +175,9 @@ fn custom(steps: &Value, param: &str, e: &WorkflowError) -> bool {
                 let Ok(v) = Scope::new(&env, &vars).value(v) else {
                     return false;
                 };
+                if too_deep(&v) {
+                    return false;
+                }
                 vars.insert(k.clone(), v);
             }
         }
@@ -271,6 +274,12 @@ impl mcle_engine_workflow::Dialect for Dialect {
                     let mut parts = Vec::new();
                     path(&s, &target, &mut parts)?;
                     assign(vars, &parts, value)?;
+                    // Each assignment can wrap the last one's value once more.
+                    if let Some(PathPart::Key(root)) = parts.first() {
+                        if vars.get(root).is_some_and(too_deep) {
+                            return Err(self.limit_error("nesting"));
+                        }
+                    }
                 }
             }
             "store" => {
@@ -359,5 +368,49 @@ impl mcle_engine_workflow::Dialect for Dialect {
 
     fn timeout_error(&self, _heartbeat: bool) -> WorkflowError {
         error("TimeoutError", "the execution timed out")
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+    use mcle_engine_workflow::Dialect as _;
+
+    /// One `assign` step can wrap a value once per assignment.
+    #[test]
+    fn assignments_that_nest_too_deeply_are_refused() {
+        let exec = ExecInfo {
+            id: String::new(),
+            name: String::new(),
+            uid: String::new(),
+            input: Value::Null,
+            role: String::new(),
+            start_ms: 0,
+            depth: 0,
+            meta: Value::Null,
+        };
+        let wrap = format!("${{{}x{}}}", "[".repeat(30), "]".repeat(30));
+        let mut items = vec![json!(["x", 1])];
+        items.extend(std::iter::repeat_n(json!(["x", wrap]), 50));
+        let mut vars = Map::new();
+        let env_vars = Map::new();
+        let env = Env {
+            data: &Value::Null,
+            result: None,
+            error: None,
+            vars: &env_vars,
+            exec: &exec,
+            step: "",
+            entered_ms: 0,
+            retry_count: 0,
+            token: None,
+            item: None,
+            now_ms: 0,
+            seed: [0; 32],
+        };
+        let step = json!({ "op": "assign", "items": items });
+        let e = Dialect.apply(&step, &env, &mut vars).unwrap_err();
+        assert_eq!(e.error, "ResourceLimitError");
     }
 }

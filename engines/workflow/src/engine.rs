@@ -5,7 +5,7 @@
 //! calls) started, so an exported state resumes where it stopped. A task that was in flight runs
 //! again: at-least-once.
 
-use crate::model::{Catch, Node, Program, Retry, Step, Vars, WorkflowError};
+use crate::model::{too_deep, Catch, Node, Program, Retry, Step, Vars, WorkflowError};
 use crate::{Dialect, TaskPoll, TaskRunner};
 use mcle_sdk::{Clock, Host, SandboxId, Store};
 use serde::{Deserialize, Serialize};
@@ -445,7 +445,7 @@ impl WorkflowEngine {
 
     pub fn start(&self, sb: &SandboxId, req: StartRequest) -> Result<Execution, StartError> {
         let inner = &self.0;
-        if size(&req.input) > inner.limits.payload {
+        if too_deep(&req.input) || too_deep(&req.meta) || size(&req.input) > inner.limits.payload {
             return Err(StartError::InputTooLarge);
         }
         let now = self.now();
@@ -598,6 +598,7 @@ impl WorkflowEngine {
         {
             let _guard = lock(&self.0.lock);
             let mut turn = self.turn(sb, &t.exec).ok_or(TaskError::Gone)?;
+            let result = result.and_then(|v| turn.shallow(&v).map(|()| v));
             let state = turn.task_state(&t, token).ok_or(TaskError::Gone)?;
             match &mut state.stage {
                 Stage::Running { early } => *early = Some(result),
@@ -994,6 +995,14 @@ impl Turn<'_> {
         }
     }
 
+    /// Refuses a value nested too deeply to keep.
+    fn shallow(&self, v: &Value) -> Result<(), WorkflowError> {
+        match too_deep(v) {
+            true => Err(self.inner.dialect.limit_error("nesting")),
+            false => Ok(()),
+        }
+    }
+
     fn eval(&self, id: u32, expr: &Value) -> Result<Value, WorkflowError> {
         let f = self.x.frames.get(&id).ok_or_else(gone)?;
         self.inner.dialect.eval(expr, &self.env(f, id))
@@ -1021,6 +1030,8 @@ impl Turn<'_> {
             },
             &mut vars,
         )?;
+        self.shallow(&data)?;
+        vars.values().try_for_each(|v| self.shallow(v))?;
         if size(&data) > self.inner.limits.payload {
             return Err(self.inner.dialect.limit_error("payload"));
         }
@@ -1039,6 +1050,11 @@ impl Turn<'_> {
         let Some(f) = self.x.frames.get(&id) else {
             return;
         };
+        // An empty block ends here, from the step loop: ending it where it starts would recurse
+        // once for each of a join's empty branches.
+        if f.step.is_empty() {
+            return self.end(id, None);
+        }
         let Some(step) = self.step_of(f).cloned() else {
             let e = WorkflowError::fatal(
                 "States.Runtime",
@@ -1083,6 +1099,7 @@ impl Turn<'_> {
                         ..self.env(f, id)
                     },
                 )?;
+                self.shallow(&input)?;
                 if size(&input) > self.inner.limits.payload {
                     return Err(self.inner.dialect.limit_error("payload"));
                 }
@@ -1171,6 +1188,7 @@ impl Turn<'_> {
                 ..
             } => {
                 let data = self.eval(id, input)?;
+                self.shallow(&data)?;
                 let limit = self.concurrency(id, concurrency)?;
                 let waiting = branches
                     .iter()
@@ -1212,6 +1230,7 @@ impl Turn<'_> {
                             ..self.env(f, id)
                         },
                     )?;
+                    self.shallow(&v)?;
                     bytes += size(&v);
                     if bytes > self.inner.limits.vars {
                         return Err(self.inner.dialect.limit_error("payload"));
@@ -1225,6 +1244,7 @@ impl Turn<'_> {
             Node::Call { block, args, .. } => {
                 let args = self.eval(id, args)?;
                 let vars = args.as_object().cloned().unwrap_or_default();
+                vars.values().try_for_each(|v| self.shallow(v))?;
                 let data = self.x.frames.get(&id).ok_or_else(gone)?.data.clone();
                 self.child(id, Role::Call, *block, data, vars, Vec::new(), None)?;
             }
@@ -1240,6 +1260,7 @@ impl Turn<'_> {
             }
             Node::Fail { error } => {
                 let v = self.eval(id, error)?;
+                self.shallow(&v["value"])?;
                 let text = |k: &str| v[k].as_str().unwrap_or_default().to_string();
                 return Err(WorkflowError {
                     error: text("error"),
@@ -1250,6 +1271,7 @@ impl Turn<'_> {
             }
             Node::Return { value } => {
                 let v = self.eval(id, value)?;
+                self.shallow(&v)?;
                 self.event_exit(id);
                 self.ret(id, v);
             }
@@ -1393,10 +1415,6 @@ impl Turn<'_> {
                 phase: Phase::Ready { entered: false },
             },
         );
-        // An empty block ends at once.
-        if start.is_none_or(|s| s.is_empty()) {
-            self.end(id, None);
-        }
         Ok(id)
     }
 
@@ -1783,6 +1801,10 @@ impl Turn<'_> {
         self.share(id, true);
         match outcome {
             TaskPoll::Done(r) => self.task_done(id, r),
+            TaskPoll::Again { state, .. } if too_deep(&state) => {
+                let e = self.inner.dialect.limit_error("nesting");
+                self.task_done(id, Err(e));
+            }
             TaskPoll::Again { after_ms, state } => {
                 let at_ms = after(self.now, after_ms);
                 if !poll {
@@ -1794,7 +1816,7 @@ impl Turn<'_> {
                 }
             }
             TaskPoll::Await { submitted } => {
-                if let Some(output) = submitted {
+                if let Some(output) = submitted.filter(|v| !too_deep(v)) {
                     let data = json!({ "task": self.scheduled(id), "output": output });
                     self.event(id, "TaskSubmitted", data);
                 }
@@ -1813,9 +1835,12 @@ impl Turn<'_> {
 
     fn task_done(&mut self, id: u32, result: Result<Value, WorkflowError>) {
         let task = self.scheduled(id);
-        let result = result.and_then(|v| match size(&v) > self.inner.limits.payload {
-            true => Err(self.inner.dialect.limit_error("payload")),
-            false => Ok(v),
+        let result = result.and_then(|v| {
+            self.shallow(&v)?;
+            match size(&v) > self.inner.limits.payload {
+                true => Err(self.inner.dialect.limit_error("payload")),
+                false => Ok(v),
+            }
         });
         match result {
             Ok(v) => {

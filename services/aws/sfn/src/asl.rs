@@ -1,7 +1,7 @@
 //! Parses and validates Amazon States Language (JSONPath) into the engine's program.
 
 use crate::{intrinsics, jsonpath, tasks};
-use mcle_engine_workflow::{Block, Catch, Handlers, Node, Program, Retry, Step};
+use mcle_engine_workflow::{too_deep, Block, Catch, Handlers, Node, Program, Retry, Step};
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeSet, HashSet};
 
@@ -43,6 +43,13 @@ pub fn parse(definition: &str) -> Result<Program, Vec<Diagnostic>> {
     }
     let doc: Value = serde_json::from_str(definition)
         .map_err(|e| one("INVALID_JSON_DESCRIPTION", e.to_string()))?;
+    // The compiled program is stored a few levels deeper than the definition.
+    if too_deep(&doc) {
+        return Err(one(
+            "SCHEMA_VALIDATION_FAILED",
+            "the definition is nested too deeply".into(),
+        ));
+    }
     let mut p = Parser::default();
     p.query_language(&doc, "");
     let timeout_ms = match doc.get("TimeoutSeconds") {

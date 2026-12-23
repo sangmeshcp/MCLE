@@ -4,7 +4,7 @@
 
 use mcle_engine_workflow::{
     Block, Dialect, Env, Handlers, Limits, Node, Program, Retry, StartRequest, Status, Step,
-    TaskCtx, TaskError, TaskPoll, TaskRunner, Vars, WorkflowEngine, WorkflowError,
+    TaskCtx, TaskError, TaskPoll, TaskRunner, Vars, WorkflowEngine, WorkflowError, MAX_DEPTH,
 };
 use mcle_sdk::{Host, SandboxId};
 use serde_json::{json, Value};
@@ -18,11 +18,23 @@ impl Dialect for Toy {
     fn eval(&self, e: &Value, env: &Env<'_>) -> Result<Value, WorkflowError> {
         Ok(match e.as_str() {
             Some("data") => env.data.clone(),
+            Some("wrap") => json!([env.data]),
+            Some("less") => json!({ "n": env.vars["n"].as_u64().unwrap_or(1) - 1 }),
+            Some("done") => json!(env.vars["n"] == 0),
+            Some("args") => json!({ "n": env.data["n"] }),
             _ => e.clone(),
         })
     }
-    fn apply(&self, _: &Value, env: &Env<'_>, _: &mut Vars) -> Result<Value, WorkflowError> {
-        Ok(env.result.unwrap_or(env.data).clone())
+    fn apply(&self, e: &Value, env: &Env<'_>, vars: &mut Vars) -> Result<Value, WorkflowError> {
+        Ok(match e.as_str() {
+            Some("wrap") => json!([env.data]),
+            Some("wrap var") => {
+                let old = vars.get("v").cloned().unwrap_or_default();
+                vars.insert("v".into(), json!({ "v": old }));
+                env.data.clone()
+            }
+            _ => env.result.unwrap_or(env.data).clone(),
+        })
     }
     fn matches(&self, p: &Value, e: &WorkflowError) -> bool {
         p == &json!(e.error)
@@ -236,4 +248,122 @@ async fn a_token_completes_its_task_once() {
     assert_eq!(done(&e, &sb, "a").await, Status::Succeeded);
     assert_eq!(e.get(&sb, "a").unwrap().output, json!(2));
     assert_eq!(e.complete(&sb, &token, Ok(json!(3))), Err(TaskError::Gone));
+}
+
+/// Runs `p` to its end, checks that the state survives export and import, and returns the error.
+async fn nesting_failure(p: Program) -> String {
+    let (first, second) = (host(), host());
+    let (e, sb) = (engine(&first), SandboxId::default());
+    e.start(&sb, request("a", p)).unwrap();
+    assert_eq!(done(&e, &sb, "a").await, Status::Failed);
+    let text = serde_json::to_string(&first.state.export()).unwrap();
+    second.state.import(serde_json::from_str(&text).unwrap());
+    let x = engine(&second).get(&sb, "a").unwrap();
+    x.error.unwrap().cause
+}
+
+#[tokio::test]
+async fn data_wrapped_in_a_loop_fails_the_execution() {
+    let node = || Node::Assign {
+        output: json!("wrap"),
+    };
+    let p = program(vec![("A", node(), Some("B")), ("B", node(), Some("A"))]);
+    assert_eq!(nesting_failure(p).await, "nesting");
+}
+
+#[tokio::test]
+async fn a_variable_wrapped_in_a_loop_fails_the_execution() {
+    let node = Node::Assign {
+        output: json!("wrap var"),
+    };
+    let p = program(vec![("A", node, Some("A"))]);
+    assert_eq!(nesting_failure(p).await, "nesting");
+}
+
+#[tokio::test]
+async fn task_input_wrapped_in_a_loop_fails_the_execution() {
+    let mut node = task("echo", Vec::new());
+    if let Node::Task { input, output, .. } = &mut node {
+        (*input, *output) = (json!("wrap"), Value::Null);
+    }
+    let p = program(vec![("T", node, Some("T"))]);
+    assert_eq!(nesting_failure(p).await, "nesting");
+}
+
+#[tokio::test]
+async fn deeply_nested_input_and_results_are_refused() {
+    let host = host();
+    let (e, sb) = (engine(&host), SandboxId::default());
+    let deep = (0..MAX_DEPTH + 1).fold(json!(1), |v, _| json!([v]));
+    let mut r = request("a", hour_wait());
+    r.input = deep.clone();
+    assert!(e.start(&sb, r).is_err());
+    let p = program(vec![("T", task("await", Vec::new()), None)]);
+    e.start(&sb, request("b", p)).unwrap();
+    settle().await;
+    let token = host.state.list("workflow-toy-token", &sb, "").remove(0).0;
+    e.complete(&sb, &token, Ok(deep)).unwrap();
+    assert_eq!(done(&e, &sb, "b").await, Status::Failed);
+}
+
+#[tokio::test]
+async fn many_empty_branches_do_not_recurse() {
+    let host = host();
+    let (e, sb) = (engine(&host), SandboxId::default());
+    let mut p = program(vec![(
+        "P",
+        Node::Parallel {
+            input: json!("data"),
+            branches: vec![1; 20_000],
+            output: Value::Null,
+            handlers: Handlers::default(),
+            shared: Vec::new(),
+            concurrency: Value::Null,
+        },
+        None,
+    )]);
+    p.blocks.push(Block::default());
+    e.start(&sb, request("a", p)).unwrap();
+    let status = done(&e, &sb, "a").await;
+    assert_ne!(status, Status::Running);
+}
+
+/// Block 1 calls itself until `n` is zero; returning then unwinds every call.
+#[tokio::test]
+async fn deep_recursion_of_subworkflows_does_not_overflow() {
+    for (n, expected) in [(200, Status::Succeeded), (100_000, Status::Failed)] {
+        let host = host();
+        let (e, sb) = (engine(&host), SandboxId::default());
+        let call = |args: &str| Node::Call {
+            block: 1,
+            args: json!(args),
+            output: Value::Null,
+            handlers: Handlers::default(),
+        };
+        let mut p = program(vec![("main", call("args"), None)]);
+        let inner = program(vec![
+            (
+                "check",
+                Node::Choice {
+                    branches: vec![(json!("done"), Some("stop".into()), Value::Null)],
+                    default: Some((Some("again".into()), Value::Null)),
+                    no_match: None,
+                },
+                None,
+            ),
+            ("again", call("less"), None),
+            (
+                "stop",
+                Node::Succeed {
+                    output: Value::Null,
+                },
+                None,
+            ),
+        ]);
+        p.blocks.extend(inner.blocks);
+        let mut r = request("a", p);
+        r.input = json!({ "n": n });
+        e.start(&sb, r).unwrap();
+        assert_eq!(done(&e, &sb, "a").await, expected, "{n}");
+    }
 }
