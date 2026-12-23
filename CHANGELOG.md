@@ -9,6 +9,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- Stack operations (CloudFormation, ARM deployments) and workflow executions carry on by themselves
+  after a restart or a state import, and calls still in flight for the replaced state are dropped.
 - Azure `--iam enforce`: sending email is judged on the communication service the host names, so a
   role assigned on that service allows it; it was judged on the subscription.
 - AWS `--iam enforce`: Step Functions `CreateStateMachine` and `UpdateStateMachine` need

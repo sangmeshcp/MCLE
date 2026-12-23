@@ -12,8 +12,10 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, Weak};
 use std::time::Duration;
+use tokio::task::AbortHandle;
 
 /// Real time between scheduler passes.
 const TICK: Duration = Duration::from_millis(10);
@@ -287,6 +289,10 @@ struct Inner {
     sandboxes: Mutex<BTreeSet<SandboxId>>,
     /// `(sandbox, uid, frame)` of the calls this process has in flight.
     live: Mutex<HashSet<(SandboxId, String, u32)>>,
+    /// The tasks making those calls, to stop them when state is replaced.
+    calls: Mutex<HashMap<(SandboxId, String, u32), [AbortHandle; 2]>>,
+    /// Counts replacements of state; a call made before one records nothing.
+    generation: AtomicU64,
     cache: Mutex<HashMap<(SandboxId, String), Arc<Program>>>,
 }
 
@@ -371,6 +377,8 @@ impl WorkflowEngine {
             lock: Mutex::new(()),
             sandboxes: Mutex::new(BTreeSet::new()),
             live: Mutex::new(HashSet::new()),
+            calls: Mutex::default(),
+            generation: AtomicU64::new(0),
             cache: Mutex::new(HashMap::new()),
         }));
         engine.schedule();
@@ -394,6 +402,20 @@ impl WorkflowEngine {
     /// Makes the scheduler look at a sandbox whose state may have been imported.
     pub fn watch(&self, sb: &SandboxId) {
         lock(&self.0.sandboxes).insert(sb.clone());
+    }
+
+    /// State was replaced: stops the calls made for the old one. Executions of the new one
+    /// carry on at the next tick.
+    pub fn restart(&self, sandboxes: &[SandboxId]) {
+        let inner = &self.0;
+        let _guard = lock(&inner.lock);
+        inner.generation.fetch_add(1, Ordering::SeqCst);
+        for (_, tasks) in lock(&inner.calls).drain() {
+            tasks.iter().for_each(AbortHandle::abort);
+        }
+        lock(&inner.live).clear();
+        lock(&inner.cache).clear();
+        lock(&inner.sandboxes).extend(sandboxes.iter().cloned());
     }
 
     fn tick(&self) {
@@ -698,18 +720,22 @@ impl WorkflowEngine {
             return;
         };
         let key = (sb.clone(), s.ctx.exec.uid.clone(), s.frame);
-        rt.spawn(async move {
-            let runner = engine.0.runner.clone();
-            // A panicking runner must fail the task, not leave it running for ever.
-            let call = tokio::spawn({
-                let (ctx, task, value, poll) = (s.ctx.clone(), s.task, s.value, s.poll);
-                async move {
-                    match poll {
-                        true => runner.poll(&ctx, &task, value).await,
-                        false => runner.start(&ctx, &task, value).await,
-                    }
+        let mut calls = lock(&self.0.calls);
+        let generation = self.0.generation.load(Ordering::SeqCst);
+        let call = rt.spawn({
+            let runner = self.0.runner.clone();
+            let (ctx, task, value, poll) = (s.ctx.clone(), s.task, s.value, s.poll);
+            async move {
+                match poll {
+                    true => runner.poll(&ctx, &task, value).await,
+                    false => runner.start(&ctx, &task, value).await,
                 }
-            });
+            }
+        });
+        let stop = call.abort_handle();
+        let slot = key.clone();
+        // A panicking runner must fail the task, not leave it running for ever.
+        let outer = rt.spawn(async move {
             let outcome = call.await.unwrap_or_else(|_| {
                 TaskPoll::Done(Err(WorkflowError::fatal(
                     "States.Runtime",
@@ -719,6 +745,10 @@ impl WorkflowEngine {
             let id = s.ctx.exec.id.clone();
             {
                 let _guard = lock(&engine.0.lock);
+                if engine.0.generation.load(Ordering::SeqCst) != generation {
+                    return;
+                }
+                lock(&engine.0.calls).remove(&key);
                 lock(&engine.0.live).remove(&key);
                 let Some(mut turn) = engine.turn(&sb, &id) else {
                     return;
@@ -731,6 +761,7 @@ impl WorkflowEngine {
             }
             engine.drive(&sb, &id);
         });
+        calls.insert(slot, [outer.abort_handle(), stop]);
     }
 }
 

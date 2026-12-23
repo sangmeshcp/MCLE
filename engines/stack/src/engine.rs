@@ -6,6 +6,7 @@ use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::{Arc, Mutex, MutexGuard, RwLock};
 use time::format_description::well_known::Rfc3339;
+use tokio::task::AbortHandle;
 
 const STACKS: &str = "stack-stacks";
 const EVENTS: &str = "stack-events";
@@ -40,11 +41,13 @@ pub struct StackEngine {
     pub(crate) loader: Arc<dyn Loader>,
     providers: RwLock<BTreeMap<String, Arc<dyn ResourceProvider>>>,
     /// The run driving each stack, by sandbox and stack id.
-    running: Mutex<HashMap<(SandboxId, String), u64>>,
+    running: Mutex<Runs>,
     runs: std::sync::atomic::AtomicU64,
     /// Serialises checking a stack's status and starting the next operation on it.
     gate: Mutex<()>,
 }
+
+type Runs = HashMap<(SandboxId, String), (u64, AbortHandle)>;
 
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|p| p.into_inner())
@@ -777,21 +780,36 @@ impl StackEngine {
     }
 
     fn spawn(self: &Arc<Self>, sb: &SandboxId, id: &str) {
-        let run = self.runs.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
-        lock(&self.running).insert((sb.clone(), id.to_string()), run);
-        self.spawn_run(sb.clone(), id.to_string(), run);
+        let mut running = lock(&self.running);
+        self.spawn_run(&mut running, sb.clone(), id.to_string());
     }
 
-    fn spawn_run(self: &Arc<Self>, sb: SandboxId, id: String, run: u64) {
+    /// The lock on `running` keeps the run from removing itself before it is entered.
+    fn spawn_run(self: &Arc<Self>, running: &mut Runs, sb: SandboxId, id: String) {
+        let run = self.runs.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
         let engine = self.clone();
-        tokio::spawn(async move {
+        let key = (sb.clone(), id.clone());
+        let task = tokio::spawn(async move {
             engine.drive(&sb, &id).await;
             let mut g = lock(&engine.running);
             let key = (sb, id);
-            if g.get(&key) == Some(&run) {
+            if g.get(&key).is_some_and(|(r, _)| *r == run) {
                 g.remove(&key);
             }
         });
+        running.insert(key, (run, task.abort_handle()));
+    }
+
+    /// State was replaced: stops every run and continues what the new records have unfinished.
+    pub fn restart(self: &Arc<Self>, sandboxes: &[SandboxId]) {
+        for (_, (_, run)) in lock(&self.running).drain() {
+            run.abort();
+        }
+        if tokio::runtime::Handle::try_current().is_ok() {
+            for sb in sandboxes {
+                self.resume_pending(sb);
+            }
+        }
     }
 
     /// Continues operations that have no run, as after a state import or a restart.
@@ -800,17 +818,10 @@ impl StackEngine {
             if !s.status.in_progress() {
                 continue;
             }
-            let key = (sb.clone(), s.id.clone());
-            let run = {
-                let mut g = lock(&self.running);
-                if g.contains_key(&key) {
-                    continue;
-                }
-                let run = self.runs.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
-                g.insert(key, run);
-                run
-            };
-            self.spawn_run(sb.clone(), s.id, run);
+            let mut running = lock(&self.running);
+            if !running.contains_key(&(sb.clone(), s.id.clone())) {
+                self.spawn_run(&mut running, sb.clone(), s.id);
+            }
         }
     }
 

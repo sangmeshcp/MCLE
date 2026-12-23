@@ -14,7 +14,8 @@ use mcle_engine_crud::CrudEngine;
 use mcle_engine_stack::StackEngine;
 use mcle_sdk::{
     CloudAdapter, CloudError, CloudId, CrudRecord, CrudTarget, Host, LroBehavior, LroState, OpId,
-    OpInput, OpMeta, OpOutput, RequestContext, RouteTable, ServiceFacade, ServiceManifest,
+    OpInput, OpMeta, OpOutput, RequestContext, RouteTable, SandboxId, ServiceFacade,
+    ServiceManifest,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -484,6 +485,10 @@ impl ServiceFacade for Arm {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.deployments.restart(sandboxes);
     }
 
     async fn dispatch(

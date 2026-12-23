@@ -644,6 +644,101 @@ fn a_lambda_event_source_mapping_is_polled_after_a_restart() {
     });
 }
 
+const WORKFLOWS: &str = "/v1/projects/p/locations/us-central1/workflows";
+
+fn call_from_a_workflow(server: &Server, url: &str) {
+    let source = format!(
+        "main:\n  steps:\n    - call:\n        call: http.post\n        args:\n          url: {url}\n"
+    );
+    let path = format!("{WORKFLOWS}?workflowId=w");
+    send_json(server, "POST", &path, json!({"sourceContents": source}));
+    let path = format!("{WORKFLOWS}/w/executions");
+    send_json(server, "POST", &path, json!({}));
+}
+
+#[test]
+fn a_workflow_call_is_made_again_after_a_restart() {
+    resumes("workflow", call_from_a_workflow);
+}
+
+#[test]
+fn a_workflow_call_is_made_again_when_its_state_is_loaded() {
+    let t = Tmp::new("reloaded");
+    let sink = Sink::new(0);
+    let server = Server::start(&t.0, &[]);
+    call_from_a_workflow(&server, &sink.url);
+    sink.wait(0, &server);
+    let state = export(&server);
+    sink.answer(200);
+    // The call in flight belonged to the state this replaces.
+    import(&server, &state);
+    sink.wait(200, &server);
+}
+
+fn query(server: &Server, service: &str, params: &[(&str, &str)]) -> Value {
+    let auth = format!(
+        "AWS4-HMAC-SHA256 Credential=test/20240101/us-east-1/{service}/aws4_request, \
+         SignedHeaders=host, Signature=0"
+    );
+    let body: Vec<String> = params
+        .iter()
+        .map(|(k, v)| {
+            let v: String = v.bytes().map(|b| format!("%{b:02X}")).collect();
+            format!("{k}={v}")
+        })
+        .collect();
+    let headers = [
+        ("content-type", "application/x-www-form-urlencoded"),
+        ("authorization", auth.as_str()),
+    ];
+    ok(server, "POST", "/", &headers, &body.join("&"))
+}
+
+fn queues(server: &Server) -> usize {
+    let headers = [
+        ("content-type", "application/x-amz-json-1.0"),
+        ("x-amz-target", "AmazonSQS.ListQueues"),
+    ];
+    let listed = ok(server, "POST", "/", &headers, "{}");
+    listed["QueueUrls"].as_array().map_or(0, Vec::len)
+}
+
+fn until(server: &Server, what: &str, done: impl Fn() -> bool) {
+    let deadline = Instant::now() + Duration::from_secs(40);
+    while !done() {
+        assert!(Instant::now() < deadline, "{what}: {}", server.log());
+        std::thread::sleep(Duration::from_millis(20));
+    }
+}
+
+#[test]
+fn a_stack_operation_carries_on_after_a_restart() {
+    let t = Tmp::new("stack");
+    let server = Server::start(&t.0, &[]);
+    query(&server, "sns", &[("Action", "CreateTopic"), ("Name", "t")]);
+    // Nobody answers the custom resource, so the stack rolls back when it times out.
+    let template = json!({"Resources": {
+        "Q": {"Type": "AWS::SQS::Queue"},
+        "C": {"Type": "Custom::Never", "DependsOn": "Q", "Properties": {
+            "ServiceToken": "arn:aws:sns:us-east-1:000000000000:t", "ServiceTimeout": "3"}}
+    }});
+    query(
+        &server,
+        "cloudformation",
+        &[
+            ("Action", "CreateStack"),
+            ("StackName", "s"),
+            ("TemplateBody", &template.to_string()),
+        ],
+    );
+    until(&server, "no queue", || queues(&server) == 1);
+    server.stop();
+
+    // No request reaches CloudFormation from here on.
+    let server = Server::start(&t.0, &[]);
+    until(&server, "not rolled back", || queues(&server) == 0);
+}
+
 fn export(server: &Server) -> String {
     let v = ok(server, "GET", "/_mcle/state/export", &[], "");
     v.to_string()

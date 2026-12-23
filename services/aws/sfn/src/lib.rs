@@ -105,6 +105,10 @@ impl ServiceFacade for StepFunctions {
         &gen::OPS
     }
 
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.engine.restart(sandboxes);
+    }
+
     async fn dispatch(
         &self,
         ctx: &RequestContext,

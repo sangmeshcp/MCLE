@@ -240,6 +240,10 @@ impl ServiceFacade for Executions {
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
     }
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.engine.restart(sandboxes);
+    }
+
     async fn dispatch(
         &self,
         ctx: &RequestContext,
