@@ -38,6 +38,21 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **IBM watsonx.ai** inference at L1: chat, text generation, embeddings and the model list.
 - `MCLE_AI_URL` sends model calls to a local OpenAI-compatible server, on loopback unless
   `MCLE_AI_ALLOW_REMOTE=1`.
+- **EventBridge Scheduler** ([event connectors](docs/services/connectors.md)): schedules and
+  groups that fire on the MCLE clock, with retries, dead-letter queues and universal targets.
+- **EventBridge Pipes**: SQS, Kinesis and DynamoDB Streams sources with filtering, enrichment,
+  input templates and dead-lettering.
+- **EventBridge connections and API destinations**, called by rules and pipes. Requests only go
+  to loopback addresses and MCLE's own endpoints.
+- **Data Firehose**: direct put and Kinesis sources to S3, buffered by size and time on the MCLE
+  clock, with timestamp prefixes, a Lambda transform, error output and GZIP.
+- **Google Eventarc** triggers from Pub/Sub and Cloud Storage to Cloud Functions, delivering
+  CloudEvents as the trigger's service account.
+- **Amazon MSK** (`kafka`) control plane whose bootstrap brokers are MCLE's Kafka listener.
+- **Resource Groups Tagging API** over the tags the services keep.
+- **Untagging** for DynamoDB tables, EventBridge rules, log groups, SNS topics and SQS queues,
+  and tagging and untagging for Secrets Manager. Under `--iam enforce`, SNS tag operations are
+  judged on the topic.
 - An operation can declare several permissions, each judged on its own (RFC 0018). See
   [Permissions per operation](docs/permissions.md). `/_mcle/iam/explain` lists the further checks
   under `also`.
@@ -71,26 +86,7 @@ These are stricter under `--iam enforce`:
 - An S3 key holding `|` is judged as that key.
 - An explicit deny in a permissions boundary or session policy applies where no identity policy
   allows the action.
-- **EventBridge Scheduler** ([event connectors](docs/services/connectors.md)): schedules and
-  groups that fire on the MCLE clock, with retries, dead-letter queues and universal targets.
-- **EventBridge Pipes**: SQS, Kinesis and DynamoDB Streams sources with filtering, enrichment,
-  input templates and dead-lettering.
-- **EventBridge connections and API destinations**, called by rules and pipes. Requests only go
-  to loopback addresses and MCLE's own endpoints.
-- **Data Firehose**: direct put and Kinesis sources to S3, buffered by size and time on the MCLE
-  clock, with timestamp prefixes, a Lambda transform, error output and GZIP.
-- **Google Eventarc** triggers from Pub/Sub and Cloud Storage to Cloud Functions, delivering
-  CloudEvents as the trigger's service account.
-- **Amazon MSK** (`kafka`) control plane whose bootstrap brokers are MCLE's Kafka listener.
-- **Resource Groups Tagging API** over the tags the services keep.
-- **Untagging** for DynamoDB tables, EventBridge rules, log groups, SNS topics and SQS queues,
-  and tagging and untagging for Secrets Manager. Under `--iam enforce`, SNS tag operations are
-  judged on the topic.
-
-### Fixed
-
-- Under `--iam enforce`, `iam:PassRole` on a role ARN with a path is judged as `role/*` while no
-  such role exists, and passing another account's role is refused.
+- Passing another account's role is refused.
 - A `CancelUpdateStack` (or ARM deployment cancel) arriving while the stack was writing its state
   could be lost, or leave a resource behind after the rollback.
 - A stack or deployment restored from a state export taken while a resource was being made could
