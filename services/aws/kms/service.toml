@@ -8,7 +8,7 @@ owners = ["@mcle/aws"]
 facade = "custom"
 
 [service.api]
-source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+source = "aws/api-models-aws@b62fee37db08daa9e8155b8217b59c755bf40ea0"
 format = "smithy"
 spec = "specs/aws/api/kms.json"
 version = "2014-11-01"

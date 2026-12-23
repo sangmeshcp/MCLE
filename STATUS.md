@@ -1002,7 +1002,7 @@ DynamoDB Streams — `mcle-svc-aws-dynamodbstreams` — spec `specs/aws/api/dyna
 
 ### aws-ec2
 
-EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-models-aws@94d1c4f606b1c030d04410d6615f4d2f3afff085 @ 2016-11-15), protocol `ec2Query`
+EC2 — `mcle-svc-aws-ec2` — spec `specs/aws/api/ec2.json` (smithy, aws/api-models-aws@b62fee37db08daa9e8155b8217b59c755bf40ea0 @ 2016-11-15), protocol `ec2Query`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
@@ -2661,7 +2661,7 @@ Kinesis Data Streams — `mcle-svc-aws-kinesis` — spec `specs/aws/api/kinesis.
 
 ### aws-kms
 
-Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` (smithy, aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0 @ 2014-11-01), protocol `awsJson1_1`
+Key Management Service — `mcle-svc-aws-kms` — spec `specs/aws/api/kms.json` (smithy, aws/api-models-aws@b62fee37db08daa9e8155b8217b59c755bf40ea0 @ 2014-11-01), protocol `awsJson1_1`
 
 | op | level | ✔ | IAM action | CRUD | LRO | plane |
 |---|---|---|---|---|---|---|
