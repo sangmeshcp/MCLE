@@ -61,6 +61,7 @@ pg8000
 pymysql
 python-tds
 google-cloud-logging==3.11.0
+google-cloud-monitoring==2.15.0
 google-cloud-trace==1.13.0
 google-api-python-client==2.150.0
 azure-monitor-query==1.4.0
