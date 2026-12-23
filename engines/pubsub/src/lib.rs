@@ -13,14 +13,18 @@ use hyper_util::client::legacy::Client;
 use hyper_util::rt::TokioExecutor;
 use mcle_sdk::{Host, SandboxId, Store};
 use serde::{Deserialize, Serialize};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::Arc;
 use std::time::Duration;
 use time::OffsetDateTime;
 
 const NS: &str = "push-deliveries";
+/// Pushes not yet finished, keyed `owner/number`.
+const PENDING_NS: &str = "push-pending";
 /// Deliveries kept per sandbox for inspection.
 const KEEP: usize = 200;
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Push {
     /// `POST` when empty.
     pub method: String,
@@ -63,38 +67,109 @@ struct Log {
     deliveries: Vec<Delivery>,
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct Pending {
+    push: Push,
+    retries: u32,
+    backoff_ms: u64,
+}
+
 #[derive(Clone)]
 pub struct Pusher {
     log: Store<Log>,
+    pending: Store<Pending>,
+    /// Prefix of this service's keys among the pending pushes.
+    owner: &'static str,
+    next: Arc<AtomicU64>,
+    /// Raised when state is replaced; pushes started before then stop.
+    generation: Arc<AtomicU64>,
     host: Host,
 }
 
 static LOG: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 impl Pusher {
-    pub fn new(host: &Host) -> Self {
+    /// `owner` names the service, so that each resumes only its own pushes.
+    pub fn new(host: &Host, owner: &'static str) -> Self {
         Pusher {
             log: Store::new(host.state.clone(), NS),
+            pending: Store::new(host.state.clone(), PENDING_NS),
+            owner,
+            next: Arc::default(),
+            generation: Arc::default(),
             host: host.clone(),
         }
     }
 
-    /// Delivers in the background: a 2xx answer succeeds, anything else is retried. Without a
-    /// Tokio runtime nothing is sent.
+    /// Delivers in the background: a 2xx answer succeeds, anything else is retried. The push is
+    /// kept in state until it finishes. Without a Tokio runtime nothing is sent.
     pub fn push(&self, sb: &SandboxId, p: Push, retry: Retry) {
+        let pending = Pending {
+            push: p,
+            retries: retry.retries,
+            backoff_ms: u64::try_from(retry.backoff.as_millis()).unwrap_or(u64::MAX),
+        };
+        // Not drawn from `host.ids`, so that pushing does not shift the ids a seed produces.
+        let id = loop {
+            let n = self.next.fetch_add(1, Ordering::Relaxed);
+            let id = format!("{}/{n}", self.owner);
+            match self.pending.insert_new(sb, &id, &pending) {
+                Ok(true) => break id,
+                Ok(false) => {}
+                Err(_) => return,
+            }
+        };
+        self.start(sb, id, pending);
+    }
+
+    /// Starts again the unfinished pushes of the state now loaded, stopping those of the state
+    /// it replaced. Retries start over.
+    pub fn restored(&self, sandboxes: &[SandboxId]) {
+        self.generation.fetch_add(1, Ordering::SeqCst);
+        for sb in sandboxes {
+            for (id, pending) in self.pending.list(sb, &format!("{}/", self.owner)) {
+                self.start(sb, id, pending);
+            }
+        }
+    }
+
+    fn start(&self, sb: &SandboxId, id: String, pending: Pending) {
         let Ok(rt) = tokio::runtime::Handle::try_current() else {
             return;
         };
         let me = self.clone();
         let sb = sb.clone();
+        let generation = self.generation.load(Ordering::SeqCst);
         rt.spawn(async move {
-            let d = me.deliver(&p, retry).await;
-            me.record(&sb, d);
+            let retry = Retry {
+                retries: pending.retries,
+                backoff: Duration::from_millis(pending.backoff_ms),
+            };
+            // A reset or a replaced state takes the record away, which ends the retries.
+            let wanted = || {
+                me.generation.load(Ordering::SeqCst) == generation
+                    && me.pending.get(&sb, &id).as_ref() == Some(&pending)
+            };
+            let d = me.attempts(&pending.push, retry, &wanted).await;
+            if wanted() {
+                me.pending.delete(&sb, &id);
+                me.record(&sb, d);
+            }
         });
     }
 
     /// Delivers and waits for the outcome.
     pub async fn deliver(&self, p: &Push, retry: Retry) -> Delivery {
+        self.attempts(p, retry, &|| true).await
+    }
+
+    /// Tries until one attempt succeeds, the retries run out or `wanted` turns false.
+    async fn attempts(
+        &self,
+        p: &Push,
+        retry: Retry,
+        wanted: &(dyn Fn() -> bool + Sync),
+    ) -> Delivery {
         let client: Client<_, Full<Bytes>> = Client::builder(TokioExecutor::new()).build_http();
         let mut delay = retry.backoff;
         let mut attempts = 0;
@@ -106,7 +181,7 @@ impl Pusher {
                 None => status,
             };
             let ok = status.is_some_and(|s| (200..300).contains(&s));
-            if ok || attempts > retry.retries {
+            if ok || attempts > retry.retries || !wanted() {
                 return Delivery {
                     url: p.url.clone(),
                     attempts,
@@ -116,7 +191,16 @@ impl Pusher {
                 };
             }
             tokio::time::sleep(delay).await;
-            delay *= 2;
+            delay = delay.saturating_mul(2);
+            if !wanted() {
+                return Delivery {
+                    url: p.url.clone(),
+                    attempts,
+                    status,
+                    delivered: false,
+                    finished: self.host.clock.now(),
+                };
+            }
         }
     }
 
@@ -204,7 +288,7 @@ mod tests {
     #[tokio::test]
     async fn retries_until_the_endpoint_accepts() {
         let (url, hits) = server(2).await;
-        let p = Pusher::new(&host());
+        let p = Pusher::new(&host(), "test");
         let retry = Retry {
             retries: 3,
             backoff: Duration::from_millis(1),
@@ -224,7 +308,7 @@ mod tests {
     #[tokio::test]
     async fn gives_up_after_the_last_retry() {
         let (url, _) = server(10).await;
-        let p = Pusher::new(&host());
+        let p = Pusher::new(&host(), "test");
         let retry = Retry {
             retries: 1,
             backoff: Duration::from_millis(1),

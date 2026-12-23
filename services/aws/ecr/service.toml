@@ -57,36 +57,47 @@ not_found_code = "RepositoryNotFoundException"
 exists_code = "RepositoryAlreadyExistsException"
 
 [ops.CreateRepository]
+resource = "template:{repositoryName}"
 crud = "repository:create"
 level = "L2"
 [ops.DescribeRepositories]
+resource = "template:*"
 crud = "repository:list"
 level = "L2"
 [ops.DeleteRepository]
+resource = "template:{repositoryName}"
 crud = "repository:delete"
 level = "L2"
 [ops.ListTagsForResource]
+resource = "template:{resourceArn}"
 crud = "repository:read"
 level = "L2"
 [ops.TagResource]
+resource = "template:{resourceArn}"
 crud = "repository:update"
 level = "L2"
 [ops.GetLifecyclePolicy]
+resource = "template:{repositoryName}"
 crud = "repository:read"
 level = "L2"
 [ops.GetRepositoryPolicy]
+resource = "template:{repositoryName}"
 crud = "repository:read"
 level = "L2"
 [ops.PutLifecyclePolicy]
+resource = "template:{repositoryName}"
 crud = "repository:update"
 level = "L2"
 [ops.DeleteLifecyclePolicy]
+resource = "template:{repositoryName}"
 crud = "repository:update"
 level = "L2"
 [ops.SetRepositoryPolicy]
+resource = "template:{repositoryName}"
 crud = "repository:update"
 level = "L2"
 [ops.DeleteRepositoryPolicy]
+resource = "template:{repositoryName}"
 crud = "repository:update"
 level = "L2"
 
@@ -96,51 +107,61 @@ custom = true
 level = "L2"
 
 [ops.DescribeImages]
+resource = "template:{repositoryName}"
 plane = "control"
 custom = true
 level = "L2"
 
 [ops.ListImages]
+resource = "template:{repositoryName}"
 plane = "control"
 custom = true
 level = "L2"
 
 [ops.BatchGetImage]
+resource = "template:{repositoryName}"
 plane = "data"
 custom = true
 level = "L2"
 
 [ops.BatchDeleteImage]
+resource = "template:{repositoryName}"
 plane = "control"
 custom = true
 level = "L2"
 
 [ops.PutImage]
+resource = "template:{repositoryName}"
 plane = "data"
 custom = true
 level = "L2"
 
 [ops.BatchCheckLayerAvailability]
+resource = "template:{repositoryName}"
 plane = "data"
 custom = true
 level = "L2"
 
 [ops.InitiateLayerUpload]
+resource = "template:{repositoryName}"
 plane = "data"
 custom = true
 level = "L2"
 
 [ops.UploadLayerPart]
+resource = "template:{repositoryName}"
 plane = "data"
 custom = true
 level = "L2"
 
 [ops.CompleteLayerUpload]
+resource = "template:{repositoryName}"
 plane = "data"
 custom = true
 level = "L2"
 
 [ops.GetDownloadUrlForLayer]
+resource = "template:{repositoryName}"
 plane = "data"
 custom = true
 level = "L2"

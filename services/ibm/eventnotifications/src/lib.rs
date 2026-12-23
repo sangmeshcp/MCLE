@@ -8,6 +8,7 @@ mod topics;
 use mcle_cloud_ibm::access::not_found;
 use mcle_cloud_ibm::records::{self, conflict, Kind, Records};
 use mcle_engine_pubsub::Pusher;
+use mcle_sdk::SandboxId;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -40,7 +41,7 @@ pub struct EventNotifications {
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(EventNotifications {
         records: Records::new(host),
-        pusher: Pusher::new(host),
+        pusher: Pusher::new(host, "eventnotifications"),
     })
 }
 
@@ -194,6 +195,10 @@ impl ServiceFacade for EventNotifications {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.pusher.restored(sandboxes);
     }
 
     async fn dispatch(

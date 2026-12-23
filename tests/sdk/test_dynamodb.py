@@ -218,3 +218,26 @@ def test_streams(ddb, sandbox):
 
     c.update_table(TableName="orders", StreamSpecification={"StreamEnabled": False})
     assert s.describe_stream(StreamArn=arn)["StreamDescription"]["StreamStatus"] == "DISABLED"
+
+
+def test_deeply_nested_expressions_and_items_are_refused(ddb):
+    c, _ = ddb
+    make(c)
+    key = {"pk": {"S": "u1"}, "sk": {"N": "1"}}
+    c.put_item(TableName="orders", Item={**key, "m": {"M": {}}})
+    n = 30000
+    for expression in ["(" * n + "pk = :v" + ")" * n, "NOT " * n + "pk = :v"]:
+        with pytest.raises(ClientError) as e:
+            c.scan(TableName="orders", FilterExpression=expression, ExpressionAttributeValues={":v": {"S": "u1"}})
+        assert code(e) == "ValidationException"
+
+    # An update that copies an attribute into itself grows the item by one level each time.
+    for _ in range(40):
+        try:
+            c.update_item(TableName="orders", Key=key, UpdateExpression="SET m.m = m")
+        except ClientError as e:
+            assert e.response["Error"]["Code"] == "ValidationException"
+            break
+    else:
+        pytest.fail("the item grew past 32 levels")
+    assert c.get_item(TableName="orders", Key=key)["Item"]["pk"] == {"S": "u1"}

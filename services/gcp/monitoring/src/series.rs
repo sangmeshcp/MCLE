@@ -161,7 +161,11 @@ fn lex(s: &str) -> Result<Vec<String>, String> {
 struct P {
     t: Vec<String>,
     i: usize,
+    nesting: usize,
 }
+
+/// `NOT` and parentheses inside one another; each costs a stack frame.
+const MAX_NESTING: usize = 64;
 
 impl P {
     fn peek(&self) -> Option<&str> {
@@ -185,25 +189,35 @@ impl P {
         }
     }
     fn or(&mut self) -> Result<F, String> {
-        let mut f = self.and()?;
+        let mut terms = vec![self.and()?];
         while self.peek() == Some("OR") {
             self.i += 1;
-            f = F::Or(Box::new(f), Box::new(self.and()?));
+            terms.push(self.and()?);
         }
-        Ok(f)
+        Ok(balanced(terms, F::Or))
     }
     fn and(&mut self) -> Result<F, String> {
-        let mut f = self.unary()?;
+        let mut terms = vec![self.unary()?];
         loop {
             match self.peek() {
                 Some("AND") => self.i += 1,
-                None | Some("OR") | Some(")") => return Ok(f),
+                None | Some("OR") | Some(")") => return Ok(balanced(terms, F::And)),
                 _ => {}
             }
-            f = F::And(Box::new(f), Box::new(self.unary()?));
+            terms.push(self.unary()?);
         }
     }
+    /// Every recursion in this grammar passes through here.
     fn unary(&mut self) -> Result<F, String> {
+        if self.nesting == MAX_NESTING {
+            return Err("the filter is nested too deeply".into());
+        }
+        self.nesting += 1;
+        let out = self.primary();
+        self.nesting -= 1;
+        out
+    }
+    fn primary(&mut self) -> Result<F, String> {
         if self.peek() == Some("NOT") {
             self.i += 1;
             return Ok(F::Not(Box::new(self.unary()?)));
@@ -246,11 +260,30 @@ impl P {
     }
 }
 
+/// Joins an `AND` or `OR` chain into a tree of logarithmic height, keeping the order, so that a
+/// long chain can be evaluated and dropped without deep recursion.
+fn balanced(mut terms: Vec<F>, join: fn(Box<F>, Box<F>) -> F) -> F {
+    let right = terms.split_off(terms.len().div_ceil(2));
+    let left = match terms.len() {
+        1 => terms.remove(0),
+        _ => balanced(terms, join),
+    };
+    if right.is_empty() {
+        left
+    } else {
+        join(Box::new(left), Box::new(balanced(right, join)))
+    }
+}
+
 fn parse(src: &str) -> Result<F, String> {
     if src.trim().is_empty() {
         return Ok(F::All);
     }
-    let mut p = P { t: lex(src)?, i: 0 };
+    let mut p = P {
+        t: lex(src)?,
+        i: 0,
+        nesting: 0,
+    };
     let f = p.or()?;
     if p.i != p.t.len() {
         return Err(format!("unexpected '{}'", p.t[p.i]));
@@ -858,5 +891,20 @@ mod tests {
         assert!(!mentions_type(
             &parse(r#"resource.type = "global""#).unwrap()
         ));
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    #[test]
+    fn deeply_nested_filters_are_refused() {
+        for open in ["NOT ", "("] {
+            assert!(super::parse(&format!("{}a = \"b\"", open.repeat(100_000))).is_err());
+        }
+        let parens = format!("{}a = \"b\"{}", "(".repeat(63), ")".repeat(63));
+        assert!(super::parse(&parens).is_ok());
+        let chain = vec!["a = \"b\""; 20_000].join(" AND ");
+        assert!(super::parse(&chain).is_ok());
     }
 }

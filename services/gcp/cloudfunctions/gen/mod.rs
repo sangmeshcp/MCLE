@@ -51,11 +51,13 @@ pub mod op {
     pub const PROJECTS_LOCATIONS_RUNTIMES_LIST: OpId = OpId(31);
 }
 
+const NAME_0: &str = "projects/{projectsId}/locations/{locationsId}/functions/{functionsId}";
+const NAME_1: &str = "projects/{projectsId}/locations/{locationsId}/operations/{operationsId}";
 pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "invoke.delete",
         iam_action: IamAction("run.routes.invoke"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("hosts/{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -66,7 +68,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "invoke.deleteRoot",
         iam_action: IamAction("run.routes.invoke"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("hosts/{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -77,7 +79,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "invoke.get",
         iam_action: IamAction("run.routes.invoke"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("hosts/{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -88,7 +90,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "invoke.getRoot",
         iam_action: IamAction("run.routes.invoke"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("hosts/{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -99,7 +101,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "invoke.patch",
         iam_action: IamAction("run.routes.invoke"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("hosts/{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -110,7 +112,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "invoke.patchRoot",
         iam_action: IamAction("run.routes.invoke"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("hosts/{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -121,7 +123,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "invoke.post",
         iam_action: IamAction("run.routes.invoke"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("hosts/{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -132,7 +134,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "invoke.postRoot",
         iam_action: IamAction("run.routes.invoke"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("hosts/{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -143,7 +145,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "invoke.put",
         iam_action: IamAction("run.routes.invoke"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("hosts/{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -154,7 +156,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "invoke.putRoot",
         iam_action: IamAction("run.routes.invoke"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("hosts/{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -165,7 +167,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.abortFunctionUpgrade",
         iam_action: IamAction("cloudfunctions.functions.abortFunctionUpgrade"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -176,7 +178,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.commitFunctionUpgrade",
         iam_action: IamAction("cloudfunctions.functions.commitFunctionUpgrade"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -187,7 +189,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.commitFunctionUpgradeAsGen2",
         iam_action: IamAction("cloudfunctions.functions.commitFunctionUpgradeAsGen2"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -198,7 +200,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.create",
         iam_action: IamAction("cloudfunctions.functions.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Create,
         emits: &[],
@@ -212,7 +214,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.delete",
         iam_action: IamAction("cloudfunctions.functions.delete"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -226,7 +228,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.detachFunction",
         iam_action: IamAction("cloudfunctions.functions.detachFunction"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -236,8 +238,8 @@ pub static OPS: [OpMeta; 32] = [
     },
     OpMeta {
         name: "projects.locations.functions.generateDownloadUrl",
-        iam_action: IamAction("cloudfunctions.functions.generateDownloadUrl"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        iam_action: IamAction("cloudfunctions.functions.sourceCodeGet"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -247,8 +249,8 @@ pub static OPS: [OpMeta; 32] = [
     },
     OpMeta {
         name: "projects.locations.functions.generateUploadUrl",
-        iam_action: IamAction("cloudfunctions.functions.generateUploadUrl"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        iam_action: IamAction("cloudfunctions.functions.sourceCodeSet"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -259,7 +261,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.get",
         iam_action: IamAction("cloudfunctions.functions.get"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -273,7 +275,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.getIamPolicy",
         iam_action: IamAction("cloudfunctions.functions.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -284,7 +286,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.list",
         iam_action: IamAction("cloudfunctions.functions.list"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -298,7 +300,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.patch",
         iam_action: IamAction("cloudfunctions.functions.update"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -312,7 +314,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.redirectFunctionUpgradeTraffic",
         iam_action: IamAction("cloudfunctions.functions.redirectFunctionUpgradeTraffic"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -323,7 +325,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.rollbackFunctionUpgradeTraffic",
         iam_action: IamAction("cloudfunctions.functions.rollbackFunctionUpgradeTraffic"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -334,7 +336,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.setIamPolicy",
         iam_action: IamAction("cloudfunctions.functions.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -345,7 +347,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.functions.setupFunctionUpgradeConfig",
         iam_action: IamAction("cloudfunctions.functions.setupFunctionUpgradeConfig"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -355,8 +357,8 @@ pub static OPS: [OpMeta; 32] = [
     },
     OpMeta {
         name: "projects.locations.functions.testIamPermissions",
-        iam_action: IamAction("cloudfunctions.functions.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("functionsId"),
+        iam_action: IamAction("none:testIamPermissions"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -366,8 +368,8 @@ pub static OPS: [OpMeta; 32] = [
     },
     OpMeta {
         name: "projects.locations.functions.uploadSource",
-        iam_action: IamAction("cloudfunctions.functions.uploadSource"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        iam_action: IamAction("cloudfunctions.functions.sourceCodeSet"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -378,7 +380,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.list",
         iam_action: IamAction("cloudfunctions.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -389,7 +391,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.operations.get",
         iam_action: IamAction("cloudfunctions.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -400,7 +402,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.operations.list",
         iam_action: IamAction("cloudfunctions.operations.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -411,7 +413,7 @@ pub static OPS: [OpMeta; 32] = [
     OpMeta {
         name: "projects.locations.runtimes.list",
         iam_action: IamAction("cloudfunctions.runtimes.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

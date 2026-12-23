@@ -27,7 +27,7 @@ pub static OPS: [OpMeta; 4] = [
     OpMeta {
         name: "DescribeStream",
         iam_action: IamAction("dynamodb:DescribeStream"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -38,7 +38,7 @@ pub static OPS: [OpMeta; 4] = [
     OpMeta {
         name: "GetRecords",
         iam_action: IamAction("dynamodb:GetRecords"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -49,7 +49,7 @@ pub static OPS: [OpMeta; 4] = [
     OpMeta {
         name: "GetShardIterator",
         iam_action: IamAction("dynamodb:GetShardIterator"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

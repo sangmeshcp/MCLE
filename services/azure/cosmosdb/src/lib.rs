@@ -3,6 +3,7 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::sas::key;
 use mcle_cloud_azure::shaper::{arm_id, delete_descendants};
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -186,12 +187,12 @@ impl CosmosDb {
     ) -> Result<OpOutput, CloudError> {
         if name == "DatabaseAccounts_CheckNameExists" {
             let wanted = id.rsplit('/').next().unwrap_or_default();
-            let taken = self
-                .generic
-                .engine()
-                .list(&ctx.sandbox, ACCOUNT, "/")
-                .iter()
-                .any(|r| r.name.eq_ignore_ascii_case(wanted));
+            let taken = !global_names::available(
+                self.generic.engine(),
+                &ctx.sandbox,
+                "Microsoft.DocumentDB/databaseAccounts",
+                wanted,
+            );
             return Ok(OpOutput::empty(if taken { 200 } else { 404 }));
         }
         let acct = id.rsplit_once('/').map(|(a, _)| a).unwrap_or_default();

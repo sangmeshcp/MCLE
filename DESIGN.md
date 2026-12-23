@@ -163,7 +163,7 @@ mcle/
 │   └── mcle-cli/                 # `mcle` binary
 ├── engines/                      # one crate per engine
 │   ├── object/  queue/  pubsub/  log/  kvdoc/  secrets/  kms/  config/
-│   ├── registry/  telemetry/  dns/  mail/  workflow/  crud/   # crud = generic L1 engine
+│   ├── registry/  telemetry/  dns/  mail/  workflow/  stack/  crud/   # crud = generic L1 engine
 ├── wire/                         # non-HTTP protocol servers
 │   ├── kafka/  amqp/  oci-distribution/  dns/
 ├── clouds/                       # one adapter crate per cloud
@@ -745,7 +745,7 @@ WS-IAM, WS-Secrets, WS-Object, WS-Messaging first (most services depend on them)
 
 ## 20. Engineering conventions
 
-- **Preferred crates:** `tokio`, `hyper` 1.x, `hyper-util`, `tower`, `tonic`, `prost`, `rustls`, `rcgen`, `serde`, `serde_json`, `quick-xml`, `dashmap`, `uuid`, `time`, `jsonwebtoken`, RustCrypto (`sha2`, `hmac`, `aes-gcm`, `rsa`, `p256`, `ed25519-dalek`) or `ring`, `base64`, `bollard`, `redb`, `zstd`, `hickory-server`, `kafka-protocol` `[VERIFY]`, `fe2o3-amqp` `[VERIFY]`, `tracing`, `clap`, `thiserror`, `anyhow` (bins only), `async-trait`, `proptest`, `insta`.
+- **Preferred crates:** `tokio`, `hyper` 1.x, `hyper-util`, `tower`, `tonic`, `prost`, `prost-reflect` (runtime; descriptors and proto3 JSON), `protox` (xtask only; compiles protos without `protoc`), `rustls`, `rcgen`, `serde`, `serde_json`, `quick-xml`, `dashmap`, `uuid`, `time`, `jsonwebtoken`, RustCrypto (`sha2`, `hmac`, `aes-gcm`, `rsa`, `p256`, `ed25519-dalek`) or `ring`, `base64`, `saphyr-parser` (YAML events), `bollard`, `redb`, `zstd`, `hickory-server`, `kafka-protocol` `[VERIFY]`, `fe2o3-amqp` `[VERIFY]`, `tracing`, `clap`, `thiserror`, `anyhow` (bins only), `async-trait`, `proptest`, `insta`.
 - Ask before adding a dependency not on this list.
 - `#![forbid(unsafe_code)]` everywhere unless justified in a decision record.
 - No `unwrap()`/`expect()` outside tests and startup.

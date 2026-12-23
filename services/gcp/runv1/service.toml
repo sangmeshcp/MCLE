@@ -26,5 +26,6 @@ custom = true
 level = "L2"
 
 [ops."projects.locations.services.testIamPermissions"]
+iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"

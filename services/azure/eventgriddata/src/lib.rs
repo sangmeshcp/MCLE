@@ -25,7 +25,7 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
     let f = Arc::new(EventGridData {
         crud: CrudEngine::new(host),
         queues: QueueEngine::new(host),
-        pusher: Pusher::new(host),
+        pusher: Pusher::new(host, "eventgriddata"),
     });
     let handler = f.clone();
     mcle_engine_pubsub::relay::on(
@@ -355,6 +355,10 @@ impl ServiceFacade for EventGridData {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.pusher.restored(sandboxes);
     }
 
     async fn dispatch(

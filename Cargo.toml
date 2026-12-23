@@ -10,7 +10,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.2.0"
 edition = "2021"
 license = "Apache-2.0"
 repository = "https://github.com/sangmeshcp/MCLE"
@@ -20,6 +20,7 @@ publish = false
 [workspace.dependencies]
 # internal
 mcle-sdk = { path = "crates/mcle-sdk" }
+mcle-grpc = { path = "crates/mcle-grpc" }
 mcle-core = { path = "crates/mcle-core" }
 mcle-persist = { path = "crates/mcle-persist" }
 mcle-gateway = { path = "crates/mcle-gateway" }
@@ -31,6 +32,7 @@ mcle-bundle = { path = "crates/mcle-bundle", default-features = false }
 mcle-engine-crud = { path = "engines/crud" }
 mcle-engine-object = { path = "engines/object" }
 mcle-engine-pubsub = { path = "engines/pubsub" }
+mcle-engine-workflow = { path = "engines/workflow" }
 mcle-engine-log = { path = "engines/log" }
 mcle-engine-mail = { path = "engines/mail" }
 mcle-wire-amqp = { path = "wire/amqp" }
@@ -48,6 +50,7 @@ mcle-engine-kvdoc = { path = "engines/kvdoc" }
 mcle-engine-dbserver = { path = "engines/dbserver" }
 mcle-engine-telemetry = { path = "engines/telemetry" }
 mcle-engine-registry = { path = "engines/registry" }
+mcle-engine-stack = { path = "engines/stack" }
 mcle-cloud-aws = { path = "clouds/aws" }
 mcle-cloud-azure = { path = "clouds/azure" }
 mcle-cloud-gcp = { path = "clouds/gcp" }
@@ -65,7 +68,11 @@ http-body-util = "0.1"
 hyper = { version = "1", features = ["server", "client", "http1", "http2"] }
 hyper-util = { version = "0.1", features = ["tokio", "server", "server-auto", "server-graceful", "client-legacy", "http1", "http2"] }
 proptest = "1"
+prost = "0.14"
+prost-reflect = { version = "0.16", features = ["serde"] }
+protox = "0.10"
 rsa = { version = "0.10", features = ["pkcs1v15", "hazmat"] }
+saphyr-parser = "0.4"
 p256 = { version = "0.14", default-features = false, features = ["ecdsa", "pkcs8", "std"] }
 quick-xml = "0.42"
 ring = "0.17"

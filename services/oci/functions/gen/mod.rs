@@ -59,7 +59,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "DeleteApplication",
         iam_action: IamAction("FN_APP_DELETE"),
-        resource: ResourceExtractor::PathParam("applicationId"),
+        resource: ResourceExtractor::Template("{applicationId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -70,7 +70,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "DeleteFunction",
         iam_action: IamAction("FN_FUNCTION_DELETE"),
-        resource: ResourceExtractor::PathParam("functionId"),
+        resource: ResourceExtractor::Template("{functionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -81,7 +81,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "GetApplication",
         iam_action: IamAction("FN_APP_READ"),
-        resource: ResourceExtractor::PathParam("applicationId"),
+        resource: ResourceExtractor::Template("{applicationId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -92,7 +92,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "GetFunction",
         iam_action: IamAction("FN_FUNCTION_READ"),
-        resource: ResourceExtractor::PathParam("functionId"),
+        resource: ResourceExtractor::Template("{functionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -103,7 +103,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "GetWorkRequest",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -114,7 +114,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "InvokeFunction",
         iam_action: IamAction("FN_INVOCATION"),
-        resource: ResourceExtractor::PathParam("functionId"),
+        resource: ResourceExtractor::Template("{functionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -147,7 +147,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "ListWorkRequestErrors",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -158,7 +158,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "ListWorkRequestLogs",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -169,7 +169,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "UpdateApplication",
         iam_action: IamAction("FN_APP_UPDATE"),
-        resource: ResourceExtractor::PathParam("applicationId"),
+        resource: ResourceExtractor::Template("{applicationId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -180,7 +180,7 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "UpdateFunction",
         iam_action: IamAction("FN_FUNCTION_UPDATE"),
-        resource: ResourceExtractor::PathParam("functionId"),
+        resource: ResourceExtractor::Template("{functionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

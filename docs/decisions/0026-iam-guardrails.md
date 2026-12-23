@@ -137,4 +137,5 @@ changes the SDK API:
 - Blob index tags in Azure conditions.
 - GCP deny policies on folders and organizations, and resource tags in GCP conditions.
 - OCI `request.operation` and `request.utc-timestamp`.
-- CBR `endpointType`, `mfa` and `vpc` contexts.
+- CBR `endpointType`, `mfa` and `vpc` contexts. A context naming an attribute MCLE cannot judge
+  admits nothing, so the restriction stays in force.

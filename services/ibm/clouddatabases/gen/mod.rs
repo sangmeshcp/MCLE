@@ -48,7 +48,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "add_allowlist_entry",
         iam_action: IamAction("databases.allowlist.update"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -59,7 +59,9 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "complete_connection",
         iam_action: IamAction("databases.connection.read"),
-        resource: ResourceExtractor::PathParam("endpoint_type"),
+        resource: ResourceExtractor::Template(
+            "deployments/{id}/users/{user_type}/{user_id}/connections/{endpoint_type}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -70,7 +72,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "create_database_user",
         iam_action: IamAction("databases.users.create"),
-        resource: ResourceExtractor::PathParam("user_type"),
+        resource: ResourceExtractor::Template("deployments/{id}/users/{user_type}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -81,7 +83,9 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "delete_allowlist_entry",
         iam_action: IamAction("databases.allowlist.update"),
-        resource: ResourceExtractor::PathParam("ipaddress"),
+        resource: ResourceExtractor::Template(
+            "deployments/{id}/allowlists/ip_addresses/{ipaddress}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -92,7 +96,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "delete_database_user",
         iam_action: IamAction("databases.users.delete"),
-        resource: ResourceExtractor::PathParam("username"),
+        resource: ResourceExtractor::Template("deployments/{id}/users/{user_type}/{username}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -103,7 +107,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "get_allowlist",
         iam_action: IamAction("databases.allowlist.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -114,7 +118,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "get_autoscaling_conditions",
         iam_action: IamAction("databases.autoscaling.read"),
-        resource: ResourceExtractor::PathParam("group_id"),
+        resource: ResourceExtractor::Template("deployments/{id}/groups/{group_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -136,7 +140,9 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "get_connection",
         iam_action: IamAction("databases.connection.read"),
-        resource: ResourceExtractor::PathParam("endpoint_type"),
+        resource: ResourceExtractor::Template(
+            "deployments/{id}/users/{user_type}/{user_id}/connections/{endpoint_type}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -158,7 +164,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "get_deployment_info",
         iam_action: IamAction("databases.deployment.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -169,7 +175,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "get_pitr_data",
         iam_action: IamAction("databases.deployment.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -202,7 +208,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "list_deployment_backups",
         iam_action: IamAction("databases.backups.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -213,7 +219,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "list_deployment_scaling_groups",
         iam_action: IamAction("databases.groups.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -224,7 +230,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "list_deployment_tasks",
         iam_action: IamAction("databases.tasks.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -246,7 +252,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "list_remotes",
         iam_action: IamAction("databases.deployment.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -257,7 +263,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "set_allowlist",
         iam_action: IamAction("databases.allowlist.update"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -268,7 +274,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "set_autoscaling_conditions",
         iam_action: IamAction("databases.autoscaling.update"),
-        resource: ResourceExtractor::PathParam("group_id"),
+        resource: ResourceExtractor::Template("deployments/{id}/groups/{group_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -279,7 +285,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "set_deployment_scaling_group",
         iam_action: IamAction("databases.groups.update"),
-        resource: ResourceExtractor::PathParam("group_id"),
+        resource: ResourceExtractor::Template("deployments/{id}/groups/{group_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -290,7 +296,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "start_ondemand_backup",
         iam_action: IamAction("databases.backups.create"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -301,7 +307,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "update_database_configuration",
         iam_action: IamAction("databases.configuration.update"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("deployments/{id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -312,7 +318,7 @@ pub static OPS: [OpMeta; 25] = [
     OpMeta {
         name: "update_user",
         iam_action: IamAction("databases.users.update"),
-        resource: ResourceExtractor::PathParam("username"),
+        resource: ResourceExtractor::Template("deployments/{id}/users/{user_type}/{username}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],

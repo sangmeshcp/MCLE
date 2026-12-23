@@ -4,6 +4,7 @@ use mcle_engine_pubsub::{Push, Pusher, Retry};
 use mcle_sdk::{CloudError, Host, OpInput, RequestContext, SandboxId, Store};
 use serde_json::{json, Value};
 use std::collections::HashSet;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use time::format_description::well_known::Rfc3339;
@@ -53,6 +54,8 @@ pub(crate) struct Tasks {
     pusher: Pusher,
     host: Host,
     running: Arc<Mutex<HashSet<String>>>,
+    /// Raised when state is replaced; dispatchers started before then stop.
+    generation: Arc<AtomicU64>,
 }
 
 impl Tasks {
@@ -60,9 +63,10 @@ impl Tasks {
         Tasks {
             tasks: Store::new(host.state.clone(), "cloudtasks-tasks"),
             queues: CrudEngine::new(host),
-            pusher: Pusher::new(host),
+            pusher: Pusher::new(host, "cloudtasks"),
             host: host.clone(),
             running: Arc::default(),
+            generation: Arc::default(),
         }
     }
 
@@ -193,27 +197,46 @@ impl Tasks {
             return;
         };
         let slot = format!("{sb:?}|{name}");
-        let fresh = self
-            .running
-            .lock()
-            .is_ok_and(|mut r| r.insert(slot.clone()));
-        if !fresh {
-            return;
-        }
+        let generation = {
+            let Ok(mut running) = self.running.lock() else {
+                return;
+            };
+            if !running.insert(slot.clone()) {
+                return;
+            }
+            self.generation.load(Ordering::SeqCst)
+        };
         let me = self.clone();
         let sb = sb.clone();
         let name = name.to_string();
         rt.spawn(async move {
-            me.run(&sb, &name).await;
+            me.run(&sb, &name, generation).await;
             if let Ok(mut r) = me.running.lock() {
-                r.remove(&slot);
+                if me.current(generation) {
+                    r.remove(&slot);
+                }
             }
         });
     }
 
-    async fn run(&self, sb: &SandboxId, name: &str) {
+    fn current(&self, generation: u64) -> bool {
+        self.generation.load(Ordering::SeqCst) == generation
+    }
+
+    /// Replaces the dispatchers of the previous state with those of the tasks in `sandboxes`.
+    pub(crate) fn restart(&self, sandboxes: &[SandboxId]) {
+        if let Ok(mut running) = self.running.lock() {
+            self.generation.fetch_add(1, Ordering::SeqCst);
+            running.clear();
+        }
+        for sb in sandboxes {
+            self.resume(sb);
+        }
+    }
+
+    async fn run(&self, sb: &SandboxId, name: &str, generation: u64) {
         let queue = queue_of(name).to_string();
-        loop {
+        while self.current(generation) {
             let Some(t) = self.tasks.get(sb, name) else {
                 return;
             };
@@ -276,6 +299,9 @@ impl Tasks {
                     },
                 )
                 .await;
+            if !self.current(generation) {
+                return;
+            }
             // The task may have been deleted while it ran.
             let Some(mut t) = self.tasks.get(sb, name) else {
                 return;

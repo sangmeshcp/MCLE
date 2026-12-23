@@ -6,6 +6,8 @@ pub mod iam;
 pub mod telemetry;
 pub mod tokens;
 
+pub mod flows;
+
 use bytes::Bytes;
 use mcle_identity::{bearer, jwt_claims};
 use mcle_sdk::crud::CrudResult;
@@ -14,14 +16,26 @@ use mcle_sdk::io::RequestHead;
 use mcle_sdk::traits::DetectionRule;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, CloudId, CrudRecord, CrudResource, CrudShaper, CrudTarget,
-    CrudVerb, Host, LroOperation, LroRenderer, LroState, OpInput, OpOutput, Principal,
-    RequestContext, RouteRequest, Scope,
+    CrudVerb, GrpcDescriptors, Host, HttpOverride, LroOperation, LroRenderer, LroState, OpInput,
+    OpOutput, Principal, RequestContext, RouteRequest, Scope,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 use time::format_description::well_known::Rfc3339;
 
 pub const DEFAULT_PROJECT: &str = "mcle-project";
+
+/// The vendored protos of `specs/gcp/proto`, compiled by `cargo xtask codegen`.
+static GRPC: GrpcDescriptors = GrpcDescriptors {
+    file_set: include_bytes!("../gen/descriptors.binpb"),
+    // Each service's configuration serves the IAM mixin's `getIamPolicy` as a GET.
+    http_overrides: &[HttpOverride {
+        method: "google.iam.v1.IAMPolicy/GetIamPolicy",
+        verb: "get",
+        path: "/v1/{resource=**}:getIamPolicy",
+        body: "",
+    }],
+};
 
 pub struct GcpAdapter {
     host: Host,
@@ -180,6 +194,10 @@ impl CloudAdapter for GcpAdapter {
         CloudId::GCP
     }
 
+    fn grpc(&self) -> Option<&'static GrpcDescriptors> {
+        Some(&GRPC)
+    }
+
     fn detection_rules(&self) -> &'static [DetectionRule] {
         RULES
     }
@@ -264,6 +282,17 @@ impl CloudAdapter for GcpAdapter {
     fn scope(&self, head: &RequestHead, _p: &Principal, input: &OpInput) -> Scope {
         let project = project_from_path(&head.path)
             .or_else(|| input.query("project").map(str::to_string))
+            // `entries.write` and `entries.list` name their project only in the body.
+            .or_else(|| {
+                let body = &input.body;
+                [
+                    &body["logName"],
+                    &body["resourceNames"][0],
+                    &body["entries"][0]["logName"],
+                ]
+                .iter()
+                .find_map(|v| project_from_path(v.as_str()?))
+            })
             .unwrap_or_else(|| DEFAULT_PROJECT.into());
         let location = {
             let segs: Vec<&str> = head.path.split('/').collect();
@@ -344,7 +373,9 @@ impl CloudAdapter for GcpAdapter {
             ("STORAGE_EMULATOR_HOST".into(), base_url.into()),
             ("GCE_METADATA_HOST".into(), hostport.clone()),
             ("GCE_METADATA_IP".into(), hostport.clone()),
-            ("PUBSUB_EMULATOR_HOST".into(), hostport),
+            ("PUBSUB_EMULATOR_HOST".into(), hostport.clone()),
+            ("FIRESTORE_EMULATOR_HOST".into(), hostport.clone()),
+            ("DATASTORE_EMULATOR_HOST".into(), hostport),
             (
                 "CLOUDSDK_API_ENDPOINT_OVERRIDES_SECRETMANAGER".into(),
                 format!("{base_url}/"),
@@ -545,6 +576,10 @@ impl CrudShaper for AipShaper {
             match mask {
                 Some(fields) => {
                     for f in fields {
+                        // Each segment nests one object, and the result is dropped recursively.
+                        if f.split('.').nth(MAX_MASK_DEPTH).is_some() {
+                            return Err(CloudError::invalid("updateMask path is too deep"));
+                        }
                         let path: Vec<String> = f.split('.').map(to_camel).collect();
                         let raw: Vec<&str> = f.split('.').collect();
                         let found = lookup(src, &path).or_else(|| lookup(src, &raw));
@@ -657,6 +692,8 @@ fn capitalize(s: &str) -> String {
         .map(|f| f.to_uppercase().chain(c).collect())
         .unwrap_or_default()
 }
+
+const MAX_MASK_DEPTH: usize = 32;
 
 fn lookup<'a, S: AsRef<str>>(obj: &'a Map<String, Value>, path: &[S]) -> Option<&'a Value> {
     let (first, rest) = path.split_first()?;

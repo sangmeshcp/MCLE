@@ -210,12 +210,21 @@ pub fn parse(src: &str) -> Result<Mql, String> {
 }
 
 fn glob(pat: &str, v: &str) -> bool {
-    match pat.split_once('*') {
-        None => pat == v,
-        Some((a, rest)) => {
-            v.starts_with(a) && (0..=v.len() - a.len()).any(|i| glob(rest, &v[a.len() + i..]))
-        }
+    let mut parts = pat.split('*');
+    let Some(mut rest) = parts.next().and_then(|p| v.strip_prefix(p)) else {
+        return false;
+    };
+    let mut parts: Vec<&str> = parts.collect();
+    let Some(last) = parts.pop() else {
+        return rest.is_empty();
+    };
+    for p in parts {
+        let Some(at) = rest.find(p) else {
+            return false;
+        };
+        rest = &rest[at + p.len()..];
     }
+    rest.ends_with(last)
 }
 
 impl Cond {
@@ -725,6 +734,7 @@ mod tests {
         assert!(parse("Cpu[1x].mean()").is_err());
         assert!(parse("Cpu[1m]").is_err());
         assert!(glob("web*", "web-1") && !glob("web*", "db") && glob("*-1", "web-1"));
+        assert!(!glob(&"*a".repeat(30_000), &"a".repeat(100)));
         assert!(
             valid_namespace("my_app") && !valid_namespace("oci_compute") && !valid_namespace("App")
         );

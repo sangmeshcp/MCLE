@@ -71,12 +71,21 @@ fn text(v: &Value) -> String {
 }
 
 fn glob(pat: &str, v: &str) -> bool {
-    match pat.split_once('*') {
-        None => pat == v,
-        Some((a, rest)) => {
-            v.starts_with(a) && (0..=v.len() - a.len()).any(|i| glob(rest, &v[a.len() + i..]))
-        }
+    let mut parts = pat.split('*');
+    let Some(mut rest) = parts.next().and_then(|p| v.strip_prefix(p)) else {
+        return false;
+    };
+    let mut parts: Vec<&str> = parts.collect();
+    let Some(last) = parts.pop() else {
+        return rest.is_empty();
+    };
+    for p in parts {
+        let Some(at) = rest.find(p) else {
+            return false;
+        };
+        rest = &rest[at + p.len()..];
     }
+    rest.ends_with(last)
 }
 
 fn compare(have: &Value, want: &str, sev: bool) -> Option<Ordering> {
@@ -247,7 +256,11 @@ fn lex(src: &str, syms: &[&'static str]) -> Result<Vec<T>, String> {
 struct P {
     t: Vec<T>,
     i: usize,
+    nesting: usize,
 }
+
+/// Negations and parentheses inside one another; each costs a stack frame.
+const MAX_NESTING: usize = 64;
 
 impl P {
     fn peek(&self) -> Option<&T> {
@@ -280,26 +293,38 @@ impl P {
     // ----- Lucene
 
     fn l_or(&mut self) -> Result<Cond, String> {
-        let mut c = self.l_and()?;
+        let mut terms = vec![self.l_and()?];
         while self.word("OR") || self.sym("||") {
-            c = Cond::Or(Box::new(c), Box::new(self.l_and()?));
+            terms.push(self.l_and()?);
         }
-        Ok(c)
+        let join = |a, b| Cond::Or(Box::new(a), Box::new(b));
+        balanced(terms, &join).ok_or_else(|| "empty expression".into())
     }
     fn l_and(&mut self) -> Result<Cond, String> {
-        let mut c = self.l_unary()?;
+        let mut terms = vec![self.l_unary()?];
         loop {
             if self.word("AND") || self.sym("&&") {
             } else if self.peek().is_none()
                 || matches!(self.peek(), Some(T::W(w)) if w.eq_ignore_ascii_case("OR"))
                 || matches!(self.peek(), Some(T::Sym(")" | "||")))
             {
-                return Ok(c);
+                let join = |a, b| Cond::And(Box::new(a), Box::new(b));
+                return balanced(terms, &join).ok_or_else(|| "empty expression".into());
             }
-            c = Cond::And(Box::new(c), Box::new(self.l_unary()?));
+            terms.push(self.l_unary()?);
         }
     }
+    /// Every recursion in this grammar passes through here.
     fn l_unary(&mut self) -> Result<Cond, String> {
+        if self.nesting == MAX_NESTING {
+            return Err("the query is nested too deeply".into());
+        }
+        self.nesting += 1;
+        let out = self.l_primary();
+        self.nesting -= 1;
+        out
+    }
+    fn l_primary(&mut self) -> Result<Cond, String> {
         if self.word("NOT") || self.sym("-") || self.sym("!") {
             return Ok(Cond::Not(Box::new(self.l_unary()?)));
         }
@@ -339,20 +364,32 @@ impl P {
     // ----- DataPrime
 
     fn d_or(&mut self) -> Result<Cond, String> {
-        let mut c = self.d_and()?;
+        let mut terms = vec![self.d_and()?];
         while self.sym("||") || self.word("or") {
-            c = Cond::Or(Box::new(c), Box::new(self.d_and()?));
+            terms.push(self.d_and()?);
         }
-        Ok(c)
+        let join = |a, b| Cond::Or(Box::new(a), Box::new(b));
+        balanced(terms, &join).ok_or_else(|| "empty expression".into())
     }
     fn d_and(&mut self) -> Result<Cond, String> {
-        let mut c = self.d_unary()?;
+        let mut terms = vec![self.d_unary()?];
         while self.sym("&&") || self.word("and") {
-            c = Cond::And(Box::new(c), Box::new(self.d_unary()?));
+            terms.push(self.d_unary()?);
         }
-        Ok(c)
+        let join = |a, b| Cond::And(Box::new(a), Box::new(b));
+        balanced(terms, &join).ok_or_else(|| "empty expression".into())
     }
+    /// Every recursion in this grammar passes through here.
     fn d_unary(&mut self) -> Result<Cond, String> {
+        if self.nesting == MAX_NESTING {
+            return Err("the query is nested too deeply".into());
+        }
+        self.nesting += 1;
+        let out = self.d_primary();
+        self.nesting -= 1;
+        out
+    }
+    fn d_primary(&mut self) -> Result<Cond, String> {
         if self.sym("!") || self.word("not") {
             return Ok(Cond::Not(Box::new(self.d_unary()?)));
         }
@@ -399,10 +436,21 @@ const DP_SYMS: &[&str] = &[
     "&&", "||", "==", "!=", ">=", "<=", "(", ")", "|", ">", "<", "!", ",",
 ];
 
+/// Joins an `and` or `or` chain into a tree of logarithmic height, keeping the order, so that a
+/// long chain can be evaluated and dropped without deep recursion.
+fn balanced<T>(mut terms: Vec<T>, join: &dyn Fn(T, T) -> T) -> Option<T> {
+    if terms.len() < 2 {
+        return terms.pop();
+    }
+    let right = terms.split_off(terms.len().div_ceil(2));
+    Some(join(balanced(terms, join)?, balanced(right, join)?))
+}
+
 pub fn lucene(src: &str) -> Result<Compiled, String> {
     let mut p = P {
         t: lex(src, LUCENE_SYMS)?,
         i: 0,
+        nesting: 0,
     };
     let cond = if p.t.is_empty() { Cond::All } else { p.l_or()? };
     if p.i != p.t.len() {
@@ -422,6 +470,7 @@ pub fn dataprime(src: &str) -> Result<Compiled, String> {
     let mut p = P {
         t: lex(src, DP_SYMS)?,
         i: 0,
+        nesting: 0,
     };
     if !(p.word("source") && p.word("logs")) {
         return Err("a DataPrime query starts with 'source logs'".into());
@@ -497,5 +546,22 @@ mod tests {
         assert_eq!(dataprime("source logs | limit 5").unwrap().limit(), Some(5));
         assert!(dataprime("logs | filter x == 1").is_err());
         assert!(dataprime("source logs | groupby x").is_err());
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    use super::*;
+
+    #[test]
+    fn deep_and_long_queries() {
+        for open in ["NOT ", "("] {
+            assert!(lucene(&format!("{}a:1", open.repeat(100_000))).is_err());
+        }
+        assert!(lucene(&format!("{}a:1{}", "(".repeat(60), ")".repeat(60))).is_ok());
+        assert!(lucene(&vec!["a:1"; 20_000].join(" AND ")).is_ok());
+        assert!(!glob(&"*a".repeat(30_000), &"a".repeat(100)));
+        assert!(glob("a*b*c", "axxbyyc") && !glob("a*a", "a"));
     }
 }

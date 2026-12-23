@@ -2,6 +2,7 @@
 
 pub mod abac;
 pub mod dns;
+pub mod global_names;
 pub mod monitor;
 pub mod rbac;
 pub mod sas;
@@ -150,6 +151,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix("/common/"),
     DetectionRule::PathPrefix("/organizations/"),
     DetectionRule::PathPrefix("/subscriptions"),
+    // Terraform deletes what a template deployment made by joining an id to a trailing `/`.
+    DetectionRule::PathPrefix("//subscriptions/"),
     DetectionRule::PathPrefix("/providers/Microsoft."),
     DetectionRule::PathPrefix("/tenants"),
     DetectionRule::PathPrefix("/emails"),

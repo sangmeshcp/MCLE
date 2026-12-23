@@ -89,7 +89,7 @@ def test_kafka_interop(ports):
 
 def test_arm_partition_count(mcle, ports):
     sub = "00000000-0000-0000-0000-000000000000"
-    base = f"{mcle}/subscriptions/{sub}/resourceGroups/rg/providers/Microsoft.EventHub/namespaces/ns"
+    base = f"{mcle}/subscriptions/{sub}/resourceGroups/rg/providers/Microsoft.EventHub/namespaces/hubs-ns"
     for url, body in [(f"{base}?api-version=2024-01-01", {"location": "eastus"}),
                       (f"{base}/eventhubs/sized?api-version=2024-01-01", {"properties": {"partitionCount": 2}})]:
         req = urllib.request.Request(url, data=json.dumps(body).encode(), method="PUT",

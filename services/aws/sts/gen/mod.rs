@@ -38,7 +38,7 @@ pub static OPS: [OpMeta; 15] = [
     OpMeta {
         name: "AssumeRole",
         iam_action: IamAction("sts:AssumeRole"),
-        resource: ResourceExtractor::BodyField("RoleArn"),
+        resource: ResourceExtractor::Template("{RoleArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -60,7 +60,7 @@ pub static OPS: [OpMeta; 15] = [
     OpMeta {
         name: "AssumeRoleWithWebIdentity",
         iam_action: IamAction("none:unauthenticated"),
-        resource: ResourceExtractor::BodyField("RoleArn"),
+        resource: ResourceExtractor::Template("{RoleArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

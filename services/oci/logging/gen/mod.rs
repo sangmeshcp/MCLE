@@ -36,7 +36,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "CreateLog",
         iam_action: IamAction("LOG_GROUP_CREATE"),
-        resource: ResourceExtractor::PathParam("logGroupId"),
+        resource: ResourceExtractor::Template("{logGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -58,7 +58,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "DeleteLog",
         iam_action: IamAction("LOG_GROUP_DELETE"),
-        resource: ResourceExtractor::PathParam("logId"),
+        resource: ResourceExtractor::Template("{logGroupId}/{logId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -69,7 +69,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "DeleteLogGroup",
         iam_action: IamAction("LOG_GROUP_DELETE"),
-        resource: ResourceExtractor::PathParam("logGroupId"),
+        resource: ResourceExtractor::Template("{logGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -80,7 +80,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "GetLog",
         iam_action: IamAction("LOG_GROUP_READ"),
-        resource: ResourceExtractor::PathParam("logId"),
+        resource: ResourceExtractor::Template("{logGroupId}/{logId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -91,7 +91,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "GetLogGroup",
         iam_action: IamAction("LOG_GROUP_READ"),
-        resource: ResourceExtractor::PathParam("logGroupId"),
+        resource: ResourceExtractor::Template("{logGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -102,7 +102,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "GetWorkRequest",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -124,7 +124,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "ListLogs",
         iam_action: IamAction("LOG_GROUP_INSPECT"),
-        resource: ResourceExtractor::PathParam("logGroupId"),
+        resource: ResourceExtractor::Template("{logGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -135,7 +135,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "ListWorkRequestErrors",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -146,7 +146,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "ListWorkRequestLogs",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -157,7 +157,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "UpdateLog",
         iam_action: IamAction("LOG_GROUP_UPDATE"),
-        resource: ResourceExtractor::PathParam("logId"),
+        resource: ResourceExtractor::Template("{logGroupId}/{logId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -168,7 +168,7 @@ pub static OPS: [OpMeta; 13] = [
     OpMeta {
         name: "UpdateLogGroup",
         iam_action: IamAction("LOG_GROUP_UPDATE"),
-        resource: ResourceExtractor::PathParam("logGroupId"),
+        resource: ResourceExtractor::Template("{logGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

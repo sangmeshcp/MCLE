@@ -18,90 +18,114 @@ level = "L0"
 plane = "control"
 
 [ops.CreateWebACL]
+resource = "template:{Scope}/webacl/{Name}/*"
 custom = true
 level = "L2"
 [ops.GetWebACL]
+resource = "template:{Scope}/webacl/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.UpdateWebACL]
+resource = "template:{Scope}/webacl/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.DeleteWebACL]
+resource = "template:{Scope}/webacl/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.ListWebACLs]
 custom = true
 level = "L2"
 [ops.CreateIPSet]
+resource = "template:{Scope}/ipset/{Name}/*"
 custom = true
 level = "L2"
 [ops.GetIPSet]
+resource = "template:{Scope}/ipset/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.UpdateIPSet]
+resource = "template:{Scope}/ipset/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.DeleteIPSet]
+resource = "template:{Scope}/ipset/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.ListIPSets]
 custom = true
 level = "L2"
 [ops.CreateRegexPatternSet]
+resource = "template:{Scope}/regexpatternset/{Name}/*"
 custom = true
 level = "L2"
 [ops.GetRegexPatternSet]
+resource = "template:{Scope}/regexpatternset/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.UpdateRegexPatternSet]
+resource = "template:{Scope}/regexpatternset/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.DeleteRegexPatternSet]
+resource = "template:{Scope}/regexpatternset/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.ListRegexPatternSets]
 custom = true
 level = "L2"
 [ops.CreateRuleGroup]
+resource = "template:{Scope}/rulegroup/{Name}/*"
 custom = true
 level = "L2"
 [ops.GetRuleGroup]
+resource = "template:{Scope}/rulegroup/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.UpdateRuleGroup]
+resource = "template:{Scope}/rulegroup/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.DeleteRuleGroup]
+resource = "template:{Scope}/rulegroup/{Name}/{Id}"
 custom = true
 level = "L2"
 [ops.ListRuleGroups]
 custom = true
 level = "L2"
 [ops.TagResource]
+resource = "template:{ResourceARN}"
 custom = true
 level = "L2"
 [ops.UntagResource]
+resource = "template:{ResourceARN}"
 custom = true
 level = "L2"
 [ops.ListTagsForResource]
+resource = "template:{ResourceARN}"
 custom = true
 level = "L2"
 [ops.AssociateWebACL]
+resource = "template:{WebACLArn}"
 custom = true
 level = "L2"
 [ops.DisassociateWebACL]
+resource = "template:{ResourceArn}"
 custom = true
 level = "L2"
 [ops.GetWebACLForResource]
+resource = "template:{ResourceArn}"
 custom = true
 level = "L2"
 [ops.PutLoggingConfiguration]
 custom = true
 level = "L2"
 [ops.GetLoggingConfiguration]
+resource = "template:{ResourceArn}"
 custom = true
 level = "L2"
 [ops.DeleteLoggingConfiguration]
+resource = "template:{ResourceArn}"
 custom = true
 level = "L2"
 [ops.CheckCapacity]

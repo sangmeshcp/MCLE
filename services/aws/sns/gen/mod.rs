@@ -87,7 +87,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "ConfirmSubscription",
         iam_action: IamAction("sns:ConfirmSubscription"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TopicArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -178,7 +178,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "DeleteTopic",
         iam_action: IamAction("sns:DeleteTopic"),
-        resource: ResourceExtractor::BodyField("TopicArn"),
+        resource: ResourceExtractor::Template("{TopicArn}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -261,7 +261,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "GetTopicAttributes",
         iam_action: IamAction("sns:GetTopicAttributes"),
-        resource: ResourceExtractor::BodyField("TopicArn"),
+        resource: ResourceExtractor::Template("{TopicArn}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -344,7 +344,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "ListSubscriptionsByTopic",
         iam_action: IamAction("sns:ListSubscriptionsByTopic"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TopicArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -407,8 +407,8 @@ pub static OPS: [OpMeta; 42] = [
     },
     OpMeta {
         name: "PublishBatch",
-        iam_action: IamAction("sns:PublishBatch"),
-        resource: ResourceExtractor::BodyField("TopicArn"),
+        iam_action: IamAction("sns:Publish"),
+        resource: ResourceExtractor::Template("{TopicArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -488,7 +488,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "SetTopicAttributes",
         iam_action: IamAction("sns:SetTopicAttributes"),
-        resource: ResourceExtractor::BodyField("TopicArn"),
+        resource: ResourceExtractor::Template("{TopicArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -502,7 +502,7 @@ pub static OPS: [OpMeta; 42] = [
     OpMeta {
         name: "Subscribe",
         iam_action: IamAction("sns:Subscribe"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TopicArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

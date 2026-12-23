@@ -66,7 +66,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "CreateBackend",
         iam_action: IamAction("LOAD_BALANCER_CREATE"),
-        resource: ResourceExtractor::PathParam("backendSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -77,7 +77,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "CreateBackendSet",
         iam_action: IamAction("LOAD_BALANCER_CREATE"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -88,7 +88,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "CreateCertificate",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -99,7 +99,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "CreateHostname",
         iam_action: IamAction("LOAD_BALANCER_CREATE"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -110,7 +110,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "CreateListener",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -132,7 +132,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "CreatePathRouteSet",
         iam_action: IamAction("LOAD_BALANCER_CREATE"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -143,7 +143,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "CreateRuleSet",
         iam_action: IamAction("LOAD_BALANCER_CREATE"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -154,7 +154,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "DeleteBackend",
         iam_action: IamAction("LOAD_BALANCER_DELETE"),
-        resource: ResourceExtractor::PathParam("backendName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}/{backendName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -165,7 +165,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "DeleteBackendSet",
         iam_action: IamAction("LOAD_BALANCER_DELETE"),
-        resource: ResourceExtractor::PathParam("backendSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -176,7 +176,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "DeleteCertificate",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
-        resource: ResourceExtractor::PathParam("certificateName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{certificateName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -187,7 +187,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "DeleteHostname",
         iam_action: IamAction("LOAD_BALANCER_DELETE"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -198,7 +198,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "DeleteListener",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
-        resource: ResourceExtractor::PathParam("listenerName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{listenerName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -209,7 +209,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "DeleteLoadBalancer",
         iam_action: IamAction("LOAD_BALANCER_DELETE"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -220,7 +220,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "DeletePathRouteSet",
         iam_action: IamAction("LOAD_BALANCER_DELETE"),
-        resource: ResourceExtractor::PathParam("pathRouteSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{pathRouteSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -231,7 +231,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "DeleteRuleSet",
         iam_action: IamAction("LOAD_BALANCER_DELETE"),
-        resource: ResourceExtractor::PathParam("ruleSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{ruleSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -242,7 +242,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "GetBackend",
         iam_action: IamAction("LOAD_BALANCER_READ"),
-        resource: ResourceExtractor::PathParam("backendName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}/{backendName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -253,7 +253,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "GetBackendSet",
         iam_action: IamAction("LOAD_BALANCER_READ"),
-        resource: ResourceExtractor::PathParam("backendSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -264,7 +264,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "GetBackendSetHealth",
         iam_action: IamAction("LOAD_BALANCER_READ"),
-        resource: ResourceExtractor::PathParam("backendSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -275,7 +275,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "GetHostname",
         iam_action: IamAction("LOAD_BALANCER_READ"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -286,7 +286,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "GetLoadBalancer",
         iam_action: IamAction("LOAD_BALANCER_READ"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -297,7 +297,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "GetLoadBalancerHealth",
         iam_action: IamAction("LOAD_BALANCER_READ"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -308,7 +308,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "GetPathRouteSet",
         iam_action: IamAction("LOAD_BALANCER_READ"),
-        resource: ResourceExtractor::PathParam("pathRouteSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{pathRouteSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -319,7 +319,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "GetRuleSet",
         iam_action: IamAction("LOAD_BALANCER_READ"),
-        resource: ResourceExtractor::PathParam("ruleSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{ruleSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -330,7 +330,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "GetWorkRequest",
         iam_action: IamAction("LOAD_BALANCER_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -341,7 +341,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "ListBackendSets",
         iam_action: IamAction("LOAD_BALANCER_INSPECT"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -352,7 +352,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "ListBackends",
         iam_action: IamAction("LOAD_BALANCER_INSPECT"),
-        resource: ResourceExtractor::PathParam("backendSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -363,7 +363,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "ListCertificates",
         iam_action: IamAction("LOAD_BALANCER_READ"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -374,7 +374,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "ListHostnames",
         iam_action: IamAction("LOAD_BALANCER_INSPECT"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -396,7 +396,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "ListPathRouteSets",
         iam_action: IamAction("LOAD_BALANCER_INSPECT"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -429,7 +429,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "ListRuleSets",
         iam_action: IamAction("LOAD_BALANCER_INSPECT"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -451,7 +451,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "ListWorkRequests",
         iam_action: IamAction("LOAD_BALANCER_READ"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -462,7 +462,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "UpdateBackend",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
-        resource: ResourceExtractor::PathParam("backendName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}/{backendName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -473,7 +473,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "UpdateBackendSet",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
-        resource: ResourceExtractor::PathParam("backendSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{backendSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -484,7 +484,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "UpdateHostname",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -495,7 +495,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "UpdateListener",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
-        resource: ResourceExtractor::PathParam("listenerName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{listenerName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -506,7 +506,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "UpdateLoadBalancer",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
-        resource: ResourceExtractor::PathParam("loadBalancerId"),
+        resource: ResourceExtractor::Template("{loadBalancerId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -517,7 +517,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "UpdatePathRouteSet",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
-        resource: ResourceExtractor::PathParam("pathRouteSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{pathRouteSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -528,7 +528,7 @@ pub static OPS: [OpMeta; 43] = [
     OpMeta {
         name: "UpdateRuleSet",
         iam_action: IamAction("LOAD_BALANCER_UPDATE"),
-        resource: ResourceExtractor::PathParam("ruleSetName"),
+        resource: ResourceExtractor::Template("{loadBalancerId}/{ruleSetName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

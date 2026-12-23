@@ -155,7 +155,7 @@ pub static OPS: [OpMeta; 110] = [
     OpMeta {
         name: "create_instance_action",
         iam_action: IamAction("is.instance.create"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -353,7 +353,7 @@ pub static OPS: [OpMeta; 110] = [
     OpMeta {
         name: "delete_instance",
         iam_action: IamAction("is.instance.delete"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -562,7 +562,7 @@ pub static OPS: [OpMeta; 110] = [
     OpMeta {
         name: "get_instance",
         iam_action: IamAction("is.instance.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -573,7 +573,7 @@ pub static OPS: [OpMeta; 110] = [
     OpMeta {
         name: "get_instance_initialization",
         iam_action: IamAction("is.instance.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -584,7 +584,7 @@ pub static OPS: [OpMeta; 110] = [
     OpMeta {
         name: "get_instance_network_interface",
         iam_action: IamAction("is.instance.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/network_interfaces/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -606,7 +606,7 @@ pub static OPS: [OpMeta; 110] = [
     OpMeta {
         name: "get_instance_volume_attachment",
         iam_action: IamAction("is.instance.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/volume_attachments/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -859,7 +859,7 @@ pub static OPS: [OpMeta; 110] = [
     OpMeta {
         name: "list_instance_network_interfaces",
         iam_action: IamAction("is.instance.read"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -881,7 +881,7 @@ pub static OPS: [OpMeta; 110] = [
     OpMeta {
         name: "list_instance_volume_attachments",
         iam_action: IamAction("is.instance.read"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1167,7 +1167,7 @@ pub static OPS: [OpMeta; 110] = [
     OpMeta {
         name: "update_instance",
         iam_action: IamAction("is.instance.update"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

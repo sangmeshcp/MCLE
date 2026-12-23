@@ -42,7 +42,7 @@ pub static OPS: [OpMeta; 17] = [
         iam_action: IamAction(
             "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write",
         ),
-        resource: ResourceExtractor::PathParam("db"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -53,7 +53,7 @@ pub static OPS: [OpMeta; 17] = [
     OpMeta {
         name: "CreateDatabase",
         iam_action: IamAction("Microsoft.DocumentDB/databaseAccounts/sqlDatabases/write"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -66,7 +66,7 @@ pub static OPS: [OpMeta; 17] = [
         iam_action: IamAction(
             "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/create",
         ),
-        resource: ResourceExtractor::PathParam("coll"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}/colls/{coll}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -79,7 +79,7 @@ pub static OPS: [OpMeta; 17] = [
         iam_action: IamAction(
             "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/delete",
         ),
-        resource: ResourceExtractor::PathParam("coll"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}/colls/{coll}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -90,7 +90,7 @@ pub static OPS: [OpMeta; 17] = [
     OpMeta {
         name: "DeleteDatabase",
         iam_action: IamAction("Microsoft.DocumentDB/databaseAccounts/sqlDatabases/delete"),
-        resource: ResourceExtractor::PathParam("db"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -103,7 +103,7 @@ pub static OPS: [OpMeta; 17] = [
         iam_action: IamAction(
             "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/delete",
         ),
-        resource: ResourceExtractor::PathParam("doc"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}/colls/{coll}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -114,7 +114,7 @@ pub static OPS: [OpMeta; 17] = [
     OpMeta {
         name: "GetCollection",
         iam_action: IamAction("Microsoft.DocumentDB/databaseAccounts/readMetadata"),
-        resource: ResourceExtractor::PathParam("coll"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}/colls/{coll}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -125,7 +125,7 @@ pub static OPS: [OpMeta; 17] = [
     OpMeta {
         name: "GetDatabase",
         iam_action: IamAction("Microsoft.DocumentDB/databaseAccounts/readMetadata"),
-        resource: ResourceExtractor::PathParam("db"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -136,7 +136,7 @@ pub static OPS: [OpMeta; 17] = [
     OpMeta {
         name: "GetDatabaseAccount",
         iam_action: IamAction("Microsoft.DocumentDB/databaseAccounts/readMetadata"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -149,7 +149,7 @@ pub static OPS: [OpMeta; 17] = [
         iam_action: IamAction(
             "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/read",
         ),
-        resource: ResourceExtractor::PathParam("doc"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}/colls/{coll}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -160,7 +160,7 @@ pub static OPS: [OpMeta; 17] = [
     OpMeta {
         name: "ListCollections",
         iam_action: IamAction("Microsoft.DocumentDB/databaseAccounts/readMetadata"),
-        resource: ResourceExtractor::PathParam("db"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -171,7 +171,7 @@ pub static OPS: [OpMeta; 17] = [
     OpMeta {
         name: "ListDatabases",
         iam_action: IamAction("Microsoft.DocumentDB/databaseAccounts/readMetadata"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -184,7 +184,7 @@ pub static OPS: [OpMeta; 17] = [
         iam_action: IamAction(
             "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/read",
         ),
-        resource: ResourceExtractor::PathParam("coll"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}/colls/{coll}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -195,7 +195,7 @@ pub static OPS: [OpMeta; 17] = [
     OpMeta {
         name: "ListPartitionKeyRanges",
         iam_action: IamAction("Microsoft.DocumentDB/databaseAccounts/readMetadata"),
-        resource: ResourceExtractor::PathParam("coll"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}/colls/{coll}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -208,7 +208,7 @@ pub static OPS: [OpMeta; 17] = [
         iam_action: IamAction(
             "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace",
         ),
-        resource: ResourceExtractor::PathParam("doc"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}/colls/{coll}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -221,7 +221,7 @@ pub static OPS: [OpMeta; 17] = [
         iam_action: IamAction(
             "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/write",
         ),
-        resource: ResourceExtractor::PathParam("coll"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}/colls/{coll}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -234,7 +234,7 @@ pub static OPS: [OpMeta; 17] = [
         iam_action: IamAction(
             "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers/items/replace",
         ),
-        resource: ResourceExtractor::PathParam("doc"),
+        resource: ResourceExtractor::Template("{host}/dbs/{db}/colls/{coll}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

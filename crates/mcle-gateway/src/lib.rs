@@ -1,8 +1,10 @@
 #![forbid(unsafe_code)]
 
 mod detect;
+mod grpc;
 mod inspect;
 mod internal;
+mod invoker;
 mod pipeline;
 mod provision;
 mod requests;

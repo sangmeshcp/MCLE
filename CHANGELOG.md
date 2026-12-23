@@ -7,11 +7,29 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+## [0.2.0] - unreleased
+
 ### Added
 
+- **CloudFormation** (RFC 0013): stacks, change sets, rollback, exports and `RoleARN` with
+  `iam:PassRole`, for JSON and YAML templates of the
+  [listed resource types](docs/services/cloudformation.md). Every resource is made through the
+  service's own operations. IAM gains `UpdateAssumeRolePolicy`.
+- **ARM template deployments** (RFC 0013) at resource group scope, with `Complete` mode,
+  nested deployments, validate and what-if, for the
+  [listed resource types](docs/services/arm-deployments.md).
+- **Internal calls** (RFC 0012): a call one service makes to another from inside MCLE passes
+  IAM, faults, strict mode and the request log like a client's, and the coverage report names
+  its origin in `via`.
+- **Packages:** from 0.2.0 the release workflow can publish `mcle` to PyPI and npm,
+  `mcle-testing` to PyPI, and tags the Go modules so `go get` works.
 - **Persistence:** `mcle start --state-dir DIR` (`MCLE_STATE_DIR`) keeps state across
   restarts and crashes, and `mcle state save|load|list <name>` manages named snapshots. See
   [Persistence](docs/configuration.md#persistence).
+- **Resuming after a restore** (RFC 0017): loading state restarts Lambda event source mapping
+  pollers, Cloud Tasks dispatch and unfinished push deliveries (Pub/Sub, SNS, Event Grid, OCI
+  Notifications, IBM Event Notifications) without waiting for a request. Push deliveries are
+  now part of the saved state.
 - **Mail engine** (RFC 0011): `GET /_mcle/mailbox` (filters `channel`, `to`, `from`, `since`),
   `DELETE /_mcle/mailbox` and `mcle inspect mailbox` show the email and SMS your code sent, per
   sandbox. Nothing is ever delivered: MCLE has no SMTP client and opens no connection for mail.
@@ -23,47 +41,29 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   [Email and SMS](docs/services/mail.md).
 - **SNS SMS** at L2: `Publish` to a phone number or an `sms` subscription, SMS attributes and the
   opt-out operations. Text messages are captured in the mailbox.
+- **gRPC for Google Cloud** (RFC 0008), on the same port as REST, with and without TLS. Served:
+  Secret Manager, and Pub/Sub including `StreamingPull`, so the default Python client works with
+  `PUBSUB_EMULATOR_HOST`, and Firestore including `Listen` and `Write`, so `on_snapshot` works with
+  `FIRESTORE_EMULATOR_HOST`; Datastore with `DATASTORE_EMULATOR_HOST`; and Cloud KMS, Cloud Tasks,
+  Logging, Monitoring and Trace with a channel to the emulator. `mcle env` now sets both
+  variables. It shares state, IAM, faults, sandboxes and `--strict` with the REST API.
+  Other gRPC methods still answer `UNIMPLEMENTED`.
+- **AWS Step Functions** (RFC 0012): Standard and Express state machines in JSONPath with
+  intrinsic functions, variables, Parallel and Map, retries, timeouts, heartbeats, activities,
+  callback tokens, versions and execution history. Tasks call Lambda, SQS, SNS, DynamoDB,
+  EventBridge, nested executions and a set of `aws-sdk:` operations as the state machine's
+  role. Waits follow MCLE's clock. JSONata and distributed Map are rejected. SDK clients need
+  `inject_host_prefix=False` (or equivalent) for `StartSyncExecution`.
+- **Google Workflows and Executions** (RFC 0012): deploy YAML or JSON sources and run them:
+  steps, subworkflows, `switch`, `for`, `parallel`, `try`/`retry`/`except`, expressions and a
+  part of the standard library, `http.*` calls to Google APIs, functions and loopback, and
+  connectors for Pub/Sub, Cloud Storage, Secret Manager, Firestore and Workflow Executions, as
+  the workflow's service account. `sys.sleep` follows MCLE's clock. Callbacks are not
+  supported yet, and the `roles/workflows.*` roles are now known to IAM.
 - **Test libraries**, installed from the repository: a pytest plugin (`integrations/python`), a
   Go package (`integrations/go/mcletest`) and `mcle-embed`, which runs the emulator inside a
   Rust test. Their `assert_no_gaps` fails a test whose code called something MCLE does not
   emulate. See [Test libraries](docs/test-libraries.md).
-
-### Changed
-
-- The Go Testcontainers module moves to Testcontainers 0.45, which drops dependencies with known
-  vulnerabilities. It needs Go 1.26 or newer; `mcletest` itself still needs only Go 1.22.
-- Building from source needs Rust 1.90 or newer; the declared 1.80 was already too old for the
-  dependencies.
-- Importing a snapshot moves the ID generator forward, so later IDs cannot repeat ones the
-  snapshot holds. Exported snapshots carry an extra `host` field, which older releases ignore.
-- `mcle state export`, `mcle tf --state` and run artifacts write `state.json` readable only by
-  its owner.
-- **A service MCLE does not have now says so** (RFC 0006). A call signed for, or addressed to,
-  an unmodelled service (for example `scheduler`, classic `elb` or
-  `managedkafka.googleapis.com`) returns a native not-implemented error and is reported as L0,
-  instead of being answered by a similar service. `--strict` now fails such runs.
-- **A call that fails as not implemented counts as L0**, whatever level its operation declares,
-  so `--strict` fails on rejected options. Injected faults are not counted.
-- **ARM template deployments** with resources now fail as not implemented; they used to report
-  success and create nothing.
-- **A 12-digit AWS access key id selects that account.**
-
-### Fixed
-
-- A form-encoded AWS request with a very large list index (`Tags.member.4000000000.Key`) no longer
-  exhausts memory and stops the emulator. Anyone who could reach the port could send one.
-- Datastore allocated IDs, Cloudant sequence numbers and OCI NoSQL row versions are no longer
-  reissued after state is imported, and scheduled Service Bus messages can still be cancelled.
-- Unrouted requests from AWS query and CBOR clients get an error in their own format.
-- gRPC requests get `grpc-status: 12` (UNIMPLEMENTED) and an L0 report entry, instead of HTTP
-  400.
-- Lambda warm workers are kept per sandbox. Two sandboxes with a function of the same name
-  could share one, and deleting it in one stopped the other's.
-- Lambda warm workers are reused between invocations. A new log stream name on every call had
-  replaced the worker each time.
-
-### Added
-
 - **Background instances:** `mcle start -d` (with `--name`), `stop`, `status`, `logs` and
   `exec -- <cmd>`, which runs any command with the client settings of a running instance.
 - `mcle services` lists the fidelity level of each operation, and `mcle doctor` checks ports,
@@ -121,17 +121,154 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   - Deleted Cognitive Services accounts and API Management services stay soft-deleted until
     they are purged, as in Azure. Terraform purges them on destroy.
 
+### Changed
+
+- The Go Testcontainers module moves to Testcontainers 0.45, which drops dependencies with known
+  vulnerabilities. It needs Go 1.26 or newer; `mcletest` itself still needs only Go 1.22.
+- Building from source needs Rust 1.90 or newer; the declared 1.80 was already too old for the
+  dependencies.
+- Importing a snapshot moves the ID generator forward, so later IDs cannot repeat ones the
+  snapshot holds. Exported snapshots carry an extra `host` field, which older releases ignore.
+- `mcle state export`, `mcle tf --state` and run artifacts write `state.json` readable only by
+  its owner.
+- **A service MCLE does not have now says so** (RFC 0006). A call signed for, or addressed to,
+  an unmodelled service (for example `scheduler`, classic `elb` or
+  `managedkafka.googleapis.com`) returns a native not-implemented error and is reported as L0,
+  instead of being answered by a similar service. `--strict` now fails such runs.
+- **A call that fails as not implemented counts as L0**, whatever level its operation declares,
+  so `--strict` fails on rejected options. Injected faults are not counted.
+- **ARM template deployments** that MCLE cannot carry out now fail; they used to report
+  success and create nothing.
+- **A 12-digit AWS access key id selects that account.**
+- The kafka-python floor moves from 2.0.3 to 2.3.2, the first release without two
+  denial-of-service advisories (unbounded SCRAM iteration count, unvalidated frame length).
+
 ### Fixed
 
+- A Lambda event source mapping restored into an instance on another port (`--port 0`) invokes
+  its function with that instance's `AWS_ENDPOINT_URL`, not the old one.
+- Stack operations (CloudFormation, ARM deployments) and workflow executions carry on by themselves
+  after a restart or a state import, and calls still in flight for the replaced state are dropped.
+- Azure `--iam enforce`: sending email is judged on the communication service the host names, so a
+  role assigned on that service allows it; it was judged on the subscription.
+- AWS `--iam enforce`: Step Functions `CreateStateMachine` and `UpdateStateMachine` need
+  `iam:PassRole` for their role, as CloudFormation stack operations with a `RoleARN` do; an
+  `iam:PassedToService` condition sees the service the role is passed to. `sqs:GetQueueUrl` is
+  judged on the queue (a role granted one queue was refused it), and an SES sender written as
+  `Name <address>` on the address.
+- Azure paths that start with `//subscriptions/`, as Terraform sends when it deletes what a
+  template deployment made, are routed.
+- Lambda: concurrent changes to one function's aliases, versions, permissions and tags no
+  longer overwrite each other.
+- IAM: concurrent changes to one role's or user's policies no longer overwrite each other.
+- **A request can no longer crash the emulator by nesting too deeply.** Deeply nested or very
+  long expressions, filters, queries and documents are refused with the service's validation
+  error, at the cloud's documented limits where it has them.
+- A few bytes claiming a huge Kafka array, record or header count no longer stop the emulator:
+  every request is checked against its own size before it is decoded (`kafka-protocol` 0.19).
+- Function packages are limited by what they unpack to (Lambda 250 MB, Cloud Functions 500 MB,
+  Azure 1 GB, others 250 MB; 50,000 files), so a small archive cannot fill memory or disk.
+- AMQP frames that claim more bytes, items or values than they could hold close the connection.
+- Functions started at the same moment no longer fail with `Runtime.ExitError` or
+  `InvalidZipFileException` because one start was still writing files another was reading.
+- A form-encoded AWS request with a very large list index (`Tags.member.4000000000.Key`) no longer
+  exhausts memory and stops the emulator. Anyone who could reach the port could send one.
+- Datastore allocated IDs, Cloudant sequence numbers and OCI NoSQL row versions are no longer
+  reissued after state is imported, and scheduled Service Bus messages can still be cancelled.
+- Azure: a globally unique name (storage account, Key Vault, Cosmos DB, namespaces and other types
+  with a public DNS name) can no longer be created twice in one sandbox. Templates or tests that
+  reused one across resource groups or subscriptions now get the conflict Azure would return.
+  Storage checkNameAvailability no longer counts a Cosmos account's name as taken.
+- IAM condition time methods on GCP (`request.time.getHours(…)` and the rest) honour a fixed-offset
+  argument; it was ignored and UTC used. A named zone such as `Europe/Berlin` now leaves the
+  condition unknown (never allows, keeps a deny) rather than being read as UTC.
+- OCI `Deny` statements are enforced; they were stored and ignored. Policy statements that do not
+  parse are now refused with `InvalidParameter`, and `any-group`, several groups in one statement,
+  identity-domain names and `{PERMISSION, …}` lists are understood.
+- A gRPC message nesting `google.protobuf.Any` inside itself could overflow the stack and end the
+  process; unpacked `Any`s now count towards the same 100-level limit as other messages.
+- A name or id that two resources hold no longer borrows one of their grants: IBM ids unique only
+  within an instance, Azure data-plane account names, OCI bucket names across namespaces, and AWS
+  secret names and KMS aliases across regions.
+- A GCP deny rule whose condition MCLE cannot evaluate now applies, and an allow binding with one
+  grants nothing. An IBM context-based restriction context naming anything besides a network zone
+  admits no request.
+- IAM wildcard matching takes time linear in pattern times value (it was exponential on patterns
+  with many stars), and a `*` in the matched value no longer uses up the pattern's `*`.
+- **AWS `iam:PassRole` is now checked** where a role is handed to a service (Lambda, API Gateway,
+  ECS, EKS, EventBridge rules, CloudWatch Logs, RDS monitoring and more), on the role's ARN and
+  with `iam:PassedToService`. DynamoDB transactions need the item actions AWS needs, and
+  `kms:ReEncrypt` needs `ReEncryptFrom` and `ReEncryptTo`. Request logs show such requests'
+  resource as `passing <service> <role> for <resource>`.
+- **OCI compartment grants now work on the resources in them.** Under `--iam enforce` reads of a
+  VCN, stream, object and most other resources were judged in the tenancy. A resource is now judged
+  in its own compartment, a policy reaches only the compartment it is attached to and below (and
+  keeps that attachment: policies are no longer all moved to the tenancy), and `target.stream.id`
+  and similar conditions are evaluated. Resources in logs and errors are named by their whole path
+  (`namespace/bucket/object`).
+- **Azure role assignments at one resource now work.** Under `--iam enforce` an assignment on a
+  vault, storage account, namespace, database account and most other resources never matched.
+  Management operations are judged on their ARM ID and data-plane ones on the account their host
+  names. A role condition MCLE cannot judge stays unjudged under `NOT`, instead of becoming true.
+- **AWS grants and denies on one resource now mean that resource.** Under `--iam enforce` a grant
+  on one CloudWatch Logs log group allowed the others, and grants on DynamoDB tables, secrets,
+  Kinesis streams, ECR repositories and many other resources never matched. Every L2 operation
+  whose resource AWS names by ARN is now judged on that ARN, and a resource MCLE cannot tell
+  needs `Resource: "*"`. **Actions** now carry AWS's names: `cloudwatch:` (was `monitoring:`),
+  `appconfig:` for AppConfig Data, `lambda:InvokeFunction`, `sqs:SendMessage` and `sns:Publish`
+  for their batch forms, and S3's (`s3:ListBucket` for listing, `s3:PutObject` for multipart
+  uploads, and so on). A condition MCLE cannot judge no longer lets a `Deny` be skipped.
+- **IBM Cloud policies scoped to one resource no longer reach the others.** Under `--iam enforce`
+  `serviceInstance`, `resourceType`, `resource`, `region` and `resourceGroupId` are now checked;
+  only `accountId` and `serviceName` were. A policy with an attribute, operator, tag or time
+  condition MCLE cannot judge grants nothing and `/_mcle/iam/explain` names it, and Editor and
+  Operator no longer write access policies. Context-based restriction rules naming an instance or
+  bucket now apply to it. App Configuration, Event Notifications, DNS Services, Code Engine and
+  Databases resources are now shown as paths (`instances/{guid}/environments/{id}`): update fault
+  rules that named a bare id (`docs/decisions/0051-resource-scoped-access.md`).
+- **Creating a Monitoring dashboard keeps a supplied `name`** instead of generating one.
+- **GCP custom roles grant their `includedPermissions`** under `--iam enforce`, until disabled or
+  deleted, and only inside their sandbox (a project's role only inside that project).
+  Organization roles (`organizations.roles`) are now served. Roles created by an earlier run of
+  persisted state grant nothing until patched.
+- **GCP roles granted on a resource now work** under `--iam enforce`, and do not reach its
+  siblings. Requests are judged on full resource names (`projects/p/subscriptions/s`, not `s`),
+  and create and list calls on the parent. Bucket grants and project grants on buckets apply.
+  The new names are what the request log, `/_mcle/iam/explain`, `resource.name` conditions and
+  fault rules see, so **a fault rule with `"resource": "s"` must become the full name or a
+  pattern such as `"*/subscriptions/s"`**. Copying or rewriting an object still needs a role on
+  the project. Invoking a function through its `cloudfunctions.net` URL needs a role on the
+  project; its `run.app` URL also accepts one on the function or service.
+- **GCP permission names.** Operations now check Google's permissions rather than names derived
+  from REST methods, so under `--iam enforce` predefined roles work: `roles/pubsub.subscriber`
+  can pull, `roles/cloudkms.cryptoKeyEncrypter` can encrypt, `roles/datastore.viewer` can read
+  Firestore documents. `testIamPermissions` needs no permission, more predefined roles are
+  modelled, and a denial explains when a bound role is not modelled
+  (`docs/decisions/0050-gcp-permission-names.md`).
+- Unrouted requests from AWS query and CBOR clients get an error in their own format.
+- gRPC requests get `grpc-status: 12` (UNIMPLEMENTED) and an L0 report entry, instead of HTTP
+  400.
+- Lambda warm workers are kept per sandbox. Two sandboxes with a function of the same name
+  could share one, and deleting it in one stopped the other's.
+- Lambda warm workers are reused between invocations. A new log stream name on every call had
+  replaced the worker each time.
 - Spec sync no longer fails on the Cosmos excerpt: `tracks` names the repository, and `xtask`
   rejects URLs that point into a subtree.
 - **Kafka**: Metadata returns the authorized operations bitfield when a client asks for it.
   kafka-python 2.3 failed to list topics before.
 
-### Changed
+### Known limits
 
-- The kafka-python floor moves from 2.0.3 to 2.3.2, the first release without two
-  denial-of-service advisories (unbounded SCRAM iteration count, unvalidated frame length).
+- `iam:PassRole` is not checked for roles nested in a request, as in `ecs:RunTask` overrides,
+  `ec2:RunInstances` instance profiles and `events:PutTargets` (RFC 0018).
+- Service Bus and Event Hubs over AMQP are not checked against Azure role assignments.
+- Resource and permission names used by `--iam enforce` follow the clouds' documentation and have
+  not been compared with live accounts.
+- GCP conditions cannot use named time zones, only fixed offsets and UTC.
+- Step Functions JSONata and distributed Map, Google Workflows callbacks, ARM deployments above
+  a resource group, SAM templates and CDK custom resources that run Node are not supported.
+- Asynchronous Lambda and OCI function calls that are in flight when MCLE stops, and `--sidecars`
+  containers, do not resume after a restart.
 
 ## [0.1.0] - 2026-12-07
 

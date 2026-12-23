@@ -24,11 +24,11 @@ iam_action = "none:unauthenticated"
 
 [ops.AssumeRole]
 custom = true
-resource = "body:RoleArn"
+resource = "template:{RoleArn}"
 
 [ops.AssumeRoleWithWebIdentity]
 custom = true
-resource = "body:RoleArn"
+resource = "template:{RoleArn}"
 iam_action = "none:unauthenticated"
 
 [ops.GetSessionToken]

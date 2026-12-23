@@ -5,12 +5,14 @@
 //! string literals, integers, `true`/`false`, `resource.name`, `resource.type`,
 //! `resource.service`, `request.time`, `timestamp('…')`, the string methods `startsWith`,
 //! `endsWith` and `contains`, and the timestamp methods `getFullYear`, `getMonth`, `getDate`,
-//! `getDayOfWeek`, `getHours` and `getMinutes` (UTC). Anything else, `matches()` included, makes
-//! the expression false.
+//! `getDayOfWeek`, `getHours` and `getMinutes`, in UTC unless the argument is a fixed offset such
+//! as `+05:30`. Anything else, `matches()` and named zones such as `Europe/Berlin` included (MCLE
+//! has no zone database), leaves the expression unknown: an allow binding then grants nothing and
+//! a deny rule stays in force.
 
 use std::collections::BTreeMap;
 use time::format_description::well_known::Rfc3339;
-use time::OffsetDateTime;
+use time::{OffsetDateTime, UtcOffset};
 
 pub struct Env {
     pub resource_name: String,
@@ -91,8 +93,12 @@ fn lex(src: &str) -> Option<Vec<Tok>> {
 struct Parser<'a> {
     toks: Vec<Tok>,
     at: usize,
+    nesting: usize,
     vars: &'a BTreeMap<String, Val>,
 }
+
+/// `!`, parentheses, lists and calls inside one another; each costs a stack frame.
+const MAX_NESTING: usize = 64;
 
 impl Parser<'_> {
     fn peek_op(&self, op: &str) -> bool {
@@ -131,7 +137,18 @@ impl Parser<'_> {
         Some(Val::Bool(v))
     }
 
+    /// Every recursion in this grammar passes through here.
     fn not(&mut self) -> Option<Val> {
+        if self.nesting == MAX_NESTING {
+            return None;
+        }
+        self.nesting += 1;
+        let out = self.operand();
+        self.nesting -= 1;
+        out
+    }
+
+    fn operand(&mut self) -> Option<Val> {
         if self.eat_op("!") {
             return Some(Val::Bool(!truthy(&self.not()?)?));
         }
@@ -156,6 +173,10 @@ impl Parser<'_> {
                     (Val::Time(x), Val::Time(y)) => Some(x.cmp(y)),
                     _ => None,
                 };
+                // CEL has no comparison across types.
+                if std::mem::discriminant(&a) != std::mem::discriminant(&b) {
+                    return None;
+                }
                 return Some(Val::Bool(match op {
                     "==" => a == b,
                     "!=" => a != b,
@@ -260,7 +281,11 @@ fn method(recv: &Val, name: &str, args: &[Val]) -> Option<Val> {
         (Val::Str(s), "endsWith", [Val::Str(p)]) => Some(Val::Bool(s.ends_with(p.as_str()))),
         (Val::Str(s), "contains", [Val::Str(p)]) => Some(Val::Bool(s.contains(p.as_str()))),
         (Val::Time(t), _, [] | [Val::Str(_)]) => {
-            let t = t.to_offset(time::UtcOffset::UTC);
+            let zone = match args {
+                [Val::Str(z)] => offset(z)?,
+                _ => UtcOffset::UTC,
+            };
+            let t = t.checked_to_offset(zone)?;
             Some(Val::Int(match name {
                 "getFullYear" => t.year().into(),
                 "getMonth" => i64::from(u8::from(t.month())) - 1,
@@ -275,11 +300,33 @@ fn method(recv: &Val, name: &str, args: &[Val]) -> Option<Val> {
     }
 }
 
+/// `UTC` under its usual names, or `[+-]hh:mm` (the sign is optional). Named zones are `None`.
+fn offset(zone: &str) -> Option<UtcOffset> {
+    if matches!(zone, "UTC" | "GMT" | "Etc/UTC" | "Etc/GMT") {
+        return Some(UtcOffset::UTC);
+    }
+    let (sign, rest) = match zone.strip_prefix('-') {
+        Some(rest) => (-1, rest),
+        None => (1, zone.strip_prefix('+').unwrap_or(zone)),
+    };
+    let (h, m) = rest.split_once(':')?;
+    let two = |v: &str| {
+        (v.len() == 2 && v.bytes().all(|b| b.is_ascii_digit()))
+            .then(|| v.parse::<i8>().ok())
+            .flatten()
+    };
+    let (h, m) = (two(h)?, two(m).filter(|m| *m < 60)?);
+    UtcOffset::from_hms(sign * h, sign * m, 0).ok()
+}
+
 /// Whether `expr` evaluates to `true` in `env`.
 pub fn evaluate(expr: &str, env: &Env) -> bool {
-    let Some(toks) = lex(expr) else {
-        return false;
-    };
+    judge(expr, env) == Some(true)
+}
+
+/// What `expr` evaluates to in `env`; `None` when MCLE can't say.
+pub fn judge(expr: &str, env: &Env) -> Option<bool> {
+    let toks = lex(expr)?;
     let s = |v: &str| Val::Str(v.to_string());
     let vars = BTreeMap::from([
         (
@@ -298,9 +345,11 @@ pub fn evaluate(expr: &str, env: &Env) -> bool {
     let mut p = Parser {
         toks,
         at: 0,
+        nesting: 0,
         vars: &vars,
     };
-    matches!(p.or(), Some(Val::Bool(true))) && p.at == p.toks.len()
+    let value = p.or()?;
+    truthy(&value).filter(|_| p.at == p.toks.len())
 }
 
 #[cfg(test)]
@@ -314,6 +363,35 @@ mod tests {
             resource_type: "secretmanager.googleapis.com/Secret".into(),
             resource_service: "secretmanager.googleapis.com".into(),
             now: OffsetDateTime::parse("2025-03-04T10:00:00Z", &Rfc3339).unwrap(),
+        }
+    }
+
+    #[test]
+    fn time_zones() {
+        let e = env();
+        for holds in [
+            "request.time.getHours() == 10",
+            "request.time.getHours('UTC') == 10",
+            "request.time.getHours('Etc/UTC') == 10",
+            "request.time.getHours('+05:30') == 15 && request.time.getMinutes('+05:30') == 30",
+            "request.time.getHours('02:00') == 12",
+            "request.time.getHours('-11:00') == 23",
+            "request.time.getDate('-11:00') == 3 && request.time.getDayOfWeek('-11:00') == 1",
+            "timestamp('2025-12-31T23:30:00Z').getFullYear('+01:00') == 2026",
+            "timestamp('2025-12-31T23:30:00Z').getMonth('+01:00') == 0",
+        ] {
+            assert_eq!(judge(holds, &e), Some(true), "{holds}");
+        }
+        for unknown in [
+            "request.time.getHours('Europe/Berlin') == 11",
+            "!(request.time.getHours('America/New_York') == 5)",
+            "request.time.getHours('+5') == 15",
+            "request.time.getHours('+05:99') == 15",
+            "request.time.getHours('+99:00') == 15",
+            "request.time.getHours('') == 10",
+            "timestamp('9999-12-31T23:00:00Z').getHours('+02:00') == 1",
+        ] {
+            assert_eq!(judge(unknown, &e), None, "{unknown}");
         }
     }
 
@@ -337,7 +415,7 @@ mod tests {
             &e
         ));
         assert!(evaluate(
-            "request.time.getHours('Europe/Berlin') >= 9 && request.time.getDayOfWeek() in [1, 2, 3, 4, 5]",
+            "request.time.getHours('+01:00') == 11 && request.time.getDayOfWeek() in [1, 2, 3, 4, 5]",
             &e
         ));
         assert!(evaluate(
@@ -347,5 +425,40 @@ mod tests {
         assert!(!evaluate("resource.name.matches('.*')", &e));
         assert!(!evaluate("resource.name", &e));
         assert!(!evaluate("(true", &e));
+        assert_eq!(judge("resource.name == 'x'", &e), Some(false));
+        for unknown in [
+            "resource.name.matches('.*')",
+            "resource.matchTag('1/env', 'prod')",
+            "resource.name != 5",
+            "resource.name",
+            "(true",
+            "true true",
+            "#",
+        ] {
+            assert_eq!(judge(unknown, &e), None, "{unknown}");
+        }
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    #[test]
+    fn deeply_nested_conditions_never_hold() {
+        let env = super::Env {
+            resource_name: "n".into(),
+            resource_type: "t".into(),
+            resource_service: "s".into(),
+            now: time::OffsetDateTime::UNIX_EPOCH,
+        };
+        for open in ["!", "(", "[", "timestamp(", "resource.name.startsWith("] {
+            // Too deep to judge is unknown, not false: a deny rule with it stays in force.
+            assert_eq!(
+                super::judge(&format!("{}true", open.repeat(100_000)), &env),
+                None
+            );
+        }
+        let parens = format!("{}true{}", "(".repeat(63), ")".repeat(63));
+        assert!(super::evaluate(&parens, &env));
     }
 }

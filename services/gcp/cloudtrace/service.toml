@@ -18,9 +18,11 @@ level = "L0"
 plane = "data"
 
 [ops."projects.traces.batchWrite"]
+iam_action = "cloudtrace.traces.patch"
 custom = true
 level = "L2"
 
 [ops."projects.traces.spans.createSpan"]
+iam_action = "cloudtrace.traces.patch"
 custom = true
 level = "L2"

@@ -47,7 +47,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "AbortMultipartUpload",
         iam_action: IamAction("OBJECT_DELETE"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{objectName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -58,7 +58,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "CommitMultipartUpload",
         iam_action: IamAction("OBJECT_CREATE"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{objectName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -83,7 +83,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "CreateMultipartUpload",
         iam_action: IamAction("OBJECT_CREATE"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -94,7 +94,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "DeleteBucket",
         iam_action: IamAction("BUCKET_DELETE"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -108,7 +108,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "DeleteObject",
         iam_action: IamAction("OBJECT_DELETE"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{objectName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -119,7 +119,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "DeleteObjectLifecyclePolicy",
         iam_action: IamAction("BUCKET_UPDATE"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -130,7 +130,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "GetBucket",
         iam_action: IamAction("BUCKET_READ"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -155,7 +155,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "GetObject",
         iam_action: IamAction("OBJECT_READ"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{objectName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -166,7 +166,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "GetObjectLifecyclePolicy",
         iam_action: IamAction("BUCKET_READ"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -177,7 +177,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "HeadBucket",
         iam_action: IamAction("BUCKET_INSPECT"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -188,7 +188,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "HeadObject",
         iam_action: IamAction("OBJECT_READ"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{objectName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -213,7 +213,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "ListMultipartUploadParts",
         iam_action: IamAction("OBJECT_INSPECT"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{objectName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -224,7 +224,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "ListMultipartUploads",
         iam_action: IamAction("OBJECT_INSPECT"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -235,7 +235,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "ListObjectVersions",
         iam_action: IamAction("OBJECT_INSPECT"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -246,7 +246,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "ListObjects",
         iam_action: IamAction("OBJECT_INSPECT"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -257,7 +257,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "ListRetentionRules",
         iam_action: IamAction("BUCKET_READ"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -268,7 +268,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "PutObject",
         iam_action: IamAction("OBJECT_CREATE"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{objectName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -279,7 +279,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "PutObjectLifecyclePolicy",
         iam_action: IamAction("BUCKET_UPDATE"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -290,7 +290,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "RenameObject",
         iam_action: IamAction("OBJECT_OVERWRITE"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -301,7 +301,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "UpdateBucket",
         iam_action: IamAction("BUCKET_UPDATE"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -315,7 +315,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "UploadPart",
         iam_action: IamAction("OBJECT_CREATE"),
-        resource: ResourceExtractor::PathParam("bucketName"),
+        resource: ResourceExtractor::Template("{namespaceName}/{bucketName}/{objectName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

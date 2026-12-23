@@ -42,7 +42,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "DeleteAutonomousDatabase",
         iam_action: IamAction("AUTONOMOUS_DATABASE_DELETE"),
-        resource: ResourceExtractor::PathParam("autonomousDatabaseId"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -53,7 +53,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "GenerateAutonomousDatabaseWallet",
         iam_action: IamAction("AUTONOMOUS_DATABASE_CONTENT_READ"),
-        resource: ResourceExtractor::PathParam("autonomousDatabaseId"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -64,7 +64,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "GetAutonomousDatabase",
         iam_action: IamAction("AUTONOMOUS_DATABASE_READ"),
-        resource: ResourceExtractor::PathParam("autonomousDatabaseId"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -86,7 +86,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "StartAutonomousDatabase",
         iam_action: IamAction("AUTONOMOUS_DATABASE_UPDATE"),
-        resource: ResourceExtractor::PathParam("autonomousDatabaseId"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -97,7 +97,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "StopAutonomousDatabase",
         iam_action: IamAction("AUTONOMOUS_DATABASE_UPDATE"),
-        resource: ResourceExtractor::PathParam("autonomousDatabaseId"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -108,7 +108,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "UpdateAutonomousDatabase",
         iam_action: IamAction("AUTONOMOUS_DATABASE_UPDATE"),
-        resource: ResourceExtractor::PathParam("autonomousDatabaseId"),
+        resource: ResourceExtractor::Template("{autonomousDatabaseId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

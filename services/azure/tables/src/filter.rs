@@ -182,7 +182,11 @@ fn tokens(src: &str) -> Result<Vec<Tok>, String> {
 struct Parser {
     toks: Vec<Tok>,
     pos: usize,
+    nesting: usize,
 }
+
+/// `not` and parentheses inside one another; each costs a stack frame.
+const MAX_NESTING: usize = 64;
 
 impl Parser {
     fn peek_word(&self, w: &str) -> bool {
@@ -190,24 +194,35 @@ impl Parser {
     }
 
     fn or(&mut self) -> Result<Expr, String> {
-        let mut e = self.and()?;
+        let mut terms = vec![self.and()?];
         while self.peek_word("or") {
             self.pos += 1;
-            e = Expr::Or(Box::new(e), Box::new(self.and()?));
+            terms.push(self.and()?);
         }
-        Ok(e)
+        balanced(terms, &|a, b| Expr::Or(Box::new(a), Box::new(b))).ok_or_else(|| "empty".into())
     }
 
     fn and(&mut self) -> Result<Expr, String> {
-        let mut e = self.unary()?;
+        let mut terms = vec![self.unary()?];
         while self.peek_word("and") {
             self.pos += 1;
-            e = Expr::And(Box::new(e), Box::new(self.unary()?));
+            terms.push(self.unary()?);
         }
-        Ok(e)
+        balanced(terms, &|a, b| Expr::And(Box::new(a), Box::new(b))).ok_or_else(|| "empty".into())
     }
 
+    /// Every recursion in this grammar passes through here.
     fn unary(&mut self) -> Result<Expr, String> {
+        if self.nesting == MAX_NESTING {
+            return Err("the filter is nested too deeply".into());
+        }
+        self.nesting += 1;
+        let out = self.primary();
+        self.nesting -= 1;
+        out
+    }
+
+    fn primary(&mut self) -> Result<Expr, String> {
         if self.peek_word("not") {
             self.pos += 1;
             return Ok(Expr::Not(Box::new(self.unary()?)));
@@ -252,10 +267,21 @@ impl Parser {
     }
 }
 
+/// Joins an `and` or `or` chain into a tree of logarithmic height, keeping the order, so that a
+/// long chain can be evaluated and dropped without deep recursion.
+fn balanced<T>(mut terms: Vec<T>, join: &dyn Fn(T, T) -> T) -> Option<T> {
+    if terms.len() < 2 {
+        return terms.pop();
+    }
+    let right = terms.split_off(terms.len().div_ceil(2));
+    Some(join(balanced(terms, join)?, balanced(right, join)?))
+}
+
 pub fn parse(src: &str) -> Result<Expr, String> {
     let mut p = Parser {
         toks: tokens(src)?,
         pos: 0,
+        nesting: 0,
     };
     let e = p.or()?;
     if p.pos != p.toks.len() {
@@ -313,5 +339,21 @@ mod tests {
         assert!(t("not (Age lt 18) or Missing eq 1"));
         assert!(t("On"));
         assert!(!t("Age eq '30'"));
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    #[test]
+    fn deep_and_long_filters() {
+        for open in ["not ", "("] {
+            assert!(super::parse(&format!("{}a eq 1", open.repeat(100_000))).is_err());
+        }
+        let ok = format!("{}a eq 1{}", "(".repeat(63), ")".repeat(63));
+        assert!(super::parse(&ok).is_ok());
+        let chain = super::parse(&vec!["a eq 1"; 20_000].join(" and ")).unwrap();
+        let entity = serde_json::json!({"a": 1});
+        assert!(super::eval(&chain, entity.as_object().unwrap()));
     }
 }

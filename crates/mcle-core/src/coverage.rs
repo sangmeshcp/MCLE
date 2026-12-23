@@ -16,6 +16,9 @@ pub struct CoverageEntry {
     pub status: u16,
     pub iam: String,
     pub fault: Option<String>,
+    /// The resource that made this call from inside the emulator, if no client did.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub via: Option<String>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -222,6 +225,7 @@ mod tests {
             status: 200,
             iam: "allow".into(),
             fault: None,
+            via: None,
         }
     }
 

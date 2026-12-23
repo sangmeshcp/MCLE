@@ -92,6 +92,17 @@ fn not_found(res: &CrudResource, target: &CrudTarget) -> CloudError {
 }
 
 impl AzureShaper {
+    fn claim(
+        &self,
+        ctx: &RequestContext,
+        id: &str,
+        body: &Value,
+        previous: Option<&Value>,
+    ) -> Result<(), CloudError> {
+        let engine = mcle_engine_crud::CrudEngine::new(&self.host);
+        crate::global_names::claim(&engine, &ctx.sandbox, id, body, previous)
+    }
+
     fn build(
         &self,
         res: &CrudResource,
@@ -186,17 +197,19 @@ impl CrudShaper for AzureShaper {
 
     fn create_body(
         &self,
-        _ctx: &RequestContext,
+        ctx: &RequestContext,
         res: &CrudResource,
         target: &CrudTarget,
         input: &OpInput,
     ) -> Result<Value, CloudError> {
-        self.build(res, target, input)
+        let body = self.build(res, target, input)?;
+        self.claim(ctx, &arm_id(&input.path), &body, None)?;
+        Ok(body)
     }
 
     fn update_body(
         &self,
-        _ctx: &RequestContext,
+        ctx: &RequestContext,
         res: &CrudResource,
         existing: &CrudRecord,
         input: &OpInput,
@@ -207,6 +220,7 @@ impl CrudShaper for AzureShaper {
             if let (Some(t), Some(o)) = (input.body.get("tags"), body.as_object_mut()) {
                 o.insert("tags".into(), t.clone());
             }
+            self.claim(ctx, &arm_id(&input.path), &body, Some(&existing.body))?;
             return Ok(body);
         }
         let target = CrudTarget {
@@ -214,7 +228,9 @@ impl CrudShaper for AzureShaper {
             name: existing.name.clone(),
             parent: existing.parent.clone(),
         };
-        self.build(res, &target, input)
+        let body = self.build(res, &target, input)?;
+        self.claim(ctx, &arm_id(&input.path), &body, Some(&existing.body))?;
+        Ok(body)
     }
 
     fn render(

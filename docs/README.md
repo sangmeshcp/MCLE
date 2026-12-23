@@ -7,6 +7,7 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 | Guide | Contents |
 |---|---|
 | [Installation](installation.md) | Release binaries, container image, building from source, verifying releases |
+| [Releasing](releasing.md) | Cutting a release, publishing to the package registries, account setup |
 | [Getting started](getting-started.md) | Start the emulator and connect each cloud's SDKs and CLIs |
 | [Configuration](configuration.md) | Flags, environment variables, HTTPS, IAM modes, determinism, management API |
 | [Testing and CI](testing.md) | `mcle run`, coverage reports, sandboxes, fault injection, state snapshots, GitHub Actions |
@@ -30,6 +31,8 @@ The documentation is also published at <https://sangmeshcp.github.io/MCLE/>.
 | [Container registries](services/registry.md) | Pushing and pulling images |
 | [Logs, metrics and traces](services/telemetry.md) | Ingestion, query languages, alarms and OTLP export |
 | [DNS and load balancers](services/networking.md) | The DNS server, load balancer rules and function URLs |
+| [CloudFormation](services/cloudformation.md) | Stacks, change sets, CDK and the supported resource types |
+| [ARM template deployments](services/arm-deployments.md) | Resource group deployments, validate and what-if |
 
 ## Reference
 

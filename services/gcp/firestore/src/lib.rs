@@ -2,14 +2,15 @@
 
 #[path = "../gen/mod.rs"]
 pub mod gen;
+mod stream;
 mod value;
 
 use base64::Engine as _;
 use mcle_engine_kvdoc::{Change, Key, KvdocEngine, Range, Record, Write, WriteError};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::{
-    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    SandboxId, ServiceFacade, ServiceManifest,
+    CloudAdapter, CloudError, Host, MessageSink, MessageSource, OpId, OpInput, OpMeta, OpOutput,
+    RequestContext, RouteTable, SandboxId, ServiceFacade, ServiceManifest, StreamOp,
 };
 use serde_json::{json, Map, Value};
 use std::cmp::Ordering;
@@ -81,6 +82,17 @@ impl Db {
         }
     }
 
+    /// From `projects/p/databases/d`.
+    fn of(database: &str) -> Result<Db, CloudError> {
+        match database.split('/').collect::<Vec<_>>()[..] {
+            ["projects", p, "databases", d] if !p.is_empty() && !d.is_empty() => Ok(Db {
+                container: format!("gcp-firestore/{p}/{d}"),
+                root: format!("{database}/documents"),
+            }),
+            _ => Err(invalid(format!("Invalid database name \"{database}\"."))),
+        }
+    }
+
     /// The path below the root (`users/u1`), from a full name or a relative one.
     fn rel<'a>(&self, name: &'a str) -> Result<&'a str, CloudError> {
         if let Some(r) = name.strip_prefix(&self.root) {
@@ -135,9 +147,14 @@ fn render(db: &Db, r: &Record, mask: Option<&[Vec<String>]>) -> Value {
     d
 }
 
+/// A `DocumentMask`. Protobuf JSON omits an empty `fieldPaths`, and an empty mask is still a
+/// mask: it keeps the stored fields.
 fn mask_of(v: &Value) -> Option<Vec<Vec<String>>> {
-    v["fieldPaths"].as_array().map(|a| {
-        a.iter()
+    v.is_object().then(|| {
+        v["fieldPaths"]
+            .as_array()
+            .into_iter()
+            .flatten()
             .filter_map(Value::as_str)
             .map(value::field_path)
             .collect()
@@ -156,6 +173,26 @@ fn query_all<'a>(input: &'a OpInput, key: &str) -> Vec<&'a str> {
 fn mask_from_query(input: &OpInput, key: &str) -> Option<Vec<Vec<String>>> {
     let v = query_all(input, key);
     (!v.is_empty()).then(|| v.into_iter().map(value::field_path).collect())
+}
+
+/// The documented limit on maps inside one another; a field path builds one per segment.
+const MAX_FIELD_DEPTH: usize = 20;
+
+fn check_depth(p: &Plan) -> Result<(), CloudError> {
+    let transforms = p.transforms.iter().filter_map(|t| t["fieldPath"].as_str());
+    let longest = p
+        .mask
+        .iter()
+        .flatten()
+        .map(Vec::len)
+        .chain(transforms.map(|t| value::field_path(t).len()))
+        .max();
+    if longest.is_some_and(|n| n > MAX_FIELD_DEPTH) {
+        return Err(invalid(format!(
+            "A field path is deeper than the maximum of {MAX_FIELD_DEPTH} nested maps."
+        )));
+    }
+    Ok(())
 }
 
 /// What one write does to its document.
@@ -244,6 +281,9 @@ impl Firestore {
         plans: Vec<Plan>,
         atomic: bool,
     ) -> Result<(String, Vec<Result<Value, CloudError>>), CloudError> {
+        for p in &plans {
+            check_depth(p)?;
+        }
         let at = timestamp(self.commit_time());
         if !atomic {
             let mut out = Vec::new();
@@ -281,9 +321,9 @@ impl Firestore {
                         _ => {}
                     }
                     if let Some(t) = &p.update_time {
-                        if old.map(|r| r.doc["updateTime"].as_str().unwrap_or_default())
-                            != Some(t.as_str())
-                        {
+                        // As instants: protobuf JSON drops trailing zero digits.
+                        let held = old.and_then(|r| r.doc["updateTime"].as_str());
+                        if held.is_none_or(|h| value::timestamp_key(h) != value::timestamp_key(t)) {
                             return Err(precondition(format!(
                                 "The update time of {name} does not match the precondition."
                             )));
@@ -1027,6 +1067,24 @@ impl ServiceFacade for Firestore {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+
+    fn stream_ops(&self) -> &'static [StreamOp] {
+        &stream::STREAMS
+    }
+
+    async fn dispatch_stream(
+        &self,
+        ctx: &RequestContext,
+        op: OpId,
+        input: &mut dyn MessageSource,
+        output: &mut dyn MessageSink,
+    ) -> Result<(), CloudError> {
+        if op == gen::op::PROJECTS_DATABASES_DOCUMENTS_LISTEN {
+            self.listen(ctx, input, output).await
+        } else {
+            self.write_stream(ctx, input, output).await
+        }
     }
 
     async fn dispatch(

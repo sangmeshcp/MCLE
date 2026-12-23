@@ -27,10 +27,12 @@ plane = "data"
 [ops.Email_Send]
 custom = true
 level = "L2"
+resource = "template:{host}"
 iam_action = "Microsoft.Communication/EmailServices/write"
 lro = "action"
 
 [ops.Email_GetSendResult]
 custom = true
 level = "L2"
+resource = "template:{host}"
 iam_action = "Microsoft.Communication/CommunicationServices/read"

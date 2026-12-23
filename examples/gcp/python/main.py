@@ -1,6 +1,6 @@
 """Pub/Sub message -> Cloud Function -> Cloud Storage object, against MCLE.
 
-MCLE serves Google Cloud over REST only, so every client selects the REST transport.
+Every client selects the REST transport, which MCLE serves for all of them.
 
 Run: mcle run --strict=L2 -- python main.py
 """

@@ -48,11 +48,14 @@ pub mod op {
     pub const SERVICES_VALIDATE: OpId = OpId(28);
 }
 
+const NAME_0: &str = "projects/{projectsId}/global/networks/{networksId}/dnsZones/{dnsZonesId}";
+const NAME_1: &str =
+    "projects/{projectsId}/global/networks/{networksId}/peeredDnsDomains/{peeredDnsDomainsId}";
 pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "operations.cancel",
         iam_action: IamAction("servicenetworking.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template("{operationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -63,7 +66,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "operations.delete",
         iam_action: IamAction("servicenetworking.operations.delete"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template("{operationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -74,7 +77,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "operations.get",
         iam_action: IamAction("servicenetworking.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template("{operationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -96,7 +99,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.addSubnetwork",
         iam_action: IamAction("servicenetworking.services.addSubnetwork"),
-        resource: ResourceExtractor::PathParam("servicesId2"),
+        resource: ResourceExtractor::Template("{servicesId}/{servicesId1}/{servicesId2}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -106,8 +109,8 @@ pub static OPS: [OpMeta; 29] = [
     },
     OpMeta {
         name: "services.connections.create",
-        iam_action: IamAction("servicenetworking.connections.create"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        iam_action: IamAction("servicenetworking.services.addPeering"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Create,
         emits: &[],
@@ -117,8 +120,8 @@ pub static OPS: [OpMeta; 29] = [
     },
     OpMeta {
         name: "services.connections.deleteConnection",
-        iam_action: IamAction("servicenetworking.connections.deleteConnection"),
-        resource: ResourceExtractor::PathParam("connectionsId"),
+        iam_action: IamAction("servicenetworking.services.deleteConnection"),
+        resource: ResourceExtractor::Template("{servicesId}/connections/{connectionsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -128,8 +131,8 @@ pub static OPS: [OpMeta; 29] = [
     },
     OpMeta {
         name: "services.connections.list",
-        iam_action: IamAction("servicenetworking.connections.list"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        iam_action: IamAction("servicenetworking.services.get"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -139,8 +142,8 @@ pub static OPS: [OpMeta; 29] = [
     },
     OpMeta {
         name: "services.connections.patch",
-        iam_action: IamAction("servicenetworking.connections.update"),
-        resource: ResourceExtractor::PathParam("connectionsId"),
+        iam_action: IamAction("servicenetworking.services.addPeering"),
+        resource: ResourceExtractor::Template("{servicesId}/connections/{connectionsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -151,7 +154,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.disableVpcServiceControls",
         iam_action: IamAction("servicenetworking.services.disableVpcServiceControls"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -162,7 +165,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.dnsRecordSets.add",
         iam_action: IamAction("servicenetworking.dnsRecordSets.add"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -173,7 +176,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.dnsRecordSets.get",
         iam_action: IamAction("servicenetworking.dnsRecordSets.get"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -184,7 +187,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.dnsRecordSets.list",
         iam_action: IamAction("servicenetworking.dnsRecordSets.list"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -195,7 +198,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.dnsRecordSets.remove",
         iam_action: IamAction("servicenetworking.dnsRecordSets.remove"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -206,7 +209,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.dnsRecordSets.update",
         iam_action: IamAction("servicenetworking.dnsRecordSets.update"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Update,
         emits: &[],
@@ -217,7 +220,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.dnsZones.add",
         iam_action: IamAction("servicenetworking.dnsZones.add"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -228,7 +231,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.dnsZones.remove",
         iam_action: IamAction("servicenetworking.dnsZones.remove"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -239,7 +242,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.enableVpcServiceControls",
         iam_action: IamAction("servicenetworking.services.enableVpcServiceControls"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -250,7 +253,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.projects.global.networks.dnsZones.get",
         iam_action: IamAction("servicenetworking.dnsZones.get"),
-        resource: ResourceExtractor::PathParam("dnsZonesId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -261,7 +264,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.projects.global.networks.dnsZones.list",
         iam_action: IamAction("servicenetworking.dnsZones.list"),
-        resource: ResourceExtractor::PathParam("networksId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/global/networks/{networksId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -272,7 +275,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.projects.global.networks.get",
         iam_action: IamAction("servicenetworking.networks.get"),
-        resource: ResourceExtractor::PathParam("networksId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/global/networks/{networksId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -283,7 +286,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.projects.global.networks.getVpcServiceControls",
         iam_action: IamAction("servicenetworking.networks.getVpcServiceControls"),
-        resource: ResourceExtractor::PathParam("networksId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/global/networks/{networksId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -294,7 +297,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.projects.global.networks.peeredDnsDomains.create",
         iam_action: IamAction("servicenetworking.peeredDnsDomains.create"),
-        resource: ResourceExtractor::PathParam("networksId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/global/networks/{networksId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Create,
         emits: &[],
@@ -305,7 +308,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.projects.global.networks.peeredDnsDomains.delete",
         iam_action: IamAction("servicenetworking.peeredDnsDomains.delete"),
-        resource: ResourceExtractor::PathParam("peeredDnsDomainsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -316,7 +319,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.projects.global.networks.peeredDnsDomains.list",
         iam_action: IamAction("servicenetworking.peeredDnsDomains.list"),
-        resource: ResourceExtractor::PathParam("networksId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/global/networks/{networksId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -327,7 +330,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.projects.global.networks.updateConsumerConfig",
         iam_action: IamAction("servicenetworking.networks.updateConsumerConfig"),
-        resource: ResourceExtractor::PathParam("networksId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/global/networks/{networksId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -338,7 +341,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.roles.add",
         iam_action: IamAction("servicenetworking.roles.add"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -349,7 +352,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.searchRange",
         iam_action: IamAction("servicenetworking.services.searchRange"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -360,7 +363,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "services.validate",
         iam_action: IamAction("servicenetworking.services.validate"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

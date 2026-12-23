@@ -67,11 +67,15 @@ pub mod op {
     pub const TABLES_UPDATE: OpId = OpId(47);
 }
 
+const NAME_0: &str = "projects/{projectsId}/datasets/{datasetsId}/models/{modelsId}";
+const NAME_1: &str = "projects/{projectsId}/datasets/{datasetsId}/routines/{routinesId}";
+const NAME_2: &str = "projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}";
+const NAME_3: &str = "projects/{projectsId}/datasets/{datasetsId}/tables/{tablesId}/rowAccessPolicies/{rowAccessPoliciesId}";
 pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "datasets.delete",
         iam_action: IamAction("bigquery.datasets.delete"),
-        resource: ResourceExtractor::PathParam("datasetsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/datasets/{datasetsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -82,7 +86,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "datasets.get",
         iam_action: IamAction("bigquery.datasets.get"),
-        resource: ResourceExtractor::PathParam("datasetsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/datasets/{datasetsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -92,8 +96,8 @@ pub static OPS: [OpMeta; 48] = [
     },
     OpMeta {
         name: "datasets.insert",
-        iam_action: IamAction("bigquery.datasets.insert"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        iam_action: IamAction("bigquery.datasets.create"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -103,8 +107,8 @@ pub static OPS: [OpMeta; 48] = [
     },
     OpMeta {
         name: "datasets.list",
-        iam_action: IamAction("bigquery.datasets.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        iam_action: IamAction("bigquery.datasets.get"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -115,7 +119,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "datasets.patch",
         iam_action: IamAction("bigquery.datasets.update"),
-        resource: ResourceExtractor::PathParam("datasetsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/datasets/{datasetsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -126,7 +130,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "datasets.undelete",
         iam_action: IamAction("bigquery.datasets.undelete"),
-        resource: ResourceExtractor::PathParam("datasetsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/datasets/{datasetsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -137,7 +141,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "datasets.update",
         iam_action: IamAction("bigquery.datasets.update"),
-        resource: ResourceExtractor::PathParam("datasetsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/datasets/{datasetsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -148,7 +152,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "jobs.cancel",
         iam_action: IamAction("bigquery.jobs.cancel"),
-        resource: ResourceExtractor::PathParam("jobsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/jobs/{jobsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -159,7 +163,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "jobs.delete",
         iam_action: IamAction("bigquery.jobs.delete"),
-        resource: ResourceExtractor::PathParam("jobsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/jobs/{jobsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -170,7 +174,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "jobs.get",
         iam_action: IamAction("bigquery.jobs.get"),
-        resource: ResourceExtractor::PathParam("jobsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/jobs/{jobsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -181,7 +185,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "jobs.getQueryResults",
         iam_action: IamAction("bigquery.jobs.getQueryResults"),
-        resource: ResourceExtractor::PathParam("queriesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/queries/{queriesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -192,7 +196,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "jobs.insert",
         iam_action: IamAction("bigquery.jobs.insert"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -203,7 +207,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "jobs.insert.media",
         iam_action: IamAction("bigquery.jobs.insert"),
-        resource: ResourceExtractor::PathParam("+projectId"),
+        resource: ResourceExtractor::Template("projects/{+projectId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -214,7 +218,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "jobs.list",
         iam_action: IamAction("bigquery.jobs.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -225,7 +229,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "jobs.query",
         iam_action: IamAction("bigquery.jobs.query"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -236,7 +240,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "models.delete",
         iam_action: IamAction("bigquery.models.delete"),
-        resource: ResourceExtractor::PathParam("modelsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -247,7 +251,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "models.get",
         iam_action: IamAction("bigquery.models.get"),
-        resource: ResourceExtractor::PathParam("modelsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -258,7 +262,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "models.list",
         iam_action: IamAction("bigquery.models.list"),
-        resource: ResourceExtractor::PathParam("datasetsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/datasets/{datasetsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -269,7 +273,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "models.patch",
         iam_action: IamAction("bigquery.models.update"),
-        resource: ResourceExtractor::PathParam("modelsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -280,7 +284,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "projects.getServiceAccount",
         iam_action: IamAction("bigquery.getServiceAccount"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -302,7 +306,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "routines.delete",
         iam_action: IamAction("bigquery.routines.delete"),
-        resource: ResourceExtractor::PathParam("routinesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -313,7 +317,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "routines.get",
         iam_action: IamAction("bigquery.routines.get"),
-        resource: ResourceExtractor::PathParam("routinesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -324,7 +328,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "routines.getIamPolicy",
         iam_action: IamAction("bigquery.routines.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("routinesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -335,7 +339,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "routines.insert",
         iam_action: IamAction("bigquery.routines.insert"),
-        resource: ResourceExtractor::PathParam("datasetsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/datasets/{datasetsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -346,7 +350,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "routines.list",
         iam_action: IamAction("bigquery.routines.list"),
-        resource: ResourceExtractor::PathParam("datasetsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/datasets/{datasetsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -357,7 +361,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "routines.setIamPolicy",
         iam_action: IamAction("bigquery.routines.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("routinesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -368,7 +372,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "routines.testIamPermissions",
         iam_action: IamAction("bigquery.routines.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("routinesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -379,7 +383,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "routines.update",
         iam_action: IamAction("bigquery.routines.update"),
-        resource: ResourceExtractor::PathParam("routinesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -390,7 +394,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "rowAccessPolicies.batchDelete",
         iam_action: IamAction("bigquery.rowAccessPolicies.batchDelete"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -401,7 +405,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "rowAccessPolicies.delete",
         iam_action: IamAction("bigquery.rowAccessPolicies.delete"),
-        resource: ResourceExtractor::PathParam("rowAccessPoliciesId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -412,7 +416,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "rowAccessPolicies.get",
         iam_action: IamAction("bigquery.rowAccessPolicies.get"),
-        resource: ResourceExtractor::PathParam("rowAccessPoliciesId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -423,7 +427,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "rowAccessPolicies.getIamPolicy",
         iam_action: IamAction("bigquery.rowAccessPolicies.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("rowAccessPoliciesId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -434,7 +438,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "rowAccessPolicies.insert",
         iam_action: IamAction("bigquery.rowAccessPolicies.insert"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -445,7 +449,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "rowAccessPolicies.list",
         iam_action: IamAction("bigquery.rowAccessPolicies.list"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -456,7 +460,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "rowAccessPolicies.testIamPermissions",
         iam_action: IamAction("bigquery.rowAccessPolicies.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("rowAccessPoliciesId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -467,7 +471,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "rowAccessPolicies.update",
         iam_action: IamAction("bigquery.rowAccessPolicies.update"),
-        resource: ResourceExtractor::PathParam("rowAccessPoliciesId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -478,7 +482,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "tabledata.insertAll",
         iam_action: IamAction("bigquery.tabledata.insertAll"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -489,7 +493,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "tabledata.list",
         iam_action: IamAction("bigquery.tabledata.list"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -500,7 +504,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "tables.delete",
         iam_action: IamAction("bigquery.tables.delete"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -511,7 +515,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "tables.get",
         iam_action: IamAction("bigquery.tables.get"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -522,7 +526,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "tables.getIamPolicy",
         iam_action: IamAction("bigquery.tables.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -532,8 +536,8 @@ pub static OPS: [OpMeta; 48] = [
     },
     OpMeta {
         name: "tables.insert",
-        iam_action: IamAction("bigquery.tables.insert"),
-        resource: ResourceExtractor::PathParam("datasetsId"),
+        iam_action: IamAction("bigquery.tables.create"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/datasets/{datasetsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -544,7 +548,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "tables.list",
         iam_action: IamAction("bigquery.tables.list"),
-        resource: ResourceExtractor::PathParam("datasetsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/datasets/{datasetsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -555,7 +559,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "tables.patch",
         iam_action: IamAction("bigquery.tables.update"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -566,7 +570,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "tables.setIamPolicy",
         iam_action: IamAction("bigquery.tables.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -577,7 +581,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "tables.testIamPermissions",
         iam_action: IamAction("bigquery.tables.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -588,7 +592,7 @@ pub static OPS: [OpMeta; 48] = [
     OpMeta {
         name: "tables.update",
         iam_action: IamAction("bigquery.tables.update"),
-        resource: ResourceExtractor::PathParam("tablesId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

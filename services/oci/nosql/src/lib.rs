@@ -227,6 +227,10 @@ impl NoSql {
         if_version: Option<String>,
         ttl_hours: Option<u64>,
     ) -> Result<(Option<String>, Option<Record>), CloudError> {
+        // An update can copy a JSON column into itself, one level deeper each time.
+        if too_deep(row.values()) {
+            return Err(invalid("The row exceeds the maximum nesting depth"));
+        }
         let (shard, key) = schema.key_of(&row).map_err(invalid)?;
         let version = self.next_version(&ctx.sandbox);
         let expires = ttl_hours
@@ -1058,6 +1062,23 @@ fn mk<'a>(
         vars,
         group: None,
     }
+}
+
+/// Whether JSON column values nest past what can safely be serialised. The walk is iterative.
+fn too_deep<'a>(values: impl Iterator<Item = &'a Value>) -> bool {
+    const MAX: usize = 64;
+    let mut open: Vec<(&Value, usize)> = values.map(|v| (v, 1)).collect();
+    while let Some((v, depth)) = open.pop() {
+        if depth > MAX {
+            return true;
+        }
+        match v {
+            Value::Array(a) => open.extend(a.iter().map(|v| (v, depth + 1))),
+            Value::Object(o) => open.extend(o.values().map(|v| (v, depth + 1))),
+            _ => {}
+        }
+    }
+    false
 }
 
 fn set_path(v: &mut Value, path: &[String], new: Value) {

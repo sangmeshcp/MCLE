@@ -1,6 +1,6 @@
 use bytes::Bytes;
 use http::{Request, Response};
-use http_body_util::{BodyExt, Full};
+use http_body_util::{BodyExt, Either, Full};
 use hyper::body::Incoming;
 use hyper::service::service_fn;
 use hyper_util::rt::{TokioExecutor, TokioIo};
@@ -9,10 +9,13 @@ use hyper_util::server::graceful::GracefulShutdown;
 use mcle_core::coverage::{CoverageRecorder, Strict};
 use mcle_core::faults::FaultSet;
 use mcle_core::sandbox::SandboxRegistry;
+use mcle_grpc::GrpcBody;
 use mcle_iam::IamEngine;
-use mcle_sdk::{AuthzEvaluator, CloudAdapter, Host, IamMode, PipelineLayer, ServiceFacade};
+use mcle_sdk::{
+    AuthzEvaluator, CloudAdapter, Host, IamMode, PipelineLayer, SandboxId, ServiceFacade,
+};
 use serde_json::Value;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::net::SocketAddr;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -73,9 +76,17 @@ pub struct Gateway {
     pub(crate) config: GatewayConfig,
     pub(crate) ready: AtomicBool,
     pub(crate) ports: std::sync::RwLock<BTreeMap<String, u16>>,
+    held_restore: std::sync::Mutex<Option<Vec<SandboxId>>>,
     wire: std::sync::RwLock<Vec<Arc<dyn mcle_sdk::WireServer>>>,
     pub(crate) tls: Option<(Arc<crate::tls::LocalCa>, tokio_rustls::TlsAcceptor)>,
+    /// Descriptor pools, built on the first gRPC request.
+    pub(crate) grpc: std::sync::OnceLock<Vec<crate::grpc::CloudApi>>,
+    /// Becomes true when the listener stops, so open streams can end.
+    pub(crate) stopping: watch::Sender<bool>,
 }
+
+/// Streams one HTTP/2 connection may have open at once.
+const MAX_STREAMS: u32 = 128;
 
 pub struct RunningGateway {
     pub addr: SocketAddr,
@@ -107,7 +118,7 @@ impl Gateway {
         for e in &plugins.evaluators {
             iam.register(e.clone());
         }
-        Arc::new(Gateway {
+        let gateway = Arc::new(Gateway {
             host,
             plugins,
             iam,
@@ -120,9 +131,18 @@ impl Gateway {
             config,
             ready: AtomicBool::new(false),
             ports: Default::default(),
+            held_restore: Default::default(),
             wire: Default::default(),
             tls,
-        })
+            grpc: Default::default(),
+            stopping: watch::Sender::new(false),
+        });
+        // Only the first gateway built over a host answers its internal calls.
+        let _ = gateway
+            .host
+            .invoker
+            .set(Arc::new(crate::invoker::GatewayInvoker::new(&gateway)));
+        gateway
     }
 
     /// The local CA certificate (PEM) when TLS is enabled.
@@ -180,11 +200,31 @@ impl Gateway {
             .unwrap_or_default();
         let snap = mcle_persist::parse(doc)?;
         let n = snap.partitions.len();
+        let sandboxes: BTreeSet<String> = snap
+            .partitions
+            .iter()
+            .map(|p| p.sandbox.0.clone())
+            .collect();
         mcle_persist::import(&*self.host.state, snap);
         if let Some(h) = self.snapshot_hooks.get() {
             h.restore(self, &host);
         }
+        self.restored(sandboxes.into_iter().map(SandboxId).collect());
         Ok(n)
+    }
+
+    /// Tells services that state was replaced. Before the listener is up the call is held for
+    /// [`Self::serve`], so that resumed work finds the emulator answering.
+    fn restored(&self, sandboxes: Vec<SandboxId>) {
+        let mut held = self.held_restore.lock().unwrap_or_else(|p| p.into_inner());
+        if self.port("http").is_none() {
+            *held = Some(sandboxes);
+            return;
+        }
+        drop(held);
+        for s in &self.plugins.services {
+            s.restored(&sandboxes);
+        }
     }
 
     /// Records a handled call for the coverage report and `/_mcle/requests`.
@@ -305,6 +345,14 @@ impl Gateway {
                 cfg.public_base_url = format!("{host}:{}", addr.port());
             }
         }
+        let held = self
+            .held_restore
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .take();
+        if let Some(sandboxes) = held {
+            self.restored(sandboxes);
+        }
         let (tx, mut rx) = watch::channel(false);
         let gw = self.clone();
         let task = tokio::spawn(async move {
@@ -327,6 +375,8 @@ impl Gateway {
                         let Ok((stream, peer)) = acc else { continue };
                         let gw = gw.clone();
                         let watcher = graceful.watcher();
+                        // Small gRPC frames and trailers otherwise wait out a delayed ACK.
+                        let _ = stream.set_nodelay(true);
                         tokio::spawn(async move {
                             let svc = |secure: bool| {
                                 let gw = gw.clone();
@@ -335,7 +385,8 @@ impl Gateway {
                                     async move { Ok::<_, std::convert::Infallible>(gw.handle(req, secure, peer.ip()).await) }
                                 })
                             };
-                            let builder = Builder::new(TokioExecutor::new());
+                            let mut builder = Builder::new(TokioExecutor::new());
+                            builder.http2().max_concurrent_streams(MAX_STREAMS);
                             // A TLS ClientHello starts with record type 0x16; anything else is plain HTTP.
                             let mut first = [0u8; 1];
                             let acceptor = gw.tls.as_ref().map(|(_, a)| a.clone());
@@ -368,6 +419,7 @@ impl Gateway {
                 }
             }
             reap.abort();
+            gw.stopping.send_replace(true);
             let _ = tokio::time::timeout(Duration::from_millis(1500), graceful.shutdown()).await;
         });
         self.ready.store(true, Ordering::SeqCst);
@@ -384,8 +436,25 @@ impl Gateway {
         req: Request<Incoming>,
         secure: bool,
         peer: std::net::IpAddr,
-    ) -> Response<Full<Bytes>> {
+    ) -> Response<Either<Full<Bytes>, GrpcBody>> {
         let (parts, body) = req.into_parts();
+        if crate::grpc::is_grpc(&parts) {
+            return crate::grpc::handle(&self, parts, body, secure, peer)
+                .await
+                .map(Either::Right);
+        }
+        self.handle_http(parts, body, secure, peer)
+            .await
+            .map(Either::Left)
+    }
+
+    async fn handle_http(
+        self: Arc<Self>,
+        parts: http::request::Parts,
+        body: Incoming,
+        secure: bool,
+        peer: std::net::IpAddr,
+    ) -> Response<Full<Bytes>> {
         let raw = match body.collect().await {
             Ok(b) => b.to_bytes(),
             Err(e) => {

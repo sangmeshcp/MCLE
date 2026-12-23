@@ -53,29 +53,37 @@ not_found_code = "ResourceNotFoundException"
 crud = "certificate:create"
 level = "L2"
 [ops.ImportCertificate]
+resource = "template:{CertificateArn}"
 crud = "certificate:create"
 level = "L2"
 [ops.DescribeCertificate]
+resource = "template:{CertificateArn}"
 crud = "certificate:read"
 level = "L2"
 [ops.GetCertificate]
+resource = "template:{CertificateArn}"
 crud = "certificate:read"
 level = "L2"
 [ops.ListCertificates]
 crud = "certificate:list"
 level = "L2"
 [ops.DeleteCertificate]
+resource = "template:{CertificateArn}"
 crud = "certificate:delete"
 level = "L2"
 [ops.ListTagsForCertificate]
+resource = "template:{CertificateArn}"
 crud = "certificate:read"
 level = "L2"
 [ops.AddTagsToCertificate]
+resource = "template:{CertificateArn}"
 crud = "certificate:update"
 level = "L2"
 [ops.RemoveTagsFromCertificate]
+resource = "template:{CertificateArn}"
 crud = "certificate:update"
 level = "L2"
 [ops.UpdateCertificateOptions]
+resource = "template:{CertificateArn}"
 crud = "certificate:update"
 level = "L2"

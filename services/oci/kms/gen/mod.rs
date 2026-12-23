@@ -50,7 +50,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "CancelKeyDeletion",
         iam_action: IamAction("KEY_DELETE"),
-        resource: ResourceExtractor::PathParam("keyId"),
+        resource: ResourceExtractor::Template("{keyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -61,7 +61,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "CancelKeyVersionDeletion",
         iam_action: IamAction("KEY_DELETE"),
-        resource: ResourceExtractor::PathParam("keyVersionId"),
+        resource: ResourceExtractor::Template("{keyId}/{keyVersionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -72,7 +72,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "CancelVaultDeletion",
         iam_action: IamAction("VAULT_DELETE"),
-        resource: ResourceExtractor::PathParam("vaultId"),
+        resource: ResourceExtractor::Template("{vaultId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -94,7 +94,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "CreateKeyVersion",
         iam_action: IamAction("KEY_ROTATE"),
-        resource: ResourceExtractor::PathParam("keyId"),
+        resource: ResourceExtractor::Template("{keyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -127,7 +127,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "DisableKey",
         iam_action: IamAction("KEY_DISABLE"),
-        resource: ResourceExtractor::PathParam("keyId"),
+        resource: ResourceExtractor::Template("{keyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -138,7 +138,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "EnableKey",
         iam_action: IamAction("KEY_ENABLE"),
-        resource: ResourceExtractor::PathParam("keyId"),
+        resource: ResourceExtractor::Template("{keyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -171,7 +171,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "GetKey",
         iam_action: IamAction("KEY_READ"),
-        resource: ResourceExtractor::PathParam("keyId"),
+        resource: ResourceExtractor::Template("{keyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -182,7 +182,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "GetKeyVersion",
         iam_action: IamAction("KEY_READ"),
-        resource: ResourceExtractor::PathParam("keyVersionId"),
+        resource: ResourceExtractor::Template("{keyId}/{keyVersionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -193,7 +193,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "GetVault",
         iam_action: IamAction("VAULT_READ"),
-        resource: ResourceExtractor::PathParam("vaultId"),
+        resource: ResourceExtractor::Template("{vaultId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -226,7 +226,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "ImportKeyVersion",
         iam_action: IamAction("KEY_IMPORT"),
-        resource: ResourceExtractor::PathParam("keyId"),
+        resource: ResourceExtractor::Template("{keyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -237,7 +237,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "ListKeyVersions",
         iam_action: IamAction("KEY_READ"),
-        resource: ResourceExtractor::PathParam("keyId"),
+        resource: ResourceExtractor::Template("{keyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -270,7 +270,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "ScheduleKeyDeletion",
         iam_action: IamAction("KEY_DELETE"),
-        resource: ResourceExtractor::PathParam("keyId"),
+        resource: ResourceExtractor::Template("{keyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -281,7 +281,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "ScheduleKeyVersionDeletion",
         iam_action: IamAction("KEY_DELETE"),
-        resource: ResourceExtractor::PathParam("keyVersionId"),
+        resource: ResourceExtractor::Template("{keyId}/{keyVersionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -292,7 +292,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "ScheduleVaultDeletion",
         iam_action: IamAction("VAULT_DELETE"),
-        resource: ResourceExtractor::PathParam("vaultId"),
+        resource: ResourceExtractor::Template("{vaultId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -314,7 +314,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "UpdateKey",
         iam_action: IamAction("KEY_UPDATE"),
-        resource: ResourceExtractor::PathParam("keyId"),
+        resource: ResourceExtractor::Template("{keyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -325,7 +325,7 @@ pub static OPS: [OpMeta; 27] = [
     OpMeta {
         name: "UpdateVault",
         iam_action: IamAction("VAULT_UPDATE"),
-        resource: ResourceExtractor::PathParam("vaultId"),
+        resource: ResourceExtractor::Template("{vaultId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

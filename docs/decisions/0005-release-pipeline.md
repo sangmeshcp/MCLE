@@ -48,9 +48,29 @@ issue.
 - Full official-SDK suite passes against the static release binary.
 - Tag validation script: accepts `v0.1.0`, `v0.1.0-rc.1`; rejects other versions/suffixes.
 
+## Package registries (from 0.2.0)
+
+The registries receive copies of the verified GitHub release; [releasing](../releasing.md) has
+the steps.
+
+- **After, never before.** The registry jobs need `publish`, `verify` and `verify-macos`, so
+  nothing reaches a registry from a release that does not check out, and a registry that fails
+  cannot undo the release.
+- **Built apart from publishing.** `packages` builds every wheel and tarball; the jobs holding
+  `id-token: write` only download and upload them. No registry token exists.
+- **Off until wanted.** `PUBLISH_PYPI` and `PUBLISH_NPM` keep a release green while an account
+  is missing.
+- **Repeatable.** PyPI uploads use `skip-existing`; `publish.sh` skips versions npm has, and
+  publishes platform packages before the `mcle` that depends on them.
+- **Release candidates** are PyPI pre-releases and npm `next`; they get no Go tags.
+- **Go** needs tags prefixed with the module's directory. The testcontainers module requires the
+  version of `mcletest` being released, because its `replace` does not apply to users.
+- **Homebrew** is not pushed to: the tap follows the latest stable release by itself.
+- After each registry, `install-*` installs that exact version on Linux and macOS.
+
 ## Not yet
-- Homebrew tap and crates.io publishing (crates are `publish = false`; `cargo binstall` reads
-  GitHub Releases via `[package.metadata.binstall]`).
+- crates.io publishing (crates are `publish = false`; `cargo binstall` reads GitHub Releases
+  via `[package.metadata.binstall]`).
 - The distroless base is referenced by tag, not digest; pin it once a digest can be resolved
   from CI.
 - The publish/verify jobs (cosign, attestations, GHCR push, macOS link) run only on GitHub;

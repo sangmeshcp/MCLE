@@ -230,6 +230,24 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
             (_, Some(_)) => bail!("{}: path override on non-REST op", o.name),
             (m, None) => m.clone(),
         };
+        // Google Cloud judges IAM on full resource names, which the REST path spells out.
+        let resource = match &matcher {
+            Matcher::Rest { method, path, .. }
+                if ov.resource.is_none() && t.service.cloud == "gcp" =>
+            {
+                crate::gcp::resource(&o.name, method, path)
+            }
+            Matcher::Rest { path, .. } if ov.resource.is_none() && t.service.cloud == "ibm" => {
+                crate::ibm::resource(path).unwrap_or(resource)
+            }
+            Matcher::Rest { path, .. } if ov.resource.is_none() && t.service.cloud == "azure" => {
+                crate::azure::resource(&t.service.name, path).unwrap_or(resource)
+            }
+            Matcher::Rest { path, .. } if ov.resource.is_none() && t.service.cloud == "oci" => {
+                crate::oci::resource(path).unwrap_or(resource)
+            }
+            _ => resource,
+        };
         ops.push(ResolvedOp {
             name: o.name.clone(),
             matcher,

@@ -26,82 +26,102 @@ arn_output = "DBInstanceArn"
 name_output = ""
 
 [ops.AddTagsToResource]
+resource = "template:{ResourceName}"
 custom = true
 level = "L2"
 
 [ops.CreateDBCluster]
+resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for cluster:{DBClusterIdentifier}"
 custom = true
 level = "L2"
 
 [ops.CreateDBClusterParameterGroup]
+resource = "template:cluster-pg:{DBClusterParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.CreateDBClusterSnapshot]
+resource = "template:cluster-snapshot:{DBClusterSnapshotIdentifier}"
 custom = true
 level = "L2"
 
 [ops.CreateDBInstance]
+resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
 
 [ops.CreateDBInstanceReadReplica]
+resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
 
 [ops.CreateDBParameterGroup]
+resource = "template:pg:{DBParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.CreateDBSnapshot]
+resource = "template:snapshot:{DBSnapshotIdentifier}"
 custom = true
 level = "L2"
 
 [ops.CreateDBSubnetGroup]
+resource = "template:subgrp:{DBSubnetGroupName}"
 custom = true
 level = "L2"
 
 [ops.DeleteDBCluster]
+resource = "template:cluster:{DBClusterIdentifier}"
 custom = true
 level = "L2"
 
 [ops.DeleteDBClusterParameterGroup]
+resource = "template:cluster-pg:{DBClusterParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.DeleteDBClusterSnapshot]
+resource = "template:cluster-snapshot:{DBClusterSnapshotIdentifier}"
 custom = true
 level = "L2"
 
 [ops.DeleteDBInstance]
+resource = "template:db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
 
 [ops.DeleteDBParameterGroup]
+resource = "template:pg:{DBParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.DeleteDBSnapshot]
+resource = "template:snapshot:{DBSnapshotIdentifier}"
 custom = true
 level = "L2"
 
 [ops.DeleteDBSubnetGroup]
+resource = "template:subgrp:{DBSubnetGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeDBClusterParameterGroups]
+resource = "template:cluster-pg:{DBClusterParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeDBClusterParameters]
+resource = "template:cluster-pg:{DBClusterParameterGroupName}"
 custom = true
 level = "L1"
 
 [ops.DescribeDBClusterSnapshots]
+resource = "template:cluster-snapshot:{DBClusterSnapshotIdentifier}"
 custom = true
 level = "L2"
 
 [ops.DescribeDBClusters]
+resource = "template:cluster:{DBClusterIdentifier}"
 custom = true
 level = "L2"
 
@@ -110,81 +130,101 @@ custom = true
 level = "L2"
 
 [ops.DescribeDBInstances]
+resource = "template:db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
 
 [ops.DescribeDBParameterGroups]
+resource = "template:pg:{DBParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeDBParameters]
+resource = "template:pg:{DBParameterGroupName}"
 custom = true
 level = "L1"
 
 [ops.DescribeDBSnapshots]
+resource = "template:snapshot:{DBSnapshotIdentifier}"
 custom = true
 level = "L2"
 
 [ops.DescribeDBSubnetGroups]
+resource = "template:subgrp:{DBSubnetGroupName}"
 custom = true
 level = "L2"
 
 [ops.FailoverDBCluster]
+resource = "template:cluster:{DBClusterIdentifier}"
 custom = true
 level = "L2"
 
 [ops.ListTagsForResource]
+resource = "template:{ResourceName}"
 custom = true
 level = "L2"
 
 [ops.ModifyDBCluster]
+resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for cluster:{DBClusterIdentifier}"
 custom = true
 level = "L2"
 
 [ops.ModifyDBClusterParameterGroup]
+resource = "template:cluster-pg:{DBClusterParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.ModifyDBInstance]
+resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
 
 [ops.ModifyDBParameterGroup]
+resource = "template:pg:{DBParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.ModifyDBSubnetGroup]
+resource = "template:subgrp:{DBSubnetGroupName}"
 custom = true
 level = "L2"
 
 [ops.RebootDBInstance]
+resource = "template:db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
 
 [ops.RemoveTagsFromResource]
+resource = "template:{ResourceName}"
 custom = true
 level = "L2"
 
 [ops.ResetDBClusterParameterGroup]
+resource = "template:cluster-pg:{DBClusterParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.ResetDBParameterGroup]
+resource = "template:pg:{DBParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.StartDBCluster]
+resource = "template:cluster:{DBClusterIdentifier}"
 custom = true
 level = "L2"
 
 [ops.StartDBInstance]
+resource = "template:db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
 
 [ops.StopDBCluster]
+resource = "template:cluster:{DBClusterIdentifier}"
 custom = true
 level = "L2"
 
 [ops.StopDBInstance]
+resource = "template:db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"

@@ -38,11 +38,12 @@ pub mod op {
     pub const PROMETHEUS_API_V2_WRITE: OpId = OpId(17);
 }
 
+const NAME_0: &str = "projects/{projectsId}/location/{location}/prometheus/api/v1/label/{label}";
 pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "locations.global.metricsScopes.get",
         iam_action: IamAction("monitoring.metricsScopes.get"),
-        resource: ResourceExtractor::PathParam("metricsScopesId"),
+        resource: ResourceExtractor::Template("{metricsScopesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -64,7 +65,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "locations.global.metricsScopes.projects.create",
         iam_action: IamAction("monitoring.metricsScopes.create"),
-        resource: ResourceExtractor::PathParam("metricsScopesId"),
+        resource: ResourceExtractor::Template("projects"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Create,
         emits: &[],
@@ -75,7 +76,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "locations.global.metricsScopes.projects.delete",
         iam_action: IamAction("monitoring.metricsScopes.delete"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -86,7 +87,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "operations.get",
         iam_action: IamAction("monitoring.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template("{operationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -97,7 +98,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.dashboards.create",
         iam_action: IamAction("monitoring.dashboards.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -111,7 +112,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.dashboards.delete",
         iam_action: IamAction("monitoring.dashboards.delete"),
-        resource: ResourceExtractor::PathParam("dashboardsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/dashboards/{dashboardsId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -125,7 +126,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.dashboards.get",
         iam_action: IamAction("monitoring.dashboards.get"),
-        resource: ResourceExtractor::PathParam("dashboardsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/dashboards/{dashboardsId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -139,7 +140,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.dashboards.list",
         iam_action: IamAction("monitoring.dashboards.list"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -153,7 +154,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.dashboards.patch",
         iam_action: IamAction("monitoring.dashboards.update"),
-        resource: ResourceExtractor::PathParam("dashboardsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/dashboards/{dashboardsId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -167,7 +168,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.location.prometheus.api.v1.label.values",
         iam_action: IamAction("monitoring.label.values"),
-        resource: ResourceExtractor::PathParam("label"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -178,7 +179,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.location.prometheus.api.v1.labels",
         iam_action: IamAction("monitoring.v1.labels"),
-        resource: ResourceExtractor::PathParam("location"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/location/{location}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -189,7 +190,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.location.prometheus.api.v1.metadata.list",
         iam_action: IamAction("monitoring.metadata.list"),
-        resource: ResourceExtractor::PathParam("location"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/location/{location}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -200,7 +201,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.location.prometheus.api.v1.query",
         iam_action: IamAction("monitoring.v1.query"),
-        resource: ResourceExtractor::PathParam("location"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/location/{location}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -211,7 +212,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.location.prometheus.api.v1.query_exemplars",
         iam_action: IamAction("monitoring.v1.query_exemplars"),
-        resource: ResourceExtractor::PathParam("location"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/location/{location}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -222,7 +223,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.location.prometheus.api.v1.query_range",
         iam_action: IamAction("monitoring.v1.query_range"),
-        resource: ResourceExtractor::PathParam("location"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/location/{location}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -233,7 +234,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "projects.location.prometheus.api.v1.series",
         iam_action: IamAction("monitoring.v1.series"),
-        resource: ResourceExtractor::PathParam("location"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/location/{location}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -281,6 +282,7 @@ pub static CRUD_RESOURCES: [CrudResource; 1] = [CrudResource {
         ("collection", "dashboards"),
         ("etag", "true"),
         ("generate_id", "true"),
+        ("id_body", "name"),
         ("id_param", "dashboardsId"),
         ("list_field", "dashboards"),
         ("parent_template", "projects/{projectsId}"),

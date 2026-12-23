@@ -78,7 +78,7 @@ pub static OPS: [OpMeta; 55] = [
     OpMeta {
         name: "AddTagsToCertificate",
         iam_action: IamAction("acm:AddTagsToCertificate"),
-        resource: ResourceExtractor::BodyField("CertificateArn"),
+        resource: ResourceExtractor::Template("{CertificateArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -158,7 +158,7 @@ pub static OPS: [OpMeta; 55] = [
     OpMeta {
         name: "DeleteCertificate",
         iam_action: IamAction("acm:DeleteCertificate"),
-        resource: ResourceExtractor::BodyField("CertificateArn"),
+        resource: ResourceExtractor::Template("{CertificateArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -238,7 +238,7 @@ pub static OPS: [OpMeta; 55] = [
     OpMeta {
         name: "DescribeCertificate",
         iam_action: IamAction("acm:DescribeCertificate"),
-        resource: ResourceExtractor::BodyField("CertificateArn"),
+        resource: ResourceExtractor::Template("{CertificateArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -285,7 +285,7 @@ pub static OPS: [OpMeta; 55] = [
     OpMeta {
         name: "GetCertificate",
         iam_action: IamAction("acm:GetCertificate"),
-        resource: ResourceExtractor::BodyField("CertificateArn"),
+        resource: ResourceExtractor::Template("{CertificateArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -321,7 +321,7 @@ pub static OPS: [OpMeta; 55] = [
     OpMeta {
         name: "ImportCertificate",
         iam_action: IamAction("acm:ImportCertificate"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{CertificateArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -437,7 +437,7 @@ pub static OPS: [OpMeta; 55] = [
     OpMeta {
         name: "ListTagsForCertificate",
         iam_action: IamAction("acm:ListTagsForCertificate"),
-        resource: ResourceExtractor::BodyField("CertificateArn"),
+        resource: ResourceExtractor::Template("{CertificateArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -484,7 +484,7 @@ pub static OPS: [OpMeta; 55] = [
     OpMeta {
         name: "RemoveTagsFromCertificate",
         iam_action: IamAction("acm:RemoveTagsFromCertificate"),
-        resource: ResourceExtractor::BodyField("CertificateArn"),
+        resource: ResourceExtractor::Template("{CertificateArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -677,7 +677,7 @@ pub static OPS: [OpMeta; 55] = [
     OpMeta {
         name: "UpdateCertificateOptions",
         iam_action: IamAction("acm:UpdateCertificateOptions"),
-        resource: ResourceExtractor::BodyField("CertificateArn"),
+        resource: ResourceExtractor::Template("{CertificateArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

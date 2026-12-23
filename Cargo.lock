@@ -68,6 +68,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 
 [[package]]
+name = "arraydeque"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d902e3d592a523def97af8f317b08ce16b7ab854c1985a0c671e6f15cebc236"
+
+[[package]]
 name = "asn1-rs"
 version = "0.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -373,27 +379,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "crc"
-version = "3.4.0"
+name = "crc-fast"
+version = "1.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5eb8a2a1cd12ab0d987a5d5e825195d372001a4094a0376319d5a0ad71c1ba0d"
+checksum = "e75b2483e97a5a7da73ac68a05b629f9c53cff58d8ed1c77866079e18b00dba5"
 dependencies = [
- "crc-catalog",
-]
-
-[[package]]
-name = "crc-catalog"
-version = "2.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "217698eaf96b4a3f0bc4f3662aaa55bdf913cd54d7204591faa790070c6d0853"
-
-[[package]]
-name = "crc32c"
-version = "0.6.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f132a176423ee852e8f0a35d43088d1850966b50745be818a88b76f64b1c6cb"
-dependencies = [
- "rustc_version",
+ "digest 0.10.7",
+ "spin",
 ]
 
 [[package]]
@@ -578,6 +570,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "either"
+version = "1.19.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
+
+[[package]]
 name = "elliptic-curve"
 version = "0.14.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -649,7 +647,7 @@ version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8bcc8d13ed13fbb2fb664a6df114bcc32f8ca85c9cb6b89d4e7576c47f583706"
 dependencies = [
- "ordered-float",
+ "ordered-float 5.5.1",
  "serde",
  "serde_amqp",
  "serde_bytes",
@@ -1101,6 +1099,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 
 [[package]]
+name = "itertools"
+version = "0.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc"
+dependencies = [
+ "either",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1119,14 +1126,13 @@ dependencies = [
 
 [[package]]
 name = "kafka-protocol"
-version = "0.18.0"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "099d5c2f1b40cd830cbf18ca4d2a0805f2875b811ca18f0372b2433e68fe2dda"
+checksum = "eed844b4c0410899a27dc2c54601a23340417486344e00e59c5abe7fd37d0b96"
 dependencies = [
  "anyhow",
  "bytes",
- "crc",
- "crc32c",
+ "crc-fast",
  "indexmap",
  "uuid",
 ]
@@ -1171,6 +1177,38 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
+name = "logos"
+version = "0.16.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "43aa7fd33c3475f72ae40d32be4e4b317123328ccd0d82bc6e5d201255b43a2b"
+dependencies = [
+ "logos-derive",
+]
+
+[[package]]
+name = "logos-codegen"
+version = "0.16.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5b90b35c1a21797fd0906d863686fb868f7320207e4181c0806ed35492a8524a"
+dependencies = [
+ "fnv",
+ "proc-macro2",
+ "quote",
+ "regex-automata",
+ "regex-syntax",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "logos-derive"
+version = "0.16.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b915f4c80ef3d8d1108ceb52f698129f02f7d9c1b30b82b2c57b7aa391b4735"
+dependencies = [
+ "logos-codegen",
+]
+
+[[package]]
 name = "matchers"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1181,7 +1219,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-bundle"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "mcle-cloud-aws",
  "mcle-cloud-azure",
@@ -1197,6 +1235,7 @@ dependencies = [
  "mcle-svc-aws-appconfigdata",
  "mcle-svc-aws-applicationautoscaling",
  "mcle-svc-aws-autoscaling",
+ "mcle-svc-aws-cloudformation",
  "mcle-svc-aws-cloudfront",
  "mcle-svc-aws-cloudwatch",
  "mcle-svc-aws-dax",
@@ -1225,6 +1264,7 @@ dependencies = [
  "mcle-svc-aws-secretsmanager",
  "mcle-svc-aws-ses",
  "mcle-svc-aws-sesv2",
+ "mcle-svc-aws-sfn",
  "mcle-svc-aws-sns",
  "mcle-svc-aws-sqs",
  "mcle-svc-aws-ssm",
@@ -1304,6 +1344,8 @@ dependencies = [
  "mcle-svc-gcp-storage",
  "mcle-svc-gcp-sts",
  "mcle-svc-gcp-vpcaccess",
+ "mcle-svc-gcp-workflowexecutions",
+ "mcle-svc-gcp-workflows",
  "mcle-svc-ibm-appconfiguration",
  "mcle-svc-ibm-atracker",
  "mcle-svc-ibm-cbr",
@@ -1361,7 +1403,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-cli"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1373,10 +1415,12 @@ dependencies = [
  "hyper",
  "hyper-util",
  "mcle-bundle",
+ "mcle-cloud-gcp",
  "mcle-core",
  "mcle-engine-dbserver",
  "mcle-engine-telemetry",
  "mcle-gateway",
+ "mcle-grpc",
  "mcle-persist",
  "mcle-runtime",
  "mcle-sdk",
@@ -1396,7 +1440,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-cloud-aws"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -1416,7 +1460,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-cloud-azure"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -1434,23 +1478,26 @@ dependencies = [
 
 [[package]]
 name = "mcle-cloud-gcp"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "bytes",
  "mcle-core",
  "mcle-engine-telemetry",
+ "mcle-engine-workflow",
  "mcle-identity",
  "mcle-sdk",
+ "saphyr-parser",
  "serde",
  "serde_json",
  "time",
+ "tracing",
  "uuid",
 ]
 
 [[package]]
 name = "mcle-cloud-ibm"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "bytes",
  "mcle-core",
@@ -1466,7 +1513,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-cloud-oci"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -1484,7 +1531,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-core"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-sdk",
@@ -1498,7 +1545,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-embed"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "bytes",
  "http",
@@ -1515,7 +1562,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-config"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "mcle-core",
  "mcle-sdk",
@@ -1526,7 +1573,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-crud"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-core",
@@ -1537,7 +1584,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-dbserver"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "tokio",
  "tracing",
@@ -1545,7 +1592,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-dns"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "mcle-core",
  "mcle-sdk",
@@ -1555,7 +1602,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-kms"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "mcle-core",
@@ -1570,7 +1617,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-kvdoc"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "mcle-core",
  "mcle-sdk",
@@ -1581,7 +1628,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-log"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "mcle-core",
@@ -1593,7 +1640,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-mail"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "mcle-core",
@@ -1605,7 +1652,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-object"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "mcle-core",
@@ -1617,7 +1664,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-pubsub"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "bytes",
@@ -1635,7 +1682,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-queue"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "mcle-core",
  "mcle-sdk",
@@ -1646,7 +1693,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-registry"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "mcle-core",
@@ -1659,7 +1706,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-engine-secrets"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "mcle-core",
  "mcle-sdk",
@@ -1669,8 +1716,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-stack"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-engine-telemetry"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "bytes",
  "http",
@@ -1687,8 +1749,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-engine-workflow"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-core",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-gateway"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -1698,6 +1774,7 @@ dependencies = [
  "hyper",
  "hyper-util",
  "mcle-core",
+ "mcle-grpc",
  "mcle-iam",
  "mcle-persist",
  "mcle-sdk",
@@ -1712,8 +1789,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-grpc"
+version = "0.2.0"
+dependencies = [
+ "base64 0.22.1",
+ "bytes",
+ "http",
+ "hyper",
+ "mcle-sdk",
+ "mcle-wire-gzip",
+ "prost",
+ "prost-reflect",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-iam"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "mcle-sdk",
  "serde",
@@ -1722,7 +1815,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-identity"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "ring",
@@ -1731,7 +1824,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-persist"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "mcle-core",
  "mcle-sdk",
@@ -1741,7 +1834,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-runtime"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -1755,7 +1848,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-s3"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "base64 0.22.1",
  "mcle-engine-object",
@@ -1766,7 +1859,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-sdk"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "bytes",
@@ -1781,7 +1874,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-acm"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -1796,7 +1889,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-apigateway"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -1807,7 +1900,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-apigatewayv2"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -1821,7 +1914,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-appconfig"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -1840,7 +1933,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-appconfigdata"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -1856,7 +1949,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-applicationautoscaling"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -1870,7 +1963,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-autoscaling"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -1884,8 +1977,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-cloudformation"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "mcle-cloud-aws",
+ "mcle-engine-stack",
+ "mcle-runtime",
+ "mcle-sdk",
+ "mcle-testkit",
+ "saphyr-parser",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
 name = "mcle-svc-aws-cloudfront"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -1901,7 +2013,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-cloudwatch"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -1918,7 +2030,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-dax"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -1932,7 +2044,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-dynamodb"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -1949,7 +2061,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-dynamodbstreams"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -1966,7 +2078,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-ec2"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -1981,7 +2093,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-ecr"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -1998,7 +2110,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-ecs"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2012,7 +2124,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-eks"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2026,7 +2138,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-elasticache"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2042,7 +2154,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-elbv2"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2056,7 +2168,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-events"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2073,7 +2185,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-executeapi"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2094,7 +2206,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-httpendpoints"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "bytes",
@@ -2111,7 +2223,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-iam"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2126,7 +2238,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-imds"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2140,7 +2252,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-kinesis"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2156,7 +2268,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-kms"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2173,7 +2285,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-lambda"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2194,7 +2306,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-logs"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2209,7 +2321,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-organizations"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2223,7 +2335,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-rds"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2239,7 +2351,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-route53"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2254,7 +2366,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-s3"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2274,7 +2386,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-s3control"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2288,7 +2400,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-secretsmanager"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2304,7 +2416,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-ses"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2319,7 +2431,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-sesv2"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2333,8 +2445,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-aws-sfn"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "base64 0.22.1",
+ "bytes",
+ "mcle-cloud-aws",
+ "mcle-engine-crud",
+ "mcle-engine-workflow",
+ "mcle-sdk",
+ "ring",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "time",
+ "tokio",
+]
+
+[[package]]
 name = "mcle-svc-aws-sns"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2353,7 +2484,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-sqs"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2371,7 +2502,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-ssm"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2390,7 +2521,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-sts"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2404,7 +2535,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-aws-wafv2"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-aws",
@@ -2418,7 +2549,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-apimanagement"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2433,7 +2564,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-appconfigdata"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2448,7 +2579,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-appconfiguration"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2464,7 +2595,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-appinsights"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2479,7 +2610,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-appinsightsdata"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2494,24 +2625,27 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-arm"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
+ "base64 0.22.1",
  "mcle-cloud-azure",
  "mcle-core",
  "mcle-engine-crud",
+ "mcle-engine-stack",
  "mcle-gateway",
  "mcle-sdk",
  "mcle-testkit",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tokio",
  "uuid",
 ]
 
 [[package]]
 name = "mcle-svc-azure-authorization"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2523,7 +2657,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-blob"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2541,7 +2675,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-cognitiveservices"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2556,7 +2690,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-communication"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2569,7 +2703,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-compute"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2584,7 +2718,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-consumption"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2598,7 +2732,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-containerapps"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2612,7 +2746,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-containerservice"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2627,7 +2761,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-cosmosdata"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2644,7 +2778,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-cosmosdb"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2658,7 +2792,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-dns"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2673,7 +2807,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-emaildata"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2686,7 +2820,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-entra"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2700,7 +2834,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-eventgrid"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2715,7 +2849,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-eventgriddata"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2731,7 +2865,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-eventhub"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2746,7 +2880,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-functions"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2764,7 +2898,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-keyvault"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2779,7 +2913,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-keyvaultdata"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2799,7 +2933,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-loadbalancer"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2813,7 +2947,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-loganalytics"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2828,7 +2962,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-loganalyticsdata"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2842,7 +2976,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-managedidentity"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2856,7 +2990,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-monitoringestion"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2870,7 +3004,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-msi"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2884,7 +3018,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-postgresql"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2900,7 +3034,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-privatedns"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2915,7 +3049,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-queue"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2931,7 +3065,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-redis"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2946,7 +3080,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-servicebus"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2961,7 +3095,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-sql"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2977,7 +3111,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-storage"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-azure",
@@ -2992,7 +3126,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-tables"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3009,7 +3143,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-azure-web"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3026,7 +3160,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-artifactregistry"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3042,7 +3176,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-bigquery"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3056,7 +3190,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-cloudfunctions"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3076,7 +3210,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-cloudkms"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3093,7 +3227,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-cloudresourcemanager"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3104,7 +3238,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-cloudscheduler"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3118,7 +3252,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-cloudtasks"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3135,7 +3269,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-cloudtrace"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3150,7 +3284,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-cloudtracev1"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3165,7 +3299,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-compute"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3179,7 +3313,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-container"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3193,7 +3327,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-datastore"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3206,7 +3340,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-dns"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3221,7 +3355,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-firestore"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3230,11 +3364,12 @@ dependencies = [
  "serde",
  "serde_json",
  "time",
+ "tokio",
 ]
 
 [[package]]
 name = "mcle-svc-gcp-iam"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3251,7 +3386,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-iamcredentials"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3266,7 +3401,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-iamv2"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3281,7 +3416,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-logging"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3297,7 +3432,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-metadata"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3312,7 +3447,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-monitoring"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3328,7 +3463,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-monitoringv1"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3342,7 +3477,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-oauth2"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3357,7 +3492,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-parametermanager"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3375,7 +3510,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-pubsub"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3393,7 +3528,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-redis"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3408,7 +3543,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-run"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3422,7 +3557,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-runv1"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3436,7 +3571,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-secretmanager"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3453,7 +3588,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-servicenetworking"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3467,7 +3602,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-serviceusage"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3481,7 +3616,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-sql"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3496,7 +3631,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-storage"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3514,7 +3649,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-sts"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3529,7 +3664,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-gcp-vpcaccess"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-gcp",
@@ -3542,8 +3677,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcle-svc-gcp-workflowexecutions"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-engine-workflow",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+]
+
+[[package]]
+name = "mcle-svc-gcp-workflows"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "mcle-cloud-gcp",
+ "mcle-engine-crud",
+ "mcle-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "mcle-svc-ibm-appconfiguration"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3558,7 +3724,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-atracker"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3571,7 +3737,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-cbr"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3584,7 +3750,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-cloudant"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3598,7 +3764,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-clouddatabases"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3611,7 +3777,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-codeengine"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3627,7 +3793,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-containerregistry"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3641,7 +3807,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-cos"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3659,7 +3825,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-cosconfig"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3672,7 +3838,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-dnssvcs"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3686,7 +3852,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-eventnotifications"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3700,7 +3866,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-globalcatalog"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3713,7 +3879,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-globaltagging"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3726,7 +3892,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-iamaccessgroups"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3737,7 +3903,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-iamidentity"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3752,7 +3918,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-iampolicymanagement"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3765,7 +3931,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-kms"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3780,7 +3946,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-logs"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3795,7 +3961,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-monitoring"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3810,7 +3976,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-resourcecontroller"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3824,7 +3990,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-resourcemanager"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3837,7 +4003,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-secretsmanager"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3852,7 +4018,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-transitgateway"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3865,7 +4031,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-usermanagement"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3878,7 +4044,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-vpc"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3891,7 +4057,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-ibm-vpcmetadata"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-ibm",
@@ -3904,7 +4070,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-apigateway"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -3917,7 +4083,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-artifacts"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -3932,7 +4098,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-auth"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -3943,7 +4109,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-containerengine"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -3956,7 +4122,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-core"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -3969,7 +4135,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-database"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -3982,7 +4148,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-dns"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -3996,7 +4162,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-email"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4009,7 +4175,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-events"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4023,7 +4189,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-functions"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4039,7 +4205,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-identity"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4053,7 +4219,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-imds"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4064,7 +4230,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-kms"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4080,7 +4246,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-loadbalancer"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4094,7 +4260,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-logging"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4107,7 +4273,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-loggingingestion"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4122,7 +4288,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-loggingsearch"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4137,7 +4303,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-monitoring"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4153,7 +4319,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-mysql"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4167,7 +4333,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-nosql"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4181,7 +4347,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-objectstorage"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4199,7 +4365,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-ons"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4213,7 +4379,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-queue"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4228,7 +4394,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-secrets"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4241,7 +4407,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-streaming"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4257,7 +4423,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-vault"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4270,7 +4436,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-svc-oci-workrequests"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-cloud-oci",
@@ -4283,7 +4449,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-testkit"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "bytes",
@@ -4300,7 +4466,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-wire-amqp"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4321,7 +4487,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-wire-dns"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "mcle-core",
@@ -4333,11 +4499,11 @@ dependencies = [
 
 [[package]]
 name = "mcle-wire-gzip"
-version = "0.1.1"
+version = "0.2.0"
 
 [[package]]
 name = "mcle-wire-kafka"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "bytes",
@@ -4354,7 +4520,7 @@ dependencies = [
 
 [[package]]
 name = "mcle-wire-oci-distribution"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4378,6 +4544,28 @@ name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+
+[[package]]
+name = "miette"
+version = "7.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5f98efec8807c63c752b5bd61f862c165c115b0a35685bdcfd9238c7aeb592b7"
+dependencies = [
+ "cfg-if",
+ "miette-derive",
+ "unicode-width",
+]
+
+[[package]]
+name = "miette-derive"
+version = "7.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "db5b29714e950dbb20d5e6f74f9dcec4edbcc1067bb7f8ed198c097b8c1a818b"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "minimal-lexical"
@@ -4469,6 +4657,15 @@ name = "once_cell_polyfill"
 version = "1.70.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+
+[[package]]
+name = "ordered-float"
+version = "2.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "68f19d67e5a2795c94e73e0bb1cc1a7edeb2e28efd39e2e1c9b7a40c1108b11c"
+dependencies = [
+ "num-traits",
+]
 
 [[package]]
 name = "ordered-float"
@@ -4649,6 +4846,80 @@ dependencies = [
 ]
 
 [[package]]
+name = "prost"
+version = "0.14.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3ef0b569d1d907ab3a28596aee62cf1f61dacb0529a4bedcd8e7460e2d5228b4"
+dependencies = [
+ "bytes",
+ "prost-derive",
+]
+
+[[package]]
+name = "prost-derive"
+version = "0.14.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1ad9c5423459fa2f729b8d9235fab810aa29628b171467744fc86d21460ad70d"
+dependencies = [
+ "anyhow",
+ "itertools",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "prost-reflect"
+version = "0.16.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01b80ea363c31af2de2b92e3c07ed1156628f7838c4afb4df75ee78a37fedbd1"
+dependencies = [
+ "base64 0.22.1",
+ "logos",
+ "miette",
+ "prost",
+ "prost-types",
+ "serde",
+ "serde-value",
+]
+
+[[package]]
+name = "prost-types"
+version = "0.14.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f29a7c4c7a84cef41a53d338a2d10d4f1b043ea5c3dde26db22ee2c9c1b1c75b"
+dependencies = [
+ "prost",
+]
+
+[[package]]
+name = "protox"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f43240d7f22cf77d1625885e547acf874dd63cd2790f29f4a38e86256f41996f"
+dependencies = [
+ "bytes",
+ "miette",
+ "prost",
+ "prost-reflect",
+ "prost-types",
+ "protox-parse",
+ "thiserror",
+]
+
+[[package]]
+name = "protox-parse"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "34efee6fad0cf6d71642d20a66bfe0c281919c9577e7c66d20360dfcb7549272"
+dependencies = [
+ "logos",
+ "miette",
+ "prost-types",
+ "thiserror",
+]
+
+[[package]]
 name = "quick-error"
 version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4814,15 +5085,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rustc_version"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
-dependencies = [
- "semver",
-]
-
-[[package]]
 name = "rusticata-macros"
 version = "4.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4898,6 +5160,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "saphyr-parser"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8af5472a0fd13242ab1e30a2ae6290d5b875a095dd17b21c26d01d556cf766bd"
+dependencies = [
+ "arraydeque",
+ "thiserror",
+]
+
+[[package]]
 name = "scopeguard"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4918,12 +5190,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "semver"
-version = "1.0.28"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
-
-[[package]]
 name = "serde"
 version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4934,6 +5200,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "serde-value"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f3a1a3341211875ef120e117ea7fd5228530ae7e7036a779fdc9117be6b3282c"
+dependencies = [
+ "ordered-float 2.10.1",
+ "serde",
+]
+
+[[package]]
 name = "serde_amqp"
 version = "0.14.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4941,7 +5217,7 @@ checksum = "ffc615f24778bb6d92510fe82afc74f99fb03e6ddbfd75927356fe681c1b6037"
 dependencies = [
  "bytes",
  "indexmap",
- "ordered-float",
+ "ordered-float 5.5.1",
  "serde",
  "serde_amqp_derive",
  "serde_bytes",
@@ -5120,6 +5396,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "spin"
+version = "0.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "023a211cb3138dbc438680b32560ad89f699977624c9f8dbb95a47d5b4c07dd3"
+
+[[package]]
 name = "spki"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5198,7 +5480,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
@@ -5518,6 +5800,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
 
 [[package]]
+name = "unicode-width"
+version = "0.1.14"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7dd6e30e90baa6f72411720665d41d89b9a3d039dc45b8faea1ddd07f617f6af"
+
+[[package]]
 name = "untrusted"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5822,9 +6110,10 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "anyhow",
+ "protox",
  "serde",
  "serde_json",
  "sha2 0.10.9",

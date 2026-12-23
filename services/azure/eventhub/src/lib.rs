@@ -83,6 +83,17 @@ impl ServiceFacade for EventHub {
         let binding = meta
             .crud
             .ok_or_else(|| CloudError::not_implemented("eventhub", meta.name))?;
+        // The log and the partition ID list are built from this number; 1024 is the most a
+        // dedicated cluster allows.
+        if binding.resource == "eventhub"
+            && input.body["properties"]["partitionCount"]
+                .as_u64()
+                .is_some_and(|n| n > 1024)
+        {
+            return Err(CloudError::invalid(
+                "The value of partitionCount must be at most 1024.",
+            ));
+        }
         let mut out = self.generic.serve(ctx, meta, input).await?;
         match (binding.resource, binding.verb) {
             ("namespace", CrudVerb::Upsert) => {

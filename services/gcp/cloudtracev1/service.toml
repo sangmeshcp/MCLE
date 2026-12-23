@@ -18,6 +18,7 @@ level = "L0"
 plane = "data"
 
 [ops."projects.patchTraces"]
+iam_action = "cloudtrace.traces.patch"
 custom = true
 level = "L2"
 

@@ -1,0 +1,133 @@
+[service]
+cloud = "aws"
+name = "cloudformation"
+display = "CloudFormation"
+tier = "T2"
+owners = ["@mcle/aws"]
+facade = "custom"
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/cloudformation.json"
+version = "2010-05-15"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateStack]
+custom = true
+level = "L2"
+resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
+
+[ops.UpdateStack]
+custom = true
+level = "L2"
+resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
+
+[ops.DeleteStack]
+custom = true
+level = "L2"
+resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
+
+[ops.DescribeStacks]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+[ops.ListStacks]
+custom = true
+level = "L2"
+
+[ops.DescribeStackEvents]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+[ops.DescribeStackResource]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+[ops.DescribeStackResources]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+[ops.ListStackResources]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+[ops.GetTemplate]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+[ops.GetTemplateSummary]
+custom = true
+level = "L2"
+
+[ops.ValidateTemplate]
+custom = true
+level = "L2"
+
+[ops.CreateChangeSet]
+custom = true
+level = "L2"
+resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
+
+[ops.DescribeChangeSet]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+[ops.ExecuteChangeSet]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+[ops.DeleteChangeSet]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+[ops.ListChangeSets]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+[ops.ListExports]
+custom = true
+level = "L2"
+
+[ops.ListImports]
+custom = true
+level = "L2"
+
+[ops.CancelUpdateStack]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+[ops.ContinueUpdateRollback]
+custom = true
+level = "L2"
+resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
+
+[ops.UpdateTerminationProtection]
+custom = true
+level = "L2"
+resource = "body:StackName"
+
+# Where a custom resource's handler sends its answer. The path holds the only credential.
+[extra_ops.CustomResourceResponse]
+method = "PUT"
+path = "/_aws-cfn-response/{Sandbox}/{Token}"
+iam_action = "cloudformation:CustomResourceResponse"
+
+[ops.CustomResourceResponse]
+custom = true
+level = "L2"
+plane = "data"

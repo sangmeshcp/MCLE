@@ -58,14 +58,17 @@ custom = true
 level = "L2"
 
 [ops."projects.locations.repositories.testIamPermissions"]
+iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
 
 [ops."projects.locations.repositories.dockerImages.get"]
+iam_action = "artifactregistry.dockerimages.get"
 custom = true
 level = "L2"
 
 [ops."projects.locations.repositories.dockerImages.list"]
+iam_action = "artifactregistry.dockerimages.list"
 custom = true
 level = "L2"
 

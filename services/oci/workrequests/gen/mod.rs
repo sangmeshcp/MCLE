@@ -26,7 +26,7 @@ pub static OPS: [OpMeta; 3] = [
     OpMeta {
         name: "GetWorkRequest",
         iam_action: IamAction("WORKREQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -37,7 +37,7 @@ pub static OPS: [OpMeta; 3] = [
     OpMeta {
         name: "ListWorkRequestErrors",
         iam_action: IamAction("WORKREQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -48,7 +48,7 @@ pub static OPS: [OpMeta; 3] = [
     OpMeta {
         name: "ListWorkRequestLogs",
         iam_action: IamAction("WORKREQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],

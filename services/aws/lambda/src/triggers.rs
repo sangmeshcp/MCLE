@@ -6,6 +6,7 @@ use mcle_runtime::Functions;
 use mcle_sdk::{CloudError, OpInput, OpOutput, RequestContext, SandboxId};
 use serde_json::{json, Value};
 use std::collections::HashSet;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, Weak};
 use std::time::Duration;
 
@@ -15,6 +16,14 @@ pub const INVOKE_KIND: &str = "aws:lambda:Invoke";
 #[derive(Default)]
 pub struct Pollers {
     running: Mutex<HashSet<(String, String)>>,
+    /// Raised when state is replaced; pollers started before then stop.
+    generation: AtomicU64,
+}
+
+impl Pollers {
+    fn current(&self, generation: u64) -> bool {
+        self.generation.load(Ordering::SeqCst) == generation
+    }
 }
 
 fn queue_key(arn: &str) -> Option<String> {
@@ -78,7 +87,6 @@ impl Lambda {
                     "LastModified": epoch(&self.host),
                     "_queue": key,
                     "_scope": ctx.scope,
-                    "_base": ctx.public_base_url,
                 });
                 self.host.state.put(ESM_NS, sb, &id, esm.clone());
                 self.ensure_pollers(sb);
@@ -143,45 +151,72 @@ impl Lambda {
         })
     }
 
+    /// Replaces the pollers of the previous state with those of the mappings in `sandboxes`.
+    pub(crate) fn restart_pollers(self: &Arc<Self>, sandboxes: &[SandboxId]) {
+        {
+            let mut running = self
+                .pollers
+                .running
+                .lock()
+                .unwrap_or_else(|p| p.into_inner());
+            self.pollers.generation.fetch_add(1, Ordering::SeqCst);
+            running.clear();
+        }
+        for sb in sandboxes {
+            self.ensure_pollers(sb);
+        }
+    }
+
     /// Starts a poller for each enabled mapping in `sb` that has none.
     pub(crate) fn ensure_pollers(self: &Arc<Self>, sb: &SandboxId) {
+        let Ok(rt) = tokio::runtime::Handle::try_current() else {
+            return;
+        };
         for (id, esm) in self.host.state.list(ESM_NS, sb, "") {
             if esm["State"] != "Enabled" {
                 continue;
             }
             let key = (sb.0.clone(), id.clone());
-            if !self
-                .pollers
-                .running
-                .lock()
-                .unwrap_or_else(|p| p.into_inner())
-                .insert(key.clone())
-            {
-                continue;
-            }
+            let generation = {
+                let mut running = self
+                    .pollers
+                    .running
+                    .lock()
+                    .unwrap_or_else(|p| p.into_inner());
+                if !running.insert(key) {
+                    continue;
+                }
+                self.pollers.generation.load(Ordering::SeqCst)
+            };
             let me = Arc::downgrade(self);
             let sb = sb.clone();
-            tokio::spawn(async move {
-                poll(me, sb, id).await;
+            rt.spawn(async move {
+                poll(me, sb, id, generation).await;
             });
         }
     }
 }
 
-async fn poll(me: Weak<Lambda>, sb: SandboxId, id: String) {
+async fn poll(me: Weak<Lambda>, sb: SandboxId, id: String, generation: u64) {
     loop {
         let Some(lam) = me.upgrade() else { return };
+        if !lam.pollers.current(generation) {
+            return;
+        }
         let esm = lam
             .host
             .state
             .get(ESM_NS, &sb, &id)
             .filter(|e| e["State"] == "Enabled");
         let Some(esm) = esm else {
-            lam.pollers
+            let mut running = lam
+                .pollers
                 .running
                 .lock()
-                .unwrap_or_else(|p| p.into_inner())
-                .remove(&(sb.0.clone(), id));
+                .unwrap_or_else(|p| p.into_inner());
+            if lam.pollers.current(generation) {
+                running.remove(&(sb.0.clone(), id));
+            }
             return;
         };
         let key = esm["_queue"].as_str().unwrap_or_default().to_string();
@@ -227,6 +262,10 @@ async fn poll(me: Weak<Lambda>, sb: SandboxId, id: String) {
             Some(inv) => Some(Functions::global().invoke_in(lam.origin(&sb), &inv).await),
             None => None,
         };
+        // The receipts belong to state that has since been replaced.
+        if !lam.pollers.current(generation) {
+            return;
+        }
         let Some(out) = out else {
             continue;
         };
@@ -269,7 +308,8 @@ fn esm_context(esm: &Value, sb: &SandboxId, host: &mcle_sdk::Host) -> RequestCon
             account: "000000000000".into(),
             region: "us-east-1".into(),
         }),
-        public_base_url: esm["_base"].as_str().unwrap_or_default().to_string(),
+        // The address of this run: a restart on `--port 0` moves it.
+        public_base_url: host.config().public_base_url,
         protocol: String::new(),
         api_version: None,
     }

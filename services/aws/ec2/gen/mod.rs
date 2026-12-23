@@ -1016,7 +1016,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "AllocateAddress",
         iam_action: IamAction("ec2:AllocateAddress"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1093,7 +1093,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "AssociateAddress",
         iam_action: IamAction("ec2:AssociateAddress"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1247,7 +1247,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "AssociateRouteTable",
         iam_action: IamAction("ec2:AssociateRouteTable"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1357,7 +1357,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "AttachInternetGateway",
         iam_action: IamAction("ec2:AttachInternetGateway"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1423,7 +1423,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "AuthorizeSecurityGroupEgress",
         iam_action: IamAction("ec2:AuthorizeSecurityGroupEgress"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("security-group/{GroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1434,7 +1434,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "AuthorizeSecurityGroupIngress",
         iam_action: IamAction("ec2:AuthorizeSecurityGroupIngress"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("security-group/{GroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1929,7 +1929,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateInternetGateway",
         iam_action: IamAction("ec2:CreateInternetGateway"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2075,7 +2075,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateLaunchTemplate",
         iam_action: IamAction("ec2:CreateLaunchTemplate"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2086,7 +2086,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateLaunchTemplateVersion",
         iam_action: IamAction("ec2:CreateLaunchTemplateVersion"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2196,7 +2196,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateNatGateway",
         iam_action: IamAction("ec2:CreateNatGateway"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2207,7 +2207,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateNetworkAcl",
         iam_action: IamAction("ec2:CreateNetworkAcl"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2342,7 +2342,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateRoute",
         iam_action: IamAction("ec2:CreateRoute"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2386,7 +2386,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateRouteTable",
         iam_action: IamAction("ec2:CreateRouteTable"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2455,7 +2455,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateSecurityGroup",
         iam_action: IamAction("ec2:CreateSecurityGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2513,7 +2513,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateSubnet",
         iam_action: IamAction("ec2:CreateSubnet"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2538,7 +2538,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateTags",
         iam_action: IamAction("ec2:CreateTags"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2593,7 +2593,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateTransitGateway",
         iam_action: IamAction("ec2:CreateTransitGateway"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2747,7 +2747,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateTransitGatewayVpcAttachment",
         iam_action: IamAction("ec2:CreateTransitGatewayVpcAttachment"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2879,7 +2879,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateVpc",
         iam_action: IamAction("ec2:CreateVpc"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -2915,7 +2915,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "CreateVpcEndpoint",
         iam_action: IamAction("ec2:CreateVpcEndpoint"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3190,7 +3190,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteInternetGateway",
         iam_action: IamAction("ec2:DeleteInternetGateway"),
-        resource: ResourceExtractor::BodyField("InternetGatewayId"),
+        resource: ResourceExtractor::Template("internet-gateway/{InternetGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3325,7 +3325,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteLaunchTemplate",
         iam_action: IamAction("ec2:DeleteLaunchTemplate"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("launch-template/{LaunchTemplateId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3336,7 +3336,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteLaunchTemplateVersions",
         iam_action: IamAction("ec2:DeleteLaunchTemplateVersions"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("launch-template/{LaunchTemplateId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3435,7 +3435,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteNatGateway",
         iam_action: IamAction("ec2:DeleteNatGateway"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("natgateway/{NatGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3446,7 +3446,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteNetworkAcl",
         iam_action: IamAction("ec2:DeleteNetworkAcl"),
-        resource: ResourceExtractor::BodyField("NetworkAclId"),
+        resource: ResourceExtractor::Template("network-acl/{NetworkAclId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3581,7 +3581,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteRoute",
         iam_action: IamAction("ec2:DeleteRoute"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("route-table/{RouteTableId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3625,7 +3625,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteRouteTable",
         iam_action: IamAction("ec2:DeleteRouteTable"),
-        resource: ResourceExtractor::BodyField("RouteTableId"),
+        resource: ResourceExtractor::Template("route-table/{RouteTableId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3694,7 +3694,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteSecurityGroup",
         iam_action: IamAction("ec2:DeleteSecurityGroup"),
-        resource: ResourceExtractor::BodyField("GroupId"),
+        resource: ResourceExtractor::Template("security-group/{GroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3730,7 +3730,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteSubnet",
         iam_action: IamAction("ec2:DeleteSubnet"),
-        resource: ResourceExtractor::BodyField("SubnetId"),
+        resource: ResourceExtractor::Template("subnet/{SubnetId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3755,7 +3755,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteTags",
         iam_action: IamAction("ec2:DeleteTags"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3810,7 +3810,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteTransitGateway",
         iam_action: IamAction("ec2:DeleteTransitGateway"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("transit-gateway/{TransitGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -3975,7 +3975,9 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteTransitGatewayVpcAttachment",
         iam_action: IamAction("ec2:DeleteTransitGatewayVpcAttachment"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "transit-gateway-attachment/{TransitGatewayAttachmentId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -4107,7 +4109,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteVpc",
         iam_action: IamAction("ec2:DeleteVpc"),
-        resource: ResourceExtractor::BodyField("VpcId"),
+        resource: ResourceExtractor::Template("vpc/{VpcId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -4165,7 +4167,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DeleteVpcEndpoints",
         iam_action: IamAction("ec2:DeleteVpcEndpoints"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("vpc-endpoint/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -6673,7 +6675,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DetachInternetGateway",
         iam_action: IamAction("ec2:DetachInternetGateway"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -6992,7 +6994,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DisassociateAddress",
         iam_action: IamAction("ec2:DisassociateAddress"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -7135,7 +7137,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "DisassociateRouteTable",
         iam_action: IamAction("ec2:DisassociateRouteTable"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -8400,7 +8402,9 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "GetTransitGatewayRouteTableAssociations",
         iam_action: IamAction("ec2:GetTransitGatewayRouteTableAssociations"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "transit-gateway-route-table/{TransitGatewayRouteTableId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -8411,7 +8415,9 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "GetTransitGatewayRouteTablePropagations",
         iam_action: IamAction("ec2:GetTransitGatewayRouteTablePropagations"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "transit-gateway-route-table/{TransitGatewayRouteTableId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -9027,7 +9033,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "ModifyLaunchTemplate",
         iam_action: IamAction("ec2:ModifyLaunchTemplate"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("launch-template/{LaunchTemplateId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -9203,7 +9209,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "ModifySubnetAttribute",
         iam_action: IamAction("ec2:ModifySubnetAttribute"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("subnet/{SubnetId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -9247,7 +9253,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "ModifyTransitGateway",
         iam_action: IamAction("ec2:ModifyTransitGateway"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("transit-gateway/{TransitGatewayId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -9324,7 +9330,9 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "ModifyTransitGatewayVpcAttachment",
         iam_action: IamAction("ec2:ModifyTransitGatewayVpcAttachment"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "transit-gateway-attachment/{TransitGatewayAttachmentId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -9434,7 +9442,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "ModifyVpcAttribute",
         iam_action: IamAction("ec2:ModifyVpcAttribute"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("vpc/{VpcId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -9478,7 +9486,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "ModifyVpcEndpoint",
         iam_action: IamAction("ec2:ModifyVpcEndpoint"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("vpc-endpoint/{VpcEndpointId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -9896,7 +9904,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "ReleaseAddress",
         iam_action: IamAction("ec2:ReleaseAddress"),
-        resource: ResourceExtractor::BodyField("AllocationId"),
+        resource: ResourceExtractor::Template("elastic-ip/{AllocationId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -9987,7 +9995,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "ReplaceRoute",
         iam_action: IamAction("ec2:ReplaceRoute"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -10229,7 +10237,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "RevokeSecurityGroupEgress",
         iam_action: IamAction("ec2:RevokeSecurityGroupEgress"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("security-group/{GroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -10240,7 +10248,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "RevokeSecurityGroupIngress",
         iam_action: IamAction("ec2:RevokeSecurityGroupIngress"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("security-group/{GroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -10251,7 +10259,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "RunInstances",
         iam_action: IamAction("ec2:RunInstances"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -10394,7 +10402,7 @@ pub static OPS: [OpMeta; 869] = [
     OpMeta {
         name: "TerminateInstances",
         iam_action: IamAction("ec2:TerminateInstances"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("instance/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

@@ -9,6 +9,7 @@ use mcle_cloud_gcp::iam;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_sdk::error::ErrorKind;
 use mcle_sdk::io::Body;
+use mcle_sdk::SandboxId;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
     ServiceFacade, ServiceManifest,
@@ -74,6 +75,10 @@ impl ServiceFacade for CloudTasks {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.tasks.restart(sandboxes);
     }
 
     async fn dispatch(

@@ -56,7 +56,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "DeleteSubscription",
         iam_action: IamAction("ONS_SUBSCRIPTION_DELETE"),
-        resource: ResourceExtractor::PathParam("subscriptionId"),
+        resource: ResourceExtractor::Template("{subscriptionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -67,7 +67,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "DeleteTopic",
         iam_action: IamAction("ONS_TOPIC_DELETE"),
-        resource: ResourceExtractor::PathParam("topicId"),
+        resource: ResourceExtractor::Template("{topicId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -78,7 +78,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "GetSubscription",
         iam_action: IamAction("ONS_SUBSCRIPTION_READ"),
-        resource: ResourceExtractor::PathParam("subscriptionId"),
+        resource: ResourceExtractor::Template("{subscriptionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -89,7 +89,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "GetTopic",
         iam_action: IamAction("ONS_TOPIC_READ"),
-        resource: ResourceExtractor::PathParam("topicId"),
+        resource: ResourceExtractor::Template("{topicId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -122,7 +122,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "PublishMessage",
         iam_action: IamAction("ONS_TOPIC_PUBLISH"),
-        resource: ResourceExtractor::PathParam("topicId"),
+        resource: ResourceExtractor::Template("{topicId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -133,7 +133,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "UpdateSubscription",
         iam_action: IamAction("ONS_SUBSCRIPTION_UPDATE"),
-        resource: ResourceExtractor::PathParam("subscriptionId"),
+        resource: ResourceExtractor::Template("{subscriptionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -144,7 +144,7 @@ pub static OPS: [OpMeta; 11] = [
     OpMeta {
         name: "UpdateTopic",
         iam_action: IamAction("ONS_TOPIC_UPDATE"),
-        resource: ResourceExtractor::PathParam("topicId"),
+        resource: ResourceExtractor::Template("{topicId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

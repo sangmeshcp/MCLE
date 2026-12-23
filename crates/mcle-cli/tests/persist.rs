@@ -2,13 +2,14 @@
 #![cfg(unix)]
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
+use base64::Engine as _;
 use serde_json::{json, Value};
 use std::io::{Read, Write};
-use std::net::TcpStream;
+use std::net::{TcpListener, TcpStream};
 use std::os::unix::fs::{MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Output, Stdio};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU16, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -153,9 +154,12 @@ fn http(
 ) -> Option<(u16, Value)> {
     let mut s = TcpStream::connect(("127.0.0.1", port)).ok()?;
     let mut req = format!(
-        "{method} {path} HTTP/1.1\r\nhost: localhost\r\nconnection: close\r\ncontent-length: {}\r\n",
+        "{method} {path} HTTP/1.1\r\nconnection: close\r\ncontent-length: {}\r\n",
         body.len()
     );
+    if !headers.iter().any(|(k, _)| *k == "host") {
+        req.push_str("host: localhost\r\n");
+    }
     for (k, v) in headers {
         req.push_str(&format!("{k}: {v}\r\n"));
     }
@@ -380,39 +384,412 @@ fn restored_state_does_not_reissue_ids_and_keeps_sandboxes() {
     assert_eq!(now, advanced);
 }
 
-#[test]
-fn a_restored_cloud_task_is_dispatched_once_the_service_is_called() {
-    let t = Tmp::new("tasks");
-    let target = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
-    target.set_nonblocking(true).unwrap();
-    let url = format!("http://{}/", target.local_addr().unwrap());
-    let queues = "/v2/projects/p/locations/us-central1/queues";
-    let queue = "projects/p/locations/us-central1/queues/q";
+/// An HTTP target that holds every request unanswered until told to answer.
+struct Sink {
+    url: String,
+    /// 0 holds requests; anything else is the status answered.
+    answer: Arc<AtomicU16>,
+    hits: Arc<Mutex<Vec<(u16, String)>>>,
+}
 
+impl Sink {
+    fn new(answer: u16) -> Sink {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}", listener.local_addr().unwrap());
+        let answer = Arc::new(AtomicU16::new(answer));
+        let hits = Arc::new(Mutex::new(Vec::new()));
+        let (a, h) = (answer.clone(), hits.clone());
+        std::thread::spawn(move || {
+            let mut held = Vec::new();
+            for stream in listener.incoming() {
+                let Ok(mut stream) = stream else { return };
+                let mut buf = [0u8; 4096];
+                let Ok(n @ 1..) = stream.read(&mut buf) else {
+                    continue;
+                };
+                let status = a.load(Ordering::SeqCst);
+                let head = String::from_utf8_lossy(&buf[..n]).into_owned();
+                h.lock().unwrap().push((status, head));
+                if status == 0 {
+                    held.push(stream);
+                } else {
+                    let _ = write!(
+                        stream,
+                        "HTTP/1.1 {status} X\r\ncontent-length: 0\r\nconnection: close\r\n\r\n"
+                    );
+                }
+            }
+        });
+        Sink { url, answer, hits }
+    }
+
+    fn answer(&self, status: u16) {
+        self.answer.store(status, Ordering::SeqCst);
+    }
+
+    /// Requests received while answering `status`.
+    fn count(&self, status: u16) -> usize {
+        let hits = self.hits.lock().unwrap();
+        hits.iter().filter(|h| h.0 == status).count()
+    }
+
+    fn wait(&self, status: u16, server: &Server) {
+        let deadline = Instant::now() + Duration::from_secs(40);
+        while self.count(status) == 0 {
+            assert!(
+                Instant::now() < deadline,
+                "nothing arrived: {}",
+                server.log()
+            );
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
+}
+
+fn ok(server: &Server, method: &str, path: &str, headers: &[(&str, &str)], body: &str) -> Value {
+    let (status, v) = server.call(method, path, headers, body);
+    assert!(
+        (200..300).contains(&status),
+        "{method} {path}: {status} {v}"
+    );
+    v
+}
+
+fn send_json(server: &Server, method: &str, path: &str, body: Value) -> Value {
+    ok(server, method, path, &[JSON], &body.to_string())
+}
+
+/// `start` leaves work waiting on the sink. After a restart it has to reach the sink again
+/// with no request made to the emulator.
+/// Returns the restarted server and what the sink saw.
+fn resumes(name: &str, start: impl FnOnce(&Server, &str)) -> (Sink, Server) {
+    let t = Tmp::new(name);
+    let sink = Sink::new(0);
     let server = Server::start(&t.0, &[]);
-    let post = |s: &Server, path: &str, body: Value| {
-        let (status, v) = s.call("POST", path, &[JSON], &body.to_string());
-        assert_eq!(status, 200, "{path}: {v}");
-    };
-    post(&server, queues, json!({"name": queue}));
-    post(&server, &format!("/v2/{queue}:pause"), json!({}));
-    let task = json!({"task": {"httpRequest": {"url": url}}});
-    post(&server, &format!("/v2/{queue}/tasks"), task);
+    start(&server, &sink.url);
+    sink.wait(0, &server);
     server.stop();
 
+    sink.answer(200);
     let server = Server::start(&t.0, &[]);
-    post(&server, &format!("/v2/{queue}:resume"), json!({}));
-    let (status, v) = server.call("GET", &format!("/v2/{queue}"), &[], "");
-    assert_eq!(status, 200, "{v}");
-    let deadline = Instant::now() + Duration::from_secs(20);
-    while target.accept().is_err() {
-        assert!(
-            Instant::now() < deadline,
-            "not dispatched: {}",
-            server.log()
-        );
-        std::thread::sleep(Duration::from_millis(10));
+    sink.wait(200, &server);
+    (sink, server)
+}
+
+const QUEUES: &str = "/v2/projects/p/locations/us-central1/queues";
+const QUEUE: &str = "projects/p/locations/us-central1/queues/q";
+
+fn create_task(server: &Server, url: &str, delay: Option<Duration>) {
+    send_json(server, "POST", QUEUES, json!({"name": QUEUE}));
+    let mut task = json!({"httpRequest": {"url": url}});
+    if let Some(d) = delay {
+        let at = time::OffsetDateTime::now_utc() + d;
+        task["scheduleTime"] = json!(at
+            .format(&time::format_description::well_known::Rfc3339)
+            .unwrap());
     }
+    let path = format!("/v2/{QUEUE}/tasks");
+    send_json(server, "POST", &path, json!({"task": task}));
+}
+
+#[test]
+fn a_cloud_task_is_dispatched_after_a_restart() {
+    resumes("tasks", |s, url| create_task(s, url, None));
+}
+
+#[test]
+fn a_pubsub_push_is_delivered_after_a_restart() {
+    resumes("pubsub", |s, url| {
+        send_json(s, "PUT", "/v1/projects/p/topics/t", json!({}));
+        let sub = json!({"topic": "projects/p/topics/t", "pushConfig": {"pushEndpoint": url}});
+        send_json(s, "PUT", "/v1/projects/p/subscriptions/s", sub);
+        let message = json!({"messages": [{"data": "aGk="}]});
+        send_json(s, "POST", "/v1/projects/p/topics/t:publish", message);
+    });
+}
+
+#[test]
+fn an_sns_delivery_is_made_after_a_restart() {
+    resumes("sns", |s, url| {
+        let auth = "AWS4-HMAC-SHA256 Credential=test/20260101/us-east-1/sns/aws4_request, \
+                    SignedHeaders=host, Signature=0";
+        let call = |form: String| {
+            let h = [
+                ("authorization", auth),
+                ("content-type", "application/x-www-form-urlencoded"),
+            ];
+            ok(s, "POST", "/", &h, &form);
+        };
+        call("Action=CreateTopic&Version=2010-03-31&Name=t".into());
+        call(format!(
+            "Action=Subscribe&Version=2010-03-31&Protocol=http\
+             &TopicArn=arn:aws:sns:us-east-1:000000000000:t&Endpoint={url}"
+        ));
+    });
+}
+
+#[test]
+fn an_ons_delivery_is_made_after_a_restart() {
+    resumes("ons", |s, url| {
+        let compartment = "ocid1.compartment.oc1..x";
+        let topic = json!({"name": "t", "compartmentId": compartment});
+        let host = ("host", "notification.us-ashburn-1.oraclecloud.com");
+        let post = |path: &str, body: Value| ok(s, "POST", path, &[JSON, host], &body.to_string());
+        let topic = post("/20181201/topics", topic);
+        let id = topic["topicId"].as_str().unwrap();
+        let sub = json!({"topicId": id, "compartmentId": compartment,
+                         "protocol": "CUSTOM_HTTPS", "endpoint": url});
+        post("/20181201/subscriptions", sub);
+        let path = format!("/20181201/topics/{id}/messages");
+        post(&path, json!({"body": "hi"}));
+    });
+}
+
+#[test]
+fn an_event_notifications_webhook_is_called_after_a_restart() {
+    resumes("en", |s, url| {
+        let instance = json!({"name": "en", "target": "us-south", "resource_group": "default",
+                              "resource_plan_id": "event-notifications-standard"});
+        let guid = send_json(s, "POST", "/v2/resource_instances", instance);
+        let guid = guid["guid"].as_str().unwrap();
+        let base = format!("/event-notifications/v1/instances/{guid}/destinations");
+        let host = ("host", "us-south.event-notifications.cloud.ibm.com");
+        let dest = json!({"name": "hook", "type": "webhook",
+                          "config": {"params": {"url": url, "verb": "post"}}});
+        let dest = ok(s, "POST", &base, &[JSON, host], &dest.to_string());
+        let id = dest["id"].as_str().unwrap();
+        ok(s, "POST", &format!("{base}/{id}/test"), &[JSON, host], "{}");
+    });
+}
+
+#[test]
+fn an_event_grid_webhook_is_called_after_a_restart() {
+    resumes("eventgrid", |s, url| {
+        let topic = format!("{RG}/rg/providers/Microsoft.EventGrid/topics/t");
+        let api = "api-version=2022-06-15";
+        send_json(
+            s,
+            "PUT",
+            &format!("{RG}/rg?api-version=2022-09-01"),
+            json!({"location": "eastus"}),
+        );
+        send_json(
+            s,
+            "PUT",
+            &format!("{topic}?{api}"),
+            json!({"location": "eastus"}),
+        );
+        let sub = json!({"properties": {"destination":
+            {"endpointType": "WebHook", "properties": {"endpointUrl": url}}}});
+        send_json(
+            s,
+            "PUT",
+            &format!("{topic}/eventSubscriptions/s?{api}"),
+            sub,
+        );
+        let events = json!([{"id": "1", "subject": "a", "eventType": "x", "dataVersion": "1",
+                             "eventTime": "2026-01-01T00:00:00Z", "data": {}}]);
+        let host = ("host", "t.eastus-1.eventgrid.azure.net");
+        ok(
+            s,
+            "POST",
+            "/api/events",
+            &[JSON, host, ("aeg-sas-key", "k")],
+            &events.to_string(),
+        );
+    });
+}
+
+#[test]
+fn a_lambda_event_source_mapping_is_polled_after_a_restart() {
+    let (sink, server) = resumes("esm", |s, url| {
+        let sqs = |op: &str, body: Value| {
+            let target = format!("AmazonSQS.{op}");
+            let h = [
+                ("x-amz-target", target.as_str()),
+                ("content-type", "application/x-amz-json-1.0"),
+            ];
+            ok(s, "POST", "/", &h, &body.to_string())
+        };
+        let queue = sqs(
+            "CreateQueue",
+            json!({"QueueName": "q", "Attributes": {"VisibilityTimeout": "1"}}),
+        );
+        // Proxy settings of the machine running the tests must not reach the sink.
+        let source = format!(
+            "import os, urllib.request as r\n\
+             def handler(e, c):\n    \
+             port = os.environ['AWS_ENDPOINT_URL'].rsplit(':', 1)[1]\n    \
+             r.build_opener(r.ProxyHandler({{}})).open('{url}/' + port, b'x', timeout=60)\n"
+        );
+        let zip = mcle_runtime::zip::stored(&[("app.py", source.as_bytes())]);
+        let auth = "AWS4-HMAC-SHA256 Credential=test/20260101/us-east-1/lambda/aws4_request, \
+                    SignedHeaders=host, Signature=0";
+        let lambda = |path: &str, body: Value| {
+            let h = [("authorization", auth), JSON];
+            ok(s, "POST", path, &h, &body.to_string())
+        };
+        lambda(
+            "/2015-03-31/functions",
+            json!({"FunctionName": "f", "Runtime": "python3.12", "Handler": "app.handler",
+                   "Timeout": 90, "Role": "arn:aws:iam::000000000000:role/r",
+                   "Code": {"ZipFile": base64::engine::general_purpose::STANDARD.encode(zip)}}),
+        );
+        lambda(
+            "/2015-03-31/event-source-mappings",
+            json!({"FunctionName": "f",
+                   "EventSourceArn": "arn:aws:sqs:us-east-1:000000000000:q"}),
+        );
+        sqs(
+            "SendMessage",
+            json!({"QueueUrl": queue["QueueUrl"], "MessageBody": "m"}),
+        );
+    });
+    // The function is pointed at the instance that runs it, not the one that made the mapping.
+    let line = format!("POST /{} ", server.port);
+    let hits = sink.hits.lock().unwrap();
+    assert!(
+        hits.iter().any(|h| h.0 == 200 && h.1.starts_with(&line)),
+        "{hits:?}"
+    );
+}
+
+const WORKFLOWS: &str = "/v1/projects/p/locations/us-central1/workflows";
+
+fn call_from_a_workflow(server: &Server, url: &str) {
+    let source = format!(
+        "main:\n  steps:\n    - call:\n        call: http.post\n        args:\n          url: {url}\n"
+    );
+    let path = format!("{WORKFLOWS}?workflowId=w");
+    send_json(server, "POST", &path, json!({"sourceContents": source}));
+    let path = format!("{WORKFLOWS}/w/executions");
+    send_json(server, "POST", &path, json!({}));
+}
+
+#[test]
+fn a_workflow_call_is_made_again_after_a_restart() {
+    resumes("workflow", call_from_a_workflow);
+}
+
+#[test]
+fn a_workflow_call_is_made_again_when_its_state_is_loaded() {
+    let t = Tmp::new("reloaded");
+    let sink = Sink::new(0);
+    let server = Server::start(&t.0, &[]);
+    call_from_a_workflow(&server, &sink.url);
+    sink.wait(0, &server);
+    let state = export(&server);
+    sink.answer(200);
+    // The call in flight belonged to the state this replaces.
+    import(&server, &state);
+    sink.wait(200, &server);
+}
+
+fn query(server: &Server, service: &str, params: &[(&str, &str)]) -> Value {
+    let auth = format!(
+        "AWS4-HMAC-SHA256 Credential=test/20240101/us-east-1/{service}/aws4_request, \
+         SignedHeaders=host, Signature=0"
+    );
+    let body: Vec<String> = params
+        .iter()
+        .map(|(k, v)| {
+            let v: String = v.bytes().map(|b| format!("%{b:02X}")).collect();
+            format!("{k}={v}")
+        })
+        .collect();
+    let headers = [
+        ("content-type", "application/x-www-form-urlencoded"),
+        ("authorization", auth.as_str()),
+    ];
+    ok(server, "POST", "/", &headers, &body.join("&"))
+}
+
+fn queues(server: &Server) -> usize {
+    let headers = [
+        ("content-type", "application/x-amz-json-1.0"),
+        ("x-amz-target", "AmazonSQS.ListQueues"),
+    ];
+    let listed = ok(server, "POST", "/", &headers, "{}");
+    listed["QueueUrls"].as_array().map_or(0, Vec::len)
+}
+
+fn until(server: &Server, what: &str, done: impl Fn() -> bool) {
+    let deadline = Instant::now() + Duration::from_secs(40);
+    while !done() {
+        assert!(Instant::now() < deadline, "{what}: {}", server.log());
+        std::thread::sleep(Duration::from_millis(20));
+    }
+}
+
+#[test]
+fn a_stack_operation_carries_on_after_a_restart() {
+    let t = Tmp::new("stack");
+    let server = Server::start(&t.0, &[]);
+    query(&server, "sns", &[("Action", "CreateTopic"), ("Name", "t")]);
+    // Nobody answers the custom resource, so the stack rolls back when it times out.
+    let template = json!({"Resources": {
+        "Q": {"Type": "AWS::SQS::Queue"},
+        "C": {"Type": "Custom::Never", "DependsOn": "Q", "Properties": {
+            "ServiceToken": "arn:aws:sns:us-east-1:000000000000:t", "ServiceTimeout": "3"}}
+    }});
+    query(
+        &server,
+        "cloudformation",
+        &[
+            ("Action", "CreateStack"),
+            ("StackName", "s"),
+            ("TemplateBody", &template.to_string()),
+        ],
+    );
+    until(&server, "no queue", || queues(&server) == 1);
+    server.stop();
+
+    // No request reaches CloudFormation from here on.
+    let server = Server::start(&t.0, &[]);
+    until(&server, "not rolled back", || queues(&server) == 0);
+}
+
+fn export(server: &Server) -> String {
+    let v = ok(server, "GET", "/_mcle/state/export", &[], "");
+    v.to_string()
+}
+
+fn import(server: &Server, state: &str) {
+    ok(server, "POST", "/_mcle/state/import", &[JSON], state);
+}
+
+#[test]
+fn loading_state_twice_dispatches_a_task_once() {
+    let t = Tmp::new("twice");
+    let sink = Sink::new(200);
+    let server = Server::start(&t.0, &[]);
+    create_task(&server, &sink.url, Some(Duration::from_secs(3)));
+    let state = export(&server);
+    import(&server, &state);
+    import(&server, &state);
+    sink.wait(200, &server);
+    std::thread::sleep(Duration::from_secs(1));
+    assert_eq!(sink.count(200), 1, "{}", server.log());
+}
+
+#[test]
+fn work_of_replaced_state_stops() {
+    let t = Tmp::new("replaced");
+    let sink = Sink::new(500);
+    let server = Server::start(&t.0, &[]);
+    let empty = export(&server);
+    send_json(&server, "PUT", "/v1/projects/p/topics/t", json!({}));
+    let sub = json!({"topic": "projects/p/topics/t", "pushConfig": {"pushEndpoint": sink.url},
+                     "retryPolicy": {"minimumBackoff": "5s"}});
+    send_json(&server, "PUT", "/v1/projects/p/subscriptions/s", sub);
+    let message = json!({"messages": [{"data": "aGk="}]});
+    send_json(&server, "POST", "/v1/projects/p/topics/t:publish", message);
+    sink.wait(500, &server);
+    import(&server, &empty);
+    let seen = sink.count(500);
+    // Past the retries that were still to come, at 0.5 and 1 seconds.
+    std::thread::sleep(Duration::from_secs(3));
+    assert_eq!(sink.count(500), seen, "{}", server.log());
 }
 
 #[test]

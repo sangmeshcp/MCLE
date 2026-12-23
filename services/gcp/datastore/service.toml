@@ -18,33 +18,41 @@ level = "L0"
 plane = "data"
 
 [ops."projects.lookup"]
+iam_action = "datastore.entities.get"
 custom = true
 level = "L2"
 
 [ops."projects.commit"]
+iam_action = "datastore.entities.update"
 custom = true
 level = "L2"
 
 [ops."projects.allocateIds"]
+iam_action = "datastore.entities.allocateIds"
 custom = true
 level = "L2"
 
 [ops."projects.reserveIds"]
+iam_action = "datastore.entities.allocateIds"
 custom = true
 level = "L2"
 
 [ops."projects.beginTransaction"]
+iam_action = "datastore.databases.get"
 custom = true
 level = "L2"
 
 [ops."projects.rollback"]
+iam_action = "datastore.databases.get"
 custom = true
 level = "L2"
 
 [ops."projects.runQuery"]
+iam_action = "datastore.entities.list"
 custom = true
 level = "L2"
 
 [ops."projects.runAggregationQuery"]
+iam_action = "datastore.entities.list"
 custom = true
 level = "L2"

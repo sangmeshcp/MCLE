@@ -5,6 +5,7 @@ pub mod gen;
 
 use mcle_cloud_oci::ocid::{self, defaults, Kind, Ocids};
 use mcle_engine_pubsub::{relay, Push, Pusher, Retry};
+use mcle_sdk::SandboxId;
 use mcle_sdk::{
     Body, CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, ServiceFacade, ServiceManifest,
@@ -32,7 +33,7 @@ pub struct Notifications {
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     let f = Arc::new(Notifications {
         ocids: Ocids::new(host),
-        pusher: Pusher::new(host),
+        pusher: Pusher::new(host, "ons"),
     });
     let handler = f.clone();
     relay::on(host, "ons", "oci:ons:Publish", move |ctx, input| {
@@ -225,6 +226,10 @@ impl ServiceFacade for Notifications {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.pusher.restored(sandboxes);
     }
 
     async fn dispatch(

@@ -1,8 +1,10 @@
 #![forbid(unsafe_code)]
 
 pub mod apigw;
+mod arn;
 pub mod authz;
 pub mod cbor;
+mod compound;
 pub mod egress;
 pub mod http_event;
 pub mod keys;
@@ -52,7 +54,11 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::Header("x-amz-target"),
     DetectionRule::PathPrefix("/latest/"),
     DetectionRule::PathPrefix(apigw::PREFIX),
+    DetectionRule::PathPrefix(CFN_RESPONSE),
 ];
+
+/// Path of the one-time URLs that custom resource handlers answer CloudFormation on.
+const CFN_RESPONSE: &str = "/_aws-cfn-response/";
 
 pub fn default_code(kind: ErrorKind) -> &'static str {
     match kind {
@@ -65,24 +71,6 @@ pub fn default_code(kind: ErrorKind) -> &'static str {
         ErrorKind::Throttled => "ThrottlingException",
         ErrorKind::NotImplemented => "NotImplementedException",
         ErrorKind::Internal => "InternalFailure",
-    }
-}
-
-/// The ARN AWS names in errors for a resource the request identified by name or URL.
-fn resource_arn(service: &str, scope: &Scope, r: &str) -> String {
-    let (account, region) = match scope {
-        Scope::Aws { account, region } => (account.as_str(), region.as_str()),
-        _ => ("", ""),
-    };
-    match service {
-        _ if r.starts_with("arn:") || r == "*" => r.to_string(),
-        "s3" => format!("arn:aws:s3:::{r}"),
-        "sqs" => format!(
-            "arn:aws:sqs:{region}:{account}:{}",
-            r.rsplit('/').next().unwrap_or(r)
-        ),
-        "kms" if !r.starts_with("alias/") => format!("arn:aws:kms:{region}:{account}:key/{r}"),
-        _ => r.to_string(),
     }
 }
 
@@ -99,6 +87,18 @@ fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<
     } else {
         format!(" because {reason}")
     };
+    let (mut action, mut resource) = (s("action"), compound::base(s("action"), s("resource")));
+    let mut why = why;
+    if let Some((role, inner)) = reason
+        .strip_prefix("iam:PassRole on ")
+        .and_then(|r| r.split_once(": "))
+    {
+        (action, resource) = ("iam:PassRole", role);
+        why = match inner.strip_prefix("explicit deny") {
+            Some(r) => format!(" with an explicit deny{r}"),
+            None => format!(" because {inner}"),
+        };
+    }
     let code = match protocol {
         "awsQuery" | "restXml" | "ec2Query" => "AccessDenied",
         _ => "AccessDeniedException",
@@ -107,8 +107,8 @@ fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<
         CloudError::access_denied(format!(
             "User: {} is not authorized to perform: {} on resource: {}{why}",
             s("principal"),
-            s("action"),
-            resource_arn(service, &ctx.scope, s("resource"))
+            action,
+            arn::resource_arn(action, &ctx.scope, resource).unwrap_or_else(|| "*".into())
         ))
         .with_code(code)
         // JSON services that keep their query error codes for older clients.
@@ -222,6 +222,8 @@ impl CloudAdapter for AwsAdapter {
                 Some("httpendpoints")
             } else if head.path.starts_with(apigw::PREFIX) {
                 Some(apigw::DATA_SERVICE)
+            } else if head.path.starts_with(CFN_RESPONSE) {
+                Some("cloudformation")
             } else if is_classic_elb(head, body) {
                 // Classic ELB shares `elasticloadbalancing` with ELBv2, which must not
                 // answer for it.

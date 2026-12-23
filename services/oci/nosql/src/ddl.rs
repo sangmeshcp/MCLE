@@ -227,6 +227,9 @@ pub fn ty(p: &mut P) -> Result<Ty, String> {
         "BINARY" => {
             if p.eat("(") {
                 while !p.eat(")") {
+                    if p.peek().is_none() {
+                        return Err("Expected ) after BINARY(".into());
+                    }
                     p.i += 1;
                 }
             }
@@ -245,7 +248,7 @@ pub fn ty(p: &mut P) -> Result<Ty, String> {
         }
         "ARRAY" | "MAP" => {
             p.expect("(")?;
-            let inner = Box::new(ty(p)?);
+            let inner = Box::new(p.nested(ty)?);
             p.expect(")")?;
             if w == "ARRAY" {
                 Ty::Array(inner)
@@ -258,7 +261,7 @@ pub fn ty(p: &mut P) -> Result<Ty, String> {
             let mut f = Vec::new();
             loop {
                 let n = p.ident()?;
-                f.push((n, ty(p)?));
+                f.push((n, p.nested(ty)?));
                 if !p.eat(",") {
                     break;
                 }

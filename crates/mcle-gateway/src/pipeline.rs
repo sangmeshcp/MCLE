@@ -9,8 +9,9 @@ use mcle_core::sandbox::ACCESS_KEY_PREFIX;
 use mcle_sdk::io::RequestHead;
 use mcle_sdk::util::parse_query;
 use mcle_sdk::{
-    AuthzRequest, Body, CloudAdapter, CloudError, FidelityLevel, OpInput, OpMeta, OpOutput, Plane,
-    RequestContext, ResourceExtractor, SandboxId, Scope, ServiceFacade,
+    AuthzRequest, Body, CloudAdapter, CloudError, FidelityLevel, MessageSink, MessageSource,
+    OpInput, OpMeta, OpOutput, Plane, RequestContext, ResourceExtractor, SandboxId, Scope,
+    ServiceFacade, DEPTH_HEADER,
 };
 use std::sync::Arc;
 
@@ -146,7 +147,7 @@ fn resource_of(meta: &OpMeta, input: &OpInput, scope: &Scope) -> Option<String> 
 }
 
 /// The caller's address: the first `X-Forwarded-For` hop, else the TCP peer.
-fn source_ip(head: &RequestHead, peer: std::net::IpAddr) -> String {
+pub(crate) fn source_ip(head: &RequestHead, peer: std::net::IpAddr) -> String {
     head.header("x-forwarded-for")
         .and_then(|v| v.split(',').next())
         .map(|v| v.trim().to_string())
@@ -154,7 +155,11 @@ fn source_ip(head: &RequestHead, peer: std::net::IpAddr) -> String {
         .unwrap_or_else(|| peer.to_string())
 }
 
-fn resolve_sandbox(gw: &Gateway, head: &RequestHead, access_key: Option<&str>) -> SandboxId {
+pub(crate) fn resolve_sandbox(
+    gw: &Gateway,
+    head: &RequestHead,
+    access_key: Option<&str>,
+) -> SandboxId {
     if let Some(h) = head.header("x-mcle-sandbox") {
         return SandboxId(h.to_string());
     }
@@ -166,31 +171,29 @@ fn resolve_sandbox(gw: &Gateway, head: &RequestHead, access_key: Option<&str>) -
     SandboxId::default()
 }
 
-fn is_grpc(head: &RequestHead) -> bool {
-    head.header("content-type").is_some_and(|ct| {
-        ct.strip_prefix("application/grpc")
-            .is_some_and(|rest| rest.is_empty() || rest.starts_with(['+', ';']))
-    })
+/// A request's outcome before the cloud adapter renders it for a transport.
+pub(crate) enum Executed {
+    /// No adapter or service claims the request, so there is no cloud to render for.
+    Unclaimed(String),
+    Done(Box<Done>),
 }
 
-/// A trailers-only response: HTTP 200 with the status in the headers and no body.
-fn grpc_unimplemented(method: &str) -> OpOutput {
-    let message = format!(
-        "MCLE does not implement gRPC ({method}); use the client's REST transport with this \
-         endpoint, and unset any *_EMULATOR_HOST variable, which forces gRPC; fidelity L0"
-    );
-    // `grpc-message` is percent-encoded UTF-8.
-    let encoded: String = message
-        .bytes()
-        .map(|b| match b {
-            b' '..=b'~' if b != b'%' => char::from(b).to_string(),
-            _ => format!("%{b:02X}"),
-        })
-        .collect();
-    OpOutput::empty(200)
-        .with_header("content-type", "application/grpc")
-        .with_header("grpc-status", "12")
-        .with_header("grpc-message", &encoded)
+pub(crate) struct Done {
+    pub adapter: Arc<dyn CloudAdapter>,
+    pub ctx: RequestContext,
+    pub result: Result<OpOutput, CloudError>,
+}
+
+/// A routed operation: what any caller of a service needs to supply, whether the call came
+/// over the network or from inside the emulator.
+pub(crate) struct Call<'a> {
+    pub ctx: &'a RequestContext,
+    pub service: &'a Arc<dyn ServiceFacade>,
+    pub op: mcle_sdk::OpId,
+    pub input: OpInput,
+    pub source_ip: String,
+    /// Set for internal calls, see [`CoverageEntry::via`].
+    pub via: Option<String>,
 }
 
 pub(crate) async fn handle(
@@ -200,40 +203,131 @@ pub(crate) async fn handle(
     secure: bool,
     peer: std::net::IpAddr,
 ) -> Response<Full<Bytes>> {
+    match execute(gw, head, raw, secure, peer).await {
+        Executed::Unclaimed(message) => crate::internal::plain(404, &message),
+        Executed::Done(done) => {
+            let Done {
+                adapter,
+                ctx,
+                result,
+            } = *done;
+            let out = match result {
+                Ok(o) => adapter.render_output(&ctx, &ctx.protocol, o),
+                Err(e) => adapter.render_error(&ctx, &ctx.protocol, &e),
+            };
+            to_response(out, adapter.request_id_header(), &ctx.request_id)
+        }
+    }
+}
+
+pub(crate) struct Routed {
+    pub best: Option<(Arc<dyn ServiceFacade>, mcle_sdk::route::RouteHit)>,
+    pub label: Option<String>,
+    pub hint: Option<String>,
+}
+
+/// The service and operation a request addresses. `Err` names a pinned service nothing
+/// installed answers to.
+pub(crate) fn route(
+    gw: &Gateway,
+    adapter: &dyn CloudAdapter,
+    head: &RequestHead,
+    body: &serde_json::Value,
+    query: &[(String, String)],
+) -> Result<Routed, String> {
+    let mut rreq = adapter.route_request(head, body);
+    rreq.query_keys
+        .extend(query.iter().map(|(k, _)| k.as_str()));
+    let mut best: Option<(Arc<dyn ServiceFacade>, mcle_sdk::route::RouteHit)> = None;
+    let cloud_services: Vec<_> = gw
+        .plugins
+        .services
+        .iter()
+        .filter(|s| s.manifest().cloud == adapter.cloud())
+        .collect();
+    let pinned = head.header("x-mcle-pinned-service");
+    if let Some(p) = pinned {
+        if !cloud_services
+            .iter()
+            .any(|s| s.manifest().signing_name.eq_ignore_ascii_case(p))
+        {
+            return Err(format!("MCLE: no service \"{p}\" is installed"));
+        }
+    }
+    // A hint no installed service answers to leaves nothing to route: a neighbour must
+    // not answer for it (RFC 0006).
+    let hinted = pinned.or(rreq.service_hint);
+    for svc in cloud_services
+        .into_iter()
+        .filter(|s| hinted.is_none_or(|h| s.manifest().signing_name.eq_ignore_ascii_case(h)))
+    {
+        if let Some(hit) = svc.routes().find(&rreq) {
+            if best.as_ref().is_none_or(|(_, b)| hit.score > b.score) {
+                best = Some((svc.clone(), hit));
+            }
+        }
+    }
+    Ok(Routed {
+        best,
+        label: rreq.target.or(rreq.action).map(str::to_string),
+        hint: rreq.service_hint.map(str::to_string),
+    })
+}
+
+/// The coverage entry for a call no installed service handles.
+pub(crate) fn unrouted_entry(
+    ctx: &RequestContext,
+    service: String,
+    op: String,
+    status: u16,
+) -> CoverageEntry {
+    CoverageEntry {
+        request_id: ctx.request_id.clone(),
+        sandbox: ctx.sandbox.0.clone(),
+        cloud: ctx.cloud.to_string(),
+        service,
+        op,
+        level: FidelityLevel::L0,
+        plane: Plane::Data,
+        outcome: "NotImplemented".into(),
+        status,
+        iam: "n/a".into(),
+        fault: None,
+        via: None,
+    }
+}
+
+/// Detects the cloud, authenticates and routes a request, then [`invoke`]s it.
+pub(crate) async fn execute(
+    gw: &Arc<Gateway>,
+    head: RequestHead,
+    raw: Bytes,
+    secure: bool,
+    peer: std::net::IpAddr,
+) -> Executed {
+    match crate::detect::detect(&gw.plugins.adapters, &head) {
+        Some(adapter) => execute_for(gw, adapter, head, raw, secure, peer).await,
+        None => Executed::Unclaimed("MCLE: no enabled cloud adapter matches this request".into()),
+    }
+}
+
+/// [`execute`] for a request whose cloud is already known.
+pub(crate) async fn execute_for(
+    gw: &Arc<Gateway>,
+    adapter: Arc<dyn CloudAdapter>,
+    head: RequestHead,
+    raw: Bytes,
+    secure: bool,
+    peer: std::net::IpAddr,
+) -> Executed {
     let started = std::time::Instant::now();
     let request_id = gw.host.ids.uuid().to_string();
-    let Some(adapter) = crate::detect::detect(&gw.plugins.adapters, &head) else {
-        return crate::internal::plain(404, "MCLE: no enabled cloud adapter matches this request");
-    };
     let mut head = head;
-    head.headers.retain(|(k, _)| k != "x-mcle-pinned-service");
+    head.headers
+        .retain(|(k, _)| k != "x-mcle-pinned-service" && k != DEPTH_HEADER);
     let head = adapter.normalize_head(head);
     let principal = adapter.principal(&head);
     let sandbox = resolve_sandbox(gw, &head, principal.access_key.as_deref());
-    // No service speaks gRPC, and its framing must not reach a cloud's body parser.
-    if is_grpc(&head) {
-        let method = head.path.trim_start_matches('/');
-        let (service, op) = method.rsplit_once('/').unwrap_or(("<unknown>", method));
-        let entry = CoverageEntry {
-            request_id: request_id.clone(),
-            sandbox: sandbox.0.clone(),
-            cloud: adapter.cloud().to_string(),
-            service: service.to_string(),
-            op: op.to_string(),
-            level: FidelityLevel::L0,
-            plane: Plane::Data,
-            outcome: "NotImplemented".into(),
-            status: 200,
-            iam: "n/a".into(),
-            fault: None,
-        };
-        gw.record(entry, &principal.id, None, started);
-        return to_response(
-            grpc_unimplemented(method),
-            adapter.request_id_header(),
-            &request_id,
-        );
-    }
     let api_version = adapter.api_version(&head);
     let base_ctx = |service: &str, op: &str, scope: Scope, protocol: &str| RequestContext {
         request_id: request_id.clone(),
@@ -247,60 +341,23 @@ pub(crate) async fn handle(
         protocol: protocol.to_string(),
         api_version: api_version.clone(),
     };
+    let done = |ctx, result| {
+        Executed::Done(Box::new(Done {
+            adapter: adapter.clone(),
+            ctx,
+            result,
+        }))
+    };
     let body = match adapter.parse_body(&head, &raw) {
         Ok(b) => b,
-        Err(e) => {
-            let ctx = base_ctx("", "", fallback_scope(&*adapter), "");
-            return to_response(
-                adapter.render_error(&ctx, "", &e),
-                adapter.request_id_header(),
-                &request_id,
-            );
-        }
+        Err(e) => return done(base_ctx("", "", fallback_scope(&*adapter), ""), Err(e)),
     };
     let query = parse_query(&head.query);
-    let (best, route_label, hint) = {
-        let mut rreq = adapter.route_request(&head, &body);
-        rreq.query_keys
-            .extend(query.iter().map(|(k, _)| k.as_str()));
-        let mut best: Option<(Arc<dyn ServiceFacade>, mcle_sdk::route::RouteHit)> = None;
-        let cloud_services: Vec<_> = gw
-            .plugins
-            .services
-            .iter()
-            .filter(|s| s.manifest().cloud == adapter.cloud())
-            .collect();
-        let pinned = head.header("x-mcle-pinned-service");
-        if let Some(p) = pinned {
-            if !cloud_services
-                .iter()
-                .any(|s| s.manifest().signing_name.eq_ignore_ascii_case(p))
-            {
-                return crate::internal::plain(
-                    404,
-                    &format!("MCLE: no service \"{p}\" is installed"),
-                );
-            }
-        }
-        // A hint no installed service answers to leaves nothing to route: a neighbour must
-        // not answer for it (RFC 0006).
-        let hinted = pinned.or(rreq.service_hint);
-        for svc in cloud_services
-            .into_iter()
-            .filter(|s| hinted.is_none_or(|h| s.manifest().signing_name.eq_ignore_ascii_case(h)))
-        {
-            if let Some(hit) = svc.routes().find(&rreq) {
-                if best.as_ref().is_none_or(|(_, b)| hit.score > b.score) {
-                    best = Some((svc.clone(), hit));
-                }
-            }
-        }
-        (
-            best,
-            rreq.target.or(rreq.action).map(str::to_string),
-            rreq.service_hint.map(str::to_string),
-        )
+    let Routed { best, label, hint } = match route(gw, &*adapter, &head, &body, &query) {
+        Ok(r) => r,
+        Err(unclaimed) => return Executed::Unclaimed(unclaimed),
     };
+    let route_label = label;
     let input_base = OpInput {
         method: head.method.clone(),
         path: head.path.clone(),
@@ -323,109 +380,175 @@ pub(crate) async fn handle(
                 head.method, head.path, route_label
             ),
         );
-        let entry = CoverageEntry {
-            request_id: request_id.clone(),
-            sandbox: sandbox.0.clone(),
-            cloud: adapter.cloud().to_string(),
-            service,
-            op: op_name,
-            level: FidelityLevel::L0,
-            plane: Plane::Data,
-            outcome: "NotImplemented".into(),
-            status: err.http_status,
-            iam: "n/a".into(),
-            fault: None,
-        };
+        let entry = unrouted_entry(&ctx, service, op_name, err.http_status);
         gw.record(entry, &principal.id, None, started);
-        return to_response(
-            adapter.render_error(&ctx, &protocol, &err),
-            adapter.request_id_header(),
-            &request_id,
-        );
+        return done(ctx, Err(err));
     };
     let meta = svc.op_meta(hit.op);
     let manifest = svc.manifest();
     let protocol = adapter.request_protocol(&head, manifest.protocol);
-    let protocol = protocol.as_str();
     let input = OpInput {
         path_params: hit.params,
         ..input_base
     };
     let scope = adapter.scope(&head, &principal, &input);
-    let ctx = base_ctx(manifest.name, meta.name, scope.clone(), protocol);
-    let resource = resource_of(meta, &input, &scope);
-    tracing::debug!(cloud = %ctx.cloud, service = manifest.name, op = meta.name, sandbox = %sandbox, "dispatch");
-
-    let skip_iam = meta.iam_action.0.is_empty() || meta.iam_action.0.starts_with("none:");
-    let outcome = if skip_iam {
-        mcle_iam::Outcome {
-            decision: mcle_sdk::Decision::Allow { matched: vec![] },
-            blocked: false,
-            label: "n/a".into(),
-        }
-    } else {
-        gw.iam.authorize(
-            &request_id,
-            AuthzRequest {
-                cloud: adapter.cloud(),
-                principal: principal.clone(),
-                action: meta.iam_action.0.to_string(),
-                resource: resource.clone(),
-                scope,
-                context: [
-                    ("mcle:sandbox".to_string(), sandbox.0.clone()),
-                    ("mcle:service".to_string(), manifest.name.to_string()),
-                    ("mcle:source-ip".to_string(), source_ip(&head, peer)),
-                ]
-                .into_iter()
-                .collect(),
-            },
-        )
+    let ctx = base_ctx(manifest.name, meta.name, scope, &protocol);
+    let call = Call {
+        ctx: &ctx,
+        service: &svc,
+        op: hit.op,
+        input,
+        source_ip: source_ip(&head, peer),
+        via: None,
     };
+    let result = invoke(gw, call, started).await;
+    done(ctx, result)
+}
+
+/// IAM, faults, layers, dispatch, coverage and the request log for one routed operation.
+pub(crate) async fn invoke(
+    gw: &Gateway,
+    call: Call<'_>,
+    started: std::time::Instant,
+) -> Result<OpOutput, CloudError> {
+    let Call {
+        ctx,
+        service,
+        op,
+        input,
+        source_ip,
+        via,
+    } = call;
+    let meta = service.op_meta(op);
+    let resource = resource_of(meta, &input, &ctx.scope);
+    tracing::debug!(cloud = %ctx.cloud, service = %ctx.service, op = meta.name, sandbox = %ctx.sandbox, "dispatch");
+
+    let (iam, denied) = authorize(gw, ctx, meta, resource.as_deref(), &source_ip);
     let mut fault_label = None;
     let mut injected_error = false;
-    let result: Result<OpOutput, CloudError> = if outcome.blocked {
-        let reason = match &outcome.decision {
-            mcle_sdk::Decision::Deny { reason, .. } => reason.clone(),
-            _ => String::new(),
-        };
-        Err(CloudError::access_denied(format!(
-            "User: {} is not authorized to perform: {} on resource: {}",
-            principal.id,
-            meta.iam_action.0,
-            resource.as_deref().unwrap_or("*")
-        ))
-        .with_details(serde_json::json!({"iamDenied": {
-            "principal": principal.id,
-            "action": meta.iam_action.0,
-            "resource": resource.as_deref().unwrap_or("*"),
-            "reason": reason,
-            "requestId": request_id,
-        }})))
-    } else {
-        let fault = gw.faults.check(FaultKey {
-            cloud: adapter.cloud().as_str(),
-            service: manifest.name,
-            op: meta.name,
-            resource: resource.as_deref().unwrap_or(""),
-            principal: &principal.id,
-        });
-        let mut injected = None;
-        if let Some(f) = fault {
-            fault_label = Some(f.label.clone());
-            if f.latency_ms > 0 {
-                tokio::time::sleep(std::time::Duration::from_millis(f.latency_ms)).await;
+    let result = match denied {
+        Some(e) => Err(e),
+        None => {
+            let mut injected = None;
+            if let Some(f) = check_fault(gw, ctx, meta, resource.as_deref()) {
+                fault_label = Some(f.label.clone());
+                if f.latency_ms > 0 {
+                    tokio::time::sleep(std::time::Duration::from_millis(f.latency_ms)).await;
+                }
+                injected = f.error;
             }
-            injected = f.error;
-        }
-        injected_error = injected.is_some();
-        match injected {
-            Some(e) => Err(e),
-            None => run_layers_and_dispatch(gw, &ctx, meta, &*svc, hit.op, input).await,
+            injected_error = injected.is_some();
+            match injected {
+                Some(e) => Err(e),
+                None => run_layers_and_dispatch(gw, ctx, meta, &**service, op, input).await,
+            }
         }
     };
-    let (status, outcome_label) = match &result {
-        Ok(o) => (o.status, "ok".to_string()),
+    record(
+        gw,
+        Recorded {
+            ctx,
+            meta,
+            resource: resource.as_deref(),
+            iam,
+            fault: fault_label,
+            injected_error,
+            via,
+        },
+        match &result {
+            Ok(o) => Ok(o.status),
+            Err(e) => Err(e),
+        },
+        started,
+    );
+    result
+}
+
+/// The IAM decision for one operation on one resource: the coverage label, and the error to
+/// answer with when the call is blocked.
+pub(crate) fn authorize(
+    gw: &Gateway,
+    ctx: &RequestContext,
+    meta: &'static OpMeta,
+    resource: Option<&str>,
+    source_ip: &str,
+) -> (String, Option<CloudError>) {
+    if meta.iam_action.0.is_empty() || meta.iam_action.0.starts_with("none:") {
+        return ("n/a".into(), None);
+    }
+    let outcome = gw.iam.authorize(
+        &ctx.request_id,
+        AuthzRequest {
+            cloud: ctx.cloud.clone(),
+            principal: ctx.principal.clone(),
+            action: meta.iam_action.0.to_string(),
+            resource: resource.map(str::to_string),
+            scope: ctx.scope.clone(),
+            context: [
+                ("mcle:sandbox".to_string(), ctx.sandbox.0.clone()),
+                ("mcle:service".to_string(), ctx.service.clone()),
+                ("mcle:source-ip".to_string(), source_ip.to_string()),
+            ]
+            .into_iter()
+            .collect(),
+        },
+    );
+    if !outcome.blocked {
+        return (outcome.label, None);
+    }
+    let reason = match &outcome.decision {
+        mcle_sdk::Decision::Deny { reason, .. } => reason.clone(),
+        _ => String::new(),
+    };
+    let resource = resource.unwrap_or("*");
+    let error = CloudError::access_denied(format!(
+        "User: {} is not authorized to perform: {} on resource: {resource}",
+        ctx.principal.id, meta.iam_action.0,
+    ))
+    .with_details(serde_json::json!({"iamDenied": {
+        "principal": ctx.principal.id,
+        "action": meta.iam_action.0,
+        "resource": resource,
+        "reason": reason,
+        "requestId": ctx.request_id,
+    }}));
+    (outcome.label, Some(error))
+}
+
+pub(crate) fn check_fault(
+    gw: &Gateway,
+    ctx: &RequestContext,
+    meta: &'static OpMeta,
+    resource: Option<&str>,
+) -> Option<mcle_core::faults::FaultAction> {
+    gw.faults.check(FaultKey {
+        cloud: ctx.cloud.as_str(),
+        service: &ctx.service,
+        op: meta.name,
+        resource: resource.unwrap_or(""),
+        principal: &ctx.principal.id,
+    })
+}
+
+pub(crate) struct Recorded<'a> {
+    pub ctx: &'a RequestContext,
+    pub meta: &'static OpMeta,
+    pub resource: Option<&'a str>,
+    pub iam: String,
+    pub fault: Option<String>,
+    pub injected_error: bool,
+    pub via: Option<String>,
+}
+
+/// Adds one call to coverage and the request log. `result` is the success status or the error.
+pub(crate) fn record(
+    gw: &Gateway,
+    r: Recorded<'_>,
+    result: Result<u16, &CloudError>,
+    started: std::time::Instant,
+) {
+    let (status, outcome_label) = match result {
+        Ok(status) => (status, "ok".to_string()),
         Err(e) => (
             e.http_status,
             if e.code.is_empty() {
@@ -437,34 +560,249 @@ pub(crate) async fn handle(
     };
     // A call that was refused as not implemented is a gap even on an L1 or L2 operation;
     // an injected fault of the same kind is not.
-    let unimplemented = !injected_error
-        && matches!(&result, Err(e) if e.kind == mcle_sdk::error::ErrorKind::NotImplemented);
+    let unimplemented = !r.injected_error
+        && matches!(result, Err(e) if e.kind == mcle_sdk::error::ErrorKind::NotImplemented);
     let entry = CoverageEntry {
-        request_id: request_id.clone(),
-        sandbox: sandbox.0.clone(),
-        cloud: adapter.cloud().to_string(),
-        service: manifest.name.to_string(),
-        op: meta.name.to_string(),
+        request_id: r.ctx.request_id.clone(),
+        sandbox: r.ctx.sandbox.0.clone(),
+        cloud: r.ctx.cloud.to_string(),
+        service: r.ctx.service.clone(),
+        op: r.meta.name.to_string(),
         level: if unimplemented {
             FidelityLevel::L0
         } else {
-            meta.level
+            r.meta.level
         },
-        plane: meta.plane,
+        plane: r.meta.plane,
         outcome: outcome_label,
         status,
-        iam: outcome.label,
-        fault: fault_label,
+        iam: r.iam,
+        fault: r.fault,
+        via: r.via,
     };
-    let logged = resource
-        .as_deref()
-        .filter(|_| !crate::requests::extracts_secret(&meta.resource));
-    gw.record(entry, &principal.id, logged, started);
-    let out = match result {
-        Ok(o) => adapter.render_output(&ctx, protocol, o),
-        Err(e) => adapter.render_error(&ctx, protocol, &e),
+    let logged = r
+        .resource
+        .filter(|_| !crate::requests::extracts_secret(&r.meta.resource));
+    gw.record(entry, &r.ctx.principal.id, logged, started);
+}
+
+/// A stream about to open: its context still to be built from the first message.
+pub(crate) struct StreamCall {
+    pub adapter: Arc<dyn CloudAdapter>,
+    pub service: Arc<dyn ServiceFacade>,
+    pub op: mcle_sdk::OpId,
+    /// Metadata of the call.
+    pub head: RequestHead,
+    pub request_id: String,
+    pub secure: bool,
+    pub peer: std::net::IpAddr,
+}
+
+/// Outbound messages pass the fault rules before they reach the wire.
+struct FaultedSink<'a> {
+    gw: &'a Gateway,
+    ctx: &'a RequestContext,
+    meta: &'static OpMeta,
+    resource: Option<&'a str>,
+    inner: &'a mut dyn MessageSink,
+    fault: &'a mut Option<String>,
+    injected_error: &'a mut bool,
+}
+
+#[async_trait::async_trait]
+impl MessageSink for FaultedSink<'_> {
+    async fn send(&mut self, message: serde_json::Value) -> Result<(), CloudError> {
+        if let Some(f) = check_fault(self.gw, self.ctx, self.meta, self.resource) {
+            *self.fault = Some(f.label.clone());
+            if f.latency_ms > 0 {
+                tokio::time::sleep(std::time::Duration::from_millis(f.latency_ms)).await;
+            }
+            if let Some(e) = f.error {
+                *self.injected_error = true;
+                return Err(e);
+            }
+        }
+        self.inner.send(message).await
+    }
+}
+
+/// Messages that must keep naming the resource the stream was authorized for.
+struct PinnedSource<'a> {
+    meta: &'static OpMeta,
+    scope: &'a Scope,
+    resource: Option<&'a str>,
+    first: Option<serde_json::Value>,
+    inner: &'a mut dyn MessageSource,
+}
+
+fn message_resource(meta: &OpMeta, body: &serde_json::Value, scope: &Scope) -> Option<String> {
+    let input = OpInput {
+        body: body.clone(),
+        ..OpInput::default()
     };
-    to_response(out, adapter.request_id_header(), &request_id)
+    resource_of(meta, &input, scope).filter(|r| !r.is_empty())
+}
+
+#[async_trait::async_trait]
+impl MessageSource for PinnedSource<'_> {
+    async fn recv(&mut self) -> Option<Result<serde_json::Value, CloudError>> {
+        if let Some(first) = self.first.take() {
+            return Some(Ok(first));
+        }
+        let message = match self.inner.recv().await? {
+            Ok(m) => m,
+            Err(e) => return Some(Err(e)),
+        };
+        match message_resource(self.meta, &message, self.scope) {
+            Some(named) if self.resource.is_some_and(|r| r != named) => {
+                Some(Err(CloudError::invalid(format!(
+                    "a stream cannot move to another resource ({named})"
+                ))))
+            }
+            _ => Some(Ok(message)),
+        }
+    }
+}
+
+/// How a stream ended, for the adapter to render.
+pub(crate) struct StreamEnd {
+    pub ctx: RequestContext,
+    pub result: Result<(), CloudError>,
+}
+
+/// IAM, faults, layers, dispatch, coverage and the request log for one stream. `stopped`
+/// resolves when the stream has to end from outside: `Ok` if the client went away.
+pub(crate) async fn stream(
+    gw: &Gateway,
+    call: StreamCall,
+    input: &mut dyn MessageSource,
+    output: &mut dyn MessageSink,
+    stopped: impl std::future::Future<Output = Result<(), CloudError>> + Send,
+) -> StreamEnd {
+    let started = std::time::Instant::now();
+    let StreamCall {
+        adapter,
+        service,
+        op,
+        mut head,
+        request_id,
+        secure,
+        peer,
+    } = call;
+    head.headers.retain(|(k, _)| k != DEPTH_HEADER);
+    let meta = service.op_meta(op);
+    let principal = adapter.principal(&head);
+    let sandbox = resolve_sandbox(gw, &head, principal.access_key.as_deref());
+    let mut ctx = RequestContext {
+        request_id,
+        sandbox,
+        cloud: adapter.cloud(),
+        service: service.manifest().name.to_string(),
+        op: meta.name.to_string(),
+        principal,
+        scope: fallback_scope(&*adapter),
+        public_base_url: gw.public_base(secure),
+        protocol: "grpc".into(),
+        api_version: None,
+    };
+    let mut stopped = std::pin::pin!(stopped);
+    let first = tokio::select! {
+        m = input.recv() => m,
+        r = &mut stopped => r.err().map(Err),
+    };
+    let first = match first {
+        Some(Ok(m)) => m,
+        // A stream that closes without naming a resource did nothing to record.
+        None => {
+            return StreamEnd {
+                ctx,
+                result: Ok(()),
+            }
+        }
+        Some(Err(e)) => {
+            return StreamEnd {
+                ctx,
+                result: Err(e),
+            }
+        }
+    };
+    let body = OpInput {
+        body: first.clone(),
+        headers: head.headers.clone(),
+        ..OpInput::default()
+    };
+    // Scope is read from the resource's name, as a REST path would carry it.
+    head.path = format!(
+        "/{}",
+        message_resource(meta, &first, &ctx.scope).unwrap_or_default()
+    );
+    ctx.scope = adapter.scope(&head, &ctx.principal, &body);
+    let resource = message_resource(meta, &first, &ctx.scope);
+    let ip = source_ip(&head, peer);
+    let (iam, denied) = authorize(gw, &ctx, meta, resource.as_deref(), &ip);
+    let mut fault = None;
+    let mut injected_error = false;
+    let result = 'run: {
+        if let Some(e) = denied {
+            break 'run Err(e);
+        }
+        if let Some(f) = check_fault(gw, &ctx, meta, resource.as_deref()) {
+            fault = Some(f.label.clone());
+            if f.latency_ms > 0 {
+                tokio::time::sleep(std::time::Duration::from_millis(f.latency_ms)).await;
+            }
+            if let Some(e) = f.error {
+                injected_error = true;
+                break 'run Err(e);
+            }
+        }
+        for l in &gw.plugins.layers {
+            if let Err(e) = l.before(&ctx, meta, &body).await {
+                break 'run Err(e);
+            }
+        }
+        let scope = ctx.scope.clone();
+        let mut source = PinnedSource {
+            meta,
+            scope: &scope,
+            resource: resource.as_deref(),
+            first: Some(first),
+            inner: input,
+        };
+        let mut sink = FaultedSink {
+            gw,
+            ctx: &ctx,
+            meta,
+            resource: resource.as_deref(),
+            inner: output,
+            fault: &mut fault,
+            injected_error: &mut injected_error,
+        };
+        let r = tokio::select! {
+            r = service.dispatch_stream(&ctx, op, &mut source, &mut sink) => r,
+            r = &mut stopped => r,
+        };
+        let after = r.clone().map(|()| OpOutput::empty(200));
+        for l in &gw.plugins.layers {
+            l.after(&ctx, meta, &after).await;
+        }
+        r
+    };
+    record(
+        gw,
+        Recorded {
+            ctx: &ctx,
+            meta,
+            resource: resource.as_deref(),
+            iam,
+            fault,
+            injected_error,
+            via: None,
+        },
+        result.as_ref().map(|()| 200),
+        started,
+    );
+    StreamEnd { ctx, result }
 }
 
 async fn run_layers_and_dispatch(

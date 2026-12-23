@@ -71,6 +71,32 @@ impl Iam {
     }
 
     /// Role id syntax, stale-etag detection, parent checks and list paging on top of the generic store.
+    /// IAM evaluation reads custom roles from the cloud's own record of them.
+    fn record_role(
+        &self,
+        ctx: &RequestContext,
+        op: &str,
+        input: &OpInput,
+        body: &Body,
+    ) -> Result<(), CloudError> {
+        let Some((parent, verb)) = op.split_once(".roles.") else {
+            return Ok(());
+        };
+        match (verb, body) {
+            ("create" | "patch", Body::Json(role)) => {
+                iam::put_role(&self.host, &ctx.sandbox, role)?
+            }
+            ("delete", _) => {
+                let owner = input.param(&format!("{parent}Id")).unwrap_or_default();
+                let id = input.param("rolesId").unwrap_or_default();
+                let name = format!("{parent}/{owner}/roles/{id}");
+                iam::remove_role(&self.host, &ctx.sandbox, &name);
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
     async fn serve_crud(
         &self,
         ctx: &RequestContext,
@@ -79,7 +105,7 @@ impl Iam {
     ) -> Result<OpOutput, CloudError> {
         const POOL_GET: &str = "projects.locations.workloadIdentityPools.get";
         match meta.name {
-            "projects.roles.create" => {
+            "projects.roles.create" | "organizations.roles.create" => {
                 let id = input.body_str("roleId").unwrap_or_default();
                 let valid = (3..=64).contains(&id.len())
                     && id
@@ -89,11 +115,10 @@ impl Iam {
                     return Err(error(ErrorKind::InvalidArgument, "INVALID_ARGUMENT", format!("Role id {id:?} must be 3-64 characters of letters, digits, '_' or '.'.")));
                 }
             }
-            "projects.roles.patch" => {
+            "projects.roles.patch" | "organizations.roles.patch" => {
                 if let Some(sent) = input.body_str("etag") {
-                    let current = self
-                        .crud_op(ctx, "projects.roles.get", input.clone())
-                        .await?;
+                    let get = meta.name.replace(".patch", ".get");
+                    let current = self.crud_op(ctx, &get, input.clone()).await?;
                     if let Body::Json(role) = &current.body {
                         if role["etag"].as_str() != Some(sent) {
                             return Err(error(ErrorKind::Conflict, "ABORTED", "There were concurrent policy changes. Please retry the whole read-modify-write with exponential backoff."));
@@ -108,8 +133,9 @@ impl Iam {
             _ => {}
         }
         let mut out = self.generic.serve(ctx, meta, input.clone()).await?;
+        self.record_role(ctx, meta.name, &input, &out.body)?;
         let field = match meta.name {
-            "projects.roles.list" => "roles",
+            "projects.roles.list" | "organizations.roles.list" => "roles",
             "projects.locations.workloadIdentityPools.list" => "workloadIdentityPools",
             "projects.locations.workloadIdentityPools.providers.list" => {
                 "workloadIdentityPoolProviders"

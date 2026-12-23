@@ -83,6 +83,12 @@ impl CodeEngine {
         if code.starts_with("data:") && data_url(code).is_none() {
             return Err(bad("code_reference is not a valid data URL"));
         }
+        // No unpacked limit is documented; Lambda's is used.
+        if data_url(code)
+            .is_some_and(|c| mcle_runtime::zip::too_large(&c, mcle_runtime::zip::MAX_UNPACKED))
+        {
+            return Err(bad("the code bundle is too large when uncompressed"));
+        }
         let binary = !code.starts_with("data:");
         for (k, d) in DEFAULTS {
             if v.get(k).is_none_or(Value::is_null) {
@@ -192,12 +198,16 @@ impl CodeEngine {
                 env.insert(k.into(), v.into());
             }
         }
+        let mut has_main = false;
+        let listed = mcle_runtime::zip::for_each(
+            &code,
+            mcle_runtime::zip::MAX_UNPACKED,
+            |n| n == "__main__.py",
+            |_| has_main = true,
+        );
         let main = if !runtime.starts_with("python") {
             "main"
-        } else if code.is_empty()
-            || mcle_runtime::zip::read(&code)
-                .is_ok_and(|z| z.iter().any(|e| e.name == "__main__.py"))
-        {
+        } else if code.is_empty() || listed.is_ok() && has_main {
             "__main__.py"
         } else {
             "main.py"

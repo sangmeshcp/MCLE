@@ -45,7 +45,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "create_destination",
         iam_action: IamAction("event-notifications.destinations.create"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -56,7 +56,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "create_sources",
         iam_action: IamAction("event-notifications.sources.create"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -67,7 +67,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "create_subscription",
         iam_action: IamAction("event-notifications.subscriptions.create"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -78,7 +78,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "create_topic",
         iam_action: IamAction("event-notifications.topics.create"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -89,7 +89,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "delete_destination",
         iam_action: IamAction("event-notifications.destinations.delete"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/destinations/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -100,7 +100,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "delete_source",
         iam_action: IamAction("event-notifications.sources.delete"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/sources/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -111,7 +111,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "delete_subscription",
         iam_action: IamAction("event-notifications.subscriptions.delete"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/subscriptions/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -122,7 +122,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "delete_topic",
         iam_action: IamAction("event-notifications.topics.delete"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/topics/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -133,7 +133,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "get_destination",
         iam_action: IamAction("event-notifications.destinations.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/destinations/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -144,7 +144,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "get_source",
         iam_action: IamAction("event-notifications.sources.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/sources/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -155,7 +155,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "get_subscription",
         iam_action: IamAction("event-notifications.subscriptions.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/subscriptions/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -166,7 +166,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "get_topic",
         iam_action: IamAction("event-notifications.topics.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/topics/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -177,7 +177,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "list_destinations",
         iam_action: IamAction("event-notifications.destinations.list"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -188,7 +188,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "list_sources",
         iam_action: IamAction("event-notifications.sources.list"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -199,7 +199,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "list_subscriptions",
         iam_action: IamAction("event-notifications.subscriptions.list"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -210,7 +210,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "list_topics",
         iam_action: IamAction("event-notifications.topics.list"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -221,7 +221,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "replace_topic",
         iam_action: IamAction("event-notifications.topics.update"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/topics/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -232,7 +232,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "send_notifications",
         iam_action: IamAction("event-notifications.notifications.send"),
-        resource: ResourceExtractor::PathParam("instance_id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -243,7 +243,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "test_destination",
         iam_action: IamAction("event-notifications.destinations.test"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/destinations/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -254,7 +254,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "update_destination",
         iam_action: IamAction("event-notifications.destinations.update"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/destinations/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -265,7 +265,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "update_source",
         iam_action: IamAction("event-notifications.sources.update"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/sources/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -276,7 +276,7 @@ pub static OPS: [OpMeta; 22] = [
     OpMeta {
         name: "update_subscription",
         iam_action: IamAction("event-notifications.subscriptions.update"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("instances/{instance_id}/subscriptions/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

@@ -383,12 +383,61 @@ const STRING_OPS: &[&str] = &[
     "!endswith_cs",
 ];
 
+/// Parentheses, calls and prefix operators inside one another; each costs several stack frames.
+const MAX_NESTING: usize = 96;
+/// Arithmetic and member operators, which build a tree as tall as the chain is long.
+const MAX_OPERATORS: usize = 200;
+
 struct P {
     t: Vec<T>,
     i: usize,
+    nesting: usize,
+    operators: usize,
 }
 
 impl P {
+    fn nested<T>(&mut self, f: impl FnOnce(&mut Self) -> Result<T, String>) -> Result<T, String> {
+        if self.nesting == 0 {
+            self.operators = 0;
+        }
+        if self.nesting == MAX_NESTING {
+            return Err("the query is nested too deeply".into());
+        }
+        self.nesting += 1;
+        let out = f(self);
+        self.nesting -= 1;
+        out
+    }
+
+    /// The terms of an `and` or `or` chain. They join into a balanced tree, so only the tallest
+    /// of them counts towards the operators above it.
+    fn terms<T>(
+        &mut self,
+        term: fn(&mut Self) -> Result<T, String>,
+        more: impl Fn(&mut Self) -> bool,
+    ) -> Result<Vec<T>, String> {
+        let base = self.operators;
+        let mut peak = base;
+        let mut out = Vec::new();
+        loop {
+            self.operators = base;
+            out.push(term(self)?);
+            peak = peak.max(self.operators);
+            if !more(self) {
+                self.operators = peak;
+                return Ok(out);
+            }
+        }
+    }
+
+    fn operator(&mut self) -> Result<(), String> {
+        self.operators += 1;
+        if self.operators > MAX_OPERATORS {
+            return Err("the query has too many operators".into());
+        }
+        Ok(())
+    }
+
     fn peek(&self) -> Option<&T> {
         self.t.get(self.i)
     }
@@ -583,18 +632,17 @@ impl P {
     }
 
     fn expr(&mut self) -> Result<E, String> {
-        let mut e = self.and()?;
-        while self.eat_id("or") {
-            e = E::Bin(Box::new(e), "or".into(), Box::new(self.and()?));
-        }
-        Ok(e)
+        self.nested(Self::disjunction)
+    }
+    fn disjunction(&mut self) -> Result<E, String> {
+        let terms = self.terms(Self::and, |p| p.eat_id("or"))?;
+        let join = |a, b| E::Bin(Box::new(a), "or".into(), Box::new(b));
+        balanced(terms, &join).ok_or_else(|| "empty expression".into())
     }
     fn and(&mut self) -> Result<E, String> {
-        let mut e = self.cmp()?;
-        while self.eat_id("and") {
-            e = E::Bin(Box::new(e), "and".into(), Box::new(self.cmp()?));
-        }
-        Ok(e)
+        let terms = self.terms(Self::cmp, |p| p.eat_id("and"))?;
+        let join = |a, b| E::Bin(Box::new(a), "and".into(), Box::new(b));
+        balanced(terms, &join).ok_or_else(|| "empty expression".into())
     }
     fn cmp(&mut self) -> Result<E, String> {
         let l = self.add()?;
@@ -664,6 +712,7 @@ impl P {
             } else {
                 return Ok(e);
             };
+            self.operator()?;
             e = E::Bin(Box::new(e), op.into(), Box::new(self.mul()?));
         }
     }
@@ -673,20 +722,23 @@ impl P {
             let op = ["*", "/", "%"].into_iter().find(|s| self.is_sym(s));
             let Some(op) = op else { return Ok(e) };
             self.i += 1;
+            self.operator()?;
             e = E::Bin(Box::new(e), op.into(), Box::new(self.unary()?));
         }
     }
     fn unary(&mut self) -> Result<E, String> {
         if self.eat_sym("-") {
-            return Ok(E::Neg(Box::new(self.unary()?)));
+            return Ok(E::Neg(Box::new(self.nested(Self::unary)?)));
         }
         let mut e = self.primary()?;
         loop {
             if self.is_sym(".") && matches!(self.t.get(self.i + 1), Some(T::Id(_))) {
                 self.i += 1;
+                self.operator()?;
                 let k = self.ident()?;
                 e = E::Member(Box::new(e), Box::new(E::Lit(V::Str(k))));
             } else if self.eat_sym("[") {
+                self.operator()?;
                 let k = self.expr()?;
                 self.expect("]")?;
                 e = E::Member(Box::new(e), Box::new(k));
@@ -736,6 +788,19 @@ impl P {
     }
 }
 
+/// Joins an `and` or `or` chain into a tree of logarithmic height, keeping the order, so that a
+/// long chain can be evaluated and dropped without deep recursion.
+fn balanced<T>(mut terms: Vec<T>, join: &dyn Fn(T, T) -> T) -> Option<T> {
+    if terms.len() < 2 {
+        return terms.pop();
+    }
+    let right = terms.split_off(terms.len().div_ceil(2));
+    Some(join(balanced(terms, join)?, balanced(right, join)?))
+}
+
+/// Longer strings would let a few `strcat`s of a column with itself exhaust memory.
+const MAX_TEXT: usize = 1 << 20;
+
 fn default_name(e: &E, plain: bool, i: usize) -> String {
     match e {
         E::Col(c) => c.clone(),
@@ -769,7 +834,12 @@ fn default_name(e: &E, plain: bool, i: usize) -> String {
 }
 
 pub fn parse(src: &str) -> Result<Query, String> {
-    let mut p = P { t: lex(src)?, i: 0 };
+    let mut p = P {
+        t: lex(src)?,
+        i: 0,
+        nesting: 0,
+        operators: 0,
+    };
     p.query()
 }
 
@@ -1090,7 +1160,16 @@ fn call(f: &str, a: Vec<V>, now: i64) -> Result<V, String> {
         "strlen" => V::Long(one(&a).text().chars().count() as i64),
         "tolower" => V::Str(one(&a).text().to_lowercase()),
         "toupper" => V::Str(one(&a).text().to_uppercase()),
-        "strcat" => V::Str(a.iter().map(V::text).collect()),
+        "strcat" => {
+            let mut out = String::new();
+            for v in &a {
+                out.push_str(&v.text());
+                if out.len() > MAX_TEXT {
+                    return Err("strcat(): the result is too long".into());
+                }
+            }
+            V::Str(out)
+        }
         "substring" => {
             arg_count(f, &a, 2, 3)?;
             let s: Vec<char> = a[0].text().chars().collect();
@@ -1105,7 +1184,12 @@ fn call(f: &str, a: Vec<V>, now: i64) -> Result<V, String> {
         }
         "replace_string" => {
             arg_count(f, &a, 3, 3)?;
-            V::Str(a[0].text().replace(&a[1].text(), &a[2].text()))
+            let (text, from, to) = (a[0].text(), a[1].text(), a[2].text());
+            let hits = text.matches(&from).count();
+            if text.len().saturating_add(hits.saturating_mul(to.len())) > MAX_TEXT {
+                return Err("replace_string(): the result is too long".into());
+            }
+            V::Str(text.replace(&from, &to))
         }
         "indexof" => {
             arg_count(f, &a, 2, 2)?;
@@ -1772,5 +1856,34 @@ mod tests {
             Some(((86400 + 7384) * NS) + NS / 2)
         );
         assert_eq!(span_text(90 * NS + NS / 4), "00:01:30.2500000");
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    use super::parse;
+
+    #[test]
+    fn deep_and_long_queries_are_refused() {
+        for open in ["(", "-", "not(", "a["] {
+            assert!(parse(&format!("t | where {}1", open.repeat(100_000))).is_err());
+        }
+        for tail in [" + 1", ".a", "[0]", " * 2"] {
+            assert!(parse(&format!("t | where a{} > 0", tail.repeat(100_000))).is_err());
+        }
+    }
+
+    #[test]
+    fn the_largest_accepted_expressions_evaluate() {
+        let table = || super::Table::from_rows(&[serde_json::json!({"a": 1})]);
+        let parens = format!("t | where {}a{} == 1", "(".repeat(90), ")".repeat(90));
+        let sum = format!("t | where a{} > 0", " + a".repeat(200));
+        let any = format!("t | where {}", vec!["a == 1"; 20_000].join(" or "));
+        for query in [parens, sum, any] {
+            let q = parse(&query).unwrap();
+            let out = super::run(&q, &|_| Some(table()), 0).unwrap();
+            assert_eq!(out.rows.len(), 1);
+        }
     }
 }

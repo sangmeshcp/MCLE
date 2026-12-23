@@ -1,9 +1,9 @@
 # RFC 0017: Resuming background work after state is restored
 
-- Status: draft
+- Status: accepted
 - Author: MCLE contributors
 - Affects: `mcle-sdk` (`ServiceFacade`), `mcle-gateway` (snapshot import), services with
-  background tasks
+  background tasks, `mcle-engine-pubsub`
 
 ## Motivation
 
@@ -28,10 +28,29 @@ pub trait ServiceFacade {
 }
 ```
 
-`Gateway::import_snapshot` calls it on every service after the import, with the sandboxes the
-snapshot holds. It must return at once, spawn what it needs and be idempotent. Lambda calls
-`ensure_pollers` and Cloud Tasks `resume` for each sandbox. It runs only on an import, so it
-adds nothing to startup otherwise.
+`Gateway::import_snapshot` calls it on every service after the import and after the sandbox
+list, ids and clock are restored, with the sandboxes that hold state. An import made before
+the listener is up (at startup) is announced by `Gateway::serve` once it has bound, so that
+resumed work which calls the emulator finds it answering. The method must return at once,
+spawn what it needs and be idempotent. It runs only on an import, so it adds nothing to
+startup otherwise.
+
+An import can also reach a running instance, so implementing the hook means two things:
+start the work of the new state, and stop the work of the old one. Spawned loops remember a
+generation number, which `restored` raises, and stop when theirs is out of date. Without this
+a loop would go on acting for replaced state, or a second one would join it.
+
+- Lambda restarts its event source mapping pollers. A batch being processed when the state is
+  replaced is not deleted from the new state.
+- Cloud Tasks restarts its dispatchers.
+- SNS, Pub/Sub, Event Grid, OCI Notifications and IBM Event Notifications had nothing to
+  restart: a push lived only in memory. The push engine now stores each push until it
+  finishes, and `restored` sends the stored ones again. Delivery is at least once: a push on
+  the wire when the state is saved or loaded can arrive twice.
+
+Work that no task drives needs no hook. Alarms, lifecycle rules, expiries, delayed messages
+and scheduled key or secret deletion are evaluated when the resource is next read, in a
+restored instance as in one that never stopped.
 
 ## Alternatives
 

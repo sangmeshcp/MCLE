@@ -232,8 +232,8 @@ pub trait Api: Send + Sync {
     async fn projects_databases_documents_listen(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<ListenRequest>,
+    ) -> Result<ListenResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_documents_partition_query(
@@ -274,8 +274,8 @@ pub trait Api: Send + Sync {
     async fn projects_databases_documents_write(
         &self,
         ctx: &RequestContext,
-        req: Request<serde_json::Value>,
-    ) -> Result<serde_json::Value, CloudError> {
+        req: Request<WriteRequest>,
+    ) -> Result<WriteResponse, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
     async fn projects_databases_export_documents(
@@ -704,7 +704,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_DATABASES_DOCUMENTS_LISTEN => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: ListenRequest = decode(&input.body)?;
             encode(
                 api.projects_databases_documents_listen(ctx, Request { body, raw: input })
                     .await?,
@@ -749,7 +749,7 @@ pub async fn dispatch<A: Api + ?Sized>(
             )
         }
         super::op::PROJECTS_DATABASES_DOCUMENTS_WRITE => {
-            let body: serde_json::Value = decode(&input.body)?;
+            let body: WriteRequest = decode(&input.body)?;
             encode(
                 api.projects_databases_documents_write(ctx, Request { body, raw: input })
                     .await?,

@@ -129,6 +129,26 @@ impl CloudFunctions {
         sc["service"] = json!(format!(
             "projects/{project}/locations/{region}/services/{id}"
         ));
+        // Invocations name only a host, so IAM is told what each one stands for.
+        let host = |url: &Value| {
+            let url = url.as_str().unwrap_or_default();
+            let url = url.strip_prefix("https://").unwrap_or(url);
+            format!("hosts/{}", url.split('/').next().unwrap_or_default())
+        };
+        let service = format!("projects/{project}/locations/{region}/services/{id}");
+        iam::set_names(
+            &self.host,
+            &ctx.sandbox,
+            &host(&sc["uri"]),
+            &[service, name.to_string()],
+        )?;
+        // One `cloudfunctions.net` host serves every function of the project in the region.
+        iam::set_names(
+            &self.host,
+            &ctx.sandbox,
+            &format!("hosts/{region}-{project}.cloudfunctions.net"),
+            &[format!("projects/{project}")],
+        )?;
         if sc["timeoutSeconds"].is_null() {
             sc["timeoutSeconds"] = json!(60);
         }
@@ -158,11 +178,19 @@ impl CloudFunctions {
                 CloudError::invalid(format!("Failed to retrieve function source code: gs://{bucket}/{object} does not exist"))
                     .with_code("INVALID_ARGUMENT")
             })?;
-            if !mcle_runtime::zip::is_zip(&code) || mcle_runtime::zip::read(&code).is_err() {
-                return Err(CloudError::invalid(
-                    "Function source must be a zip archive.".to_string(),
-                )
-                .with_code("INVALID_ARGUMENT"));
+            // Cloud Functions documents 500 MB of uncompressed sources and modules.
+            let unzipped = if mcle_runtime::zip::is_zip(&code) {
+                mcle_runtime::zip::check(&code, 500 << 20)
+            } else {
+                Err("not a zip".into())
+            };
+            if let Err(e) = unzipped {
+                let message = if e.starts_with(mcle_runtime::zip::TOO_LARGE) {
+                    "Function source is too large when uncompressed."
+                } else {
+                    "Function source must be a zip archive."
+                };
+                return Err(CloudError::invalid(message.to_string()).with_code("INVALID_ARGUMENT"));
             }
             self.host
                 .state
@@ -401,6 +429,13 @@ impl ServiceFacade for Facade {
                     parent(),
                     input.param("functionsId").unwrap_or_default()
                 );
+                if let Some(rec) = cf.find(ctx, |r| r.id == name) {
+                    let uri = rec.body["serviceConfig"]["uri"]
+                        .as_str()
+                        .unwrap_or_default();
+                    let host = uri.strip_prefix("https://").unwrap_or(uri);
+                    iam::remove_names(&cf.host, &ctx.sandbox, &format!("hosts/{host}"));
+                }
                 cf.host.state.delete(CODE, &ctx.sandbox, &name);
                 Functions::global().evict(&format!("{}|{name}", ctx.sandbox.0));
             }

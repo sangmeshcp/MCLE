@@ -3,12 +3,19 @@
 #[path = "../gen/mod.rs"]
 pub mod gen;
 
+mod deployments;
+mod expr;
+mod template;
+pub mod types;
+
+use mcle_cloud_azure::global_names;
 use mcle_cloud_azure::{lro_headers, DEFAULT_SUBSCRIPTION, DEFAULT_TENANT};
 use mcle_engine_crud::CrudEngine;
-use mcle_sdk::error::ErrorKind;
+use mcle_engine_stack::StackEngine;
 use mcle_sdk::{
     CloudAdapter, CloudError, CloudId, CrudRecord, CrudTarget, Host, LroBehavior, LroState, OpId,
-    OpInput, OpMeta, OpOutput, RequestContext, RouteTable, ServiceFacade, ServiceManifest,
+    OpInput, OpMeta, OpOutput, RequestContext, RouteTable, SandboxId, ServiceFacade,
+    ServiceManifest,
 };
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -37,12 +44,14 @@ static PROVIDERS: &[&str] = &[
 pub struct Arm {
     engine: CrudEngine,
     host: Host,
+    deployments: Arc<StackEngine>,
 }
 
 pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
     Arc::new(Arm {
         engine: CrudEngine::new(host),
         host: host.clone(),
+        deployments: deployments::engine(host),
     })
 }
 
@@ -358,7 +367,10 @@ impl Arm {
             "namespace": ns,
             "registrationState": "Registered",
             "registrationPolicy": "RegistrationRequired",
-            "resourceTypes": [],
+            // Terraform picks an api-version here to delete what a template deployment made.
+            "resourceTypes": types::of(ns)
+                .map(|(resource_type, _)| json!({"resourceType": resource_type, "apiVersions": ["2021-04-01"]}))
+                .collect::<Vec<_>>(),
         })
     }
 
@@ -410,12 +422,6 @@ impl Arm {
         };
         match op {
             RESOURCES_CREATE_OR_UPDATE => {
-                if pp
-                    .type_name()
-                    .eq_ignore_ascii_case("Microsoft.Resources/deployments")
-                {
-                    reject_template(&input.body)?;
-                }
                 let mut body = input.body.as_object().cloned().unwrap_or_default();
                 body.insert("id".into(), Value::String(display_id));
                 body.insert(
@@ -424,6 +430,14 @@ impl Arm {
                 );
                 body.insert("type".into(), Value::String(pp.type_name()));
                 body.entry("tags").or_insert_with(|| json!({}));
+                let previous = self.engine.get(&ctx.sandbox, RES, &key);
+                global_names::claim(
+                    &self.engine,
+                    &ctx.sandbox,
+                    body["id"].as_str().unwrap_or_default(),
+                    &Value::Object(body.clone()),
+                    previous.as_ref().map(|r| &r.body),
+                )?;
                 self.put(ctx, RES, target, body)
             }
             RESOURCES_GET => {
@@ -461,26 +475,6 @@ impl Arm {
     }
 }
 
-/// Templates are not expanded yet, so a deployment that would create resources must fail
-/// rather than report success. An empty template creates nothing and is stored.
-fn reject_template(body: &Value) -> Result<(), CloudError> {
-    let props = &body["properties"];
-    // `resources` is an array, or an object in `languageVersion` 2.0 templates.
-    let has_resources = match &props["template"]["resources"] {
-        Value::Array(a) => !a.is_empty(),
-        Value::Object(o) => !o.is_empty(),
-        _ => false,
-    };
-    if has_resources || !props["templateLink"].is_null() {
-        return Err(CloudError::new(
-            ErrorKind::NotImplemented,
-            "MCLE does not implement ARM template deployment; create the resources with their \
-             own API calls",
-        ));
-    }
-    Ok(())
-}
-
 #[async_trait::async_trait]
 impl ServiceFacade for Arm {
     fn manifest(&self) -> &'static ServiceManifest {
@@ -491,6 +485,10 @@ impl ServiceFacade for Arm {
     }
     fn ops(&self) -> &'static [OpMeta] {
         &gen::OPS
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.deployments.restart(sandboxes);
     }
 
     async fn dispatch(
@@ -591,6 +589,7 @@ impl ServiceFacade for Arm {
                         self.engine
                             .delete(sb, RG, &key)
                             .ok_or_else(|| Self::rg_not_found(rg))?;
+                        self.forget_deployments(sb, &key);
                         for r in self.engine.list_all_with_id_prefix(sb, &format!("{key}/")) {
                             self.engine.delete(sb, &r.resource_type, &r.id);
                         }
@@ -636,7 +635,21 @@ impl ServiceFacade for Arm {
             | RESOURCES_GET
             | RESOURCES_CHECK_EXISTENCE
             | RESOURCES_UPDATE
-            | RESOURCES_DELETE => self.generic(ctx, op, &input),
+            | RESOURCES_DELETE => match self.generic_deployment(ctx, op, &input) {
+                Some(out) => out,
+                None => self.generic(ctx, op, &input),
+            },
+            DEPLOYMENTS_CREATE_OR_UPDATE
+            | DEPLOYMENTS_GET
+            | DEPLOYMENTS_CHECK_EXISTENCE
+            | DEPLOYMENTS_DELETE
+            | DEPLOYMENTS_CANCEL
+            | DEPLOYMENTS_VALIDATE
+            | DEPLOYMENTS_WHAT_IF
+            | DEPLOYMENTS_EXPORT_TEMPLATE
+            | DEPLOYMENTS_LIST_BY_RESOURCE_GROUP
+            | DEPLOYMENT_OPERATIONS_LIST
+            | DEPLOYMENT_OPERATIONS_GET => self.deployment(ctx, op, &input),
             _ => Err(CloudError::not_implemented(&ctx.service, &ctx.op)),
         }
     }

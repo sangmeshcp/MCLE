@@ -21,15 +21,19 @@ plane = "control"
 custom = true
 level = "L2"
 [ops.GetDistribution]
+resource = "template:distribution/{Id}"
 custom = true
 level = "L2"
 [ops.GetDistributionConfig]
+resource = "template:distribution/{Id}"
 custom = true
 level = "L2"
 [ops.UpdateDistribution]
+resource = "template:distribution/{Id}"
 custom = true
 level = "L2"
 [ops.DeleteDistribution]
+resource = "template:distribution/{Id}"
 custom = true
 level = "L2"
 [ops.ListDistributions]
@@ -39,15 +43,19 @@ level = "L2"
 custom = true
 level = "L2"
 [ops.GetCloudFrontOriginAccessIdentity]
+resource = "template:cloud-front-origin-access-identity/{Id}"
 custom = true
 level = "L2"
 [ops.GetCloudFrontOriginAccessIdentityConfig]
+resource = "template:cloud-front-origin-access-identity/{Id}"
 custom = true
 level = "L2"
 [ops.UpdateCloudFrontOriginAccessIdentity]
+resource = "template:cloud-front-origin-access-identity/{Id}"
 custom = true
 level = "L2"
 [ops.DeleteCloudFrontOriginAccessIdentity]
+resource = "template:cloud-front-origin-access-identity/{Id}"
 custom = true
 level = "L2"
 [ops.ListCloudFrontOriginAccessIdentities]
@@ -57,15 +65,19 @@ level = "L2"
 custom = true
 level = "L2"
 [ops.GetOriginAccessControl]
+resource = "template:origin-access-control/{Id}"
 custom = true
 level = "L2"
 [ops.GetOriginAccessControlConfig]
+resource = "template:origin-access-control/{Id}"
 custom = true
 level = "L2"
 [ops.UpdateOriginAccessControl]
+resource = "template:origin-access-control/{Id}"
 custom = true
 level = "L2"
 [ops.DeleteOriginAccessControl]
+resource = "template:origin-access-control/{Id}"
 custom = true
 level = "L2"
 [ops.ListOriginAccessControls]
@@ -75,15 +87,19 @@ level = "L2"
 custom = true
 level = "L2"
 [ops.GetCachePolicy]
+resource = "template:cache-policy/{Id}"
 custom = true
 level = "L2"
 [ops.GetCachePolicyConfig]
+resource = "template:cache-policy/{Id}"
 custom = true
 level = "L2"
 [ops.UpdateCachePolicy]
+resource = "template:cache-policy/{Id}"
 custom = true
 level = "L2"
 [ops.DeleteCachePolicy]
+resource = "template:cache-policy/{Id}"
 custom = true
 level = "L2"
 [ops.ListCachePolicies]
@@ -93,15 +109,19 @@ level = "L2"
 custom = true
 level = "L2"
 [ops.GetOriginRequestPolicy]
+resource = "template:origin-request-policy/{Id}"
 custom = true
 level = "L2"
 [ops.GetOriginRequestPolicyConfig]
+resource = "template:origin-request-policy/{Id}"
 custom = true
 level = "L2"
 [ops.UpdateOriginRequestPolicy]
+resource = "template:origin-request-policy/{Id}"
 custom = true
 level = "L2"
 [ops.DeleteOriginRequestPolicy]
+resource = "template:origin-request-policy/{Id}"
 custom = true
 level = "L2"
 [ops.ListOriginRequestPolicies]
@@ -111,21 +131,26 @@ level = "L2"
 custom = true
 level = "L2"
 [ops.GetResponseHeadersPolicy]
+resource = "template:response-headers-policy/{Id}"
 custom = true
 level = "L2"
 [ops.GetResponseHeadersPolicyConfig]
+resource = "template:response-headers-policy/{Id}"
 custom = true
 level = "L2"
 [ops.UpdateResponseHeadersPolicy]
+resource = "template:response-headers-policy/{Id}"
 custom = true
 level = "L2"
 [ops.DeleteResponseHeadersPolicy]
+resource = "template:response-headers-policy/{Id}"
 custom = true
 level = "L2"
 [ops.ListResponseHeadersPolicies]
 custom = true
 level = "L2"
 [ops.CreateDistributionWithTags]
+iam_action = "cloudfront:CreateDistribution"
 custom = true
 level = "L2"
 [ops.ListTagsForResource]
@@ -138,30 +163,39 @@ level = "L2"
 custom = true
 level = "L2"
 [ops.CreateInvalidation]
+resource = "template:distribution/{DistributionId}"
 custom = true
 level = "L2"
 [ops.GetInvalidation]
+resource = "template:distribution/{DistributionId}"
 custom = true
 level = "L2"
 [ops.ListInvalidations]
+resource = "template:distribution/{DistributionId}"
 custom = true
 level = "L2"
 [ops.CreateFunction]
+resource = "template:function/{Name}"
 custom = true
 level = "L2"
 [ops.DescribeFunction]
+resource = "template:function/{Name}"
 custom = true
 level = "L2"
 [ops.GetFunction]
+resource = "template:function/{Name}"
 custom = true
 level = "L2"
 [ops.UpdateFunction]
+resource = "template:function/{Name}"
 custom = true
 level = "L2"
 [ops.PublishFunction]
+resource = "template:function/{Name}"
 custom = true
 level = "L2"
 [ops.DeleteFunction]
+resource = "template:function/{Name}"
 custom = true
 level = "L2"
 [ops.ListFunctions]
@@ -169,18 +203,22 @@ custom = true
 level = "L2"
 
 [ops.CreateKeyValueStore]
+resource = "template:key-value-store/{Name}"
 custom = true
 level = "L2"
 
 [ops.DescribeKeyValueStore]
+resource = "template:key-value-store/{Name}"
 custom = true
 level = "L2"
 
 [ops.UpdateKeyValueStore]
+resource = "template:key-value-store/{Name}"
 custom = true
 level = "L2"
 
 [ops.DeleteKeyValueStore]
+resource = "template:key-value-store/{Name}"
 custom = true
 level = "L2"
 

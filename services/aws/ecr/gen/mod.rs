@@ -85,7 +85,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "BatchCheckLayerAvailability",
         iam_action: IamAction("ecr:BatchCheckLayerAvailability"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -96,7 +96,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "BatchDeleteImage",
         iam_action: IamAction("ecr:BatchDeleteImage"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -107,7 +107,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "BatchGetImage",
         iam_action: IamAction("ecr:BatchGetImage"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -129,7 +129,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "CompleteLayerUpload",
         iam_action: IamAction("ecr:CompleteLayerUpload"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -151,7 +151,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "CreateRepository",
         iam_action: IamAction("ecr:CreateRepository"),
-        resource: ResourceExtractor::BodyField("repositoryName"),
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -176,7 +176,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DeleteLifecyclePolicy",
         iam_action: IamAction("ecr:DeleteLifecyclePolicy"),
-        resource: ResourceExtractor::BodyField("repositoryName"),
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -212,7 +212,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DeleteRepository",
         iam_action: IamAction("ecr:DeleteRepository"),
-        resource: ResourceExtractor::BodyField("repositoryName"),
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -237,7 +237,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DeleteRepositoryPolicy",
         iam_action: IamAction("ecr:DeleteRepositoryPolicy"),
-        resource: ResourceExtractor::BodyField("repositoryName"),
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -306,7 +306,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DescribeImages",
         iam_action: IamAction("ecr:DescribeImages"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -350,7 +350,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DescribeRepositories",
         iam_action: IamAction("ecr:DescribeRepositories"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -397,7 +397,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "GetDownloadUrlForLayer",
         iam_action: IamAction("ecr:GetDownloadUrlForLayer"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -408,7 +408,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "GetLifecyclePolicy",
         iam_action: IamAction("ecr:GetLifecyclePolicy"),
-        resource: ResourceExtractor::BodyField("repositoryName"),
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -455,7 +455,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "GetRepositoryPolicy",
         iam_action: IamAction("ecr:GetRepositoryPolicy"),
-        resource: ResourceExtractor::BodyField("repositoryName"),
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -480,7 +480,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "InitiateLayerUpload",
         iam_action: IamAction("ecr:InitiateLayerUpload"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -502,7 +502,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "ListImages",
         iam_action: IamAction("ecr:ListImages"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -535,7 +535,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("ecr:ListTagsForResource"),
-        resource: ResourceExtractor::BodyField("repositoryName"),
+        resource: ResourceExtractor::Template("{resourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -560,7 +560,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "PutImage",
         iam_action: IamAction("ecr:PutImage"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -593,7 +593,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "PutLifecyclePolicy",
         iam_action: IamAction("ecr:PutLifecyclePolicy"),
-        resource: ResourceExtractor::BodyField("repositoryName"),
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -662,7 +662,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "SetRepositoryPolicy",
         iam_action: IamAction("ecr:SetRepositoryPolicy"),
-        resource: ResourceExtractor::BodyField("repositoryName"),
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -720,7 +720,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("ecr:TagResource"),
-        resource: ResourceExtractor::BodyField("repositoryName"),
+        resource: ResourceExtractor::Template("{resourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -778,7 +778,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "UploadLayerPart",
         iam_action: IamAction("ecr:UploadLayerPart"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{repositoryName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

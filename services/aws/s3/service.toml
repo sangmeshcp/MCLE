@@ -128,10 +128,12 @@ crud = "bucket:create"
 level = "L2"
 
 [ops.HeadBucket]
+iam_action = "s3:ListBucket"
 crud = "bucket:read"
 level = "L2"
 
 [ops.ListBuckets]
+iam_action = "s3:ListAllMyBuckets"
 crud = "bucket:list"
 level = "L2"
 
@@ -160,6 +162,7 @@ crud = "bucket:update"
 level = "L2"
 
 [ops.DeleteBucketTagging]
+iam_action = "s3:PutBucketTagging"
 crud = "bucket:update"
 level = "L2"
 
@@ -172,46 +175,57 @@ crud = "bucket:update"
 level = "L2"
 
 [ops.GetPublicAccessBlock]
+iam_action = "s3:GetBucketPublicAccessBlock"
 crud = "bucket:read"
 level = "L2"
 
 [ops.PutPublicAccessBlock]
+iam_action = "s3:PutBucketPublicAccessBlock"
 crud = "bucket:update"
 level = "L2"
 
 [ops.DeletePublicAccessBlock]
+iam_action = "s3:PutBucketPublicAccessBlock"
 crud = "bucket:update"
 level = "L2"
 
 [ops.GetBucketEncryption]
+iam_action = "s3:GetEncryptionConfiguration"
 crud = "bucket:read"
 level = "L2"
 
 [ops.PutBucketEncryption]
+iam_action = "s3:PutEncryptionConfiguration"
 crud = "bucket:update"
 level = "L2"
 
 [ops.DeleteBucketEncryption]
+iam_action = "s3:PutEncryptionConfiguration"
 crud = "bucket:update"
 level = "L2"
 
 [ops.GetBucketCors]
+iam_action = "s3:GetBucketCORS"
 crud = "bucket:read"
 level = "L2"
 
 [ops.GetBucketNotificationConfiguration]
+iam_action = "s3:GetBucketNotification"
 crud = "bucket:read"
 level = "L2"
 
 [ops.PutBucketNotificationConfiguration]
+iam_action = "s3:PutBucketNotification"
 crud = "bucket:update"
 level = "L2"
 
 [ops.PutBucketCors]
+iam_action = "s3:PutBucketCORS"
 crud = "bucket:update"
 level = "L2"
 
 [ops.DeleteBucketCors]
+iam_action = "s3:PutBucketCORS"
 crud = "bucket:update"
 level = "L2"
 
@@ -224,46 +238,57 @@ crud = "bucket:update"
 level = "L2"
 
 [ops.DeleteBucketWebsite]
+iam_action = "s3:DeleteBucketWebsite"
 crud = "bucket:update"
 level = "L2"
 
 [ops.GetBucketLifecycleConfiguration]
+iam_action = "s3:GetLifecycleConfiguration"
 crud = "bucket:read"
 level = "L2"
 
 [ops.PutBucketLifecycleConfiguration]
+iam_action = "s3:PutLifecycleConfiguration"
 crud = "bucket:update"
 level = "L2"
 
 [ops.DeleteBucketLifecycle]
+iam_action = "s3:PutLifecycleConfiguration"
 crud = "bucket:update"
 level = "L2"
 
 [ops.GetBucketReplication]
+iam_action = "s3:GetReplicationConfiguration"
 crud = "bucket:read"
 level = "L2"
 
 [ops.PutBucketReplication]
+iam_action = "s3:PutReplicationConfiguration"
 crud = "bucket:update"
 level = "L2"
 
 [ops.DeleteBucketReplication]
+iam_action = "s3:PutReplicationConfiguration"
 crud = "bucket:update"
 level = "L2"
 
 [ops.GetObjectLockConfiguration]
+iam_action = "s3:GetBucketObjectLockConfiguration"
 crud = "bucket:read"
 level = "L2"
 
 [ops.PutObjectLockConfiguration]
+iam_action = "s3:PutBucketObjectLockConfiguration"
 crud = "bucket:update"
 level = "L2"
 
 [ops.GetBucketAccelerateConfiguration]
+iam_action = "s3:GetAccelerateConfiguration"
 crud = "bucket:read"
 level = "L2"
 
 [ops.PutBucketAccelerateConfiguration]
+iam_action = "s3:PutAccelerateConfiguration"
 crud = "bucket:update"
 level = "L2"
 
@@ -292,6 +317,7 @@ crud = "bucket:update"
 level = "L2"
 
 [ops.DeleteBucketOwnershipControls]
+iam_action = "s3:PutBucketOwnershipControls"
 crud = "bucket:update"
 level = "L2"
 
@@ -326,6 +352,7 @@ level = "L2"
 plane = "data"
 
 [ops.HeadObject]
+iam_action = "s3:GetObject"
 resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
@@ -356,32 +383,39 @@ level = "L2"
 plane = "data"
 
 [ops.ListObjectsV2]
+iam_action = "s3:ListBucket"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.ListObjects]
+iam_action = "s3:ListBucket"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.DeleteObjects]
+resource = "template:{Bucket}/*"
+iam_action = "s3:DeleteObject"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.ListObjectVersions]
+iam_action = "s3:ListBucketVersions"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.CreateMultipartUpload]
+iam_action = "s3:PutObject"
 resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.UploadPart]
+iam_action = "s3:PutObject"
 resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
@@ -394,6 +428,7 @@ level = "L2"
 plane = "data"
 
 [ops.CompleteMultipartUpload]
+iam_action = "s3:PutObject"
 resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
@@ -406,28 +441,34 @@ level = "L2"
 plane = "data"
 
 [ops.ListParts]
+iam_action = "s3:ListMultipartUploadParts"
 resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.ListMultipartUploads]
+iam_action = "s3:ListBucketMultipartUploads"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.PutBucketMetricsConfiguration]
+iam_action = "s3:PutMetricsConfiguration"
 custom = true
 level = "L2"
 
 [ops.GetBucketMetricsConfiguration]
+iam_action = "s3:GetMetricsConfiguration"
 custom = true
 level = "L2"
 
 [ops.ListBucketMetricsConfigurations]
+iam_action = "s3:GetMetricsConfiguration"
 custom = true
 level = "L2"
 
 [ops.DeleteBucketMetricsConfiguration]
+iam_action = "s3:PutMetricsConfiguration"
 custom = true
 level = "L2"

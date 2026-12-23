@@ -101,7 +101,10 @@ impl AzureFunctions {
         site: &CrudRecord,
         input: &OpInput,
     ) -> Result<OpOutput, CloudError> {
-        if !mcle_runtime::zip::is_zip(&input.raw) || mcle_runtime::zip::read(&input.raw).is_err() {
+        // A deployment package is documented up to 1 GB, extracted files included.
+        if !mcle_runtime::zip::is_zip(&input.raw)
+            || mcle_runtime::zip::check(&input.raw, 1 << 30).is_err()
+        {
             return Err(CloudError::invalid(
                 "The deployment package is not a valid zip archive.".to_string(),
             )

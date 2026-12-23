@@ -225,3 +225,37 @@ async fn http_flavours_in_node() {
     w.payload = Bytes::from_static(br#"{"name":"ce"}"#);
     assert_eq!(body(&rt.invoke(&w).await), json!({"body": "hi ce"}));
 }
+
+/// Cold starts share the shim and code directories, within a runtime and between runtimes.
+#[tokio::test(flavor = "multi_thread", worker_threads = 8)]
+async fn concurrent_cold_starts_see_whole_files() {
+    if !have("python3") {
+        return;
+    }
+    let names: Vec<String> = (0..200).map(|i| format!("m{i}.py")).collect();
+    let mut files: Vec<(&str, &str)> = names.iter().map(|n| (n.as_str(), "X = 1\n")).collect();
+    files.push((
+        "app.py",
+        "import m199\ndef handler(e, c):\n    return m199.X\n",
+    ));
+    for round in 0..3 {
+        let runtimes: Vec<_> = (0..3)
+            .map(|_| std::sync::Arc::new(ProcessRuntime::default()))
+            .collect();
+        let tasks: Vec<_> = (0..12)
+            .map(|n| {
+                let rt = runtimes[n % 3].clone();
+                let mut i = inv(&format!("cold{n}"), "python3.12", "app.handler", &files);
+                // A new digest each round, so every round unpacks again.
+                i.env.insert("ROUND".into(), round.to_string());
+                i.files = vec![(format!("round{round}"), Bytes::new())];
+                tokio::spawn(async move { rt.invoke(&i).await })
+            })
+            .collect();
+        for t in tasks {
+            let o = t.await.unwrap();
+            assert_eq!(o.error, None, "{:?}\n{}", o.payload, o.logs);
+            assert_eq!(body(&o), json!(1));
+        }
+    }
+}

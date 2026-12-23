@@ -1,0 +1,185 @@
+[service]
+cloud = "aws"
+name = "sfn"
+display = "Step Functions"
+tier = "T1"
+engines = ["workflow"]
+owners = ["@mcle/aws"]
+facade = "custom"
+known_gaps = [
+    "JSONata (QueryLanguage) is rejected at creation; only JSONPath definitions run.",
+    "Distributed Map, aliases, redrive, TestState and Map runs are not implemented.",
+    "A task in flight when state is exported runs again after import (at-least-once).",
+]
+
+[service.api]
+source = "aws/api-models-aws@d504436b2739873d202b10a26bdecb620fa1e4f0"
+format = "smithy"
+spec = "specs/aws/api/sfn.json"
+version = "2016-11-23"
+
+[defaults]
+level = "L0"
+plane = "control"
+
+[ops.CreateStateMachine]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:passing states.amazonaws.com {roleArn} for arn:aws:states:{region}:{account}:stateMachine:{name}"
+
+[ops.UpdateStateMachine]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:passing states.amazonaws.com {roleArn} for {stateMachineArn}"
+
+[ops.DeleteStateMachine]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:stateMachineArn"
+
+[ops.DescribeStateMachine]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:stateMachineArn"
+
+[ops.DescribeStateMachineForExecution]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:executionArn"
+
+[ops.ListStateMachines]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.ValidateStateMachineDefinition]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.PublishStateMachineVersion]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:stateMachineArn"
+
+[ops.ListStateMachineVersions]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:stateMachineArn"
+
+[ops.DeleteStateMachineVersion]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:stateMachineVersionArn"
+
+[ops.CreateActivity]
+custom = true
+level = "L2"
+plane = "control"
+resource = "template:arn:aws:states:{region}:{account}:activity:{name}"
+
+[ops.DeleteActivity]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:activityArn"
+
+[ops.DescribeActivity]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:activityArn"
+
+[ops.ListActivities]
+custom = true
+level = "L2"
+plane = "control"
+resource = "scope"
+
+[ops.GetActivityTask]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:activityArn"
+
+[ops.StartExecution]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:stateMachineArn"
+
+[ops.StartSyncExecution]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:stateMachineArn"
+
+[ops.StopExecution]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:executionArn"
+
+[ops.DescribeExecution]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:executionArn"
+
+[ops.ListExecutions]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:stateMachineArn"
+
+[ops.GetExecutionHistory]
+custom = true
+level = "L2"
+plane = "data"
+resource = "body:executionArn"
+
+[ops.SendTaskSuccess]
+custom = true
+level = "L2"
+plane = "data"
+resource = "scope"
+
+[ops.SendTaskFailure]
+custom = true
+level = "L2"
+plane = "data"
+resource = "scope"
+
+[ops.SendTaskHeartbeat]
+custom = true
+level = "L2"
+plane = "data"
+resource = "scope"
+
+[ops.TagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"
+
+[ops.UntagResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"
+
+[ops.ListTagsForResource]
+custom = true
+level = "L2"
+plane = "control"
+resource = "body:resourceArn"

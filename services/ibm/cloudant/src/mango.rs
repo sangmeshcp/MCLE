@@ -2,6 +2,7 @@
 
 use serde_json::Value;
 use std::cmp::Ordering;
+use std::collections::BTreeSet;
 
 fn type_rank(v: &Value) -> u8 {
     match v {
@@ -277,7 +278,10 @@ impl Regex {
         };
         let chars: Vec<char> = src.chars().collect();
         let mut pos = 0;
-        let node = parse_alt(&chars, &mut pos)?;
+        if chars.len() > MAX_PATTERN {
+            return Err("Invalid regular expression: too long".into());
+        }
+        let node = parse_alt(&chars, &mut pos, 0)?;
         if pos != chars.len() {
             return Err(format!("Invalid regular expression: {src}"));
         }
@@ -295,25 +299,22 @@ impl Regex {
             s.chars().collect()
         };
         let starts = if self.anchored { 0..=0 } else { 0..=text.len() };
-        for i in starts {
-            let mut hit = false;
-            m(&self.node, &text, i, self.ci, &mut |_| {
-                hit = true;
-                true
-            });
-            if hit {
-                return true;
-            }
-        }
-        false
+        !ends(&self.node, &text, &starts.collect(), self.ci).is_empty()
     }
 }
 
-fn parse_alt(c: &[char], pos: &mut usize) -> Result<Node, String> {
-    let mut alts = vec![parse_seq(c, pos)?];
+/// Patterns come from requests: their length and group nesting are bounded.
+const MAX_PATTERN: usize = 1000;
+const MAX_GROUPS: usize = 32;
+
+fn parse_alt(c: &[char], pos: &mut usize, depth: usize) -> Result<Node, String> {
+    if depth > MAX_GROUPS {
+        return Err("Invalid regular expression: nested too deeply".into());
+    }
+    let mut alts = vec![parse_seq(c, pos, depth)?];
     while *pos < c.len() && c[*pos] == '|' {
         *pos += 1;
-        alts.push(parse_seq(c, pos)?);
+        alts.push(parse_seq(c, pos, depth)?);
     }
     Ok(if alts.len() == 1 {
         alts.remove(0)
@@ -322,7 +323,7 @@ fn parse_alt(c: &[char], pos: &mut usize) -> Result<Node, String> {
     })
 }
 
-fn parse_seq(c: &[char], pos: &mut usize) -> Result<Node, String> {
+fn parse_seq(c: &[char], pos: &mut usize, depth: usize) -> Result<Node, String> {
     let mut items = Vec::new();
     while *pos < c.len() && c[*pos] != '|' && c[*pos] != ')' {
         let atom = match c[*pos] {
@@ -331,7 +332,7 @@ fn parse_seq(c: &[char], pos: &mut usize) -> Result<Node, String> {
                 if c.get(*pos) == Some(&'?') && c.get(*pos + 1) == Some(&':') {
                     *pos += 2;
                 }
-                let n = parse_alt(c, pos)?;
+                let n = parse_alt(c, pos, depth + 1)?;
                 if c.get(*pos) != Some(&')') {
                     return Err("Invalid regular expression: missing )".into());
                 }
@@ -434,8 +435,15 @@ fn class_hit(ranges: &[(char, char)], neg: bool, ch: char, ci: bool) -> bool {
     hit != neg
 }
 
-/// Matches `n` at `i`, calling `k` with each end position until it returns true.
-fn m(n: &Node, t: &[char], i: usize, ci: bool, k: &mut dyn FnMut(usize) -> bool) -> bool {
+/// The positions where `n` can end, starting from any of `from`. Working on sets of positions
+/// instead of backtracking keeps the time polynomial and the stack independent of the value.
+fn ends(n: &Node, t: &[char], from: &BTreeSet<usize>, ci: bool) -> BTreeSet<usize> {
+    let step = |hit: &dyn Fn(char) -> bool| {
+        from.iter()
+            .filter(|i| t.get(**i).is_some_and(|c| hit(*c)))
+            .map(|i| i + 1)
+            .collect()
+    };
     match n {
         Node::Char(c) => {
             let c = if ci {
@@ -443,42 +451,33 @@ fn m(n: &Node, t: &[char], i: usize, ci: bool, k: &mut dyn FnMut(usize) -> bool)
             } else {
                 *c
             };
-            t.get(i) == Some(&c) && k(i + 1)
+            step(&|x| x == c)
         }
-        Node::Any => i < t.len() && t[i] != '\n' && k(i + 1),
-        Node::Class(r, neg) => t.get(i).is_some_and(|ch| class_hit(r, *neg, *ch, ci)) && k(i + 1),
-        Node::Start => i == 0 && k(i),
-        Node::End => i == t.len() && k(i),
-        Node::Seq(items) => seq(items, t, i, ci, k),
-        Node::Alt(alts) => alts.iter().any(|a| m(a, t, i, ci, k)),
-        Node::Repeat(inner, min, max) => rep(inner, *min, *max, t, i, ci, k),
+        Node::Any => step(&|x| x != '\n'),
+        Node::Class(r, neg) => step(&|x| class_hit(r, *neg, x, ci)),
+        Node::Start => from.iter().copied().filter(|i| *i == 0).collect(),
+        Node::End => from.iter().copied().filter(|i| *i == t.len()).collect(),
+        Node::Seq(items) => items.iter().fold(from.clone(), |at, n| ends(n, t, &at, ci)),
+        Node::Alt(alts) => alts.iter().flat_map(|a| ends(a, t, from, ci)).collect(),
+        Node::Repeat(inner, min, max) => {
+            let mut reached = if *min == 0 {
+                from.clone()
+            } else {
+                BTreeSet::new()
+            };
+            let mut frontier = from.clone();
+            let mut rounds = 0;
+            while rounds < *max && !frontier.is_empty() {
+                frontier = ends(inner, t, &frontier, ci)
+                    .difference(&reached)
+                    .copied()
+                    .collect();
+                reached.extend(&frontier);
+                rounds += 1;
+            }
+            reached
+        }
     }
-}
-
-fn seq(items: &[Node], t: &[char], i: usize, ci: bool, k: &mut dyn FnMut(usize) -> bool) -> bool {
-    match items.split_first() {
-        None => k(i),
-        Some((first, rest)) => m(first, t, i, ci, &mut |j| seq(rest, t, j, ci, k)),
-    }
-}
-
-fn rep(
-    n: &Node,
-    min: usize,
-    max: usize,
-    t: &[char],
-    i: usize,
-    ci: bool,
-    k: &mut dyn FnMut(usize) -> bool,
-) -> bool {
-    if max > 0
-        && m(n, t, i, ci, &mut |j| {
-            j > i && rep(n, min.saturating_sub(1), max - 1, t, j, ci, k)
-        })
-    {
-        return true;
-    }
-    min == 0 && k(i)
 }
 
 #[cfg(test)]
@@ -504,5 +503,19 @@ mod tests {
         assert!(!Regex::new("^a[0-9]?b").unwrap().is_match("a12b"));
         assert_eq!(collate(&json!("a"), &json!("B")), Ordering::Less);
         assert_eq!(collate(&json!(true), &json!(1)), Ordering::Less);
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    #[test]
+    fn deep_and_slow_patterns() {
+        assert!(super::Regex::new(&"(".repeat(100_000)).is_err());
+        let re = |p: &str| super::Regex::new(p).unwrap();
+        let long = "a".repeat(100_000);
+        assert!(re("^a*$").is_match(&long));
+        assert!(!re("^(a*)*b$").is_match(&"a".repeat(2_000)));
+        assert!(re("(ab|a)+?c").is_match("xxaabacx"));
     }
 }

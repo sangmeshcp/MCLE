@@ -31,6 +31,7 @@ fn classify(name: &str, manifest: &str) -> Class {
         "mcle-identity",
         "mcle-runtime",
         "mcle-gateway",
+        "mcle-grpc",
         "mcle-testkit",
     ]
     .contains(&name)

@@ -85,7 +85,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "AddTags",
         iam_action: IamAction("elasticloadbalancing:AddTags"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -107,7 +107,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "CreateListener",
         iam_action: IamAction("elasticloadbalancing:CreateListener"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{LoadBalancerArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -121,7 +121,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "CreateLoadBalancer",
         iam_action: IamAction("elasticloadbalancing:CreateLoadBalancer"),
-        resource: ResourceExtractor::BodyField("Name"),
+        resource: ResourceExtractor::Template("loadbalancer/*/{Name}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -135,7 +135,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "CreateRule",
         iam_action: IamAction("elasticloadbalancing:CreateRule"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ListenerArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -149,7 +149,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "CreateTargetGroup",
         iam_action: IamAction("elasticloadbalancing:CreateTargetGroup"),
-        resource: ResourceExtractor::BodyField("Name"),
+        resource: ResourceExtractor::Template("targetgroup/{Name}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -174,7 +174,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DeleteListener",
         iam_action: IamAction("elasticloadbalancing:DeleteListener"),
-        resource: ResourceExtractor::BodyField("ListenerArn"),
+        resource: ResourceExtractor::Template("{ListenerArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -188,7 +188,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DeleteLoadBalancer",
         iam_action: IamAction("elasticloadbalancing:DeleteLoadBalancer"),
-        resource: ResourceExtractor::BodyField("LoadBalancerArn"),
+        resource: ResourceExtractor::Template("{LoadBalancerArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -202,7 +202,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DeleteRule",
         iam_action: IamAction("elasticloadbalancing:DeleteRule"),
-        resource: ResourceExtractor::BodyField("RuleArn"),
+        resource: ResourceExtractor::Template("{RuleArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -227,7 +227,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DeleteTargetGroup",
         iam_action: IamAction("elasticloadbalancing:DeleteTargetGroup"),
-        resource: ResourceExtractor::BodyField("TargetGroupArn"),
+        resource: ResourceExtractor::Template("{TargetGroupArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -252,7 +252,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DeregisterTargets",
         iam_action: IamAction("elasticloadbalancing:DeregisterTargets"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TargetGroupArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -285,7 +285,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DescribeListenerAttributes",
         iam_action: IamAction("elasticloadbalancing:DescribeListenerAttributes"),
-        resource: ResourceExtractor::BodyField("ListenerArn"),
+        resource: ResourceExtractor::Template("{ListenerArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -310,7 +310,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DescribeListeners",
         iam_action: IamAction("elasticloadbalancing:DescribeListeners"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{LoadBalancerArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -324,7 +324,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DescribeLoadBalancerAttributes",
         iam_action: IamAction("elasticloadbalancing:DescribeLoadBalancerAttributes"),
-        resource: ResourceExtractor::BodyField("LoadBalancerArn"),
+        resource: ResourceExtractor::Template("{LoadBalancerArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -338,7 +338,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DescribeLoadBalancers",
         iam_action: IamAction("elasticloadbalancing:DescribeLoadBalancers"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -352,7 +352,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DescribeRules",
         iam_action: IamAction("elasticloadbalancing:DescribeRules"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ListenerArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -377,7 +377,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DescribeTags",
         iam_action: IamAction("elasticloadbalancing:DescribeTags"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -388,7 +388,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DescribeTargetGroupAttributes",
         iam_action: IamAction("elasticloadbalancing:DescribeTargetGroupAttributes"),
-        resource: ResourceExtractor::BodyField("TargetGroupArn"),
+        resource: ResourceExtractor::Template("{TargetGroupArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -402,7 +402,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DescribeTargetGroups",
         iam_action: IamAction("elasticloadbalancing:DescribeTargetGroups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{LoadBalancerArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -416,7 +416,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "DescribeTargetHealth",
         iam_action: IamAction("elasticloadbalancing:DescribeTargetHealth"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TargetGroupArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -537,7 +537,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "ModifyLoadBalancerAttributes",
         iam_action: IamAction("elasticloadbalancing:ModifyLoadBalancerAttributes"),
-        resource: ResourceExtractor::BodyField("LoadBalancerArn"),
+        resource: ResourceExtractor::Template("{LoadBalancerArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -573,7 +573,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "ModifyTargetGroupAttributes",
         iam_action: IamAction("elasticloadbalancing:ModifyTargetGroupAttributes"),
-        resource: ResourceExtractor::BodyField("TargetGroupArn"),
+        resource: ResourceExtractor::Template("{TargetGroupArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -598,7 +598,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "RegisterTargets",
         iam_action: IamAction("elasticloadbalancing:RegisterTargets"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TargetGroupArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -620,7 +620,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "RemoveTags",
         iam_action: IamAction("elasticloadbalancing:RemoveTags"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

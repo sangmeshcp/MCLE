@@ -26,11 +26,13 @@ pub mod op {
     pub const PROJECTS_SERVICE_ACCOUNTS_SIGN_JWT: OpId = OpId(6);
 }
 
+const NAME_0: &str =
+    "projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}";
 pub static OPS: [OpMeta; 7] = [
     OpMeta {
         name: "locations.workforcePools.getAllowedLocations",
         iam_action: IamAction("iamcredentials.workforcePools.getAllowedLocations"),
-        resource: ResourceExtractor::PathParam("workforcePoolsId"),
+        resource: ResourceExtractor::Template("{locationsId}/workforcePools/{workforcePoolsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -41,7 +43,7 @@ pub static OPS: [OpMeta; 7] = [
     OpMeta {
         name: "projects.locations.workloadIdentityPools.getAllowedLocations",
         iam_action: IamAction("iamcredentials.workloadIdentityPools.getAllowedLocations"),
-        resource: ResourceExtractor::PathParam("workloadIdentityPoolsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -52,7 +54,9 @@ pub static OPS: [OpMeta; 7] = [
     OpMeta {
         name: "projects.serviceAccounts.generateAccessToken",
         iam_action: IamAction("iam.serviceAccounts.getAccessToken"),
-        resource: ResourceExtractor::PathParam("serviceAccountsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/serviceAccounts/{serviceAccountsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -63,7 +67,9 @@ pub static OPS: [OpMeta; 7] = [
     OpMeta {
         name: "projects.serviceAccounts.generateIdToken",
         iam_action: IamAction("iam.serviceAccounts.getOpenIdToken"),
-        resource: ResourceExtractor::PathParam("serviceAccountsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/serviceAccounts/{serviceAccountsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -74,7 +80,9 @@ pub static OPS: [OpMeta; 7] = [
     OpMeta {
         name: "projects.serviceAccounts.getAllowedLocations",
         iam_action: IamAction("iamcredentials.serviceAccounts.getAllowedLocations"),
-        resource: ResourceExtractor::PathParam("serviceAccountsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/serviceAccounts/{serviceAccountsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -85,7 +93,9 @@ pub static OPS: [OpMeta; 7] = [
     OpMeta {
         name: "projects.serviceAccounts.signBlob",
         iam_action: IamAction("iam.serviceAccounts.signBlob"),
-        resource: ResourceExtractor::PathParam("serviceAccountsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/serviceAccounts/{serviceAccountsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -96,7 +106,9 @@ pub static OPS: [OpMeta; 7] = [
     OpMeta {
         name: "projects.serviceAccounts.signJwt",
         iam_action: IamAction("iam.serviceAccounts.signJwt"),
-        resource: ResourceExtractor::PathParam("serviceAccountsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/serviceAccounts/{serviceAccountsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

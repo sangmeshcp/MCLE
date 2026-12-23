@@ -80,7 +80,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "CascadeDeleteTagNamespace",
         iam_action: IamAction("TAG_NAMESPACE_DELETE"),
-        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        resource: ResourceExtractor::Template("{tagNamespaceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -135,7 +135,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "CreateTag",
         iam_action: IamAction("TAG_NAMESPACE_USE"),
-        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        resource: ResourceExtractor::Template("{tagNamespaceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -168,7 +168,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "DeleteCompartment",
         iam_action: IamAction("COMPARTMENT_DELETE"),
-        resource: ResourceExtractor::PathParam("compartmentId"),
+        resource: ResourceExtractor::Template("{compartmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -179,7 +179,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "DeleteDynamicGroup",
         iam_action: IamAction("DYNAMIC_GROUP_DELETE"),
-        resource: ResourceExtractor::PathParam("dynamicGroupId"),
+        resource: ResourceExtractor::Template("{dynamicGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -190,7 +190,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "DeleteGroup",
         iam_action: IamAction("GROUP_DELETE"),
-        resource: ResourceExtractor::PathParam("groupId"),
+        resource: ResourceExtractor::Template("{groupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -201,7 +201,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "DeletePolicy",
         iam_action: IamAction("POLICY_DELETE"),
-        resource: ResourceExtractor::PathParam("policyId"),
+        resource: ResourceExtractor::Template("{policyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -212,7 +212,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "DeleteTag",
         iam_action: IamAction("TAG_NAMESPACE_USE"),
-        resource: ResourceExtractor::PathParam("tagName"),
+        resource: ResourceExtractor::Template("{tagNamespaceId}/{tagName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -223,7 +223,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "DeleteTagNamespace",
         iam_action: IamAction("TAG_NAMESPACE_DELETE"),
-        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        resource: ResourceExtractor::Template("{tagNamespaceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -234,7 +234,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "DeleteUser",
         iam_action: IamAction("USER_DELETE"),
-        resource: ResourceExtractor::PathParam("userId"),
+        resource: ResourceExtractor::Template("{userId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -245,7 +245,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "GetCompartment",
         iam_action: IamAction("COMPARTMENT_READ"),
-        resource: ResourceExtractor::PathParam("compartmentId"),
+        resource: ResourceExtractor::Template("{compartmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -256,7 +256,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "GetDynamicGroup",
         iam_action: IamAction("DYNAMIC_GROUP_READ"),
-        resource: ResourceExtractor::PathParam("dynamicGroupId"),
+        resource: ResourceExtractor::Template("{dynamicGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -267,7 +267,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "GetGroup",
         iam_action: IamAction("GROUP_READ"),
-        resource: ResourceExtractor::PathParam("groupId"),
+        resource: ResourceExtractor::Template("{groupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -278,7 +278,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "GetPolicy",
         iam_action: IamAction("POLICY_READ"),
-        resource: ResourceExtractor::PathParam("policyId"),
+        resource: ResourceExtractor::Template("{policyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -289,7 +289,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "GetTag",
         iam_action: IamAction("TAG_NAMESPACE_INSPECT"),
-        resource: ResourceExtractor::PathParam("tagName"),
+        resource: ResourceExtractor::Template("{tagNamespaceId}/{tagName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -300,7 +300,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "GetTagNamespace",
         iam_action: IamAction("TAG_NAMESPACE_READ"),
-        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        resource: ResourceExtractor::Template("{tagNamespaceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -311,7 +311,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "GetTaggingWorkRequest",
         iam_action: IamAction("TAG_NAMESPACE_INSPECT"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -322,7 +322,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "GetTenancy",
         iam_action: IamAction("TENANCY_INSPECT"),
-        resource: ResourceExtractor::PathParam("tenancyId"),
+        resource: ResourceExtractor::Template("{tenancyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -333,7 +333,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "GetUser",
         iam_action: IamAction("USER_READ"),
-        resource: ResourceExtractor::PathParam("userId"),
+        resource: ResourceExtractor::Template("{userId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -344,7 +344,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "GetUserGroupMembership",
         iam_action: IamAction("GROUP_MEMBERSHIP_READ"),
-        resource: ResourceExtractor::PathParam("userGroupMembershipId"),
+        resource: ResourceExtractor::Template("{userGroupMembershipId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -421,7 +421,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "ListRegionSubscriptions",
         iam_action: IamAction("TENANCY_INSPECT"),
-        resource: ResourceExtractor::PathParam("tenancyId"),
+        resource: ResourceExtractor::Template("{tenancyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -454,7 +454,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "ListTags",
         iam_action: IamAction("TAG_NAMESPACE_INSPECT"),
-        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        resource: ResourceExtractor::Template("{tagNamespaceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -487,7 +487,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "RemoveUserFromGroup",
         iam_action: IamAction("GROUP_MEMBERSHIP_DELETE"),
-        resource: ResourceExtractor::PathParam("userGroupMembershipId"),
+        resource: ResourceExtractor::Template("{userGroupMembershipId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -498,7 +498,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "UpdateCompartment",
         iam_action: IamAction("COMPARTMENT_UPDATE"),
-        resource: ResourceExtractor::PathParam("compartmentId"),
+        resource: ResourceExtractor::Template("{compartmentId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -509,7 +509,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "UpdateDynamicGroup",
         iam_action: IamAction("DYNAMIC_GROUP_UPDATE"),
-        resource: ResourceExtractor::PathParam("dynamicGroupId"),
+        resource: ResourceExtractor::Template("{dynamicGroupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -520,7 +520,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "UpdateGroup",
         iam_action: IamAction("GROUP_UPDATE"),
-        resource: ResourceExtractor::PathParam("groupId"),
+        resource: ResourceExtractor::Template("{groupId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -531,7 +531,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "UpdatePolicy",
         iam_action: IamAction("POLICY_UPDATE"),
-        resource: ResourceExtractor::PathParam("policyId"),
+        resource: ResourceExtractor::Template("{policyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -542,7 +542,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "UpdateTag",
         iam_action: IamAction("TAG_NAMESPACE_USE"),
-        resource: ResourceExtractor::PathParam("tagName"),
+        resource: ResourceExtractor::Template("{tagNamespaceId}/{tagName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -553,7 +553,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "UpdateTagNamespace",
         iam_action: IamAction("TAG_NAMESPACE_UPDATE"),
-        resource: ResourceExtractor::PathParam("tagNamespaceId"),
+        resource: ResourceExtractor::Template("{tagNamespaceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -564,7 +564,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "UpdateUser",
         iam_action: IamAction("USER_UPDATE"),
-        resource: ResourceExtractor::PathParam("userId"),
+        resource: ResourceExtractor::Template("{userId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

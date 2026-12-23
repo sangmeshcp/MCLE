@@ -27,6 +27,8 @@ pub(crate) struct RequestRecord {
     pub principal: String,
     pub resource: Option<String>,
     pub duration_ms: u64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub via: Option<String>,
 }
 
 #[derive(Debug, Default)]
@@ -60,6 +62,7 @@ impl RequestLog {
             principal: redact(principal),
             resource: resource.map(redact),
             duration_ms,
+            via: e.via.as_deref().map(redact),
         };
         let mut g = self.lock();
         if g.len() == CAPACITY {
@@ -143,6 +146,7 @@ mod tests {
             status: 200,
             iam: "allow".into(),
             fault: None,
+            via: None,
         }
     }
 

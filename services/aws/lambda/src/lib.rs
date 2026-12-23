@@ -33,6 +33,8 @@ pub struct Lambda {
     host: Host,
     queues: mcle_engine_queue::QueueEngine,
     pollers: triggers::Pollers,
+    /// Held while a function record is read, changed and written back.
+    records: std::sync::Mutex<()>,
 }
 
 pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade> {
@@ -50,6 +52,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
         ),
         host: host.clone(),
         queues: mcle_engine_queue::QueueEngine::new(host),
+        records: Default::default(),
         pollers: triggers::Pollers::default(),
     });
     triggers::register(&lam);
@@ -206,10 +209,19 @@ impl Lambda {
         } else {
             return Ok(());
         };
-        if !mcle_runtime::zip::is_zip(&zip) || mcle_runtime::zip::read(&zip).is_err() {
-            return Err(invalid(
-                "Could not unzip uploaded file. Please check your file, then try to upload again.",
-            ));
+        let limit = mcle_runtime::zip::MAX_UNPACKED;
+        let unzipped = if mcle_runtime::zip::is_zip(&zip) {
+            mcle_runtime::zip::check(&zip, limit)
+        } else {
+            Err("not a zip".into())
+        };
+        if let Err(e) = unzipped {
+            return Err(invalid(if e.starts_with(mcle_runtime::zip::TOO_LARGE) {
+                format!("Unzipped size must be smaller than {limit} bytes")
+            } else {
+                "Could not unzip uploaded file. Please check your file, then try to upload again."
+                    .into()
+            }));
         }
         let (key, sha) = self.store_code(ctx, &zip);
         body.insert("_code".into(), json!(key));
@@ -607,6 +619,8 @@ impl Lambda {
         ) {
             return Err(CloudError::not_implemented(&ctx.service, &ctx.op));
         }
+        // Nothing below awaits.
+        let _records = self.records.lock().unwrap_or_else(|e| e.into_inner());
         let (rec, q) = self.target(ctx, input)?;
         if op.contains("FunctionUrlConfig") {
             return self.url_op(ctx, op, input, &rec, q.as_deref());
@@ -1039,6 +1053,10 @@ impl ServiceFacade for Facade {
     }
     fn inspector(&self) -> Option<&dyn Inspector> {
         Some(self)
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.0.restart_pollers(sandboxes);
     }
 
     async fn dispatch(

@@ -19,13 +19,16 @@ plane = "control"
 
 # Tags on S3 buckets, read and written on the S3 bucket record.
 [ops.ListTagsForResource]
+resource = "template:{ResourceArn}"
 custom = true
 level = "L2"
 
 [ops.TagResource]
+resource = "template:{ResourceArn}"
 custom = true
 level = "L2"
 
 [ops.UntagResource]
+resource = "template:{ResourceArn}"
 custom = true
 level = "L2"

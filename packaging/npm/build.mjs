@@ -52,6 +52,8 @@ for (const p of PLATFORMS) {
   chmodSync(join(dir, 'bin/mcle'), 0o755)
   rmSync(tmp, { recursive: true })
   copyFileSync(license, join(dir, 'LICENSE'))
+  writeFileSync(join(dir, 'README.md'), `# ${p.name}\n\nThe [MCLE](${main.homepage}) binary for ${p.target}. Install ` +
+    '[`mcle`](https://www.npmjs.com/package/mcle), which picks the package for your platform.\n')
   writeFileSync(join(dir, 'package.json'), JSON.stringify({
     name: p.name,
     version,

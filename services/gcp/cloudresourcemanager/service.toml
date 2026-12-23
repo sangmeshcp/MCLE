@@ -18,15 +18,19 @@ level = "L0"
 plane = "control"
 
 [ops."projects.get"]
+iam_action = "resourcemanager.projects.get"
 custom = true
 level = "L2"
 [ops."projects.getIamPolicy"]
+iam_action = "resourcemanager.projects.getIamPolicy"
 custom = true
 level = "L2"
 [ops."projects.setIamPolicy"]
+iam_action = "resourcemanager.projects.setIamPolicy"
 custom = true
 level = "L2"
 [ops."projects.testIamPermissions"]
+iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
 
@@ -46,7 +50,7 @@ iam_action = "resourcemanager.projects.setIamPolicy"
 [extra_ops."v3.projects.testIamPermissions"]
 method = "POST"
 path = "/v3/projects/{projectsId}:testIamPermissions"
-iam_action = "resourcemanager.projects.testIamPermissions"
+iam_action = "none:testIamPermissions"
 
 [ops."v3.projects.get"]
 custom = true

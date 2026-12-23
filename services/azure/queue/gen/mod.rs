@@ -41,7 +41,7 @@ pub static OPS: [OpMeta; 16] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete",
         ),
-        resource: ResourceExtractor::PathParam("messageid"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -54,7 +54,7 @@ pub static OPS: [OpMeta; 16] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/queueServices/queues/messages/write",
         ),
-        resource: ResourceExtractor::PathParam("messageid"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -67,7 +67,7 @@ pub static OPS: [OpMeta; 16] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/queueServices/queues/messages/delete",
         ),
-        resource: ResourceExtractor::PathParam("queueName"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -80,7 +80,7 @@ pub static OPS: [OpMeta; 16] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/queueServices/queues/messages/process/action",
         ),
-        resource: ResourceExtractor::PathParam("queueName"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -93,7 +93,7 @@ pub static OPS: [OpMeta; 16] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/queueServices/queues/messages/add/action",
         ),
-        resource: ResourceExtractor::PathParam("queueName"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -106,7 +106,7 @@ pub static OPS: [OpMeta; 16] = [
         iam_action: IamAction(
             "Microsoft.Storage/storageAccounts/queueServices/queues/messages/read",
         ),
-        resource: ResourceExtractor::PathParam("queueName"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -117,7 +117,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "Queue_Create",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/queueServices/queues/write"),
-        resource: ResourceExtractor::PathParam("queueName"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -128,7 +128,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "Queue_Delete",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/queueServices/queues/delete"),
-        resource: ResourceExtractor::PathParam("queueName"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -139,7 +139,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "Queue_GetAccessPolicy",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/queueServices/queues/read"),
-        resource: ResourceExtractor::PathParam("queueName"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -150,7 +150,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "Queue_GetProperties",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/queueServices/queues/read"),
-        resource: ResourceExtractor::PathParam("queueName"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -161,7 +161,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "Queue_SetAccessPolicy",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/queueServices/queues/write"),
-        resource: ResourceExtractor::PathParam("queueName"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -172,7 +172,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "Queue_SetMetadata",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/queueServices/queues/write"),
-        resource: ResourceExtractor::PathParam("queueName"),
+        resource: ResourceExtractor::Template("{host}/{queueName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -183,7 +183,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "Service_GetProperties",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/queueServices/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -194,7 +194,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "Service_GetStatistics",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/queueServices/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -205,7 +205,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "Service_ListQueuesSegment",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/queueServices/queues/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -216,7 +216,7 @@ pub static OPS: [OpMeta; 16] = [
     OpMeta {
         name: "Service_SetProperties",
         iam_action: IamAction("Microsoft.Storage/storageAccounts/queueServices/write"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],

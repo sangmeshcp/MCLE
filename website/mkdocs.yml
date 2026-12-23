@@ -73,6 +73,7 @@ nav:
   - Home: index.md
   - Guides:
       - Installation: installation.md
+      - Releasing: releasing.md
       - Getting started: getting-started.md
       - Configuration: configuration.md
       - Identity: identity.md
@@ -92,6 +93,8 @@ nav:
       - Container registries: services/registry.md
       - Logs, metrics and traces: services/telemetry.md
       - DNS and load balancers: services/networking.md
+      - CloudFormation: services/cloudformation.md
+      - ARM template deployments: services/arm-deployments.md
   - Reference:
       - Compatibility: compatibility.md
       - Service status: reference/status.md

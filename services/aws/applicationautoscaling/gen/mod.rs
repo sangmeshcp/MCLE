@@ -158,7 +158,9 @@ pub static OPS: [OpMeta; 14] = [
     OpMeta {
         name: "RegisterScalableTarget",
         iam_action: IamAction("application-autoscaling:RegisterScalableTarget"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "passing application-autoscaling.amazonaws.com {RoleARN} for ",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

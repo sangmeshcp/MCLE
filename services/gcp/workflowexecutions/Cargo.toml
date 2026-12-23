@@ -1,0 +1,24 @@
+[package]
+name = "mcle-svc-gcp-workflowexecutions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+mcle-cloud-gcp.workspace = true
+mcle-engine-crud.workspace = true
+mcle-engine-workflow.workspace = true
+mcle-sdk.workspace = true
+async-trait.workspace = true
+bytes.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

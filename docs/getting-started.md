@@ -118,13 +118,15 @@ named `localhost`. Pass the MCLE CA bundle as `connection_verify`, which `mcle e
 `REQUESTS_CA_BUNDLE`. [`mcle tf`](terraform.md) routes the real hostnames to the emulator
 automatically.
 
-ARM templates are not deployed yet: a deployment whose template has resources fails as not
-implemented. An empty template succeeds.
+ARM templates deploy at resource group scope for the
+[listed resource types](services/arm-deployments.md); anything else fails before a resource is
+created.
 
 ## Google Cloud
 
-Use the REST transport and the emulator as the API endpoint. Requests need no credentials
-unless you turn on IAM enforcement:
+Firestore, Datastore, Pub/Sub, Secret Manager, Cloud KMS, Cloud Tasks, Logging, Monitoring and
+Trace work over gRPC, the clients' default, and over REST. Other services are REST only. Requests need no credentials unless you turn on IAM enforcement. With the REST
+transport, point the client at the emulator:
 
 ```python
 import os
@@ -151,34 +153,53 @@ print(client.access_secret_version(name=f"{secret.name}/versions/latest").payloa
 `mcle env` also sets these:
 
 - `STORAGE_EMULATOR_HOST` for Cloud Storage.
-- `PUBSUB_EMULATOR_HOST` for Pub/Sub ([see below](#pubsub-over-rest)).
+- `PUBSUB_EMULATOR_HOST`, `FIRESTORE_EMULATOR_HOST` and `DATASTORE_EMULATOR_HOST` for Pub/Sub,
+  Firestore and Datastore ([see below](#grpc)).
 - `GCE_METADATA_HOST` for the metadata server.
 - The `gcloud` endpoint overrides.
 
-### Pub/Sub over REST
+### gRPC
 
-MCLE does not serve gRPC yet, so a gRPC call fails with `UNIMPLEMENTED`. A client that reads
-`PUBSUB_EMULATOR_HOST` uses gRPC, and in Python `transport="rest"` is not enough while the
-variable is set. Remove it from the environment, and give the client the REST transport and the
-endpoint:
+gRPC is served on the same port as REST, in cleartext and over TLS, and both transports share
+state, IAM, faults, sandboxes and `--strict`. With `PUBSUB_EMULATOR_HOST` set, the default
+Python Pub/Sub client connects with no other setting, including `subscribe()`:
 
 ```python
 import os
 
-from google.api_core.client_options import ClientOptions
-from google.auth.credentials import AnonymousCredentials
 from google.cloud import pubsub_v1
 
-os.environ.pop("PUBSUB_EMULATOR_HOST", None)
-publisher = pubsub_v1.PublisherClient(
-    transport="rest",
-    credentials=AnonymousCredentials(),
-    client_options=ClientOptions(api_endpoint=os.environ["MCLE_ENDPOINT"]),
-)
+publisher = pubsub_v1.PublisherClient()
 publisher.create_topic(name=f"projects/{os.environ['GOOGLE_CLOUD_PROJECT']}/topics/jobs")
 ```
 
-Client libraries that offer only gRPC cannot use MCLE's Pub/Sub yet.
+With `FIRESTORE_EMULATOR_HOST` set, `google.cloud.firestore.Client()` connects the same way,
+including `on_snapshot`. A listener whose resume token is presented again gets its target reset
+and sent in full.
+
+`google.cloud.datastore.Client()` uses `DATASTORE_EMULATOR_HOST` the same way. Secret Manager,
+Cloud KMS, Cloud Tasks, Logging, Monitoring and Trace have no emulator variable, so give their
+clients a channel. For Secret Manager:
+
+```python
+import os
+
+import grpc
+from google.cloud import secretmanager
+from google.cloud.secretmanager_v1.services.secret_manager_service.transports import (
+    SecretManagerServiceGrpcTransport,
+)
+
+channel = grpc.insecure_channel(os.environ["MCLE_ENDPOINT"].split("://")[1])
+client = secretmanager.SecretManagerServiceClient(
+    transport=SecretManagerServiceGrpcTransport(channel=channel)
+)
+```
+
+Emulator-mode clients send no credential, so `--iam enforce` denies them once a policy applies.
+Any other gRPC method fails with `UNIMPLEMENTED` and is recorded as L0. For a service with a
+REST API, use the client's REST transport and remove the service's `*_EMULATOR_HOST` variable,
+which forces gRPC.
 
 ## Oracle Cloud Infrastructure
 

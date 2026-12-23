@@ -43,11 +43,15 @@ pub mod op {
     pub const PROJECTS_LOCATIONS_TEMPLATES_VERSIONS_RENDER: OpId = OpId(23);
 }
 
+const NAME_0: &str = "projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}";
+const NAME_1: &str = "projects/{projectsId}/locations/{locationsId}/templates/{templatesId}";
+const NAME_2: &str =
+    "projects/{projectsId}/locations/{locationsId}/templates/{templatesId}/versions/{versionsId}";
 pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.get",
         iam_action: IamAction("parametermanager.get"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -58,7 +62,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.list",
         iam_action: IamAction("parametermanager.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -69,7 +73,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.parameters.create",
         iam_action: IamAction("parametermanager.parameters.create"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -80,9 +84,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.parameters.delete",
         iam_action: IamAction("parametermanager.parameters.delete"),
-        resource: ResourceExtractor::Template(
-            "projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}",
-        ),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -93,9 +95,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.parameters.get",
         iam_action: IamAction("parametermanager.parameters.get"),
-        resource: ResourceExtractor::Template(
-            "projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}",
-        ),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -106,7 +106,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.parameters.list",
         iam_action: IamAction("parametermanager.parameters.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -117,9 +117,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.parameters.patch",
         iam_action: IamAction("parametermanager.parameters.update"),
-        resource: ResourceExtractor::Template(
-            "projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}",
-        ),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -130,9 +128,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.parameters.versions.create",
         iam_action: IamAction("parametermanager.parameterVersions.create"),
-        resource: ResourceExtractor::Template(
-            "projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}",
-        ),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -143,9 +139,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.parameters.versions.delete",
         iam_action: IamAction("parametermanager.parameterVersions.delete"),
-        resource: ResourceExtractor::Template(
-            "projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}",
-        ),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -156,9 +150,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.parameters.versions.get",
         iam_action: IamAction("parametermanager.parameterVersions.get"),
-        resource: ResourceExtractor::Template(
-            "projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}",
-        ),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -169,9 +161,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.parameters.versions.list",
         iam_action: IamAction("parametermanager.parameterVersions.list"),
-        resource: ResourceExtractor::Template(
-            "projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}",
-        ),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -182,9 +172,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.parameters.versions.patch",
         iam_action: IamAction("parametermanager.parameterVersions.update"),
-        resource: ResourceExtractor::Template(
-            "projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}",
-        ),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -195,9 +183,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.parameters.versions.render",
         iam_action: IamAction("parametermanager.parameterVersions.render"),
-        resource: ResourceExtractor::Template(
-            "projects/{projectsId}/locations/{locationsId}/parameters/{parametersId}",
-        ),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -208,7 +194,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.templates.create",
         iam_action: IamAction("parametermanager.templates.create"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -219,7 +205,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.templates.delete",
         iam_action: IamAction("parametermanager.templates.delete"),
-        resource: ResourceExtractor::PathParam("templatesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -230,7 +216,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.templates.get",
         iam_action: IamAction("parametermanager.templates.get"),
-        resource: ResourceExtractor::PathParam("templatesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -241,7 +227,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.templates.list",
         iam_action: IamAction("parametermanager.templates.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -252,7 +238,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.templates.patch",
         iam_action: IamAction("parametermanager.templates.update"),
-        resource: ResourceExtractor::PathParam("templatesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -263,7 +249,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.templates.versions.create",
         iam_action: IamAction("parametermanager.versions.create"),
-        resource: ResourceExtractor::PathParam("templatesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -274,7 +260,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.templates.versions.delete",
         iam_action: IamAction("parametermanager.versions.delete"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -285,7 +271,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.templates.versions.get",
         iam_action: IamAction("parametermanager.versions.get"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -296,7 +282,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.templates.versions.list",
         iam_action: IamAction("parametermanager.versions.list"),
-        resource: ResourceExtractor::PathParam("templatesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -307,7 +293,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.templates.versions.patch",
         iam_action: IamAction("parametermanager.versions.update"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -318,7 +304,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.templates.versions.render",
         iam_action: IamAction("parametermanager.versions.render"),
-        resource: ResourceExtractor::PathParam("versionsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

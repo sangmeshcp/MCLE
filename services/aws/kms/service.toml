@@ -73,6 +73,7 @@ exists_code = "AlreadyExistsException"
 crud = "key:create"
 level = "L2"
 [ops.DescribeKey]
+resource = "template:{KeyId}"
 crud = "key:read"
 level = "L2"
 [ops.ListKeys]
@@ -80,39 +81,45 @@ crud = "key:list"
 level = "L2"
 [ops.ScheduleKeyDeletion]
 custom = true
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 level = "L2"
 [ops.GetKeyPolicy]
+resource = "template:{KeyId}"
 crud = "key:read"
 level = "L2"
 [ops.PutKeyPolicy]
+resource = "template:{KeyId}"
 crud = "key:update"
 level = "L2"
 [ops.GetKeyRotationStatus]
 custom = true
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 level = "L2"
 [ops.EnableKeyRotation]
 custom = true
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 level = "L2"
 [ops.DisableKeyRotation]
 custom = true
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 level = "L2"
 [ops.ListResourceTags]
+resource = "template:{KeyId}"
 crud = "key:read"
 level = "L2"
 [ops.TagResource]
+resource = "template:{KeyId}"
 crud = "key:update"
 level = "L2"
 [ops.UpdateKeyDescription]
+resource = "template:{KeyId}"
 crud = "key:update"
 level = "L2"
 [ops.CreateAlias]
 crud = "alias:create"
 level = "L2"
 [ops.ListAliases]
+resource = "template:{KeyId}"
 crud = "alias:list"
 level = "L2"
 [ops.UpdateAlias]
@@ -123,82 +130,82 @@ crud = "alias:delete"
 level = "L2"
 
 [ops.Encrypt]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.Decrypt]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.GenerateDataKey]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.GenerateDataKeyWithoutPlaintext]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.GenerateDataKeyPair]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.Sign]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.Verify]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.GenerateMac]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.VerifyMac]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.EnableKey]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.DisableKey]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.CancelKeyDeletion]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.UntagResource]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.GetPublicKey]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.ReEncrypt]
-resource = "body:DestinationKeyId"
+resource = "template:{SourceKeyId} to {DestinationKeyId}"
 custom = true
 level = "L2"
 
 [ops.GenerateDataKeyPairWithoutPlaintext]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
@@ -207,31 +214,31 @@ custom = true
 level = "L2"
 
 [ops.ListKeyRotations]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.RotateKeyOnDemand]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.ListKeyPolicies]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.GetParametersForImport]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.ImportKeyMaterial]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"
 
 [ops.DeleteImportedKeyMaterial]
-resource = "body:KeyId"
+resource = "template:{KeyId}"
 custom = true
 level = "L2"

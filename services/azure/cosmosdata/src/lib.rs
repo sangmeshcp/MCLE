@@ -907,6 +907,10 @@ impl CosmosData {
                 let mut doc = r.doc.clone();
                 for o in ops {
                     patch::apply(&mut doc, o).map_err(bad)?;
+                    // `set` and `move` can stack values, past what a document may nest.
+                    if patch::too_deep(&doc) {
+                        return Err(bad("The document exceeds the maximum nesting depth."));
+                    }
                 }
                 if doc["id"] != r.doc["id"] {
                     return Err(bad("The id of a document cannot be changed by a patch."));

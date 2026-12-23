@@ -8,6 +8,7 @@ import urllib.error
 import urllib.request
 
 import boto3
+import grpc
 import pytest
 from azure.core.exceptions import HttpResponseError
 from azure.core.pipeline.policies import SansIOHTTPPolicy
@@ -34,7 +35,6 @@ UNMODELLED = [
     ("bedrock", "list_foundation_models", {}, "bedrock"),
     ("efs", "describe_file_systems", {}, "elasticfilesystem"),
     ("elb", "describe_load_balancers", {}, "elb"),
-    ("cloudformation", "list_stacks", {}, "cloudformation"),
 ]
 
 
@@ -99,13 +99,14 @@ def test_strict_run_fails_on_unmodelled_services(tmp_path):
     assert [v.split("/")[1] for v in violations] == ["elb", "scheduler", "managedkafka"]
 
 
-def test_grpc_pubsub_client_raises_unimplemented(mcle, monkeypatch):
-    monkeypatch.setenv("PUBSUB_EMULATOR_HOST", mcle.removeprefix("http://"))
-    publisher = pubsub_v1.PublisherClient()
-    with pytest.raises(gexc.MethodNotImplemented) as e:
-        publisher.create_topic(name="projects/mcle-project/topics/grpc")
-    assert "REST transport" in str(e.value) and "EMULATOR_HOST" in str(e.value)
-    assert any(c["op"] == "CreateTopic" and c["service"] == "google.pubsub.v1.Publisher" and c["level"] == "L0"
+def test_an_unserved_grpc_method_raises_unimplemented(mcle):
+    name = "/google.pubsub.v1.Publisher/NoSuchMethod"
+    with grpc.insecure_channel(mcle.removeprefix("http://")) as channel:
+        with pytest.raises(grpc.RpcError) as e:
+            channel.unary_unary(name)(b"", timeout=10)
+    assert e.value.code() == grpc.StatusCode.UNIMPLEMENTED
+    assert "REST transport" in e.value.details() and "EMULATOR_HOST" in e.value.details()
+    assert any(c["op"] == "NoSuchMethod" and c["service"] == "google.pubsub.v1.Publisher" and c["level"] == "L0"
                for c in report(mcle)["entries"])
 
 
@@ -133,14 +134,20 @@ def test_arm_template_deployment_does_not_fake_success(mcle):
     client.resource_groups.create_or_update("deploy-rg", {"location": "eastus"})
     ident = dict(resource_group_name="deploy-rg", resource_provider_namespace="Microsoft.Resources",
                  parent_resource_path="", resource_type="deployments", resource_name="d", api_version="2021-04-01")
-    account = {"type": "Microsoft.Storage/storageAccounts", "name": "deploysa", "apiVersion": "2023-01-01"}
-    template = {"properties": {"mode": "Incremental", "template": {"resources": [account]}}}
+    account = {"type": "Microsoft.Storage/storageAccounts", "name": "deploysa", "apiVersion": "2023-01-01",
+               "location": "eastus"}
+    machine = {"type": "Microsoft.Compute/virtualMachines", "name": "vm", "apiVersion": "2023-01-01"}
+
+    def deployment(*resources):
+        return {"properties": {"mode": "Incremental", "template": {"resources": list(resources)}}}
+
     with pytest.raises(HttpResponseError) as e:
-        client.resources.begin_create_or_update(**ident, parameters=template).result()
-    assert (e.value.status_code, e.value.error.code) == (501, "NotImplemented")
-    empty = {"properties": {"mode": "Incremental", "template": {"resources": []}}}
-    done = client.resources.begin_create_or_update(**ident, parameters=empty).result()
+        client.resources.begin_create_or_update(**ident, parameters=deployment(account, machine)).result()
+    assert (e.value.status_code, e.value.error.code) == (400, "InvalidTemplateDeployment")
+    assert list(client.resources.list_by_resource_group("deploy-rg")) == []
+    done = client.resources.begin_create_or_update(**ident, parameters=deployment(account)).result()
     assert done.properties["provisioningState"] == "Succeeded"
+    assert [r.name for r in client.resources.list_by_resource_group("deploy-rg")] == ["deploysa"]
     client.resource_groups.begin_delete("deploy-rg").result()
 
 

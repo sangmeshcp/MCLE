@@ -5,6 +5,7 @@ pub mod gen;
 
 mod filter;
 mod messages;
+mod streaming;
 
 use mcle_cloud_gcp::iam;
 use mcle_engine_crud::{GenericCrudFacade, NoShaper};
@@ -14,8 +15,8 @@ use mcle_sdk::error::ErrorKind;
 use mcle_sdk::inspect::{Container, ContainerKind, InspectedMessage};
 use mcle_sdk::io::Body;
 use mcle_sdk::{
-    CloudAdapter, CloudError, Host, OpId, OpInput, OpMeta, OpOutput, RequestContext, RouteTable,
-    ServiceFacade, ServiceManifest,
+    CloudAdapter, CloudError, Host, MessageSink, MessageSource, OpId, OpInput, OpMeta, OpOutput,
+    RequestContext, RouteTable, ServiceFacade, ServiceManifest, StreamOp,
 };
 use mcle_sdk::{CloudId, Inspector, SandboxId};
 use std::sync::Arc;
@@ -43,7 +44,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         queues: QueueEngine::new(host),
-        pusher: Pusher::new(host),
+        pusher: Pusher::new(host, "pubsub"),
         host: host.clone(),
     });
     let handler = f.clone();
@@ -92,6 +93,22 @@ impl ServiceFacade for PubSub {
     }
     fn inspector(&self) -> Option<&dyn Inspector> {
         Some(self)
+    }
+    fn stream_ops(&self) -> &'static [StreamOp] {
+        &streaming::STREAMS
+    }
+    async fn dispatch_stream(
+        &self,
+        ctx: &RequestContext,
+        _op: OpId,
+        input: &mut dyn MessageSource,
+        output: &mut dyn MessageSink,
+    ) -> Result<(), CloudError> {
+        self.streaming_pull(ctx, input, output).await
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.pusher.restored(sandboxes);
     }
 
     async fn dispatch(

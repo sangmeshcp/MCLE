@@ -25,8 +25,8 @@ pub mod op {
 pub static OPS: [OpMeta; 3] = [
     OpMeta {
         name: "projects.patchTraces",
-        iam_action: IamAction("cloudtrace.patchTraces"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        iam_action: IamAction("cloudtrace.traces.patch"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -37,7 +37,7 @@ pub static OPS: [OpMeta; 3] = [
     OpMeta {
         name: "projects.traces.get",
         iam_action: IamAction("cloudtrace.traces.get"),
-        resource: ResourceExtractor::PathParam("traceId"),
+        resource: ResourceExtractor::Template("projects/{projectId}/traces/{traceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -48,7 +48,7 @@ pub static OPS: [OpMeta; 3] = [
     OpMeta {
         name: "projects.traces.list",
         iam_action: IamAction("cloudtrace.traces.list"),
-        resource: ResourceExtractor::PathParam("projectId"),
+        resource: ResourceExtractor::Template("projects/{projectId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

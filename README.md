@@ -50,8 +50,17 @@ CLIs and Terraform providers work unchanged, so there's no cloud account, cost o
 
 ## Quick start
 
-Install a [release](https://github.com/sangmeshcp/MCLE/releases) binary or container image
-(see [Installation](docs/installation.md)), then start the emulator:
+Install a [release](https://github.com/sangmeshcp/MCLE/releases) binary or container image,
+or, from 0.2.0, use a package manager (see [Installation](docs/installation.md)):
+
+```sh
+pip install mcle                          # PyPI
+npx mcle start                            # npm, without installing
+brew install sangmeshcp/mcle/mcle         # Homebrew
+go get github.com/sangmeshcp/MCLE/integrations/go@latest   # Go test helpers
+```
+
+Then start the emulator:
 
 ```sh
 mcle start                      # runs in the foreground on localhost:4700

@@ -114,8 +114,8 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "DeleteAlarms",
-        iam_action: IamAction("monitoring:DeleteAlarms"),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("cloudwatch:DeleteAlarms"),
+        resource: ResourceExtractor::Template("alarm:*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -202,8 +202,8 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "DescribeAlarmHistory",
-        iam_action: IamAction("monitoring:DescribeAlarmHistory"),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("cloudwatch:DescribeAlarmHistory"),
+        resource: ResourceExtractor::Template("alarm:{AlarmName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -213,7 +213,7 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "DescribeAlarms",
-        iam_action: IamAction("monitoring:DescribeAlarms"),
+        iam_action: IamAction("cloudwatch:DescribeAlarms"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -227,7 +227,7 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "DescribeAlarmsForMetric",
-        iam_action: IamAction("monitoring:DescribeAlarmsForMetric"),
+        iam_action: IamAction("cloudwatch:DescribeAlarmsForMetric"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -260,8 +260,8 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "DisableAlarmActions",
-        iam_action: IamAction("monitoring:DisableAlarmActions"),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("cloudwatch:DisableAlarmActions"),
+        resource: ResourceExtractor::Template("alarm:*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -293,8 +293,8 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "EnableAlarmActions",
-        iam_action: IamAction("monitoring:EnableAlarmActions"),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("cloudwatch:EnableAlarmActions"),
+        resource: ResourceExtractor::Template("alarm:*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -359,7 +359,7 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "GetMetricData",
-        iam_action: IamAction("monitoring:GetMetricData"),
+        iam_action: IamAction("cloudwatch:GetMetricData"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -381,7 +381,7 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "GetMetricStatistics",
-        iam_action: IamAction("monitoring:GetMetricStatistics"),
+        iam_action: IamAction("cloudwatch:GetMetricStatistics"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -491,7 +491,7 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "ListMetrics",
-        iam_action: IamAction("monitoring:ListMetrics"),
+        iam_action: IamAction("cloudwatch:ListMetrics"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -502,8 +502,8 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "ListTagsForResource",
-        iam_action: IamAction("monitoring:ListTagsForResource"),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("cloudwatch:ListTagsForResource"),
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -593,8 +593,8 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "PutMetricAlarm",
-        iam_action: IamAction("monitoring:PutMetricAlarm"),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("cloudwatch:PutMetricAlarm"),
+        resource: ResourceExtractor::Template("alarm:{AlarmName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -607,7 +607,7 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "PutMetricData",
-        iam_action: IamAction("monitoring:PutMetricData"),
+        iam_action: IamAction("cloudwatch:PutMetricData"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -640,8 +640,8 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "SetAlarmState",
-        iam_action: IamAction("monitoring:SetAlarmState"),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("cloudwatch:SetAlarmState"),
+        resource: ResourceExtractor::Template("alarm:{AlarmName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -695,8 +695,8 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "TagResource",
-        iam_action: IamAction("monitoring:TagResource"),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("cloudwatch:TagResource"),
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -709,8 +709,8 @@ pub static OPS: [OpMeta; 59] = [
     },
     OpMeta {
         name: "UntagResource",
-        iam_action: IamAction("monitoring:UntagResource"),
-        resource: ResourceExtractor::Scope,
+        iam_action: IamAction("cloudwatch:UntagResource"),
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
