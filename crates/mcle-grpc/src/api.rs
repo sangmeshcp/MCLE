@@ -8,7 +8,8 @@ use http::HeaderMap;
 use mcle_sdk::GrpcDescriptors;
 use prost::Message as _;
 use prost_reflect::{
-    DescriptorPool, DeserializeOptions, DynamicMessage, MessageDescriptor, SerializeOptions, Value,
+    DescriptorPool, DeserializeOptions, DynamicMessage, MessageDescriptor, ReflectMessage as _,
+    SerializeOptions, Value,
 };
 use std::collections::HashMap;
 
@@ -108,6 +109,37 @@ pub(crate) fn bare_status(status: &Status) -> (HeaderMap, GrpcBody) {
     (status_headers(status, None), GrpcBody::empty())
 }
 
+/// prost's own limit, which it starts over for each `google.protobuf.Any` it unpacks.
+const MAX_DEPTH: usize = 100;
+
+/// Whether `message`, unpacking any `Any`, nests no deeper than `MAX_DEPTH`. Writing it as JSON
+/// recurses once a level, and a stack overflow ends the process.
+fn within_depth(message: &DynamicMessage, depth: usize) -> bool {
+    if depth > MAX_DEPTH {
+        return false;
+    }
+    let descriptor = message.descriptor();
+    if descriptor.full_name() == "google.protobuf.Any" {
+        let url = message.get_field_by_name("type_url");
+        let packed = message.get_field_by_name("value");
+        let inner = url
+            .as_deref()
+            .and_then(Value::as_str)
+            .and_then(|u| u.rsplit('/').next())
+            .and_then(|name| descriptor.parent_pool().get_message_by_name(name))
+            .zip(packed.as_deref().and_then(Value::as_bytes).cloned())
+            .and_then(|(of, bytes)| DynamicMessage::decode(of, bytes).ok());
+        // One that cannot be unpacked fails when it is written.
+        return inner.is_none_or(|m| within_depth(&m, depth + 1));
+    }
+    let fits = |v: &Value| v.as_message().is_none_or(|m| within_depth(m, depth + 1));
+    message.fields().all(|(_, v)| match v {
+        Value::List(items) => items.iter().all(fits),
+        Value::Map(entries) => entries.values().all(fits),
+        v => fits(v),
+    })
+}
+
 impl Method {
     /// The client sends a stream of messages, which no REST request can stand for.
     pub fn is_client_streaming(&self) -> bool {
@@ -137,6 +169,12 @@ impl Method {
     pub fn decode(&self, message: Bytes) -> Result<serde_json::Value, Status> {
         let message = DynamicMessage::decode(self.input.clone(), message)
             .map_err(|e| Status::new(Code::Internal, format!("invalid request message: {e}")))?;
+        if !within_depth(&message, 0) {
+            return Err(Status::new(
+                Code::Internal,
+                "invalid request message: recursion limit reached",
+            ));
+        }
         message
             .serialize_with_options(serde_json::value::Serializer, &SerializeOptions::new())
             .map_err(|e| Status::new(Code::InvalidArgument, format!("invalid request: {e}")))

@@ -35,6 +35,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- A gRPC message nesting `google.protobuf.Any` inside itself could overflow the stack and end the
+  process; unpacked `Any`s now count towards the same 100-level limit as other messages.
 - A name or id that two resources hold no longer borrows one of their grants: IBM ids unique only
   within an instance, Azure data-plane account names, OCI bucket names across namespaces, and AWS
   secret names and KMS aliases across regions.
