@@ -106,8 +106,12 @@ fn lex(src: &str) -> Option<Vec<Tok>> {
 struct Parser<'a, 'e> {
     toks: Vec<Tok>,
     at: usize,
+    nesting: usize,
     env: &'a Env<'e>,
 }
+
+/// `NOT` and parentheses inside one another; each costs a stack frame.
+const MAX_NESTING: usize = 64;
 
 impl Parser<'_, '_> {
     fn next(&mut self) -> Option<Tok> {
@@ -138,7 +142,18 @@ impl Parser<'_, '_> {
         Some(v)
     }
 
+    /// Every recursion in this grammar passes through here.
     fn unary(&mut self) -> Option<bool> {
+        if self.nesting == MAX_NESTING {
+            return None;
+        }
+        self.nesting += 1;
+        let out = self.primary();
+        self.nesting -= 1;
+        out
+    }
+
+    fn primary(&mut self) -> Option<bool> {
         match self.next()? {
             Tok::Not => Some(!self.unary()?),
             Tok::Open => {
@@ -175,7 +190,12 @@ pub fn evaluate(cond: &str, env: &Env) -> bool {
     let Some(toks) = lex(cond) else {
         return false;
     };
-    let mut p = Parser { toks, at: 0, env };
+    let mut p = Parser {
+        toks,
+        at: 0,
+        nesting: 0,
+        env,
+    };
     p.or().is_some_and(|v| v && p.at == p.toks.len())
 }
 
@@ -323,5 +343,23 @@ mod tests {
             &env(read)
         ));
         assert!(!evaluate("(unbalanced", &env(read)));
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    #[test]
+    fn deeply_nested_conditions_never_hold() {
+        let env = super::Env {
+            action: "a",
+            id: "/x",
+            now: time::OffsetDateTime::UNIX_EPOCH,
+        };
+        for open in ["!", "("] {
+            assert!(!super::evaluate(&open.repeat(100_000), &env));
+        }
+        let ok = format!("{}ActionMatches{{'a'}}{}", "(".repeat(63), ")".repeat(63));
+        assert!(super::evaluate(&ok, &env));
     }
 }
