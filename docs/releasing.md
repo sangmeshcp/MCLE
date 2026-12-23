@@ -34,40 +34,39 @@ No registry token is stored anywhere: PyPI and npm trust the workflow's OpenID C
 ### PyPI
 
 1. Create an account at <https://pypi.org> and turn on two-factor authentication.
-2. Under *Your account → Publishing → Add a new pending publisher → GitHub*:
+2. Under *Your account → Publishing → Add a new pending publisher → GitHub*, add two:
 
-   | Field | Value |
-   |---|---|
-   | PyPI Project Name | `mcle` |
-   | Owner | `sangmeshcp` |
-   | Repository name | `MCLE` |
-   | Workflow name | `release.yml` |
-   | Environment name | `pypi` |
+   | Field | First | Second |
+   |---|---|---|
+   | PyPI Project Name | `mcle` | `mcle-testing` |
+   | Owner | `sangmeshcp` | `sangmeshcp` |
+   | Repository name | `MCLE` | `MCLE` |
+   | Workflow name | `release.yml` | `release.yml` |
+   | Environment name | `pypi` | `pypi-testing` |
 
-3. In the GitHub repository, create the environment `pypi` (*Settings → Environments*).
+   The environments differ because PyPI holds only one pending publisher for a given
+   repository, workflow and environment.
+
+3. In the GitHub repository, create the environments `pypi` and `pypi-testing`
+   (*Settings → Environments*).
 4. Set the repository variable `PUBLISH_PYPI` to `true`
    (*Settings → Secrets and variables → Actions → Variables*).
-
-PyPI holds only one *pending* publisher for a given repository, workflow and environment, so
-`mcle-testing` is registered after `mcle` exists. At the first release the `pypi` job publishes
-`mcle` and then fails on `mcle-testing`. Add a second pending publisher, the same as above but
-with PyPI Project Name `mcle-testing`, and choose *Re-run failed jobs*. This happens once.
 
 ### npm
 
 npm can only be told to trust a workflow for a package that exists, so publish the first
-version of each by hand. Use a stable release, because a package's first version becomes
-`latest` whatever tag it is given. From a clone, on Linux or macOS (Windows loses the
+version of each by hand, once 0.2.0 is out. Use a stable release, because a package's first
+version becomes `latest` whatever tag it is given. From a clone, on Linux or macOS (Windows loses the
 executable bit), with Node 24:
 
 ```sh
-TAG=v0.1.0
+VERSION=...   # the stable release, without the v
 mkdir -p rel && cd rel
-for f in SHA256SUMS mcle-0.1.0-{x86_64,aarch64}-unknown-linux-musl.tar.gz mcle-0.1.0-universal-apple-darwin.tar.gz; do
-  curl -fsSLO "https://github.com/sangmeshcp/MCLE/releases/download/$TAG/$f"
+for f in SHA256SUMS mcle-$VERSION-{x86_64,aarch64}-unknown-linux-musl.tar.gz mcle-$VERSION-universal-apple-darwin.tar.gz; do
+  curl -fsSLO "https://github.com/sangmeshcp/MCLE/releases/download/v$VERSION/$f"
 done
 cd ..
-node packaging/npm/build.mjs --tag "$TAG" --dist rel --out npm-packages
+node packaging/npm/build.mjs --tag "v$VERSION" --dist rel --out npm-packages
 npm login
 for p in mcle-linux-x64 mcle-linux-arm64 mcle-darwin mcle; do
   npm publish "./npm-packages/$p" --access public

@@ -285,24 +285,26 @@ jobs:
   pypi:
     needs: [publish, packages]
     if: vars.PUBLISH_PYPI == 'true'
+    # PyPI allows one pending publisher per environment, so each project has its own.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: mcle
+            environment: pypi
+          - project: mcle-testing
+            environment: pypi-testing
     runs-on: ubuntu-latest
-    environment: pypi
+    environment: ${{ matrix.environment }}
     permissions:
       id-token: write
     steps:
       - uses: actions/download-artifact@v8
         with:
           name: registry-packages
-      # One step per project, each with its own token: a pending publisher creates one project.
-      - name: Publish mcle
-        uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: pypa/gh-action-pypi-publish@release/v1
         with:
-          packages-dir: pypi/mcle
-          skip-existing: true
-      - name: Publish mcle-testing
-        uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          packages-dir: pypi/mcle-testing
+          packages-dir: pypi/${{ matrix.project }}
           skip-existing: true
 
   npm:
