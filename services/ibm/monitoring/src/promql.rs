@@ -4,7 +4,7 @@
 //! between vectors and scalars. Regular expressions support literals, `.`, classes, groups,
 //! alternation and `*`, `+`, `?`.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub type Labels = BTreeMap<String, String>;
 
@@ -62,7 +62,14 @@ enum Re {
     Group(Vec<Vec<(Re, char)>>),
 }
 
-fn re_parse(c: &[char], i: &mut usize) -> Result<Vec<Vec<(Re, char)>>, String> {
+/// Patterns come from requests: their length and group nesting are bounded.
+const MAX_PATTERN: usize = 1000;
+const MAX_GROUPS: usize = 32;
+
+fn re_parse(c: &[char], i: &mut usize, depth: usize) -> Result<Vec<Vec<(Re, char)>>, String> {
+    if depth > MAX_GROUPS || c.len() > MAX_PATTERN {
+        return Err("regular expression is too long or too deeply nested".into());
+    }
     let mut alts = vec![vec![]];
     while *i < c.len() {
         let ch = c[*i];
@@ -80,7 +87,7 @@ fn re_parse(c: &[char], i: &mut usize) -> Result<Vec<Vec<(Re, char)>>, String> {
                 if c.get(*i) == Some(&'?') && c.get(*i + 1) == Some(&':') {
                     *i += 2;
                 }
-                let g = re_parse(c, i)?;
+                let g = re_parse(c, i, depth + 1)?;
                 if c.get(*i) != Some(&')') {
                     return Err("unbalanced parenthesis in regex".into());
                 }
@@ -141,50 +148,59 @@ fn re_parse(c: &[char], i: &mut usize) -> Result<Vec<Vec<(Re, char)>>, String> {
     Ok(alts)
 }
 
-fn re_one(r: &Re, s: &[char], at: usize, k: &mut dyn FnMut(usize) -> bool) -> bool {
-    match r {
-        Re::Char(c) => s.get(at) == Some(c) && k(at + 1),
-        Re::Any => at < s.len() && k(at + 1),
-        Re::Class(ranges, neg) => {
-            s.get(at)
-                .is_some_and(|c| ranges.iter().any(|(a, b)| (a..=b).contains(&c)) != *neg)
-                && k(at + 1)
-        }
-        Re::Group(alts) => alts.iter().any(|seq| re_seq(seq, s, at, k)),
-    }
-}
-
-fn re_seq(seq: &[(Re, char)], s: &[char], at: usize, k: &mut dyn FnMut(usize) -> bool) -> bool {
-    let Some(((r, q), rest)) = seq.split_first() else {
-        return k(at);
+/// The positions where `r` can end, starting from any of `from`. Working on sets of positions
+/// instead of backtracking keeps the time polynomial and the stack independent of the value.
+fn re_one(r: &Re, s: &[char], from: &BTreeSet<usize>) -> BTreeSet<usize> {
+    let step = |hit: &dyn Fn(char) -> bool| {
+        from.iter()
+            .filter(|at| s.get(**at).is_some_and(|c| hit(*c)))
+            .map(|at| at + 1)
+            .collect()
     };
-    match q {
-        '1' => re_one(r, s, at, &mut |j| re_seq(rest, s, j, k)),
-        '?' => re_one(r, s, at, &mut |j| re_seq(rest, s, j, k)) || re_seq(rest, s, at, k),
-        _ => {
-            let min = usize::from(*q == '+');
-            re_star(r, rest, s, at, min, k)
+    match r {
+        Re::Char(c) => step(&|x| x == *c),
+        Re::Any => step(&|_| true),
+        Re::Class(ranges, neg) => {
+            step(&|x| ranges.iter().any(|(a, b)| (a..=b).contains(&&x)) != *neg)
         }
+        Re::Group(alts) => alts.iter().flat_map(|seq| re_seq(seq, s, from)).collect(),
     }
 }
 
-fn re_star(
-    r: &Re,
-    rest: &[(Re, char)],
-    s: &[char],
-    at: usize,
-    min: usize,
-    k: &mut dyn FnMut(usize) -> bool,
-) -> bool {
-    re_one(r, s, at, &mut |j| {
-        j > at && re_star(r, rest, s, j, min.saturating_sub(1), k)
-    }) || (min == 0 && re_seq(rest, s, at, k))
+fn re_seq(seq: &[(Re, char)], s: &[char], from: &BTreeSet<usize>) -> BTreeSet<usize> {
+    let mut at = from.clone();
+    for (r, q) in seq {
+        at = match q {
+            '1' => re_one(r, s, &at),
+            '?' => re_one(r, s, &at).into_iter().chain(at).collect(),
+            q => {
+                let mut reached = if *q == '+' {
+                    BTreeSet::new()
+                } else {
+                    at.clone()
+                };
+                let mut frontier = at;
+                while !frontier.is_empty() {
+                    frontier = re_one(r, s, &frontier)
+                        .difference(&reached)
+                        .copied()
+                        .collect();
+                    reached.extend(&frontier);
+                }
+                reached
+            }
+        };
+        if at.is_empty() {
+            break;
+        }
+    }
+    at
 }
 
 pub fn regex_match(pat: &str, v: &str) -> bool {
     let c: Vec<char> = pat.chars().collect();
     let mut i = 0;
-    let Ok(alts) = re_parse(&c, &mut i) else {
+    let Ok(alts) = re_parse(&c, &mut i, 0) else {
         return false;
     };
     let s: Vec<char> = v.chars().collect();
@@ -193,14 +209,14 @@ pub fn regex_match(pat: &str, v: &str) -> bool {
 
 impl Re {
     fn matches_all(&self, s: &[char]) -> bool {
-        re_one(self, s, 0, &mut |j| j == s.len())
+        re_one(self, s, &BTreeSet::from([0])).contains(&s.len())
     }
 }
 
 pub fn regex_valid(pat: &str) -> bool {
     let c: Vec<char> = pat.chars().collect();
     let mut i = 0;
-    re_parse(&c, &mut i).is_ok() && i == c.len()
+    re_parse(&c, &mut i, 0).is_ok() && i == c.len()
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -327,9 +343,32 @@ const FNS: &[&str] = &["abs", "ceil", "floor", "round", "vector", "time"];
 struct P {
     t: Vec<T>,
     i: usize,
+    nesting: usize,
+    operators: usize,
 }
 
+/// Parentheses, calls and prefix operators inside one another; each costs stack frames.
+const MAX_NESTING: usize = 64;
+/// Binary operators, which build a tree as tall as the chain is long.
+const MAX_OPERATORS: usize = 200;
+
 impl P {
+    fn nested(&mut self, f: fn(&mut Self) -> Result<Expr, String>) -> Result<Expr, String> {
+        if self.nesting == MAX_NESTING {
+            return Err("the query is nested too deeply".into());
+        }
+        self.nesting += 1;
+        let out = f(self);
+        self.nesting -= 1;
+        out
+    }
+    fn operator(&mut self) -> Result<(), String> {
+        self.operators += 1;
+        if self.operators > MAX_OPERATORS {
+            return Err("the query has too many operators".into());
+        }
+        Ok(())
+    }
     fn peek(&self) -> Option<&T> {
         self.t.get(self.i)
     }
@@ -369,6 +408,9 @@ impl P {
     }
 
     fn expr(&mut self) -> Result<Expr, String> {
+        self.nested(Self::comparison)
+    }
+    fn comparison(&mut self) -> Result<Expr, String> {
         let l = self.add()?;
         for op in ["==", "!=", ">=", "<=", ">", "<"] {
             if self.sym(op) {
@@ -393,6 +435,7 @@ impl P {
             } else {
                 return Ok(e);
             };
+            self.operator()?;
             e = Expr::Bin(Box::new(e), op.into(), Box::new(self.mul()?), false);
         }
     }
@@ -401,12 +444,13 @@ impl P {
         loop {
             let op = ["*", "/", "%"].into_iter().find(|s| self.sym(s));
             let Some(op) = op else { return Ok(e) };
+            self.operator()?;
             e = Expr::Bin(Box::new(e), op.into(), Box::new(self.unary()?), false);
         }
     }
     fn unary(&mut self) -> Result<Expr, String> {
         if self.sym("-") {
-            return Ok(Expr::Neg(Box::new(self.unary()?)));
+            return Ok(Expr::Neg(Box::new(self.nested(Self::unary)?)));
         }
         self.atom()
     }
@@ -527,7 +571,12 @@ impl P {
 }
 
 pub fn parse(src: &str) -> Result<Expr, String> {
-    let mut p = P { t: lex(src)?, i: 0 };
+    let mut p = P {
+        t: lex(src)?,
+        i: 0,
+        nesting: 0,
+        operators: 0,
+    };
     let e = p.expr()?;
     if p.i != p.t.len() {
         return Err(format!("unexpected {:?}", p.t[p.i]));
@@ -838,5 +887,25 @@ mod tests {
         assert!(regex_match("(api|web)-[0-9]+", "web-12") && !regex_match("api", "api2"));
         assert!(regex_match(".*", "") && regex_match("a?b+c*", "bbb"));
         assert_eq!(duration_ms("1h30m"), Some(5_400_000));
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    use super::{parse, regex_match, regex_valid};
+
+    #[test]
+    fn deep_queries_and_patterns_are_refused() {
+        for open in ["(", "-", "abs("] {
+            assert!(parse(&format!("{}a", open.repeat(100_000))).is_err());
+        }
+        assert!(parse(&format!("a{}", " + a".repeat(100_000))).is_err());
+        assert!(parse(&format!("{}a{}", "(".repeat(60), ")".repeat(60))).is_ok());
+        assert!(!regex_valid(&"(".repeat(100_000)));
+        let long = "a".repeat(100_000);
+        assert!(regex_match("a*", &long));
+        assert!(!regex_match("(a*)*b", &"a".repeat(2_000)));
+        assert!(regex_match("(a|ab)+c?", "abaab"));
     }
 }
