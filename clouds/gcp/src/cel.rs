@@ -91,8 +91,12 @@ fn lex(src: &str) -> Option<Vec<Tok>> {
 struct Parser<'a> {
     toks: Vec<Tok>,
     at: usize,
+    nesting: usize,
     vars: &'a BTreeMap<String, Val>,
 }
+
+/// `!`, parentheses, lists and calls inside one another; each costs a stack frame.
+const MAX_NESTING: usize = 64;
 
 impl Parser<'_> {
     fn peek_op(&self, op: &str) -> bool {
@@ -131,7 +135,18 @@ impl Parser<'_> {
         Some(Val::Bool(v))
     }
 
+    /// Every recursion in this grammar passes through here.
     fn not(&mut self) -> Option<Val> {
+        if self.nesting == MAX_NESTING {
+            return None;
+        }
+        self.nesting += 1;
+        let out = self.operand();
+        self.nesting -= 1;
+        out
+    }
+
+    fn operand(&mut self) -> Option<Val> {
         if self.eat_op("!") {
             return Some(Val::Bool(!truthy(&self.not()?)?));
         }
@@ -305,6 +320,7 @@ pub fn judge(expr: &str, env: &Env) -> Option<bool> {
     let mut p = Parser {
         toks,
         at: 0,
+        nesting: 0,
         vars: &vars,
     };
     let value = p.or()?;
@@ -367,5 +383,28 @@ mod tests {
         ] {
             assert_eq!(judge(unknown, &e), None, "{unknown}");
         }
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    #[test]
+    fn deeply_nested_conditions_never_hold() {
+        let env = super::Env {
+            resource_name: "n".into(),
+            resource_type: "t".into(),
+            resource_service: "s".into(),
+            now: time::OffsetDateTime::UNIX_EPOCH,
+        };
+        for open in ["!", "(", "[", "timestamp(", "resource.name.startsWith("] {
+            // Too deep to judge is unknown, not false: a deny rule with it stays in force.
+            assert_eq!(
+                super::judge(&format!("{}true", open.repeat(100_000)), &env),
+                None
+            );
+        }
+        let parens = format!("{}true{}", "(".repeat(63), ")".repeat(63));
+        assert!(super::evaluate(&parens, &env));
     }
 }

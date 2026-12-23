@@ -220,6 +220,16 @@ pub fn add_numbers(a: &str, b: &str) -> Result<String, String> {
 
 /// Checks an item's attribute values the way DynamoDB validates input.
 pub fn validate(v: &Value) -> Result<(), String> {
+    validate_at(v, 1)
+}
+
+/// The documented limit on lists and maps inside one another.
+const MAX_LEVELS: usize = 32;
+
+fn validate_at(v: &Value, level: usize) -> Result<(), String> {
+    if level > MAX_LEVELS {
+        return Err("Nesting Levels have exceeded supported limits".into());
+    }
     let o = v
         .as_object()
         .filter(|o| o.len() == 1)
@@ -250,7 +260,7 @@ pub fn validate(v: &Value) -> Result<(), String> {
             }
             let ms = members(v);
             for (i, m) in ms.iter().enumerate() {
-                validate(m)?;
+                validate_at(m, level)?;
                 if ms[..i].iter().any(|x| equal(x, m)) {
                     return Err(format!("One or more parameter values were invalid: Input collection {inner} contains duplicates."));
                 }
@@ -258,12 +268,12 @@ pub fn validate(v: &Value) -> Result<(), String> {
         }
         "L" => {
             for m in inner.as_array().ok_or("Invalid L")? {
-                validate(m)?;
+                validate_at(m, level + 1)?;
             }
         }
         "M" => {
             for m in inner.as_object().ok_or("Invalid M")?.values() {
-                validate(m)?;
+                validate_at(m, level + 1)?;
             }
         }
         t => {

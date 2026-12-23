@@ -91,7 +91,11 @@ fn lex(s: &str) -> Result<Vec<Tok>, String> {
 struct P {
     t: Vec<Tok>,
     i: usize,
+    nesting: usize,
 }
+
+/// `not` and parentheses inside one another; each costs a stack frame.
+const MAX_NESTING: usize = 64;
 
 impl P {
     fn peek(&self) -> Option<&Tok> {
@@ -131,20 +135,32 @@ impl P {
         }
     }
     fn or(&mut self) -> Result<Expr, String> {
-        let mut e = self.and()?;
+        let mut terms = vec![self.and()?];
         while self.kw("or") {
-            e = Expr::Or(Box::new(e), Box::new(self.and()?));
+            terms.push(self.and()?);
         }
-        Ok(e)
+        let join = |a, b| Expr::Or(Box::new(a), Box::new(b));
+        balanced(terms, &join).ok_or_else(|| "empty expression".into())
     }
     fn and(&mut self) -> Result<Expr, String> {
-        let mut e = self.unary()?;
+        let mut terms = vec![self.unary()?];
         while self.kw("and") {
-            e = Expr::And(Box::new(e), Box::new(self.unary()?));
+            terms.push(self.unary()?);
         }
-        Ok(e)
+        let join = |a, b| Expr::And(Box::new(a), Box::new(b));
+        balanced(terms, &join).ok_or_else(|| "empty expression".into())
     }
+    /// Every recursion in this grammar passes through here.
     fn unary(&mut self) -> Result<Expr, String> {
+        if self.nesting == MAX_NESTING {
+            return Err("the query is nested too deeply".into());
+        }
+        self.nesting += 1;
+        let out = self.primary();
+        self.nesting -= 1;
+        out
+    }
+    fn primary(&mut self) -> Result<Expr, String> {
         if self.kw("not") {
             return Ok(Expr::Not(Box::new(self.unary()?)));
         }
@@ -179,8 +195,22 @@ impl P {
     }
 }
 
+/// Joins an `and` or `or` chain into a tree of logarithmic height, keeping the order, so that a
+/// long chain can be evaluated and dropped without deep recursion.
+fn balanced<T>(mut terms: Vec<T>, join: &dyn Fn(T, T) -> T) -> Option<T> {
+    if terms.len() < 2 {
+        return terms.pop();
+    }
+    let right = terms.split_off(terms.len().div_ceil(2));
+    Some(join(balanced(terms, join)?, balanced(right, join)?))
+}
+
 pub fn parse(src: &str) -> Result<Query, String> {
-    let mut p = P { t: lex(src)?, i: 0 };
+    let mut p = P {
+        t: lex(src)?,
+        i: 0,
+        nesting: 0,
+    };
     if !p.kw("search") {
         return Err("a query starts with: search \"<compartment>/<log group>/<log>\"".into());
     }
@@ -236,12 +266,21 @@ fn select<'a>(v: &'a Value, path: &[String]) -> Option<&'a Value> {
 }
 
 fn glob(pat: &str, v: &str) -> bool {
-    match pat.split_once('*') {
-        None => pat == v,
-        Some((a, rest)) => {
-            v.starts_with(a) && (0..=v.len() - a.len()).any(|i| glob(rest, &v[a.len() + i..]))
-        }
+    let mut parts = pat.split('*');
+    let Some(mut rest) = parts.next().and_then(|p| v.strip_prefix(p)) else {
+        return false;
+    };
+    let mut parts: Vec<&str> = parts.collect();
+    let Some(last) = parts.pop() else {
+        return rest.is_empty();
+    };
+    for p in parts {
+        let Some(at) = rest.find(p) else {
+            return false;
+        };
+        rest = &rest[at + p.len()..];
     }
+    rest.ends_with(last)
 }
 
 fn compare(have: &Value, want: &Lit) -> Option<Ordering> {
@@ -337,5 +376,23 @@ mod tests {
         assert!(!q.matches(&json!({"type": "app", "data": {"level": "info", "ms": 120}})));
         assert!(parse("where x = 1").is_err());
         assert!(parse(r#"search "c" | stats count"#).is_err());
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    use super::*;
+
+    #[test]
+    fn deep_and_long_queries() {
+        let q = |filter: String| parse(&format!("search \"c\" | where {filter}"));
+        for open in ["not ", "("] {
+            assert!(q(format!("{}a = 1", open.repeat(100_000))).is_err());
+        }
+        let chain = q(vec!["a = 1"; 20_000].join(" and ")).unwrap();
+        assert!(chain.matches(&serde_json::json!({"a": 1})));
+        assert!(!glob(&"*a".repeat(30_000), &"a".repeat(100)));
+        assert!(glob("a*b*c", "axxbyyc") && glob("*", "") && !glob("a*a", "a"));
     }
 }

@@ -25,15 +25,52 @@ fn u32_at(b: &[u8], i: usize) -> Result<usize, String> {
         .ok_or_else(|| "truncated zip".to_string())
 }
 
+/// Lambda's unpacked package limit; used where a cloud documents none.
+pub const MAX_UNPACKED: usize = 262_144_000;
+/// The largest unpacked size any cloud here accepts (Azure's deployment package).
+const MAX_ANY: usize = 1 << 30;
+/// No cloud documents a number; far more files than a function's dependencies come to.
+const MAX_ENTRIES: usize = 50_000;
+/// Prefix of the error for an archive that unpacks to more than the limit.
+pub const TOO_LARGE: &str = "zip unpacks to too much";
+
 pub fn read(b: &[u8]) -> Result<Vec<Entry>, String> {
+    let mut out = Vec::new();
+    each(b, MAX_ANY, |e| {
+        out.push(e);
+        Ok(())
+    })?;
+    Ok(out)
+}
+
+/// Unpacks every entry and keeps none, so an upload can be refused before it is stored.
+pub fn check(b: &[u8], limit: usize) -> Result<(), String> {
+    each(b, limit, |_| Ok(()))
+}
+
+/// Whether an upload is a zip that unpacks past the limit.
+pub fn too_large(b: &[u8], limit: usize) -> bool {
+    is_zip(b) && check(b, limit).is_err_and(|e| e.starts_with(TOO_LARGE))
+}
+
+/// Unpacks one entry at a time, counting what comes out rather than what headers claim.
+fn each(
+    b: &[u8],
+    limit: usize,
+    mut f: impl FnMut(Entry) -> Result<(), String>,
+) -> Result<(), String> {
     let eocd = (0..b.len().saturating_sub(21))
         .rev()
         .take(65_557)
         .find(|&i| b[i..].starts_with(b"PK\x05\x06"))
         .ok_or("not a zip archive")?;
     let count = u16_at(b, eocd + 10)?;
+    if count > MAX_ENTRIES {
+        return Err(format!("{TOO_LARGE}: more than {MAX_ENTRIES} files"));
+    }
     let mut p = u32_at(b, eocd + 16)?;
-    let mut out = Vec::with_capacity(count);
+    let mut left = limit;
+    let too_large = || format!("{TOO_LARGE}: more than {limit} bytes");
     for _ in 0..count {
         if !b.get(p..).is_some_and(|s| s.starts_with(b"PK\x01\x02")) {
             return Err("bad central directory".into());
@@ -54,21 +91,29 @@ pub fn read(b: &[u8]) -> Result<Vec<Entry>, String> {
         let start = local + 30 + u16_at(b, local + 26)? + u16_at(b, local + 28)?;
         let raw = b.get(start..start + csize).ok_or("truncated zip")?;
         let data = match method {
+            0 if raw.len() > left => return Err(too_large()),
             0 => raw.to_vec(),
-            8 => inflate(raw, usize_)?,
+            8 => inflate(raw, usize_, left).map_err(|e| {
+                if e.starts_with(TOO_LARGE) {
+                    too_large()
+                } else {
+                    e
+                }
+            })?,
             m => return Err(format!("unsupported zip compression method {m}")),
         };
         let mode = (made_by >> 8 == 3)
             .then_some((attrs >> 16) as u32)
             .filter(|m| *m != 0);
-        out.push(Entry { name, data, mode });
+        left -= data.len();
+        f(Entry { name, data, mode })?;
     }
-    Ok(out)
+    Ok(())
 }
 
 /// Writes the archive below `dir`, refusing entries that would escape it.
 pub fn extract(b: &[u8], dir: &Path) -> Result<(), String> {
-    for e in read(b)? {
+    each(b, MAX_ANY, |e| {
         let rel = Path::new(&e.name);
         if rel
             .components()
@@ -78,8 +123,7 @@ pub fn extract(b: &[u8], dir: &Path) -> Result<(), String> {
         }
         let path = dir.join(rel);
         if e.name.ends_with('/') {
-            std::fs::create_dir_all(&path).map_err(|x| x.to_string())?;
-            continue;
+            return std::fs::create_dir_all(&path).map_err(|x| x.to_string());
         }
         if let Some(parent) = path.parent() {
             std::fs::create_dir_all(parent).map_err(|x| x.to_string())?;
@@ -90,8 +134,8 @@ pub fn extract(b: &[u8], dir: &Path) -> Result<(), String> {
             use std::os::unix::fs::PermissionsExt;
             let _ = std::fs::set_permissions(&path, std::fs::Permissions::from_mode(mode & 0o777));
         }
-    }
-    Ok(())
+        Ok(())
+    })
 }
 
 /// Builds an uncompressed archive.
@@ -218,8 +262,17 @@ const DEXT: [u8; 30] = [
     13,
 ];
 
-fn codes(s: &mut Bits, out: &mut Vec<u8>, lit: &Huffman, dist: &Huffman) -> Result<(), String> {
+fn codes(
+    s: &mut Bits,
+    out: &mut Vec<u8>,
+    lit: &Huffman,
+    dist: &Huffman,
+    limit: usize,
+) -> Result<(), String> {
     loop {
+        if out.len() > limit {
+            return Err(TOO_LARGE.into());
+        }
         let sym = lit.decode(s)? as usize;
         match sym {
             0..=255 => out.push(sym as u8),
@@ -247,14 +300,15 @@ fn codes(s: &mut Bits, out: &mut Vec<u8>, lit: &Huffman, dist: &Huffman) -> Resu
     }
 }
 
-pub fn inflate(src: &[u8], size_hint: usize) -> Result<Vec<u8>, String> {
+pub fn inflate(src: &[u8], size_hint: usize, limit: usize) -> Result<Vec<u8>, String> {
     let mut s = Bits {
         src,
         pos: 0,
         buf: 0,
         cnt: 0,
     };
-    let mut out = Vec::with_capacity(size_hint);
+    // The hint comes from the archive's header, which the uploader writes.
+    let mut out = Vec::with_capacity(size_hint.min(1 << 20));
     loop {
         let last = s.bits(1)?;
         match s.bits(2)? {
@@ -284,6 +338,7 @@ pub fn inflate(src: &[u8], size_hint: usize) -> Result<Vec<u8>, String> {
                     &mut out,
                     &Huffman::new(&l),
                     &Huffman::new(&[5u8; 30]),
+                    limit,
                 )?;
             }
             2 => {
@@ -321,9 +376,12 @@ pub fn inflate(src: &[u8], size_hint: usize) -> Result<Vec<u8>, String> {
                 }
                 let lit = Huffman::new(&lengths[..nlen]);
                 let dist = Huffman::new(&lengths[nlen..]);
-                codes(&mut s, &mut out, &lit, &dist)?;
+                codes(&mut s, &mut out, &lit, &dist, limit)?;
             }
             _ => return Err("bad block type".into()),
+        }
+        if out.len() > limit {
+            return Err(TOO_LARGE.into());
         }
         if last == 1 {
             return Ok(out);
@@ -348,9 +406,11 @@ mod tests {
         let mut want = b"hello hello hello world ".repeat(20);
         want.extend(0..=255u8);
         let packed = unhex("cb48cdc9c957c84022cbf38b7252504446c587ae38032313330b2b1b3b072717370f2f1fbf80a090b088a898b884a494b48cac9cbc82a292b28aaa9aba86a696b68eae9ebe81a191b189a999b985a595b58dad9dbd83a393b38bab9bbb87a797b78faf9f7f4060507048685878446454744c6c5c7c426252724a6a5a7a466656764e6e5e7e4161517149695979456555754d6d5d7d436353734b6b5b7b476757774f6f5fff848993264f993a6dfa8c99b366cf993b6ffe82858b162f59ba6cf98a95ab56af59bb6efd868d9b366fd9ba6dfb8e9dbb76efd9bb6fff8183870e1f397aecf88993a74e9f397beefc858b972e5fb97aedfa8d9bb76edfb97beffe83878f1e3f79faecf98b97af5ebf79fbeefd878f9f3e7ff9faedfb8f9fbf7efff9fbef3f00");
-        assert_eq!(inflate(&packed, 0).unwrap(), want);
-        assert_eq!(inflate(&unhex("010300fcff616263"), 0).unwrap(), b"abc");
-        assert!(inflate(&packed[..20], 0).is_err());
+        assert_eq!(inflate(&packed, 0, want.len()).unwrap(), want);
+        let over = inflate(&packed, 0, want.len() - 1).unwrap_err();
+        assert_eq!(over, TOO_LARGE);
+        assert_eq!(inflate(&unhex("010300fcff616263"), 0, 3).unwrap(), b"abc");
+        assert!(inflate(&packed[..20], 0, 1 << 20).is_err());
     }
 
     #[test]
@@ -358,5 +418,17 @@ mod tests {
         let z = super::stored(&[("../x", b"no")]);
         let dir = std::env::temp_dir().join(format!("mcle-zip-test-{}", std::process::id()));
         assert!(extract(&z, &dir).unwrap_err().contains("unsafe path"));
+    }
+
+    #[test]
+    fn the_unpacked_size_and_entry_count_are_capped() {
+        let z = super::stored(&[("a", &[0; 6]), ("b", &[0; 6])]);
+        assert!(check(&z, 12).is_ok());
+        assert!(check(&z, 11).unwrap_err().starts_with(TOO_LARGE));
+        let names: Vec<String> = (0..=MAX_ENTRIES).map(|i| i.to_string()).collect();
+        let files: Vec<(&str, &[u8])> = names.iter().map(|n| (n.as_str(), &[][..])).collect();
+        assert!(check(&super::stored(&files), 1)
+            .unwrap_err()
+            .starts_with(TOO_LARGE));
     }
 }

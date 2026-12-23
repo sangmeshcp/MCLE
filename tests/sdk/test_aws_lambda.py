@@ -230,3 +230,17 @@ def test_triggers(sandbox):
     events.put_events(Entries=[{"Source": "app", "DetailType": "t", "Detail": json.dumps({"k": 1})}])
     got = wait_for(lambda: objects("app/"))
     assert got[0]["detail"] == {"k": 1}
+
+
+def test_a_package_that_unpacks_past_the_limit_is_refused(sandbox):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        with z.open("zeros", "w") as f:
+            for _ in range(251):
+                f.write(bytes(1 << 20))
+    with pytest.raises(ClientError) as e:
+        client(sandbox, "lambda").create_function(
+            FunctionName="bomb", Runtime="python3.12", Role=ROLE, Handler="app.handler",
+            Code={"ZipFile": buf.getvalue()})
+    assert e.value.response["Error"]["Code"] == "InvalidParameterValueException"
+    assert "262144000" in e.value.response["Error"]["Message"]

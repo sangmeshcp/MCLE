@@ -61,13 +61,16 @@ pub struct Evaluation {
     pub reason: String,
 }
 
+pub(crate) const MAX_PERIODS: usize = 60_480;
+
 pub(crate) fn evaluate(
     rule: &Rule,
     start_ms: i64,
     period_ms: i64,
     buckets: &[Bucket],
 ) -> Evaluation {
-    let n = rule.evaluation_periods.max(1);
+    // A week of the shortest (10 s) periods; the count comes from the request.
+    let n = rule.evaluation_periods.clamp(1, MAX_PERIODS);
     let values: Vec<Option<f64>> = (0..n)
         .map(|i| {
             let at = start_ms + i as i64 * period_ms;

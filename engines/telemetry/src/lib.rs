@@ -581,9 +581,10 @@ impl Telemetry {
 
     /// Evaluates `rule` against the most recent periods of `id`.
     pub fn evaluate(&self, sb: &SandboxId, id: &MetricId, rule: &Rule) -> Evaluation {
-        let period = rule.period_s.max(1) * 1000;
+        let period = rule.period_s.clamp(1, 604_800) * 1000;
         let end = self.now_ms() + 1;
-        let start = end - period * rule.evaluation_periods.max(1) as i64;
+        let periods = rule.evaluation_periods.clamp(1, alarm::MAX_PERIODS);
+        let start = end - period * periods as i64;
         let buckets = self.buckets(sb, id, start, end, period);
         alarm::evaluate(rule, start, period, &buckets)
     }

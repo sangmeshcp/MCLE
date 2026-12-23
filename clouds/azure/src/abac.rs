@@ -123,8 +123,12 @@ fn both(a: Truth, b: Truth) -> Truth {
 struct Parser<'a, 'e> {
     toks: Vec<Tok>,
     at: usize,
+    nesting: usize,
     env: &'a Env<'e>,
 }
+
+/// `NOT` and parentheses inside one another; each costs a stack frame.
+const MAX_NESTING: usize = 64;
 
 impl Parser<'_, '_> {
     fn next(&mut self) -> Option<Tok> {
@@ -155,7 +159,18 @@ impl Parser<'_, '_> {
         Some(v)
     }
 
+    /// Every recursion in this grammar passes through here.
     fn unary(&mut self) -> Option<Truth> {
+        if self.nesting == MAX_NESTING {
+            return None;
+        }
+        self.nesting += 1;
+        let out = self.primary();
+        self.nesting -= 1;
+        out
+    }
+
+    fn primary(&mut self) -> Option<Truth> {
         match self.next()? {
             Tok::Not => Some(self.unary()?.map(|v| !v)),
             Tok::Open => {
@@ -197,6 +212,7 @@ pub fn judge(cond: &str, env: &Env) -> Option<bool> {
     let mut p = Parser {
         toks: lex(cond)?,
         at: 0,
+        nesting: 0,
         env,
     };
     p.or().filter(|_| p.at == p.toks.len()).flatten()
@@ -360,5 +376,26 @@ mod tests {
             Some(true)
         );
         assert_eq!(judge("@Environment[UtcNow] NumericEquals '1'", &read), None);
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    #[test]
+    fn deeply_nested_conditions_never_hold() {
+        let env = super::Env {
+            action: "a",
+            id: "/x",
+            now: time::OffsetDateTime::UNIX_EPOCH,
+        };
+        for open in ["!", "("] {
+            let deep = format!("{}ActionMatches{{'a'}}", open.repeat(100_000));
+            // Too deep to judge is unknown, so it cannot lift a deny under `NOT`.
+            assert_eq!(super::judge(&deep, &env), None);
+            assert_eq!(super::judge(&open.repeat(100_000), &env), None);
+        }
+        let ok = format!("{}ActionMatches{{'a'}}{}", "(".repeat(63), ")".repeat(63));
+        assert!(super::evaluate(&ok, &env));
     }
 }

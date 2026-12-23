@@ -1,6 +1,9 @@
 use mcle_sdk::{Body, OpOutput};
 use serde_json::{Map, Value};
 
+/// Deeper than any S3 document; the parsed value is walked and dropped recursively.
+const MAX_DEPTH: usize = 64;
+
 /// Parses an XML document into JSON: `{root: members}`. Elements with children become objects,
 /// repeated siblings become arrays, text becomes strings; attributes are ignored.
 pub fn parse(raw: &[u8]) -> Result<Value, String> {
@@ -15,6 +18,9 @@ pub fn parse(raw: &[u8]) -> Result<Value, String> {
             .map_err(|e| e.to_string())?
         {
             Event::Start(e) => {
+                if stack.len() > MAX_DEPTH {
+                    return Err("XML is nested too deeply".into());
+                }
                 let name = AsRef::<str>::as_ref(&e.local_name()).to_string();
                 stack.push((name, Map::new(), String::new()));
             }
@@ -151,5 +157,16 @@ mod tests {
         );
         let again = super::parse(format!("<L>{}</L>", super::members(&v["L"])).as_bytes());
         assert_eq!(again.unwrap(), v);
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    #[test]
+    fn deeply_nested_documents_are_refused() {
+        assert!(super::parse("<a>".repeat(100_000).as_bytes()).is_err());
+        let ok = format!("{}x{}", "<a>".repeat(64), "</a>".repeat(64));
+        assert!(super::parse(ok.as_bytes()).is_ok());
     }
 }

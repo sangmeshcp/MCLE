@@ -39,6 +39,8 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
     })
 }
 
+const MAX_INSTANCES: i64 = 1000;
+
 fn validation(msg: impl Into<String>) -> CloudError {
     CloudError::new(ErrorKind::InvalidArgument, msg)
         .with_code("ValidationError")
@@ -837,6 +839,14 @@ impl AutoScaling {
             m.insert(field.to_string(), json!([]));
             Ok(Value::Object(m))
         };
+        // One record is kept per instance, so the sizes a request may ask for are bounded.
+        for k in ["MinSize", "MaxSize", "DesiredCapacity"] {
+            if int_of(b, k).is_some_and(|n| n > MAX_INSTANCES) {
+                return Err(validation(format!(
+                    "{k} must be at most {MAX_INSTANCES} in this emulator."
+                )));
+            }
+        }
         match op {
             "CreateAutoScalingGroup" => self.create_group(ctx, b),
             "UpdateAutoScalingGroup" => self.update_group(ctx, b),

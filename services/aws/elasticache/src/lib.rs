@@ -1439,6 +1439,18 @@ impl ElastiCache {
     }
 
     async fn serve(&self, ctx: &RequestContext, op: &str, b: &Value) -> Result<Value, CloudError> {
+        // The service's quotas; node and member lists are built from these numbers.
+        for (k, max) in [
+            ("NumCacheNodes", 40),
+            ("NumNodeGroups", 500),
+            ("ReplicasPerNodeGroup", 5),
+            ("NumCacheClusters", 6),
+            ("NewReplicaCount", 5),
+        ] {
+            if int_of(b, k).is_some_and(|n| n > max) {
+                return Err(invalid(format!("{k} must be at most {max}.")));
+            }
+        }
         let servers = DbServers::global();
         let target = Self::server_target(op, b);
         let mut local = None;

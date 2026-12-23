@@ -135,6 +135,12 @@ impl ContainerEngine {
         )?;
         let id = self.ocids.new_ocid(ctx, KINDS[POOL].ocid);
         let size = b["nodeConfigDetails"]["size"].as_u64().unwrap_or(0);
+        // A node record is built per unit of size; 5000 is the service's cluster limit.
+        if size > 5000 {
+            return Err(CloudError::invalid(
+                "nodeConfigDetails.size must be at most 5000",
+            ));
+        }
         let placements = b["nodeConfigDetails"]["placementConfigs"]
             .as_array()
             .cloned()

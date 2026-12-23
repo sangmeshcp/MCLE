@@ -178,11 +178,19 @@ impl CloudFunctions {
                 CloudError::invalid(format!("Failed to retrieve function source code: gs://{bucket}/{object} does not exist"))
                     .with_code("INVALID_ARGUMENT")
             })?;
-            if !mcle_runtime::zip::is_zip(&code) || mcle_runtime::zip::read(&code).is_err() {
-                return Err(CloudError::invalid(
-                    "Function source must be a zip archive.".to_string(),
-                )
-                .with_code("INVALID_ARGUMENT"));
+            // Cloud Functions documents 500 MB of uncompressed sources and modules.
+            let unzipped = if mcle_runtime::zip::is_zip(&code) {
+                mcle_runtime::zip::check(&code, 500 << 20)
+            } else {
+                Err("not a zip".into())
+            };
+            if let Err(e) = unzipped {
+                let message = if e.starts_with(mcle_runtime::zip::TOO_LARGE) {
+                    "Function source is too large when uncompressed."
+                } else {
+                    "Function source must be a zip archive."
+                };
+                return Err(CloudError::invalid(message.to_string()).with_code("INVALID_ARGUMENT"));
             }
             self.host
                 .state

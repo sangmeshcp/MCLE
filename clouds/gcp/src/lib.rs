@@ -576,6 +576,10 @@ impl CrudShaper for AipShaper {
             match mask {
                 Some(fields) => {
                     for f in fields {
+                        // Each segment nests one object, and the result is dropped recursively.
+                        if f.split('.').nth(MAX_MASK_DEPTH).is_some() {
+                            return Err(CloudError::invalid("updateMask path is too deep"));
+                        }
                         let path: Vec<String> = f.split('.').map(to_camel).collect();
                         let raw: Vec<&str> = f.split('.').collect();
                         let found = lookup(src, &path).or_else(|| lookup(src, &raw));
@@ -688,6 +692,8 @@ fn capitalize(s: &str) -> String {
         .map(|f| f.to_uppercase().chain(c).collect())
         .unwrap_or_default()
 }
+
+const MAX_MASK_DEPTH: usize = 32;
 
 fn lookup<'a, S: AsRef<str>>(obj: &'a Map<String, Value>, path: &[S]) -> Option<&'a Value> {
     let (first, rest) = path.split_first()?;

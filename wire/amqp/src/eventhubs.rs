@@ -143,7 +143,10 @@ impl EventHubs {
     fn ensure(&self, sb: &SandboxId, hub: &str) -> usize {
         let k = key(hub);
         if !self.logs.exists(sb, &k) {
-            let n = self.declared(sb, hub).unwrap_or(DEFAULT_PARTITIONS).max(1);
+            let n = self
+                .declared(sb, hub)
+                .unwrap_or(DEFAULT_PARTITIONS)
+                .clamp(1, 1024);
             let cfg = Config {
                 retention: Some(RETENTION_SECS),
                 ..Config::default()
@@ -177,6 +180,7 @@ impl EventHubs {
             let messages: Vec<Message<Body<Value>>> = match (&outer.body, batch) {
                 (Body::Data(items), true) => items
                     .iter()
+                    .filter(|data| !crate::pad::refused(&data.0))
                     .filter_map(|data| {
                         serde_amqp::from_slice::<Deserializable<Message<Body<Value>>>>(&data.0)
                             .ok()

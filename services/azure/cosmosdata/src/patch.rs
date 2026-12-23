@@ -74,6 +74,23 @@ fn put(doc: &mut Value, path: &str, value: Value, op: &str) -> Result<(), String
     }
 }
 
+/// Past the service's limit on nesting. The walk is iterative.
+pub fn too_deep(doc: &Value) -> bool {
+    const MAX: usize = 120;
+    let mut open = vec![(doc, 1)];
+    while let Some((v, depth)) = open.pop() {
+        if depth > MAX {
+            return true;
+        }
+        match v {
+            Value::Array(a) => open.extend(a.iter().map(|v| (v, depth + 1))),
+            Value::Object(o) => open.extend(o.values().map(|v| (v, depth + 1))),
+            _ => {}
+        }
+    }
+    false
+}
+
 pub fn apply(doc: &mut Value, op: &Value) -> Result<(), String> {
     let kind = op["op"].as_str().unwrap_or_default().to_ascii_lowercase();
     let path = op["path"]

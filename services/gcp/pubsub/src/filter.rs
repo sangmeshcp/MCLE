@@ -172,7 +172,13 @@ impl P {
     }
 }
 
+/// The documented length limit, which also bounds how deeply a filter can nest.
+const MAX_FILTER: usize = 256;
+
 pub fn parse(s: &str) -> Result<Filter, String> {
+    if s.len() > MAX_FILTER {
+        return Err(format!("the filter is longer than {MAX_FILTER} bytes"));
+    }
     let mut p = P { t: lex(s)?, i: 0 };
     let f = p.expr()?;
     if p.i != p.t.len() {
@@ -222,5 +228,15 @@ mod tests {
         }
         assert!(parse("attributes.kind ==").is_err());
         assert!(parse("kind = \"x\"").is_err());
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    #[test]
+    fn long_filters_are_refused() {
+        assert!(super::parse(&format!("{}attributes:a", "NOT ".repeat(100_000))).is_err());
+        assert!(super::parse(&format!("{}attributes:a", "-".repeat(244))).is_ok());
     }
 }
