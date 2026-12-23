@@ -677,12 +677,11 @@ impl AwsEvaluator {
                 .and_then(|r| crate::arn::resource_arn(&req.action, &req.scope, r))
         });
         let mut ctx = req.context.clone();
-        // CloudFormation is the only service that asks to have a role passed to it.
+        // A request's own `iam:PassRole` need names the service. The internal call that checks a
+        // stack's role does not, and only CloudFormation makes it.
         if service == "iam" && req.action == "iam:PassRole" {
-            ctx.insert(
-                "iam:PassedToService".into(),
-                "cloudformation.amazonaws.com".into(),
-            );
+            ctx.entry("iam:PassedToService".into())
+                .or_insert_with(|| "cloudformation.amazonaws.com".into());
         }
         ctx.insert("aws:PrincipalAccount".into(), account.clone());
         ctx.insert("aws:RequestedRegion".into(), region);

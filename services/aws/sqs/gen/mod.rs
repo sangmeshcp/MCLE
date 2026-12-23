@@ -154,7 +154,7 @@ pub static OPS: [OpMeta; 23] = [
     OpMeta {
         name: "GetQueueUrl",
         iam_action: IamAction("sqs:GetQueueUrl"),
-        resource: ResourceExtractor::BodyField("QueueUrl"),
+        resource: ResourceExtractor::BodyField("QueueName"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

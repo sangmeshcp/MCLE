@@ -160,7 +160,9 @@ pub static OPS: [OpMeta; 93] = [
     OpMeta {
         name: "ContinueUpdateRollback",
         iam_action: IamAction("cloudformation:ContinueUpdateRollback"),
-        resource: ResourceExtractor::BodyField("StackName"),
+        resource: ResourceExtractor::Template(
+            "passing cloudformation.amazonaws.com {RoleARN} for {StackName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -171,7 +173,9 @@ pub static OPS: [OpMeta; 93] = [
     OpMeta {
         name: "CreateChangeSet",
         iam_action: IamAction("cloudformation:CreateChangeSet"),
-        resource: ResourceExtractor::BodyField("StackName"),
+        resource: ResourceExtractor::Template(
+            "passing cloudformation.amazonaws.com {RoleARN} for {StackName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -193,7 +197,9 @@ pub static OPS: [OpMeta; 93] = [
     OpMeta {
         name: "CreateStack",
         iam_action: IamAction("cloudformation:CreateStack"),
-        resource: ResourceExtractor::BodyField("StackName"),
+        resource: ResourceExtractor::Template(
+            "passing cloudformation.amazonaws.com {RoleARN} for {StackName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -292,7 +298,9 @@ pub static OPS: [OpMeta; 93] = [
     OpMeta {
         name: "DeleteStack",
         iam_action: IamAction("cloudformation:DeleteStack"),
-        resource: ResourceExtractor::BodyField("StackName"),
+        resource: ResourceExtractor::Template(
+            "passing cloudformation.amazonaws.com {RoleARN} for {StackName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1084,7 +1092,9 @@ pub static OPS: [OpMeta; 93] = [
     OpMeta {
         name: "UpdateStack",
         iam_action: IamAction("cloudformation:UpdateStack"),
-        resource: ResourceExtractor::BodyField("StackName"),
+        resource: ResourceExtractor::Template(
+            "passing cloudformation.amazonaws.com {RoleARN} for {StackName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

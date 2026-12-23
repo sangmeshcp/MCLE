@@ -9,6 +9,11 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- AWS `--iam enforce`: Step Functions `CreateStateMachine` and `UpdateStateMachine` need
+  `iam:PassRole` for their role, as CloudFormation stack operations with a `RoleARN` do; an
+  `iam:PassedToService` condition sees the service the role is passed to. `sqs:GetQueueUrl` is
+  judged on the queue (a role granted one queue was refused it), and an SES sender written as
+  `Name <address>` on the address.
 - Azure paths that start with `//subscriptions/`, as Terraform sends when it deletes what a
   template deployment made, are routed.
 - Lambda: concurrent changes to one function's aliases, versions, permissions and tags no

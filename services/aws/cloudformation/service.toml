@@ -19,17 +19,17 @@ plane = "control"
 [ops.CreateStack]
 custom = true
 level = "L2"
-resource = "body:StackName"
+resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
 
 [ops.UpdateStack]
 custom = true
 level = "L2"
-resource = "body:StackName"
+resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
 
 [ops.DeleteStack]
 custom = true
 level = "L2"
-resource = "body:StackName"
+resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
 
 [ops.DescribeStacks]
 custom = true
@@ -76,7 +76,7 @@ level = "L2"
 [ops.CreateChangeSet]
 custom = true
 level = "L2"
-resource = "body:StackName"
+resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
 
 [ops.DescribeChangeSet]
 custom = true
@@ -114,7 +114,7 @@ resource = "body:StackName"
 [ops.ContinueUpdateRollback]
 custom = true
 level = "L2"
-resource = "body:StackName"
+resource = "template:passing cloudformation.amazonaws.com {RoleARN} for {StackName}"
 
 [ops.UpdateTerminationProtection]
 custom = true

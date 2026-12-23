@@ -33,6 +33,15 @@ pub fn resource_arn(action: &str, scope: &Scope, named: &str) -> Option<String> 
 }
 
 fn one(service: &str, account: &str, region: &str, named: &str) -> String {
+    // A sender may be sent as `Display Name <address>`; the identity is the address.
+    let sender;
+    let mut named = named;
+    if let ("ses", Some((head, rest))) = (service, named.split_once("identity/")) {
+        if let Some((address, _)) = rest.rsplit_once('<').and_then(|(_, a)| a.split_once('>')) {
+            sender = format!("{head}identity/{address}");
+            named = &sender;
+        }
+    }
     // The parameter may itself be an ARN, behind the `kind/` the template put in front of it.
     // An S3 key can contain anything, so S3 is never read that way.
     if service != "s3" {

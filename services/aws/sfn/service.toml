@@ -26,13 +26,13 @@ plane = "control"
 custom = true
 level = "L2"
 plane = "control"
-resource = "template:arn:aws:states:{region}:{account}:stateMachine:{name}"
+resource = "template:passing states.amazonaws.com {roleArn} for arn:aws:states:{region}:{account}:stateMachine:{name}"
 
 [ops.UpdateStateMachine]
 custom = true
 level = "L2"
 plane = "control"
-resource = "body:stateMachineArn"
+resource = "template:passing states.amazonaws.com {roleArn} for {stateMachineArn}"
 
 [ops.DeleteStateMachine]
 custom = true

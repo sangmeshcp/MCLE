@@ -35,6 +35,11 @@ fn passes_roles(action: &str) -> bool {
             | "autoscaling:CreateAutoScalingGroup"
             | "autoscaling:PutLifecycleHook"
             | "autoscaling:UpdateAutoScalingGroup"
+            | "cloudformation:ContinueUpdateRollback"
+            | "cloudformation:CreateChangeSet"
+            | "cloudformation:CreateStack"
+            | "cloudformation:DeleteStack"
+            | "cloudformation:UpdateStack"
             | "dax:CreateCluster"
             | "ecs:RegisterTaskDefinition"
             | "eks:CreateAddon"
@@ -54,6 +59,8 @@ fn passes_roles(action: &str) -> bool {
             | "rds:CreateDBInstanceReadReplica"
             | "rds:ModifyDBCluster"
             | "rds:ModifyDBInstance"
+            | "states:CreateStateMachine"
+            | "states:UpdateStateMachine"
     )
 }
 

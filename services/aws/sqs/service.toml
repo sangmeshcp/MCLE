@@ -54,6 +54,7 @@ crud = "queue:create"
 level = "L2"
 [ops.GetQueueUrl]
 crud = "queue:read"
+resource = "body:QueueName"
 level = "L2"
 [ops.GetQueueAttributes]
 crud = "queue:read"

@@ -59,8 +59,8 @@ AppConfig environment monitors, Auto Scaling lifecycle hooks given at group crea
 `AssociatedRoles`, SNS subscription role attributes, WAF rule statements. Nor for
 `iam:AddRoleToInstanceProfile`. CloudFormation (`RoleARN` on stack and change-set operations,
 `cloudformation.amazonaws.com`) and Step Functions (`roleArn` on `CreateStateMachine` and
-`UpdateStateMachine`, `states.amazonaws.com`) are on other branches: each needs a
-`passing … {Role…} for …` resource and its actions listed in `clouds/aws/src/compound.rs`. The
+`UpdateStateMachine`, `states.amazonaws.com`) are checked. What a stack or a state machine does is
+judged as its role, on the resource each call names. The
 `iam:PassedToService` values were not confirmed against a live account.
 
 ## Azure
