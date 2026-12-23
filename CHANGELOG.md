@@ -7,6 +7,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ## [Unreleased]
 
+## [0.2.0] - unreleased
+
 ### Added
 
 - **CloudFormation** (RFC 0013): stacks, change sets, rollback, exports and `RoleARN` with
@@ -254,6 +256,19 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
   rejects URLs that point into a subtree.
 - **Kafka**: Metadata returns the authorized operations bitfield when a client asks for it.
   kafka-python 2.3 failed to list topics before.
+
+### Known limits
+
+- `iam:PassRole` is not checked for roles nested in a request, as in `ecs:RunTask` overrides,
+  `ec2:RunInstances` instance profiles and `events:PutTargets` (RFC 0018).
+- Service Bus and Event Hubs over AMQP are not checked against Azure role assignments.
+- Resource and permission names used by `--iam enforce` follow the clouds' documentation and have
+  not been compared with live accounts.
+- GCP conditions cannot use named time zones, only fixed offsets and UTC.
+- Step Functions JSONata and distributed Map, Google Workflows callbacks, ARM deployments above
+  a resource group, SAM templates and CDK custom resources that run Node are not supported.
+- Asynchronous Lambda and OCI function calls that are in flight when MCLE stops, and `--sidecars`
+  containers, do not resume after a restart.
 
 ## [0.1.0] - 2026-12-07
 
