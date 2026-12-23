@@ -87,3 +87,16 @@ bundles by name) are judged on the request's compartment, which is the tenancy w
 Moving a resource asks for permission on its current compartment only. `target.<type>.id` and
 `.name` are known for the types in the path; other `target.*` variables make a condition false.
 The variable names were not all confirmed against OCI's policy reference.
+
+## Names that two resources hold
+
+The evaluator sees an id or a name, not the header, host or region that tells two resources apart,
+so a lookup that matches several of them must not pick one.
+
+- IBM: a key ring id is unique only within its instance. With two holders the instance, resource
+  group and region are unknown, and a create takes nothing from an existing record.
+- Azure: MCLE does not keep account names unique across resource groups. An allow has to cover
+  every candidate; a deny assignment on any one applies.
+- OCI: a bucket is matched on namespace and name, and only among records that have a compartment.
+- AWS: a secret name or KMS alias is matched within the request's account and region.
+- GCP: parents are recorded under exact names; nothing is matched by a partial one.

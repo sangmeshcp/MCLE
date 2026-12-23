@@ -216,3 +216,27 @@ def test_unknown_conditions_never_allow(url):
         for effect in ("Allow", "Deny"):
             statements = [{**allow, "Effect": effect, "Condition": condition}] + ([allow] if effect == "Deny" else [])
             assert not allowed(send(user(url, "sqs:ListQueues", "*", extra=statements))), (effect, condition)
+
+
+def test_a_name_in_another_region_brings_no_resource_policy(url):
+    """Secret names and key aliases are unique only within a region."""
+    name, iam = f"twin-{uuid.uuid4().hex[:8]}", client(url, "iam")
+    creds = user(url, "sqs:ListQueues", "*")
+    who = client(url, "sts", **creds).get_caller_identity()["Arn"]
+    grant = {"Effect": "Allow", "Principal": {"AWS": who}, "Resource": "*"}
+    there = {"endpoint_url": url, "region_name": "eu-west-1", "aws_access_key_id": "test",
+             "aws_secret_access_key": "test"}
+    here = {s: client(url, s) for s in ("secretsmanager", "kms")}
+    far = {s: boto3.client(s, **there) for s in ("secretsmanager", "kms")}
+    far["secretsmanager"].create_secret(Name=name, SecretString="x")
+    far["secretsmanager"].put_resource_policy(SecretId=name, ResourcePolicy=json.dumps(
+        {"Version": "2012-10-17", "Statement": [{**grant, "Action": "secretsmanager:DescribeSecret"}]}))
+    here["secretsmanager"].create_secret(Name=name, SecretString="x")
+    for c, statements in ((far["kms"], [{**grant, "Action": "kms:DescribeKey"}]), (here["kms"], [])):
+        root = {"Effect": "Allow", "Principal": {"AWS": f"arn:aws:iam::{ACCOUNT}:root"},
+                "Action": "kms:*", "Resource": "*"}
+        key = c.create_key(Policy=json.dumps({"Version": "2012-10-17", "Statement": [root, *statements]}))
+        c.create_alias(AliasName=f"alias/{name}", TargetKeyId=key["KeyMetadata"]["KeyId"])
+    secrets, keys = client(url, "secretsmanager", **creds), client(url, "kms", **creds)
+    assert not allowed(lambda: secrets.describe_secret(SecretId=name))
+    assert not allowed(lambda: keys.describe_key(KeyId=f"alias/{name}"))

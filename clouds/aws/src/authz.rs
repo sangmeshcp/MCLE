@@ -486,8 +486,14 @@ impl AwsEvaluator {
                     let arn = if resource.starts_with("arn:") && resource.contains(":key/") {
                         resource.to_string()
                     } else if let Some(i) = resource.find("alias/") {
+                        // An alias name is only unique within its account and region.
+                        let alias = if resource.starts_with("arn:") {
+                            resource.to_string()
+                        } else {
+                            arn_of("kms", &resource[i..])
+                        };
                         let target = self
-                            .find(sb, "alias", "AliasName", &resource[i..])
+                            .find(sb, "alias", "AliasArn", &alias)
                             .and_then(|a| a["TargetKeyId"].as_str().map(str::to_string))?;
                         arn_of("kms", &format!("key/{target}"))
                     } else {
@@ -496,9 +502,14 @@ impl AwsEvaluator {
                     (arn, "key", "Arn", &["Policy"], "Tags")
                 }
                 "secretsmanager" => {
+                    // So is a secret name.
+                    let here = |arn: &str| {
+                        let mut parts = arn.split(':').skip(3);
+                        parts.next() == Some(region) && parts.next() == Some(account)
+                    };
                     let body = self.crud.list(sb, "secret", "").into_iter().find(|r| {
-                        r.body["ARN"].as_str() == Some(resource)
-                            || r.body["Name"].as_str() == Some(resource)
+                        let arn = r.body["ARN"].as_str().unwrap_or_default();
+                        arn == resource || (r.body["Name"].as_str() == Some(resource) && here(arn))
                     })?;
                     return Some(Target {
                         arn: body.body["ARN"].as_str().unwrap_or(resource).to_string(),

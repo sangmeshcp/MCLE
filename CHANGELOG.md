@@ -35,6 +35,9 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- A name or id that two resources hold no longer borrows one of their grants: IBM ids unique only
+  within an instance, Azure data-plane account names, OCI bucket names across namespaces, and AWS
+  secret names and KMS aliases across regions.
 - A GCP deny rule whose condition MCLE cannot evaluate now applies, and an allow binding with one
   grants nothing. An IBM context-based restriction context naming anything besides a network zone
   admits no request.
