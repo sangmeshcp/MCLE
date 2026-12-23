@@ -2,6 +2,7 @@
 //! and context-based restrictions use.
 
 use crate::records::{self, crn_instance};
+use mcle_sdk::util::glob_match;
 use mcle_sdk::{AuthzRequest, Host, SandboxId, Scope, Store};
 use serde_json::Value;
 
@@ -58,14 +59,17 @@ pub fn of(host: &Host, sb: &SandboxId, req: &AuthzRequest) -> Target {
     };
     let store: Store<Value> = Store::new(host.state.clone(), records::NS);
     let record = |key: &str, id: &str| store.get(sb, &format!("{key}/{id}"));
-    // Secrets are kept under their instance, which the request does not name.
+    // Records an instance owns are keyed "{instance}/{id}", and the request does not say which
+    // instance it means, so an id that two of them hold names neither. A create names a new
+    // resource, which another instance's record says nothing about.
+    let create = req.action.rsplit('.').next() == Some("create");
     let find = |key: &str, id: &str| {
         record(key, id).or_else(|| {
             let tail = format!("/{id}");
-            let all = store.list(sb, &format!("{key}/"));
-            all.into_iter()
-                .find(|(k, _)| k.ends_with(&tail))
-                .map(|(_, v)| v)
+            let all = store.list(sb, &format!("{key}/")).into_iter();
+            let mut found = all.filter(|(k, _)| !create && k.ends_with(&tail));
+            let first = found.next()?;
+            found.next().is_none().then_some(first.1)
         })
     };
     let scope = req.scope.to_string();
@@ -73,16 +77,14 @@ pub fn of(host: &Host, sb: &SandboxId, req: &AuthzRequest) -> Target {
         // A new resource goes where the request says.
         None => {
             if let (
-                "create",
+                true,
                 Scope::Ibm {
                     resource_group,
                     region,
                     ..
                 },
-            ) = (
-                req.action.rsplit('.').next().unwrap_or_default(),
-                &req.scope,
-            ) {
+            ) = (create, &req.scope)
+            {
                 t.resource_group = Some(resource_group.clone());
                 t.region = Some(region.clone());
             }
@@ -105,9 +107,10 @@ pub fn of(host: &Host, sb: &SandboxId, req: &AuthzRequest) -> Target {
             let id = crn_instance(r);
             t.resource = Some(id.to_string());
             t.resource_type = type_of(service, kind).map(str::to_string);
-            if record(records::RESOURCE_INSTANCE.key, id).is_some() {
+            let kinds = kinds(service, kind);
+            if kinds.is_empty() && record(records::RESOURCE_INSTANCE.key, id).is_some() {
                 t.instance = Some(id.to_string());
-            } else if let Some(found) = kinds(service, kind).iter().find_map(|k| find(k, id)) {
+            } else if let Some(found) = kinds.iter().find_map(|k| find(k, id)) {
                 t.instance = text(&found, "_instance").or_else(|| {
                     text(&found, "resource_instance_id").map(|c| crn_instance(&c).to_string())
                 });
@@ -133,17 +136,6 @@ pub fn of(host: &Host, sb: &SandboxId, req: &AuthzRequest) -> Target {
     t
 }
 
-/// `*` and `?`, as `stringMatch` uses them.
-fn glob(pattern: &[u8], value: &[u8]) -> bool {
-    match pattern.split_first() {
-        None => value.is_empty(),
-        Some((b'*', rest)) => (0..=value.len()).any(|i| glob(rest, &value[i..])),
-        Some((&c, rest)) => value
-            .split_first()
-            .is_some_and(|(&v, tail)| (c == b'?' || c == v) && glob(rest, tail)),
-    }
-}
-
 impl Target {
     /// Whether one resource attribute of a policy holds; `None` when MCLE cannot judge it.
     pub fn holds(&self, account: &str, attribute: &Value) -> Option<bool> {
@@ -161,7 +153,7 @@ impl Target {
         let value = attribute["value"].as_str()?;
         match attribute["operator"].as_str().unwrap_or("stringEquals") {
             "stringEquals" => Some(actual == value),
-            "stringMatch" => Some(glob(value.as_bytes(), actual.as_bytes())),
+            "stringMatch" => Some(glob_match(value, actual)),
             _ => None,
         }
     }

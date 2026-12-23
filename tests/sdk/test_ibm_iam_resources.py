@@ -201,3 +201,23 @@ def test_a_restriction_on_one_bucket_still_applies():
         ok(requests.post(f"{w.url}/_mcle/iam/mode", json={"mode": "enforce"}))
         assert requests.get(f"{w.url}/bkt-a/o", headers={**w.admin, "Host": COS}).status_code == 403
         assert requests.get(f"{w.url}/bkt-b/o", headers={**w.admin, "Host": COS}).status_code == 200
+
+
+@pytest.mark.parametrize("granted", "ab")
+def test_a_key_ring_id_two_instances_share_is_nobodys(granted):
+    """Nothing the evaluator sees says which instance `both` is in, whichever holds the grant."""
+    with world() as w:
+        def ring(method, name, n, headers):
+            h = {**headers, "Host": KMS, "bluemix-instance": w.ids["kms", n]}
+            return requests.request(method, f"{w.url}/api/v2/key_rings/{name}", headers=h)
+
+        ok(ring("POST", "both", "a", w.admin))
+        ok(ring("POST", "both", "b", w.admin))
+        ok(ring("POST", "mine", granted, w.admin))
+        w.policy({"serviceName": "kms", "serviceInstance": w.ids["kms", granted]}, role="Manager")
+        other = "a" if granted == "b" else "b"
+        assert ring("DELETE", "both", other, w.user).status_code == 403
+        assert ring("DELETE", "both", granted, w.user).status_code == 403
+        # A new ring goes where the header says, whatever another instance already holds.
+        assert ring("POST", "mine", other, w.user).status_code == 403
+        ok(ring("DELETE", "mine", granted, w.user))
