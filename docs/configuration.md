@@ -132,7 +132,9 @@ and, with `--clock fixed:`, the current time.
 Lambda event source mappings are polled again, Cloud Tasks are dispatched again and
 unfinished push deliveries (Pub/Sub, SNS, Event Grid, OCI Notifications, IBM Event
 Notifications) are sent again, with their retries starting over, as soon as the state is
-loaded. A request that was on the wire when the state was saved can arrive twice.
+loaded. So are unfinished CloudFormation and ARM deployment operations and running workflow
+executions (Step Functions, Google Workflows). A request that was on the wire when the state
+was saved can arrive twice.
 
 Saved timestamps are not shifted. With the real clock, timeouts and expiries that passed
 while MCLE was stopped take effect at once.
