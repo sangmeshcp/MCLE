@@ -25,7 +25,7 @@ pub static OPS: [OpMeta; 2] = [
     OpMeta {
         name: "Email_GetSendResult",
         iam_action: IamAction("Microsoft.Communication/CommunicationServices/read"),
-        resource: ResourceExtractor::PathParam("operationId"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -36,7 +36,7 @@ pub static OPS: [OpMeta; 2] = [
     OpMeta {
         name: "Email_Send",
         iam_action: IamAction("Microsoft.Communication/EmailServices/write"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],

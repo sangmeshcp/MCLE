@@ -12,6 +12,9 @@ from test_oci_iam import M, TENANCY, signer
 # name, collection, create body (without compartmentId)
 TABLE = [
     ("vcn", "/20160918/vcns", {"cidrBlock": "10.0.0.0/16"}),
+    ("senders", "/20170907/senders", {"emailAddress": "$name@send.example"}),
+    ("emailDomains", "/20170907/emailDomains", {"name": "$name.send.example"}),
+    ("suppressions", "/20170907/suppressions", {"emailAddress": "$name@gone.example"}),
     ("stream", "/20180418/streams", {"name": "s", "partitions": 1}),
     ("streampool", "/20180418/streampools", {"name": "p"}),
     ("queue", "/20210201/queues", {"displayName": "q"}),
@@ -233,5 +236,25 @@ def test_a_bucket_is_the_one_in_the_namespace_asked(world):
         get = lambda who, namespace: requests.get(f"{t.url}/n/{namespace}/b/twin", auth=who).status_code
         assert get(in_app, "first") == 200 and get(in_other, "second") == 200
         assert get(in_app, "second") == 404 and get(in_other, "first") == 404
+    finally:
+        enforce(t.url, "audit")
+
+
+def test_email_is_submitted_in_a_compartment(world):
+    t, where = world
+    for key in ("app", "other"):
+        create(t, "/20170907/senders", {"emailAddress": f"from-{key}@submit.example"}, where[key])
+    _, in_app = t.principal("mail-app", "Allow group {group} to manage email-family in compartment app")
+
+    def submit(key, compartment):
+        return requests.post(f"{t.url}/20220926/actions/submitEmail", auth=in_app, json={
+            "sender": {"senderAddress": {"email": f"from-{key}@submit.example"}, "compartmentId": where[compartment]},
+            "recipients": {"to": [{"email": "a@rcpt.example"}]}, "subject": "s", "bodyText": "b"}).status_code
+
+    enforce(t.url)
+    try:
+        assert submit("app", "app") == 200, "denied in the granted compartment"
+        assert submit("other", "other") != 200, "allowed in a sibling compartment"
+        assert submit("other", "app") != 200, "the request chose the compartment its sender is judged in"
     finally:
         enforce(t.url, "audit")

@@ -12,7 +12,8 @@ from test_azure_rbac import ARM, SUB, clients, oid
 
 RG = f"/subscriptions/{SUB}/resourceGroups/scoped"
 ROLES = {"Reader": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
-         "Key Vault Secrets User": "4633458b-17de-408a-b874-0445c86b69e6"}
+         "Key Vault Secrets User": "4633458b-17de-408a-b874-0445c86b69e6",
+         "Contributor": "b24988ac-6180-42a0-ab88-20f7382dd24c"}
 
 
 @pytest.fixture(scope="module")
@@ -96,6 +97,10 @@ TYPES = [
     "Microsoft.ApiManagement/service/{}",
     "Microsoft.AppConfiguration/configurationStores/{}",
     "Microsoft.CognitiveServices/accounts/{}",
+    "Microsoft.Communication/communicationServices/{}",
+    "Microsoft.Communication/emailServices/{}",
+    "Microsoft.Communication/emailServices/mail/domains/{}",
+    "Microsoft.Resources/deployments/{}",
 ]
 
 
@@ -179,3 +184,25 @@ def test_a_topic_name_in_two_regions_needs_a_grant_covering_both(https, monkeypa
             assert send(cred) == 403
         assert send(on_both) != 403
 
+
+
+def test_email_is_sent_on_a_communication_service(https, monkeypatch):
+    http, url, bundle = https
+    _, _, resources = clients(url, monkeypatch, bundle, "admin-app")
+    resources.resource_groups.create_or_update("scoped", {"location": "eastus"})
+    base = f"{RG}/providers/Microsoft.Communication/communicationServices"
+    for name in ("mailer-a", "mailer-b"):
+        resources.resources.begin_create_or_update(
+            "scoped", "Microsoft.Communication", "", "communicationServices", name, api_version="2023-04-01",
+            parameters={"location": "global", "properties": {"dataLocation": "Europe"}}).result()
+    cred, _ = principal(https, monkeypatch, f"{base}/mailer-a", "Contributor")
+    with Enforced(http):
+        def send(name):
+            return requests.post(
+                f"{url}/emails:send?api-version=2025-09-01", verify=bundle,
+                headers={"Host": f"{name}.communication.azure.com",
+                         "Authorization": f"Bearer {cred.get_token(ARM).token}"},
+                json={"senderAddress": "a@x.example", "content": {"subject": "s", "plainText": "b"},
+                      "recipients": {"to": [{"address": "b@x.example"}]}}).status_code
+        assert send("mailer-a") != 403, "denied on the assigned resource"
+        assert send("mailer-b") == 403, "allowed on a sibling"

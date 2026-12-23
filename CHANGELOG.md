@@ -9,6 +9,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- Azure `--iam enforce`: sending email is judged on the communication service the host names, so a
+  role assigned on that service allows it; it was judged on the subscription.
 - AWS `--iam enforce`: Step Functions `CreateStateMachine` and `UpdateStateMachine` need
   `iam:PassRole` for their role, as CloudFormation stack operations with a `RoleARN` do; an
   `iam:PassedToService` condition sees the service the role is passed to. `sqs:GetQueueUrl` is

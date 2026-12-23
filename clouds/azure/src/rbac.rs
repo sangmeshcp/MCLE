@@ -438,6 +438,7 @@ impl AzureEvaluator {
             ),
             "documents" => ("microsoft.documentdb/databaseaccounts", ""),
             "azconfig" => ("microsoft.appconfiguration/configurationstores", ""),
+            "communication" => ("microsoft.communication/communicationservices", ""),
             _ if domain.contains(".eventgrid.") => ("microsoft.eventgrid/topics", ""),
             _ => return Vec::new(),
         };

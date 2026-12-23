@@ -190,3 +190,25 @@ def test_invoking_one_function_does_not_open_its_sibling():
         assert invoke("fb").status_code == 403
     finally:
         next(server, None)
+
+
+def test_a_workflow_is_judged_by_its_own_name():
+    wf = f"{P}/locations/us-central1/workflows"
+    source = {"sourceContents": "main:\n  steps:\n    - done:\n        return: 1\n"}
+    binding = {"members": ["allUsers"], "condition": {
+        "title": "one", "expression": f"resource.name == '{wf}/a'"}}
+    server = start({"MCLE_IAM": "enforce"})
+    url = next(server)
+    try:
+        for n in "ab":
+            ok(requests.post(f"{url}/v1/{wf}", params={"workflowId": n}, json=source))
+        ok(requests.post(f"{url}/v1/{P}:setIamPolicy", json={"policy": {"version": 3, "bindings": [
+            {**binding, "role": "roles/workflows.invoker"}]}}))
+        token = {"Authorization": "Bearer someone"}
+        for method, path in (("get", ""), ("post", "/executions")):
+            call = lambda n: getattr(requests, method)(f"{url}/v1/{wf}/{n}{path}", headers=token,
+                                                       **({"json": {}} if method == "post" else {}))
+            assert call("a").status_code == 200, call("a").text
+            assert call("b").status_code == 403, call("b").text
+    finally:
+        server.close()
