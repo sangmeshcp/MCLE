@@ -21,8 +21,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Internal calls** (RFC 0012): a call one service makes to another from inside MCLE passes
   IAM, faults, strict mode and the request log like a client's, and the coverage report names
   its origin in `via`.
-- **Packages:** from 0.2.0 the release workflow can publish `mcle` to PyPI and npm,
-  `mcle-testing` to PyPI, and tags the Go modules so `go get` works.
+- **Homebrew:** `brew install sangmeshcp/mcle/mcle` on macOS and Linux.
+- **Go modules:** each stable release is tagged so `go get` works for the test helpers.
 - **Persistence:** `mcle start --state-dir DIR` (`MCLE_STATE_DIR`) keeps state across
   restarts and crashes, and `mcle state save|load|list <name>` manages named snapshots. See
   [Persistence](docs/configuration.md#persistence).
