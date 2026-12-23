@@ -15,11 +15,20 @@ pub fn resource_arn(action: &str, scope: &Scope, named: &str) -> Option<String> 
     }
     let service = action.split(':').next().unwrap_or_default();
     // `a|b` names the resource by whichever parameter was sent; two that disagree are unknown.
-    let mut arns: Vec<String> = named
-        .split('|')
-        .filter(|part| !part.starts_with('*'))
-        .map(|part| one(service, account, region, part))
-        .collect();
+    // Only these services' manifests do so: elsewhere, or a second time, `|` is the caller's.
+    let alternatives: Vec<&str> = match service {
+        "kinesis" | "logs" => named.split('|').collect(),
+        _ => vec![named],
+    };
+    let mut arns: Vec<String> = match alternatives[..] {
+        [one_name] => vec![one(service, account, region, one_name)],
+        [a, b] => [a, b]
+            .into_iter()
+            .filter(|part| *part != "*" && !part.starts_with("*:log-stream:"))
+            .map(|part| one(service, account, region, part))
+            .collect(),
+        _ => vec![],
+    };
     arns.dedup();
     let arn = match arns.len() {
         1 => arns.remove(0),
@@ -107,6 +116,16 @@ mod tests {
                 "dynamodb:Query",
                 "t/index/i",
                 "arn:aws:dynamodb:r:1:table/t/index/i",
+            ),
+            (
+                "kinesis:PutRecord",
+                "arn:aws:kinesis:r:1:stream/ok|*/other|*",
+                "arn:aws:kinesis:r:1:stream/*",
+            ),
+            (
+                "iam:PassRole",
+                "arn:aws:iam::1:role/ok|*/admin",
+                "arn:aws:iam::1:role/ok|*/admin",
             ),
             (
                 "kinesis:PutRecord",

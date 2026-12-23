@@ -57,6 +57,17 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix(CFN_RESPONSE),
 ];
 
+const COPY_SOURCE: &str = "x-amz-copy-source";
+/// Query keys that have their own `PUT` route on an object.
+const OBJECT_SUBRESOURCES: [&str; 6] = [
+    "acl",
+    "encryption",
+    "legal-hold",
+    "renameObject",
+    "retention",
+    "tagging",
+];
+
 /// Path of the one-time URLs that custom resource handlers answer CloudFormation on.
 const CFN_RESPONSE: &str = "/_aws-cfn-response/";
 
@@ -215,7 +226,7 @@ impl CloudAdapter for AwsAdapter {
         RouteRequest {
             method: &head.method,
             path: &head.path,
-            query_keys: Vec::new(),
+            query_keys: is_copy(head).then_some(COPY_SOURCE).into_iter().collect(),
             target: head.header("x-amz-target"),
             action: body.get("Action").and_then(Value::as_str),
             service_hint: if head.path.starts_with(HTTP_ENDPOINTS) {
@@ -558,6 +569,16 @@ fn http_endpoint(host: &str) -> Option<String> {
                 || name.ends_with(".localhost")
                 || name.ends_with(LOCALSTACK_HOST)));
     hit.then_some(name)
+}
+
+/// S3 tells a copy from an upload by this header alone, and ignores it on the sub-resources.
+fn is_copy(head: &RequestHead) -> bool {
+    if head.header(COPY_SOURCE).is_none() {
+        return false;
+    }
+    let query = mcle_sdk::util::parse_query(&head.query);
+    let has = |keys: &[&str]| query.iter().any(|(k, _)| keys.contains(&k.as_str()));
+    has(&["uploadId"]) || !has(&OBJECT_SUBRESOURCES)
 }
 
 fn path_style(mut head: RequestHead) -> RequestHead {

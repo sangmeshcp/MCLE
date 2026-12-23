@@ -340,6 +340,7 @@ level = "L2"
 plane = "data"
 
 [ops.CopyObject]
+path = "/{Bucket}/{Key+}?x-amz-copy-source"
 resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"
@@ -422,6 +423,7 @@ level = "L2"
 plane = "data"
 
 [ops.UploadPartCopy]
+path = "/{Bucket}/{Key+}?x-amz-copy-source"
 resource = "template:{Bucket}/{Key}"
 custom = true
 level = "L2"

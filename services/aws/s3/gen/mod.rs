@@ -1564,7 +1564,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &[],
+                query: &["x-amz-copy-source"],
             },
         },
         Route {
@@ -2452,7 +2452,7 @@ pub static ROUTES: RouteTable = RouteTable {
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/{Bucket}/{Key+}",
-                query: &["partNumber", "uploadId"],
+                query: &["partNumber", "uploadId", "x-amz-copy-source"],
             },
         },
         Route {

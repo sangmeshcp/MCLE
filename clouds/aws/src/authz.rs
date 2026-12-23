@@ -597,6 +597,11 @@ impl AwsEvaluator {
             if let Some(to) = &need.passed_to {
                 sub.context.insert("iam:PassedToService".into(), to.clone());
                 sub.context.insert("mcle:service".into(), "iam".into());
+                if !self.names_its_role(&sub) {
+                    let role = need.resource.as_deref().unwrap_or_default();
+                    let owner = role.split(':').nth(4).unwrap_or_default();
+                    sub.resource = Some(format!("arn:aws:iam::{owner}:role/*"));
+                }
             }
             match self.single(&sub, policies) {
                 Decision::Allow { matched: m } => matched.extend(m),
@@ -614,6 +619,23 @@ impl AwsEvaluator {
             }
         }
         Decision::Allow { matched }
+    }
+
+    /// Services find a role by its account and the name its ARN ends in. Whether that role, if
+    /// there is one, is the one the ARN spells out.
+    fn names_its_role(&self, req: &AuthzRequest) -> bool {
+        let arn = req.resource.as_deref().unwrap_or_default();
+        let sb = SandboxId(
+            req.context
+                .get("mcle:sandbox")
+                .cloned()
+                .unwrap_or_else(|| "default".into()),
+        );
+        let account = arn.split(':').nth(4).unwrap_or_default();
+        let name = arn.rsplit('/').next().unwrap_or_default();
+        self.crud
+            .get(&sb, "role", &format!("{account}/{name}"))
+            .is_none_or(|role| role.body["Arn"].as_str() == Some(arn))
     }
 }
 

@@ -2,7 +2,9 @@
 """Handing a role to a service needs iam:PassRole on that role, and requests AWS asks more than one
 permission for need each of them."""
 import json
+import uuid
 
+import boto3
 import pytest
 from botocore.exceptions import ClientError
 
@@ -136,3 +138,83 @@ def test_transactions_and_reencryption(url):
     source = {"Effect": "Allow", "Action": "kms:ReEncryptFrom", "Resource": arn("kms", "key/src")}
     target = {"Effect": "Allow", "Action": "kms:ReEncryptTo", "Resource": arn("kms", "key/dst")}
     assert reencrypt([source, target]) and not reencrypt([target]) and not reencrypt([source])
+
+
+@pytest.mark.parametrize("granted,sent", [
+    ("ok{n}", "ok{n}|*/admin{n}"),
+    ("ok{n}*", "ok{n}/admin{n}"),
+])
+def test_a_role_is_judged_as_the_one_that_will_be_used(url, granted, sent):
+    """Services find a role by the name its ARN ends in, so that role has to be the one allowed."""
+    n = uuid.uuid4().hex[:8]
+    prefix = "arn:aws:iam::000000000000:role/"
+    client(url, "iam").create_role(RoleName=f"admin{n}", AssumeRolePolicyDocument=json.dumps({
+        "Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"Service": "states.amazonaws.com"},
+                                                 "Action": "sts:AssumeRole"}]}))
+    mine = client(url, "stepfunctions", **user(url, "sts:GetCallerIdentity", "*", extra=[
+        {"Effect": "Allow", "Action": "states:CreateStateMachine", "Resource": "*"},
+        {"Effect": "Allow", "Action": "iam:PassRole", "Resource": prefix + granted.format(n=n)}]))
+    with pytest.raises(ClientError) as e:
+        mine.create_state_machine(
+            name=f"m{n}", roleArn=prefix + sent.format(n=n),
+            definition=json.dumps({"StartAt": "A", "States": {"A": {"Type": "Pass", "End": True}}}))
+    assert e.value.response["Error"]["Code"] == "AccessDeniedException"
+
+
+def test_a_role_of_another_account_stays_in_that_account(url):
+    n = uuid.uuid4().hex[:8]
+    other = "111111111111"
+    boto3.client("iam", endpoint_url=url, region_name="us-east-1", aws_access_key_id=other,
+                 aws_secret_access_key="x").create_role(
+        RoleName=f"admin{n}", AssumeRolePolicyDocument=json.dumps({
+            "Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"Service": "states.amazonaws.com"},
+                                                     "Action": "sts:AssumeRole"}]}))
+    mine = client(url, "stepfunctions", **user(url, "sts:GetCallerIdentity", "*", extra=[
+        {"Effect": "Allow", "Action": "states:CreateStateMachine", "Resource": "*"},
+        {"Effect": "Allow", "Action": "iam:PassRole", "Resource": "arn:aws:iam::000000000000:role/*"}]))
+    for name in (f"admin{n}", f"alias/admin{n}"):
+        assert not allowed(lambda: mine.create_state_machine(
+            name=f"m{n}", roleArn=f"arn:aws:iam::{other}:role/{name}",
+            definition=json.dumps({"StartAt": "A", "States": {"A": {"Type": "Pass", "End": True}}}))), name
+
+
+def test_uploads_and_copies(url):
+    """Uploading needs no read access, a copy does, and a key is judged as sent."""
+    bucket = f"b{uuid.uuid4().hex[:8]}"
+    root = client(url, "s3")
+    root.create_bucket(Bucket=bucket)
+    root.put_object(Bucket=bucket, Key="secret", Body=b"s")
+    write = {"Effect": "Allow", "Action": "s3:PutObject", "Resource": f"arn:aws:s3:::{bucket}/ok"}
+    mine = client(url, "s3", **user(url, "sts:GetCallerIdentity", "*", extra=[write]))
+    mine.put_object(Bucket=bucket, Key="ok", Body=b"1")
+    assert not allowed(lambda: mine.put_object(Bucket=bucket, Key="ok|*other", Body=b"1"))
+    upload = root.create_multipart_upload(Bucket=bucket, Key="ok")["UploadId"]
+    part = {"Bucket": bucket, "Key": "ok", "UploadId": upload, "PartNumber": 1}
+    mine.upload_part(**part, Body=b"1")
+    source = f"{bucket}/secret"
+    assert not allowed(lambda: mine.copy_object(Bucket=bucket, Key="ok", CopySource=source))
+    assert not allowed(lambda: mine.upload_part_copy(**part, CopySource=source))
+    for extra in ("?tagging&partNumber=1&uploadId=", "?tagging&partNumber=1&%75ploadId="):
+        def to_part(params, extra=extra, **_):
+            params["url"] = params["url"].split("?")[0] + extra + upload
+
+        mine.meta.events.register("before-call.s3.UploadPartCopy", to_part, unique_id="to-part")
+        assert not allowed(lambda: mine.upload_part_copy(**part, CopySource=source)), extra
+        mine.meta.events.unregister("before-call.s3.UploadPartCopy", unique_id="to-part")
+    read = {"Effect": "Allow", "Action": "s3:GetObject", "Resource": "*"}
+    both = client(url, "s3", **user(url, "sts:GetCallerIdentity", "*", extra=[write, read]))
+    both.copy_object(Bucket=bucket, Key="ok", CopySource=source)
+    both.upload_part_copy(**part, CopySource=source)
+
+
+def test_a_copy_header_does_not_change_what_a_subresource_request_is(url):
+    bucket = f"b{uuid.uuid4().hex[:8]}"
+    s3 = client(url, "s3")
+    s3.create_bucket(Bucket=bucket)
+    s3.put_object(Bucket=bucket, Key="other", Body=b"other")
+    s3.put_object(Bucket=bucket, Key="k", Body=b"mine")
+    s3.meta.events.register("before-call.s3.PutObjectTagging", lambda params, **_: params["headers"].update(
+        {"x-amz-copy-source": f"{bucket}/other"}))
+    s3.put_object_tagging(Bucket=bucket, Key="k", Tagging={"TagSet": [{"Key": "a", "Value": "b"}]})
+    assert s3.get_object(Bucket=bucket, Key="k")["Body"].read() == b"mine"
+    assert s3.get_object_tagging(Bucket=bucket, Key="k")["TagSet"] == [{"Key": "a", "Value": "b"}]
