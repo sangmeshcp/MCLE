@@ -53,21 +53,28 @@ fn lock_token(payload: &[u8]) -> Option<&[u8]> {
 
 /// Values inside one another. The codec decodes and drops them recursively.
 const MAX_DEPTH: usize = 64;
+/// Values in one frame or message. The codec allows 65,536 per list, and a few bytes can claim
+/// that many nulls in each of many arrays.
+const MAX_VALUES: u64 = 1 << 20;
 /// The most payload held while a split transfer is completed, over the largest message size.
 const MAX_SPLIT: usize = 128 << 20;
 
-/// Whether the encoded values in `b` nest past `MAX_DEPTH`. The walk is iterative, and stops
-/// where the codec would fail too.
-pub(crate) fn too_deep(b: &[u8]) -> bool {
+/// Whether the codec must not see the encoded values in `b`: they nest past `MAX_DEPTH`, claim
+/// more bytes or items than there are, or come to more than `MAX_VALUES`. The codec reserves
+/// memory for a claimed length before reading it. The walk is iterative.
+pub(crate) fn refused(b: &[u8]) -> bool {
     // The open compounds: items left, and the constructor an array's items share.
     let mut open: Vec<(u64, Option<u8>)> = Vec::new();
     let mut at = 0;
+    let mut values = 0u64;
     loop {
         let shared = open.last().and_then(|(_, c)| *c);
         let code = match shared {
             Some(c) => c,
             None => {
-                let Some(c) = b.get(at) else { return false };
+                let Some(c) = b.get(at) else {
+                    return !open.is_empty();
+                };
                 at += 1;
                 *c
             }
@@ -77,6 +84,10 @@ pub(crate) fn too_deep(b: &[u8]) -> bool {
             let w = b.get(i..i + 4)?;
             Some(u64::from(u32::from_be_bytes(w.try_into().ok()?)))
         };
+        values += 1;
+        if values > MAX_VALUES {
+            return true;
+        }
         let width = match code {
             0x00 => {
                 open.push((2, None));
@@ -87,12 +98,20 @@ pub(crate) fn too_deep(b: &[u8]) -> bool {
             }
             0xc0 | 0xc1 | 0xd0 | 0xd1 | 0xe0 | 0xf0 => {
                 let wide = code & 0xf0 == 0xd0 || code == 0xf0;
-                let count = if wide { word(at + 4) } else { byte(at + 1) };
-                let Some(count) = count else { return false };
-                at += if wide { 8 } else { 2 };
+                let field = if wide { 4 } else { 1 };
+                let read = |i: usize| if wide { word(i) } else { byte(i) };
+                let (Some(size), Some(count)) = (read(at), read(at + field)) else {
+                    return true;
+                };
+                // The size covers the count, and every item takes a byte or counts as one.
+                let left = (b.len() - at - field) as u64;
+                if size < field as u64 || size > left || count > size {
+                    return true;
+                }
+                at += 2 * field;
                 let mut item = None;
                 if code >= 0xe0 {
-                    let Some(&c) = b.get(at) else { return false };
+                    let Some(&c) = b.get(at) else { return true };
                     // Arrays of described values are not used by any client, and would
                     // hide their nesting from this walk.
                     if c == 0x00 {
@@ -104,8 +123,10 @@ pub(crate) fn too_deep(b: &[u8]) -> bool {
                 if count > 0 {
                     // Items with no bytes of their own need no walking.
                     if item.is_some_and(|c| c & 0xf0 == 0x40) {
-                        open.push((1, None));
-                        open.pop();
+                        values += count;
+                        if values > MAX_VALUES {
+                            return true;
+                        }
                     } else {
                         open.push((count, item));
                         if open.len() > MAX_DEPTH {
@@ -125,18 +146,18 @@ pub(crate) fn too_deep(b: &[u8]) -> bool {
                 0x9 => 16,
                 0xa => match byte(at) {
                     Some(n) => 1 + n as usize,
-                    None => return false,
+                    None => return true,
                 },
                 0xb => match word(at) {
                     Some(n) => 4 + n as usize,
-                    None => return false,
+                    None => return true,
                 },
-                _ => return false,
+                _ => return true,
             },
         };
         at = at.saturating_add(width);
         if at > b.len() {
-            return false;
+            return true;
         }
         while let Some(top) = open.last_mut() {
             top.0 -= 1;
@@ -524,7 +545,7 @@ impl<S> Padded<S> {
     /// completes nests too deeply.
     fn admit(&mut self, channel: u16, body: &[u8]) -> bool {
         if performative(body) != Some(0x14) {
-            return !too_deep(body);
+            return !refused(body);
         }
         let Some(end) = value_len(body) else {
             return false;
@@ -537,20 +558,33 @@ impl<S> Padded<S> {
         let key = (channel, field(0).and_then(uint).unwrap_or(0));
         let mut message = self.split.remove(&key).unwrap_or_default();
         message.extend_from_slice(payload);
-        if too_deep(head) {
+        if refused(head) {
             return false;
+        }
+        // An aborted transfer's payload is thrown away, and may stop mid-value.
+        if field(9).is_some_and(is_true) {
+            return true;
         }
         if field(5).is_some_and(is_true) {
             self.split.insert(key, message);
             return self.split.values().map(Vec::len).sum::<usize>() <= MAX_SPLIT;
         }
-        !too_deep(&message)
+        !refused(&message)
     }
 
     /// Marks whole incoming units as readable, stopping after a client `begin`.
     fn release(&mut self) {
         while !self.held() {
             let rest = &self.rbuf[self.ready..];
+            let size = rest.get(..4).and_then(|s| s.try_into().ok());
+            if !rest.starts_with(b"AMQP")
+                && size.is_some_and(|s| u32::from_be_bytes(s) as usize > MAX_SPLIT)
+            {
+                // A frame this large would only be buffered to be refused.
+                self.rbuf.truncate(self.ready);
+                self.eof = true;
+                return;
+            }
             let Some(n) = unit_len(rest) else { return };
             let doff = usize::from(rest.get(4).copied().unwrap_or(2)) * 4;
             if n > 8 && !rest.starts_with(b"AMQP") {
@@ -835,14 +869,60 @@ mod tests {
             head.push(0x40);
             head
         };
-        assert!(!too_deep(&nest(64)));
-        assert!(too_deep(&nest(100_000)));
-        assert!(too_deep(&vec![0x00; 100_000]));
+        assert!(!refused(&nest(64)));
+        assert!(refused(&nest(100_000)));
+        assert!(refused(&vec![0x00; 100_000]));
         assert_eq!(value_len(&vec![0x00; 100_000]), None);
         // A list, a map and an array side by side.
-        assert!(!too_deep(&[
+        assert!(!refused(&[
             0xc0, 0x04, 0x02, 0x41, 0x52, 0x07, 0xc1, 0x01, 0x00, 0xe0, 0x04, 0x02, 0x52, 0x01,
             0x02
         ]));
+    }
+
+    #[test]
+    fn claimed_lengths_and_counts_must_be_there() {
+        let huge = i32::MAX.to_be_bytes();
+        let wide = |code: u8, size: [u8; 4], count: [u8; 4], rest: &[u8]| {
+            [&[code][..], &size, &count, rest].concat()
+        };
+        let small = 5u32.to_be_bytes();
+        // Strings, binaries and symbols; then lists, maps and arrays of nulls.
+        for code in [0xb0, 0xb1, 0xb3] {
+            assert!(refused(&[&[code][..], &huge, b"ab"].concat()), "{code:x}");
+        }
+        for code in [0xd0, 0xd1, 0xf0] {
+            assert!(refused(&wide(code, small, huge, &[0x40])), "{code:x} count");
+            assert!(refused(&wide(code, huge, huge, &[0x40])), "{code:x} size");
+            assert!(refused(&wide(code, [0; 4], [0; 4], &[0x40])), "{code:x}");
+        }
+        for code in [0xc0, 0xc1, 0xe0] {
+            assert!(refused(&[code, 0xff, 0xff, 0x40]), "{code:x}");
+            assert!(
+                refused(&[code, 0x00, 0x00]),
+                "{code:x} no room for the count"
+            );
+        }
+        // A string cut short, and a list missing an item.
+        assert!(refused(&[0xa1, 0x05, b'a']));
+        assert!(refused(&[0xc0, 0x02, 0x02, 0x40]));
+        // Many arrays, each claiming as many nulls as the codec allows in one.
+        let count = 65_536u32;
+        let mut nulls = wide(
+            0xf0,
+            (count + 5).to_be_bytes(),
+            count.to_be_bytes(),
+            &[0x40],
+        );
+        nulls.extend(vec![0x40; count as usize]);
+        assert!(!refused(&nulls));
+        assert!(refused(&nulls.repeat(17)));
+    }
+
+    #[test]
+    fn an_oversized_frame_closes_the_stream() {
+        let mut p = Padded::new((), u32::MAX.to_be_bytes().to_vec(), Sniff::default());
+        p.release();
+        assert!(p.eof && p.ready == 0 && p.rbuf.is_empty());
     }
 }

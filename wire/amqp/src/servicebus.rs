@@ -129,7 +129,7 @@ fn encode(msg: &Message<Body<Value>>) -> String {
 }
 
 pub(crate) fn decode(bytes: &[u8]) -> Option<Message<Body<Value>>> {
-    if crate::pad::too_deep(bytes) {
+    if crate::pad::refused(bytes) {
         return None;
     }
     serde_amqp::from_slice::<Deserializable<Message<Body<Value>>>>(bytes)
