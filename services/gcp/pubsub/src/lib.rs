@@ -43,7 +43,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         queues: QueueEngine::new(host),
-        pusher: Pusher::new(host),
+        pusher: Pusher::new(host, "pubsub"),
         host: host.clone(),
     });
     let handler = f.clone();
@@ -92,6 +92,10 @@ impl ServiceFacade for PubSub {
     }
     fn inspector(&self) -> Option<&dyn Inspector> {
         Some(self)
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.pusher.restored(sandboxes);
     }
 
     async fn dispatch(

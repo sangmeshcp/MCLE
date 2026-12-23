@@ -37,6 +37,13 @@ pub trait ServiceFacade: Send + Sync + 'static {
     fn inspector(&self) -> Option<&dyn Inspector> {
         None
     }
+    /// State was replaced. Restart the background work that stored records call for.
+    ///
+    /// `sandboxes` are those the new state holds. Must return at once, spawning what it needs,
+    /// and be idempotent. Work started for the replaced state has to stop.
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        let _ = sandboxes;
+    }
 }
 
 #[derive(Clone, Copy, Debug)]

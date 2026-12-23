@@ -10,6 +10,7 @@ use mcle_engine_crud::{GenericCrudFacade, NoShaper};
 use mcle_engine_mail::MailEngine;
 use mcle_engine_pubsub::Pusher;
 use mcle_engine_queue::QueueEngine;
+use mcle_sdk::SandboxId;
 use mcle_sdk::{
     CloudAdapter, CloudError, Host, Inspector, OpId, OpInput, OpMeta, OpOutput, RequestContext,
     RouteTable, ServiceFacade, ServiceManifest, Store,
@@ -42,7 +43,7 @@ pub fn facade(host: &Host, adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade>
             shaper,
         ),
         queues: QueueEngine::new(host),
-        pusher: Pusher::new(host),
+        pusher: Pusher::new(host, "sns"),
         mail: MailEngine::new(host),
         sms: Store::new(host.state.clone(), "sns-sms-attributes"),
         host: host.clone(),
@@ -67,6 +68,10 @@ impl ServiceFacade for Sns {
     }
     fn inspector(&self) -> Option<&dyn Inspector> {
         Some(&self.mail)
+    }
+
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.pusher.restored(sandboxes);
     }
 
     async fn dispatch(

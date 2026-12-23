@@ -10,9 +10,11 @@ use mcle_core::coverage::{CoverageRecorder, Strict};
 use mcle_core::faults::FaultSet;
 use mcle_core::sandbox::SandboxRegistry;
 use mcle_iam::IamEngine;
-use mcle_sdk::{AuthzEvaluator, CloudAdapter, Host, IamMode, PipelineLayer, ServiceFacade};
+use mcle_sdk::{
+    AuthzEvaluator, CloudAdapter, Host, IamMode, PipelineLayer, SandboxId, ServiceFacade,
+};
 use serde_json::Value;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::net::SocketAddr;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -73,6 +75,7 @@ pub struct Gateway {
     pub(crate) config: GatewayConfig,
     pub(crate) ready: AtomicBool,
     pub(crate) ports: std::sync::RwLock<BTreeMap<String, u16>>,
+    held_restore: std::sync::Mutex<Option<Vec<SandboxId>>>,
     wire: std::sync::RwLock<Vec<Arc<dyn mcle_sdk::WireServer>>>,
     pub(crate) tls: Option<(Arc<crate::tls::LocalCa>, tokio_rustls::TlsAcceptor)>,
 }
@@ -120,6 +123,7 @@ impl Gateway {
             config,
             ready: AtomicBool::new(false),
             ports: Default::default(),
+            held_restore: Default::default(),
             wire: Default::default(),
             tls,
         })
@@ -180,11 +184,31 @@ impl Gateway {
             .unwrap_or_default();
         let snap = mcle_persist::parse(doc)?;
         let n = snap.partitions.len();
+        let sandboxes: BTreeSet<String> = snap
+            .partitions
+            .iter()
+            .map(|p| p.sandbox.0.clone())
+            .collect();
         mcle_persist::import(&*self.host.state, snap);
         if let Some(h) = self.snapshot_hooks.get() {
             h.restore(self, &host);
         }
+        self.restored(sandboxes.into_iter().map(SandboxId).collect());
         Ok(n)
+    }
+
+    /// Tells services that state was replaced. Before the listener is up the call is held for
+    /// [`Self::serve`], so that resumed work finds the emulator answering.
+    fn restored(&self, sandboxes: Vec<SandboxId>) {
+        let mut held = self.held_restore.lock().unwrap_or_else(|p| p.into_inner());
+        if self.port("http").is_none() {
+            *held = Some(sandboxes);
+            return;
+        }
+        drop(held);
+        for s in &self.plugins.services {
+            s.restored(&sandboxes);
+        }
     }
 
     /// Records a handled call for the coverage report and `/_mcle/requests`.
@@ -304,6 +328,14 @@ impl Gateway {
                 };
                 cfg.public_base_url = format!("{host}:{}", addr.port());
             }
+        }
+        let held = self
+            .held_restore
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .take();
+        if let Some(sandboxes) = held {
+            self.restored(sandboxes);
         }
         let (tx, mut rx) = watch::channel(false);
         let gw = self.clone();

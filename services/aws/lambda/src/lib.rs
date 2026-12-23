@@ -1041,6 +1041,10 @@ impl ServiceFacade for Facade {
         Some(self)
     }
 
+    fn restored(&self, sandboxes: &[SandboxId]) {
+        self.0.restart_pollers(sandboxes);
+    }
+
     async fn dispatch(
         &self,
         ctx: &RequestContext,
