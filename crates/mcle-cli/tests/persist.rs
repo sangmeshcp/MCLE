@@ -461,7 +461,8 @@ fn send_json(server: &Server, method: &str, path: &str, body: Value) -> Value {
 
 /// `start` leaves work waiting on the sink. After a restart it has to reach the sink again
 /// with no request made to the emulator.
-fn resumes(name: &str, start: impl FnOnce(&Server, &str)) {
+/// Returns the restarted server and what the sink saw.
+fn resumes(name: &str, start: impl FnOnce(&Server, &str)) -> (Sink, Server) {
     let t = Tmp::new(name);
     let sink = Sink::new(0);
     let server = Server::start(&t.0, &[]);
@@ -472,6 +473,7 @@ fn resumes(name: &str, start: impl FnOnce(&Server, &str)) {
     sink.answer(200);
     let server = Server::start(&t.0, &[]);
     sink.wait(200, &server);
+    (sink, server)
 }
 
 const QUEUES: &str = "/v2/projects/p/locations/us-central1/queues";
@@ -600,7 +602,7 @@ fn an_event_grid_webhook_is_called_after_a_restart() {
 
 #[test]
 fn a_lambda_event_source_mapping_is_polled_after_a_restart() {
-    resumes("esm", |s, url| {
+    let (sink, server) = resumes("esm", |s, url| {
         let sqs = |op: &str, body: Value| {
             let target = format!("AmazonSQS.{op}");
             let h = [
@@ -615,9 +617,10 @@ fn a_lambda_event_source_mapping_is_polled_after_a_restart() {
         );
         // Proxy settings of the machine running the tests must not reach the sink.
         let source = format!(
-            "import urllib.request as r\n\
+            "import os, urllib.request as r\n\
              def handler(e, c):\n    \
-             r.build_opener(r.ProxyHandler({{}})).open('{url}', b'x', timeout=60)\n"
+             port = os.environ['AWS_ENDPOINT_URL'].rsplit(':', 1)[1]\n    \
+             r.build_opener(r.ProxyHandler({{}})).open('{url}/' + port, b'x', timeout=60)\n"
         );
         let zip = mcle_runtime::zip::stored(&[("app.py", source.as_bytes())]);
         let auth = "AWS4-HMAC-SHA256 Credential=test/20260101/us-east-1/lambda/aws4_request, \
@@ -642,6 +645,13 @@ fn a_lambda_event_source_mapping_is_polled_after_a_restart() {
             json!({"QueueUrl": queue["QueueUrl"], "MessageBody": "m"}),
         );
     });
+    // The function is pointed at the instance that runs it, not the one that made the mapping.
+    let line = format!("POST /{} ", server.port);
+    let hits = sink.hits.lock().unwrap();
+    assert!(
+        hits.iter().any(|h| h.0 == 200 && h.1.starts_with(&line)),
+        "{hits:?}"
+    );
 }
 
 const WORKFLOWS: &str = "/v1/projects/p/locations/us-central1/workflows";

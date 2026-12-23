@@ -87,7 +87,6 @@ impl Lambda {
                     "LastModified": epoch(&self.host),
                     "_queue": key,
                     "_scope": ctx.scope,
-                    "_base": ctx.public_base_url,
                 });
                 self.host.state.put(ESM_NS, sb, &id, esm.clone());
                 self.ensure_pollers(sb);
@@ -309,7 +308,8 @@ fn esm_context(esm: &Value, sb: &SandboxId, host: &mcle_sdk::Host) -> RequestCon
             account: "000000000000".into(),
             region: "us-east-1".into(),
         }),
-        public_base_url: esm["_base"].as_str().unwrap_or_default().to_string(),
+        // The address of this run: a restart on `--port 0` moves it.
+        public_base_url: host.config().public_base_url,
         protocol: String::new(),
         api_version: None,
     }
