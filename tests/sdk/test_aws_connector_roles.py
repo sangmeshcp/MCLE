@@ -6,6 +6,7 @@
 caller may pass."""
 import contextlib
 import json
+import time
 
 import boto3
 import pytest
@@ -107,8 +108,7 @@ def test_only_the_role_that_will_run_can_be_passed():
         for label, call in calls:
             call(role("ok"))
         tricks = [role("ok/admin"), role("ok|*/admin"), role("ok */admin"), role("admin")]
-        for sent in tricks:
-            must_be_denied(sent, "before the role admin exists")
+        must_be_denied(role("admin"), "before the role admin exists")
         iam.create_role(RoleName="admin", AssumeRolePolicyDocument=TRUST)
         for sent in tricks + [role("admin", OTHER), role("ok/admin", OTHER)]:
             must_be_denied(sent, "with the role admin")
@@ -116,3 +116,25 @@ def test_only_the_role_that_will_run_can_be_passed():
         allow(role("ok*"), role("ok*", OTHER))
         must_be_denied(role("ok", OTHER), "of another account")
         assert passed == [], "\n".join(str(p) for p in passed)
+
+
+def test_a_role_made_later_at_another_path_is_not_the_one_passed():
+    with started({"MCLE_IAM": "enforce"}) as url:
+        iam, sqs, pipes = client(url, "iam"), client(url, "sqs"), client(url, "pipes")
+        everything = json.dumps({"Version": "2012-10-17", "Statement": [
+            {"Effect": "Allow", "Action": "*", "Resource": "*"}]})
+        queues = {}
+        for path in ("team", "other"):
+            for end in ("in", "out"):
+                queues[path, end] = sqs.create_queue(QueueName=f"{path}-{end}")["QueueUrl"]
+            arn = f"arn:aws:sqs:us-east-1:{ACCOUNT}:{path}"
+            pipes.create_pipe(Name=path, Source=f"{arn}-in", Target=f"{arn}-out",
+                              RoleArn=role(f"team/{path}-role"))
+            iam.create_role(RoleName=f"{path}-role", Path=f"/{path}/", AssumeRolePolicyDocument=TRUST)
+            iam.put_role_policy(RoleName=f"{path}-role", PolicyName="p", PolicyDocument=everything)
+            sqs.send_message(QueueUrl=queues[path, "in"], MessageBody=path)
+        received = lambda path: sqs.receive_message(
+            QueueUrl=queues[path, "out"], WaitTimeSeconds=10 if path == "team" else 2).get("Messages", [])
+        assert [m["Body"] for m in received("team")], "the role that was passed delivers"
+        time.sleep(1)
+        assert received("other") == []

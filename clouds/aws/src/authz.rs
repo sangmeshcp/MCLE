@@ -678,9 +678,9 @@ impl AwsEvaluator {
         self.single(&role, policies)
     }
 
-    /// Services find a role by its account and the name its ARN ends in. Whether that role is the
-    /// one the ARN spells out. With no such role yet, only an ARN without a path says which role
-    /// it would be: `role/a/b` would later run as `b`.
+    /// Services find a role by its account and the name its ARN ends in. Whether that role, if
+    /// there is one, is the one the ARN spells out. A role made later is compared when the service
+    /// runs as it ([`crate::targets::ROLE_ARN_CLAIM`]).
     fn names_its_role(&self, req: &AuthzRequest) -> bool {
         let arn = req.resource.as_deref().unwrap_or_default();
         let sb = SandboxId(
@@ -691,10 +691,9 @@ impl AwsEvaluator {
         );
         let account = arn.split(':').nth(4).unwrap_or_default();
         let name = arn.rsplit('/').next().unwrap_or_default();
-        match self.crud.get(&sb, "role", &format!("{account}/{name}")) {
-            Some(role) => role.body["Arn"].as_str() == Some(arn),
-            None => arn.splitn(6, ':').nth(5) == Some(&format!("role/{name}")),
-        }
+        self.crud
+            .get(&sb, "role", &format!("{account}/{name}"))
+            .is_none_or(|role| role.body["Arn"].as_str() == Some(arn))
     }
 
     /// Handing over an instance profile hands over its roles. A profile MCLE does not hold, or
