@@ -21,9 +21,14 @@ pub fn resource_arn(action: &str, scope: &Scope, named: &str) -> Option<String> 
         .map(|part| one(service, account, region, part))
         .collect();
     arns.dedup();
-    Some(match arns.len() {
+    let arn = match arns.len() {
         1 => arns.remove(0),
         _ => one(service, account, region, "*"),
+    };
+    // A new secret's ARN ends in six characters nobody knows yet.
+    Some(match action {
+        "secretsmanager:CreateSecret" => format!("{arn}-??????"),
+        _ => arn,
     })
 }
 
@@ -103,6 +108,11 @@ mod tests {
                 "kinesis:PutRecord",
                 "arn:aws:kinesis:r:1:stream/s|*",
                 "arn:aws:kinesis:r:1:stream/s",
+            ),
+            (
+                "secretsmanager:CreateSecret",
+                "app/db",
+                "arn:aws:secretsmanager:r:1:secret:app/db-??????",
             ),
             ("kinesis:PutRecord", "a|b", "arn:aws:kinesis:r:1:stream/*"),
             (

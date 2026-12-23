@@ -82,7 +82,7 @@ custom = true
 level = "L2"
 
 [ops.CreateSecret]
-resource = "template:{Name}-??????"
+resource = "template:{Name}"
 crud = "secret:create"
 level = "L2"
 

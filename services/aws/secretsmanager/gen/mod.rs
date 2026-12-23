@@ -82,7 +82,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "CreateSecret",
         iam_action: IamAction("secretsmanager:CreateSecret"),
-        resource: ResourceExtractor::Template("{Name}-??????"),
+        resource: ResourceExtractor::Template("{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
