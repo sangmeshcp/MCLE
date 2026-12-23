@@ -83,6 +83,12 @@ impl CodeEngine {
         if code.starts_with("data:") && data_url(code).is_none() {
             return Err(bad("code_reference is not a valid data URL"));
         }
+        // No unpacked limit is documented; Lambda's is used.
+        if data_url(code)
+            .is_some_and(|c| mcle_runtime::zip::too_large(&c, mcle_runtime::zip::MAX_UNPACKED))
+        {
+            return Err(bad("the code bundle is too large when uncompressed"));
+        }
         let binary = !code.starts_with("data:");
         for (k, d) in DEFAULTS {
             if v.get(k).is_none_or(Value::is_null) {

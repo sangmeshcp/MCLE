@@ -206,10 +206,19 @@ impl Lambda {
         } else {
             return Ok(());
         };
-        if !mcle_runtime::zip::is_zip(&zip) || mcle_runtime::zip::read(&zip).is_err() {
-            return Err(invalid(
-                "Could not unzip uploaded file. Please check your file, then try to upload again.",
-            ));
+        let limit = mcle_runtime::zip::MAX_UNPACKED;
+        let unzipped = if mcle_runtime::zip::is_zip(&zip) {
+            mcle_runtime::zip::check(&zip, limit)
+        } else {
+            Err("not a zip".into())
+        };
+        if let Err(e) = unzipped {
+            return Err(invalid(if e.starts_with(mcle_runtime::zip::TOO_LARGE) {
+                format!("Unzipped size must be smaller than {limit} bytes")
+            } else {
+                "Could not unzip uploaded file. Please check your file, then try to upload again."
+                    .into()
+            }));
         }
         let (key, sha) = self.store_code(ctx, &zip);
         body.insert("_code".into(), json!(key));

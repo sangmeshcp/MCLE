@@ -151,6 +151,13 @@ impl Functions {
                 .cloned()
                 .unwrap_or_else(|| "func.handler".into());
 
+            // No unpacked limit is documented; Lambda's is used.
+            if mcle_runtime::zip::too_large(&source, mcle_runtime::zip::MAX_UNPACKED) {
+                return Err(CloudError::invalid(
+                    "The function code is too large when uncompressed".to_string(),
+                )
+                .with_code("InvalidParameter"));
+            }
             let (code, files) = if mcle_runtime::zip::is_zip(&source) {
                 (Bytes::from(source), Vec::new())
             } else {

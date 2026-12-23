@@ -155,6 +155,9 @@ pub fn inflate(data: &[u8], limit: usize) -> Result<Vec<u8>, String> {
                     .get(p + 4..p + 4 + len)
                     .ok_or("truncated stored block")?;
                 out.extend_from_slice(body);
+                if out.len() > limit {
+                    return Err("decompressed body too large".into());
+                }
                 b.pos = p + 4 + len;
             }
             1 => {
@@ -258,6 +261,7 @@ mod tests {
         assert_eq!(gunzip(&gz, 1 << 20).unwrap(), b"hello hello hello\n");
         let stored = [0x01, 0x03, 0x00, 0xfc, 0xff, b'a', b'b', b'c'];
         assert_eq!(inflate(&stored, 10).unwrap(), b"abc");
+        assert!(inflate(&stored, 2).is_err());
     }
 
     #[test]
