@@ -12,6 +12,10 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 - **Persistence:** `mcle start --state-dir DIR` (`MCLE_STATE_DIR`) keeps state across
   restarts and crashes, and `mcle state save|load|list <name>` manages named snapshots. See
   [Persistence](docs/configuration.md#persistence).
+- **Resuming after a restore** (RFC 0017): loading state restarts Lambda event source mapping
+  pollers, Cloud Tasks dispatch and unfinished push deliveries (Pub/Sub, SNS, Event Grid, OCI
+  Notifications, IBM Event Notifications) without waiting for a request. Push deliveries are
+  now part of the saved state.
 - **Mail engine** (RFC 0011): `GET /_mcle/mailbox` (filters `channel`, `to`, `from`, `since`),
   `DELETE /_mcle/mailbox` and `mcle inspect mailbox` show the email and SMS your code sent, per
   sandbox. Nothing is ever delivered: MCLE has no SMTP client and opens no connection for mail.

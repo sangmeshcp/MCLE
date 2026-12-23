@@ -125,11 +125,14 @@ and, with `--clock fixed:`, the current time.
 | Kafka group membership | Consumers rejoin. Committed offsets are saved. |
 | Service Bus message locks and open AMQP links | Locked messages are delivered again when their lock expires. |
 | Function processes, warm workers, asynchronous invocations in progress | Function code and settings are saved; invocations in progress are lost. |
-| Push deliveries being retried (Pub/Sub, SNS, Event Grid and similar) | Retries in progress are lost. |
-| Lambda event source mapping pollers | They start again on the first Lambda API call in the sandbox. |
-| Cloud Tasks dispatch | It starts again on the first Cloud Tasks API call in the sandbox. |
+| Events between services still on the event bus | They are normally delivered within milliseconds; one in progress is lost. |
 | Database and cache sidecars (`--sidecars`) | The containers and the data inside them are removed at shutdown; only the resource records remain. |
 | Signing keys and certificates issued per process (such as IBM IAM tokens) | Clients request new tokens. The CA in `--ca-dir` is kept separately. |
+
+Lambda event source mappings are polled again, Cloud Tasks are dispatched again and
+unfinished push deliveries (Pub/Sub, SNS, Event Grid, OCI Notifications, IBM Event
+Notifications) are sent again, with their retries starting over, as soon as the state is
+loaded. A request that was on the wire when the state was saved can arrive twice.
 
 Saved timestamps are not shifted. With the real clock, timeouts and expiries that passed
 while MCLE was stopped take effect at once.
