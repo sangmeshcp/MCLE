@@ -198,12 +198,16 @@ impl CodeEngine {
                 env.insert(k.into(), v.into());
             }
         }
+        let mut has_main = false;
+        let listed = mcle_runtime::zip::for_each(
+            &code,
+            mcle_runtime::zip::MAX_UNPACKED,
+            |n| n == "__main__.py",
+            |_| has_main = true,
+        );
         let main = if !runtime.starts_with("python") {
             "main"
-        } else if code.is_empty()
-            || mcle_runtime::zip::read(&code)
-                .is_ok_and(|z| z.iter().any(|e| e.name == "__main__.py"))
-        {
+        } else if code.is_empty() || listed.is_ok() && has_main {
             "__main__.py"
         } else {
             "main.py"

@@ -15,14 +15,18 @@ struct Function {
     config: Value,
 }
 
+/// The largest source file searched for functions.
+const MAX_SOURCE: usize = 64 << 20;
+
 /// Functions declared by `function.json` folders, the Python v2 decorators, or Node v4
 /// `app.http` registrations.
 fn functions(zip: &[u8]) -> Vec<Function> {
-    let Ok(entries) = mcle_runtime::zip::read(zip) else {
-        return Vec::new();
-    };
     let mut out = Vec::new();
-    for e in &entries {
+    let source = |name: &str| {
+        name.ends_with("/function.json") || [".py", ".js", ".mjs"].iter().any(|x| name.ends_with(x))
+    };
+    // One file at a time: a package can unpack to far more than it is worth holding.
+    let read = mcle_runtime::zip::for_each(zip, MAX_SOURCE, source, |e| {
         let text = String::from_utf8_lossy(&e.data);
         if let Some(dir) = e.name.strip_suffix("/function.json") {
             let config: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
@@ -58,6 +62,9 @@ fn functions(zip: &[u8]) -> Vec<Function> {
                 });
             }
         }
+    });
+    if read.is_err() {
+        return Vec::new();
     }
     out
 }
