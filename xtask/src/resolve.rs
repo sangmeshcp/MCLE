@@ -222,11 +222,19 @@ pub fn resolve(entry: &ServiceEntry) -> Result<Resolved> {
             }
         };
         let matcher = match (&o.matcher, &ov.path) {
-            (Matcher::Rest { method, query, .. }, Some(p)) => Matcher::Rest {
-                method: method.clone(),
-                path: p.clone(),
-                query: query.clone(),
-            },
+            (Matcher::Rest { method, query, .. }, Some(p)) => {
+                let (path, keys) = p.split_once('?').unwrap_or((p, ""));
+                let keys = keys.split('&').filter(|k| !k.is_empty());
+                Matcher::Rest {
+                    method: method.clone(),
+                    path: path.into(),
+                    query: query
+                        .iter()
+                        .cloned()
+                        .chain(keys.map(str::to_string))
+                        .collect(),
+                }
+            }
             (_, Some(_)) => bail!("{}: path override on non-REST op", o.name),
             (m, None) => m.clone(),
         };

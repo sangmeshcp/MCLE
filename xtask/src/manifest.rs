@@ -99,7 +99,8 @@ pub struct OpOverride {
     pub crud: Option<String>,
     #[serde(default)]
     pub custom: bool,
-    /// Replaces the spec's REST path template for this op.
+    /// Replaces the spec's REST path template for this op. Keys after a `?` are required as well as
+    /// the spec's query keys; the AWS adapter offers the name of `x-amz-copy-source` as one.
     pub path: Option<String>,
 }
 

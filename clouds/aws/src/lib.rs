@@ -57,6 +57,8 @@ static RULES: &[DetectionRule] = &[
     DetectionRule::PathPrefix(CFN_RESPONSE),
 ];
 
+const COPY_SOURCE: &str = "x-amz-copy-source";
+
 /// Path of the one-time URLs that custom resource handlers answer CloudFormation on.
 const CFN_RESPONSE: &str = "/_aws-cfn-response/";
 
@@ -215,7 +217,12 @@ impl CloudAdapter for AwsAdapter {
         RouteRequest {
             method: &head.method,
             path: &head.path,
-            query_keys: Vec::new(),
+            // S3 tells a copy from an upload by this header alone.
+            query_keys: head
+                .header(COPY_SOURCE)
+                .map(|_| COPY_SOURCE)
+                .into_iter()
+                .collect(),
             target: head.header("x-amz-target"),
             action: body.get("Action").and_then(Value::as_str),
             service_hint: if head.path.starts_with(HTTP_ENDPOINTS) {

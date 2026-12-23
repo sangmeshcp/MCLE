@@ -196,6 +196,14 @@ impl DynamoDb {
         if name.is_empty() {
             return Err(invalid("1 validation error detected: Value null at 'tableName' failed to satisfy constraint: Member must not be null"));
         }
+        // IAM judges the ARN as sent, so it has to name the table and nothing below it.
+        let below = name.starts_with("arn:")
+            && name
+                .split_once(":table/")
+                .is_none_or(|(_, table)| table.contains('/'));
+        if below {
+            return Err(invalid("Invalid table ARN"));
+        }
         let rec = self
             .generic
             .engine()
