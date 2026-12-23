@@ -106,7 +106,7 @@ resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/resource
 custom = true
 level = "L2"
 iam_action = "apigateway:PUT"
-resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration"
+resource = "template:passing apigateway.amazonaws.com {credentials} for arn:aws:apigateway:{region}::/restapis/{restApiId}/resources/{resourceId}/methods/{httpMethod}/integration"
 
 [ops.GetIntegration]
 custom = true
@@ -238,7 +238,7 @@ resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/stages/{
 custom = true
 level = "L2"
 iam_action = "apigateway:POST"
-resource = "template:arn:aws:apigateway:{region}::/restapis/{restApiId}/authorizers"
+resource = "template:passing apigateway.amazonaws.com {authorizerCredentials} for arn:aws:apigateway:{region}::/restapis/{restApiId}/authorizers"
 
 [ops.GetAuthorizer]
 custom = true

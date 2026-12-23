@@ -35,6 +35,11 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Fixed
 
+- **AWS `iam:PassRole` is now checked** where a role is handed to a service (Lambda, API Gateway,
+  ECS, EKS, EventBridge rules, CloudWatch Logs, RDS monitoring and more), on the role's ARN and
+  with `iam:PassedToService`. DynamoDB transactions need the item actions AWS needs, and
+  `kms:ReEncrypt` needs `ReEncryptFrom` and `ReEncryptTo`. Request logs show such requests'
+  resource as `passing <service> <role> for <resource>`.
 - **OCI compartment grants now work on the resources in them.** Under `--iam enforce` reads of a
   VCN, stream, object and most other resources were judged in the tenancy. A resource is now judged
   in its own compartment, a policy reaches only the compartment it is attached to and below (and

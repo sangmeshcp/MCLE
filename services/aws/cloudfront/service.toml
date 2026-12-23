@@ -150,6 +150,7 @@ level = "L2"
 custom = true
 level = "L2"
 [ops.CreateDistributionWithTags]
+iam_action = "cloudfront:CreateDistribution"
 custom = true
 level = "L2"
 [ops.ListTagsForResource]

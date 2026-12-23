@@ -95,7 +95,7 @@ resource = "template:{logGroupName}"
 custom = true
 level = "L2"
 [ops.PutSubscriptionFilter]
-resource = "template:{logGroupName}"
+resource = "template:passing logs.amazonaws.com {roleArn} for {logGroupName}"
 custom = true
 level = "L2"
 [ops.DescribeSubscriptionFilters]
@@ -154,7 +154,7 @@ custom = true
 level = "L2"
 
 [ops.PutDeliveryDestination]
-resource = "template:delivery-destination:{name}"
+resource = "template:passing delivery.logs.amazonaws.com {roleArn} for delivery-destination:{name}"
 custom = true
 level = "L2"
 

@@ -171,6 +171,7 @@ fn known_key(key: &str) -> bool {
         "aws:principalarn",
         "aws:requestedregion",
         "aws:resourceaccount",
+        "iam:passedtoservice",
     ]
     .contains(&key.as_str())
         || key.starts_with("aws:principaltag/")
@@ -537,27 +538,40 @@ impl AwsEvaluator {
 }
 
 impl AwsEvaluator {
-    /// A copy writes its destination and reads its source. The source is named in a header the
-    /// evaluator does not see, so reading has to be allowed on every object.
-    fn copy(&self, req: &AuthzRequest, policies: &PolicySet) -> Decision {
-        let ask = |action: &str, resource: Option<String>| {
-            let req = AuthzRequest {
-                action: action.into(),
-                resource,
+    /// Every permission the request needs has to hold.
+    fn all_of(
+        &self,
+        req: &AuthzRequest,
+        needs: Vec<crate::compound::Need>,
+        policies: &PolicySet,
+    ) -> Decision {
+        let mut matched = Vec::new();
+        for need in needs {
+            let mut sub = AuthzRequest {
+                action: need.action.clone(),
+                resource: need.resource.clone(),
                 ..req.clone()
             };
-            self.evaluate(&req, policies)
-        };
-        match ask("s3:PutObject", req.resource.clone()) {
-            Decision::Allow { mut matched } => match ask("s3:GetObject", Some("*".into())) {
-                Decision::Allow { matched: more } => {
-                    matched.extend(more);
-                    Decision::Allow { matched }
+            if let Some(to) = &need.passed_to {
+                sub.context.insert("iam:PassedToService".into(), to.clone());
+                sub.context.insert("mcle:service".into(), "iam".into());
+            }
+            match self.single(&sub, policies) {
+                Decision::Allow { matched: m } => matched.extend(m),
+                Decision::Deny { reason, matched: m } => {
+                    if need.deny_only && !reason.starts_with("explicit deny") {
+                        continue;
+                    }
+                    // The denial names the role, not the operation that was handing it over.
+                    let reason = match need.passed_to.and(need.resource) {
+                        Some(role) => format!("iam:PassRole on {role}: {reason}"),
+                        None => reason,
+                    };
+                    return Decision::Deny { reason, matched: m };
                 }
-                other => other,
-            },
-            other => other,
+            }
         }
+        Decision::Allow { matched }
     }
 }
 
@@ -566,10 +580,16 @@ impl AuthzEvaluator for AwsEvaluator {
         CloudId::AWS
     }
 
-    fn evaluate(&self, req: &AuthzRequest, _policies: &PolicySet) -> Decision {
-        if matches!(req.action.as_str(), "s3:CopyObject" | "s3:UploadPartCopy") {
-            return self.copy(req, _policies);
+    fn evaluate(&self, req: &AuthzRequest, policies: &PolicySet) -> Decision {
+        match crate::compound::needs(&req.action, req.resource.as_deref()) {
+            Some(needs) => self.all_of(req, needs, policies),
+            None => self.single(req, policies),
         }
+    }
+}
+
+impl AwsEvaluator {
+    fn single(&self, req: &AuthzRequest, _policies: &PolicySet) -> Decision {
         let arn = req.principal.id.as_str();
         let (account, region) = match &req.scope {
             Scope::Aws { account, region } => (account.clone(), region.clone()),

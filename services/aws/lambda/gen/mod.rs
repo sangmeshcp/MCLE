@@ -210,7 +210,9 @@ pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "CreateFunction",
         iam_action: IamAction("lambda:CreateFunction"),
-        resource: ResourceExtractor::Template("{FunctionName}"),
+        resource: ResourceExtractor::Template(
+            "passing lambda.amazonaws.com {Role} for {FunctionName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1188,7 +1190,9 @@ pub static OPS: [OpMeta; 99] = [
     OpMeta {
         name: "UpdateFunctionConfiguration",
         iam_action: IamAction("lambda:UpdateFunctionConfiguration"),
-        resource: ResourceExtractor::PathParam("FunctionName"),
+        resource: ResourceExtractor::Template(
+            "passing lambda.amazonaws.com {Role} for {FunctionName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

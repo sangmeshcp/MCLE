@@ -33,7 +33,7 @@ custom = true
 level = "L2"
 
 [ops.CreateAutoScalingGroup]
-resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+resource = "template:passing autoscaling.amazonaws.com {ServiceLinkedRoleARN} for autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
@@ -157,7 +157,7 @@ custom = true
 level = "L2"
 
 [ops.PutLifecycleHook]
-resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+resource = "template:passing autoscaling.amazonaws.com {RoleARN} for autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"
 
@@ -197,6 +197,6 @@ custom = true
 level = "L2"
 
 [ops.UpdateAutoScalingGroup]
-resource = "template:autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
+resource = "template:passing autoscaling.amazonaws.com {ServiceLinkedRoleARN} for autoScalingGroup:*:autoScalingGroupName/{AutoScalingGroupName}"
 custom = true
 level = "L2"

@@ -321,7 +321,7 @@ pub static OPS: [OpMeta; 167] = [
     },
     OpMeta {
         name: "CreateDistributionWithTags",
-        iam_action: IamAction("cloudfront:CreateDistributionWithTags"),
+        iam_action: IamAction("cloudfront:CreateDistribution"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

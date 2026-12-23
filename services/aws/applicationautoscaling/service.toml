@@ -18,6 +18,7 @@ level = "L0"
 plane = "control"
 
 [ops.RegisterScalableTarget]
+resource = "template:passing application-autoscaling.amazonaws.com {RoleARN} for "
 custom = true
 level = "L2"
 

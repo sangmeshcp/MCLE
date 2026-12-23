@@ -18,7 +18,7 @@ level = "L0"
 plane = "control"
 
 [ops.CreateCluster]
-resource = "template:cluster/{name}"
+resource = "template:passing eks.amazonaws.com {roleArn} for cluster/{name}"
 custom = true
 level = "L2"
 
@@ -80,7 +80,7 @@ custom = true
 level = "L2"
 
 [ops.CreateAddon]
-resource = "template:addon/{clusterName}/{addonName}/*"
+resource = "template:passing pods.eks.amazonaws.com {serviceAccountRoleArn} for addon/{clusterName}/{addonName}/*"
 custom = true
 level = "L2"
 
@@ -90,7 +90,7 @@ custom = true
 level = "L2"
 
 [ops.UpdateAddon]
-resource = "template:addon/{clusterName}/{addonName}/*"
+resource = "template:passing pods.eks.amazonaws.com {serviceAccountRoleArn} for addon/{clusterName}/{addonName}/*"
 custom = true
 level = "L2"
 
@@ -145,7 +145,7 @@ custom = true
 level = "L2"
 
 [ops.CreateNodegroup]
-resource = "template:nodegroup/{clusterName}/{nodegroupName}/*"
+resource = "template:passing eks.amazonaws.com {nodeRole} for nodegroup/{clusterName}/{nodegroupName}/*"
 custom = true
 level = "L2"
 
@@ -175,7 +175,7 @@ custom = true
 level = "L2"
 
 [ops.CreateFargateProfile]
-resource = "template:fargateprofile/{clusterName}/{fargateProfileName}/*"
+resource = "template:passing eks.amazonaws.com {podExecutionRoleArn} for fargateprofile/{clusterName}/{fargateProfileName}/*"
 custom = true
 level = "L2"
 
@@ -195,7 +195,7 @@ custom = true
 level = "L2"
 
 [ops.CreatePodIdentityAssociation]
-resource = "template:cluster/{clusterName}"
+resource = "template:passing pods.eks.amazonaws.com {roleArn} {targetRoleArn} for cluster/{clusterName}"
 custom = true
 level = "L2"
 
@@ -205,7 +205,7 @@ custom = true
 level = "L2"
 
 [ops.UpdatePodIdentityAssociation]
-resource = "template:podidentityassociation/{clusterName}/{associationId}"
+resource = "template:passing pods.eks.amazonaws.com {roleArn} {targetRoleArn} for podidentityassociation/{clusterName}/{associationId}"
 custom = true
 level = "L2"
 

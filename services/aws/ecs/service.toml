@@ -75,7 +75,7 @@ resource = "template:{resourceArn}"
 crud = "cluster:update"
 level = "L2"
 [ops.RegisterTaskDefinition]
-resource = "template:task-definition/{family}:*"
+resource = "template:passing ecs-tasks.amazonaws.com {taskRoleArn} {executionRoleArn} for task-definition/{family}:*"
 crud = "task_definition:create"
 level = "L2"
 [ops.DescribeTaskDefinition]

@@ -670,7 +670,7 @@ CloudFront — `mcle-svc-aws-cloudfront` — spec `specs/aws/api/cloudfront.json
 | `CreateContinuousDeploymentPolicy` | L0 | — | `cloudfront:CreateContinuousDeploymentPolicy` | — | none | control |
 | `CreateDistribution` | L2 | ✔ | `cloudfront:CreateDistribution` | custom | none | control |
 | `CreateDistributionTenant` | L0 | — | `cloudfront:CreateDistributionTenant` | — | none | control |
-| `CreateDistributionWithTags` | L2 | ✔ | `cloudfront:CreateDistributionWithTags` | custom | none | control |
+| `CreateDistributionWithTags` | L2 | ✔ | `cloudfront:CreateDistribution` | custom | none | control |
 | `CreateFieldLevelEncryptionConfig` | L0 | — | `cloudfront:CreateFieldLevelEncryptionConfig` | — | none | control |
 | `CreateFieldLevelEncryptionProfile` | L0 | — | `cloudfront:CreateFieldLevelEncryptionProfile` | — | none | control |
 | `CreateFunction` | L2 | ✔ | `cloudfront:CreateFunction` | custom | none | control |

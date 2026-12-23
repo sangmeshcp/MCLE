@@ -44,7 +44,9 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CreateCluster",
         iam_action: IamAction("dax:CreateCluster"),
-        resource: ResourceExtractor::Template("cache/{ClusterName}"),
+        resource: ResourceExtractor::Template(
+            "passing dax.amazonaws.com {IamRoleArn} for cache/{ClusterName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

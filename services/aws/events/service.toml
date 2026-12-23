@@ -47,7 +47,7 @@ returns = "record"
 not_found_code = "ResourceNotFoundException"
 
 [ops.PutRule]
-resource = "template:{Name}"
+resource = "template:passing events.amazonaws.com {RoleArn} for {Name}"
 crud = "rule:upsert"
 level = "L2"
 [ops.DescribeRule]

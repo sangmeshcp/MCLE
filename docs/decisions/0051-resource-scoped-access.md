@@ -42,8 +42,26 @@ Judged more strictly than AWS, so a narrow grant can be refused:
   `Deny` using one applies.
 
 Judged only approximately: EC2 operations on more than one kind of resource (`AttachVolume`) are
-judged as unknown, and MCLE asks for one permission per request, so a second one AWS would also
-check (`kms:ReEncryptFrom` and `To`, `iam:PassRole`) is not asked for.
+judged as unknown.
+
+Some requests need more than one permission: a copy, a DynamoDB transaction (`PutItem`,
+`UpdateItem` and `DeleteItem` for any write transaction, and no `Deny` on `ConditionCheckItem`),
+`kms:ReEncrypt`, and handing a role to a service. The extra ones are carried in the resource
+string (`passing <service> <role> for <resource>`), which request logs and explain output show,
+because the SDK gives an operation one resource. An RFC for a list of permissions per operation
+would remove that.
+
+`iam:PassRole` is checked, with `iam:PassedToService`, for roles named in a top-level parameter.
+**Not checked**, because a manifest cannot reach a nested parameter: EC2 `RunInstances` and launch
+templates (`IamInstanceProfile`), EventBridge `PutTargets` (`Targets[].RoleArn`), S3
+`PutBucketReplication`, EKS `computeConfig.nodeRoleArn` and addon pod identity associations,
+AppConfig environment monitors, Auto Scaling lifecycle hooks given at group creation, RDS
+`AssociatedRoles`, SNS subscription role attributes, WAF rule statements. Nor for
+`iam:AddRoleToInstanceProfile`. CloudFormation (`RoleARN` on stack and change-set operations,
+`cloudformation.amazonaws.com`) and Step Functions (`roleArn` on `CreateStateMachine` and
+`UpdateStateMachine`, `states.amazonaws.com`) are on other branches: each needs a
+`passing … {Role…} for …` resource and its actions listed in `clouds/aws/src/compound.rs`. The
+`iam:PassedToService` values were not confirmed against a live account.
 
 ## Azure
 

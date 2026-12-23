@@ -31,7 +31,7 @@ custom = true
 level = "L2"
 
 [ops.CreateDBCluster]
-resource = "template:cluster:{DBClusterIdentifier}"
+resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for cluster:{DBClusterIdentifier}"
 custom = true
 level = "L2"
 
@@ -46,12 +46,12 @@ custom = true
 level = "L2"
 
 [ops.CreateDBInstance]
-resource = "template:db:{DBInstanceIdentifier}"
+resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
 
 [ops.CreateDBInstanceReadReplica]
-resource = "template:db:{DBInstanceIdentifier}"
+resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
 
@@ -165,7 +165,7 @@ custom = true
 level = "L2"
 
 [ops.ModifyDBCluster]
-resource = "template:cluster:{DBClusterIdentifier}"
+resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for cluster:{DBClusterIdentifier}"
 custom = true
 level = "L2"
 
@@ -175,7 +175,7 @@ custom = true
 level = "L2"
 
 [ops.ModifyDBInstance]
-resource = "template:db:{DBInstanceIdentifier}"
+resource = "template:passing monitoring.rds.amazonaws.com {MonitoringRoleArn} for db:{DBInstanceIdentifier}"
 custom = true
 level = "L2"
 

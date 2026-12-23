@@ -557,7 +557,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "ReEncrypt",
         iam_action: IamAction("kms:ReEncrypt"),
-        resource: ResourceExtractor::BodyField("DestinationKeyId"),
+        resource: ResourceExtractor::Template("{SourceKeyId} to {DestinationKeyId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

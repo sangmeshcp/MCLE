@@ -579,7 +579,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "PutRule",
         iam_action: IamAction("events:PutRule"),
-        resource: ResourceExtractor::Template("{Name}"),
+        resource: ResourceExtractor::Template("passing events.amazonaws.com {RoleArn} for {Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

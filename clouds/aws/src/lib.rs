@@ -4,6 +4,7 @@ pub mod apigw;
 mod arn;
 pub mod authz;
 pub mod cbor;
+mod compound;
 pub mod egress;
 pub mod http_event;
 pub mod keys;
@@ -81,6 +82,18 @@ fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<
     } else {
         format!(" because {reason}")
     };
+    let (mut action, mut resource) = (s("action"), compound::base(s("action"), s("resource")));
+    let mut why = why;
+    if let Some((role, inner)) = reason
+        .strip_prefix("iam:PassRole on ")
+        .and_then(|r| r.split_once(": "))
+    {
+        (action, resource) = ("iam:PassRole", role);
+        why = match inner.strip_prefix("explicit deny") {
+            Some(r) => format!(" with an explicit deny{r}"),
+            None => format!(" because {inner}"),
+        };
+    }
     let code = match protocol {
         "awsQuery" | "restXml" | "ec2Query" => "AccessDenied",
         _ => "AccessDeniedException",
@@ -89,8 +102,8 @@ fn iam_denial(err: &CloudError, protocol: &str, ctx: &RequestContext) -> Option<
         CloudError::access_denied(format!(
             "User: {} is not authorized to perform: {} on resource: {}{why}",
             s("principal"),
-            s("action"),
-            arn::resource_arn(s("action"), &ctx.scope, s("resource")).unwrap_or_else(|| "*".into())
+            action,
+            arn::resource_arn(action, &ctx.scope, resource).unwrap_or_else(|| "*".into())
         ))
         .with_code(code)
         // JSON services that keep their query error codes for older clients.

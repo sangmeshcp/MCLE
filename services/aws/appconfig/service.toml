@@ -68,7 +68,7 @@ level = "L2"
 
 [ops.CreateConfigurationProfile]
 custom = true
-resource = "template:application/{ApplicationId}"
+resource = "template:passing appconfig.amazonaws.com {RetrievalRoleArn} for application/{ApplicationId}"
 level = "L2"
 
 [ops.GetConfigurationProfile]
@@ -78,7 +78,7 @@ level = "L2"
 
 [ops.UpdateConfigurationProfile]
 custom = true
-resource = "template:application/{ApplicationId}/configurationprofile/{ConfigurationProfileId}"
+resource = "template:passing appconfig.amazonaws.com {RetrievalRoleArn} for application/{ApplicationId}/configurationprofile/{ConfigurationProfileId}"
 level = "L2"
 
 [ops.DeleteConfigurationProfile]

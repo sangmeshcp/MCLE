@@ -200,7 +200,7 @@ custom = true
 level = "L2"
 
 [ops.ReEncrypt]
-resource = "body:DestinationKeyId"
+resource = "template:{SourceKeyId} to {DestinationKeyId}"
 custom = true
 level = "L2"
 
