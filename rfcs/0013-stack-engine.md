@@ -173,6 +173,8 @@ As implemented:
 - An ARM resource type is supported only if a service of its own handles it: a list, not
   the generic handler. A redeploy of a name replaces its history and `PUT`s every resource.
 - The ARM error codes remain `[VERIFY]`.
+- The limits are those on the two service pages. They differ from the ones above: a sandbox
+  holds 500 stacks, and both facades bound nesting depth and expanded size.
 
 ## Alternatives
 
