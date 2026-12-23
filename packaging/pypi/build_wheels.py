@@ -25,6 +25,15 @@ def fail(message):
     sys.exit(f"build_wheels: {message}")
 
 
+def versions(tag):
+    """(crate version, Python version) for a release tag: v0.2.0-rc.1 is 0.2.0rc1."""
+    m = re.fullmatch(r"v(\d+\.\d+\.\d+)(?:-rc\.(\d+))?", tag)
+    if not m:
+        fail(f"bad tag {tag!r}")
+    base, rc = m.groups()
+    return base, base + (f"rc{rc}" if rc else "")
+
+
 def verified(dist, name):
     sums = dict(
         reversed(line.split(maxsplit=1))
@@ -70,11 +79,7 @@ def main():
     p.add_argument("--dist", required=True, type=Path, help="release archives and SHA256SUMS")
     p.add_argument("--out", required=True, type=Path)
     args = p.parse_args()
-    m = re.fullmatch(r"v(\d+\.\d+\.\d+)(?:-rc\.(\d+))?", args.tag)
-    if not m:
-        fail(f"bad tag {args.tag!r}")
-    base, rc = m.groups()
-    version = base + (f"rc{rc}" if rc else "")
+    base, version = versions(args.tag)
     args.out.mkdir(parents=True, exist_ok=True)
     for target, platform in PLATFORMS.items():
         root = f"mcle-{base}-{target}"
@@ -87,11 +92,18 @@ def main():
             f"Name: mcle\nVersion: {version}\n"
             "Summary: Local emulator for AWS, Azure, Google Cloud, OCI and IBM Cloud\n"
             "Home-page: https://github.com/sangmeshcp/MCLE\n"
+            "Project-URL: Documentation, https://sangmeshcp.github.io/MCLE/\n"
+            "Project-URL: Source, https://github.com/sangmeshcp/MCLE\n"
+            "Project-URL: Changelog, https://github.com/sangmeshcp/MCLE/blob/main/CHANGELOG.md\n"
             "License: Apache-2.0\n"
+            "Keywords: aws,azure,gcp,oci,ibm-cloud,emulator,testing\n"
+            "Classifier: License :: OSI Approved :: Apache Software License\n"
+            "Classifier: Operating System :: MacOS\n"
+            "Classifier: Operating System :: POSIX :: Linux\n"
+            "Classifier: Topic :: Software Development :: Testing\n"
             "Requires-Python: >=3.8\n"
             "Description-Content-Type: text/markdown\n\n"
-            "Installs the `mcle` binary. See https://github.com/sangmeshcp/MCLE\n"
-        )
+        ) + (Path(__file__).parent / "README.md").read_text()
         wheel(
             args.out,
             version,

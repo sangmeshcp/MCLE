@@ -5,6 +5,7 @@
   "homepage": "https://github.com/sangmeshcp/MCLE",
   "repository": { "type": "git", "url": "git+https://github.com/sangmeshcp/MCLE.git" },
   "license": "Apache-2.0",
+  "keywords": ["aws", "azure", "gcp", "oci", "ibm-cloud", "emulator", "testing"],
   "bin": { "mcle": "bin/mcle.js" },
   "files": ["bin"],
   "engines": { "node": ">=18" }

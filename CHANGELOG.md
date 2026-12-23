@@ -9,6 +9,8 @@ flags and the `/_mcle` management API. Such changes are listed under **Changed**
 
 ### Added
 
+- **Packages:** from 0.2.0 the release workflow can publish `mcle` to PyPI and npm,
+  `mcle-testing` to PyPI, and tags the Go modules so `go get` works.
 - **Persistence:** `mcle start --state-dir DIR` (`MCLE_STATE_DIR`) keeps state across
   restarts and crashes, and `mcle state save|load|list <name>` manages named snapshots. See
   [Persistence](docs/configuration.md#persistence).

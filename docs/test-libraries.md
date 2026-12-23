@@ -8,9 +8,10 @@ Helpers that run MCLE from a test suite and assert on what the code under test d
 | Go | `mcletest` package | `integrations/go` |
 | Rust | `mcle-embed`, the emulator inside the test process | `crates/mcle-embed` |
 
-None of them is published to a package registry. Install them from this repository, and use
-them with a binary built from the same checkout (`cargo build -p mcle-cli`): release v0.1.0
-does not have the management API they rely on.
+The Python and Go libraries are published from MCLE 0.2.0; `mcle-embed` is used from this
+repository. Release v0.1.0 does not have the management API they rely on. Before 0.2.0, or to
+use unreleased changes, install them from a clone with a binary built from the same checkout
+(`cargo build -p mcle-cli`).
 
 ## What they do
 
@@ -60,8 +61,9 @@ advanced only when it is fixed (`MCLE_CLOCK=fixed:2030-01-01T00:00:00Z`).
 ## Python
 
 ```sh
+pip install mcle mcle-testing                     # from 0.2.0
+pip install "mcle-testing[testcontainers]"
 pip install ./integrations/python                 # from a clone
-pip install "./integrations/python[testcontainers]"
 ```
 
 ```python
@@ -94,7 +96,13 @@ set `mcle_keep_default_state = true` in the pytest configuration.
 
 ## Go
 
-The module is not tagged. Point your module at a clone:
+From 0.2.0:
+
+```sh
+go get github.com/sangmeshcp/MCLE/integrations/go@latest
+```
+
+To use a clone instead, point your module at it:
 
 ```sh
 go mod edit -require=github.com/sangmeshcp/MCLE/integrations/go@v0.0.0 \
@@ -125,9 +133,14 @@ standard library.
 ### Testcontainers
 
 `integrations/go/testcontainers` is a separate module (`mcletc`), so its dependencies reach
-only the projects that use it. Add a `require` and a `replace` for it as above, for both
-modules, then call `mcletc.Start(t, "your/mcle:image")` with an image built from this
-repository.
+only the projects that use it:
+
+```sh
+go get github.com/sangmeshcp/MCLE/integrations/go/testcontainers@latest
+```
+
+Call `mcletc.Start(t, "ghcr.io/sangmeshcp/mcle:<version>")`. From a clone, add a `require` and
+a `replace` for both modules as above and use an image built from the repository.
 
 ## Rust
 
