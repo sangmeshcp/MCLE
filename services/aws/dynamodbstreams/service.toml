@@ -21,10 +21,13 @@ plane = "data"
 custom = true
 
 [ops.DescribeStream]
+resource = "template:{StreamArn}"
 custom = true
 
 [ops.GetShardIterator]
+resource = "template:{StreamArn}"
 custom = true
 
 [ops.GetRecords]
+resource = "template:*"
 custom = true

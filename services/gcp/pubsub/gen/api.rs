@@ -250,6 +250,13 @@ pub trait Api: Send + Sync {
     ) -> Result<Policy, CloudError> {
         Err(CloudError::not_implemented(&ctx.service, &ctx.op))
     }
+    async fn projects_subscriptions_streaming_pull(
+        &self,
+        ctx: &RequestContext,
+        req: Request<serde_json::Value>,
+    ) -> Result<serde_json::Value, CloudError> {
+        Err(CloudError::not_implemented(&ctx.service, &ctx.op))
+    }
     async fn projects_subscriptions_test_iam_permissions(
         &self,
         ctx: &RequestContext,
@@ -593,6 +600,13 @@ pub async fn dispatch<A: Api + ?Sized>(
             let body: SetIamPolicyRequest = decode(&input.body)?;
             encode(
                 api.projects_subscriptions_set_iam_policy(ctx, Request { body, raw: input })
+                    .await?,
+            )
+        }
+        super::op::PROJECTS_SUBSCRIPTIONS_STREAMING_PULL => {
+            let body: serde_json::Value = decode(&input.body)?;
+            encode(
+                api.projects_subscriptions_streaming_pull(ctx, Request { body, raw: input })
                     .await?,
             )
         }

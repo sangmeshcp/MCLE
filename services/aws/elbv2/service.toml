@@ -101,93 +101,116 @@ list_field = "Rules"
 not_found_code = "RuleNotFound"
 
 [ops.CreateLoadBalancer]
+resource = "template:loadbalancer/*/{Name}/*"
 crud = "load_balancer:create"
 level = "L2"
 
 [ops.DescribeLoadBalancers]
+resource = "template:*"
 crud = "load_balancer:list"
 level = "L2"
 
 [ops.DeleteLoadBalancer]
+resource = "template:{LoadBalancerArn}"
 crud = "load_balancer:delete"
 level = "L2"
 
 [ops.DescribeLoadBalancerAttributes]
+resource = "template:{LoadBalancerArn}"
 crud = "load_balancer:read"
 level = "L2"
 
 [ops.ModifyLoadBalancerAttributes]
+resource = "template:{LoadBalancerArn}"
 crud = "load_balancer:update"
 level = "L2"
 
 [ops.CreateTargetGroup]
+resource = "template:targetgroup/{Name}/*"
 crud = "target_group:create"
 level = "L2"
 
 [ops.DescribeTargetGroups]
+resource = "template:{LoadBalancerArn}"
 crud = "target_group:list"
 level = "L2"
 
 [ops.DeleteTargetGroup]
+resource = "template:{TargetGroupArn}"
 crud = "target_group:delete"
 level = "L2"
 
 [ops.DescribeTargetGroupAttributes]
+resource = "template:{TargetGroupArn}"
 crud = "target_group:read"
 level = "L2"
 
 [ops.ModifyTargetGroupAttributes]
+resource = "template:{TargetGroupArn}"
 crud = "target_group:update"
 level = "L2"
 
 [ops.CreateListener]
+resource = "template:{LoadBalancerArn}"
 crud = "listener:create"
 level = "L2"
 
 [ops.DescribeListeners]
+resource = "template:{LoadBalancerArn}"
 crud = "listener:list"
 level = "L2"
 
 [ops.DeleteListener]
+resource = "template:{ListenerArn}"
 crud = "listener:delete"
 level = "L2"
 
 [ops.DescribeListenerAttributes]
+resource = "template:{ListenerArn}"
 crud = "listener:read"
 level = "L2"
 
 [ops.DescribeTags]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.AddTags]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.RemoveTags]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.CreateRule]
+resource = "template:{ListenerArn}"
 crud = "rule:create"
 level = "L2"
 
 [ops.DescribeRules]
+resource = "template:{ListenerArn}"
 crud = "rule:list"
 level = "L2"
 
 [ops.DeleteRule]
+resource = "template:{RuleArn}"
 crud = "rule:delete"
 level = "L2"
 
 [ops.RegisterTargets]
+resource = "template:{TargetGroupArn}"
 custom = true
 level = "L2"
 
 [ops.DeregisterTargets]
+resource = "template:{TargetGroupArn}"
 custom = true
 level = "L2"
 
 [ops.DescribeTargetHealth]
+resource = "template:{TargetGroupArn}"
 custom = true
 level = "L2"

@@ -70,11 +70,20 @@ pub mod op {
     pub const RESPONSE_POLICY_RULES_UPDATE: OpId = OpId(50);
 }
 
+const NAME_0: &str = "projects/{project}/managedZones/{managedZone}/changes/{changeId}";
+const NAME_1: &str = "projects/{project}/managedZones/{managedZone}/dnsKeys/{dnsKeyId}";
+const NAME_2: &str = "projects/{project}/managedZones/{managedZone}/operations/{operation}";
+const NAME_3: &str = "projects/{projectsId}/locations/{locationsId}/operations/{operationsId}";
+const NAME_4: &str =
+    "projects/{projectsId}/locations/{locationsId}/outboundEndpoints/{outboundEndpointsId}";
+const NAME_5: &str = "projects/{project}/managedZones/{managedZone}/rrsets/{name}/{type}";
+const NAME_6: &str =
+    "projects/{project}/responsePolicies/{responsePolicy}/rules/{responsePolicyRule}";
 pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "changes.create",
         iam_action: IamAction("dns.changes.create"),
-        resource: ResourceExtractor::PathParam("managedZone"),
+        resource: ResourceExtractor::Template("projects/{project}/managedZones/{managedZone}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -85,7 +94,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "changes.get",
         iam_action: IamAction("dns.changes.get"),
-        resource: ResourceExtractor::PathParam("changeId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -96,7 +105,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "changes.list",
         iam_action: IamAction("dns.changes.list"),
-        resource: ResourceExtractor::PathParam("managedZone"),
+        resource: ResourceExtractor::Template("projects/{project}/managedZones/{managedZone}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -107,7 +116,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "dnsKeys.get",
         iam_action: IamAction("dns.dnsKeys.get"),
-        resource: ResourceExtractor::PathParam("dnsKeyId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -118,7 +127,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "dnsKeys.list",
         iam_action: IamAction("dns.dnsKeys.list"),
-        resource: ResourceExtractor::PathParam("managedZone"),
+        resource: ResourceExtractor::Template("projects/{project}/managedZones/{managedZone}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -129,7 +138,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "locations.get",
         iam_action: IamAction("dns.get"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -140,7 +149,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "locations.list",
         iam_action: IamAction("dns.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -151,7 +160,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "managedZoneOperations.get",
         iam_action: IamAction("dns.managedZoneOperations.get"),
-        resource: ResourceExtractor::PathParam("operation"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -162,7 +171,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "managedZoneOperations.list",
         iam_action: IamAction("dns.managedZoneOperations.list"),
-        resource: ResourceExtractor::PathParam("managedZone"),
+        resource: ResourceExtractor::Template("projects/{project}/managedZones/{managedZone}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -173,7 +182,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "managedZones.create",
         iam_action: IamAction("dns.managedZones.create"),
-        resource: ResourceExtractor::PathParam("project"),
+        resource: ResourceExtractor::Template("projects/{project}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -184,7 +193,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "managedZones.delete",
         iam_action: IamAction("dns.managedZones.delete"),
-        resource: ResourceExtractor::PathParam("managedZone"),
+        resource: ResourceExtractor::Template("projects/{project}/managedZones/{managedZone}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -195,7 +204,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "managedZones.get",
         iam_action: IamAction("dns.managedZones.get"),
-        resource: ResourceExtractor::PathParam("managedZone"),
+        resource: ResourceExtractor::Template("projects/{project}/managedZones/{managedZone}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -206,7 +215,9 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "managedZones.getIamPolicy",
         iam_action: IamAction("dns.managedZones.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("managedZonesId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/managedZones/{managedZonesId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -217,7 +228,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "managedZones.list",
         iam_action: IamAction("dns.managedZones.list"),
-        resource: ResourceExtractor::PathParam("project"),
+        resource: ResourceExtractor::Template("projects/{project}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -228,7 +239,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "managedZones.patch",
         iam_action: IamAction("dns.managedZones.update"),
-        resource: ResourceExtractor::PathParam("managedZone"),
+        resource: ResourceExtractor::Template("projects/{project}/managedZones/{managedZone}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -239,7 +250,9 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "managedZones.setIamPolicy",
         iam_action: IamAction("dns.managedZones.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("managedZonesId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/managedZones/{managedZonesId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -250,7 +263,9 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "managedZones.testIamPermissions",
         iam_action: IamAction("dns.managedZones.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("managedZonesId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/managedZones/{managedZonesId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -261,7 +276,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "managedZones.update",
         iam_action: IamAction("dns.managedZones.update"),
-        resource: ResourceExtractor::PathParam("managedZone"),
+        resource: ResourceExtractor::Template("projects/{project}/managedZones/{managedZone}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -272,7 +287,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "operations.cancel",
         iam_action: IamAction("dns.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -283,7 +298,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "operations.delete",
         iam_action: IamAction("dns.operations.delete"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -294,7 +309,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "operations.get",
         iam_action: IamAction("dns.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -305,7 +320,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "operations.list",
         iam_action: IamAction("dns.operations.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -316,7 +331,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "outboundEndpoints.create",
         iam_action: IamAction("dns.outboundEndpoints.create"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -327,7 +342,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "outboundEndpoints.delete",
         iam_action: IamAction("dns.outboundEndpoints.delete"),
-        resource: ResourceExtractor::PathParam("outboundEndpointsId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -338,7 +353,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "outboundEndpoints.get",
         iam_action: IamAction("dns.outboundEndpoints.get"),
-        resource: ResourceExtractor::PathParam("outboundEndpointsId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -349,7 +364,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "outboundEndpoints.list",
         iam_action: IamAction("dns.outboundEndpoints.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -360,7 +375,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "outboundEndpoints.patch",
         iam_action: IamAction("dns.outboundEndpoints.update"),
-        resource: ResourceExtractor::PathParam("outboundEndpointsId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -371,7 +386,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "policies.create",
         iam_action: IamAction("dns.policies.create"),
-        resource: ResourceExtractor::PathParam("project"),
+        resource: ResourceExtractor::Template("projects/{project}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -382,7 +397,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "policies.delete",
         iam_action: IamAction("dns.policies.delete"),
-        resource: ResourceExtractor::PathParam("policy"),
+        resource: ResourceExtractor::Template("projects/{project}/policies/{policy}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -393,7 +408,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "policies.get",
         iam_action: IamAction("dns.policies.get"),
-        resource: ResourceExtractor::PathParam("policy"),
+        resource: ResourceExtractor::Template("projects/{project}/policies/{policy}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -404,7 +419,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "policies.list",
         iam_action: IamAction("dns.policies.list"),
-        resource: ResourceExtractor::PathParam("project"),
+        resource: ResourceExtractor::Template("projects/{project}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -415,7 +430,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "policies.patch",
         iam_action: IamAction("dns.policies.update"),
-        resource: ResourceExtractor::PathParam("policy"),
+        resource: ResourceExtractor::Template("projects/{project}/policies/{policy}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -426,7 +441,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "policies.update",
         iam_action: IamAction("dns.policies.update"),
-        resource: ResourceExtractor::PathParam("policy"),
+        resource: ResourceExtractor::Template("projects/{project}/policies/{policy}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -437,7 +452,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "projects.get",
         iam_action: IamAction("dns.get"),
-        resource: ResourceExtractor::PathParam("project"),
+        resource: ResourceExtractor::Template("projects/{project}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -448,7 +463,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "resourceRecordSets.create",
         iam_action: IamAction("dns.resourceRecordSets.create"),
-        resource: ResourceExtractor::PathParam("managedZone"),
+        resource: ResourceExtractor::Template("projects/{project}/managedZones/{managedZone}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -459,7 +474,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "resourceRecordSets.delete",
         iam_action: IamAction("dns.resourceRecordSets.delete"),
-        resource: ResourceExtractor::PathParam("type"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -470,7 +485,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "resourceRecordSets.get",
         iam_action: IamAction("dns.resourceRecordSets.get"),
-        resource: ResourceExtractor::PathParam("type"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -481,7 +496,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "resourceRecordSets.list",
         iam_action: IamAction("dns.resourceRecordSets.list"),
-        resource: ResourceExtractor::PathParam("managedZone"),
+        resource: ResourceExtractor::Template("projects/{project}/managedZones/{managedZone}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -492,7 +507,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "resourceRecordSets.patch",
         iam_action: IamAction("dns.resourceRecordSets.update"),
-        resource: ResourceExtractor::PathParam("type"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -503,7 +518,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicies.create",
         iam_action: IamAction("dns.responsePolicies.create"),
-        resource: ResourceExtractor::PathParam("project"),
+        resource: ResourceExtractor::Template("projects/{project}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -514,7 +529,9 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicies.delete",
         iam_action: IamAction("dns.responsePolicies.delete"),
-        resource: ResourceExtractor::PathParam("responsePolicy"),
+        resource: ResourceExtractor::Template(
+            "projects/{project}/responsePolicies/{responsePolicy}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -525,7 +542,9 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicies.get",
         iam_action: IamAction("dns.responsePolicies.get"),
-        resource: ResourceExtractor::PathParam("responsePolicy"),
+        resource: ResourceExtractor::Template(
+            "projects/{project}/responsePolicies/{responsePolicy}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -536,7 +555,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicies.list",
         iam_action: IamAction("dns.responsePolicies.list"),
-        resource: ResourceExtractor::PathParam("project"),
+        resource: ResourceExtractor::Template("projects/{project}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -547,7 +566,9 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicies.patch",
         iam_action: IamAction("dns.responsePolicies.update"),
-        resource: ResourceExtractor::PathParam("responsePolicy"),
+        resource: ResourceExtractor::Template(
+            "projects/{project}/responsePolicies/{responsePolicy}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -558,7 +579,9 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicies.update",
         iam_action: IamAction("dns.responsePolicies.update"),
-        resource: ResourceExtractor::PathParam("responsePolicy"),
+        resource: ResourceExtractor::Template(
+            "projects/{project}/responsePolicies/{responsePolicy}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -569,7 +592,9 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicyRules.create",
         iam_action: IamAction("dns.responsePolicyRules.create"),
-        resource: ResourceExtractor::PathParam("responsePolicy"),
+        resource: ResourceExtractor::Template(
+            "projects/{project}/responsePolicies/{responsePolicy}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -580,7 +605,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicyRules.delete",
         iam_action: IamAction("dns.responsePolicyRules.delete"),
-        resource: ResourceExtractor::PathParam("responsePolicyRule"),
+        resource: ResourceExtractor::Template(NAME_6),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -591,7 +616,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicyRules.get",
         iam_action: IamAction("dns.responsePolicyRules.get"),
-        resource: ResourceExtractor::PathParam("responsePolicyRule"),
+        resource: ResourceExtractor::Template(NAME_6),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -602,7 +627,9 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicyRules.list",
         iam_action: IamAction("dns.responsePolicyRules.list"),
-        resource: ResourceExtractor::PathParam("responsePolicy"),
+        resource: ResourceExtractor::Template(
+            "projects/{project}/responsePolicies/{responsePolicy}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -613,7 +640,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicyRules.patch",
         iam_action: IamAction("dns.responsePolicyRules.update"),
-        resource: ResourceExtractor::PathParam("responsePolicyRule"),
+        resource: ResourceExtractor::Template(NAME_6),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -624,7 +651,7 @@ pub static OPS: [OpMeta; 51] = [
     OpMeta {
         name: "responsePolicyRules.update",
         iam_action: IamAction("dns.responsePolicyRules.update"),
-        resource: ResourceExtractor::PathParam("responsePolicyRule"),
+        resource: ResourceExtractor::Template(NAME_6),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

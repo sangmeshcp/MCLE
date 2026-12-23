@@ -25,11 +25,12 @@ pub mod op {
     pub const POLICIES_UPDATE: OpId = OpId(5);
 }
 
+const NAME_0: &str = "policies/{policiesId}/{policiesId1}/{policiesId2}/operations/{operationsId}";
 pub static OPS: [OpMeta; 6] = [
     OpMeta {
         name: "policies.createPolicy",
         iam_action: IamAction("iam.denypolicies.create"),
-        resource: ResourceExtractor::PathParam("policiesId1"),
+        resource: ResourceExtractor::Template("policies/{policiesId}/{policiesId1}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -40,7 +41,7 @@ pub static OPS: [OpMeta; 6] = [
     OpMeta {
         name: "policies.delete",
         iam_action: IamAction("iam.denypolicies.delete"),
-        resource: ResourceExtractor::PathParam("policiesId2"),
+        resource: ResourceExtractor::Template("policies/{policiesId}/{policiesId1}/{policiesId2}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -51,7 +52,7 @@ pub static OPS: [OpMeta; 6] = [
     OpMeta {
         name: "policies.get",
         iam_action: IamAction("iam.denypolicies.get"),
-        resource: ResourceExtractor::PathParam("policiesId2"),
+        resource: ResourceExtractor::Template("policies/{policiesId}/{policiesId1}/{policiesId2}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -62,7 +63,7 @@ pub static OPS: [OpMeta; 6] = [
     OpMeta {
         name: "policies.listPolicies",
         iam_action: IamAction("iam.denypolicies.list"),
-        resource: ResourceExtractor::PathParam("policiesId1"),
+        resource: ResourceExtractor::Template("policies/{policiesId}/{policiesId1}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -73,7 +74,7 @@ pub static OPS: [OpMeta; 6] = [
     OpMeta {
         name: "policies.operations.get",
         iam_action: IamAction("iam.denypolicies.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -84,7 +85,7 @@ pub static OPS: [OpMeta; 6] = [
     OpMeta {
         name: "policies.update",
         iam_action: IamAction("iam.denypolicies.update"),
-        resource: ResourceExtractor::PathParam("policiesId2"),
+        resource: ResourceExtractor::Template("policies/{policiesId}/{policiesId1}/{policiesId2}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

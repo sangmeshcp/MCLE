@@ -4,8 +4,10 @@
 //! `SubOperationMatches{…}`, `@Resource`/`@Request` attributes that name a segment of the
 //! request's resource ID (`…/containers:name`, `…/blobs:path`), `@Environment[UtcNow]`, and the
 //! String*, DateTime* and Bool* operators with single values or `{'a', 'b'}` sets. An attribute
-//! MCLE can't resolve (tags, custom security attributes) makes its comparison false.
+//! MCLE can't resolve (tags, custom security attributes) makes its comparison unknown, which
+//! neither `NOT` nor anything else turns into a yes or a no.
 
+use mcle_sdk::util::glob_match;
 use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
 
@@ -103,6 +105,21 @@ fn lex(src: &str) -> Option<Vec<Tok>> {
     Some(out)
 }
 
+/// `None` is unknown.
+type Truth = Option<bool>;
+
+fn either(a: Truth, b: Truth) -> Truth {
+    match (a, b) {
+        (Some(true), _) | (_, Some(true)) => Some(true),
+        (Some(false), Some(false)) => Some(false),
+        _ => None,
+    }
+}
+
+fn both(a: Truth, b: Truth) -> Truth {
+    either(a.map(|v| !v), b.map(|v| !v)).map(|v| !v)
+}
+
 struct Parser<'a, 'e> {
     toks: Vec<Tok>,
     at: usize,
@@ -120,37 +137,37 @@ impl Parser<'_, '_> {
         self.toks.get(self.at)
     }
 
-    fn or(&mut self) -> Option<bool> {
+    fn or(&mut self) -> Option<Truth> {
         let mut v = self.and()?;
         while self.peek() == Some(&Tok::Or) {
             self.at += 1;
-            v |= self.and()?;
+            v = either(v, self.and()?);
         }
         Some(v)
     }
 
-    fn and(&mut self) -> Option<bool> {
+    fn and(&mut self) -> Option<Truth> {
         let mut v = self.unary()?;
         while self.peek() == Some(&Tok::And) {
             self.at += 1;
-            v &= self.unary()?;
+            v = both(v, self.unary()?);
         }
         Some(v)
     }
 
-    fn unary(&mut self) -> Option<bool> {
+    fn unary(&mut self) -> Option<Truth> {
         match self.next()? {
-            Tok::Not => Some(!self.unary()?),
+            Tok::Not => Some(self.unary()?.map(|v| !v)),
             Tok::Open => {
                 let v = self.or()?;
                 (self.next()? == Tok::Close).then_some(v)
             }
             Tok::Word(w) if w.eq_ignore_ascii_case("ActionMatches") => match self.next()? {
-                Tok::Set(p) => Some(p.iter().any(|p| like(p, self.env.action, true))),
+                Tok::Set(p) => Some(Some(p.iter().any(|p| like(p, self.env.action, true)))),
                 _ => None,
             },
             Tok::Word(w) if w.eq_ignore_ascii_case("SubOperationMatches") => match self.next()? {
-                Tok::Set(_) => Some(false),
+                Tok::Set(_) => Some(None),
                 _ => None,
             },
             Tok::Attr(a) => {
@@ -170,43 +187,28 @@ impl Parser<'_, '_> {
     }
 }
 
-/// Whether `cond` holds for `env`. A condition MCLE can't parse never holds.
+/// Whether `cond` is known to hold for `env`.
 pub fn evaluate(cond: &str, env: &Env) -> bool {
-    let Some(toks) = lex(cond) else {
-        return false;
+    judge(cond, env) == Some(true)
+}
+
+/// Whether `cond` holds for `env`; `None` when MCLE can't parse or resolve enough of it to say.
+pub fn judge(cond: &str, env: &Env) -> Option<bool> {
+    let mut p = Parser {
+        toks: lex(cond)?,
+        at: 0,
+        env,
     };
-    let mut p = Parser { toks, at: 0, env };
-    p.or().is_some_and(|v| v && p.at == p.toks.len())
+    p.or().filter(|_| p.at == p.toks.len()).flatten()
 }
 
 /// `*` and `?` wildcards.
 fn like(pattern: &str, value: &str, ignore_case: bool) -> bool {
-    let (p, v): (Vec<char>, Vec<char>) = if ignore_case {
-        (
-            pattern.to_lowercase().chars().collect(),
-            value.to_lowercase().chars().collect(),
-        )
+    if ignore_case {
+        glob_match(&pattern.to_lowercase(), &value.to_lowercase())
     } else {
-        (pattern.chars().collect(), value.chars().collect())
-    };
-    let (mut pi, mut vi, mut star, mut mark) = (0, 0, None, 0);
-    while vi < v.len() {
-        if pi < p.len() && (p[pi] == '?' || p[pi] == v[vi]) {
-            pi += 1;
-            vi += 1;
-        } else if pi < p.len() && p[pi] == '*' {
-            star = Some(pi);
-            mark = vi;
-            pi += 1;
-        } else if let Some(s) = star {
-            pi = s + 1;
-            mark += 1;
-            vi = mark;
-        } else {
-            return false;
-        }
+        glob_match(pattern, value)
     }
-    p[pi..].iter().all(|&c| c == '*')
 }
 
 /// The value of `Resource[Microsoft.Storage/…/containers:name]` and friends.
@@ -232,10 +234,8 @@ fn attribute(attr: &str, env: &Env) -> Option<String> {
     }
 }
 
-fn compare(actual: Option<&str>, op: &str, values: &[String]) -> bool {
-    let Some(actual) = actual else {
-        return false;
-    };
+fn compare(actual: Option<&str>, op: &str, values: &[String]) -> Truth {
+    let actual = actual?;
     let op = op.rsplit(':').next().unwrap_or(op).to_ascii_lowercase();
     let (negate, base) = match op.replacen("not", "", 1) {
         b if b != op => (true, b),
@@ -250,6 +250,20 @@ fn compare(actual: Option<&str>, op: &str, values: &[String]) -> bool {
             a == b
         }
     };
+    let known = [
+        "stringequals",
+        "stringlike",
+        "stringstartswith",
+        "boolequals",
+        "datetimeequals",
+        "datetimegreaterthan",
+        "datetimegreaterthanequals",
+        "datetimelessthan",
+        "datetimelessthanequals",
+    ];
+    if !known.contains(&base) {
+        return None;
+    }
     let time = |s: &str| OffsetDateTime::parse(s, &Rfc3339).ok();
     let one = |v: &String| match base {
         "stringequals" => eq(actual, v),
@@ -278,7 +292,7 @@ fn compare(actual: Option<&str>, op: &str, values: &[String]) -> bool {
         },
         _ => false,
     };
-    values.iter().any(one) != negate
+    Some(values.iter().any(one) != negate)
 }
 
 #[cfg(test)]
@@ -296,32 +310,55 @@ mod tests {
         }
     }
 
+    fn holds(cond: &str, env: &Env) -> bool {
+        super::evaluate(cond, env)
+    }
+
     #[test]
     fn container_and_path_conditions() {
         let read = "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read";
         let cond = "((!(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read'})) OR (@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:name] StringEquals 'logs'))";
-        assert!(evaluate(cond, &env(read)));
-        assert!(!evaluate(&cond.replace("'logs'", "'other'"), &env(read)));
-        assert!(evaluate(
+        assert!(holds(cond, &env(read)));
+        assert!(!holds(&cond.replace("'logs'", "'other'"), &env(read)));
+        assert!(holds(
             &cond.replace("'logs'", "'other'"),
             &env("Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write")
         ));
-        assert!(evaluate(
+        assert!(holds(
             "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringLike '2024/*'",
             &env(read)
         ));
-        assert!(evaluate(
+        assert!(holds(
             "@Resource[Microsoft.Storage/storageAccounts:name] ForAnyOfAnyValues:StringEqualsIgnoreCase {'ACCT', 'b'}",
             &env(read)
         ));
-        assert!(evaluate(
+        assert!(holds(
             "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:name] StringNotEquals 'x' && @Environment[UtcNow] DateTimeLessThan '2026-01-01T00:00:00.000Z'",
             &env(read)
         ));
-        assert!(!evaluate(
+        assert!(!holds(
             "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs/tags:k<$key_case_sensitive$>] StringEquals 'v'",
             &env(read)
         ));
-        assert!(!evaluate("(unbalanced", &env(read)));
+        assert!(!holds("(unbalanced", &env(read)));
+    }
+
+    #[test]
+    fn what_cannot_be_judged_stays_unknown_under_not() {
+        let tag = "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs/tags:k] StringEquals 'v'";
+        let read = env("Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read");
+        assert_eq!(judge(&format!("!({tag})"), &read), None);
+        assert_eq!(
+            judge(
+                &format!("NOT SubOperationMatches{{'Blob.List'}} AND {tag}"),
+                &read
+            ),
+            None
+        );
+        assert_eq!(
+            judge(&format!("{tag} OR ActionMatches{{'*/read'}}"), &read),
+            Some(true)
+        );
+        assert_eq!(judge("@Environment[UtcNow] NumericEquals '1'", &read), None);
     }
 }

@@ -90,11 +90,20 @@ pub mod op {
     pub const PROJECTS_ZONES_OPERATIONS_LIST: OpId = OpId(70);
 }
 
+const NAME_0: &str = "projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}";
+const NAME_1: &str =
+    "projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}/nodePools/{nodePoolsId}";
+const NAME_2: &str = "projects/{projectsId}/locations/{locationsId}/operations/{operationsId}";
+const NAME_3: &str = "projects/{projectsId}/zones/{zonesId}/clusters/{clustersId}";
+const NAME_4: &str =
+    "projects/{projectId}/zones/{zone}/clusters/{clusterId}/nodePools/{nodePoolId}";
+const NAME_5: &str =
+    "projects/{projectsId}/zones/{zonesId}/clusters/{clustersId}/nodePools/{nodePoolsId}";
 pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.aggregated.usableSubnetworks.list",
         iam_action: IamAction("container.usableSubnetworks.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -105,7 +114,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.checkAutopilotCompatibility",
         iam_action: IamAction("container.clusters.checkAutopilotCompatibility"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -116,7 +125,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.completeControlPlaneUpgrade",
         iam_action: IamAction("container.clusters.completeControlPlaneUpgrade"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -127,7 +136,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.completeIpRotation",
         iam_action: IamAction("container.clusters.completeIpRotation"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -138,7 +147,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.create",
         iam_action: IamAction("container.clusters.create"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Create,
         emits: &[],
@@ -149,7 +158,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.delete",
         iam_action: IamAction("container.clusters.delete"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -160,7 +169,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.fetchClusterUpgradeInfo",
         iam_action: IamAction("container.clusters.fetchClusterUpgradeInfo"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -171,7 +180,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.get",
         iam_action: IamAction("container.clusters.get"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -182,7 +191,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.getJwks",
         iam_action: IamAction("container.clusters.getJwks"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -193,7 +202,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.list",
         iam_action: IamAction("container.clusters.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -204,7 +213,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.nodePools.completeUpgrade",
         iam_action: IamAction("container.nodePools.completeUpgrade"),
-        resource: ResourceExtractor::PathParam("nodePoolsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -214,8 +223,8 @@ pub static OPS: [OpMeta; 71] = [
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.create",
-        iam_action: IamAction("container.nodePools.create"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        iam_action: IamAction("container.clusters.update"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::Create,
         emits: &[],
@@ -225,8 +234,8 @@ pub static OPS: [OpMeta; 71] = [
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.delete",
-        iam_action: IamAction("container.nodePools.delete"),
-        resource: ResourceExtractor::PathParam("nodePoolsId"),
+        iam_action: IamAction("container.clusters.update"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -237,7 +246,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.nodePools.fetchNodePoolUpgradeInfo",
         iam_action: IamAction("container.nodePools.fetchNodePoolUpgradeInfo"),
-        resource: ResourceExtractor::PathParam("nodePoolsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -247,8 +256,8 @@ pub static OPS: [OpMeta; 71] = [
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.get",
-        iam_action: IamAction("container.nodePools.get"),
-        resource: ResourceExtractor::PathParam("nodePoolsId"),
+        iam_action: IamAction("container.clusters.get"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -258,8 +267,8 @@ pub static OPS: [OpMeta; 71] = [
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.list",
-        iam_action: IamAction("container.nodePools.list"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        iam_action: IamAction("container.clusters.get"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -270,7 +279,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.nodePools.rollback",
         iam_action: IamAction("container.nodePools.rollback"),
-        resource: ResourceExtractor::PathParam("nodePoolsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -281,7 +290,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.nodePools.setAutoscaling",
         iam_action: IamAction("container.nodePools.setAutoscaling"),
-        resource: ResourceExtractor::PathParam("nodePoolsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -291,8 +300,8 @@ pub static OPS: [OpMeta; 71] = [
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.setManagement",
-        iam_action: IamAction("container.nodePools.setManagement"),
-        resource: ResourceExtractor::PathParam("nodePoolsId"),
+        iam_action: IamAction("container.clusters.update"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -302,8 +311,8 @@ pub static OPS: [OpMeta; 71] = [
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.setSize",
-        iam_action: IamAction("container.nodePools.setSize"),
-        resource: ResourceExtractor::PathParam("nodePoolsId"),
+        iam_action: IamAction("container.clusters.update"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -313,8 +322,8 @@ pub static OPS: [OpMeta; 71] = [
     },
     OpMeta {
         name: "projects.locations.clusters.nodePools.update",
-        iam_action: IamAction("container.nodePools.update"),
-        resource: ResourceExtractor::PathParam("nodePoolsId"),
+        iam_action: IamAction("container.clusters.update"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -325,7 +334,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.setAddons",
         iam_action: IamAction("container.clusters.setAddons"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -336,7 +345,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.setLegacyAbac",
         iam_action: IamAction("container.clusters.setLegacyAbac"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -347,7 +356,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.setLocations",
         iam_action: IamAction("container.clusters.setLocations"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -358,7 +367,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.setLogging",
         iam_action: IamAction("container.clusters.setLogging"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -369,7 +378,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.setMaintenancePolicy",
         iam_action: IamAction("container.clusters.setMaintenancePolicy"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -380,7 +389,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.setMasterAuth",
         iam_action: IamAction("container.clusters.setMasterAuth"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -391,7 +400,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.setMonitoring",
         iam_action: IamAction("container.clusters.setMonitoring"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -402,7 +411,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.setNetworkPolicy",
         iam_action: IamAction("container.clusters.setNetworkPolicy"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -412,8 +421,8 @@ pub static OPS: [OpMeta; 71] = [
     },
     OpMeta {
         name: "projects.locations.clusters.setResourceLabels",
-        iam_action: IamAction("container.clusters.setResourceLabels"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        iam_action: IamAction("container.clusters.update"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -424,7 +433,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.startIpRotation",
         iam_action: IamAction("container.clusters.startIpRotation"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -435,7 +444,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.update",
         iam_action: IamAction("container.clusters.update"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -446,7 +455,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.updateMaster",
         iam_action: IamAction("container.clusters.updateMaster"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -457,7 +466,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.clusters.well-known.getOpenid-configuration",
         iam_action: IamAction("container.well-known.getOpenid-configuration"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -467,8 +476,8 @@ pub static OPS: [OpMeta; 71] = [
     },
     OpMeta {
         name: "projects.locations.getServerConfig",
-        iam_action: IamAction("container.getServerConfig"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        iam_action: IamAction("container.clusters.list"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -479,7 +488,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.operations.cancel",
         iam_action: IamAction("container.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -490,7 +499,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.operations.get",
         iam_action: IamAction("container.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -501,7 +510,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.locations.operations.list",
         iam_action: IamAction("container.operations.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -512,7 +521,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.addons",
         iam_action: IamAction("container.clusters.addons"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -523,7 +534,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.completeControlPlaneUpgrade",
         iam_action: IamAction("container.clusters.completeControlPlaneUpgrade"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -534,7 +545,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.completeIpRotation",
         iam_action: IamAction("container.clusters.completeIpRotation"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -545,7 +558,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.create",
         iam_action: IamAction("container.clusters.create"),
-        resource: ResourceExtractor::PathParam("zone"),
+        resource: ResourceExtractor::Template("projects/{projectId}/zones/{zone}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Create,
         emits: &[],
@@ -556,7 +569,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.delete",
         iam_action: IamAction("container.clusters.delete"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -567,7 +582,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.fetchClusterUpgradeInfo",
         iam_action: IamAction("container.clusters.fetchClusterUpgradeInfo"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -578,7 +593,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.get",
         iam_action: IamAction("container.clusters.get"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -589,7 +606,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.legacyAbac",
         iam_action: IamAction("container.clusters.legacyAbac"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -600,7 +619,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.list",
         iam_action: IamAction("container.clusters.list"),
-        resource: ResourceExtractor::PathParam("zone"),
+        resource: ResourceExtractor::Template("projects/{projectId}/zones/{zone}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -611,7 +630,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.locations",
         iam_action: IamAction("container.clusters.locations"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -622,7 +643,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.logging",
         iam_action: IamAction("container.clusters.logging"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -633,7 +656,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.master",
         iam_action: IamAction("container.clusters.master"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -644,7 +669,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.monitoring",
         iam_action: IamAction("container.clusters.monitoring"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -655,7 +682,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.nodePools.autoscaling",
         iam_action: IamAction("container.nodePools.autoscaling"),
-        resource: ResourceExtractor::PathParam("nodePoolId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -666,7 +693,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.nodePools.create",
         iam_action: IamAction("container.nodePools.create"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Create,
         emits: &[],
@@ -677,7 +706,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.nodePools.delete",
         iam_action: IamAction("container.nodePools.delete"),
-        resource: ResourceExtractor::PathParam("nodePoolId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -688,7 +717,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.nodePools.fetchNodePoolUpgradeInfo",
         iam_action: IamAction("container.nodePools.fetchNodePoolUpgradeInfo"),
-        resource: ResourceExtractor::PathParam("nodePoolsId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -699,7 +728,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.nodePools.get",
         iam_action: IamAction("container.nodePools.get"),
-        resource: ResourceExtractor::PathParam("nodePoolId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -710,7 +739,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.nodePools.list",
         iam_action: IamAction("container.nodePools.list"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -721,7 +752,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.nodePools.rollback",
         iam_action: IamAction("container.nodePools.rollback"),
-        resource: ResourceExtractor::PathParam("nodePoolId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -732,7 +763,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.nodePools.setManagement",
         iam_action: IamAction("container.nodePools.setManagement"),
-        resource: ResourceExtractor::PathParam("nodePoolId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -743,7 +774,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.nodePools.setSize",
         iam_action: IamAction("container.nodePools.setSize"),
-        resource: ResourceExtractor::PathParam("nodePoolId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -754,7 +785,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.nodePools.update",
         iam_action: IamAction("container.nodePools.update"),
-        resource: ResourceExtractor::PathParam("nodePoolId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Update,
         emits: &[],
@@ -765,7 +796,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.resourceLabels",
         iam_action: IamAction("container.clusters.resourceLabels"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -776,7 +809,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.setMaintenancePolicy",
         iam_action: IamAction("container.clusters.setMaintenancePolicy"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -787,7 +822,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.setMasterAuth",
         iam_action: IamAction("container.clusters.setMasterAuth"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -798,7 +835,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.setNetworkPolicy",
         iam_action: IamAction("container.clusters.setNetworkPolicy"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -809,7 +848,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.startIpRotation",
         iam_action: IamAction("container.clusters.startIpRotation"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -820,7 +861,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.clusters.update",
         iam_action: IamAction("container.clusters.update"),
-        resource: ResourceExtractor::PathParam("clusterId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/clusters/{clusterId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Update,
         emits: &[],
@@ -831,7 +874,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.getServerconfig",
         iam_action: IamAction("container.zones.getServerconfig"),
-        resource: ResourceExtractor::PathParam("zone"),
+        resource: ResourceExtractor::Template("projects/{projectId}/zones/{zone}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -842,7 +885,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.operations.cancel",
         iam_action: IamAction("container.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operationId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/operations/{operationId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -853,7 +898,9 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.operations.get",
         iam_action: IamAction("container.operations.get"),
-        resource: ResourceExtractor::PathParam("operationId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectId}/zones/{zone}/operations/{operationId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -864,7 +911,7 @@ pub static OPS: [OpMeta; 71] = [
     OpMeta {
         name: "projects.zones.operations.list",
         iam_action: IamAction("container.operations.list"),
-        resource: ResourceExtractor::PathParam("zone"),
+        resource: ResourceExtractor::Template("projects/{projectId}/zones/{zone}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

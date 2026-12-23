@@ -33,7 +33,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "CancelSecretDeletion",
         iam_action: IamAction("SECRET_DELETE"),
-        resource: ResourceExtractor::PathParam("secretId"),
+        resource: ResourceExtractor::Template("{secretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -44,7 +44,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "CancelSecretVersionDeletion",
         iam_action: IamAction("SECRET_VERSION_DELETE"),
-        resource: ResourceExtractor::PathParam("secretVersionNumber"),
+        resource: ResourceExtractor::Template("{secretId}/{secretVersionNumber}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -66,7 +66,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "GetSecret",
         iam_action: IamAction("SECRET_READ"),
-        resource: ResourceExtractor::PathParam("secretId"),
+        resource: ResourceExtractor::Template("{secretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -77,7 +77,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "GetSecretVersion",
         iam_action: IamAction("SECRET_VERSION_READ"),
-        resource: ResourceExtractor::PathParam("secretVersionNumber"),
+        resource: ResourceExtractor::Template("{secretId}/{secretVersionNumber}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -88,7 +88,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "ListSecretVersions",
         iam_action: IamAction("SECRET_VERSION_INSPECT"),
-        resource: ResourceExtractor::PathParam("secretId"),
+        resource: ResourceExtractor::Template("{secretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -110,7 +110,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "ScheduleSecretDeletion",
         iam_action: IamAction("SECRET_DELETE"),
-        resource: ResourceExtractor::PathParam("secretId"),
+        resource: ResourceExtractor::Template("{secretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -121,7 +121,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "ScheduleSecretVersionDeletion",
         iam_action: IamAction("SECRET_VERSION_DELETE"),
-        resource: ResourceExtractor::PathParam("secretVersionNumber"),
+        resource: ResourceExtractor::Template("{secretId}/{secretVersionNumber}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -132,7 +132,7 @@ pub static OPS: [OpMeta; 10] = [
     OpMeta {
         name: "UpdateSecret",
         iam_action: IamAction("SECRET_UPDATE"),
-        resource: ResourceExtractor::PathParam("secretId"),
+        resource: ResourceExtractor::Template("{secretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

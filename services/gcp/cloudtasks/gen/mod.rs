@@ -43,11 +43,17 @@ pub mod op {
     pub const PROJECTS_LOCATIONS_UPDATE_CMEK_CONFIG: OpId = OpId(23);
 }
 
+const NAME_0: &str = "projects/{projectsId}/locations/{locationsId}/operations/{operationsId}";
+const NAME_1: &str = "projects/{projectsId}/locations/{locationsId}/queues/{queuesId}";
+const NAME_2: &str =
+    "projects/{projectsId}/locations/{locationsId}/queues/{queuesId}/tasks/{taskId}";
+const NAME_3: &str =
+    "projects/{projectsId}/locations/{locationsId}/queues/{queuesId}/tasks/{tasksId}";
 pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.get",
         iam_action: IamAction("cloudtasks.get"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -58,7 +64,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.getCmekConfig",
         iam_action: IamAction("cloudtasks.getCmekConfig"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -69,7 +75,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.list",
         iam_action: IamAction("cloudtasks.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -80,7 +86,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.operations.get",
         iam_action: IamAction("cloudtasks.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -91,7 +97,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.create",
         iam_action: IamAction("cloudtasks.queues.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -105,7 +111,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.delete",
         iam_action: IamAction("cloudtasks.queues.delete"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -119,7 +125,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.get",
         iam_action: IamAction("cloudtasks.queues.get"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -133,7 +139,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.getIamPolicy",
         iam_action: IamAction("cloudtasks.queues.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -144,7 +150,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.list",
         iam_action: IamAction("cloudtasks.queues.list"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -158,7 +164,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.patch",
         iam_action: IamAction("cloudtasks.queues.update"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -172,7 +178,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.pause",
         iam_action: IamAction("cloudtasks.queues.pause"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -183,7 +189,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.purge",
         iam_action: IamAction("cloudtasks.queues.purge"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -194,7 +200,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.resume",
         iam_action: IamAction("cloudtasks.queues.resume"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -205,7 +211,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.setIamPolicy",
         iam_action: IamAction("cloudtasks.queues.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -216,7 +222,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.tasks.batchCreate",
         iam_action: IamAction("cloudtasks.tasks.batchCreate"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -227,7 +233,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.tasks.batchDelete",
         iam_action: IamAction("cloudtasks.tasks.batchDelete"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -238,7 +244,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.tasks.buffer",
         iam_action: IamAction("cloudtasks.tasks.buffer"),
-        resource: ResourceExtractor::PathParam("taskId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -249,7 +255,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.tasks.create",
         iam_action: IamAction("cloudtasks.tasks.create"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -260,7 +266,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.tasks.delete",
         iam_action: IamAction("cloudtasks.tasks.delete"),
-        resource: ResourceExtractor::PathParam("tasksId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -271,7 +277,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.tasks.get",
         iam_action: IamAction("cloudtasks.tasks.get"),
-        resource: ResourceExtractor::PathParam("tasksId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -282,7 +288,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.tasks.list",
         iam_action: IamAction("cloudtasks.tasks.list"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -293,7 +299,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.queues.tasks.run",
         iam_action: IamAction("cloudtasks.tasks.run"),
-        resource: ResourceExtractor::PathParam("tasksId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -303,8 +309,8 @@ pub static OPS: [OpMeta; 24] = [
     },
     OpMeta {
         name: "projects.locations.queues.testIamPermissions",
-        iam_action: IamAction("cloudtasks.queues.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("queuesId"),
+        iam_action: IamAction("none:testIamPermissions"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -315,7 +321,7 @@ pub static OPS: [OpMeta; 24] = [
     OpMeta {
         name: "projects.locations.updateCmekConfig",
         iam_action: IamAction("cloudtasks.updateCmekConfig"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

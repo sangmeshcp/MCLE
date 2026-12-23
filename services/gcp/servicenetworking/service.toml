@@ -18,18 +18,22 @@ level = "L0"
 plane = "control"
 
 [ops."services.connections.create"]
+iam_action = "servicenetworking.services.addPeering"
 custom = true
 level = "L2"
 
 [ops."services.connections.list"]
+iam_action = "servicenetworking.services.get"
 custom = true
 level = "L2"
 
 [ops."services.connections.patch"]
+iam_action = "servicenetworking.services.addPeering"
 custom = true
 level = "L2"
 
 [ops."services.connections.deleteConnection"]
+iam_action = "servicenetworking.services.deleteConnection"
 custom = true
 level = "L2"
 

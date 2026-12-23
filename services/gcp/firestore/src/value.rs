@@ -61,7 +61,7 @@ fn array(v: &Value) -> Vec<Value> {
         .unwrap_or_default()
 }
 
-fn timestamp_key(s: &str) -> (i128, String) {
+pub(crate) fn timestamp_key(s: &str) -> (i128, String) {
     time::OffsetDateTime::parse(s, &time::format_description::well_known::Rfc3339)
         .map(|t| (t.unix_timestamp_nanos(), String::new()))
         .unwrap_or((0, s.to_string()))

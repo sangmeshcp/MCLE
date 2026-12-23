@@ -82,7 +82,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "CreateSecret",
         iam_action: IamAction("secretsmanager:CreateSecret"),
-        resource: ResourceExtractor::BodyField("Name"),
+        resource: ResourceExtractor::Template("{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -96,7 +96,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "DeleteResourcePolicy",
         iam_action: IamAction("secretsmanager:DeleteResourcePolicy"),
-        resource: ResourceExtractor::BodyField("SecretId"),
+        resource: ResourceExtractor::Template("{SecretId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -110,7 +110,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "DeleteSecret",
         iam_action: IamAction("secretsmanager:DeleteSecret"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{SecretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -121,7 +121,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "DescribeSecret",
         iam_action: IamAction("secretsmanager:DescribeSecret"),
-        resource: ResourceExtractor::BodyField("SecretId"),
+        resource: ResourceExtractor::Template("{SecretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -157,7 +157,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "GetResourcePolicy",
         iam_action: IamAction("secretsmanager:GetResourcePolicy"),
-        resource: ResourceExtractor::BodyField("SecretId"),
+        resource: ResourceExtractor::Template("{SecretId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -171,7 +171,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "GetSecretValue",
         iam_action: IamAction("secretsmanager:GetSecretValue"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{SecretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -193,7 +193,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "ListSecretVersionIds",
         iam_action: IamAction("secretsmanager:ListSecretVersionIds"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{SecretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -218,7 +218,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "PutResourcePolicy",
         iam_action: IamAction("secretsmanager:PutResourcePolicy"),
-        resource: ResourceExtractor::BodyField("SecretId"),
+        resource: ResourceExtractor::Template("{SecretId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -232,7 +232,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "PutSecretValue",
         iam_action: IamAction("secretsmanager:PutSecretValue"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{SecretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -265,7 +265,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "RestoreSecret",
         iam_action: IamAction("secretsmanager:RestoreSecret"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{SecretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -320,7 +320,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "UpdateSecret",
         iam_action: IamAction("secretsmanager:UpdateSecret"),
-        resource: ResourceExtractor::BodyField("SecretId"),
+        resource: ResourceExtractor::Template("{SecretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -334,7 +334,7 @@ pub static OPS: [OpMeta; 26] = [
     OpMeta {
         name: "UpdateSecretVersionStage",
         iam_action: IamAction("secretsmanager:UpdateSecretVersionStage"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{SecretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

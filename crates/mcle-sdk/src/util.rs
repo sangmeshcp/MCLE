@@ -1,17 +1,18 @@
-// `*` matches any run (including empty), `?` exactly one char.
+// `*` matches any run (including empty), `?` exactly one char. Time is O(pattern × value).
 pub fn glob_match(pattern: &str, value: &str) -> bool {
     let p: Vec<char> = pattern.chars().collect();
     let v: Vec<char> = value.chars().collect();
     let (mut pi, mut vi) = (0usize, 0usize);
     let (mut star, mut mark) = (None::<usize>, 0usize);
     while vi < v.len() {
-        if pi < p.len() && (p[pi] == '?' || p[pi] == v[vi]) {
-            pi += 1;
-            vi += 1;
-        } else if pi < p.len() && p[pi] == '*' {
+        // `*` is read as a wildcard even where the value holds a literal one.
+        if pi < p.len() && p[pi] == '*' {
             star = Some(pi);
             mark = vi;
             pi += 1;
+        } else if pi < p.len() && (p[pi] == '?' || p[pi] == v[vi]) {
+            pi += 1;
+            vi += 1;
         } else if let Some(s) = star {
             pi = s + 1;
             mark += 1;
@@ -97,6 +98,21 @@ pub fn snake_case(s: &str) -> String {
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn many_stars_take_milliseconds() {
+        let started = std::time::Instant::now();
+        let (stars, long) = ("*a".repeat(200) + "*b", "a".repeat(10_000));
+        assert!(!glob_match(&stars, &long));
+        assert!(glob_match(&stars, &(long + "b")));
+        assert!(started.elapsed() < std::time::Duration::from_secs(1));
+    }
+
+    #[test]
+    fn a_star_in_the_value_does_not_use_up_the_patterns_star() {
+        assert!(glob_match("*", "*x"));
+        assert!(glob_match("*a", "*xa"));
+    }
 
     #[test]
     fn globbing() {

@@ -53,7 +53,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "create_app",
         iam_action: IamAction("codeengine.tenant.entities.create"),
-        resource: ResourceExtractor::PathParam("project_id"),
+        resource: ResourceExtractor::Template("projects/{project_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -64,7 +64,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "create_function",
         iam_action: IamAction("codeengine.tenant.entities.create"),
-        resource: ResourceExtractor::PathParam("project_id"),
+        resource: ResourceExtractor::Template("projects/{project_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -75,7 +75,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "create_job",
         iam_action: IamAction("codeengine.tenant.entities.create"),
-        resource: ResourceExtractor::PathParam("project_id"),
+        resource: ResourceExtractor::Template("projects/{project_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -97,7 +97,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "delete_app",
         iam_action: IamAction("codeengine.tenant.entities.delete"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("projects/{project_id}/apps/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -108,7 +108,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "delete_function",
         iam_action: IamAction("codeengine.tenant.entities.delete"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("projects/{project_id}/functions/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -119,7 +119,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "delete_job",
         iam_action: IamAction("codeengine.tenant.entities.delete"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("projects/{project_id}/jobs/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -130,7 +130,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "delete_project",
         iam_action: IamAction("codeengine.tenant.delete"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("projects/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -141,7 +141,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "get_app",
         iam_action: IamAction("codeengine.tenant.entities.read"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("projects/{project_id}/apps/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -152,7 +152,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "get_function",
         iam_action: IamAction("codeengine.tenant.entities.read"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("projects/{project_id}/functions/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -163,7 +163,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "get_job",
         iam_action: IamAction("codeengine.tenant.entities.read"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("projects/{project_id}/jobs/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -174,7 +174,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "get_project",
         iam_action: IamAction("codeengine.tenant.read"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template("projects/{id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -295,7 +295,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "list_apps",
         iam_action: IamAction("codeengine.tenant.entities.read"),
-        resource: ResourceExtractor::PathParam("project_id"),
+        resource: ResourceExtractor::Template("projects/{project_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -317,7 +317,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "list_functions",
         iam_action: IamAction("codeengine.tenant.entities.read"),
-        resource: ResourceExtractor::PathParam("project_id"),
+        resource: ResourceExtractor::Template("projects/{project_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -328,7 +328,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "list_jobs",
         iam_action: IamAction("codeengine.tenant.entities.read"),
-        resource: ResourceExtractor::PathParam("project_id"),
+        resource: ResourceExtractor::Template("projects/{project_id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -350,7 +350,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "update_app",
         iam_action: IamAction("codeengine.tenant.entities.update"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("projects/{project_id}/apps/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -361,7 +361,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "update_function",
         iam_action: IamAction("codeengine.tenant.entities.update"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("projects/{project_id}/functions/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -372,7 +372,7 @@ pub static OPS: [OpMeta; 30] = [
     OpMeta {
         name: "update_job",
         iam_action: IamAction("codeengine.tenant.entities.update"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("projects/{project_id}/jobs/{name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

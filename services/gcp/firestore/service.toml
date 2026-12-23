@@ -6,6 +6,10 @@ tier = "T0"
 engines = ["kvdoc"]
 owners = ["@mcle/gcp"]
 facade = "custom"
+known_gaps = [
+    "`listen` and `write` are served over gRPC only",
+    "A resumed `listen` target is reset and sent again in full",
+]
 
 [service.api]
 source = "googleapis/google-api-go-client@cfd6a94cfcc9ae8a16210e916dee4f73ed255ba9 (firestore/v1)"
@@ -18,66 +22,92 @@ level = "L0"
 plane = "data"
 
 [ops."projects.databases.documents.get"]
+iam_action = "datastore.entities.get"
 custom = true
 level = "L2"
 path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
 
 [ops."projects.databases.documents.list"]
+iam_action = "datastore.entities.list"
 custom = true
 level = "L2"
 path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
 
 [ops."projects.databases.documents.listDocuments"]
+iam_action = "datastore.entities.list"
 custom = true
 level = "L2"
 path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
 
 [ops."projects.databases.documents.createDocument"]
+iam_action = "datastore.entities.create"
 custom = true
 level = "L2"
 path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
 
 [ops."projects.databases.documents.patch"]
+iam_action = "datastore.entities.update"
 custom = true
 level = "L2"
 path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
 
 [ops."projects.databases.documents.delete"]
+iam_action = "datastore.entities.delete"
 custom = true
 level = "L2"
 path = "/v1/projects/{projectsId}/databases/{databasesId}/documents/{name+}"
 
 [ops."projects.databases.documents.batchGet"]
+iam_action = "datastore.entities.get"
 custom = true
 level = "L2"
 
 [ops."projects.databases.documents.batchWrite"]
+iam_action = "datastore.entities.update"
 custom = true
 level = "L2"
 
 [ops."projects.databases.documents.beginTransaction"]
+iam_action = "datastore.databases.get"
 custom = true
 level = "L2"
 
 [ops."projects.databases.documents.commit"]
+iam_action = "datastore.entities.update"
 custom = true
 level = "L2"
 
 [ops."projects.databases.documents.rollback"]
+iam_action = "datastore.databases.get"
 custom = true
 level = "L2"
 
 [ops."projects.databases.documents.runQuery"]
+iam_action = "datastore.entities.list"
 custom = true
 level = "L2"
 path = "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:runQuery"
 
 [ops."projects.databases.documents.runAggregationQuery"]
+iam_action = "datastore.entities.list"
 custom = true
 level = "L2"
 path = "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:runAggregationQuery"
 
 [ops."projects.databases.documents.listCollectionIds"]
+iam_action = "datastore.entities.list"
 custom = true
 level = "L2"
 path = "/v1/projects/{projectsId}/databases/{databasesId}/{name+}:listCollectionIds"
+
+[ops."projects.databases.documents.listen"]
+iam_action = "datastore.entities.get"
+custom = true
+level = "L2"
+resource = "body:database"
+
+[ops."projects.databases.documents.write"]
+iam_action = "datastore.entities.update"
+custom = true
+level = "L2"
+resource = "body:database"

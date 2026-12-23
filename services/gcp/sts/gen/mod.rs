@@ -25,11 +25,14 @@ pub mod op {
     pub const TOKEN: OpId = OpId(4);
 }
 
+const NAME_0: &str = "organizations/{organizationsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}";
+const NAME_1: &str =
+    "projects/{projectsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}";
 pub static OPS: [OpMeta; 5] = [
     OpMeta {
         name: "organizations.locations.workloadIdentityPools.openid.getJwks",
         iam_action: IamAction("sts.openid.getJwks"),
-        resource: ResourceExtractor::PathParam("workloadIdentityPoolsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -40,7 +43,7 @@ pub static OPS: [OpMeta; 5] = [
     OpMeta {
         name: "organizations.locations.workloadIdentityPools.well-known.getOpenid-configuration",
         iam_action: IamAction("sts.well-known.getOpenid-configuration"),
-        resource: ResourceExtractor::PathParam("workloadIdentityPoolsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -51,7 +54,7 @@ pub static OPS: [OpMeta; 5] = [
     OpMeta {
         name: "projects.locations.workloadIdentityPools.openid.getJwks",
         iam_action: IamAction("sts.openid.getJwks"),
-        resource: ResourceExtractor::PathParam("workloadIdentityPoolsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -62,7 +65,7 @@ pub static OPS: [OpMeta; 5] = [
     OpMeta {
         name: "projects.locations.workloadIdentityPools.well-known.getOpenid-configuration",
         iam_action: IamAction("sts.well-known.getOpenid-configuration"),
-        resource: ResourceExtractor::PathParam("workloadIdentityPoolsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

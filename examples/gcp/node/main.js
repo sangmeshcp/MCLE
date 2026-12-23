@@ -1,13 +1,13 @@
 // Pub/Sub message -> Cloud Function -> Cloud Storage object, against MCLE.
 //
-// MCLE serves Google Cloud over REST only, not gRPC: the clients use their REST
-// transport (`fallback: true`).
+// The clients use their REST transport (`fallback: true`), which MCLE serves for all of them.
+// The last step uses the default Pub/Sub client, which speaks gRPC.
 //
 // Run: mcle run --strict=L2 -- node main.js
 import assert from "node:assert/strict";
 import { request } from "node:http";
 import { v2 } from "@google-cloud/functions";
-import { v1 } from "@google-cloud/pubsub";
+import { PubSub, v1 } from "@google-cloud/pubsub";
 import { Storage } from "@google-cloud/storage";
 import { PassThroughClient } from "google-auth-library";
 import { zip } from "./zip.js";
@@ -62,6 +62,19 @@ for (const { ackId, message } of receivedMessages) {
 
 const [result] = await bucket.file("result.txt").download();
 assert.equal(result.toString(), "HELLO");
+
+// PUBSUB_EMULATOR_HOST, which `mcle run` sets, points this client at MCLE.
+const pubsub = new PubSub({ projectId: project });
+const [events] = await pubsub.createTopic("events");
+const [listener] = await events.createSubscription("events-sub");
+const received = new Promise((resolve, reject) => {
+  listener.on("message", (message) => { message.ack(); resolve(message.data.toString()); });
+  listener.on("error", reject);
+});
+await events.publishMessage({ data: Buffer.from(result.toString()) });
+assert.equal(await received, "HELLO");
+await listener.close();
+await pubsub.close();
 console.log("gcp/node: OK");
 
 // Node's fetch does not allow overriding Host.

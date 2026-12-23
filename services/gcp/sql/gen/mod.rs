@@ -111,11 +111,20 @@ pub mod op {
     pub const SQL_WORKLOAD_CAPTURES_STOP_REPLAY: OpId = OpId(91);
 }
 
+const NAME_0: &str =
+    "projects/{projectsId}/locations/{locationsId}/blueGreenDeployments/{blueGreenDeploymentsId}";
+const NAME_1: &str =
+    "projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}";
+const NAME_2: &str = "projects/{project}/instances/{instance}/databases/{database}";
+const NAME_3: &str = "projects/{project}/instances/{instance}/sslCerts/{sha1Fingerprint}";
+const NAME_4: &str = "projects/{project}/instances/{instance}/workloadCaptures/{workloadId}";
 pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.backupRuns.delete",
         iam_action: IamAction("sqladmin.backupRuns.delete"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template(
+            "projects/{project}/instances/{instance}/backupRuns/{id}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -126,7 +135,9 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.backupRuns.get",
         iam_action: IamAction("sqladmin.backupRuns.get"),
-        resource: ResourceExtractor::PathParam("id"),
+        resource: ResourceExtractor::Template(
+            "projects/{project}/instances/{instance}/backupRuns/{id}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -137,7 +148,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.backupRuns.insert",
         iam_action: IamAction("sqladmin.backupRuns.insert"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -148,7 +159,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.backupRuns.list",
         iam_action: IamAction("sqladmin.backupRuns.list"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -159,7 +170,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.backups.createBackup",
         iam_action: IamAction("sqladmin.backups.createBackup"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -170,7 +181,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.backups.deleteBackup",
         iam_action: IamAction("sqladmin.backups.deleteBackup"),
-        resource: ResourceExtractor::PathParam("backupsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/backups/{backupsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -181,7 +192,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.backups.getBackup",
         iam_action: IamAction("sqladmin.backups.getBackup"),
-        resource: ResourceExtractor::PathParam("backupsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/backups/{backupsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -192,7 +203,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.backups.listBackups",
         iam_action: IamAction("sqladmin.backups.listBackups"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -203,7 +214,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.backups.updateBackup",
         iam_action: IamAction("sqladmin.backups.updateBackup"),
-        resource: ResourceExtractor::PathParam("backupsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/backups/{backupsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -214,7 +225,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.blueGreenDeployments.create",
         iam_action: IamAction("sqladmin.blueGreenDeployments.create"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Create,
         emits: &[],
@@ -225,7 +236,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.blueGreenDeployments.delete",
         iam_action: IamAction("sqladmin.blueGreenDeployments.delete"),
-        resource: ResourceExtractor::PathParam("blueGreenDeploymentsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -236,7 +247,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.blueGreenDeployments.get",
         iam_action: IamAction("sqladmin.blueGreenDeployments.get"),
-        resource: ResourceExtractor::PathParam("blueGreenDeploymentsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -247,7 +258,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.blueGreenDeployments.list",
         iam_action: IamAction("sqladmin.blueGreenDeployments.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -258,7 +269,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.blueGreenDeployments.switchover",
         iam_action: IamAction("sqladmin.blueGreenDeployments.switchover"),
-        resource: ResourceExtractor::PathParam("blueGreenDeploymentsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -269,7 +280,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.connect.generateEphemeral",
         iam_action: IamAction("sqladmin.connect.generateEphemeralCert"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -280,7 +291,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.connect.get",
         iam_action: IamAction("sqladmin.connect.get"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -291,7 +302,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.connect.resolve",
         iam_action: IamAction("sqladmin.connect.resolve"),
-        resource: ResourceExtractor::PathParam("dnsName"),
+        resource: ResourceExtractor::Template("{location}/dns/{dnsName}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -302,7 +313,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.customerManagedCertificates.delete",
         iam_action: IamAction("sqladmin.customerManagedCertificates.delete"),
-        resource: ResourceExtractor::PathParam("certificateBundle"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -313,7 +324,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.customerManagedCertificates.list",
         iam_action: IamAction("sqladmin.customerManagedCertificates.list"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -324,7 +335,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.customerManagedCertificates.update",
         iam_action: IamAction("sqladmin.customerManagedCertificates.update"),
-        resource: ResourceExtractor::PathParam("certificateBundle"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Update,
         emits: &[],
@@ -334,8 +345,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.delete",
-        iam_action: IamAction("sqladmin.databases.delete"),
-        resource: ResourceExtractor::PathParam("database"),
+        iam_action: IamAction("cloudsql.databases.delete"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -345,8 +356,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.get",
-        iam_action: IamAction("sqladmin.databases.get"),
-        resource: ResourceExtractor::PathParam("database"),
+        iam_action: IamAction("cloudsql.databases.get"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -356,8 +367,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.insert",
-        iam_action: IamAction("sqladmin.databases.insert"),
-        resource: ResourceExtractor::PathParam("instance"),
+        iam_action: IamAction("cloudsql.databases.create"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -367,8 +378,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.list",
-        iam_action: IamAction("sqladmin.databases.list"),
-        resource: ResourceExtractor::PathParam("instance"),
+        iam_action: IamAction("cloudsql.databases.list"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -378,8 +389,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.patch",
-        iam_action: IamAction("sqladmin.databases.update"),
-        resource: ResourceExtractor::PathParam("database"),
+        iam_action: IamAction("cloudsql.databases.update"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -389,8 +400,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.databases.update",
-        iam_action: IamAction("sqladmin.databases.update"),
-        resource: ResourceExtractor::PathParam("database"),
+        iam_action: IamAction("cloudsql.databases.update"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -412,7 +423,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.ListEntraIdCertificates",
         iam_action: IamAction("sqladmin.instances.ListEntraIdCertificates"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -423,7 +434,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.ListServerCertificates",
         iam_action: IamAction("sqladmin.instances.ListServerCertificates"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -434,7 +445,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.RotateEntraIdCertificate",
         iam_action: IamAction("sqladmin.instances.RotateEntraIdCertificate"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -445,7 +456,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.RotateServerCertificate",
         iam_action: IamAction("sqladmin.instances.RotateServerCertificate"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -456,7 +467,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.acquireSsrsLease",
         iam_action: IamAction("sqladmin.instances.acquireSsrsLease"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -467,7 +478,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.addEntraIdCertificate",
         iam_action: IamAction("sqladmin.instances.addEntraIdCertificate"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -478,7 +489,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.addServerCa",
         iam_action: IamAction("sqladmin.instances.addServerCa"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -489,7 +500,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.addServerCertificate",
         iam_action: IamAction("sqladmin.instances.addServerCertificate"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -500,7 +511,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.clone",
         iam_action: IamAction("sqladmin.instances.clone"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -510,8 +521,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.delete",
-        iam_action: IamAction("sqladmin.instances.delete"),
-        resource: ResourceExtractor::PathParam("instance"),
+        iam_action: IamAction("cloudsql.instances.delete"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -522,7 +533,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.demote",
         iam_action: IamAction("sqladmin.instances.demote"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -533,7 +544,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.demoteMaster",
         iam_action: IamAction("sqladmin.instances.demoteMaster"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -544,7 +555,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.executeSql",
         iam_action: IamAction("sqladmin.instances.executeSql"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -555,7 +566,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.executeSqlReadOnly",
         iam_action: IamAction("sqladmin.instances.executeSqlReadOnly"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -566,7 +577,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.export",
         iam_action: IamAction("sqladmin.instances.export"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -577,7 +588,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.failover",
         iam_action: IamAction("sqladmin.instances.failover"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -587,8 +598,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.get",
-        iam_action: IamAction("sqladmin.instances.get"),
-        resource: ResourceExtractor::PathParam("instance"),
+        iam_action: IamAction("cloudsql.instances.get"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -599,7 +610,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.import",
         iam_action: IamAction("sqladmin.instances.import"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -609,8 +620,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.insert",
-        iam_action: IamAction("sqladmin.instances.insert"),
-        resource: ResourceExtractor::PathParam("project"),
+        iam_action: IamAction("cloudsql.instances.create"),
+        resource: ResourceExtractor::Template("projects/{project}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -620,8 +631,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.list",
-        iam_action: IamAction("sqladmin.instances.list"),
-        resource: ResourceExtractor::PathParam("project"),
+        iam_action: IamAction("cloudsql.instances.list"),
+        resource: ResourceExtractor::Template("projects/{project}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -632,7 +643,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.listServerCas",
         iam_action: IamAction("sqladmin.instances.listServerCas"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -642,8 +653,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.patch",
-        iam_action: IamAction("sqladmin.instances.update"),
-        resource: ResourceExtractor::PathParam("instance"),
+        iam_action: IamAction("cloudsql.instances.update"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -654,7 +665,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.pointInTimeRestore",
         iam_action: IamAction("sqladmin.instances.pointInTimeRestore"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -665,7 +676,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.preCheckMajorVersionUpgrade",
         iam_action: IamAction("sqladmin.instances.preCheckMajorVersionUpgrade"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -676,7 +687,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.promoteReplica",
         iam_action: IamAction("sqladmin.instances.promoteReplica"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -687,7 +698,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.reencrypt",
         iam_action: IamAction("sqladmin.instances.reencrypt"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -698,7 +709,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.releaseSsrsLease",
         iam_action: IamAction("sqladmin.instances.releaseSsrsLease"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -709,7 +720,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.resetSslConfig",
         iam_action: IamAction("sqladmin.instances.resetSslConfig"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -719,8 +730,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.restart",
-        iam_action: IamAction("sqladmin.instances.restart"),
-        resource: ResourceExtractor::PathParam("instance"),
+        iam_action: IamAction("cloudsql.instances.restart"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -731,7 +742,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.restoreBackup",
         iam_action: IamAction("sqladmin.instances.restoreBackup"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -742,7 +753,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.rotateServerCa",
         iam_action: IamAction("sqladmin.instances.rotateServerCa"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -753,7 +764,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.start",
         iam_action: IamAction("sqladmin.instances.start"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -764,7 +775,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.startReplica",
         iam_action: IamAction("sqladmin.instances.startReplica"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -775,7 +786,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.stop",
         iam_action: IamAction("sqladmin.instances.stop"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -786,7 +797,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.stopReplica",
         iam_action: IamAction("sqladmin.instances.stopReplica"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -797,7 +808,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.switchover",
         iam_action: IamAction("sqladmin.instances.switchover"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -808,7 +819,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.instances.truncateLog",
         iam_action: IamAction("sqladmin.instances.truncateLog"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -818,8 +829,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.instances.update",
-        iam_action: IamAction("sqladmin.instances.update"),
-        resource: ResourceExtractor::PathParam("instance"),
+        iam_action: IamAction("cloudsql.instances.update"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -830,7 +841,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.operations.cancel",
         iam_action: IamAction("sqladmin.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operation"),
+        resource: ResourceExtractor::Template("projects/{project}/operations/{operation}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -840,8 +851,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.operations.get",
-        iam_action: IamAction("sqladmin.operations.get"),
-        resource: ResourceExtractor::PathParam("operation"),
+        iam_action: IamAction("cloudsql.instances.get"),
+        resource: ResourceExtractor::Template("projects/{project}/operations/{operation}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -851,8 +862,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.operations.list",
-        iam_action: IamAction("sqladmin.operations.list"),
-        resource: ResourceExtractor::PathParam("project"),
+        iam_action: IamAction("cloudsql.instances.get"),
+        resource: ResourceExtractor::Template("projects/{project}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -863,7 +874,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.projects.instances.getDiskShrinkConfig",
         iam_action: IamAction("sqladmin.instances.getDiskShrinkConfig"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -874,7 +885,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.projects.instances.getLatestRecoveryTime",
         iam_action: IamAction("sqladmin.instances.getLatestRecoveryTime"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -885,7 +896,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.projects.instances.performDiskShrink",
         iam_action: IamAction("sqladmin.instances.performDiskShrink"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -896,7 +907,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.projects.instances.reconcileNetworking",
         iam_action: IamAction("sqladmin.instances.reconcileNetworking"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -907,7 +918,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.projects.instances.rescheduleMaintenance",
         iam_action: IamAction("sqladmin.instances.rescheduleMaintenance"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -918,7 +929,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.projects.instances.resetReplicaSize",
         iam_action: IamAction("sqladmin.instances.resetReplicaSize"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -929,7 +940,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.projects.instances.startExternalSync",
         iam_action: IamAction("sqladmin.instances.startExternalSync"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -940,7 +951,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.projects.instances.verifyExternalSyncSettings",
         iam_action: IamAction("sqladmin.instances.verifyExternalSyncSettings"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -951,7 +962,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.sslCerts.createEphemeral",
         iam_action: IamAction("sqladmin.sslCerts.createEphemeral"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -962,7 +973,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.sslCerts.delete",
         iam_action: IamAction("sqladmin.sslCerts.delete"),
-        resource: ResourceExtractor::PathParam("sha1Fingerprint"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -973,7 +984,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.sslCerts.get",
         iam_action: IamAction("sqladmin.sslCerts.get"),
-        resource: ResourceExtractor::PathParam("sha1Fingerprint"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -984,7 +995,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.sslCerts.insert",
         iam_action: IamAction("sqladmin.sslCerts.insert"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -995,7 +1006,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.sslCerts.list",
         iam_action: IamAction("sqladmin.sslCerts.list"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -1005,8 +1016,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.tiers.list",
-        iam_action: IamAction("sqladmin.tiers.list"),
-        resource: ResourceExtractor::PathParam("project"),
+        iam_action: IamAction("none:tiers.list"),
+        resource: ResourceExtractor::Template("projects/{project}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1016,8 +1027,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.users.delete",
-        iam_action: IamAction("sqladmin.users.delete"),
-        resource: ResourceExtractor::PathParam("instance"),
+        iam_action: IamAction("cloudsql.users.delete"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -1027,8 +1038,10 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.users.get",
-        iam_action: IamAction("sqladmin.users.get"),
-        resource: ResourceExtractor::PathParam("name"),
+        iam_action: IamAction("cloudsql.users.get"),
+        resource: ResourceExtractor::Template(
+            "projects/{project}/instances/{instance}/users/{name}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1038,8 +1051,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.users.insert",
-        iam_action: IamAction("sqladmin.users.insert"),
-        resource: ResourceExtractor::PathParam("instance"),
+        iam_action: IamAction("cloudsql.users.create"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Action,
         emits: &[],
@@ -1049,8 +1062,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.users.list",
-        iam_action: IamAction("sqladmin.users.list"),
-        resource: ResourceExtractor::PathParam("instance"),
+        iam_action: IamAction("cloudsql.users.list"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1060,8 +1073,8 @@ pub static OPS: [OpMeta; 92] = [
     },
     OpMeta {
         name: "sql.users.update",
-        iam_action: IamAction("sqladmin.users.update"),
-        resource: ResourceExtractor::PathParam("instance"),
+        iam_action: IamAction("cloudsql.users.update"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -1072,7 +1085,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.workloadCaptures.list",
         iam_action: IamAction("sqladmin.workloadCaptures.list"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -1083,7 +1096,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.workloadCaptures.start",
         iam_action: IamAction("sqladmin.workloadCaptures.start"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -1094,7 +1107,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.workloadCaptures.startReplay",
         iam_action: IamAction("sqladmin.workloadCaptures.startReplay"),
-        resource: ResourceExtractor::PathParam("workloadId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -1105,7 +1118,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.workloadCaptures.stop",
         iam_action: IamAction("sqladmin.workloadCaptures.stop"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -1116,7 +1129,7 @@ pub static OPS: [OpMeta; 92] = [
     OpMeta {
         name: "sql.workloadCaptures.stopReplay",
         iam_action: IamAction("sqladmin.workloadCaptures.stopReplay"),
-        resource: ResourceExtractor::PathParam("instance"),
+        resource: ResourceExtractor::Template("projects/{project}/instances/{instance}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],

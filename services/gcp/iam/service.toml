@@ -27,6 +27,16 @@ list_field = "roles"
 etag = "true"
 defaults = '{"stage": "GA", "includedPermissions": []}'
 
+[crud.resources.organization_role]
+parent_template = "organizations/{organizationsId}"
+collection = "roles"
+id_body = "roleId"
+id_param = "rolesId"
+create_wrapper = "role"
+list_field = "roles"
+etag = "true"
+defaults = '{"stage": "GA", "includedPermissions": []}'
+
 [crud.resources.workload_identity_pool]
 parent_template = "projects/{projectsId}/locations/{locationsId}"
 collection = "workloadIdentityPools"
@@ -76,22 +86,27 @@ custom = true
 level = "L2"
 
 [ops."projects.serviceAccounts.testIamPermissions"]
+iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
 
 [ops."projects.serviceAccounts.keys.create"]
+iam_action = "iam.serviceAccountKeys.create"
 custom = true
 level = "L2"
 
 [ops."projects.serviceAccounts.keys.get"]
+iam_action = "iam.serviceAccountKeys.get"
 custom = true
 level = "L2"
 
 [ops."projects.serviceAccounts.keys.list"]
+iam_action = "iam.serviceAccountKeys.list"
 custom = true
 level = "L2"
 
 [ops."projects.serviceAccounts.keys.delete"]
+iam_action = "iam.serviceAccountKeys.delete"
 custom = true
 level = "L2"
 
@@ -116,27 +131,52 @@ crud = "workload_identity_pool:delete"
 level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.providers.create"]
+iam_action = "iam.workloadIdentityPoolProviders.create"
 crud = "workload_identity_pool_provider:create"
 level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.providers.get"]
+iam_action = "iam.workloadIdentityPoolProviders.get"
 crud = "workload_identity_pool_provider:read"
 level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.providers.list"]
+iam_action = "iam.workloadIdentityPoolProviders.list"
 crud = "workload_identity_pool_provider:list"
 level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.providers.patch"]
+iam_action = "iam.workloadIdentityPoolProviders.update"
 crud = "workload_identity_pool_provider:update"
 level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.providers.delete"]
+iam_action = "iam.workloadIdentityPoolProviders.delete"
 crud = "workload_identity_pool_provider:delete"
 level = "L1"
 
 [ops."projects.locations.workloadIdentityPools.listAttestationRules"]
 custom = true
+level = "L1"
+
+[ops."organizations.roles.create"]
+crud = "organization_role:create"
+level = "L1"
+
+[ops."organizations.roles.get"]
+crud = "organization_role:read"
+level = "L1"
+
+[ops."organizations.roles.list"]
+crud = "organization_role:list"
+level = "L1"
+
+[ops."organizations.roles.patch"]
+crud = "organization_role:update"
+level = "L1"
+
+[ops."organizations.roles.delete"]
+crud = "organization_role:delete"
 level = "L1"
 
 [ops."projects.roles.create"]

@@ -102,7 +102,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "AddTagsToStream",
         iam_action: IamAction("kinesis:AddTagsToStream"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -135,7 +135,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "CreateStream",
         iam_action: IamAction("kinesis:CreateStream"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -146,7 +146,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "DecreaseStreamRetentionPeriod",
         iam_action: IamAction("kinesis:DecreaseStreamRetentionPeriod"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -179,7 +179,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "DeleteResourcePolicy",
         iam_action: IamAction("kinesis:DeleteResourcePolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -190,7 +190,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "DeleteStream",
         iam_action: IamAction("kinesis:DeleteStream"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -201,7 +201,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "DeregisterStreamConsumer",
         iam_action: IamAction("kinesis:DeregisterStreamConsumer"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{ConsumerARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -256,7 +256,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "DescribeStream",
         iam_action: IamAction("kinesis:DescribeStream"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -267,7 +267,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "DescribeStreamConsumer",
         iam_action: IamAction("kinesis:DescribeStreamConsumer"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{ConsumerARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -278,7 +278,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "DescribeStreamSummary",
         iam_action: IamAction("kinesis:DescribeStreamSummary"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -289,7 +289,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "DisableEnhancedMonitoring",
         iam_action: IamAction("kinesis:DisableEnhancedMonitoring"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -300,7 +300,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "EnableEnhancedMonitoring",
         iam_action: IamAction("kinesis:EnableEnhancedMonitoring"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -311,7 +311,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "GetRecords",
         iam_action: IamAction("kinesis:GetRecords"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -322,7 +322,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "GetResourcePolicy",
         iam_action: IamAction("kinesis:GetResourcePolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -333,7 +333,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "GetShardIterator",
         iam_action: IamAction("kinesis:GetShardIterator"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -344,7 +344,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "IncreaseStreamRetentionPeriod",
         iam_action: IamAction("kinesis:IncreaseStreamRetentionPeriod"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -377,7 +377,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "ListShards",
         iam_action: IamAction("kinesis:ListShards"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -388,7 +388,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "ListStreamConsumers",
         iam_action: IamAction("kinesis:ListStreamConsumers"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -410,7 +410,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("kinesis:ListTagsForResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -421,7 +421,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "ListTagsForStream",
         iam_action: IamAction("kinesis:ListTagsForStream"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -432,7 +432,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "MergeShards",
         iam_action: IamAction("kinesis:MergeShards"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -443,7 +443,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "PutRecord",
         iam_action: IamAction("kinesis:PutRecord"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -454,7 +454,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "PutRecords",
         iam_action: IamAction("kinesis:PutRecords"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -465,7 +465,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "PutResourcePolicy",
         iam_action: IamAction("kinesis:PutResourcePolicy"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -498,7 +498,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "RegisterStreamConsumer",
         iam_action: IamAction("kinesis:RegisterStreamConsumer"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -509,7 +509,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "RemoveTagsFromStream",
         iam_action: IamAction("kinesis:RemoveTagsFromStream"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -531,7 +531,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "SplitShard",
         iam_action: IamAction("kinesis:SplitShard"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -542,7 +542,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "StartStreamEncryption",
         iam_action: IamAction("kinesis:StartStreamEncryption"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -553,7 +553,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "StopStreamEncryption",
         iam_action: IamAction("kinesis:StopStreamEncryption"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -575,7 +575,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("kinesis:TagResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -586,7 +586,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("kinesis:UntagResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -663,7 +663,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "UpdateShardCount",
         iam_action: IamAction("kinesis:UpdateShardCount"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}|{StreamName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -674,7 +674,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "UpdateStreamMode",
         iam_action: IamAction("kinesis:UpdateStreamMode"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{StreamARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

@@ -75,11 +75,20 @@ pub mod op {
     pub const UPTIME_CHECK_IPS_LIST: OpId = OpId(55);
 }
 
+const NAME_0: &str = "projects/{projectsId}/metricDescriptors/{metricDescriptorsId}";
+const NAME_1: &str =
+    "projects/{projectsId}/monitoredResourceDescriptors/{monitoredResourceDescriptorsId}";
+const NAME_2: &str =
+    "projects/{projectsId}/notificationChannelDescriptors/{notificationChannelDescriptorsId}";
+const NAME_3: &str = "projects/{projectsId}/notificationChannels/{notificationChannelsId}";
+const NAME_4: &str = "projects/{projectsId}/uptimeCheckConfigs/{uptimeCheckConfigsId}";
+const NAME_5: &str =
+    "{v3Id}/{v3Id1}/services/{servicesId}/serviceLevelObjectives/{serviceLevelObjectivesId}";
 pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "folders.timeSeries.list",
         iam_action: IamAction("monitoring.timeSeries.list"),
-        resource: ResourceExtractor::PathParam("foldersId"),
+        resource: ResourceExtractor::Template("folders/{foldersId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -90,7 +99,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "organizations.timeSeries.list",
         iam_action: IamAction("monitoring.timeSeries.list"),
-        resource: ResourceExtractor::PathParam("organizationsId"),
+        resource: ResourceExtractor::Template("organizations/{organizationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -101,7 +110,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.alertPolicies.create",
         iam_action: IamAction("monitoring.alertPolicies.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -115,7 +124,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.alertPolicies.delete",
         iam_action: IamAction("monitoring.alertPolicies.delete"),
-        resource: ResourceExtractor::PathParam("alertPoliciesId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/alertPolicies/{alertPoliciesId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -129,7 +140,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.alertPolicies.get",
         iam_action: IamAction("monitoring.alertPolicies.get"),
-        resource: ResourceExtractor::PathParam("alertPoliciesId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/alertPolicies/{alertPoliciesId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -143,7 +156,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.alertPolicies.list",
         iam_action: IamAction("monitoring.alertPolicies.list"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -157,7 +170,9 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.alertPolicies.patch",
         iam_action: IamAction("monitoring.alertPolicies.update"),
-        resource: ResourceExtractor::PathParam("alertPoliciesId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/alertPolicies/{alertPoliciesId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -171,7 +186,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.alerts.get",
         iam_action: IamAction("monitoring.alerts.get"),
-        resource: ResourceExtractor::PathParam("alertsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/alerts/{alertsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -182,7 +197,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.alerts.list",
         iam_action: IamAction("monitoring.alerts.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -193,7 +208,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.collectdTimeSeries.create",
         iam_action: IamAction("monitoring.collectdTimeSeries.create"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -204,7 +219,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.groups.create",
         iam_action: IamAction("monitoring.groups.create"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -215,7 +230,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.groups.delete",
         iam_action: IamAction("monitoring.groups.delete"),
-        resource: ResourceExtractor::PathParam("groupsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/groups/{groupsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -226,7 +241,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.groups.get",
         iam_action: IamAction("monitoring.groups.get"),
-        resource: ResourceExtractor::PathParam("groupsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/groups/{groupsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -237,7 +252,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.groups.list",
         iam_action: IamAction("monitoring.groups.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -248,7 +263,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.groups.members.list",
         iam_action: IamAction("monitoring.members.list"),
-        resource: ResourceExtractor::PathParam("groupsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/groups/{groupsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -259,7 +274,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.groups.update",
         iam_action: IamAction("monitoring.groups.update"),
-        resource: ResourceExtractor::PathParam("groupsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/groups/{groupsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -270,7 +285,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.metricDescriptors.create",
         iam_action: IamAction("monitoring.metricDescriptors.create"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -281,7 +296,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.metricDescriptors.delete",
         iam_action: IamAction("monitoring.metricDescriptors.delete"),
-        resource: ResourceExtractor::PathParam("metricDescriptorsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -292,7 +307,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.metricDescriptors.get",
         iam_action: IamAction("monitoring.metricDescriptors.get"),
-        resource: ResourceExtractor::PathParam("metricDescriptorsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -303,7 +318,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.metricDescriptors.list",
         iam_action: IamAction("monitoring.metricDescriptors.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -314,7 +329,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.monitoredResourceDescriptors.get",
         iam_action: IamAction("monitoring.monitoredResourceDescriptors.get"),
-        resource: ResourceExtractor::PathParam("monitoredResourceDescriptorsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -325,7 +340,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.monitoredResourceDescriptors.list",
         iam_action: IamAction("monitoring.monitoredResourceDescriptors.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -336,7 +351,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannelDescriptors.get",
         iam_action: IamAction("monitoring.notificationChannelDescriptors.get"),
-        resource: ResourceExtractor::PathParam("notificationChannelDescriptorsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -347,7 +362,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannelDescriptors.list",
         iam_action: IamAction("monitoring.notificationChannelDescriptors.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -358,7 +373,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannels.create",
         iam_action: IamAction("monitoring.notificationChannels.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -372,7 +387,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannels.delete",
         iam_action: IamAction("monitoring.notificationChannels.delete"),
-        resource: ResourceExtractor::PathParam("notificationChannelsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -386,7 +401,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannels.get",
         iam_action: IamAction("monitoring.notificationChannels.get"),
-        resource: ResourceExtractor::PathParam("notificationChannelsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -400,7 +415,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannels.getVerificationCode",
         iam_action: IamAction("monitoring.notificationChannels.getVerificationCode"),
-        resource: ResourceExtractor::PathParam("notificationChannelsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -411,7 +426,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannels.list",
         iam_action: IamAction("monitoring.notificationChannels.list"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -425,7 +440,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannels.patch",
         iam_action: IamAction("monitoring.notificationChannels.update"),
-        resource: ResourceExtractor::PathParam("notificationChannelsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -439,7 +454,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannels.sendVerificationCode",
         iam_action: IamAction("monitoring.notificationChannels.sendVerificationCode"),
-        resource: ResourceExtractor::PathParam("notificationChannelsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -450,7 +465,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.notificationChannels.verify",
         iam_action: IamAction("monitoring.notificationChannels.verify"),
-        resource: ResourceExtractor::PathParam("notificationChannelsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -461,7 +476,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.snoozes.create",
         iam_action: IamAction("monitoring.snoozes.create"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -472,7 +487,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.snoozes.get",
         iam_action: IamAction("monitoring.snoozes.get"),
-        resource: ResourceExtractor::PathParam("snoozesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/snoozes/{snoozesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -483,7 +498,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.snoozes.list",
         iam_action: IamAction("monitoring.snoozes.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -494,7 +509,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.snoozes.patch",
         iam_action: IamAction("monitoring.snoozes.update"),
-        resource: ResourceExtractor::PathParam("snoozesId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/snoozes/{snoozesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -505,7 +520,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.timeSeries.create",
         iam_action: IamAction("monitoring.timeSeries.create"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -516,7 +531,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.timeSeries.createService",
         iam_action: IamAction("monitoring.timeSeries.createService"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -527,7 +542,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.timeSeries.list",
         iam_action: IamAction("monitoring.timeSeries.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -538,7 +553,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.timeSeries.query",
         iam_action: IamAction("monitoring.timeSeries.query"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -549,7 +564,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.uptimeCheckConfigs.create",
         iam_action: IamAction("monitoring.uptimeCheckConfigs.create"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -560,7 +575,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.uptimeCheckConfigs.delete",
         iam_action: IamAction("monitoring.uptimeCheckConfigs.delete"),
-        resource: ResourceExtractor::PathParam("uptimeCheckConfigsId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -571,7 +586,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.uptimeCheckConfigs.get",
         iam_action: IamAction("monitoring.uptimeCheckConfigs.get"),
-        resource: ResourceExtractor::PathParam("uptimeCheckConfigsId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -582,7 +597,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.uptimeCheckConfigs.list",
         iam_action: IamAction("monitoring.uptimeCheckConfigs.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -593,7 +608,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "projects.uptimeCheckConfigs.patch",
         iam_action: IamAction("monitoring.uptimeCheckConfigs.update"),
-        resource: ResourceExtractor::PathParam("uptimeCheckConfigsId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -604,7 +619,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "services.create",
         iam_action: IamAction("monitoring.services.create"),
-        resource: ResourceExtractor::PathParam("v3Id1"),
+        resource: ResourceExtractor::Template("{v3Id}/{v3Id1}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -615,7 +630,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "services.delete",
         iam_action: IamAction("monitoring.services.delete"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{v3Id}/{v3Id1}/services/{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -626,7 +641,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "services.get",
         iam_action: IamAction("monitoring.services.get"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{v3Id}/{v3Id1}/services/{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -637,7 +652,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "services.list",
         iam_action: IamAction("monitoring.services.list"),
-        resource: ResourceExtractor::PathParam("v3Id1"),
+        resource: ResourceExtractor::Template("{v3Id}/{v3Id1}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -648,7 +663,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "services.patch",
         iam_action: IamAction("monitoring.services.update"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{v3Id}/{v3Id1}/services/{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -659,7 +674,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "services.serviceLevelObjectives.create",
         iam_action: IamAction("monitoring.serviceLevelObjectives.create"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{v3Id}/{v3Id1}/services/{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -670,7 +685,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "services.serviceLevelObjectives.delete",
         iam_action: IamAction("monitoring.serviceLevelObjectives.delete"),
-        resource: ResourceExtractor::PathParam("serviceLevelObjectivesId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -681,7 +696,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "services.serviceLevelObjectives.get",
         iam_action: IamAction("monitoring.serviceLevelObjectives.get"),
-        resource: ResourceExtractor::PathParam("serviceLevelObjectivesId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -692,7 +707,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "services.serviceLevelObjectives.list",
         iam_action: IamAction("monitoring.serviceLevelObjectives.list"),
-        resource: ResourceExtractor::PathParam("servicesId"),
+        resource: ResourceExtractor::Template("{v3Id}/{v3Id1}/services/{servicesId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -703,7 +718,7 @@ pub static OPS: [OpMeta; 56] = [
     OpMeta {
         name: "services.serviceLevelObjectives.patch",
         iam_action: IamAction("monitoring.serviceLevelObjectives.update"),
-        resource: ResourceExtractor::PathParam("serviceLevelObjectivesId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

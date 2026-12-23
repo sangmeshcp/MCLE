@@ -88,7 +88,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "BackupCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -99,7 +99,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "BackupKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/backup/action"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -110,7 +110,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "BackupSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/backup/action"),
-        resource: ResourceExtractor::PathParam("secret-name"),
+        resource: ResourceExtractor::Template("{host}/secrets/{secret-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -121,7 +121,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "CreateCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -132,7 +132,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "CreateKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/create/action"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -143,7 +143,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "DeleteCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/delete"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -154,7 +154,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "DeleteCertificateContacts",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecontacts/delete"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -165,7 +165,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "DeleteCertificateIssuer",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecas/delete"),
-        resource: ResourceExtractor::PathParam("issuer-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -176,7 +176,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "DeleteCertificateOperation",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/delete"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -187,7 +187,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "DeleteKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/delete"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -198,7 +198,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "DeleteSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/delete"),
-        resource: ResourceExtractor::PathParam("secret-name"),
+        resource: ResourceExtractor::Template("{host}/secrets/{secret-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -209,7 +209,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
-        resource: ResourceExtractor::PathParam("certificate-version"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -220,7 +220,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetCertificateContacts",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecontacts/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -231,7 +231,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetCertificateIssuer",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecas/read"),
-        resource: ResourceExtractor::PathParam("issuer-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -242,7 +242,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetCertificateIssuers",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecas/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -253,7 +253,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetCertificateOperation",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -264,7 +264,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetCertificatePolicy",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -275,7 +275,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetCertificateVersions",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -286,7 +286,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetCertificates",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -297,7 +297,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetCurrentKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/read"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -308,7 +308,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetCurrentSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/getSecret/action"),
-        resource: ResourceExtractor::PathParam("secret-name"),
+        resource: ResourceExtractor::Template("{host}/secrets/{secret-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -319,7 +319,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetDeletedCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -330,7 +330,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetDeletedCertificates",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -341,7 +341,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetDeletedKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/read"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -352,7 +352,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetDeletedKeys",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -363,7 +363,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetDeletedSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/readMetadata/action"),
-        resource: ResourceExtractor::PathParam("secret-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -374,7 +374,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetDeletedSecrets",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/readMetadata/action"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -385,7 +385,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/read"),
-        resource: ResourceExtractor::PathParam("key-version"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -396,7 +396,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetKeyRotationPolicy",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/rotationPolicy/read"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -407,7 +407,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetKeyVersions",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/read"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -418,7 +418,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetKeys",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -429,7 +429,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetRandomBytes",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/rng/action"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -440,7 +440,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/getSecret/action"),
-        resource: ResourceExtractor::PathParam("secret-version"),
+        resource: ResourceExtractor::Template("{host}/secrets/{secret-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -451,7 +451,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetSecretVersions",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/readMetadata/action"),
-        resource: ResourceExtractor::PathParam("secret-name"),
+        resource: ResourceExtractor::Template("{host}/secrets/{secret-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -462,7 +462,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "GetSecrets",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/readMetadata/action"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -473,7 +473,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "ImportCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -484,7 +484,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "ImportKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/import/action"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -495,7 +495,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "MergeCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -506,7 +506,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "PurgeDeletedCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/delete"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -517,7 +517,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "PurgeDeletedKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/purge/action"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -528,7 +528,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "PurgeDeletedSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/purge/action"),
-        resource: ResourceExtractor::PathParam("secret-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -539,7 +539,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "RecoverDeletedCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -550,7 +550,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "RecoverDeletedKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/recover/action"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -561,7 +561,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "RecoverDeletedSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/recover/action"),
-        resource: ResourceExtractor::PathParam("secret-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -572,7 +572,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "RestoreCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -583,7 +583,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "RestoreKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/restore/action"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -594,7 +594,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "RestoreSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/restore/action"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -605,7 +605,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "RotateKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/rotate/action"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -616,7 +616,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "SetCertificateContacts",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecontacts/write"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -627,7 +627,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "SetCertificateIssuer",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecas/write"),
-        resource: ResourceExtractor::PathParam("issuer-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -638,7 +638,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "SetSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/setSecret/action"),
-        resource: ResourceExtractor::PathParam("secret-name"),
+        resource: ResourceExtractor::Template("{host}/secrets/{secret-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -649,7 +649,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "UpdateCertificate",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
-        resource: ResourceExtractor::PathParam("certificate-version"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -660,7 +660,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "UpdateCertificateIssuer",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificatecas/write"),
-        resource: ResourceExtractor::PathParam("issuer-name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -671,7 +671,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "UpdateCertificateOperation",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -682,7 +682,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "UpdateCertificatePolicy",
         iam_action: IamAction("Microsoft.KeyVault/vaults/certificates/write"),
-        resource: ResourceExtractor::PathParam("certificate-name"),
+        resource: ResourceExtractor::Template("{host}/certificates/{certificate-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -693,7 +693,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "UpdateKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/update/action"),
-        resource: ResourceExtractor::PathParam("key-version"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -704,7 +704,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "UpdateKeyRotationPolicy",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/rotationPolicy/write"),
-        resource: ResourceExtractor::PathParam("key-name"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -715,7 +715,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "UpdateSecret",
         iam_action: IamAction("Microsoft.KeyVault/vaults/secrets/writeMetadata/action"),
-        resource: ResourceExtractor::PathParam("secret-version"),
+        resource: ResourceExtractor::Template("{host}/secrets/{secret-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -726,7 +726,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "decrypt",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/decrypt/action"),
-        resource: ResourceExtractor::PathParam("key-version"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -737,7 +737,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "encrypt",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/encrypt/action"),
-        resource: ResourceExtractor::PathParam("key-version"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -748,7 +748,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "release",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/release/action"),
-        resource: ResourceExtractor::PathParam("key-version"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -759,7 +759,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "sign",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/sign/action"),
-        resource: ResourceExtractor::PathParam("key-version"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -770,7 +770,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "unwrapKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/unwrap/action"),
-        resource: ResourceExtractor::PathParam("key-version"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -781,7 +781,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "verify",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/verify/action"),
-        resource: ResourceExtractor::PathParam("key-version"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -792,7 +792,7 @@ pub static OPS: [OpMeta; 65] = [
     OpMeta {
         name: "wrapKey",
         iam_action: IamAction("Microsoft.KeyVault/vaults/keys/wrap/action"),
-        resource: ResourceExtractor::PathParam("key-version"),
+        resource: ResourceExtractor::Template("{host}/keys/{key-name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

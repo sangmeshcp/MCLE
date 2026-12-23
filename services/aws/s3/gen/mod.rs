@@ -148,7 +148,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "CompleteMultipartUpload",
-        iam_action: IamAction("s3:CompleteMultipartUpload"),
+        iam_action: IamAction("s3:PutObject"),
         resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -206,7 +206,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "CreateMultipartUpload",
-        iam_action: IamAction("s3:CreateMultipartUpload"),
+        iam_action: IamAction("s3:PutObject"),
         resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -253,7 +253,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "DeleteBucketCors",
-        iam_action: IamAction("s3:DeleteBucketCors"),
+        iam_action: IamAction("s3:PutBucketCORS"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -267,7 +267,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "DeleteBucketEncryption",
-        iam_action: IamAction("s3:DeleteBucketEncryption"),
+        iam_action: IamAction("s3:PutEncryptionConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -303,7 +303,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "DeleteBucketLifecycle",
-        iam_action: IamAction("s3:DeleteBucketLifecycle"),
+        iam_action: IamAction("s3:PutLifecycleConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -339,7 +339,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "DeleteBucketMetricsConfiguration",
-        iam_action: IamAction("s3:DeleteBucketMetricsConfiguration"),
+        iam_action: IamAction("s3:PutMetricsConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -350,7 +350,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "DeleteBucketOwnershipControls",
-        iam_action: IamAction("s3:DeleteBucketOwnershipControls"),
+        iam_action: IamAction("s3:PutBucketOwnershipControls"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -378,7 +378,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "DeleteBucketReplication",
-        iam_action: IamAction("s3:DeleteBucketReplication"),
+        iam_action: IamAction("s3:PutReplicationConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -392,7 +392,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "DeleteBucketTagging",
-        iam_action: IamAction("s3:DeleteBucketTagging"),
+        iam_action: IamAction("s3:PutBucketTagging"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -453,8 +453,8 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "DeleteObjects",
-        iam_action: IamAction("s3:DeleteObjects"),
-        resource: ResourceExtractor::PathParam("Bucket"),
+        iam_action: IamAction("s3:DeleteObject"),
+        resource: ResourceExtractor::Template("{Bucket}/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -464,7 +464,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "DeletePublicAccessBlock",
-        iam_action: IamAction("s3:DeletePublicAccessBlock"),
+        iam_action: IamAction("s3:PutBucketPublicAccessBlock"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -489,7 +489,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "GetBucketAccelerateConfiguration",
-        iam_action: IamAction("s3:GetBucketAccelerateConfiguration"),
+        iam_action: IamAction("s3:GetAccelerateConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -528,7 +528,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "GetBucketCors",
-        iam_action: IamAction("s3:GetBucketCors"),
+        iam_action: IamAction("s3:GetBucketCORS"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -553,7 +553,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "GetBucketEncryption",
-        iam_action: IamAction("s3:GetBucketEncryption"),
+        iam_action: IamAction("s3:GetEncryptionConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -589,7 +589,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "GetBucketLifecycleConfiguration",
-        iam_action: IamAction("s3:GetBucketLifecycleConfiguration"),
+        iam_action: IamAction("s3:GetLifecycleConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -653,7 +653,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "GetBucketMetricsConfiguration",
-        iam_action: IamAction("s3:GetBucketMetricsConfiguration"),
+        iam_action: IamAction("s3:GetMetricsConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -664,7 +664,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "GetBucketNotificationConfiguration",
-        iam_action: IamAction("s3:GetBucketNotificationConfiguration"),
+        iam_action: IamAction("s3:GetBucketNotification"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -717,7 +717,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "GetBucketReplication",
-        iam_action: IamAction("s3:GetBucketReplication"),
+        iam_action: IamAction("s3:GetReplicationConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -842,7 +842,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "GetObjectLockConfiguration",
-        iam_action: IamAction("s3:GetObjectLockConfiguration"),
+        iam_action: IamAction("s3:GetBucketObjectLockConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -900,7 +900,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "GetPublicAccessBlock",
-        iam_action: IamAction("s3:GetPublicAccessBlock"),
+        iam_action: IamAction("s3:GetBucketPublicAccessBlock"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -914,7 +914,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "HeadBucket",
-        iam_action: IamAction("s3:HeadBucket"),
+        iam_action: IamAction("s3:ListBucket"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -928,7 +928,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "HeadObject",
-        iam_action: IamAction("s3:HeadObject"),
+        iam_action: IamAction("s3:GetObject"),
         resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -972,7 +972,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "ListBucketMetricsConfigurations",
-        iam_action: IamAction("s3:ListBucketMetricsConfigurations"),
+        iam_action: IamAction("s3:GetMetricsConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -983,7 +983,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "ListBuckets",
-        iam_action: IamAction("s3:ListBuckets"),
+        iam_action: IamAction("s3:ListAllMyBuckets"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1008,7 +1008,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "ListMultipartUploads",
-        iam_action: IamAction("s3:ListMultipartUploads"),
+        iam_action: IamAction("s3:ListBucketMultipartUploads"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1030,7 +1030,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "ListObjectVersions",
-        iam_action: IamAction("s3:ListObjectVersions"),
+        iam_action: IamAction("s3:ListBucketVersions"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1041,7 +1041,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "ListObjects",
-        iam_action: IamAction("s3:ListObjects"),
+        iam_action: IamAction("s3:ListBucket"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1052,7 +1052,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "ListObjectsV2",
-        iam_action: IamAction("s3:ListObjectsV2"),
+        iam_action: IamAction("s3:ListBucket"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1063,7 +1063,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "ListParts",
-        iam_action: IamAction("s3:ListParts"),
+        iam_action: IamAction("s3:ListMultipartUploadParts"),
         resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1085,7 +1085,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "PutBucketAccelerateConfiguration",
-        iam_action: IamAction("s3:PutBucketAccelerateConfiguration"),
+        iam_action: IamAction("s3:PutAccelerateConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1124,7 +1124,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "PutBucketCors",
-        iam_action: IamAction("s3:PutBucketCors"),
+        iam_action: IamAction("s3:PutBucketCORS"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1149,7 +1149,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "PutBucketEncryption",
-        iam_action: IamAction("s3:PutBucketEncryption"),
+        iam_action: IamAction("s3:PutEncryptionConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1185,7 +1185,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "PutBucketLifecycleConfiguration",
-        iam_action: IamAction("s3:PutBucketLifecycleConfiguration"),
+        iam_action: IamAction("s3:PutLifecycleConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1213,7 +1213,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "PutBucketMetricsConfiguration",
-        iam_action: IamAction("s3:PutBucketMetricsConfiguration"),
+        iam_action: IamAction("s3:PutMetricsConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1224,7 +1224,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "PutBucketNotificationConfiguration",
-        iam_action: IamAction("s3:PutBucketNotificationConfiguration"),
+        iam_action: IamAction("s3:PutBucketNotification"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1266,7 +1266,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "PutBucketReplication",
-        iam_action: IamAction("s3:PutBucketReplication"),
+        iam_action: IamAction("s3:PutReplicationConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1380,7 +1380,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "PutObjectLockConfiguration",
-        iam_action: IamAction("s3:PutObjectLockConfiguration"),
+        iam_action: IamAction("s3:PutBucketObjectLockConfiguration"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1416,7 +1416,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "PutPublicAccessBlock",
-        iam_action: IamAction("s3:PutPublicAccessBlock"),
+        iam_action: IamAction("s3:PutBucketPublicAccessBlock"),
         resource: ResourceExtractor::PathParam("Bucket"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -1507,7 +1507,7 @@ pub static OPS: [OpMeta; 115] = [
     },
     OpMeta {
         name: "UploadPart",
-        iam_action: IamAction("s3:UploadPart"),
+        iam_action: IamAction("s3:PutObject"),
         resource: ResourceExtractor::Template("{Bucket}/{Key}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,

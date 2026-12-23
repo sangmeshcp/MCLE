@@ -40,61 +40,85 @@ list_field = "MetricAlarms"
 not_found_code = "ResourceNotFound"
 
 [ops.PutMetricAlarm]
+iam_action = "cloudwatch:PutMetricAlarm"
+resource = "template:alarm:{AlarmName}"
 crud = "alarm:upsert"
 level = "L2"
 
 [ops.DescribeAlarms]
+iam_action = "cloudwatch:DescribeAlarms"
 crud = "alarm:list"
 level = "L2"
 
 [ops.DeleteAlarms]
+iam_action = "cloudwatch:DeleteAlarms"
+resource = "template:alarm:*"
 custom = true
 level = "L2"
 
 [ops.ListTagsForResource]
+iam_action = "cloudwatch:ListTagsForResource"
+resource = "template:{ResourceARN}"
 crud = "alarm:read"
 level = "L2"
 
 [ops.TagResource]
+iam_action = "cloudwatch:TagResource"
+resource = "template:{ResourceARN}"
 crud = "alarm:update"
 level = "L2"
 
 [ops.UntagResource]
+iam_action = "cloudwatch:UntagResource"
+resource = "template:{ResourceARN}"
 crud = "alarm:update"
 level = "L2"
 
 [ops.PutMetricData]
+iam_action = "cloudwatch:PutMetricData"
 custom = true
 level = "L2"
 
 [ops.GetMetricStatistics]
+iam_action = "cloudwatch:GetMetricStatistics"
 custom = true
 level = "L2"
 
 [ops.GetMetricData]
+iam_action = "cloudwatch:GetMetricData"
 custom = true
 level = "L2"
 
 [ops.ListMetrics]
+iam_action = "cloudwatch:ListMetrics"
 custom = true
 level = "L2"
 
 [ops.SetAlarmState]
+iam_action = "cloudwatch:SetAlarmState"
+resource = "template:alarm:{AlarmName}"
 custom = true
 level = "L2"
 
 [ops.DescribeAlarmHistory]
+iam_action = "cloudwatch:DescribeAlarmHistory"
+resource = "template:alarm:{AlarmName}"
 custom = true
 level = "L2"
 
 [ops.DescribeAlarmsForMetric]
+iam_action = "cloudwatch:DescribeAlarmsForMetric"
 custom = true
 level = "L2"
 
 [ops.EnableAlarmActions]
+iam_action = "cloudwatch:EnableAlarmActions"
+resource = "template:alarm:*"
 custom = true
 level = "L2"
 
 [ops.DisableAlarmActions]
+iam_action = "cloudwatch:DisableAlarmActions"
+resource = "template:alarm:*"
 custom = true
 level = "L2"

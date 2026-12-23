@@ -51,25 +51,26 @@ pub mod op {
     pub const PROJECTS_SUBSCRIPTIONS_PULL: OpId = OpId(31);
     pub const PROJECTS_SUBSCRIPTIONS_SEEK: OpId = OpId(32);
     pub const PROJECTS_SUBSCRIPTIONS_SET_IAM_POLICY: OpId = OpId(33);
-    pub const PROJECTS_SUBSCRIPTIONS_TEST_IAM_PERMISSIONS: OpId = OpId(34);
-    pub const PROJECTS_TOPICS_CREATE: OpId = OpId(35);
-    pub const PROJECTS_TOPICS_DELETE: OpId = OpId(36);
-    pub const PROJECTS_TOPICS_GET: OpId = OpId(37);
-    pub const PROJECTS_TOPICS_GET_IAM_POLICY: OpId = OpId(38);
-    pub const PROJECTS_TOPICS_LIST: OpId = OpId(39);
-    pub const PROJECTS_TOPICS_PATCH: OpId = OpId(40);
-    pub const PROJECTS_TOPICS_PUBLISH: OpId = OpId(41);
-    pub const PROJECTS_TOPICS_SET_IAM_POLICY: OpId = OpId(42);
-    pub const PROJECTS_TOPICS_SNAPSHOTS_LIST: OpId = OpId(43);
-    pub const PROJECTS_TOPICS_SUBSCRIPTIONS_LIST: OpId = OpId(44);
-    pub const PROJECTS_TOPICS_TEST_IAM_PERMISSIONS: OpId = OpId(45);
+    pub const PROJECTS_SUBSCRIPTIONS_STREAMING_PULL: OpId = OpId(34);
+    pub const PROJECTS_SUBSCRIPTIONS_TEST_IAM_PERMISSIONS: OpId = OpId(35);
+    pub const PROJECTS_TOPICS_CREATE: OpId = OpId(36);
+    pub const PROJECTS_TOPICS_DELETE: OpId = OpId(37);
+    pub const PROJECTS_TOPICS_GET: OpId = OpId(38);
+    pub const PROJECTS_TOPICS_GET_IAM_POLICY: OpId = OpId(39);
+    pub const PROJECTS_TOPICS_LIST: OpId = OpId(40);
+    pub const PROJECTS_TOPICS_PATCH: OpId = OpId(41);
+    pub const PROJECTS_TOPICS_PUBLISH: OpId = OpId(42);
+    pub const PROJECTS_TOPICS_SET_IAM_POLICY: OpId = OpId(43);
+    pub const PROJECTS_TOPICS_SNAPSHOTS_LIST: OpId = OpId(44);
+    pub const PROJECTS_TOPICS_SUBSCRIPTIONS_LIST: OpId = OpId(45);
+    pub const PROJECTS_TOPICS_TEST_IAM_PERMISSIONS: OpId = OpId(46);
 }
 
-pub static OPS: [OpMeta; 46] = [
+pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.schemas.commit",
         iam_action: IamAction("pubsub.schemas.commit"),
-        resource: ResourceExtractor::PathParam("schemasId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/schemas/{schemasId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -80,7 +81,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.create",
         iam_action: IamAction("pubsub.schemas.create"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -91,7 +92,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.delete",
         iam_action: IamAction("pubsub.schemas.delete"),
-        resource: ResourceExtractor::PathParam("schemasId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/schemas/{schemasId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -102,7 +103,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.deleteRevision",
         iam_action: IamAction("pubsub.schemas.deleteRevision"),
-        resource: ResourceExtractor::PathParam("schemasId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/schemas/{schemasId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -113,7 +114,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.get",
         iam_action: IamAction("pubsub.schemas.get"),
-        resource: ResourceExtractor::PathParam("schemasId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/schemas/{schemasId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -124,7 +125,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.getIamPolicy",
         iam_action: IamAction("pubsub.schemas.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("schemasId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/schemas/{schemasId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -135,7 +136,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.list",
         iam_action: IamAction("pubsub.schemas.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -146,7 +147,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.listRevisions",
         iam_action: IamAction("pubsub.schemas.listRevisions"),
-        resource: ResourceExtractor::PathParam("schemasId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/schemas/{schemasId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -157,7 +158,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.rollback",
         iam_action: IamAction("pubsub.schemas.rollback"),
-        resource: ResourceExtractor::PathParam("schemasId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/schemas/{schemasId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -168,7 +169,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.setIamPolicy",
         iam_action: IamAction("pubsub.schemas.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("schemasId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/schemas/{schemasId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -179,7 +180,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.testIamPermissions",
         iam_action: IamAction("pubsub.schemas.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("schemasId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/schemas/{schemasId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -190,7 +191,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.validate",
         iam_action: IamAction("pubsub.schemas.validate"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -201,7 +202,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.schemas.validateMessage",
         iam_action: IamAction("pubsub.schemas.validateMessage"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -212,7 +213,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.snapshots.create",
         iam_action: IamAction("pubsub.snapshots.create"),
-        resource: ResourceExtractor::PathParam("snapshotsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -223,7 +224,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.snapshots.delete",
         iam_action: IamAction("pubsub.snapshots.delete"),
-        resource: ResourceExtractor::PathParam("snapshotsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/snapshots/{snapshotsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -234,7 +235,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.snapshots.get",
         iam_action: IamAction("pubsub.snapshots.get"),
-        resource: ResourceExtractor::PathParam("snapshotsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/snapshots/{snapshotsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -245,7 +246,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.snapshots.getIamPolicy",
         iam_action: IamAction("pubsub.snapshots.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("snapshotsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/snapshots/{snapshotsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -256,7 +257,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.snapshots.list",
         iam_action: IamAction("pubsub.snapshots.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -267,7 +268,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.snapshots.patch",
         iam_action: IamAction("pubsub.snapshots.update"),
-        resource: ResourceExtractor::PathParam("snapshotsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/snapshots/{snapshotsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -278,7 +279,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.snapshots.setIamPolicy",
         iam_action: IamAction("pubsub.snapshots.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("snapshotsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/snapshots/{snapshotsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -289,7 +290,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.snapshots.testIamPermissions",
         iam_action: IamAction("pubsub.snapshots.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("snapshotsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/snapshots/{snapshotsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -299,8 +300,10 @@ pub static OPS: [OpMeta; 46] = [
     },
     OpMeta {
         name: "projects.subscriptions.acknowledge",
-        iam_action: IamAction("pubsub.subscriptions.acknowledge"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        iam_action: IamAction("pubsub.subscriptions.consume"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -311,7 +314,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.subscriptions.create",
         iam_action: IamAction("pubsub.subscriptions.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -325,7 +328,9 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.subscriptions.delete",
         iam_action: IamAction("pubsub.subscriptions.delete"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -339,7 +344,9 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.subscriptions.detach",
         iam_action: IamAction("pubsub.subscriptions.detach"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -350,7 +357,9 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.subscriptions.get",
         iam_action: IamAction("pubsub.subscriptions.get"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -364,7 +373,9 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.subscriptions.getIamPolicy",
         iam_action: IamAction("pubsub.subscriptions.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -375,7 +386,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.subscriptions.list",
         iam_action: IamAction("pubsub.subscriptions.list"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -388,8 +399,10 @@ pub static OPS: [OpMeta; 46] = [
     },
     OpMeta {
         name: "projects.subscriptions.modifyAckDeadline",
-        iam_action: IamAction("pubsub.subscriptions.modifyAckDeadline"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        iam_action: IamAction("pubsub.subscriptions.consume"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -399,8 +412,10 @@ pub static OPS: [OpMeta; 46] = [
     },
     OpMeta {
         name: "projects.subscriptions.modifyPushConfig",
-        iam_action: IamAction("pubsub.subscriptions.modifyPushConfig"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        iam_action: IamAction("pubsub.subscriptions.update"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -411,7 +426,9 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.subscriptions.patch",
         iam_action: IamAction("pubsub.subscriptions.update"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -424,8 +441,10 @@ pub static OPS: [OpMeta; 46] = [
     },
     OpMeta {
         name: "projects.subscriptions.pull",
-        iam_action: IamAction("pubsub.subscriptions.pull"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        iam_action: IamAction("pubsub.subscriptions.consume"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -436,7 +455,9 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.subscriptions.seek",
         iam_action: IamAction("pubsub.subscriptions.seek"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -447,7 +468,9 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.subscriptions.setIamPolicy",
         iam_action: IamAction("pubsub.subscriptions.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -456,9 +479,22 @@ pub static OPS: [OpMeta; 46] = [
         crud: None,
     },
     OpMeta {
+        name: "projects.subscriptions.streamingPull",
+        iam_action: IamAction("pubsub.subscriptions.consume"),
+        resource: ResourceExtractor::BodyField("subscription"),
+        level: FidelityLevel::L2,
+        lro: LroBehavior::None,
+        emits: &[],
+        idempotency: Idempotency::None,
+        plane: Plane::Data,
+        crud: None,
+    },
+    OpMeta {
         name: "projects.subscriptions.testIamPermissions",
-        iam_action: IamAction("pubsub.subscriptions.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("subscriptionsId"),
+        iam_action: IamAction("none:testIamPermissions"),
+        resource: ResourceExtractor::Template(
+            "projects/{projectsId}/subscriptions/{subscriptionsId}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -469,7 +505,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.topics.create",
         iam_action: IamAction("pubsub.topics.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -483,7 +519,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.topics.delete",
         iam_action: IamAction("pubsub.topics.delete"),
-        resource: ResourceExtractor::PathParam("topicsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/topics/{topicsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -497,7 +533,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.topics.get",
         iam_action: IamAction("pubsub.topics.get"),
-        resource: ResourceExtractor::PathParam("topicsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/topics/{topicsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -511,7 +547,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.topics.getIamPolicy",
         iam_action: IamAction("pubsub.topics.getIamPolicy"),
-        resource: ResourceExtractor::PathParam("topicsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/topics/{topicsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -522,7 +558,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.topics.list",
         iam_action: IamAction("pubsub.topics.list"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -536,7 +572,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.topics.patch",
         iam_action: IamAction("pubsub.topics.update"),
-        resource: ResourceExtractor::PathParam("topicsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/topics/{topicsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -550,7 +586,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.topics.publish",
         iam_action: IamAction("pubsub.topics.publish"),
-        resource: ResourceExtractor::PathParam("topicsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/topics/{topicsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -561,7 +597,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.topics.setIamPolicy",
         iam_action: IamAction("pubsub.topics.setIamPolicy"),
-        resource: ResourceExtractor::PathParam("topicsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/topics/{topicsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -572,7 +608,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.topics.snapshots.list",
         iam_action: IamAction("pubsub.snapshots.list"),
-        resource: ResourceExtractor::PathParam("topicsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/topics/{topicsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -583,7 +619,7 @@ pub static OPS: [OpMeta; 46] = [
     OpMeta {
         name: "projects.topics.subscriptions.list",
         iam_action: IamAction("pubsub.subscriptions.list"),
-        resource: ResourceExtractor::PathParam("topicsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/topics/{topicsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -593,8 +629,8 @@ pub static OPS: [OpMeta; 46] = [
     },
     OpMeta {
         name: "projects.topics.testIamPermissions",
-        iam_action: IamAction("pubsub.topics.testIamPermissions"),
-        resource: ResourceExtractor::PathParam("topicsId"),
+        iam_action: IamAction("none:testIamPermissions"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/topics/{topicsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -882,6 +918,14 @@ pub static ROUTES: RouteTable = RouteTable {
         Route {
             op: OpId(34),
             matcher: RouteMatch::Rest {
+                method: "GRPC",
+                path: "/google.pubsub.v1.Subscriber/StreamingPull",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(35),
+            matcher: RouteMatch::Rest {
                 method: "POST",
                 path:
                     "/v1/projects/{projectsId}/subscriptions/{subscriptionsId}:testIamPermissions",
@@ -889,7 +933,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(35),
+            op: OpId(36),
             matcher: RouteMatch::Rest {
                 method: "PUT",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}",
@@ -897,17 +941,9 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(36),
-            matcher: RouteMatch::Rest {
-                method: "DELETE",
-                path: "/v1/projects/{projectsId}/topics/{topicsId}",
-                query: &[],
-            },
-        },
-        Route {
             op: OpId(37),
             matcher: RouteMatch::Rest {
-                method: "GET",
+                method: "DELETE",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}",
                 query: &[],
             },
@@ -916,7 +952,7 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(38),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v1/projects/{projectsId}/topics/{topicsId}:getIamPolicy",
+                path: "/v1/projects/{projectsId}/topics/{topicsId}",
                 query: &[],
             },
         },
@@ -924,12 +960,20 @@ pub static ROUTES: RouteTable = RouteTable {
             op: OpId(39),
             matcher: RouteMatch::Rest {
                 method: "GET",
-                path: "/v1/projects/{projectsId}/topics",
+                path: "/v1/projects/{projectsId}/topics/{topicsId}:getIamPolicy",
                 query: &[],
             },
         },
         Route {
             op: OpId(40),
+            matcher: RouteMatch::Rest {
+                method: "GET",
+                path: "/v1/projects/{projectsId}/topics",
+                query: &[],
+            },
+        },
+        Route {
+            op: OpId(41),
             matcher: RouteMatch::Rest {
                 method: "PATCH",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}",
@@ -937,7 +981,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(41),
+            op: OpId(42),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}:publish",
@@ -945,7 +989,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(42),
+            op: OpId(43),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}:setIamPolicy",
@@ -953,7 +997,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(43),
+            op: OpId(44),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}/snapshots",
@@ -961,7 +1005,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(44),
+            op: OpId(45),
             matcher: RouteMatch::Rest {
                 method: "GET",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}/subscriptions",
@@ -969,7 +1013,7 @@ pub static ROUTES: RouteTable = RouteTable {
             },
         },
         Route {
-            op: OpId(45),
+            op: OpId(46),
             matcher: RouteMatch::Rest {
                 method: "POST",
                 path: "/v1/projects/{projectsId}/topics/{topicsId}:testIamPermissions",

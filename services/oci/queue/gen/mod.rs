@@ -41,7 +41,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "ChangeQueueCompartment",
         iam_action: IamAction("QUEUE_MOVE"),
-        resource: ResourceExtractor::PathParam("queueId"),
+        resource: ResourceExtractor::Template("{queueId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -63,7 +63,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "DeleteMessage",
         iam_action: IamAction("QUEUE_CONSUME"),
-        resource: ResourceExtractor::PathParam("messageReceipt"),
+        resource: ResourceExtractor::Template("{queueId}/{messageReceipt}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -74,7 +74,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "DeleteMessages",
         iam_action: IamAction("QUEUE_CONSUME"),
-        resource: ResourceExtractor::PathParam("queueId"),
+        resource: ResourceExtractor::Template("{queueId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -85,7 +85,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "DeleteQueue",
         iam_action: IamAction("QUEUE_DELETE"),
-        resource: ResourceExtractor::PathParam("queueId"),
+        resource: ResourceExtractor::Template("{queueId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -96,7 +96,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "GetMessages",
         iam_action: IamAction("QUEUE_CONSUME"),
-        resource: ResourceExtractor::PathParam("queueId"),
+        resource: ResourceExtractor::Template("{queueId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -107,7 +107,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "GetQueue",
         iam_action: IamAction("QUEUE_READ"),
-        resource: ResourceExtractor::PathParam("queueId"),
+        resource: ResourceExtractor::Template("{queueId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -118,7 +118,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "GetStats",
         iam_action: IamAction("QUEUE_READ"),
-        resource: ResourceExtractor::PathParam("queueId"),
+        resource: ResourceExtractor::Template("{queueId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -129,7 +129,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "GetWorkRequest",
         iam_action: IamAction("QUEUE_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -151,7 +151,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "ListWorkRequestErrors",
         iam_action: IamAction("QUEUE_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -162,7 +162,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "ListWorkRequestLogs",
         iam_action: IamAction("QUEUE_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -184,7 +184,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "PurgeQueue",
         iam_action: IamAction("QUEUE_PURGE"),
-        resource: ResourceExtractor::PathParam("queueId"),
+        resource: ResourceExtractor::Template("{queueId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -195,7 +195,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "PutMessages",
         iam_action: IamAction("QUEUE_PRODUCE"),
-        resource: ResourceExtractor::PathParam("queueId"),
+        resource: ResourceExtractor::Template("{queueId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -206,7 +206,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "UpdateMessage",
         iam_action: IamAction("QUEUE_CONSUME"),
-        resource: ResourceExtractor::PathParam("messageReceipt"),
+        resource: ResourceExtractor::Template("{queueId}/{messageReceipt}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -217,7 +217,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "UpdateMessages",
         iam_action: IamAction("QUEUE_CONSUME"),
-        resource: ResourceExtractor::PathParam("queueId"),
+        resource: ResourceExtractor::Template("{queueId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -228,7 +228,7 @@ pub static OPS: [OpMeta; 18] = [
     OpMeta {
         name: "UpdateQueue",
         iam_action: IamAction("QUEUE_UPDATE"),
-        resource: ResourceExtractor::PathParam("queueId"),
+        resource: ResourceExtractor::Template("{queueId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

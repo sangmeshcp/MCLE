@@ -54,6 +54,7 @@ custom = true
 level = "L2"
 
 [ops."projects.locations.queues.testIamPermissions"]
+iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
 

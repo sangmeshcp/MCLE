@@ -58,78 +58,92 @@ custom = true
 level = "L2"
 
 [ops."projects.locations.functions.testIamPermissions"]
+iam_action = "none:testIamPermissions"
 custom = true
 level = "L2"
 
 [ops."projects.locations.functions.generateUploadUrl"]
+iam_action = "cloudfunctions.functions.sourceCodeSet"
 custom = true
 level = "L2"
 
 [ops."projects.locations.functions.uploadSource"]
+iam_action = "cloudfunctions.functions.sourceCodeSet"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."projects.locations.functions.generateDownloadUrl"]
+iam_action = "cloudfunctions.functions.sourceCodeGet"
 custom = true
 level = "L2"
 
 [ops."invoke.get"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.getRoot"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.post"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.postRoot"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.put"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.putRoot"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.patch"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.patchRoot"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.delete"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops."invoke.deleteRoot"]
 iam_action = "run.routes.invoke"
+resource = "template:hosts/{host}"
 custom = true
 level = "L2"
 plane = "data"

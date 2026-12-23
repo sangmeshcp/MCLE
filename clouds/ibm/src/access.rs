@@ -2,16 +2,19 @@
 //! their members, access policies) and policy evaluation (DESIGN.md §9.3).
 //!
 //! A policy applies when one of its subjects is the caller's `iam_id` or an access group the
-//! caller belongs to, and its resource attributes match: `accountId` (if set) and `serviceName`
-//! (if set; compared with the action's service prefix, e.g. `resource-controller`). Roles:
-//! Viewer/Reader grant read verbs (`retrieve`, `list`, `read`, `get`), Operator/Editor/Writer add
-//! write verbs, Administrator/Manager grant everything. A sandbox with no policies allows all.
-//! Context-based restriction rules (`cbr`) are checked first and apply either way.
+//! caller belongs to, one of its roles grants the action, and every attribute of one of its
+//! resources holds (see `target`). A policy with an attribute, operator, tag or time condition
+//! that cannot be judged grants nothing, and the denial names it. Roles: Viewer/Reader grant read
+//! verbs (`retrieve`, `list`, `read`, `get`), Operator/Editor/Writer add write verbs (not on
+//! access policies or identities), Administrator/Manager grant everything. A sandbox with no
+//! policies allows all. Context-based restriction rules (`cbr`) are checked first and apply
+//! either way.
 
 use mcle_sdk::{
     AuthzEvaluator, AuthzRequest, CloudId, Decision, Host, PolicySet, SandboxId, Store,
 };
 use serde_json::Value;
+use std::collections::BTreeSet;
 
 pub const NS: &str = "ibm-iam-access";
 
@@ -42,18 +45,12 @@ fn role_grants(role_crn: &str, action: &str) -> bool {
     let read = matches!(verb, "retrieve" | "list" | "read" | "get" | "view");
     match role {
         "Administrator" | "Manager" => true,
-        "Editor" | "Operator" | "Writer" => !action.starts_with("iam-"),
+        "Editor" | "Operator" | "Writer" => {
+            read || !(action.starts_with("iam-") || action.starts_with("iam."))
+        }
         "Viewer" | "Reader" => read,
         _ => false,
     }
-}
-
-fn attr<'a>(attrs: &'a Value, name: &str) -> Option<&'a str> {
-    attrs
-        .as_array()?
-        .iter()
-        .find(|a| a["name"] == name)
-        .and_then(|a| a["value"].as_str())
 }
 
 pub struct IbmEvaluator {
@@ -79,16 +76,12 @@ impl AuthzEvaluator for IbmEvaluator {
                 .unwrap_or_else(|| "default".into()),
         );
         let account = req.principal.account.clone().unwrap_or_default();
-        if let Some(rule) = req.context.get("mcle:source-ip").and_then(|ip| {
-            crate::cbr::denied(
-                &self.host,
-                &sb,
-                &account,
-                &req.action,
-                req.resource.as_deref(),
-                ip,
-            )
-        }) {
+        let target = crate::target::of(&self.host, &sb, req);
+        if let Some(rule) = req
+            .context
+            .get("mcle:source-ip")
+            .and_then(|ip| crate::cbr::denied(&self.host, &sb, &account, &target, ip))
+        {
             return Decision::Deny {
                 reason: format!(
                     "context-based restriction rule {rule} denies requests from {}",
@@ -109,18 +102,23 @@ impl AuthzEvaluator for IbmEvaluator {
             .filter(|m| m["iam_id"] == me)
             .filter_map(|m| m["group_id"].as_str().map(str::to_string))
             .collect();
-        let service = req.action.split('.').next().unwrap_or_default();
         let mut matched = Vec::new();
-        for p in &policies {
+        let mut unjudged = BTreeSet::new();
+        for p in policies.iter().filter(|p| p["state"] != "deleted") {
             let subject = p["subjects"].as_array().into_iter().flatten().any(|s| {
-                attr(&s["attributes"], "iam_id") == Some(me)
-                    || attr(&s["attributes"], "access_group_id")
-                        .is_some_and(|g| groups.iter().any(|x| x == g))
-            });
-            let resource = p["resources"].as_array().into_iter().flatten().any(|r| {
-                let a = &r["attributes"];
-                attr(a, "accountId").is_none_or(|x| account.is_empty() || x == account)
-                    && attr(a, "serviceName").is_none_or(|x| x == service)
+                let attrs = s["attributes"].as_array().map(Vec::as_slice);
+                attrs.is_some_and(|all| {
+                    !all.is_empty()
+                        && all.iter().all(|a| {
+                            a["value"]
+                                .as_str()
+                                .is_some_and(|v| match a["name"].as_str() {
+                                    Some("iam_id") => v == me,
+                                    Some("access_group_id") => groups.iter().any(|g| g == v),
+                                    _ => false,
+                                })
+                        })
+                })
             });
             let role = p["roles"]
                 .as_array()
@@ -128,15 +126,47 @@ impl AuthzEvaluator for IbmEvaluator {
                 .flatten()
                 .filter_map(|r| r["role_id"].as_str())
                 .any(|r| role_grants(r, &req.action));
-            if subject && resource && role {
-                matched.push(p["id"].as_str().unwrap_or_default().to_string());
+            if !(subject && role) {
+                continue;
+            }
+            let id = p["id"].as_str().unwrap_or_default();
+            let mut cannot: BTreeSet<String> = ["rule", "pattern", "conditions"]
+                .iter()
+                .filter(|k| !p[**k].is_null())
+                .map(|k| format!("policy {k}"))
+                .collect();
+            let resource = p["resources"].as_array().into_iter().flatten().any(|r| {
+                if r["tags"].as_array().is_some_and(|t| !t.is_empty()) {
+                    cannot.insert("tags".into());
+                    return false;
+                }
+                let mut all = true;
+                for a in r["attributes"].as_array().into_iter().flatten() {
+                    match target.holds(&account, a) {
+                        Some(holds) => all &= holds,
+                        None => {
+                            cannot.insert(format!(
+                                "attribute {}",
+                                a["name"].as_str().unwrap_or_default()
+                            ));
+                            all = false;
+                        }
+                    }
+                }
+                all
+            });
+            if resource && cannot.is_empty() {
+                matched.push(id.to_string());
+            } else {
+                unjudged.extend(cannot.into_iter().map(|c| format!("policy {id}: {c}")));
             }
         }
         if matched.is_empty() {
-            Decision::Deny {
-                reason: format!("no access policy grants {} to {me}", req.action),
-                matched,
+            let mut reason = format!("no access policy grants {} to {me}", req.action);
+            for u in unjudged {
+                reason.push_str(&format!("; {u} cannot be judged for this request"));
             }
+            Decision::Deny { reason, matched }
         } else {
             Decision::Allow { matched }
         }

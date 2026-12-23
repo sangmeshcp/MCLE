@@ -44,7 +44,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "ChangeEmailDomainCompartment",
         iam_action: IamAction("EMAIL_DOMAIN_MOVE"),
-        resource: ResourceExtractor::PathParam("emailDomainId"),
+        resource: ResourceExtractor::Template("{emailDomainId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -55,7 +55,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "ChangeSenderCompartment",
         iam_action: IamAction("APPROVED_SENDER_MOVE"),
-        resource: ResourceExtractor::PathParam("senderId"),
+        resource: ResourceExtractor::Template("{senderId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -99,7 +99,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "DeleteEmailDomain",
         iam_action: IamAction("EMAIL_DOMAIN_DELETE"),
-        resource: ResourceExtractor::PathParam("emailDomainId"),
+        resource: ResourceExtractor::Template("{emailDomainId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -110,7 +110,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "DeleteSender",
         iam_action: IamAction("APPROVED_SENDER_DELETE"),
-        resource: ResourceExtractor::PathParam("senderId"),
+        resource: ResourceExtractor::Template("{senderId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -121,7 +121,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "DeleteSuppression",
         iam_action: IamAction("SUPPRESSION_DELETE"),
-        resource: ResourceExtractor::PathParam("suppressionId"),
+        resource: ResourceExtractor::Template("{suppressionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -132,7 +132,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetEmailDomain",
         iam_action: IamAction("EMAIL_DOMAIN_READ"),
-        resource: ResourceExtractor::PathParam("emailDomainId"),
+        resource: ResourceExtractor::Template("{emailDomainId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -143,7 +143,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetSender",
         iam_action: IamAction("APPROVED_SENDER_READ"),
-        resource: ResourceExtractor::PathParam("senderId"),
+        resource: ResourceExtractor::Template("{senderId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -154,7 +154,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetSuppression",
         iam_action: IamAction("SUPPRESSION_READ"),
-        resource: ResourceExtractor::PathParam("suppressionId"),
+        resource: ResourceExtractor::Template("{suppressionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -165,7 +165,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetWorkRequest",
         iam_action: IamAction("EMAIL_DOMAIN_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -209,7 +209,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "ListWorkRequestErrors",
         iam_action: IamAction("EMAIL_DOMAIN_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -220,7 +220,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "ListWorkRequestLogs",
         iam_action: IamAction("EMAIL_DOMAIN_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -253,7 +253,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "UpdateEmailDomain",
         iam_action: IamAction("EMAIL_DOMAIN_UPDATE"),
-        resource: ResourceExtractor::PathParam("emailDomainId"),
+        resource: ResourceExtractor::Template("{emailDomainId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -264,7 +264,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "UpdateSender",
         iam_action: IamAction("APPROVED_SENDER_UPDATE"),
-        resource: ResourceExtractor::PathParam("senderId"),
+        resource: ResourceExtractor::Template("{senderId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

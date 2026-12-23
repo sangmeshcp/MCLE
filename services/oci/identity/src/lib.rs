@@ -133,12 +133,13 @@ impl Identity {
                 )
                 .with_code("Conflict"));
             }
-            // Only compartments keep a caller-chosen parent; everything else lives in the tenancy.
+            // Compartments keep their parent, and policies the compartment they are attached to;
+            // everything else lives in the tenancy.
             let parent = body
                 .get("compartmentId")
                 .and_then(Value::as_str)
                 .unwrap_or_default();
-            if kind != "compartment" || parent.is_empty() {
+            if !matches!(kind, "compartment" | "policy") || parent.is_empty() {
                 body.insert("compartmentId".into(), json!(tenancy));
             }
         }

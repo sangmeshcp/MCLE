@@ -44,7 +44,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CheckKeyValue",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/read"),
-        resource: ResourceExtractor::PathParam("key"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -55,7 +55,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CheckKeyValues",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -66,7 +66,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CheckKeys",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -77,7 +77,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CheckLabels",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -88,7 +88,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CheckRevisions",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -99,7 +99,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CheckSnapshot",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/snapshots/read"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -110,7 +110,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CheckSnapshots",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/snapshots/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -121,7 +121,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CreateSnapshot",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/snapshots/write"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Create,
         emits: &[],
@@ -132,7 +132,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "DeleteKeyValue",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/delete"),
-        resource: ResourceExtractor::PathParam("key"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -143,7 +143,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "DeleteLock",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/write"),
-        resource: ResourceExtractor::PathParam("key"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -154,7 +154,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetKeyValue",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/read"),
-        resource: ResourceExtractor::PathParam("key"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -165,7 +165,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetKeyValues",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -176,7 +176,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetKeys",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -187,7 +187,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetLabels",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -198,7 +198,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetOperationDetails",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/snapshots/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -209,7 +209,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetRevisions",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -220,7 +220,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetSnapshot",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/snapshots/read"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -231,7 +231,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "GetSnapshots",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/snapshots/read"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -242,7 +242,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "PutKeyValue",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/write"),
-        resource: ResourceExtractor::PathParam("key"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -253,7 +253,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "PutLock",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/keyValues/write"),
-        resource: ResourceExtractor::PathParam("key"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -264,7 +264,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "UpdateSnapshot",
         iam_action: IamAction("Microsoft.AppConfiguration/configurationStores/snapshots/write"),
-        resource: ResourceExtractor::PathParam("name"),
+        resource: ResourceExtractor::Template("{host}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

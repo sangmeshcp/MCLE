@@ -26,7 +26,7 @@ pub static OPS: [OpMeta; 3] = [
     OpMeta {
         name: "GetSecretBundle",
         iam_action: IamAction("SECRET_BUNDLE_READ"),
-        resource: ResourceExtractor::PathParam("secretId"),
+        resource: ResourceExtractor::Template("{secretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -48,7 +48,7 @@ pub static OPS: [OpMeta; 3] = [
     OpMeta {
         name: "ListSecretBundleVersions",
         iam_action: IamAction("SECRET_BUNDLE_INSPECT"),
-        resource: ResourceExtractor::PathParam("secretId"),
+        resource: ResourceExtractor::Template("{secretId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

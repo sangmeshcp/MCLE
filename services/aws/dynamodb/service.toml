@@ -53,77 +53,97 @@ not_found_code = "ResourceNotFoundException"
 exists_code = "ResourceInUseException"
 
 [ops.CreateTable]
+resource = "template:{TableName}"
 crud = "table:create"
 level = "L2"
 [ops.DescribeTable]
+resource = "template:{TableName}"
 crud = "table:read"
 level = "L2"
 [ops.UpdateTable]
+resource = "template:{TableName}"
 custom = true
 level = "L2"
 [ops.DeleteTable]
+resource = "template:{TableName}"
 crud = "table:delete"
 level = "L2"
 [ops.ListTables]
 crud = "table:list"
 level = "L2"
 [ops.DescribeContinuousBackups]
+resource = "template:{TableName}"
 crud = "table:read"
 level = "L2"
 [ops.DescribeTimeToLive]
+resource = "template:{TableName}"
 custom = true
 level = "L2"
 [ops.ListTagsOfResource]
+resource = "template:{ResourceArn}"
 crud = "table:read"
 level = "L2"
 [ops.TagResource]
+resource = "template:{ResourceArn}"
 crud = "table:update"
 level = "L2"
 
 [ops.PutItem]
+resource = "template:{TableName}"
 custom = true
 level = "L2"
 
 [ops.GetItem]
+resource = "template:{TableName}"
 custom = true
 level = "L2"
 
 [ops.UpdateItem]
+resource = "template:{TableName}"
 custom = true
 level = "L2"
 
 [ops.DeleteItem]
+resource = "template:{TableName}"
 custom = true
 level = "L2"
 
 [ops.Query]
+resource = "template:{TableName}/index/{IndexName}"
 custom = true
 level = "L2"
 
 [ops.Scan]
+resource = "template:{TableName}/index/{IndexName}"
 custom = true
 level = "L2"
 
 [ops.BatchGetItem]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.BatchWriteItem]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.TransactWriteItems]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.TransactGetItems]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.UpdateTimeToLive]
+resource = "template:{TableName}"
 custom = true
 level = "L2"
 
 [ops.UpdateContinuousBackups]
+resource = "template:{TableName}"
 custom = true
 level = "L2"

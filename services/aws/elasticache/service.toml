@@ -26,54 +26,67 @@ arn_output = "ARN"
 name_output = ""
 
 [ops.AddTagsToResource]
+resource = "template:{ResourceName}"
 custom = true
 level = "L2"
 
 [ops.CreateCacheCluster]
+resource = "template:cluster:{CacheClusterId}"
 custom = true
 level = "L2"
 
 [ops.CreateCacheParameterGroup]
+resource = "template:parametergroup:{CacheParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.CreateCacheSubnetGroup]
+resource = "template:subnetgroup:{CacheSubnetGroupName}"
 custom = true
 level = "L2"
 
 [ops.CreateReplicationGroup]
+resource = "template:replicationgroup:{ReplicationGroupId}"
 custom = true
 level = "L2"
 
 [ops.CreateServerlessCache]
+resource = "template:serverlesscache:{ServerlessCacheName}"
 custom = true
 level = "L2"
 
 [ops.DecreaseReplicaCount]
+resource = "template:replicationgroup:{ReplicationGroupId}"
 custom = true
 level = "L2"
 
 [ops.DeleteCacheCluster]
+resource = "template:cluster:{CacheClusterId}"
 custom = true
 level = "L2"
 
 [ops.DeleteCacheParameterGroup]
+resource = "template:parametergroup:{CacheParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.DeleteCacheSubnetGroup]
+resource = "template:subnetgroup:{CacheSubnetGroupName}"
 custom = true
 level = "L2"
 
 [ops.DeleteReplicationGroup]
+resource = "template:replicationgroup:{ReplicationGroupId}"
 custom = true
 level = "L2"
 
 [ops.DeleteServerlessCache]
+resource = "template:serverlesscache:{ServerlessCacheName}"
 custom = true
 level = "L2"
 
 [ops.DescribeCacheClusters]
+resource = "template:cluster:{CacheClusterId}"
 custom = true
 level = "L2"
 
@@ -82,89 +95,111 @@ custom = true
 level = "L2"
 
 [ops.DescribeCacheParameterGroups]
+resource = "template:parametergroup:{CacheParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeCacheParameters]
+resource = "template:parametergroup:{CacheParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeCacheSubnetGroups]
+resource = "template:subnetgroup:{CacheSubnetGroupName}"
 custom = true
 level = "L2"
 
 [ops.DescribeReplicationGroups]
+resource = "template:replicationgroup:{ReplicationGroupId}"
 custom = true
 level = "L2"
 
 [ops.DescribeServerlessCaches]
+resource = "template:serverlesscache:{ServerlessCacheName}"
 custom = true
 level = "L2"
 
 [ops.IncreaseReplicaCount]
+resource = "template:replicationgroup:{ReplicationGroupId}"
 custom = true
 level = "L2"
 
 [ops.ListTagsForResource]
+resource = "template:{ResourceName}"
 custom = true
 level = "L2"
 
 [ops.ModifyCacheCluster]
+resource = "template:cluster:{CacheClusterId}"
 custom = true
 level = "L2"
 
 [ops.ModifyCacheParameterGroup]
+resource = "template:parametergroup:{CacheParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.ModifyCacheSubnetGroup]
+resource = "template:subnetgroup:{CacheSubnetGroupName}"
 custom = true
 level = "L2"
 
 [ops.ModifyReplicationGroup]
+resource = "template:replicationgroup:{ReplicationGroupId}"
 custom = true
 level = "L2"
 
 [ops.ModifyServerlessCache]
+resource = "template:serverlesscache:{ServerlessCacheName}"
 custom = true
 level = "L2"
 
 [ops.RemoveTagsFromResource]
+resource = "template:{ResourceName}"
 custom = true
 level = "L2"
 
 [ops.ResetCacheParameterGroup]
+resource = "template:parametergroup:{CacheParameterGroupName}"
 custom = true
 level = "L2"
 
 [ops.CreateUser]
+resource = "template:user:{UserId}"
 custom = true
 level = "L2"
 
 [ops.DescribeUsers]
+resource = "template:user:{UserId}"
 custom = true
 level = "L2"
 
 [ops.ModifyUser]
+resource = "template:user:{UserId}"
 custom = true
 level = "L2"
 
 [ops.DeleteUser]
+resource = "template:user:{UserId}"
 custom = true
 level = "L2"
 
 [ops.CreateUserGroup]
+resource = "template:usergroup:{UserGroupId}"
 custom = true
 level = "L2"
 
 [ops.DescribeUserGroups]
+resource = "template:usergroup:{UserGroupId}"
 custom = true
 level = "L2"
 
 [ops.ModifyUserGroup]
+resource = "template:usergroup:{UserGroupId}"
 custom = true
 level = "L2"
 
 [ops.DeleteUserGroup]
+resource = "template:usergroup:{UserGroupId}"
 custom = true
 level = "L2"

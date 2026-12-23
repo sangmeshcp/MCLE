@@ -27,11 +27,13 @@ pub mod op {
     pub const PROJECTS_LOCATIONS_OPERATIONS_LIST: OpId = OpId(7);
 }
 
+const NAME_0: &str = "projects/{projectsId}/locations/{locationsId}/connectors/{connectorsId}";
+const NAME_1: &str = "projects/{projectsId}/locations/{locationsId}/operations/{operationsId}";
 pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "projects.locations.connectors.create",
         iam_action: IamAction("vpcaccess.connectors.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Create,
         emits: &[],
@@ -45,7 +47,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "projects.locations.connectors.delete",
         iam_action: IamAction("vpcaccess.connectors.delete"),
-        resource: ResourceExtractor::PathParam("connectorsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -59,7 +61,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "projects.locations.connectors.get",
         iam_action: IamAction("vpcaccess.connectors.get"),
-        resource: ResourceExtractor::PathParam("connectorsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -73,7 +75,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "projects.locations.connectors.list",
         iam_action: IamAction("vpcaccess.connectors.list"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -87,7 +89,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "projects.locations.connectors.patch",
         iam_action: IamAction("vpcaccess.connectors.update"),
-        resource: ResourceExtractor::PathParam("connectorsId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -101,7 +103,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "projects.locations.list",
         iam_action: IamAction("vpcaccess.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -112,7 +114,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "projects.locations.operations.get",
         iam_action: IamAction("vpcaccess.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -123,7 +125,7 @@ pub static OPS: [OpMeta; 8] = [
     OpMeta {
         name: "projects.locations.operations.list",
         iam_action: IamAction("vpcaccess.operations.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

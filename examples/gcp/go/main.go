@@ -1,6 +1,7 @@
 // Pub/Sub message -> Cloud Function -> Cloud Storage object, against MCLE.
 //
-// MCLE serves Google Cloud over REST only, not gRPC: this program uses the REST clients.
+// This program uses the REST clients, which MCLE serves for all of these services. The last
+// step uses the Pub/Sub client that speaks gRPC.
 //
 // Run: mcle run --strict=L2 -- go run .
 package main
@@ -17,9 +18,12 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"time"
 
 	functions "cloud.google.com/go/functions/apiv2"
 	"cloud.google.com/go/functions/apiv2/functionspb"
+	grpcpubsub "cloud.google.com/go/pubsub/v2"
+	"cloud.google.com/go/pubsub/v2/apiv1/pubsubpb"
 	"cloud.google.com/go/storage"
 	"google.golang.org/api/option"
 	"google.golang.org/api/pubsub/v1"
@@ -89,7 +93,32 @@ func main() {
 	if result := string(must(io.ReadAll(reader))); result != "HELLO" {
 		log.Fatalf("unexpected result %q", result)
 	}
+	overGRPC(ctx, project)
 	fmt.Println("gcp/go: OK")
+}
+
+// PUBSUB_EMULATOR_HOST, which `mcle run` sets, points this client at MCLE.
+func overGRPC(ctx context.Context, project string) {
+	client := must(grpcpubsub.NewClient(ctx, project))
+	defer client.Close()
+	topic := "projects/" + project + "/topics/events"
+	subscription := "projects/" + project + "/subscriptions/events-sub"
+	must(client.TopicAdminClient.CreateTopic(ctx, &pubsubpb.Topic{Name: topic}))
+	must(client.SubscriptionAdminClient.CreateSubscription(ctx,
+		&pubsubpb.Subscription{Name: subscription, Topic: topic}))
+	must(client.Publisher(topic).Publish(ctx, &grpcpubsub.Message{Data: []byte("HELLO")}).Get(ctx))
+
+	receiving, stop := context.WithTimeout(ctx, 30*time.Second)
+	defer stop()
+	got := ""
+	check(client.Subscriber(subscription).Receive(receiving, func(_ context.Context, m *grpcpubsub.Message) {
+		got = string(m.Data)
+		m.Ack()
+		stop()
+	}))
+	if got != "HELLO" {
+		log.Fatalf("unexpected message %q", got)
+	}
 }
 
 func send(request *http.Request) []byte {

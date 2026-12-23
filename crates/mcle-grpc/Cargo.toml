@@ -1,0 +1,22 @@
+[package]
+name = "mcle-grpc"
+description = "MCLE gRPC layer: framing, status, proto3 JSON and google.api.http transcoding."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64.workspace = true
+bytes.workspace = true
+http.workspace = true
+hyper.workspace = true
+mcle-sdk.workspace = true
+mcle-wire-gzip.workspace = true
+prost.workspace = true
+prost-reflect.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

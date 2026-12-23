@@ -7,11 +7,12 @@
 //! to allow it too. Supports wildcards, `NotAction`/`NotResource`/`NotPrincipal` and the
 //! common string/ARN/bool condition operators with `IfExists`.
 //!
-//! Resources: ops whose manifest declares an ARN template are matched as ARNs; for others the
-//! request carries only a name, which matches `*`, a pattern equal to it, or a pattern whose
-//! final ARN segment matches it.
+//! Resources are matched as ARNs only (see `arn`). Where MCLE cannot tell which resource a
+//! request is about, or what a condition key holds or an operator means, nothing is allowed on
+//! the strength of it and a `Deny` that could apply does.
 
 use mcle_engine_crud::CrudEngine;
+use mcle_sdk::util::glob_match;
 use mcle_sdk::{
     AuthzEvaluator, AuthzRequest, CloudId, Decision, Host, PolicySet, SandboxId, Scope,
 };
@@ -113,34 +114,13 @@ pub fn managed_policy(name: &str) -> Option<Value> {
     })
 }
 
-/// Case-insensitive glob with `*` and `?`.
+/// `*` and `?` wildcards.
 fn glob(pattern: &str, value: &str, case_insensitive: bool) -> bool {
-    let (p, v): (Vec<char>, Vec<char>) = if case_insensitive {
-        (
-            pattern.to_lowercase().chars().collect(),
-            value.to_lowercase().chars().collect(),
-        )
+    if case_insensitive {
+        glob_match(&pattern.to_lowercase(), &value.to_lowercase())
     } else {
-        (pattern.chars().collect(), value.chars().collect())
-    };
-    let (mut pi, mut vi, mut star, mut mark) = (0, 0, None, 0);
-    while vi < v.len() {
-        if pi < p.len() && (p[pi] == '?' || p[pi] == v[vi]) {
-            pi += 1;
-            vi += 1;
-        } else if pi < p.len() && p[pi] == '*' {
-            star = Some(pi);
-            mark = vi;
-            pi += 1;
-        } else if let Some(s) = star {
-            pi = s + 1;
-            mark += 1;
-            vi = mark;
-        } else {
-            return false;
-        }
+        glob_match(pattern, value)
     }
-    p[pi..].iter().all(|c| *c == '*')
 }
 
 fn strings(v: Option<&Value>) -> Vec<&str> {
@@ -151,23 +131,78 @@ fn strings(v: Option<&Value>) -> Vec<&str> {
     }
 }
 
-fn resource_matches(pattern: &str, resource: Option<&str>) -> bool {
-    if pattern == "*" {
-        return true;
+/// Whether some string matches both globs.
+fn overlaps(a: &[u8], b: &[u8]) -> bool {
+    // `next[j]` says whether `a[i + 1..]` and `b[j..]` overlap, `row[j]` the same for `a[i..]`.
+    let mut next = vec![false; b.len() + 1];
+    for i in (0..=a.len()).rev() {
+        let mut row = vec![false; b.len() + 1];
+        for j in (0..=b.len()).rev() {
+            row[j] = match (a.get(i), b.get(j)) {
+                (None, None) => true,
+                (Some(b'*'), y) => next[j] || (y.is_some() && row[j + 1]),
+                (x, Some(b'*')) => row[j + 1] || (x.is_some() && next[j]),
+                (Some(&x), Some(&y)) => (x == y || x == b'?' || y == b'?') && next[j + 1],
+                _ => false,
+            };
+        }
+        next = row;
     }
-    let Some(r) = resource else { return false };
-    if glob(pattern, r, false) {
-        return true;
-    }
-    // Name-only resources match the final segment of an ARN pattern.
-    !r.starts_with("arn:")
-        && pattern
-            .rsplit([':', '/'])
-            .next()
-            .is_some_and(|tail| glob(tail, r, false))
+    next[0]
 }
 
-fn condition_holds(op: &str, key: &str, expected: &Value, ctx: &BTreeMap<String, String>) -> bool {
+/// The ARNs a request's resource goes by: a log group is written with and without `:*`.
+fn forms(resource: &str) -> Vec<String> {
+    let mut out = vec![resource.to_string()];
+    if resource.starts_with("arn:aws:logs:")
+        && resource.contains(":log-group:")
+        && !resource.contains(":log-stream:")
+    {
+        out.push(match resource.strip_suffix(":*") {
+            Some(bare) => bare.to_string(),
+            None => format!("{resource}:*"),
+        });
+    }
+    out
+}
+
+/// Whether `pattern` matches every resource the request could be about.
+fn covers(pattern: &str, resource: Option<&str>) -> bool {
+    pattern == "*" || resource.is_some_and(|r| forms(r).iter().any(|f| glob(pattern, f, false)))
+}
+
+/// Whether `pattern` matches any resource the request could be about.
+fn may_match(pattern: &str, resource: Option<&str>) -> bool {
+    pattern == "*"
+        || resource.is_some_and(|r| {
+            forms(r)
+                .iter()
+                .any(|f| overlaps(pattern.as_bytes(), f.as_bytes()))
+        })
+}
+
+/// Condition keys MCLE fills in, so that their absence means the request has none.
+fn known_key(key: &str) -> bool {
+    let key = key.to_ascii_lowercase();
+    [
+        "aws:principalaccount",
+        "aws:principalarn",
+        "aws:requestedregion",
+        "aws:resourceaccount",
+        "iam:passedtoservice",
+    ]
+    .contains(&key.as_str())
+        || key.starts_with("aws:principaltag/")
+        || key.starts_with("aws:resourcetag/")
+}
+
+/// `None` when MCLE cannot judge the condition.
+fn condition_holds(
+    op: &str,
+    key: &str,
+    expected: &Value,
+    ctx: &BTreeMap<String, String>,
+) -> Option<bool> {
     let (op, if_exists) = match op.strip_suffix("IfExists") {
         Some(o) => (o, true),
         None => (op, false),
@@ -179,12 +214,15 @@ fn condition_holds(op: &str, key: &str, expected: &Value, ctx: &BTreeMap<String,
         .iter()
         .find(|(k, _)| k.eq_ignore_ascii_case(key))
         .map(|(_, v)| v.as_str());
-    let Some(actual) = actual else {
-        return if_exists || op == "Null" && strings(Some(expected)).contains(&"true");
-    };
     let want = strings(Some(expected));
+    let Some(actual) = actual else {
+        if !known_key(key) {
+            return None;
+        }
+        return Some(if_exists || op.contains("Not") || op == "Null" && want.contains(&"true"));
+    };
     let any = |f: &dyn Fn(&str) -> bool| want.iter().any(|w| f(w));
-    match op {
+    Some(match op {
         "StringEquals" | "ArnEquals" => any(&|w| w == actual),
         "StringNotEquals" | "ArnNotEquals" => !any(&|w| w == actual),
         "StringEqualsIgnoreCase" => any(&|w| w.eq_ignore_ascii_case(actual)),
@@ -193,29 +231,39 @@ fn condition_holds(op: &str, key: &str, expected: &Value, ctx: &BTreeMap<String,
         "StringNotLike" | "ArnNotLike" => !any(&|w| glob(w, actual, false)),
         "Bool" => any(&|w| w.eq_ignore_ascii_case(actual)),
         "Null" => any(&|w| w == "false"),
-        _ => false,
-    }
+        _ => return None,
+    })
 }
 
-/// Whether `stmt` applies to the request (ignoring its effect).
+/// Whether `stmt` applies to the request. A `Deny` applies whenever it might; anything else only
+/// when it certainly does.
 fn applies(
     stmt: &Value,
     action: &str,
     resource: Option<&str>,
     ctx: &BTreeMap<String, String>,
 ) -> bool {
+    let deny = stmt.get("Effect").and_then(Value::as_str) == Some("Deny");
     let action_ok = match (stmt.get("Action"), stmt.get("NotAction")) {
         (Some(a), _) => strings(Some(a)).iter().any(|p| glob(p, action, true)),
         (None, Some(n)) => !strings(Some(n)).iter().any(|p| glob(p, action, true)),
         _ => false,
     };
     let resource_ok = match (stmt.get("Resource"), stmt.get("NotResource")) {
-        (Some(r), _) => strings(Some(r))
-            .iter()
-            .any(|p| resource_matches(p, resource)),
-        (None, Some(n)) => !strings(Some(n))
-            .iter()
-            .any(|p| resource_matches(p, resource)),
+        (Some(r), _) => strings(Some(r)).iter().any(|p| {
+            if deny {
+                may_match(p, resource)
+            } else {
+                covers(p, resource)
+            }
+        }),
+        (None, Some(n)) => !strings(Some(n)).iter().any(|p| {
+            if deny {
+                covers(p, resource)
+            } else {
+                may_match(p, resource)
+            }
+        }),
         _ => false,
     };
     let conditions_ok = stmt
@@ -223,8 +271,10 @@ fn applies(
         .and_then(Value::as_object)
         .is_none_or(|ops| {
             ops.iter().all(|(op, keys)| {
-                keys.as_object()
-                    .is_none_or(|k| k.iter().all(|(key, v)| condition_holds(op, key, v, ctx)))
+                keys.as_object().is_none_or(|k| {
+                    k.iter()
+                        .all(|(key, v)| condition_holds(op, key, v, ctx).unwrap_or(deny))
+                })
             })
         });
     action_ok && resource_ok && conditions_ok
@@ -478,8 +528,14 @@ impl AwsEvaluator {
                     let arn = if resource.starts_with("arn:") && resource.contains(":key/") {
                         resource.to_string()
                     } else if let Some(i) = resource.find("alias/") {
+                        // An alias name is only unique within its account and region.
+                        let alias = if resource.starts_with("arn:") {
+                            resource.to_string()
+                        } else {
+                            arn_of("kms", &resource[i..])
+                        };
                         let target = self
-                            .find(sb, "alias", "AliasName", &resource[i..])
+                            .find(sb, "alias", "AliasArn", &alias)
                             .and_then(|a| a["TargetKeyId"].as_str().map(str::to_string))?;
                         arn_of("kms", &format!("key/{target}"))
                     } else {
@@ -488,9 +544,14 @@ impl AwsEvaluator {
                     (arn, "key", "Arn", &["Policy"], "Tags")
                 }
                 "secretsmanager" => {
+                    // So is a secret name.
+                    let here = |arn: &str| {
+                        let mut parts = arn.split(':').skip(3);
+                        parts.next() == Some(region) && parts.next() == Some(account)
+                    };
                     let body = self.crud.list(sb, "secret", "").into_iter().find(|r| {
-                        r.body["ARN"].as_str() == Some(resource)
-                            || r.body["Name"].as_str() == Some(resource)
+                        let arn = r.body["ARN"].as_str().unwrap_or_default();
+                        arn == resource || (r.body["Name"].as_str() == Some(resource) && here(arn))
                     })?;
                     return Some(Target {
                         arn: body.body["ARN"].as_str().unwrap_or(resource).to_string(),
@@ -518,12 +579,59 @@ impl AwsEvaluator {
     }
 }
 
+impl AwsEvaluator {
+    /// Every permission the request needs has to hold.
+    fn all_of(
+        &self,
+        req: &AuthzRequest,
+        needs: Vec<crate::compound::Need>,
+        policies: &PolicySet,
+    ) -> Decision {
+        let mut matched = Vec::new();
+        for need in needs {
+            let mut sub = AuthzRequest {
+                action: need.action.clone(),
+                resource: need.resource.clone(),
+                ..req.clone()
+            };
+            if let Some(to) = &need.passed_to {
+                sub.context.insert("iam:PassedToService".into(), to.clone());
+                sub.context.insert("mcle:service".into(), "iam".into());
+            }
+            match self.single(&sub, policies) {
+                Decision::Allow { matched: m } => matched.extend(m),
+                Decision::Deny { reason, matched: m } => {
+                    if need.deny_only && !reason.starts_with("explicit deny") {
+                        continue;
+                    }
+                    // The denial names the role, not the operation that was handing it over.
+                    let reason = match need.passed_to.and(need.resource) {
+                        Some(role) => format!("iam:PassRole on {role}: {reason}"),
+                        None => reason,
+                    };
+                    return Decision::Deny { reason, matched: m };
+                }
+            }
+        }
+        Decision::Allow { matched }
+    }
+}
+
 impl AuthzEvaluator for AwsEvaluator {
     fn cloud(&self) -> CloudId {
         CloudId::AWS
     }
 
-    fn evaluate(&self, req: &AuthzRequest, _policies: &PolicySet) -> Decision {
+    fn evaluate(&self, req: &AuthzRequest, policies: &PolicySet) -> Decision {
+        match crate::compound::needs(&req.action, req.resource.as_deref()) {
+            Some(needs) => self.all_of(req, needs, policies),
+            None => self.single(req, policies),
+        }
+    }
+}
+
+impl AwsEvaluator {
+    fn single(&self, req: &AuthzRequest, _policies: &PolicySet) -> Decision {
         let arn = req.principal.id.as_str();
         let (account, region) = match &req.scope {
             Scope::Aws { account, region } => (account.clone(), region.clone()),
@@ -561,11 +669,13 @@ impl AuthzEvaluator for AwsEvaluator {
         let target = req
             .resource
             .as_deref()
+            .filter(|r| *r != req.scope.to_string())
             .and_then(|r| self.target(&sb, service, &account, &region, r));
-        let resource = target
-            .as_ref()
-            .map(|t| t.arn.clone())
-            .or_else(|| req.resource.clone());
+        let resource = target.as_ref().map(|t| t.arn.clone()).or_else(|| {
+            req.resource
+                .as_deref()
+                .and_then(|r| crate::arn::resource_arn(&req.action, &req.scope, r))
+        });
         let mut ctx = req.context.clone();
         // CloudFormation is the only service that asks to have a role passed to it.
         if service == "iam" && req.action == "iam:PassRole" {
@@ -734,6 +844,22 @@ impl AuthzEvaluator for AwsEvaluator {
 mod tests {
     use super::*;
 
+    #[test]
+    fn many_stars_take_milliseconds() {
+        let started = std::time::Instant::now();
+        let (stars, long) = ("*a".repeat(200) + "*b", "a".repeat(10_000));
+        assert!(!overlaps(stars.as_bytes(), long.as_bytes()));
+        assert!(overlaps(stars.as_bytes(), (long + "b").as_bytes()));
+        assert!(started.elapsed() < std::time::Duration::from_secs(5));
+    }
+
+    #[test]
+    fn globs_overlap_when_one_string_fits_both() {
+        let both = |a: &str, b: &str| overlaps(a.as_bytes(), b.as_bytes());
+        assert!(both("a*c", "*b*") && both("a?", "*b") && both("*", ""));
+        assert!(!both("a*c", "*b") && !both("a?", "b*") && !both("?", ""));
+    }
+
     fn eval(doc: Value, action: &str, resource: Option<&str>) -> bool {
         let ctx: BTreeMap<String, String> =
             [("aws:RequestedRegion".to_string(), "us-east-1".to_string())].into();
@@ -755,6 +881,12 @@ mod tests {
         assert!(eval(
             doc.clone(),
             "SecretsManager:describesecret",
+            Some("arn:aws:secretsmanager:us-east-1:1:secret:app/db")
+        ));
+        // Only ARNs are resources: a bare name is not matched by its likeness to one.
+        assert!(!eval(
+            doc.clone(),
+            "secretsmanager:DescribeSecret",
             Some("app/db")
         ));
         assert!(!eval(

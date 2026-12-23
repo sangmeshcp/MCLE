@@ -213,10 +213,11 @@ pub fn grants(def: &Value, action: &str) -> bool {
     permits(def.pointer("/properties/permissions"), action)
 }
 
-fn condition_holds(props: &Value, env: &abac::Env) -> bool {
+/// `None` when the condition cannot be judged, which grants nothing and lifts no deny.
+fn condition_holds(props: &Value, env: &abac::Env) -> Option<bool> {
     match props["condition"].as_str().filter(|c| !c.trim().is_empty()) {
-        Some(c) => abac::evaluate(c, env),
-        None => true,
+        Some(c) => abac::judge(c, env),
+        None => Some(true),
     }
 }
 
@@ -249,7 +250,7 @@ pub fn denies(d: &Value, who: &str, env: &abac::Env) -> bool {
                     .is_some_and(|id| id.eq_ignore_ascii_case(who))
             })
         && permits(p.get("permissions"), env.action)
-        && condition_holds(p, env)
+        && condition_holds(p, env) != Some(false)
 }
 
 /// `Microsoft.KeyVault/vaults` from `/subscriptions/…/providers/Microsoft.KeyVault/vaults/kv`.
@@ -298,22 +299,33 @@ impl AuthzEvaluator for AzureEvaluator {
                 matched: vec!["shared key or SAS (RBAC does not apply)".into()],
             };
         }
-        let id = match (&req.resource, &req.scope) {
-            (Some(r), _) if r.starts_with("/subscriptions/") => r.clone(),
+        // Every resource a data-plane address can mean: MCLE does not keep account names
+        // unique, and the data plane is addressed by name alone.
+        let ids: Vec<String> = match (&req.resource, &req.scope) {
+            (Some(r), _) if r.starts_with('/') => vec![arm_id(r)],
             (Some(r), Scope::Azure { subscription, .. }) if r.contains(".blob.") => {
-                self.blob_id(&sb, &subscription.to_string(), r)
+                self.blob_ids(&sb, &subscription.to_string(), r)
             }
+            (Some(r), _) => self.data_ids(&sb, r),
+            _ => Vec::new(),
+        };
+        let ids = match (ids.is_empty(), &req.scope) {
+            (false, _) => ids,
             (
-                _,
+                true,
                 Scope::Azure {
                     subscription,
                     resource_group: Some(rg),
                     ..
                 },
-            ) => format!("/subscriptions/{subscription}/resourceGroups/{rg}"),
-            (_, Scope::Azure { subscription, .. }) => format!("/subscriptions/{subscription}"),
-            _ => "/".into(),
+            ) => vec![format!("/subscriptions/{subscription}/resourceGroups/{rg}")],
+            (true, Scope::Azure { subscription, .. }) => {
+                vec![format!("/subscriptions/{subscription}")]
+            }
+            _ => vec!["/".into()],
         };
+        // A grant must cover all of them; a deny on any one of them applies.
+        let id = ancestor(&ids);
         let action = match req.action.strip_prefix("{resourceType}") {
             Some(verb) => format!(
                 "{}{verb}",
@@ -328,7 +340,18 @@ impl AuthzEvaluator for AzureEvaluator {
         };
         let who = &req.principal.id;
         for (_, d) in deny_assignments(&self.host).list(&sb, "") {
-            if denies(&d, who, &env) {
+            let hit = ids.iter().chain([&id]).any(|id| {
+                denies(
+                    &d,
+                    who,
+                    &abac::Env {
+                        action: &action,
+                        id,
+                        now: env.now,
+                    },
+                )
+            });
+            if hit {
                 let p = &d["properties"];
                 return Decision::Deny {
                     reason: format!(
@@ -356,7 +379,9 @@ impl AuthzEvaluator for AzureEvaluator {
             {
                 continue;
             }
-            if !contains(p["scope"].as_str().unwrap_or("/"), &id) || !condition_holds(p, &env) {
+            if !contains(p["scope"].as_str().unwrap_or("/"), &id)
+                || condition_holds(p, &env) != Some(true)
+            {
                 continue;
             }
             let guid = p["roleDefinitionId"]
@@ -386,18 +411,67 @@ impl AuthzEvaluator for AzureEvaluator {
     }
 }
 
+/// `/{scope}/…` substitutes a scope that starts with a slash of its own, or none.
+fn arm_id(resource: &str) -> String {
+    let segments: Vec<&str> = resource.split('/').filter(|s| !s.is_empty()).collect();
+    format!("/{}", segments.join("/"))
+}
+
 impl AzureEvaluator {
-    /// The ARM ID behind a blob data-plane resource (`acct.blob.core.windows.net/c/b`).
-    fn blob_id(&self, sb: &SandboxId, subscription: &str, resource: &str) -> String {
+    /// The ARM ID behind a data-plane resource (`name.vault.azure.net/secrets/s`). `None` when
+    /// the host names no account MCLE has, which leaves only the subscription to judge on.
+    fn data_ids(&self, sb: &SandboxId, resource: &str) -> Vec<String> {
+        let (host, path) = resource.split_once('/').unwrap_or((resource, ""));
+        let Some((account, domain)) = host.split_once('.') else {
+            return Vec::new();
+        };
+        let account = account.strip_suffix("-secondary").unwrap_or(account);
+        let (provider, inner) = match domain.split('.').next().unwrap_or_default() {
+            "vault" => ("microsoft.keyvault/vaults", ""),
+            "queue" => (
+                "microsoft.storage/storageaccounts",
+                "queueServices/default/queues",
+            ),
+            "table" => (
+                "microsoft.storage/storageaccounts",
+                "tableServices/default/tables",
+            ),
+            "documents" => ("microsoft.documentdb/databaseaccounts", ""),
+            "azconfig" => ("microsoft.appconfiguration/configurationstores", ""),
+            _ if domain.contains(".eventgrid.") => ("microsoft.eventgrid/topics", ""),
+            _ => return Vec::new(),
+        };
+        let suffix = format!("/{provider}/{}", account.to_ascii_lowercase());
+        let path: Vec<&str> = path
+            .split('/')
+            .filter(|s| !s.is_empty() && *s != "*")
+            .collect();
+        let tail = match (path.is_empty(), inner) {
+            (true, _) => String::new(),
+            (false, "") => format!("/{}", path.join("/")),
+            (false, inner) => format!("/{inner}/{}", path.join("/")),
+        };
+        distinct(
+            CrudEngine::new(&self.host)
+                .list_all_with_id_prefix(sb, "/")
+                .into_iter()
+                .map(|r| arm_id(&r.id))
+                .filter(|id| id.to_ascii_lowercase().ends_with(&suffix))
+                .map(|base| base + &tail),
+        )
+    }
+
+    /// The ARM IDs behind a blob data-plane resource (`acct.blob.core.windows.net/c/b`).
+    fn blob_ids(&self, sb: &SandboxId, subscription: &str, resource: &str) -> Vec<String> {
         let (host, path) = resource.split_once('/').unwrap_or((resource, ""));
         let account = host.split('.').next().unwrap_or_default();
         let account = account.strip_suffix("-secondary").unwrap_or(account);
         let suffix = format!("/storageaccounts/{}", account.to_ascii_lowercase());
-        let base = CrudEngine::new(&self.host)
+        let mut bases = distinct(CrudEngine::new(&self.host)
             .list(sb, "account", "/")
             .into_iter()
-            .find(|r| r.id.to_ascii_lowercase().ends_with(&suffix))
-            .and_then(|r| {
+            .filter(|r| r.id.to_ascii_lowercase().ends_with(&suffix))
+            .filter_map(|r| {
                 let (prefix, _) = r.id.rsplit_once("/providers/")?;
                 let segs: Vec<&str> = prefix.split('/').collect();
                 let rg = segs
@@ -409,19 +483,47 @@ impl AzureEvaluator {
                     segs.get(2)?,
                     r.name
                 ))
-            })
-            .unwrap_or_else(|| {
-                format!("/subscriptions/{subscription}/providers/Microsoft.Storage/storageAccounts/{account}")
-            });
-        let mut out = format!("{base}/blobServices/default");
+            }));
+        if bases.is_empty() {
+            bases.push(format!(
+                "/subscriptions/{subscription}/providers/Microsoft.Storage/storageAccounts/{account}"
+            ));
+        }
+        let mut tail = "/blobServices/default".to_string();
         let (container, blob) = path.split_once('/').unwrap_or((path, ""));
         if !container.is_empty() && container != "*" {
-            out.push_str(&format!("/containers/{container}"));
+            tail.push_str(&format!("/containers/{container}"));
             if !blob.is_empty() && blob != "*" {
-                out.push_str(&format!("/blobs/{blob}"));
+                tail.push_str(&format!("/blobs/{blob}"));
             }
         }
-        out
+        bases.into_iter().map(|base| base + &tail).collect()
+    }
+}
+
+/// One of each ID, ignoring case.
+fn distinct(ids: impl Iterator<Item = String>) -> Vec<String> {
+    let mut seen = std::collections::BTreeSet::new();
+    ids.filter(|id| seen.insert(id.to_ascii_lowercase()))
+        .collect()
+}
+
+/// The deepest scope holding every ID: the ID itself where there is one.
+fn ancestor(ids: &[String]) -> String {
+    let [first, rest @ ..] = ids else {
+        return "/".into();
+    };
+    if rest.is_empty() {
+        return first.clone();
+    }
+    let parts: Vec<&str> = first.split('/').collect();
+    let shared = rest.iter().fold(parts.len(), |n, id| {
+        let same = parts.iter().zip(id.split('/'));
+        n.min(same.take_while(|(a, b)| a.eq_ignore_ascii_case(b)).count())
+    });
+    match parts[..shared].join("/") {
+        s if s.is_empty() => "/".into(),
+        s => s,
     }
 }
 
@@ -429,6 +531,34 @@ impl AzureEvaluator {
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn several_ids_are_judged_where_they_meet() {
+        let ids = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        let meet = |v: &[&str]| ancestor(&ids(v));
+        assert_eq!(
+            meet(&["/subscriptions/s/resourceGroups/a/x"]),
+            "/subscriptions/s/resourceGroups/a/x"
+        );
+        assert!(!contains(
+            "/subscriptions/s/resourceGroups/a",
+            &meet(&[
+                "/subscriptions/s/resourceGroups/a/x",
+                "/subscriptions/s/resourceGroups/b/x"
+            ])
+        ));
+        assert!(contains(
+            "/subscriptions/s",
+            &meet(&[
+                "/subscriptions/s/resourceGroups/a/x",
+                "/subscriptions/s/resourceGroups/b/x"
+            ])
+        ));
+        assert!(!contains(
+            "/subscriptions/s",
+            &meet(&["/subscriptions/s/x", "/subscriptions/t/x"])
+        ));
+    }
 
     #[test]
     fn roles_scopes_and_types() {

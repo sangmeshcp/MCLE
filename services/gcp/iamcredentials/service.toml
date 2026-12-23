@@ -20,8 +20,6 @@ plane = "control"
 
 [ops."projects.serviceAccounts.generateAccessToken"]
 custom = true
-resource = "path:serviceAccountsId"
 
 [ops."projects.serviceAccounts.generateIdToken"]
 custom = true
-resource = "path:serviceAccountsId"

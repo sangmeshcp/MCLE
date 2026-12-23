@@ -18,30 +18,37 @@ level = "L0"
 plane = "control"
 
 [ops.CreateCluster]
+resource = "template:passing dax.amazonaws.com {IamRoleArn} for cache/{ClusterName}"
 custom = true
 level = "L2"
 
 [ops.CreateParameterGroup]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.CreateSubnetGroup]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.DecreaseReplicationFactor]
+resource = "template:cache/{ClusterName}"
 custom = true
 level = "L2"
 
 [ops.DeleteCluster]
+resource = "template:cache/{ClusterName}"
 custom = true
 level = "L2"
 
 [ops.DeleteParameterGroup]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.DeleteSubnetGroup]
+resource = "template:*"
 custom = true
 level = "L2"
 
@@ -70,33 +77,41 @@ custom = true
 level = "L2"
 
 [ops.IncreaseReplicationFactor]
+resource = "template:cache/{ClusterName}"
 custom = true
 level = "L2"
 
 [ops.ListTags]
+resource = "template:{ResourceName}"
 custom = true
 level = "L2"
 
 [ops.RebootNode]
+resource = "template:cache/{ClusterName}"
 custom = true
 level = "L2"
 
 [ops.TagResource]
+resource = "template:{ResourceName}"
 custom = true
 level = "L2"
 
 [ops.UntagResource]
+resource = "template:{ResourceName}"
 custom = true
 level = "L2"
 
 [ops.UpdateCluster]
+resource = "template:cache/{ClusterName}"
 custom = true
 level = "L2"
 
 [ops.UpdateParameterGroup]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.UpdateSubnetGroup]
+resource = "template:*"
 custom = true
 level = "L2"

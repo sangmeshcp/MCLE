@@ -321,7 +321,7 @@ pub static OPS: [OpMeta; 167] = [
     },
     OpMeta {
         name: "CreateDistributionWithTags",
-        iam_action: IamAction("cloudfront:CreateDistributionWithTags"),
+        iam_action: IamAction("cloudfront:CreateDistribution"),
         resource: ResourceExtractor::Scope,
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
@@ -355,7 +355,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "CreateFunction",
         iam_action: IamAction("cloudfront:CreateFunction"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("function/{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -366,7 +366,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "CreateInvalidation",
         iam_action: IamAction("cloudfront:CreateInvalidation"),
-        resource: ResourceExtractor::PathParam("DistributionId"),
+        resource: ResourceExtractor::Template("distribution/{DistributionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -399,7 +399,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "CreateKeyValueStore",
         iam_action: IamAction("cloudfront:CreateKeyValueStore"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("key-value-store/{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -531,7 +531,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "DeleteCachePolicy",
         iam_action: IamAction("cloudfront:DeleteCachePolicy"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("cache-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -542,7 +542,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "DeleteCloudFrontOriginAccessIdentity",
         iam_action: IamAction("cloudfront:DeleteCloudFrontOriginAccessIdentity"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("cloud-front-origin-access-identity/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -586,7 +586,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "DeleteDistribution",
         iam_action: IamAction("cloudfront:DeleteDistribution"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("distribution/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -630,7 +630,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "DeleteFunction",
         iam_action: IamAction("cloudfront:DeleteFunction"),
-        resource: ResourceExtractor::PathParam("Name"),
+        resource: ResourceExtractor::Template("function/{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -652,7 +652,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "DeleteKeyValueStore",
         iam_action: IamAction("cloudfront:DeleteKeyValueStore"),
-        resource: ResourceExtractor::PathParam("Name"),
+        resource: ResourceExtractor::Template("key-value-store/{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -674,7 +674,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "DeleteOriginAccessControl",
         iam_action: IamAction("cloudfront:DeleteOriginAccessControl"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("origin-access-control/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -685,7 +685,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "DeleteOriginRequestPolicy",
         iam_action: IamAction("cloudfront:DeleteOriginRequestPolicy"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("origin-request-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -729,7 +729,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "DeleteResponseHeadersPolicy",
         iam_action: IamAction("cloudfront:DeleteResponseHeadersPolicy"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("response-headers-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -784,7 +784,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "DescribeFunction",
         iam_action: IamAction("cloudfront:DescribeFunction"),
-        resource: ResourceExtractor::PathParam("Name"),
+        resource: ResourceExtractor::Template("function/{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -795,7 +795,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "DescribeKeyValueStore",
         iam_action: IamAction("cloudfront:DescribeKeyValueStore"),
-        resource: ResourceExtractor::PathParam("Name"),
+        resource: ResourceExtractor::Template("key-value-store/{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -839,7 +839,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetCachePolicy",
         iam_action: IamAction("cloudfront:GetCachePolicy"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("cache-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -850,7 +850,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetCachePolicyConfig",
         iam_action: IamAction("cloudfront:GetCachePolicyConfig"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("cache-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -861,7 +861,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetCloudFrontOriginAccessIdentity",
         iam_action: IamAction("cloudfront:GetCloudFrontOriginAccessIdentity"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("cloud-front-origin-access-identity/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -872,7 +872,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetCloudFrontOriginAccessIdentityConfig",
         iam_action: IamAction("cloudfront:GetCloudFrontOriginAccessIdentityConfig"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("cloud-front-origin-access-identity/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -938,7 +938,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetDistribution",
         iam_action: IamAction("cloudfront:GetDistribution"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("distribution/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -949,7 +949,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetDistributionConfig",
         iam_action: IamAction("cloudfront:GetDistributionConfig"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("distribution/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1026,7 +1026,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetFunction",
         iam_action: IamAction("cloudfront:GetFunction"),
-        resource: ResourceExtractor::PathParam("Name"),
+        resource: ResourceExtractor::Template("function/{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1037,7 +1037,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetInvalidation",
         iam_action: IamAction("cloudfront:GetInvalidation"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("distribution/{DistributionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1103,7 +1103,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetOriginAccessControl",
         iam_action: IamAction("cloudfront:GetOriginAccessControl"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("origin-access-control/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1114,7 +1114,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetOriginAccessControlConfig",
         iam_action: IamAction("cloudfront:GetOriginAccessControlConfig"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("origin-access-control/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1125,7 +1125,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetOriginRequestPolicy",
         iam_action: IamAction("cloudfront:GetOriginRequestPolicy"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("origin-request-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1136,7 +1136,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetOriginRequestPolicyConfig",
         iam_action: IamAction("cloudfront:GetOriginRequestPolicyConfig"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("origin-request-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1191,7 +1191,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetResponseHeadersPolicy",
         iam_action: IamAction("cloudfront:GetResponseHeadersPolicy"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("response-headers-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1202,7 +1202,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "GetResponseHeadersPolicyConfig",
         iam_action: IamAction("cloudfront:GetResponseHeadersPolicyConfig"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("response-headers-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1543,7 +1543,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "ListInvalidations",
         iam_action: IamAction("cloudfront:ListInvalidations"),
-        resource: ResourceExtractor::PathParam("DistributionId"),
+        resource: ResourceExtractor::Template("distribution/{DistributionId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1697,7 +1697,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "PublishFunction",
         iam_action: IamAction("cloudfront:PublishFunction"),
-        resource: ResourceExtractor::PathParam("Name"),
+        resource: ResourceExtractor::Template("function/{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1774,7 +1774,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "UpdateCachePolicy",
         iam_action: IamAction("cloudfront:UpdateCachePolicy"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("cache-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1785,7 +1785,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "UpdateCloudFrontOriginAccessIdentity",
         iam_action: IamAction("cloudfront:UpdateCloudFrontOriginAccessIdentity"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("cloud-front-origin-access-identity/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1829,7 +1829,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "UpdateDistribution",
         iam_action: IamAction("cloudfront:UpdateDistribution"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("distribution/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1895,7 +1895,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "UpdateFunction",
         iam_action: IamAction("cloudfront:UpdateFunction"),
-        resource: ResourceExtractor::PathParam("Name"),
+        resource: ResourceExtractor::Template("function/{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1917,7 +1917,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "UpdateKeyValueStore",
         iam_action: IamAction("cloudfront:UpdateKeyValueStore"),
-        resource: ResourceExtractor::PathParam("Name"),
+        resource: ResourceExtractor::Template("key-value-store/{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1928,7 +1928,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "UpdateOriginAccessControl",
         iam_action: IamAction("cloudfront:UpdateOriginAccessControl"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("origin-access-control/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1939,7 +1939,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "UpdateOriginRequestPolicy",
         iam_action: IamAction("cloudfront:UpdateOriginRequestPolicy"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("origin-request-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -1972,7 +1972,7 @@ pub static OPS: [OpMeta; 167] = [
     OpMeta {
         name: "UpdateResponseHeadersPolicy",
         iam_action: IamAction("cloudfront:UpdateResponseHeadersPolicy"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("response-headers-policy/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

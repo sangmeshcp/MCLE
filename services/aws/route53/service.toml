@@ -18,10 +18,12 @@ level = "L0"
 plane = "control"
 
 [ops.CreateHostedZone]
+resource = "template:*"
 custom = true
 level = "L2"
 
 [ops.GetHostedZone]
+resource = "template:hostedzone/{Id}"
 custom = true
 level = "L2"
 
@@ -30,29 +32,36 @@ custom = true
 level = "L2"
 
 [ops.UpdateHostedZoneComment]
+resource = "template:hostedzone/{Id}"
 custom = true
 level = "L2"
 
 [ops.DeleteHostedZone]
+resource = "template:hostedzone/{Id}"
 custom = true
 level = "L2"
 
 [ops.GetChange]
+resource = "template:change/{Id}"
 custom = true
 level = "L2"
 
 [ops.ChangeResourceRecordSets]
+resource = "template:hostedzone/{HostedZoneId}"
 custom = true
 level = "L2"
 
 [ops.ListResourceRecordSets]
+resource = "template:hostedzone/{HostedZoneId}"
 custom = true
 level = "L2"
 
 [ops.ChangeTagsForResource]
+resource = "template:{ResourceType}/{ResourceId}"
 custom = true
 level = "L2"
 
 [ops.ListTagsForResource]
+resource = "template:{ResourceType}/{ResourceId}"
 custom = true
 level = "L2"

@@ -23,7 +23,7 @@ pub mod op {
 pub static OPS: [OpMeta; 1] = [OpMeta {
     name: "PublishEvents",
     iam_action: IamAction("Microsoft.EventGrid/topics/events/send/action"),
-    resource: ResourceExtractor::Scope,
+    resource: ResourceExtractor::Template("{host}"),
     level: FidelityLevel::L2,
     lro: LroBehavior::None,
     emits: &[],

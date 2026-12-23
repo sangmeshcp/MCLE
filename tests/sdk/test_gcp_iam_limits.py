@@ -124,3 +124,33 @@ def test_deny_policies(url):
         pc.get_policy(name=got.name)
     gone = enforced(url, lambda: requests.get(f"{url}/v1/projects/{P}/secrets/prod-db", headers=h))
     assert gone.status_code == 200
+
+
+def test_a_condition_mcle_cannot_judge_grants_nothing_and_lifts_no_deny(url):
+    sm = secrets(url, "tagged")
+    other = "other@limitsproj.iam.gserviceaccount.com"
+    crm = resourcemanager_v3.ProjectsClient(**opts(url))
+    policy = crm.get_iam_policy(request={"resource": f"projects/{P}", "options": {"requested_policy_version": 3}})
+    policy.version = 3
+    policy.bindings.append(policy_pb2.Binding(role="roles/secretmanager.admin", members=[f"serviceAccount:{READER}"]))
+    policy.bindings.append(policy_pb2.Binding(
+        role="roles/secretmanager.admin", members=[f"serviceAccount:{other}"],
+        condition=expr_pb2.Expr(title="regex", expression="resource.name.matches('.*')")))
+    crm.set_iam_policy(request={"resource": f"projects/{P}", "policy": policy})
+    rule = iam_v2.DenyRule(
+        denied_principals=[f"principal://iam.googleapis.com/projects/-/serviceAccounts/{READER}"],
+        denied_permissions=["secretmanager.googleapis.com/secrets.get"],
+        denial_condition=expr_pb2.Expr(expression="resource.matchTag('123/env', 'prod')"))
+    pc = iam_v2.PoliciesClient(**opts(url))
+    pc.create_policy(request={"parent": PARENT, "policy_id": "tagged",
+                              "policy": {"rules": [{"deny_rule": rule}]}}).result()
+
+    def get(who):
+        return requests.get(f"{url}/v1/{sm.secret_path(P, 'tagged')}",
+                            headers={"Authorization": f"Bearer {token(url, who)}"})
+
+    try:
+        denied, ungranted = enforced(url, lambda: (get(READER), get(other)))
+        assert denied.status_code == 403 and ungranted.status_code == 403
+    finally:
+        pc.delete_policy(name=f"{PARENT}/tagged").result()

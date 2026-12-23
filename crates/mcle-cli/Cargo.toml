@@ -50,6 +50,8 @@ cloud-ibm = ["mcle-bundle/all-ibm"]
 
 [dev-dependencies]
 base64.workspace = true
+mcle-cloud-gcp.workspace = true
+mcle-grpc.workspace = true
 mcle-runtime.workspace = true
 mcle-testkit.workspace = true
 

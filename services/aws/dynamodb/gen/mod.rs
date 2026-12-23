@@ -96,7 +96,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "BatchGetItem",
         iam_action: IamAction("dynamodb:BatchGetItem"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -107,7 +107,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "BatchWriteItem",
         iam_action: IamAction("dynamodb:BatchWriteItem"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -151,7 +151,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "CreateTable",
         iam_action: IamAction("dynamodb:CreateTable"),
-        resource: ResourceExtractor::BodyField("TableName"),
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -176,7 +176,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DeleteItem",
         iam_action: IamAction("dynamodb:DeleteItem"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -198,7 +198,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DeleteTable",
         iam_action: IamAction("dynamodb:DeleteTable"),
-        resource: ResourceExtractor::BodyField("TableName"),
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -234,7 +234,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DescribeContinuousBackups",
         iam_action: IamAction("dynamodb:DescribeContinuousBackups"),
-        resource: ResourceExtractor::BodyField("TableName"),
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -336,7 +336,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DescribeTable",
         iam_action: IamAction("dynamodb:DescribeTable"),
-        resource: ResourceExtractor::BodyField("TableName"),
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -361,7 +361,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "DescribeTimeToLive",
         iam_action: IamAction("dynamodb:DescribeTimeToLive"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -427,7 +427,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "GetItem",
         iam_action: IamAction("dynamodb:GetItem"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -540,7 +540,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "ListTagsOfResource",
         iam_action: IamAction("dynamodb:ListTagsOfResource"),
-        resource: ResourceExtractor::BodyField("TableName"),
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -554,7 +554,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "PutItem",
         iam_action: IamAction("dynamodb:PutItem"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -576,7 +576,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "Query",
         iam_action: IamAction("dynamodb:Query"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TableName}/index/{IndexName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -609,7 +609,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "Scan",
         iam_action: IamAction("dynamodb:Scan"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TableName}/index/{IndexName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -642,7 +642,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("dynamodb:TagResource"),
-        resource: ResourceExtractor::BodyField("TableName"),
+        resource: ResourceExtractor::Template("{ResourceArn}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -656,7 +656,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "TransactGetItems",
         iam_action: IamAction("dynamodb:TransactGetItems"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -667,7 +667,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "TransactWriteItems",
         iam_action: IamAction("dynamodb:TransactWriteItems"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -689,7 +689,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "UpdateContinuousBackups",
         iam_action: IamAction("dynamodb:UpdateContinuousBackups"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -733,7 +733,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "UpdateItem",
         iam_action: IamAction("dynamodb:UpdateItem"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -755,7 +755,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "UpdateTable",
         iam_action: IamAction("dynamodb:UpdateTable"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -777,7 +777,7 @@ pub static OPS: [OpMeta; 62] = [
     OpMeta {
         name: "UpdateTimeToLive",
         iam_action: IamAction("dynamodb:UpdateTimeToLive"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{TableName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

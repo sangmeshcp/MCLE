@@ -210,6 +210,31 @@ fn tag_lookup(bodies: &[Value], key: &str) -> Option<Vec<String>> {
     (!vals.is_empty()).then_some(vals)
 }
 
+/// `target.<type>.id` and `.name` of the thing of that type the request's path names.
+fn target_variable(t: &Target, name: &str) -> Option<Vec<String>> {
+    let (kind, field) = name.strip_prefix("target.")?.rsplit_once('.')?;
+    // The type an OCID carries is not always the variable's.
+    let ocid_type = match kind {
+        "secret" => "vaultsecret",
+        "function" => "fnfunc",
+        "fn-app" => "fnapp",
+        k => k,
+    };
+    let prefix = format!("ocid1.{ocid_type}.");
+    let id = t.segments.iter().find(|s| s.starts_with(&prefix))?;
+    match field {
+        "id" => Some(vec![id.clone()]),
+        "name" => {
+            let (_, r) = t.records.iter().find(|(i, _)| i == id)?;
+            let name = ["name", "displayName", "secretName"]
+                .iter()
+                .find_map(|k| r[*k].as_str())?;
+            Some(vec![name.to_string()])
+        }
+        _ => None,
+    }
+}
+
 /// OCI region key (`iad`) for a region identifier.
 fn region_key(region: &str) -> &str {
     match region {
@@ -228,22 +253,121 @@ fn region_key(region: &str) -> &str {
     }
 }
 
+/// What a request names: the OCIDs and names along its path, and the record of the outermost
+/// one that says which compartment it is in.
+struct Target {
+    segments: Vec<String>,
+    records: Vec<(String, Value)>,
+    compartment: Option<String>,
+}
+
 impl OciEvaluator {
-    /// The crud record a request targets: by OCID, or an Object Storage bucket by name.
-    fn target_record(&self, sb: &SandboxId, req: &AuthzRequest) -> Option<Value> {
-        let r = req.resource.as_deref()?;
-        let crud = CrudEngine::new(&self.host);
-        if r.starts_with("ocid1.") {
-            return crud
-                .list_all_with_id_prefix(sb, r)
-                .into_iter()
-                .find(|x| x.id == r)
-                .map(|x| x.body);
+    fn target_of(&self, sb: &SandboxId, req: &AuthzRequest) -> Option<Target> {
+        let resource = req.resource.as_deref()?;
+        if resource.is_empty()
+            || matches!(&req.scope, Scope::Oci { .. } if resource == req.scope.to_string())
+        {
+            return None;
         }
-        crud.list(sb, "bucket", "")
-            .into_iter()
-            .find(|x| x.name == r)
-            .map(|x| x.body)
+        let os = req.context.get("mcle:service").map(String::as_str) == Some("objectstorage");
+        // An object name may itself contain slashes.
+        let segments: Vec<String> = resource
+            .splitn(if os { 3 } else { usize::MAX }, '/')
+            .map(str::to_string)
+            .collect();
+        let crud = CrudEngine::new(&self.host);
+        let by_id = |id: &str| {
+            crud.list_all_with_id_prefix(sb, id)
+                .into_iter()
+                .find(|x| x.id == id)
+                .map(|x| x.body)
+        };
+        let mut records: Vec<(String, Value)> = Vec::new();
+        if os {
+            // `{namespace}/{bucket}[/{object}]`. Other clouds keep buckets in the same engine,
+            // and a name that leads to two compartments places the request in neither.
+            let (namespace, bucket) = match segments.as_slice() {
+                [namespace, bucket, ..] => (Some(namespace.as_str()), bucket),
+                _ => (None, segments.first()?),
+            };
+            let mut found = crud.list(sb, "bucket", "").into_iter().filter(|x| {
+                x.name == *bucket
+                    && x.body["compartmentId"].is_string()
+                    && namespace.is_none_or(|n| x.body["namespace"] == n)
+            });
+            if let Some(first) = found.next() {
+                if found.all(|x| x.body["compartmentId"] == first.body["compartmentId"]) {
+                    records.push((bucket.clone(), first.body));
+                }
+            }
+        }
+        for id in segments.iter().filter(|s| s.starts_with("ocid1.")) {
+            if let Some(body) = by_id(id) {
+                records.push((id.clone(), body));
+            }
+        }
+        let requested = match &req.scope {
+            Scope::Oci { compartment, .. } => compartment.clone(),
+            _ => String::new(),
+        };
+        // A few APIs take a name where others take an OCID; find what the service would.
+        let mut by_name = None;
+        if records.is_empty() {
+            let name = segments.first()?;
+            match req.context.get("mcle:service").map(String::as_str) {
+                // Table names are looked up in the compartment the request names.
+                Some("nosql") if !name.starts_with("ocid1.") => by_name = Some(requested),
+                Some("dns") if !name.starts_with("ocid1.") => {
+                    let name = name.trim_end_matches('.');
+                    if let Some(z) = crud
+                        .list_all_with_id_prefix(sb, "ocid1.dns-zone.")
+                        .into_iter()
+                        .find(|z| z.body["name"] == name)
+                    {
+                        records.push((z.id.clone(), z.body));
+                    }
+                }
+                _ => {}
+            }
+        }
+        let compartment = segments
+            .iter()
+            .find(|s| s.starts_with("ocid1.compartment.") || s.starts_with("ocid1.tenancy."))
+            .cloned()
+            .or_else(|| {
+                records
+                    .iter()
+                    .find_map(|(_, r)| r["compartmentId"].as_str().map(str::to_string))
+            })
+            .or(by_name);
+        Some(Target {
+            segments,
+            records,
+            compartment,
+        })
+    }
+
+    /// The compartment `location` of a policy attached to `at` names: `a:b:c` is a path of child
+    /// names from there, and `at`'s own name is itself.
+    fn named(&self, comps: &[Value], at: &str, path: &str) -> Option<String> {
+        let mut parts = path.split(':').map(str::trim);
+        let first = parts.next()?;
+        let child = |of: &str, name: &str| {
+            comps
+                .iter()
+                .find(|c| s(c, "compartmentId") == of && s(c, "name").eq_ignore_ascii_case(name))
+                .map(|c| s(c, "id"))
+        };
+        let mut cur = child(at, first).or_else(|| {
+            comps
+                .iter()
+                .any(|c| s(c, "id") == at && s(c, "name").eq_ignore_ascii_case(first))
+                .then(|| at.to_string())
+        })?;
+        for name in parts {
+            cur = child(&cur, name)?;
+        }
+        Some(cur)
     }
 
     /// Variables a matching rule sees for the calling instance or resource principal.
@@ -325,16 +449,19 @@ impl AuthzEvaluator for OciEvaluator {
             .filter(|d| conditions::evaluate(&s(d, "matchingRule"), &pvars))
             .map(|d| s(&d, "name"))
             .collect();
-        let compartment = match &req.scope {
+        let requested = match &req.scope {
             Scope::Oci { compartment, .. } => compartment.clone(),
             _ => String::new(),
         };
+        // A resource is judged where it is, whatever the request says. Lists and creates name
+        // no resource, so theirs is the one asked for; one MCLE cannot place is left to the
+        // tenancy's own policies.
+        let target = self.target_of(&sb, req);
+        let compartment = match &target {
+            None => requested,
+            Some(t) => t.compartment.clone().unwrap_or_default(),
+        };
         let ancestry = self.ancestry(&sb, &compartment);
-        let names: Vec<String> = all(&self.host, &sb, "compartment")
-            .into_iter()
-            .filter(|c| ancestry.contains(&s(c, "id")))
-            .map(|c| s(&c, "name"))
-            .collect();
         let (ty, need) = permission_needs(&req.action);
         let comps = all(&self.host, &sb, "compartment");
         let own = comps.iter().find(|c| s(c, "id") == compartment).cloned();
@@ -343,7 +470,6 @@ impl AuthzEvaluator for OciEvaluator {
             .filter(|g| member_of.contains(&s(g, "id")))
             .cloned()
             .collect();
-        let target = self.target_record(&sb, req);
         let region = match &req.scope {
             Scope::Oci { region, .. } => region.clone(),
             _ => String::new(),
@@ -360,20 +486,28 @@ impl AuthzEvaluator for OciEvaluator {
                 "request.region" => Some(vec![region_key(&region).to_string(), region.clone()]),
                 "target.compartment.id" => one(compartment.clone()),
                 "target.compartment.name" => own.as_ref().map(|c| vec![s(c, "name")]),
-                "target.bucket.name" if service == "objectstorage" => req
-                    .resource
-                    .clone()
-                    .filter(|r| !r.starts_with("ocid1.") && !r.contains(':'))
-                    .map(|r| vec![r]),
+                "target.bucket.name" if service == "objectstorage" => target
+                    .as_ref()
+                    .and_then(|t| t.segments.get(1))
+                    .map(|b| vec![b.clone()]),
+                "target.object.name" if service == "objectstorage" => target
+                    .as_ref()
+                    .and_then(|t| t.segments.get(2))
+                    .map(|o| vec![o.clone()]),
                 _ => {
                     if let Some(k) = n.strip_prefix("target.resource.compartment.tag.") {
                         tag_lookup(own.as_slice(), k)
                     } else if let Some(k) = n.strip_prefix("target.resource.tag.") {
-                        tag_lookup(target.as_slice(), k)
+                        let bodies: Vec<Value> = target
+                            .iter()
+                            .flat_map(|t| t.records.iter().map(|(_, r)| r.clone()))
+                            .take(1)
+                            .collect();
+                        tag_lookup(&bodies, k)
                     } else if let Some(k) = n.strip_prefix("request.principal.group.tag.") {
                         tag_lookup(&my_groups, k)
                     } else {
-                        None
+                        target.as_ref().and_then(|t| target_variable(t, n))
                     }
                 }
             }
@@ -394,11 +528,19 @@ impl AuthzEvaluator for OciEvaluator {
                     Subject::GroupId(id) => member_of.contains(id),
                     Subject::DynamicGroup(n) => dynamic.iter().any(|g| g.eq_ignore_ascii_case(n)),
                 };
-                let whre = match &st.location {
-                    Location::Tenancy => true,
-                    Location::CompartmentId(id) => ancestry.contains(id),
-                    Location::Compartment(n) => names.iter().any(|c| c.eq_ignore_ascii_case(n)),
-                };
+                // A policy reaches only the compartment it is attached to and those below.
+                let attached = s(p, "compartmentId");
+                let reaches = attached.is_empty()
+                    || attached.starts_with("ocid1.tenancy.")
+                    || ancestry.contains(&attached);
+                let whre = reaches
+                    && match &st.location {
+                        Location::Tenancy => true,
+                        Location::CompartmentId(id) => ancestry.contains(id),
+                        Location::Compartment(n) => self
+                            .named(&comps, &attached, n)
+                            .is_some_and(|id| ancestry.contains(&id)),
+                    };
                 let cond = st
                     .condition
                     .as_deref()

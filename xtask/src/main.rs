@@ -1,14 +1,19 @@
 #![forbid(unsafe_code)]
 
+mod azure;
 mod bundle;
 mod deps;
 mod dist;
+mod gcp;
 mod gen;
+mod ibm;
 mod ir;
 mod lint;
 mod manifest;
 mod markers;
+mod oci;
 mod pins;
+mod proto;
 mod published;
 mod resolve;
 mod scaffold;

@@ -54,3 +54,5 @@ choice is not obvious from the code or DESIGN.md, or when a `[VERIFY]` item is c
 | [0047](0047-wave2-specs.md) | Specs to vendor for Wave 2 (proposed) |
 | [0048](0048-api-gateway.md) | API Gateway specs and invoke URLs |
 | [0049](0049-mail.md) | Mail engine limits and behaviour |
+| [0050](0050-gcp-permission-names.md) | Google Cloud permission names |
+| [0051](0051-resource-scoped-access.md) | Resource-scoped access in AWS, Azure, OCI and IBM Cloud |

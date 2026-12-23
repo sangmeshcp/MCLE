@@ -43,7 +43,7 @@ pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "DeleteContainerImage",
         iam_action: IamAction("REPOSITORY_MANAGE"),
-        resource: ResourceExtractor::PathParam("imageId"),
+        resource: ResourceExtractor::Template("{imageId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -54,7 +54,7 @@ pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "DeleteContainerRepository",
         iam_action: IamAction("REPOSITORY_DELETE"),
-        resource: ResourceExtractor::PathParam("repositoryId"),
+        resource: ResourceExtractor::Template("{repositoryId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -65,7 +65,7 @@ pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "GetContainerImage",
         iam_action: IamAction("REPOSITORY_READ"),
-        resource: ResourceExtractor::PathParam("imageId"),
+        resource: ResourceExtractor::Template("{imageId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -76,7 +76,7 @@ pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "GetContainerRepository",
         iam_action: IamAction("REPOSITORY_READ"),
-        resource: ResourceExtractor::PathParam("repositoryId"),
+        resource: ResourceExtractor::Template("{repositoryId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -109,7 +109,7 @@ pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "RemoveContainerVersion",
         iam_action: IamAction("REPOSITORY_MANAGE"),
-        resource: ResourceExtractor::PathParam("imageId"),
+        resource: ResourceExtractor::Template("{imageId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -120,7 +120,7 @@ pub static OPS: [OpMeta; 9] = [
     OpMeta {
         name: "UpdateContainerRepository",
         iam_action: IamAction("REPOSITORY_UPDATE"),
-        resource: ResourceExtractor::PathParam("repositoryId"),
+        resource: ResourceExtractor::Template("{repositoryId}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],

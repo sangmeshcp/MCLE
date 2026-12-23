@@ -50,6 +50,7 @@ custom = true
 level = "L2"
 
 [ops."projects.locations.jobs.resume"]
+iam_action = "cloudscheduler.jobs.enable"
 custom = true
 level = "L2"
 

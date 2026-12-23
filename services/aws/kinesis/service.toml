@@ -18,18 +18,22 @@ level = "L0"
 plane = "control"
 
 [ops.CreateStream]
+resource = "template:{StreamName}"
 custom = true
 level = "L2"
 
 [ops.DeleteStream]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.DescribeStream]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.DescribeStreamSummary]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
@@ -38,90 +42,111 @@ custom = true
 level = "L2"
 
 [ops.ListShards]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.PutRecord]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.PutRecords]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.GetShardIterator]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.GetRecords]
+resource = "template:{StreamARN}"
 custom = true
 level = "L2"
 plane = "data"
 
 [ops.IncreaseStreamRetentionPeriod]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.DecreaseStreamRetentionPeriod]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.AddTagsToStream]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.RemoveTagsFromStream]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.ListTagsForStream]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.TagResource]
+resource = "template:{ResourceARN}"
 custom = true
 level = "L2"
 
 [ops.UntagResource]
+resource = "template:{ResourceARN}"
 custom = true
 level = "L2"
 
 [ops.ListTagsForResource]
+resource = "template:{ResourceARN}"
 custom = true
 level = "L2"
 
 [ops.SplitShard]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.MergeShards]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.UpdateShardCount]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.UpdateStreamMode]
+resource = "template:{StreamARN}"
 custom = true
 level = "L2"
 
 [ops.StartStreamEncryption]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.StopStreamEncryption]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.EnableEnhancedMonitoring]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
 [ops.DisableEnhancedMonitoring]
+resource = "template:{StreamARN}|{StreamName}"
 custom = true
 level = "L2"
 
@@ -130,29 +155,36 @@ custom = true
 level = "L2"
 
 [ops.PutResourcePolicy]
+resource = "template:{ResourceARN}"
 custom = true
 level = "L2"
 
 [ops.GetResourcePolicy]
+resource = "template:{ResourceARN}"
 custom = true
 level = "L2"
 
 [ops.DeleteResourcePolicy]
+resource = "template:{ResourceARN}"
 custom = true
 level = "L2"
 
 [ops.RegisterStreamConsumer]
+resource = "template:{StreamARN}"
 custom = true
 level = "L2"
 
 [ops.DescribeStreamConsumer]
+resource = "template:{StreamARN}|{ConsumerARN}"
 custom = true
 level = "L2"
 
 [ops.DeregisterStreamConsumer]
+resource = "template:{StreamARN}|{ConsumerARN}"
 custom = true
 level = "L2"
 
 [ops.ListStreamConsumers]
+resource = "template:{StreamARN}"
 custom = true
 level = "L2"

@@ -139,7 +139,7 @@ pub static OPS: [OpMeta; 83] = [
     OpMeta {
         name: "ChangeResourceRecordSets",
         iam_action: IamAction("route53:ChangeResourceRecordSets"),
-        resource: ResourceExtractor::PathParam("HostedZoneId"),
+        resource: ResourceExtractor::Template("hostedzone/{HostedZoneId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -150,7 +150,7 @@ pub static OPS: [OpMeta; 83] = [
     OpMeta {
         name: "ChangeTagsForResource",
         iam_action: IamAction("route53:ChangeTagsForResource"),
-        resource: ResourceExtractor::PathParam("ResourceId"),
+        resource: ResourceExtractor::Template("{ResourceType}/{ResourceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -194,7 +194,7 @@ pub static OPS: [OpMeta; 83] = [
     OpMeta {
         name: "CreateHostedZone",
         iam_action: IamAction("route53:CreateHostedZone"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -337,7 +337,7 @@ pub static OPS: [OpMeta; 83] = [
     OpMeta {
         name: "DeleteHostedZone",
         iam_action: IamAction("route53:DeleteHostedZone"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("hostedzone/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -469,7 +469,7 @@ pub static OPS: [OpMeta; 83] = [
     OpMeta {
         name: "GetChange",
         iam_action: IamAction("route53:GetChange"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("change/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -568,7 +568,7 @@ pub static OPS: [OpMeta; 83] = [
     OpMeta {
         name: "GetHostedZone",
         iam_action: IamAction("route53:GetHostedZone"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("hostedzone/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -832,7 +832,7 @@ pub static OPS: [OpMeta; 83] = [
     OpMeta {
         name: "ListResourceRecordSets",
         iam_action: IamAction("route53:ListResourceRecordSets"),
-        resource: ResourceExtractor::PathParam("HostedZoneId"),
+        resource: ResourceExtractor::Template("hostedzone/{HostedZoneId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -854,7 +854,7 @@ pub static OPS: [OpMeta; 83] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("route53:ListTagsForResource"),
-        resource: ResourceExtractor::PathParam("ResourceId"),
+        resource: ResourceExtractor::Template("{ResourceType}/{ResourceId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -964,7 +964,7 @@ pub static OPS: [OpMeta; 83] = [
     OpMeta {
         name: "UpdateHostedZoneComment",
         iam_action: IamAction("route53:UpdateHostedZoneComment"),
-        resource: ResourceExtractor::PathParam("Id"),
+        resource: ResourceExtractor::Template("hostedzone/{Id}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

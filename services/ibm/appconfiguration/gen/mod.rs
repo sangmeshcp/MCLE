@@ -52,7 +52,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "create_collection",
         iam_action: IamAction("apprapp.collections.create"),
-        resource: ResourceExtractor::PathParam("guid"),
+        resource: ResourceExtractor::Template("instances/{guid}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -63,7 +63,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "create_environment",
         iam_action: IamAction("apprapp.environments.create"),
-        resource: ResourceExtractor::PathParam("guid"),
+        resource: ResourceExtractor::Template("instances/{guid}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -74,7 +74,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "create_feature",
         iam_action: IamAction("apprapp.features.create"),
-        resource: ResourceExtractor::PathParam("environment_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/environments/{environment_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -85,7 +85,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "create_property",
         iam_action: IamAction("apprapp.properties.create"),
-        resource: ResourceExtractor::PathParam("environment_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/environments/{environment_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -96,7 +96,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "create_segment",
         iam_action: IamAction("apprapp.segments.create"),
-        resource: ResourceExtractor::PathParam("guid"),
+        resource: ResourceExtractor::Template("instances/{guid}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -107,7 +107,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "delete_collection",
         iam_action: IamAction("apprapp.collections.delete"),
-        resource: ResourceExtractor::PathParam("collection_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/collections/{collection_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -118,7 +118,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "delete_environment",
         iam_action: IamAction("apprapp.environments.delete"),
-        resource: ResourceExtractor::PathParam("environment_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/environments/{environment_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -129,7 +129,9 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "delete_feature",
         iam_action: IamAction("apprapp.features.delete"),
-        resource: ResourceExtractor::PathParam("feature_id"),
+        resource: ResourceExtractor::Template(
+            "instances/{guid}/environments/{environment_id}/features/{feature_id}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -140,7 +142,9 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "delete_property",
         iam_action: IamAction("apprapp.properties.delete"),
-        resource: ResourceExtractor::PathParam("property_id"),
+        resource: ResourceExtractor::Template(
+            "instances/{guid}/environments/{environment_id}/properties/{property_id}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -151,7 +155,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "delete_segment",
         iam_action: IamAction("apprapp.segments.delete"),
-        resource: ResourceExtractor::PathParam("segment_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/segments/{segment_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -162,7 +166,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "get_collection",
         iam_action: IamAction("apprapp.collections.read"),
-        resource: ResourceExtractor::PathParam("collection_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/collections/{collection_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -173,7 +177,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "get_config",
         iam_action: IamAction("apprapp.config.read"),
-        resource: ResourceExtractor::PathParam("guid"),
+        resource: ResourceExtractor::Template("instances/{guid}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -184,7 +188,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "get_environment",
         iam_action: IamAction("apprapp.environments.read"),
-        resource: ResourceExtractor::PathParam("environment_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/environments/{environment_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -195,7 +199,9 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "get_feature",
         iam_action: IamAction("apprapp.features.read"),
-        resource: ResourceExtractor::PathParam("feature_id"),
+        resource: ResourceExtractor::Template(
+            "instances/{guid}/environments/{environment_id}/features/{feature_id}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -206,7 +212,9 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "get_property",
         iam_action: IamAction("apprapp.properties.read"),
-        resource: ResourceExtractor::PathParam("property_id"),
+        resource: ResourceExtractor::Template(
+            "instances/{guid}/environments/{environment_id}/properties/{property_id}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -217,7 +225,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "get_segment",
         iam_action: IamAction("apprapp.segments.read"),
-        resource: ResourceExtractor::PathParam("segment_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/segments/{segment_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -228,7 +236,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "list_collections",
         iam_action: IamAction("apprapp.collections.list"),
-        resource: ResourceExtractor::PathParam("guid"),
+        resource: ResourceExtractor::Template("instances/{guid}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -239,7 +247,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "list_environments",
         iam_action: IamAction("apprapp.environments.list"),
-        resource: ResourceExtractor::PathParam("guid"),
+        resource: ResourceExtractor::Template("instances/{guid}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -250,7 +258,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "list_features",
         iam_action: IamAction("apprapp.features.list"),
-        resource: ResourceExtractor::PathParam("environment_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/environments/{environment_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -261,7 +269,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "list_properties",
         iam_action: IamAction("apprapp.properties.list"),
-        resource: ResourceExtractor::PathParam("environment_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/environments/{environment_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -272,7 +280,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "list_segments",
         iam_action: IamAction("apprapp.segments.list"),
-        resource: ResourceExtractor::PathParam("guid"),
+        resource: ResourceExtractor::Template("instances/{guid}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -283,7 +291,9 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "toggle_feature",
         iam_action: IamAction("apprapp.features.toggle"),
-        resource: ResourceExtractor::PathParam("feature_id"),
+        resource: ResourceExtractor::Template(
+            "instances/{guid}/environments/{environment_id}/features/{feature_id}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -294,7 +304,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "update_collection",
         iam_action: IamAction("apprapp.collections.update"),
-        resource: ResourceExtractor::PathParam("collection_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/collections/{collection_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -305,7 +315,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "update_environment",
         iam_action: IamAction("apprapp.environments.update"),
-        resource: ResourceExtractor::PathParam("environment_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/environments/{environment_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -316,7 +326,9 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "update_feature",
         iam_action: IamAction("apprapp.features.update"),
-        resource: ResourceExtractor::PathParam("feature_id"),
+        resource: ResourceExtractor::Template(
+            "instances/{guid}/environments/{environment_id}/features/{feature_id}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -327,7 +339,9 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "update_feature_values",
         iam_action: IamAction("apprapp.features.update"),
-        resource: ResourceExtractor::PathParam("feature_id"),
+        resource: ResourceExtractor::Template(
+            "instances/{guid}/environments/{environment_id}/features/{feature_id}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -338,7 +352,9 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "update_property",
         iam_action: IamAction("apprapp.properties.update"),
-        resource: ResourceExtractor::PathParam("property_id"),
+        resource: ResourceExtractor::Template(
+            "instances/{guid}/environments/{environment_id}/properties/{property_id}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -349,7 +365,9 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "update_property_values",
         iam_action: IamAction("apprapp.properties.update"),
-        resource: ResourceExtractor::PathParam("property_id"),
+        resource: ResourceExtractor::Template(
+            "instances/{guid}/environments/{environment_id}/properties/{property_id}",
+        ),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],
@@ -360,7 +378,7 @@ pub static OPS: [OpMeta; 29] = [
     OpMeta {
         name: "update_segment",
         iam_action: IamAction("apprapp.segments.update"),
-        resource: ResourceExtractor::PathParam("segment_id"),
+        resource: ResourceExtractor::Template("instances/{guid}/segments/{segment_id}"),
         level: FidelityLevel::L1,
         lro: LroBehavior::None,
         emits: &[],

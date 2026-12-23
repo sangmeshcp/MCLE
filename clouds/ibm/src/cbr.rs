@@ -1,15 +1,15 @@
 //! Context-based restrictions: network zones and rules, and their enforcement.
 //!
 //! A rule applies to a request when its enforcement mode is `enabled` and one of its resources
-//! matches: `accountId` against the caller's account, `serviceName` against the action's service
-//! prefix, and `serviceInstance`/`resourceType`/`resource` against the request's resource (other
-//! attributes, such as `region`, always match). An applicable rule allows the request only if
+//! matches. A restriction errs towards applying: an attribute MCLE cannot judge for a request
+//! counts as matching. An applicable rule allows the request only if
 //! the caller's IP is in a zone one of its contexts names (`networkZoneId`) and not in that zone's
 //! `excluded` list. Zone addresses of type `ipAddress`, `ipRange` and `subnet` are matched; `vpc`
-//! and `serviceRef` addresses never match. Context attributes other than `networkZoneId`
-//! (`endpointType`, `mfa`) are ignored.
+//! and `serviceRef` addresses never match. A context with any attribute other than
+//! `networkZoneId` (`endpointType`, `mfa`) cannot be judged, so it admits nothing.
 
 use crate::access::{all, get};
+use crate::target::Target;
 use mcle_sdk::{Host, SandboxId};
 use serde_json::Value;
 use std::net::IpAddr;
@@ -84,14 +84,13 @@ fn attr<'a>(attrs: &'a Value, name: &str) -> Option<&'a str> {
         .and_then(|a| a["value"].as_str())
 }
 
-fn applies(rule: &Value, account: &str, service: &str, resource: Option<&str>) -> bool {
+fn applies(rule: &Value, account: &str, target: &Target) -> bool {
     rule["resources"].as_array().into_iter().flatten().any(|r| {
-        let a = &r["attributes"];
-        attr(a, "accountId").is_none_or(|x| account.is_empty() || x == account)
-            && attr(a, "serviceName").is_none_or(|x| x == service)
-            && ["serviceInstance", "resourceType", "resource"]
-                .iter()
-                .all(|k| attr(a, k).is_none_or(|x| resource.is_some_and(|r| r.contains(x))))
+        r["attributes"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .all(|a| target.holds(account, a).unwrap_or(true))
     })
 }
 
@@ -100,24 +99,27 @@ pub fn denied(
     host: &Host,
     sb: &SandboxId,
     account: &str,
-    action: &str,
-    resource: Option<&str>,
+    target: &Target,
     ip: &str,
 ) -> Option<String> {
     let ip: IpAddr = ip.parse().ok()?;
-    let service = action.split('.').next().unwrap_or_default();
     all(host, sb, RULE).into_iter().find_map(|rule| {
         if rule["enforcement_mode"].as_str().unwrap_or("enabled") != "enabled"
-            || !applies(&rule, account, service, resource)
+            || !applies(&rule, account, target)
         {
             return None;
         }
         let allowed = rule["contexts"].as_array().into_iter().flatten().any(|c| {
-            attr(&c["attributes"], "networkZoneId").is_some_and(|ids| {
-                ids.split(',')
-                    .filter_map(|id| get(host, sb, ZONE, id.trim()))
-                    .any(|z| in_zone(&z, ip))
-            })
+            let judged = c["attributes"]
+                .as_array()
+                .is_some_and(|a| a.iter().all(|a| a["name"] == "networkZoneId"));
+            attr(&c["attributes"], "networkZoneId")
+                .filter(|_| judged)
+                .is_some_and(|ids| {
+                    ids.split(',')
+                        .filter_map(|id| get(host, sb, ZONE, id.trim()))
+                        .any(|z| in_zone(&z, ip))
+                })
         });
         (!allowed).then(|| rule["id"].as_str().unwrap_or_default().to_string())
     })

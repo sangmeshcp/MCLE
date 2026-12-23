@@ -66,11 +66,21 @@ pub mod op {
     pub const PROJECTS_LOCATIONS_OPERATIONS_LIST: OpId = OpId(46);
 }
 
+const NAME_0: &str = "projects/{projectsId}/locations/{locationsId}/aclPolicies/{aclPoliciesId}";
+const NAME_1: &str = "projects/{projectsId}/locations/{locationsId}/aclPolicies/{aclPoliciesId}/revisions/{revisionsId}";
+const NAME_2: &str = "projects/{projectsId}/locations/{locationsId}/backupCollections/{backupCollectionsId}/backups/{backupsId}";
+const NAME_3: &str =
+    "projects/{projectsId}/locations/{locationsId}/backupCollections/{backupCollectionsId}";
+const NAME_4: &str = "projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}";
+const NAME_5: &str = "projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}/tokenAuthUsers/{tokenAuthUsersId}";
+const NAME_6: &str = "projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}/tokenAuthUsers/{tokenAuthUsersId}/authTokens/{authTokensId}";
+const NAME_7: &str = "projects/{projectsId}/locations/{locationsId}/instances/{instancesId}";
+const NAME_8: &str = "projects/{projectsId}/locations/{locationsId}/operations/{operationsId}";
 pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.aclPolicies.create",
         iam_action: IamAction("redis.aclPolicies.create"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -81,7 +91,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.aclPolicies.delete",
         iam_action: IamAction("redis.aclPolicies.delete"),
-        resource: ResourceExtractor::PathParam("aclPoliciesId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -92,7 +102,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.aclPolicies.get",
         iam_action: IamAction("redis.aclPolicies.get"),
-        resource: ResourceExtractor::PathParam("aclPoliciesId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -103,7 +113,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.aclPolicies.list",
         iam_action: IamAction("redis.aclPolicies.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -114,7 +124,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.aclPolicies.patch",
         iam_action: IamAction("redis.aclPolicies.update"),
-        resource: ResourceExtractor::PathParam("aclPoliciesId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::Update,
         emits: &[],
@@ -125,7 +135,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.aclPolicies.revisions.get",
         iam_action: IamAction("redis.revisions.get"),
-        resource: ResourceExtractor::PathParam("revisionsId"),
+        resource: ResourceExtractor::Template(NAME_1),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -136,7 +146,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.aclPolicies.revisions.list",
         iam_action: IamAction("redis.revisions.list"),
-        resource: ResourceExtractor::PathParam("aclPoliciesId"),
+        resource: ResourceExtractor::Template(NAME_0),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -147,7 +157,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.backupCollections.backups.delete",
         iam_action: IamAction("redis.backups.delete"),
-        resource: ResourceExtractor::PathParam("backupsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -158,7 +168,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.backupCollections.backups.export",
         iam_action: IamAction("redis.backups.export"),
-        resource: ResourceExtractor::PathParam("backupsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -169,7 +179,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.backupCollections.backups.get",
         iam_action: IamAction("redis.backups.get"),
-        resource: ResourceExtractor::PathParam("backupsId"),
+        resource: ResourceExtractor::Template(NAME_2),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -180,7 +190,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.backupCollections.backups.list",
         iam_action: IamAction("redis.backups.list"),
-        resource: ResourceExtractor::PathParam("backupCollectionsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -191,7 +201,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.backupCollections.get",
         iam_action: IamAction("redis.backupCollections.get"),
-        resource: ResourceExtractor::PathParam("backupCollectionsId"),
+        resource: ResourceExtractor::Template(NAME_3),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -202,7 +212,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.backupCollections.list",
         iam_action: IamAction("redis.backupCollections.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -213,7 +223,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.addTokenAuthUser",
         iam_action: IamAction("redis.clusters.addTokenAuthUser"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -224,7 +234,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.backup",
         iam_action: IamAction("redis.clusters.backup"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -235,7 +245,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.create",
         iam_action: IamAction("redis.clusters.create"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::Create,
         emits: &[],
@@ -246,7 +256,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.delete",
         iam_action: IamAction("redis.clusters.delete"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -257,7 +267,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.get",
         iam_action: IamAction("redis.clusters.get"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -268,7 +278,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.getCertificateAuthority",
         iam_action: IamAction("redis.clusters.getCertificateAuthority"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -279,7 +289,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.list",
         iam_action: IamAction("redis.clusters.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -290,7 +300,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.patch",
         iam_action: IamAction("redis.clusters.update"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Update,
         emits: &[],
@@ -301,7 +311,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.rescheduleClusterMaintenance",
         iam_action: IamAction("redis.clusters.rescheduleClusterMaintenance"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -312,7 +322,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.addAuthToken",
         iam_action: IamAction("redis.tokenAuthUsers.addAuthToken"),
-        resource: ResourceExtractor::PathParam("tokenAuthUsersId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -323,7 +333,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.authTokens.delete",
         iam_action: IamAction("redis.authTokens.delete"),
-        resource: ResourceExtractor::PathParam("authTokensId"),
+        resource: ResourceExtractor::Template(NAME_6),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -334,7 +344,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.authTokens.get",
         iam_action: IamAction("redis.authTokens.get"),
-        resource: ResourceExtractor::PathParam("authTokensId"),
+        resource: ResourceExtractor::Template(NAME_6),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -345,7 +355,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.authTokens.list",
         iam_action: IamAction("redis.authTokens.list"),
-        resource: ResourceExtractor::PathParam("tokenAuthUsersId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -356,7 +366,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.delete",
         iam_action: IamAction("redis.tokenAuthUsers.delete"),
-        resource: ResourceExtractor::PathParam("tokenAuthUsersId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L0,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -367,7 +377,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.get",
         iam_action: IamAction("redis.tokenAuthUsers.get"),
-        resource: ResourceExtractor::PathParam("tokenAuthUsersId"),
+        resource: ResourceExtractor::Template(NAME_5),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -378,7 +388,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.clusters.tokenAuthUsers.list",
         iam_action: IamAction("redis.tokenAuthUsers.list"),
-        resource: ResourceExtractor::PathParam("clustersId"),
+        resource: ResourceExtractor::Template(NAME_4),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -389,7 +399,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.get",
         iam_action: IamAction("redis.get"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -400,7 +410,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.getSharedRegionalCertificateAuthority",
         iam_action: IamAction("redis.getSharedRegionalCertificateAuthority"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -411,7 +421,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.instances.create",
         iam_action: IamAction("redis.instances.create"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::Create,
         emits: &[],
@@ -425,7 +435,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.instances.delete",
         iam_action: IamAction("redis.instances.delete"),
-        resource: ResourceExtractor::PathParam("instancesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L2,
         lro: LroBehavior::Delete,
         emits: &[],
@@ -439,7 +449,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.instances.export",
         iam_action: IamAction("redis.instances.export"),
-        resource: ResourceExtractor::PathParam("instancesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -450,7 +460,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.instances.failover",
         iam_action: IamAction("redis.instances.failover"),
-        resource: ResourceExtractor::PathParam("instancesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -461,7 +471,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.instances.get",
         iam_action: IamAction("redis.instances.get"),
-        resource: ResourceExtractor::PathParam("instancesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -475,7 +485,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.instances.getAuthString",
         iam_action: IamAction("redis.instances.getAuthString"),
-        resource: ResourceExtractor::PathParam("instancesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -486,7 +496,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.instances.import",
         iam_action: IamAction("redis.instances.import"),
-        resource: ResourceExtractor::PathParam("instancesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -497,7 +507,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.instances.list",
         iam_action: IamAction("redis.instances.list"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -511,7 +521,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.instances.patch",
         iam_action: IamAction("redis.instances.update"),
-        resource: ResourceExtractor::PathParam("instancesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L2,
         lro: LroBehavior::Update,
         emits: &[],
@@ -525,7 +535,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.instances.rescheduleMaintenance",
         iam_action: IamAction("redis.instances.rescheduleMaintenance"),
-        resource: ResourceExtractor::PathParam("instancesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -536,7 +546,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.instances.upgrade",
         iam_action: IamAction("redis.instances.upgrade"),
-        resource: ResourceExtractor::PathParam("instancesId"),
+        resource: ResourceExtractor::Template(NAME_7),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -547,7 +557,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.list",
         iam_action: IamAction("redis.list"),
-        resource: ResourceExtractor::PathParam("projectsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -558,7 +568,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.operations.cancel",
         iam_action: IamAction("redis.operations.cancel"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -569,7 +579,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.operations.delete",
         iam_action: IamAction("redis.operations.delete"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],
@@ -580,7 +590,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.operations.get",
         iam_action: IamAction("redis.operations.get"),
-        resource: ResourceExtractor::PathParam("operationsId"),
+        resource: ResourceExtractor::Template(NAME_8),
         level: FidelityLevel::L0,
         lro: LroBehavior::Action,
         emits: &[],
@@ -591,7 +601,7 @@ pub static OPS: [OpMeta; 47] = [
     OpMeta {
         name: "projects.locations.operations.list",
         iam_action: IamAction("redis.operations.list"),
-        resource: ResourceExtractor::PathParam("locationsId"),
+        resource: ResourceExtractor::Template("projects/{projectsId}/locations/{locationsId}"),
         level: FidelityLevel::L0,
         lro: LroBehavior::None,
         emits: &[],

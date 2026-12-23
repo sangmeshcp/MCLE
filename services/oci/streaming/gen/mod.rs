@@ -42,7 +42,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "ConsumerCommit",
         iam_action: IamAction("STREAM_CONSUME"),
-        resource: ResourceExtractor::PathParam("streamId"),
+        resource: ResourceExtractor::Template("{streamId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -53,7 +53,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "ConsumerHeartbeat",
         iam_action: IamAction("STREAM_CONSUME"),
-        resource: ResourceExtractor::PathParam("streamId"),
+        resource: ResourceExtractor::Template("{streamId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -64,7 +64,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "CreateCursor",
         iam_action: IamAction("STREAM_CONSUME"),
-        resource: ResourceExtractor::PathParam("streamId"),
+        resource: ResourceExtractor::Template("{streamId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -75,7 +75,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "CreateGroupCursor",
         iam_action: IamAction("STREAM_CONSUME"),
-        resource: ResourceExtractor::PathParam("streamId"),
+        resource: ResourceExtractor::Template("{streamId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -108,7 +108,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "DeleteStream",
         iam_action: IamAction("STREAM_DELETE"),
-        resource: ResourceExtractor::PathParam("streamId"),
+        resource: ResourceExtractor::Template("{streamId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -119,7 +119,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "DeleteStreamPool",
         iam_action: IamAction("STREAM_POOL_DELETE"),
-        resource: ResourceExtractor::PathParam("streamPoolId"),
+        resource: ResourceExtractor::Template("{streamPoolId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -130,7 +130,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "GetGroup",
         iam_action: IamAction("STREAM_CONSUME"),
-        resource: ResourceExtractor::PathParam("groupName"),
+        resource: ResourceExtractor::Template("{streamId}/{groupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -141,7 +141,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "GetMessages",
         iam_action: IamAction("STREAM_CONSUME"),
-        resource: ResourceExtractor::PathParam("streamId"),
+        resource: ResourceExtractor::Template("{streamId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -152,7 +152,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "GetStream",
         iam_action: IamAction("STREAM_READ"),
-        resource: ResourceExtractor::PathParam("streamId"),
+        resource: ResourceExtractor::Template("{streamId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -163,7 +163,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "GetStreamPool",
         iam_action: IamAction("STREAM_POOL_READ"),
-        resource: ResourceExtractor::PathParam("streamPoolId"),
+        resource: ResourceExtractor::Template("{streamPoolId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -174,7 +174,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "GetWorkRequest",
         iam_action: IamAction("WORK_REQUEST_READ"),
-        resource: ResourceExtractor::PathParam("workRequestId"),
+        resource: ResourceExtractor::Template("{workRequestId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -207,7 +207,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "PutMessages",
         iam_action: IamAction("STREAM_PRODUCE"),
-        resource: ResourceExtractor::PathParam("streamId"),
+        resource: ResourceExtractor::Template("{streamId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -218,7 +218,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "UpdateGroup",
         iam_action: IamAction("STREAM_CONSUME"),
-        resource: ResourceExtractor::PathParam("groupName"),
+        resource: ResourceExtractor::Template("{streamId}/{groupName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -229,7 +229,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "UpdateStream",
         iam_action: IamAction("STREAM_UPDATE"),
-        resource: ResourceExtractor::PathParam("streamId"),
+        resource: ResourceExtractor::Template("{streamId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -240,7 +240,7 @@ pub static OPS: [OpMeta; 19] = [
     OpMeta {
         name: "UpdateStreamPool",
         iam_action: IamAction("STREAM_POOL_UPDATE"),
-        resource: ResourceExtractor::PathParam("streamPoolId"),
+        resource: ResourceExtractor::Template("{streamPoolId}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

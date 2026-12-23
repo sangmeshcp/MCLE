@@ -62,31 +62,38 @@ create_time = "createTime"
 defaults = '{"metricDescriptor": {"metricKind": "DELTA", "valueType": "INT64", "unit": "1"}, "version": "V2"}'
 
 [ops."projects.metrics.create"]
+iam_action = "logging.logMetrics.create"
 crud = "metric:create"
 level = "L2"
 
 [ops."projects.metrics.get"]
+iam_action = "logging.logMetrics.get"
 crud = "metric:read"
 level = "L2"
 
 [ops."projects.metrics.list"]
+iam_action = "logging.logMetrics.list"
 crud = "metric:list"
 level = "L2"
 
 [ops."projects.metrics.update"]
+iam_action = "logging.logMetrics.update"
 crud = "metric:update"
 level = "L2"
 
 [ops."projects.metrics.delete"]
+iam_action = "logging.logMetrics.delete"
 crud = "metric:delete"
 level = "L2"
 
 [ops."entries.write"]
+iam_action = "logging.logEntries.create"
 custom = true
 plane = "data"
 level = "L2"
 
 [ops."entries.list"]
+iam_action = "logging.logEntries.list"
 custom = true
 plane = "data"
 level = "L2"

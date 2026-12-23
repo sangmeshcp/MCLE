@@ -44,7 +44,9 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CreateCluster",
         iam_action: IamAction("dax:CreateCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template(
+            "passing dax.amazonaws.com {IamRoleArn} for cache/{ClusterName}",
+        ),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -55,7 +57,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CreateParameterGroup",
         iam_action: IamAction("dax:CreateParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -66,7 +68,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "CreateSubnetGroup",
         iam_action: IamAction("dax:CreateSubnetGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -77,7 +79,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "DecreaseReplicationFactor",
         iam_action: IamAction("dax:DecreaseReplicationFactor"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cache/{ClusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -88,7 +90,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "DeleteCluster",
         iam_action: IamAction("dax:DeleteCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cache/{ClusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -99,7 +101,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "DeleteParameterGroup",
         iam_action: IamAction("dax:DeleteParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -110,7 +112,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "DeleteSubnetGroup",
         iam_action: IamAction("dax:DeleteSubnetGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -187,7 +189,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "IncreaseReplicationFactor",
         iam_action: IamAction("dax:IncreaseReplicationFactor"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cache/{ClusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -198,7 +200,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "ListTags",
         iam_action: IamAction("dax:ListTags"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -209,7 +211,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "RebootNode",
         iam_action: IamAction("dax:RebootNode"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cache/{ClusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -220,7 +222,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("dax:TagResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -231,7 +233,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "UntagResource",
         iam_action: IamAction("dax:UntagResource"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("{ResourceName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -242,7 +244,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "UpdateCluster",
         iam_action: IamAction("dax:UpdateCluster"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("cache/{ClusterName}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -253,7 +255,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "UpdateParameterGroup",
         iam_action: IamAction("dax:UpdateParameterGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -264,7 +266,7 @@ pub static OPS: [OpMeta; 21] = [
     OpMeta {
         name: "UpdateSubnetGroup",
         iam_action: IamAction("dax:UpdateSubnetGroup"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],

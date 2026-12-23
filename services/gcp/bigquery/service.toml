@@ -18,6 +18,7 @@ level = "L0"
 plane = "control"
 
 [ops."datasets.insert"]
+iam_action = "bigquery.datasets.create"
 custom = true
 level = "L2"
 
@@ -26,6 +27,7 @@ custom = true
 level = "L2"
 
 [ops."datasets.list"]
+iam_action = "bigquery.datasets.get"
 custom = true
 level = "L2"
 
@@ -42,6 +44,7 @@ custom = true
 level = "L2"
 
 [ops."tables.insert"]
+iam_action = "bigquery.tables.create"
 custom = true
 level = "L2"
 

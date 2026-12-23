@@ -256,7 +256,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "DeleteRule",
         iam_action: IamAction("events:DeleteRule"),
-        resource: ResourceExtractor::BodyField("Name"),
+        resource: ResourceExtractor::Template("{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -358,7 +358,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "DescribeRule",
         iam_action: IamAction("events:DescribeRule"),
-        resource: ResourceExtractor::BodyField("Name"),
+        resource: ResourceExtractor::Template("{Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -518,7 +518,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "ListTagsForResource",
         iam_action: IamAction("events:ListTagsForResource"),
-        resource: ResourceExtractor::BodyField("Name"),
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -532,7 +532,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "ListTargetsByRule",
         iam_action: IamAction("events:ListTargetsByRule"),
-        resource: ResourceExtractor::BodyField("Name"),
+        resource: ResourceExtractor::Template("{Rule}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -546,7 +546,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "PutEvents",
         iam_action: IamAction("events:PutEvents"),
-        resource: ResourceExtractor::Scope,
+        resource: ResourceExtractor::Template("event-bus/*"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -579,7 +579,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "PutRule",
         iam_action: IamAction("events:PutRule"),
-        resource: ResourceExtractor::BodyField("Name"),
+        resource: ResourceExtractor::Template("passing events.amazonaws.com {RoleArn} for {Name}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -593,7 +593,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "PutTargets",
         iam_action: IamAction("events:PutTargets"),
-        resource: ResourceExtractor::BodyField("Name"),
+        resource: ResourceExtractor::Template("{Rule}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -618,7 +618,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "RemoveTargets",
         iam_action: IamAction("events:RemoveTargets"),
-        resource: ResourceExtractor::BodyField("Name"),
+        resource: ResourceExtractor::Template("{Rule}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
@@ -643,7 +643,7 @@ pub static OPS: [OpMeta; 57] = [
     OpMeta {
         name: "TagResource",
         iam_action: IamAction("events:TagResource"),
-        resource: ResourceExtractor::BodyField("Name"),
+        resource: ResourceExtractor::Template("{ResourceARN}"),
         level: FidelityLevel::L2,
         lro: LroBehavior::None,
         emits: &[],
