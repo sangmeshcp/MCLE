@@ -43,7 +43,16 @@ pub fn facade(host: &Host, _adapter: &dyn CloudAdapter) -> Arc<dyn ServiceFacade
 
 fn fill(kind: &Kind, b: &mut Map<String, Value>) -> Result<(), CloudError> {
     match kind.noun {
-        "Stream" => defaults(b, json!({"partitions": 1, "retentionInHours": 24})),
+        "Stream" => {
+            // The log is built with one entry per partition.
+            if b.get("partitions")
+                .and_then(Value::as_u64)
+                .is_some_and(|n| n > 1024)
+            {
+                return Err(CloudError::invalid("partitions must be at most 1024"));
+            }
+            defaults(b, json!({"partitions": 1, "retentionInHours": 24}))
+        }
         "StreamPool" => defaults(
             b,
             json!({"isPrivate": false, "privateEndpointSettings": null, "customEncryptionKey": {"keyState": "NONE", "kmsKeyId": null}, "kafkaSettings": {"autoCreateTopicsEnable": false, "logRetentionHours": 24, "numPartitions": 1, "bootstrapServers": null}}),

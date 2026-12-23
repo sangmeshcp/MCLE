@@ -61,8 +61,18 @@ fn wildcard(pattern: &str, value: &str) -> bool {
     true
 }
 
+/// `ANY`/`ALL` groups inside one another; each costs a stack frame.
+const MAX_NESTING: usize = 32;
+
 /// Whether `cond` holds. Unparseable conditions don't.
 pub fn evaluate(cond: &str, vars: &dyn Vars) -> bool {
+    evaluate_at(cond, vars, 0)
+}
+
+fn evaluate_at(cond: &str, vars: &dyn Vars, depth: usize) -> bool {
+    if depth == MAX_NESTING {
+        return false;
+    }
     let c = cond.trim();
     let upper = c.to_ascii_uppercase();
     for (kw, all) in [("ANY", false), ("ALL", true)] {
@@ -72,9 +82,9 @@ pub fn evaluate(cond: &str, vars: &dyn Vars) -> bool {
                 let body = &c[c.len() - rest.len() + 1..c.len() - 1];
                 let parts = split_top(body);
                 return if all {
-                    !parts.is_empty() && parts.iter().all(|p| evaluate(p, vars))
+                    !parts.is_empty() && parts.iter().all(|p| evaluate_at(p, vars, depth + 1))
                 } else {
-                    parts.iter().any(|p| evaluate(p, vars))
+                    parts.iter().any(|p| evaluate_at(p, vars, depth + 1))
                 };
             }
         }
@@ -141,5 +151,17 @@ mod tests {
             "ANY {ALL {request.groups.id = 'g1', target.bucket.name = 'logs-2024'}, instance.id = 'y'}",
             &vars
         ));
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    #[test]
+    fn deeply_nested_conditions_never_hold() {
+        let vars = |_: &str| Some(vec!["a".to_string()]);
+        let nest = |n: usize| format!("{}x='a'{}", "ALL{".repeat(n), "}".repeat(n));
+        assert!(!super::evaluate(&nest(100_000), &vars));
+        assert!(super::evaluate(&nest(31), &vars));
     }
 }

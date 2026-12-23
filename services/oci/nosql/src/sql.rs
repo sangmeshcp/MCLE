@@ -181,14 +181,70 @@ impl Stmt {
 pub struct P {
     pub t: Vec<Tok>,
     pub i: usize,
+    nesting: usize,
+    operators: usize,
 }
+
+/// Parentheses, calls, prefix operators and types inside one another; each costs stack frames.
+const MAX_NESTING: usize = 64;
+/// Arithmetic operators, which build a tree as tall as the chain is long.
+const MAX_OPERATORS: usize = 200;
+/// Steps of a path into a JSON column; a write builds one object per step.
+const MAX_PATH: usize = 32;
 
 impl P {
     pub fn new(src: &str) -> Result<P, String> {
         Ok(P {
             t: tokens(src)?,
             i: 0,
+            nesting: 0,
+            operators: 0,
         })
+    }
+
+    pub fn nested<T>(
+        &mut self,
+        f: impl FnOnce(&mut Self) -> Result<T, String>,
+    ) -> Result<T, String> {
+        if self.nesting == 0 {
+            self.operators = 0;
+        }
+        if self.nesting == MAX_NESTING {
+            return Err("The statement is nested too deeply".into());
+        }
+        self.nesting += 1;
+        let out = f(self);
+        self.nesting -= 1;
+        out
+    }
+
+    /// The terms of an `AND` or `OR` chain. They join into a balanced tree, so only the tallest
+    /// of them counts towards the operators above it.
+    fn terms(
+        &mut self,
+        term: fn(&mut Self) -> Result<Expr, String>,
+        keyword: &str,
+    ) -> Result<Vec<Expr>, String> {
+        let base = self.operators;
+        let mut peak = base;
+        let mut out = Vec::new();
+        loop {
+            self.operators = base;
+            out.push(term(self)?);
+            peak = peak.max(self.operators);
+            if !self.eat_kw(keyword) {
+                self.operators = peak;
+                return Ok(out);
+            }
+        }
+    }
+
+    fn operator(&mut self) -> Result<(), String> {
+        self.operators += 1;
+        if self.operators > MAX_OPERATORS {
+            return Err("The statement has too many operators".into());
+        }
+        Ok(())
     }
 
     pub fn peek(&self) -> Option<&Tok> {
@@ -267,30 +323,31 @@ impl P {
     fn path(&mut self) -> Result<Vec<String>, String> {
         let mut p = vec![self.ident()?];
         while self.eat(".") {
+            if p.len() == MAX_PATH {
+                return Err("The path is too deep".into());
+            }
             p.push(self.ident()?);
         }
         Ok(p)
     }
 
     pub fn expr(&mut self) -> Result<Expr, String> {
-        let mut l = self.and()?;
-        while self.eat_kw("OR") {
-            l = Expr::Or(Box::new(l), Box::new(self.and()?));
-        }
-        Ok(l)
+        self.nested(|p| {
+            let terms = p.terms(Self::and, "OR")?;
+            let join = |a, b| Expr::Or(Box::new(a), Box::new(b));
+            balanced(terms, &join).ok_or_else(|| "Empty expression".into())
+        })
     }
 
     fn and(&mut self) -> Result<Expr, String> {
-        let mut l = self.not()?;
-        while self.eat_kw("AND") {
-            l = Expr::And(Box::new(l), Box::new(self.not()?));
-        }
-        Ok(l)
+        let terms = self.terms(Self::not, "AND")?;
+        let join = |a, b| Expr::And(Box::new(a), Box::new(b));
+        balanced(terms, &join).ok_or_else(|| "Empty expression".into())
     }
 
     fn not(&mut self) -> Result<Expr, String> {
         if self.eat_kw("NOT") {
-            return Ok(Expr::Not(Box::new(self.not()?)));
+            return Ok(Expr::Not(Box::new(self.nested(Self::not)?)));
         }
         if self.kw("EXISTS") {
             self.i += 1;
@@ -351,6 +408,7 @@ impl P {
             } else {
                 return Ok(l);
             };
+            self.operator()?;
             l = Expr::Bin(op, Box::new(l), Box::new(self.mul()?));
         }
     }
@@ -365,13 +423,14 @@ impl P {
             } else {
                 return Ok(l);
             };
+            self.operator()?;
             l = Expr::Bin(op, Box::new(l), Box::new(self.unary()?));
         }
     }
 
     fn unary(&mut self) -> Result<Expr, String> {
         if self.eat("-") {
-            return Ok(Expr::Neg(Box::new(self.unary()?)));
+            return Ok(Expr::Neg(Box::new(self.nested(Self::unary)?)));
         }
         self.eat("+");
         self.primary()
@@ -771,7 +830,8 @@ fn arith(op: &str, x: &Option<Value>, y: &Option<Value>) -> Option<Value> {
             Some(Value::Null) | None => None,
             Some(v) => Some(v.to_string()),
         };
-        return Some(json!(format!("{}{}", s(x)?, s(y)?)));
+        let (a, b) = (s(x)?, s(y)?);
+        return (a.len() + b.len() <= MAX_TEXT).then(|| json!(a + &b));
     }
     let (a, b) = (x.as_ref()?, y.as_ref()?);
     if let (Some(i), Some(j)) = (a.as_i64(), b.as_i64()) {
@@ -791,6 +851,19 @@ fn arith(op: &str, x: &Option<Value>, y: &Option<Value>) -> Option<Value> {
         _ => i / j,
     }))
 }
+
+/// Joins an `and` or `or` chain into a tree of logarithmic height, keeping the order, so that a
+/// long chain can be evaluated and dropped without deep recursion.
+fn balanced<T>(mut terms: Vec<T>, join: &dyn Fn(T, T) -> T) -> Option<T> {
+    if terms.len() < 2 {
+        return terms.pop();
+    }
+    let right = terms.split_off(terms.len().div_ceil(2));
+    Some(join(balanced(terms, join)?, balanced(right, join)?))
+}
+
+/// Results past this would let nested `concat`s exhaust memory.
+const MAX_TEXT: usize = 1 << 20;
 
 pub fn is_aggregate(name: &str) -> bool {
     matches!(name, "count" | "sum" | "avg" | "min" | "max")
@@ -1009,14 +1082,20 @@ fn call(name: &str, a: &[Option<Value>]) -> Result<Option<Value>, String> {
         "upper" => s(0).map(|x| json!(x.to_uppercase())),
         "length" => s(0).map(|x| json!(x.chars().count())),
         "trim" => s(0).map(|x| json!(x.trim())),
-        "concat" => Some(json!(a
-            .iter()
-            .map(|v| match v {
-                Some(Value::String(s)) => s.clone(),
-                Some(Value::Null) | None => String::new(),
-                Some(v) => v.to_string(),
-            })
-            .collect::<String>())),
+        "concat" => {
+            let mut out = String::new();
+            for v in a {
+                match v {
+                    Some(Value::String(s)) => out.push_str(s),
+                    Some(Value::Null) | None => {}
+                    Some(v) => out.push_str(&v.to_string()),
+                }
+                if out.len() > MAX_TEXT {
+                    return Err("concat: the result is too long".into());
+                }
+            }
+            Some(json!(out))
+        }
         "substring" => {
             let Some(x) = s(0) else { return Ok(None) };
             let start = num(a.get(1).unwrap_or(&None)).unwrap_or(0.0).max(0.0) as usize;
@@ -1071,5 +1150,58 @@ mod tests {
         assert_eq!(env.eval(&items[1].0).unwrap(), Some(json!("Oslo")));
         assert!(parse("UPDATE users u SET u.n = u.n + 1 WHERE id = 1 RETURNING *").is_ok());
         assert!(parse("SELEC * FROM t").is_err());
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    use super::parse;
+
+    #[test]
+    fn deep_and_long_statements_are_refused() {
+        let select = "SELECT * FROM t WHERE ";
+        for open in ["(", "NOT ", "-", "[", "{'a':", "concat("] {
+            assert!(
+                parse(&format!("{select}{}1", open.repeat(100_000))).is_err(),
+                "{open}"
+            );
+        }
+        for tail in [" + 1", " || 'a'", " * 2", ".b"] {
+            assert!(
+                parse(&format!("{select}a{}", tail.repeat(100_000))).is_err(),
+                "{tail}"
+            );
+        }
+        let ddl = format!("CREATE TABLE t(a {}STRING", "ARRAY(".repeat(100_000));
+        assert!(crate::ddl::parse(&ddl).is_err());
+        assert!(crate::ddl::parse("CREATE TABLE t(a BINARY(").is_err());
+    }
+
+    #[test]
+    fn the_largest_accepted_statements_evaluate() {
+        let row = serde_json::json!({"a": 1});
+        let vars = serde_json::Map::new();
+        let env = super::Env {
+            row: &row,
+            alias: None,
+            table: "t",
+            vars: &vars,
+            group: None,
+        };
+        for filter in [
+            format!("{}a{} = 1", "(".repeat(60), ")".repeat(60)),
+            format!("a{} > 0", " + a".repeat(200)),
+            vec!["a = 1"; 20_000].join(" OR "),
+        ] {
+            let stmt = parse(&format!("SELECT * FROM t WHERE {filter}")).unwrap();
+            let super::Stmt::Select {
+                filter: Some(f), ..
+            } = stmt
+            else {
+                panic!("not a select")
+            };
+            assert!(env.test(&f).unwrap());
+        }
     }
 }

@@ -14,13 +14,24 @@ pub const DELETE: &str = "com.oraclecloud.objectstorage.deleteobject";
 
 /// `*` matches any run of characters, `?` one character.
 fn glob(p: &[u8], s: &[u8]) -> bool {
-    match (p.first(), s.first()) {
-        (None, None) => true,
-        (Some(b'*'), _) => glob(&p[1..], s) || (!s.is_empty() && glob(p, &s[1..])),
-        (Some(b'?'), Some(_)) => glob(&p[1..], &s[1..]),
-        (Some(a), Some(b)) if a == b => glob(&p[1..], &s[1..]),
-        _ => false,
+    let (mut pi, mut si, mut star, mut mark) = (0, 0, None, 0);
+    while si < s.len() {
+        if pi < p.len() && p[pi] == b'*' {
+            star = Some(pi);
+            mark = si;
+            pi += 1;
+        } else if pi < p.len() && (p[pi] == b'?' || p[pi] == s[si]) {
+            pi += 1;
+            si += 1;
+        } else if let Some(at) = star {
+            pi = at + 1;
+            mark += 1;
+            si = mark;
+        } else {
+            return false;
+        }
     }
+    p[pi..].iter().all(|&c| c == b'*')
 }
 
 fn strs(v: &Value) -> Vec<&str> {
@@ -248,5 +259,15 @@ mod tests {
         assert!(!name_matches(&f, "logs/a.keep"));
         assert!(!name_matches(&f, "data/a.txt"));
         assert!(name_matches(&Value::Null, "x"));
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod depth_tests {
+    #[test]
+    fn many_stars_do_not_recurse() {
+        assert!(!super::glob(&b"*a".repeat(30_000), &[b'a'; 100]));
+        assert!(super::glob(b"a*?c*", b"axbcd"));
     }
 }
