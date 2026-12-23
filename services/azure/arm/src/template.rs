@@ -775,7 +775,7 @@ impl ArmTemplate {
             }
             "createarray" => Value::Array(values.clone()),
             "createobject" => {
-                if values.len() % 2 != 0 {
+                if !values.len().is_multiple_of(2) {
                     return Err(invalid("'createObject' needs pairs"));
                 }
                 let mut o = Map::new();
